@@ -16,7 +16,7 @@
     "penalties_range": "Up to LKR 10M per non-compliance; repeat offenders pay an additional penalty of twice the amount (s. 38)",
     "exemptions": "Personal or household use; national security",
     "deceased_data": "Covered: data subject is an identifiable natural person alive or deceased (s. 56); an heir may exercise the deceased's rights for 10 years after death (s. 17(5)(d); Part II has no commencement date yet)",
-    "research_exemption": "",
+    "research_exemption": "Further processing for archiving, scientific/historical research or statistics is compatible (s. 6(2)); longer storage allowed (s. 9); basis for special categories, with safeguards (Sch. II(h)); notice may be waived (Sch. V item 6(b)); no exemption from data subject rights found",
     "genetic_data": "Special category: genetic data included in special categories of personal data (s. 56), stricter processing conditions",
     "website_url": "https://www.dpa.gov.lk/dataprotectionact",
     "language": "English",
@@ -48,9 +48,20 @@
         "url": "https://www.parliament.lk/uploads/acts/gbills/english/6242.pdf",
         "confidence": "high",
         "checked": "2026-12-23"
+      },
+      "research_exemption": {
+        "url": "https://www.parliament.lk/uploads/acts/gbills/english/6242.pdf",
+        "confidence": "high",
+        "checked": "2026-12-23"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-23",
+        "field": "research_exemption",
+        "from": "",
+        "to": "Further processing for archiving, scientific/historical research or statistics is compatible (s. 6(2)); longer storage allowed (s. 9); basis for special categories, with safeguards (Sch. II(h)); notice may be waived (Sch. V item 6(b)); no exemption from data subject rights found"
+      },
       {
         "date": "2026-12-23",
         "field": "notes",

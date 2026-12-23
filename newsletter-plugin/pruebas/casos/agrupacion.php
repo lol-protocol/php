@@ -38,10 +38,5 @@ $soloInvalidas = Agrupacion::de([$item(1, 'b', '2027-01-01'), $item(2, 'b', '202
 igual('inválida y repetida: se retiran las dos', [[], [1, 2]], $ids($soloInvalidas));
 igual('si no queda ninguna válida no hay envío', false, $soloInvalidas->hayEnvio());
 
-$fallo = false;
-try {
-    Agrupacion::de([$item(1, 'a', '2027-01-01')], static fn (string $ref): bool => throw new RuntimeException('proveedor caído'));
-} catch (RuntimeException) {
-    $fallo = true;
-}
-prueba('si falla el proveedor no se arma ningún envío', $fallo);
+$caido = static fn (string $ref): bool => throw new RuntimeException('proveedor caído');
+prueba('si falla el proveedor no se arma ningún envío', lanza(RuntimeException::class, static fn () => Agrupacion::de([$item(1, 'a', '2027-01-01')], $caido)));

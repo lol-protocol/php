@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 // Casos del perfil de frecuencia de Conce, con fechas inventadas.
 
-use LolProtocol\NewsletterPlugin\Docs\Documentos;
 use LolProtocol\NewsletterPlugin\Docs\Patron;
 use LolProtocol\NewsletterPlugin\Docs\Rutas;
 use LolProtocol\NewsletterPlugin\Perfil\PerfilConce;
@@ -29,7 +28,7 @@ $trasCambio = new DateTimeImmutable('2027-04-10T12:00:00Z');
 igual('perfil: cambio de hora', PerfilConce::Activo, PerfilConce::segunUltimoLogin($trasCambio->modify('-15 days +1 second')->setTimezone($santiago), $trasCambio));
 
 // El documento manda: los números del código son los de las tablas de docs/01.
-$politicas = Documentos::desdeCarpeta(dirname(__DIR__, 2))->texto(Rutas::D01);
+$politicas = reales()->texto(Rutas::D01);
 $hasta = Patron::numeros('/^\| Activo \| Hasta (\d+) días \|/m', $politicas)[0] ?? null;
 $desde = Patron::numeros('/^\| Ocasional \| Entre (\d+) y \d+ días \|/m', $politicas)[0] ?? null;
 $tope = Patron::numeros('/^\| Ocasional \| Entre \d+ y (\d+) días \|/m', $politicas)[0] ?? null;

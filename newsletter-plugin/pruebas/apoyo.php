@@ -60,3 +60,23 @@ function igual(string $nombre, mixed $esperado, mixed $real): void
         echo '  esperado: ' . json_encode($esperado, JSON_UNESCAPED_UNICODE) . "\n  real:     " . json_encode($real, JSON_UNESCAPED_UNICODE) . "\n";
     }
 }
+
+/** Los documentos de verdad de la carpeta, para comparar el código con lo que dicen. */
+function reales(): Documentos
+{
+    return Documentos::desdeCarpeta(dirname(__DIR__));
+}
+
+/**
+ * ¿La función lanza esa excepción? Otra distinta sigue su curso y corta las pruebas.
+ * @param class-string<Throwable> $excepcion
+ */
+function lanza(string $excepcion, callable $funcion): bool
+{
+    try {
+        $funcion();
+    } catch (Throwable $e) {
+        return $e instanceof $excepcion ? true : throw $e;
+    }
+    return false;
+}

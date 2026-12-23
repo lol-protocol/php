@@ -22,18 +22,30 @@ def _owid(nombre):
     return f"{OWID}/{urllib.parse.quote(nombre)}/{urllib.parse.quote(nombre)}.csv"
 
 
+# Los nombres locales de cada fuente: preparar_datos.py los usa por estas constantes, no por el texto.
+ESPERANZA_LARGA = "esperanza-larga-owid.csv"
+MUERTES_LONDRES = "muertes-londres-owid.csv"
+COLERA = "colera-gran-bretana-owid.csv"
+MORTALIDAD_0_5 = "mortalidad-0-5-gapminder.csv"
+ESPERANZA_MUJERES = "esperanza-mujeres-gapminder.csv"
+ESPERANZA_HOMBRES = "esperanza-hombres-gapminder.csv"
+ESPERANZA_RILEY = "esperanza-riley-clio-owid.csv"
+TASAS_INGLATERRA = "tasas-inglaterra-owid.csv"
+ONTOLOGIA_MONDO = "mondo-edit.obo"
+MODELOS_RDA = {"T": "modelo-logcuadratico-b.rda", "F": "modelo-logcuadratico-f.rda", "M": "modelo-logcuadratico-m.rda"}
+
 # archivo local -> URL
 FUENTES = {
-    "esperanza-larga-owid.csv": _owid(_LARGA),
-    "muertes-londres-owid.csv": _owid(_LONDRES),
-    "colera-gran-bretana-owid.csv": _owid(_COLERA),
-    "mortalidad-0-5-gapminder.csv": f"{FT}/ddf--datapoints--child_mortality_0_5_year_olds_dying_per_1000_born--by--country--time.csv",
-    "esperanza-mujeres-gapminder.csv": f"{SG}/ddf--datapoints--life_expectancy_female--by--geo--time.csv",
-    "modelo-logcuadratico-b.rda": f"{DEMOTOOLS}/data/fitted_logquad_b.rda",
-    "modelo-logcuadratico-f.rda": f"{DEMOTOOLS}/data/fitted_logquad_f.rda",
-    "modelo-logcuadratico-m.rda": f"{DEMOTOOLS}/data/fitted_logquad_m.rda",
-    "esperanza-riley-clio-owid.csv": _owid(_RILEY),
-    "tasas-inglaterra-owid.csv": _owid(_INGLATERRA),
-    "mondo-edit.obo": f"{MONDO}/src/ontology/mondo-edit.obo",
-    "esperanza-hombres-gapminder.csv": f"{SG}/ddf--datapoints--life_expectancy_male--by--geo--time.csv",
+    ESPERANZA_LARGA: _owid(_LARGA),
+    MUERTES_LONDRES: _owid(_LONDRES),
+    COLERA: _owid(_COLERA),
+    MORTALIDAD_0_5: f"{FT}/ddf--datapoints--child_mortality_0_5_year_olds_dying_per_1000_born--by--country--time.csv",
+    ESPERANZA_MUJERES: f"{SG}/ddf--datapoints--life_expectancy_female--by--geo--time.csv",
+    MODELOS_RDA["T"]: f"{DEMOTOOLS}/data/fitted_logquad_b.rda",
+    MODELOS_RDA["F"]: f"{DEMOTOOLS}/data/fitted_logquad_f.rda",
+    MODELOS_RDA["M"]: f"{DEMOTOOLS}/data/fitted_logquad_m.rda",
+    ESPERANZA_RILEY: _owid(_RILEY),
+    TASAS_INGLATERRA: _owid(_INGLATERRA),
+    ONTOLOGIA_MONDO: f"{MONDO}/src/ontology/mondo-edit.obo",
+    ESPERANZA_HOMBRES: f"{SG}/ddf--datapoints--life_expectancy_male--by--geo--time.csv",
 }

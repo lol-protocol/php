@@ -102,7 +102,7 @@ sequenceDiagram
     alt queda algún destinatario
       P->>A: emitir evento con la lista ya filtrada
       A->>N: llamada directa
-      N-->>A: ack o error
+      N-->>A: ack o error por persona
       A-->>P: resultado
       P->>P: marcar enviado, o pendiente con un intento más
       opt tercer intento fallido

@@ -22,7 +22,7 @@ final class LineaDeTrazos
      * @param float $entreLetras espacio entre letras, en milésimas de em
      * @return array{string, float} los `<use>` y el avance total, en milésimas de em
      */
-    public function letras(string $linea, string $cara, string $familia, string $estilo, int $peso, MedidorConFuente $medida, float $entreLetras): array
+    public function letras(string $linea, string $cara, LetraDeTrazos $letra, float $entreLetras): array
     {
         $letras = '';
         $avance = 0.0;
@@ -37,18 +37,18 @@ final class LineaDeTrazos
                 continue;
             }
             $anterior = '';
-            foreach (mb_str_split($trozo) as $letra) {
-                $codigo = mb_ord($letra);
+            foreach (mb_str_split($trozo) as $caracter) {
+                $codigo = mb_ord($caracter);
                 if ($codigo < 0x20) {
                     $anterior = '';
                     continue;
                 }
                 // El kerning acerca o separa la letra de la anterior, igual que al medir.
-                $avance += $medida->ajuste($anterior, $letra);
-                $anterior = $letra;
-                $contorno = Fuentes::contorno($familia, $estilo, $peso, $codigo);
+                $avance += $letra->medida->ajuste($anterior, $caracter);
+                $anterior = $caracter;
+                $contorno = Fuentes::contorno($letra->familia, $letra->estilo, $letra->peso, $codigo);
                 if ($contorno === null) {
-                    $avance += $medida->em($letra) * 1000 + $entreLetras;
+                    $avance += $letra->medida->em($caracter) * 1000 + $entreLetras;
                     continue;
                 }
                 if ($contorno[1] !== '') {

@@ -85,6 +85,22 @@ function lineasDeAvisos(p) {
   ];
 }
 
+/** `--linaje`: el objeto de un archivo JSON. */
+function leerLinaje(ruta) {
+  let texto, linaje;
+  try { texto = readFileSync(ruta, 'utf8'); } catch (e) { throw new Error(`No se pudo leer ${ruta}.`, { cause: e }); }
+  try { linaje = JSON.parse(texto); } catch (e) { throw new Error(`${ruta} no es JSON válido: ${e.message}`, { cause: e }); }
+  if (linaje === null || typeof linaje !== 'object' || Array.isArray(linaje)) throw new Error(`${ruta} debe ser un objeto: { etnia, padre: {...}, madre: {...} }.`);
+  return linaje;
+}
+
+/** `--vestir`: los ids de una lista con comas. Vacía es un error: sin prendas saldría un atuendo cualquiera. */
+function idsDePrendas(lista) {
+  const ids = lista.split(',').map((x) => x.trim()).filter(Boolean);
+  if (!ids.length) throw new Error('--vestir necesita al menos una prenda (usa --listar prendas).');
+  return ids;
+}
+
 const sinVacios = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
 /** Un número si lo parece; si no, el texto tal cual (`--corpulencia 1.2` o `--corpulencia robusta`). */
 const numeroOTexto = (v) => (v === undefined || v.trim() === '' || Number.isNaN(Number(v)) ? v : Number(v));
@@ -99,7 +115,7 @@ function opcionesDePersona({ val, num, flag }) {
     sexo: val('sexo'), edad: num('edad'), altura: num('altura'), corpulencia: numeroOTexto(val('corpulencia')), postura: numeroOTexto(val('postura')),
     atuendo: val('atuendo'), region: val('region'), anio: num('anio'), clase: val('clase'), etnia: val('etnia'),
     piel: val('piel'), cabello: val('cabello'), peinado: val('peinado'), barba: val('barba'), tocado: val('tocado'),
-    vestir: val('vestir')?.split(',').map((x) => x.trim()).filter(Boolean), colores: val('colores-modo'),
+    vestir: flag('vestir') ? idsDePrendas(val('vestir')) : undefined, colores: val('colores-modo'),
     ropaNueva: flag('nueva') || val('estilo') !== undefined || undefined, estilo: val('estilo'), esquema: val('esquema'),
     pose: poseAMano ? partesDePose : val('pose'), saludo: val('saludo'), vista: val('vista'),
     detalle: val('detalle'), contorno: val('contorno'), fondo: val('fondo'), rasgos: flag('rasgos') || undefined, compacto: flag('compacto') || undefined,
@@ -110,8 +126,8 @@ ejecutar(() => {
   const argumentos = leerArgumentos(process.argv.slice(2), OPCIONES);
   const { val, num, flag, pideAyuda } = argumentos;
   if (pideAyuda) { console.log(AYUDA); return; }
-  if (val('colores')) { mostrarColores(val('colores'), num('anio')); return; }
-  if (val('listar')) { listar(val('listar')); return; }
+  if (flag('colores')) { mostrarColores(val('colores'), num('anio')); return; }
+  if (flag('listar')) { listar(val('listar')); return; }
 
   for (const [n, otras] of Object.entries(SOLO_CON)) if (flag(n) && !otras.some(flag)) throw new Error(`--${n} solo sirve con ${otras.map((o) => `--${o}`).join(' o ')}.`);
   if (flag('hoja') && flag('familia')) throw new Error('--hoja y --familia no van juntas: elige una.');
@@ -130,7 +146,7 @@ ejecutar(() => {
     const h = generarHoja({ semilla, personas: num('cantidad'), columnas: num('columnas'), agrupar: val('agrupar'), detalle, compacto, comun });
     escribir(h.svg, `, ${h.personas.length} siluetas`);
   } else if (lamina === 'familia') {
-    const linaje = val('linaje') ? JSON.parse(readFileSync(val('linaje'), 'utf8')) : undefined;
+    const linaje = flag('linaje') ? leerLinaje(val('linaje')) : undefined;
     const f = generarFamilia({ ...opc, generaciones: num('generaciones'), linaje });
     escribir(f.svg, `, ${f.personas.length} personas`);
   } else {

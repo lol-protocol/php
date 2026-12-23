@@ -19,6 +19,7 @@ vive aquí una sola vez. Cada script del proyecto queda como un envoltorio que d
 | `php/database-check.php` | `tests/database_check.php` | Compara la base con el CSV maestro, columna por columna. Lo corre el job `database` de `laws-modules.yml`. |
 | `js/importer-tests.js` | `tests/importer.test.js` | Pruebas del importador que no necesitan servidor: columnas, anchos de `VARCHAR`, `--yes` y fechas. |
 | `comprobar-copias.js` | el job `copias` de `laws-modules.yml` | Comprueba que las copias que se mantienen idénticas a propósito (ver abajo) lo siguen siendo. Sus pruebas son `comprobar-copias.test.js` (`node --test 'leyes-comunes/*.test.js'`). |
+| `copiar-web.js` y `web/` | `app/` y `api/` | La fuente única de la web y la API que son iguales en los dos módulos, y el comando que las copia (ver abajo). Sus pruebas son `copiar-web.test.js`. |
 | `js/run-main.js` | el final de cada `scripts/*.js` | `runMain(import.meta.url, main)`: corre `main` solo si el archivo es el que arrancó Node, y convierte un error en «Error: …» con código 2. |
 | `js/dataset/validate-sources.js`, `js/dataset/check-identity.js` | `scripts/lib/dataset/validate-sources.js` y `check-identity.js` | `createValidateSources({ columns, metaFields, unit })` y `createCheckIdentity({ columns, regions, requiredFields })`: las reglas de `field_sources.csv` y de identidad de cada fila, que eran idénticas salvo la palabra «country» / «jurisdiction». Cada módulo conserva un envoltorio de tres líneas. |
 | `js/dataset/validate-records.js` | `scripts/lib/dataset/validate-records.js` | `createValidateRecords({ columns, regions, requiredFields, checks })`: recorre las filas del CSV maestro con las reglas comunes (identidad, estado, última revisión, cambio previsto) más las de los campos de cada módulo, que están en su `check-law.js`. |
@@ -63,9 +64,12 @@ corriendo contra el script de su propio proyecto.
 
 ## Lo que sigue duplicado, y por qué
 
-- **`app/`** (`lib/chart.js`, `lib/filters.js`, `lib/util.js`, `lib/view.js` (las piezas de la vista que no cambian: filas, tarjetas, historial, noticias, la tabla, los chips de filtros y la comparación; cada módulo les registra lo suyo en `hooks`) y varias hojas de estilo son idénticos): la web se sirve
-  como archivos estáticos desde la carpeta `app/` de cada proyecto, sin paso de build. Compartir esos archivos
-  pediría un paso que los copie, o sacarlos de la carpeta que se sirve. No se hizo en la misma tanda.
+- **`app/` y `api/`**: se sirven como archivos estáticos desde la carpeta de cada proyecto, sin paso de build, así que no
+  pueden importar de aquí. Lo que es igual en los dos se edita **una sola vez en `web/`** y `node leyes-comunes/copiar-web.js`
+  lo copia a los dos módulos (con `--comprobar`, que corre la CI, falla si una copia no está al día). Un archivo se comparte
+  por estar en `web/`; si deja de ser igual en los dos módulos, se saca de ahí. Lo propio de cada módulo está en
+  `app/lib/domain/module.js` (cómo llama a sus entradas y qué membresías sigue: marcos o tratados), `hooks` (vista), `CONFIG`
+  (filtros) y las constantes de `api.php`. Los textos iguales en los dos están en `translations/<idioma>/common.js`.
 - **`scripts/lib/dataset/`**: quedan las columnas de cada módulo (`constants.js`), las reglas de sus campos (`check-law.js`)
   y envoltorios de pocas líneas. El núcleo está en `js/dataset/`.
 - **`tests/`**: las pruebas que dicen lo mismo en los dos módulos viven una vez en `leyes-comunes/tests/` como
@@ -76,10 +80,8 @@ corriendo contra el script de su propio proyecto.
   Los helpers que no dependen del módulo (`tests/helpers/php-server.js`, `names/`, `sandbox.js`) y los entornos que cada módulo crea con lo suyo (`cache-texts-env.js`, `api-env.js`, `i18n-env.js`, `data-env.js`, `apply-research-env.js`, `browser.js`) están en `leyes-comunes/tests/helpers/`.
   Los scripts terminan con `runMain(import.meta.url, main)` (`js/run-main.js`).
 
-No se pueden compartir, pero sí vigilar: `comprobar-copias.js` falla en CI si una de esas copias (`app/lib/chart.js`,
-`filters.js`, `util.js`, `view.js`, las hojas `app/styles/base.css`, `comparison.css` y `search.css`,
-`api/routes.php` (el despacho de acciones de la API; los nombres salen de `BUNDLE_KEY` y `UNIT` de cada `api.php`),
-`tests/e2e/browser.js`, los envoltorios de pruebas que son idénticos y `scripts/verify.js`) deja de ser igual en los dos módulos.
+Los envoltorios de pocas líneas que son idénticos en los dos módulos (casi todos de `tests/`, más `scripts/verify.js` y
+`scripts/lib/dataset/core.js`) los vigila `comprobar-copias.js`: falla en CI si uno deja de ser igual.
 
 ## Sitios que rechazan a los runners
 
@@ -110,9 +112,10 @@ Los archivos de código se mantienen en unas 100 líneas o menos. La carpeta se 
   `js/<nombre>/` (`dataset/`, `verify/`, `check-links/`, `apply-research/`, `record-changes/`, `importer-tests/`).
 - `php/`: los núcleos de PHP (`cache-texts/`, `html-to-text/`, `database-check/` e `importer/`, esta última con
   traits). Mismo patrón: `php/<nombre>.php` reúne lo de `php/<nombre>/`.
+- `web/`: la fuente de lo que `app/` y `api/` tienen igual en los dos módulos (`copiar-web.js` lo copia).
 - `data/`: datos estáticos (`hosts-that-refuse-runners.txt`).
 - `tests/`: las pruebas compartidas, sus ayudas (`tests/helpers/`) y las páginas de mentira que usan (`tests/fixtures/`).
-- En la raíz quedan `comprobar-copias.js` (y su prueba), `cli-args.test.js`, `csv-php.test.js`, `check-memberships.test.js`, `unconfirmed.test.js` y `robots-parse.test.js`, para que el glob
+- En la raíz quedan `comprobar-copias.js` y `copiar-web.js` (con sus pruebas), `cli-args.test.js`, `csv-php.test.js`, `check-memberships.test.js`, `unconfirmed.test.js` y `robots-parse.test.js`, para que el glob
   `leyes-comunes/*.test.js` de la CI los encuentre.
 
-Los archivos que deben ser idénticos en los dos módulos están en la lista de `comprobar-copias.js`.
+Los envoltorios que deben ser idénticos en los dos módulos están en la lista de `comprobar-copias.js`.

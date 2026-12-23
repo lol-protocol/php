@@ -33,6 +33,6 @@ igual('abiertas: sin nota', null, (new Abiertas(base([Rutas::D00 => "| 1 | a | R
 igual('sección de un documento', "\n- `send_log(id, user_id)`\n", base()->seccion(Rutas::D02, '3.'));
 igual('ubicación por posición', 'docs/x.md:2', Documentos::ubicacion('docs/x.md', "a\nb", 2));
 igual('ubicación por línea', 'docs/x.md:7', Documentos::enLinea('docs/x.md', 7));
-$real = Documentos::desdeCarpeta(dirname(__DIR__, 2));
+$real = reales();
 prueba('desdeCarpeta: .md de la raíz', $real->existe('00-LEEME.md'));
 prueba('desdeCarpeta: .md de docs', $real->existe(Rutas::D00));
