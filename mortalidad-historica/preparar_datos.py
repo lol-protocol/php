@@ -28,6 +28,7 @@ import argparse
 import csv
 import sys
 from pathlib import Path
+import fuentes_urls as fu
 import modelo
 from comun import DATOS, filas_csv, leer_csv
 from preparar_constantes import AQUI, EDADES_DEL_MODELO
@@ -56,31 +57,31 @@ def main(argv=None):
         if not ruta.exists():
             raise SystemExit(f"Falta {ruta}: para rehacer los datos hace falta Listado-paises/ al lado.")
     codigos = leer_csv(args.codigos)[1]
-    f = args.fuentes
+    fuentes = args.fuentes
     coeficientes = []
-    for sexo, sufijo, objeto in (("T", "b", "fitted_logquad_b"), ("F", "f", "fitted_logquad_f"), ("M", "m", "fitted_logquad_m")):
-        coeficientes += leer_coeficientes(f / f"modelo-logcuadratico-{sufijo}.rda", sexo, objeto)
+    for sexo, objeto in (("T", "fitted_logquad_b"), ("F", "fitted_logquad_f"), ("M", "fitted_logquad_m")):
+        coeficientes += leer_coeficientes(fuentes / fu.MODELOS_RDA[sexo], sexo, objeto)
     _escribir("modelo_logcuadratico", coeficientes)
     modelo.coeficientes.cache_clear()
     filas = construir(
-        leer_owid(f / "esperanza-larga-owid.csv", codigos),
-        leer_gapminder(f / "mortalidad-0-5-gapminder.csv", "country",
+        leer_owid(fuentes / fu.ESPERANZA_LARGA, codigos),
+        leer_gapminder(fuentes / fu.MORTALIDAD_0_5, "country",
                        "child_mortality_0_5_year_olds_dying_per_1000_born", codigos),
-        leer_gapminder(f / "esperanza-mujeres-gapminder.csv", "geo", "life_expectancy_female", codigos),
-        leer_gapminder(f / "esperanza-hombres-gapminder.csv", "geo", "life_expectancy_male", codigos),
+        leer_gapminder(fuentes / fu.ESPERANZA_MUJERES, "geo", "life_expectancy_female", codigos),
+        leer_gapminder(fuentes / fu.ESPERANZA_HOMBRES, "geo", "life_expectancy_male", codigos),
         edades_modelo=EDADES_DEL_MODELO,
-        riley=leer_riley(f / "esperanza-riley-clio-owid.csv", codigos),
-        riley_regiones=leer_riley_regiones(f / "esperanza-riley-clio-owid.csv"),
+        riley=leer_riley(fuentes / fu.ESPERANZA_RILEY, codigos),
+        riley_regiones=leer_riley_regiones(fuentes / fu.ESPERANZA_RILEY),
     )
-    comprobar_colera(f / "colera-gran-bretana-owid.csv", filas_csv("epidemias"))
-    comprobar_omim(f / "mondo-edit.obo", filas_csv("hereditarias"))
+    comprobar_colera(fuentes / fu.COLERA, filas_csv("epidemias"))
+    comprobar_omim(fuentes / fu.ONTOLOGIA_MONDO, filas_csv("hereditarias"))
     _escribir("esperanza_vida", filas)
     print(f"esperanza_vida.csv: {len(filas)} filas, {len({fila[0] for fila in filas})} países; "
           f"sin edades modeladas en {len(construir.sin_modelo)} décadas de país (el modelo no cuadra e0 con 5q0).")
-    londres = construir_londres(f / "muertes-londres-owid.csv")
+    londres = construir_londres(fuentes / fu.MUERTES_LONDRES)
     _escribir("londres_muertes", londres)
     print(f"londres_muertes.csv: {len(londres)} años.")
-    inglaterra = construir_inglaterra(f / "tasas-inglaterra-owid.csv")
+    inglaterra = construir_inglaterra(fuentes / fu.TASAS_INGLATERRA)
     _escribir("inglaterra_tasas", inglaterra)
     print(f"inglaterra_tasas.csv: {len(inglaterra)} años.")
     paises = construir_paises(args.paises)
