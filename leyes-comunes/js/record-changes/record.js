@@ -3,27 +3,10 @@ import { relative } from "node:path";
 import { followRenames, sameRow } from "./compare.js";
 
 export function makeRecorder({ dataset }) {
-  const { CHANGE_COLUMNS, CHANGES_FILE, MASTER_CSV, LEGACY_MASTER_CSVS = [], ROOT, diffRecords, loadMaster, loadSide, loadSources, parseMaster, writeCsv, writeSources } = dataset;
-
-  /**
-   * The master CSV at `since`: where it is now, or where it was before the data folders were split (source/, built/).
-   * The fallback to the legacy path (LEGACY_MASTER_CSVS in each module's constants.js) is deprecated since 2026-12-17 (#1014).
-   */
-  function showMaster(gitShow, since, masterPath) {
-    const paths = [masterPath, ...(masterPath === MASTER_CSV ? LEGACY_MASTER_CSVS : [])];
-    let failure;
-    for (const path of paths) {
-      try {
-        return gitShow(since, relative(ROOT, path));
-      } catch (error) {
-        failure = error;
-      }
-    }
-    throw failure;
-  }
+  const { CHANGE_COLUMNS, CHANGES_FILE, MASTER_CSV, ROOT, diffRecords, loadMaster, loadSide, loadSources, parseMaster, writeCsv, writeSources } = dataset;
 
   function recordChanges({ since, date, masterPath = MASTER_CSV, gitShow }) {
-    const before = parseMaster(showMaster(gitShow, since, masterPath)).records;
+    const before = parseMaster(gitShow(since, relative(ROOT, masterPath))).records;
     const after = loadMaster(masterPath).records;
     const changes = loadSide(masterPath, CHANGES_FILE, CHANGE_COLUMNS);
     // Correrlo dos veces sin commitear entre medias comparaba con el mismo HEAD y anotaba todo otra vez: solo

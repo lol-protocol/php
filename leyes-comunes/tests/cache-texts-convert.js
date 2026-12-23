@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** ctx: what is each module's own (fixtures, php, script, skip). */
-export function defineCacheTextsConvert({ fixtures, php, script, skip }) {
+/** ctx: what is each module's own (fixtures, php, skip). */
+export function defineCacheTextsConvert({ fixtures, php, skip }) {
   test("--convert keeps the essential text as Markdown and drops the page furniture", { skip }, () => {
     const html = readFileSync(join(fixtures, "law-page.html"), "utf-8");
     const { stdout, status } = php(["--convert"], { input: html });

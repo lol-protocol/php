@@ -5,14 +5,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.nio.charset.Charset;
-import java.util.Locale;
 
 /**
  * Pruebas del port a Java, sin dependencias. Se corren desde la carpeta del proyecto
@@ -55,6 +50,23 @@ public final class EjecutarPruebas {
 
     static List<String> terminos(String codigo, String texto) {
         return Idioma.cargar(codigo).terminos(texto);
+    }
+
+    /** El conversador de un libro de la carpeta del proyecto, con sus sinónimos. */
+    static Conversador conversadorDe(String ruta) throws IOException {
+        Libro l = Libro.desdeArchivo(raiz.resolve(ruta));
+        return new Conversador(l, Sinonimos.paraLibro(l, raiz.resolve(ruta)));
+    }
+
+    /** Qué número de pasaje del libro es una cita; -1 si no es ninguno. */
+    static int numeroDePasaje(Conversador conversador, Conversador.Cita cita) {
+        return conversador.libro().pasajes().stream().map(Pasaje::texto).toList().indexOf(cita.texto());
+    }
+
+    /** Si entre las citas de una pregunta está alguno de los pasajes aceptables («3,4»: sus números en el libro). */
+    static boolean aciertaPasaje(Conversador conversador, String pregunta, String aceptables) {
+        return conversador.pasajesPara(pregunta, Conversador.MAX_CITAS).stream()
+                .anyMatch(cita -> List.of(aceptables.split(",")).contains(String.valueOf(numeroDePasaje(conversador, cita))));
     }
 
     /** Aciertos y total de pruebas/datos/evaluacion.tsv: el primer o segundo resultado es un pasaje aceptable. */

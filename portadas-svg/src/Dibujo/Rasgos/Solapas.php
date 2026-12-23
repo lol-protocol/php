@@ -31,6 +31,6 @@ trait Solapas
         $hueco = $panel->dentro(self::SOLAPA_MARGEN);
         $ajuste = Texto::ajustar($texto, $hueco->ancho, $hueco->alto, new TamanoDeLetra(self::SOLAPA_TAMANO_MAX, self::SOLAPA_TAMANO_MIN), $this->medidaDe(), self::INTERLINEADO);
 
-        return $this->parrafo($ajuste['lineas'], $hueco->x, $hueco->y + $ajuste['tamano'] * self::ASCENDENTE, $ajuste['tamano'], 'start', $libro->colores['texto'], [], $hueco->ancho);
+        return $this->parrafo($ajuste->lineas, $hueco->x, $hueco->y + $ajuste->tamano * self::ASCENDENTE, $ajuste->tamano, 'start', $libro->colores['texto'], [], $hueco->ancho);
     }
 }

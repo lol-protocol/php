@@ -470,7 +470,7 @@ El workflow `pruebas-chat-con-libros.yml` corre las dos y comprueba que los `vec
   `@phpstan-import-type`. Dos repeticiones no se unifican: casi siempre cuesta más leer el ayudante que la copia.
 - **Las pruebas** comparten `Lineas::filasDelArchivo` (los TSV), `carpeta_temporal` (se borra sola al terminar) y
   `crear_arbol` (los archivos de un libro de prueba); una aserción de una línea no se factoriza.
-- **El código que queda sin uso se marca `@deprecated`** y se deja donde está (regla del repo), como `lineas_de` en las pruebas.
+- **El código que queda sin uso se marca `@deprecated`** y se deja donde está (regla del repo), como `Libro::AUTOR_POR_DEFECTO`; borrarlo lo decide la persona.
 - **Una variable pegada a un carácter no ASCII se escribe `{$variable}`** (`"«{$titulo}»"`, no `"«$titulo»"`: PHP lee la
   segunda como una variable llamada `titulo»`). Una prueba revisa todo el código.
 

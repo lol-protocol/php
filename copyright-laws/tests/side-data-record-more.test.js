@@ -5,6 +5,6 @@ import { env } from "./helpers/data-env.js";
 import { P } from "./helpers/profile.js";
 import { defineSideDataRecordMore } from "../../leyes-comunes/tests/side-data-record-more.js";
 
-const { base, changes, check } = env;
+const { base } = env;
 
-defineSideDataRecordMore({ CHANGE_COLUMNS, COLUMNS, writeCsv, recordChanges, unrecorded, base, changes, check, P });
+defineSideDataRecordMore({ CHANGE_COLUMNS, COLUMNS, writeCsv, recordChanges, unrecorded, base, P });

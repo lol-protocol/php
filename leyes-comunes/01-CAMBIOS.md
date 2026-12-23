@@ -17,3 +17,8 @@
 - ⛔ C3 · migración de la rama de datos: sigue en `02-PENDIENTES.md`; pide correr `laws-textos-oficiales.yml`.
 - ➖ C4 · `chat-con-libros/` no es de este proyecto: no se toca.
 - ⛔ D3 · no se hizo: estas carpetas siguen sin despliegue descrito.
+
+## Lo que no se usaba, a `_Garbage/` (2026-12-23)
+
+- ✅ `leyes-comunes/_Garbage/` · CSS, `LEGACY_MASTER_CSVS`, `$run['problems']`, `filters-synthetic.js` y los `.gitkeep`; el detalle, en su `README.md`.
+- ✅ `database_schema.sql` de los dos módulos · 6 tablas siempre vacías, lo que las leía y los índices repetidos, a `_Garbage/`; corregida la consulta de ejemplo del promedio de años.

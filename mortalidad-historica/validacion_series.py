@@ -56,6 +56,9 @@ def validar_esperanza_vida(error, paises):
             numero_entre(aviso, "supervivencia_hasta_edad debe ser un número de 0 a 1",
                           fila["supervivencia_hasta_edad"], 0, 1)
         baja, alta = como_numero(fila["incertidumbre_baja"]), como_numero(fila["incertidumbre_alta"])
+        for campo, valor in (("incertidumbre_baja", baja), ("incertidumbre_alta", alta)):
+            if fila[campo] and valor is None:
+                aviso(f"{campo} «{fila[campo]}» no es un número")
         if (fila["incertidumbre_baja"] == "") != (fila["incertidumbre_alta"] == ""):
             aviso("incertidumbre_baja e incertidumbre_alta van juntas o ninguna")
         elif baja is not None and alta is not None and esperanza is not None and not baja <= esperanza <= alta:

@@ -145,19 +145,15 @@ final class TextoPlano
     {
         static $juntas = null;
         if ($juntas === null) {
-            $juntas = ['titulo' => [], 'autor' => [], 'idioma' => [], 'capitulo' => [], 'regex' => []];
+            $juntas = ['regex' => []];
+            foreach (['titulo', 'autor', 'idioma', 'capitulo'] as $clave) {
+                $deCadaIdioma = array_map(static fn (Idioma $i): array => $i->etiquetas($clave), Idioma::todos());
+                $juntas[$clave] = array_values(array_unique(array_map(Plegado::plegar(...), array_merge(...$deCadaIdioma))));
+            }
             foreach (Idioma::todos() as $idioma) {
-                foreach (['titulo', 'autor', 'idioma', 'capitulo'] as $clave) {
-                    foreach ($idioma->etiquetas($clave) as $e) {
-                        $juntas[$clave][] = Plegado::plegar($e);
-                    }
-                }
                 if ($idioma->capituloRegex() !== null) {
                     $juntas['regex'][] = $idioma->capituloRegex();
                 }
-            }
-            foreach (['titulo', 'autor', 'idioma', 'capitulo'] as $clave) {
-                $juntas[$clave] = array_values(array_unique($juntas[$clave]));
             }
         }
         return $juntas;

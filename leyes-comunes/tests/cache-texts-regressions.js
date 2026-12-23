@@ -50,9 +50,8 @@ export function defineCacheTextsRegressions({ index, readIndex, php, run, skip, 
   });
 
   test("a country left with nothing to fetch loses its old texts too", { skip }, () => {
-    const iso = isolatedCache("laws-empty-");
+    const iso = isolatedCache("laws-empty-", P, { xd: [["No link", ""]] });
     try {
-      iso.writeIndex({ [P.bundleKey]: [{ code: "XD", tld: "xd", name: "D", region: "europe", lawCount: 1, laws: [{ law_name: "No link", [P.urlField]: "" }] }] });
       const dir = join(iso.dir, "xd", "texts");
       mkdirSync(dir, { recursive: true });
       writeFileSync(join(dir, "old.md"), "old text");
@@ -66,22 +65,19 @@ export function defineCacheTextsRegressions({ index, readIndex, php, run, skip, 
   });
 
   test("private and loopback addresses are refused unless explicitly allowed", { skip }, () => {
-    const iso = isolatedCache("laws-ssrf-");
-    const isolated = iso.dir;
+    const iso = isolatedCache("laws-ssrf-", P, { xc: [
+      ["Internal", `${live.server.url}/law.html`],
+      ["Metadata", "http://169.254.169.254/latest/meta-data/"],
+      ["Other scheme", "file:///etc/passwd"],
+    ] });
     try {
-      const bundle = { [P.bundleKey]: [{ code: "XC", tld: "xc", name: "C", region: "europe", lawCount: 3, laws: [
-        { law_name: "Internal", [P.urlField]: `${live.server.url}/law.html` },
-        { law_name: "Metadata", [P.urlField]: "http://169.254.169.254/latest/meta-data/" },
-        { law_name: "Other scheme", [P.urlField]: "file:///etc/passwd" },
-      ] }] };
-      iso.writeIndex(bundle);
       const result = php(["--delay=0", "--timeout=5"], { env: iso.env });
       assert.equal(result.status, 0, result.stderr);
       assert.match(result.stdout, /\[fail\] xc\/internal {2}refusing to fetch a private address \(127\.0\.0\.1\)/);
       assert.match(result.stdout, /\[fail\] xc\/metadata {2}refusing to fetch a private address \(169\.254\.169\.254\)/);
       assert.doesNotMatch(result.stdout, /xc\/other-scheme/); // not http(s): never even attempted
-      assert.deepEqual(readIndex(isolated, "xc").map((e) => e.status), ["error", "error"]);
-      assert.ok(!existsSync(join(isolated, "xc", "texts", "internal.md")));
+      assert.deepEqual(readIndex(iso.dir, "xc").map((e) => e.status), ["error", "error"]);
+      assert.ok(!existsSync(iso.textPath("xc", "internal.md")));
     } finally {
       iso.remove();
     }

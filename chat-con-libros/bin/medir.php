@@ -123,7 +123,6 @@ for ($i = 0; $i < count($archivos); $i += 2) {
 }
 
 printf("%-16s %-3s %7s %5s %-8s %6s %5s %7s %7s %7s %9s %8s\n", 'libro', 'id.', 'pasajes', 'cap.', 'modo', 'válid.', 'desc.', 'cap 1°', 'cap 3°', 'clave', 'índice ms', 'preg. ms');
-$total = ['validas' => 0, 'cap1' => 0, 'cap3' => 0, 'clave' => 0, 'sinRespuesta' => 0, 'callan' => 0];
 foreach ($filas as $f) {
     $pct = static fn (int $n, int $d): string => $d > 0 ? sprintf('%d/%d', $n, $d) : '-';
     printf(
@@ -131,9 +130,10 @@ foreach ($filas as $f) {
         $f['libro'], $f['idioma'], $f['pasajes'], $f['capitulos'], $f['modo'], $f['validas'], $f['descartadas'],
         $pct($f['cap1'], $f['validas']), $pct($f['cap3'], $f['validas']), $pct($f['clave'], $f['validas']), $f['msIndice'], $f['msPregunta'],
     );
-    foreach (['validas', 'cap1', 'cap3', 'clave', 'sinRespuesta', 'callan'] as $k) {
-        $total[$k] += $f[$k];
-    }
+}
+$total = [];
+foreach (['validas', 'cap1', 'cap3', 'clave', 'sinRespuesta', 'callan'] as $k) {
+    $total[$k] = array_sum(array_column($filas, $k));
 }
 $conPorcentaje = static fn (string $k): string => sprintf('%d (%.0f %%)', $total[$k], 100 * $total[$k] / $total['validas']);
 if ($total['validas'] > 0) {
