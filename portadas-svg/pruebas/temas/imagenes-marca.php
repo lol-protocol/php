@@ -45,7 +45,7 @@ return [
     'El generador avisa si el texto no se lee sobre la marca de agua, y mide con la opacidad del libro' => function (): void {
         conCarpeta(static function (string $dir): void {
             $sinContraste = static fn (Libro $libro): array => array_values(array_filter(Generador::avisos($libro), static fn (string $a): bool => str_contains($a, 'marca de agua')));
-            escribirArchivo("$dir/vector.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>');
+            escribirArchivo("$dir/vector.svg", svgMinimo());
             igual(1, count($sinContraste(libroDeEjemplo(['imagen' => "$dir/vector.svg"]))));
             igual([], $sinContraste(libroDeEjemplo(['plantilla' => 'ilustrada', 'imagen' => "$dir/vector.svg"])));
             if (!function_exists('imagecreatetruecolor')) {

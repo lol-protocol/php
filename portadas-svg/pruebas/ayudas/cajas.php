@@ -14,8 +14,7 @@ use PortadasSvg\Dibujo\Plantilla;
  */
 function cajasDeTexto(string $cuerpo, Plantilla $plantilla): array
 {
-    $doc = new DOMDocument();
-    verdadero($doc->loadXML('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">' . $cuerpo . '</svg>'), 'el dibujo no es XML válido');
+    $doc = documentoDeDibujo($cuerpo);
 
     $cajas = [];
     foreach ($doc->getElementsByTagName('text') as $elemento) {
