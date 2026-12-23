@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Vista;
 
+use App\Consulta\Filtros;
+use App\Dominio\Validacion;
+
 /**
  * Los mensajes cortos que una pantalla muestra arriba (views/_avisos.php):
  * un aviso cuando lo pedido por URL no se pudo respetar (un periodo que no
@@ -44,8 +47,8 @@ final class Avisos
     public static function confirmaciones(string $pagina): array
     {
         foreach (self::CONFIRMACIONES[$pagina] ?? [] as $parametro => $mensaje) {
-            $id = filter_var(trim((string) ($_GET[$parametro] ?? '')), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 2147483647]]);
-            if ($id !== false) {
+            $id = Validacion::idDesdeTexto(Filtros::texto($parametro));
+            if ($id !== null) {
                 return [self::ok(sprintf($mensaje, $id))];
             }
         }
