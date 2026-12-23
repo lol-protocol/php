@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
+use App\Nucleo\ArchivoDeEntorno;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -79,6 +80,23 @@ final class ReadmeNombraLoQueHayTest extends TestCase
         }
 
         self::assertSame([], $sinNombrar, 'migraciones que el README no menciona: sumala al resumen de «datos/»');
+    }
+
+    public function testCadaVariableDelArchivoDeEntornoEstaEnLaTablaDelReadmeYEnElEjemplo(): void
+    {
+        $readme = self::readme();
+        $ejemplo = (string) file_get_contents(self::raiz() . '/.env.ejemplo');
+        $faltan = [];
+        foreach (ArchivoDeEntorno::VARIABLES as $variable) {
+            if (preg_match('/^\|[^|]*`' . $variable . '`/m', $readme) !== 1) {
+                $faltan[] = "{$variable} en la tabla de «Configuración» del README";
+            }
+            if (preg_match('/^#? ?' . $variable . '=/m', $ejemplo) !== 1) {
+                $faltan[] = "{$variable} en .env.ejemplo";
+            }
+        }
+
+        self::assertSame([], $faltan);
     }
 
     public function testElReadmeNoNombraArchivosDeSrcQueYaNoExisten(): void
