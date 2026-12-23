@@ -13,8 +13,8 @@ use LolProtocol\NewsletterPlugin\Ventana\VentanaPos;
 // Perfil: [títulos, con actividad, esperado].
 foreach ([
     [40, false, PerfilPos::Coleccionista], [41, true, PerfilPos::Coleccionista],
-    [0, true, PerfilPos::Explorador],
-    [39, true, null], [1, false, null], [0, false, null],
+    [39, true, PerfilPos::Explorador], [1, false, PerfilPos::Explorador], [0, true, PerfilPos::Explorador],
+    [0, false, null],
 ] as [$titulos, $conActividad, $esperado]) {
     igual("perfil POS: $titulos títulos, " . ($conActividad ? 'con' : 'sin') . ' actividad', $esperado, PerfilPos::segun($titulos, $conActividad));
 }

@@ -18,7 +18,7 @@ enum PerfilPos: string
     /**
      * @param int $titulos cuántos títulos tiene guardados en su colección propia (0 si no tiene colección)
      * @param bool $conActividad si etiquetó o registró lecturas
-     * @return self|null null si docs/01 no le asigna perfil: de 1 a 39 títulos, o sin colección ni actividad (docs/05, pendiente 10)
+     * @return self|null null si no tiene colección ni actividad: recibe solo el contenido general (docs/05, decisión 58)
      */
     public static function segun(int $titulos, bool $conActividad): ?self
     {
@@ -27,7 +27,7 @@ enum PerfilPos: string
         }
         return match (true) {
             $titulos >= self::MINIMO_DE_TITULOS => self::Coleccionista,
-            $titulos === 0 && $conActividad => self::Explorador,
+            $titulos > 0 || $conActividad => self::Explorador,
             default => null,
         };
     }

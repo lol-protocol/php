@@ -61,6 +61,8 @@ Registradas también en docs/00-inconsistencias.md.
 55. **Excepción para cálculos puros** (23-dic-2026): se pueden implementar antes de cumplir la decisión 40 las funciones que solo calculan, sin base de datos, sin correo y sin datos de personas. La primera es el perfil de frecuencia de Conce (`plugin/Perfil/PerfilConce.php`), y la segunda, su ventana de envío (`plugin/Ventana/VentanaConce.php`). Les siguen el perfil de contenido y la ventana mensual de POS (`PerfilPos.php` y `VentanaPos.php`). Todo lo demás sigue esperando.
 56. **Quien nunca inició sesión** (23-dic-2026): en Conce tiene el perfil latente, un correo cada 30 días.
 57. **Hora del boletín en Conce** (23-dic-2026): la ventana cuenta desde el último envío o, si no hubo ninguno, desde la confirmación del alta, y vence a las 09:00 en la zona de la persona. Nada sale entre las 00:00 y las 09:00: una novedad de madrugada espera.
+58. **Perfiles de POS, casos sin definir** (23-dic-2026): quien tiene entre 1 y 39 títulos es explorador; quien no tiene colección ni actividad no tiene perfil y recibe solo el contenido general.
+59. **Reintentos de POS** (23-dic-2026): hasta que termine el día 15 en Santiago. Quien no lo reciba ese día espera al mes siguiente.
 
 ## Decisiones pendientes
 
@@ -75,8 +77,6 @@ Necesarias antes de implementar, salvo los cálculos puros (decisión 55).
 7. **País del VPS del host** (26-nov-2026): el cron y el PostgreSQL del plugin corren allí; falta saber en qué país está (docs/06, sección 3, punto 5).
 8. **Idioma del boletín y de los avisos** (10-dic-2026): se decide al implementar. No bloquea los documentos.
 9. **Respaldo del VPS del host** (10-dic-2026): confirmar frecuencia, cifrado y conservación de las copias, y que cubran el PostgreSQL del plugin (docs/06, sección 3, punto 9).
-10. **Personas de POS sin perfil** (23-dic-2026): docs/01, §2.2 no dice qué recibe quien tiene entre 1 y 39 títulos ni quien no tiene colección ni actividad. Propuesta: el primero, como explorador; el segundo, solo el contenido general.
-11. **Reintentos de POS** (23-dic-2026): propuesta, hasta que termine el día 15 en Santiago. Quien no lo reciba ese día espera al mes siguiente.
 
 ## Riesgos
 

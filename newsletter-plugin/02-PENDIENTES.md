@@ -18,6 +18,5 @@ Salvo los cálculos puros, que ya se pueden escribir (docs/05, decisión 55).
 
 ## 🟢 No bloquean
 
-- Qué recibe en POS quien tiene entre 1 y 39 títulos o no tiene colección ni actividad, y hasta cuándo se reintenta el envío del día 15 (docs/05, pendientes 10 y 11).
 - Idioma del boletín y de los avisos: se decide al implementar (pendiente 8).
 - Qué PHP trae Ubuntu 26.04, para decidir si se suma a la matriz de CI de `.github/workflows/pruebas-newsletter-plugin.yml`.
