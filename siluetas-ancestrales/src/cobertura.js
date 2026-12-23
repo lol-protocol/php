@@ -2,6 +2,7 @@
 // regiones y etnias que lo representan (datos/paises-regiones.json, un mapeo aproximado y editable) y cuenta qué atuendos
 // hay y en qué décadas. Sirve para decidir qué pueblos agregar primero; no es un dato demográfico.
 
+import { esInfantil, esMayor } from './generador/consulta-catalogo.js';
 import { ATUENDOS } from '../datos/catalogo/atuendos/index.js';
 import { ETNIAS } from '../datos/catalogo/etnias/index.js';
 
@@ -46,6 +47,9 @@ const decadasCon = (mujeres, hombres, desde, hasta) => {
   return total ? cubiertas / total : 0;
 };
 
+/** Los trajes infantiles y de personas mayores no cuentan: vestir solo a los niños de un pueblo no es cubrirlo. */
+const GENERALES = ATUENDOS.filter((a) => !esInfantil(a) && !esMayor(a));
+
 /**
  * Cobertura de un país. `mapa` es `paises` de datos/paises-regiones.json. Distingue:
  *  - atuendos propios: los de las etnias del país que tienen trajes con su nombre (`prefijos`), es decir, hechos para ese pueblo;
@@ -61,8 +65,8 @@ export function coberturaDePais(codigo, mapa, { desde = DESDE, hasta = HASTA } =
   if (!m) return { ...vacio, sinMapeo: true };
   const etnias = m.etnias.map((id) => ({ id, nombre: NOMBRE_ETNIA[id] ?? id, propia: !!ETNIA_POR_ID[id]?.prefijos }));
   const prefijos = m.etnias.flatMap((id) => ETNIA_POR_ID[id]?.prefijos ?? []);
-  const propios = ATUENDOS.filter((a) => prefijos.some((p) => a.id.startsWith(p)));
-  const genericos = ATUENDOS.filter((a) => m.regiones.includes(a.region));
+  const propios = GENERALES.filter((a) => prefijos.some((p) => a.id.startsWith(p)));
+  const genericos = GENERALES.filter((a) => m.regiones.includes(a.region));
   const cuenta = (l) => ({ mujeres: l.filter((a) => a.sexo === 'f').length, hombres: l.filter((a) => a.sexo === 'm').length });
   const P = cuenta(propios), G = cuenta(genericos);
   const decadas = decadasCon(propios.filter((a) => a.sexo === 'f'), propios.filter((a) => a.sexo === 'm'), desde, hasta);
