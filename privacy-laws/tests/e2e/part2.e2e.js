@@ -1,7 +1,6 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { focused, newPage, shownCount, settle } from "./browser.js";
+import { focused, newPage, shownCount, settle, downloadExport } from "./browser.js";
 import { app, skip, laws, TOTAL, url } from "./env.js";
 
 after(() => app.close());
@@ -52,9 +51,8 @@ test("export holds exactly the filtered rows, with a BOM and quoted commas", { s
   await settle(page, url());
   await page.fill("#q", "gdpr");
   await page.waitForTimeout(300);
-  const [download] = await Promise.all([page.waitForEvent("download"), page.click("#exportBtn")]);
-  const csv = readFileSync(await download.path(), "utf-8");
-  const lines = csv.replace(/^﻿/, "").trim().split("\n");
+  const { raw: csv, text } = await downloadExport(page);
+  const lines = text.trim().split("\n");
   assert.ok(csv.startsWith("﻿"));
   assert.ok(lines[0].startsWith("country_code,country_name,region,law_name"));
   assert.equal(lines.length - 1, shownCount(await summary()));
