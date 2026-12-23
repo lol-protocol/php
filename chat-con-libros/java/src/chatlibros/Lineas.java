@@ -30,7 +30,7 @@ public final class Lineas {
     public static List<String> utiles(String texto) {
         List<String> utiles = new ArrayList<>();
         for (String linea : de(texto)) {
-            String sinSangria = linea.stripLeading();
+            String sinSangria = recortar(linea);
             if (!sinSangria.isEmpty() && sinSangria.charAt(0) != '#') {
                 utiles.add(linea);
             }

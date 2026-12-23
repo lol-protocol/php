@@ -19,7 +19,7 @@ trait Commands
         if (in_array($action, ['--create-schema', '--all'], true) && !$confirmed) {
             $importer->error(
                 "$action borra y vuelve a crear la base {$config['db']} en "
-                . (getenv('DB_HOST') ?: 'localhost') . ':' . (getenv('DB_PORT') ?: '3306')
+                . implode(':', databaseServer())
                 . ". Si es lo que quieres, repítelo con --yes.",
                 2
             );

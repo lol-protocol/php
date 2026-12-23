@@ -63,7 +63,8 @@ public final class Chat {
                 + " pasajes (" + libro.idioma() + ").");
         System.out.println("Escribe tu pregunta (o «salir»).");
 
-        BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
+        // Se leen los bytes tal cual (Latin-1 no pierde ninguno) y aUtf8 decide: una terminal vieja puede escribir en Windows-1252.
+        BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.ISO_8859_1));
         while (true) {
             System.out.print("\n> ");
             String linea = entrada.readLine();
@@ -71,7 +72,7 @@ public final class Chat {
                 System.out.println();
                 break;
             }
-            String pregunta = linea.trim();
+            String pregunta = Lineas.recortar(Normalizador.aUtf8(linea.getBytes(StandardCharsets.ISO_8859_1)));
             if (List.of("salir", "exit", "chao").contains(pregunta.toLowerCase(Locale.ROOT))) {
                 break;
             }

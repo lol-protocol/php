@@ -44,6 +44,8 @@ test("an existing law gets only the cells that differ, with the unconfirmed mark
   const law = real.loadMaster(master).records.find((r) => r.penalties_range);
   const same = [["penalties_range", law.penalties_range.replace(/\s*\(unconfirmed\)$/, ""), "high"]];
   const confirmed = run.applyResearch({ research: facts(law.country_code, same), today: TODAY });
+  // Emptied first: a weak fact fills a gap, but does not replace a firm value (leyes-comunes/tests/verify.js).
+  real.writeCsv(master, real.COLUMNS, real.loadMaster(master).records.map((r) => (r.country_code === law.country_code ? { ...r, retention_period: "" } : r)));
   const changed = run.applyResearch({ research: facts(law.country_code, [["retention_period", "Five years (art. 9)", "low"]]), today: TODAY });
   assert.ok(confirmed.patched.length <= 1);
   assert.deepEqual(changed.patched[0].fields, ["retention_period"]);

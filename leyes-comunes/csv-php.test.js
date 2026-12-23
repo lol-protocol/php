@@ -23,6 +23,13 @@ test("un archivo que falta o está vacío no tiene filas", () => {
   assert.deepEqual(run(`csvReadFile(${JSON.stringify(join(dir, "vacio.csv"))})`), { header: [], rows: [] });
 });
 
+test("csvReadSourceUrls da cada URL por su id, y nada si falta el archivo", () => {
+  const dir = mkdtempSync(join(tmpdir(), "laws-csv-"));
+  assert.deepEqual(run(`csvReadSourceUrls(${JSON.stringify(dir)})`), []);
+  writeFileSync(join(dir, "source_urls.csv"), 'source_id,url\nab12,"https://e.org/a,b"\n0123456789,https://e.org/c\n');
+  assert.deepEqual(run(`csvReadSourceUrls(${JSON.stringify(dir)})`), { ab12: "https://e.org/a,b", "0123456789": "https://e.org/c" });
+});
+
 test("stripUtf8Bom solo quita el del principio", () => {
   assert.equal(run(`stripUtf8Bom("\\xEF\\xBB\\xBFhola")`), "hola");
   assert.equal(run(`stripUtf8Bom("hola")`), "hola");

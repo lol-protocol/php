@@ -88,3 +88,9 @@
 - ✅ `src/Chat/Conversador.php` y `java/src/chatlibros/Conversador.java` · un libro corto se cita con las comillas de su idioma, como ya hacía uno largo.
 - ✅ `despliegue/desplegar-vps.sh` · lee `.env` como datos: con un `<<COMPLETAR_…>>` sin completar fallaba con un error de sintaxis.
 - ✅ `bin/preparar-gutenberg.php` · no pisa un libro corregido a mano, acorta los títulos larguísimos y avisa si sobra un argumento.
+
+## PHP y Java, comparados con textos al azar
+- ✅ `src/Libros/Ventanas.php`, `src/Texto/Lineas.php`, `src/Chat/Conversador.php` y sus ports a Java · los mismos espacios de los lados en los dos (`Lineas::recortar`).
+- ✅ `java/src/chatlibros/TextoPlano.java` y `PreparadorDeTerminos.java` · un título con un separador de línea de Unicode, y el orden de los temas, como en PHP.
+- ✅ `datos/estaticos/plegado.tsv` · `ς → σ`: una palabra griega se encuentra igual en mayúsculas y minúsculas, en cualquier versión de PHP.
+- ✅ `bin/chat.php` y `java/src/chatlibros/Chat.java` · se entiende una pregunta escrita en una terminal en Windows-1252.

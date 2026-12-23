@@ -18,6 +18,5 @@ Salvo los cálculos puros, que ya se pueden escribir (docs/05, decisión 55).
 
 ## 🟢 No bloquean
 
-- Hora del boletín en Conce: la propuesta es las 09:00 de cada persona, y falta decidir qué hacer con una novedad que llega de madrugada (docs/05, pendiente 10).
 - Idioma del boletín y de los avisos: se decide al implementar (pendiente 8).
 - Qué PHP trae Ubuntu 26.04, para decidir si se suma a la matriz de CI de `.github/workflows/pruebas-newsletter-plugin.yml`.

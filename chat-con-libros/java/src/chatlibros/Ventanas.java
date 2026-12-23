@@ -20,8 +20,8 @@ final class Ventanas {
     /** Las oraciones de un texto. */
     static List<String> oraciones(String texto) {
         List<String> salida = new ArrayList<>();
-        for (String parte : ORACIONES.split(texto.trim(), -1)) {
-            String o = parte.trim();
+        for (String parte : ORACIONES.split(Lineas.recortar(texto), -1)) {
+            String o = Lineas.recortar(parte);
             if (!o.isEmpty()) {
                 salida.add(o);
             }

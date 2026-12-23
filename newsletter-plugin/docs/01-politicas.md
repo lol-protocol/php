@@ -97,7 +97,7 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
 ## 7. Zona horaria
 
 - Las ventanas se calculan en la zona horaria de su suscripción (`subscriptions.zona_horaria`, docs/02, §3).
-- Conce: la ventana cuenta desde el último envío o, si no hubo ninguno, desde la confirmación del alta. Vence a las 09:00, hora de la persona, del día que toca según su intervalo, contado en días de calendario **[PROPUESTA]** (docs/05, pendiente 10).
+- Conce: la ventana cuenta desde el último envío o, si no hubo ninguno, desde la confirmación del alta. Vence a las 09:00, hora de la persona, del día que toca según su intervalo, contado en días de calendario. Si venció sin novedades, la primera que llegue sale enseguida, salvo entre las 00:00 y las 09:00 de la persona, que espera a las 09:00 (decidido el 23-dic-2026; docs/05, decisión 57).
 - El cron corre cada hora en UTC y evalúa qué ventanas vencieron.
 - POS: envío el día 15 a las 09:00, hora de Santiago. **[SUPUESTO]** No hay fecha firme para el primer envío (decidido el 18-nov-2026).
 

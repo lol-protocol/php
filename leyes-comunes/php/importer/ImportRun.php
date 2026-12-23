@@ -54,7 +54,7 @@ trait ImportRun
         if (!$file) {
             $this->error("Cannot open CSV file: {$c['csv']}");
         }
-        $header = fgetcsv($file);
+        $header = fgetcsv($file, null, ',', '"', ''); // como csv.php: la barra invertida no escapa nada
         if ($header === false) {
             $this->error("CSV file is empty: {$c['csv']}");
         }

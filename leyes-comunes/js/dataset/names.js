@@ -50,4 +50,6 @@ export const ROW_CHANGE = "row";
 
 export const COUNTRY_FIELDS = ["country_code", "country_name", "region"];
 
+/** Whether a column holds what the law says: not the country's own columns nor the bookkeeping ones. Only those have a source. */
+export const isContentField = (field, { columns, metaFields }) => columns.includes(field) && !metaFields.includes(field) && !COUNTRY_FIELDS.includes(field);
 export const tldOf = (code) => code.toLowerCase();

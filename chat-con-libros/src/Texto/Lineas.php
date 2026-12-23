@@ -26,7 +26,7 @@ final class Lineas
     {
         return array_values(array_filter(
             self::de($texto),
-            static fn (string $l): bool => ($t = ltrim($l)) !== '' && $t[0] !== '#',
+            static fn (string $l): bool => ($t = self::recortar($l)) !== '' && $t[0] !== '#',
         ));
     }
 

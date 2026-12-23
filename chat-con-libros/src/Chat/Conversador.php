@@ -15,6 +15,7 @@ use ChatLibros\Libros\Ventanas;
 use ChatLibros\Texto\DetectorDeIdioma;
 use ChatLibros\Texto\Equivalencias;
 use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Sinonimos;
 
 /**
@@ -144,10 +145,10 @@ final class Conversador
     public function intencion(string $pregunta): ?string
     {
         $i = $this->idioma;
-        if (trim($pregunta) === '') {
+        if (Lineas::recortar($pregunta) === '') {
             return $i->mensaje('vacia');
         }
-        if (preg_match('/^\/(original|moderno)$/i', trim($pregunta), $m) === 1) {
+        if (preg_match('/^\/(original|moderno)$/i', Lineas::recortar($pregunta), $m) === 1) {
             if (!$this->tieneEstilos()) {
                 return $i->mensaje('estilo.no-disponible');
             }

@@ -60,6 +60,7 @@ Registradas también en docs/00-inconsistencias.md.
 54. **Respaldo del PostgreSQL** (10-dic-2026): lo cubre el respaldo del VPS del host (pendiente 9).
 55. **Excepción para cálculos puros** (23-dic-2026): se pueden implementar antes de cumplir la decisión 40 las funciones que solo calculan, sin base de datos, sin correo y sin datos de personas. La primera es el perfil de frecuencia de Conce (`plugin/Perfil/PerfilConce.php`), y la segunda, su ventana de envío (`plugin/Ventana/VentanaConce.php`). Todo lo demás sigue esperando.
 56. **Quien nunca inició sesión** (23-dic-2026): en Conce tiene el perfil latente, un correo cada 30 días.
+57. **Hora del boletín en Conce** (23-dic-2026): la ventana cuenta desde el último envío o, si no hubo ninguno, desde la confirmación del alta, y vence a las 09:00 en la zona de la persona. Nada sale entre las 00:00 y las 09:00: una novedad de madrugada espera.
 
 ## Decisiones pendientes
 
@@ -74,7 +75,6 @@ Necesarias antes de implementar, salvo los cálculos puros (decisión 55).
 7. **País del VPS del host** (26-nov-2026): el cron y el PostgreSQL del plugin corren allí; falta saber en qué país está (docs/06, sección 3, punto 5).
 8. **Idioma del boletín y de los avisos** (10-dic-2026): se decide al implementar. No bloquea los documentos.
 9. **Respaldo del VPS del host** (10-dic-2026): confirmar frecuencia, cifrado y conservación de las copias, y que cubran el PostgreSQL del plugin (docs/06, sección 3, punto 9).
-10. **Hora del boletín en Conce** (23-dic-2026): propuesta, las 09:00 en la zona de la persona, como en POS. Falta decidir también qué pasa si la ventana venció sin novedades y la primera llega de madrugada: enviarla enseguida o esperar a las 09:00.
 
 ## Riesgos
 
