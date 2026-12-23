@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 // Las filas del CSV maestro como países y leyes en la base.
 
 trait LawRows

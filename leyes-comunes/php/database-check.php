@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 /**
  * Compara la base que llenó import_database.php con el CSV maestro, fila por fila y columna por columna
  * (acentos incluidos), y falla con la primera diferencia que encuentre. Lo comparten privacy-laws/ y

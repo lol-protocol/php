@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 // Router for the PHP built-in server used by tests/check-links.test.js.
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $method = $_SERVER['REQUEST_METHOD'];
