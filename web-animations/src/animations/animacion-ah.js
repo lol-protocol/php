@@ -10,8 +10,8 @@ function createFallingStar() {
     star.textContent = '★';
     star.style.left = Math.random() * 400 + 'px';
     star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    star.addEventListener('animationend', () => star.remove());
     container.appendChild(star);
-    setTimeout(() => star.remove(), 5000);
 }
 
 const toggle = new ParticleEmitterToggle(createFallingStar, 200);
