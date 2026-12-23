@@ -3,6 +3,7 @@ import statistics
 import sys
 from collections import Counter
 
+from listado.niveles import reparto_por_nivel
 from listado.rutas import RUTAS
 from listado.tablas.columnas import UMBRAL_GENEALOGIA, UMBRAL_POS
 from listado.tablas.formato import clave_nombre
@@ -14,9 +15,6 @@ FIN_RESUMEN = "<!-- fin del resumen -->"
 
 def resumen_md(registros, niveles):
     """Las cifras que cambian con los datos, para el bloque «Resumen» del README."""
-    def reparto(valores):
-        return ", ".join(f"{n}: {sum(1 for v in valores if v == n)}" for n in range(5, 0, -1))
-
     def nombres(filtro):
         lista = sorted((d["n"] for d in registros if filtro(d)), key=clave_nombre)
         return ", ".join(lista[:-1]) + " y " + lista[-1] if len(lista) > 1 else "".join(lista)
@@ -37,9 +35,9 @@ def resumen_md(registros, niveles):
         f"- **Excluidos del etiquetador POS:** {sum(d['xp'] for d in registros)}: "
         f"{nombres(lambda d: d['xp'])}. Otros {sin_corpus_dentro} no tienen corpus anotado en su lengua "
         "local y siguen dentro, con prioridad baja.",
-        f"- **IP de la mejor lengua**, países por nivel: {reparto([d['ip'] for d in registros])}.",
-        f"- **IP local**, países por nivel: {reparto([d['ipl'] for d in registros])}.",
-        f"- **Lenguas por nivel:** {reparto(list(niveles.values()))}.",
+        f"- **IP de la mejor lengua**, países por nivel: {reparto_por_nivel([d['ip'] for d in registros])}.",
+        f"- **IP local**, países por nivel: {reparto_por_nivel([d['ipl'] for d in registros])}.",
+        f"- **Lenguas por nivel:** {reparto_por_nivel(niveles.values())}.",
         f"- **Corrupción mediana por IO** (100 = sin corrupción): {'; '.join(medianas)}.",
     ]
     return "\n".join(lineas)

@@ -12,6 +12,5 @@ Todo lo que queda depende de datos o decisiones de fuera. El código y la reorga
 
 ## 🟢 Baja
 5. **Cambios de IL**: los siete cambios aceptados se pueden revertir si se prefiere.
-6. **Archivos justo por encima de 100 líneas**: `preparar_datos.py` (casi todo docstring), `listado/preparacion/fuentes.py` y `pruebas/poblacion.py`.
 
 Ver también «Pendientes» en `README.md`.
