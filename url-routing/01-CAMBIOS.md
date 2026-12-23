@@ -210,3 +210,19 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 🐞 Faltaban en `Repository::ACENTOS` letras del letón (`ģ ķ ļ ņ`), el eslovaco (`ĺ ľ ŕ`), el lituano (`į`) y el maltés (`ċ ġ`): 20 entradas, contando mayúsculas. El costo por fila con acentos pasa de 10 a 11 µs; el de las demás no cambia.
 - 📝 Las vietnamitas siguen fuera, y `docs/DATABASE.md` dice por qué.
 - 🧪 6 búsquedas más en `BusquedaSinAcentosTest`.
+
+## 📈 PHPStan nivel 8 (#1252)
+- ✅ `phpstan.neon.dist` sube del nivel 7 al 8: 13 avisos de `string|null` donde se pedía `string`, sin `@phpstan-ignore` ni casts para callarlos.
+- 🧭 `LugarController::render()` responde el error en vez de pasar una ruta `null` al repositorio; `Minificacion::minifyCss()` y `minifyJs()` conservan el texto anterior si `preg_replace` falla (`?? $css`) en vez de borrarlo; `Credenciales::coincide()` y `Recuerdo::valido()`/`recordar()` comprueban `$token !== null` antes de `hash_equals` y de `marca()`.
+
+## 🔤 Dos errores de UTF-8 y menos `$_SERVER` repetido (#1381)
+- 🐞 `UrlHelper::escape()` devolvía **texto vacío** si el texto traía un solo byte que no es UTF-8 (sin `ENT_SUBSTITUTE`), en los 276 sitios donde se usa: un nombre con un byte malo desaparecía de la página. Ahora ese byte sale como U+FFFD y el resto se conserva.
+- 🐞 `RequestValidator::validateString()` cortaba con `substr` y podía dejar media «ñ» al final; ahora usa `mb_strcut`, que mantiene el tope en bytes sin partir caracteres.
+- ♻️ `ConPeticion::esPost()` sustituye `$_SERVER['REQUEST_METHOD'] === / !== 'POST'` en 10 archivos (varios lo leían sin el `?? 'GET'`), y `ConPeticion::rutaPedida()` el `strtok($_SERVER['REQUEST_URI'] ?? '/', '?')` repetido en `GrupoController` y `ConBusqueda`. `Cache/Mantenimiento`: `$now` pasa a `$ahora`.
+- 🧪 2 casos más en `UrlHelperTest` y 2 aserciones en `RequestValidatorTest`.
+
+## 📜 El log conserva el contexto y `Tiempo::HORA` y `Tiempo::DIA` (#1387)
+- 🐞 `Logger::log()` hacía `json_encode($context)` sin flags: con un solo byte que no es UTF-8 en el contexto devolvía `false` y la línea quedaba en ` | ` sin nada. Ahora usa `JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR`.
+- ♻️ `Tiempo::HORA` (3600) y `Tiempo::DIA` (86400) en vez de números sueltos en `Registro/Resumen`, `Registro/Archivos`, `EntregaRepository`, `RetiroController`, `SolicitudController` y `Sesion/Ciclo`. El valor no cambia.
+- 🧪 Una prueba nueva en `LoggerTest`.
+- ➖ `Apm/Envio.php` tiene el mismo patrón de `json_encode` sin flags, pero es código `@deprecated`: se deja.
