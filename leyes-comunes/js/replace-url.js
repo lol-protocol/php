@@ -3,7 +3,7 @@
 // sources (source_urls.csv, where each URL is stored once). A dead link used to mean editing the same URL by hand in several rows of two files.
 // What differs between the two projects, their own ./lib/dataset.js and the name of the URL column, is passed in.
 
-import { isHttpUrl, isPrivateHost } from "./dataset.js";
+import { isPublicUrl } from "./dataset.js";
 import { cliArgs } from "./cli-args.js";
 
 /** Replaces `from` by `to` in the URL column of the master and in the url column of the field sources. */
@@ -11,7 +11,7 @@ export function replaceUrl({ dataset, urlField, from, to, write = true }) {
   const { COLUMNS, MASTER_CSV, loadMaster, loadSources, writeCsv, writeSources } = dataset;
   if (!from || !to) throw new Error("both the old and the new URL are required");
   if (from === to) throw new Error("the old and the new URL are the same");
-  if (!isHttpUrl(to) || isPrivateHost(to)) throw new Error(`the new URL must be a public http(s) URL, got ${JSON.stringify(to)}`);
+  if (!isPublicUrl(to)) throw new Error(`the new URL must be a public http(s) URL, got ${JSON.stringify(to)}`);
 
   const { records } = loadMaster(MASTER_CSV);
   const side = loadSources(MASTER_CSV);

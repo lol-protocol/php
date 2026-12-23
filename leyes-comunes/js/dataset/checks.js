@@ -1,4 +1,4 @@
-// Dates and URLs: what counts as a real date, a public http(s) URL.
+// Dates, URLs, headers and texts: what counts as a real date, a public http(s) URL, the right columns.
 
 export const isRealDate = (value) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -46,3 +46,13 @@ export const isPrivateHost = (value) => {
     return false;
   }
 };
+
+/** A reference URL as the dataset accepts it: http(s) and on the public web. */
+export const isPublicUrl = (value) => isHttpUrl(value) && !isPrivateHost(value);
+
+/** What is wrong with the header of a CSV, or null. `file` names it in the message (none for the master). */
+export const headerProblem = (header, columns, file = "") =>
+  header.join(",") === columns.join(",") ? null : `${file ? `${file}: ` : ""}header must be exactly: ${columns.join(",")}`;
+
+/** Order of plain text by code unit, the same on every machine (localeCompare depends on the locale). */
+export const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);

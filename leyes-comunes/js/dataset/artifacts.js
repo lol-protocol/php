@@ -1,6 +1,7 @@
 // The files built from the master CSV: one folder per unit (country or jurisdiction) plus the bundle the web app loads.
 // `bundleKey` is the name of the list in the bundle and in the result ("countries" or "jurisdictions").
 import { createHash } from "node:crypto";
+import { byText } from "./checks.js";
 import { jsonFile, toCsv } from "./csv.js";
 import { COUNTRY_FIELDS, tldOf, translationFile } from "./names.js";
 import { withSideData } from "./side-data.js";
@@ -19,7 +20,7 @@ export function createArtifacts({ bundleKey, COLUMNS, translationDictionaries })
 
     const units = [...byCode.entries()]
       .map(([code, laws]) => ({ code, tld: tldOf(code), name: laws[0].country_name, region: laws[0].region, lawCount: laws.length, laws }))
-      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+      .sort((a, b) => byText(a.name, b.name));
 
     const files = new Map();
     for (const u of units) {

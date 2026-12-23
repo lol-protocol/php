@@ -21,7 +21,10 @@ vive aquí una sola vez. Cada script del proyecto queda como un envoltorio que d
 | `comprobar-copias.js` | el job `copias` de `laws-modules.yml` | Comprueba que las copias que se mantienen idénticas a propósito (ver abajo) lo siguen siendo. Sus pruebas son `comprobar-copias.test.js` (`node --test 'leyes-comunes/*.test.js'`). |
 | `js/run-main.js` | el final de cada `scripts/*.js` | `runMain(import.meta.url, main)`: corre `main` solo si el archivo es el que arrancó Node, y convierte un error en «Error: …» con código 2. |
 | `js/dataset/validate-sources.js`, `js/dataset/check-identity.js` | `scripts/lib/dataset/validate-sources.js` y `check-identity.js` | `createValidateSources({ columns, metaFields, unit })` y `createCheckIdentity({ columns, regions, requiredFields })`: las reglas de `field_sources.csv` y de identidad de cada fila, que eran idénticas salvo la palabra «country» / «jurisdiction». Cada módulo conserva un envoltorio de tres líneas. |
-| `js/cli-args.js` | los `main` de los scripts | `cliArgs(argv)` (posicionales, `option`, `list`, `has`) para la lectura suelta y `parseStrict(argv, defaults, rules)` para la estricta, que falla con `unknown option`. Antes cada script tenía su copia. |
+| `js/dataset/validate-records.js` y `js/dataset/row-checks.js` | `scripts/lib/dataset/validate-records.js` | `createValidateRecords({ columns, regions, requiredFields, checks })`: la validación de las filas del CSV maestro que era igual (identidad, estado, última revisión, cambio previsto) más `checkPublicUrl` y `checkThreeStates` (participa, no participa, sin confirmar). Cada módulo pone solo las reglas de sus campos, en `check-law.js`. |
+| `php/database.php` | importador y comprobación de la base | `connectDatabase()` y `databaseServer()`: la conexión por `DB_*`. |
+| `php/cache-texts/run-program.php` | caché de textos | `runProgram()`: corre `pdftotext` o el navegador sin shell, con límite de tiempo y de tamaño. |
+| `js/cli-args.js` | los `main` de los scripts | `cliArgs(argv)` (posicionales, `option`, `list`, `has`, `dry`) para la lectura suelta y `parseStrict(argv, defaults, rules)` para la estricta, que falla con `unknown option`. Antes cada script tenía su copia. |
 | `js/build.js` | `scripts/reorganize-by-*.js` | `createBuild({ dataset, bundleKey, unit })`: valida el CSV maestro y escribe lo generado, o con `--check` falla si está desactualizado. Los dos scripts quedan en un envoltorio. |
 | `php/csv.php` | importador, comprobación de la base y caché de textos | `csvReadFile()` / `csvReadRows()` (sin BOM, sin líneas vacías, filas cortas rellenas) y `stripUtf8Bom()`. Su prueba es `csv-php.test.js`. |
 
@@ -63,15 +66,14 @@ corriendo contra el script de su propio proyecto.
 - **`app/`** (`lib/chart.js`, `lib/filters.js`, `lib/util.js`, `lib/view.js` (las piezas de la vista que no cambian: filas, tarjetas, historial, noticias, la tabla, los chips de filtros y la comparación; cada módulo les registra lo suyo en `hooks`) y varias hojas de estilo son idénticos): la web se sirve
   como archivos estáticos desde la carpeta `app/` de cada proyecto, sin paso de build. Compartir esos archivos
   pediría un paso que los copie, o sacarlos de la carpeta que se sirve. No se hizo en la misma tanda.
-- **`scripts/lib/dataset.js`**: es el corazón de cada módulo y los campos de cada ley son distintos (los de
-  privacidad frente a los de derechos de autor, y `website_url` frente a `linked_resources`). Un núcleo
-  compartido sería un refactor más grande que el resto junto, con el riesgo de tocar cómo se valida cada CSV.
+- **`scripts/lib/dataset/`**: quedan las columnas de cada módulo (`constants.js`), las reglas de sus campos (`check-law.js`)
+  y envoltorios de pocas líneas. El núcleo está en `js/dataset/`.
 - **`tests/`**: las pruebas que dicen lo mismo en los dos módulos viven una vez en `leyes-comunes/tests/` como
   `define<Nombre>(ctx)`, y cada módulo conserva un archivo de pocas líneas que le pasa lo suyo (`tests/<nombre>.test.js`).
   Lo que cambia entre los dos (el campo de la URL, la clave del bundle, la palabra «country»/«jurisdiction», un
   código de ejemplo, los presupuestos de tamaño) está en el perfil `tests/helpers/profile.js` de cada módulo (`P`).
-  Las que dependen de datos propios (reglas de las filas, catálogo de textos, tarjetas) se quedan en cada módulo.
-  Los helpers que no dependen del módulo (`tests/helpers/php-server.js`, `names/`, `sandbox.js`) están en `leyes-comunes/tests/helpers/`.
+  Las que dependen de datos propios (reglas de sus campos, tarjetas) se quedan en cada módulo.
+  Los helpers que no dependen del módulo (`tests/helpers/php-server.js`, `names/`, `sandbox.js`) y los entornos que cada módulo crea con lo suyo (`cache-texts-env.js`, `api-env.js`, `i18n-env.js`) están en `leyes-comunes/tests/helpers/`.
   Los scripts terminan con `runMain(import.meta.url, main)` (`js/run-main.js`).
 
 No se pueden compartir, pero sí vigilar: `comprobar-copias.js` falla en CI si una de esas copias (`app/lib/chart.js`,

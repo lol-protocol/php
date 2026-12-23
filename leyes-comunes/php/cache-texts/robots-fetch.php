@@ -12,8 +12,7 @@ declare(strict_types=1);
  */
 function robotsFor(string $url, array &$cache, int $timeout, bool $allowPrivate): array
 {
-    $parts = parse_url($url);
-    $origin = strtolower(($parts['scheme'] ?? 'http') . '://' . ($parts['host'] ?? '')) . (isset($parts['port']) ? ':' . $parts['port'] : '');
+    $origin = originOf(parse_url($url) ?: []);
     if (!isset($cache[$origin])) {
         $response = fetchUrl("$origin/robots.txt", [], $timeout, $allowPrivate);
         if ($response['error'] === null && $response['status'] >= 200 && $response['status'] < 300) {

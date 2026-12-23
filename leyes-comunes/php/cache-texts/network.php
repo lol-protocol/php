@@ -31,14 +31,20 @@ function resolveHost(string $host): array
     return array_values(array_unique(array_filter($ips)));
 }
 
+/** "https://host[:port]" of a parsed URL. @param array<string, int|string> $parts parse_url() */
+function originOf(array $parts): string
+{
+    return strtolower(($parts['scheme'] ?? 'http') . '://' . ($parts['host'] ?? '')) . (isset($parts['port']) ? ':' . $parts['port'] : '');
+}
+
 /** Absolute URL for a Location header relative to the URL that sent it. */
 function resolveRedirect(string $base, string $location): string
 {
     if (preg_match('#^[a-z][a-z0-9+.-]*:#i', $location)) {
         return $location;
     }
-    $parts = parse_url($base);
-    $origin = ($parts['scheme'] ?? 'http') . '://' . ($parts['host'] ?? '') . (isset($parts['port']) ? ':' . $parts['port'] : '');
+    $parts = parse_url($base) ?: [];
+    $origin = originOf($parts);
     if (str_starts_with($location, '//')) {
         return ($parts['scheme'] ?? 'http') . ':' . $location;
     }

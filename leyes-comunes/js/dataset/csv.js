@@ -10,6 +10,11 @@ export function writeCsv(path, columns, rows) {
   writeFileSync(path, `${[columns.join(","), ...rows.map((r) => columns.map((c) => quote(r[c])).join(","))].join("\n")}\n`);
 }
 
+/** Text of a CSV → { records, header }, with `parse`, the csv-parse of the calling module (this folder has no packages). */
+export const makeParseMaster = (parse) => (text) => {
+  const records = parse(text, { columns: true, skip_empty_lines: true, bom: true });
+  return { records, header: records.length ? Object.keys(records[0]) : [] };
+};
 export const jsonFile = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
 // A cell that starts with =, +, - or @ is read as a formula by spreadsheets: prefix a quote (same rule as the app's CSV export).

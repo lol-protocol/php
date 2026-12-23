@@ -1,12 +1,11 @@
 // A country that already has a law: patch its empty or different cells, and record the source of the ones a text confirms.
-import { findLaw, isNotSpecified, isUnconfirmed, stripUnconfirmed } from "../dataset.js";
+import { findSourceIndex, isNotSpecified, isUnconfirmed, stripUnconfirmed } from "../dataset.js";
 
 /** Whether a cell holds a value nobody doubts: not empty, not marked "(unconfirmed)" and not backed by a low-confidence source. */
 function isFirm(law, field, { records, side }) {
   const value = law[field] ?? "";
   if (!value || isNotSpecified(value) || isUnconfirmed(value)) return false;
-  const source = side.rows.find((s) => s.country_code === law.country_code && s.field === field && findLaw(records, s.country_code, s.law_name) === law);
-  return source?.confidence !== "low";
+  return side.rows[findSourceIndex(side.rows, records, law, field)]?.confidence !== "low";
 }
 
 export function patchLaw(place, laws, { COLUMNS, mark, upsertSource, records, side, report, today }) {

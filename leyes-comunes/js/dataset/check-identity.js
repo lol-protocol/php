@@ -1,7 +1,7 @@
 // Row checks: whitespace, required fields, country code and region, one name and region per unit, no duplicates.
 // The columns, regions and required fields are the module's own and are passed in.
 export function createCheckIdentity({ columns: COLUMNS, regions: REGIONS, requiredFields: REQUIRED_FIELDS }) {
-  return function checkIdentity(record, fail, { countries, seen }) {
+  return function checkIdentity(record, fail, warn, { countries, seen }) {
     for (const field of COLUMNS) {
       const value = record[field];
       if (value !== value.trim()) {
