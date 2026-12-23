@@ -6,7 +6,6 @@ import { enrichRow } from "../../app/lib/domain.js";
 import { openApp, root } from "./browser.js";
 
 export const app = await openApp();
-export const { skip } = app;
 
 export const bundle = JSON.parse(readFileSync(join(root, "jurisdictions", "built", "index.json"), "utf-8"));
 export const { rows } = hydrate(bundle, enrichRow);

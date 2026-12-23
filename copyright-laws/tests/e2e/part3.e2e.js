@@ -1,15 +1,11 @@
-import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { defineStatus } from "../../../leyes-comunes/tests/e2e-status.js";
-import { newPage, settle } from "./browser.js";
-import { app, skip, rows, url } from "./env.js";
-
-after(() => app.close());
+import { pageTest, settle } from "./browser.js";
+import { app, rows, url } from "./env.js";
 
 defineStatus({ app, laws: rows, url });
 
-test("the card lists every field with its source, upcoming changes and the change history", { skip }, async () => {
-  const { page, problems } = await newPage(app.browser);
+pageTest(app, "the card lists every field with its source, upcoming changes and the change history", async ({ page }) => {
   await settle(page, url("country=sa"));
   const card = page.locator("#countryCard");
   const details = card.locator("details.law-details");
@@ -22,6 +18,4 @@ test("the card lists every field with its source, upcoming changes and the chang
   assert.match(await page.locator("#lawsTableBody").textContent(), /Change pending/);
   const sourced = card.locator(".detail-grid a.field-source").first();
   assert.match(await sourced.getAttribute("aria-label"), /^Source: .+ · (high|medium|low) confidence · checked /);
-  assert.deepEqual(problems, []);
-  await page.context().close();
 });

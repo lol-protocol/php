@@ -1,12 +1,8 @@
-import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { newPage, settle, cardField } from "./browser.js";
-import { app, skip, laws, TOTAL, having, url } from "./env.js";
+import { assertShown, cardField, openFilters, pageTest, settle } from "./browser.js";
+import { app, laws, TOTAL, having, url } from "./env.js";
 
-after(() => app.close());
-
-test("the card separates frameworks taken part in, ruled out and not confirmed", { skip }, async () => {
-  const { page } = await newPage(app.browser);
+pageTest(app, "the card separates frameworks taken part in, ruled out and not confirmed", async ({ page }) => {
   await settle(page, url("country=us"));
   const rowOf = (label) => cardField(page, label);
   const us = laws.find((l) => l.tld === "us");
@@ -14,24 +10,22 @@ test("the card separates frameworks taken part in, ruled out and not confirmed",
   assert.equal(await rowOf("Does not take part in"), us.frameworks_not.split("/").join(""));
   const unconfirmed = ["GDPR", "EU-Adequacy", "CoE-108", "APEC-CBPR"].filter((f) => !`${us.frameworks}/${us.frameworks_not}`.split("/").includes(f));
   assert.equal(await rowOf("Not confirmed"), unconfirmed.join(", ") || "—");
-  await page.context().close();
 });
 
-test("frameworks facet: AND semantics, URL state, localised labels", { skip }, async () => {
-  const { page, summary } = await newPage(app.browser);
+pageTest(app, "frameworks facet: AND semantics, URL state, localised labels", async ({ page }) => {
   await settle(page, url());
-  if (!(await page.evaluate(() => document.querySelector("#advanced").open))) await page.click("#advanced summary");
+  await openFilters(page);
   assert.equal(await page.locator('input[name="framework"]').count(), 4);
 
   await page.check('input[name="framework"][value="GDPR"]');
   await page.waitForTimeout(250);
-  assert.ok((await summary()).startsWith(`${having("GDPR")} of ${TOTAL}`), await summary());
+  await assertShown(page, having("GDPR"), TOTAL);
   assert.ok(page.url().includes("framework=GDPR"));
   assert.match(await page.locator(".chip").first().textContent(), /^Framework: GDPR/);
 
   await page.check('input[name="framework"][value="CoE-108"]');
   await page.waitForTimeout(250);
-  assert.ok((await summary()).startsWith(`${having("GDPR", "CoE-108")} of ${TOTAL}`), await summary());
+  await assertShown(page, having("GDPR", "CoE-108"), TOTAL);
   await page.check('input[name="framework"][value="APEC-CBPR"]');
   await page.waitForTimeout(250);
   assert.ok(await page.locator("#emptyState").isVisible());
@@ -42,11 +36,9 @@ test("frameworks facet: AND semantics, URL state, localised labels", { skip }, a
   assert.match(await page.locator(".chip").first().textContent(), /^Rahmenwerk: GDPR/);
   const label = await page.locator('input[name="framework"][value="GDPR"]').evaluate((el) => el.closest("label").title);
   assert.match(label, /Datenschutz-Grundverordnung/);
-  await page.context().close();
 });
 
-test("laws not yet in force are flagged; out-of-range years do not block Search", { skip }, async () => {
-  const { page, summary } = await newPage(app.browser);
+pageTest(app, "laws not yet in force are flagged; out-of-range years do not block Search", async ({ page, summary }) => {
   const future = laws.find((l) => l.effective_date > new Date().toISOString().slice(0, 10));
   if (future) {
     await settle(page, url(`country=${future.tld}`));
@@ -60,5 +52,4 @@ test("laws not yet in force are flagged; out-of-range years do not block Search"
   await page.keyboard.press("Enter");
   await page.waitForTimeout(300);
   assert.notEqual(await summary(), before);
-  await page.context().close();
 });

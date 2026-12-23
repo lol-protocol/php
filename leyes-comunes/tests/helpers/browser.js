@@ -1,5 +1,7 @@
 // Shared set-up for the browser tests: a PHP server for a module and a Chromium from Playwright.
 // Without PHP, Playwright or a browser the tests are skipped, unless E2E_REQUIRED is set (CI).
+import { after, test } from "node:test";
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
@@ -22,6 +24,19 @@ export async function newPage(browser, options = {}) {
   return { page, context, problems, dialogs, summary: () => page.locator("#resultsSummary").textContent() };
 }
 
+/** A test on a page of its own: `body` gets what newPage() gives. Any console or page error fails it, and the page is always closed. */
+export function pageTest(app, name, body, options) {
+  test(name, { skip: app.skip }, async () => {
+    const view = await newPage(app.browser, options);
+    try {
+      await body(view);
+      assert.deepEqual(view.problems, []);
+    } finally {
+      await view.context.close();
+    }
+  });
+}
+
 /** openApp() and axeViolations() of the module in `root`: Playwright and axe-core come from its node_modules. */
 export function createBrowserEnv(root) {
   const require = createRequire(join(root, "package.json"));
@@ -42,23 +57,22 @@ export function createBrowserEnv(root) {
     }
   }
 
-  /** @returns {Promise<{skip: string|false, browser?: import("playwright").Browser, base?: string, close: () => Promise<void>}>} */
+  /**
+   * The app in a browser, closed after the last test of the file.
+   * @returns {Promise<{skip: string|false, browser?: import("playwright").Browser, base?: string}>}
+   */
   async function openApp() {
     const { browser, reason } = await launch();
     if (!browser) {
       if (process.env.E2E_REQUIRED) throw new Error(`browser tests are required but cannot run: ${reason}`);
-      return { skip: reason, close: async () => {} };
+      return { skip: reason };
     }
     const server = await startPhpServer(root);
-    return {
-      skip: false,
-      browser,
-      base: `${server.url}/app/index.html`,
-      async close() {
-        await browser.close();
-        await server.stop();
-      },
-    };
+    after(async () => {
+      await browser.close();
+      await server.stop();
+    });
+    return { skip: false, browser, base: `${server.url}/app/index.html` };
   }
 
   let axeSource;
