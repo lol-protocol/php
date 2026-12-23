@@ -23,8 +23,8 @@ abortaban al cargar porque `super([], true)` ejecutaba `querySelectorAll([])`. A
 | # | Hallazgo | Estado |
 |---|---|---|
 | 1, 5, 6 | `animacion-aj.js`, `-k.js` y `-ae.js`: contenedor o SVG sin validar | Arreglado: null check del contenedor o del SVG |
-| 2–4, 7–10, 12–15 | Botón, cubo, anillos o tinta sin null check, y `toggleAnimation` propio en `animacion-{d,l,o,q}.js` | Sin efecto: describen archivos que ningún HTML cargaba (esas páginas usan un `<script>` inline con `AnimationToggle`). Movidos a `_Garbage/` |
-| 11, 16, 18 | `animacion-aj.js`: `HourglassToggle` propio, con un intervalo global sin limpiar y la lógica del botón duplicada | Arreglado: `HourglassToggle` extiende `AnimationToggle` y limpia su intervalo |
+| 2–4, 7–10, 12–15 | Botón, cubo, anillos o tinta sin null check, y `toggleAnimation` propio en `animacion-{d,l,o,q}.js` | Sin efecto: describen archivos que ningún HTML cargaba (esas páginas usaban un `<script>` inline con `AnimationToggle`; hoy es un `.js` propio, nuevo). Movidos a `_Garbage/` |
+| 11, 16, 18 | `animacion-aj.js`: `HourglassToggle` propio, con un intervalo global sin limpiar y la lógica del botón duplicada | Arreglado: hoy usa `ParticleEmitterToggle`, de `common.js` |
 | 17 | `animacion-b.js`: el listener de `resize` no se quita | No es una fuga: vive lo mismo que la página |
 
 Lo que queda como regla: cada animación toma sus elementos con una validación (`if (!container) return;`) y usa

@@ -98,7 +98,7 @@ final class RecordFinalizer
     /** @param RawEntry $data */
     private function isJuridical(array $data, string $language): bool
     {
-        if (!empty($data['type'])) {
+        if (isset($data['type']) && $data['type'] !== '') {
             return true;
         }
 

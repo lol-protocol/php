@@ -6,13 +6,13 @@ import unittest
 from pathlib import Path
 
 import historia_poblacion
-from listado.comun import ANIO_PIB_NOMINAL, ANIO_PIB_NOMINAL_MINIMO
+from listado.comun import ANIO_PIB_NOMINAL, ANIO_PIB_NOMINAL_MINIMO, filas_csv
 from listado.poblacion.nacimientos import ANIO_FIN
 from listado.preparacion.valores_por_anio import formato_millones, pib_nominal, ultimo_dato
 from listado.preparacion.constantes import FACTOR_NATALIDAD
 from listado.preparacion.lectores import leer_bm_api
 from listado.preparacion.natalidad import natalidad_pais
-from pruebas.ayudas import RUTAS, leer_csv, rutas_temporales
+from pruebas.ayudas import RUTAS, rutas_temporales
 
 
 class ColumnasPreparadas(unittest.TestCase):
@@ -69,6 +69,6 @@ class ColumnasPreparadas(unittest.TestCase):
                                 (RUTAS.natalidad, rutas.natalidad)):
             shutil.copy(origen, destino)
         historia_poblacion.main(rutas)
-        guardado = {f["codigo"]: f["poblacion_historica_acumulada"] for f in leer_csv(RUTAS.paises)}
-        calculado = {f["codigo"]: f["poblacion_historica_acumulada"] for f in leer_csv(rutas.paises)}
+        guardado = {f["codigo"]: f["poblacion_historica_acumulada"] for f in filas_csv(RUTAS.paises)}
+        calculado = {f["codigo"]: f["poblacion_historica_acumulada"] for f in filas_csv(rutas.paises)}
         self.assertEqual(guardado, calculado)

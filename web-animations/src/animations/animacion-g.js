@@ -35,16 +35,5 @@ for (let i = 0; i < 15; i++) {
 }
 
 const manager = new AnimationManager(particles);
-const toggle = new AnimationToggle();
-
-const originalToggle = toggle.toggle.bind(toggle);
-toggle.toggle = function() {
-    originalToggle();
-    if (this.isAnimating) {
-        manager.resume();
-    } else {
-        manager.pause();
-    }
-};
-
+const toggle = new ManagerToggle(manager);
 manager.start();

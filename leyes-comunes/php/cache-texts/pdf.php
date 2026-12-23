@@ -42,7 +42,7 @@ function pdfToText(string $pdf): ?string
         }
         fclose($pipes[1]);
         fclose($pipes[2]);
-        $exit = $status['exitcode'] ?? -1;
+        $exit = $status['exitcode'];
         $closed = proc_close($process);
         if (($exit >= 0 ? $exit : $closed) !== 0) {
             return null;

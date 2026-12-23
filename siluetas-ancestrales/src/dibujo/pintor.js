@@ -4,7 +4,8 @@
 
 import { mezclar } from '../nucleo/color.js';
 import { deformar } from '../figura/cuerpo/cuerpo.js';
-import { attr, deformarRuta, trazoDe } from './ayudas.js';
+import { attr, trazoDe } from './elementos-svg.js';
+import { deformarRuta } from '../nucleo/rutas.js';
 
 const TONOS = {
   piel: { sombra: '#5a1c10', luz: '#ffe6c4' },

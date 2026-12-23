@@ -3,7 +3,7 @@
 import { A, BL, CLAROS, MEST, OSCURA, EBANO, CIUDAD, TRAB, VEST, GALA, TIERRA } from '../constructores.js';
 
 
-export const ATUENDOS_MAS = [
+export const ATUENDOS_ABRIGO_GALA_OFICIOS = [
   // ===== Chile: invierno, gala, ciudad y juventud =====
   A('chile-invierno-1950-m', 'Chileno de abrigo (1950)', 'chile-rural', [1935, 1975], 'm', 'media', 'camisa-blanca corbata abrigo-corto pantalon-vestir zapatos-vestir', CIUDAD, { peinados: 'corto-raya', barbas: 'bigote ninguna', tocados: 'fedora boina', pieles: MEST }),
   A('chile-invierno-1950-f', 'Chilena de abrigo de piel (1950)', 'chile-rural', [1935, 1975], 'f', 'alta', 'blusa-seda falda-lapiz abrigo-pieles perlas zapatos-vestir', VEST, { peinados: 'ondas recogido', tocados: 'cloche ninguno', pieles: MEST }),

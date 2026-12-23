@@ -1,6 +1,6 @@
-// Alternadores de pausa/reanudación: AnimationToggle y sus dos variantes (secuencias repetidas, emisores de
-// partículas). Las tres comparten el mismo botón y el mismo estado isAnimating; lo que cambia es qué más
-// hay que detener o arrancar además del CSS.
+// Alternadores de pausa/reanudación: AnimationToggle y sus tres variantes (secuencias repetidas, emisores de
+// partículas, ciclos de AnimationManager). Todas comparten el mismo botón y el mismo estado isAnimating; lo que
+// cambia es qué más hay que detener o arrancar además del CSS.
 
 class AnimationToggle {
     constructor(selector = null, animationState = true) {
@@ -21,6 +21,8 @@ class AnimationToggle {
         this.elements.forEach(el => {
             el.style.animationPlayState = 'paused';
         });
+        // El selector no alcanza a ::before/::after ni a los elementos creados después: los congela esta clase.
+        document.body.classList.add('animations-paused');
         this.isAnimating = false;
         if (this.button) this.button.textContent = 'Reanudar';
     }
@@ -29,6 +31,7 @@ class AnimationToggle {
         this.elements.forEach(el => {
             el.style.animationPlayState = 'running';
         });
+        document.body.classList.remove('animations-paused');
         this.isAnimating = true;
         if (this.button) this.button.textContent = 'Pausar/Reanudar';
     }
@@ -103,5 +106,23 @@ class ParticleEmitterToggle extends AnimationToggle {
         this.emitterIntervalId = setInterval(() => {
             if (this.isAnimating) this.emitFn();
         }, this.emitInterval);
+    }
+}
+
+// Toggle for pages driven by an AnimationManager (physics objects)
+class ManagerToggle extends AnimationToggle {
+    constructor(manager) {
+        super();
+        this.manager = manager;
+    }
+
+    pause() {
+        super.pause();
+        this.manager.pause();
+    }
+
+    resume() {
+        super.resume();
+        this.manager.resume();
     }
 }

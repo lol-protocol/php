@@ -21,7 +21,7 @@ trait RowQueries
         $stmt = $this->connection()->prepare($sql);
         $stmt->execute([':id' => $id]);
 
-        return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
+        return RowValues::fetched($stmt->fetch(\PDO::FETCH_ASSOC));
     }
 
     /** @return Row|null */
@@ -31,7 +31,7 @@ trait RowQueries
         $stmt = $this->connection()->prepare($sql);
         $stmt->execute([':phone' => $phone]);
 
-        return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
+        return RowValues::fetched($stmt->fetch(\PDO::FETCH_ASSOC));
     }
 
     /**
@@ -69,9 +69,9 @@ trait RowQueries
     {
         $sql = sprintf(DatabaseConstants::QUERY_COUNT, $this->getTableName());
         $stmt = $this->connection()->query($sql) ?: throw new DatabaseException('Could not count the rows of ' . $this->getTableName());
-        $row = $stmt->fetch(\PDO::FETCH_ASSOC);
+        $row = RowValues::fetched($stmt->fetch(\PDO::FETCH_ASSOC));
 
-        return (int) ($row['count'] ?? 0);
+        return $row === null ? 0 : RowValues::int($row, 'count');
     }
 
     protected function clearTable(): bool

@@ -3,13 +3,10 @@
 import { esHex, luminancia, mezclar, variar } from '../nucleo/color.js';
 import { limitar } from '../nucleo/numeros.js';
 import { CABELLOS, PIELES } from '../../datos/catalogo/colores/pieles-cabellos.js';
-import { ETNIAS } from '../../datos/catalogo/etnias/index.js';
 import { sumaPesos } from './etnia-persona.js';
 
-export const SEXOS = { f: 'mujer', m: 'hombre' };
-
-/** Prefijos de atuendos que reclaman las demás etnias (todas las que no son `id`). */
-export const PREFIJOS_AJENOS = (id) => ETNIAS.filter((e) => e.id !== id).flatMap((e) => e.prefijos ?? []);
+/** «Mujer de 34 años»: el comienzo de la descripción de una persona. */
+export const quienEs = (sexo, edad) => `${sexo === 'f' ? 'Mujer' : 'Hombre'} de ${edad} años`;
 
 export function edadAleatoria(azar) {
   return Math.round(azar.ponderado([[azar.entre(3, 12), 1.2], [azar.entre(13, 19), 1], [azar.entre(20, 39), 3.4], [azar.entre(40, 59), 2.4], [azar.entre(60, 88), 1.2]]));

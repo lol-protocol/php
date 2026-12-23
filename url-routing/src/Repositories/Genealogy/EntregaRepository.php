@@ -8,6 +8,7 @@ use App\Repositories\Genealogy\Entrega\Acceso;
 use App\Repositories\Genealogy\Entrega\Clave;
 use App\Repositories\Genealogy\Entrega\Gestion;
 use App\Repositories\Repository;
+use App\Support\Datos\Database;
 use App\Support\Nucleo\Tiempo;
 
 /**
@@ -43,9 +44,6 @@ final class EntregaRepository extends Repository
     /** @var int how many characters a key has */
     private const LARGO_CLAVE = 12;
 
-    /** How many times crear() asks for a number when someone else took the one it read. */
-    private const INTENTOS_DE_NUMERO = 5;
-
     /**
      * Creates a delivery for a persona and returns what the owner needs to send: the token of the link and the key,
      * which are not stored and cannot be recovered afterwards.
@@ -75,7 +73,7 @@ final class EntregaRepository extends Repository
             );
 
             return $numero;
-        }, self::INTENTOS_DE_NUMERO);
+        }, Database::INTENTOS_DE_NUMERO);
 
         return ['id' => $numero, 'token' => $token, 'clave' => $clave, 'vence_en' => $vence];
     }

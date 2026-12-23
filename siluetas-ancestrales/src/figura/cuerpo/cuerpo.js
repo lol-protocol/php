@@ -2,7 +2,7 @@
 // Todo se mide en píxeles del lienzo (600 × 1000), con el eje en x = 300 y los pies en y = 980.
 
 import { limitar, lerp } from '../../nucleo/numeros.js';
-import { ALTURA, ALTURA_MAX, ALTURA_MIN, CABEZAS, CORPULENCIAS, EDAD_MAX, EDAD_MIN, LIENZO, POSTURAS, Y, porTabla } from './medidas-base.js';
+import { ALTURA, ALTURA_MAX, ALTURA_MIN, CABEZAS, CORPULENCIAS, EDAD_MAX, EDAD_MIN, LIENZO, NIVELES, POSTURAS, porTabla } from './medidas-base.js';
 import { normalizarPose } from './pose.js';
 import { anchosDelCuerpo } from './anchos.js';
 import { armarBrazos } from './brazos.js';
@@ -30,7 +30,7 @@ export function medidas(opc = {}) {
   const { cx, suelo } = LIENZO;
   const top = suelo - H;
   const y = {};
-  for (const k of Object.keys(Y)) y[k] = top + H * lerp(Y[k][0], Y[k][1], u);
+  for (const [k, [nino, adulto]] of Object.entries(NIVELES)) y[k] = top + H * lerp(nino, adulto, u);
   y.menton = top + H / cabezas;
   y.cabeza = top;
   y.suela = suelo;

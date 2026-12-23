@@ -265,4 +265,11 @@ final class FiltroDePeriodoTest extends TestCase
 
         self::assertSame(Avisos::ATENCION, FiltroDePeriodo::avisos()[0]['tipo']);
     }
+
+    public function testLasComparacionesNoBajanDelAnioUnoQueEsElPrimeroQueAceptaLaBase(): void
+    {
+        self::assertSame(['0001-01-01', '0999-12-31'], RangosDeFechas::rangoAnterior('1000-01-01', '9999-12-31'));
+        self::assertSame(['0001-01-01', '0001-01-01'], RangosDeFechas::rangoAnterior('0001-01-01', '2026-01-01'));
+        self::assertSame(['0001-01-01', '0001-06-30'], RangosDeFechas::rangoAnioAnterior('0001-01-01', '0002-06-30'));
+    }
 }

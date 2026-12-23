@@ -3,13 +3,13 @@
 // que el hijo y la madre unos 26, con variación) y cada ancestro se retrata a los 35 años, en su propio año.
 
 import { generarPersona } from '../generador/generador.js';
+import { validarDetalle } from '../generador/validacion.js';
 import { GENERACIONES_MAX, GENERACIONES_MIN, nombreDeRuta, validarLinaje } from './linaje.js';
 import { dibujarArbol } from './arbol.js';
 import { crearAzar } from '../nucleo/azar.js';
 
 export { GENERACIONES_MIN, GENERACIONES_MAX, nombreDeRuta };
 
-/* Edad con la que se retrata a cada ancestro, y años de diferencia con el hijo (en promedio). */
 const EDAD_RETRATO = 35; // edad con la que se dibuja a cada ancestro
 const NACE_PADRE = 30, NACE_MADRE = 26; // años de diferencia con el hijo, en promedio
 
@@ -18,12 +18,12 @@ const NACE_PADRE = 30, NACE_MADRE = 26; // años de diferencia con el hijo, en p
  * opc: { semilla, generaciones (1 a 4, por defecto 3), anio (año en que se retrata a la persona), edad (de la persona, por
  * defecto 30), sexo ('f'|'m'), etnia (de todos, salvo lo que diga el linaje), linaje ({ etnia, nombre, padre: {...}, madre: {...} }
  * con la etnia de cada ancestro; el que falta hereda la de su hijo) y las demás opciones de `generarPersona` para la persona
- * (piel…), `saludo` para todos y `detalle` ('minimo'|'medio'|'alto') }.
+ * (piel…), `saludo` para todos y `detalle` ('minimo'|'medio'|'alto') y `compacto` (true: SVG más liviano) }.
  * Devuelve { svg, personas: [{ ruta, rol, generacion, sexo, edad, anio, nacimiento, etnia, nombre, persona }], titulo }.
  */
 export function generarFamilia(opc = {}) {
-  const { semilla = 1, generaciones = 3, anio = 1950, edad = 30, sexo, etnia, linaje, saludo, detalle = 'medio', ...resto } = opc;
-  if (!['minimo', 'medio', 'alto'].includes(detalle)) throw new Error(`detalle no válido: ${JSON.stringify(detalle)}. Valores posibles: minimo, medio, alto.`);
+  const { semilla = 1, generaciones = 3, anio = 1950, edad = 30, sexo, etnia, linaje, saludo, detalle = 'medio', compacto, ...resto } = opc;
+  validarDetalle(detalle);
   if (!Number.isInteger(generaciones) || generaciones < GENERACIONES_MIN || generaciones > GENERACIONES_MAX) {
     throw new Error(`generaciones no válidas: ${JSON.stringify(generaciones)}. Debe ser un entero de ${GENERACIONES_MIN} a ${GENERACIONES_MAX}.`);
   }
@@ -32,8 +32,7 @@ export function generarFamilia(opc = {}) {
   const azar = crearAzar(`familia:${semilla}`);
   const personas = [];
 
-  const recorrer = (ruta, nodo, etniaHeredada, nacHijo, generacion) => {
-    const g = generacion;
+  const recorrer = (ruta, nodo, etniaHeredada, nacHijo, g) => {
     const sexoDe = g === 0 ? (sexo ?? azar.hijo('sexo').elegir(['f', 'm'])) : (ruta.endsWith('p') ? 'm' : 'f');
     const e = nodo?.etnia ?? etniaHeredada;
     let nacimiento, anioRetrato, edadRetrato;
@@ -55,5 +54,6 @@ export function generarFamilia(opc = {}) {
   };
   recorrer('', linaje, etnia, anio - edad, 0);
 
-  return { svg: dibujarArbol(personas, generaciones, detalle), personas, titulo: `Árbol de ascendencia de ${generaciones} generaciones` };
+  const titulo = `Árbol de ascendencia de ${generaciones} ${generaciones === 1 ? 'generación' : 'generaciones'}`;
+  return { svg: dibujarArbol(personas, { generaciones, titulo, detalle, compacto }), personas, titulo };
 }
