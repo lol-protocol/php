@@ -64,6 +64,22 @@ trait SearchCriteria
     }
 
     /**
+     * Lo común de search(): las entidades visibles que cumplen todos los criterios dados, o todas si no hay ninguno.
+     *
+     * @param array<string, string> $criteria
+     * @param array<string, array{column: string, contains?: bool, fold?: bool}> $fieldMap
+     * @return list<TEntity>
+     */
+    protected function searchShown(array $criteria, array $fieldMap, string $orderBy, ?int $limit, int $offset): array
+    {
+        [$where, $params] = $this->buildSearchWhere($criteria, $fieldMap);
+
+        return $where === []
+            ? $this->getAll($limit, $offset)
+            : $this->queryShown(implode(' AND ', $where), $params, $orderBy, $limit, $offset);
+    }
+
+    /**
      * Las entidades visibles cuyo $column contiene $text (con $fold, comparado ya plegado: sin tildes ni mayúsculas).
      * Lo común de findByName, findByStreet, findByBusinessName y findByBusinessType.
      *

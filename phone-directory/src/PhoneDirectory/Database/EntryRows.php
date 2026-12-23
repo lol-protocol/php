@@ -51,7 +51,7 @@ trait EntryRows
     }
 
     /** @param Row $row */
-    private function rowToEntry(array $row): PhoneDirectoryEntry
+    protected function rowToEntity(array $row): PhoneDirectoryEntry
     {
         $entry = new PhoneDirectoryEntry(
             fullName: RowValues::nullableString($row, 'raw_name') ?? RowValues::string($row, 'full_name'),

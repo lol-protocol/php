@@ -107,3 +107,11 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - ♻️ `SqlDialect` comprueba que el nombre del driver sea texto antes de usarlo; los `@return` de `tableColumns()` y `buildSearchWhere()` y los `@param` de los ejemplos dicen su forma exacta.
 - ⚙️ `phpstan.neon.dist` sube de nivel 8 a 9 (de 44 errores a 0).
 - 🧪 `RowValuesTest`: 5 pruebas. phpunit 817 OK (812 + 5), PHPStan nivel 9 sin errores.
+
+## 🧹 Nombres y repeticiones de `Database/` (ronda 16)
+- ♻️ `SearchCriteria::searchShown()` reemplaza el cuerpo que copiaban los dos `search()` («armar el WHERE; si no hay criterios, `getAll()`; si no, `queryShown()`»).
+- ♻️ `BusinessFinders::findByPhone()` usa `queryShown()` como el de personas, en vez de su SQL propio con `juridical_entities` escrito a mano.
+- 🏷️ `EntryRows::rowToEntry()` pasa a llamarse `rowToEntity()` (es el método que pide `EntityPDODatabase`) y desaparece el envoltorio de `PhoneDirectoryPDODatabase` que solo lo llamaba; `BusinessRows::entityParams()` pasa a `businessParams()`, simétrico a `entryParams()`.
+- 🧽 Siete `@phpstan-import-type` que ya nadie usaba (`Row`, `SqlParams`, `ParseError`) fuera.
+- 🐞 `NameAccessors::getFormattedName()` y `RecordFinalizer::isJuridical()` usaban `empty()`, que trata `"0"` como vacío (el mismo problema que ya se corrigió en `RecordFinalizer` por los puertos); ahora comparan con `''`.
+- 🧪 Sin pruebas nuevas: las 817 existentes cubren la búsqueda, el teléfono y el nombre. PHPStan nivel 9 limpio.

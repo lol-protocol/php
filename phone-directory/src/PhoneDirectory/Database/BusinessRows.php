@@ -32,7 +32,7 @@ trait BusinessRows
     }
 
     /** @return SqlParams */
-    private function entityParams(JuridicalEntity $entity): array
+    private function businessParams(JuridicalEntity $entity): array
     {
         return [
             ':businessName' => $entity->getBusinessName(),

@@ -6,9 +6,6 @@ use PhoneDirectory\PhoneDirectoryCatalog;
 
 /**
  * Recording and taking back a death on an entry (owner only), for PhoneDirectoryPDODatabase.
- *
- * @phpstan-import-type Row from EntityPDODatabase
- * @phpstan-import-type SqlParams from EntityPDODatabase
  */
 trait DeathMarks
 {

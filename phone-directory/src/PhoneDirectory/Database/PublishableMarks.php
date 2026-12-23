@@ -4,9 +4,6 @@ namespace PhoneDirectory\Database;
 
 /**
  * Marking a business publishable and taking the mark back (owner only), for JuridicalEntityPDODatabase.
- *
- * @phpstan-import-type Row from EntityPDODatabase
- * @phpstan-import-type SqlParams from EntityPDODatabase
  */
 trait PublishableMarks
 {
