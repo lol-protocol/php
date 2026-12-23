@@ -36,6 +36,10 @@ _cargar_env
 VPS_RUTA="${VPS_RUTA%/}"
 # «~/chat» es la carpeta personal del VPS; una ruta sin «/» delante parte de ahí, y entre comillas «~» no se expandiría.
 VPS_RUTA="${VPS_RUTA#\~/}"
+# Tiene que ser una carpeta propia: en la personal o en la raíz se mezclaría con lo demás, y el respaldo no la cubriría.
+case "$VPS_RUTA" in
+	""|"/"|"~"|"."|"..") echo "VPS_RUTA debe ser una carpeta propia, como ~/chat-con-libros." >&2; exit 1 ;;
+esac
 _destino="$VPS_USUARIO@$VPS_HOST"
 _ssh="ssh -p $VPS_PUERTO"
 # Los libros propios y los secretos no se suben nunca.
