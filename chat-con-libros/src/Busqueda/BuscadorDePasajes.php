@@ -7,6 +7,7 @@ use ChatLibros\Libros\Libro;
 
 /**
  * Busca en los índices los pasajes que se parecen a una pregunta: en un solo paso, o en dos para un libro largo.
+ * El orden sale de BM25 (Indice::buscarBm25); el coseno solo decide el umbral.
  *
  * @phpstan-import-type Pasaje from Libro
  * @phpstan-import-type Cita from \ChatLibros\Chat\Conversador
@@ -38,7 +39,6 @@ final class BuscadorDePasajes
      * @param float $umbral puntaje coseno mínimo para citar un pasaje
      * @param int $pasajesParaCapitulo en dos pasos: cuántos de los mejores votan por su capítulo
      * @param float $pesoProximidad en dos pasos: cuánto premia que las palabras de la pregunta estén juntas; 0 = no
-     * @param bool $bm25 el orden sale de BM25 (Indice::buscarBm25) y no del coseno, que solo decide el umbral
      */
     public function __construct(
         private readonly Indice $indice,
@@ -47,7 +47,6 @@ final class BuscadorDePasajes
         private readonly float $umbral,
         private readonly int $pasajesParaCapitulo,
         private readonly float $pesoProximidad = 0.0,
-        private readonly bool $bm25 = false,
         private readonly float $pesoCobertura = self::PESO_COBERTURA,
     ) {
     }
@@ -62,31 +61,20 @@ final class BuscadorDePasajes
     public function buscar(array $ideas, int $max, ?array $terminos = null): array
     {
         $terminos ??= self::terminosDe($ideas);
-        if ($this->indiceTexto !== null) {
-            return $this->enDosPasos($this->indiceTexto, $ideas, $terminos, $max);
-        }
-        if ($this->bm25) {
-            return $this->porBm25($ideas, $terminos, $max);
-        }
-        $pasajes = [];
-        foreach ($this->indice->buscar($terminos, $max) as $r) {
-            if ($r['puntaje'] < $this->umbral) {
-                continue;
-            }
-            $pasajes[] = $this->resultado($r['pasaje'], $r['puntaje']);
-        }
-        return $pasajes;
+        return $this->indiceTexto !== null
+            ? $this->enDosPasos($this->indiceTexto, $ideas, $terminos, $max)
+            : $this->enUnPaso($ideas, $terminos, $max);
     }
 
     /**
-     * Búsqueda por párrafos con BM25: se ordena por BM25 y cada pasaje tiene que pasar el umbral con su coseno (el que se
+     * Búsqueda por párrafos: se ordena por BM25 y cada pasaje tiene que pasar el umbral con su coseno (el que se
      * cita es el coseno, que sí está acotado: BM25 solo ordena).
      *
      * @param list<string|list<string>> $ideas
      * @param list<string> $terminos los de todas las ideas, para el coseno
      * @return list<Cita>
      */
-    private function porBm25(array $ideas, array $terminos, int $max): array
+    private function enUnPaso(array $ideas, array $terminos, int $max): array
     {
         $coseno = $this->indice->cosenos($terminos);
         $pasajes = [];
@@ -117,10 +105,10 @@ final class BuscadorDePasajes
         if ($cosenos === [] || max($cosenos) < $this->umbral) {
             return [];
         }
-        $candidatos = $this->candidatos($this->indice, $ideas, max($this->pasajesParaCapitulo, self::CANDIDATOS));
+        $candidatos = $this->indice->buscarBm25($ideas, max($this->pasajesParaCapitulo, self::CANDIDATOS));
         $mejores = array_slice($this->reordenar($this->indice, $candidatos, $ideas), 0, $this->pasajesParaCapitulo);
 
-        $porTexto = $this->candidatos($indiceTexto, $ideas, count($this->unidades));
+        $porTexto = $indiceTexto->buscarBm25($ideas, count($this->unidades));
         $corte = self::CANDIDATOS * 3;
         $porTexto = array_merge(
             $this->reordenar($indiceTexto, array_slice($porTexto, 0, $corte), $ideas),
@@ -135,17 +123,6 @@ final class BuscadorDePasajes
             }
         }
         return $pasajes;
-    }
-
-    /**
-     * Los $k pasajes que más se parecen a los términos en un índice, por BM25 o por coseno.
-     *
-     * @param list<string|list<string>> $ideas
-     * @return list<array{pasaje:int, puntaje:float}>
-     */
-    private function candidatos(Indice $indice, array $ideas, int $k): array
-    {
-        return $this->bm25 ? $indice->buscarBm25($ideas, $k) : $indice->buscar(self::terminosDe($ideas), $k);
     }
 
     /**

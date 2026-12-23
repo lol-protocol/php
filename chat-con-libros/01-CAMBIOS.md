@@ -120,3 +120,7 @@
 - ✅ `pruebas/ejecutar.php` y `EjecutarPruebas.java` · importaciones sin uso y `lineas_de`.
 - ✅ `datos/estaticos/idiomas/` · `mensaje.web.error-carga`: si la lista de libros no carga, la página no tiene textos traducidos que mostrar.
 - ✅ `Dialogo::libro`, `GeneradorDeVectores::lineas` y `Libro::TITULO_POR_DEFECTO` en PHP; en Java, las dos constantes de `Libro`, `Conversador.noEncuentro()` sin pregunta, y `Normalizador.palabras` y `terminos` con idioma.
+
+## Una sola forma de buscar
+- ✅ `BuscadorDePasajes` y `AjustesDeBusqueda` (PHP y Java) · fuera la búsqueda ordenada solo por coseno, que la aplicación nunca activaba, y su interruptor `bm25`. BM25 ordena y el coseno decide si se cita o se calla, como hasta ahora. `Indice::buscar` se queda: con él se calculan los vectores.
+- ✅ `pruebas/secciones/17-cobertura.php` y `PruebasNucleo.java` · adaptadas: ya no hay que pedir BM25. Las de `15-modulos.php`, que pasaban por la búsqueda vieja, prueban ahora la que usa la aplicación.

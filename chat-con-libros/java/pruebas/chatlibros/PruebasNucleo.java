@@ -85,10 +85,10 @@ final class PruebasNucleo {
             unidadesPar.add(new Pasaje("C" + i, String.join(" ", parr.get(i))));
         }
         Indice indicePar = new Indice(parr);
-        List<Conversador.Cita> porBm = new BuscadorDePasajes(indicePar, null, unidadesPar, 0.1, 5, 0.0, true, BuscadorDePasajes.PESO_COBERTURA).buscar(List.of(List.of("alfa"), List.of("beta")), 2);
-        comprobar("por párrafos, con BM25 gana el pasaje que trae las dos palabras y se cita su coseno",
+        List<Conversador.Cita> porBm = new BuscadorDePasajes(indicePar, null, unidadesPar, 0.1, 5, 0.0, BuscadorDePasajes.PESO_COBERTURA).buscar(List.of(List.of("alfa"), List.of("beta")), 2);
+        comprobar("por párrafos gana el pasaje que trae las dos palabras y se cita su coseno",
                 porBm.size() == 2 && porBm.get(0).capitulo().equals("C1") && porBm.get(1).capitulo().equals("C0")
-                        && new BuscadorDePasajes(indicePar, null, unidadesPar, 0.5, 5, 0.0, true, BuscadorDePasajes.PESO_COBERTURA).buscar(List.of(List.of("alfa"), List.of("beta")), 2).size() == 1);
+                        && new BuscadorDePasajes(indicePar, null, unidadesPar, 0.5, 5, 0.0, BuscadorDePasajes.PESO_COBERTURA).buscar(List.of(List.of("alfa"), List.of("beta")), 2).size() == 1);
         Indice sin = new Indice(List.of(List.of("boda", "enlace", "x", "y"), List.of("boda", "carta", "x", "y"), List.of("carta", "x", "y", "z"), List.of("otro", "x", "y", "z")));
         List<List<String>> ideas = List.of(List.of("boda", "enlace"), List.of("carta"));
         List<Indice.Resultado> cubiertos = sin.reordenarPorCobertura(sin.buscarBm25(ideas, 4), ideas, 4.0);
