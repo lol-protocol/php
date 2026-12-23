@@ -42,7 +42,7 @@ class GrupoController extends BaseController
 
         if ($filtros !== []) {
             $canonica = filtrado('grupo', $id, $filtros);
-            if ($canonica !== (string)strtok($_SERVER['REQUEST_URI'] ?? '/', '?')) {
+            if ($canonica !== $this->rutaPedida()) {
                 return $this->redirect($canonica, 301);
             }
         }

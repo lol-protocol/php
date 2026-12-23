@@ -52,7 +52,7 @@ trait Listados
         }
 
         $repo = new RetiroRepository($this->db());
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        if (!$this->esPost()) {
             return view('genealogy/cuenta/retiros', ['pedidos' => $repo->todos()]);
         }
         if (!$this->validateCsrfToken()) {
