@@ -9,10 +9,13 @@ namespace ParsingFbInMas;
  * compararla (palabras plegadas del nombre, año, lugar, parientes con nombre) y una referencia corta. No
  * guarda el perfil entero, así que un archivo grande ocupa una fracción de lo que ocuparía en memoria.
  * Se llena con {@see Cruce::indexar()}.
+ *
+ * @phpstan-type Ficha array{palabras: list<string>, primero: ?string, anio: ?int, lugares: list<string>, parientes: list<string>}
+ * @phpstan-type FichaIndexada array{palabras: list<string>, primero: ?string, anio: ?int, lugares: list<string>, parientes: list<string>, ref: array<string, mixed>}
  */
 final class IndiceCruce
 {
-    /** @var list<array{palabras: list<string>, primero: ?string, anio: ?int, lugares: list<string>, parientes: list<string>, ref: array<string, mixed>}> */
+    /** @var list<FichaIndexada> */
     public array $fichas = [];
 
     /**

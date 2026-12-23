@@ -36,6 +36,7 @@ class InterpolacionYNacimientos(unittest.TestCase):
         esperado = 50 * (0.06 * 1550 + 0.05 * 100 + 0.04 * 276)
         self.assertAlmostEqual(nacimientos([(100, 50.0), (200, 50.0)], {}), esperado)
 
+
 class CargaYCalculo(unittest.TestCase):
     def setUp(self):
         self.rutas = rutas_temporales(self)
@@ -66,7 +67,6 @@ class CargaYCalculo(unittest.TestCase):
         filas = {f["codigo"]: f for f in filas_csv(self.rutas.paises)}
         self.assertEqual(filas["BB"]["poblacion_historica_acumulada"], "")
         self.assertNotEqual(filas["CU"]["poblacion_historica_acumulada"], "")
-
 
     def test_banda_va_del_menor_al_mayor_escenario_y_deshace_el_ajuste_de_america(self):
         shutil.copy(RUTAS.paises, self.rutas.paises)

@@ -24,10 +24,10 @@ final class Idioma
     /** El idioma de los textos cuando no se sabe cuál es el de la persona (el de la mayoría de los libros del repositorio). */
     public const PREDETERMINADO = 'es';
 
-    /** Orden en que se prueban los idiomas al detectar; el primero gana los empates. */
     /** Cuántas formas escritas se recuerdan como máximo (un libro tiene unas decenas de miles distintas). */
     private const MAX_NORMALIZADAS = 200000;
 
+    /** Orden en que se prueban los idiomas al detectar; el primero gana los empates. */
     public const CODIGOS = ['es', 'en', 'fr', 'pt', 'it', 'de', 'ru', 'zh', 'ja'];
 
     /** @var array<string,self> */
@@ -125,9 +125,9 @@ final class Idioma
     // ---- texto ------------------------------------------------------------------------------
 
     /** Minúsculas y sin marcas (ver Plegado). */
-    public function normalizar(string $s): string
+    public function normalizar(string $texto): string
     {
-        return Plegado::plegar($s);
+        return Plegado::plegar($texto);
     }
 
     /**
@@ -136,9 +136,9 @@ final class Idioma
      *
      * @return list<string>
      */
-    public function palabras(string $s): array
+    public function palabras(string $texto): array
     {
-        return array_column($this->formas($s), 0);
+        return array_column($this->formas($texto), 0);
     }
 
     /**
@@ -147,13 +147,13 @@ final class Idioma
      *
      * @return list<array{string,string}> [palabra normalizada, forma escrita]
      */
-    public function formas(string $s): array
+    public function formas(string $texto): array
     {
         // Las palabras se repiten mucho: cada forma escrita se normaliza una sola vez (con tope, por si llega texto de todo tipo).
         if (count($this->normalizadas) > self::MAX_NORMALIZADAS || count($this->raices) > self::MAX_NORMALIZADAS || count($this->cjk) > self::MAX_NORMALIZADAS) {
             $this->normalizadas = $this->raices = $this->cjk = [];
         }
-        preg_match_all('/[\p{L}\p{M}\p{N}]+/u', mb_strtolower($s, 'UTF-8'), $m);
+        preg_match_all('/[\p{L}\p{M}\p{N}]+/u', mb_strtolower($texto, 'UTF-8'), $m);
         $formas = [];
         foreach ($m[0] as $escrita) {
             if ($this->escritura === 'cjk') {
@@ -195,9 +195,9 @@ final class Idioma
      *
      * @return list<string>
      */
-    public function terminos(string $s): array
+    public function terminos(string $texto): array
     {
-        return array_map([$this, 'raiz'], $this->palabras($s));
+        return array_map([$this, 'raiz'], $this->palabras($texto));
     }
 
     /**
@@ -258,6 +258,21 @@ final class Idioma
     public function coma(): string
     {
         return $this->mensaje('separador') . ($this->escritura === 'cjk' ? '' : ' ');
+    }
+
+    /**
+     * «A», «A y B», «A, B y C», con la coma y la «y» de este idioma.
+     *
+     * @param list<string> $elementos
+     */
+    public function enumerar(array $elementos): string
+    {
+        $ultimo = array_pop($elementos);
+        if ($elementos === []) {
+            return $ultimo ?? '';
+        }
+        $espacio = $this->escritura === 'cjk' ? '' : ' ';
+        return implode($this->coma(), $elementos) . $espacio . $this->mensaje('y') . $espacio . $ultimo;
     }
 
     /**

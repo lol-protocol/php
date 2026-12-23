@@ -179,3 +179,11 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 🔐 `Support/Seguridad/AccessPolicy.php` (184 → 94) sigue siendo la misma fachada estática, con las mismas constantes y métodos públicos. Lo del propietario (`esPropietario()`, `configurado()`, `renovar()`, `recordar()`, `marcaDeSesion()`, `sesionValida()`) pasa al trait `AccessPolicy\ComoPropietario` (71) y lo del revisor al trait `AccessPolicy\ComoRevisor` (50). Quedan en la clase las constantes, `tokenValido()`, `credencial()`, `autoriza()`, `marcarPrivada()`, `ocultar()` y `pedirCredenciales()`.
 - 🧭 `Support/Rutas/Router.php` (124 → 72) cede `dispatch()`, `resolve()`, `callController()`, `handleNotFound()` y `handleError()` al trait `Despacho` (70). Los métodos siguen siendo `protected`, así que las pruebas que extienden `Router` los reemplazan igual.
 - 🧪 Sin cambio de comportamiento ni de pruebas.
+
+## ✂️ Cinco archivos más de `src/` bajan de 100 líneas
+- 🗑️ `Repositories/Genealogy/SupresionRepository.php` (123 → 84): `acceso()`, `oculta()`, `resumenLegible()`, `resumen()` y `menciones()` (solo leen) pasan al trait `Supresion\Lecturas` (44); la lista de lo que se borra, al docblock de `Supresion\Constancias` (97), que es donde se anota.
+- 🔗 `Support/Rutas/RegistroDeUrls.php` (117 → 91): `resumen()` pasa al trait `Registro\Resumen` (41), junto a `Forma` y `Archivos`.
+- 🛒 `Controllers/POS/Carrito/Cambios.php` (109 → 79): `quitar()` y `vaciar()` pasan al trait `Carrito\Quitados` (43).
+- 💳 `Controllers/POS/Checkout/Pasos.php` (112 → 64): `confirm()` pasa al trait `Checkout\Confirmacion` (63).
+- ✉️ `Repositories/Genealogy/Supresion/ResumenLegible.php` (108 → 63): las frases que solo cuentan (sucesos, familiares, colecciones y los ayudantes `cantidad()` y `contarPor()`) pasan al trait `Supresion\Frases` (61).
+- 🧪 Sin cambio de comportamiento ni de pruebas.

@@ -8,8 +8,9 @@ from pruebas.fuentes_sinteticas import escribir_fuentes
 
 
 class PrepararDatosDePuntaAPunta(unittest.TestCase):
-    """Tres países: AA está en todas las fuentes; BB no está en OWID y usa la población del Banco
-    Mundial; CC solo está en la población de Gapminder (serie larga, sin población actual).
+    """Seis países: AA está en todas las fuentes; BB no está en OWID y usa la población del Banco
+    Mundial; CC solo está en la población de Gapminder (serie larga, sin población actual);
+    DD y EE, en la serie histórica de OWID (DD desde su poblamiento, EE desde 1800); FF tiene datos en 0.
     """
 
     def setUp(self):

@@ -627,15 +627,16 @@ Lista los países cuyo puntaje se aparta 1,5 puntos o más de lo que predicen su
 tienen datos suficientes (más de uno faltante) quedan fuera. Con los datos actuales, IO e IL siguen
 bien el patrón y no marcan ningún país. IG lo sigue poco (el R² de cada uno está en el informe): el interés
 en la genealogía depende de la cultura y del mercado más que del desarrollo. Por eso marca países
-con mucha tradición genealógica, como China, Corea del Sur, Italia, Portugal y Estados Unidos, y a
-las monarquías del Golfo, donde se puso IG 1 por los registros poco públicos. Esos desvíos están
-justificados en sus comentarios. La lista sirve para revisar, cada vez que cambian los datos, si
+con mucha tradición y buenos registros, como Italia, Portugal, Canadá y Estados Unidos.
+Esos desvíos están justificados en sus comentarios. La lista sirve para revisar, cada vez que cambian los datos, si
 aparece un caso nuevo.
 
 ## Pendientes
 
 1. **Revisar los índices** IG, IO e IL con la persona que decide. La rúbrica es el criterio. Ya
-   se revisaron los que chocaban con los datos (emigrantes, corrupción): Tonga, Comoras, Nauru y
+   se revisaron los 15 IG que más se apartaban de sus datos: China y Corea del Sur bajaron a 4, porque
+   sus registros no están completos en línea, y Baréin, Brunéi, Catar, Kuwait y Omán subieron a 2, como
+   Arabia Saudita. Antes se habían revisado los que chocaban con los emigrantes y la corrupción: Tonga, Comoras, Nauru y
    Palaos subieron de IG, y Albania, Panamá y República Dominicana bajaron a IO 3. En IL,
    cruzado con alfabetización, internet e IDH, Andorra, Arabia Saudita y los Emiratos subieron a 4,
    y Tayikistán bajó a 3. En un segundo repaso (por región), Baréin, Catar, Omán, Kuwait, Polonia y

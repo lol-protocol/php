@@ -60,6 +60,10 @@ comprobar('«Idioma:» manda sobre la detección, y uno que no existe se ignora'
     && Libro::desdeTexto("Language: klingon\n\nThe old man walked slowly to the harbour and the children laughed at him.")->idioma === 'en');
 comprobar('sin título ni autor, los valores por defecto son del idioma del libro', Libro::desdeTexto('The old man walked slowly to the harbour and the children laughed at him.')->titulo === 'Untitled book'
     && Libro::desdeTexto('Der alte Uhrmacher öffnete seinen Laden jeden Morgen und die Kinder lachten über ihn.')->autor === 'unbekannter Autor');
+comprobar('lo que va antes del primer capítulo se cita en el idioma del libro', Libro::desdeTexto('The old man walked slowly to the harbour and the children laughed at him.')->pasajes[0]['capitulo'] === 'Beginning'
+    && Libro::desdeTexto("Idioma: ja\n\n老人は港へ歩いた。")->pasajes[0]['capitulo'] === '冒頭');
+comprobar('todos los perfiles traen «sin-capitulo» y «seccion», con su {n}', array_filter([Idioma::generico(), ...Idioma::todos()],
+    static fn (Idioma $i): bool => $i->mensaje('sin-capitulo') === '' || !str_contains($i->mensaje('seccion'), '{n}')) === []);
 comprobar('una frase que empieza como «Capítulo.» o «Chapters» no abre un capítulo', count(Libro::desdeTexto("Capítulo. Y así se hizo.\n\nChapters of the old book were lost in the village for years and years.")->pasajes) === 2
     && Libro::desdeTexto("Capítulo. Y así se hizo.")->pasajes[0]['capitulo'] === 'Inicio');
 $muestras = [];

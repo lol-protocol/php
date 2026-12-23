@@ -13,7 +13,7 @@ AU,Australia,estado,Oceanía,26.7,315.07,0.958,64610,60461,,96.1,1.6,libre,89.6,
 AT,Austria,estado,Europa,9.12,166.67,0.930,58269,64394,,91.9,4.7,libre,81.6,67,4,5,Archivos eclesiásticos y civiles muy buenos; alemán; RGPD
 AZ,Azerbaiyán,estado,Asia,10.3,92.34,0.789,7295,21311,99.8,90.8,7.8,no libre,26.8,22,2,2,Restricciones a medios y ONG desde 2024; registros soviéticos y civiles de acceso limitado; azerí y ruso
 BS,Bahamas,estado,América,0.401,1.10,0.820,39455,35221,,92.5,0.5,libre,,65,3,4,Inglés; mercado pequeño; sector financiero con regulación estricta
-BH,Baréin,estado,Asia,1.61,3.86,0.899,29717,57820,97.8,100.0,3.6,no libre,24.9,53,1,3,Reino pequeño; árabe e inglés; registros poco públicos; control estatal de internet (no libre según Freedom House)
+BH,Baréin,estado,Asia,1.61,3.86,0.899,29717,57820,97.8,100.0,3.6,no libre,24.9,53,2,3,Reino pequeño; árabe e inglés; registros poco públicos; control estatal de internet (no libre según Freedom House)
 BD,Bangladés,estado,Asia,173.6,1689.02,0.685,2593,8242,79.0,53.4,5.0,parcial,59.9,23,1,3,Mercado enorme; registros civiles en papel; control de redes sociales en episodios de crisis; bengalí
 BB,Barbados,estado,América,0.282,1.85,0.811,26897,19224,,70.4,6.9,libre,,68,3,4,Inglés; mercado pequeño; registros coloniales británicos de buena calidad
 BM,Bermudas,territorio,América,0.065,0.19,,142250,,,,,,,,3,4,Territorio británico de ultramar; archivos de Bermudas con registros coloniales y parroquiales; diáspora en EE. UU. y Canadá; inglés; mercado pequeño; sector financiero muy regulado
@@ -26,7 +26,7 @@ BO,Bolivia,estado,América,12.4,348.70,0.733,4421,9844,95.5,79.7,6.3,parcial,50.
 BA,Bosnia y Herzegovina,estado,Europa,3.16,86.84,0.804,9398,19804,97.0,86.1,50.8,parcial,48.4,33,3,3,"Estructura política fragmentada; registros otomanos, austrohúngaros y civiles; bosnio, croata y serbio"
 BW,Botsuana,estado,África,2.52,13.99,0.731,7650,18932,,57.5,0.7,libre,76.2,57,2,3,Estable y en inglés; población pequeña; pocos registros digitalizados; conectividad limitada
 BR,Brasil,estado,América,212.0,1561.06,0.786,10311,19080,94.8,84.5,1.0,libre,69.2,34,4,3,"Diáspora europea, japonesa y árabe muy grande; registros civiles en buena parte digitalizados; impuestos complejos; portugués"
-BN,Brunéi,estado,Asia,0.463,0.84,0.837,33153,76617,96.1,96.3,10.1,no libre,,60,1,3,Monarquía absoluta con código penal islámico desde 2019; mercado muy pequeño
+BN,Brunéi,estado,Asia,0.463,0.84,0.837,33153,76617,96.1,96.3,10.1,no libre,,60,2,3,Monarquía absoluta con código penal islámico desde 2019; registro civil centralizado y sin acceso abierto en línea (nacimientos desde 1932); mercado muy pequeño
 BG,Bulgaria,estado,Europa,6.76,174.08,0.845,17597,33140,98.3,82.4,18.5,libre,67.1,43,3,4,Registros parroquiales y civiles; diáspora en Turquía y EE. UU.; búlgaro; RGPD
 BF,Burkina Faso,estado,África,23.5,171.95,0.459,982,2482,41.4,28.3,8.7,no libre,37.3,41,1,1,Gobierno militar desde 2022; amplias zonas fuera de control estatal por grupos armados
 BI,Burundi,estado,África,14.0,65.50,0.439,216,829,71.4,8.6,4.1,no libre,21.4,17,1,2,Restricciones a la prensa y a las ONG; crisis económica y de divisas; francés y kirundi
@@ -34,17 +34,17 @@ CV,Cabo Verde,estado,África,0.525,1.90,0.668,5170,9281,88.5,74.7,27.9,libre,76.
 KH,Camboya,estado,Asia,17.6,249.52,0.606,2628,6695,71.9,68.5,4.4,no libre,31,21,2,2,Control político y de medios; litigios sobre tierras; poca infraestructura de pagos; jemer e inglés
 CM,Camerún,estado,África,29.1,170.78,0.588,1830,4871,72.5,46.3,1.4,no libre,27.7,26,2,2,Crisis anglófona en el oeste; restricciones de internet en episodios de protesta; francés e inglés
 CA,Canadá,estado,América,39.7,115.85,0.939,55016,57517,,94.4,3.4,libre,92.4,75,5,5,Registros civiles y de inmigración muy buenos; inglés y francés; leyes de privacidad fuertes (PIPEDA)
-QA,Catar,estado,Asia,3.05,1.13,0.886,75685,116159,97.8,98.1,0.7,no libre,32.4,59,1,3,Muy rico y estable; registros poco públicos; árabe e inglés; control estatal de internet (no libre según Freedom House)
+QA,Catar,estado,Asia,3.05,1.13,0.886,75685,116159,97.8,98.1,0.7,no libre,32.4,59,2,3,Muy rico y estable; registros poco públicos; árabe e inglés; control estatal de internet (no libre según Freedom House)
 TD,Chad,estado,África,20.3,142.00,0.416,981,2641,30.6,12.6,1.4,no libre,15.5,21,1,2,Transición militar desde 2021; inestabilidad; conectividad baja; francés y árabe
 CZ,Chequia,estado,Europa,10.7,273.03,0.915,31828,47510,,87.7,5.4,libre,76.7,56,3,4,Registros parroquiales de buena calidad; diáspora moderada; checo; RGPD
 CL,Chile,estado,América,19.8,163.90,0.878,16659,29564,96.4,95.6,2.2,libre,82.8,63,3,4,Registros civiles digitalizados con buena calidad; diáspora europea grande; español; regulación de datos en revisión
-CN,China,estado,Asia,1419.3,16062.47,0.797,13293,22687,96.7,91.6,0.8,no libre,22.7,43,5,2,"Gran tradición de jiapu, pero cortafuegos, licencias y localización obligatoria de datos; difícil de operar"
+CN,China,estado,Asia,1419.3,16062.47,0.797,13293,22687,96.7,91.6,0.8,no libre,22.7,43,4,2,"Gran tradición de jiapu, pero cortafuegos, licencias y localización obligatoria de datos; difícil de operar"
 CY,Chipre,estado,Europa,1.36,43.72,0.913,38674,52191,98.7,89.6,5.9,libre,75.6,56,3,4,Diáspora griega y británica; partición de facto con el norte sin reconocimiento internacional; griego e inglés; zona euro
 CO,Colombia,estado,América,52.9,1015.76,0.788,7951,18383,95.3,79.3,6.9,libre,70.4,39,3,3,Registros parroquiales y civiles de buena calidad; violencia en zonas rurales; habeas data (Ley 1581); español
 KM,Comoras,estado,África,0.867,2.78,0.603,1858,3516,75.8,32.5,42.4,parcial,30.9,21,2,3,"Pequeño archipiélago; registros civiles precarios; francés y árabe; infraestructura de pagos y conectividad limitadas; 42 % de la población emigrada, sobre todo a Francia"
 CG,Congo,estado,África,6.33,35.43,0.649,2482,6172,,47.3,3.6,no libre,31.1,23,1,2,Régimen con control político fuerte; registros civiles limitados; francés
 KP,Corea del Norte,estado,Asia,26.5,192.69,,,1485,,,0.2,no libre,10.8,15,1,1,"Sanciones de la ONU, EE. UU. y UE; sin internet abierto ni registros accesibles; sin IDH publicado"
-KR,Corea del Sur,estado,Asia,51.7,318.82,0.937,36239,50414,,97.9,3.9,libre,80.1,64,5,5,Tradición de jokbo muy fuerte; registros familiares parcialmente digitalizados; coreano; ley de datos (PIPA) estricta
+KR,Corea del Sur,estado,Asia,51.7,318.82,0.937,36239,50414,,97.9,3.9,libre,80.1,64,4,5,Tradición de jokbo muy fuerte; registros familiares parcialmente digitalizados; coreano; ley de datos (PIPA) estricta
 CI,Costa de Marfil,estado,África,31.9,142.50,0.582,2728,6512,50.0,41.4,3.8,parcial,41.1,45,2,3,Economía estable; francés; registros civiles con poca digitalización; infraestructura de pagos limitada (domina el dinero móvil)
 CR,Costa Rica,estado,América,5.13,96.08,0.833,18853,25980,97.4,87.2,1.0,libre,81.6,58,3,4,Estable; español; pagos internacionales sin fricción; registros civiles digitalizados
 HR,Croacia,estado,Europa,3.88,115.24,0.889,24050,41135,,83.6,21.3,libre,65,47,3,4,"Diáspora grande en Canadá, Chile, Australia y EE. UU.; registros parroquiales; croata; RGPD"
@@ -90,7 +90,7 @@ IN,India,estado,Asia,1450.9,24079.50,0.685,2592,9302,81.7,70.0,1.3,parcial,66.1,
 ID,Indonesia,estado,Asia,283.5,1289.34,0.728,4925,13890,96.0,72.8,1.3,parcial,63,37,2,3,Mercado enorme; registros civiles en proceso de digitalización; regulación de datos (UU PDP) y de plataformas; corrupción alta (índice de Transparencia Internacional por debajo de 35)
 IQ,Irak,estado,Asia,46.0,506.02,0.695,6074,13202,84.1,81.5,5.0,no libre,36.2,26,1,2,Conflictos recientes; control cambiario; registros civiles dispersos; árabe y kurdo
 IR,Irán,estado,Asia,91.6,1331.65,0.799,5190,15912,88.9,85.3,1.9,no libre,23.8,23,2,1,Sanciones amplias de EE. UU. y UE; cortes frecuentes de internet; pagos internacionales casi imposibles; persa
-IE,Irlanda,estado,Europa,5.26,128.37,0.949,112895,115505,,97.2,13.6,libre,90.5,77,5,5,Gran diáspora irlandesa; inglés; sede europea de muchas tecnológicas y de su autoridad de datos
+IE,Irlanda,estado,Europa,5.26,128.37,0.949,112895,115505,,97.2,13.6,libre,90.5,77,5,5,Gran diáspora irlandesa; censos de 1901 y 1911 y registros civiles históricos gratuitos en línea; inglés; sede europea de muchas tecnológicas y de su autoridad de datos
 IM,Isla de Man,territorio,Europa,0.084,1.49,,90015,,,,,,,,4,4,"Dependencia de la Corona británica; registros parroquiales y civiles digitalizados (iMuseum); diáspora en EE. UU., Canadá y Australia; inglés; mercado muy pequeño"
 IS,Islandia,estado,Europa,0.393,5.21,0.972,85863,67177,,98.2,5.9,libre,93.7,77,4,4,Base genealógica nacional (Íslendingabók); muy pequeño; islandés e inglés
 FO,Islas Feroe,territorio,Europa,0.055,0.19,,74175,,,,,,,,4,4,Territorio autónomo de Dinamarca; registros parroquiales daneses en línea; feroés y danés; fuera de la UE; mercado muy pequeño
@@ -107,7 +107,7 @@ KE,Kenia,estado,África,56.4,214.59,0.628,2133,5683,,35.0,1.0,parcial,50.5,32,2,
 KG,Kirguistán,estado,Asia,7.19,96.41,0.720,2515,6576,,92.0,7.5,no libre,42.1,25,1,2,Leyes recientes restrictivas para medios y ONG; ruso y kirguís
 KI,Kiribati,estado,Oceanía,0.135,6.76,0.644,2551,3141,98.6,89.4,4.7,libre,,,1,3,Muy aislado; conexión y pagos limitados; inglés y gilbertés
 XK,Kosovo,entidad disputada,Europa,1.68,25.93,,7027,,,,,,,44,2,3,No reconocido por todos los países y fuera de la ONU; albanés y serbio; usa el euro
-KW,Kuwait,estado,Asia,4.93,21.73,0.852,32856,47777,96.5,100.0,3.4,parcial,38,46,1,4,Estable y solvente; sin registros civiles públicos de acceso abierto; árabe e inglés
+KW,Kuwait,estado,Asia,4.93,21.73,0.852,32856,47777,96.5,100.0,3.4,parcial,38,46,2,4,Estable y solvente; sin registros civiles públicos de acceso abierto; árabe e inglés
 LA,Laos,estado,Asia,7.77,75.76,0.617,2124,8372,75.6,65.6,8.5,no libre,17.7,33,1,2,Partido único; control de internet y de medios; registros poco accesibles; lao
 LS,Lesoto,estado,África,2.34,10.92,0.550,1023,2596,90.5,51.8,10.6,libre,63,37,2,3,Enclave dentro de Sudáfrica; inglés y sesoto; economía dependiente del rand
 LV,Letonia,estado,Europa,1.87,19.79,0.889,23579,38797,99.9,92.7,8.6,libre,72.4,59,3,4,Registros parroquiales alemanes y rusos; letón; fuerte presencia de rusoparlantes; RGPD
@@ -144,7 +144,7 @@ NE,Níger,estado,África,27.0,149.44,0.419,730,1690,35.6,15.6,1.6,parcial,32.9,3
 NG,Nigeria,estado,África,232.7,1243.89,0.560,1084,5593,70.4,41.2,0.9,parcial,41,26,2,3,Gran mercado y diáspora; inseguridad y control cambiario inestable; inglés
 NO,Noruega,estado,Europa,5.58,42.91,0.970,89889,90086,,99.0,2.2,libre,98.1,81,5,5,Registros de la iglesia y censos muy completos; noruego e inglés; RGPD
 NZ,Nueva Zelanda,estado,Oceanía,5.21,9.70,0.938,49432,49084,,93.5,13.0,libre,92.5,83,4,5,Registros británicos y maoríes; inglés; regulación de privacidad madura
-OM,Omán,estado,Asia,5.28,56.96,0.858,20285,37709,97.3,95.3,0.3,no libre,30,55,1,3,Estable; restricciones a contenidos en línea; árabe e inglés; control estatal de internet (no libre según Freedom House)
+OM,Omán,estado,Asia,5.28,56.96,0.858,20285,37709,97.3,95.3,0.3,no libre,30,55,2,3,Estable; sin registros civiles públicos de acceso abierto; restricciones a contenidos en línea; árabe e inglés; control estatal de internet (no libre según Freedom House)
 NL,Países Bajos,estado,Europa,18.2,118.91,0.955,67465,70674,,97.0,3.5,libre,89.6,78,5,5,Archivos de estado civil y de la Compañía de las Indias muy buenos; neerlandés e inglés; RGPD
 PK,Pakistán,estado,Asia,251.3,1558.46,0.544,1479,5439,58.9,57.3,2.8,parcial,43.1,27,2,2,Restricciones de internet y de medios; crisis de divisas; registros civiles limitados; urdu e inglés
 PW,Palaos,estado,Oceanía,0.018,1.45,0.786,18169,15797,100.0,83.9,15.1,libre,,,2,3,Muy pequeño; dependencia de EE. UU.; inglés; registros sin digitalizar; 15 % de la población emigrada; clanes matrilineales

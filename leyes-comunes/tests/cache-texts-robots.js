@@ -10,7 +10,6 @@ export function defineCacheTextsRobots({ fixtures, index, php, skip, live, P }) 
     const site = await startPhpServer(live.pageDir, { router: join(fixtures, "router.php"), env: { FIXTURE_DIR: live.pageDir, ROBOTS: "rules" } });
     const broken = await startPhpServer(live.pageDir, { router: join(fixtures, "router.php"), env: { FIXTURE_DIR: live.pageDir, ROBOTS: "500" } });
     const iso = isolatedCache("laws-robots-");
-    const isolated = iso.dir;
     try {
       const law = (law_name, base, path) => ({ law_name, [P.urlField]: `${base}${path}` });
       const bundle = { [P.bundleKey]: [{ code: "XR", tld: "xr", name: "R", region: "europe", lawCount: 6, laws: [

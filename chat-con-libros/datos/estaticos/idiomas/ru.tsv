@@ -59,6 +59,8 @@ mensaje.estilo.moderno	Современный стиль: я пересказы�
 mensaje.estilo.no-disponible	У этой книги нет таблицы осовременивания (<книга>.modernizar.json), поэтому текст всегда показывается как есть.
 mensaje.sin-titulo	Книга без названия
 mensaje.sin-autor	автор неизвестен
+mensaje.sin-capitulo	Начало
+mensaje.seccion	Раздел {n}
 mensaje.web.titulo	Чат с книгами
 mensaje.web.sub	Задайте вопрос книге. Она отвечает собственными отрывками.
 mensaje.web.libro	Книга

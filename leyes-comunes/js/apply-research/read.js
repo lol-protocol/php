@@ -1,10 +1,10 @@
 // Reading a research file (code,field,value,conf,source) and grouping its facts by country.
 import { readFileSync } from "node:fs";
+import { stripUnconfirmed } from "../dataset.js";
 
 export const RANK = { high: 3, medium: 2, low: 1 };
 const clean = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
 const isUnknown = (value) => !value || /^unknown\b/i.test(value);
-const unmark = (value) => value.replace(/\s*\(unconfirmed\)\s*$/i, "");
 
 /** Parses `code,field,value,conf,source` (quoted values allowed) with `parse`, the csv-parse of the calling project. */
 export function readResearch(path, parse) {
@@ -35,7 +35,7 @@ export function groupFacts(rows, { min = "low" } = {}) {
     }
     if (isUnknown(value) || (RANK[conf] ?? 0) < RANK[min]) continue;
     const before = place.facts.get(r.field);
-    if (!before || RANK[conf] > RANK[before.conf]) place.facts.set(r.field, { value: unmark(value), conf, source: clean(r.source) });
+    if (!before || RANK[conf] > RANK[before.conf]) place.facts.set(r.field, { value: stripUnconfirmed(value), conf, source: clean(r.source) });
   }
   return places;
 }

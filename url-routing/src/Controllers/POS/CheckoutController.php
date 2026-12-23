@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers\POS;
 
 use App\Controllers\BaseController;
+use App\Controllers\POS\Checkout\Confirmacion;
 use App\Controllers\POS\Checkout\Pasos;
 use App\Repositories\POS\ProductoRepository;
 use App\Support\Dominio\Cart;
@@ -18,6 +19,7 @@ use App\Support\Dominio\Cart;
 class CheckoutController extends BaseController
 {
     use Pasos;
+    use Confirmacion;
 
     /** The shipping address is free text: these bound it. */
     private const DIRECCION_MIN = 10;

@@ -59,6 +59,12 @@ if (!Epub::disponible()) {
     comprobar('EPUB 3: no se cuela el script ni el estilo', !str_contains(implode(' ', $textos3), 'alert') && !str_contains(implode(' ', $textos3), 'color'));
     comprobar('EPUB 3: los párrafos cortos se unen con el que sigue, dentro de su capítulo', str_contains($textos3[0] ?? '', 'Corto. Otro corto.')
         && str_ends_with($textos3[1] ?? '', 'Tercera.'));
+    $navConPaginas = str_replace('</body>', '<nav epub:type="page-list"><a href="cap1.xhtml#p1">1</a><a href="texto/cap2.xhtml#p2">27</a></nav></body>',
+        '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><body><nav epub:type="toc"><a href="cap1.xhtml">Capítulo 1: El relojero</a></nav></body></html>');
+    $armar("$tmp/paginas.epub", ['OEBPS/content.opf' => $opf3, 'OEBPS/nav.xhtml' => $navConPaginas, 'OEBPS/cap1.xhtml' => $cap1, 'OEBPS/texto/cap2.xhtml' => $xhtml('<p>Sin encabezado.</p>')]);
+    comprobar('EPUB 3: un número de la lista de páginas no se toma como título de capítulo',
+        array_values(array_unique(array_column(Epub::desdeArchivo("$tmp/paginas.epub")->pasajes, 'capitulo'))) === ['Capítulo 1: El relojero', 'Sección 2']);
+    comprobar('resolver: un enlace que es solo un #fragmento no apunta a ningún archivo', Epub::resolver('OEBPS', '#nota') === null);
     // El idioma de un EPUB: el que dice dc:language, o el que se detecta por el texto.
     $opfIdioma = static fn (string $lengua): string => '<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="2.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>The Clockmaker</dc:title><dc:creator>Jane Doe</dc:creator>'
         . ($lengua !== '' ? "<dc:language>$lengua</dc:language>" : '') . '</metadata><manifest><item id="c1" href="c1.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="c1"/></spine></package>';
@@ -69,6 +75,9 @@ if (!Epub::disponible()) {
     $epubEnIdioma('lengua-rara', 'tlh');
     comprobar('EPUB: el idioma sale de dc:language («en-GB» → en)', Epub::desdeArchivo("$tmp/en-gb.epub")->idioma === 'en');
     comprobar('EPUB: sin dc:language, o con un idioma sin perfil, se detecta por el texto', Epub::desdeArchivo("$tmp/sin-lengua.epub")->idioma === 'en' && Epub::desdeArchivo("$tmp/lengua-rara.epub")->idioma === 'en');
+    $armar("$tmp/sin-capitulos.epub", ['OEBPS/content.opf' => $opfIdioma(''), 'OEBPS/c1.xhtml' => str_replace('<h1>Chapter 1</h1>', '', $capEn)]);
+    comprobar('EPUB: una sección sin título se numera en el idioma del libro, aunque haya que detectarlo',
+        array_column(Epub::desdeArchivo("$tmp/sin-capitulos.epub")->pasajes, 'capitulo') === ['Section 1']);
     comprobar('EPUB: sin autor ni título, los valores por defecto son del idioma', Epub::desdeArchivo("$tmp/en-gb.epub")->titulo === 'The Clockmaker'
         && Libro::armar('', '', [['capitulo' => 'x', 'texto' => 'The old man walked slowly to the harbour and the children laughed at him.']])->autor === 'unknown author');
     comprobar('un EPUB en inglés se contesta en inglés', str_starts_with((new Conversador(Epub::desdeArchivo("$tmp/en-gb.epub")))->responder('Who wrote this book?'), '“The Clockmaker” was written by Jane Doe'));
@@ -262,7 +271,7 @@ comprobar('dos libros a la vez es un error claro, no se ignora el segundo', str_
 $s = $correr("-- $muestra");
 comprobar('«--» deja pasar una ruta que empieza con «-» y los libros normales siguen funcionando', str_contains($s, 'Las horas de Tomás') && str_contains($s, 'codigo=0'));
 
-$textos = static fn (string $html): array => array_column(XhtmlAPasajes::pasajes("<html><body>$html</body></html>", null, 1), 'texto');
+$textos = static fn (string $html): array => array_column(XhtmlAPasajes::pasajes("<html><body>$html</body></html>", null), 'texto');
 comprobar('XHTML: un <br> separa las palabras en vez de pegarlas (verso uno<br/>verso dos)',
     $textos('<p>verso uno<br/>verso dos<br />verso tres</p>') === ['verso uno verso dos verso tres']
     && $textos('<div>línea<br/>otra</div><p><span>a<br/>b</span></p>') === ['línea otra', 'a b']);

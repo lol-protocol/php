@@ -57,6 +57,8 @@ mensaje.estilo.moderno	现代风格：我用现代语言转述，原文放在下
 mensaje.estilo.no-disponible	这本书没有现代化对照表（<书名>.modernizar.json），所以总是按原样显示。
 mensaje.sin-titulo	无题的书
 mensaje.sin-autor	作者不详
+mensaje.sin-capitulo	开头
+mensaje.seccion	第{n}节
 mensaje.web.titulo	与书对话
 mensaje.web.sub	向一本书提问，它会用自己的段落回答。
 mensaje.web.libro	书

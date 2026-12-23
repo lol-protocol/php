@@ -25,8 +25,8 @@ from listado.tablas.columnas import COLUMNAS_PRIORIZACION, COLUMNAS_NIVELES, COL
 from listado.tablas.escenarios import ESCENARIOS_GEN, ESCENARIOS_POS, escenarios_md
 from listado.tablas.formato import comprobar_o_escribir
 from listado.tablas.lectura import anios_tipicos, leer, leer_banda
-from listado.tablas.registros import (fila_genealogia, fila_pos, fila_priorizacion, paises_con_indices,
-                                      registro_de_la_vista)
+from listado.tablas.registros import (CLAVES_SIN_USO_EN_LA_VISTA, fila_genealogia, fila_pos, fila_priorizacion,
+                                      paises_con_indices, registro_de_la_vista)
 from listado.tablas.resumen import readme_con_resumen, resumen_md
 from listado.tablas.textos import tabla_genealogia, tabla_pos
 from listado.tablas.validacion import validar
@@ -41,7 +41,8 @@ def ordenadas(filas):
 def registros_de_la_vista(registros):
     """Los registros con el puntaje y la exclusión de cada escenario, y los índices que se apartan de los datos."""
     marcas = desvios_por_pais(registros)
-    return [{**d, "eg": [[puntaje(d), excluido(d)] for _, puntaje, excluido in ESCENARIOS_GEN],
+    return [{**{k: v for k, v in d.items() if k not in CLAVES_SIN_USO_EN_LA_VISTA},
+             "eg": [[puntaje(d), excluido(d)] for _, puntaje, excluido in ESCENARIOS_GEN],
              "ep": [[puntaje(d), excluido(d)] for _, puntaje, excluido in ESCENARIOS_POS],
              "sg": marcas.get(d["c"], {})} for d in registros]
 

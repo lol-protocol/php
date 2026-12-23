@@ -1,22 +1,18 @@
 """Pruebas de la validación de los CSV, el orden y el texto de las tablas (listado/tablas/)."""
-import csv
 import shutil
 import unittest
 from unittest import mock
 
 import generar_tabla
-from listado.comun import filas_csv
+from listado.comun import escribir_dicts, filas_csv
 from listado.tablas import vista
 from listado.tablas.columnas import COLUMNAS_PAISES, ESCALAS_PAISES, NUMERICAS_PAISES, RANGOS
 from listado.tablas.formato import clave_nombre, si_no, tabla_md
 from listado.tablas.validacion_fila import errores_de_fila
-from pruebas.ayudas import RUTAS, rutas_temporales
+from pruebas.ayudas import RUTAS, proyecto_con_los_csv, rutas_temporales
 
 
 class ValidacionDeFilas(unittest.TestCase):
-    def setUp(self):
-        self.rutas = rutas_temporales(self)
-
     def fila_de_ejemplo(self, **cambios):
         return {**filas_csv(RUTAS.paises)[0], **cambios}
 
@@ -24,16 +20,12 @@ class ValidacionDeFilas(unittest.TestCase):
         return errores_de_fila("x", 2, fila, ESCALAS_PAISES, NUMERICAS_PAISES)
 
     def proyecto_con(self, **cambios):
-        """Rutas de un proyecto temporal con los CSV de verdad y la primera fila de paises.csv cambiada."""
-        shutil.copy(RUTAS.paises_pos, self.rutas.paises_pos)
-        shutil.copy(RUTAS.niveles_lenguas, self.rutas.niveles_lenguas)
-        filas = filas_csv(RUTAS.paises)
+        """Un proyecto temporal con los CSV de verdad y la primera fila de paises.csv cambiada."""
+        rutas = proyecto_con_los_csv(self)
+        filas = filas_csv(rutas.paises)
         filas[0].update(cambios)
-        with self.rutas.paises.open("w", encoding="utf-8", newline="") as f:
-            escritor = csv.DictWriter(f, fieldnames=COLUMNAS_PAISES)
-            escritor.writeheader()
-            escritor.writerows(filas)
-        return self.rutas
+        escribir_dicts(rutas.paises, COLUMNAS_PAISES, filas)
+        return rutas
 
     def test_la_fila_del_proyecto_no_da_errores(self):
         self.assertEqual(self.errores(self.fila_de_ejemplo()), [])
@@ -63,9 +55,7 @@ class ErroresDeEdicion(unittest.TestCase):
     """Descuidos al editar los CSV a mano: generar_tabla debe decir cuál es, no caerse ni dejarlo pasar."""
 
     def error_al_agregar(self, nombre, cambiar):
-        rutas = rutas_temporales(self)
-        for ruta in ("paises", "paises_pos", "niveles_lenguas"):
-            shutil.copy(getattr(RUTAS, ruta), getattr(rutas, ruta))
+        rutas = proyecto_con_los_csv(self)
         ruta = getattr(rutas, nombre)
         lineas = ruta.read_text(encoding="utf-8").splitlines()
         ruta.write_text("\n".join(cambiar(lineas)) + "\n", encoding="utf-8")

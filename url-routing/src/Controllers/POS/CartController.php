@@ -6,6 +6,7 @@ namespace App\Controllers\POS;
 
 use App\Controllers\BaseController;
 use App\Controllers\POS\Carrito\Cambios;
+use App\Controllers\POS\Carrito\Quitados;
 use App\Repositories\POS\ProductoRepository;
 use App\Support\Dominio\Cart;
 
@@ -13,6 +14,7 @@ use App\Support\Dominio\Cart;
 class CartController extends BaseController
 {
     use Cambios;
+    use Quitados;
 
     private function carrito(): Cart
     {

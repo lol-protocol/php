@@ -115,7 +115,7 @@ repositorio, porque la mayoría tiene derechos de autor.
 
 `php bin/chat.php datos/dinamicos/mis-libros/mi.epub` (o elígelo en la web). `src/Libros/Epub.php` lee EPUB 2 y 3: el
 título y el autor salen de sus metadatos, los capítulos de su tabla de contenido (si no la tiene,
-del primer encabezado, y si no, «Sección N»), y cada párrafo es un pasaje; los muy cortos (un
+del primer encabezado, y si no, «Sección N» en el idioma del libro), y cada párrafo es un pasaje; los muy cortos (un
 diálogo de frases de tres palabras) se unen con el siguiente para poder buscarlos. Necesita las
 extensiones `zip` y `dom` de PHP.
 
@@ -478,7 +478,7 @@ Cada cosa está donde se espera, separada por lo que es:
 
 | Carpeta | Qué hay | Cambia con el uso |
 |---|---|---|
-| `src/` | El código PHP, un módulo por carpeta: `Texto/` (idiomas y su raíz, intenciones, plegado, sinónimos, equivalencias, chino y japonés), `Libros/` (libro, texto plano, EPUB y su zip, Gutenberg y sus capítulos, biblioteca y su carpeta, ventanas), `Busqueda/` (índice, buscador, ajustes, términos y su caché con su carpeta segura), `Chat/` (conversador, diálogo, respuestas de reglas), `Estilo/` (paráfrasis, elección de la oración, modernización), `Ia/` (el modo con IA y sus instrucciones), `Web/` (la API, la lista de libros y sus defensas), `Consola/`, `Manifiesto/` (lo que arma `manifiesto.tsv`), `Vectores/` (los vectores de paridad con Java) y `Medicion/` (cuándo acierta una cita en `bin/medir.php`). `Rutas.php` dice dónde están los datos | no |
+| `src/` | El código PHP, un módulo por carpeta: `Texto/` (idiomas y su raíz, intenciones, plegado, sinónimos, equivalencias, mayúsculas, chino y japonés), `Libros/` (libro, texto plano, EPUB y su zip, Gutenberg y sus capítulos, biblioteca y su carpeta, ventanas), `Busqueda/` (índice, buscador, ajustes, términos y su caché con su carpeta segura), `Chat/` (conversador, diálogo, respuestas de reglas), `Estilo/` (paráfrasis, elección de la oración, modernización), `Ia/` (el modo con IA y sus instrucciones), `Web/` (la API, la lista de libros y sus defensas), `Consola/`, `Manifiesto/` (lo que arma `manifiesto.tsv`), `Vectores/` (los vectores de paridad con Java) y `Medicion/` (cuándo acierta una cita en `bin/medir.php`). `Rutas.php` dice dónde están los datos | no |
 | `java/` | El port a Java de la búsqueda (un solo paquete, `chatlibros`) y sus pruebas | no |
 | `bin/` | Los programas de la línea de comandos | no |
 | `web/` | La página y su `api.php` | no |

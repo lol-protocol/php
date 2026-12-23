@@ -58,6 +58,8 @@ mensaje.estilo.moderno	現代語スタイル：現代語で説明し、原文を
 mensaje.estilo.no-disponible	この本には現代語化の表（<本>.modernizar.json）がないため、常にそのまま表示します。
 mensaje.sin-titulo	無題の本
 mensaje.sin-autor	著者不明
+mensaje.sin-capitulo	冒頭
+mensaje.seccion	第{n}節
 mensaje.web.titulo	本とチャット
 mensaje.web.sub	本に質問してください。本の中の一節で答えます。
 mensaje.web.libro	本

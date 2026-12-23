@@ -12,7 +12,7 @@ return [
     'La imagen es marca de agua tenue detrás del texto en clásica, sobria y tipográfica, y no en el cartel' => function (): void {
         conCarpeta(static function (string $dir): void {
             $png = pngDePrueba("$dir/foto.png");
-            foreach (plantillasConAdornos() as $plantilla) {
+            foreach (plantillasConMarcaDeAgua() as $plantilla) {
                 escribirDeEjemplo(['plantilla' => $plantilla, 'imagen' => $png], "$dir/$plantilla");
                 $portada = leer("$dir/$plantilla/portada.svg");
                 contiene($portada, '<g opacity="0.25">', "$plantilla: la imagen va con opacidad 0.25");
@@ -45,7 +45,7 @@ return [
     'El generador avisa si el texto no se lee sobre la marca de agua, y mide con la opacidad del libro' => function (): void {
         conCarpeta(static function (string $dir): void {
             $sinContraste = static fn (Libro $libro): array => array_values(array_filter(Generador::avisos($libro), static fn (string $a): bool => str_contains($a, 'marca de agua')));
-            escribirArchivo("$dir/vector.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>');
+            escribirArchivo("$dir/vector.svg", svgMinimo());
             igual(1, count($sinContraste(libroDeEjemplo(['imagen' => "$dir/vector.svg"]))));
             igual([], $sinContraste(libroDeEjemplo(['plantilla' => 'ilustrada', 'imagen' => "$dir/vector.svg"])));
             if (!function_exists('imagecreatetruecolor')) {

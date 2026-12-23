@@ -63,7 +63,7 @@ final class TextoPlano {
         String autor = "";
         String codigo = "";
         List<Pasaje> pasajes = new ArrayList<>();
-        String capitulo = "Inicio";
+        String capitulo = ""; // abajo se le pone nombre en el idioma del libro
         java.util.Map<String, Integer> vistos = new java.util.HashMap<>();
         List<String> parrafo = new ArrayList<>();
 
@@ -110,6 +110,8 @@ final class TextoPlano {
             }
             idioma = DetectorDeIdioma.detectar(muestra.toString());
         }
+        String sinCapitulo = idioma.mensaje("sin-capitulo");
+        pasajes.replaceAll(p -> p.capitulo().isEmpty() ? new Pasaje(sinCapitulo, p.texto()) : p);
         return new Libro(
                 titulo.isEmpty() ? idioma.mensaje("sin-titulo") : titulo,
                 autor.isEmpty() ? idioma.mensaje("sin-autor") : autor,
