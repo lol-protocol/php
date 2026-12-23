@@ -9,7 +9,7 @@ const { cargar: cargarModulos } = require('./ayudas/modulos.js');
 
 // en el orden de index.html
 const ORDEN = [
-  'visual-puro-ajustes', 'visual-puro-particulas', 'visual-puro-notas', 'visual-puro-forma3d', 'visual-puro-espectro', 'visual-puro',
+  'comun', 'visual-puro-ajustes', 'visual-puro-particulas', 'visual-puro-notas', 'visual-puro-forma3d', 'visual-puro-espectro', 'visual-puro',
   'sesiones-saneado', 'sesiones-favoritos', 'sesiones-historial', 'sesiones-listas', 'sesiones-archivo', 'sesiones',
   'panel-sesiones-ayudas', 'panel-sesiones-favoritos', 'panel-sesiones-historial', 'panel-sesiones-listas', 'panel-sesiones-reproductor', 'panel-sesiones-archivo', 'panel-sesiones',
 ];

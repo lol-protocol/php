@@ -7,15 +7,9 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
+  const { aBytes } = enNode ? require('./comun.js') : raiz.Comun;
 
   const TEMPO_POR_OMISION = 500000; // microsegundos por negra: 120 bpm
-
-  function aBytes(datos) {
-    if (datos instanceof Uint8Array) return datos;
-    if (datos instanceof ArrayBuffer) return new Uint8Array(datos);
-    if (ArrayBuffer.isView(datos)) return new Uint8Array(datos.buffer, datos.byteOffset, datos.byteLength);
-    throw new TypeError('Se esperaba un ArrayBuffer o un Uint8Array');
-  }
 
   function texto(b, desde, largo) {
     let s = '';

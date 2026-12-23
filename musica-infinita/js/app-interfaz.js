@@ -113,9 +113,9 @@
     $('grabar').addEventListener('click', alternarGrabacion);
     $('exportar').addEventListener('click', exportar);
     $('ver-ajustes').addEventListener('click', function () { $('ajustes').hidden = !$('ajustes').hidden; });
-    $('archivo-midi').addEventListener('change', function (e) { AppMusica.cargarArchivos(Array.from(e.target.files)); e.target.value = ''; });
-    $('carpeta-midi').addEventListener('change', function (e) { AppMusica.cargarArchivos(Array.from(e.target.files)); e.target.value = ''; });
-    $('archivo-sf2').addEventListener('change', function (e) { AppMusica.cargarArchivos(Array.from(e.target.files)); e.target.value = ''; });
+    for (const id of ['archivo-midi', 'carpeta-midi', 'archivo-sf2']) {
+      $(id).addEventListener('change', function (e) { AppMusica.cargarArchivos(Array.from(e.target.files)); e.target.value = ''; });
+    }
     $('quitar-sf2').addEventListener('click', AppMusica.quitarSoundFont);
     $('todos').addEventListener('click', function () { AppMusica.marcarTodas(true); });
     $('ninguno').addEventListener('click', function () { AppMusica.marcarTodas(false); });

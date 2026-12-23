@@ -8,6 +8,7 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
+  const { acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
   const VERSION_FORMATO = 1;
   const FORMATO = 'musica-infinita-sesion';
@@ -31,10 +32,6 @@
     texto: 120 * 1024 * 1024, // largo del archivo importado
     minutos: 120,
   };
-
-  function acotar(x, lo, hi) {
-    return x < lo ? lo : x > hi ? hi : x;
-  }
 
   function texto(s, max, porOmision) {
     // sin caracteres de control ni < > (los nombres se muestran en la interfaz)
