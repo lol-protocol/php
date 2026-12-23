@@ -6595,8 +6595,7 @@ const matizar = (hex, azar, luz = 0.025) => variar(hex, azar, { tono: 3, sat: 0.
 
 function elegirPiel(azar, atuendo, opc, etnia) {
   if (opc.piel) return hexDeTono(PIELES, opc.piel, PIEL_POR_DEFECTO);
-  // Ojo: sortea un id distinto para cada piel que compara (no uno solo), así que puede salir la de reserva. Corregirlo cambia la piel de todas las semillas.
-  const hexDe = (ids) => PIELES.find((p) => p.id === azar.elegir(ids))?.hex ?? PIEL_POR_DEFECTO;
+  const hexDe = (ids) => hexDeTono(PIELES, azar.elegir(ids), PIEL_POR_DEFECTO);
   if (etnia) {
     // Una mezcla promedia un tono de cada pueblo, según su peso.
     let acum = null, peso = 0;
