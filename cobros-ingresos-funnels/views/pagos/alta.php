@@ -26,9 +26,7 @@ $hoy = date('Y-m-d');
             <label for="cliente_id">Elegí el cliente que paga</label>
             <select name="cliente_id" id="cliente_id" required>
                 <option value="">Seleccioná un cliente...</option>
-                <?php foreach ($clientes as $c): ?>
-                    <option value="<?= (int) $c['id'] ?>"><?= e($c['nombre']) ?> (<?= e($c['email']) ?>)</option>
-                <?php endforeach; ?>
+                <?= opciones(opciones_de_clientes($clientes)) ?>
             </select>
             <?php if ($clientesTruncados): ?>
                 <p class="nota">Se muestran los primeros <?= ClienteRepository::LIMITE_SELECTOR ?> clientes por nombre. Para registrar el pago de otro, buscalo en <a href="?page=clientes">Clientes</a> y usá «Registrar pago» desde su ficha.</p>
@@ -67,9 +65,7 @@ $hoy = date('Y-m-d');
 
             <label for="metodo">Método</label>
             <select name="metodo" id="metodo" required>
-                <?php foreach (Etiquetas::metodosPago() as $clave => $etiqueta): ?>
-                    <option value="<?= $clave ?>" <?= ($valores['metodo'] ?? '') === $clave ? 'selected' : '' ?>><?= $etiqueta ?></option>
-                <?php endforeach; ?>
+                <?= opciones(Etiquetas::metodosPago(), $valores['metodo'] ?? null) ?>
             </select>
 
             <button type="submit">Registrar pago</button>

@@ -262,6 +262,9 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
   base lo rechazaba. Ahora el formulario vuelve con el mensaje, el desplegable no lo ofrece y no cuenta para el aviso de «hay
   más clientes de los que se muestran».
 
+## Menos repetición en las vistas (23-dic-2026)
+- ♻️ Los desplegables salen de `opciones()` (y `opciones_de_clientes()`), y el enlace «Exportar CSV» de `enlace_csv()`. El HTML no cambia.
+
 ## Una boleta no puede nacer pagada (23-dic-2026)
 - 🐛 Se admitía una boleta de `0,01` o menos (en dinares, desde `0,001`), que por la regla del centavo quedaba «pagada» sin
   ningún pago. Ahora tiene que ser mayor que `0,01`, en el servidor y en el `min` del formulario. Decisión de la persona.

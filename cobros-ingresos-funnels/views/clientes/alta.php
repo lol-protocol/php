@@ -53,9 +53,7 @@ use App\Dominio\Validacion;
 
         <label for="genero">Género</label>
         <select name="genero" id="genero">
-            <?php foreach ($generos as $g): ?>
-                <option value="<?= $g ?>" <?= ($_POST['genero'] ?? '') === $g ? 'selected' : '' ?>><?= $g ?></option>
-            <?php endforeach; ?>
+            <?= opciones(array_combine($generos, $generos), $_POST['genero'] ?? null) ?>
         </select>
 
         <label for="fecha_nacimiento">Fecha de nacimiento</label>
@@ -73,9 +71,7 @@ use App\Dominio\Validacion;
 
         <label for="segmento">Segmento</label>
         <select name="segmento" id="segmento">
-            <?php foreach ($segmentos as $s): ?>
-                <option value="<?= $s ?>" <?= ($_POST['segmento'] ?? '') === $s ? 'selected' : '' ?>><?= $s ?></option>
-            <?php endforeach; ?>
+            <?= opciones(array_combine($segmentos, $segmentos), $_POST['segmento'] ?? null) ?>
         </select>
 
         <label class="casilla" for="sin_restricciones">
