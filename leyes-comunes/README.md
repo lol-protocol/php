@@ -20,6 +20,7 @@ vive aquí una sola vez. Cada script del proyecto queda como un envoltorio que d
 | `js/importer-tests.js` | `tests/importer.test.js` | Pruebas del importador que no necesitan servidor: columnas, anchos de `VARCHAR`, `--yes` y fechas. |
 | `comprobar-copias.js` | el job `copias` de `laws-modules.yml` | Comprueba que las copias que se mantienen idénticas a propósito (ver abajo) lo siguen siendo. Sus pruebas son `comprobar-copias.test.js` (`node --test 'leyes-comunes/*.test.js'`). |
 | `js/run-main.js` | el final de cada `scripts/*.js` | `runMain(import.meta.url, main)`: corre `main` solo si el archivo es el que arrancó Node, y convierte un error en «Error: …» con código 2. |
+| `js/dataset/validate-sources.js`, `js/dataset/check-identity.js` | `scripts/lib/dataset/validate-sources.js` y `check-identity.js` | `createValidateSources({ columns, metaFields, unit })` y `createCheckIdentity({ columns, regions, requiredFields })`: las reglas de `field_sources.csv` y de identidad de cada fila, que eran idénticas salvo la palabra «country» / «jurisdiction». Cada módulo conserva un envoltorio de tres líneas. |
 | `js/cli-args.js` | los `main` de los scripts | `cliArgs(argv)` (posicionales, `option`, `list`, `has`) para la lectura suelta y `parseStrict(argv, defaults, rules)` para la estricta, que falla con `unknown option`. Antes cada script tenía su copia. |
 | `js/build.js` | `scripts/reorganize-by-*.js` | `createBuild({ dataset, bundleKey, unit })`: valida el CSV maestro y escribe lo generado, o con `--check` falla si está desactualizado. Los dos scripts quedan en un envoltorio. |
 | `php/csv.php` | importador, comprobación de la base y caché de textos | `csvReadFile()` / `csvReadRows()` (sin BOM, sin líneas vacías, filas cortas rellenas) y `stripUtf8Bom()`. Su prueba es `csv-php.test.js`. |
@@ -109,7 +110,7 @@ Los archivos de código se mantienen en unas 100 líneas o menos. La carpeta se 
   traits). Mismo patrón: `php/<nombre>.php` reúne lo de `php/<nombre>/`.
 - `data/`: datos estáticos (`hosts-that-refuse-runners.txt`).
 - `tests/`: las pruebas compartidas y sus ayudas (`tests/helpers/`).
-- En la raíz quedan `comprobar-copias.js` (y su prueba), `cli-args.test.js`, `csv-php.test.js` y `robots-parse.test.js`, para que el glob
+- En la raíz quedan `comprobar-copias.js` (y su prueba), `cli-args.test.js`, `csv-php.test.js`, `unconfirmed.test.js` y `robots-parse.test.js`, para que el glob
   `leyes-comunes/*.test.js` de la CI los encuentre.
 
 Los archivos que deben ser idénticos en los dos módulos están en la lista de `comprobar-copias.js`.
