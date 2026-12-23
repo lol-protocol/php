@@ -4,7 +4,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	54	48	Markdown			no	no		n/a	📄
 00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	127	103	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	132	107	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	35	28	Markdown			no	no	📋🔴🟠🟡✅	n/a	📄🔣
 README.md	Phone Directory Parser for Genealogical Records	607	457	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	97	75	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -34,12 +34,12 @@ ports/java/GeoLocation.java	Geographic location with country, zone, city, street
 ports/java/MultiLanguagePhoneDirectoryParser.java	Multi-language phone directory parser (same parsing as the PHP MultiLanguagePhoneDirectoryParser: one-line	267	210	Java		80	sí	no		sí	💬🧪📏
 ports/java/PersonName.java	Parse and decompose personal names into components.	158	124	Java		80	sí	no		sí	💬🧪📏
 ports/java/PhoneDirectoryCatalog.java	Historical phone directory catalog.	60	47	Java		100	sí	no		sí	💬🧪
-ports/java/PhoneDirectoryParser.java	Phone Directory Parser - Java Implementation	49	29	Java		90	sí	no		sí	💬🧪📏
+ports/java/PhoneDirectoryParser.java	Phone Directory Parser - Java Implementation	50	30	Java		100	sí	no		sí	💬🧪
 ports/java/PhoneDirectoryParserTest.java	Dependency-free checks for the Java port: `javac *.java && java PhoneDirectoryParserTest`.	158	111	Java		80	sí	no		es prueba	💬🧪📏
 ports/java/PhonePattern.java	Phone formats, as in the PHP PhonePattern: digit groups, the named exchange of early directories	107	77	Java		100	sí	no		sí	💬🧪
 ports/java/SingleLineEntrySplitter.java	"Splits a single ""NAME ... STREET ... PHONE"" line, the layout most historical directories use: by delimited"	189	147	Java		55	sí	no		no	💬📏
 ports/java/StreetFallback.java	"A street with no street-type word (""9 Wexford Close"", ""8 Clos Saint-Éloi""): the whole line is a house number"	35	24	Java		90	sí	no		sí	💬🧪📏
-ports/java/StreetRules.java	What counts as a street, per language (same rules as the PHP StreetRules): strong (a street word, or a house	191	143	Java		80	sí	no		sí	💬🧪📏
+ports/java/StreetRules.java	What counts as a street, per language (same rules as the PHP StreetRules): strong (a street word, or a house	161	124	Java		80	sí	no		sí	💬🧪📏
 ports/python/phone_directory_parser/__init__.py	Phone Directory Parser - Python implementation.	20	17	Python		65	no	no		no	📏
 ports/python/phone_directory_parser/__main__.py	"Example: `python -m phone_directory_parser` parses a small sample directory into a temporary database."""""""	43	29	Python		90	sí	no		sí	💬🧪📏
 ports/python/phone_directory_parser/catalog.py	"PhoneDirectoryCatalog: the historical directories the project knows about."""""""	81	73	Python		70	no	sí		sí	🗃️🧪
