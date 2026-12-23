@@ -3,8 +3,6 @@ import urllib.parse
 from nucleo.rutas import CATALOGO, REVISION
 
 
-
-
 TAXONOMIA = CATALOGO / "taxonomia.yaml"
 
 

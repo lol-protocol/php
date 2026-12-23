@@ -20087,5 +20087,8 @@ window.DATOS_EDITOR = {
   ],
   "maxBytes": 5242880,
   "maxPixeles": 24000000,
+  "maxLado": 8000,
+  "minAncho": 50,
+  "minAlto": 350,
   "ladoGuardado": 4000
 };

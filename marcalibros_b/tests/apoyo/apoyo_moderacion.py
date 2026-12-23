@@ -7,10 +7,7 @@ import moderacion as mod
 import pytest
 
 
-from nucleo.rutas import RAIZ  # noqa: E402, F401
-
-
-from apoyo_comun import MANIFIESTO, PIEZAS  # noqa: E402, F401
+from apoyo_comun import PIEZAS  # noqa: E402, F401
 
 
 def diseno_de_prueba(ident="ab" * 16, frase="Lee despacio.", autor="Yo", fondo=None, usuario="u1", creado="2026-10-18T09:30:00Z"):

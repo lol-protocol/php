@@ -4,9 +4,10 @@ import shutil
 
 import yaml
 
-import gutenberg_manual as gm  # noqa: E402
+import gutenberg_manual as gm
 
-from nucleo.rutas import CATALOGO, RAIZ, taxonomia  # noqa: E402, F401
+from nucleo.rutas import CATALOGO, taxonomia
+
 CONFIG = taxonomia()
 
 
@@ -67,3 +68,9 @@ def test_filas_invalidas_se_rechazan_y_no_escriben(tmp_path):
                  _fila(autor="x/y", estado="no_disponible")):
         assert gm.aplicar(_csv(tmp_path, [fila]), tax), fila
     assert tax.read_text(encoding="utf-8") == antes
+
+
+def test_el_error_dice_la_fila_real_del_csv_y_se_acepta_el_bom_de_excel(tmp_path):
+    ruta = _csv(tmp_path, [_fila(pieza="gotico-stoker-01"), _fila(pieza="no-existe-01", estado="no_disponible")])
+    ruta.write_text(ruta.read_text(encoding="utf-8"), encoding="utf-8-sig")
+    assert gm.aplicar(ruta, escribir=False) == ["fila 3 (no-existe-01): pieza desconocida"]

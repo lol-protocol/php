@@ -1,4 +1,4 @@
-// Editor: controles.
+// Controles: pestañas, paletas, semilla, subida de la imagen y copia de la receta.
 "use strict";
 function fondo(t) {
   estado.fondo = t;
@@ -21,15 +21,19 @@ $("azar").onclick = function () { estado.semilla = Math.floor(Math.random() * 10
 ["frase", "autor"].forEach(function (id) { $(id).oninput = render; }); $("tono").onchange = render;
 ["zoom", "px", "py"].forEach(function (id) { $(id).oninput = function () { estado[id] = Number(this.value); render(); }; });
 
+var subida = 0;  // la última elegida: si una imagen anterior tarda más en abrirse, se ignora
 $("archivo").onchange = function () {
-  var f = this.files && this.files[0]; ultimo.errorImagen = ""; estado.img = null; $("ajustes-imagen").hidden = true;
+  var f = this.files && this.files[0], turno = ++subida; ultimo.errorImagen = ""; estado.img = null; $("ajustes-imagen").hidden = true;
   if (!f) { render(); return; }
-  function fallo(m) { ultimo.errorImagen = m; $("info-imagen").textContent = m; render(); }
+  function fallo(m) { if (turno !== subida) return; ultimo.errorImagen = m; $("info-imagen").textContent = m; render(); }
   if (["image/jpeg", "image/png", "image/webp"].indexOf(f.type) < 0) return fallo("Solo se aceptan imágenes JPG, PNG o WebP.");
-  if (f.size > MAX_BYTES) return fallo("El archivo pesa más de 5 MB.");
+  if (f.size > MAX_BYTES) return fallo("El archivo pesa más de " + MAX_BYTES / 1048576 + " MB.");
   createImageBitmap(f).then(function (bm) {
-    if (bm.width * bm.height > MAX_PIXELES) return fallo("La imagen supera los 24 megapíxeles.");
-    if (bm.width < 50 || bm.height < 350) return fallo("La imagen es demasiado pequeña (mínimo 50 × 350).");
+    if (turno !== subida) return;
+    if (bm.width * bm.height > MAX_PIXELES) return fallo("La imagen supera los " + MAX_PIXELES / 1e6 + " megapíxeles.");
+    if (Math.max(bm.width, bm.height) > MAX_LADO) return fallo("La imagen mide más de " + MAX_LADO + " píxeles de lado.");
+    if (bm.width < MIN_ANCHO || bm.height < MIN_ALTO) return fallo("La imagen es demasiado pequeña (mínimo " + MIN_ANCHO + " × " + MIN_ALTO + ").");
+    if (anchoMaximo(bm) < MIN_ANCHO) return fallo("La imagen es demasiado alargada: al reducirla no cabe el recorte 1:7.");
     estado.img = { bitmap: bm }; estado.zoom = 1; estado.px = 0.5; estado.py = 0.5; $("zoom").value = 1; $("px").value = 0.5; $("py").value = 0.5;
     $("ajustes-imagen").hidden = false; $("info-imagen").textContent = bm.width + " × " + bm.height + " px. Encuadra la tira con los controles.";
     render();

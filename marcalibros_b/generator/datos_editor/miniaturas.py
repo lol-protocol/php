@@ -5,9 +5,10 @@ from PIL import Image
 
 import editor
 from nucleo.render_raster import a_imagen
+from nucleo.rutas import RAIZ
 from nucleo.escena import CELDA_REVISION, ESCALA_REVISION
 
-from .contenido import COLUMNAS, RAIZ, manifiesto_del_editor
+from .contenido import COLUMNAS, manifiesto_del_editor
 
 
 SPRITES = RAIZ / "editor" / "plantillas"
@@ -17,7 +18,9 @@ def escena_compacta(esc):
     """Primitivas de una escena en forma compacta para la página (sin texto; coordenadas a 0,1 px):
     ["g", arriba, abajo, [[pos, color]…]], ["c", cx, cy, r, color], ["p", color, [x0, y0, x1, y1…]],
     ["v", x0, y0, x1, y1, color, opacidad]."""
-    r = lambda v: round(v, 1)
+    def r(v):
+        return round(v, 1)
+
     salida = []
     for pr in esc.primitivas:
         t = pr["tipo"]
