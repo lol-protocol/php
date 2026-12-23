@@ -704,8 +704,8 @@ src/
                       registrar, editar y anular un pago (`RegistroDePago`, `EdicionDePago`,
                       `AnulacionDePago`), dar de alta, editar y anular una boleta (`AltaDeBoleta`, `EdicionDeBoleta`,
                       `AnulacionDeBoleta`, con su nota de crédito), dar de alta a un cliente y corregir su rango
-                      (`AltaDeCliente`, `CorreccionDeRango`). El controlador lee la
-                      petición y muestra el resultado; cada operación devuelve el mensaje
+                      (`AltaDeCliente`, `CorreccionDeRango`) y anotar la devolución de una nota de crédito
+                      (`DevolucionDeNota`). El controlador lee la petición y muestra el resultado; cada operación devuelve el mensaje
                       del formulario o el destino de la redirección.
   Exportaciones/      cada CSV que se descarga (`CsvDePagos`, `CsvDeBoletas`, `CsvDeCobranza`,
                       `CsvDeCohortes`, `CsvDeFlujoDeCaja`, `CsvDeNotasDeCredito`, `CsvDeTasas`): el nombre del archivo, los encabezados
