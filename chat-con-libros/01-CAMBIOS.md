@@ -94,3 +94,7 @@
 - ✅ `java/src/chatlibros/TextoPlano.java` y `PreparadorDeTerminos.java` · un título con un separador de línea de Unicode, y el orden de los temas, como en PHP.
 - ✅ `datos/estaticos/plegado.tsv` · `ς → σ`: una palabra griega se encuentra igual en mayúsculas y minúsculas, en cualquier versión de PHP.
 - ✅ `bin/chat.php` y `java/src/chatlibros/Chat.java` · se entiende una pregunta escrita en una terminal en Windows-1252.
+
+## Citas cortadas en «Mr.»
+- ✅ `src/Libros/Ventanas.php`, `java/src/chatlibros/Ventanas.java` y `abreviaturas` en `datos/estaticos/idiomas/` · el punto de una abreviatura o de una inicial ya no cierra la oración: en *Pride and Prejudice*, 22 de 300 respuestas terminaban en «Mr.» o parecido. La búsqueda acierta lo mismo (1.200 preguntas: capítulo 1° 986 → 982, 3° 1.140 → 1.144).
+- ✅ `src/Libros/Gutenberg.php` · «_cursiva_» y «--» se limpian al preparar un libro (los ya preparados hay que prepararlos otra vez).
