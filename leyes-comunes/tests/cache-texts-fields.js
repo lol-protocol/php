@@ -1,12 +1,12 @@
-import { before, test } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { isolatedCache } from "./helpers/isolated-cache.js";
 
-/** ctx: what is each module's own (index, index_of, php, run, skip, live, P). */
-export function defineCacheTextsFields({ index, index_of, php, run, skip, live, P }) {
+/** ctx: what is each module's own (index, readIndex, php, run, skip, live, P). */
+export function defineCacheTextsFields({ index, readIndex, php, run, skip, live, P }) {
   test("--field-sources also downloads the per-field URLs of field_sources.csv, once per distinct URL", { skip }, () => {
     const iso = isolatedCache("laws-fields-");
     const isolated = iso.dir;
@@ -42,7 +42,7 @@ export function defineCacheTextsFields({ index, index_of, php, run, skip, live, 
 
       const plain = php([...common], { env });
       assert.match(plain.stdout, /Done: 1 new, 0 updated, 0 unchanged, 0 skipped, 0 failed/); // without the flag: as before
-      assert.equal(index_of(isolated, "xf").length, 1);
+      assert.equal(readIndex(isolated, "xf").length, 1);
 
       const plan = php([...common, "--field-sources", "--dry-run"], { env }).stdout;
       const slug = /\[plan\] xf\/(ley-con-coma--[0-9a-f]{8})\.md/.exec(plan)?.[1];
@@ -54,7 +54,7 @@ export function defineCacheTextsFields({ index, index_of, php, run, skip, live, 
       assert.match(run.stdout, /Done: 2 new, 0 updated, 1 unchanged, 0 skipped, 0 failed/);
       const md = readFileSync(join(isolated, "xf", "texts", `${slug}.md`), "utf-8");
       assert.match(md, new RegExp(`^---\\nsource: ${JSON.stringify(other).replace(/[/.]/g, "\\$&")}\\nlaw: "Ley, con coma \\(protection_type, term\\)"`));
-      assert.equal(index_of(isolated, "xf").length, 3);
+      assert.equal(readIndex(isolated, "xf").length, 3);
 
       // Without the flag the extra files are treated as gone, like any text that left the dataset.
       const back = php([...common], { env });

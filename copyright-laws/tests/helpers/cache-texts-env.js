@@ -62,4 +62,4 @@ after(async () => {
 export const run = (extra = []) => php(["--delay=0", "--timeout=5", "--allow-private-hosts", ...extra], { env: { LAWS_DATA_DIR: dataDir } });
 export const index = (tld) => JSON.parse(readFileSync(join(dataDir, tld, "texts", "index.json"), "utf-8"));
 
-export const index_of = (dir, tld) => JSON.parse(readFileSync(join(dir, tld, "texts", "index.json"), "utf-8"));
+export const readIndex = (dir, tld) => JSON.parse(readFileSync(join(dir, tld, "texts", "index.json"), "utf-8"));

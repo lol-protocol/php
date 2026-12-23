@@ -4,8 +4,8 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { isolatedCache } from "./helpers/isolated-cache.js";
 
-/** ctx: what is each module's own (index, index_of, php, run, skip, live, P). */
-export function defineCacheTextsRegressions({ index, index_of, php, run, skip, live, P }) {
+/** ctx: what is each module's own (index, readIndex, php, run, skip, live, P). */
+export function defineCacheTextsRegressions({ index, readIndex, php, run, skip, live, P }) {
   // Regressions found in review.
   test("switching the format without --force rewrites the file instead of keeping a stale 304", { skip }, () => {
     assert.equal(run(["--only=xa", "--format=txt", "--force"]).status, 0); // start from plain-text copies
@@ -64,7 +64,7 @@ export function defineCacheTextsRegressions({ index, index_of, php, run, skip, l
       assert.match(result.stdout, /\[fail\] xc\/internal {2}refusing to fetch a private address \(127\.0\.0\.1\)/);
       assert.match(result.stdout, /\[fail\] xc\/metadata {2}refusing to fetch a private address \(169\.254\.169\.254\)/);
       assert.doesNotMatch(result.stdout, /xc\/other-scheme/); // not http(s): never even attempted
-      assert.deepEqual(index_of(isolated, "xc").map((e) => e.status), ["error", "error"]);
+      assert.deepEqual(readIndex(isolated, "xc").map((e) => e.status), ["error", "error"]);
       assert.ok(!existsSync(join(isolated, "xc", "texts", "internal.md")));
     } finally {
       iso.remove();

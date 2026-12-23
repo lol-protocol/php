@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { COLUMNS, TRANSLATED_FIELDS, validateRecords } from "../scripts/lib/dataset.js";
-import { errors, records } from "./helpers/data-env.js";
+import { records } from "./helpers/data-env.js";
 
 test("framework data has three states and adequacy is never 'no' for EU/EEA states", () => {
   const row = (code) => records.find((r) => r.country_code === code);
