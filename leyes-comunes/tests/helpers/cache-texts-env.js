@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { hasPhp, startPhpServer } from "./php-server.js";
 
 /**
@@ -12,7 +13,7 @@ import { hasPhp, startPhpServer } from "./php-server.js";
  * `server`, `workDir`, `pageDir` and `dataDir` are set once the fixture server is up: read them inside a test.
  */
 export function createCacheTextsEnv(root, P) {
-  const fixtures = join(root, "tests", "fixtures");
+  const fixtures = fileURLToPath(new URL("../fixtures", import.meta.url));
   const script = join(root, "scripts", "cache-texts.php");
   const php = (args, { input, env: vars } = {}) => spawnSync("php", [script, ...args], { encoding: "utf-8", input, env: { ...process.env, ...vars } });
   const readIndex = (dir, tld) => JSON.parse(readFileSync(join(dir, tld, "texts", "index.json"), "utf-8"));

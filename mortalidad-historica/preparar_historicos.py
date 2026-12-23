@@ -9,15 +9,23 @@ def _columna(fila, prefijo):
     return next(c for c in fila if c.startswith(prefijo))
 
 
-def construir_londres(ruta):
-    """Las filas de londres_muertes.csv: [año, muertes totales, muertes por viruela, estado, fuente]."""
+def _serie_de_owid(ruta, columnas, convertir, fuente):
+    """Las filas [año, *valores, "verificado", fuente] de un CSV de OWID, ordenadas.
+
+    `columnas` son los prefijos de las columnas que se leen y `convertir` pasa el texto de cada una al valor que se
+    guarda; se saltan los años en que falta alguna."""
     filas = []
     for fila in leer_csv(ruta)[1]:
-        viruela, totales = fila[_columna(fila, "Deaths from Smallpox")], fila[_columna(fila, "Deaths from all causes")]
-        if viruela == "" or totales == "":
+        textos = [fila[_columna(fila, prefijo)] for prefijo in columnas]
+        if "" in textos:
             continue
-        filas.append([int(fila["Year"]), int(float(totales)), int(float(viruela)), "verificado", FUENTE_LONDRES])
+        filas.append([int(fila["Year"]), *(convertir(texto) for texto in textos), "verificado", fuente])
     return sorted(filas)
+
+
+def construir_londres(ruta):
+    """Las filas de londres_muertes.csv: [año, muertes totales, muertes por viruela, estado, fuente]."""
+    return _serie_de_owid(ruta, ("Deaths from all causes", "Deaths from Smallpox"), lambda texto: int(float(texto)), FUENTE_LONDRES)
 
 
 def construir_inglaterra(ruta):
@@ -25,13 +33,7 @@ def construir_inglaterra(ruta):
 
     Hasta 1861 la fuente (Wrigley y Schofield) da quinquenios, y el año de cada fila es el primero del quinquenio;
     desde 1862 son anuales (Mitchell) y, desde 2004, de la ONS del Reino Unido."""
-    filas = []
-    for fila in leer_csv(ruta)[1]:
-        natalidad, mortalidad = fila[_columna(fila, "Crude Birth Rate")], fila[_columna(fila, "Crude Death Rate")]
-        if natalidad == "" or mortalidad == "":
-            continue
-        filas.append([int(fila["Year"]), f"{float(natalidad):g}", f"{float(mortalidad):g}", "verificado", FUENTE_INGLATERRA])
-    return sorted(filas)
+    return _serie_de_owid(ruta, ("Crude Birth Rate", "Crude Death Rate"), lambda texto: f"{float(texto):g}", FUENTE_INGLATERRA)
 
 
 def construir_paises(ruta):
