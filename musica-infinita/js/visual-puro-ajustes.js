@@ -7,7 +7,7 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { acotar } = enNode ? require('./comun.js') : raiz.Comun;
+  const { acotar, limpiarTexto } = enNode ? require('./comun.js') : raiz.Comun;
 
   // Rangos permitidos de cada parámetro (lo que acepta la importación y los controles).
   const LIMITES = {
@@ -60,9 +60,7 @@
   /** Un ajuste saneado: los números dentro de sus rangos, la onda entre 0 y 3, el nombre acotado. */
   function validar(p) {
     if (!p || typeof p !== 'object') return null;
-    // se quitan los caracteres de control y los < > del nombre, que se muestra en la interfaz
-    // eslint-disable-next-line no-control-regex
-    const out = { nombre: String(p.nombre == null ? 'Sin nombre' : p.nombre).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 40) || 'Sin nombre' };
+    const out = { nombre: limpiarTexto(p.nombre, 40, 'Sin nombre') };
     for (const k of CLAVES_NUMERICAS) {
       const v = Number(p[k]);
       if (!Number.isFinite(v)) return null;
@@ -75,7 +73,11 @@
     return out;
   }
 
-  /** Mezcla de dos ajustes: k = 0 es a, k = 1 es b. La onda y el caleidoscopio no se interpolan. */
+  /**
+   * Mezcla de dos ajustes: k = 0 es a, k = 1 es b. La onda y el caleidoscopio no se interpolan.
+   * @deprecated Sin uso en la aplicación (visto en diciembre de 2026): el paso de un ajuste a otro lo hace
+   * interpolarPreset(), en visual-milkdrop.js. Se conserva como referencia.
+   */
   function mezclar(a, b, k) {
     const out = { nombre: k < 0.5 ? a.nombre : b.nombre };
     for (const c of CLAVES_NUMERICAS) out[c] = a[c] + (b[c] - a[c]) * k;

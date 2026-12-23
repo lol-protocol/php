@@ -5,6 +5,8 @@
 // (una línea de texto por hecho), para comparar el grafo exacto que arma el sintetizador antes y
 // después de reordenar su código.
 
+const crypto = require('node:crypto');
+
 const PARAMETROS = {
   oscilador: ['frequency', 'detune'],
   fuente: ['playbackRate', 'detune'],
@@ -127,4 +129,9 @@ function motor(registro, ctx, campos, piezas) {
   return Object.assign(m, piezas);
 }
 
-module.exports = { crear: crear, motor: motor };
+/** Un hash corto de todo lo anotado: si no cambia, el grafo de audio es el mismo. */
+function hash(registro) {
+  return crypto.createHash('sha256').update(registro.join('\n')).digest('hex').slice(0, 16);
+}
+
+module.exports = { crear: crear, motor: motor, hash: hash };

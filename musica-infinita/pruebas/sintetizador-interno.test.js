@@ -8,7 +8,6 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const crypto = require('node:crypto');
 const audio = require('./ayudas/audio-falso.js');
 
 globalThis.Comun = require('../js/comun.js');
@@ -45,12 +44,10 @@ function trazar() {
   return { registro: registro, voces: m.voces };
 }
 
-const hash = (registro) => crypto.createHash('sha256').update(registro.join('\n')).digest('hex').slice(0, 16);
-
 test('el grafo de audio de los instrumentos propios no cambia (hash de referencia)', () => {
   const a = trazar();
-  assert.equal(hash(trazar().registro), hash(a.registro), 'dos pasadas iguales dan el mismo grafo');
-  assert.equal(hash(a.registro), '20b0b50314fce0c7');
+  assert.equal(audio.hash(trazar().registro), audio.hash(a.registro), 'dos pasadas iguales dan el mismo grafo');
+  assert.equal(audio.hash(a.registro), '20b0b50314fce0c7');
 });
 
 test('cada instrumento propio deja una voz y todas sus fuentes suenan y se paran', () => {
