@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
-use App\Controllers\Genealogy\ExclusionSolicitud\Avisos;
+use App\Controllers\Genealogy\ExclusionSolicitud\Confirmacion;
 use App\Controllers\Genealogy\ExclusionSolicitud\Cupo;
 use App\Repositories\Genealogy\ExclusionRepository;
 use App\Support\Nucleo\ServiceLocator;
@@ -27,7 +27,7 @@ use App\Support\Web\FormularioPublico;
  */
 class ExclusionSolicitudController extends BaseController
 {
-    use Avisos;
+    use Confirmacion;
     use Cupo;
 
     /** A request a visitor may send per hour (EXCLUSION_MAX_POR_HORA). One hour is RateLimiter::VENTANA_MAXIMA. */

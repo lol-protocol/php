@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy\Retiro;
 
-use App\Support\Datos\Database;
 use App\Support\Nucleo\Tiempo;
 
 /**
@@ -36,7 +35,7 @@ trait Decisiones
             $this->evento($numero, 'recibido', null, $cuando);
 
             return $numero;
-        }, Database::INTENTOS_DE_NUMERO);
+        });
     }
 
     /** The owner's decision ($decision a DECISIONES key) on pedido $numero; false when there is no such pedido. */

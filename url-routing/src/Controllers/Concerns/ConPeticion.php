@@ -71,7 +71,6 @@ trait ConPeticion
         }
 
         header('Allow: ' . implode(', ', $permitidos));
-        http_response_code(405);
         return ErrorPage::page(405, Textos::t('error.405'));
     }
 

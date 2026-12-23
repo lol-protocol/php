@@ -42,8 +42,9 @@ final class Argumentos
                 $accion = 'nuevas';
             } elseif (($texto = Opciones::valor($argumento, 'nota')) !== null) {
                 $nota = trim($texto);
-            } elseif (($numero = Opciones::entero($argumento, 'meses')) !== null) {
-                $meses = $numero;
+            } elseif (($cantidad = Opciones::entero($argumento, 'meses')) !== null) {
+                // Con nombre propio: $numero es el de la solicitud, y --atender=5 --meses=3 cerraría la 3.
+                $meses = $cantidad;
             } else {
                 return self::USO;
             }

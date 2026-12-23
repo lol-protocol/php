@@ -20,16 +20,16 @@ trait Cupo
     /**
      * Null si hay cupo; si no, la respuesta 429 que lo dice.
      *
-     * @param int $porHora lo que vale `EXCLUSION_MAX_POR_HORA` si el entorno no lo cambia
-     * @param int $pendientes lo que vale `EXCLUSION_MAX_PENDIENTES` si el entorno no lo cambia
+     * @param int $maxPorHora lo que vale `EXCLUSION_MAX_POR_HORA` si el entorno no lo cambia
+     * @param int $maxPendientes lo que vale `EXCLUSION_MAX_PENDIENTES` si el entorno no lo cambia
      */
-    private function sinCupo(ExclusionRepository $repo, int $porHora, int $pendientes): ?string
+    private function sinCupo(ExclusionRepository $repo, int $maxPorHora, int $maxPendientes): ?string
     {
-        $sinCupo = $this->sinCupoPorHora('exclusion', 'EXCLUSION_MAX_POR_HORA', $porHora, 'Enviaste varias solicitudes en esta hora. Prueba más tarde.');
+        $sinCupo = $this->sinCupoPorHora('exclusion', 'EXCLUSION_MAX_POR_HORA', $maxPorHora, 'Enviaste varias solicitudes en esta hora. Prueba más tarde.');
         if ($sinCupo !== null) {
             return $sinCupo;
         }
-        $tope = Config::getInt('EXCLUSION_MAX_PENDIENTES', $pendientes);
+        $tope = Config::getInt('EXCLUSION_MAX_PENDIENTES', $maxPendientes);
         if ($repo->pendientesEnTotal() >= $tope) {
             // Without this line nobody would know the form closed: the people it turns away only see a 429.
             Logger::getInstance()->warning('Formulario de exclusión cerrado: la cola llegó a su tope', ['tope' => $tope]);

@@ -13,7 +13,7 @@ use App\Support\Web\FormularioPublico;
  *
  * Part of App\Controllers\Genealogy\RetiroController (its constants and state): it only holds the methods.
  */
-trait Avisos
+trait ErroresDelFormulario
 {
     /**
      * @param array{motivo: string, detalle: string, contacto: string} $valores

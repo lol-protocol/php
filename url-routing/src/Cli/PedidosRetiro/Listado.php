@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Cli\PedidosRetiro;
 
 use App\Repositories\Genealogy\RetiroRepository;
+use App\Support\Nucleo\Tiempo;
 
 /**
  * El listado que sale por cron: los pedidos que esperan, los ocultos que nadie decidió y lo que se depuró.
@@ -32,7 +33,6 @@ final class Listado
             return 0;
         }
 
-        $espera = static fn(int $h): string => $h < 24 ? "{$h} h" : intdiv($h, 24) . ' d ' . ($h % 24) . ' h';
         $tarde = static fn(array $p): bool => $p['horas'] >= $horas;
 
         $vencidos = 0;
@@ -52,7 +52,7 @@ final class Listado
                 $p['tipo'],
                 $p['recurso_id'],
                 RetiroRepository::MOTIVOS[$p['motivo']] ?? $p['motivo'],
-                $espera($p['horas']),
+                Tiempo::duracion($p['horas']),
                 $queda === '' ? '' : "  {$queda}"
             );
         }

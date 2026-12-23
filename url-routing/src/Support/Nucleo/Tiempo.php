@@ -61,13 +61,19 @@ final class Tiempo
     /** Las horas enteras que pasaron desde una marca TIMESTAMP hasta `$ahora`; nunca negativas. */
     public static function horasDesde(string $marca, ?int $ahora = null): int
     {
-        return self::transcurrido($marca, 3600, $ahora);
+        return self::transcurrido($marca, self::HORA, $ahora);
     }
 
     /** Los días enteros que pasaron desde una marca TIMESTAMP hasta `$ahora`; nunca negativos. */
     public static function diasDesde(string $marca, ?int $ahora = null): int
     {
-        return self::transcurrido($marca, 86400, $ahora);
+        return self::transcurrido($marca, self::DIA, $ahora);
+    }
+
+    /** Unas horas como se leen: «5 h», y desde un día «2 d 12 h». */
+    public static function duracion(int $horas): string
+    {
+        return $horas < 24 ? "{$horas} h" : intdiv($horas, 24) . ' d ' . ($horas % 24) . ' h';
     }
 
     private static function atras(string $desplazamiento, string $error, ?int $ahora): int

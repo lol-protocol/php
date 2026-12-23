@@ -107,4 +107,16 @@ class FusionarCliTest extends TestCase
             $this->assertStringContainsString('Uso:', $error);
         }
     }
+
+    public function testWithoutMigrationsItSaysSoLikeTheOtherScripts(): void
+    {
+        $vacia = (string)tempnam(sys_get_temp_dir(), 'fusionar_vacia_');
+        try {
+            [$codigo, , $error] = $this->ejecutarComando('fusionar', ['1', '2'], ['DB_DSN_GENEALOGY' => 'sqlite:' . $vacia]);
+        } finally {
+            array_map('unlink', glob($vacia . '*') ?: []);
+        }
+
+        $this->assertSame([2, "No se pudo leer las personas (¿falta correr bin/migrate.php genealogy?).\n"], [$codigo, $error]);
+    }
 }
