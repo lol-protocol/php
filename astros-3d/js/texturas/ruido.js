@@ -153,6 +153,15 @@
     ];
   }
 
+  // Recorre los píxeles de una textura equirectangular y llama a alPixel(u, v, i): u y v (0 a 1) son el centro del píxel
+  // e i, su número de orden.
+  function recorrerPixeles(ancho, alto, alPixel) {
+    for (let y = 0; y < alto; y++) {
+      const v = (y + 0.5) / alto;
+      for (let x = 0; x < ancho; x++) alPixel((x + 0.5) / ancho, v, y * ancho + x);
+    }
+  }
+
   const API = {
     clamp: clamp,
     suavizar: suavizar,
@@ -164,7 +173,8 @@
     hexARgb: hexARgb,
     rampa: rampa,
     temperaturaARgb: temperaturaARgb,
-    mezclar: mezclar
+    mezclar: mezclar,
+    recorrerPixeles: recorrerPixeles
   };
 
   if (typeof module !== 'undefined' && module.exports) {

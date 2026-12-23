@@ -22,6 +22,18 @@
   const deslizadorVelocidad = document.getElementById('velocidad');
   const textoVelocidad = document.getElementById('velocidad-texto');
 
+  function avisar(texto) {
+    aviso.hidden = false;
+    aviso.textContent = texto;
+  }
+
+  // Sin WebGL2 no hay nada que dibujar: se dice por qué y se quita el lienzo. La lista y la ficha siguen funcionando.
+  function quedarSinLienzo(motivo) {
+    contexto.gl = null;
+    canvas.hidden = true;
+    avisar(motivo);
+  }
+
   // ---------- WebGL ----------
 
   // `contexto.gl` queda en null si el navegador no tiene WebGL2; `perdido` es true mientras se recupera.
@@ -32,9 +44,7 @@
     contexto.gl = null;
   }
   if (!contexto.gl) {
-    aviso.hidden = false;
-    aviso.textContent = 'Este navegador no tiene WebGL2, así que no se pueden dibujar los astros. La ficha de cada uno sigue disponible.';
-    canvas.hidden = true;
+    quedarSinLienzo('Este navegador no tiene WebGL2, así que no se pueden dibujar los astros. La ficha de cada uno sigue disponible.');
   }
 
   // ---------- Estado ----------
@@ -95,8 +105,7 @@
   canvas.addEventListener('webglcontextlost', function (e) {
     e.preventDefault();
     contexto.perdido = true;
-    aviso.hidden = false;
-    aviso.textContent = 'Se perdió el contexto gráfico. Se intentará recuperar solo.';
+    avisar('Se perdió el contexto gráfico. Se intentará recuperar solo.');
   });
   canvas.addEventListener('webglcontextrestored', function () {
     astrosEnGpu.vaciar();   // las texturas del contexto anterior ya no existen: no se liberan, se descartan
@@ -107,7 +116,7 @@
       if (estado.actual) astrosEnGpu.preparar(estado.actual);
       pedirDibujo();
     } catch (err) {
-      aviso.textContent = 'No se pudo recuperar WebGL: ' + err.message;
+      avisar('No se pudo recuperar WebGL: ' + err.message);
     }
   });
 
@@ -162,10 +171,7 @@
     try {
       recursos.inicializar();
     } catch (e) {
-      contexto.gl = null;
-      aviso.hidden = false;
-      aviso.textContent = 'No se pudo preparar WebGL: ' + e.message;
-      canvas.hidden = true;
+      quedarSinLienzo('No se pudo preparar WebGL: ' + e.message);
     }
   }
   seleccionar('tierra');
