@@ -1,6 +1,3 @@
-
-
-
 .compass-container {
     width: 280px;
     height: 280px;
@@ -40,7 +37,7 @@
 
 .needle {
     position: absolute;
-    width: var(--radius);
+    width: 8px;
     height: 120px;
     background: linear-gradient(180deg, var(--color-8), var(--color-7));
     border-radius: 4px;
@@ -48,7 +45,6 @@
     left: 50%;
     transform: translate(-50%, -50%);
     animation: rotateCompass 8s linear infinite;
-    transform-origin: center 75px;
     box-shadow: var(--shadow-sm);
 }
 
@@ -68,4 +64,3 @@
     0% { transform: translate(-50%, -50%) rotate(0deg); }
     100% { transform: translate(-50%, -50%) rotate(360deg); }
 }
-
