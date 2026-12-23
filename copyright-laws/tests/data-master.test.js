@@ -1,7 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { COLUMNS, parseMaster, validateRecords } from "../scripts/lib/dataset.js";
-import { errors, records, validate } from "./helpers/data-env.js";
+import { env } from "./helpers/data-env.js";
+
+const { errors, records, validate } = env;
 
 test("master CSV parses strictly and validates", () => {
   assert.deepEqual(errors, []);

@@ -7,6 +7,9 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { hasPhp, startPhpServer } from "./helpers/php-server.js";
+import { fileURLToPath } from "node:url";
+
+const fixtures = fileURLToPath(new URL("./fixtures", import.meta.url));
 
 /** ctx: the module's own root and dataset, its check-links functions, and its profile (urlField, unit). */
 export function defineCheckLinksCli({ root, skip, urlField, unit, checkUrl, collectUrls, dataset: { COLUMNS, SOURCE_COLUMNS, loadMaster, toCsv } }) {
@@ -14,7 +17,7 @@ export function defineCheckLinksCli({ root, skip, urlField, unit, checkUrl, coll
   let work;
   before(async () => {
     if (!hasPhp) return;
-    server = await startPhpServer(join(root, "tests", "fixtures"), { router: join(root, "tests", "fixtures", "links-router.php") });
+    server = await startPhpServer(fixtures, { router: join(fixtures, "links-router.php") });
     work = mkdtempSync(join(tmpdir(), "laws-links-"));
   });
   after(async () => {
