@@ -131,7 +131,7 @@ los colores originales. Las reglas van acotadas a la clase `icono25d` que lleva 
 ## Regenerar y validar
 
 Los SVG son salida generada, no se editan a mano — se definen en
-`iconos-tools/genealogia.py` y se regeneran con `iconos-tools/build.py`. Ver
+`iconos-tools/genealogia/` y se regeneran con `iconos-tools/build.py`. Ver
 `iconos-tools/README.md` para el generador, el validador y el workflow de CI.
 
 ## Limitaciones conocidas

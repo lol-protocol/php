@@ -35,7 +35,7 @@ reg(tile('ui_settings', 'ink', _sliders))
 reg(tile('ui_menu', 'slate', lambda ic, x, y: ic.mark(f'M{fmt(x - 9.5)} {fmt(y - 7.5)}h19M{fmt(x - 9.5)} {fmt(y)}h19M{fmt(x - 9.5)} {fmt(y + 7.5)}h19', w=3)))
 
 # el yo del árbol genealógico: un disco grande con un punto (sin figura humana, como pide el estilo). Sus medidas son
-# propias (radio 16,5 y punto de 5,1): no siguen las de los nodos de genealogia.py, que son más pequeños
+# propias (radio 16,5 y punto de 5,1): no siguen las de los nodos de genealogia/nodos.py, que son más pequeños
 ic = new('ui_profile')
 ic.solid(Disc(31, 30, 16.5), 'ink', d=4)
 ic.dot(31, 30, 5.1)
