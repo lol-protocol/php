@@ -1,6 +1,6 @@
 // Torso, brazos, piernas, pie, cuello y deformación.
 import { espejo, suavizar, tubo } from '../../nucleo/trazos.js';
-import { lerp, limitar } from '../../nucleo/numeros.js';
+import { girarVector, lerp, limitar, radianes } from '../../nucleo/numeros.js';
 
 /**
  * Mitad derecha del contorno del torso (de la base del cuello a la entrepierna), desplazada `d` hacia afuera.
@@ -92,7 +92,7 @@ export function trazoPierna(M, s, holgura = 0) {
 /** Pie visto de frente; `giro` abre la punta hacia afuera. */
 export function trazoPie(M, s) {
   const { x: xx, y0, y1, ancho, largo, giro } = piernaLado(M, s).pie;
-  const punta = s * largo * Math.tan(((giro ?? 10) * Math.PI) / 180);
+  const punta = s * largo * Math.tan(radianes(giro ?? 10));
   const pts = [
     [xx - ancho * 0.78, y0 - 4],
     [xx - ancho * 0.9, y0 + (y1 - y0) * 0.55],
@@ -109,10 +109,10 @@ export function trazoCuello(M) {
   const { cx, y, w, H } = M;
   const top = y.menton - H * 0.025;
   // El cuello se inclina con la cabeza: la parte de arriba gira alrededor del arranque en los hombros.
-  const ang = ((M.pose.cabeza ?? 0) * Math.PI) / 180;
+  const ang = radianes(M.pose.cabeza ?? 0);
   const girar = (p, peso) => {
-    const a = ang * peso, c = Math.cos(a), n = Math.sin(a), dx = p[0] - cx, dy = p[1] - y.hombro;
-    return [cx + dx * c - dy * n, y.hombro + dx * n + dy * c, p[2]];
+    const [dx, dy] = girarVector([p[0] - cx, p[1] - y.hombro], ang * peso);
+    return [cx + dx, y.hombro + dy, p[2]];
   };
   const pts = [
     girar([cx - w.cuello, top], 1), girar([cx + w.cuello, top, true], 1),
@@ -131,7 +131,7 @@ export function trazoCuello(M) {
  */
 export function deformar(M) {
   const { cx, y, H } = M;
-  const tilt = Math.tan(((M.pose.hombros ?? 0) * Math.PI) / 180);
+  const tilt = Math.tan(radianes(M.pose.hombros ?? 0));
   const sway = (M.pose.columna ?? 0) * H;
   if (Math.abs(tilt) < 1e-6 && Math.abs(sway) < 1e-6) return null;
   const paso = (t) => { const c = limitar(t, 0, 1); return c * c * (3 - 2 * c); };
