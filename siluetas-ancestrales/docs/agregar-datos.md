@@ -66,6 +66,7 @@ E('sierra', 'Pueblo de la sierra', {
 ```
 
 - **`prefijos`** liga la etnia con sus trajes: los atuendos cuyo `id` empieza con alguno de ellos son *propios* de ese pueblo (`sierra-hombre`, `sierra-mujer`). Sin `prefijos`, la etnia usa **cualquier** atuendo de sus `regiones` (más genérico). Cuida que el prefijo no se cuele en el `id` de otro pueblo (por ejemplo `sami` no debe ser prefijo de `samoano-…`).
+- **`epoca`** (`[desde, hasta]`, opcional): de qué años se viste el pueblo si no se pide un año. Ponla solo si sus `regiones` mezclan épocas (sin ella, un niño podría salir medieval y su madre del siglo XX). Tiene que haber traje de niño, de adulto y de mayor, de ambos sexos, en esos años: una prueba lo revisa.
 - `cabellos` es una lista `[id, peso]` (hay repartos hechos en `constructores.js`: `OSC`, `MORENO`, `CLARO`, `MED`, `MESTIZO`), `corpulencia` otra (por defecto, delgada 1, media 4, robusta 1,5) y `barba` la frecuencia de 0 a 1.
 - Pruebas: regiones, pieles, cabellos y peinados existen; la estatura es plausible; la etnia tiene atuendos y **de mujer y de hombre**.
 - Lo estimado por etnia son **promedios aproximados de poblaciones, no reglas sobre una persona**. Dilo en la `nota` cuando haga falta.

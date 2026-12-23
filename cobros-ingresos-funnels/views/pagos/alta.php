@@ -60,7 +60,7 @@ $hoy = date('Y-m-d');
             </select>
 
             <label for="monto">Monto (en <?= e($clienteElegido['moneda_codigo']) ?>)</label>
-            <?= campo_monto($valores['monto'] ?? '') ?>
+            <?= campo_monto($valores['monto'] ?? '', $clienteElegido['moneda_codigo']) ?>
 
             <label for="fecha_pago">Fecha de pago</label>
             <input type="date" name="fecha_pago" id="fecha_pago" required value="<?= e($valores['fecha_pago'] ?? $hoy) ?>">

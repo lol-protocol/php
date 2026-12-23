@@ -51,6 +51,7 @@ class Logger
         }
 
         $timestamp = Tiempo::marca();
+        // A byte that is not UTF-8 (an error message with what a visitor typed) must not erase the whole context.
         $contextStr = !empty($context) ? ' | ' . json_encode($context, JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR) : '';
         $logMessage = "[{$timestamp}] [{$level}] {$message}{$contextStr}\n";
 

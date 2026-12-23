@@ -10,6 +10,7 @@ use App\Repositories\Genealogy\RetiroRepository;
 use App\Repositories\Genealogy\SolicitudRepository;
 use App\Support\Nucleo\Config;
 use App\Support\Nucleo\ServiceLocator;
+use App\Support\Nucleo\Tiempo;
 use App\Support\Web\FormularioPublico;
 
 /**
@@ -79,7 +80,7 @@ class SolicitudController extends BaseController
             return $sinCupo;
         }
         if ($repo->pendientesDe((int)$id) >= Config::getInt('SOLICITUD_MAX_PENDIENTES', self::MAX_PENDIENTES)) {
-            return $this->demasiados('Ya hay varias solicitudes sobre esta persona esperando a que una persona las revise.', 3600);
+            return $this->demasiados('Ya hay varias solicitudes sobre esta persona esperando a que una persona las revise.', Tiempo::HORA);
         }
 
         $numero = $repo->crear((int)$id, $valores['derecho'], $valores['detalle'], $valores['contacto']);

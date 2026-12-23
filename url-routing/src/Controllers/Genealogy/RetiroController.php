@@ -11,6 +11,7 @@ use App\Support\Dominio\FiltroPedidos;
 use App\Support\Nucleo\Config;
 use App\Support\Nucleo\ServiceLocator;
 use App\Support\Nucleo\Textos;
+use App\Support\Nucleo\Tiempo;
 use App\Support\Web\FormularioPublico;
 
 /**
@@ -79,7 +80,7 @@ class RetiroController extends BaseController
             return $sinCupo;
         }
         if ($repo->pendientesDe($tipo, (int)$id) >= Config::getInt('RETIRO_MAX_PENDIENTES', self::MAX_PENDIENTES)) {
-            return $this->demasiados(Textos::t('retiro.limite.pagina'), 3600, $titulo429);
+            return $this->demasiados(Textos::t('retiro.limite.pagina'), Tiempo::HORA, $titulo429);
         }
 
         $numero = $repo->crear($tipo, (int)$id, $valores['motivo'], $valores['detalle'], $valores['contacto'], FiltroPedidos::marcas($valores['detalle']));

@@ -13,6 +13,10 @@ final class Tiempo
 {
     public const FORMATO = 'Y-m-d H:i:s';
 
+    /** Segundos en una hora y en un día: para quien suma o resta a un instante o fija un plazo. */
+    public const HORA = 3600;
+    public const DIA = 86400;
+
     /** Un instante (`$ahora`, o ahora si es null) como el texto de una columna TIMESTAMP. */
     public static function marca(?int $ahora = null): string
     {
