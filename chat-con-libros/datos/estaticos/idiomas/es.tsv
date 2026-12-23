@@ -81,7 +81,6 @@ mensaje.web.coleccion	colección de {n} libros
 mensaje.web.ilegible	no se pudo leer: {motivo}
 mensaje.web.sin-libros	No hay libros: pon un .txt o un .epub en datos/estaticos/ejemplos/ o en datos/dinamicos/mis-libros/ (o una carpeta con varios libros).
 mensaje.web.error	Algo salió mal.
-mensaje.web.error-carga	No pude cargar los libros.
 mensaje.web.etiqueta.reglas	Respuesta por reglas
 mensaje.web.etiqueta.busqueda	Pasajes del libro, sin IA
 mensaje.web.etiqueta.ia	Redactada con IA a partir de pasajes del libro

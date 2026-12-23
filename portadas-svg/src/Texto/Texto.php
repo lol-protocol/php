@@ -39,22 +39,20 @@ final class Texto
      *
      * Con `$equilibrar`, las líneas salen lo más parejas posible en lugar de llenar cada una hasta el
      * borde: un título no acaba con una sola palabra suelta en la última línea.
-     *
-     * @return array{tamano: float, lineas: list<string>}
      */
-    public static function ajustar(string $texto, float $ancho, float $alto, TamanoDeLetra $letra, MedidorDeTexto $medida, float $interlineado, bool $equilibrar = false): array
+    public static function ajustar(string $texto, float $ancho, float $alto, TamanoDeLetra $letra, MedidorDeTexto $medida, float $interlineado, bool $equilibrar = false): AjusteDeParrafo
     {
         $tamanoMax = $letra->max;
         $tamanoMin = $letra->min;
         if (trim($texto) === '') {
-            return ['tamano' => $tamanoMax, 'lineas' => []];
+            return new AjusteDeParrafo($tamanoMax, []);
         }
 
         for ($paso = 0; $tamanoMax - $paso * self::PASO >= $tamanoMin - 1e-9; $paso++) {
             $tamano = $tamanoMax - $paso * self::PASO;
             $lineas = self::envolver($texto, $ancho, $tamano, $medida);
             if (count($lineas) * $tamano * $interlineado <= $alto) {
-                return ['tamano' => $tamano, 'lineas' => $equilibrar ? Equilibrio::de($texto, $ancho, $tamano, $medida, $lineas) : $lineas];
+                return new AjusteDeParrafo($tamano, $equilibrar ? Equilibrio::de($texto, $ancho, $tamano, $medida, $lineas) : $lineas);
             }
         }
 
@@ -66,16 +64,14 @@ final class Texto
             $lineas[] = RecorteConPuntos::de($ultima, static fn (string $linea): bool => $medida->em($linea) * $tamanoMin <= $ancho + 1e-9);
         }
 
-        return ['tamano' => $tamanoMin, 'lineas' => $lineas];
+        return new AjusteDeParrafo($tamanoMin, $lineas);
     }
 
     /**
      * Tamaño para que una sola línea quepa en `ancho`. Cada letra ocupa su ancho según la `MedidorDeTexto` más el
      * `espaciado` entre letras. Si ni al mínimo cabe, la recorta con «…».
-     *
-     * @return array{tamano: float, texto: string}
      */
-    public static function unaLinea(string $texto, float $ancho, TamanoDeLetra $letra, MedidorDeTexto $medida, float $espaciado = 0.0): array
+    public static function unaLinea(string $texto, float $ancho, TamanoDeLetra $letra, MedidorDeTexto $medida, float $espaciado = 0.0): AjusteDeLinea
     {
         $tamanoMax = $letra->max;
         $tamanoMin = $letra->min;
@@ -83,11 +79,11 @@ final class Texto
         $em = $medida->em($texto);
         $tamano = $em > 0 ? min($tamanoMax, ($ancho - $espaciado * $letras) / $em) : $tamanoMax;
         if ($tamano >= $tamanoMin) {
-            return ['tamano' => $tamano, 'texto' => $texto];
+            return new AjusteDeLinea($tamano, $texto);
         }
 
         $cabe = static fn (string $linea): bool => $medida->em($linea) * $tamanoMin + $espaciado * mb_strlen($linea) <= $ancho + 1e-9;
 
-        return ['tamano' => $tamanoMin, 'texto' => RecorteConPuntos::de($texto, $cabe)];
+        return new AjusteDeLinea($tamanoMin, RecorteConPuntos::de($texto, $cabe));
     }
 }
