@@ -53,3 +53,6 @@ for ($i = 0; $i < CacheDeTerminos::MAX_COPIAS + 4; $i++) {
     $cache->guardar(hash('sha256', "otra-$i"), ['temas' => [], 'texto' => [], 'indice' => []]);
 }
 comprobar('guarda como máximo ' . CacheDeTerminos::MAX_COPIAS . ' copias', count(glob("$cacheCarpeta/*.json") ?: []) === CacheDeTerminos::MAX_COPIAS, (string) count(glob("$cacheCarpeta/*.json") ?: []));
+$fuentesQueFaltan = array_filter(CacheDeTerminos::FUENTES, static fn (string $f): bool => !is_file(\ChatLibros\Rutas::raiz() . "/$f"));
+comprobar('la clave de la copia cuenta todo el código que saca los términos, y esos archivos existen', $fuentesQueFaltan === []
+    && array_diff(['src/Texto/Raiz.php', 'src/Texto/Cjk.php', 'src/Busqueda/PreparadorDeTerminos.php'], CacheDeTerminos::FUENTES) === []);

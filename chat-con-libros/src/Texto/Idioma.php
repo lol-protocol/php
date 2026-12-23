@@ -24,10 +24,10 @@ final class Idioma
     /** El idioma de los textos cuando no se sabe cuál es el de la persona (el de la mayoría de los libros del repositorio). */
     public const PREDETERMINADO = 'es';
 
-    /** Orden en que se prueban los idiomas al detectar; el primero gana los empates. */
     /** Cuántas formas escritas se recuerdan como máximo (un libro tiene unas decenas de miles distintas). */
     private const MAX_NORMALIZADAS = 200000;
 
+    /** Orden en que se prueban los idiomas al detectar; el primero gana los empates. */
     public const CODIGOS = ['es', 'en', 'fr', 'pt', 'it', 'de', 'ru', 'zh', 'ja'];
 
     /** @var array<string,self> */
@@ -258,6 +258,21 @@ final class Idioma
     public function coma(): string
     {
         return $this->mensaje('separador') . ($this->escritura === 'cjk' ? '' : ' ');
+    }
+
+    /**
+     * «A», «A y B», «A, B y C», con la coma y la «y» de este idioma.
+     *
+     * @param list<string> $elementos
+     */
+    public function enumerar(array $elementos): string
+    {
+        $ultimo = array_pop($elementos);
+        if ($elementos === []) {
+            return $ultimo ?? '';
+        }
+        $espacio = $this->escritura === 'cjk' ? '' : ' ';
+        return implode($this->coma(), $elementos) . $espacio . $this->mensaje('y') . $espacio . $ultimo;
     }
 
     /**

@@ -137,3 +137,32 @@ $capCorrectos = Aciertos::capitulosCorrectos($libroDePrueba, ['relojero'], $es);
 comprobar('Aciertos: los capítulos que traen la respuesta', $capCorrectos === ['Uno']);
 comprobar('Mayusculas::inicial pone en mayúscula solo la primera letra (con acentos), y el vacío sigue vacío',
     Mayusculas::inicial('élan vital') === 'Élan vital' && Mayusculas::inicial('ñandú') === 'Ñandú' && Mayusculas::inicial('ya Está') === 'Ya Está' && Mayusculas::inicial('') === '');
+
+// Errores que ya pasaron: que no vuelvan
+$carpetaRota = carpeta_temporal('tabla-rota');
+file_put_contents("$carpetaRota/bueno.txt", "Título: Bueno\n\nHola mundo.\n");
+file_put_contents("$carpetaRota/malo.txt", "Título: Malo\n\nHola mundo.\n");
+$errorDeTabla = static function (string $json) use ($carpetaRota): string {
+    file_put_contents("$carpetaRota/malo.modernizar.json", $json);
+    try {
+        new \ChatLibros\Estilo\Modernizador("$carpetaRota/malo.modernizar.json");
+    } catch (\RuntimeException $e) {
+        return $e->getMessage();
+    }
+    return '';
+};
+comprobar('Modernizador: una tabla que no es JSON, o con otra forma, falla con un mensaje que nombra el archivo',
+    str_contains($errorDeTabla('{"palabras": {"mesmo": 3}}'), 'malo.modernizar.json') && str_contains($errorDeTabla('{"palabras": "x"}'), 'malo.modernizar.json')
+    && str_contains($errorDeTabla('{roto'), 'malo.modernizar.json') && $errorDeTabla('{}') === '');
+$errorDeTabla('{roto');
+$listaRota = ListaDeLibros::armar(new \ChatLibros\Libros\Biblioteca($carpetaRota, ['.']), true)['libros'];
+comprobar('ListaDeLibros: una tabla de modernización rota no tumba la lista: solo ese libro sale con su motivo',
+    count($listaRota) === 2 && !isset($listaRota[0]['error']) && str_contains($listaRota[1]['error'] ?? '', 'modernizar.json'));
+comprobar('Idioma::enumerar usa la coma y la «y» de cada idioma, sin espacios en chino', $es->enumerar([]) === '' && $es->enumerar(['A']) === 'A'
+    && $es->enumerar(['A', 'B']) === 'A y B' && $es->enumerar(['A', 'B', 'C']) === 'A, B y C' && Idioma::cargar('zh')->enumerar(['甲', '乙', '丙']) === '甲、乙和丙');
+comprobar('CarpetaDeLibros::sinExtension quita solo .txt y .epub', \ChatLibros\Libros\CarpetaDeLibros::sinExtension('a/Libro.EPUB') === 'a/Libro'
+    && \ChatLibros\Libros\CarpetaDeLibros::sinExtension('v1.2.txt') === 'v1.2' && \ChatLibros\Libros\CarpetaDeLibros::sinExtension('notas.md') === 'notas.md');
+$appJs = (string) file_get_contents(Rutas::raiz() . '/web/app.js');
+comprobar('web/app.js usa los mismos topes de historial que valida el servidor',
+    str_contains($appJs, 'const MAX_TURNOS = ' . \ChatLibros\Chat\Dialogo::MAX_HISTORIAL . ';')
+    && str_contains($appJs, 'const MAX_TURNO = ' . \ChatLibros\Web\HistorialDelCliente::MAX_TURNO . ';'));

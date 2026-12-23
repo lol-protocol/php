@@ -21,7 +21,13 @@ final class CarpetaDeLibros
     {
         return is_dir($ruta)
             ? rtrim($ruta, '/') . '/' . $nombre
-            : (string) preg_replace('/\.(txt|epub)$/i', '', $ruta) . '.' . $nombre;
+            : self::sinExtension($ruta) . '.' . $nombre;
+    }
+
+    /** La ruta o el nombre de un libro sin su .txt o .epub; cualquier otra extensión se queda. */
+    public static function sinExtension(string $ruta): string
+    {
+        return (string) preg_replace('/\.(' . implode('|', self::EXTENSIONES) . ')$/i', '', $ruta);
     }
 
     /** @return list<string> las rutas de los libros de una carpeta, en orden alfabético */
