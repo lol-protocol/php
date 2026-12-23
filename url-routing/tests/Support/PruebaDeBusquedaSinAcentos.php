@@ -30,6 +30,11 @@ abstract class PruebaDeBusquedaSinAcentos extends TestCase
         100013 => 'Čorić',
         100014 => 'Ștefan',
         100015 => 'Haapāla',
+        100016 => "S\u{0326}erban",
+        100017 => 'Ķirsons',
+        100018 => 'Ľuboš',
+        100019 => 'Žilinskįs',
+        100020 => 'Ġużeppi',
     ];
 
     public static function drivers(): array
@@ -60,6 +65,12 @@ abstract class PruebaDeBusquedaSinAcentos extends TestCase
             'č, ć' => ['coric', [100013]],
             'ș' => ['stefan', [100014]],
             'ā' => ['haapala', [100015]],
+            'ș con la coma aparte' => ['serban', [100016]],
+            'ș de un solo carácter encuentra la coma aparte' => ['Șerban', [100016]],
+            'ķ, letón' => ['kirsons', [100017]],
+            'ľ, eslovaco' => ['lubos', [100018]],
+            'į, lituano' => ['zilinskis', [100019]],
+            'ġ, maltés' => ['guzeppi', [100020]],
             'el % no es comodín' => ['%', []],
             'sin coincidencia' => ['zzz', []],
         ];
