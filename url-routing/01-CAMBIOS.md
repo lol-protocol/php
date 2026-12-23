@@ -204,3 +204,9 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 🛡️ El mismo cambio en las guardas que usan el texto entero: `Identificador` (alias, palabra y columna), `Sentencias`, el nombre de sitio de `Respaldo` y la clave pública de `Cifrado`.
 - 🔍 Las rutas no estaban afectadas: el router no decodifica la dirección, así que un `%0A` nunca llega como salto de línea.
 - 🧪 2 pruebas nuevas y 3 casos más en pruebas que ya estaban.
+
+## 🔤 La búsqueda encuentra más apellidos europeos sin escribir sus marcas
+- 🐞 «serban» no encontraba «Șerban» si la coma de la `Ș` venía como marca aparte (texto pegado desde macOS): `U+0326` faltaba en `Repository::MARCAS_COMBINANTES`.
+- 🐞 Faltaban en `Repository::ACENTOS` letras del letón (`ģ ķ ļ ņ`), el eslovaco (`ĺ ľ ŕ`), el lituano (`į`) y el maltés (`ċ ġ`): 20 entradas, contando mayúsculas. El costo por fila con acentos pasa de 10 a 11 µs; el de las demás no cambia.
+- 📝 Las vietnamitas siguen fuera, y `docs/DATABASE.md` dice por qué.
+- 🧪 6 búsquedas más en `BusquedaSinAcentosTest`.
