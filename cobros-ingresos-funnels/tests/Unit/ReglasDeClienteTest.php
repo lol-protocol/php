@@ -6,7 +6,7 @@ namespace App\Tests\Unit;
 
 use App\Dominio\MayoriaDeEdad;
 use App\Dominio\ReglasDeCliente;
-use App\Repositories\ClienteRepository;
+use App\Repositories\Clientes\ClienteRepository;
 use DateTimeImmutable;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;

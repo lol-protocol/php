@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Vista;
 
-use App\Repositories\MonedaRepository;
+use App\Repositories\Catalogos\MonedaRepository;
 
 /**
  * Un numero de una celda de CSV con los decimales que se le piden. EscritorCsv escribe un float suelto con dos (un

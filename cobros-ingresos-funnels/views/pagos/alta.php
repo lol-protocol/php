@@ -4,7 +4,7 @@ use App\Http\Csrf;
 use App\Dominio\Dinero;
 use App\Http\EnvioUnico;
 use App\Vista\Etiquetas;
-use App\Repositories\ClienteRepository;
+use App\Repositories\Clientes\ClienteRepository;
 
 /** @var array $clientes */
 /** @var bool $clientesTruncados */

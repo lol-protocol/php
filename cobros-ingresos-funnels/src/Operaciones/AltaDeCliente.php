@@ -8,9 +8,9 @@ use App\Dominio\ClienteMenorDeEdad;
 use App\Dominio\ReglasDeCliente;
 use App\Dominio\Validacion;
 use App\Http\EnvioUnico;
-use App\Repositories\AuditoriaRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\PaisRepository;
+use App\Repositories\Auditoria\AuditoriaRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Catalogos\PaisRepository;
 use DateTimeImmutable;
 
 /**

@@ -6,9 +6,9 @@ namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
 use App\Vista\Paginacion;
-use App\Repositories\BoletaRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\PagoRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Pagos\PagoRepository;
 
 /**
  * El esqueleto de los listados paginados (Paginacion::consultar) y los dos listados que lo usan y no

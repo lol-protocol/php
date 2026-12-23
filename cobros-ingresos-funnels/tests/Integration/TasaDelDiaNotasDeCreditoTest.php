@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Repositories\IngresosYCobrosRepository;
-use App\Repositories\NotaCreditoRepository;
+use App\Repositories\Reportes\IngresosYCobrosRepository;
+use App\Repositories\Notas\NotaCreditoRepository;
 
 /**
  * La tasa de las notas de crédito; ver TasaDelDiaTest.

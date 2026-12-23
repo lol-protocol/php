@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Http;
 
 use App\Nucleo\Database;
-use App\Repositories\ClienteRepository;
+use App\Repositories\Clientes\ClienteRepository;
 
 /**
  * Migracion 022 por pantalla: la ficha ofrece anonimizar, pide escribir el email, deja el cliente sin nombre/email/ciudad con su plazo para

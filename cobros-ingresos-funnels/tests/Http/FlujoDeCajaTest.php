@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
-use App\Repositories\FlujoDeCajaRepository;
+use App\Repositories\Cartera\FlujoDeCajaRepository;
 use DateTimeImmutable;
 
 /** La pantalla del flujo de caja esperado y su CSV contra la app levantada. Solo lee: no deja nada que borrar. */
