@@ -9,7 +9,7 @@ const assert = require('node:assert/strict');
 const { cargar: cargarModulos } = require('./ayudas/modulos.js');
 
 const ORDEN = [
-  'visual-puro-ajustes', 'visual-puro-particulas', 'visual-puro-notas', 'visual-puro-forma3d', 'visual-puro-espectro', 'visual-puro', 'visual-analizador', 'visual-notas', 'visual-radial', 'visual-3d',
+  'comun', 'visual-puro-ajustes', 'visual-puro-particulas', 'visual-puro-notas', 'visual-puro-forma3d', 'visual-puro-espectro', 'visual-puro', 'visual-analizador', 'visual-notas', 'visual-radial', 'visual-3d',
   'visual-milkdrop', 'visual-shaders', 'visual-milkdrop-gl', 'visualizador',
 ];
 

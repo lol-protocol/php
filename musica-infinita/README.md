@@ -112,6 +112,7 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 |---|---|
 | `index.html`, `css/estilo.css` | La aplicación. |
 | `js/midi.js` | Lectura y escritura de archivos MIDI estándar (SMF): la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/comun.js` | Lo que usan módulos sin relación entre sí: acotar un número, pasar a bytes y leer un archivo que puede venir dañado. |
 | `js/midi-bytes.js` | Lectura de bytes y cabeceras, y el tempo por omisión. |
 | `js/midi-pista.js` | Lectura de una pista y el reloj de ticks a segundos. |
 | `js/midi-lectura.js` | Lectura de un archivo completo: notas emparejadas, tempos y compases. |
@@ -137,6 +138,7 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/baterias.js` | Patrones de batería y su volumen por juego. Solo datos. |
 | `js/progresiones.js` | Progresiones, cadencias, modos de color y rango de la melodía. Solo datos. |
 | `js/patrones.js` | Patrones con que se tocan los acordes, el bajo y el arpegio: la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/patrones-ritmo.js` | El pulso que comparten los tres patrones. |
 | `js/patrones-acordes.js` | El patrón de los acordes. |
 | `js/patrones-bajo.js` | El patrón del bajo. |
 | `js/patrones-arpegio.js` | El patrón del arpegio. |
