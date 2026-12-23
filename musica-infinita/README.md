@@ -166,6 +166,7 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/sintetizador.js` | Motor de Web Audio: el constructor (cadena de mezcla, reverberación, eco, nivelador y limitador) y la API; junta los módulos de abajo. Solo navegador. |
 | `js/sintetizador-config.js` | Configuración de cada canal y ajustes del nivelador. |
 | `js/sintetizador-canales.js` | Canales, volumen, tempo y el paso de cada evento a su voz. |
+| `js/sintetizador-timbres.js` | Los timbres de los instrumentos sostenidos (cuerdas, pad, coro, órgano…) y la envolvente de cada uno. |
 | `js/sintetizador-interno.js` | Instrumentos propios (percutidos en caché y sostenidos) y la batería. |
 | `js/sintetizador-sf.js` | Tocar con una SoundFont: muestras, LFO, envolventes y precarga. |
 | `js/visual-puro.js` | Lo que las visualizaciones calculan sin dibujar: la API pública, que junta las piezas de abajo. Navegador y Node. |
