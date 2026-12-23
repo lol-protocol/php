@@ -29,12 +29,6 @@ final class Pinterest extends Analizador
     protected function extraer(array $d, ?string $url): array
     {
         // «Ana Ejemplo (anaejemplo) - Perfil | Pinterest»
-        [$nombre, $usuario] = self::nombreYUsuario($d['meta']['og:title'] ?? ($d['titulo'] ?? null), '\w{3,30}', false);
-
-        return [
-            'usuario' => $usuario ?? $this->usuarioDeRuta($url),
-            'nombre' => $nombre,
-            'descripcion' => $d['meta']['og:description'] ?? null,
-        ];
+        return self::perfilDeTitulo(self::titulo($d), self::descripcion($d), $this->usuarioDeRuta($url), '\w{3,30}', false);
     }
 }

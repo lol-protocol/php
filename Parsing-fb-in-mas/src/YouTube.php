@@ -32,7 +32,7 @@ final class YouTube extends Analizador
         return [
             'usuario' => self::usuarioConArroba($url),
             'nombre' => $d['meta']['og:title'] ?? ($d['persona']['nombre'] ?? null),
-            'descripcion' => $d['meta']['og:description'] ?? null,
+            'descripcion' => self::descripcion($d),
         ];
     }
 }
