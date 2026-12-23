@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 /**
  * Compara la base que llenó import_database.php con el CSV maestro, fila por fila y columna por columna
  * (acentos incluidos), y falla con la primera diferencia que encuentre. Lo comparten privacy-laws/ y
@@ -11,6 +13,7 @@
  * Conexión: DB_HOST, DB_PORT, DB_USER, DB_PASSWORD (las mismas del importador).
  */
 require_once __DIR__ . '/csv.php';
+require_once __DIR__ . '/database.php';
 require __DIR__ . '/database-check/settings.php';
 require __DIR__ . '/database-check/read-csv.php';
 require __DIR__ . '/database-check/compare-master.php';
@@ -18,7 +21,7 @@ require __DIR__ . '/database-check/compare-side.php';
 
 $module = basename(MODULE_DIR);
 $settings = checkSettings($module);
-$pdo = checkConnect($settings);
+$pdo = connectDatabase($settings['db']);
 ['headers' => $headers, 'expected' => $expected, 'codes' => $codes] = readMasterCsv(MODULE_DIR . '/' . $settings['csv']);
 
 $problems = [];

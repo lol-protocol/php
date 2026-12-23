@@ -28,21 +28,19 @@ final class TablasDelModelo implements Comprobacion
         if ($tablas === []) {
             return Resultado::error('modelo_vacio', ['docs/02, §3: no se encontró ninguna tabla']);
         }
-        $conPlazo = $modelo->tablasConPlazo();
-
         return Resultado::segun('tablas', [
-            ...Diferencias::entre(
-                $tablas,
-                $conPlazo,
-                '`%s` está en docs/02, §3 pero no tiene plazo en docs/01, §10',
-                '`%s` tiene plazo en docs/01, §10 pero no está en docs/02, §3',
-            ),
-            ...Diferencias::entre(
-                $tablas,
-                $modelo->tablasEnRegistro(),
-                '`%s` está en docs/02, §3 pero no aparece en el registro de docs/06, §1',
-                '`%s` está en el registro de docs/06, §1 pero no está en docs/02, §3',
-            ),
+            ...self::comparar($tablas, $modelo->tablasConPlazo(), 'la tabla de plazos de docs/01, §10'),
+            ...self::comparar($tablas, $modelo->tablasEnRegistro(), 'el registro de docs/06, §1'),
         ]);
+    }
+
+    /**
+     * @param list<string> $delModelo
+     * @param list<string> $otras
+     * @return list<string>
+     */
+    private static function comparar(array $delModelo, array $otras, string $donde): array
+    {
+        return Diferencias::entre($delModelo, $otras, "`%s` está en docs/02, §3 pero no en $donde", "`%s` está en $donde pero no en docs/02, §3");
     }
 }

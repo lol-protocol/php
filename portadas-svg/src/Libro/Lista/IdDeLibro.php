@@ -39,7 +39,7 @@ final class IdDeLibro
     /** El `id` que trae una fila: solo letras minúsculas sin tilde, cifras y guiones. */
     public static function valido(string $valor): string
     {
-        return preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/D', $valor) === 1 && strlen($valor) <= self::MAXIMO
+        return Nombres::esSlug($valor) && strlen($valor) <= self::MAXIMO
             ? $valor
             : throw new \InvalidArgumentException("'id' debe llevar solo letras minúsculas sin tilde, cifras y guiones (hasta " . self::MAXIMO . " caracteres), no «{$valor}».");
     }

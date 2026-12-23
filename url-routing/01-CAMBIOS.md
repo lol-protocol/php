@@ -129,7 +129,7 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `RetiroRepositoryTest` (346) → cuatro, sobre `PruebaDeRetiroRepository`; `AccesoDelPropietarioTest` (340) → cuatro; `PersonaCliTest` (334) → cuatro, sobre `PruebaDePersonaCli`.
 - 🧪 Las cinco conservan sus 72 pruebas y 961 aserciones; la suite completa (1.652 sobre el `master` de ahora) y PHPStan 2.1 pasan. Ninguna clase nueva pasa de 125 líneas (la mayoría, de 100).
 
-## 🧱 Las pruebas más largas, por tema (ronda 12)
+## 🧱 Las pruebas más largas, por tema (ronda 17)
 - ♻️ `PagesTest` (370) → cinco (páginas, direcciones, errores, marcas para buscadores y cabecera). Se quitó su comentario «people who may be alive», que hablaba de pruebas que ya viven en `PersonasVivas*Test`.
 - ♻️ `AccessPolicyTest` (296) → cuatro, sobre `PruebaDeAccessPolicy`; `RateLimiterTest` (268) → cuatro, sobre `PruebaDeRateLimiter`; `CarritoTest` (290) → cuatro.
 - 🧪 Las cinco conservan sus 72 pruebas y 961 aserciones; la suite completa (1.652 sobre el `master` de ahora) y PHPStan 2.1 pasan.
@@ -159,3 +159,94 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 🔗 El pie de toda página de persona que existe (visible, enmascarada, retirada o excluida: todas dan 200) lleva «Pedir que no se muestre esta persona» → `/q/{id}/`. Es el mismo enlace en todas, así que su presencia no delata cuáles están excluidas. No sale en una página que no existe, en la portada ni para el propietario (decide desde `/x/`). Decidido por la persona a cargo: pie de las páginas de persona, no una página de ayuda aparte.
 - 🌐 Texto nuevo `layout.pedir_exclusion` en `spa` y `eng`; la plantilla (`genealogy/_layout.php` y `_layout.php`) lo pinta tras «Pedir ver, corregir o borrar mis datos».
 - 🧪 `ExclusionEnlaceTest` (3 pruebas): el enlace sale igual en una persona libre y en una excluida (200 las dos, y de la excluida no sale su nombre), y no sale en un 404, en la portada ni para el propietario. Quitar el enlace o la condición del propietario hace fallar la prueba.
+
+## ✂️ Cuatro archivos de `src/` bajan de 100 líneas
+- 🔒 `Support/Privacidad.php` (124 → 100): la regla de lo que ve cada quien pasa al docblock de `Vistas`, y la explicación de `porFila()` al de `Causas::existePersona()`, donde se usa. `Causas` (116 → 80) cede «oculta / visible / retirada / excluida» al trait nuevo `Ocultas` (60). `Vistas` (103 → 69) deja `sucesos()` y `registros()` en `VistasDeSucesos` (72).
+- 👤 `Controllers/Genealogy/Cuenta/Solicitudes.php` (109 → 63) cede la entrega con clave y la simulación de una corrección a `AccionesDeSolicitud` (63).
+- 🗑️ `Repositories/Genealogy/Retiro/Mantenimiento.php` (108 → 75) cede `avisarNuevos()` al trait nuevo `Avisos` (48).
+- 🧪 Sin cambio de comportamiento: la única prueba que se toca es `PrivacidadSinAtajosTest`, cuya lista de sitios que leen las tablas reales ahora nombra `VistasDeSucesos.php` (4 lecturas) en vez de contarlas en `Vistas.php`. Las mismas 1655 pruebas (14058 aserciones: dos más, por la fila nueva de esa lista).
+
+- 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
+
+## 🧰 Consola, aciertos de rutas y el marco de las páginas en partes (ronda 17)
+- ✨ `App\Cli\Consola` (`error()`, `salir()`, `oUso()`, `baseNoLista()`): lo que los scripts de `bin/` y las clases de `src/Cli/` decían a mano cuando algo salía mal (`fwrite(STDERR, …)` seguido de `return N` o `exit(N)`, 28 veces; el bloque «si `Argumentos::leer()` devolvió texto, escríbelo y sal con 2», 4 veces; el aviso «falta correr bin/migrate.php», 4 veces). Los códigos 1 (no se pudo) y 2 (uso o base no lista) tienen nombre: `Consola::FALLO` y `Consola::USO`.
+- ♻️ `Routing/ResolvesActions::acierto()`: las tres estrategias de rutas (`ByLength`, `Place`, `Reserved`) terminaban igual (resolver la acción, devolver null si no existe, armar controlador, método y parámetros); ahora es una línea cada una.
+- ♻️ `resources/views/_layout.php` (150 → 80 líneas) reparte lo que nunca cambia en `_partials/estilos.php`, `datos-estructurados.php` y `barra.php`. El HTML sale igual: se pidieron 82 direcciones de los dos sitios a `master` y a esta rama y los cuerpos coinciden byte a byte, salvo la ficha CSRF, que es aleatoria en cada petición.
+- 🧪 `ConsolaTest` (4 pruebas, en un proceso aparte). `bin/` se comparó con `master` en 71 invocaciones (más las de base no lista), con un control negativo que sí detectó una diferencia de código de salida.
+- ➖ No se tocaron los dos `fusionar()` (`FusionRepository`, `FusionGrupoRepository`): comparten la forma pero no el contenido, y un helper no habría quitado nada.
+
+## ✂️ `AccessPolicy` y `Router` bajan de 100 líneas
+- 🔐 `Support/Seguridad/AccessPolicy.php` (184 → 94) sigue siendo la misma fachada estática, con las mismas constantes y métodos públicos. Lo del propietario (`esPropietario()`, `configurado()`, `renovar()`, `recordar()`, `marcaDeSesion()`, `sesionValida()`) pasa al trait `AccessPolicy\ComoPropietario` (71) y lo del revisor al trait `AccessPolicy\ComoRevisor` (50). Quedan en la clase las constantes, `tokenValido()`, `credencial()`, `autoriza()`, `marcarPrivada()`, `ocultar()` y `pedirCredenciales()`.
+- 🧭 `Support/Rutas/Router.php` (124 → 72) cede `dispatch()`, `resolve()`, `callController()`, `handleNotFound()` y `handleError()` al trait `Despacho` (70). Los métodos siguen siendo `protected`, así que las pruebas que extienden `Router` los reemplazan igual.
+- 🧪 Sin cambio de comportamiento ni de pruebas.
+
+## ✂️ Cinco archivos más de `src/` bajan de 100 líneas
+- 🗑️ `Repositories/Genealogy/SupresionRepository.php` (123 → 84): `acceso()`, `oculta()`, `resumenLegible()`, `resumen()` y `menciones()` (solo leen) pasan al trait `Supresion\Lecturas` (44); la lista de lo que se borra, al docblock de `Supresion\Constancias` (97), que es donde se anota.
+- 🔗 `Support/Rutas/RegistroDeUrls.php` (117 → 91): `resumen()` pasa al trait `Registro\Resumen` (41), junto a `Forma` y `Archivos`.
+- 🛒 `Controllers/POS/Carrito/Cambios.php` (109 → 79): `quitar()` y `vaciar()` pasan al trait `Carrito\Quitados` (43).
+- 💳 `Controllers/POS/Checkout/Pasos.php` (112 → 64): `confirm()` pasa al trait `Checkout\Confirmacion` (63).
+- ✉️ `Repositories/Genealogy/Supresion/ResumenLegible.php` (108 → 63): las frases que solo cuentan (sucesos, familiares, colecciones y los ayudantes `cantidad()` y `contarPor()`) pasan al trait `Supresion\Frases` (61).
+- 🧪 Sin cambio de comportamiento ni de pruebas.
+
+## ✂️ Los últimos ocho archivos de `src/` bajan de 100 líneas
+- 💾 `Support/Operacion/Copias.php` (107 → 98): el cuerpo de `rotar()` pasa a `Copias\Archivos::rotar()`, junto a `copias()`; `Copias::rotar()` solo delega.
+- 🗑️ `Repositories/Genealogy/Supresion/Borrado.php` (107 → 90): `marcarCambiadas()` pasa al trait `MarcaDePaginas`.
+- 👤 `Controllers/Genealogy/Persona/Pestanas.php` (107 → 57): lo que comparten las pestañas (`pestana()`, `salvoOculta()`, `codigoDe()`) pasa al trait `ConPestana`; en `Pestanas` quedan las cuatro pestañas.
+- 🛒 `Repositories/POS/OrdenRepository.php` (105 → 58): `insertar()` pasa al trait `Orden\Alta`.
+- 🧭 `Support/Rutas/TablaDeRutas.php` (103 → 42): la sección de un sitio y sus ayudantes pasan al trait `Tabla\SeccionDeSitio`.
+- 🌳 `Support/Dominio/GedcomExporter.php` (103 → 76): armar las familias pasa al trait `Gedcom\Familias`.
+- ⏱️ `Support/Seguridad/RateLimiter.php` (102 → 100): solo se acorta el comentario de `VENTANA_MAXIMA`.
+- 🔐 `Controllers/Concerns/ConPropietario.php` (102 → 72): el usuario fijo de la cuenta (`usuario()`, `conUsuario()`, `sinUsuario()`) pasa al trait `ConUsuarioFijo`, que `ConPropietario` usa; los controladores no cambian.
+- ✅ Con esto, ningún archivo activo de `src/` pasa de 100 líneas (`QueryCache` y `PersonaCli` están `@deprecated`). Sin cambio de comportamiento ni de pruebas.
+
+## 🔚 Un salto de línea final ya no pasa por válido
+- 🐞 En PHP, el `$` del final de una expresión regular también acepta un salto de línea final. `Constancias::rectificar()` anotaba `"personas.apellidos\n"` tal cual en el registro de correcciones; ahora lo rechaza (`\z`).
+- 🛡️ El mismo cambio en las guardas que usan el texto entero: `Identificador` (alias, palabra y columna), `Sentencias`, el nombre de sitio de `Respaldo` y la clave pública de `Cifrado`.
+- 🔍 Las rutas no estaban afectadas: el router no decodifica la dirección, así que un `%0A` nunca llega como salto de línea.
+- 🧪 2 pruebas nuevas y 3 casos más en pruebas que ya estaban.
+
+## 🔤 La búsqueda encuentra más apellidos europeos sin escribir sus marcas
+- 🐞 «serban» no encontraba «Șerban» si la coma de la `Ș` venía como marca aparte (texto pegado desde macOS): `U+0326` faltaba en `Repository::MARCAS_COMBINANTES`.
+- 🐞 Faltaban en `Repository::ACENTOS` letras del letón (`ģ ķ ļ ņ`), el eslovaco (`ĺ ľ ŕ`), el lituano (`į`) y el maltés (`ċ ġ`): 20 entradas, contando mayúsculas. El costo por fila con acentos pasa de 10 a 11 µs; el de las demás no cambia.
+- 📝 Las vietnamitas siguen fuera, y `docs/DATABASE.md` dice por qué.
+- 🧪 6 búsquedas más en `BusquedaSinAcentosTest`.
+
+## 📈 PHPStan nivel 8 (#1252)
+- ✅ `phpstan.neon.dist` sube del nivel 7 al 8: 13 avisos de `string|null` donde se pedía `string`, sin `@phpstan-ignore` ni casts para callarlos.
+- 🧭 `LugarController::render()` responde el error en vez de pasar una ruta `null` al repositorio; `Minificacion::minifyCss()` y `minifyJs()` conservan el texto anterior si `preg_replace` falla (`?? $css`) en vez de borrarlo; `Credenciales::coincide()` y `Recuerdo::valido()`/`recordar()` comprueban `$token !== null` antes de `hash_equals` y de `marca()`.
+
+## 🔤 Dos errores de UTF-8 y menos `$_SERVER` repetido (#1381)
+- 🐞 `UrlHelper::escape()` devolvía **texto vacío** si el texto traía un solo byte que no es UTF-8 (sin `ENT_SUBSTITUTE`), en los 276 sitios donde se usa: un nombre con un byte malo desaparecía de la página. Ahora ese byte sale como U+FFFD y el resto se conserva.
+- 🐞 `RequestValidator::validateString()` cortaba con `substr` y podía dejar media «ñ» al final; ahora usa `mb_strcut`, que mantiene el tope en bytes sin partir caracteres.
+- ♻️ `ConPeticion::esPost()` sustituye `$_SERVER['REQUEST_METHOD'] === / !== 'POST'` en 10 archivos (varios lo leían sin el `?? 'GET'`), y `ConPeticion::rutaPedida()` el `strtok($_SERVER['REQUEST_URI'] ?? '/', '?')` repetido en `GrupoController` y `ConBusqueda`. `Cache/Mantenimiento`: `$now` pasa a `$ahora`.
+- 🧪 2 casos más en `UrlHelperTest` y 2 aserciones en `RequestValidatorTest`.
+
+## 📜 El log conserva el contexto y `Tiempo::HORA` y `Tiempo::DIA` (#1387)
+- 🐞 `Logger::log()` hacía `json_encode($context)` sin flags: con un solo byte que no es UTF-8 en el contexto devolvía `false` y la línea quedaba en ` | ` sin nada. Ahora usa `JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR`.
+- ♻️ `Tiempo::HORA` (3600) y `Tiempo::DIA` (86400) en vez de números sueltos en `Registro/Resumen`, `Registro/Archivos`, `EntregaRepository`, `RetiroController`, `SolicitudController` y `Sesion/Ciclo`. El valor no cambia.
+- 🧪 Una prueba nueva en `LoggerTest`.
+- ➖ `Apm/Envio.php` tiene el mismo patrón de `json_encode` sin flags, pero es código `@deprecated`: se deja.
+
+## ♻️ Menos código repetido: vistas, formularios públicos y avisos
+- 🧰 `src/ayudas/elementos.php` (`ancla()`, `ancla_persona()`, `ancla_suceso()`, `ancla_lugar()`, `nombre_completo()`, `lista_de_enlaces()`), `secciones.php` (`secciones()` y de dónde salen sus direcciones) y `formularios.php` (`campo_oculto()`, `campo_opciones()`, `error_de_campo()`, `error_descrito_en()`; `campo_csrf()` y `campo_trampa()` se mudan ahí desde `peticion.php`). Todas escapan lo que reciben.
+- 🧭 Las diez barras de secciones (persona, lugar, apellido, orden, cuenta…) usan `secciones()`; las listas de enlaces, `lista_de_enlaces()`.
+- 📄 `_partials/listado.php` y `_partials/error.php` sirven a los dos sitios; `personas-agrupadas.php`, a ascendencia, descendencia y vínculos; `detalle-y-contacto.php`, a los formularios de retiro y de datos; `cuenta/_contacto.php` y `_decision.php`, a las dos colas de la cuenta; `exclusion/_historial.php`, a las dos listas de su panel.
+- 📨 `Concerns\ConFormularioPublico::responderFormulario()`: el recorrido que repetían retiro, solicitud y exclusión (mostrar, CSRF, trampa, 422, recibir). `ConPeticion::paginaSinEnviar()` lo hace para los demás formularios, y `Cuenta\DecisionEnviada` lee la decisión de las dos colas.
+- 📣 `Repositories\Base\AvisoUnico`: anunciar cada fila una sola vez, que tenían igual los pedidos y las solicitudes. `resumen()` (uno por repositorio) da los tipos de cada fila.
+- 🔎 `Sql::contiene()` (= `sinAcentos()` + `LIKE_ESCAPED`, 9 usos), `Router::typeForId()` y un `repo()` en seis controladores.
+- 🗄️ `_partials/error-de-campo.php` queda `@deprecated`: ya nadie lo incluye.
+- ℹ️ Único cambio de contenido posible: un enlace sin nombre en la base muestra su dirección en vez de quedar vacío.
+- 🧪 Se pidieron 167 páginas a `master` y a esta rama (visitante, propietaria, revisor, formularios con errores y la compra): mismo texto, enlaces, estado y cabeceras; en 72 cambian solo los espacios del HTML. Pruebas nuevas: `ElementosDeVistaTest` y `ActionCodeTest::testTheDigitsOfAnIdSayItsType`.
+
+## ♻️ Segunda pasada de código repetido: tablas, búsquedas y formularios
+- 📊 `tabla()` (`src/ayudas/tablas.php`): encabezado, filas, clase por columna, pie y frase de vacío. La usan nueve vistas que escribían todo eso a mano.
+- 🔎 `Repositories\Base\Busqueda` separa de `Sql` lo de buscar texto y añade `filasQueContienen()`: la consulta de siete buscadores, con su patrón y su página.
+- 📨 `Concerns\ConFormulario` reúne lo de los formularios que estaba en `ConPeticion` y añade `exigirMetodoDeFormulario()` (10 usos); `ConRespuestas::redirectConAviso()` (15 usos); `FormularioPublico::errores()` y `detalleYContacto()` para retiro y solicitud.
+- 🧰 `Consola::cuantos()` para los plurales de cinco avisos de `bin/`, `Listo::noListo()` para los tres 503 de `/ready` y un `repo()` en `OrderController`.
+- 📝 `Sesion/Ciclo::isValid()` decía que ni una prueba la llamaba: la llama `SessionManagerTest`.
+- 🧪 Las mismas 167 páginas que en la pasada anterior dicen lo mismo que en `master`, y los 48 usos de `bin/` comparados, también. Dos pruebas nuevas.
+
+## 🗄️ Lo prescindible pasa a `_Garbage/`
+- 📦 `PersonaCli`, `AssetOptimizer` (con `Assets/`), `Benchmark` (con `Medicion/`) y `RequestValidator` con su prueba: 745 líneas de código y 103 de pruebas que nada usaba. Lo pidió la persona. Qué era cada cosa y cómo reactivarla, en `_Garbage/README.md`.
+- 🧹 Con ellas salen sus dos variables de `.env.example`, su excepción de `phpstan.neon.dist` y sus menciones en la documentación. `Carpetas::publica()` queda `@deprecated`.
+- ➖ Se quedan en `src/` el monitoreo (`APM`) y `QueryCache`: podrían servir.

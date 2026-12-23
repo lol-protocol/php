@@ -15,8 +15,8 @@ document-formats/
 ├── devices/       Static data: screen sizes and resolutions
 ├── specs/         Static data: standards, production and accessibility specs
 ├── src/           The library, one module per class or concern (see "From JavaScript")
-├── app/           The demo (index.html, demo.css, demo.js, tabs.js, url-state.js), translations/, and
-│                  document-formats.js, the library built from src/ (generated: edit src/)
+├── app/           The demo (index.html, demo.css, tabs.js, url-state.js, demo.js and its parts in demo/),
+│                  translations/, and document-formats.js, the library built from src/ (generated: edit src/)
 ├── tools/         Scripts: build_library.js (src/ → app/document-formats.js), import_database.php
 │                  (CSV → SQL) and generate_api_examples.js (CSV rows → api_reference.json)
 ├── docs/          Tutorials, frontend guide, localization guide, data quality
@@ -340,7 +340,9 @@ lists the keys). The **Download CSV** button saves the formats on screen, with
 the same columns as the catalogs plus `region`, in UTF-8 with a byte order mark so a
 spreadsheet reads accents correctly.
 
-The page keeps its styles in `app/demo.css` and its script in `app/demo.js`: `index.html` has no
+The page keeps its styles in `app/demo.css` and its script in `app/demo.js`, which starts the
+page, and `app/demo/`, with one file per tab or concern. They are classic scripts that share one scope, so
+`index.html` loads them in order. `index.html` has no
 inline `<style>`, `<script>`, `style` attribute or event handler, so it can be served with a content
 security policy that forbids them (`tests/demo.test.js` checks it).
 

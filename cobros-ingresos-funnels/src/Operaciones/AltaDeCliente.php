@@ -73,6 +73,8 @@ final class AltaDeCliente
             // La validacion de arriba ya lo habria dicho: esto es por si el repositorio y el controlador se desfasan.
             return ['error' => $e->getMessage()];
         } catch (\PDOException $e) {
+            // Solo el codigo: el mensaje de Postgres trae la fila, con los datos del cliente.
+            error_log("La base rechazó el alta de un cliente (SQLSTATE {$e->getCode()}).");
             return ['error' => Validacion::mensajeDeConflicto($e, 'cliente')];
         }
     }

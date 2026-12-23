@@ -25,9 +25,9 @@ final class MonedaRepository
     {
         if (self::$simbolos === null) {
             self::$simbolos = [];
-            $rows = Database::connection()->query('SELECT codigo, simbolo FROM monedas')->fetchAll();
-            foreach ($rows as $row) {
-                self::$simbolos[$row['codigo']] = $row['simbolo'];
+            $filas = Database::connection()->query('SELECT codigo, simbolo FROM monedas')->fetchAll();
+            foreach ($filas as $fila) {
+                self::$simbolos[$fila['codigo']] = $fila['simbolo'];
             }
         }
         return self::$simbolos;
@@ -48,9 +48,9 @@ final class MonedaRepository
     {
         if (self::$decimales === null) {
             self::$decimales = [];
-            $rows = Database::connection()->query('SELECT codigo, decimales FROM monedas')->fetchAll();
-            foreach ($rows as $row) {
-                self::$decimales[$row['codigo']] = (int) $row['decimales'];
+            $filas = Database::connection()->query('SELECT codigo, decimales FROM monedas')->fetchAll();
+            foreach ($filas as $fila) {
+                self::$decimales[$fila['codigo']] = (int) $fila['decimales'];
             }
         }
         return self::$decimales;

@@ -1,9 +1,7 @@
 <?php use App\Support\Dominio\Etiquetas; ob_start(); ?>
 <h1><?= esc(Etiquetas::suceso($suceso['tipo'])) ?></h1>
 <p class="sub"><?= esc(fecha($suceso['fecha'])) ?>
-<?php if ($suceso['lugar_ruta'] !== null): ?>
-    · <a href="<?= esc(enlaceLugar(explode('/', $suceso['lugar_ruta']))) ?>"><?= esc($suceso['lugar_nombre']) ?></a>
-<?php endif; ?>
+<?= $suceso['lugar_ruta'] !== null ? ' · ' . ancla_lugar($suceso['lugar_ruta'], $suceso['lugar_nombre']) : '' ?>
 </p>
 <?php if ($suceso['descripcion'] !== null): ?>
 <p><?= esc($suceso['descripcion']) ?></p>
@@ -16,7 +14,7 @@
 <table>
 <?php foreach ($participantes as $p): ?>
     <tr><th scope="row"><?= esc($p['rol']) ?></th>
-        <td><a href="<?= esc(enlace('persona', $p['id'])) ?>"><?= esc($p['nombres'] . ' ' . $p['apellidos']) ?></a></td></tr>
+        <td><?= ancla_persona($p) ?></td></tr>
 <?php endforeach; ?>
 </table>
 <?php endif; ?>

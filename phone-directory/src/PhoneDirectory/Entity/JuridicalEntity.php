@@ -114,7 +114,7 @@ class JuridicalEntity
             'street' => $this->street,
             'phoneNumber' => $this->phoneNumber,
             'businessType' => $this->businessType,
-            'recordDate' => $this->recordDate->format('Y-m-d H:i:s'),
+            'recordDate' => $this->recordDateText(),
             'countryCode' => $this->countryCode,
             'sourceDirectoryId' => $this->sourceDirectoryId,
             'sourceLine' => $this->sourceLine,

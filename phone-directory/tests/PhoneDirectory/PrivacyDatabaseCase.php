@@ -10,6 +10,8 @@ use PhoneDirectory\Privacy;
 /** What a reader gets out of the database, on every engine CrossDatabaseCase runs on. Today is 2026-10-20, so the limit is 1933: the 1930 Madrid directory may be shown, the 1975 one may not. */
 abstract class PrivacyDatabaseCase extends TestCase
 {
+    use TestDatabases;
+
     protected const OLD = 'es_1930_madrid';
 
     protected const RECENT = 'es_1975_national';
@@ -22,9 +24,7 @@ abstract class PrivacyDatabaseCase extends TestCase
     /** @return array{PhoneDirectoryPDODatabase, PhoneDirectoryPDODatabase, array<string, int>} [visitor, owner, ids] */
     protected function loaded(string $dsn, ?string $user, ?string $password): array
     {
-        $pdo = new \PDO($dsn, $user, $password, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
-        $pdo->exec('DROP TABLE IF EXISTS phone_directory');
-        $pdo->exec('DROP TABLE IF EXISTS juridical_entities');
+        self::emptyDatabase($dsn, $user, $password);
 
         $owner = new PhoneDirectoryPDODatabase($dsn, $user, $password, Privacy::forOwner());
         $owner->createTable();

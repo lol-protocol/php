@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 // The side files (field sources, changes, translations), row by row: the key of a row is all its columns joined.
 
 function compareKeys(string $label, array $csvKeys, array $dbKeys, callable $fail): void
@@ -16,57 +18,61 @@ function compareKeys(string $label, array $csvKeys, array $dbKeys, callable $fai
     }
 }
 
+/** One key per row: those columns joined. A NULL is an empty cell, as in the CSV. */
+function rowKeys(iterable $rows, array $columns): array
+{
+    $keys = [];
+    foreach ($rows as $row) {
+        $keys[] = implode("\t", array_map(fn (string $column) => (string) ($row[$column] ?? ''), $columns));
+    }
+    return $keys;
+}
+
+/**
+ * Compares the rows of a side file with those of its table.
+ *
+ * @param array<string, string> $columns column of the CSV => column of the table
+ * @return int how many rows the CSV has
+ */
+function compareTable(PDO $pdo, string $table, array $csvRows, array $columns, callable $fail): int
+{
+    $dbRows = $pdo->query('SELECT ' . implode(', ', $columns) . " FROM $table");
+    compareKeys($table, rowKeys($csvRows, array_keys($columns)), rowKeys($dbRows, array_values($columns)), $fail);
+    return count($csvRows);
+}
+
 /** @return int how many rows the CSV has */
 function compareSources(PDO $pdo, array $settings, array $expected, callable $fail): int
 {
-    $text = fn ($v) => $v === null ? '' : (string) $v;
     $onlyLaw = [];
     foreach ($expected as $row) {
         $onlyLaw[$row['country_code']][] = $row['law_name'];
     }
-    $urls = [];
-    foreach (readSideCsv($settings, 'source_urls.csv') as $row) {
-        $urls[$row['source_id']] = $row['url'];
-    }
+    $urls = csvReadSourceUrls(sideFolder($settings));
     $csv = [];
     foreach (readSideCsv($settings, 'field_sources.csv') as $row) {
-        $law = $row['law_name'] !== '' ? $row['law_name'] : ($onlyLaw[$row['country_code']][0] ?? '');
-        $csv[] = implode("\t", [$row['country_code'], $law, $row['field'], $urls[$row['source_id']] ?? '(unknown source_id ' . $row['source_id'] . ')', $row['confidence'], $row['checked']]);
+        $row['law_name'] = $row['law_name'] !== '' ? $row['law_name'] : ($onlyLaw[$row['country_code']][0] ?? '');
+        $row['url'] = $urls[$row['source_id']] ?? '(unknown source_id ' . $row['source_id'] . ')';
+        $csv[] = $row;
     }
-    $db = [];
-    foreach ($pdo->query("SELECT p.code AS code, l.law_name AS law_name, s.field AS field, s.url AS url, s.confidence AS confidence, s.checked AS checked
-        FROM field_sources s JOIN {$settings['laws']} l ON l.law_id = s.law_id JOIN {$settings['parent']} p ON p.{$settings['parentKey']} = l.{$settings['parentKey']}") as $row) {
-        $db[] = implode("\t", [$row['code'], $row['law_name'], $row['field'], $row['url'], $row['confidence'], $text($row['checked'])]);
-    }
-    compareKeys('field_sources', $csv, $db, $fail);
+    $columns = ['country_code', 'law_name', 'field', 'url', 'confidence', 'checked'];
+    $db = $pdo->query("SELECT p.code AS country_code, l.law_name, s.field, s.url, s.confidence, s.checked
+        FROM field_sources s JOIN {$settings['laws']} l ON l.law_id = s.law_id JOIN {$settings['parent']} p ON p.{$settings['parentKey']} = l.{$settings['parentKey']}");
+    compareKeys('field_sources', rowKeys($csv, $columns), rowKeys($db, $columns), $fail);
     return count($csv);
 }
 
 function compareChanges(PDO $pdo, array $settings, callable $fail): int
 {
-    $text = fn ($v) => $v === null ? '' : (string) $v;
-    $csv = [];
-    foreach (readSideCsv($settings, 'changes.csv') as $row) {
-        $csv[] = implode("\t", [$row['date'], $row['country_code'], $row['law_name'], $row['field'], $row['old_value'], $row['new_value']]);
-    }
-    $db = [];
-    foreach ($pdo->query('SELECT changed_on, jurisdiction_code, law_name, field, old_value, new_value FROM law_changes') as $row) {
-        $db[] = implode("\t", [$row['changed_on'], $row['jurisdiction_code'], $row['law_name'], $row['field'], $text($row['old_value']), $text($row['new_value'])]);
-    }
-    compareKeys('law_changes', $csv, $db, $fail);
-    return count($csv);
+    return compareTable($pdo, 'law_changes', readSideCsv($settings, 'changes.csv'), [
+        'date' => 'changed_on', 'country_code' => 'jurisdiction_code', 'law_name' => 'law_name',
+        'field' => 'field', 'old_value' => 'old_value', 'new_value' => 'new_value',
+    ], $fail);
 }
 
 function compareTranslations(PDO $pdo, array $settings, callable $fail): int
 {
-    $csv = [];
-    foreach (readSideCsv($settings, 'value_translations.csv') as $row) {
-        $csv[] = implode("\t", [$row['lang'], $row['source'], $row['text']]);
-    }
-    $db = [];
-    foreach ($pdo->query('SELECT lang, source_text, translated_text FROM value_translations') as $row) {
-        $db[] = implode("\t", [$row['lang'], $row['source_text'], $row['translated_text']]);
-    }
-    compareKeys('value_translations', $csv, $db, $fail);
-    return count($csv);
+    return compareTable($pdo, 'value_translations', readSideCsv($settings, 'value_translations.csv'), [
+        'lang' => 'lang', 'source' => 'source_text', 'text' => 'translated_text',
+    ], $fail);
 }

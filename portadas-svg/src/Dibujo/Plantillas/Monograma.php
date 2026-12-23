@@ -6,6 +6,9 @@ namespace PortadasSvg\Dibujo\Plantillas;
 
 use PortadasSvg\Apoyo\Mayusculas;
 use PortadasSvg\Dibujo\Color;
+use PortadasSvg\Dibujo\EstiloDelAutor;
+use PortadasSvg\Dibujo\EstiloDelSubtitulo;
+use PortadasSvg\Dibujo\EstiloDelTitulo;
 use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Libro\Libro;
@@ -37,7 +40,9 @@ final class Monograma extends Plantilla
     private const SUBTITULO_TAMANO_MAX = 5.0;
     /** Autor: distancia de su línea base al margen inferior, tamaño y espaciado entre letras. */
     private const AUTOR_ARRIBA_DEL_MARGEN = 16.0;
-    private const AUTOR = [5.2, 3.4, 1.6];
+    private const AUTOR_TAMANO_MAX = 5.2;
+    private const AUTOR_TAMANO_MIN = 3.4;
+    private const AUTOR_ESPACIADO = 1.6;
     /** Traductor: separación bajo el autor y tamaño. */
     private const TRADUCTOR_SEPARACION = 7.0;
 
@@ -69,11 +74,11 @@ final class Monograma extends Plantilla
 
         $svg .= $this->tituloYSubtitulo(
             $libro, $centro, $ancho, 'middle', $panel->y + $panel->alto * self::TITULO_Y, $panel->alto * self::TITULO_ALTO, true,
-            ['max' => self::TITULO_TAMANO_MAX, 'min' => self::TITULO_TAMANO_MIN, 'estilo' => [], 'color' => $colores['texto']],
-            ['alto' => self::SUBTITULO_ALTO, 'max' => self::SUBTITULO_TAMANO_MAX, 'estilo' => ['font-style' => 'italic'], 'color' => $colores['acento']],
+            new EstiloDelTitulo(max: self::TITULO_TAMANO_MAX, min: self::TITULO_TAMANO_MIN, color: $colores['texto']),
+            new EstiloDelSubtitulo(alto: self::SUBTITULO_ALTO, max: self::SUBTITULO_TAMANO_MAX, color: $colores['acento'], estilo: ['font-style' => 'italic']),
         );
 
-        $svg .= $this->autorYTraductor($libro, $centro, $autorY, $ancho, self::AUTOR, 'middle', self::TRADUCTOR_SEPARACION, $colores['texto']);
+        $svg .= $this->autorYTraductor($libro, $centro, $autorY, $ancho, 'middle', self::TRADUCTOR_SEPARACION, new EstiloDelAutor(max: self::AUTOR_TAMANO_MAX, min: self::AUTOR_TAMANO_MIN, espaciado: self::AUTOR_ESPACIADO, color: $colores['texto']));
         $svg .= $this->pieDeLaPortada($libro, $panel, $centro, 'middle', $ancho);
 
         return $svg;

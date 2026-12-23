@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories\POS;
 
+use App\Repositories\POS\Orden\Alta;
 use App\Repositories\POS\Orden\Cambios;
 use App\Repositories\POS\Orden\Consultas;
 use App\Repositories\Repository;
@@ -12,6 +13,7 @@ final class OrdenRepository extends Repository
 {
     use Consultas;
     use Cambios;
+    use Alta;
 
     /** Ways to retry an order that lost a race for its id or code against another one. */
     private const INTENTOS = 3;
@@ -52,54 +54,5 @@ final class OrdenRepository extends Repository
         }
 
         return $this->db->transaccionConReintento(fn(): array => $this->insertar($items, $direccion, $usuarioId), self::INTENTOS);
-    }
-
-    /**
-     * @return array{id: int, codigo: string}
-     * @param array<int|string, int> $items
-     */
-    private function insertar(array $items, string $direccion, int $usuarioId): array
-    {
-        $variantes = (new ProductoRepository($this->db))->variantesPorSkus(array_map('strval', array_keys($items)));
-        $lineas = [];
-        $total = 0;
-        $moneda = null;
-
-        foreach ($items as $sku => $cantidad) {
-            $sku = (string)$sku;
-            $variante = $variantes[$sku] ?? null;
-            $nombre = $variante === null ? $sku : $variante['producto_nombre'] . ' — ' . $variante['variante_nombre'];
-            $vendida = $variante !== null && $variante['activo'] && $this->db->execute(
-                'UPDATE variantes SET stock = stock - ? WHERE sku = ? AND stock >= ?',
-                [$cantidad, $sku, $cantidad]
-            ) === 1;
-            if (!$vendida) {
-                throw new SinStock($nombre);
-            }
-            if ($moneda !== null && $variante['moneda'] !== $moneda) {
-                throw new \DomainException('Una orden no puede mezclar monedas.');
-            }
-
-            $moneda = $variante['moneda'];
-            $total += $variante['precio_centavos'] * $cantidad;
-            $lineas[] = [$sku, $variante['producto_id'], $nombre, $cantidad, $variante['precio_centavos']];
-        }
-
-        $id = $this->db->siguienteNumero('ordenes', 'id');
-        $codigo = random_int(1000000000000000, 9999999999999999);
-        $this->db->execute(
-            "INSERT INTO ordenes (id, codigo, usuario_id, estado, total_centavos, moneda, direccion_envio)
-             VALUES (?, ?, ?, 'pendiente', ?, ?, ?)",
-            [$id, $codigo, $usuarioId, $total, $moneda, $direccion]
-        );
-        foreach ($lineas as [$sku, $productoId, $nombre, $cantidad, $precio]) {
-            $this->db->execute(
-                'INSERT INTO orden_items (orden_id, sku, producto_id, nombre, cantidad, precio_unitario_centavos) VALUES (?, ?, ?, ?, ?, ?)',
-                [$id, $sku, $productoId, $nombre, $cantidad, $precio]
-            );
-        }
-        $this->agregarEvento($id, 'pendiente', 'Orden recibida.');
-
-        return ['id' => $id, 'codigo' => (string)$codigo];
     }
 }

@@ -9,7 +9,7 @@
 
   const enNode = typeof module !== 'undefined' && module.exports;
   const VP = enNode ? require('./visual-puro.js') : raiz.VisualPuro;
-  const { VERSION_FORMATO, FORMATO, MAX, texto, sanearAjustesApp, mismaConfiguracion, nuevoId } = enNode ? require('./sesiones-saneado.js') : raiz.SesionesSaneado;
+  const { VERSION_FORMATO, FORMATO, MAX, limpiarTexto, sanearAjustesApp, mismaConfiguracion, nuevoId } = enNode ? require('./sesiones-saneado.js') : raiz.SesionesSaneado;
   const { validarFavorito } = enNode ? require('./sesiones-favoritos.js') : raiz.SesionesFavoritos;
   const { validarLista } = enNode ? require('./sesiones-listas.js') : raiz.SesionesListas;
 
@@ -60,7 +60,8 @@
    */
   function importarSesion(textoJson, opciones) {
     const o = opciones || {};
-    if (typeof textoJson !== 'string' || textoJson.length > MAX.texto) throw new Error('El archivo es demasiado grande');
+    if (typeof textoJson !== 'string') throw new TypeError('Se esperaba el texto JSON de la sesión');
+    if (textoJson.length > MAX.texto) throw new Error('El archivo es demasiado grande');
     let d;
     try {
       d = JSON.parse(textoJson);
@@ -114,7 +115,7 @@
     for (const c of lc.slice(0, MAX.canciones)) {
       if (!c || typeof c.id !== 'string' || !c.id || c.id.length > 300 || idc.has(c.id)) continue;
       idc.add(c.id);
-      const cancion = { id: c.id, nombre: texto(c.nombre, 200, c.id), activo: c.activo !== false };
+      const cancion = { id: c.id, nombre: limpiarTexto(c.nombre, 200, c.id), activo: c.activo !== false };
       if (typeof c.midi === 'string' && c.id.indexOf('propio:') === 0) {
         try {
           const bytes = deBase64(c.midi);
@@ -157,7 +158,7 @@
       const nuevo = Object.assign({}, f);
       if (favoritos.some(function (x) { return x.id === f.id; })) nuevo.id = nuevoId('f', favoritos.concat(importado.favoritos), ahora);
       if (favoritos.some(function (x) { return x.nombre === nuevo.nombre; })) {
-        nuevo.nombre = texto(nuevo.nombre, MAX.nombre - 12) + ' (importado)';
+        nuevo.nombre = limpiarTexto(nuevo.nombre, MAX.nombre - 12) + ' (importado)';
         resumen.favoritosRenombrados++;
       }
       mapa.set(f.id, nuevo.id);
@@ -171,14 +172,13 @@
         items: l.items.map(function (it) { return it.tipo === 'favorito' && mapa.has(it.ref) ? Object.assign({}, it, { ref: mapa.get(it.ref) }) : it; }),
       });
       if (listas.some(function (x) { return x.id === nueva.id; })) nueva.id = nuevoId('l', listas.concat(importado.listas), ahora);
-      if (listas.some(function (x) { return x.nombre === nueva.nombre; })) nueva.nombre = texto(nueva.nombre, MAX.nombre - 12) + ' (importada)';
+      if (listas.some(function (x) { return x.nombre === nueva.nombre; })) nueva.nombre = limpiarTexto(nueva.nombre, MAX.nombre - 12) + ' (importada)';
       listas.push(nueva);
       resumen.listasNuevas++;
     }
     let presets = actual.presets.slice();
     for (const p of importado.presets) {
-      const q = VP.PRESETS.some(function (x) { return x.nombre === p.nombre; }) ? Object.assign({}, p, { nombre: p.nombre + ' (mío)' }) : p;
-      presets = presets.filter(function (x) { return x.nombre !== q.nombre; }).concat([q]);
+      presets = VP.agregarPropio(presets, p);
       resumen.presetsNuevos++;
     }
     return { favoritos: favoritos, listas: listas, presets: presets, resumen: resumen };

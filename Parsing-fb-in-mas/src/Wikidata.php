@@ -19,13 +19,15 @@ final class Wikidata
     private const PARENTESCOS = ['P22' => 'padre', 'P25' => 'madre', 'P26' => 'cónyuge', 'P40' => 'hijo'];
 
     /**
-     * @param callable(Perfil): void $cada
-     * @param ?string $pais identificador del país de ciudadanía (`Q298` es Chile), o null para todos
+     * Primer paso: lee el volcado línea por línea y entrega a `$cada` cada persona fallecida.
+     *
      * `lineas` son todas las líneas del archivo que se leyeron; `leidas`, las que tienen fecha de muerte;
      * `decodificadas`, las que pasaron el prefiltro de texto (humano y, si se pidió, país) y costaron un
      * `json_decode`; `corruptas`, las decodificadas que no eran JSON (se saltan, no detienen la corrida);
      * `aceptadas`, las personas entregadas.
      *
+     * @param callable(Perfil): void $cada
+     * @param ?string $pais identificador del país de ciudadanía (`Q298` es Chile), o null para todos
      * @param ?callable(int, int): void $progreso se llama cada `$cadaLineas` líneas con (líneas leídas, personas aceptadas)
      * @return array{lineas: int, leidas: int, decodificadas: int, corruptas: int, aceptadas: int}
      */
@@ -144,14 +146,13 @@ final class Wikidata
         foreach ($perfiles as $p) {
             foreach (['lugar_nacimiento', 'lugar_muerte'] as $campo) {
                 $v = $p[$campo] ?? null;
-                if (is_string($v) && preg_match('/^Q\d+$/', $v) === 1) {
+                if (is_string($v) && self::esId($v)) {
                     $quiero[$v] = true;
                 }
             }
-            $parientes = $p['parientes'] ?? null;
-            foreach (is_array($parientes) ? $parientes : [] as $pariente) {
+            foreach (Json::lista($p, 'parientes') as $pariente) {
                 $id = Json::texto($pariente, 'id');
-                if ($id !== null && preg_match('/^Q\d+$/', $id) === 1) {
+                if ($id !== null && self::esId($id)) {
                     $quiero[$id] = true;
                 }
             }
@@ -215,7 +216,7 @@ final class Wikidata
     {
         foreach (['lugar_nacimiento' => 'lugar_nacimiento_nombre', 'lugar_muerte' => 'lugar_muerte_nombre'] as $campo => $destino) {
             $v = $p[$campo] ?? null;
-            if (is_string($v) && preg_match('/^Q\d+$/', $v) === 1) {
+            if (is_string($v) && self::esId($v)) {
                 $p[$destino] = $datos[$v]['nombre'] ?? null;
             }
         }
@@ -224,7 +225,7 @@ final class Wikidata
         $parientes = $p['parientes'] ?? null;
         foreach (is_array($parientes) ? $parientes : [] as $pariente) {
             $id = Json::texto($pariente, 'id');
-            if ($id !== null && $excluidos !== null && $excluidos->contiene(['red' => 'wikidata', 'usuario' => $id, 'url' => 'https://www.wikidata.org/wiki/' . $id])) {
+            if ($id !== null && $excluidos !== null && $excluidos->contiene(self::referencia($id))) {
                 continue;
             }
             $nombre = $id !== null && ($datos[$id]['fallecido'] ?? false) ? ($datos[$id]['nombre'] ?? null) : null;
@@ -325,6 +326,11 @@ final class Wikidata
             }
             $p = Json::en($d, 'mainsnak', 'datavalue', 'value', 'precision');
             $precision = is_int($p) ? $p : 9;
+            if ($precision < 9) {
+                // Una década, un siglo o un milenio (precisión 8, 7, 6…) no es un año: «1800» para «siglo XIX» sería inventar
+                // una fecha, y el cruce la compararía como si fuera exacta.
+                continue;
+            }
             $anio = ($m[1] === '-' ? '-' : '') . str_pad(ltrim($m[2], '0') === '' ? '0' : ltrim($m[2], '0'), 4, '0', STR_PAD_LEFT);
             return match (true) {
                 $precision >= 11 && $m[3] !== '00' && $m[4] !== '00' => "$anio-$m[3]-$m[4]",
@@ -351,6 +357,23 @@ final class Wikidata
             }
         }
         return $salida;
+    }
+
+    /**
+     * Lo mínimo de una entidad para preguntarle a la lista de exclusión si está excluida: su red, su identificador y su
+     * dirección.
+     *
+     * @return array{red: string, usuario: string, url: string}
+     */
+    public static function referencia(string $id): array
+    {
+        return ['red' => 'wikidata', 'usuario' => $id, 'url' => 'https://www.wikidata.org/wiki/' . $id];
+    }
+
+    /** Si el texto es un identificador de entidad de Wikidata completo («Q42»), no una palabra que empieza por Q. */
+    public static function esId(string $texto): bool
+    {
+        return preg_match('/^Q\d+\z/', $texto) === 1;
     }
 
     /**

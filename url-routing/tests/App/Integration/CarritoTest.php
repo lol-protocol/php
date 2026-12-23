@@ -56,6 +56,7 @@ final class CarritoTest extends PruebaDeCarrito
 
         $this->assertSame(303, $this->get(self::POS, '/p/2/', 'GET', '', $sid)[0]);
         $this->assertSame(303, $this->post(self::POS, '/p/3/', [], $sid, $token)[0], 'no order without an address');
+        $this->assertStringContainsString('Primero indica a dónde enviamos tu compra.', $this->get(self::POS, '/p/1/', 'GET', '', $sid)[1]);
         $this->assertSame(400, $this->post(self::POS, '/p/1/', ['direccion' => 'corta'], $sid, $token)[0]);
         $this->assertSame(403, $this->post(self::POS, '/p/1/', ['direccion' => 'Calle Prueba 123, Ciudad'], $sid, 'otro-token')[0]);
     }

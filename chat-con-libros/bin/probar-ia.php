@@ -20,13 +20,14 @@ use ChatLibros\Chat\Dialogo;
 use ChatLibros\Consola\Consola;
 use ChatLibros\Ia\GeneradorClaude;
 use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Rutas;
 
 if (($motivo = GeneradorClaude::motivoNoDisponible()) !== null) {
     Consola::fallar("No se puede probar el modo con IA. $motivo");
 }
 
-$raiz = dirname(__DIR__);
-$ruta = $raiz . '/datos/estaticos/ejemplos/muestra.txt';
+$raiz = Rutas::raiz();
+$ruta = $raiz . '/' . Rutas::LIBRO_DE_MUESTRA;
 $generador = new GeneradorClaude();
 $dialogo = new Dialogo(Biblioteca::conversadorDeRuta($raiz, $ruta), $generador);
 

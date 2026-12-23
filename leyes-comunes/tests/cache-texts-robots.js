@@ -1,27 +1,23 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { startPhpServer } from "./helpers/php-server.js";
 import { isolatedCache } from "./helpers/isolated-cache.js";
 
-/** ctx: what is each module's own (fixtures, index, php, skip, live, P). */
-export function defineCacheTextsRobots({ fixtures, index, php, skip, live, P }) {
+/** ctx: what is each module's own (fixtures, php, skip, live, P). */
+export function defineCacheTextsRobots({ fixtures, php, skip, live, P }) {
   test("robots.txt is honoured: our group wins over *, longest rule wins, every redirect hop is checked", { skip }, async () => {
-    const site = await startPhpServer(live.pageDir, { router: join(fixtures, "router.php"), env: { FIXTURE_DIR: live.pageDir, ROBOTS: "rules" } });
+    const site = await startPhpServer(live.pageDir, { router: join(fixtures, "router.php"), env: { FIXTURE_DIR: live.pageDir, ROBOTS: "rules", BOT: `${basename(live.root)}-text-cache` } });
     const broken = await startPhpServer(live.pageDir, { router: join(fixtures, "router.php"), env: { FIXTURE_DIR: live.pageDir, ROBOTS: "500" } });
-    const iso = isolatedCache("laws-robots-");
-    const isolated = iso.dir;
+    const iso = isolatedCache("laws-robots-", P, { xr: [
+      ["Open", `${site.url}/law.html`],
+      ["Secret", `${site.url}/private/secret`],
+      ["Public page", `${site.url}/private/public-page`],
+      ["Public page two", `${site.url}/private/public-page-2`],
+      ["Via redirect", `${site.url}/to-private`],
+      ["Broken robots", `${broken.url}/law.html`],
+    ] });
     try {
-      const law = (law_name, base, path) => ({ law_name, [P.urlField]: `${base}${path}` });
-      const bundle = { [P.bundleKey]: [{ code: "XR", tld: "xr", name: "R", region: "europe", lawCount: 6, laws: [
-        law("Open", site.url, "/law.html"),
-        law("Secret", site.url, "/private/secret"),
-        law("Public page", site.url, "/private/public-page"),
-        law("Public page two", site.url, "/private/public-page-2"),
-        law("Via redirect", site.url, "/to-private"),
-        law("Broken robots", broken.url, "/law.html"),
-      ] }] };
-      iso.writeIndex(bundle);
       const { stdout, status } = php(["--delay=0", "--timeout=5", "--allow-private-hosts"], { env: iso.env });
       assert.equal(status, 0);
       assert.match(stdout, /\[ok\] xr\/open /); // "User-agent: *" says Disallow: /, but our own group applies

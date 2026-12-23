@@ -100,20 +100,14 @@ class InteractiveDashboard {
     this.showButtonFeedback(btn, await this.writeClipboard(text) ? '✅ Copiado!' : '❌ Error');
   }
 
-  getAnimationHtmlSnippet(animId) {
-    return `
-<!-- Animación ${animId.toUpperCase()} -->
-<link rel="stylesheet" href="src/animations/animacion-${animId}.css">
-<div class="animation-container" id="container${animId}"></div>
-<button onclick="toggle.toggle()">Pausar/Reanudar</button>
-<script src="src/helpers/common.js"><\/script>
-<script src="src/animations/animacion-${animId}.js"><\/script>
-    `.trim();
+  // Un iframe y no el HTML suelto: cada animación necesita su propio marcado, que solo está en su página.
+  getIframeCode(animId) {
+    return `<iframe src="src/animations/animacion-${animId}.html" width="100%" height="600"></iframe>`;
   }
 
   async copyAnimationCode(animId) {
     const btn = document.querySelector(`[data-anim-id="${animId}"] ${InteractiveDashboard.SELECTORS.COPY_BTN}`);
-    await this.copyText(this.getAnimationHtmlSnippet(animId), btn);
+    await this.copyText(this.getIframeCode(animId), btn);
   }
 
   showButtonFeedback(btn, message) {
@@ -133,7 +127,7 @@ class InteractiveDashboard {
   buildModalHtml(data, animId) {
     const htmlPath = `src/animations/animacion-${animId}.html`;
     const diffColor = InteractiveDashboard.CONFIG.DIFFICULTY_COLORS[data.difficulty];
-    const iframeCode = `&lt;iframe src="${htmlPath}" width="100%" height="600px"&gt;&lt;/iframe&gt;`;
+    const iframeCode = this.getIframeCode(animId).replaceAll('<', '&lt;');
 
     return `
       <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">

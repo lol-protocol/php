@@ -8,7 +8,7 @@ namespace App\Support\Operacion\Copias;
 final class Cifrado
 {
     /** An age public key (X25519): «age1» and 58 characters of the bech32 alphabet. */
-    private const DESTINATARIO = '/^age1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{58}$/';
+    private const DESTINATARIO = '/^age1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{58}\z/';
 
     /** The first line of every file age writes: what is checked on an encrypted copy, which cannot be opened without the private key. */
     private const CABECERA_AGE = 'age-encryption.org/v1';
@@ -31,15 +31,13 @@ final class Cifrado
      */
     public static function cifrar(array $destinatarios, string $plano, string $final): void
     {
-        $parcial = $final . '.parcial';
-        @unlink($parcial);
-        $comando = ['age'];
-        foreach ($destinatarios as $destinatario) {
-            array_push($comando, '-r', $destinatario);
-        }
-        array_push($comando, '-o', $parcial, $plano);
+        Archivos::conParcial($final, static function (string $parcial) use ($destinatarios, $plano): void {
+            $comando = ['age'];
+            foreach ($destinatarios as $destinatario) {
+                array_push($comando, '-r', $destinatario);
+            }
+            array_push($comando, '-o', $parcial, $plano);
 
-        try {
             [$codigo, $error] = Procesos::correr($comando, Procesos::entorno());
             if ($codigo !== 0) {
                 throw new \RuntimeException('age falló (código ' . $codigo . ')' . ($error !== '' ? ": {$error}" : '.') . ' ¿Está instalado? (apt install age)');
@@ -48,11 +46,7 @@ final class Cifrado
             if ($cabecera !== self::CABECERA_AGE) {
                 throw new \RuntimeException('age no dejó un archivo cifrado.');
             }
-            Archivos::cerrar($parcial, $final);
-        } catch (\RuntimeException $e) {
-            @unlink($parcial);
-            throw $e;
-        }
+        });
     }
 
     /**

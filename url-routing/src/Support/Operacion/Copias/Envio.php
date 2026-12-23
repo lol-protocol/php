@@ -18,17 +18,6 @@ final class Envio
         if (!str_contains($comando, '{archivo}')) {
             throw new \InvalidArgumentException('El comando para enviar tiene que llevar «{archivo}».');
         }
-        $linea = str_replace('{archivo}', escapeshellarg($archivo), $comando);
-        $proceso = proc_open($linea, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
-        if (!is_resource($proceso)) {
-            throw new \RuntimeException('No se pudo ejecutar el comando para enviar la copia.');
-        }
-        stream_get_contents($pipes[1]);
-        $error = trim((string)stream_get_contents($pipes[2]));
-        fclose($pipes[1]);
-        fclose($pipes[2]);
-        if (proc_close($proceso) !== 0) {
-            throw new \RuntimeException('El comando para enviar la copia falló' . ($error !== '' ? ": {$error}" : '.'));
-        }
+        Procesos::exigir(str_replace('{archivo}', escapeshellarg($archivo), $comando), null, 'El comando para enviar la copia falló');
     }
 }

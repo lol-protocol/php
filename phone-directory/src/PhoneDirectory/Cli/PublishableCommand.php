@@ -2,6 +2,7 @@
 
 namespace PhoneDirectory\Cli;
 
+use PhoneDirectory\Manager\ReadyDatabase;
 use PhoneDirectory\Privacy;
 
 /**
@@ -14,9 +15,9 @@ final class PublishableCommand
 
     public static function run(Options $options): int
     {
-        $id = EntryId::fromOptions($options, 'publishable', self::USAGE, 'una empresa como publicable');
+        $id = EntityId::fromOptions($options, 'publishable', self::USAGE, 'una empresa como publicable');
 
-        $database = Databases::juridical($options, Privacy::forOwner());
+        $database = ReadyDatabase::of(Databases::juridical($options, Privacy::forOwner()));
         $business = $database->findById($id) ?? throw new CliError("no hay ninguna empresa con id {$id}");
 
         if ($options->has('clear')) {

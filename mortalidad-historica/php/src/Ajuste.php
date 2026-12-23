@@ -19,15 +19,15 @@ final class Ajuste
     /** El k para el que la tabla del modelo tiene esperanza de vida al nacer `$e0`, o null si no existe en (-10, 10). */
     public function resolverK(float $q5, float $e0, string $sexo = 'T'): ?float
     {
-        $f = fn (float $k): float => $this->modelo->tabla($q5, $k, $sexo)[1][0] - $e0;
+        $errorDeE0 = fn (float $k): float => $this->modelo->tabla($q5, $k, $sexo)[1][0] - $e0;
         $bajo = -10.0;
         $alto = 10.0;
-        if (!($f($bajo) > 0 && 0 > $f($alto))) {
+        if (!($errorDeE0($bajo) > 0 && 0 > $errorDeE0($alto))) {
             return null;
         }
         for ($i = 0; $i < 50; $i++) {
             $medio = ($bajo + $alto) / 2;
-            if ($f($medio) > 0) {
+            if ($errorDeE0($medio) > 0) {
                 $bajo = $medio;
             } else {
                 $alto = $medio;

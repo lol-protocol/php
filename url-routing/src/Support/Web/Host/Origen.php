@@ -32,12 +32,22 @@ trait Origen
      */
     public static function origenEnBase(): string
     {
-        [$esquema, $host] = explode('://', self::origen(), 2);
-        $parts = explode('.', $host);
-        if (count($parts) > 2 && isset(self::idiomas()[$parts[0]])) {
-            $parts[0] = self::IDIOMA_BASE;
-        }
+        [$esquema, $dominio, $idioma] = self::origenSinIdioma();
 
-        return $esquema . '://' . implode('.', $parts);
+        return $esquema . '://' . ($idioma === null ? '' : self::IDIOMA_BASE . '.') . $dominio;
+    }
+
+    /**
+     * This request's origin with its language subdomain set apart.
+     *
+     * @return array{0: string, 1: string, 2: string|null} scheme, host without the language, and the language (null: it has none)
+     */
+    private static function origenSinIdioma(): array
+    {
+        [$esquema, $host] = explode('://', self::origen(), 2);
+        $partes = explode('.', $host);
+        $idioma = count($partes) > 2 && isset(self::idiomas()[$partes[0]]) ? array_shift($partes) : null;
+
+        return [$esquema, implode('.', $partes), $idioma];
     }
 }

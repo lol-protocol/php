@@ -101,3 +101,80 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 ## ✂️ Un solo recorrido de las líneas (ronda 14)
 - ♻️ `Parser/LineBlocks::split()` reemplaza el bucle que copiaban `SingleLanguageStreaming` y `RecordStreaming` (bufer de líneas, número de la primera línea, separadores, registro de una línea que cierra el bloque abierto). Cada parser le pasa solo qué línea separa y cómo se lee un registro de una línea, y procesa lo que sale. El orden de las entradas y los errores no cambia: las 804 pruebas anteriores pasan igual.
 - 🧪 `LineBlocksTest`: 4 pruebas (separadores y líneas en blanco, registro de una línea que cierra el bloque, número de la primera línea, nada que partir). PHPStan nivel 8 limpio.
+
+## 🔬 PHPStan nivel 9 (ronda 15)
+- ♻️ `Database/RowValues` lee las filas de PDO (`mixed`) con tipo: `string()`, `nullableString()`, `int()`, `nullableInt()`, `dateTime()` y `fetched()`. `BusinessRows`, `EntryRows`, `DeathMarks`, `PublishableMarks` y `RowQueries` lo usan en vez de `(int) $row[...]` y `isset(...) ? (string) ... : null`. Una columna NULL o ausente se lee igual que antes; `'0'` y `''` siguen siendo valores.
+- ♻️ `SqlDialect` comprueba que el nombre del driver sea texto antes de usarlo; los `@return` de `tableColumns()` y `buildSearchWhere()` y los `@param` de los ejemplos dicen su forma exacta.
+- ⚙️ `phpstan.neon.dist` sube de nivel 8 a 9 (de 44 errores a 0).
+- 🧪 `RowValuesTest`: 5 pruebas. phpunit 817 OK (812 + 5), PHPStan nivel 9 sin errores.
+
+## 🧹 Nombres y repeticiones de `Database/` (ronda 16)
+- ♻️ `SearchCriteria::searchShown()` reemplaza el cuerpo que copiaban los dos `search()` («armar el WHERE; si no hay criterios, `getAll()`; si no, `queryShown()`»).
+- ♻️ `BusinessFinders::findByPhone()` usa `queryShown()` como el de personas, en vez de su SQL propio con `juridical_entities` escrito a mano.
+- 🏷️ `EntryRows::rowToEntry()` pasa a llamarse `rowToEntity()` (es el método que pide `EntityPDODatabase`) y desaparece el envoltorio de `PhoneDirectoryPDODatabase` que solo lo llamaba; `BusinessRows::entityParams()` pasa a `businessParams()`, simétrico a `entryParams()`.
+- 🧽 Siete `@phpstan-import-type` que ya nadie usaba (`Row`, `SqlParams`, `ParseError`) fuera.
+- 🐞 `NameAccessors::getFormattedName()` y `RecordFinalizer::isJuridical()` usaban `empty()`, que trata `"0"` como vacío (el mismo problema que ya se corrigió en `RecordFinalizer` por los puertos); ahora comparan con `''`.
+- 🧪 Sin pruebas nuevas: las 817 existentes cubren la búsqueda, el teléfono y el nombre. PHPStan nivel 9 limpio.
+
+## 🔎 Un solo `findByPhone` y un nombre más justo (ronda 17)
+- ♻️ `RowQueries::findByPhone()` reemplaza los dos `findByPhone()` que copiaban `EntryFinders` y `BusinessFinders` (rama del dueño con `findOneByPhone()`, rama del visitante con `queryShown()` ordenado por `id`). Mismo comportamiento.
+- 🏷️ `Cli/EntryId` pasa a `Cli/EntityId`: lo usan `deceased` (personas) y `publishable` (empresas), así que «entrada» le quedaba corto.
+- 🧪 Sin pruebas nuevas: las de teléfono y las del CLI ya cubren los dos caminos. phpunit 817 OK, PHPStan nivel 9 limpio.
+
+## 🧭 Referencias al día (ronda 18)
+- 📝 `docs/ERRORES_ENCONTRADOS.md` nombraba 13 pruebas por clases que ya no existen (`PotentialErrorsTest`, `RecordLinkerTest`, `PhoneDirectoryDatabaseTest`, `JuridicalEntityDatabaseTest`, `MultiLanguagePhoneDirectoryParserTest`) porque se partieron por tema. Ahora apunta a la clase donde vive cada método (`PotentialErrorsParsingTest`, `PotentialErrorsDatabaseTest`, `RecordLinkerOrderingTest`…), y el comando para correrlas lista las dos clases de `PotentialErrors`.
+- 🗂️ `manifiesto.tsv` de la carpeta regenerado con `.github/scripts/manifiesto.py` (le faltaban los archivos de las rondas 15 a 17: `RowValues`, `RowValuesTest`, `EntityId`).
+- 🔍 Revisados sin hallazgos: identificadores y métodos citados en los `.md` (todos existen), rutas citadas, `php -l` de todo, puerto de Python (36 pruebas OK), duplicados entre helpers de pruebas.
+
+## ☕ Puerto a Java sin avisos (ronda 19)
+- 🏷️ `LineFacts` (un `record`) vivía al final de `StreetRules.java`: `javac -Xlint:all` avisaba 4 veces que una clase auxiliar se usaba fuera de su archivo. Pasa a su propio `LineFacts.java`, como el resto del puerto (una clase por archivo). La CI ya compila `*.java`, así que no hizo falta tocar el workflow.
+- 🧽 El único otro aviso (`unchecked` en el `main` de demostración de `PhoneDirectoryParser`) queda anotado con `@SuppressWarnings("unchecked")` y el porqué. `javac -Xlint:all` sale limpio.
+- 🔍 Revisados sin hallazgos: imports sin uso en el puerto de Python, `bash -n` de `despliegue/desplegar-vps.sh`, y las pruebas del puerto de Java (`All Java port checks passed`).
+
+## 🔤 Una sola alternancia de palabras (ronda 20)
+- ♻️ `Parser/RegexAlternation::of()` reemplaza el `implode('|', array_map(fn($m) => preg_quote($m, '/'), ...))` que copiaban `LanguageDetector`, `BusinessTypeDetector` y `StreetRules` (tres veces: marcadores, sufijos y abreviaturas). En `StreetRules` los sufijos ya llegan como texto, y `if ($suffixes)` pasa a `!== ''`. Los patrones salen idénticos: evaluación 103 de 103 y corpus de paridad sin cambios.
+- 🧪 `RegexAlternationTest`: 3 pruebas (unión, vacío y que lo escapado solo calza consigo mismo). phpunit 819 → 822 OK, PHPStan nivel 9 limpio, puerto de Python OK.
+
+## 🏷️ Código sin uso marcado y pendientes al día (ronda 21)
+- 🏷️ `RowQueries::findMany()` y `RowQueries::getAllOrdered()` no los llama nadie y devuelven todas las filas sin pasar por el filtro de privacidad (los buscadores usan `queryShown()`). Se marcan `@deprecated` (desde 2026-12, con el porqué) y se dejan donde están, como pide el repositorio.
+- 📝 `02-PENDIENTES.md` tenía dos cifras viejas: los archivos del puerto Java que superan 100 líneas (ahora cuatro, y `StreetRules.java` mide 161 desde que `LineFacts` salió) y el tamaño de `PhoneDirectoryManagerV2` (120 líneas, que delega en tres traits, no 362).
+- 🔍 Revisados sin hallazgos: constantes sin uso (ninguna) y el resto de los métodos sin llamadas, que son API pública del gestor y de la configuración.
+
+## 🔚 Un salto de línea final ya no pasa por válido (ronda 22)
+- 🐞 `InputValidator::validateCountryCode()` aceptaba `"CL\n"` y lo guardaba así (en PHP, `$` deja pasar un salto de línea final). Ahora usa `\z` y lo rechaza, como ya hacían los puertos de Python y Java. `Options::integer()` tenía el mismo descuido.
+- 🧪 2 pruebas nuevas, que fallan sin el arreglo. phpunit 822 → 824 OK, PHPStan nivel 9 limpio.
+
+## 🔤 Las letras de otros alfabetos latinos ya no se pierden en las claves de búsqueda (ronda 23)
+- 🐞 `SurnameKeys::soundex()` borraba las letras que `AccentFolding` no conoce: «Șerban» daba E615 y «Serban», S615, así que no se encontraban entre sí (igual con «Țurcanu», «Ķēniņš» o «Ŵyn»). `TextFolding` añade las 62 que faltaban, y `SurnameKeys` y `LinkText` pasan por ahí en vez de repetir el plegado. No se tocan las listas de `defamatory-content-review/`.
+- 🐞 El recálculo de `createTable()` no leía el idioma de la fila y borraba su clave por idioma (la que une Valdez y Baldez).
+- 📝 `README.md`: cómo poner al día las claves de una base ya creada.
+- 🧪 7 pruebas nuevas, que fallan sin el arreglo. phpunit 824 → 831 OK, PHPStan nivel 9 limpio.
+
+## 🩹 Fallos que cambiaban o borraban datos sin avisar (ronda 24)
+- 🐞 `processFile(clearExisting: true)` y `phonedir import --clear` vaciaban las tablas antes de comprobar el archivo, el idioma y el lote: `--language=xx --clear` daba error y dejaba la base vacía. Ahora se comprueba primero.
+- 🐞 El recálculo de claves de `createTable()` leía `full_name` en vez de `raw_name`: sin idioma, «GARCÍA LÓPEZ, Juan» pasaba a indexarse por «López». El `README.md` dice cómo volver a recalcular.
+- 🐞 `findByPhone()` del propietario no tenía `ORDER BY`: con un número repetido, PostgreSQL podía dar otra entrada que la que ve el visitante.
+- 🐞 `findBySurnameSound('Valdez', 'ES')` perdía la clave del idioma por venir en mayúsculas. `GeoLocation` omitía una ciudad o zona «0».
+- 🐞 CLI: `catalog list` ignoraba `--country` si había años; `link` repetía los enlaces de un id repetido; `deceased` y `publishable` daban un error de SQL en una base nueva.
+- 🚨 CLI: una opción desconocida, `--clear` o `--publico` con valor, un `--type` que no existe y un subcomando de `catalog` desconocido ahora fallan con un aviso. Antes `--publco` mostraba la vista del propietario y `--clear=no` vaciaba las tablas.
+- 🏷️ `LanguageParsing` → `MultiLanguageParsing` y `RecordStreaming` → `MultiLanguageStreaming`, simétricos a `SingleLanguage…`; `processBuffer()` → `blockEntries()`; `SQL_BACKFILL_NOT_NULL_ERROR` → `ERROR_BACKFILL_QUERY_FAILED` (el viejo sigue como `@deprecated`). El CLI dice «Registros leídos» donde decía «Líneas parseadas», que no eran líneas.
+- ♻️ `RowQueries::changeRow()` reemplaza el «preparar, ejecutar, ¿cambió alguna fila?» de los dos `update()` y de `deleteById()`; el recálculo usa `rowToEntity()`; `LineBlocks::isSeparator()` reúne la expresión que copiaban los dos parsers; `finalizeEntry()` devuelve la entrada y desaparecen los dos `entriesSoFar()` y `$pending`.
+- 🧪 Pruebas nuevas para cada fallo, que fallan sin el arreglo. PHPStan nivel 9 limpio.
+
+## 🧩 Menos código repetido (ronda 22)
+- ♻️ `Parser/ParseResults` (trait genérico) reúne lo que `PhoneDirectoryParser` y `MultiLanguagePhoneDirectoryParser` copiaban: las propiedades `entries` y `parseErrors`, `getEntries()`, `getErrors()`, los dos contadores y `reset()`. Cada parser dice sus tipos con `@use ParseResults<Entrada, Error>` (los errores de uno llevan `language` y los del otro no). El multilingüe amplía `reset()` con `detectedLanguage` mediante `reset as private clearResults`.
+- ♻️ `Database/Tables/TimestampColumns` guarda las tres columnas de fecha (`record_date`, `created_at`, `updated_at`) que repetían `PhoneDirectoryTable` y `JuridicalEntitiesTable`; ambas las incluyen con `...TimestampColumns::COLUMNS` y el orden de las columnas no cambia.
+- ♻️ `LineBlocks::split()` cerraba el bloque abierto en dos sitios idénticos (línea en blanco o separador, y registro de una línea); ahora lo hace en uno.
+- 🔍 Tras fusionar #1460 comprobé que la otra sesión ya había unificado los `update()` de las dos bases (`changeRow`), así que no repetí esa mejora.
+- 🧪 Sin pruebas nuevas: las 848 existentes cubren los dos parsers, las tablas y el corte de bloques. PHPStan nivel 9 limpio, evaluación del parser 103 de 103.
+
+## 🧬 Repeticiones de estructura, no solo de texto (ronda 25)
+- ♻️ Un solo ayudante para lo que se repetía con otros nombres: `PrivacyFilters::keep()` (filtrar personas y empresas), `VisibleEntries::placeholders()` (las dos listas `NOT IN`), `StreetFallback::matching()` (las tres formas de calle), `RegexAlternation::wholeWords()` (palabra completa), `PhoneDirectoryCatalog::where()`, `LinkText::phone()`, `Formatter::optional()` y `DirectoryRecord::recordDateText()`.
+- ♻️ `delete()` sube a `EntityPDODatabase`; `getStatistics()` del catálogo usa sus propias listas de países y años; `PhonePattern` y `RecordFinalizer` usan `LineText::hasLetter()`.
+- ♻️ `BatchedEntries` declara su tipo con `@use` y desaparece `parsedBatches()`, la copia de `inBatches()` que solo existía para PHPStan.
+- 🧪 `TestDatabases` reúne la base vacía (4 copias) y la tabla de la primera versión (3), y `assertEachIsOne()`, el bucle de «persona o empresa» (5). Una prueba nueva para `wholeWords()`. Mismo comportamiento.
+
+## 📄 Archivos guardados con editores de Windows (ronda 26)
+- 🐞 La marca BOM de un archivo «UTF-8 con BOM» quedaba pegada al primer apellido, y buscarlo por nombre no lo encontraba. `LineReader` la quita, y el puerto de Python también (el de Java recibe el texto, no el archivo).
+- 🐞 Un archivo UTF-16 («Unicode» en el Bloc de notas) se importaba como basura con nulos y el programa decía que había insertado personas. Ahora se rechaza y dice que se guarde como UTF-8.
+- 🧪 3 pruebas nuevas de PHP y 1 de Python, que fallan sin el arreglo. PHPStan nivel 9 limpio.

@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace App\Support\Operacion;
 
-use App\Support\Datos\Database;
-use App\Support\Datos\Migrator;
-use App\Support\Nucleo\Logger;
 use App\Support\Operacion\Salud\Listo;
 
 /**

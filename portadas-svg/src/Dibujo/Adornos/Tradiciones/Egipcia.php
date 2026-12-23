@@ -10,13 +10,12 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición egipcia: flores de loto en el friso, y el disco solar con alas en el emblema. */
 final class Egipcia extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
         $h = $zona->alto;
         $abajo = $zona->y + $h;
         $fin = $zona->x + $zona->ancho;
-        $base = self::linea([[$zona->x, $abajo], [$fin, $abajo]], $color, $grosor);
+        $base = self::horizontal($zona, $abajo, $color, $grosor);
 
         return $base . self::repetir($zona, $h * 2.2, function (float $x, float $ancho) use ($h, $abajo, $fin, $color, $grosor): string {
             $cx = $x + $ancho / 2;

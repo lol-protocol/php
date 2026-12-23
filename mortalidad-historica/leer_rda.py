@@ -3,83 +3,68 @@
 Lo usa preparar_datos.py para leer los coeficientes del modelo log-cuadrático. Trata el archivo como datos: no
 ejecuta nada de lo que contiene. Soporta lo que hay en esos archivos (listas con nombre, vectores, cadenas,
 atributos y data.frame); un tipo que no conoce lo hace fallar en vez de adivinar. Solo biblioteca estándar.
+Este archivo abre y reconoce el .rda y da sus objetos con nombre; el lector de cada tipo está en leer_rda_lector.py.
 """
-import bz2, gzip, lzma, struct
+import bz2
+import gzip
+import lzma
+
+from leer_rda_lector import Lector   # los tests también lo piden como leer_rda.Lector
+
 
 def abrir(ruta):
-    with open(ruta, "rb") as f:
-        datos = f.read()
-    for f in (gzip.decompress, bz2.decompress, lzma.decompress):
+    """Los bytes del archivo, descomprimidos si venían en gzip, bz2 o xz."""
+    with open(ruta, "rb") as archivo:
+        datos = archivo.read()
+    for descomprimir in (gzip.decompress, bz2.decompress, lzma.decompress):
         try:
-            return f(datos)
+            return descomprimir(datos)
         except Exception:
             pass
     return datos
 
-class Lector:
-    def __init__(self, b):
-        self.b, self.i, self.refs = b, 0, []
-    def int(self):
-        v = struct.unpack(">i", self.b[self.i:self.i+4])[0]; self.i += 4; return v
-    def dbl(self, n):
-        v = struct.unpack(">%dd" % n, self.b[self.i:self.i+8*n]); self.i += 8*n; return list(v)
-    def raw(self, n):
-        v = self.b[self.i:self.i+n]; self.i += n; return v
-    def longitud(self):
-        n = self.int()
-        if n == -1:
-            n = (self.int() << 32) + self.int()
-        return n
-    def item(self):
-        flags = self.int()
-        tipo, tiene_attr, tiene_tag = flags & 0xFF, bool(flags & 0x200), bool(flags & 0x400)
-        if tipo == 254: return None            # NULL
-        if tipo in (253, 242, 241, 251, 252): return ("env-especial", tipo)
-        if tipo == 255: return self.refs[(flags >> 8) - 1]
-        if tipo == 1:                          # símbolo
-            s = self.item(); self.refs.append(s); return s
-        if tipo == 9:                          # CHARSXP
-            n = self.int()
-            return None if n == -1 else self.raw(n).decode("utf-8", "replace")
-        if tipo in (2, 6, 5, 17):              # LISTSXP, LANGSXP, ...
-            attr = self.item() if tiene_attr else None
-            tag = self.item() if tiene_tag else None
-            car = self.item(); cdr = self.item()
-            return ("par", tag, car, cdr, attr)
-        if tipo == 4:                          # ENVSXP
-            self.int(); self.refs.append(("env",)); self.item(); self.item(); self.item(); self.item(); return ("env",)
-        if tipo in (10, 13):
-            n = self.longitud(); v = [self.int() for _ in range(n)]
-            return self.con_attr(v, tiene_attr)
-        if tipo == 14:
-            n = self.longitud(); v = self.dbl(n); return self.con_attr(v, tiene_attr)
-        if tipo == 16:
-            n = self.longitud(); v = [self.item() for _ in range(n)]; return self.con_attr(v, tiene_attr)
-        if tipo in (19, 20):
-            n = self.longitud(); v = [self.item() for _ in range(n)]; return self.con_attr(v, tiene_attr)
-        if tipo == 24:
-            n = self.longitud(); return self.con_attr(self.raw(n), tiene_attr)
-        raise ValueError("tipo no soportado %d en %d" % (tipo, self.i))
-    def con_attr(self, v, tiene_attr):
-        if tiene_attr:
-            return ("attr", v, self.item())
-        return v
 
 def cargar(ruta):
-    b = abrir(ruta)
-    assert b[:5] in (b"RDX2\n", b"RDX3\n"), b[:6]
-    l = Lector(b); l.i = 5
-    assert b[l.i:l.i+2] == b"X\n"; l.i += 2
-    version = l.int(); l.int(); l.int()
+    """La raíz del .rda: un pairlist de objetos con nombre (ver `aplanar`)."""
+    datos = abrir(ruta)
+    # Con comprobaciones explícitas y no con `assert`: con `python -O` un assert desaparece y el archivo se leería mal.
+    if datos[:5] not in (b"RDX2\n", b"RDX3\n"):
+        raise ValueError(f"no es un .rda de R: empieza por {datos[:6]!r}")
+    if datos[5:7] != b"X\n":
+        raise ValueError("el .rda no está en formato XDR")
+    lector = Lector(datos)
+    lector.posicion = 7
+    version = lector.entero()
+    lector.entero()
+    lector.entero()
     if version == 3:
-        n = l.int(); l.raw(n)
-    # un .rda es un pairlist de objetos con nombre
-    raiz = l.item()
-    return raiz
+        lector.crudo(lector.entero())       # la codificación de texto del archivo
+    return lector.item()
+
 
 def aplanar(par):
-    out = {}
+    """{nombre: valor} de un pairlist."""
+    objetos = {}
     while par:
-        _, tag, car, cdr, _ = par
-        out[tag] = car; par = cdr
-    return out
+        _, etiqueta, valor, resto, _ = par
+        objetos[etiqueta] = valor
+        par = resto
+    return objetos
+
+
+def atributos_de(objeto):
+    """[(nombre, valor)] de los atributos de un objeto leído por `cargar` (la terna ("attr", valor, pairlist))."""
+    atributos, par = [], objeto[2]
+    while par:
+        _, nombre, valor, resto, _ = par
+        atributos.append((nombre, valor))
+        par = resto
+    return atributos
+
+
+def atributo_de(objeto, nombre):
+    """El valor del atributo `nombre` (por ejemplo "names") de un objeto leído por `cargar`."""
+    for clave, valor in atributos_de(objeto):
+        if clave == nombre:
+            return valor
+    raise KeyError(f"el objeto de R no tiene el atributo «{nombre}»")

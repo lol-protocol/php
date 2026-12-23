@@ -10,9 +10,8 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición mesopotámica: la pirámide escalonada (zigurat) en el friso, y la roseta asiria en el emblema. */
 final class Mesopotamica extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
         $h = $zona->alto;
         $abajo = $zona->y + $h;
 

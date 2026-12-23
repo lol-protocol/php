@@ -2,19 +2,20 @@
 // Todo se mide en píxeles del lienzo (600 × 1000), con el eje en x = 300 y los pies en y = 980.
 
 import { limitar, lerp } from '../../nucleo/numeros.js';
-import { ALTURA, ALTURA_MAX, ALTURA_MIN, CABEZAS, CORPULENCIAS, EDAD_MAX, EDAD_MIN, LIENZO, POSTURAS, Y, porTabla } from './medidas-base.js';
+import { ALTURA, ALTURA_MAX, ALTURA_MIN, CABEZAS, CORPULENCIAS, EDAD_MAX, EDAD_MIN, LIENZO, NIVELES, POSTURAS, porTabla } from './medidas-base.js';
 import { normalizarPose } from './pose.js';
 import { anchosDelCuerpo } from './anchos.js';
 import { armarBrazos } from './brazos.js';
 import { armarPiernas } from './piernas.js';
 export { ALTURA_MAX, ALTURA_MIN, CORPULENCIAS, CORPULENCIA_MAX, CORPULENCIA_MIN, EDAD_MAX, EDAD_MIN, LIENZO, POSTURAS } from './medidas-base.js';
 export { POSE_FIRME, SALUDOS_ESTILO, normalizarPose, poseAleatoria } from './pose.js';
+export { BRAZOS_LIBRES, MANOS } from './brazos.js';
 export { brazoEnU, brazoLado, deformar, lineaEnY, perfilTorso, piernaLado, trazoBrazo, trazoCuello, trazoPie, trazoPierna, trazoTorso } from './miembros.js';
 export { trazoAntebrazo, trazoMano } from './manos.js';
 
 /**
  * Calcula todas las medidas del cuerpo.
- * opc: { sexo: 'f'|'m', edad (años), corpulencia (nombre o número), altura (cm, opcional), postura }
+ * opc: { sexo: 'f'|'m', edad (años), corpulencia (nombre o número), altura (cm, opcional), postura, vista ('espalda': los brazos como se ven por detrás) }
  */
 export function medidas(opc = {}) {
   if (opc.sexo !== undefined && opc.sexo !== 'f' && opc.sexo !== 'm') throw new Error(`Sexo no válido: ${JSON.stringify(opc.sexo)}. Valores posibles: 'f' o 'm'.`);
@@ -30,7 +31,7 @@ export function medidas(opc = {}) {
   const { cx, suelo } = LIENZO;
   const top = suelo - H;
   const y = {};
-  for (const k of Object.keys(Y)) y[k] = top + H * lerp(Y[k][0], Y[k][1], u);
+  for (const [k, [nino, adulto]] of Object.entries(NIVELES)) y[k] = top + H * lerp(nino, adulto, u);
   y.menton = top + H / cabezas;
   y.cabeza = top;
   y.suela = suelo;
@@ -46,7 +47,7 @@ export function medidas(opc = {}) {
   const ambas = opc.saludo === 'ambas' || opc.saludo === 'ambos';
   const saludoLado = opc.saludo === 'derecha' ? -1 : opc.saludo === 'izquierda' ? 1 : 0;
   const saludoLados = ambas ? [-1, 1] : saludoLado ? [saludoLado] : [];
-  const brazos = armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados });
+  const brazos = armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados, deEspalda: opc.vista === 'espalda' });
   const piernas = armarPiernas({ w, y, H, suelo, pose });
 
   return { sexo, edad, corpulencia: corp, cm, H, cx, top, suelo, y, w, grados: grados0, pose, brazos, saludoLado, saludoLados, piernas, cabezas, u, hombroX: w.hombro };

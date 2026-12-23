@@ -24,7 +24,7 @@ function conCarpeta(callable $cuerpo): void
     try {
         $cuerpo($dir);
     } finally {
-        Archivos::borrarDirectorio($dir);
+        Archivos::borrarCarpeta($dir);
     }
 }
 

@@ -112,6 +112,7 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 |---|---|
 | `index.html`, `css/estilo.css` | La aplicación. |
 | `js/midi.js` | Lectura y escritura de archivos MIDI estándar (SMF): la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/comun.js` | Lo que usan módulos sin relación entre sí: acotar un número, pasar a bytes y leer un archivo que puede venir dañado. |
 | `js/midi-bytes.js` | Lectura de bytes y cabeceras, y el tempo por omisión. |
 | `js/midi-pista.js` | Lectura de una pista y el reloj de ticks a segundos. |
 | `js/midi-lectura.js` | Lectura de un archivo completo: notas emparejadas, tempos y compases. |
@@ -126,17 +127,18 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/analisis-cancion.js` | El análisis de una canción completa. |
 | `js/ejemplos.js` | Las siete melodías de dominio público y su conversión a MIDI. |
 | `js/generador.js` | El compositor infinito: la clase `Generador` (estado, configuración y avance en el tiempo) y la API pública; enchufa los métodos de los módulos siguientes. |
-| `js/modelo.js` | Modelos aprendidos: las cadenas de Markov de la melodía y de los acordes. |
-| `js/secciones.js` | Métodos de `Generador`: secciones (tonalidad, modos, tempo, estilo, compás) y bloques. |
-| `js/frases.js` | Métodos de `Generador`: citas, frases libres, progresiones y cadencias. |
-| `js/melodia.js` | Métodos de `Generador`: melodía de Markov y contramelodía. |
-| `js/variacion.js` | Método de `Generador`: variaciones de un material. |
-| `js/arreglo.js` | Método de `Generador`: arreglo a las cinco voces y la batería. |
+| `js/generador-modelo.js` | Modelos aprendidos: las cadenas de Markov de la melodía y de los acordes. |
+| `js/generador-secciones.js` | Métodos de `Generador`: secciones (tonalidad, modos, tempo, estilo, compás) y bloques. |
+| `js/generador-frases.js` | Métodos de `Generador`: citas, frases libres, progresiones y cadencias. |
+| `js/generador-melodia.js` | Métodos de `Generador`: melodía de Markov y contramelodía. |
+| `js/generador-variacion.js` | Método de `Generador`: variaciones de un material. |
+| `js/generador-arreglo.js` | Método de `Generador`: arreglo a las cinco voces y la batería. |
 | `js/azar.js` | Azar con semilla: la misma semilla da siempre la misma secuencia. Lo usa `generador.js`. |
 | `js/estilos.js` | Los estilos musicales (instrumentos, patrones, tempo y color). Solo datos. |
 | `js/baterias.js` | Patrones de batería y su volumen por juego. Solo datos. |
 | `js/progresiones.js` | Progresiones, cadencias, modos de color y rango de la melodía. Solo datos. |
 | `js/patrones.js` | Patrones con que se tocan los acordes, el bajo y el arpegio: la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/patrones-ritmo.js` | El pulso que comparten los tres patrones. |
 | `js/patrones-acordes.js` | El patrón de los acordes. |
 | `js/patrones-bajo.js` | El patrón del bajo. |
 | `js/patrones-arpegio.js` | El patrón del arpegio. |
@@ -197,7 +199,9 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/panel-sesiones-reproductor.js` | El reproductor de listas: arrancar, parar, siguiente y texto de estado. |
 | `js/panel-sesiones-archivo.js` | Exportar e importar la sesión desde el panel. |
 | `js/planificador.js` | Cuánto se programa por delante, los tramos de la exportación y los nombres de archivo. |
-| `js/almacen.js` | IndexedDB (MIDI y SoundFont) y localStorage (ajustes, ajustes de la MilkDrop, favoritos, listas e historial). Solo navegador. |
+| `js/almacen.js` | Almacenamiento en el navegador: la API de siempre, que junta los dos módulos de abajo. Solo navegador. |
+| `js/almacen-bd.js` | IndexedDB: los MIDI y la SoundFont del usuario. |
+| `js/almacen-local.js` | localStorage: ajustes, ajustes de la MilkDrop, pistas, canciones apagadas y sesiones. |
 | `js/exportar.js` | Grabación en vivo y exportación de N minutos: junta las acciones de los dos módulos de abajo. Solo navegador. |
 | `js/exportar-grabacion.js` | Grabación en vivo a FLAC (AudioWorklet, o ScriptProcessor si no hay). |
 | `js/exportar-archivo.js` | Exportación de N minutos a FLAC, WAV o MIDI. |
@@ -209,7 +213,7 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/app-pantalla.js` | Aviso, deslizadores, volumen, silencio, panel, descarga y pantalla completa. |
 | `js/app-interfaz.js` | Engancha los controles, el teclado y el arrastre de archivos; arranca la grabación y la exportación. |
 | `docs/` | La [guía de MIDI](docs/GUIA-MIDI.md), la guía para [probarla y ajustar el sonido](docs/AJUSTAR-EL-SONIDO.md), las capturas y el GIF de este README. |
-| `pruebas/` | Pruebas en Node (`*.test.js`) y en Chromium (`navegador.js`, `navegador-danado.js`). `ayudas/` arma una SoundFont mínima (con variante `.sf3`), trae un decodificador FLAC de prueba y las mutaciones con las que se dañan archivos a propósito. |
+| `pruebas/` | Pruebas en Node (`*.test.js`) y en Chromium (`navegador.js`, `navegador-danado.js`). `ayudas/` arma una SoundFont mínima (con variante `.sf3`), trae un decodificador FLAC de prueba, las mutaciones con las que se dañan archivos a propósito, un AudioContext falso, y lo que comparten las pruebas para abrir Chromium (`navegador.js`) y para cargar módulos de navegador en Node (`modulos.js`). |
 | `eslint.config.cjs` | La configuración de ESLint (errores reales, no estilo). |
 
 Los módulos de lógica (`midi`, `teoria`, `analisis`, `ejemplos`, `generador`, `sf2`, `flac`, `dsp`, `visual-puro`, `planificador` y `sesiones`) son funciones puras. Corren igual en el navegador, cargados como `<script>`, y en Node, con `require`. El resto toca el navegador (audio, canvas, WebGL, almacenamiento).

@@ -1,14 +1,14 @@
 // Anchos del cuerpo en cada punto de referencia (cuello, hombro, pecho, cintura, cadera…), según la edad, el sexo y la corpulencia.
 
 import { limitar, lerp } from '../../nucleo/numeros.js';
-import { A } from './medidas-base.js';
+import { SEMIANCHOS } from './medidas-base.js';
 
 /** `H`: altura en píxeles; `u`: 0 niño pequeño a 1 adulto; `corp`: corpulencia numérica. Devuelve { cuello, hombro, pecho, … }. */
 export function anchosDelCuerpo({ H, u, sexo, corp, edad }) {
   const esF = sexo === 'f' ? 1 : 0;
   const ancho = (k, factor = 1) => {
-    const adulto = lerp(A[k][1], A[k][2], esF);
-    return H * lerp(A[k][0], adulto, u) * factor;
+    const adulto = lerp(SEMIANCHOS[k][1], SEMIANCHOS[k][2], esF);
+    return H * lerp(SEMIANCHOS[k][0], adulto, u) * factor;
   };
   // La corpulencia ensancha tronco y piernas más que el cuello y las muñecas; los mayores pierden hombro.
   const mayor = limitar((edad - 55) / 40, 0, 1);

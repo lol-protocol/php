@@ -47,7 +47,7 @@ final class RangosDeFechas
         $hastaAnterior = $desdeD->modify('-1 day');
         $desdeAnterior = $hastaAnterior->modify("-{$dias} days");
 
-        return [$desdeAnterior->format('Y-m-d'), $hastaAnterior->format('Y-m-d')];
+        return [self::comoFechaDeLaBase($desdeAnterior), self::comoFechaDeLaBase($hastaAnterior)];
     }
 
     /**
@@ -58,8 +58,17 @@ final class RangosDeFechas
     public static function rangoAnioAnterior(string $desde, string $hasta): array
     {
         return [
-            self::restarMeses(new DateTimeImmutable($desde), 12)->format('Y-m-d'),
-            self::restarMeses(new DateTimeImmutable($hasta), 12)->format('Y-m-d'),
+            self::comoFechaDeLaBase(self::restarMeses(new DateTimeImmutable($desde), 12)),
+            self::comoFechaDeLaBase(self::restarMeses(new DateTimeImmutable($hasta), 12)),
         ];
+    }
+
+    /**
+     * La fecha como Y-m-d, topada en 0001-01-01: al restar un periodo largo (o un anio al primero) se cae antes del anio 1,
+     * que PostgreSQL rechaza y dejaba el tablero en un 500.
+     */
+    private static function comoFechaDeLaBase(DateTimeImmutable $fecha): string
+    {
+        return (int) $fecha->format('Y') < 1 ? '0001-01-01' : $fecha->format('Y-m-d');
     }
 }

@@ -4,10 +4,10 @@
 
   M.vistaEsperanza = function (ctx) {
     var m = ctx.m, T = ctx.T, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, llenar = ctx.llenar,
-        escuchar = ctx.escuchar, vacio = ctx.vacio, tablaDe = ctx.tablaDe, paises = ctx.paises, grafico = ctx.grafico,
+        escuchar = ctx.escuchar, vacio = ctx.vacio, tablaDe = ctx.tablaDe, llenarPaises = ctx.llenarPaises, grafico = ctx.grafico,
         leyenda = ctx.leyenda;
     function seccionEsperanza() {
-      llenar('esp-pais', [['', '(elige un país)']].concat(paises));
+      llenarPaises('esp-pais', '(elige un país)');
       var regionesRiley = h('optgroup', { label: 'Regiones (solo el valor previo a la transición, 1770)' });
       llenar(regionesRiley, Mortalidad.REGIONES.map(function (r) { return ['R:' + r, r]; }));
       $('esp-pais').appendChild(regionesRiley);

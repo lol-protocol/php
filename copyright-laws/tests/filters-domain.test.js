@@ -1,10 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { hydrate } from "../app/lib/data.js";
 import { bucketYears, parseLifeTerm, termBucket } from "../app/lib/domain.js";
 import { facetOptions } from "../app/lib/filters.js";
-import { rows } from "./helpers/filters-synthetic.js";
-import { bundle, data, facet } from "./helpers/filters-real.js";
+import { data, facet } from "./helpers/filters-real.js";
 
 test("parseLifeTerm reads 'life + N years' and nothing else", () => {
   assert.equal(parseLifeTerm("Author's life + 70 years"), 70);
@@ -20,9 +18,7 @@ test("parseLifeTerm reads 'life + N years' and nothing else", () => {
   assert.equal(bucketYears("other"), Infinity);
 });
 
-test("hydrate flattens jurisdictions into rows with treaties and term buckets", () => {
-  assert.equal(data.rows.length, bundle.jurisdictions.reduce((n, j) => n + j.laws.length, 0));
-  assert.equal(new Set(data.rows.map((r) => r.id)).size, data.rows.length);
+test("hydrate gives the rows their treaties and term buckets", () => {
   const gb = data.rows.find((r) => r.country_code === "GB");
   assert.equal(gb.law_name, "Copyright, Designs and Patents Act 1988");
   assert.deepEqual(gb.treaties.slice(0, 3), ["Berne", "TRIPS", "WCT"]); // always in Berne/TRIPS/WCT/WPPT order

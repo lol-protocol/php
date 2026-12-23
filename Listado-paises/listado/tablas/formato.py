@@ -4,9 +4,9 @@ import unicodedata
 from listado.comun import escribir_texto
 
 
-def si_no(valor, ascii=False):
+def si_no(valor, sin_acento=False):
     """«sí» o «no» de las tablas; en priorizacion.csv, que es de datos, «si» sin acento."""
-    return ("si" if ascii else "sí") if valor else "no"
+    return ("si" if sin_acento else "sí") if valor else "no"
 
 
 def clave_nombre(nombre):
@@ -17,7 +17,7 @@ def clave_nombre(nombre):
 
 
 def numero(valor):
-    """float del valor, o None si está vacío o no es un número (eso lo informa errores_de)."""
+    """float del valor, o None si está vacío o no es un número (eso lo informa errores_de_fila)."""
     try:
         return float(valor) if valor else None
     except ValueError:
@@ -33,13 +33,14 @@ def celda_md(texto):
     return texto.replace("|", "\\|").replace("\r", " ").replace("\n", " ")
 
 
-def tabla_md(titulo, nota, enc, filas):
-    lineas = [f"# {titulo}", "", f"> {nota}", "",
-              "| " + " | ".join(enc) + " |",
-              "|" + "|".join(["---"] * len(enc)) + "|"]
-    for celdas in filas:
-        lineas.append("| " + " | ".join(celda_md(c) for c in celdas) + " |")
-    return "\n".join(lineas) + "\n"
+def lineas_de_tabla(encabezados, filas):
+    """Las líneas de una tabla Markdown, con cada celda escapada."""
+    lineas = ["| " + " | ".join(encabezados) + " |", "|" + "|".join(["---"] * len(encabezados)) + "|"]
+    return lineas + ["| " + " | ".join(celda_md(c) for c in celdas) + " |" for celdas in filas]
+
+
+def tabla_md(titulo, nota, encabezados, filas):
+    return "\n".join([f"# {titulo}", "", f"> {nota}", "", *lineas_de_tabla(encabezados, filas)]) + "\n"
 
 
 def comprobar_o_escribir(archivos, comprobar):

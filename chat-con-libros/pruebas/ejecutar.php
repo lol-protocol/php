@@ -55,6 +55,12 @@ function lineas_de(string $ruta): array
     return Lineas::delArchivo($ruta);
 }
 
+/** El archivo del cuento de muestra en un idioma. */
+function cuento_de(string $codigo): string
+{
+    return $codigo === 'es' ? 'muestra.txt' : "muestra-$codigo.txt";
+}
+
 /** @var list<string> las carpetas temporales de estas pruebas, que se borran solas al terminar */
 $carpetasTemporales = [];
 
@@ -96,6 +102,18 @@ function crear_arbol(string $base, array $archivos): void
         is_dir(dirname($destino)) || mkdir(dirname($destino), 0700, true);
         file_put_contents($destino, $contenido);
     }
+}
+
+/** Si entre las citas de una pregunta está alguno de los pasajes aceptables («3,4»: sus números en el libro). */
+function acierta_pasaje(Conversador $conversador, string $pregunta, string $aceptables): bool
+{
+    $textos = array_column($conversador->libro()->pasajes, 'texto');
+    foreach ($conversador->pasajesPara($pregunta, Conversador::MAX_CITAS) as $cita) {
+        if (in_array((string) array_search($cita['texto'], $textos, true), explode(',', $aceptables), true)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 $libro = Libro::desdeArchivo("$raiz/datos/estaticos/ejemplos/muestra.txt");

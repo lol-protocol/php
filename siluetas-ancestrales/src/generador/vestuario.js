@@ -5,15 +5,17 @@ import { PRENDAS_POR_ID } from '../../datos/catalogo/prendas/index.js';
 import { coloresDePrenda, distinguirCapas, enlazarConjuntos, variarParams } from './colores-de-prenda.js';
 import { paletaDeAtuendo } from './paleta.js';
 
-/** Devuelve { prendas, ids, vestirReal, pal, nombresPaleta, avisos }. `anio` es el año pedido (puede faltar). */
-export function armarVestuario(opc, atuendo, azar, anio) {
+/** Devuelve { prendas, ids, vestirReal, pal, nombresPaleta, anioRopa, avisos }. `anio` es el año pedido y `epoca` la habitual de la etnia (pueden faltar). */
+export function armarVestuario(opc, atuendo, azar, { anio, epoca }) {
   const avisos = [];
-  const anioPaleta = anio ?? Math.round((atuendo.epoca[0] + atuendo.epoca[1]) / 2);
+  // Sin año, los tintes son los de mediados del traje (o de la parte del traje que cae en la época habitual).
+  const desde = Math.max(atuendo.epoca[0], epoca?.[0] ?? -Infinity), hasta = Math.min(atuendo.epoca[1], epoca?.[1] ?? Infinity);
+  const anioPaleta = anio ?? Math.round((desde + hasta) / 2);
   const paletaAtuendo = paletaDeAtuendo(atuendo, azar.hijo('paleta'), anioPaleta);
   const pal = opc.paleta ?? paletaAtuendo.colores;
   const nombresPaleta = opc.paleta ? null : paletaAtuendo.nombres;
   const paletaIds = paletaAtuendo.ids;
-  if (!opc.paleta) avisos.push(...paletaAtuendo.avisos);
+  if (!opc.paleta && !opc.prendas) avisos.push(...paletaAtuendo.avisos);
   const az = azar.hijo('prendas');
   const variacion = opc.variacion ?? 0.5;
   // `vestir`: prendas elegidas una por una (lista de ids o { ranura: id }); los colores salen del catálogo de cada prenda.
@@ -40,5 +42,5 @@ export function armarVestuario(opc, atuendo, azar, anio) {
     return { id, nombre: pr.nombre, ranura: pr.ranura, plantilla: pr.plantilla, params: variarParams(pr.params, az, variacion), colores: k, colorInfo: info };
   });
   if (!opc.prendas) { enlazarConjuntos(prendas, az.hijo('conjuntos')); if (!vestirReal) distinguirCapas(prendas, pal); }
-  return { prendas, ids, vestirReal, pal, nombresPaleta, avisos };
+  return { prendas, ids, vestirReal, pal, nombresPaleta, anioRopa: anioPaleta, avisos };
 }

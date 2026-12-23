@@ -4,11 +4,5 @@
     Por <?= esc($coleccion['autor']) ?> · <?= (int)$coleccion['total_personas'] ?> personas
     <?= $coleccion['publica'] ? '' : ' · <strong>privada</strong>' ?>
 </p>
-<nav class="acciones" aria-label="Secciones de la colección">
-    <a href="<?= esc(enlace('coleccion', $coleccion['id'])) ?>"<?= $activa === 0 ? ' aria-current="page"' : '' ?>>Ficha</a>
-    <a href="<?= esc(accion('coleccion', $coleccion['id'], 1)) ?>"<?= $activa === 1 ? ' aria-current="page"' : '' ?>>Árbol</a>
-    <?php if (es_propietario()) : ?>
-        <a href="<?= esc(accion('coleccion', $coleccion['id'], 2)) ?>"<?= $activa === 2 ? ' aria-current="page"' : '' ?>>Editar</a>
-    <?php endif; ?>
-    <a href="<?= esc(accion('coleccion', $coleccion['id'], 3)) ?>">Exportar GEDCOM</a>
-</nav>
+<?php $secciones = [0 => 'Ficha', 1 => 'Árbol'] + (es_propietario() ? [2 => 'Editar'] : []) + [3 => 'Exportar GEDCOM']; ?>
+<?= secciones('Secciones de la colección', $secciones, $activa, secciones_de('coleccion', $coleccion['id'])) ?>

@@ -143,6 +143,7 @@ pruebas/php-integracion/cargar-postgres-test.php	Prueba de integración de la ca
 pruebas/php-integracion/cliente-estadisticas-test.php	No depende de que el microservicio Java esté corriendo: apunta a un puerto	71	38	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php-integracion/esquema-datos-ejemplo-test.php	esquema-datos-ejemplo.sql son INSERT sueltos que el sistema no carga solo, así que	40	23	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php-integracion/insertar-filas-test.php	Prueba de integración de la inserción de filas por lotes	61	46	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php-integracion/notas-endpoint-test.php	NotasEndpoint::guardar() contra la base real: lo que atender() hace una vez leído el cuerpo (sin sesión ni CSRF).	63	50	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php-integracion/sembrar-si-falta-test.php	Prueba de integración de sembrar-si-falta.php	82	53	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php/alertas-config-validacion-test.php		36	29	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php/api-delta-pct-test.php	Prueba de api_delta_pct(): cuánto se aparta una acción del promedio de su universo	28	18	PHP		90	sí	no		es prueba	💬🧪📏
@@ -185,12 +186,12 @@ servidor-php/codigo/Api/Endpoints/AlertasEndpoint.php	Endpoint: /api/alerts. Ano
 servidor-php/codigo/Api/Endpoints/FiltrosEndpoint.php	Endpoints /api/filtros y /api/filtros/{id}.	61	49	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Api/Endpoints/KpisEndpoint.php	Endpoint: /api/kpis. Métricas agregadas para el dashboard inicial.	18	12	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Api/Endpoints/LineaTiempoEndpoint.php	Endpoint principal: /api/timeline. Paginado y filtrable por tipo de acción.	86	65	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/Api/Endpoints/NotasEndpoint.php	Endpoint: /api/notes. Notas libres del admin sobre una acción puntual. Cada nota pasa por	83	61	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/Endpoints/NotasEndpoint.php	Endpoint: /api/notes. Notas libres del admin sobre una acción puntual. Cada nota pasa por	92	66	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Api/Endpoints/SesionEndpoint.php	Endpoints de sesión: /api/login, /api/logout, /api/session.	71	58	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Api/Endpoints/UsuariosEndpoint.php	Endpoints de catálogo: /api/users (paginado, buscable), /api/groups, /api/action-types.	39	29	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Api/FiltroValidacion.php	Valida el cuerpo de POST /api/filtros.	55	41	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Api/InterruptoresApi.php	Qué partes de la API puede apagar el equipo con los interruptores del repositorio (`interruptores/`).	107	70	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/Api/LineaTiempoCohortes.php	Comparación de cada acción de una página contra el universo elegido (cohorte, deltas e IP fuera del país).	69	42	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/LineaTiempoCohortes.php	Comparación de cada acción de una página contra el universo elegido (cohorte, deltas e IP fuera del país).	54	29	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Api/Paginacion.php	La página y el tamaño de página que pide la query.	24	16	PHP		65	sí	no		no	💬📏
 servidor-php/codigo/Api/Peticion.php	Lo que la API exige del pedido que recibe: método HTTP, token CSRF y cuerpo JSON.	72	44	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Api/Respuestas.php	Cómo responde la API: JSON, errores, método, CSRF y cuerpo del pedido.	47	26	PHP		90	sí	no		sí	💬🧪📏

@@ -10,6 +10,7 @@ use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\CobranzaRepository;
 use App\Repositories\PagoRepository;
+use App\Vista\Paginacion;
 use DateTimeImmutable;
 
 /**
@@ -195,6 +196,49 @@ final class CobranzaRepositoryTest extends IntegracionTestCase
         self::assertSame([$a, $c, $b], $posiciones('saldo'), 'por saldo total: A, C, B');
         self::assertSame([$b, $c, $a], $posiciones('antiguedad'), 'por dias de vencimiento: B, C, A');
         self::assertSame([$c, $b, $a], $posiciones('cliente'), 'por nombre: Alfa, Beta, Zeta');
+    }
+
+    public function testDosClientesEmpatadosSeDesempatanPorClienteEnTodosLosOrdenes(): void
+    {
+        // Mismo saldo, mismo vencido y mismos dias: lo unico que los distingue es el id.
+        $ids = [];
+        for ($i = 0; $i < 4; $i++) {
+            $ids[$i] = $this->clienteDePrueba('Empate');
+            $this->boleta($ids[$i], 500.0, -10);
+        }
+
+        foreach (['vencido', 'antiguedad', 'saldo'] as $orden) {
+            $enLaLista = array_values(array_filter(
+                array_map(static fn (array $f): int => (int) $f['cliente_id'], self::todasLasFilas('todos', $orden)),
+                static fn (int $id): bool => in_array($id, $ids, true)
+            ));
+            self::assertSame($ids, $enLaLista, "empatados, por {$orden}: de menor a mayor id");
+        }
+    }
+
+    public function testListadoPidePaginasDistintasYExportarTraeTodasJuntas(): void
+    {
+        // Mas clientes de los que caben en una pagina, para que haya una segunda.
+        $creados = [];
+        for ($i = 0; $i < Paginacion::POR_PAGINA + 2; $i++) {
+            $creados[] = $this->clienteDePrueba('Pagina');
+            $this->boleta($creados[$i], 100.0 + $i, -5);
+        }
+        $repo = new CobranzaRepository();
+
+        $primera = $repo->listado('todos', 'cliente', 1);
+        $segunda = $repo->listado('todos', 'cliente', 2);
+
+        self::assertSame(1, $primera['pagina']);
+        self::assertSame(2, $segunda['pagina'], 'la pagina pedida llega a la consulta');
+        self::assertNotSame($primera['filas'][0]['cliente_id'], $segunda['filas'][0]['cliente_id']);
+        self::assertCount(Paginacion::POR_PAGINA, $primera['filas']);
+
+        $exportadas = array_map(
+            static fn (array $f): int => (int) $f['cliente_id'],
+            iterator_to_array($repo->exportar('todos', 'cliente'), false)
+        );
+        self::assertCount($primera['total'], $exportadas, 'exportar trae todas, no solo una pagina');
     }
 
     public function testLaListaYElResumenCuentanLoMismo(): void

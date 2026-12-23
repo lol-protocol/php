@@ -12,7 +12,8 @@ declare(strict_types=1);
  *   … --segundo=<json> --min-acuerdo=90                   # el segundo etiquetador y el acuerdo mínimo (por ciento)
  *
  * Alcance «cita»: «correcto» si al menos dos fuentes de dominios distintos traen un extracto guardado (el campo
- * «extracto» de la fuente, una ruta bajo datos/dinamicos/) que contiene el texto exacto; si no, «dudoso» con lo que falló.
+ * «extracto» de la fuente, una ruta bajo datos/dinamicos/) que contiene el texto exacto (dos extractos idénticos cuentan
+ * como uno); si no, «dudoso» con lo que falló.
  * Alcance «etiquetas»: las etiquetas deben reconstruir el texto y coincidir, palabra por palabra y en su lugar, con las
  * de un segundo etiquetador independiente (datos/dinamicos/segundo-etiquetador.json: {"herramienta": …, "etiquetas": {id: […]}});
  * con el acuerdo mínimo es «correcto», con menos «dudoso». Sin segundo etiquetador no se pone fila de etiquetas.
@@ -33,12 +34,12 @@ function leerArgumentos(array $argv): array
     foreach (array_slice($argv, 1) as $argumento) {
         if ($argumento === '--escribir' || $argumento === '--comprobar') {
             $opciones['modo'] = substr($argumento, 2);
-        } elseif (str_starts_with($argumento, '--segundo=')) {
-            $opciones['segundo'] = substr($argumento, 10);
-        } elseif (preg_match('/^--min-acuerdo=(\d+(?:\.\d+)?)\z/', $argumento, $coincidencia) === 1 && (float) $coincidencia[1] <= 100) {
-            $opciones['minimo'] = (float) $coincidencia[1];
+        } elseif (($valor = valorDeOpcion($argumento, 'segundo')) !== null) {
+            $opciones['segundo'] = $valor;
+        } elseif (($valor = valorDeOpcion($argumento, 'min-acuerdo')) !== null && preg_match('/^\d+(?:\.\d+)?\z/', $valor) === 1 && (float) $valor <= 100) {
+            $opciones['minimo'] = (float) $valor;
         } else {
-            throw new InvalidArgumentException("Argumento desconocido o inválido: $argumento");
+            throw argumentoDesconocido($argumento);
         }
     }
     return $opciones;
@@ -47,7 +48,7 @@ function leerArgumentos(array $argv): array
 /**
  * Lo que lee el revisor: las citas, el segundo etiquetador (o null si no hay archivo) y el registro de revisiones.
  *
- * @return array{array<int, mixed>, array<string, mixed>|null, array{cabecera: string, filas: list<array{int, array<string, string>}>}}
+ * @return array{array<int, mixed>, array<string, mixed>|null, array{cabecera: list<string|null>, filas: list<array{int, list<string|null>}>}}
  * @throws RuntimeException|JsonException si un archivo no se puede leer o no tiene la forma esperada
  */
 function leerEntradas(string $rutaSegundo): array
@@ -66,8 +67,7 @@ function main(array $argv): int
     try {
         $opciones = leerArgumentos($argv);
     } catch (InvalidArgumentException $error) {
-        fwrite(STDERR, $error->getMessage() . "\n");
-        return 1;
+        return salirConError($error);
     }
     $modo = $opciones['modo'];
     $minimo = $opciones['minimo'];
@@ -75,8 +75,7 @@ function main(array $argv): int
     try {
         [$citas, $segundo, $registro] = leerEntradas($opciones['segundo']);
     } catch (RuntimeException | JsonException $error) {
-        fwrite(STDERR, 'ERROR ' . $error->getMessage() . "\n");
-        return 1;
+        return salirConError($error);
     }
 
     $filasActuales = array_map(static fn (array $par): array => $par[1], $registro['filas']);
@@ -94,8 +93,7 @@ function main(array $argv): int
         try {
             escribirRevisiones(ARCHIVO_REVISIONES, $registro['cabecera'], $plan['filas']);
         } catch (RuntimeException $error) {
-            fwrite(STDERR, 'ERROR ' . $error->getMessage() . "\n");
-            return 1;
+            return salirConError($error);
         }
         echo "$pendientes fila(s) escrita(s) en datos/dinamicos/revisiones.csv.\n";
         return 0;

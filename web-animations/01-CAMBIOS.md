@@ -1,12 +1,18 @@
 # Cambios de este pulido
 
-- ✅ `src/animations/gallery-controller.js` · 🐛 bug real: los botones de grupo (Iniciales/Extended/
-  Complex) marcaban "activo" pero no filtraban nada — `renderGroup()` nunca miraba
-  `this.currentFilter`. Ahora oculta la sección y no renderiza tarjetas del grupo que no coincide.
-  **+5 líneas.**
-- ✅ `src/animations/dashboard-interactive.js` · 📝 comentario desactualizado: decía que los estilos
-  del modal viven en el `<style>` de `index.html`; desde el PR #922 viven en `gallery.css`.
-  **0 líneas netas** (2 reemplazadas por 2).
-- ✅ `src/animations/gallery.css` · 🎨 DRY: los colores `#667eea`/`#764ba2` estaban repetidos a mano
-  14 veces; ahora son `var(--accent)`/`var(--accent-2)`, definidos una sola vez. **+3 líneas** (el
-  bloque `:root` pasó de 1 a 4 líneas; los 14 reemplazos no cambian el total de líneas).
+Líneas de código sumadas y quitadas, sin contar los `common.*` generados, las pruebas ni la documentación: +74 −114 en total.
+
+- 🐛 **«Pausar» congela todo** (+12 −2) · en 7 animaciones (E, F, N, S, W, AH, AJ) seguía moviéndose lo que ya
+  estaba en pantalla. `AnimationToggle` marca el `<body>` y una regla de `animations.css` detiene también los
+  `::before`/`::after` y los elementos creados después. W, AH y AJ borran cada elemento al terminar su animación,
+  no con un reloj que seguía corriendo en pausa.
+- 🐛 **El botón 📋 copia código que funciona** (+5 −11) · copiaba un HTML sin el contenido de la animación: no servía
+  en ninguna de las 36. Ahora copia el mismo `<iframe>` que el modal.
+- 🐛 **Enlaces «Ver JS» rotos** (+10 −15) · C, D, L, O y Q no tenían `.js`: su código estaba dentro del HTML.
+- 🐛 **Filtros de la galería** (+6 −6) · quedaban dos botones marcados a la vez, y Mecánico y Movimiento (6 animaciones) no
+  tenían botón.
+- ✨ **Búsqueda sin tildes** (+6 −2) · «brujula» encuentra «Brújula».
+- 🐛 **Plantilla `htmlBase`** (+2 −2) · enlazaba `common.css` y `common.js` en una ruta que no existe.
+- ♻️ **`ManagerToggle`** (+24 −34) · reemplaza el mismo puente escrito tres veces (B, G y la plantilla).
+- ♻️ **Reloj de arena** (+9 −42) · `HourglassToggle` repetía `ParticleEmitterToggle`.
+- 🧪 **Dos pruebas nuevas en la CI** · `gallery-controls.mjs` y `pause-freezes.mjs`; las dos fallaban antes del arreglo.

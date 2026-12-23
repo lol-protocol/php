@@ -8,6 +8,6 @@ declare(strict_types=1);
  * prueba de unidad) no existen, y ErrorPage lo sabe.
  */
 
-foreach (['vista', 'enlaces', 'textos', 'formato', 'peticion'] as $tema) {
+foreach (['vista', 'enlaces', 'textos', 'formato', 'peticion', 'elementos', 'tablas', 'secciones', 'formularios'] as $tema) {
     require __DIR__ . "/ayudas/{$tema}.php";
 }

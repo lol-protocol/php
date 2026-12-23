@@ -3,21 +3,26 @@
 import { esHex, luminancia, mezclar, variar } from '../nucleo/color.js';
 import { limitar } from '../nucleo/numeros.js';
 import { CABELLOS, PIELES } from '../../datos/catalogo/colores/pieles-cabellos.js';
-import { ETNIAS } from '../../datos/catalogo/etnias/index.js';
 import { sumaPesos } from './etnia-persona.js';
 
-export const SEXOS = { f: 'mujer', m: 'hombre' };
-
-/** Prefijos de atuendos que reclaman las demás etnias (todas las que no son `id`). */
-export const PREFIJOS_AJENOS = (id) => ETNIAS.filter((e) => e.id !== id).flatMap((e) => e.prefijos ?? []);
+/** «Mujer de 34 años»: el comienzo de la descripción de una persona. */
+export const quienEs = (sexo, edad) => `${sexo === 'f' ? 'Mujer' : 'Hombre'} de ${edad} años`;
 
 export function edadAleatoria(azar) {
   return Math.round(azar.ponderado([[azar.entre(3, 12), 1.2], [azar.entre(13, 19), 1], [azar.entre(20, 39), 3.4], [azar.entre(40, 59), 2.4], [azar.entre(60, 88), 1.2]]));
 }
 
+const PIEL_POR_DEFECTO = PIELES[4].hex;
+
+/** El color de un tono pedido: un #rrggbb tal cual, o el de la lista con ese id. */
+const hexDeTono = (tonos, pedido, porDefecto = tonos[0].hex) => (esHex(pedido) ? pedido : (tonos.find((t) => t.id === pedido)?.hex ?? porDefecto));
+
+/** La variación individual de una piel o un cabello. */
+const matizar = (hex, azar, luz = 0.025) => variar(hex, azar, { tono: 3, sat: 0.03, luz });
+
 export function elegirPiel(azar, atuendo, opc, etnia) {
-  if (opc.piel) return esHex(opc.piel) ? opc.piel : (PIELES.find((x) => x.id === opc.piel)?.hex ?? PIELES[4].hex);
-  const hexDe = (ids) => (PIELES.find((p) => p.id === azar.elegir(ids)) ?? PIELES[4]).hex;
+  if (opc.piel) return hexDeTono(PIELES, opc.piel, PIEL_POR_DEFECTO);
+  const hexDe = (ids) => hexDeTono(PIELES, azar.elegir(ids), PIEL_POR_DEFECTO);
   if (etnia) {
     // Una mezcla promedia un tono de cada pueblo, según su peso.
     let acum = null, peso = 0;
@@ -26,10 +31,10 @@ export function elegirPiel(azar, atuendo, opc, etnia) {
       acum = acum === null ? h : mezclar(acum, h, x.peso / (peso + x.peso));
       peso += x.peso;
     }
-    return variar(acum, azar, { tono: 3, sat: 0.03, luz: 0.025 });
+    return matizar(acum, azar);
   }
   const base = hexDe(atuendo.pieles ?? PIELES.map((p) => p.id));
-  return variar(base, azar, { tono: 3, sat: 0.03, luz: 0.025 });
+  return matizar(base, azar);
 }
 
 function indicePiel(hex) {
@@ -40,7 +45,7 @@ function indicePiel(hex) {
 }
 
 export function elegirCabello(azar, piel, edad, opc, etnia) {
-  if (opc.cabello) return esHex(opc.cabello) ? opc.cabello : (CABELLOS.find((c) => c.id === opc.cabello)?.hex ?? CABELLOS[0].hex);
+  if (opc.cabello) return hexDeTono(CABELLOS, opc.cabello);
   const ip = indicePiel(piel);
   let pesos;
   if (etnia) pesos = sumaPesos(etnia, (e) => e.cabellos);
@@ -51,6 +56,5 @@ export function elegirCabello(azar, piel, edad, opc, etnia) {
   // Canas.
   const probCanas = limitar((edad - 42) / 38, 0, 1);
   if (azar.n() < probCanas) id = azar.elegir(edad > 68 ? ['gris', 'blanco', 'blanco', 'canoso'] : ['canoso', 'gris']);
-  const base = CABELLOS.find((c) => c.id === id).hex;
-  return variar(base, azar, { tono: 3, sat: 0.03, luz: 0.03 });
+  return matizar(hexDeTono(CABELLOS, id), azar, 0.03);
 }

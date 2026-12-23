@@ -26,7 +26,7 @@ class EntregaController extends BaseController
      */
     public function ver(array $params = []): string
     {
-        $denegado = $this->exigirMetodo('GET', 'HEAD', 'POST');
+        $denegado = $this->exigirMetodoDeFormulario();
         if ($denegado !== null) {
             return $denegado;
         }
@@ -39,16 +39,10 @@ class EntregaController extends BaseController
         header('Referrer-Policy: no-referrer');
 
         $datos = ['token' => $token, 'error' => ''];
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            return view('genealogy/entrega/clave', $datos);
-        }
-        if (!$this->validateCsrfToken()) {
-            return $this->handleForbidden();
-        }
-
-        $sinCupo = $this->sinCupoPorHora('entrega', 'ENTREGA_MAX_POR_HORA', self::MAX_POR_HORA, 'Probaste varias claves seguidas. Vuelve a intentarlo más tarde.', 'Demasiados intentos');
-        if ($sinCupo !== null) {
-            return $sinCupo;
+        $respuesta = $this->paginaSinEnviar(static fn(): string => view('genealogy/entrega/clave', $datos))
+            ?? $this->sinCupoPorHora('entrega', 'ENTREGA_MAX_POR_HORA', self::MAX_POR_HORA, 'Probaste varias claves seguidas. Vuelve a intentarlo más tarde.', 'Demasiados intentos');
+        if ($respuesta !== null) {
+            return $respuesta;
         }
 
         $persona = $repo->abrir($token, $this->postString('clave'));

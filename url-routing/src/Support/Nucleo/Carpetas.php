@@ -12,6 +12,7 @@ namespace App\Support\Nucleo;
  *   resources/  static data that ships with the code: views/ and lang/
  *   database/   the schema: one folder of migrations per site
  *   config/     route tables
+ *   public/     what the web server serves: index.php and the assets
  *   var/        dynamic data written at run time (SQLite files, caches); never committed
  */
 final class Carpetas
@@ -24,6 +25,12 @@ final class Carpetas
     public static function vistas(): string
     {
         return self::raiz() . '/resources/views';
+    }
+
+    /** @deprecated desde el 23 dic 2026: solo la llamaba Assets/Versionado.php, que está en _Garbage/. */
+    public static function publica(): string
+    {
+        return self::raiz() . '/public';
     }
 
     public static function idiomas(): string

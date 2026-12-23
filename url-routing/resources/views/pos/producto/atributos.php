@@ -6,7 +6,7 @@
 <dl class="ficha">
 <?php foreach ($porTipo as $tipoAtributo => $lista): ?>
     <dt><?= esc(Etiquetas::atributo($tipoAtributo)) ?></dt>
-    <dd><?php foreach ($lista as $i => $a): ?><?= $i > 0 ? ', ' : '' ?><?php if ($tipoAtributo === 'color' && $a['valor'] !== null && preg_match('/^#[0-9A-Fa-f]{6}$/', $a['valor']) === 1): ?><span class="muestra" style="background: <?= esc($a['valor']) ?>"></span> <?php endif; ?><a href="<?= esc(enlace('atributo', $a['id'])) ?>"><?= esc($a['nombre']) ?></a><?php endforeach; ?></dd>
+    <dd><?php foreach ($lista as $i => $a): ?><?= $i > 0 ? ', ' : '' ?><?php if ($tipoAtributo === 'color' && $a['valor'] !== null && preg_match('/^#[0-9A-Fa-f]{6}$/', $a['valor']) === 1): ?><span class="muestra" style="background: <?= esc($a['valor']) ?>"></span> <?php endif; ?><?= ancla(enlace('atributo', $a['id']), $a['nombre']) ?><?php endforeach; ?></dd>
 <?php endforeach; ?>
 </dl>
 <?php endif; ?>

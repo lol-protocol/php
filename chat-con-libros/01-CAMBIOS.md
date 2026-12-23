@@ -61,3 +61,57 @@
 - ✅ `src/Busqueda/BuscadorDePasajes.php` y `java/src/chatlibros/BuscadorDePasajes.java` · en el modo de párrafos (libros cortos) los pasajes se ordenan por BM25 y cada uno tiene que pasar el umbral con su coseno (`porBm25`); `AjustesDeBusqueda::parrafos()` trae `bm25: true`. Capítulo a la primera de 50 % a 76 % forzando ese modo en 8 libros (2.240 preguntas), y de 58 % a 68 % en las 65 a mano; lo que calla no cambia.
 - ✅ `pruebas/datos/vectores-cruzados.tsv` · regenerado (una pregunta cruzada cambia de pasaje); Java da lo mismo.
 - ✅ `docs/medicion.md` y `README.md` · lo describen.
+
+## Índice invertido, comillas y fallo de la IA
+- ✅ `src/Busqueda/Indice.php` y `java/src/chatlibros/Indice.java` · índice invertido: una pregunta solo mira los pasajes con alguna de sus palabras. Mismos puntajes en 2.940 preguntas de 8 libros; en el libro largo en chino, la primera pregunta baja de 1,1 s a 15 ms y la memoria de 1.051 a 545 MB.
+- ✅ `src/Busqueda/BuscadorDePasajes.php` y `src/Chat/Conversador.php` · la búsqueda en dos pasos, en métodos con nombre (`candidatos`, `reordenar`, `capitulosDe`); fuera tres propiedades que solo usaba el constructor.
+- ✅ `src/Libros/Ventanas.php` y `java/src/chatlibros/Ventanas.java` · la comilla o el paréntesis de cierre se queda con su oración (antes se perdía: `«Ya voy.`), y también se corta con comillas tipográficas (“ ” ‘ ’ „).
+- ✅ `src/Chat/Dialogo.php` · si la IA falla, una pregunta corta se responde completada con la anterior, y el aviso (`mensaje.error.ia-fallo`) va en el idioma de la pregunta.
+
+## Libros muy largos: el índice se guarda armado
+- ✅ `src/Busqueda/IndiceCompacto.php` · los datos del índice en unas pocas cadenas de bytes, de las que cada pregunta lee solo sus palabras; `Indice` trabaja sobre él.
+- ✅ `src/Busqueda/CacheDeTerminos.php` · guarda los índices armados (antes, solo los términos), con suma de comprobación. El libro largo en chino se abre en 0,13 s (antes 1,8 s) y con 87 MB (antes 632).
+- ✅ `src/Busqueda/PreparadorDeTerminos.php` y `src/Texto/Idioma.php` · la primera vez ya cabe en los 128 MB que PHP da de fábrica (103 MB; antes 472, y la web fallaba).
+- ✅ `src/Estilo/Parafraseador.php` y `ElectorDeOracion.php` · piden al índice el peso de cada palabra en vez de recibir el de todo el libro.
+- ✅ Mismas citas y puntajes en 2.940 preguntas de 8 libros.
+
+## Menos repeticiones
+- ✅ `src/Consola/Consola.php` · `intentar` (abrir un libro o decir por qué no) y `soloOpciones` (argumentos desconocidos), que repetían cinco scripts de `bin/`.
+- ✅ `src/Texto/Lineas.php` y `Normalizador.php` · `opciones` y `palabrasTalCual`, copiadas en dos clases cada una.
+- ✅ `src/Estilo/ElectorDeOracion.php`, `src/Libros/TablaDeContenido.php` y `src/Manifiesto/` · cada regla repetida, en un solo método.
+- ✅ `java/src/chatlibros/BuscadorDePasajes.java` · los mismos pasos con nombre que en PHP (`candidatos`, `reordenar`, `capitulosDe`).
+- ✅ `pruebas/` · `cuento_de` y `$pedirObra`. Nada cambia en las respuestas.
+
+## Sangrías, comillas de las citas y despliegue
+- ✅ `src/Texto/Lineas.php` y `java/src/chatlibros/Lineas.java` · `recortar` quita también los espacios de Unicode: un `.txt` chino o japonés sangrado con «　» perdía el título, los capítulos y los párrafos.
+- ✅ `datos/estaticos/idiomas/` · «第２章» (cifras anchas) abre capítulo; `mensaje.comillas-de-cita` en chino y japonés, y las etiquetas de la web para lectores de pantalla en cada idioma.
+- ✅ `src/Chat/Conversador.php` y `java/src/chatlibros/Conversador.java` · un libro corto se cita con las comillas de su idioma, como ya hacía uno largo.
+- ✅ `despliegue/desplegar-vps.sh` · lee `.env` como datos: con un `<<COMPLETAR_…>>` sin completar fallaba con un error de sintaxis.
+- ✅ `bin/preparar-gutenberg.php` · no pisa un libro corregido a mano, acorta los títulos larguísimos y avisa si sobra un argumento.
+
+## PHP y Java, comparados con textos al azar
+- ✅ `src/Libros/Ventanas.php`, `src/Texto/Lineas.php`, `src/Chat/Conversador.php` y sus ports a Java · los mismos espacios de los lados en los dos (`Lineas::recortar`).
+- ✅ `java/src/chatlibros/TextoPlano.java` y `PreparadorDeTerminos.java` · un título con un separador de línea de Unicode, y el orden de los temas, como en PHP.
+- ✅ `datos/estaticos/plegado.tsv` · `ς → σ`: una palabra griega se encuentra igual en mayúsculas y minúsculas, en cualquier versión de PHP.
+- ✅ `bin/chat.php` y `java/src/chatlibros/Chat.java` · se entiende una pregunta escrita en una terminal en Windows-1252.
+
+## Citas cortadas en «Mr.»
+- ✅ `src/Libros/Ventanas.php`, `java/src/chatlibros/Ventanas.java` y `abreviaturas` en `datos/estaticos/idiomas/` · el punto de una abreviatura o de una inicial ya no cierra la oración: en *Pride and Prejudice*, 22 de 300 respuestas terminaban en «Mr.» o parecido. La búsqueda acierta lo mismo (1.200 preguntas: capítulo 1° 986 → 982, 3° 1.140 → 1.144).
+- ✅ `src/Libros/Gutenberg.php` · «_cursiva_» y «--» se limpian al preparar un libro (los ya preparados hay que prepararlos otra vez).
+
+## Una idea, un voto: elección del pasaje
+- ✅ `src/Busqueda/Indice.php`, `src/Busqueda/BuscadorDePasajes.php`, `src/Chat/Conversador.php` (`ideasParaBuscar`) y sus ports a Java · una palabra y sus sinónimos o traducciones cuentan como una sola idea, y pesa más que el pasaje las traiga todas (cobertura de 4 a 12, salvo en chino y japonés). Capítulo a la primera, con 2.400 preguntas generadas: 2.097 → 2.133.
+- ✅ `docs/medicion.md` («Una idea, un voto») · lo medido, y lo que se probó y no ayudó.
+
+## Menos repetición de reglas (sin cambiar resultados)
+- ✅ `src/Texto/Idioma.php` (`esCjk`, `espacio`) y `src/Libros/Libro.php` (`perfil`) · «¿es chino o japonés?», «¿espacio o nada?» y «el idioma de este libro» se preguntan en un solo sitio; en Java, `Idioma.esCjk` y `espacio`.
+- ✅ `src/Texto/DetectorDeIdioma.php` (`porEscritura`) y su port · los umbrales de kana, ideogramas y cirílico, que estaban dos veces.
+- ✅ `src/Chat/Conversador.php` (`traducciones`, `cita`) y su port · la traducción de la pregunta y la forma de citar; sin sinónimos se usa una lista vacía en vez de preguntar cada vez si la hay.
+- ✅ `src/Medicion/Aciertos.php` (`contieneAlguna`), `src/Manifiesto/ClasificadorDeArchivos.php` (`extensionDe`, `esCodigo`), `src/Libros/ZipDeEpub.php` (`sinAvisosDeXml`), `java/src/chatlibros/Indice.java` (`idf`) y `web/app.js` (`ponerTextos`, `mostrarMensaje`) · lo mismo, en su módulo.
+
+## Menos repetición, segunda pasada (sin cambiar resultados)
+- ✅ `src/Texto/DetectorDeIdioma.php` (`deLaPregunta`) y su port · en qué idioma se contesta: estaba en `Conversador` y en la web.
+- ✅ `src/Libros/TextoPlano.php` y su port · las etiquetas («título», «autor»…) de todos los idiomas se juntan de una sola vez.
+- ✅ `src/Vectores/GeneradorDeVectores.php` (`primero`) · la misma búsqueda para los vectores en español y los de cada idioma; `lineas` queda `@deprecated`.
+- ✅ `bin/chat.php`, `bin/medir.php` y `src/Manifiesto/` (`SIN_DESCRIPCION`) · condiciones, totales y textos que se repetían.
+- ✅ Pruebas · `acierta_pasaje` en PHP; `conversadorDe`, `numeroDePasaje` y `aciertaPasaje` en Java.

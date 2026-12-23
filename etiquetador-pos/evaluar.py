@@ -26,22 +26,16 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from descargar_corpus import comprobar_idioma
+from descargar_corpus import exigir_corpus
 from etiquetador.conllu import leer
 from etiquetador.etiquetador import UPOS, Etiquetador
 from etiquetador.idiomas import IDIOMAS, idioma as buscar_idioma
+from etiquetador.linea_de_comandos import agregar_idioma, agregar_informe, entregar_informe
+from etiquetador.markdown import miles, porcentaje, tabla, tabla_confusiones
 from etiquetador.perceptron import normalizar
 
 CARPETA = Path(__file__).resolve().parent
 INFORME = CARPETA / "evaluacion.md"
-
-
-def _miles(n):
-    return f"{n:,}".replace(",", ".")
-
-
-def _pct(a, b):
-    return 100.0 * a / b if b else 0.0
 
 
 def palabras_de_referencia(oracion):
@@ -74,8 +68,8 @@ def palabras_obtenidas(etiquetador, texto):
 
 
 def f1(acertadas, esperadas, obtenidas):
-    precision = _pct(acertadas, obtenidas)
-    cobertura = _pct(acertadas, esperadas)
+    precision = porcentaje(acertadas, obtenidas)
+    cobertura = porcentaje(acertadas, esperadas)
     return precision, cobertura, (2 * precision * cobertura / (precision + cobertura) if acertadas else 0.0)
 
 
@@ -126,91 +120,68 @@ def evaluar(corpus, etiquetador, etiquetador_sin_lexico, idioma=None):
 
 def informe(r, por_etiqueta, confusiones, metadatos, idioma=None):
     idioma = idioma or IDIOMAS["spa"]
-    l = []
-    l.append(f"# Evaluación del etiquetador ({idioma.nombre})")
-    l.append("")
-    l.append(
-        f"> Generado por `evaluar.py` contra la parte de prueba de {idioma.corpus} {idioma.version} "
-        f"({_miles(r['oraciones'])} oraciones, {_miles(r['palabras'])} palabras), que el modelo no vio al entrenar. "
-        "No editar a mano."
-    )
-    l.append("")
-    l.append("| Medida | Resultado |")
-    l.append("|---|---|")
+    medidas = []
     if idioma.lexico:
-        l.append(f"| Palabras con la UPOS correcta (con el léxico de colores) | **{_pct(r['bien'], r['palabras']):.2f} %** |")
-        l.append(f"| Lo mismo, sin el léxico de colores | {_pct(r['bien_sin_lexico'], r['palabras']):.2f} % |")
+        medidas.append(("Palabras con la UPOS correcta (con el léxico de colores)", f"**{porcentaje(r['bien'], r['palabras']):.2f} %**"))
+        medidas.append(("Lo mismo, sin el léxico de colores", f"{porcentaje(r['bien_sin_lexico'], r['palabras']):.2f} %"))
     else:
-        l.append(f"| Palabras con la UPOS correcta | **{_pct(r['bien'], r['palabras']):.2f} %** |")
-    l.append(
-        f"| Palabras que no aparecen en el entrenamiento ({_pct(r['desconocidas'], r['palabras']):.1f} % del total) "
-        f"| {_pct(r['bien_desconocidas'], r['desconocidas']):.2f} % |"
-    )
+        medidas.append(("Palabras con la UPOS correcta", f"**{porcentaje(r['bien'], r['palabras']):.2f} %**"))
+    medidas.append((f"Palabras que no aparecen en el entrenamiento ({porcentaje(r['desconocidas'], r['palabras']):.1f} % del total)",
+                    f"{porcentaje(r['bien_desconocidas'], r['desconocidas']):.2f} %"))
     if idioma.lexico:
-        l.append(
-            f"| Palabras del léxico de colores ({r['en_lexico']}): con el léxico / sin él "
-            f"| {_pct(r['bien_en_lexico'], r['en_lexico']):.2f} % / {_pct(r['bien_en_lexico_sin'], r['en_lexico']):.2f} % |"
-        )
+        medidas.append((f"Palabras del léxico de colores ({r['en_lexico']}): con el léxico / sin él",
+                        f"{porcentaje(r['bien_en_lexico'], r['en_lexico']):.2f} % / {porcentaje(r['bien_en_lexico_sin'], r['en_lexico']):.2f} %"))
     _, _, f_tok = f1(r["e2e_tok"], r["e2e_esperadas"], r["e2e_obtenidas"])
     _, _, f_upos = f1(r["e2e_upos"], r["e2e_esperadas"], r["e2e_obtenidas"])
-    l.append(f"| De punta a punta desde el texto: palabras bien partidas (F1) | {f_tok:.2f} % |")
-    l.append(f"| De punta a punta desde el texto: bien partidas y con la UPOS correcta (F1) | {f_upos:.2f} % |")
-    l.append("")
-    l.append("## Por categoría")
-    l.append("")
-    l.append("Precisión: de las palabras a las que el etiquetador puso la categoría, cuántas la tenían. Cobertura: de las que la tenían, cuántas recibió.")
-    l.append("")
-    l.append("| UPOS | En el corpus | Precisión | Cobertura |")
-    l.append("|---|---|---|---|")
+    medidas.append(("De punta a punta desde el texto: palabras bien partidas (F1)", f"{f_tok:.2f} %"))
+    medidas.append(("De punta a punta desde el texto: bien partidas y con la UPOS correcta (F1)", f"{f_upos:.2f} %"))
+    categorias = []
     for e in UPOS:
         c = por_etiqueta.get(e, Counter())
         if not c["esperadas"] and not c["obtenidas"]:
-            l.append(f"| {e} | 0 | — | — |")
-            continue
-        l.append(f"| {e} | {c['esperadas']} | {_pct(c['bien'], c['obtenidas']):.1f} % | {_pct(c['bien'], c['esperadas']):.1f} % |")
-    l.append("")
-    l.append("## Confusiones más frecuentes")
-    l.append("")
-    l.append("| Debía ser | Salió | Veces |")
-    l.append("|---|---|---|")
-    for (verdad, adivinada), n in sorted(confusiones.items(), key=lambda x: (-x[1], x[0]))[:10]:
-        l.append(f"| {verdad} | {adivinada} | {n} |")
-    l.append("")
-    l.append(f"Modelo: {metadatos.get('metodo', '?')}, {metadatos.get('vueltas', '?')} vueltas, "
-             f"entrenado con {metadatos.get('corpus', '?')} {metadatos.get('version_corpus', '?')} (train).")
-    l.append("")
-    return "\n".join(l)
+            categorias.append((e, 0, "—", "—"))
+        else:
+            categorias.append((e, c["esperadas"], f"{porcentaje(c['bien'], c['obtenidas']):.1f} %", f"{porcentaje(c['bien'], c['esperadas']):.1f} %"))
+    return "\n".join([
+        f"# Evaluación del etiquetador ({idioma.nombre})",
+        "",
+        f"> Generado por `evaluar.py` contra la parte de prueba de {idioma.corpus} {idioma.version} "
+        f"({miles(r['oraciones'])} oraciones, {miles(r['palabras'])} palabras), que el modelo no vio al entrenar. "
+        "No editar a mano.",
+        "",
+        *tabla(["Medida", "Resultado"], medidas),
+        "",
+        "## Por categoría",
+        "",
+        "Precisión: de las palabras a las que el etiquetador puso la categoría, cuántas la tenían. Cobertura: de las que la tenían, cuántas recibió.",
+        "",
+        *tabla(["UPOS", "En el corpus", "Precisión", "Cobertura"], categorias),
+        "",
+        "## Confusiones más frecuentes",
+        "",
+        *tabla_confusiones(confusiones, 10),
+        "",
+        f"Modelo: {metadatos.get('metodo', '?')}, {metadatos.get('vueltas', '?')} vueltas, "
+        f"entrenado con {metadatos.get('corpus', '?')} {metadatos.get('version_corpus', '?')} (train).",
+        "",
+    ])
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--corpus", required=True, help="carpeta con los .conllu de descargar_corpus.py")
-    ap.add_argument("--idioma", default="spa", choices=sorted(IDIOMAS), help="código ISO 639-3 (spa por omisión)")
-    ap.add_argument("--escribir", action="store_true", help="guarda el informe (evaluacion.md, o evaluacion-<idioma>.md)")
-    ap.add_argument("--comprobar", action="store_true", help="falla si el informe guardado no coincide")
+    agregar_idioma(ap)
+    agregar_informe(ap)
     ap.add_argument("--minimo", type=float, help="falla si el porcentaje de UPOS correctas baja de este valor")
     args = ap.parse_args(argv)
     idioma = buscar_idioma(args.idioma)
-    errores = comprobar_idioma(args.corpus, idioma)
-    if errores:
-        sys.exit("El corpus no es el fijado en fuentes.sha256:\n" + "\n".join(errores))
+    exigir_corpus(args.corpus, idioma)
     et = Etiquetador.cargar(idioma=idioma.codigo)
     r, por_etiqueta, confusiones = evaluar(args.corpus, et, Etiquetador.cargar(usar_lexico=False, idioma=idioma.codigo), idioma)
     texto = informe(r, por_etiqueta, confusiones, et.metadatos, idioma)
-    ruta = CARPETA / idioma.informe
-    codigo = 0
-    if args.escribir:
-        ruta.write_text(texto, encoding="utf-8")
-        print(f"Escrito {ruta.name}.")
-    elif args.comprobar:
-        if not ruta.is_file() or ruta.read_text(encoding="utf-8") != texto:
-            print(f"ERROR: {ruta.name} no está al día; corre python3 evaluar.py --idioma {idioma.codigo} --corpus … --escribir", file=sys.stderr)
-            codigo = 1
-        else:
-            print(f"{ruta.name} al día.")
-    else:
-        print(texto)
-    acierto = _pct(r["bien"], r["palabras"])
+    codigo = entregar_informe(CARPETA / idioma.informe, texto, args,
+                              f"python3 evaluar.py --idioma {idioma.codigo} --corpus … --escribir")
+    acierto = porcentaje(r["bien"], r["palabras"])
     if args.minimo is not None and acierto < args.minimo:
         print(f"ERROR: {acierto:.2f} % de UPOS correctas, menos que el mínimo de {args.minimo} %.", file=sys.stderr)
         codigo = 1

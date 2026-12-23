@@ -7,38 +7,13 @@
 // `--ancho` (px, por defecto 900) fija el ancho del PNG; el alto sale de la proporción del `viewBox`.
 // Sin `--fondo` el PNG sale con fondo transparente y el PDF con fondo blanco.
 
-import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { copyFileSync, readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, extname, resolve } from 'node:path';
+import { ejecutar, leerArgumentos } from './argumentos.js';
 
-const args = process.argv.slice(2);
-const val = (n) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : undefined; };
-const pos = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--')));
-
-function error(msg) { console.error(msg); process.exit(2); }
-
-if (args.includes('--ayuda') || args.includes('-h') || pos.length < 2) {
-  console.log('Uso: node bin/exportar.js entrada.svg salida.png|salida.pdf [--ancho 900] [--fondo "#efe9dd"]');
-  process.exit(args.includes('--ayuda') || args.includes('-h') ? 0 : 2);
-}
-for (let i = 0; i < args.length; i++) {
-  if (args[i].startsWith('--') && !['--ancho', '--fondo', '--ayuda'].includes(args[i])) error(`Opción desconocida: ${args[i]}. Usa --ayuda.`);
-}
-
-const [entrada, salida] = pos;
-const formato = extname(salida).toLowerCase().slice(1);
-if (!['png', 'pdf'].includes(formato)) error('La salida debe terminar en .png o .pdf.');
-if (!existsSync(entrada)) error(`No se pudo leer ${entrada}.`);
-const ancho = val('ancho') === undefined ? 900 : Number(val('ancho'));
-if (!Number.isInteger(ancho) || ancho < 50 || ancho > 8000) error('--ancho debe ser un entero entre 50 y 8000.');
-const fondo = val('fondo');
-if (fondo !== undefined && !/^#[0-9a-fA-F]{6}$/.test(fondo)) error('--fondo debe ser un color #rrggbb.');
-
-const svg = readFileSync(entrada, 'utf8');
-const vb = /viewBox="\s*([\d.-]+)[\s,]+([\d.-]+)[\s,]+([\d.]+)[\s,]+([\d.]+)\s*"/.exec(svg.slice(0, 600));
-if (!vb || !svg.trimStart().startsWith('<svg')) error(`${entrada} no parece un SVG de siluetas-ancestrales (falta el viewBox).`);
-const alto = Math.round((ancho * Number(vb[4])) / Number(vb[3]));
+const USO = 'Uso: node bin/exportar.js entrada.svg salida.png|salida.pdf [--ancho 900] [--fondo "#efe9dd"]';
 
 function buscarNavegador() {
   if (process.env.CHROMIUM) return process.env.CHROMIUM;
@@ -56,22 +31,48 @@ function buscarNavegador() {
   }
   return null;
 }
-const navegador = buscarNavegador();
-if (!navegador) error('No encontré Chromium. Instálalo o define la variable CHROMIUM con la ruta del ejecutable.');
 
-const dir = mkdtempSync(join(tmpdir(), 'siluetas-'));
-try {
-  const css = `@page{size:${ancho}px ${alto}px;margin:0}html,body{margin:0;padding:0;background:${fondo ?? (formato === 'pdf' ? '#ffffff' : 'transparent')}}svg{display:block;width:${ancho}px;height:${alto}px}`;
-  const html = join(dir, 'p.html');
-  writeFileSync(html, `<!doctype html><meta charset="utf-8"><style>${css}</style>${svg}`);
-  const salidaAbs = resolve(salida);
-  const base = ['--headless', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--user-data-dir=${join(dir, 'perfil')}`];
-  const modo = formato === 'png'
-    ? [`--screenshot=${salidaAbs}`, `--window-size=${ancho},${alto}`, ...(fondo ? [] : ['--default-background-color=00000000'])]
-    : [`--print-to-pdf=${salidaAbs}`, '--no-pdf-header-footer'];
-  const r = spawnSync(navegador, [...base, ...modo, `file://${html}`], { encoding: 'utf8', timeout: 60000 });
-  if (r.error || !existsSync(salidaAbs)) error(`Chromium no generó ${salida}: ${r.error?.message ?? r.stderr?.split('\n').slice(-3).join(' ')}`);
-  console.error(`${salida}: ${formato.toUpperCase()}${formato === 'png' ? ` de ${ancho}×${alto} px` : ''}`);
-} finally {
-  rmSync(dir, { recursive: true, force: true });
+/** Tamaño del lienzo según el `viewBox` del SVG, para un ancho dado. */
+function altoPara(svg, ancho, entrada) {
+  const vb = /viewBox="\s*([\d.-]+)[\s,]+([\d.-]+)[\s,]+([\d.]+)[\s,]+([\d.]+)\s*"/.exec(svg.slice(0, 600));
+  if (!vb || !svg.trimStart().startsWith('<svg')) throw new Error(`${entrada} no parece un SVG de siluetas-ancestrales (falta el viewBox).`);
+  return Math.round((ancho * Number(vb[4])) / Number(vb[3]));
 }
+
+/** Abre el SVG en Chromium y guarda la captura o el PDF. La carpeta temporal se borra aunque algo falle. */
+function convertir({ svg, salida, formato, ancho, alto, fondo }) {
+  const navegador = buscarNavegador();
+  if (!navegador) throw new Error('No encontré Chromium. Instálalo o define la variable CHROMIUM con la ruta del ejecutable.');
+  const dir = mkdtempSync(join(tmpdir(), 'siluetas-'));
+  try {
+    const css = `@page{size:${ancho}px ${alto}px;margin:0}html,body{margin:0;padding:0;background:${fondo ?? (formato === 'pdf' ? '#ffffff' : 'transparent')}}svg{display:block;width:${ancho}px;height:${alto}px}`;
+    const html = join(dir, 'p.html'), temporal = join(dir, `salida.${formato}`);
+    writeFileSync(html, `<!doctype html><meta charset="utf-8"><style>${css}</style>${svg}`);
+    const base = ['--headless', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--user-data-dir=${join(dir, 'perfil')}`];
+    const modo = formato === 'png'
+      ? [`--screenshot=${temporal}`, `--window-size=${ancho},${alto}`, ...(fondo ? [] : ['--default-background-color=00000000'])]
+      : [`--print-to-pdf=${temporal}`, '--no-pdf-header-footer'];
+    const r = spawnSync(navegador, [...base, ...modo, `file://${html}`], { encoding: 'utf8', timeout: 60000 });
+    // Chromium escribe en la carpeta temporal: así un archivo anterior con el nombre de la salida no pasa por el resultado.
+    if (r.error || !existsSync(temporal)) throw new Error(`Chromium no generó ${salida}: ${r.error?.message ?? r.stderr?.split('\n').slice(-3).join(' ')}`);
+    copyFileSync(temporal, resolve(salida));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+ejecutar(() => {
+  const { val, num, sueltos: [entrada, salida], pideAyuda } = leerArgumentos(process.argv.slice(2), { conValor: ['ancho', 'fondo'], sueltos: 2 });
+  if (pideAyuda || !salida) { console.log(USO); if (!pideAyuda) process.exitCode = 2; return; }
+  const formato = extname(salida).toLowerCase().slice(1);
+  if (!['png', 'pdf'].includes(formato)) throw new Error('La salida debe terminar en .png o .pdf.');
+  const ancho = num('ancho', 900);
+  if (!Number.isInteger(ancho) || ancho < 50 || ancho > 8000) throw new Error('--ancho debe ser un entero entre 50 y 8000.');
+  const fondo = val('fondo');
+  if (fondo !== undefined && !/^#[0-9a-f]{6}$/i.test(fondo)) throw new Error('--fondo debe ser un color #rrggbb.');
+  if (!existsSync(entrada)) throw new Error(`No se pudo leer ${entrada}.`);
+  const svg = readFileSync(entrada, 'utf8');
+  const alto = altoPara(svg, ancho, entrada);
+  convertir({ svg, salida, formato, ancho, alto, fondo });
+  console.error(`${salida}: ${formato.toUpperCase()}${formato === 'png' ? ` de ${ancho}×${alto} px` : ''}`);
+});

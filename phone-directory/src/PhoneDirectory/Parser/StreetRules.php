@@ -130,13 +130,11 @@ final class StreetRules
             }
 
             $markers = array_diff(self::MARKERS[$language], self::NAME_ABBREVIATIONS[$language] ?? []);
-            $words = implode('|', array_map(fn($m) => preg_quote($m, '/'), $markers));
-            $suffixes = array_map(fn($m) => preg_quote($m, '/'), self::SUFFIXES[$language] ?? []);
+            $suffixes = RegexAlternation::of(self::SUFFIXES[$language] ?? []);
 
-            // Not \b: "c/" ends in a slash, and \b only sees a word edge after a letter or digit.
-            $pattern = '(?<![\p{L}\d])(?:' . $words . ')(?![\p{L}\d])';
-            if ($suffixes) {
-                $pattern .= '|(?:' . implode('|', $suffixes) . ')\b';
+            $pattern = RegexAlternation::wholeWords($markers);
+            if ($suffixes !== '') {
+                $pattern .= '|(?:' . $suffixes . ')\b';
             }
 
             self::$patternCache[$language] = '/' . $pattern . '/iu';
@@ -151,7 +149,7 @@ final class StreetRules
             $abbreviations = self::NAME_ABBREVIATIONS[$language] ?? [];
             self::$abbreviationCache[$language] = $abbreviations === []
                 ? null
-                : '/(?<![\p{L}\d])(?:' . implode('|', array_map(fn($m) => preg_quote($m, '/'), $abbreviations)) . ')(?![\p{L}\d])/iu';
+                : '/' . RegexAlternation::wholeWords($abbreviations) . '/iu';
         }
 
         return self::$abbreviationCache[$language];

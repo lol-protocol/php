@@ -22,6 +22,7 @@ etiqueta.titulo	titulo
 etiqueta.autor	autor|autora
 etiqueta.idioma	idioma|lingua
 etiqueta.capitulo	capitulo|cap.
+abreviaturas	Sr|Sra|Srs|Dr|Dra|Exmo|Exma|Sto|Sta|Prof
 intencion.saludo.inicio	ola|oi|bom dia|boa tarde|boa noite|saudacoes
 intencion.ayuda.contiene	ajuda|o que posso perguntar
 intencion.autor.contiene	quem escreveu|quem e o autor|quem e a autora|quem foi o autor|autor do livro|autora do livro|quem o escreveu
@@ -58,9 +59,13 @@ mensaje.estilo.moderno	Estilo moderno: conto em linguagem atual, com o texto ori
 mensaje.estilo.no-disponible	Este livro não tem tabela de modernização (<livro>.modernizar.json), por isso mostra-se sempre tal como está.
 mensaje.sin-titulo	Livro sem título
 mensaje.sin-autor	autor desconhecido
+mensaje.sin-capitulo	Início
+mensaje.seccion	Parte {n}
 mensaje.web.titulo	Conversa com livros
 mensaje.web.sub	Pergunte a um livro. Ele responde com as suas próprias passagens.
 mensaje.web.libro	Livro
+mensaje.web.opciones	Opções
+mensaje.web.conversacion	Conversa
 mensaje.web.estilo-original	Mostrar o texto como o autor o escreveu
 mensaje.web.usar-ia	Redigir a resposta com IA (Claude)
 mensaje.web.ia-nota	Ao usá-la, a sua pergunta, as últimas trocas e as passagens encontradas são enviadas à API da Anthropic (não o livro inteiro).
@@ -82,6 +87,7 @@ mensaje.web.etiqueta.ia	Redigida com IA a partir de passagens do livro
 mensaje.error.libro	Esse livro não está disponível.
 mensaje.error.larga	A pergunta é demasiado longa (máximo de {max} caracteres).
 mensaje.error.ia	O modo com IA não está disponível. {motivo}
+mensaje.error.ia-fallo	Não consegui consultar o Claude: {motivo} Mostro o que diz o livro.
 mensaje.error.ilegible	Não foi possível ler esse livro: {motivo}
 mensaje.error.sin-texto	Esse livro não tem texto para ler.
 mensaje.cli.cabecera	«{titulo}», {autor} — {n} passagens ({idioma}).

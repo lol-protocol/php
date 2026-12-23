@@ -10,12 +10,17 @@ use App\Repositories\POS\CatalogoRepository;
 /** Atributo (color, size, material) — 5-digit id. */
 class AtributoController extends BaseController
 {
+    private function repo(): CatalogoRepository
+    {
+        return new CatalogoRepository($this->db());
+    }
+
     /**
      * @param array<string, mixed> $params
      */
     public function show(array $params = []): string
     {
-        $repo = new CatalogoRepository($this->db());
+        $repo = $this->repo();
         return $this->renderFound($params, $repo->atributo(...), 'pos/atributo/show', 'atributo');
     }
 
@@ -24,7 +29,7 @@ class AtributoController extends BaseController
      */
     public function productos(array $params = []): string
     {
-        $repo = new CatalogoRepository($this->db());
+        $repo = $this->repo();
         return $this->renderFound($params, $repo->atributo(...), 'pos/atributo/productos', 'atributo',
             fn(int $id) => ['productos' => $repo->productosConAtributo($id)]);
     }

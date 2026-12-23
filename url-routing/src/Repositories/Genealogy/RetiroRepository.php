@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy;
 
+use App\Repositories\Genealogy\Retiro\Avisos;
 use App\Repositories\Genealogy\Retiro\Consultas;
 use App\Repositories\Genealogy\Retiro\Decisiones;
 use App\Repositories\Genealogy\Retiro\Listados;
@@ -23,6 +24,7 @@ final class RetiroRepository extends Repository
     use Decisiones;
     use Listados;
     use Mantenimiento;
+    use Avisos;
 
     /** Each type that can be reported, and the table its id lives in. */
     public const TABLAS = [
@@ -49,9 +51,6 @@ final class RetiroRepository extends Repository
 
     /** How many decided pedidos todos() lists (the pending ones are always all there). */
     public const RESUELTOS_VISIBLES = 100;
-
-    /** How many times crear() asks for a number when someone else took the one it read. Each retry reads the new maximum, so one is enough in practice. */
-    private const INTENTOS_DE_NUMERO = 5;
 
     /** What the owner may decide, and the state each decision leaves the pedido in. */
     public const DECISIONES = ['ocultar' => 'oculto', 'retirar' => 'retirado', 'rechazar' => 'rechazado'];

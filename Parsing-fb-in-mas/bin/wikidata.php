@@ -24,28 +24,28 @@ $uso = "Uso: php bin/wikidata.php volcado.json[.gz|.bz2] [--pais=Q298] [--max=N]
 Cli::validar(array_slice($argv, 1), ['--pais=', '--max=', '--capturado=', '--progreso', '--excluir='], $uso);
 
 foreach (array_slice($argv, 1) as $arg) {
-    if (str_starts_with($arg, '--pais=')) {
-        $pais = substr($arg, 7);
-        if (preg_match('/^Q\d+$/', $pais) !== 1) {
+    if (($valor = Cli::valor($arg, '--pais')) !== null) {
+        $pais = $valor;
+        if (!Wikidata::esId($pais)) {
             fwrite(STDERR, "--pais pide un identificador de Wikidata, como Q298 (Chile)\n");
             exit(2);
         }
-    } elseif (str_starts_with($arg, '--max=')) {
-        $maximo = Cli::entero('--max', substr($arg, 6), 1);
-    } elseif (str_starts_with($arg, '--capturado=')) {
-        $capturado = Cli::fecha('--capturado', substr($arg, 12));
+    } elseif (($valor = Cli::valor($arg, '--max')) !== null) {
+        $maximo = Cli::entero('--max', $valor, 1);
+    } elseif (($valor = Cli::valor($arg, '--capturado')) !== null) {
+        $capturado = Cli::fecha('--capturado', $valor);
     } elseif ($arg === '--progreso') {
         $progreso = true;
-    } elseif (str_starts_with($arg, '--excluir=')) {
-        $exclusiones = Cli::exclusiones(substr($arg, 10));
+    } elseif (($valor = Cli::valor($arg, '--excluir')) !== null) {
+        $exclusiones = Cli::exclusiones($valor);
     } else {
         $ruta = $arg;
     }
 }
-if ($ruta === null || Lote::esUrl($ruta)) {
-    fwrite(STDERR, $uso);
-    exit(2);
+if ($ruta === null) {
+    Cli::usoIncorrecto($uso);
 }
+Cli::sinUrls([$ruta]);
 
 try {
     $excluidos = 0;

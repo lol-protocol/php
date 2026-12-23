@@ -2,7 +2,6 @@
 
 namespace PhoneDirectory\Entity;
 
-
 /**
  * Lo que PhoneDirectoryEntry le pregunta a su PersonName: nombre completo y con formato, título, nombres y apellidos.
  */

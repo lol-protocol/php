@@ -1,8 +1,9 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { COMPARE_CRITERIA } from "../../app/lib/domain.js";
-import { focused, newPage, shownCount, settle, readComparison } from "./browser.js";
-import { app, skip, laws, TOTAL, url } from "./env.js";
+import { checkComparison } from "../../../leyes-comunes/tests/e2e-records.js";
+import { newPage, shownCount, settle } from "./browser.js";
+import { app, skip, TOTAL, url } from "./env.js";
 
 after(() => app.close());
 
@@ -34,17 +35,7 @@ test("comparison needs two countries; select-all and empty state behave", { skip
   await boxes.nth(5).check();
   assert.match(await page.locator("#compareBtn").textContent(), /\(2\)/);
   await page.click("#compareBtn");
-  const { columns, rows: rowsShown, differing } = await readComparison(page);
-  assert.equal(columns, 3);
-  // Criteria where every selected law is empty are left out; the rest are marked as differing or not.
-  assert.ok(rowsShown >= 3 && rowsShown <= COMPARE_CRITERIA.length, `${rowsShown} rows`);
-  assert.ok(differing > 0);
-  await page.check("#onlyDiff");
-  assert.equal(await page.locator("#comparisonResults tbody tr:visible").count(), differing, "only the rows that differ stay visible");
-  await page.uncheck("#onlyDiff");
-  await page.locator("#closeComparison").focus();
-  await page.keyboard.press("Enter");
-  assert.equal(await focused(page), "BUTTON#compareBtn", "closing the comparison returns focus to its button");
+  await checkComparison(page, COMPARE_CRITERIA);
 
   await page.check("#selectAll");
   assert.equal(await page.locator("#lawsTableBody input:checked").count(), TOTAL);

@@ -2,9 +2,10 @@
 from dataclasses import dataclass, field
 
 from listado.comun import ANIO_POBLACION, filas_csv, serie_por_clave
-from listado.preparacion.constantes import ANIO_MAXIMO_GAPMINDER, LIBERTAD
+from listado.preparacion.constantes import ANIO_MAXIMO_GAPMINDER, ESTATUS_LIBERTAD
 from listado.preparacion.historicas import leer_co2, leer_series_por_nombre
 from listado.preparacion.lectores import codigo_bm, leer_bm, leer_bm_api, leer_gapminder, leer_owid
+
 
 @dataclass
 class Fuentes:
@@ -61,7 +62,7 @@ def leer_fuentes(args, claves_owid):
         fecundidad=leer_gapminder(args.fecundidad_gapminder), idh=leer_gapminder(args.idh),
         alfabetizacion=leer_gapminder(args.alfabetizacion), internet=leer_gapminder(args.internet),
         pib_ppa=leer_gapminder(args.pib_ppa), emigrantes=leer_gapminder(args.emigrantes),
-        gobernanza=(("libertad_fh", leer_gapminder(args.libertad, lambda v: LIBERTAD[v])),
+        gobernanza=(("libertad_fh", leer_gapminder(args.libertad, lambda v: ESTATUS_LIBERTAD[v])),
                     ("democracia_eiu", leer_gapminder(args.democracia)),
                     ("corrupcion_cpi", leer_owid(args.corrupcion))),
         pib_pc_bm=leer_bm(args.pib_pc_bm), con_poblacion_bm=con_bm, con_poblacion_gapminder=con_gapminder)

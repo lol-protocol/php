@@ -13,7 +13,7 @@ class PaginationBusinessesTest extends PaginationCase
     /** @return array{JuridicalEntityPDODatabase, JuridicalEntityPDODatabase} [visitor, owner]: 40 businesses, 20 with a given name */
     private function businesses(string $dsn, ?string $user, ?string $password): array
     {
-        self::reset($dsn, $user, $password);
+        self::emptyDatabase($dsn, $user, $password);
         $owner = new JuridicalEntityPDODatabase($dsn, $user, $password, Privacy::forOwner());
         $owner->createTable();
 

@@ -1,7 +1,9 @@
 'use strict';
 
 // Todo el texto que viene del servidor se inserta con textContent: nada se interpreta como HTML.
+// Los mismos topes que valida el servidor (Dialogo::MAX_HISTORIAL y HistorialDelCliente::MAX_TURNO).
 const MAX_TURNOS = 3;
+const MAX_TURNO = 2000;
 const API = 'api.php';
 
 // Los textos de la página vienen del servidor, en el idioma del libro elegido (datos/estaticos/idiomas/<código>.tsv).
@@ -16,18 +18,22 @@ function t(clave, datos) {
   return texto;
 }
 
+// Pone en cada elemento con «data-t…» su texto en el idioma actual; si falta, deja el que trae la página.
+function ponerTextos(dato, poner) {
+  const atributo = 'data-' + dato.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
+  for (const e of document.querySelectorAll('[' + atributo + ']')) {
+    const texto = t(e.dataset[dato]);
+    if (texto) poner(e, texto);
+  }
+}
+
 function aplicarIdioma() {
   const opcion = selLibro.selectedOptions[0];
   idiomaActual = (opcion && opcion.dataset.idioma) || 'es';
   document.documentElement.lang = idiomaActual;
-  for (const e of document.querySelectorAll('[data-t]')) {
-    const texto = t(e.dataset.t);
-    if (texto) e.textContent = texto;
-  }
-  for (const e of document.querySelectorAll('[data-t-placeholder]')) {
-    const texto = t(e.dataset.tPlaceholder);
-    if (texto) e.placeholder = texto;
-  }
+  ponerTextos('t', (e, texto) => { e.textContent = texto; });
+  ponerTextos('tPlaceholder', (e, texto) => { e.placeholder = texto; });
+  ponerTextos('tAria', (e, texto) => { e.setAttribute('aria-label', texto); });
   // La casilla del estilo solo tiene sentido en un libro con tabla de modernización.
   const conEstilos = !!opcion && opcion.dataset.estilos === '1';
   campoEstilo.hidden = !conEstilos;
@@ -74,11 +80,15 @@ function elemento(etiqueta, clase, texto) {
   return e;
 }
 
+function mostrarMensaje(caja) {
+  conversacion.appendChild(caja);
+  caja.scrollIntoView({ block: 'end' });
+}
+
 function agregarUsuario(texto) {
   const caja = elemento('div', 'msg usuario');
   caja.appendChild(elemento('p', 'texto', texto));
-  conversacion.appendChild(caja);
-  caja.scrollIntoView({ block: 'end' });
+  mostrarMensaje(caja);
 }
 
 const ETIQUETAS = { reglas: 'etiqueta.reglas', busqueda: 'etiqueta.busqueda', ia: 'etiqueta.ia' };
@@ -99,8 +109,7 @@ function agregarLibro(r) {
     caja.appendChild(detalles);
   }
   caja.appendChild(elemento('span', 'etiqueta', t(ETIQUETAS[r.modo] || '')));
-  conversacion.appendChild(caja);
-  caja.scrollIntoView({ block: 'end' });
+  mostrarMensaje(caja);
 }
 
 function reiniciar() {
@@ -122,11 +131,23 @@ async function leerJson(r) {
   }
 }
 
+// Una respuesta como turno del historial, recortada al tope del servidor: si se manda más larga, rechaza la pregunta que sigue.
+// Array.from corta por caracteres y no parte un emoji por la mitad.
+function recortarTurno(texto) {
+  return Array.from(texto).slice(0, MAX_TURNO).join('');
+}
+
+// «/original» y «/moderno» valen para lo que sigue, pero el servidor no guarda nada entre pedidos: lo recuerda la casilla.
+function seguirOrdenDeEstilo(pregunta) {
+  const orden = pregunta.match(/^\/(original|moderno)$/i);
+  if (orden && !campoEstilo.hidden) casillaOriginal.checked = orden[1].toLowerCase() === 'original';
+}
+
 async function cargar() {
   try {
     const r = await fetch(API + '?accion=libros');
     const datos = await leerJson(r);
-    if (!r.ok || !Array.isArray(datos.libros) || !datos.ia) throw new Error(datos.error || 'No pude cargar los libros.');
+    if (!r.ok || !Array.isArray(datos.libros) || !datos.ia) throw new Error(datos.error);
     textos = datos.textos || {};
     for (const l of datos.libros) {
       const o = document.createElement('option');
@@ -165,6 +186,8 @@ formulario.addEventListener('submit', async (ev) => {
   agregarUsuario(pregunta);
   entrada.value = '';
   boton.disabled = true;
+  // Si se cambiara de libro ahora, la respuesta caería en la conversación del otro.
+  selLibro.disabled = true;
   boton.textContent = t('buscando');
   try {
     const r = await fetch(API + '?accion=preguntar', {
@@ -179,16 +202,18 @@ formulario.addEventListener('submit', async (ev) => {
       }),
     });
     const datos = await leerJson(r);
-    if (!r.ok || typeof datos.texto !== 'string') throw new Error(datos.error || t('error') || 'Algo salió mal.');
+    if (!r.ok || typeof datos.texto !== 'string') throw new Error(datos.error);
     agregarLibro(datos);
+    seguirOrdenDeEstilo(pregunta);
     if (datos.modo !== 'reglas') {
-      historial.push({ pregunta, respuesta: datos.texto });
+      historial.push({ pregunta, respuesta: recortarTurno(datos.texto) });
       historial = historial.slice(-MAX_TURNOS);
     }
   } catch (e) {
     mostrarError(e.message || t('error') || 'Algo salió mal.');
   } finally {
     boton.disabled = false;
+    selLibro.disabled = false;
     boton.textContent = t('preguntar');
     entrada.focus();
   }

@@ -44,7 +44,10 @@ def validar_todo(leidos, texto_changelog):
     return errores, alias, revisable, version
 
 
+MAXIMO_ERRORES = 30  # cuántos errores se muestran; del resto solo se dice cuántos son
+
+
 def salir_si_hay_errores(errores):
     if errores:
-        sobran = f"\n  ... y {len(errores) - 30} errores más" if len(errores) > 30 else ""
-        sys.exit("Errores en los CSV:\n  " + "\n  ".join(errores[:30]) + sobran)
+        sobran = f"\n  ... y {len(errores) - MAXIMO_ERRORES} errores más" if len(errores) > MAXIMO_ERRORES else ""
+        sys.exit("Errores en los CSV:\n  " + "\n  ".join(errores[:MAXIMO_ERRORES]) + sobran)

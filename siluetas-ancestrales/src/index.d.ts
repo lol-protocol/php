@@ -12,8 +12,8 @@ export type Confianza = 'alta' | 'media' | 'baja';
 export interface Paleta { A: string; B: string; C: string; D: string }
 
 export interface Pose {
-  brazoLibre?: unknown;
-  manos?: 'juntas' | 'plegaria' | 'cruzados' | 'jarras' | 'espalda';
+  brazoLibre?: 'abajo' | 'cintura' | 'bolsillo' | 'pecho' | 'espalda' | 'menton' | 'visera' | 'extendido';
+  manos?: 'juntas' | 'plegaria' | 'cruzados' | 'jarras' | 'espalda' | 'muneca' | 'pecho' | 'abiertas' | 'pensativo';
   carga?: unknown;
   cabeza?: unknown;
   saludoEstilo?: 'alto' | 'medio' | 'bajo' | 'inclinado';
@@ -29,7 +29,7 @@ export interface OpcionesPersona {
   corpulencia?: string | number;
   /** Altura en centímetros. */
   altura?: number;
-  postura?: string;
+  postura?: string | number;
   atuendo?: string;
   region?: string;
   anio?: number;
@@ -54,9 +54,12 @@ export interface OpcionesPersona {
   rasgos?: boolean;
   fondo?: string;
   prendas?: unknown[];
-  /** Solo con `generarPersonaConRopaNueva`. */
+  /** `generarSVG` inventa la ropa si `ropaNueva` es true o si se da `estilo`. */
+  ropaNueva?: boolean;
   estilo?: 'sobrio' | 'trabajo' | 'festivo' | 'ceremonial';
   esquema?: 'analogo' | 'complementario' | 'triada' | 'monocromo' | 'tierra' | 'festivo';
+  /** Solo lo usan `generarSVG`, `generarFamilia` y `generarHoja`: un SVG más liviano. */
+  compacto?: boolean;
 }
 
 export interface Persona {
@@ -68,18 +71,20 @@ export interface Persona {
   atuendo: string | null;
   region: string;
   epoca: [number, number];
+  /** El año de la ropa: el pedido o, sin él, el de mediados del traje. */
+  anioRopa: number;
   clase: string;
   cuerpo: unknown;
   rostro: unknown;
   piel: string;
-  cabello: string;
-  barba: unknown;
-  tocado: unknown;
+  cabello: { estilo: string; color: string };
+  barba: { estilo: string; color: string };
+  tocado: { id: string; colores: Record<string, string> } | null;
   prendas: unknown[];
   paleta: Paleta;
-  nombresPaleta?: Partial<Paleta>;
+  nombresPaleta: Partial<Paleta> | null;
   coloresPrendas?: Array<{ nombre: string; roles: Record<string, { id: string; nombre: string; pct?: number | null }> }>;
-  etnia?: unknown;
+  etnia: Array<{ id: string; nombre: string; peso: number }> | null;
   estimaciones?: string[];
   avisos?: string[];
   confianza: Confianza;
@@ -98,27 +103,29 @@ export interface Atuendo {
   epoca: [number, number];
   sexo: Sexo;
   clase: string;
-  prendas: unknown[];
-  paleta: Paleta;
+  /** Ids de prendas. */
+  prendas: string[];
+  /** Tintes posibles de cada letra. */
+  paleta: Record<string, string[]>;
   peinados: string[];
   barbas: string[];
   tocados: string[];
-  pieles: string[];
+  pieles: string[] | null;
   nota?: string;
   fuente?: string;
-  edades?: unknown;
+  edades: [number, number] | null;
   confianza: Confianza;
 }
 
 export interface Prenda { id: string; nombre: string; ranura: string; plantilla: string; params: unknown; col: unknown }
 export interface Etnia {
-  id: string; nombre: string; grupo: string; regiones: string[]; prefijos?: string[]; pieles?: string[]; cabellos?: string[];
-  peinados?: string[]; barba?: unknown; altura?: unknown; corpulencia?: unknown; nota?: string; fuente?: string; confianza: Confianza;
+  id: string; nombre: string; grupo: string; regiones: string[]; prefijos: string[] | null; epoca: [number, number] | null; pieles: string[]; cabellos: Array<[string, number]>;
+  peinados: string[]; barba: number; altura: [number, number]; corpulencia: Array<[string, number]>; nota?: string; fuente?: string; confianza: Confianza;
 }
 export interface Piel { id: string; nombre: string; hex: string }
 export interface Tinte { id: string; nombre: string; hex: string; familia: string; origen: string; costo: string; desde?: number; hasta?: number }
 
-export interface OpcionesRenderizado { detalle?: Detalle; fondo?: string; contorno?: Contorno }
+export interface OpcionesRenderizado { detalle?: Detalle; fondo?: string; contorno?: Contorno; vista?: Vista; compacto?: boolean }
 
 export interface OpcionesFamilia extends OpcionesPersona {
   /** De 1 a 4 (por defecto 3). */
@@ -129,7 +136,7 @@ export interface Linaje { etnia?: string; nombre?: string; padre?: Linaje; madre
 export interface Familia {
   svg: string;
   titulo: string;
-  personas: Array<{ ruta: string; rol: string; generacion: number; sexo: Sexo; edad: number; anio: number; nacimiento: number; etnia: string; nombre: string; persona: Persona }>;
+  personas: Array<{ ruta: string; rol: string; generacion: number; sexo: Sexo; edad: number; anio: number; nacimiento: number; etnia: Persona['etnia']; nombre: string | null; persona: Persona }>;
 }
 
 export interface OpcionesHoja {
@@ -139,9 +146,11 @@ export interface OpcionesHoja {
   columnas?: number;
   titulo?: string;
   etiquetas?: boolean;
-  detalle?: 'minimo' | 'medio' | 'alto';
+  agrupar?: 'region' | 'epoca';
+  detalle?: Detalle;
+  compacto?: boolean;
 }
-export interface Hoja { svg: string; titulo: string; columnas: number; filas: number; personas: Array<{ indice: number; persona: Persona }> }
+export interface Hoja { svg: string; titulo: string; columnas: number; filas: number; personas: Array<{ indice: number; persona: Persona }>; grupos: Array<{ titulo: string; indices: number[] }> }
 export const PERSONAS_MIN: number;
 export const PERSONAS_MAX: number;
 export const COLUMNAS_MIN: number;
@@ -172,14 +181,15 @@ export function generarSVG(opc?: OpcionesPersona): string;
 export function renderizar(persona: Persona, opciones?: OpcionesRenderizado): string;
 export function generarFamilia(opc?: OpcionesFamilia): Familia;
 export function generarHoja(opc?: OpcionesHoja): Hoja;
+export function textoDeAnio(anio: number): string;
 export function nombreDeRuta(ruta: string): string;
 export function buscarAtuendos(filtro?: Record<string, unknown>): Atuendo[];
 export function listarCatalogo(...args: unknown[]): unknown;
 export function listarRegiones(...args: unknown[]): unknown;
-export function edadesDe(atuendo: Atuendo): unknown;
-export function generarPaleta(...args: unknown[]): Paleta;
+export function edadesDe(atuendo: Atuendo): [number, number];
+export function generarPaleta(opc?: { esquema?: string; semilla?: number | string; base?: string }): Paleta;
 export function generarRopaNueva(...args: unknown[]): unknown;
-export function tintesDelAnio(...args: unknown[]): Tinte[];
+export function tintesDelAnio(ids: string[], anio?: number): { ok: string[]; sustituye: Tinte | null };
 export function catalogoColores(...args: unknown[]): unknown;
 export function distribucionColor(prenda: string, rol?: string, opc?: { anio?: number }): Array<{ id: string; nombre: string; hex: string; pct: number; origen: string }>;
 export function muestrearColor(...args: unknown[]): unknown;

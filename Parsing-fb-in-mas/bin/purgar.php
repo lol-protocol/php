@@ -10,7 +10,6 @@ declare(strict_types=1);
 require __DIR__ . '/../src/cargar.php';
 
 use ParsingFbInMas\Cli;
-use ParsingFbInMas\Lote;
 use ParsingFbInMas\Purga;
 
 $entrada = null;
@@ -20,23 +19,19 @@ $uso = "Uso: php bin/purgar.php entrada.jsonl --excluir=lista.txt [--en-sitio] [
 Cli::validar(array_slice($argv, 1), ['--excluir=', '--en-sitio'], $uso);
 
 foreach (array_slice($argv, 1) as $arg) {
-    if (str_starts_with($arg, '--excluir=')) {
-        $exclusiones = Cli::exclusiones(substr($arg, 10));
+    if (($valor = Cli::valor($arg, '--excluir')) !== null) {
+        $exclusiones = Cli::exclusiones($valor);
     } elseif ($arg === '--en-sitio') {
         $enSitio = true;
     } else {
         $entrada = $arg;
     }
 }
-if ($entrada === null || $exclusiones === null || Lote::esUrl($entrada)) {
-    fwrite(STDERR, $uso);
-    exit(2);
+if ($entrada === null || $exclusiones === null) {
+    Cli::usoIncorrecto($uso);
 }
-$origen = is_file($entrada) ? @fopen($entrada, 'rb') : false;
-if ($origen === false) {
-    fwrite(STDERR, "$entrada: no se pudo leer\n");
-    exit(1);
-}
+Cli::sinUrls([$entrada]);
+$origen = Cli::abrirLectura($entrada);
 
 $temporal = $enSitio ? $entrada . '.purga-' . getmypid() . '.tmp' : null;
 $destino = $temporal !== null ? fopen($temporal, 'wb') : STDOUT;

@@ -74,7 +74,7 @@ class CopiasCifradasTest extends PruebaDeCopias
 
     public function testARecipientThatIsNotAnAgeKeyIsRefused(): void
     {
-        foreach (['', 'nope', 'age1corta', 'age1' . str_repeat('b', 58), 'AGE1' . str_repeat('q', 58), 'age1' . str_repeat('q', 59)] as $malo) {
+        foreach (['', 'nope', 'age1corta', 'age1' . str_repeat('b', 58), 'AGE1' . str_repeat('q', 58), 'age1' . str_repeat('q', 59), 'age1' . str_repeat('q', 58) . "\n"] as $malo) {
             try {
                 new Copias($this->dir, 30, [$malo]);
                 $this->fail("«{$malo}»");
@@ -83,6 +83,12 @@ class CopiasCifradasTest extends PruebaDeCopias
             }
         }
         $this->assertInstanceOf(Copias::class, new Copias($this->dir, 30, ['age1' . str_repeat('q', 58)]));
+    }
+
+    public function testASiteNameWithATrailingNewlineIsRefused(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        (new Copias($this->dir . '/copias'))->respaldar("genealogy\n", 'sqlite:' . $this->dir . '/no-existe.sqlite');
     }
 
     public function testRotationAlsoAgesOutTheEncryptedCopiesAndASweepRemovesWhatAKilledRunLeft(): void

@@ -9,6 +9,8 @@ use PhoneDirectory\Privacy;
 /** Search by the sound of the surname, and the keys it relies on. */
 class PhoneDirectoryDatabaseSurnameSoundTest extends PhoneDirectoryDatabaseCase
 {
+    use TestDatabases;
+
     private function surnames(array $entries): array
     {
         $names = array_map(fn($e) => $e->getFormattedName(), $entries);
@@ -54,18 +56,7 @@ class PhoneDirectoryDatabaseSurnameSoundTest extends PhoneDirectoryDatabaseCase
     {
         $file = tempnam(sys_get_temp_dir(), 'phonedir_');
         try {
-            $legacy = new \PDO("sqlite:{$file}");
-            $legacy->exec('CREATE TABLE phone_directory (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                full_name TEXT NOT NULL,
-                street TEXT NOT NULL,
-                phone_number TEXT,
-                record_date DATETIME DEFAULT CURRENT_TIMESTAMP,
-                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-                updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
-            )');
-            $legacy->exec("INSERT INTO phone_directory (full_name, street) VALUES ('John Smyth', '123 Main Street')");
-            $legacy = null;
+            self::createLegacyDatabase($file, 'John Smyth');
 
             $database = new PhoneDirectoryPDODatabase("sqlite:{$file}", privacy: Privacy::forOwner());
             $database->createTable();
@@ -84,5 +75,20 @@ class PhoneDirectoryDatabaseSurnameSoundTest extends PhoneDirectoryDatabaseCase
 
         $this->assertSame([], $this->database->findBySurnameSound('Smith'));
         $this->assertCount(1, $this->database->findBySurnameSound('Jones'));
+    }
+
+    public function testARomanianSurnameIsFoundWithoutItsMarks(): void
+    {
+        $this->database->insert(new PhoneDirectoryEntry("\u{218}ERBAN, Ion", 'RO', "Strada Bucure\u{219}ti 1"));
+
+        $this->assertCount(1, $this->database->findBySurnameSound('Serban'));
+        $this->assertCount(1, $this->database->findByName('serban'));
+    }
+
+    public function testTheLanguageCodeMayComeInCapitals(): void
+    {
+        $this->database->insert(new PhoneDirectoryEntry(fullName: 'Ana Baldez Soto', countryCode: 'MX', street: 'Calle Juárez 9', language: 'ES'));
+
+        $this->assertCount(1, $this->database->findBySurnameSound('Valdez', 'ES'));
     }
 }

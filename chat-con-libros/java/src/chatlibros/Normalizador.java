@@ -51,30 +51,30 @@ public final class Normalizador {
     }
 
     /** Minúsculas y sin acentos ni otras marcas (ñ pasa a n, ß a ss). */
-    public static String texto(String s) {
-        return Plegado.plegar(s);
+    public static String texto(String texto) {
+        return Plegado.plegar(texto);
     }
 
     /** Palabras tal como se leen (sin acentos, en minúsculas), sin las vacías del idioma (español por defecto). */
-    public static List<String> palabras(String s) {
-        return Idioma.cargar("es").palabras(s);
+    public static List<String> palabras(String texto) {
+        return Idioma.predeterminado().palabras(texto);
     }
 
-    public static List<String> palabras(String s, Idioma idioma) {
-        return idioma.palabras(s);
+    public static List<String> palabras(String texto, Idioma idioma) {
+        return idioma.palabras(texto);
     }
 
     /** Términos de búsqueda: las palabras con la raíz aplicada. */
-    public static List<String> terminos(String s) {
-        return Idioma.cargar("es").terminos(s);
+    public static List<String> terminos(String texto) {
+        return Idioma.predeterminado().terminos(texto);
     }
 
-    public static List<String> terminos(String s, Idioma idioma) {
-        return idioma.terminos(s);
+    public static List<String> terminos(String texto, Idioma idioma) {
+        return idioma.terminos(texto);
     }
 
     /** La raíz de una palabra ya normalizada (español por defecto). */
     public static String raiz(String palabra) {
-        return Idioma.cargar("es").raiz(palabra);
+        return Idioma.predeterminado().raiz(palabra);
     }
 }

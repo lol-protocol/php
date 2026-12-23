@@ -7,6 +7,7 @@ namespace App\Support\Rutas;
 use App\Support\Nucleo\Config;
 use App\Support\Rutas\Registro\Archivos;
 use App\Support\Rutas\Registro\Forma;
+use App\Support\Rutas\Registro\Resumen;
 
 /**
  * Which URLs answer 404 or 301, as a count per day, to find broken inbound links and to know when an old URL
@@ -29,6 +30,7 @@ final class RegistroDeUrls
 {
     use Forma;
     use Archivos;
+    use Resumen;
 
     public const MAX_BYTES_POR_DIA = 5_000_000;
     public const DIAS_QUE_SE_GUARDAN = 60;
@@ -85,33 +87,5 @@ final class RegistroDeUrls
         $escrito = @file_put_contents($archivo, $estado . "\t" . self::forma($uri, $conocidas) . "\t" . $donde . "\n", FILE_APPEND | LOCK_EX);
 
         return $escrito === false ? 'no se puede escribir en el registro' : null;
-    }
-
-    /**
-     * What happened in the last $dias days (today included), most frequent first.
-     *
-     * @return list<array{estado: int, forma: string, destino: string, total: int}>
-     */
-    public function resumen(int $dias): array
-    {
-        $cuentas = [];
-        for ($atras = 0; $atras < $dias; $atras++) {
-            $lineas = $this->dir === null ? false : @file($this->archivo($this->hoy() - $atras * 86400), FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-            foreach ($lineas ?: [] as $linea) {
-                if (substr_count($linea, "\t") !== 2) {
-                    continue; // half-written line: ignore it
-                }
-                $cuentas[$linea] = ($cuentas[$linea] ?? 0) + 1;
-            }
-        }
-
-        $filas = [];
-        foreach ($cuentas as $linea => $total) {
-            [$estado, $forma, $destino] = explode("\t", (string)$linea);
-            $filas[] = ['estado' => (int)$estado, 'forma' => $forma, 'destino' => $destino, 'total' => $total];
-        }
-        usort($filas, static fn(array $a, array $b): int => [$b['total'], $a['forma']] <=> [$a['total'], $b['forma']]);
-
-        return $filas;
     }
 }

@@ -34,6 +34,14 @@ export function defineReplaceUrl({ real, P }) {
     void dir;
   });
 
+  test("only the whole URL is replaced: another page of the same site stays as it was", () => {
+    const { master, run } = sandbox();
+    const page = real.loadMaster(master).records.map((r) => r[P.urlField]).find((u) => /^https:\/\/[^/]+\/.+/.test(u));
+    const root = `${new URL(page).origin}/`;
+    run.replaceUrl({ from: root, to: "https://example.org/new-home" });
+    assert.ok(real.loadMaster(master).records.some((r) => r[P.urlField] === page));
+  });
+
   test("replace-url refuses a missing, identical or private target", () => {
     const { run } = sandbox();
     assert.throws(() => run.replaceUrl({ from: "https://a.example/x", to: "" }), /both the old and the new URL/);

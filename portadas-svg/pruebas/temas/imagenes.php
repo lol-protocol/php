@@ -5,6 +5,7 @@ declare(strict_types=1);
 use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Libro\Libro;
 use PortadasSvg\Libro\Lista;
+use PortadasSvg\Libro\RutaDeImagen;
 use PortadasSvg\Salida\Generador;
 
 /** Pruebas de la imagen y el logo: incrustación, rutas, huella y plantillas sin imagen. */
@@ -15,7 +16,7 @@ return [
             $png = pngDePrueba("$dir/foto.png");
             escribirArchivo("$dir/malo.svg", '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>');
             escribirArchivo("$dir/enlace.svg", '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><image xlink:href="http://example.com/x.png"/></svg>');
-            escribirArchivo("$dir/bien.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>');
+            escribirArchivo("$dir/bien.svg", svgMinimo());
             escribirArchivo("$dir/texto.txt", 'no es una imagen');
 
             $libro = libroDeEjemplo(['plantilla' => 'ilustrada', 'imagen' => $png, 'logo' => "$dir/bien.svg"]);
@@ -69,5 +70,12 @@ return [
             $otro = libroDeEjemplo(['plantilla' => 'cartel', 'imagen' => $png]);
             igual(1, count(array_filter(Generador::avisos($otro), static fn (string $a): bool => str_contains($a, 'la imagen no se usa'))));
         });
+    },
+    'El tipo de una imagen sale de su extensión, sin importar las mayúsculas, y lo que no se incrusta no tiene tipo' => static function (): void {
+        igual('image/png', RutaDeImagen::tipoDe('/x/foto.PNG'));
+        igual('image/jpeg', RutaDeImagen::tipoDe('foto.jpeg'));
+        igual('image/svg+xml', RutaDeImagen::tipoDe('logo.Svg'));
+        igual(null, RutaDeImagen::tipoDe('foto.bmp'));
+        igual(null, RutaDeImagen::tipoDe('sin-extension'));
     },
 ];

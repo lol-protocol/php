@@ -27,7 +27,7 @@ function frasesParaGenerar(array $ejemplos, array $citas, array $idiomas, array 
             continue;
         }
         // Una verificada sin etiquetas tampoco se puede dibujar: se avisa igual que la que espera revisión.
-        if (!is_array($cita['etiquetas']) || !isset($aprobadas["{$cita['idioma']}|cita|{$cita['id']}"], $aprobadas["{$cita['idioma']}|etiquetas|{$cita['id']}"])) {
+        if (!is_array($cita['etiquetas']) || !isset($aprobadas[claveDeElemento($cita['idioma'], 'cita', $cita['id'])], $aprobadas[claveDeElemento($cita['idioma'], 'etiquetas', $cita['id'])])) {
             $pendientes[] = $cita['id'];
             continue;
         }

@@ -76,6 +76,22 @@ $pruebas['revisar-auto: dos extractos del mismo sitio cuentan como uno'] = funct
     pasa(correr($dir . '/bin/revisar-auto.php'), 'hay 1');
 };
 
+$pruebas['revisar-auto: dos fuentes con el mismo extracto (el mismo archivo o una copia) cuentan como un solo texto'] = function (): void {
+    $mismoArchivo = [fuenteConExtracto('a.org', 'extractos/a.txt'), fuenteConExtracto('b.org', 'extractos/a.txt')];
+    $dir = proyectoConCitas([citaConExtractos(['fuentes' => $mismoArchivo])], EXTRACTOS_BUENOS);
+    pasa(correr($dir . '/bin/revisar-auto.php'), 'el extracto de la fuente 2 es idéntico al de la fuente 1');
+    $copia = ['extractos/a.txt' => EXTRACTOS_BUENOS['extractos/a.txt'], 'extractos/b.txt' => EXTRACTOS_BUENOS['extractos/a.txt']];
+    $dir = proyectoConCitas([citaConExtractos()], $copia);
+    $salida = correr($dir . '/bin/revisar-auto.php', ['--escribir']);
+    pasa($salida, 'idéntico al de la fuente 1');
+    igual('dudoso', leerRevisiones($dir . '/datos/dinamicos/revisiones.csv')['filas'][0][1][3]);
+};
+
+$pruebas['revisar-auto: una ruta de extracto con un byte NUL no se lee, y no tumba el script'] = function (): void {
+    $dir = proyectoConCitas([citaConExtractos(['fuentes' => [fuenteConExtracto('a.org', "extractos/a\0.txt"), fuenteConExtracto('b.org', 'extractos/b.txt')]])], EXTRACTOS_BUENOS);
+    pasa(correr($dir . '/bin/revisar-auto.php'), 'la fuente 1 no tiene un extracto guardado');
+};
+
 $pruebas['revisar-auto: un extracto fuera de datos/dinamicos/ no se lee'] = function (): void {
     $dir = proyectoConCitas([citaConExtractos(['fuentes' => [fuenteConExtracto('a.org', '../fuera.txt'), fuenteConExtracto('b.org', 'extractos/b.txt')]])], EXTRACTOS_BUENOS);
     file_put_contents($dir . '/datos/fuera.txt', TEXTO_DE_PRUEBA); // fuera de datos/dinamicos/: no se puede leer aunque exista
@@ -141,7 +157,7 @@ $pruebas['revisar-auto: etiquetas que no reconstruyen el texto dan «dudoso» au
 };
 
 $pruebas['revisar-auto: rechaza argumentos desconocidos y un acuerdo mínimo fuera de 0 a 100'] = function (): void {
-    rechaza(correr(RAIZ . '/bin/revisar-auto.php', ['--nada']), 'Argumento desconocido');
+    rechaza(correr(RAIZ . '/bin/revisar-auto.php', ['--nada']), 'ERROR  Argumento desconocido');
     rechaza(correr(RAIZ . '/bin/revisar-auto.php', ['--min-acuerdo=101']), 'inválido');
 };
 
@@ -176,4 +192,3 @@ $pruebas['revisar-auto: una ficha con fuentes mal formadas no rompe el script, d
         verdadero(!preg_match('/Warning|Notice|Deprecated|Fatal/', $r[1]), 'avisos de PHP: ' . $r[1]);
     }
 };
-

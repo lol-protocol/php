@@ -9,6 +9,10 @@ namespace DefamatoryContentReview\Dictionary;
  * separadores intercalados ni símbolos de hacker ("pu-ta", "p~u~t~a",
  * "1d!0t4"), en WholeWords: el paso 1 no los ve (y es el único camino para
  * los 16 idiomas sin reglas fonéticas). Las escrituras sin espacios se parten con WordSegmenter.
+ *
+ * @phpstan-type ScanEntry array{original: string, category: string, riskType: string, severity: string, nameCollision: bool, ambiguous?: bool, targeted?: bool|null, whenTargeted?: string|null, generated?: bool, repeat?: string, prefix?: string, context?: string}
+ * @phpstan-type RawMatch array{found: string, original: string, category: string, riskType: string, severity: string, nameCollision: bool, ambiguous?: bool, targeted?: bool|null, whenTargeted?: string|null, generated?: bool, repeat?: string, prefix?: string, context?: string}
+ * @phpstan-type PositionedMatch array{found: string, start: int, end: int, original: string, category: string, riskType: string, severity: string, nameCollision: bool, ambiguous?: bool, targeted?: bool|null, whenTargeted?: string|null, generated?: bool, repeat?: string, prefix?: string, context?: string}
  */
 final class WordListScanner
 {
@@ -28,8 +32,8 @@ final class WordListScanner
     }
 
     /**
-     * @param callable(string):(array<string,mixed>|null) $search normalizado => datos del término
-     * @return array<int,array<string,mixed>> cada coincidencia con su 'found'
+     * @param callable(string):(ScanEntry|null) $search normalizado => datos del término
+     * @return array<int,RawMatch> cada coincidencia con su 'found'
      */
     public static function scan(string $text, callable $search): array
     {
@@ -39,13 +43,17 @@ final class WordListScanner
 
         $matches = WholeWords::apply($text, $search, $matches);
 
-        return array_map(static fn(array $match) => array_diff_key($match, ['start' => true, 'end' => true]), $matches);
+        return array_map(static function (array $match): array {
+            unset($match['start'], $match['end']);
+
+            return $match;
+        }, $matches);
     }
 
     /**
      * @param array<int,array{0:string,1:int}> $tokens texto y posición (offset capture)
-     * @param callable(string):(array<string,mixed>|null) $search
-     * @return array<int,array<string,mixed>> cada coincidencia incluye 'start' y 'end' (posición en el texto original)
+     * @param callable(string):(ScanEntry|null) $search
+     * @return array<int,PositionedMatch> cada coincidencia incluye 'start' y 'end' (posición en el texto original)
      */
     private static function scanWindows(array $tokens, callable $search, string $text): array
     {
@@ -82,8 +90,8 @@ final class WordListScanner
      * de 2; si son sólo dos, separados por algo más que un espacio: «la mer de Chine» no es «merde».
      *
      * @param array<int,array{0:string,1:int}> $slice
-     * @param callable(string):(array<string,mixed>|null) $search
-     * @return array<string,mixed>|null
+     * @param callable(string):(ScanEntry|null) $search
+     * @return ScanEntry|null
      */
     private static function searchSyllables(array $slice, callable $search, string $text): ?array
     {

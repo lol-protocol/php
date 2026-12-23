@@ -219,6 +219,86 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	filtros y llamar a `Descarga::csv`. Mismos encabezados, mismos nombres de archivo y mismas cifras.
 
 ## Vigésima pasada (23-dic-2026): archivos de más de 100 líneas
+- ♻️ `Database` (154 → 105): correr una operación en una transacción, o en un `SAVEPOINT` si ya hay una abierta (`transaccion`,
+	`conSavepoint` y el contador de savepoints), pasa a `Transaccion` (75). `Database::transaccion()` se queda y delega con la conexión
+	compartida, así que las 42 llamadas no cambian; la conexión, la zona horaria y el reintento de la persistente siguen en `Database`.
+	Prueba nueva `TransaccionTest` (7 casos): quién abre y cierra la transacción, el relanzado de la misma excepción, el anidado con
+	`SAVEPOINT` (se libera al terminar bien y al fallar) y el nombre de cada savepoint.
+
+## Vigesimoprimera pasada (23-dic-2026): archivos de más de 100 líneas
+- ♻️ `CobranzaRepository` (151 → 99): el listado por cliente, su exportación y la consulta que comparten (`listado`, `exportar`,
+	`consultaDelListado`, `porClienteSql`) pasan a `ListadoDeCobranza` (102), como ya hicieron los de boletas, notas y pagos.
+	`CobranzaRepository` conserva `listado()` y `exportar()`, delegando, y se queda con `ALCANCES`, `ORDENES`, `resumen()` y la
+	función obsoleta `opcionPedida()`. Mismas consultas.
+	Dos pruebas nuevas en `CobranzaRepositoryTest`: el desempate por cliente cuando dos clientes empatan, y que la página pedida llegue a la
+	consulta (y que `exportar()` traiga todas las filas, no solo una página).
+
+## Los comandos no corren con argumentos que no entienden (22-dic-2026)
+- 🐛 `migrar`, `purgar_anonimizados` y `recrear_con_datos_de_ejemplo` ignoraban cualquier argumento: `--ayuda`, `--simular` o una
+	errata migraban, purgaban o borraban la base igual. `actualizar_tasas` ignoraba `--archivo=` vacío y bajaba de la red.
+	Ahora los cuatro leen con `Nucleo/Argumentos`: ayuda con `--ayuda` y, ante lo desconocido, terminan con 2 sin hacer nada.
+
+## Arreglos y limpieza (23-dic-2026)
+- 🐛 El tablero daba error 500 con un periodo de varios siglos o del año 1: `RangosDeFechas` topa en `0001-01-01` los periodos de
+	comparación.
+- 🐛 El navegador no dejaba escribir milésimas (`1.505` dinares) en el alta de una boleta ni en la de un pago: `campo_monto()`.
+- ♻️ La regla «qué es un id» queda en `Validacion::idDesdeTexto()`, y `anonimizar`, `estado` y `respaldar` leen sus argumentos con
+	`Nucleo/Argumentos`. `RespaldoDeLaBase::tamanio()` queda `@deprecated`.
+- 📝 README: decimales y monto mínimo de los formularios al día.
+
+## El despliegue no deja que las carpetas se pisen (23-dic-2026)
+- 🐛 `deploy/desplegar-vps.sh` copiaba el proyecto dentro de sí mismo si `--destino` estaba dentro del origen, y aceptaba
+	`--respaldos` dentro del destino: el `.tar.gz`, que trae el `.env`, quedaba en la carpeta desplegada. Ahora se niega en
+	ambos casos y con los respaldos dentro del origen, antes de escribir nada.
+
+## DATABASE_URL con IPv6 o con un socket local (23-dic-2026)
+- 🐛 `postgresql://u:c@[::1]/base` y `postgresql://u:c@%2Fvar%2Frun%2Fpostgresql/base` fallaban con «could not translate host
+	name»: `UrlDeLaBase` entrega ahora el host sin corchetes y decodificado.
+
+## Dos errores 500 más (23-dic-2026)
+- 🐛 Una fecha del año 0000 (`?desde=0000-01-01`, o en un formulario) daba 500: PHP la acepta y PostgreSQL no.
+  `Validacion::fechaEsValida()` la rechaza.
+- 🐛 Cargar una boleta o un pago a un cliente anonimizado (entrando con `?cliente_id=`) daba 500 al guardar: el trigger de la
+  base lo rechazaba. Ahora el formulario vuelve con el mensaje, el desplegable no lo ofrece y no cuenta para el aviso de «hay
+  más clientes de los que se muestran».
+
+## Menos repetición en las vistas (23-dic-2026)
+- ♻️ Los desplegables salen de `opciones()` (y `opciones_de_clientes()`), y el enlace «Exportar CSV» de `enlace_csv()`. El HTML no cambia.
+
+## Una boleta no puede nacer pagada (23-dic-2026)
+- 🐛 Se admitía una boleta de `0,01` o menos (en dinares, desde `0,001`), que por la regla del centavo quedaba «pagada» sin
+  ningún pago. Ahora tiene que ser mayor que `0,01`, en el servidor y en el `min` del formulario. Decisión de la persona.
+
+## Montos grandes y boleta negativa (23-dic-2026)
+- 🐛 Un monto de 15 cifras se escribía en la base con 14: `123456789012.345` se guardaba como `123456789012.35` sin avisar, y
+  el máximo (`999999999999.999`) daba 500. `Dinero::paraLaBase()` manda los montos como texto con sus tres decimales.
+- 🐛 Un `boleta_id` negativo en el alta de un pago daba 500 (clave foránea). Ahora responde «La boleta elegida no es válida».
+
+## Variables de entorno documentadas (23-dic-2026)
+- 📝 La tabla del README no traía `RESPALDOS_CARPETA`, y `.env.ejemplo` omitía `DB_PERSISTENT`, `APP_TIMEZONE`, `TASAS_URL`
+  y `TASAS_FUENTE`. Una prueba compara ahora los dos con `ArchivoDeEntorno::VARIABLES`.
+
+## Barrido de errores, nombres y repeticiones (23-dic-2026)
+- 🐛 Deshacer una anonimización contaba cualquier error de la base como «el email original ya lo usa otro cliente». Ahora solo un valor
+	repetido da ese aviso; lo demás es un error 500 y queda en el log.
+- 🐛 Un email repetido se reconocía buscando «unique» en el mensaje de PostgreSQL, que cambia con el idioma del servidor. Ahora se mira el
+	código `23505`, en un solo lugar: `Database::esValorRepetido()`.
+- 🐛 Si la base rechaza el alta de un cliente, queda en el log el código del error (sin el mensaje, que trae datos del cliente).
+- ♻️ Menos repetición: `Paginacion::consultarArmada()` y `recorrerArmada()` (los cuatro `ListadoDe…`), `Http/PedidoHttp` (`DescargaDeTasas`
+	y `PedidoSinCredenciales`), `totalesPorMes()` en `ConsultasEnRango`, una sola rama en `HistorialDeAuditoria::pagina()`,
+	`clienteCorregible()` y `suBoletaEstaAnulada()` en los controladores de correcciones, y `porcentaje()`, `porcentaje_de()`,
+	`cambio_de_tasa()` y `cotizacion_de_tasa()` en las vistas.
+- 🏷️ Nombres: los cuatro `ListadoDe…` usan `pagina()` y `exportar()` (antes también `listado()`, `todas()` y `todos()`); `$amount`, `$row` y
+	`$rows` pasan a `$monto`, `$fila` y `$filas`.
+
+## La devolución de una nota pasa a Operaciones (23-dic-2026)
+- ♻️ `NotasCreditoController` (125 → 93): registrar la devolución y auditarla pasa a `Operaciones/DevolucionDeNota`, como las demás
+	escrituras. La nota se vuelve a leer dentro de la transacción: si el cliente se anonimizó mientras el formulario se enviaba, la
+	auditoría no lleva su nombre.
+- 🧪 Dos devoluciones simultáneas de la misma nota se auditan una sola vez (`ConcurrenciaTest`), y la operación tiene sus pruebas.
+
+
+## ClienteRepository cede la corrección del rango de edad (23-dic-2026)
 - ♻️ `ClienteRepository` (153 → 129): la corrección a mano del rango de edad (`corregirRango()`, un UPDATE con el candado de la fila) pasa a
 	`RangoDeEdadDeCliente::corregir()` (43). `ClienteRepository` conserva leer, buscar y el alta, y sigue delegando en
 	`SelectoresDeCliente` para los desplegables. Misma consulta y mismas respuestas; cambian `CorreccionDeRango` y su prueba.

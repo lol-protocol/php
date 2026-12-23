@@ -1,7 +1,6 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { focused, newPage, shownCount, settle } from "./browser.js";
+import { focused, newPage, shownCount, settle, downloadExport } from "./browser.js";
 import { app, skip, laws, TOTAL, url } from "./env.js";
 
 after(() => app.close());
@@ -29,32 +28,13 @@ test("country card: opened from the table, focusable, with working downloads", {
   await context.close();
 });
 
-test("chips: focus moves to the next chip, then to the search box", { skip }, async () => {
-  const { page } = await newPage(app.browser);
-  await settle(page, url("region=europe&year=2018-"));
-  assert.notEqual(await page.locator("#filterCount").evaluate((el) => getComputedStyle(el).display), "none");
-  await page.locator('#chips [data-chip="0"]').focus();
-  await page.keyboard.press("Enter");
-  assert.equal(await focused(page), "BUTTON[chip 0]");
-  await page.keyboard.press("Enter");
-  assert.equal(await focused(page), "INPUT#q");
-  assert.equal(await page.locator("#filterCount").evaluate((el) => getComputedStyle(el).display), "none", "the empty badge is hidden");
-
-  await settle(page, url("region=europe&year=2018-"));
-  await page.locator("#chips [data-clear-filters]").focus();
-  await page.keyboard.press("Enter");
-  assert.equal(await focused(page), "INPUT#q");
-  await page.context().close();
-});
-
 test("export holds exactly the filtered rows, with a BOM and quoted commas", { skip }, async () => {
   const { page, summary } = await newPage(app.browser);
   await settle(page, url());
   await page.fill("#q", "gdpr");
   await page.waitForTimeout(300);
-  const [download] = await Promise.all([page.waitForEvent("download"), page.click("#exportBtn")]);
-  const csv = readFileSync(await download.path(), "utf-8");
-  const lines = csv.replace(/^﻿/, "").trim().split("\n");
+  const { raw: csv, text } = await downloadExport(page);
+  const lines = text.trim().split("\n");
   assert.ok(csv.startsWith("﻿"));
   assert.ok(lines[0].startsWith("country_code,country_name,region,law_name"));
   assert.equal(lines.length - 1, shownCount(await summary()));

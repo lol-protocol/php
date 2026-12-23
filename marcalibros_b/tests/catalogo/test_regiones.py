@@ -3,7 +3,7 @@
 
 from nucleo.rutas import RAIZ, del_manifest, taxonomia  # noqa: E402, F401
 
-import editor_datos  # noqa: E402
+import datos_editor  # noqa: E402
 from nucleo import regiones  # noqa: E402
 
 CONFIG = taxonomia()
@@ -49,7 +49,7 @@ def test_el_manifest_lleva_zona_y_lengua():
 
 
 def test_el_editor_ofrece_los_filtros_de_region_y_lengua():
-    cat = editor_datos.catalogo()
+    cat = datos_editor.catalogo()
     assert cat["zonas"] and cat["lenguas"]
     for a in cat["autores"]:
         assert 0 <= a["z"] < len(cat["zonas"]) and 0 <= a["l"] < len(cat["lenguas"])
@@ -67,7 +67,7 @@ from construccion.navegador import chromium  # noqa: E402
 def test_los_filtros_de_region_y_lengua_acotan_la_lista_de_autores():
     from playwright.sync_api import sync_playwright
 
-    cat = editor_datos.catalogo()
+    cat = datos_editor.catalogo()
     nombre_zona = {z["nombre"]: i for i, z in enumerate(cat["zonas"])}
     nombre_len = {le["nombre"]: i for i, le in enumerate(cat["lenguas"])}
 

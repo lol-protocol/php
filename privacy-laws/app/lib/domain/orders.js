@@ -1,8 +1,6 @@
-// The fixed orders of regions, frameworks, sources and flags.
+// The fixed orders of regions, sources and flags.
 
 export const REGION_ORDER = ["europe", "americas", "asia_pacific", "middle_east_africa"];
-
-export const FRAMEWORK_ORDER = ["GDPR", "EU-Adequacy", "CoE-108", "APEC-CBPR"];
 
 export const SOURCE_ORDER = ["verified", "researched", "curated"];
 
@@ -13,4 +11,5 @@ export const rank = (order, value) => {
   return index < 0 ? order.length : index;
 };
 
-export const byRegionOrder = (a, b) => rank(REGION_ORDER, a.value) - rank(REGION_ORDER, b.value);
+/** Sorts the options of a filter by a fixed order; what the order does not name goes last, by its text. */
+export const byOrder = (order) => (a, b) => rank(order, a.value) - rank(order, b.value) || (a.value < b.value ? -1 : a.value > b.value ? 1 : 0);

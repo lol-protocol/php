@@ -8,11 +8,6 @@ const REVISOR_AUTO = 'auto:revisar-auto';
 const MIN_ACUERDO_POR_DEFECTO = 90.0;
 const NOTA_DE_OBSOLETA = 'El revisor automático ya no puede comprobarlo: la cita ya no está verificada, no tiene texto o etiquetas, o falta el segundo etiquetador. Hay que volver a revisarla.';
 
-function claveDeFila(array $fila): string
-{
-    return "{$fila[0]}|{$fila[1]}|{$fila[2]}";
-}
-
 /**
  * Los elementos que una persona dejó en «corregir» o «dudoso»: el revisor automático no los toca.
  *
@@ -23,8 +18,8 @@ function bloqueadosPorPersona(array $filas): array
 {
     $bloqueados = [];
     foreach ($filas as $fila) {
-        if (count($fila) === 7 && $fila[4] !== REVISOR_AUTO && in_array($fila[3], VEREDICTOS_QUE_BLOQUEAN, true)) {
-            $bloqueados[claveDeFila($fila)] = $fila[4];
+        if (esFilaDeRevisionCompleta($fila) && revisorDeFila($fila) !== REVISOR_AUTO && in_array(veredictoDeFila($fila), VEREDICTOS_QUE_BLOQUEAN, true)) {
+            $bloqueados[claveDeFila($fila)] = revisorDeFila($fila);
         }
     }
     return $bloqueados;
@@ -35,11 +30,28 @@ function posicionDeFilaAutomatica(array $filas, string $clave): ?int
 {
     $donde = null;
     foreach ($filas as $posicion => $fila) {
-        if (count($fila) === 7 && claveDeFila($fila) === $clave && $fila[4] === REVISOR_AUTO) {
+        if (esFilaDeRevisionCompleta($fila) && claveDeFila($fila) === $clave && revisorDeFila($fila) === REVISOR_AUTO) {
             $donde = $posicion;
         }
     }
     return $donde;
+}
+
+/**
+ * Lo que decide el revisor automático de una cita verificada con texto, por alcance: [veredicto, nota], o null si no
+ * hay con qué comparar (las etiquetas sin segundo etiquetador).
+ *
+ * @param array<string, mixed> $cita
+ * @param array{herramienta: string, etiquetas: array<string, list<array{string, string}>>}|null $segundo
+ * @return array<string, array{string, string}|null> alcance => decisión
+ */
+function decisionesDeUnaCita(array $cita, ?array $segundo, float $minimo): array
+{
+    $decisiones = ['cita' => revisarTextoDeCita($cita)];
+    if (is_array($cita['etiquetas'] ?? null)) {
+        $decisiones['etiquetas'] = revisarEtiquetas($cita, $segundo, $minimo);
+    }
+    return $decisiones;
 }
 
 /**
@@ -61,12 +73,8 @@ function planearRevisionAutomatica(array $filas, array $citas, ?array $segundo, 
         if (($cita['estado'] ?? null) !== 'verificada' || !esTextoNoVacio($cita['texto'] ?? null)) {
             continue;
         }
-        $decisiones = ['cita' => revisarTextoDeCita($cita)];
-        if (is_array($cita['etiquetas'] ?? null)) {
-            $decisiones['etiquetas'] = revisarEtiquetas($cita, $segundo, $minimo);
-        }
-        foreach ($decisiones as $alcance => $decision) {
-            $clave = "{$cita['idioma']}|$alcance|{$cita['id']}";
+        foreach (decisionesDeUnaCita($cita, $segundo, $minimo) as $alcance => $decision) {
+            $clave = claveDeElemento($cita['idioma'], $alcance, $cita['id']);
             if ($decision === null) {
                 $avisos[] = "SIN COMPARAR  {$cita['id']} ($alcance): falta el segundo etiquetador.";
                 continue;
@@ -77,9 +85,9 @@ function planearRevisionAutomatica(array $filas, array $citas, ?array $segundo, 
                 continue;
             }
             [$veredicto, $nota] = $decision;
-            $nueva = [$cita['idioma'], $alcance, $cita['id'], $veredicto, REVISOR_AUTO, $hoy, $nota];
+            $nueva = filaDeRevision($cita['idioma'], $alcance, $cita['id'], $veredicto, REVISOR_AUTO, $hoy, $nota);
             $donde = posicionDeFilaAutomatica($filas, $clave);
-            if ($donde !== null && $filas[$donde][3] === $veredicto && $filas[$donde][6] === $nota) {
+            if ($donde !== null && veredictoDeFila($filas[$donde]) === $veredicto && notaDeFila($filas[$donde]) === $nota) {
                 continue; // ya está al día; la fecha no cuenta
             }
             $pendientes++;
@@ -95,10 +103,10 @@ function planearRevisionAutomatica(array $filas, array $citas, ?array $segundo, 
     // Un «correcto» suyo que ya no se puede volver a comprobar no se queda aprobando: pasa a «dudoso» hasta que se
     // vuelva a revisar.
     foreach ($filas as $posicion => $fila) {
-        if (count($fila) === 7 && $fila[4] === REVISOR_AUTO && in_array($fila[3], VEREDICTOS_QUE_APRUEBAN, true) && !isset($vigentes[claveDeFila($fila)])) {
+        if (esFilaDeRevisionCompleta($fila) && revisorDeFila($fila) === REVISOR_AUTO && in_array(veredictoDeFila($fila), VEREDICTOS_QUE_APRUEBAN, true) && !isset($vigentes[claveDeFila($fila)])) {
             $pendientes++;
             $avisos[] = "OBSOLETA      {$fila[2]} ({$fila[1]}): el «correcto» automático ya no se puede comprobar; pasa a dudoso.";
-            $filas[$posicion] = [$fila[0], $fila[1], $fila[2], 'dudoso', REVISOR_AUTO, $hoy, NOTA_DE_OBSOLETA];
+            $filas[$posicion] = filaDeRevision($fila[0], $fila[1], $fila[2], 'dudoso', REVISOR_AUTO, $hoy, NOTA_DE_OBSOLETA);
         }
     }
     return ['filas' => $filas, 'avisos' => $avisos, 'pendientes' => $pendientes];

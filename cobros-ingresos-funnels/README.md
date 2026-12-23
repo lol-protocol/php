@@ -236,6 +236,7 @@ Todo se lee de variables de entorno (con PHP-FPM, `env[...]` en el pool):
 | `APP_TIMEZONE` | no (`UTC`) | La zona horaria del negocio, en formato IANA (ej. `America/Argentina/Buenos_Aires`). Define qué día es "hoy" para vencimientos, rangos de fechas y notas de crédito, y se aplica a PHP y a Postgres por igual. |
 | `TASAS_URL` | no (`https://open.er-api.com/v6/latest/USD`) | Solo para `bin/actualizar_tasas.php`: de dónde baja las tasas de cambio (tiene que ser https). Ver «Tasas de cambio». |
 | `TASAS_FUENTE` | no (el host de `TASAS_URL`) | Solo para ese comando: cómo se llama la fuente en las pantallas y en la auditoría. |
+| `RESPALDOS_CARPETA` | no (`datos/dinamicos/respaldos/`) | Dónde dejan y buscan los respaldos `bin/respaldar.php` y `bin/estado.php`. |
 | `APP_ENV` | no | Solo `dev`, en desarrollo. En producción no se define. **Nunca se lee del `.env`.** |
 
 **El archivo `.env`.** Si no hay variables de entorno (por ejemplo, porque el servidor las entrega en un archivo como hace `vps-setup/06_A`, con
@@ -478,8 +479,8 @@ nuevos es 18, salvo Puerto Rico, que es 21 según su código civil (migración `
 **Decimales de cada moneda.** `monedas.decimales` guarda los de ISO 4217: 0 para el yen, el
 won, el peso chileno o los francos CFA; 3 para los dinares y el rial omani; 2 para el resto.
 La aplicación hace con ellos lo siguiente: en las monedas **sin decimales** los montos de
-boletas y pagos tienen que ser enteros (`Validacion::montoCabeEnLosDecimales()`, el formulario
-de edición pide `step="1"`) y se muestran sin decimales (`dinero_en_moneda()`); un monto viejo
+boletas y pagos tienen que ser enteros (`Validacion::montoCabeEnLosDecimales()`; la edición y el
+alta de un pago piden `step="1"`) y se muestran sin decimales (`dinero_en_moneda()`); un monto viejo
 que traiga centavos se sigue mostrando con ellos. Las monedas de **3 decimales** (dinar kuwaiti,
 bahreiní, jordano, iraquí, libio y tunecino, y el rial omaní) guardan y muestran las milésimas
 completas desde la migración `019`: `boletas.monto`, `pagos.monto` y `notas_credito.monto` son
@@ -703,8 +704,8 @@ src/
                       registrar, editar y anular un pago (`RegistroDePago`, `EdicionDePago`,
                       `AnulacionDePago`), dar de alta, editar y anular una boleta (`AltaDeBoleta`, `EdicionDeBoleta`,
                       `AnulacionDeBoleta`, con su nota de crédito), dar de alta a un cliente y corregir su rango
-                      (`AltaDeCliente`, `CorreccionDeRango`). El controlador lee la
-                      petición y muestra el resultado; cada operación devuelve el mensaje
+                      (`AltaDeCliente`, `CorreccionDeRango`) y anotar la devolución de una nota de crédito
+                      (`DevolucionDeNota`). El controlador lee la petición y muestra el resultado; cada operación devuelve el mensaje
                       del formulario o el destino de la redirección.
   Exportaciones/      cada CSV que se descarga (`CsvDePagos`, `CsvDeBoletas`, `CsvDeCobranza`,
                       `CsvDeCohortes`, `CsvDeFlujoDeCaja`, `CsvDeNotasDeCredito`, `CsvDeTasas`): el nombre del archivo, los encabezados
@@ -718,7 +719,8 @@ src/
                       ListadoDePagos (el listado de pagos por período y cliente y su CSV, de la misma consulta),
                       SelectoresDeCliente (los clientes e idiomas de los desplegables de alta, que ClienteRepository expone),
                       RangoDeEdadDeCliente (la corrección a mano del rango de edad de un cliente),
-                      CobranzaRepository (esa cartera por cliente),
+                      CobranzaRepository (esa cartera por cliente, con los totales y los alcances y órdenes que se piden),
+                      ListadoDeCobranza (el listado de esa cartera por cliente y su CSV, de la misma consulta),
                       FlujoDeCajaRepository (esa cartera por mes de vencimiento; el atraso
                       habitual de cada cliente sale de AtrasoHabitual y las cubetas las completa
                       ArmadoDeCubetas),
@@ -778,8 +780,12 @@ src/
                         el registro de la
                         devolución (un UPDATE que solo pasa si seguía pendiente,
                         como la anulación)
+  Nucleo/Argumentos.php       los argumentos de los comandos de bin/ que borran o cambian datos (migrar,
+                        purgar, recrear, tasas): lo que no se entiende termina con error sin hacer nada
   Nucleo/Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona
                         horaria para PHP y Postgres) y transaccion(), anidable
+  Nucleo/Transaccion.php      correr una operación en una transacción o, si ya hay una abierta, en un
+                        SAVEPOINT: lo que transaccion() de Database hace por dentro
   Nucleo/Config.php           variables de entorno: obligatorias fuera de desarrollo,
                         zona horaria IANA validada, testeado
   Nucleo/ArchivoDeEntorno.php   el .env del servidor: solo las variables de una lista cerrada
@@ -804,6 +810,8 @@ src/
                         del formulario (0 si no es un monto) y redirigir() (la
                         redirección y el exit en un solo lugar),
                         testeado
+  Http/PedidoHttp.php   un GET a otro servidor sin seguir redirecciones: lo comparten DescargaDeTasas
+                        y PedidoSinCredenciales
   Http/Router.php       el enrutador: verifica el token CSRF de cada POST y despacha la pantalla
   Vista/Etiquetas.php         traduce estado de boleta/metodo de pago/canal a su
                         etiqueta en español, en un solo lugar para no repetir
@@ -1067,11 +1075,16 @@ un residuo de redondeo no deje una boleta pendiente para siempre: una boleta con
 ofrece en el selector del formulario de pagos, la cartera por antigüedad no cuenta saldos
 de 0,01 USD o menos, y anular una boleta con 0,01 o menos cobrado no emite nota de crédito.
 Ese 0,01 está escrito en un solo lugar, `Dinero::UN_CENTAVO` (y `Dinero::cuentaComoCero()` para
-compararlo): lo leen el PHP, las consultas SQL y las vistas. Es también el monto mínimo que
-acepta `Validacion::montoEnRango()`, y el HTML de los cuatro formularios de monto (alta y
-edición de boletas y de pagos) sale de `campo_monto()`, que le pone `min`, `max` y `step` desde
-los decimales de la moneda (`MonedaRepository::decimales()`) y `Validacion::MONTO_MAXIMO`: el navegador rechaza un monto fuera de rango
-antes de enviarlo, y el servidor lo vuelve a validar.
+compararlo): lo leen el PHP, las consultas SQL y las vistas.
+
+Una **boleta** tiene que ser mayor que `0,01` (`ReglasDeBoleta`, al darla de alta y al editarla): con un centavo o menos
+nacería pagada. En los pagos vale la regla general: el monto mínimo que acepta `Validacion::montoEnRango()` es la unidad menor de la moneda (un
+centavo, o una milésima en las de tres decimales). El HTML de los cuatro formularios de monto
+(alta y edición de boletas y de pagos) sale de `campo_monto()`, que le pone `min`, `max` y `step`
+desde los decimales de la moneda (`MonedaRepository::decimales()`) y `Validacion::MONTO_MAXIMO`. En
+el alta de una boleta la moneda depende del cliente que se elige en el mismo formulario, así que
+ahí admite hasta milésimas. El navegador rechaza un monto fuera de rango antes de enviarlo, y el
+servidor lo vuelve a validar con la moneda ya conocida.
 
 ## Notas de diseño
 

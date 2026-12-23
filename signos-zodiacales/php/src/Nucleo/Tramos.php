@@ -38,7 +38,7 @@ final class Tramos
      */
     public static function tramoQueContiene(DateTimeInterface $fecha, array $tramos): int
     {
-        $clave = Calendario::mesDiaDelDia(Calendario::diaDelAnio([(int) $fecha->format('n'), (int) $fecha->format('j')]));
+        $clave = Calendario::mesDiaDelDia(Calendario::diaDelAnio(Calendario::mesDia($fecha)));
         foreach ($tramos as $k => [$desde, $hasta]) {
             if (Calendario::enRango($clave, $desde, $hasta)) {
                 return $k;

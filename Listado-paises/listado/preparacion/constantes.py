@@ -6,7 +6,7 @@ ANIO_MINIMO_INTERNET = 2020
 
 ANIO_MINIMO_GOBERNANZA = 2019  # libertad, democracia y corrupción
 
-LIBERTAD = {"F": "libre", "PF": "parcial", "NF": "no libre"}  # estatus de Freedom House
+ESTATUS_LIBERTAD = {"F": "libre", "PF": "parcial", "NF": "no libre"}  # estatus de Freedom House
 
 ANIO_MAXIMO_GAPMINDER = 2015  # después, la población de Gapminder es proyección
 
@@ -23,7 +23,6 @@ EMPALME_MAXIMO = 1.5  # Clio-Infra se descarta si difiere más que esto (o su in
 
 REGION_HYDE = {"África": "Africa", "Asia": "Asia", "Europa": "Europe", "Oceanía": "Oceania"}
 
-# Las mismas regiones en co2-data, que llega hasta ANIO_POBLACION (HYDE, hasta 2015).
 # Denevan (1992), The Native Population of the Americas in 1492, 2.ª ed.: millones en 1492 por
 # región. HYDE da un total parecido (unos 60 M en 1500) pero lo reparte mal: México y Brasil
 # muy por encima, los Andes muy por debajo. Ver ajustar_america.
@@ -39,6 +38,7 @@ DENEVAN = {
 
 ANIO_CONTACTO = 1500  # el punto de HYDE más cercano a 1492
 
+# Las regiones de HYDE en co2-data, que llega hasta ANIO_POBLACION (HYDE, hasta 2015).
 REGION_OWID = {"North and Central America": "North America"}
 
 # Nombres que la fuente usa distinto de co2-data.

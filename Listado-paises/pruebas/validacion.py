@@ -1,38 +1,34 @@
 """Pruebas de la validación de los CSV, el orden y el texto de las tablas (listado/tablas/)."""
-import csv
 import shutil
 import unittest
 from unittest import mock
 
 import generar_tabla
+from listado.comun import escribir_dicts, filas_csv
 from listado.tablas import vista
-from listado.tablas.columnas import COLUMNAS_PAISES, ESCALAS_PAISES, NUMERICAS_PAISES, RANGOS
-from listado.tablas.formato import clave_nombre, si_no, tabla_md
-from listado.tablas.lectura import errores_de
-from pruebas.ayudas import RUTAS, leer_csv, rutas_temporales
+from listado.tablas.columnas import (COLUMNAS_NIVELES, COLUMNAS_PAISES, COLUMNAS_POS, ESCALAS_PAISES, NUMERICAS_PAISES,
+                                     RANGOS)
+from listado.tablas.formato import clave_nombre, comprobar_o_escribir, si_no, tabla_md
+from listado.tablas.lectura import leer
+from listado.tablas.validacion import validar
+from listado.tablas.validacion_fila import errores_de_fila
+from pruebas.ayudas import RUTAS, proyecto_con_los_csv, rutas_temporales
 
 
 class ValidacionDeFilas(unittest.TestCase):
-    def setUp(self):
-        self.rutas = rutas_temporales(self)
-
     def fila_de_ejemplo(self, **cambios):
-        return {**leer_csv(RUTAS.paises)[0], **cambios}
+        return {**filas_csv(RUTAS.paises)[0], **cambios}
 
     def errores(self, fila):
-        return errores_de("x", 2, fila, ESCALAS_PAISES, NUMERICAS_PAISES)
+        return errores_de_fila("x", 2, fila, ESCALAS_PAISES, NUMERICAS_PAISES)
 
     def proyecto_con(self, **cambios):
-        """Rutas de un proyecto temporal con los CSV de verdad y la primera fila de paises.csv cambiada."""
-        shutil.copy(RUTAS.paises_pos, self.rutas.paises_pos)
-        shutil.copy(RUTAS.niveles_lenguas, self.rutas.niveles_lenguas)
-        filas = leer_csv(RUTAS.paises)
+        """Un proyecto temporal con los CSV de verdad y la primera fila de paises.csv cambiada."""
+        rutas = proyecto_con_los_csv(self)
+        filas = filas_csv(rutas.paises)
         filas[0].update(cambios)
-        with self.rutas.paises.open("w", encoding="utf-8", newline="") as f:
-            escritor = csv.DictWriter(f, fieldnames=COLUMNAS_PAISES)
-            escritor.writeheader()
-            escritor.writerows(filas)
-        return self.rutas
+        escribir_dicts(rutas.paises, COLUMNAS_PAISES, filas)
+        return rutas
 
     def test_la_fila_del_proyecto_no_da_errores(self):
         self.assertEqual(self.errores(self.fila_de_ejemplo()), [])
@@ -58,13 +54,59 @@ class ValidacionDeFilas(unittest.TestCase):
         self.assertIn("IO 3 supera el tope 2", str(error.exception))
 
 
+class ReglasEntreArchivos(unittest.TestCase):
+    """Cada regla que relaciona los tres CSV, rota a propósito en una sola celda."""
+
+    def error_al_cambiar(self, archivo, clave, **cambios):
+        """El mensaje de validar() con los CSV de verdad y esas celdas cambiadas en la fila de `clave`."""
+        tablas = {"paises": leer(RUTAS.paises, COLUMNAS_PAISES), "paises_pos": leer(RUTAS.paises_pos, COLUMNAS_POS),
+                  "niveles_lenguas": leer(RUTAS.niveles_lenguas, COLUMNAS_NIVELES)}
+        (fila,) = [f for _, f in tablas[archivo] if clave in (f.get("codigo"), f.get("lengua"))]
+        fila.update(cambios)
+        with self.assertRaises(SystemExit) as error:
+            validar(*tablas.values())
+        return str(error.exception)
+
+    def test_cada_regla_rota_se_informa(self):
+        # Malaui: chichewa (IP local 3) e inglés (IP 5). Santa Lucía: el inglés es la lengua local.
+        casos = [
+            ("niveles_lenguas", "chichewa", {"nivel": "4"}, "(chichewa): nivel 4 debería ser 3"),
+            ("niveles_lenguas", "chichewa", {"palabras_anotadas": "muchas"}, "columnas numéricas no válidas"),
+            ("paises_pos", "MW", {"indice_pos": "4"}, "IP 4 debería ser 5"),
+            ("paises_pos", "MW", {"indice_pos_local": "2"}, "IP local 2 debería ser 3 (nivel de «chichewa»)"),
+            ("paises_pos", "MW", {"idioma_principal": "chichewa; inventada"}, "lenguas sin nivel en niveles_lenguas.csv: ['inventada']"),
+            ("paises_pos", "MW", {"comentarios_pos": ""}, "debe empezar por «IP por inglés"),
+            ("paises_pos", "LC", {"comentarios_pos": "IP por inglés (mejor recurso listado)."}, "no debe empezar por «IP por»"),
+            ("paises", "MW", {"alfabetizacion_adultos": "40"}, "supera el tope 1 de una alfabetización del 40.0 %"),
+            ("paises_pos", "MW", {"codigo": "LC"}, "paises_pos.csv: códigos repetidos ['LC']"),
+            ("paises_pos", "MW", {"codigo": "ZZ"}, "no tienen los mismos códigos; diferencia: ['MW', 'ZZ']"),
+        ]
+        for archivo, clave, cambios, mensaje in casos:
+            with self.subTest(mensaje):
+                self.assertIn(mensaje, self.error_al_cambiar(archivo, clave, **cambios))
+
+    def test_un_encabezado_distinto_se_rechaza(self):
+        with self.assertRaises(SystemExit) as error:
+            leer(RUTAS.paises, COLUMNAS_PAISES[::-1])
+        self.assertIn("Encabezado inesperado en paises.csv", str(error.exception))
+
+    def test_comprobar_nombra_lo_que_no_esta_al_dia_y_no_lo_escribe(self):
+        carpeta = rutas_temporales(self).raiz
+        igual, viejo, falta = carpeta / "igual.md", carpeta / "viejo.md", carpeta / "falta.md"
+        igual.write_text("a", encoding="utf-8")
+        viejo.write_text("viejo", encoding="utf-8")
+        salidas = [(igual, "a"), (viejo, "nuevo"), (falta, "b")]
+        self.assertEqual(comprobar_o_escribir(salidas, comprobar=True), ["viejo.md", "falta.md"])
+        self.assertEqual((viejo.read_text(encoding="utf-8"), falta.exists()), ("viejo", False))
+        comprobar_o_escribir(salidas, comprobar=False)
+        self.assertEqual(comprobar_o_escribir(salidas, comprobar=True), [])
+
+
 class ErroresDeEdicion(unittest.TestCase):
     """Descuidos al editar los CSV a mano: generar_tabla debe decir cuál es, no caerse ni dejarlo pasar."""
 
     def error_al_agregar(self, nombre, cambiar):
-        rutas = rutas_temporales(self)
-        for ruta in ("paises", "paises_pos", "niveles_lenguas"):
-            shutil.copy(getattr(RUTAS, ruta), getattr(rutas, ruta))
+        rutas = proyecto_con_los_csv(self)
         ruta = getattr(rutas, nombre)
         lineas = ruta.read_text(encoding="utf-8").splitlines()
         ruta.write_text("\n".join(cambiar(lineas)) + "\n", encoding="utf-8")
@@ -81,8 +123,18 @@ class ErroresDeEdicion(unittest.TestCase):
             "paises_pos", lambda l: [l[0], ",".join(l[1].split(",")[:5]), *l[2:]]))
 
     def test_una_region_mal_escrita(self):
-        self.assertIn("región 'Azia' no válida", self.error_al_agregar(
+        self.assertIn("region 'Azia' no es un valor válido", self.error_al_agregar(
             "paises", lambda l: [x.replace(",Asia,", ",Azia,") for x in l]))
+
+    def test_un_pais_o_una_lengua_repetidos_y_un_codigo_en_minusculas(self):
+        repetir_pais = lambda l: [*l, l[1].replace(l[1].split(",")[0], "ZZ", 1)]
+        self.assertIn("país repetido", self.error_al_agregar("paises", repetir_pais))
+        self.assertIn("mayúsculas", self.error_al_agregar("paises", lambda l: [l[0], l[1][:2].lower() + l[1][2:], *l[2:]]))
+
+        def repetir_lengua(lineas):
+            codigo, idiomas, resto = lineas[1].split(",", 2)
+            return [lineas[0], f"{codigo},{idiomas}; {idiomas.split(';')[0]},{resto}", *lineas[2:]]
+        self.assertIn("una lengua está repetida", self.error_al_agregar("paises_pos", repetir_lengua))
 
 
 class OrdenYTextos(unittest.TestCase):
@@ -100,9 +152,9 @@ class OrdenYTextos(unittest.TestCase):
         plantilla = rutas.plantilla_vista
         plantilla.write_text('<script>const D = /*DATOS*/null; const M = /*MAPA*/null;</script>\n<div class="pagina"></div>',
                              encoding="utf-8")
-        with mock.patch.object(vista, "PLANTILLA_VISTA", plantilla):
-            with self.assertRaises(SystemExit) as error:
-                vista.vista_html([], {})
+        shutil.copy(RUTAS.mapa, rutas.mapa)
+        with self.assertRaises(SystemExit) as error:
+            vista.vista_html([], {}, rutas=rutas)
         mensaje = str(error.exception)
         self.assertIn("vista_plantilla.html no tiene las marcas", mensaje)
         self.assertIn("/*ANIOS*/null", mensaje)
@@ -111,7 +163,7 @@ class OrdenYTextos(unittest.TestCase):
 
     def test_si_no(self):
         self.assertEqual([si_no(True), si_no(False)], ["sí", "no"])
-        self.assertEqual(si_no(True, ascii=True), "si")
+        self.assertEqual(si_no(True, sin_acento=True), "si")
 
     def test_la_vista_busca_sin_acentos(self):
         for nombre, texto in (("plantilla", vista.leer_plantilla(RUTAS.plantilla_vista)),

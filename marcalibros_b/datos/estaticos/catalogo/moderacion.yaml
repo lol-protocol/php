@@ -1,4 +1,4 @@
-# Reglas de la moderación automática de los diseños de usuario (generator/moderacion.py).
+# Reglas de la moderación automática de los diseños de usuario (generator/moderacion/).
 # Una regla «dura» rechaza sola (el dueño puede corregir y volver a pedirlo); una «blanda» manda el diseño a la
 # cola de revisión humana. Un diseño con imagen propia siempre pasa por una persona.
 version: '0.1'

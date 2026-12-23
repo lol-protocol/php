@@ -38,9 +38,6 @@ final class SolicitudRepository extends Repository
     /** How many closed solicitudes todas() lists (the pending ones are always all there). */
     public const CERRADAS_VISIBLES = 100;
 
-    /** How many times crear() asks for a number when someone else took the one it read. */
-    private const INTENTOS_DE_NUMERO = 5;
-
     /**
      * Stores a new solicitud ('pendiente') and returns its number. The number is MAX(id) + 1, so two people asking
      * at the same moment read the same one: the whole transaction is tried again (see RetiroRepository::crear()).
@@ -60,6 +57,6 @@ final class SolicitudRepository extends Repository
             );
 
             return $numero;
-        }, self::INTENTOS_DE_NUMERO);
+        });
     }
 }

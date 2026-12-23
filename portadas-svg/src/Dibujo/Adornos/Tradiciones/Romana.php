@@ -10,11 +10,10 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición romana: una arcada de medio punto en el friso, y la corona de laurel en el emblema. */
 final class Romana extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
         $abajo = $zona->y + $zona->alto;
-        $base = self::linea([[$zona->x, $abajo], [$zona->x + $zona->ancho, $abajo]], $color, $grosor);
+        $base = self::horizontal($zona, $abajo, $color, $grosor);
 
         return $base . self::repetir($zona, $zona->alto * 1.4, function (float $x, float $ancho) use ($zona, $abajo, $color, $grosor): string {
             $cx = $x + $ancho / 2;

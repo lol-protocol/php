@@ -1,9 +1,9 @@
 """El cálculo país por país: nacidos centrales, cada escenario y la banda."""
-from listado.poblacion.banda import ESCENARIOS
+from listado.poblacion.banda import ESCENARIOS_BANDA
 from listado.poblacion.nacimientos import nacimientos
 
 ANIO_MINIMO_SERIE = 2000  # una serie que termina antes se saltea: no se extiende en silencio
-COLUMNAS_BANDA = ["codigo", "central_millones", *(f"{nombre}_millones" for nombre, _ in ESCENARIOS),
+COLUMNAS_BANDA = ["codigo", "central_millones", *(f"{nombre}_millones" for nombre, _ in ESCENARIOS_BANDA),
                   "minimo_millones", "maximo_millones"]
 
 
@@ -27,7 +27,7 @@ def calcular(filas, puntos, natal, ajustes):
         nat = natal.get(codigo, {})
         central = nacimientos(puntos[codigo], nat)
         fila["poblacion_historica_acumulada"] = f"{central / 1e6:.2f}"
-        variantes = [calculo(puntos[codigo], nat, ajustes.get(codigo), fila["region"]) for _, calculo in ESCENARIOS]
+        variantes = [calculo(puntos[codigo], nat, ajustes.get(codigo), fila["region"]) for _, calculo in ESCENARIOS_BANDA]
         todos = [central, *variantes]
         detalle.append([codigo, *(f"{v / 1e6:.2f}" for v in [*todos, min(todos), max(todos)])])
     return detalle, sin_datos, incompletas

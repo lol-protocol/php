@@ -1,4 +1,4 @@
-"""Lo que comparten las pruebas: imports comunes, `escribir` y `Plantilla` (una carpeta datos/ temporal con filas válidas)."""
+"""Lo que comparten las pruebas: imports comunes, `carpeta_temporal`, `escribir` y `Plantilla` (una carpeta datos/ temporal con filas válidas)."""
 import collections
 import csv
 import inspect
@@ -45,6 +45,13 @@ def escribir_csv(ruta, cabecera, filas):
     return Path(ruta)
 
 
+def carpeta_temporal(prueba):
+    """Una carpeta vacía que existe mientras dura `prueba` (la borra sola al terminar)."""
+    tmp = tempfile.TemporaryDirectory()
+    prueba.addCleanup(tmp.cleanup)
+    return Path(tmp.name)
+
+
 def escribir(carpeta, nombre, filas):
     escribir_csv(carpeta / f"{nombre}.csv", validacion_base.COLUMNAS[nombre], filas)
 
@@ -53,9 +60,7 @@ class Plantilla(unittest.TestCase):
     """Una carpeta datos/ temporal con filas válidas, que cada prueba estropea a su manera."""
 
     def setUp(self):
-        self._tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self._tmp.cleanup)
-        self.datos = Path(self._tmp.name)
+        self.datos = carpeta_temporal(self)
         escribir(self.datos, "revisiones", [])
         escribir(self.datos, "paises", [("CL", "Chile", "América"), ("GB", "Reino Unido", "Europa")])
         escribir(self.datos, "causas_modernas", [("tuberculosis", "Tuberculosis", "Tuberculosis", "A15;A16", "infecciosa")])
@@ -75,6 +80,11 @@ class Plantilla(unittest.TestCase):
 
     def errores(self):
         return validacion.validar()[0]
+
+    def assertHayError(self, *fragmentos, errores=None, msg=None):
+        """Falla si ningún error contiene todos los `fragmentos`; por omisión mira los de `self.errores()`."""
+        errores = self.errores() if errores is None else errores
+        self.assertTrue(any(all(f in e for f in fragmentos) for e in errores), msg or errores)
 
     def cambiar(self, nombre, indice, columna, valor):
         columnas, filas = comun.leer_csv(self.datos / f"{nombre}.csv")

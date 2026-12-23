@@ -6,7 +6,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -27,7 +26,7 @@ public final class Idioma {
     public static final List<String> CODIGOS = List.of("es", "en", "fr", "pt", "it", "de", "ru", "zh", "ja");
 
     static final Pattern LETRAS_Y_CIFRAS = Pattern.compile("[\\p{L}\\p{M}\\p{N}]+");
-    private static final Pattern NO_LETRAS = Pattern.compile("[^\\p{L}\\p{M}\\p{N}]+");
+    static final Pattern NO_LETRAS = Pattern.compile("[^\\p{L}\\p{M}\\p{N}]+");
     private static final Map<String, Idioma> CACHE = new HashMap<>();
 
     private final String codigo;
@@ -58,6 +57,16 @@ public final class Idioma {
 
     public String escritura() {
         return escritura;
+    }
+
+    /** Si se escribe sin espacios (chino y japonés). */
+    public boolean esCjk() {
+        return escritura.equals("cjk");
+    }
+
+    /** Lo que separa dos palabras u oraciones: un espacio, o nada en chino y japonés. */
+    public String espacio() {
+        return esCjk() ? "" : " ";
     }
 
     /** El perfil de un código («es», «zh»…); null si no hay uno. */
@@ -91,6 +100,11 @@ public final class Idioma {
         return idioma != null ? idioma : generico();
     }
 
+    /** El idioma con que se lee lo que no dice el suyo: español. */
+    public static Idioma predeterminado() {
+        return cargar("es");
+    }
+
     public static Idioma generico() {
         Idioma idioma = porCodigo(GENERICO);
         if (idioma == null) {
@@ -115,34 +129,34 @@ public final class Idioma {
         return valor.isEmpty() ? List.of() : Arrays.asList(valor.split("\\|", -1));
     }
 
-    static int largo(String s) {
-        return s.codePointCount(0, s.length());
+    static int largo(String texto) {
+        return texto.codePointCount(0, texto.length());
     }
 
     // ---- texto ----------------------------------------------------------------------------------
 
     /** Minúsculas y sin marcas (ver Plegado). */
-    public String normalizar(String s) {
-        return Plegado.plegar(s);
+    public String normalizar(String texto) {
+        return Plegado.plegar(texto);
     }
 
     /** Las palabras de un texto, ya normalizadas, en orden y sin las vacías (en chino y japonés, caracteres y pares). */
-    public List<String> palabras(String s) {
+    public List<String> palabras(String texto) {
         List<String> palabras = new ArrayList<>();
-        for (String[] forma : formas(s)) {
+        for (String[] forma : formas(texto)) {
             palabras.add(forma[0]);
         }
         return palabras;
     }
 
     /** Lo mismo, pero cada palabra con la forma en que está escrita en el texto (minúsculas, con acentos). */
-    public List<String[]> formas(String s) {
+    public List<String[]> formas(String texto) {
         List<String[]> formas = new ArrayList<>();
-        Matcher m = LETRAS_Y_CIFRAS.matcher(s.toLowerCase(Locale.ROOT));
+        Matcher m = LETRAS_Y_CIFRAS.matcher(texto.toLowerCase(Locale.ROOT));
         while (m.find()) {
             String escrita = m.group();
             String corrida = normalizar(escrita);
-            if (escritura.equals("cjk")) {
+            if (esCjk()) {
                 for (Cjk.Trozo trozo : Cjk.partirPorEscritura(corrida)) {
                     if (trozo.esCjk()) {
                         for (String t : Cjk.terminos(trozo.texto(), this::corta)) {
@@ -160,9 +174,9 @@ public final class Idioma {
     }
 
     /** Los términos de búsqueda: las palabras con la raíz aplicada. */
-    public List<String> terminos(String s) {
+    public List<String> terminos(String texto) {
         List<String> terminos = new ArrayList<>();
-        for (String palabra : palabras(s)) {
+        for (String palabra : palabras(texto)) {
             terminos.add(raiz(palabra));
         }
         return terminos;
@@ -179,6 +193,11 @@ public final class Idioma {
         return texto;
     }
 
+    /** Lo que dice el libro, entre comillas: en chino y japonés no son las de los títulos (ver Idioma.php). */
+    public String citarPasaje(String texto) {
+        return mensaje(datos.containsKey("mensaje.comillas-de-cita") ? "comillas-de-cita" : "comillas", "texto", texto);
+    }
+
     /** Las etiquetas de «Título:», «Autor:», «Idioma:» y «Capítulo» de este idioma. */
     public List<String> etiquetas(String nombre) {
         return lista(datos.getOrDefault("etiqueta." + nombre, ""));
@@ -191,7 +210,7 @@ public final class Idioma {
 
     /** Raíz muy simple de una palabra (ver Raiz). En chino y japonés no hay raíz. */
     public String raiz(String palabra) {
-        return escritura.equals("cjk") ? palabra : raiz.de(palabra);
+        return esCjk() ? palabra : raiz.de(palabra);
     }
 
     /** «saludo», «ayuda», «autor», «titulo» o «resumen» si la pregunta se contesta con reglas; si no, null (ver Intenciones). */

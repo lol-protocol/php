@@ -102,7 +102,7 @@ final class FunnelRepository
     {
         $stmt = $this->db->prepare('SELECT * FROM usuarios_funnel WHERE cliente_id = :id');
         $stmt->execute([':id' => $clienteId]);
-        $row = $stmt->fetch();
-        return $row ?: null;
+        $fila = $stmt->fetch();
+        return $fila ?: null;
     }
 }

@@ -16,15 +16,15 @@ export const valueHtml = (value) => {
   const note = t("value.machineTitle", { original: text });
   return `${esc(translated)} <span class="mt" role="img" aria-label="${esc(note)}" title="${esc(note)}">${esc(t("value.machineLabel"))}</span>`;
 };
-/** Loads the translations of the current language (none for English). */
 
+/** Loads the translations of the current language (none for English). */
 export const syncTranslations = async () => {
   app.translations = await loadTranslations(getLanguage());
 };
 
 export const dateHtml = (iso) => `<time datetime="${esc(iso)}">${esc(formatDate(iso))}</time>`;
-/** "www.example.org" → "example.org": shows where a link leads (official site, WIPO Lex, a law firm…). */
 
+/** "www.example.org" → "example.org": shows where a link leads (official site, WIPO Lex, a law firm…). */
 export const hostOf = (url) => {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
@@ -46,7 +46,6 @@ export function sourceLink(url, lawName) {
 export const sourceLabel = (status) => t(`source.${status}`);
 
 export const flagLabel = (flag) => t(`flag.${flag}`);
-/** "Web research (secondary sources) · medium confidence · checked 8 Oct 2026" */
 
 export function fieldLabel(field) {
   const key = FIELD_LABEL_KEYS[field] ?? `compare.${field}`;

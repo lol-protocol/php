@@ -9,10 +9,9 @@ use ChatLibros\Chat\Conversador;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Libros\Ventanas;
+use ChatLibros\Rutas;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
-use ChatLibros\Texto\Normalizador;
-use ChatLibros\Texto\Sinonimos;
 
 /**
  * Los vectores de paridad con Java: para cada consulta de pruebas/datos/, el pasaje que queda primero y su puntaje.
@@ -32,7 +31,10 @@ final class GeneradorDeVectores
         ];
     }
 
-    /** @return list<string> las líneas de un archivo de pruebas, sin las vacías ni los comentarios */
+    /**
+     * @deprecated desde 2026-12: es Lineas::delArchivo con otro nombre, y ya nadie la llama.
+     * @return list<string> las líneas de un archivo de pruebas, sin las vacías ni los comentarios
+     */
     public static function lineas(string $ruta): array
     {
         return Lineas::delArchivo($ruta);
@@ -44,22 +46,44 @@ final class GeneradorDeVectores
         return implode("\n", $filas) . "\n";
     }
 
+    /**
+     * Los cuentos de ejemplo (muestra*.txt), por orden de nombre: la ruta relativa a la raíz (la que se escribe en los archivos de
+     * vectores) y el archivo.
+     *
+     * @return array<string,string>
+     */
+    private static function cuentosDeMuestra(string $raiz): array
+    {
+        $archivos = glob("$raiz/" . Rutas::EJEMPLOS . '/muestra*.txt') ?: [];
+        sort($archivos);
+        $cuentos = [];
+        foreach ($archivos as $archivo) {
+            $cuentos[Rutas::EJEMPLOS . '/' . basename($archivo)] = $archivo;
+        }
+        return $cuentos;
+    }
+
     public static function vectoresEspanol(string $raiz): string
     {
-        $libro = Libro::desdeArchivo("$raiz/datos/estaticos/ejemplos/muestra.txt");
-        $terminos = [];
-        foreach ($libro->pasajes as $pasaje) {
-            $terminos[] = Normalizador::terminos($pasaje['texto']);
-        }
-        $indice = new Indice($terminos);
-        $sinonimos = Sinonimos::desdeArchivos("$raiz/datos/estaticos/sinonimos/es.tsv");
-
+        $libro = Libro::desdeArchivo("$raiz/" . Rutas::LIBRO_DE_MUESTRA);
         $salida = ["# consulta\tpasaje_primero\tpuntaje"];
-        foreach (self::lineas("$raiz/pruebas/datos/consultas.txt") as $consulta) {
-            $mejor = $indice->buscar($sinonimos->expandir(Normalizador::terminos($consulta)), 1)[0];
-            $salida[] = sprintf("%s\t%d\t%.6f", $consulta, $mejor['pasaje'], $mejor['puntaje']);
+        foreach (Lineas::delArchivo("$raiz/pruebas/datos/consultas.txt") as $consulta) {
+            $salida[] = "$consulta\t" . self::primero($raiz, Rutas::LIBRO_DE_MUESTRA, $libro, $consulta);
         }
         return self::tsv($salida);
+    }
+
+    /** El pasaje más parecido a una pregunta y su puntaje coseno con seis decimales, separados por un tabulador. */
+    private static function primero(string $raiz, string $ruta, Libro $libro, string $pregunta): string
+    {
+        static $preparados = [];
+        $idioma = $libro->perfil();
+        [$indice, $sinonimos] = $preparados["$raiz/$ruta"] ??= [
+            new Indice(array_map(static fn (array $p): array => $idioma->terminos($p['texto']), $libro->pasajes)),
+            Biblioteca::sinonimosDeRuta($raiz, "$raiz/$ruta", $libro),
+        ];
+        $mejor = $indice->buscar($sinonimos->expandir($idioma->terminos($pregunta)), 1)[0];
+        return sprintf("%d\t%.6f", $mejor['pasaje'], $mejor['puntaje']);
     }
 
     public static function vectoresIdiomas(string $raiz): string
@@ -74,30 +98,20 @@ final class GeneradorDeVectores
     public static function vectoresLibros(string $raiz): string
     {
         $salida = ["# @libro\truta\tidioma\ttítulo\tautor\tpasajes   |   pregunta\truta\tpregunta\tpasaje_primero\tpuntaje"];
-        $archivos = glob("$raiz/datos/estaticos/ejemplos/muestra*.txt") ?: [];
-        sort($archivos);
         $libros = [];
-        foreach ($archivos as $archivo) {
-            $ruta = 'datos/estaticos/ejemplos/' . basename($archivo);
+        foreach (self::cuentosDeMuestra($raiz) as $ruta => $archivo) {
             $libros[$ruta] = Libro::desdeArchivo($archivo);
             $l = $libros[$ruta];
             $salida[] = "@libro\t$ruta\t{$l->idioma}\t{$l->titulo}\t{$l->autor}\t" . count($l->pasajes);
         }
-        foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/evaluacion-idiomas.tsv") as [$ruta, $pregunta]) {
-            $libro = $libros[$ruta];
-            $idioma = Idioma::cargar($libro->idioma);
-            $indice = new Indice(array_map(static fn (array $p): array => $idioma->terminos($p['texto']), $libro->pasajes));
-            $sinonimos = Biblioteca::sinonimosDeRuta($raiz, "$raiz/$ruta", $libro);
-            $mejor = $indice->buscar($sinonimos->expandir($idioma->terminos($pregunta)), 1)[0];
-            $salida[] = sprintf("pregunta\t%s\t%s\t%d\t%.6f", $ruta, $pregunta, $mejor['pasaje'], $mejor['puntaje']);
+        $preguntas = Lineas::filasDelArchivo("$raiz/pruebas/datos/evaluacion-idiomas.tsv");
+        foreach ($preguntas as [$ruta, $pregunta]) {
+            $salida[] = "pregunta\t$ruta\t$pregunta\t" . self::primero($raiz, $ruta, $libros[$ruta], $pregunta);
         }
         // Las preguntas fuera de tema: si el chat calla (1) o cita algo (0). Las acertadas de arriba, además, no deben callar.
         $conversadores = [];
-        $filasSilencio = array_merge(
-            array_map(static fn (array $f): array => [$f[0], $f[1]], Lineas::filasDelArchivo("$raiz/pruebas/datos/evaluacion-idiomas.tsv")),
-            Lineas::filasDelArchivo("$raiz/pruebas/datos/preguntas-fuera-de-tema.tsv"),
-        );
-        foreach ($filasSilencio as [$ruta, $pregunta]) {
+        $fueraDeTema = Lineas::filasDelArchivo("$raiz/pruebas/datos/preguntas-fuera-de-tema.tsv");
+        foreach (array_merge($preguntas, $fueraDeTema) as [$ruta, $pregunta]) {
             $conversadores[$ruta] ??= Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
             $salida[] = sprintf("silencio\t%s\t%s\t%d", $ruta, $pregunta, (int) ($conversadores[$ruta]->pasajesPara($pregunta, 2) === []));
         }
@@ -125,16 +139,13 @@ final class GeneradorDeVectores
     public static function vectoresLargo(string $raiz): string
     {
         $salida = ["# @oraciones\ttexto\toraciones (separadas por ‖)   |   @libro\truta\tunidades\thuella   |   pregunta\truta\tpregunta\tcitas: capítulo, puntaje y huella del texto de cada una"];
-        foreach (self::lineas("$raiz/pruebas/datos/frases-oraciones.txt") as $texto) {
+        foreach (Lineas::delArchivo("$raiz/pruebas/datos/frases-oraciones.txt") as $texto) {
             $salida[] = "@oraciones\t$texto\t" . implode('‖', Ventanas::oraciones($texto));
         }
         $conversadores = [];
-        $archivos = glob("$raiz/datos/estaticos/ejemplos/muestra*.txt") ?: [];
-        sort($archivos);
-        foreach ($archivos as $archivo) {
-            $ruta = 'datos/estaticos/ejemplos/' . basename($archivo);
+        foreach (self::cuentosDeMuestra($raiz) as $ruta => $archivo) {
             $libro = self::unirPorCapitulo(Libro::desdeArchivo($archivo));
-            $ajustes = AjustesDeBusqueda::largo(Idioma::cargar($libro->idioma)->escritura === 'cjk');
+            $ajustes = AjustesDeBusqueda::largo($libro->perfil()->esCjk());
             $unidades = Ventanas::partir($libro->pasajes, $ajustes->ventana, $ajustes->solape, $ajustes->corto);
             $conversadores[$ruta] = new Conversador($libro, Biblioteca::sinonimosDeRuta($raiz, $archivo, $libro), $ajustes);
             $salida[] = "@libro\t$ruta\t" . count($unidades) . "\t" . md5(implode("\n", array_column($unidades, 'texto')));

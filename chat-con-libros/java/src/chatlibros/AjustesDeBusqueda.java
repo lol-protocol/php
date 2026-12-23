@@ -28,7 +28,7 @@ public record AjustesDeBusqueda(int ventana, int solape, int corto, boolean titu
     }
 
     public static AjustesDeBusqueda paraLibro(Libro libro) {
-        return esLargo(libro) ? largo(Idioma.cargar(libro.idioma()).escritura().equals("cjk")) : parrafos();
+        return esLargo(libro) ? largo(libro.perfil().esCjk()) : parrafos();
     }
 
     /** Largo por número de pasajes o por tamaño. */
@@ -38,7 +38,7 @@ public record AjustesDeBusqueda(int ventana, int solape, int corto, boolean titu
         }
         long total = 0;
         for (Pasaje pasaje : libro.pasajes()) {
-            total += pasaje.texto().codePointCount(0, pasaje.texto().length());
+            total += Idioma.largo(pasaje.texto());
             if (total >= CARACTERES_LIBRO_LARGO) {
                 return true;
             }

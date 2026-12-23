@@ -29,9 +29,10 @@ use ChatLibros\Busqueda\AjustesDeBusqueda;
 use ChatLibros\Chat\Conversador;
 use ChatLibros\Consola\Consola;
 use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Libros\CarpetaDeLibros;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Medicion\Aciertos;
-use ChatLibros\Texto\Idioma;
+use ChatLibros\Rutas;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
 
@@ -55,38 +56,31 @@ function leerArgumentos(array $argv): array
         }
     }
     if (!in_array($modo, ['auto', 'parrafos', 'largo'], true) || $archivos === [] || count($archivos) % 2 !== 0) {
-        fwrite(STDERR, "uso: php bin/medir.php libro.txt preguntas.tsv [libro2.txt preguntas2.tsv …] [--modo=auto|parrafos|largo] [--detalle]\n");
-        exit(2);
+        Consola::fallar('uso: php bin/medir.php libro.txt preguntas.tsv [libro2.txt preguntas2.tsv …] [--modo=auto|parrafos|largo] [--detalle]', 2);
     }
     return [$archivos, $modo, $detalle];
 }
 
 
-
-
 [$archivos, $modo, $detalle] = leerArgumentos($argv);
 $filas = [];
 for ($i = 0; $i < count($archivos); $i += 2) {
-    try {
-        $libro = Libro::desdeArchivo($archivos[$i]);
-    } catch (\RuntimeException $e) {
-        Consola::fallar($e->getMessage());
-    }
-    $idioma = Idioma::cargar($libro->idioma);
+    $libro = Consola::intentar(static fn (): Libro => Libro::desdeArchivo($archivos[$i]));
+    $idioma = $libro->perfil();
     $ajustes = match ($modo) {
         'parrafos' => AjustesDeBusqueda::parrafos(),
-        'largo' => AjustesDeBusqueda::largo($idioma->escritura === 'cjk'),
+        'largo' => AjustesDeBusqueda::largo($idioma->esCjk()),
         default => AjustesDeBusqueda::paraLibro($libro),
     };
-    $textoPreguntas = @file_get_contents($archivos[$i + 1]);
-    if ($textoPreguntas === false) {
+    $textoPreguntas = Normalizador::leer($archivos[$i + 1]);
+    if ($textoPreguntas === null) {
         Consola::fallar('No se pudo leer el archivo de preguntas: ' . $archivos[$i + 1]);
     }
     $t0 = hrtime(true);
-    $sinonimos = Biblioteca::sinonimosDeRuta(dirname(__DIR__), $archivos[$i], $libro);
+    $sinonimos = Biblioteca::sinonimosDeRuta(Rutas::raiz(), $archivos[$i], $libro);
     $conversador = new Conversador($libro, $sinonimos, $ajustes);
     $msIndice = (hrtime(true) - $t0) / 1e6;
-    $nombre = basename($archivos[$i], '.txt');
+    $nombre = CarpetaDeLibros::sinExtension(basename($archivos[$i]));
     $capitulosDelLibro = count(array_unique(array_column($libro->pasajes, 'capitulo')));
 
     $validas = $descartadas = $cap1 = $cap3 = $conClave = $sinRespuesta = $callan = 0;
@@ -112,13 +106,7 @@ for ($i = 0; $i < count($archivos); $i += 2) {
         $primero = $resultados[0] ?? null;
         $ok1 = $primero !== null && in_array($primero['capitulo'], $correctos, true);
         $ok3 = array_intersect(array_column($resultados, 'capitulo'), $correctos) !== [];
-        $okClave = false;
-        if ($primero !== null) {
-            $t = Aciertos::plano($primero['texto'], $idioma);
-            foreach ($claves as $clave) {
-                $okClave = $okClave || Aciertos::contiene($t, $clave, $idioma);
-            }
-        }
+        $okClave = $primero !== null && Aciertos::contieneAlguna($primero['texto'], $claves, $idioma);
         $cap1 += (int) $ok1;
         $cap3 += (int) $ok3;
         $conClave += (int) $okClave;
@@ -135,7 +123,6 @@ for ($i = 0; $i < count($archivos); $i += 2) {
 }
 
 printf("%-16s %-3s %7s %5s %-8s %6s %5s %7s %7s %7s %9s %8s\n", 'libro', 'id.', 'pasajes', 'cap.', 'modo', 'válid.', 'desc.', 'cap 1°', 'cap 3°', 'clave', 'índice ms', 'preg. ms');
-$total = ['validas' => 0, 'cap1' => 0, 'cap3' => 0, 'clave' => 0, 'sinRespuesta' => 0, 'callan' => 0];
 foreach ($filas as $f) {
     $pct = static fn (int $n, int $d): string => $d > 0 ? sprintf('%d/%d', $n, $d) : '-';
     printf(
@@ -143,15 +130,16 @@ foreach ($filas as $f) {
         $f['libro'], $f['idioma'], $f['pasajes'], $f['capitulos'], $f['modo'], $f['validas'], $f['descartadas'],
         $pct($f['cap1'], $f['validas']), $pct($f['cap3'], $f['validas']), $pct($f['clave'], $f['validas']), $f['msIndice'], $f['msPregunta'],
     );
-    foreach (['validas', 'cap1', 'cap3', 'clave', 'sinRespuesta', 'callan'] as $k) {
-        $total[$k] += $f[$k];
-    }
 }
+$total = [];
+foreach (['validas', 'cap1', 'cap3', 'clave', 'sinRespuesta', 'callan'] as $k) {
+    $total[$k] = array_sum(array_column($filas, $k));
+}
+$conPorcentaje = static fn (string $k): string => sprintf('%d (%.0f %%)', $total[$k], 100 * $total[$k] / $total['validas']);
 if ($total['validas'] > 0) {
     printf(
-        "\nEn total, %d preguntas válidas: capítulo 1° %d (%.0f %%), capítulo 3° %d (%.0f %%), clave en el primer pasaje %d (%.0f %%).\n",
-        $total['validas'], $total['cap1'], 100 * $total['cap1'] / $total['validas'], $total['cap3'], 100 * $total['cap3'] / $total['validas'],
-        $total['clave'], 100 * $total['clave'] / $total['validas'],
+        "\nEn total, %d preguntas válidas: capítulo 1° %s, capítulo 3° %s, clave en el primer pasaje %s.\n",
+        $total['validas'], $conPorcentaje('cap1'), $conPorcentaje('cap3'), $conPorcentaje('clave'),
     );
 }
 if ($total['sinRespuesta'] > 0) {

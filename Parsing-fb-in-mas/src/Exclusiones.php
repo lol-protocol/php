@@ -40,7 +40,7 @@ final class Exclusiones
     /** @throws RuntimeException si el archivo no se puede leer o una línea no es una URL ni «red:usuario» */
     public static function desdeArchivo(string $ruta): self
     {
-        $texto = is_file($ruta) ? file_get_contents($ruta) : false;
+        $texto = Lote::leer($ruta);
         if ($texto === false) {
             throw new RuntimeException("No se pudo leer la lista de exclusión $ruta");
         }
@@ -51,9 +51,7 @@ final class Exclusiones
     public static function desdeTexto(string $texto): self
     {
         $claves = [];
-        // Un archivo guardado desde Windows puede empezar con la marca BOM de UTF-8: sin quitarla, la primera línea no se entiende.
-        $texto = (string) preg_replace('/^\xEF\xBB\xBF/', '', $texto);
-        foreach (preg_split('/\R/', $texto) ?: [] as $n => $linea) {
+        foreach (preg_split('/\R/', Lote::sinBom($texto)) ?: [] as $n => $linea) {
             $linea = trim($linea);
             if ($linea === '' || str_starts_with($linea, '#')) {
                 continue;

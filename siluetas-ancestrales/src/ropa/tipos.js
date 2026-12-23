@@ -4,6 +4,7 @@
 // Si agregas una variante a una plantilla, agrégala aquí; una prueba comprueba que todo el catálogo la cumple.
 
 import { PATRONES_ID } from '../nucleo/patrones.js';
+import { sugerencia } from '../nucleo/texto.js';
 
 export const LARGOS = ['pecho', 'cintura', 'cadera', 'muslo-alto', 'muslo', 'rodilla', 'bajo-rodilla', 'pantorrilla', 'tobillo', 'suelo'];
 
@@ -66,15 +67,6 @@ const ENUMS = {
 
 const PARAMS_DE_PATRON = ['bandaPatron', 'bordadoPecho'];
 
-/** Distancia de edición entre dos textos cortos, para sugerir «¿quisiste decir…?». */
-function distancia(a, b) {
-  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
-  for (let j = 1; j <= b.length; j++) d[0][j] = j;
-  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-  return d[a.length][b.length];
-}
-const parecido = (x, lista) => { const m = lista.map((v) => [v, distancia(String(x), v)]).sort((p, q) => p[1] - q[1])[0]; return m && m[1] <= 2 ? m[0] : null; };
-
 /**
  * Revisa los parámetros de una prenda y devuelve la lista de problemas (vacía si está bien):
  * parámetros que la plantilla no lee, valores fuera de las listas y patrones que no existen.
@@ -84,11 +76,11 @@ export function problemasDeParams(plantilla, params = {}, ruta = plantilla) {
   if (!permitidos) return [`Plantilla desconocida: ${plantilla}`];
   const out = [];
   for (const [k, v] of Object.entries(params)) {
-    if (!permitidos.includes(k)) { const sug = parecido(k, permitidos); out.push(`${ruta}: la plantilla no lee el parámetro «${k}»${sug ? ` (¿quisiste decir «${sug}»?)` : ''}.`); continue; }
+    if (!permitidos.includes(k)) { out.push(`${ruta}: la plantilla no lee el parámetro «${k}»${sugerencia(k, permitidos)}.`); continue; }
     if (plantilla === 'mono') { out.push(...problemasDeParams(k === 'torso' ? 'tunica' : 'pantalon', v, `${ruta}.${k}`)); continue; }
     const lista = ENUMS[plantilla]?.[k];
-    if (lista && v !== undefined && v !== false && v !== null && !lista.includes(v)) { const sug = typeof v === 'string' ? parecido(v, lista) : null; out.push(`${ruta}: «${k}» = ${JSON.stringify(v)} no es un valor válido${sug ? ` (¿quisiste decir «${sug}»?)` : ''}. Valores posibles: ${lista.join(', ')}.`); }
-    if (k === 'largo' && v !== undefined && typeof v !== 'number' && !LARGOS.includes(v)) { const sug = typeof v === 'string' ? parecido(v, LARGOS) : null; out.push(`${ruta}: «largo» = ${JSON.stringify(v)} no es un largo válido${sug ? ` (¿quisiste decir «${sug}»?)` : ''}. Valores posibles: ${LARGOS.join(', ')} o un número.`); }
+    if (lista && v !== undefined && v !== false && v !== null && !lista.includes(v)) out.push(`${ruta}: «${k}» = ${JSON.stringify(v)} no es un valor válido${sugerencia(v, lista)}. Valores posibles: ${lista.join(', ')}.`);
+    if (k === 'largo' && v !== undefined && typeof v !== 'number' && !LARGOS.includes(v)) out.push(`${ruta}: «largo» = ${JSON.stringify(v)} no es un largo válido${sugerencia(v, LARGOS)}. Valores posibles: ${LARGOS.join(', ')} o un número.`);
     if (k === 'patron' && v) { const t = v.tipo ?? v; if (!PATRONES_ID.includes(t)) out.push(`${ruta}: el patrón «${t}» no existe. Patrones: ${PATRONES_ID.join(', ')}.`); }
     if (PARAMS_DE_PATRON.includes(k) && v && !PATRONES_ID.includes(v)) out.push(`${ruta}: el patrón «${v}» de «${k}» no existe.`);
   }

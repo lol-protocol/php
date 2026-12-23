@@ -10,6 +10,9 @@ const COL = { principal: 'A', secundario: 'B', ribete: 'C', detalle: 'D' };
 /** Prenda: id, nombre, ranura, plantilla, parámetros y papeles de color (A principal, B secundario, C ribete, D detalle). */
 export const P = (id, nombre, ranura, plantilla, params = {}, col = {}) => ({ id, nombre, ranura, plantilla, params, col: { ...COL, ...col } });
 
+/** Patrón de tela de una prenda: tipo (nucleo/patrones.js), escala y papel de color del dibujo. */
+export const pat = (tipo, escala = 1, rol = 'secundario') => ({ tipo, escala, rol });
+
 /**
  * Atuendo: id, nombre, región, [año desde, hasta], sexo, clase, prendas, paleta de tintes por letra y extras
  * (peinados, barbas, tocados, pieles, edades —[mínima, máxima] si el traje es solo para ciertas edades—, nota, fuente —la referencia que respalda el traje— y conf: 'alta' | 'media' | 'baja', cuán respaldada y específica es la representación;
@@ -31,7 +34,7 @@ export const A = (id, nombre, region, epoca, sexo, clase, prendas, paleta, extra
 
 /** Etnia o cultura (ver etnias/index.js para el significado de cada campo). */
 export const E = (id, nombre, d) => ({
-  id, nombre, grupo: d.grupo, regiones: L(d.regiones), prefijos: d.prefijos ? L(d.prefijos) : null,
+  id, nombre, grupo: d.grupo, regiones: L(d.regiones), prefijos: d.prefijos ? L(d.prefijos) : null, epoca: d.epoca ?? null,
   pieles: L(d.pieles), cabellos: d.cabellos, peinados: L(d.peinados ?? ''), barba: d.barba ?? 0.3,
   altura: d.altura, corpulencia: d.corpulencia ?? [['delgada', 1], ['media', 4], ['robusta', 1.5]], nota: d.nota ?? (d.conf === 'baja' ? NOTA_BAJA_ETNIA : ''), fuente: d.fuente ?? '',
   confianza: d.conf ?? 'media',

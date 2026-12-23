@@ -3,7 +3,6 @@ import leer_rda
 import modelo
 from comun import leer_csv
 from preparar_alias import ALIAS_GAPMINDER, ALIAS_OWID, OMITIDOS_GAPMINDER, OMITIDOS_OWID
-from preparar_bandas import _atributos
 from preparar_constantes import REGIONES_DE_RILEY
 
 
@@ -13,15 +12,15 @@ def _leer_serie(ruta, claves, omitidos, columna_entidad, columna_anio, columna_v
     `claves` traduce la entidad a su alfa-2; las de `omitidos` se saltan, y una que no esté en ninguno de los dos
     detiene la lectura (`que_falta` completa el mensaje): un país nuevo no se pierde en silencio."""
     series, desconocidos = {}, set()
-    for f in leer_csv(ruta)[1]:
-        entidad = f[columna_entidad]
+    for fila in leer_csv(ruta)[1]:
+        entidad = fila[columna_entidad]
         if entidad in omitidos:
             continue
         if entidad not in claves:
             desconocidos.add(entidad)
             continue
-        if f[columna_valor] != "":
-            series.setdefault(claves[entidad], {})[int(f[columna_anio])] = float(f[columna_valor])
+        if fila[columna_valor] != "":
+            series.setdefault(claves[entidad], {})[int(fila[columna_anio])] = float(fila[columna_valor])
     if desconocidos:
         raise SystemExit(f"{que_falta}: {sorted(desconocidos)}")
     return series
@@ -53,10 +52,10 @@ def leer_riley_regiones(ruta):
     coherencia»: no es una medición de esa década, sino el promedio de las estimaciones de los países de la región
     antes de que empezara su transición."""
     series = {}
-    for f in leer_csv(ruta)[1]:
-        region = REGIONES_DE_RILEY.get(f["Entity"])
-        if region and f["Life expectancy"] != "" and int(f["Year"]) < 1800:
-            series.setdefault(f"R:{region}", {})[int(f["Year"])] = float(f["Life expectancy"])
+    for fila in leer_csv(ruta)[1]:
+        region = REGIONES_DE_RILEY.get(fila["Entity"])
+        if region and fila["Life expectancy"] != "" and int(fila["Year"]) < 1800:
+            series.setdefault(f"R:{region}", {})[int(fila["Year"])] = float(fila["Life expectancy"])
     return series
 
 
@@ -72,9 +71,8 @@ def leer_coeficientes(ruta, sexo, nombre_objeto):
     """Las filas de modelo_logcuadratico.csv de un sexo: [sexo, edad, ax, bx, cx, vx], de un .rda de DemoTools."""
     objeto = leer_rda.aplanar(leer_rda.cargar(ruta))[nombre_objeto]
     # El objeto es una lista con nombre; `coefficients` es un data.frame con ax, bx, cx y vx por grupo de edad.
-    nombres = next(a for a in _atributos(objeto) if a[0] == "names")[1]
-    coeficientes = objeto[1][nombres.index("coefficients")]
-    columnas = dict(zip(next(a for a in _atributos(coeficientes) if a[0] == "names")[1], coeficientes[1]))
+    coeficientes = objeto[1][leer_rda.atributo_de(objeto, "names").index("coefficients")]
+    columnas = dict(zip(leer_rda.atributo_de(coeficientes, "names"), coeficientes[1], strict=True))
     if any(len(columnas[c]) != len(modelo.EDADES) for c in ("ax", "bx", "cx", "vx")):
         raise SystemExit("el .rda no tiene los 24 grupos de edad esperados")
     return [[sexo, edad] + [repr(columnas[c][i]) for c in ("ax", "bx", "cx", "vx")] for i, edad in enumerate(modelo.EDADES)]

@@ -10,9 +10,8 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición persa: el boteh (la gota curvada) en el friso, y el medallón de rayos (shamsa) en el emblema. */
 final class Persa extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
         $h = $zona->alto;
         $fin = $zona->x + $zona->ancho;
         $cy = $zona->y + $h / 2;

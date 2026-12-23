@@ -34,7 +34,7 @@ final class RecordFinalizer
     {
         $name = trim((string) ($data['name'] ?? ''));
 
-        return $name !== '' && (preg_match('/\p{L}/u', $name) === 1 || !Utf8::valid($name))
+        return $name !== '' && (LineText::hasLetter($name) || !Utf8::valid($name))
             && trim((string) ($data['street'] ?? '')) !== '';
     }
 
@@ -98,7 +98,7 @@ final class RecordFinalizer
     /** @param RawEntry $data */
     private function isJuridical(array $data, string $language): bool
     {
-        if (!empty($data['type'])) {
+        if (isset($data['type']) && $data['type'] !== '') {
             return true;
         }
 

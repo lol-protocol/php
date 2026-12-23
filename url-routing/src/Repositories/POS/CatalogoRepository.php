@@ -19,6 +19,9 @@ final class CatalogoRepository extends Repository
 
     private const PRODUCTO = 'SELECT ' . ProductoRepository::RESUMEN . ' FROM productos p ';
 
+    /** SQL: the active products of a category or of its subcategories. Parameters: true, the id, the id. */
+    private const DE_LA_CATEGORIA = 'p.activo = ? AND (p.grupo_id = ? OR p.grupo_id IN (SELECT id FROM grupos WHERE padre_id = ?))';
+
     /**
      * Name search for the listing page, by catalog type.
      *
@@ -34,10 +37,9 @@ final class CatalogoRepository extends Repository
             default => throw new \InvalidArgumentException("Not a catalog type: {$tipo}"),
         };
 
-        return array_map(static fn(array $fila): array => ['id' => (int)$fila['id'], 'nombre' => (string)$fila['nombre']], $this->db->fetchAll(
-            "SELECT id, nombre FROM {$tabla} WHERE " . self::sinAcentos('nombre') . self::LIKE_ESCAPED . " ORDER BY nombre, id"
-                . self::page($limit, $offset),
-            [self::patron($texto)]
-        ));
+        return array_map(
+            static fn(array $fila): array => ['id' => (int)$fila['id'], 'nombre' => (string)$fila['nombre']],
+            $this->filasQueContienen("SELECT id, nombre FROM {$tabla}", 'nombre', $texto, '', 'nombre, id', $limit, $offset)
+        );
     }
 }

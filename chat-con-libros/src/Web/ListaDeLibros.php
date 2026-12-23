@@ -20,14 +20,15 @@ final class ListaDeLibros
         foreach ($biblioteca->ids() as $id) {
             try {
                 $libro = $biblioteca->cargar($id);
+                $conEstilos = $biblioteca->modernizador($id) !== null;
             } catch (\RuntimeException $e) {
-                // Un EPUB que no se puede leer no tumba la lista: aparece con su motivo y no se puede elegir.
+                // Un EPUB (o una tabla de modernización) que no se puede leer no tumba la lista: aparece con su motivo y no se puede elegir.
                 $libros[] = ['id' => $id, 'titulo' => basename($id), 'autor' => '', 'idioma' => 'es', 'estilos' => false, 'pasajes' => 0, 'libros' => 0, 'error' => $e->getMessage()];
                 continue;
             }
             $libros[] = [
                 'id' => $id, 'titulo' => $libro->titulo, 'autor' => $libro->autor,
-                'idioma' => Idioma::cargar($libro->idioma)->codigo, 'estilos' => $biblioteca->modernizador($id) !== null,
+                'idioma' => $libro->perfil()->codigo, 'estilos' => $conEstilos,
                 'pasajes' => count($libro->pasajes), 'libros' => count($libro->obras),
             ];
         }

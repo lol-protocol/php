@@ -4,7 +4,7 @@ import math
 ANCHO = 1000
 A1, A2, A3, A4 = 1.340264, -0.081106, 0.000893, 0.003796
 M = math.sqrt(3) / 2
-ESCALA = ANCHO / (2 * 2.7064)  # x máximo de Equal Earth en el ecuador, ±180°
+ESCALA_LIENZO = ANCHO / (2 * 2.7064)  # x máximo de Equal Earth en el ecuador, ±180°
 
 
 def proyectar(lon, lat):
@@ -13,4 +13,4 @@ def proyectar(lon, lat):
     t6 = t2 * t2 * t2
     x = lam * math.cos(theta) / (M * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2)))
     y = theta * (A1 + A2 * t2 + t6 * (A3 + A4 * t2))
-    return ANCHO / 2 + ESCALA * x, -ESCALA * y
+    return ANCHO / 2 + ESCALA_LIENZO * x, -ESCALA_LIENZO * y

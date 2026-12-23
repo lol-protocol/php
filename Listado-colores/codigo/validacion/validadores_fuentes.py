@@ -20,6 +20,7 @@ def marcar_referencias(lista, ids, usadas, av, n):
 
 
 def validar_referencias(filas, errores):
+    """Reglas de referencias.csv: ids únicos y con forma válida, tipo y verificación conocidos, cita sin barras, URL https y orden."""
     av = Avisos("referencias.csv", errores)
     ids = []
     for n, fila in enumerate(filas, start=2):
@@ -42,6 +43,7 @@ def validar_referencias(filas, errores):
 
 
 def validar_evidencia(filas, anotada, ids, errores, usadas):
+    """Reglas de evidencia.csv: una fila por color en su orden, bases válidas y referencias que existen (`ids`); agrega a `usadas` las que cita."""
     av = Avisos("evidencia.csv", errores)
     if [f["nombre_ingles"] for f in filas] != [f["nombre_ingles"] for f in anotada]:
         av.general("debe tener una fila por color de colores.csv, en el mismo orden")
@@ -71,6 +73,7 @@ def validar_evidencia(filas, anotada, ids, errores, usadas):
 
 
 def validar_culturales(filas, anotada, ids, errores, usadas):
+    """Reglas de significados-culturales.csv: color, ámbito y solidez válidos, matiz sin barras y referencias que existen (`ids`); agrega a `usadas` las que cita."""
     av = Avisos("significados-culturales.csv", errores)
     orden = {f["nombre_ingles"]: n for n, f in enumerate(anotada)}
     claves = []

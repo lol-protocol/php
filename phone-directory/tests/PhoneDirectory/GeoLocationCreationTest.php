@@ -59,4 +59,11 @@ class GeoLocationCreationTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
         new GeoLocation('12', '123 Main Street');
     }
+
+    /** `$` en una expresión regular de PHP deja pasar un salto de línea final: el código se guardaba como "CL\n". */
+    public function testCountryCodeWithTrailingNewlineIsRejected(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        new GeoLocation("CL\n", '123 Main Street');
+    }
 }

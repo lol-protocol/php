@@ -12,20 +12,18 @@ final class CopiaPostgres
         $partes = [];
         foreach (explode(';', substr($dsn, strlen('pgsql:'))) as $par) {
             if (str_contains($par, '=')) {
-                [$k, $v] = explode('=', $par, 2);
-                $partes[trim($k)] = trim($v);
+                [$nombre, $valor] = explode('=', $par, 2);
+                $partes[trim($nombre)] = trim($valor);
             }
         }
         if (($partes['dbname'] ?? '') === '') {
             throw new \RuntimeException('El DSN de PostgreSQL no dice dbname.');
         }
 
-        $parcial = $final . '.parcial';
-        @unlink($parcial);
-        $comando = ['pg_dump', '-Fc', '--file=' . $parcial];
-        foreach (['host' => '-h', 'port' => '-p'] as $clavePartes => $opcion) {
-            if (($partes[$clavePartes] ?? '') !== '') {
-                array_push($comando, $opcion, $partes[$clavePartes]);
+        $comando = ['pg_dump', '-Fc'];
+        foreach (['host' => '-h', 'port' => '-p'] as $parte => $opcion) {
+            if (($partes[$parte] ?? '') !== '') {
+                array_push($comando, $opcion, $partes[$parte]);
             }
         }
         if ($usuario !== '') {
@@ -36,23 +34,15 @@ final class CopiaPostgres
         // The password goes by environment, not on the command line (where `ps` shows it to everyone).
         $entorno = Procesos::entorno($clave !== '' ? ['PGPASSWORD' => $clave] : []);
 
-        try {
-            [$codigo, $error] = Procesos::correr($comando, $entorno);
-            if ($codigo !== 0) {
-                throw new \RuntimeException('pg_dump falló (código ' . $codigo . ')' . ($error !== '' ? ": {$error}" : '.'));
-            }
+        Archivos::conParcial($final, static function (string $parcial) use ($comando, $entorno): void {
+            // The option goes right after the program: the last word of $comando is the database.
+            array_splice($comando, 1, 0, ['--file=' . $parcial]);
+            Procesos::exigir($comando, $entorno, 'pg_dump falló (código {codigo})');
             if (!is_file($parcial) || filesize($parcial) === 0) {
                 throw new \RuntimeException('pg_dump no dejó ningún archivo.');
             }
-            [$codigo, $error] = Procesos::correr(['pg_restore', '--list', $parcial], $entorno);
-            if ($codigo !== 0) {
-                throw new \RuntimeException('pg_restore no puede leer la copia' . ($error !== '' ? ": {$error}" : '.'));
-            }
-            Archivos::cerrar($parcial, $final);
-        } catch (\RuntimeException $e) {
-            @unlink($parcial);
-            throw $e;
-        }
+            Procesos::exigir(['pg_restore', '--list', $parcial], $entorno, 'pg_restore no puede leer la copia');
+        });
     }
 
     /**
@@ -70,16 +60,10 @@ final class CopiaPostgres
             throw new \RuntimeException('No se pudo crear la base temporal (createdb' . ($error !== '' ? ": {$error}" : '') . '): hace falta un rol que pueda crear bases.');
         }
         try {
-            [$codigo, $error] = Procesos::correr(['pg_restore', '--no-owner', '--exit-on-error', '-d', $base, $volcado], $entorno);
-            if ($codigo !== 0) {
-                throw new \RuntimeException('pg_restore no pudo restaurar la copia' . ($error !== '' ? ": {$error}" : '.'));
-            }
+            Procesos::exigir(['pg_restore', '--no-owner', '--exit-on-error', '-d', $base, $volcado], $entorno, 'pg_restore no pudo restaurar la copia');
             $consulta = "SELECT table_name || '|' || (xpath('/row/c/text()', query_to_xml(format('SELECT count(*) AS c FROM %I.%I', table_schema, table_name), false, true, '')))[1]::text"
                 . " FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE' ORDER BY 1";
-            [$codigo, $error, $salida] = Procesos::correr(['psql', '-X', '-A', '-t', '-d', $base, '-c', $consulta], $entorno);
-            if ($codigo !== 0) {
-                throw new \RuntimeException('psql no pudo contar las filas' . ($error !== '' ? ": {$error}" : '.'));
-            }
+            $salida = Procesos::exigir(['psql', '-X', '-A', '-t', '-d', $base, '-c', $consulta], $entorno, 'psql no pudo contar las filas');
         } finally {
             Procesos::correr(['dropdb', '--if-exists', $base], $entorno);
         }

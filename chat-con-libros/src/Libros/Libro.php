@@ -5,6 +5,7 @@ namespace ChatLibros\Libros;
 
 use ChatLibros\Texto\DetectorDeIdioma;
 use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Mayusculas;
 use ChatLibros\Texto\Normalizador;
 
 /**
@@ -47,17 +48,18 @@ final class Libro
 
     /**
      * Un libro con su idioma: el que se dice (si hay un perfil de él) o, si no, el que se detecta por el
-     * texto; y, donde falte el título o el autor, el valor genérico de ese idioma.
+     * texto; y, donde falte el título, el autor o el capítulo de un pasaje, el valor genérico de ese idioma.
      *
-     * @param list<Pasaje> $pasajes
+     * @param list<Pasaje> $pasajes con el capítulo vacío en los que no tienen
      * @param string $codigoDeclarado el código que dice el libro («es», «fr»…), o vacío
      */
     public static function armar(string $titulo, string $autor, array $pasajes, string $codigoDeclarado = ''): self
     {
-        $idioma = Idioma::porCodigo(strtolower($codigoDeclarado));
-        if ($idioma === null) {
-            $muestra = implode(' ', array_column(array_slice($pasajes, 0, 60), 'texto'));
-            $idioma = DetectorDeIdioma::detectar($muestra);
+        $idioma = self::idiomaDe($pasajes, $codigoDeclarado);
+        foreach ($pasajes as $i => $pasaje) {
+            if ($pasaje['capitulo'] === '') {
+                $pasajes[$i]['capitulo'] = $idioma->mensaje('sin-capitulo');
+            }
         }
         return new self(
             $titulo !== '' ? $titulo : $idioma->mensaje('sin-titulo'),
@@ -66,6 +68,23 @@ final class Libro
             [],
             $idioma->codigo,
         );
+    }
+
+    /** El perfil del idioma del libro. */
+    public function perfil(): Idioma
+    {
+        return Idioma::cargar($this->idioma);
+    }
+
+    /**
+     * El idioma que declara un libro, si hay un perfil de él; si no, el que se detecta por sus primeros pasajes.
+     *
+     * @param list<Pasaje> $pasajes
+     */
+    public static function idiomaDe(array $pasajes, string $codigoDeclarado): Idioma
+    {
+        return Idioma::porCodigo(strtolower($codigoDeclarado))
+            ?? DetectorDeIdioma::detectar(implode(' ', array_column(array_slice($pasajes, 0, 60), 'texto')));
     }
 
     /**
@@ -84,7 +103,7 @@ final class Libro
         foreach ($libros as $libro) {
             $obras[] = $libro->titulo;
             $idiomas[$libro->idioma] = ($idiomas[$libro->idioma] ?? 0) + 1;
-            if ($libro->autor !== Idioma::cargar($libro->idioma)->mensaje('sin-autor') && !in_array($libro->autor, $autores, true)) {
+            if ($libro->autor !== $libro->perfil()->mensaje('sin-autor') && !in_array($libro->autor, $autores, true)) {
                 $autores[] = $libro->autor;
             }
             foreach ($libro->pasajes as $pasaje) {
@@ -92,13 +111,11 @@ final class Libro
             }
         }
         arsort($idiomas);
-        $codigo = (string) (array_key_first($idiomas) ?? 'und');
+        $codigo = (string) (array_key_first($idiomas) ?? Idioma::GENERICO);
         $perfil = Idioma::cargar($codigo);
         $autor = match (true) {
             $autores === [] => $perfil->mensaje('sin-autor'),
-            count($autores) === 1 => $autores[0],
-            count($autores) <= 3 => implode(', ', array_slice($autores, 0, -1))
-                . ' ' . $perfil->mensaje('y') . ' ' . $autores[count($autores) - 1],
+            count($autores) <= 3 => $perfil->enumerar($autores),
             default => $perfil->mensaje('varios-autores'),
         };
         return new self($titulo, $autor, $pasajes, $obras, $codigo);
@@ -108,7 +125,7 @@ final class Libro
     public static function nombreLegible(string $nombre, string $porDefecto): string
     {
         $nombre = trim(str_replace(['-', '_'], ' ', $nombre));
-        return $nombre === '' ? $porDefecto : mb_strtoupper(mb_substr($nombre, 0, 1)) . mb_substr($nombre, 1);
+        return $nombre === '' ? $porDefecto : Mayusculas::inicial($nombre);
     }
 
     /** Un .epub se lee con Epub; todo lo demás, como texto plano. */

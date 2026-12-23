@@ -24,7 +24,7 @@ use App\Nucleo\Config;
 
 <div class="panel">
     <h2>Conversión acumulada por cohorte</h2>
-    <p class="subtitulo"><a href="<?= e(url_con_parametro('page', 'cohortes-csv')) ?>">Exportar CSV</a> · la conversión por cohorte, con el período elegido (conteos, no porcentajes)</p>
+    <?= enlace_csv('cohortes-csv', 'la conversión por cohorte, con el período elegido (conteos, no porcentajes)') ?>
     <div class="table-wrap">
         <table>
             <thead>
@@ -47,7 +47,7 @@ use App\Nucleo\Config;
                         [$fondo, $texto] = color_celda_cohorte($pct);
                         ?>
                         <td class="num cohorte-celda" style="background: <?= $fondo ?>; color: <?= $texto ?>;"<?= $definitivo ? '' : ' title="Todavía no pasó el tiempo de esta columna: el dato puede seguir subiendo."' ?>>
-                            <?= $valor ?> (<?= number_format($pct, 0) ?>%)<?= $definitivo ? '' : ' *' ?>
+                            <?= $valor ?> (<?= porcentaje($pct, 0) ?>)<?= $definitivo ? '' : ' *' ?>
                         </td>
                     <?php endforeach; ?>
                 </tr>

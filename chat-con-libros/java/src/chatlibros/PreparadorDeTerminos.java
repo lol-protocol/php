@@ -1,6 +1,8 @@
 package chatlibros;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -22,7 +24,7 @@ record PreparadorDeTerminos(List<String> temas, List<List<String>> texto, List<L
             // Para mostrar los temas se cuenta la palabra tal como está escrita, no su raíz.
             for (String[] forma : idioma.formas(pasaje.texto())) {
                 // En chino y japonés, los pares de caracteres (los de uno solo no dicen nada).
-                if (idioma.escritura().equals("cjk") && forma[0].codePointCount(0, forma[0].length()) < 2) {
+                if (idioma.esCjk() && Idioma.largo(forma[0]) < 2) {
                     continue;
                 }
                 cuenta.merge(forma[0], 1, Integer::sum);
@@ -47,17 +49,22 @@ record PreparadorDeTerminos(List<String> temas, List<List<String>> texto, List<L
         List<String> temas = cuenta.entrySet().stream()
                 .sorted((a, b) -> {
                     int porVeces = Integer.compare(b.getValue(), a.getValue());
-                    return porVeces != 0 ? porVeces : a.getKey().compareTo(b.getKey());
+                    return porVeces != 0 ? porVeces : porBytes(a.getKey(), b.getKey());
                 })
                 .limit(5)
                 .map(e -> escritas.get(e.getKey()).entrySet().stream()
                         // Se muestra la forma escrita más usada (a igual uso, la primera por orden alfabético).
                         .min((x, y) -> {
                             int porUso = Integer.compare(y.getValue(), x.getValue());
-                            return porUso != 0 ? porUso : x.getKey().compareTo(y.getKey());
+                            return porUso != 0 ? porUso : porBytes(x.getKey(), y.getKey());
                         })
                         .get().getKey())
                 .collect(Collectors.toList());
         return new PreparadorDeTerminos(temas, terminosTexto, terminosIndice);
+    }
+
+    /** El orden de strcmp en PHP: por los bytes en UTF-8 (compareTo mira UTF-16, que ordena distinto los ideogramas raros). */
+    private static int porBytes(String a, String b) {
+        return Arrays.compareUnsigned(a.getBytes(StandardCharsets.UTF_8), b.getBytes(StandardCharsets.UTF_8));
     }
 }

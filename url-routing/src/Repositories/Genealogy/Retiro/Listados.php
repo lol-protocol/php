@@ -13,6 +13,8 @@ use App\Support\Nucleo\Tiempo;
  */
 trait Listados
 {
+    use Resumen;
+
     /**
      * The pedidos still waiting for the owner, oldest first, with the whole hours each has waited at $ahora (a
      * unix time, for tests). Nothing about who asked or what they wrote: this is what a cron job mails.
@@ -26,11 +28,7 @@ trait Listados
             "SELECT id, tipo, recurso_id, motivo, creado_en FROM pedidos_retiro WHERE estado = 'pendiente' ORDER BY creado_en, id"
         );
 
-        return array_map(static fn(array $f): array => [
-            'id' => (int)$f['id'],
-            'tipo' => (string)$f['tipo'],
-            'recurso_id' => (int)$f['recurso_id'],
-            'motivo' => (string)$f['motivo'],
+        return array_map(static fn(array $f): array => self::resumen($f) + [
             'creado_en' => (string)$f['creado_en'],
             'horas' => Tiempo::horasDesde((string)$f['creado_en'], $ahora),
         ], $filas);
@@ -53,11 +51,7 @@ trait Listados
                FROM pedidos_retiro p WHERE p.estado = 'oculto' ORDER BY desde, p.id"
         );
 
-        return array_map(static fn(array $f): array => [
-            'id' => (int)$f['id'],
-            'tipo' => (string)$f['tipo'],
-            'recurso_id' => (int)$f['recurso_id'],
-            'motivo' => (string)$f['motivo'],
+        return array_map(static fn(array $f): array => self::resumen($f) + [
             'desde' => (string)$f['desde'],
             'dias' => Tiempo::diasDesde((string)$f['desde'], $ahora),
         ], $filas);
@@ -82,9 +76,9 @@ trait Listados
 
         $eventos = [];
         foreach (array_chunk(array_column($pedidos, 'id'), 500) as $ids) {
-            $marcas = implode(', ', array_fill(0, count($ids), '?'));
+            $interrogantes = self::interrogantes(count($ids));
             foreach ($this->db->fetchAll(
-                "SELECT pedido_id, ocurrido_en, estado, nota FROM pedido_retiro_eventos WHERE pedido_id IN ({$marcas}) ORDER BY pedido_id, orden",
+                "SELECT pedido_id, ocurrido_en, estado, nota FROM pedido_retiro_eventos WHERE pedido_id IN ({$interrogantes}) ORDER BY pedido_id, orden",
                 $ids
             ) as $e) {
                 $eventos[$e['pedido_id']][] = ['ocurrido_en' => $e['ocurrido_en'], 'estado' => $e['estado'], 'nota' => $e['nota']];

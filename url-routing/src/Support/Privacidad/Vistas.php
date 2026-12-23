@@ -4,10 +4,30 @@ declare(strict_types=1);
 
 namespace App\Support\Privacidad;
 
-use App\Support\Datos\Identificador;
-
 /**
- * The tables a visitor reads instead of the real ones: personas, sucesos and registros without what is hidden.
+ * The tables a visitor reads instead of the real ones: personas, sucesos and registros without what is hidden (the
+ * last two are in VistasDeSucesos).
+ *
+ * Only the owner (see AccessPolicy) sees everything. For anyone else:
+ *  - personas() hides a hidden persona's name, sex, surname group and who
+ *    contributed it (the name reads NOMBRE_OCULTO if she may be alive,
+ *    NOMBRE_PRIVADO if she is only private), but keeps its id and its
+ *    parents' ids so family trees keep their shape;
+ *  - a hidden persona is also left out of everything that is derived from
+ *    names or events and could be searched, sorted or counted: the search,
+ *    surname groups, birthplace lists and organization members;
+ *  - sucesos() leaves out any event that has a hidden participant, and
+ *    registros() any record that documents one, because their dates, places and
+ *    descriptions would otherwise give the person away. What a persona who is
+ *    visible shows of such an event is only its year (sqlEventoDe()): her own
+ *    birth or death is still hers to state, but not the day or the place, which
+ *    would point at the living person who was there. Lists of births by place
+ *    leave it out altogether, since the place is what they list.
+ *
+ * The methods return SQL table expressions that REPLACE the tables, so a query
+ * cannot forget to hide something: it only ever sees the hidden version. For
+ * the owner they are the tables themselves. Everything interpolated here comes
+ * from this class (a date it formats, constants), never from a request.
  *
  * Part of App\Support\Privacidad (see its docblock for the rules): it only holds the methods, and reads the
  * same $ocultaVivas, $umbral and $porFila of the class that uses it.
@@ -43,61 +63,5 @@ trait Vistas
                 b.oculta
            FROM (SELECT x.*, (x.viva_presunta OR x.privada OR x.retirada OR x.excluida) AS oculta
                    FROM (SELECT q.*, {$viva} AS viva_presunta, {$privada} AS privada, {$retirada} AS retirada, {$excluida} AS excluida FROM personas q) x) b)";
-    }
-
-    /** sucesos, without any event that has a hidden participant. */
-    public function sucesos(): string
-    {
-        if (!$this->ocultaVivas) {
-            return 'sucesos';
-        }
-
-        return '(SELECT e.* FROM sucesos e WHERE ' . $this->sqlSucesoVisible('e') . ' AND NOT '
-            . \App\Repositories\Genealogy\RetiroRepository::sqlRetirado('suceso', 'e.id') . ')';
-    }
-
-    /**
-     * SQL boolean: the event aliased $q has no hidden participant, so all of it
-     * may be seen. sucesos() is exactly the events for which this holds.
-     */
-    public function sqlSucesoVisible(string $q): string
-    {
-        Identificador::alias($q);
-
-        if (!$this->ocultaVivas) {
-            return 'TRUE';
-        }
-
-        return "NOT EXISTS (SELECT 1 FROM suceso_participantes {$q}_vp JOIN personas {$q}_vq ON {$q}_vq.id = {$q}_vp.persona_id"
-            . " WHERE {$q}_vp.suceso_id = {$q}.id AND " . $this->sqlOculta("{$q}_vq") . ')';
-    }
-
-    /** registros, without any record that documents an event with a hidden participant. */
-    public function registros(): string
-    {
-        if (!$this->ocultaVivas) {
-            return 'registros';
-        }
-
-        return '(SELECT g.* FROM registros g WHERE ' . $this->sqlRegistroVisible('g') . ' AND NOT '
-            . \App\Repositories\Genealogy\RetiroRepository::sqlRetirado('registro', 'g.id') . ')';
-    }
-
-    /**
-     * SQL boolean: the record aliased $q documents no event with a hidden participant (registros() is
-     * those that also have no pedido de retiro of their own).
-     */
-    public function sqlRegistroVisible(string $q): string
-    {
-        Identificador::alias($q);
-
-        if (!$this->ocultaVivas) {
-            return 'TRUE';
-        }
-
-        return 'NOT EXISTS ('
-            . "SELECT 1 FROM registro_sucesos {$q}_rs JOIN suceso_participantes {$q}_rp ON {$q}_rp.suceso_id = {$q}_rs.suceso_id"
-            . " JOIN personas {$q}_rq ON {$q}_rq.id = {$q}_rp.persona_id"
-            . " WHERE {$q}_rs.registro_id = {$q}.id AND " . $this->sqlOculta("{$q}_rq") . ')';
     }
 }

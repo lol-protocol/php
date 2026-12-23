@@ -1,8 +1,7 @@
 """Las fuentes mínimas e inventadas con las que se prueba preparar_datos de punta a punta."""
-import csv
 import json
 
-from listado.comun import ANIO_EMIGRANTES, ANIO_IDH, ANIO_PIB_NOMINAL, ANIO_PIB_PPA
+from listado.comun import ANIO_EMIGRANTES, ANIO_IDH, ANIO_PIB_NOMINAL, ANIO_PIB_PPA, escribir_dicts
 from listado.tablas.columnas import COLUMNAS_PAISES
 from pruebas.ayudas import escribir_serie
 
@@ -14,15 +13,12 @@ def csv_en(carpeta, nombre, columnas, filas):
 
 def escribir_fuentes(carpeta):
     """Los CSV de entrada de preparar_datos y el diccionario de argumentos que los nombra."""
-    vacia = {c: "" for c in COLUMNAS_PAISES}
-    with (carpeta / "paises.csv").open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=COLUMNAS_PAISES)
-        w.writeheader()
-        for codigo in ("AA", "BB", "CC", "DD", "EE", "FF"):
-            w.writerow({**vacia, "codigo": codigo, "pais": codigo, "region": "Europa"})
+    escribir_dicts(carpeta / "paises.csv", COLUMNAS_PAISES, [
+        {**dict.fromkeys(COLUMNAS_PAISES, ""), "codigo": codigo, "pais": codigo, "region": "Europa"}
+        for codigo in ("AA", "BB", "CC", "DD", "EE", "FF")])
     csv_en(carpeta, "codigos_iso.csv", ("codigo", "codigo_owid", "nombre_iso"),
-             [("AA", "AAA", "A"), ("BB", "BBB", "B"), ("CC", "CCC", "C"),
-              ("DD", "DDD", "D"), ("EE", "EEE", "E"), ("FF", "FFF", "F")])
+           [("AA", "AAA", "A"), ("BB", "BBB", "B"), ("CC", "CCC", "C"),
+            ("DD", "DDD", "D"), ("EE", "EEE", "E"), ("FF", "FFF", "F")])
     hyde = "Global Population by Region (HYDE (2016) and UN (2017))"
     a = {
         "--co2": csv_en(carpeta, "co2.csv", ("iso_code", "country", "year", "population"),

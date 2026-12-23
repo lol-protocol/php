@@ -1,10 +1,9 @@
 // Más prendas regionales: Asia, África, Oceanía y Medio Oriente. Misma forma que prendas/base.js.
 
-import { P } from '../constructores.js';
+import { P, pat } from '../constructores.js';
 
-const pat = (tipo, escala = 1, rol = 'secundario') => ({ tipo, escala, rol });
 
-export const PRENDAS_REGIONALES_2 = [
+export const PRENDAS_ASIA_AFRICA_OCEANIA = [
   P('lehenga', 'Lehenga (falda bordada de gala)', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.18, pliegues: 9, volantes: 3, bandaPatron: 'flores', ribeteBajo: 0.05 }),
   P('chaqueta-nehru', 'Chaqueta de cuello alto (nehru)', 'sobre', 'chaqueta', { largo: 'muslo', manga: 'larga', botones: 7, cintura: 0.6, abertura: 0.008, aberturaBajo: 0.012, puños: false }),
   P('durumagi', 'Durumagi (abrigo coreano)', 'sobre', 'chaqueta', { largo: 'pantorrilla', manga: 'ancha', botones: 0, cintura: 0.8, abertura: 0.01, aberturaBajo: 0.03, holgura: 0.03, ribete: true }),
@@ -28,6 +27,9 @@ export const PRENDAS_REGIONALES_2 = [
   P('manto-lana-ancho', 'Manto ancho de lana', 'capa', 'drapeado', { largo: 'pantorrilla', lado: 'der', pliegues: 4, orla: true }),
   P('chaleco-pieles', 'Chaleco de piel', 'sobre', 'chaqueta', { largo: 'cadera', manga: 'sin', botones: 0, cintura: 0.8, abertura: 0.012, aberturaBajo: 0.016, patron: pat('piel', 1.1) }),
   P('falda-lana-gruesa', 'Falda gruesa de lana', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.1, pliegues: 6, ribeteBajo: 0.03 }),
+  P('feyli', 'Feyli (paño maldivo de franjas)', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.01, cintura: 'natural', pliegues: 2, ribeteBajo: 0.07, bandaPatron: 'rayas-h' }, { principal: 'B', ribete: 'C', detalle: 'B' }),
+  P('libaas', 'Libaas (vestido maldivo)', 'torso', 'tunica', { largo: 'bajo-rodilla', manga: 'larga', escote: 'redondo', prof: 0.6, cintura: 0.8, holgura: 0.016, vuelo: 0.02, puños: true, ribete: true }, { ribete: 'D', detalle: 'D' }),
+  P('cuello-kasabu', 'Escote bordado del libaas (kasabu)', 'cuello', 'cuello', { tipo: 'pectoral', rayas: 3 }, { principal: 'D', secundario: 'A', ribete: 'D', detalle: 'D' }),
   P('camisa-lino-larga', 'Camisa larga de lino', 'torso', 'tunica', { largo: 'rodilla', manga: 'larga', escote: 'ojal', cintura: 0.9, holgura: 0.02, puños: true, ribete: false }),
   P('tunica-corta-lana', 'Túnica corta de lana', 'torso', 'tunica', { largo: 'muslo-alto', manga: 'larga', escote: 'redondo', cintura: 1, holgura: 0.02, ribete: false }),
   P('vestido-lino-largo', 'Vestido largo de lino', 'torso', 'tunica', { largo: 'tobillo', manga: 'larga', escote: 'redondo', cintura: 0.7, holgura: 0.014, vuelo: 0.05, ribete: false, pliegues: 3 }),

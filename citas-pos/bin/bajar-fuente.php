@@ -9,7 +9,8 @@ declare(strict_types=1);
  *
  *   php citas-pos/bin/bajar-fuente.php <url> --destino=<archivo> [--intentos=4] [--espera=20] [--buscar=<texto>]
  *
- * - Solo https:// (y http:// hacia 127.0.0.1 o localhost, para las pruebas).
+ * - Solo https:// (y http:// hacia 127.0.0.1 o localhost, para las pruebas). Las redirecciones se siguen a mano, hasta 5,
+ *   y cada destino se comprueba igual: no se baja de https a http ni se sale hacia una url no permitida.
  * - Reintenta los cortes de conexión, el 429 y el 503, esperando --espera segundos por intento (o lo que pida
  *   Retry-After, con tope de 120).
  * - Escribe el cuerpo en --destino y muestra el estado, el tamaño y el SHA-256: ese hash es la prueba de qué se leyó.
@@ -37,7 +38,7 @@ function leerArgumentos(array $argv): array
         } elseif ($url === null && !str_starts_with($argumento, '--')) {
             $url = $argumento;
         } else {
-            throw new InvalidArgumentException("Argumento desconocido: $argumento");
+            throw argumentoDesconocido($argumento);
         }
     }
     if ($url === null || !esTextoNoVacio($opciones['destino'])) {
@@ -73,8 +74,7 @@ function main(array $argv): int
     try {
         $opciones = leerArgumentos($argv);
     } catch (InvalidArgumentException $e) {
-        fwrite(STDERR, $e->getMessage() . "\n");
-        return 1;
+        return salirConError($e);
     }
 
     try {
@@ -83,13 +83,12 @@ function main(array $argv): int
         fwrite(STDERR, 'BLOQUEO  ' . $e->getMessage() . "\n");
         return SALIDA_BLOQUEO;
     } catch (RuntimeException $e) {
-        fwrite(STDERR, 'ERROR  ' . $e->getMessage() . "\n");
-        return 1;
+        return salirConError($e);
     }
 
     $destino = $opciones['destino'];
     if (@file_put_contents($destino, $cuerpo) === false) {
-        fwrite(STDERR, "ERROR  no se pudo escribir $destino\n");
+        avisarError("no se pudo escribir $destino");
         return 1;
     }
     printf("estado %d, %d bytes, sha256 %s, guardado en %s\n", $estado, strlen($cuerpo), hash('sha256', $cuerpo), $destino);

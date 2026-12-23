@@ -21,8 +21,13 @@ export function normalizarEtnia(spec) {
     return null;
   }
   const total = lista.reduce((t, x) => t + x.peso, 0);
-  return lista.map((x) => ({ e: x.e, peso: x.peso / total }));
+  const porEtnia = new Map(); // una etnia repetida suma sus pesos
+  for (const { e, peso } of lista) porEtnia.set(e, (porEtnia.get(e) ?? 0) + peso);
+  return [...porEtnia].map(([e, peso]) => ({ e, peso: peso / total }));
 }
+
+/** Prefijos de atuendos que reclaman las demás etnias (todas las que no son `id`). */
+export const prefijosAjenos = (id) => ETNIAS.filter((e) => e.id !== id).flatMap((e) => e.prefijos ?? []);
 
 export const sumaPesos = (lista, fn) => {
   const m = new Map();

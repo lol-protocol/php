@@ -22,6 +22,11 @@ public record Libro(String titulo, String autor, List<Pasaje> pasajes, String id
         pasajes = List.copyOf(pasajes);
     }
 
+    /** El perfil del idioma del libro. */
+    public Idioma perfil() {
+        return Idioma.cargar(idioma);
+    }
+
     public static Libro desdeTexto(String texto) {
         return TextoPlano.leer(texto);
     }

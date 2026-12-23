@@ -10,6 +10,18 @@ final class Lote
     /** Formato JSON de todo lo que escriben los programas de `bin/`. */
     public const JSON = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
 
+    /** El contenido de un archivo, o false si no existe, no es un archivo o no se pudo leer. */
+    public static function leer(string $ruta): string|false
+    {
+        return is_file($ruta) ? file_get_contents($ruta) : false;
+    }
+
+    /** El texto sin la marca BOM con la que algunos programas de Windows empiezan los archivos UTF-8. */
+    public static function sinBom(string $texto): string
+    {
+        return str_starts_with($texto, "\xEF\xBB\xBF") ? substr($texto, 3) : $texto;
+    }
+
     /** Si el argumento es una dirección (`https://…`): los programas de `bin/` no descargan nada. */
     public static function esUrl(string $texto): bool
     {
@@ -58,6 +70,7 @@ final class Lote
         'twitter.com' => ['s', 't'],
         'linkedin.com' => ['trk', 'trkemail', 'originalsubdomain'],
         'instagram.com' => ['hl', 'igsh'],
+        'wikidata.org' => ['uselang'],
         'youtube.com' => ['si'],
         'youtu.be' => ['si'],
     ];
@@ -77,10 +90,12 @@ final class Lote
     {
         $url = (string) preg_replace('/#(?![!\/]).*$/s', '', trim($url));
         $url = (string) preg_replace('#^https?://(?:(?:www|m|mobile|web|touch)\.)?#i', '', $url);
-        // Los nombres cortos del mismo sitio: x.com es twitter.com (el cambio de nombre) y fb.com es facebook.com.
-        $url = (string) preg_replace(['#^x\.com(?=/|$|\?)#i', '#^fb\.com(?=/|$|\?)#i'], ['twitter.com', 'facebook.com'], $url);
+        // Los nombres cortos del mismo sitio: x.com es twitter.com (el cambio de nombre), fb.com es facebook.com y threads.net es threads.com.
+        $url = (string) preg_replace(['#^x\.com(?=/|$|\?)#i', '#^fb\.com(?=/|$|\?)#i', '#^threads\.net(?=/|$|\?)#i'], ['twitter.com', 'facebook.com', 'threads.com'], $url);
         // Para excluir (no para detectar repetidas: ahí cada pestaña es una página distinta) la pestaña de un perfil es el perfil.
         if (!$distinguirMayusculas) {
+            // Find a Grave: el número del memorial es la página; lo que le sigue (el nombre, o «photo») es adorno o una pestaña.
+            $url = (string) preg_replace('#^(findagrave\.com/memorial/\d+)/[^/?]+(?=/?$|\?)#i', '$1', $url);
             $url = (string) preg_replace(
                 ['#^(facebook\.com/(?!(?:groups|pages|people|events|watch|marketplace|profile\.php)(?:/|$|\?))[^/?]+)/(?:about|photos|friends|videos|posts|followers|following|reels)(?=/|$|\?)#i',
                     '#^(twitter\.com/[^/?]+)/(?:with_replies|media|likes|highlights)(?=/|$|\?)#i',
@@ -89,9 +104,11 @@ final class Lote
                 $url,
             );
         }
-        // Facebook y LinkedIn sirven la misma página en subdominios de idioma o país («es-la.facebook.com», «cl.linkedin.com»):
+        // Facebook, LinkedIn, Pinterest y Find a Grave sirven la misma página en subdominios de idioma o país («es-la.facebook.com», «cl.linkedin.com»):
         // es el mismo perfil, y una persona excluida no puede escaparse por haber guardado esa copia.
-        $url = (string) preg_replace('#^[a-z]{2,3}(?:-[a-z]{2})?\.(?=(?:facebook|linkedin)\.com(?:/|$|\?))#i', '', $url);
+        $url = (string) preg_replace('#^[a-z]{2,3}(?:-[a-z]{2})?\.(?=(?:facebook|linkedin|pinterest|findagrave)\.com(?:/|$|\?))#i', '', $url);
+        // Wikidata nombra la misma entidad de tres maneras: /wiki/Q42, /entity/Q42 y /wiki/Special:EntityData/Q42(.json).
+        $url = (string) preg_replace('#^(wikidata\.org)/(?:entity|wiki/Special:EntityData)/(Q\d+)(?:\.json)?(?=/|$|\?)#i', '$1/wiki/$2', $url);
         // LinkedIn muestra un perfil traducido en «/in/usuario/es»: es el mismo perfil.
         $url = (string) preg_replace('#^(linkedin\.com/in/[^/?]+)/[a-z]{2}(?=/|$|\?)#i', '$1', $url);
         $partes = explode('?', $url, 2);

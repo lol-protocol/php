@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 /** `env` is the module's tests/helpers/cache-texts-env.js. */
 export function defineCacheTextsRun(env) {
-  const { index, index_of, run, skip } = env; // env.dataDir and env.pageDir are set once the files are ready: read them when used
+  const { index, run, skip } = env; // env.dataDir and env.pageDir are set once the files are ready: read them when used
   test("--dry-run lists the plan without touching the network or disk", { skip }, () => {
     const { stdout, status } = run(["--dry-run"]);
     assert.equal(status, 0);
@@ -41,11 +41,15 @@ export function defineCacheTextsRun(env) {
   });
 
   test("second run revalidates: 304 or identical text, nothing rewritten", { skip }, () => {
+    // An earlier failed run left its error in the entry: once the page answers again it must go.
+    const file = join(env.dataDir, "xa", "texts", "index.json");
+    writeFileSync(file, JSON.stringify(index("xa").map((e) => ({ ...e, lastError: "HTTP 503" }))));
     const before = readFileSync(join(env.dataDir, "xa", "texts", "ley-organica-uno.md"), "utf-8");
     const { stdout } = run();
     assert.match(stdout, /\[same\] xa\/ley-organica-uno {2}\(304 not modified\)/);
     assert.match(stdout, /\[same\] xa\/law-plain .*\(text identical\)/);
     assert.match(stdout, /Done: 0 new, 0 updated, 5 unchanged, 2 skipped, 2 failed/);
+    assert.ok(index("xa").every((e) => !("lastError" in e)));
     assert.equal(readFileSync(join(env.dataDir, "xa", "texts", "ley-organica-uno.md"), "utf-8"), before);
   });
 

@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-export function defineFiltersStateTests({ filters, util, env }) {
+export function defineFiltersStateTests({ filters, env }) {
   const { activeFilters, clearFilters, emptyState, facetOptions, pruneState, removeFilter, stateFromParams, stateToParams } = filters;
-  const { config, rows, count, data, facet } = env;
+  const { config, rows } = env;
 
   test("facetOptions counts each row once per value and honours custom order", () => {
     assert.deepEqual(facetOptions(rows, config.facets[3]), [

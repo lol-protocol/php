@@ -46,6 +46,12 @@ function falla(Comprobacion $comprobacion, Documentos $docs, string $fragmento):
     return !$r->esOk() && str_contains(implode("\n", $r->detalle), $fragmento);
 }
 
+/** Lo contrario de `falla()`: la comprobación no encuentra ningún problema. */
+function pasa(Comprobacion $comprobacion, Documentos $docs): bool
+{
+    return $comprobacion->ejecutar($docs)->esOk();
+}
+
 /** Los documentos de ejemplo con un texto cambiado en uno de ellos: `buscar` pasa a `poner`. */
 function editado(string $ruta, string $buscar, string $poner): Documentos
 {
@@ -59,4 +65,24 @@ function igual(string $nombre, mixed $esperado, mixed $real): void
     if ($esperado !== $real) {
         echo '  esperado: ' . json_encode($esperado, JSON_UNESCAPED_UNICODE) . "\n  real:     " . json_encode($real, JSON_UNESCAPED_UNICODE) . "\n";
     }
+}
+
+/** Los documentos de verdad de la carpeta, para comparar el código con lo que dicen. */
+function reales(): Documentos
+{
+    return Documentos::desdeCarpeta(dirname(__DIR__));
+}
+
+/**
+ * ¿La función lanza esa excepción? Otra distinta sigue su curso y corta las pruebas.
+ * @param class-string<Throwable> $excepcion
+ */
+function lanza(string $excepcion, callable $funcion): bool
+{
+    try {
+        $funcion();
+    } catch (Throwable $e) {
+        return $e instanceof $excepcion ? true : throw $e;
+    }
+    return false;
 }

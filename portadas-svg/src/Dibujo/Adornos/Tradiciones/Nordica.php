@@ -10,9 +10,8 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición nórdica: dientes de lobo (triángulos anidados) en el friso, y la flor de seis pétalos en el emblema. */
 final class Nordica extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
         $h = $zona->alto;
         $abajo = $zona->y + $h;
 
@@ -21,7 +20,7 @@ final class Nordica extends Adorno
 
             return self::linea([[$x, $abajo], [$cx, $zona->y], [$x + $ancho, $abajo]], $color, $grosor)
                 . self::linea([[$x + $ancho * 0.25, $abajo], [$cx, $zona->y + $h * 0.5], [$x + $ancho * 0.75, $abajo]], $color, $grosor);
-        }) . self::linea([[$zona->x, $abajo], [$zona->x + $zona->ancho, $abajo]], $color, $grosor);
+        }) . self::horizontal($zona, $abajo, $color, $grosor);
     }
 
     public function emblema(float $cx, float $cy, float $radio, string $color, ?float $trazo = null): string

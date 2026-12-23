@@ -7,7 +7,7 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { planRice } = enNode ? require('./flac-rice.js') : raiz.FlacRice;
+  const { planRice, plegarSigno } = enNode ? require('./flac-rice.js') : raiz.FlacRice;
 
   const ORDENES_LPC = [4, 8, 12];
 
@@ -110,7 +110,7 @@
       const c = cuantizar(coefs[orden], PRECISION_LPC);
       if (!c) continue;
       residuoLpc(x, n, c.q, c.shift, tmp);
-      for (let i = orden; i < n; i++) u[i] = tmp[i] >= 0 ? tmp[i] * 2 : -tmp[i] * 2 - 1;
+      plegarSigno(tmp, orden, n, u);
       const plan = planRice(u, n, orden, maxParam);
       const bits = 8 + orden * bps + 4 + 5 + orden * PRECISION_LPC + 2 + 4 + plan.bits;
       if (!mejor || bits < mejor.bits) mejor = { bits: bits, orden: orden, q: c.q, shift: c.shift, plan: plan, res: Int32Array.from(tmp.subarray(0, n)) };

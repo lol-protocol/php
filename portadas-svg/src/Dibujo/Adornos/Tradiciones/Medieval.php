@@ -10,9 +10,8 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición medieval europea: el entrelazado de las iniciales y las orlas, y el cuadrilóbulo gótico. */
 final class Medieval extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
         $cy = $zona->y + $zona->alto / 2;
         $amplitud = $zona->alto / 2 - $grosor;
 

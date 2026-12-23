@@ -5,7 +5,7 @@
 (function (M) {
   'use strict';
 
-  var T = M.tablas, porOmision = M.base.porOmision, excesoSobreVecinos = M.base.excesoSobreVecinos;
+  var T = M.tablas, porOmision = M.base.porOmision, excesoEnVentana = M.base.excesoEnVentana;
 
   function crear(tablas) {
     var londres = null;
@@ -14,10 +14,10 @@
     function serieDeLondres() {
       if (londres === null) {
         londres = {};
-        var t = tablas.londres_muertes;
-        var c = T.columnasDe(t);
-        t.filas.forEach(function (f) {
-          londres[Number(f[c.anio])] = [Number(f[c.muertes_totales]), Number(f[c.muertes_viruela])];
+        var tabla = tablas.londres_muertes;
+        var columnas = T.columnasDe(tabla);
+        tabla.filas.forEach(function (fila) {
+          londres[Number(fila[columnas.anio])] = [Number(fila[columnas.muertes_totales]), Number(fila[columnas.muertes_viruela])];
         });
       }
       return londres;
@@ -31,20 +31,15 @@
     function excesoDeMuertesLondres(anio, ventana) {
       ventana = porOmision(ventana, 5);
       var serie = serieDeLondres();
-      if (serie[anio] === undefined) return null;
-      var vecinos = [];
-      for (var a = anio - ventana; a <= anio + ventana; a++) {
-        if (a !== anio && serie[a] !== undefined) vecinos.push(serie[a][0]);
-      }
-      return excesoSobreVecinos(serie[anio][0], vecinos);
+      return excesoEnVentana(function (a) { return serie[a] === undefined ? undefined : serie[a][0]; }, anio, ventana);
     }
 
     function serieDeInglaterra() {
       if (inglaterra === null) {
-        var t = tablas.inglaterra_tasas;
-        var c = T.columnasDe(t);
-        inglaterra = t.filas.map(function (f) {
-          return [Number(f[c.anio]), Number(f[c.natalidad]), Number(f[c.mortalidad])];
+        var tabla = tablas.inglaterra_tasas;
+        var columnas = T.columnasDe(tabla);
+        inglaterra = tabla.filas.map(function (fila) {
+          return [Number(fila[columnas.anio]), Number(fila[columnas.natalidad]), Number(fila[columnas.mortalidad])];
         });
       }
       return inglaterra;
@@ -69,11 +64,7 @@
       var serie = serieDeInglaterra();
       var indice = posicionDe(anio);
       if (indice < 0) return null;
-      var valores = [];
-      for (var j = indice - vecinos; j <= indice + vecinos; j++) {
-        if (j !== indice && j >= 0 && j < serie.length) valores.push(serie[j][2]);
-      }
-      return excesoSobreVecinos(serie[indice][2], valores);
+      return excesoEnVentana(function (j) { return serie[j] === undefined ? undefined : serie[j][2]; }, indice, vecinos);
     }
 
     function aniosDeMortalidadAnormalInglaterra(umbral) {

@@ -18,14 +18,14 @@ require_once __DIR__ . '/../src/cargar.php';
 function main(array $argv): int
 {
     try {
+        exigirSoloBanderas($argv, ['--comprobar']);
         $html = generarPrototipo();
-    } catch (RuntimeException $error) {
-        fwrite(STDERR, 'ERROR ' . $error->getMessage() . "\n");
-        return 1;
+    } catch (RuntimeException | InvalidArgumentException $error) {
+        return salirConError($error);
     }
     if (in_array('--comprobar', $argv, true)) {
         if (!is_file(ARCHIVO_PROTOTIPO) || file_get_contents(ARCHIVO_PROTOTIPO) !== $html) {
-            fwrite(STDERR, "generado/prototipo.html no está al día: corre php citas-pos/bin/prototipo.php\n");
+            avisarError('generado/prototipo.html no está al día: corre php citas-pos/bin/prototipo.php');
             return 1;
         }
         echo "generado/prototipo.html está al día.\n";

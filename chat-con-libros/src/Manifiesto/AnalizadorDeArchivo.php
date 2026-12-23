@@ -8,6 +8,9 @@ use ChatLibros\Texto\Lineas;
 /** Lo que se mide de un archivo (líneas, banderas, nota de calidad) para una fila del manifiesto. */
 final class AnalizadorDeArchivo
 {
+    /** Lo que se pone en la columna «descripcion» cuando falta: con esto, --comprobar falla. */
+    public const SIN_DESCRIPCION = '(sin descripción)';
+
     /** Todo el código de las pruebas (PHP y Java) junto, para ver qué clases nombran. */
     public static function textoDePruebas(string $raiz): string
     {
@@ -27,9 +30,9 @@ final class AnalizadorDeArchivo
     {
         $bytes = (string) file_get_contents("{$raiz}/{$ruta}");
         $texto = $bytes;
-        $ext = strtolower(pathinfo($ruta, PATHINFO_EXTENSION));
+        $ext = ClasificadorDeArchivos::extensionDe($ruta);
         $tipo = ClasificadorDeArchivos::tipoDe($ruta);
-        $esCodigo = in_array($ext, ['php', 'java', 'js'], true);
+        $esCodigo = ClasificadorDeArchivos::esCodigo($ext);
         $lineas = $texto === '' ? [] : Lineas::de(str_ends_with($texto, "\n") ? substr($texto, 0, -1) : $texto);
         $total = count($lineas);
         $comentarios = 0;
@@ -62,7 +65,6 @@ final class AnalizadorDeArchivo
             '/\b(?:file_get_contents|fopen|is_file|file|glob|scandir)\(|ZipArchive|Files\.(?:read|lines|newBuffered)|DirectoryIterator/',
             $sinCadenas,
         ) === 1;
-        $conComentarios = $esCodigo ? $comentarios > 0 : null;
 
         $probado = '-';
         if (($tipo === 'codigo') && !str_starts_with($ruta, 'bin/') && !str_starts_with($ruta, '_Garbage/') && !str_starts_with($ruta, 'web/')) {
@@ -91,13 +93,13 @@ final class AnalizadorDeArchivo
             'bytes' => strlen($bytes),
             'calidad' => $calidad,
             'puntaje' => $puntaje,
-            'tiene_comentarios' => $conComentarios === null ? '-' : ($conComentarios ? 'si' : 'no'),
-            'datos_en_duro' => $esCodigo ? ($datos >= 8 ? 'si' : 'no') : '-',
-            'deprecated' => $esCodigo ? ($deprecated ? 'si' : 'no') : '-',
-            'usa_red' => $esCodigo ? ($usaRed ? 'si' : 'no') : '-',
-            'lee_archivos' => $esCodigo ? ($leeArchivos ? 'si' : 'no') : '-',
+            'tiene_comentarios' => self::siNo($esCodigo ? $comentarios > 0 : null),
+            'datos_en_duro' => self::siNo($esCodigo ? $datos >= 8 : null),
+            'deprecated' => self::siNo($esCodigo ? $deprecated : null),
+            'usa_red' => self::siNo($esCodigo ? $usaRed : null),
+            'lee_archivos' => self::siNo($esCodigo ? $leeArchivos : null),
             'probado' => $probado,
-            'contiene_emoji' => $emojiEnTexto ? 'si' : 'no',
+            'contiene_emoji' => self::siNo($emojiEnTexto),
             'pendientes' => $esCodigo ? (string) $pendientes : '-',
             'linea_mas_larga' => $larga,
         ];
@@ -114,7 +116,7 @@ final class AnalizadorDeArchivo
      */
     public static function calidad(string $ruta, string $ext, string $tipo, string $bytes, string $texto, array $lineas, int $loc, int $larga, int $pendientes, string $probado): array
     {
-        if (in_array($ext, ['php', 'java', 'js'], true)) {
+        if (ClasificadorDeArchivos::esCodigo($ext)) {
             $p = 0;
             $cabecera = implode("\n", array_slice($lineas, 0, 25));
             $p += preg_match('~/\*|^\s*//~m', $cabecera) === 1
@@ -151,32 +153,38 @@ final class AnalizadorDeArchivo
         return [self::letra($p), $p];
     }
 
+    /** «si», «no» o, si la columna no vale para ese archivo, «-». */
+    private static function siNo(?bool $valor): string
+    {
+        return $valor === null ? '-' : ($valor ? 'si' : 'no');
+    }
+
     public static function letra(int $puntaje): string
     {
         return $puntaje >= 90 ? 'A' : ($puntaje >= 75 ? 'B' : ($puntaje >= 60 ? 'C' : 'D'));
     }
 
-    /** @param array<string,mixed> $f */
-    public static function marcas(array $f): string
+    /** @param array<string,mixed> $fila */
+    public static function marcas(array $fila): string
     {
-        $m = '';
-        $m .= $f['calidad'] === 'A' ? '🏆' : ($f['calidad'] === 'D' ? '🩹' : '');
-        $m .= $f['tiene_comentarios'] === 'si' ? '💬' : ($f['tiene_comentarios'] === 'no' ? '🔇' : '');
-        $m .= $f['datos_en_duro'] === 'si' ? '🗃️' : '';
-        $m .= $f['deprecated'] === 'si' ? '⚠️' : '';
-        $m .= $f['usa_red'] === 'si' ? '🔌' : '';
-        $m .= $f['lee_archivos'] === 'si' ? '📂' : '';
-        $m .= $f['probado'] === 'si' ? '🧪' : ($f['probado'] === 'no' ? '🚫' : '');
-        $m .= $f['contiene_emoji'] === 'si' ? '😀' : '';
-        $m .= $f['pendientes'] !== '-' && $f['pendientes'] !== '0' ? '📌' : '';
-        return $m;
+        $marcas = '';
+        $marcas .= $fila['calidad'] === 'A' ? '🏆' : ($fila['calidad'] === 'D' ? '🩹' : '');
+        $marcas .= $fila['tiene_comentarios'] === 'si' ? '💬' : ($fila['tiene_comentarios'] === 'no' ? '🔇' : '');
+        $marcas .= $fila['datos_en_duro'] === 'si' ? '🗃️' : '';
+        $marcas .= $fila['deprecated'] === 'si' ? '⚠️' : '';
+        $marcas .= $fila['usa_red'] === 'si' ? '🔌' : '';
+        $marcas .= $fila['lee_archivos'] === 'si' ? '📂' : '';
+        $marcas .= $fila['probado'] === 'si' ? '🧪' : ($fila['probado'] === 'no' ? '🚫' : '');
+        $marcas .= $fila['contiene_emoji'] === 'si' ? '😀' : '';
+        $marcas .= $fila['pendientes'] !== '-' && $fila['pendientes'] !== '0' ? '📌' : '';
+        return $marcas;
     }
 
     /** La primera frase del comentario de cabecera del archivo (o de su clase), o un aviso si no hay. */
     public static function primeraFrase(string $ext, string $texto): string
     {
         $bloque = null;
-        if (in_array($ext, ['php', 'java', 'js'], true)) {
+        if (ClasificadorDeArchivos::esCodigo($ext)) {
             if (preg_match('~/\*\*?\s*(.*?)\*/~s', $texto, $m) === 1) {
                 $bloque = $m[1];
             }
@@ -184,7 +192,7 @@ final class AnalizadorDeArchivo
             $bloque = $m[1];
         }
         if ($bloque === null) {
-            return '(sin descripción)';
+            return self::SIN_DESCRIPCION;
         }
         $limpio = trim((string) preg_replace('/\s+/', ' ', (string) preg_replace('/^\s*\*\s?/m', '', $bloque)));
         if (preg_match('/^(.+?\.)(?:\s|$)/u', $limpio, $m) === 1) {

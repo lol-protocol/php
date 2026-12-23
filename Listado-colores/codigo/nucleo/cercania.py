@@ -67,6 +67,7 @@ def calcular_cercanias(completa, anotada):
 
 
 def texto_completa(completa, cercanias):
+    """El texto de nombres-completos.csv: las columnas de la fuente más las tres calculadas (color CSS más cercano, distancia y banda)."""
     salida = io.StringIO()
     escritor = csv.writer(salida, lineterminator="\n")
     escritor.writerow(COLUMNAS_COMPLETA)

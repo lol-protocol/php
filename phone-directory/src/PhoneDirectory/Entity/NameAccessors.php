@@ -2,7 +2,6 @@
 
 namespace PhoneDirectory\Entity;
 
-
 /**
  * Lo que PersonName cuenta de un nombre ya leído: idioma, título, nombres, apellidos, raíz del apellido y el arreglo completo.
  *
@@ -72,7 +71,7 @@ trait NameAccessors
         $lastNameStr = implode(' ', $this->lastNames);
         $firstNameStr = implode(' ', $this->firstNames);
 
-        if (empty($lastNameStr)) {
+        if ($lastNameStr === '') {
             return $firstNameStr;
         }
 

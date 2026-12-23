@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace ChatLibros\Estilo;
 
+use ChatLibros\Busqueda\Indice;
 use ChatLibros\Libros\Ventanas;
 use ChatLibros\Texto\Idioma;
 
@@ -17,12 +18,12 @@ final class ElectorDeOracion
     private const ORACION_CORTA = 90;
 
     /**
-     * @param array<string,float> $pesos peso de cada término de búsqueda (su idf en el libro); uno sin peso vale 1
+     * @param Indice|null $indice de él sale el peso de cada término de búsqueda (su idf en el libro); sin él, todos valen 1
      * @param float $castigoPregunta por cuánto se multiplica el puntaje de una oración que es una pregunta
      */
     public function __construct(
         private readonly Idioma $idioma,
-        private readonly array $pesos = [],
+        private readonly ?Indice $indice = null,
         private readonly float $castigoPregunta = 0.5,
     ) {
     }
@@ -30,7 +31,7 @@ final class ElectorDeOracion
     /** En chino y japonés una oración es mucho más corta en caracteres que en una lengua con espacios. */
     private function escala(): int
     {
-        return $this->idioma->escritura === 'cjk' ? 3 : 1;
+        return $this->idioma->esCjk() ? 3 : 1;
     }
 
     /**
@@ -46,19 +47,21 @@ final class ElectorDeOracion
         if ($oraciones === []) {
             return trim($pasaje);
         }
-        $mejor = 0;
-        $mejorPuntaje = -1.0;
-        foreach ($oraciones as $i => $o) {
-            $p = $this->coincidencias($o, $terminos) * (self::esPregunta($o) ? $this->castigoPregunta : 1.0);
-            if ($p > $mejorPuntaje) {
-                [$mejor, $mejorPuntaje] = [$i, $p];
-            }
-        }
+        $mejor = self::mejor(array_map(
+            fn (string $o): float => $this->coincidencias($o, $terminos) * (self::esPregunta($o) ? $this->castigoPregunta : 1.0),
+            $oraciones,
+        ));
         $texto = $this->recortar($oraciones[$mejor], $terminos);
         if ((mb_strlen($texto) < intdiv(self::ORACION_CORTA, $this->escala()) || self::esPregunta($oraciones[$mejor])) && isset($oraciones[$mejor + 1])) {
-            $texto .= ($this->idioma->escritura === 'cjk' ? '' : ' ') . $this->recortar($oraciones[$mejor + 1], $terminos);
+            $texto .= $this->idioma->espacio() . $this->recortar($oraciones[$mejor + 1], $terminos);
         }
         return $texto;
+    }
+
+    /** @param non-empty-list<float> $puntajes; da el lugar del más alto (a igual puntaje, el primero) */
+    private static function mejor(array $puntajes): int
+    {
+        return (int) array_search(max($puntajes), $puntajes, true);
     }
 
     private static function esPregunta(string $oracion): bool
@@ -71,7 +74,7 @@ final class ElectorDeOracion
     {
         $p = 0.0;
         foreach (array_intersect(array_unique($this->idioma->terminos($texto)), $terminos) as $t) {
-            $p += $this->pesos[$t] ?? 1.0;
+            $p += $this->indice?->peso($t) ?? 1.0;
         }
         return $p;
     }
@@ -91,14 +94,7 @@ final class ElectorDeOracion
         if (count($clausulas) < 2) {
             return $oracion;
         }
-        $mejor = 0;
-        $mejorPuntaje = -1.0;
-        foreach ($clausulas as $i => $c) {
-            $p = $this->coincidencias($c, $terminos);
-            if ($p > $mejorPuntaje) {
-                [$mejor, $mejorPuntaje] = [$i, $p];
-            }
-        }
+        $mejor = self::mejor(array_map(fn (string $c): float => $this->coincidencias($c, $terminos), $clausulas));
         $partes = $mejor === 0 ? [$clausulas[0]] : [$clausulas[0], '(…)', $clausulas[$mejor]];
         $texto = rtrim(implode(' ', $partes), ';:,；：， ');
         return $mejor < count($clausulas) - 1 ? "$texto (…)" : $texto;

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LolProtocol\Interruptores;
 
 require_once __DIR__ . '/Archivos.php';
+require_once __DIR__ . '/Tiempo.php';
 require_once __DIR__ . '/ConReloj.php';
 require_once __DIR__ . '/Intentos.php';
 require_once __DIR__ . '/UsuariosAcceso.php';
@@ -33,6 +34,8 @@ final class Usuarios
     public const ROLES = ['lector', 'editor'];
     public const MAX_FALLOS = 5;
     public const BLOQUEO_SEGUNDOS = 900;
+    /** Lo que vale como nombre de usuario (también filtra lo que se anota en el registro de accesos). */
+    public const NOMBRE_VALIDO = '/^[a-z0-9][a-z0-9._-]{2,31}\z/';
 
     private const CLAVE_MIN = 12;
     private const CLAVE_MAX = 72; // password_hash con bcrypt no usa más de 72 bytes
@@ -86,14 +89,14 @@ final class Usuarios
 
     /**
      * Lee, cambia y escribe todo bajo un bloqueo exclusivo: dos cambios a la vez no se pisan.
-     * Guarda los hashes de las claves: archivo y bloqueo solo para el dueño (0600).
+     * Guarda los hashes de las claves: archivo y bloqueo solo para el dueño (MODO_PRIVADO).
      *
      * @param callable(array<string, array<string, mixed>>): array<string, array<string, mixed>> $cambio
      */
     private function modificar(callable $cambio): void
     {
         Archivos::conBloqueo($this->ruta, 'los usuarios', function () use ($cambio): void {
-            Archivos::escribirAtomico($this->ruta, Archivos::json($cambio($this->leer())), 0600);
-        }, 0600);
+            Archivos::escribirAtomico($this->ruta, Archivos::aJson($cambio($this->leer())), Archivos::MODO_PRIVADO);
+        }, Archivos::MODO_PRIVADO);
     }
 }

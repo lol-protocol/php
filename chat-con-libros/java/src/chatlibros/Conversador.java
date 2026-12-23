@@ -39,8 +39,8 @@ public final class Conversador {
     /** @param ajustes cómo se busca; null = por párrafos o, si el libro es largo, por ventanas y en dos pasos */
     public Conversador(Libro libro, Sinonimos sinonimos, AjustesDeBusqueda ajustes) {
         this.libro = libro;
-        this.sinonimos = sinonimos;
-        this.idioma = Idioma.cargar(libro.idioma());
+        this.idioma = libro.perfil();
+        this.sinonimos = sinonimos != null ? sinonimos : new Sinonimos(idioma);
         AjustesDeBusqueda a = ajustes != null ? ajustes : AjustesDeBusqueda.paraLibro(libro);
         List<Pasaje> unidades = a.ventana() > 0
                 ? Ventanas.partir(libro.pasajes(), a.ventana(), a.solape(), a.corto())
@@ -51,7 +51,8 @@ public final class Conversador {
         this.indice = new Indice(preparado.indice());
         Indice indiceTexto = a.dosPasos() ? new Indice(preparado.texto()) : null;
         this.buscador = new BuscadorDePasajes(indice, indiceTexto, unidades, UMBRAL, PASAJES_PARA_CAPITULO,
-            a.proximidad() ? BuscadorDePasajes.PESO_PROXIMIDAD : 0.0, a.bm25());
+            a.proximidad() ? BuscadorDePasajes.PESO_PROXIMIDAD : 0.0, a.bm25(),
+                idioma.esCjk() ? BuscadorDePasajes.PESO_COBERTURA_CJK : BuscadorDePasajes.PESO_COBERTURA);
     }
 
     public Libro libro() {
@@ -79,7 +80,7 @@ public final class Conversador {
         if (ignoraLoQueSePregunta(pregunta)) {
             return List.of();
         }
-        return buscador.buscar(terminosParaBuscar(pregunta), max);
+        return buscador.buscar(ideasParaBuscar(pregunta), max, terminosParaBuscar(pregunta));
     }
 
     /**
@@ -92,7 +93,7 @@ public final class Conversador {
         }
         List<List<String>> palabras = new ArrayList<>();
         for (String t : new java.util.LinkedHashSet<>(idioma.terminos(pregunta))) {
-            palabras.add(sinonimos != null ? sinonimos.expandir(List.of(t)) : List.of(t));
+            palabras.add(sinonimos.expandir(List.of(t)));
         }
         return indice.fraccionConocida(palabras) < MIN_CONOCIDOS;
     }
@@ -103,14 +104,54 @@ public final class Conversador {
      */
     public List<String> terminosParaBuscar(String pregunta) {
         List<String> terminos = new ArrayList<>(idioma.terminos(pregunta));
-        for (Idioma de : DetectorDeIdioma.candidatas(pregunta, idioma)) {
-            for (String t : Equivalencias.estandar().traducir(de.terminos(pregunta), de.codigo(), idioma.codigo())) {
+        for (List<String> traducida : traducciones(pregunta)) {
+            for (String t : traducida) {
                 if (!terminos.contains(t)) {
                     terminos.add(t);
                 }
             }
         }
-        return sinonimos != null ? sinonimos.expandir(terminos) : terminos;
+        return sinonimos.expandir(terminos);
+    }
+
+    /** Los mismos términos agrupados por idea: cada palabra con sus sinónimos y traducciones (ver Conversador.php). */
+    public List<List<String>> ideasParaBuscar(String pregunta) {
+        List<List<String>> ideas = new ArrayList<>();
+        for (String t : idioma.terminos(pregunta)) {
+            ideas.add(List.of(t));
+        }
+        for (List<String> traducida : traducciones(pregunta)) {
+            if (idioma.esCjk()) {
+                traducida.forEach(x -> ideas.add(List.of(x)));
+            } else {
+                ideas.add(traducida);
+            }
+        }
+        java.util.Set<String> vistos = new java.util.HashSet<>();
+        List<List<String>> salida = new ArrayList<>();
+        for (List<String> idea : ideas) {
+            List<String> nuevos = new ArrayList<>();
+            for (String t : sinonimos.expandir(idea)) {
+                if (vistos.add(t)) {
+                    nuevos.add(t);
+                }
+            }
+            if (!nuevos.isEmpty()) {
+                salida.add(nuevos);
+            }
+        }
+        return salida;
+    }
+
+    /** Si la pregunta puede estar en otro idioma, lo que el diccionario de equivalencias da para cada una de sus palabras. */
+    private List<List<String>> traducciones(String pregunta) {
+        List<List<String>> traducciones = new ArrayList<>();
+        for (Idioma de : DetectorDeIdioma.candidatas(pregunta, idioma)) {
+            for (String t : de.terminos(pregunta)) {
+                traducciones.add(Equivalencias.estandar().traducir(List.of(t), de.codigo(), idioma.codigo()));
+            }
+        }
+        return traducciones;
     }
 
     /** Cuántos términos de búsqueda tiene una pregunta. */
@@ -136,19 +177,20 @@ public final class Conversador {
         List<String> lineas = new ArrayList<>();
         lineas.add(reglas.idiomaDeLaPregunta(pregunta).mensaje("cita.cabecera"));
         for (Cita cita : citas) {
-            lineas.add("— [" + cita.capitulo() + "] «" + extracto(cita.texto(), 350) + "»");
+            lineas.add("— [" + cita.capitulo() + "] " + idioma.citarPasaje(extracto(cita.texto(), 350)));
         }
         return String.join("\n\n", lineas);
     }
 
     /** Corta un texto en el último espacio antes de max caracteres y agrega «…». */
     public static String extracto(String texto, int max) {
-        if (texto.length() <= max) {
+        // Se cuenta por caracteres, como PHP: length() cuenta doble un emoji o un ideograma raro, y podría partirlo.
+        if (Idioma.largo(texto) <= max) {
             return texto;
         }
-        String corte = texto.substring(0, max);
+        String corte = texto.substring(0, texto.offsetByCodePoints(0, max));
         int espacio = corte.lastIndexOf(' ');
-        if (espacio >= 0 && espacio > max * 0.6) {
+        if (espacio >= 0 && corte.codePointCount(0, espacio) > max * 0.6) {
             corte = corte.substring(0, espacio);
         }
         int fin = corte.length();

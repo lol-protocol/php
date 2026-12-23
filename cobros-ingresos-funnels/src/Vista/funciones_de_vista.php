@@ -35,3 +35,37 @@ function etiqueta_de_mes(string $ym): string
     [$anio, $mes] = explode('-', $ym);
     return ($meses[$mes] ?? $mes) . ' ' . $anio;
 }
+
+/**
+ * Las <option> de un <select>: valor => texto, los dos escapados, con la de $elegida marcada. Se comparan como texto
+ * (PHP vuelve entera una clave como '3', y del formulario todo llega como texto). Es la unica forma de armarlas:
+ * estaba escrito a mano en cada desplegable.
+ *
+ * @param array<int|string, string> $opciones
+ */
+function opciones(array $opciones, string|int|null $elegida = null): string
+{
+    $html = '';
+    foreach ($opciones as $valor => $texto) {
+        $marca = (string) $valor === (string) $elegida ? 'selected' : '';
+        $html .= '<option value="' . e($valor) . '" ' . $marca . '>' . e($texto) . "</option>\n";
+    }
+
+    return $html;
+}
+
+/**
+ * Los clientes de un desplegable de alta como opciones de opciones(): id => «Nombre (email)».
+ *
+ * @param list<array<string, mixed>> $clientes
+ * @return array<int, string>
+ */
+function opciones_de_clientes(array $clientes): array
+{
+    $opciones = [];
+    foreach ($clientes as $c) {
+        $opciones[(int) $c['id']] = "{$c['nombre']} ({$c['email']})";
+    }
+
+    return $opciones;
+}

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Cli\Persona;
 
+use App\Cli\Consola;
 use App\Repositories\Genealogy\RetiroRepository;
 use App\Repositories\Genealogy\SupresionRepository;
 use App\Support\Datos\Database;
@@ -17,9 +18,7 @@ final class Suprimir
         $id = $a->id;
         $acceso = $repo->acceso($id);
         if ($acceso === null) {
-            fwrite(STDERR, "No existe la persona {$id}.\n");
-
-            return 1;
+            return Consola::error("No existe la persona {$id}.\n");
         }
 
         $nombres = (string)$acceso['persona']['nombres'];
@@ -61,7 +60,7 @@ final class Suprimir
 
             return 0;
         }
-        echo count($volvieron) . ' ' . (count($volvieron) === 1 ? 'persona suprimida volvió' : 'personas suprimidas volvieron')
+        echo Consola::cuantos(count($volvieron), '%d persona suprimida volvió', '%d personas suprimidas volvieron')
             . ' con la copia de seguridad: ' . implode(', ', $volvieron) . ".\n";
         if (!$a->confirmar) {
             echo "Nada cambió. Para quitarlas otra vez, repetir con --confirmar.\n";

@@ -7,7 +7,7 @@
 
   var lanzar = M.base.lanzar, comprobarSexo = M.base.comprobarSexo, columnasDe = M.tablas.columnasDe;
   var EDADES_MODELO = [0, 1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110];
-  var EDAD_MAXIMA = 110;
+  var EDAD_MAXIMA = EDADES_MODELO[EDADES_MODELO.length - 1];   // 110
   var AMPLITUD = [1, 4].concat(new Array(21).fill(5));
 
   function crear(tabla) {
@@ -15,12 +15,12 @@
     function coeficientes(sexo) {
       comprobarSexo(sexo);
       if (cache[sexo]) return cache[sexo];
-      var c = columnasDe(tabla);
-      var filas = tabla.filas.filter(function (f) { return f[c.sexo] === sexo; });
-      var r = { ax: [], bx: [], cx: [], vx: [] };
-      filas.forEach(function (f) { ['ax', 'bx', 'cx', 'vx'].forEach(function (k) { r[k].push(Number(f[c[k]])); }); });
+      var columnas = columnasDe(tabla);
+      var filas = tabla.filas.filter(function (fila) { return fila[columnas.sexo] === sexo; });
+      var resultado = { ax: [], bx: [], cx: [], vx: [] };
+      filas.forEach(function (fila) { ['ax', 'bx', 'cx', 'vx'].forEach(function (k) { resultado[k].push(Number(fila[columnas[k]])); }); });
       if (filas.length !== EDADES_MODELO.length) lanzar('modelo_logcuadratico no tiene los 24 grupos de edad para el sexo ' + sexo);
-      return (cache[sexo] = r);
+      return (cache[sexo] = resultado);
     }
     function tablaDeVida(q5, k, sexo) {
       if (!(q5 > 0 && q5 < 1)) lanzar('5q0 fuera de rango: ' + q5);
@@ -84,5 +84,8 @@
     return EDAD_MAXIMA;
   }
 
-  M.modelo = { crear: crear, supervivenciaEn: supervivenciaEn, edadDeSupervivencia: edadDeSupervivencia };
+  M.modelo = {
+    crear: crear, supervivenciaEn: supervivenciaEn, edadDeSupervivencia: edadDeSupervivencia,
+    EDADES: EDADES_MODELO, EDAD_MAXIMA: EDAD_MAXIMA,
+  };
 })(typeof module === 'object' && module.exports ? require('./registro.js') : (globalThis.MortalidadModulos = globalThis.MortalidadModulos || {}));

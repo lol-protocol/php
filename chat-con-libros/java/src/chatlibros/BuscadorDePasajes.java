@@ -11,7 +11,9 @@ import java.util.Map;
  */
 final class BuscadorDePasajes {
     /** En la búsqueda de libro largo, cuánto pesa que el pasaje traiga todas las palabras de la pregunta. */
-    private static final double PESO_COBERTURA = 4.0;
+    static final double PESO_COBERTURA = 12.0;
+    /** El de chino y japonés (ver BuscadorDePasajes.php). */
+    static final double PESO_COBERTURA_CJK = 4.0;
     /** Peso de la proximidad entre las palabras de la pregunta (ver Indice.reordenarPorProximidad); se apaga en chino y japonés. */
     static final double PESO_PROXIMIDAD = 3.0;
     /** Cuántos de los mejores resultados se reordenan por cobertura. */
@@ -24,6 +26,7 @@ final class BuscadorDePasajes {
     private final int pasajesParaCapitulo;
     private final double pesoProximidad;
     private final boolean bm25;
+    private final double pesoCobertura;
 
     /**
      * @param unidades lo que se busca: párrafos o ventanas de oraciones
@@ -33,7 +36,7 @@ final class BuscadorDePasajes {
      * @param pesoProximidad en dos pasos: cuánto premia que las palabras de la pregunta estén juntas; 0 = no
      * @param bm25 en dos pasos: los candidatos salen de BM25 (Indice.buscarBm25) y no del coseno
      */
-    BuscadorDePasajes(Indice indice, Indice indiceTexto, List<Pasaje> unidades, double umbral, int pasajesParaCapitulo, double pesoProximidad, boolean bm25) {
+    BuscadorDePasajes(Indice indice, Indice indiceTexto, List<Pasaje> unidades, double umbral, int pasajesParaCapitulo, double pesoProximidad, boolean bm25, double pesoCobertura) {
         this.indice = indice;
         this.indiceTexto = indiceTexto;
         this.unidades = unidades;
@@ -41,15 +44,21 @@ final class BuscadorDePasajes {
         this.pasajesParaCapitulo = pasajesParaCapitulo;
         this.pesoProximidad = pesoProximidad;
         this.bm25 = bm25;
+        this.pesoCobertura = pesoCobertura;
     }
 
-    /** Los pasajes que más se parecen a los términos, del más parecido al menos, y solo los que pasan el umbral. */
-    List<Conversador.Cita> buscar(List<String> terminos, int max) {
+    /** Los pasajes que más se parecen a la pregunta (cada idea, un término con sus sinónimos), del más parecido al menos, y solo los que pasan el umbral. */
+    List<Conversador.Cita> buscar(List<List<String>> ideas, int max) {
+        return buscar(ideas, max, terminosDe(ideas));
+    }
+
+    /** @param terminos los de la pregunta con sus repeticiones, para el coseno */
+    List<Conversador.Cita> buscar(List<List<String>> ideas, int max, List<String> terminos) {
         if (indiceTexto != null) {
-            return enDosPasos(terminos, max);
+            return enDosPasos(ideas, terminos, max);
         }
         if (bm25) {
-            return porBm25(terminos, max);
+            return porBm25(ideas, terminos, max);
         }
         List<Conversador.Cita> citas = new ArrayList<>();
         for (Indice.Resultado r : indice.buscar(terminos, max)) {
@@ -62,17 +71,14 @@ final class BuscadorDePasajes {
     }
 
     /** Búsqueda por párrafos con BM25: ordena BM25 y cada pasaje tiene que pasar el umbral con su coseno (ver BuscadorDePasajes.php). */
-    private List<Conversador.Cita> porBm25(List<String> terminos, int max) {
-        Map<Integer, Double> coseno = new java.util.HashMap<>();
-        for (Indice.Resultado r : indice.buscar(terminos, unidades.size())) {
-            coseno.put(r.pasaje(), r.puntaje());
-        }
+    private List<Conversador.Cita> porBm25(List<List<String>> ideas, List<String> terminos, int max) {
+        double[] coseno = indice.cosenos(terminos);
         List<Conversador.Cita> citas = new ArrayList<>();
-        for (Indice.Resultado r : indice.buscarBm25(terminos, unidades.size())) {
+        for (Indice.Resultado r : indice.buscarBm25(ideas, unidades.size())) {
             if (citas.size() >= max) {
                 break;
             }
-            double c = coseno.getOrDefault(r.pasaje(), 0.0);
+            double c = coseno[r.pasaje()];
             if (c >= umbral) {
                 citas.add(resultado(r.pasaje(), c));
             }
@@ -81,30 +87,19 @@ final class BuscadorDePasajes {
     }
 
     /** Búsqueda en dos pasos para un libro largo (ver BuscadorDePasajes.php). */
-    private List<Conversador.Cita> enDosPasos(List<String> terminos, int max) {
-        List<Indice.Resultado> mejores = indice.buscar(terminos, Math.max(pasajesParaCapitulo, CANDIDATOS));
+    private List<Conversador.Cita> enDosPasos(List<List<String>> ideas, List<String> terminos, int max) {
         // El umbral para callar mira el coseno puro, antes de reordenar.
-        if (mejores.isEmpty() || mejores.get(0).puntaje() < umbral) {
+        if (java.util.Arrays.stream(indice.cosenos(terminos)).max().orElse(0.0) < umbral) {
             return List.of();
         }
-        if (bm25) {
-            mejores = indice.buscarBm25(terminos, Math.max(pasajesParaCapitulo, CANDIDATOS));
-        }
-        List<Indice.Resultado> reordenados = indice.reordenarPorProximidad(indice.reordenarPorCobertura(mejores, terminos, PESO_COBERTURA), terminos, pesoProximidad);
-        mejores = reordenados.subList(0, Math.min(pasajesParaCapitulo, reordenados.size()));
-        Map<String, Double> porCapitulo = new LinkedHashMap<>();
-        for (Indice.Resultado r : mejores) {
-            porCapitulo.merge(unidades.get(r.pasaje()).capitulo(), r.puntaje(), Math::max);
-        }
-        List<Map.Entry<String, Double>> capitulos = new ArrayList<>(porCapitulo.entrySet());
-        capitulos.sort((a, b) -> Double.compare(b.getValue(), a.getValue())); // estable: a igual puntaje, el primero que apareció
+        List<Indice.Resultado> reordenados = reordenar(indice, candidatos(indice, ideas, Math.max(pasajesParaCapitulo, CANDIDATOS)), ideas);
+        List<Indice.Resultado> mejores = reordenados.subList(0, Math.min(pasajesParaCapitulo, reordenados.size()));
+        List<Map.Entry<String, Double>> capitulos = capitulosDe(mejores);
 
-        List<Indice.Resultado> porTexto = bm25 ? indiceTexto.buscarBm25(terminos, unidades.size()) : indiceTexto.buscar(terminos, unidades.size());
-        int corte = Math.min(CANDIDATOS * 3, porTexto.size());
-        List<Indice.Resultado> unidos = new ArrayList<>(indiceTexto.reordenarPorProximidad(
-            indiceTexto.reordenarPorCobertura(porTexto.subList(0, corte), terminos, PESO_COBERTURA), terminos, pesoProximidad));
-        unidos.addAll(porTexto.subList(corte, porTexto.size()));
-        porTexto = unidos;
+        List<Indice.Resultado> todos = candidatos(indiceTexto, ideas, unidades.size());
+        int corte = Math.min(CANDIDATOS * 3, todos.size());
+        List<Indice.Resultado> porTexto = new ArrayList<>(reordenar(indiceTexto, todos.subList(0, corte), ideas));
+        porTexto.addAll(todos.subList(corte, todos.size()));
 
         List<Conversador.Cita> citas = new ArrayList<>();
         for (Map.Entry<String, Double> c : capitulos.subList(0, Math.min(Math.max(0, max), capitulos.size()))) {
@@ -120,6 +115,27 @@ final class BuscadorDePasajes {
         return citas;
     }
 
+    /** Los k pasajes que más se parecen a los términos en un índice, por BM25 o por coseno. */
+    private List<Indice.Resultado> candidatos(Indice en, List<List<String>> ideas, int k) {
+        return bm25 ? en.buscarBm25(ideas, k) : en.buscar(terminosDe(ideas), k);
+    }
+
+    /** Los candidatos reordenados por cobertura y después por proximidad. */
+    private List<Indice.Resultado> reordenar(Indice en, List<Indice.Resultado> candidatos, List<List<String>> ideas) {
+        return en.reordenarPorProximidad(en.reordenarPorCobertura(candidatos, ideas, pesoCobertura), ideas, pesoProximidad);
+    }
+
+    /** Los capítulos de unos pasajes, del mejor al peor, cada uno con el puntaje de su mejor pasaje. */
+    private List<Map.Entry<String, Double>> capitulosDe(List<Indice.Resultado> mejores) {
+        Map<String, Double> porCapitulo = new LinkedHashMap<>();
+        for (Indice.Resultado r : mejores) {
+            porCapitulo.merge(unidades.get(r.pasaje()).capitulo(), r.puntaje(), Math::max);
+        }
+        List<Map.Entry<String, Double>> capitulos = new ArrayList<>(porCapitulo.entrySet());
+        capitulos.sort((a, b) -> Double.compare(b.getValue(), a.getValue())); // estable: a igual puntaje, el primero que apareció
+        return capitulos;
+    }
+
     /** El primero de los resultados (ya ordenados) que es del capítulo dado; con conPuntaje, solo los que tienen alguna palabra en común. */
     private Integer primeroDelCapitulo(List<Indice.Resultado> resultados, String capitulo, boolean conPuntaje) {
         for (Indice.Resultado r : resultados) {
@@ -132,5 +148,12 @@ final class BuscadorDePasajes {
 
     private Conversador.Cita resultado(int i, double puntaje) {
         return new Conversador.Cita(unidades.get(i).capitulo(), unidades.get(i).texto(), puntaje);
+    }
+
+    /** Los términos de todas las ideas, seguidos (para el coseno). */
+    private static List<String> terminosDe(List<List<String>> ideas) {
+        List<String> terminos = new ArrayList<>();
+        ideas.forEach(terminos::addAll);
+        return terminos;
     }
 }

@@ -12,6 +12,8 @@
 }(typeof self !== 'undefined' ? self : this, function (C) {
   'use strict';
 
+  function esFinito(valor) { return typeof valor === 'number' && isFinite(valor); }
+
   function comprobarCalendario(calendario) {
     if (C.CALENDARIOS.indexOf(calendario) === -1) {
       throw new RangeError("calendario debe ser 'juliano' o 'gregoriano', no '" + calendario + "'");
@@ -25,13 +27,18 @@
   }
 
   function comprobarNumero(valor, nombre) {
-    if (typeof valor !== 'number' || !isFinite(valor)) throw new TypeError(nombre + ' debe ser un número finito');
+    if (!esFinito(valor)) throw new TypeError(nombre + ' debe ser un número finito');
   }
 
   function comprobarEntero(valor, nombre) {
-    if (typeof valor !== 'number' || !isFinite(valor) || Math.floor(valor) !== valor) {
-      throw new TypeError(nombre + ' debe ser un entero');
-    }
+    if (!esFinito(valor) || Math.floor(valor) !== valor) throw new TypeError(nombre + ' debe ser un entero');
+  }
+
+  /** Los tres números de una fecha de calendario son enteros (no mira su rango ni si la fecha existe). */
+  function comprobarFechaEntera(anio, mes, dia) {
+    comprobarEntero(anio, 'anio');
+    comprobarEntero(mes, 'mes');
+    comprobarEntero(dia, 'dia');
   }
 
   function comprobarMes(mes) {
@@ -44,14 +51,16 @@
 
   /** Un número finito dentro de [minimo, maximo]; el mensaje lo arma quien llama, que sabe qué unidad es. */
   function comprobarEnRango(valor, minimo, maximo, mensaje) {
-    if (typeof valor !== 'number' || !isFinite(valor) || valor < minimo || valor > maximo) throw new RangeError(mensaje);
+    if (!esFinito(valor) || valor < minimo || valor > maximo) throw new RangeError(mensaje);
   }
 
   return {
+    esFinito: esFinito,
     comprobarCalendario: comprobarCalendario,
     comprobarSistema: comprobarSistema,
     comprobarNumero: comprobarNumero,
     comprobarEntero: comprobarEntero,
+    comprobarFechaEntera: comprobarFechaEntera,
     comprobarMes: comprobarMes,
     comprobarDiaDelMes: comprobarDiaDelMes,
     comprobarEnRango: comprobarEnRango

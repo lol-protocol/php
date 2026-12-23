@@ -1,8 +1,9 @@
 // Poses nuevas: mano sobre el pecho, manos juntas, brazos cruzados y las poses por edad.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { generarPersona, renderizar, PRENDAS } from '../src/index.js';
-import { medidas, poseAleatoria, SALUDOS_ESTILO } from '../src/figura/cuerpo/cuerpo.js';
+import { brazoLado, BRAZOS_LIBRES, MANOS, medidas, poseAleatoria, SALUDOS_ESTILO } from '../src/figura/cuerpo/cuerpo.js';
 import { crearAzar } from '../src/nucleo/azar.js';
 import { puntosDeRuta } from './ayuda.js';
 import { validarOpciones } from '../src/generador/validacion.js';
@@ -42,7 +43,7 @@ test('valores de pose no válidos lanzan error con la lista', () => {
 });
 
 test('toda prenda, con cada pose de brazos al frente, se dibuja sin NaN y dentro del lienzo', () => {
-  const poses = [{ manos: 'juntas' }, { manos: 'plegaria' }, { manos: 'cruzados' }, { manos: 'jarras' }, { manos: 'espalda' }, { brazoLibre: 'pecho' }, { brazoLibre: 'espalda' }, { saludoEstilo: 'alto' }, { saludoEstilo: 'bajo' }];
+  const poses = [{ manos: 'juntas' }, { manos: 'plegaria' }, { manos: 'cruzados' }, { manos: 'jarras' }, { manos: 'espalda' }, { manos: 'muneca' }, { manos: 'pecho' }, { manos: 'abiertas' }, { manos: 'pensativo' }, { brazoLibre: 'menton' }, { brazoLibre: 'visera' }, { brazoLibre: 'extendido' }, { brazoLibre: 'pecho' }, { brazoLibre: 'espalda' }, { saludoEstilo: 'alto' }, { saludoEstilo: 'bajo' }];
   for (const pr of PRENDAS) {
     for (const pose of poses) {
       const p = generarPersona({ semilla: 7, sexo: pr.id.length % 2 ? 'f' : 'm', edad: 35, vestir: [pr.id], saludo: 'ninguno', pose });
@@ -129,4 +130,56 @@ test('brazo libre a la espalda: solo ese brazo se esconde y el que saluda sigue 
   const M = medidas(p.cuerpo);
   assert.deepEqual([M.brazos[-1].tipo, M.brazos[1].tipo], ['saludo', 'espalda']);
   assert.ok(renderizar(p).startsWith('<svg'));
+});
+
+const conPose = (pose, extra = {}) => generarPersona({ semilla: 3, saludo: 'ninguno', pose, ...extra });
+const tipos = (p, vista) => { const M = medidas({ ...p.cuerpo, vista }); return [M.brazos[1].tipo, M.brazos[-1].tipo]; };
+
+test('los gestos nuevos ponen cada brazo en su sitio', () => {
+  const esperado = { muneca: ['juntas', 'juntas'], pecho: ['pecho', 'pecho'], abiertas: ['extendido', 'extendido'], pensativo: ['menton', 'cruzado'] };
+  for (const [manos, t] of Object.entries(esperado)) assert.deepEqual(tipos(conPose({ manos })), t, manos);
+  for (const brazoLibre of ['menton', 'visera', 'extendido']) {
+    assert.deepEqual(tipos(conPose({ brazoLibre })), [brazoLibre, 'caido']);
+    assert.deepEqual(tipos(conPose({ brazoLibre }, { saludo: 'izquierda' })), ['saludo', brazoLibre], 'el otro brazo saluda');
+  }
+});
+
+test('la mano llega al mentón y a la frente a cualquier edad, y sigue a la cabeza inclinada', () => {
+  for (const edad of [2, 6, 12, 30, 80]) for (const cabeza of [-7, 0, 7]) for (const saludo of ['derecha', 'izquierda']) {
+    const muneca = (brazoLibre) => { const M = medidas(conPose({ brazoLibre, cabeza }, { edad, saludo }).cuerpo); return { M, W: brazoLado(M, -M.saludoLado).linea.at(-1) }; };
+    const { M, W } = muneca('menton'), alto = M.y.menton - M.y.cabeza;
+    assert.ok(Math.abs(W[1] - M.y.menton) < alto * 0.4 && Math.abs(W[0] - M.cx) < alto * 0.5, `mentón, ${edad} años, ${cabeza}°`);
+    const V = muneca('visera').W;
+    assert.ok(V[1] > M.y.cabeza && V[1] < M.y.cabeza + alto * 0.55, `visera, ${edad} años, ${cabeza}°`);
+  }
+  const x = (cabeza) => brazoLado(medidas(conPose({ brazoLibre: 'visera', cabeza }).cuerpo), 1).linea.at(-1)[0];
+  assert.ok(x(-7) < x(0) && x(0) < x(7), 'la mano gira con la cabeza');
+});
+
+test('la mano en el mentón o de visera se dibuja encima de la cabeza; por detrás, no', () => {
+  for (const brazoLibre of ['menton', 'visera']) {
+    assert.match(renderizar(conPose({ brazoLibre })), /data-mano-cabeza/);
+    assert.doesNotMatch(renderizar(conPose({ brazoLibre }), { vista: 'espalda' }), /data-mano-cabeza/);
+  }
+});
+
+test('de espalda no se ven las manos que están delante del cuerpo, y las que están a la espalda sí', () => {
+  for (const pose of [{ manos: 'juntas' }, { manos: 'plegaria' }, { manos: 'cruzados' }, { manos: 'muneca' }, { manos: 'pecho' }, { manos: 'pensativo' }, { brazoLibre: 'pecho' }, { brazoLibre: 'menton' }]) {
+    assert.match(renderizar(conPose(pose)), /data-brazos-frente|data-mano-cabeza/, JSON.stringify(pose));
+    assert.doesNotMatch(renderizar(conPose(pose), { vista: 'espalda' }), /data-brazos-frente|data-mano-cabeza/, JSON.stringify(pose));
+  }
+  assert.doesNotMatch(renderizar(conPose({ manos: 'espalda' })), /data-brazos-frente/);
+  assert.match(renderizar(conPose({ manos: 'espalda' }), { vista: 'espalda' }), /data-brazos-frente/);
+});
+
+test('los gestos de los tipos, la ayuda, la galería y el README son los que acepta el generador', () => {
+  const leer = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+  const tiposTs = leer('src/index.d.ts'), ayuda = leer('bin/generar.js'), galeria = leer('galeria.html'), readme = leer('README.md');
+  for (const [clave, selector, valores] of [['brazoLibre', 'brazo-libre', BRAZOS_LIBRES], ['manos', 'manos', MANOS]]) {
+    assert.ok(tiposTs.includes(`${clave}?: ${valores.map((v) => `'${v}'`).join(' | ')};`), `tipos: ${clave}`);
+    assert.ok(ayuda.includes(`--${selector} ${valores.join('|')} `), `ayuda: ${selector}`);
+    assert.ok(readme.includes(`${clave}: ${valores.map((v) => `'${v}'`).join('\\|')} `), `README: ${clave}`);
+    const opciones = [...galeria.match(new RegExp(`<select id="${selector}">(.*?)</select>`))[1].matchAll(/value="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(opciones, valores, `galería: ${selector}`);
+  }
 });

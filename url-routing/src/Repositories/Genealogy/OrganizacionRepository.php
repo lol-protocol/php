@@ -56,11 +56,14 @@ final class OrganizacionRepository extends Repository
     /** @return list<array> */
     public function buscar(string $texto, int $limit = 50, int $offset = 0): array
     {
-        return $this->db->fetchAll(
-            'SELECT id, nombre, tipo FROM organizaciones WHERE ' . self::sinAcentos('nombre') . self::LIKE_ESCAPED
-                . $this->sinRetiradas('organizacion', 'organizaciones.id') . ' ORDER BY nombre, id'
-                . self::page($limit, $offset),
-            [self::patron($texto)]
+        return $this->filasQueContienen(
+            'SELECT id, nombre, tipo FROM organizaciones',
+            'nombre',
+            $texto,
+            $this->sinRetiradas('organizacion', 'organizaciones.id'),
+            'nombre, id',
+            $limit,
+            $offset
         );
     }
 }

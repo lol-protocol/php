@@ -45,9 +45,9 @@ final class Normalizador
     }
 
     /** Minúsculas y sin acentos ni otras marcas (ñ pasa a n, ß a ss). */
-    public static function texto(string $s): string
+    public static function texto(string $texto): string
     {
-        return Plegado::plegar($s);
+        return Plegado::plegar($texto);
     }
 
     /**
@@ -56,9 +56,9 @@ final class Normalizador
      *
      * @return list<string>
      */
-    public static function palabras(string $s, ?Idioma $idioma = null): array
+    public static function palabras(string $texto, ?Idioma $idioma = null): array
     {
-        return ($idioma ?? Idioma::predeterminado())->palabras($s);
+        return ($idioma ?? Idioma::predeterminado())->palabras($texto);
     }
 
     /**
@@ -66,14 +66,21 @@ final class Normalizador
      *
      * @return list<string>
      */
-    public static function terminos(string $s, ?Idioma $idioma = null): array
+    public static function terminos(string $texto, ?Idioma $idioma = null): array
     {
-        return ($idioma ?? Idioma::predeterminado())->terminos($s);
+        return ($idioma ?? Idioma::predeterminado())->terminos($texto);
     }
 
     /** La raíz de una palabra ya normalizada (ver Idioma::raiz). */
     public static function raiz(string $palabra, ?Idioma $idioma = null): string
     {
         return ($idioma ?? Idioma::predeterminado())->raiz($palabra);
+    }
+
+    /** @return list<string> las palabras de un texto (solo letras) en minúsculas, con sus acentos y sin quitar ninguna */
+    public static function palabrasTalCual(string $texto): array
+    {
+        preg_match_all('/\p{L}+/u', mb_strtolower($texto), $m);
+        return $m[0];
     }
 }

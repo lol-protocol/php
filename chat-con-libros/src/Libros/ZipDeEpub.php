@@ -53,7 +53,7 @@ final class ZipDeEpub
      */
     public static function resolver(string $carpeta, string $href): ?string
     {
-        $href = rawurldecode((string) strtok($href, '#'));
+        $href = rawurldecode(explode('#', $href, 2)[0]);
         if ($href === '' || preg_match('#^[a-z][a-z0-9+.-]*:#i', $href) || str_contains($href, "\0")) {
             return null;
         }
@@ -93,10 +93,21 @@ final class ZipDeEpub
             return null;
         }
         $doc = new \DOMDocument();
+        $ok = self::sinAvisosDeXml(static fn (): bool => $doc->loadXML($xml, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING));
+        return $ok ? new \DOMXPath($doc) : null;
+    }
+
+    /**
+     * Lee XML o HTML mal formado sin que libxml avise por pantalla, y deja su ajuste como estaba.
+     *
+     * @param callable():bool $leer
+     */
+    public static function sinAvisosDeXml(callable $leer): bool
+    {
         $anterior = libxml_use_internal_errors(true);
-        $ok = $doc->loadXML($xml, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
+        $ok = $leer();
         libxml_clear_errors();
         libxml_use_internal_errors($anterior);
-        return $ok ? new \DOMXPath($doc) : null;
+        return $ok;
     }
 }

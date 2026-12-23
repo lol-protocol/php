@@ -87,7 +87,7 @@ final class IngresosYCobrosRepository
      */
     public function cobrosPorMes(string $desde, string $hasta): array
     {
-        $filas = $this->filasEnRango(
+        $porMes = $this->totalesPorMes(
             "SELECT to_char(p.fecha_pago, 'YYYY-MM') AS mes, SUM(p.monto * p.tasa_a_usd) AS total
              FROM pagos p
              WHERE p.fecha_pago BETWEEN :desde AND :hasta AND NOT p.anulada
@@ -95,11 +95,6 @@ final class IngresosYCobrosRepository
             $desde,
             $hasta
         );
-
-        $porMes = [];
-        foreach ($filas as $fila) {
-            $porMes[$fila['mes']] = (float) $fila['total'];
-        }
         foreach ((new DevolucionesEnReportes())->porMesUsd($desde, $hasta) as $mes => $devuelto) {
             $porMes[$mes] = ($porMes[$mes] ?? 0.0) - $devuelto;
         }

@@ -46,7 +46,7 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
     <?= tarjeta_kpi('Clientes nuevos', $resumen['clientes']) ?>
     <div class="panel stat-tile">
         <span class="label">Conversión global</span>
-        <span class="value"><?= number_format($tasaGlobal, 1) ?>%</span>
+        <span class="value"><?= porcentaje($tasaGlobal) ?></span>
         <span class="delta">Visitante &rarr; cliente</span>
     </div>
     <?= tarjeta_kpi('Tiempo promedio de conversión (período)', number_format($tiempoPromedioConversion, 1) . ' días') ?>
@@ -57,8 +57,8 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
     <div class="chart">
         <?php $i = 0; foreach ($etapas as $etapa => $valor): ?>
             <div class="grupo">
-                <?php $pct = $resumen['visitantes'] > 0 ? number_format($valor / $resumen['visitantes'] * 100, 1) : 0; ?>
-                <?= barra_svg('bar', 'height:' . altura_en_pct((float) $valor, $maxEtapa) . '%', $rampaFunnel[$i], "{$etapa}: {$valor} ({$pct}% de visitantes)") ?>
+                <?php $pct = porcentaje_de($valor, $resumen['visitantes']); ?>
+                <?= barra_svg('bar', 'height:' . altura_en_pct((float) $valor, $maxEtapa) . '%', $rampaFunnel[$i], "{$etapa}: {$valor} ({$pct} de visitantes)") ?>
             </div>
             <?php $i++; ?>
         <?php endforeach; ?>
@@ -68,7 +68,7 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
             <span class="grupo-label">
                 <?= $etapa ?><br>
                 <strong><?= $valor ?></strong><br>
-                <?= $resumen['visitantes'] > 0 ? number_format($valor / $resumen['visitantes'] * 100, 1) : 0 ?>%
+                <?= porcentaje_de($valor, $resumen['visitantes']) ?>
             </span>
         <?php endforeach; ?>
     </div>
@@ -107,7 +107,7 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
                         <td class="num"><?= $c['registrados'] ?></td>
                         <td class="num"><?= $c['leads'] ?></td>
                         <td class="num"><?= $c['clientes'] ?></td>
-                        <td class="num"><?= number_format($tasa, 1) ?>%</td>
+                        <td class="num"><?= porcentaje($tasa) ?></td>
                     </tr>
                 <?php endforeach; ?>
                 <?php if (!$porCanal): ?>
@@ -125,7 +125,7 @@ $usd = static fn (?float $monto): string => $monto === null ? '—' : Config::di
 ?>
 <div class="panel">
     <h2>Ingresos por canal de adquisición</h2>
-    <p class="subtitulo"><a href="<?= e(url_con_parametro('page', 'funnel-csv')) ?>">Exportar CSV</a> · estos ingresos por canal, con el período elegido</p>
+    <?= enlace_csv('funnel-csv', 'estos ingresos por canal, con el período elegido') ?>
     <p class="subtitulo">Lo que ya cobraron los clientes que llegaron en el período, por el canal por el que llegaron: pagos menos notas de crédito, en USD, <strong>hasta hoy</strong>. No es lo cobrado dentro del período sino lo que vale esa cohorte. «Por visitante» reparte ese cobrado entre todos los que visitaron, hayan comprado o no; los visitantes y los clientes de cada canal son los de la tabla de conversión.</p>
     <div class="table-wrap">
         <table>

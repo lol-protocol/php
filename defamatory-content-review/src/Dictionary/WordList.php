@@ -6,27 +6,38 @@ use DefamatoryContentReview\Chat\Inflection\TopicInflector;
 use DefamatoryContentReview\Normalization\{AccentFolding, EvasionCleaner, Leetspeak, ScriptFolding};
 
 /** Diccionario de un idioma: carga, normalización, búsqueda literal y fonética. Delega en WordListIndex/WordListPhonetics sin cambiar la API.
- * @phpstan-import-type WordEntry from WordListIndex */
+ * @phpstan-import-type WordEntry from WordListIndex
+ * @phpstan-import-type RawMatch from WordListScanner
+ *
+ * @phpstan-import-type TopicEntry from \DefamatoryContentReview\Chat\Inflection\TopicInflector
+ * @phpstan-type WordListMeta array{code?: string, coverage?: string, requiresTokenizer?: bool}
+ * @phpstan-type WordListWords array<string, array<int, string|TopicEntry>>
+ * @phpstan-type WordListConfig array{meta?: WordListMeta, words?: WordListWords}|WordListWords
+ */
 class WordList
 {
     private WordListIndex $index;
     private WordListPhonetics $phonetics;
-    /** @var array<string,mixed> */
+    /** @var WordListMeta */
     private array $meta = [];
     private string $language;
 
-    /** @param array<string,mixed> $config $config: ['meta'=>[...], 'words'=>[...]] (o el formato plano heredado: categoría => términos). meta.code manda sobre $language. */
+    /** @param WordListConfig $config $config: ['meta'=>[...], 'words'=>[...]] (o el formato plano heredado: categoría => términos). meta.code manda sobre $language. */
     public function __construct(array $config, string $language = 'spa')
     {
-        $this->meta = $config['meta'] ?? [];
-        $this->language = $this->meta['code'] ?? $language;
+        /** @var WordListMeta $meta */
+        $meta = $config['meta'] ?? [];
+        /** @var WordListWords $words el formato plano heredado ya es categoría => términos */
+        $words = $config['words'] ?? $config;
+        $this->meta = $meta;
+        $this->language = $meta['code'] ?? $language;
         $this->index = new WordListIndex();
         $this->phonetics = new WordListPhonetics($this->language);
-        $this->loadWords($config['words'] ?? $config);
+        $this->loadWords($words);
     }
     public static function fromLanguageFile(string $path, string $language = 'spa'): self { return new self(require $path, $language); }
 
-    /** @param array<string,mixed> $categories Las entradas con `forms` se expanden (ver TopicInflector); lo generado sin `by` llega como mucho a medium. */
+    /** @param WordListWords $categories Las entradas con `forms` se expanden (ver TopicInflector); lo generado sin `by` llega como mucho a medium. */
     private function loadWords(array $categories): void
     {
         $entries = array_map(fn(array $terms): array => array_map(fn($t): array => is_array($t) ? $t : ['word' => $t], $terms), array_filter($categories, 'is_array'));
@@ -37,10 +48,10 @@ class WordList
         }
     }
 
-    /** @param array<string,mixed> $data nameCollision: también apellido o nombre legítimo; se registra, pero no basta para rechazar solo. `generated`: una forma de TopicInflector, que no pisa una entrada que ya tenga esa clave (con la clave plegada, «prasě» y «prase» son la misma). */
+    /** @param TopicEntry $data nameCollision: también apellido o nombre legítimo; se registra, pero no basta para rechazar solo. `generated`: una forma de TopicInflector, que no pisa una entrada que ya tenga esa clave (con la clave plegada, «prasě» y «prase» son la misma). */
     private function addWord(array $data, string $category): void
     {
-        $term = $data['word'] ?? '';
+        $term = $data['word'];
         if ($term === '') {
             return;
         }
@@ -65,7 +76,7 @@ class WordList
     }
     /** @return WordEntry|null */
     public function search(string $word): ?array { return $this->index->get($this->normalize($word)); }
-    /** @return array<int,array<string,mixed>> Todos los términos presentes en un texto: ventanas de 1-3 palabras y la palabra sin separadores intercalados. Ver WordListScanner. */
+    /** @return array<int,RawMatch> Todos los términos presentes en un texto: ventanas de 1-3 palabras y la palabra sin separadores intercalados. Ver WordListScanner. */
     public function findInText(string $text): array { return WordListScanner::scan($text, fn(string $phrase) => $this->search($phrase)); }
     /** @return array<string,WordEntry> */
     public function getByRiskType(string $riskType): array { return $this->index->byRiskType($riskType); }
@@ -84,7 +95,7 @@ class WordList
     public function getStatistics(): array { return $this->index->statistics($this->language, $this->getCoverage()); }
     public function getLanguage(): string { return $this->language; }
     /** @deprecated desde 2026-11: nada de la librería ni del monorepo lo llama; se conserva como API pública (usa getCoverage()). */
-    /** @return array<string,mixed> */
+    /** @return WordListMeta */
     public function getMeta(): array { return $this->meta; }
     public function getCoverage(): string { return $this->meta['coverage'] ?? 'basic'; }
     /** @deprecated desde 2026-11: nada de la librería ni del monorepo lo llama; el dato sigue en `meta.requiresTokenizer` de cada diccionario. */

@@ -8,9 +8,7 @@
     <label for="moneda">Moneda</label>
     <select name="moneda" id="moneda">
         <option value="">Todas (resumen)</option>
-        <?php foreach ($monedas as $codigo => $texto): ?>
-            <option value="<?= e($codigo) ?>" <?= $moneda === $codigo ? 'selected' : '' ?>><?= e($texto) ?></option>
-        <?php endforeach; ?>
+        <?= opciones($monedas, $moneda) ?>
     </select>
     <button type="submit">Ver</button>
 </form>

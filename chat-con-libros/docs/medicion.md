@@ -111,7 +111,7 @@ Seis libros (inglés, francés, portugués, italiano, español y alemán), 300 p
 - **Cuántos candidatos:** con 15, 30 o 60 el resultado es el mismo (75 %).
 - **Chino** (*紅樓夢*, 300 preguntas con ruido, 51 capítulos): de 38 % a 56 % en el capítulo a la primera, de 72 % a 83 % entre los tres primeros.
 - **Preguntas escritas a mano** (54, seis libros): el capítulo a la primera queda igual (32 de 54 contra 33) y el pasaje correcto sube de 26 a 28. Con tan pocas no se distingue de ruido, pero tampoco hay señal de que ayude.
-- **Por qué 4:** pesos mayores siguen subiendo con las preguntas generadas, pero cada paso rinde menos y no hay forma de comprobar que sigan ayudando con preguntas de verdad.
+- **Por qué 4** (después se subió a 12: ver «Una idea, un voto»): pesos mayores siguen subiendo con las preguntas generadas, pero cada paso rinde menos y no hay forma de comprobar que sigan ayudando con preguntas de verdad.
 
 ## Umbral relativo para callar (no ayudó)
 
@@ -216,6 +216,39 @@ En el primer paso del libro largo, cada capítulo recibía la **suma** del punta
 
 Con el máximo da igual cuántos pasajes voten (3, 5, 10 o 30): el capítulo de la primera cita es siempre el del mejor pasaje, y solo cambia el orden de los siguientes (capítulo 3° baja a 94 % con 3). Sin ruido, de 88 a 90 % en capítulo 1°; en chino (300 preguntas con ruido), de 56 a 70 %. El umbral para callar no cambia (mira el coseno antes de votar), y el port a Java hace lo mismo (`vectores-largo.tsv` regenerado: los puntajes de las citas cambian porque ahora son los del mejor pasaje, no la suma).
 
+## Una idea, un voto (sinónimos y peso de la cobertura)
+
+Cada sinónimo de una palabra puntuaba por su cuenta: un pasaje con «boda» y «enlace» le ganaba a otro con «boda» y «carta» aunque la pregunta fuera por la carta de la boda. Ahora una palabra con sus sinónimos (y sus traducciones, si la pregunta está en otro idioma) es **una idea**: en BM25, en la cobertura y en la proximidad cuenta como una sola palabra. Con eso se volvió a medir el peso de la cobertura (900 preguntas generadas con 2 palabras de ruido, 6 libros):
+
+| Peso | 4 (antes) | 6 | 8 | **12 (ahora)** | 16 | 30 | 100 |
+|---|---|---|---|---|---|---|---|
+| cap 1° | 793 | 800 | 803 | **807** | 807 | 809 | 810 |
+| cap 3° | 872 | 872 | 871 | **871** | 871 | 873 | 873 |
+
+Los dos cambios juntos, con preguntas que no se usaron para elegir el peso (400 por libro, otra semilla):
+
+| Libro | cap 1° antes | cap 1° ahora | cap 3° antes | cap 3° ahora |
+|---|---|---|---|---|
+| alemán | 368 | 373 | 390 | 389 |
+| inglés | 330 | 336 | 378 | 381 |
+| español | 356 | 365 | 391 | 394 |
+| francés | 358 | 364 | 392 | 393 |
+| italiano | 344 | 349 | 387 | 387 |
+| portugués | 341 | 346 | 376 | 376 |
+| **total (2.400)** | **2.097** | **2.133** | **2.314** | **2.320** |
+
+- **Chino:** con 12 baja de 720 a 712 de 1.208 (cuatro semillas), así que en chino y japonés se queda en 4 (`PESO_COBERTURA_CJK`).
+- **Preguntas escritas a mano: no se nota.** Con las de `pruebas/datos/real/` (61, siete libros), capítulo 1° 39 → 38 y 3° 48 → 50. Con las de `pruebas/datos/real/mas/`, escritas para esto (63 válidas si se admiten hasta 5 capítulos con la clave, seis libros), 30 → 30 y 39 → 41.
+
+Lo que se probó y **no** se dejó:
+
+- **Listas de sinónimos** nuevas de francés, alemán, italiano y portugués, y más grupos en inglés y español (morir, casarse, robar, cárcel, veneno…): con las 27 preguntas escritas a mano que se apartaron para probar, capítulo 1° igual (13) y 3° de 18 a 16.
+- **Sumar el puntaje de las ventanas vecinas:** con las 36 de ajuste sube de 17 a 19, pero con las 900 generadas baja de 793 a 776.
+- **Que el vecino aporte solo las palabras que faltan:** nada con las escritas a mano y entre 0 y 7 menos con las generadas.
+- **Ventanas de 5 o 7 oraciones** en vez de 3: de 17 a 15 con las escritas a mano.
+
+Lo que falla en las preguntas de verdad es el vocabulario: se pregunta con una palabra y el libro lo cuenta con otras («¿Cómo se declaró Darcy?» y «how ardently I admire and love you»). Eso no lo arregla el orden de los resultados.
+
 ## Paridad entre PHP y Java con libros reales
 
 Los vectores de `pruebas/datos/` comparan PHP y Java sobre los cuentos de muestra. Para ver si la paridad aguanta con libros de verdad, corrí las mismas preguntas por las dos implementaciones (`Conversador::pasajesPara` en PHP y `Conversador.pasajesPara` en Java, 3 citas cada una) sobre 7 libros de la medición: 300 preguntas con respuesta de cada uno y otras 300 con 2 palabras de ruido (el chino, solo las 300 con ruido). Se comparó, por cita, el capítulo, el puntaje con 4 decimales y el largo del texto.
@@ -235,3 +268,16 @@ Ninguna diferencia en 3.900 preguntas, cada libro en el modo que el chat elige p
 ## Qué sigue
 
 Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura, la proximidad, BM25 y el voto por el mejor pasaje ya están (la realimentación de pseudo-relevancia ya se probó y no ayuda; el umbral relativo para callar tampoco; callar cuando el libro conoce menos del 40 % de las palabras de la pregunta sí: ver arriba). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.
+
+## Corrección: el ruido en chino
+
+Hasta diciembre de 2026, `--ruido` no hacía nada en chino ni en japonés: el generador pedía palabras de cuatro letras o más, y allí los términos son pares de caracteres. Las cifras de *紅樓夢* «con ruido» de las secciones anteriores son, por tanto, **sin** ruido, y los totales que lo incluyen quedan algo optimistas. No se rehicieron. Con el generador corregido (300 preguntas, semilla 1):
+
+| Configuración | ruido | cap 1° | cap 3° | clave |
+|---|---|---|---|---|
+| La de hoy (BM25, sin proximidad) | 0 | 247 (82 %) | 268 (89 %) | 246 (82 %) |
+| La de hoy (BM25, sin proximidad) | 2 | 190 (63 %) | 222 (74 %) | 182 (61 %) |
+| Con proximidad | 2 | 177 (59 %) | 221 (74 %) | 172 (57 %) |
+| Con coseno en vez de BM25 | 2 | 170 (57 %) | 214 (71 %) | 163 (54 %) |
+
+Las dos decisiones que se tomaron con aquellas cifras se sostienen: en chino conviene BM25 y conviene apagar la proximidad.

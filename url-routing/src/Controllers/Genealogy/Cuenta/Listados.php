@@ -46,32 +46,24 @@ trait Listados
      */
     public function retiros(array $params = []): string
     {
-        $denegado = $this->exigirMetodo('GET', 'HEAD', 'POST') ?? $this->exigirPropietario(ocultar: false);
-        if ($denegado !== null) {
-            return $denegado;
-        }
-
         $repo = new RetiroRepository($this->db());
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            return view('genealogy/cuenta/retiros', ['pedidos' => $repo->todos()]);
-        }
-        if (!$this->validateCsrfToken()) {
-            return $this->handleForbidden();
+        $respuesta = $this->exigirMetodoDeFormulario()
+            ?? $this->exigirPropietario(ocultar: false)
+            ?? $this->paginaSinEnviar(static fn(): string => view('genealogy/cuenta/retiros', ['pedidos' => $repo->todos()]));
+        if ($respuesta !== null) {
+            return $respuesta;
         }
 
-        $numero = $this->postString('pedido');
-        $decision = $this->postString('decision');
-        $nota = trim($this->postString('nota'));
-        if (!ctype_digit($numero) || !isset(RetiroRepository::DECISIONES[$decision]) || mb_strlen($nota) > 2000) {
+        $enviada = $this->decisionEnviada('pedido', RetiroRepository::DECISIONES);
+        if ($enviada === null) {
             return $this->handleBadRequest('Pedido o decisión inválidos');
         }
-        if (!$repo->decidir((int)$numero, $decision, $nota === '' ? null : $nota)) {
+        [$numero, $decision, $nota] = $enviada;
+        if (!$repo->decidir($numero, $decision, $nota)) {
             return $this->handleNotFound('No existe ese pedido');
         }
 
-        log_info('pedido de retiro decidido', ['pedido' => (int)$numero, 'decision' => $decision]);
-        $this->flash("Pedido n.º {$numero}: " . RetiroRepository::DECISIONES[$decision] . '.');
-
-        return $this->redirect(cuenta(3));
+        log_info('pedido de retiro decidido', ['pedido' => $numero, 'decision' => $decision]);
+        return $this->redirectConAviso("Pedido n.º {$numero}: " . RetiroRepository::DECISIONES[$decision] . '.', cuenta(3));
     }
 }

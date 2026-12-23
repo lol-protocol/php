@@ -29,6 +29,7 @@ declare(strict_types=1);
  * database that is not ready.
  */
 
+use App\Cli\Consola;
 use App\Cli\Solicitudes\Argumentos;
 use App\Cli\Solicitudes\Cambiar;
 use App\Cli\Solicitudes\Consultar;
@@ -40,11 +41,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 Config::load();
 
-$argumentos = Argumentos::leer($argv);
-if (is_string($argumentos)) {
-    fwrite(STDERR, $argumentos);
-    exit(2);
-}
+$argumentos = Consola::oUso(Argumentos::leer($argv));
 
 try {
     $db = Database::forSite('genealogy');
@@ -58,6 +55,5 @@ try {
         default => Consultar::pendientes($repo),
     });
 } catch (\PDOException) {
-    fwrite(STDERR, "No se pudo leer las solicitudes (¿falta correr bin/migrate.php genealogy?).\n");
-    exit(2);
+    Consola::baseNoLista('las solicitudes');
 }

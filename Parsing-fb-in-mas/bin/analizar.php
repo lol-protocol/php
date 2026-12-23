@@ -24,21 +24,20 @@ $uso = "Uso: php bin/analizar.php [--capturado=AAAA-MM-DD] [--jsonl] [--excluir=
 Cli::validar(array_slice($argv, 1), ['--capturado=', '--jsonl', '--excluir=', '--sin-revision'], $uso);
 
 foreach (array_slice($argv, 1) as $arg) {
-    if (str_starts_with($arg, '--capturado=')) {
-        $capturado = Cli::fecha('--capturado', substr($arg, 12));
+    if (($valor = Cli::valor($arg, '--capturado')) !== null) {
+        $capturado = Cli::fecha('--capturado', $valor);
     } elseif ($arg === '--jsonl') {
         $jsonl = true;
     } elseif ($arg === '--sin-revision') {
         $revisar = false;
-    } elseif (str_starts_with($arg, '--excluir=')) {
-        $exclusiones = Cli::exclusiones(substr($arg, 10));
+    } elseif (($valor = Cli::valor($arg, '--excluir')) !== null) {
+        $exclusiones = Cli::exclusiones($valor);
     } else {
         $rutas[] = $arg;
     }
 }
 if ($rutas === []) {
-    fwrite(STDERR, $uso);
-    exit(2);
+    Cli::usoIncorrecto($uso);
 }
 
 // Con --jsonl cada perfil se escribe en cuanto se lee la página, sin acumular: una carpeta de decenas de
@@ -68,12 +67,7 @@ $emitir = static function (array $datos) use ($exclusiones, $jsonl, &$salida, &$
 };
 
 // Una URL en la línea de comandos es un error de uso (como en los demás programas), no una página que no se pudo leer.
-foreach ($rutas as $ruta) {
-    if (Lote::esUrl($ruta)) {
-        fwrite(STDERR, "$ruta: esto no descarga páginas; guarda el HTML y pásame el archivo.\n");
-        exit(2);
-    }
-}
+Cli::sinUrls($rutas);
 
 // Una carpeta sin páginas es casi siempre una ruta equivocada: se avisa y cuenta como fallo, en vez de terminar en silencio con «[]».
 $archivos = [];
@@ -87,7 +81,7 @@ foreach ($rutas as $ruta) {
 }
 
 foreach ($archivos as $archivo) {
-    $html = is_file($archivo) ? file_get_contents($archivo) : false;
+    $html = Lote::leer($archivo);
     if ($html === false) {
         fwrite(STDERR, "$archivo: no se pudo leer\n");
         $fallos++;

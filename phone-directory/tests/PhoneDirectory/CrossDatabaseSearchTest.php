@@ -15,7 +15,7 @@ class CrossDatabaseSearchTest extends CrossDatabaseCase
     #[DataProvider('databases')]
     public function testSearchIsCaseInsensitiveAndLiteral(string $dsn, ?string $user, ?string $password): void
     {
-        $this->rawConnection($dsn, $user, $password);
+        self::emptyDatabase($dsn, $user, $password);
         $database = new PhoneDirectoryPDODatabase($dsn, $user, $password, Privacy::forOwner());
         $database->createTable();
         $database->insert(new PhoneDirectoryEntry('GARCÍA LÓPEZ, José', 'ES', 'Calle Mayor 12'));
@@ -34,7 +34,7 @@ class CrossDatabaseSearchTest extends CrossDatabaseCase
     #[DataProvider('databases')]
     public function testSearchForPhoneZeroMatchesOnlyThatPhone(string $dsn, ?string $user, ?string $password): void
     {
-        $this->rawConnection($dsn, $user, $password);
+        self::emptyDatabase($dsn, $user, $password);
         $database = new PhoneDirectoryPDODatabase($dsn, $user, $password, Privacy::forOwner());
         $database->createTable();
         $database->insert(new PhoneDirectoryEntry('SMITH, John', 'US', '1 Oak Avenue', '555-0100'));
@@ -51,7 +51,7 @@ class CrossDatabaseSearchTest extends CrossDatabaseCase
     #[DataProvider('databases')]
     public function testSurnameSoundSearch(string $dsn, ?string $user, ?string $password): void
     {
-        $this->rawConnection($dsn, $user, $password);
+        self::emptyDatabase($dsn, $user, $password);
         $database = new PhoneDirectoryPDODatabase($dsn, $user, $password, Privacy::forOwner());
         $database->createTable();
         $database->insert(new PhoneDirectoryEntry(fullName: 'Juan Valdez Ruiz', countryCode: 'MX', street: 'Calle Hidalgo 4', language: 'es'));
@@ -66,7 +66,7 @@ class CrossDatabaseSearchTest extends CrossDatabaseCase
     #[DataProvider('databases')]
     public function testAccentInsensitiveSearchIsConsistentAcrossDatabases(string $dsn, ?string $user, ?string $password): void
     {
-        $this->rawConnection($dsn, $user, $password);
+        self::emptyDatabase($dsn, $user, $password);
         $database = new PhoneDirectoryPDODatabase($dsn, $user, $password, Privacy::forOwner());
         $database->createTable();
         $database->insert(new PhoneDirectoryEntry('GARCÍA LÓPEZ, José', 'ES', 'Calle Mayor 12'));
@@ -79,13 +79,28 @@ class CrossDatabaseSearchTest extends CrossDatabaseCase
     #[DataProvider('databases')]
     public function testJuridicalEntityAccentInsensitiveSearch(string $dsn, ?string $user, ?string $password): void
     {
-        $this->rawConnection($dsn, $user, $password);
+        self::emptyDatabase($dsn, $user, $password);
         $database = new JuridicalEntityPDODatabase($dsn, $user, $password);
         $database->createTable();
         $database->insert(new JuridicalEntity(businessName: 'FARMACIA ÁGUILA', street: 'Avenida Sánchez 3'));
 
         $this->assertCount(1, $database->findByBusinessName('aguila'));
         $this->assertCount(1, $database->findByStreet('sanchez'));
+        $database->disconnect();
+    }
+
+    /** PostgreSQL mueve al final la fila que se actualiza: sin ORDER BY, el dueño recibía otra entrada que el visitante. */
+    #[DataProvider('databases')]
+    public function testAReusedPhoneGivesTheFirstEntryAlsoAfterUpdatingIt(string $dsn, ?string $user, ?string $password): void
+    {
+        self::emptyDatabase($dsn, $user, $password);
+        $database = new PhoneDirectoryPDODatabase($dsn, $user, $password, Privacy::forOwner());
+        $database->createTable();
+        $first = $database->insert(new PhoneDirectoryEntry('SMITH, John', 'US', '1 Oak Avenue', '555-0100'));
+        $database->insert(new PhoneDirectoryEntry('JONES, Ann', 'US', '2 Oak Avenue', '555-0100'));
+        $database->update(new PhoneDirectoryEntry('SMITH, John', 'US', '3 Oak Avenue', '555-0100', id: $first));
+
+        $this->assertSame($first, $database->findByPhone('555-0100')?->getId());
         $database->disconnect();
     }
 }

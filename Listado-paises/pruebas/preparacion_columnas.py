@@ -1,18 +1,16 @@
 """Pruebas de natalidad y columnas que arma preparar_datos (listado/preparacion/)."""
 import json
 import shutil
-import tempfile
 import unittest
-from pathlib import Path
 
 import historia_poblacion
-from listado.comun import ANIO_PIB_NOMINAL, ANIO_PIB_NOMINAL_MINIMO
+from listado.comun import ANIO_PIB_NOMINAL, ANIO_PIB_NOMINAL_MINIMO, filas_csv
 from listado.poblacion.nacimientos import ANIO_FIN
 from listado.preparacion.valores_por_anio import formato_millones, pib_nominal, ultimo_dato
 from listado.preparacion.constantes import FACTOR_NATALIDAD
 from listado.preparacion.lectores import leer_bm_api
 from listado.preparacion.natalidad import natalidad_pais
-from pruebas.ayudas import RUTAS, leer_csv, rutas_temporales
+from pruebas.ayudas import RUTAS, rutas_temporales
 
 
 class ColumnasPreparadas(unittest.TestCase):
@@ -25,9 +23,7 @@ class ColumnasPreparadas(unittest.TestCase):
         self.assertNotIn(fin + 1, natalidad_pais({fin + 1: 30.0}, {}))
 
     def test_la_api_del_banco_mundial_en_varias_paginas_se_rechaza(self):
-        carpeta = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, carpeta)
-        ruta = Path(carpeta) / "bm.json"
+        ruta = rutas_temporales(self).raiz / "bm.json"
         ruta.write_text(json.dumps([{"pages": 2}, []]), encoding="utf-8")
         with self.assertRaises(SystemExit):
             leer_bm_api(ruta)
@@ -69,6 +65,6 @@ class ColumnasPreparadas(unittest.TestCase):
                                 (RUTAS.natalidad, rutas.natalidad)):
             shutil.copy(origen, destino)
         historia_poblacion.main(rutas)
-        guardado = {f["codigo"]: f["poblacion_historica_acumulada"] for f in leer_csv(RUTAS.paises)}
-        calculado = {f["codigo"]: f["poblacion_historica_acumulada"] for f in leer_csv(rutas.paises)}
+        guardado = {f["codigo"]: f["poblacion_historica_acumulada"] for f in filas_csv(RUTAS.paises)}
+        calculado = {f["codigo"]: f["poblacion_historica_acumulada"] for f in filas_csv(rutas.paises)}
         self.assertEqual(guardado, calculado)

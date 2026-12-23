@@ -4,7 +4,7 @@
 import { suavizar, espejo } from '../../nucleo/trazos.js';
 import { oscurecer, aclarar, mezclar } from '../../nucleo/color.js';
 import { limitar, lerp } from '../../nucleo/numeros.js';
-import { S } from './peinados.js';
+import { S, raya } from './formas.js';
 export { BARBAS, BARBAS_ID } from './barbas.js';
 export { PEINADOS, PEINADOS_ID } from './peinados.js';
 export { TOCADOS, TOCADOS_ID } from './tocados.js';
@@ -54,16 +54,20 @@ export function rasgosRostro(G, piel) {
   const f = [];
   for (const s of [-1, 1]) {
     f.push(S(G.C(s * 0.42, 0.43, 0.15, 0.028), osc, { op: 0.8 }));
-    f.push(S(suavizar([G.P(s * 0.62, 0.36), G.P(s * 0.4, 0.34), G.P(s * 0.2, 0.355)], false), 'none', { stroke: oscurecer(piel, 0.5), sw: 1.6, op: 0.55, cap: 'round' }));
+    f.push(raya(G, [[s * 0.62, 0.36], [s * 0.4, 0.34], [s * 0.2, 0.355]], { stroke: oscurecer(piel, 0.5), sw: 1.6, op: 0.55, cap: 'round' }));
   }
-  f.push(S(suavizar([G.P(-0.06, 0.45), G.P(-0.1, 0.62), G.P(0, 0.67), G.P(0.1, 0.62), G.P(0.06, 0.45)], false), 'none', { stroke: suave, sw: 1.6, op: 0.7, cap: 'round' }));
-  f.push(S(suavizar([G.P(-0.2, 0.79), G.P(0, 0.815), G.P(0.2, 0.79)], false), 'none', { stroke: oscurecer(piel, 0.45), sw: 1.8, op: 0.75, cap: 'round' }));
+  f.push(raya(G, [[-0.06, 0.45], [-0.1, 0.62], [0, 0.67], [0.1, 0.62], [0.06, 0.45]], { stroke: suave, sw: 1.6, op: 0.7, cap: 'round' }));
+  f.push(raya(G, [[-0.2, 0.79], [0, 0.815], [0.2, 0.79]], { stroke: oscurecer(piel, 0.45), sw: 1.8, op: 0.75, cap: 'round' }));
   return f;
 }
 
 // ---------- Cabello ----------
 
-/** Atributos de volumen de un cabello para el sombreado: devuelve un color de brillo. */
+/**
+ * Color de brillo de un cabello.
+ * @deprecated Sin uso desde 2026-12: el volumen del pelo sale de los degradados de dibujo/pintor.js.
+ */
 export const brilloCabello = (c) => aclarar(c, 0.18);
 
+/** @deprecated Sin uso desde aquí (revisado en 2026-12): se importan de nucleo/color.js y nucleo/numeros.js. */
 export { mezclar, lerp };

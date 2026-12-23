@@ -5,7 +5,7 @@ Interruptores de función (feature flags) con opciones y dependencias, para dos 
 ## Stack
 - PHP 8.1 o más, sin Composer, sin base de datos, sin extensiones fuera de las del núcleo.
 - Todo el estado vive en archivos JSON dentro de `var/` (fuera de git).
-- PHPStan 2.1 nivel 6 sobre `src`, `bin` y `panel` (`phpstan.neon.dist`).
+- PHPStan 2.1 nivel 8 sobre `src`, `bin` y `panel` (`phpstan.neon.dist`).
 
 ## Arquitectura
 - `catalogo.json`: la fuente de verdad (65 funciones, 315 opciones, 380 interruptores). `FUNCIONES.md` sale de él con `bin/generar.php`; no se edita a mano.
@@ -16,7 +16,7 @@ Interruptores de función (feature flags) con opciones y dependencias, para dos 
 - `src/Usuarios.php`: usuarios del panel (`password_hash`, roles lector y editor, bloqueo tras 5 fallos en 15 minutos).
 - `src/RegistroJsonl.php` y `src/Ip.php`: registros de cambios y de accesos (rotan a los 5 MB) y enmascarado de la IP.
 - `src/Archivos.php`: carpeta, escritura atómica y bloqueo de los archivos de `var/`; las demás clases lo usan en vez de repetirlo.
-- `src/` es plano y cada archivo ronda las 100 líneas: las clases grandes se reparten en traits y clases chicas por tema (`Interruptores*`, `Usuarios*`, `Programados*`, `Escenas*`). `Interruptores.php` los carga; los consumidores solo cargan ese archivo y sus pruebas copian `src/*.php`. `src/todo.php` carga todo; el panel vive en `src/panel/`.
+- `src/` es plano y cada archivo ronda las 100 líneas: las clases grandes se reparten en traits y clases chicas por tema (`Interruptores*`, `Usuarios*`, `Programados*`, `Escenas*`). `Interruptores.php` los carga; los consumidores solo cargan ese archivo y sus pruebas copian `src/*.php`. `src/cargar-todo.php` carga todo; el panel vive en `src/panel/`.
 - Las pruebas se reparten por tema en `pruebas/casos/` y `pruebas/panel/`.
 - `panel/index.php` (solo arranca `src/panel/`): el panel (CSP sin scripts, CSRF, sesión que caduca).
 - `bin/estado.php` vuelca el estado efectivo en JSON para aplicaciones que no son PHP (ver `CONTRATO.md`).

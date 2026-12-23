@@ -3,20 +3,20 @@ import bisect
 
 ANIO_FIN = 2025
 # Natalidad sin dato del país, por épocas, según el Population Reference Bureau («How Many People
-# Have Ever Lived on Earth?»): (año en que termina la época, tasa). Desde 1750, B_DESDE_1750.
+# Have Ever Lived on Earth?»): (año en que termina la época, tasa). Desde 1750, NATALIDAD_DESDE_1750.
 EPOCAS = [(1, 0.080), (1650, 0.060), (1750, 0.050)]
-B_DESDE_1750 = 0.040
+NATALIDAD_DESDE_1750 = 0.040
 
 
 def natalidad_por_epoca(t):
     for fin, tasa in EPOCAS:
         if t < fin:
             return tasa
-    return B_DESDE_1750
+    return NATALIDAD_DESDE_1750
 
 
 def poblacion_en(anios, pobs, t):
-    """P(t) según la regla de la cabecera del módulo."""
+    """P(t) según la regla de la cabecera de historia_poblacion.py."""
     if t < anios[0]:
         return 0.0
     if t >= anios[-1]:

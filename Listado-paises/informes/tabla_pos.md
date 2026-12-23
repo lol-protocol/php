@@ -143,7 +143,7 @@
 | Mozambique | portugués; emakhuwa | estado | 61.7 | 20.5 | 2 | 5 | 5 | 1 545 443 | 2.4899 | 10 | no |  |
 | Sudán | árabe; árabe sudanés; inglés | estado | — | — | 2 | 5 | 5 | 1 042 020 | 0.6679 | 10 | no |  |
 | Yemen | árabe; árabe yemení | estado | — | — | 2 | 5 | 5 | 1 042 020 | 0.6679 | 10 | no |  |
-| Albania | albanés | estado | 97.7 | 85.9 | 3 | 3 | 3 | 20 475 | 0.0481 | 9 | no | Alfabetización alta |
+| Albania | albanés | estado | 97.7 | 85.9 | 3 | 3 | 3 | 20 475 | 0.0481 | 9 | no | Alfabetización casi universal |
 | Botsuana | setsuana; inglés | estado | — | 57.5 | 3 | 5 | 3 | 41 903 | 0.0004 | 9 | no | IP por inglés (mejor recurso listado). |
 | Ghana | twi; inglés | estado | 76.5 | 72.2 | 3 | 5 | 3 | 41 203 | 0.0003 | 9 | no | IP por inglés (mejor recurso listado). |
 | Kenia | suajili; inglés | estado | — | 35.0 | 3 | 5 | 3 | 40 789 | 0.0109 | 9 | no | IP por inglés (mejor recurso listado). |
@@ -211,4 +211,4 @@
 | República Democrática del Congo | lingala; francés; suajili; kikongo | estado | 65.7 | 19.7 | 2 | 5 | 1 | 0 | 0.0006 | 2 | sí | IP por francés (mejor recurso listado). |
 | Somalia | somalí; árabe | estado | 54.1 | 27.9 | 2 | 5 | 1 | 0 | 0.0056 | 2 | sí | IP por árabe (mejor recurso listado). Alfabetización baja |
 | República Centroafricana | sango; francés | estado | 42.4 | 13.8 | 1 | 5 | 1 | 0 | 0.0005 | 1 | sí | IP por francés (mejor recurso listado). Alfabetización muy baja |
-| Sudán del Sur | árabe juba; inglés | estado | — | — | 1 | 5 | 1 | 0 | — | 1 | sí | IP por inglés (mejor recurso listado). Alfabetización muy baja |
+| Sudán del Sur | árabe juba; inglés | estado | — | — | 1 | 5 | 1 | 0 | — | 1 | sí | IP por inglés (mejor recurso listado). |

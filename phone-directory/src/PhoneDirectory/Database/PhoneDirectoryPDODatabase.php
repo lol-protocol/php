@@ -8,7 +8,6 @@ use PhoneDirectory\Entity\PhoneDirectoryEntry;
 
 /**
  * @extends EntityPDODatabase<PhoneDirectoryEntry>
- * @phpstan-import-type Row from EntityPDODatabase
  * @phpstan-import-type SqlParams from EntityPDODatabase
  */
 class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirectoryDatabaseInterface
@@ -34,11 +33,8 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
     protected function backfillColumns(): void
     {
         $this->executeWithBackfill(PhoneDirectoryTable::BACKFILL_SELECT, PhoneDirectoryTable::BACKFILL_UPDATE, function (array $row) {
-            $entry = new PhoneDirectoryEntry(
-                fullName: $row['full_name'],
-                countryCode: $this->getDefaultCountryCode(),
-                street: $row['street']
-            );
+            $entry = $this->rowToEntity($row);
+
             return $this->surnameKeyParams($entry) + $this->foldedSearchParams($entry) + [':id' => $row['id']];
         });
     }
@@ -70,7 +66,7 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
     public function findById(int $id): ?PhoneDirectoryEntry
     {
         $row = $this->findOneById($id);
-        $entry = $row ? $this->rowToEntry($row) : null;
+        $entry = $row ? $this->rowToEntity($row) : null;
 
         if ($entry === null || !$this->privacy->allows($entry)) {
             return null;
@@ -87,20 +83,6 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
     {
         $this->validateEntityId($entry->getId());
 
-        $stmt = $this->connection()->prepare(PhoneDirectoryTable::UPDATE);
-        $stmt->execute($this->entryParams($entry) + [':id' => $entry->getId()]);
-
-        return $stmt->rowCount() > 0;
-    }
-
-    public function delete(int $id): bool
-    {
-        return $this->deleteById($id);
-    }
-
-    /** @param Row $row */
-    protected function rowToEntity(array $row): PhoneDirectoryEntry
-    {
-        return $this->rowToEntry($row);
+        return $this->changeRow(PhoneDirectoryTable::UPDATE, $this->entryParams($entry) + [':id' => $entry->getId()]);
     }
 }

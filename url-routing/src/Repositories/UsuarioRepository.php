@@ -45,6 +45,6 @@ final class UsuarioRepository extends Repository
             [$usuarioId]
         );
 
-        return array_map(static fn(array $r) => ['principal' => (bool)$r['principal']] + $r, $rows);
+        return array_map(self::conBooleano('principal'), $rows);
     }
 }

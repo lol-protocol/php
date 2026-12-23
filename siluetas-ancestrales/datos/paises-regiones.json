@@ -131,7 +131,7 @@
     "MR": {"regiones": ["africa-sahel", "africa-norte"], "etnias": ["tuareg", "bereber", "arabe"]},
     "MT": {"regiones": ["europa-campesina", "europa-xix", "europa-moderna", "roma"], "etnias": ["europeo-mediterraneo", "maltes"]},
     "MU": {"regiones": ["africa-este-sur"], "etnias": ["indio-subcontinente", "malgache", "criollo-isleno"]},
-    "MV": {"regiones": ["asia-sur"], "etnias": ["indio-subcontinente"]},
+    "MV": {"regiones": ["asia-sur-regional", "asia-sur"], "etnias": ["maldivo"]},
     "MW": {"regiones": ["africa-este-sur"], "etnias": ["zulu", "xhosa"]},
     "MX": {"regiones": ["mexico-regional", "mesoamerica", "latinoamerica-moderna"], "etnias": ["mexicano-mestizo", "nahua", "zapoteca", "maya", "purepecha", "raramuri", "wixarika"]},
     "MY": {"regiones": ["sudeste-asiatico", "sudeste-regional"], "etnias": ["malayo-indonesio", "chino-han"]},

@@ -43,14 +43,18 @@ function leerArgumentos(array $argv): array
 {
     $carpetaDeInterruptores = null;
     $destino = CARPETA_PIEZAS;
-    foreach ($argv as $argumento) {
-        if (str_starts_with($argumento, '--interruptores=')) {
-            $carpetaDeInterruptores = substr($argumento, strlen('--interruptores='));
-        } elseif (str_starts_with($argumento, '--destino=')) {
-            $destino = rtrim(substr($argumento, strlen('--destino=')), '/');
+    $comprobando = false;
+    foreach (array_slice($argv, 1) as $argumento) {
+        if ($argumento === '--comprobar') {
+            $comprobando = true;
+        } elseif (($valor = valorDeOpcion($argumento, 'interruptores')) !== null) {
+            $carpetaDeInterruptores = $valor;
+        } elseif (($valor = valorDeOpcion($argumento, 'destino')) !== null) {
+            $destino = rtrim($valor, '/');
+        } else {
+            throw argumentoDesconocido($argumento);
         }
     }
-    $comprobando = in_array('--comprobar', $argv, true);
     if ($carpetaDeInterruptores === '' || $destino === '') {
         throw new InvalidArgumentException("--interruptores y --destino necesitan una carpeta: --interruptores=../interruptores --destino=/ruta");
     }
@@ -72,7 +76,7 @@ function comprobarPiezas(array $archivos): int
 {
     $diferencias = diferenciasConLoGuardado($archivos);
     foreach ($diferencias as $diferencia) {
-        fwrite(STDERR, "ERROR  $diferencia\n");
+        avisarError($diferencia);
     }
     if ($diferencias !== []) {
         fwrite(STDERR, "Corre: php citas-pos/bin/render.php\n");
@@ -88,8 +92,7 @@ function main(array $argv): int
     try {
         $opciones = leerArgumentos($argv);
     } catch (InvalidArgumentException $error) {
-        fwrite(STDERR, 'ERROR  ' . $error->getMessage() . "\n");
-        return 2;
+        return salirConError($error, 2);
     }
     $destino = $opciones['destino'];
     // Los canales se leen antes de generar o escribir nada: un interruptor ilegible no deja el destino a medias.
@@ -98,7 +101,7 @@ function main(array $argv): int
         try {
             $canales = canalesActivosDeInterruptores($opciones['interruptores']);
         } catch (Throwable $error) {
-            fwrite(STDERR, 'ERROR  --interruptores: ' . $error->getMessage() . "\n");
+            avisarError('--interruptores: ' . $error->getMessage());
             return 2;
         }
     }
@@ -110,8 +113,7 @@ function main(array $argv): int
             $archivos = filtrarPorCanales($archivos, $canales);
         }
     } catch (RuntimeException $error) {
-        fwrite(STDERR, 'ERROR ' . $error->getMessage() . "\n");
-        return 1;
+        return salirConError($error);
     }
     if ($pendientes !== []) {
         echo 'Sin generar, falta su revisión en datos/dinamicos/revisiones.csv: ' . implode(', ', $pendientes) . ".\n";

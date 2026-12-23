@@ -4,11 +4,10 @@ import { suavizar, poligono } from '../../nucleo/trazos.js';
 import { lerp } from '../../nucleo/numeros.js';
 import { oscurecer, aclarar } from '../../nucleo/color.js';
 import { yLargo } from './medidas.js';
-import { relleno, parte, linea } from './formas.js';
+import { boton, linea, parte, pliegues, relleno } from './formas.js';
 import { perfilVestido } from './torso.js';
 import { mangas } from './mangas.js';
 import { adornosTorso } from './adornos.js';
-import { pliegues } from './formas.js';
 
 /** Ribete del frente, botones, pliegues y bordado del borde. `gapA`/`gapB`: separación del frente arriba y abajo. */
 function detallesDeFrente(M, p, k, per, gapA, gapB) {
@@ -21,11 +20,10 @@ function detallesDeFrente(M, p, k, per, gapA, gapB) {
   if (p.botones) {
     for (let i = 0; i < p.botones; i++) {
       const yy = lerp(y.pecho + H * 0.06, Math.min(per.yBajo - H * 0.03, y.cintura + H * 0.08), i / Math.max(1, p.botones - 1));
-      det.push({ d: suavizar([[cx - 3.2, yy], [cx, yy + 3.2], [cx + 3.2, yy], [cx, yy - 3.2]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4),
-        sw: 0.8 });
+      det.push(boton(cx, yy, 3.2, k.detalle));
     }
   }
-  if (p.pliegues) det.push(...pliegues(M, prof.map(([x, yy]) => [x, yy]), y.cintura + H * 0.03, per.yBajo, p.pliegues, k.principal));
+  if (p.pliegues) det.push(...pliegues(M, prof, y.cintura + H * 0.03, per.yBajo, p.pliegues, k.principal));
   if (p.bordadoBorde) {
     for (const s of [1, -1]) det.push(linea(`M${cx + s * (gapA + 4)} ${y.hombro + H * 0.03}L${cx + s * (gapB + 4)} ${per.yBajo - 3}`, k.detalle, 1.3, 0.9, { dash: '2 3' }));
   }

@@ -23,6 +23,7 @@ import sys
 from pathlib import Path
 
 from etiquetador.idiomas import IDIOMAS, idioma as buscar_idioma
+from etiquetador.linea_de_comandos import agregar_idioma
 
 # Los del español, que es el idioma por omisión.
 REPOSITORIO = IDIOMAS["spa"].repositorio
@@ -75,6 +76,11 @@ def carpeta_extra(destino, treebank):
     return Path(destino) / treebank.corpus
 
 
+def _fuentes(destino, idioma):
+    """[(fuente, carpeta)]: el corpus principal del idioma y cada treebank extra, con dónde queda."""
+    return [(idioma, Path(destino))] + [(t, carpeta_extra(destino, t)) for t in idioma.extra]
+
+
 def _clonar(destino, fuente):
     """Clona `fuente` (Idioma o Treebank) en `destino`, en su versión, y comprueba el commit."""
     destino = Path(destino)
@@ -95,17 +101,20 @@ def _clonar(destino, fuente):
 
 def bajar(destino, idioma=None):
     idioma = idioma or IDIOMAS["spa"]
-    _clonar(destino, idioma)
-    for treebank in idioma.extra:
-        _clonar(carpeta_extra(destino, treebank), treebank)
+    for fuente, carpeta in _fuentes(destino, idioma):
+        _clonar(carpeta, fuente)
 
 
 def comprobar_idioma(destino, idioma, manifiesto=MANIFIESTO):
     """Errores del corpus principal del idioma y de sus treebanks extra (vacía si todo coincide)."""
-    errores = comprobar(destino, manifiesto, idioma.archivos)
-    for treebank in idioma.extra:
-        errores += comprobar(carpeta_extra(destino, treebank), manifiesto, treebank.archivos)
-    return errores
+    return [e for fuente, carpeta in _fuentes(destino, idioma) for e in comprobar(carpeta, manifiesto, fuente.archivos)]
+
+
+def exigir_corpus(destino, idioma):
+    """Termina el script si el corpus del idioma, o alguno de sus treebanks extra, no es el fijado."""
+    errores = comprobar_idioma(destino, idioma)
+    if errores:
+        sys.exit("El corpus no es el fijado en fuentes.sha256:\n" + "\n".join(errores))
 
 
 def escribir_manifiesto(destino, idioma, manifiesto=MANIFIESTO):
@@ -121,7 +130,7 @@ def escribir_manifiesto(destino, idioma, manifiesto=MANIFIESTO):
             general.append(linea)
         elif linea.strip():
             bloques[actual].append(linea)
-    for fuente, carpeta in [(idioma, Path(destino))] + [(t, carpeta_extra(destino, t)) for t in idioma.extra]:
+    for fuente, carpeta in _fuentes(destino, idioma):
         bloques[fuente.corpus] = [
             f"# {fuente.corpus}, versión {fuente.version} (commit {fuente.commit}), {fuente.licencia}."
         ] + [f"{sha256(carpeta / n)}  {n}" for n in sorted(fuente.archivos)]
@@ -133,7 +142,7 @@ def escribir_manifiesto(destino, idioma, manifiesto=MANIFIESTO):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--destino", required=True, help="carpeta donde queda el corpus")
-    ap.add_argument("--idioma", default="spa", choices=sorted(IDIOMAS), help="código ISO 639-3 (spa por omisión)")
+    agregar_idioma(ap)
     ap.add_argument("--escribir-manifiesto", action="store_true", help="reescribe en fuentes.sha256 las líneas del idioma")
     args = ap.parse_args(argv)
     idioma = buscar_idioma(args.idioma)

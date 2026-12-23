@@ -39,6 +39,14 @@ DESTINO="${DESTINO:-/var/www/cobros}"
 _exigir rsync rsync
 _exigir tar tar
 
+# Carpetas que se pisan: con el destino dentro del origen el proyecto se copia dentro de si mismo, y con los respaldos
+# dentro del destino (o del origen) el .tar.gz, que trae el .env, quedaria en la carpeta desplegada. realpath -m
+# resuelve rutas relativas y enlaces aunque la carpeta no exista todavia.
+_dentro() { case "$(realpath -m -- "$1")/" in "$(realpath -m -- "$2")/"*) return 0 ;; esac; return 1; }
+_dentro "$DESTINO" "$ORIGEN" && _fallar "El destino ($DESTINO) esta dentro del proyecto que se copia ($ORIGEN)"
+_dentro "$RESPALDOS" "$DESTINO" && _fallar "Los respaldos ($RESPALDOS) no pueden quedar dentro del destino ($DESTINO)"
+_dentro "$RESPALDOS" "$ORIGEN" && _fallar "Los respaldos ($RESPALDOS) no pueden quedar dentro del proyecto que se copia ($ORIGEN)"
+
 # Lo que nunca se copia: el .env y datos/dinamicos/ (los respaldos y todo lo que genera la app) son del servidor,
 # y vendor/ se arma allí con composer.
 EXCLUIR=(--exclude=.git --exclude=/vendor --exclude=/.env --exclude=/datos/dinamicos --exclude=.phpunit.result.cache)

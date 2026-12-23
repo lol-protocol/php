@@ -8,8 +8,6 @@ use PhoneDirectory\SurnameKeys;
 /**
  * Las búsquedas de personas en PhoneDirectoryPDODatabase: por nombre, calle, teléfono, sonido del apellido, directorio
  * de origen, todas y por criterios. Todas devuelven solo lo que quien lee puede ver (queryShown).
- *
- * @phpstan-import-type Row from EntityPDODatabase
  */
 trait EntryFinders
 {
@@ -25,21 +23,11 @@ trait EntryFinders
         return $this->queryContaining('street_folded', $street, 'street, full_name', $limit, $offset);
     }
 
-    public function findByPhone(string $phone): ?PhoneDirectoryEntry
-    {
-        if (!$this->privacy->hidesLiving()) {
-            $row = $this->findOneByPhone($phone);
-            return $row ? $this->rowToEntry($row) : null;
-        }
-
-        // A number is reused from one edition to the next: the first row may be a hidden 1960 entry
-        // and the next an old one that may be shown.
-        return $this->queryShown('phone_number = :phone', [':phone' => $phone], 'id')[0] ?? null;
-    }
-
     /** @return list<PhoneDirectoryEntry> */
     public function findBySurnameSound(string $surname, ?string $language = null, ?int $limit = null, int $offset = 0): array
     {
+        // PersonName guarda el idioma en minúsculas.
+        $language = $language === null ? null : strtolower($language);
         $root = SurnameKeys::root($surname);
         $soundex = SurnameKeys::soundex($root);
         if ($soundex === null) {
@@ -78,16 +66,10 @@ trait EntryFinders
      */
     public function search(array $criteria, ?int $limit = null, int $offset = 0): array
     {
-        [$where, $params] = $this->buildSearchWhere($criteria, [
+        return $this->searchShown($criteria, [
             'name' => ['column' => 'full_name_folded', 'contains' => true, 'fold' => true],
             'street' => ['column' => 'street_folded', 'contains' => true, 'fold' => true],
             'phone' => ['column' => 'phone_number'],
-        ]);
-
-        if (empty($where)) {
-            return $this->getAll($limit, $offset);
-        }
-
-        return $this->queryShown(implode(' AND ', $where), $params, 'full_name', $limit, $offset);
+        ], 'full_name', $limit, $offset);
     }
 }

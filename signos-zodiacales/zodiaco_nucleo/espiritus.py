@@ -1,0 +1,105 @@
+"""Los 72 ángeles del Shem ha-Mephorash y los 72 demonios de la Goetia."""
+import re
+import unicodedata
+
+from .calendario import _es_entero
+from .datos import _copia, _posicion_de, cargar_datos, cargar_espiritus
+from .frases import _frase_de
+from .occidental import _signo_occidental, _signo_occidental_por_id
+from .tramos import _largos_de_tramos, _tramo_que_contiene, _tramos_del_signo
+
+# Cada uno se atribuye a un tramo de 5° del zodiaco tropical: seis por signo, desde Aries. Aquí cada signo se
+# parte en seis tramos de fechas casi iguales (los primeros se llevan el día que sobre en los signos de 31 o 32
+# días), los mismos todos los años. Un ángel y el demonio del mismo número comparten tramo.
+
+# Los 72 ángeles van de ocho en ocho en nueve coros, de los Serafines a los Ángeles.
+CHOROS = ("serafines", "querubines", "tronos", "dominaciones", "virtudes", "potestades", "principados",
+          "arcangeles", "angeles")
+TIPOS_DE_ESPIRITU = ("angel", "demonio")
+RANGOS = ("rey", "duque", "principe", "marques", "conde", "presidente", "caballero")
+
+
+def tramos_de_espiritus(id_signo, anio=None, datos=None):
+    """Los seis tramos de un signo occidental como [[mes, día] desde, [mes, día] hasta].
+
+    Los ángeles y demonios del signo son los seis números que empiezan en (posición del signo × 6 + 1):
+    Aries tiene del 1 al 6, Tauro del 7 al 12… Son los mismos todos los años: el 29/02 cuenta con el 28/02. El
+    parámetro `anio` está @deprecated desde 1.3.1: antes elegía el año de las fechas y ahora no cambia nada (se
+    sigue comprobando que sea un entero, para no romper quien lo pasaba).
+    """
+    if anio is not None and not _es_entero(anio):
+        raise TypeError(f"anio debe ser int, no {type(anio).__name__}")
+    datos = datos or cargar_datos()
+    return _tramos_del_signo(_signo_occidental_por_id(id_signo, datos), "tropical", _largos_de_tramos)
+
+
+def _espiritu_de_fecha(fecha, datos):
+    """(número 1–72, signo, [desde, hasta] del tramo) de una fecha, en el zodiaco tropical."""
+    signo = _signo_occidental(fecha, "tropical", datos)
+    tramos = _tramos_del_signo(signo, "tropical", _largos_de_tramos)
+    k = _tramo_que_contiene(fecha, tramos)
+    return _posicion_de(signo["id"], "occidental", datos) * 6 + k + 1, signo, tramos[k]
+
+
+def angel_de_fecha(fecha, datos=None):
+    """El ángel del Shem ha-Mephorash que rige una fecha (zodiaco tropical).
+
+    Devuelve {"angel": …, "signo": …, "coro": …, "tramo": [[mes, día], [mes, día]]}: el ángel y el signo son
+    los diccionarios de los datos, el coro es una de CHOROS y el tramo, las fechas de ese ángel (el 29/02 cuenta
+    con el 28/02). Las fechas son aproximadas, como las de los signos.
+    """
+    datos = datos or cargar_datos()
+    numero, signo, tramo = _espiritu_de_fecha(fecha, datos)
+    return _copia({"angel": cargar_espiritus()["angeles"][numero - 1], "signo": signo,
+                   "coro": CHOROS[(numero - 1) // 8], "tramo": tramo})
+
+
+def demonio_de_fecha(fecha, datos=None):
+    """El demonio de la Goetia que se atribuye a una fecha: el del mismo número que su ángel.
+
+    Devuelve {"demonio": …, "signo": …, "tramo": [[mes, día], [mes, día]]}. Esa correspondencia es de la
+    esoterología moderna, no de los grimorios.
+    """
+    datos = datos or cargar_datos()
+    numero, signo, tramo = _espiritu_de_fecha(fecha, datos)
+    return _copia({"demonio": cargar_espiritus()["demonios"][numero - 1], "signo": signo, "tramo": tramo})
+
+
+def clave_de_nombre(nombre):
+    """El nombre sin mayúsculas, acentos, guiones ni espacios: «Nith-Haiah» y «nithhaiah» son la misma clave."""
+    if not isinstance(nombre, str):
+        raise TypeError(f"el nombre debe ser str, no {type(nombre).__name__}")
+    return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", nombre.lower()).encode("ascii", "ignore").decode())
+
+
+def espiritu_por_nombre(nombre):
+    """El ángel o el demonio que lleva ese nombre o una de sus grafías alternativas, o None si ninguno.
+
+    Devuelve {"tipo": "angel" | "demonio", "entrada": …}; «entrada» es el diccionario de los datos. La búsqueda
+    ignora mayúsculas, acentos, guiones y espacios. Las grafías alternativas están en el campo «alias» (la tabla
+    de Reuchlin escribe «Jelial» donde otros escriben «Jeliel»).
+    """
+    clave = clave_de_nombre(nombre)
+    if clave:
+        datos = cargar_espiritus()
+        for tipo, lista in (("angel", datos["angeles"]), ("demonio", datos["demonios"])):
+            for entrada in lista:
+                if clave in (clave_de_nombre(n) for n in [entrada["nombre"], *entrada.get("alias", [])]):
+                    return _copia({"tipo": tipo, "entrada": entrada})
+    return None
+
+
+def cualidades_de(tipo, numero, idioma):
+    """Las cualidades de un ángel o demonio en un idioma, en una frase: «Construcción, protección, nobleza».
+
+    tipo es "angel" o "demonio"; numero, de 1 a 72. Las cualidades salen del glosario de espiritus.json, así
+    que cada una se dice igual en todas las fichas.
+    """
+    if tipo not in TIPOS_DE_ESPIRITU:
+        raise ValueError(f"tipo debe ser uno de {TIPOS_DE_ESPIRITU}, no {tipo!r}")
+    if not _es_entero(numero):
+        raise TypeError(f"numero debe ser int, no {type(numero).__name__}")
+    if not 1 <= numero <= 72:
+        raise ValueError(f"numero debe estar entre 1 y 72, no {numero}")
+    esp = cargar_espiritus()
+    return _frase_de(esp["angeles" if tipo == "angel" else "demonios"], "numero", numero, idioma, [esp["cualidades"]], esp["terminos"], tipo)

@@ -33,7 +33,7 @@ test('flac.js re-exporta las mismas piezas de cada módulo', () => {
 
 test('los módulos internos exportan lo que otros módulos necesitan', () => {
   assert.equal(typeof Bits.Bits, 'function');
-  for (const k of ['planRice', 'residuo', 'mejorOrden']) assert.equal(typeof Rice[k], 'function', k);
+  for (const k of ['planRice', 'plegarSigno', 'residuo', 'mejorOrden']) assert.equal(typeof Rice[k], 'function', k);
   assert.equal(typeof Lpc.mejorLpc, 'function');
   assert.equal(typeof Lpc.PRECISION_LPC, 'number');
   for (const k of ['escribirSubtrama', 'utf8Numero']) assert.equal(typeof Subtrama[k], 'function', k);

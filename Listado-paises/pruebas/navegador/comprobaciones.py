@@ -1,11 +1,14 @@
 """Lo que se comprueba en vista.html, por tema. Cada función recibe la página, el manejador y lo esperado."""
+from listado.sugerencias.modelos import PUNTAJE_LIBERTAD
 from pruebas.navegador.esperados import plano
 
 
 def comprobar_carga(pagina, v, e, exigir):
     """La tabla completa, el mapa dibujado, el resumen y las regiones."""
+    exigir(pagina.locator("main #tabla").count() == 1, "la tabla no está dentro de <main>")
+    titulos = pagina.locator("#tabla thead button").all_text_contents()
+    exigir("Democracia (EIU)" in titulos, f"la democracia solo se ve en el mapa: {titulos}")
     total = e["total"]
-    # Carga: tabla completa, mapa dibujado, resumen y regiones.
     exigir(v.filas() == total, f"la tabla tiene {v.filas()} filas, se esperaban {total}")
     exigir(pagina.inner_text("#cuenta") == f"{total} de {total}", f"cuenta: {pagina.inner_text('#cuenta')!r}")
     formas = pagina.eval_on_selector_all("[data-codigo]", "els => new Set(els.filter(e => e.closest('svg'))"
@@ -14,6 +17,18 @@ def comprobar_carga(pagina, v, e, exigir):
     regiones = pagina.eval_on_selector_all("#region option", "os => os.slice(1).map(o => o.value)")
     exigir(sorted(regiones) == e["regiones"], f"regiones del filtro: {regiones}")
     exigir(f"{e['excluidos_gen'][0]} excluidos" in v.resumen(), f"resumen de genealogía: {v.resumen()!r}")
+
+
+def comprobar_cifras(pagina, v, e, exigir):
+    """La población con los mismos decimales que paises.csv, y ningún país con 0 nacidos."""
+    titulos = pagina.locator("#tabla thead button").all_text_contents()
+    columna = {t.split(" ")[0]: i for i, t in enumerate(titulos)}
+    codigos = v.codigos()
+    vista = {c: t.replace(".", "").replace(",", ".") for c, t in zip(codigos, v.columna(columna["Población"]))}
+    distintas = [(c, vista[c], p) for c, p in e["poblacion"].items() if vista[c] != p]
+    exigir(not distintas, f"población distinta de paises.csv en {len(distintas)}: {distintas[:3]}")
+    ceros = [c for c, t in zip(codigos, v.columna(columna["Nacidos"])) if not t.strip("0,")]
+    exigir(not ceros, f"países con 0 nacidos en la historia: {ceros}")
 
 
 def comprobar_orden(pagina, v, e, exigir):
@@ -27,6 +42,23 @@ def comprobar_orden(pagina, v, e, exigir):
     exigir(nombres == sorted(nombres, key=plano), f"orden por país: {nombres[:5]}…")
     pagina.click('#tabla thead button[data-clave="pais"]')
     exigir(v.nombres() == list(reversed(nombres)), "el segundo clic en «País» no invierte el orden")
+    # Con teclado: al ordenar se rehace el encabezado, y el foco debe seguir en el mismo botón.
+    pagina.focus('#tabla thead button[data-clave="idh"]')
+    pagina.keyboard.press("Enter")
+    foco = pagina.evaluate("document.activeElement.dataset.clave || document.activeElement.tagName")
+    exigir(foco == "idh", f"tras ordenar con el teclado, el foco queda en {foco}")
+    # Libertad: por su escala, no por el alfabeto; los países sin dato, al final.
+    pagina.click('#tabla thead button[data-clave="fh"]')
+    columna = pagina.locator("#tabla thead button").all_text_contents().index("Libertad (FH)")
+    estatus = list(dict.fromkeys(v.columna(columna)))
+    escala = sorted(PUNTAJE_LIBERTAD, key=PUNTAJE_LIBERTAD.get, reverse=True)
+    exigir(estatus == [*escala, "—"], f"orden por libertad: {estatus}")
+    # Las celdas vacías («—»), al final en los dos sentidos de cualquier columna; en Prioridad son los excluidos.
+    for i, clave in enumerate(pagina.eval_on_selector_all("#tabla thead button", "bs => bs.map(b => b.dataset.clave)")):
+        for sentido in ("primer", "segundo"):
+            pagina.click(f'#tabla thead button[data-clave="{clave}"]')
+            vacias = [t == "—" for t in v.columna(i)]
+            exigir(vacias == sorted(vacias), f"{sentido} clic en «{clave}»: hay celdas vacías antes que datos")
 
 
 def comprobar_busqueda_y_region(pagina, v, e, exigir):
@@ -38,9 +70,11 @@ def comprobar_busqueda_y_region(pagina, v, e, exigir):
     exigir("AD" in v.codigos(), "buscar «catalan» no encuentra Andorra (por su lengua)")
     v.escribir("#buscar", "zzzz")
     exigir(v.filas() == 0, "una búsqueda sin resultados deja filas")
+    exigir(pagina.is_visible("#sin-resultados"), "una búsqueda sin resultados no lo dice")
+    exigir(pagina.get_attribute("#cuenta", "role") == "status", "un lector de pantalla no anuncia la cuenta de países")
     v.escribir("#buscar", "")
+    exigir(not pagina.is_visible("#sin-resultados"), "el aviso de sin resultados se queda al borrar la búsqueda")
 
-    # Región.
     v.region("Europa")
     regiones_filas = v.columna(1)
     exigir(regiones_filas and set(regiones_filas) == {"Europa"}, f"filtro de región: {set(regiones_filas)}")
@@ -50,7 +84,6 @@ def comprobar_busqueda_y_region(pagina, v, e, exigir):
 def comprobar_escenarios(pagina, v, e, exigir):
     """Excluidos y escenarios, en los dos modos."""
     total = e["total"]
-    # Excluidos y escenarios, en los dos modos.
     for modo, excluidos, desvios in (("gen", e["excluidos_gen"], e["desvios_gen"]),
                                      ("pos", e["excluidos_pos"], e["desvios_pos"])):
         v.modo(modo)
@@ -74,6 +107,22 @@ def comprobar_escenarios(pagina, v, e, exigir):
     exigir("Lengua local" in titulos, f"el modo POS no muestra la lengua local: {titulos}")
 
 
+def comprobar_textos_del_escenario(pagina, v, e, exigir):
+    """La fórmula del tooltip y la regla de la bajada solo se muestran en el escenario al que corresponden."""
+    v.restablecer()
+    for modo in ("gen", "pos"):
+        v.modo(modo)
+        for i, nombre in enumerate(pagina.locator("#escenario option").all_text_contents()):
+            v.escenario(i)
+            bajada = pagina.inner_text("#bajada")
+            exigir(("Se excluye" in bajada) == (i == 0), f"[{modo}] escenario {i}: regla de la bajada: {bajada!r}")
+            exigir(i == 0 or nombre in bajada, f"[{modo}] escenario {i}: la bajada no lo nombra: {bajada!r}")
+            pagina.locator('svg [data-codigo="ES"]').first.dispatch_event("click")
+            indice = pagina.locator("#tip dd").first.text_content()
+            exigir(("×" in indice) == (i == 0), f"[{modo}] escenario {i}: fórmula del tooltip: {indice!r}")
+            pagina.click("h1")
+
+
 def comprobar_tooltip(pagina, v, e, exigir):
     """El tooltip del mapa y que la página no se desplace a lo ancho."""
     # Tooltip: al tocar un país en el mapa se fija y muestra la banda de nacidos; un clic afuera lo cierra.
@@ -84,7 +133,24 @@ def comprobar_tooltip(pagina, v, e, exigir):
     exigir("Nacidos en la historia" in texto and "–" in texto, f"el tooltip no muestra la banda: {texto!r}")
     pagina.click("h1")
     exigir(not pagina.is_visible("#tip"), "el tooltip no se cierra con un clic afuera")
+    pagina.locator('svg [data-codigo="MX"]').first.dispatch_event("click")
+    pagina.keyboard.press("Escape")
+    exigir(not pagina.is_visible("#tip"), "el tooltip no se cierra con Escape")
 
     # Sin desplazamiento horizontal de la página (la tabla se desplaza dentro de su caja).
     ancho = pagina.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
     exigir(ancho <= 0, f"la página se desplaza {ancho} px a lo ancho")
+
+
+def comprobar_volver_atras(pagina, v, e, exigir):
+    """Al volver con «atrás», los datos son los de los controles que repone el navegador."""
+    v.restablecer()
+    v.modo("pos")
+    v.escenario(1)
+    v.escribir("#buscar", "PERU")
+    antes = (v.resumen(), v.codigos())
+    pagina.goto("about:blank")
+    pagina.go_back()
+    marcado = pagina.eval_on_selector('input[name="modo"]:checked', "e => e.value")
+    exigir(marcado == "pos", f"el navegador no repuso el índice elegido, así que esto no prueba nada: {marcado}")
+    exigir((v.resumen(), v.codigos()) == antes, f"al volver atrás se ve {v.resumen()!r}, y antes {antes[0]!r}")

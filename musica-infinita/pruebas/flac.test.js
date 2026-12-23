@@ -42,6 +42,11 @@ function senal(n, bits, tipo, semilla) {
   return [L, R];
 }
 
+/** Los canales de 16 bits en coma flotante, de -1 a 1. */
+function aFlotante(canales) {
+  return canales.map(function (c) { return Float32Array.from(c, function (v) { return v / 32767; }); });
+}
+
 function idaYVuelta(canales, bits, frecuencia) {
   const c = new F.CodificadorFlac({ frecuencia: frecuencia || 48000, canales: canales.length, bits: bits, etiquetas: { TITLE: 'Prueba ñandú' } });
   c.agregarEnteros(canales);
@@ -116,7 +121,7 @@ test('ffmpeg lo decodifica igual, bit a bit', { skip: !hayFfmpeg && 'ffmpeg no e
     const archivo = path.join(dir, 'p.flac');
     fs.writeFileSync(archivo, r.bytes);
     const pcm = execFileSync('ffmpeg', ['-v', 'error', '-i', archivo, '-f', 's16le', '-']);
-    const esperado = Buffer.from(F.pcm([Float32Array.from(s[0], function (v) { return v / 32767; }), Float32Array.from(s[1], function (v) { return v / 32767; })], 16));
+    const esperado = Buffer.from(F.pcm(aFlotante(s), 16));
     assert.equal(pcm.length, esperado.length);
     assert.ok(pcm.equals(esperado));
   } finally {
@@ -192,13 +197,13 @@ test('LPC: ffmpeg lo decodifica bit a bit y el archivo pesa lo mismo o menos que
     const r = idaYVuelta(s, 16);
     const mio = path.join(dir, 'mio.flac');
     fs.writeFileSync(mio, r.bytes);
-    const esperado = Buffer.from(F.pcm([Float32Array.from(s[0], function (v) { return v / 32767; }), Float32Array.from(s[1], function (v) { return v / 32767; })], 16));
+    const esperado = Buffer.from(F.pcm(aFlotante(s), 16));
     const pcm = execFileSync('ffmpeg', ['-v', 'error', '-i', mio, '-f', 's16le', '-'], { maxBuffer: 1 << 28 });
     assert.equal(pcm.length, esperado.length);
     assert.ok(pcm.equals(esperado), 'ffmpeg decodifica algo distinto');
     // el mismo audio con el codificador de ffmpeg (nivel por omisión: LPC de orden 8, en bloques de 4096)
     const wav = path.join(dir, 'a.wav');
-    fs.writeFileSync(wav, F.wav([Float32Array.from(s[0], function (v) { return v / 32767; }), Float32Array.from(s[1], function (v) { return v / 32767; })], 48000, 16));
+    fs.writeFileSync(wav, F.wav(aFlotante(s), 48000, 16));
     const ref = path.join(dir, 'ref.flac');
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', wav, '-c:a', 'flac', '-compression_level', '5', ref]);
     const tamRef = fs.statSync(ref).size;

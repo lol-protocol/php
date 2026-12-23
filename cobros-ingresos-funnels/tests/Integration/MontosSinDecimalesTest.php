@@ -54,7 +54,7 @@ final class MontosSinDecimalesTest extends IntegracionTestCase
         self::assertTrue(\App\Dominio\ReglasDeBoleta::montoCubreLoYaCobrado(1.005, $boleta));
         self::assertFalse(\App\Dominio\ReglasDeBoleta::montoCubreLoYaCobrado(1.004, $boleta), 'una milesima por debajo de lo cobrado');
         self::assertNull(ReglasDeBoleta::errorDeLosCampos('Cuota', 1.505, '2026-01-01', '2026-02-01', 'KWD'));
-        self::assertNull(ReglasDeBoleta::errorDeLosCampos('Cuota', 0.001, '2026-01-01', '2026-02-01', 'KWD'), 'la unidad menor del dinar es la milesima');
+        self::assertNull(ReglasDeBoleta::errorDeLosCampos('Cuota', 0.011, '2026-01-01', '2026-02-01', 'KWD'), 'una milesima mas que el centavo');
         self::assertSame(
             'Completá todos los campos con un monto válido.',
             ReglasDeBoleta::errorDeLosCampos('Cuota', 0.001, '2026-01-01', '2026-02-01', 'USD'),
@@ -104,10 +104,14 @@ final class MontosSinDecimalesTest extends IntegracionTestCase
         self::assertStringContainsString('step="1"', $html);
         self::assertStringContainsString('max="999999999999"', $html);
 
+        $boleta = campo_monto(null, null, \App\Dominio\Dinero::UN_CENTAVO);
+        self::assertStringContainsString('min="0.011"', $boleta, 'una boleta pide mas de un centavo');
+        self::assertStringContainsString('step="0.001"', $boleta);
+
         $conDecimales = campo_monto('15.00', 'USD');
         self::assertStringContainsString('min="0.01"', $conDecimales);
         self::assertStringContainsString('step="0.01"', $conDecimales);
-        self::assertSame(campo_monto('15.00'), $conDecimales, 'sin moneda (o con una de dos decimales) es el campo de siempre');
+        self::assertStringContainsString('step="0.001"', campo_monto('15.00'), 'sin moneda deja escribir las milesimas de la mas fina');
     }
 
     public function testUnaBoletaEnYenesNoAdmiteCentavos(): void

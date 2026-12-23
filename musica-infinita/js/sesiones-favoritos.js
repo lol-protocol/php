@@ -8,17 +8,17 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { MAX, texto, sanearAjustes, sanearCanciones, sanearPistas, mismaConfiguracion, nuevoId } = enNode ? require('./sesiones-saneado.js') : raiz.SesionesSaneado;
+  const { MAX, limpiarTexto, sanearAjustes, sanearCanciones, sanearPistas, mismaConfiguracion, nuevoId } = enNode ? require('./sesiones-saneado.js') : raiz.SesionesSaneado;
 
   /** Un favorito saneado, o null si no sirve (sin id, sin semilla o con una versión que no es número). */
   function validarFavorito(f, opciones) {
     if (!f || typeof f !== 'object') return null;
-    const id = texto(f.id, 80);
-    const semilla = texto(f.semilla, MAX.semilla);
+    const id = limpiarTexto(f.id, 80);
+    const semilla = limpiarTexto(f.semilla, MAX.semilla);
     if (!id || !semilla) return null;
     return {
       id: id,
-      nombre: texto(f.nombre, MAX.nombre, 'Sin nombre'),
+      nombre: limpiarTexto(f.nombre, MAX.nombre, 'Sin nombre'),
       semilla: semilla,
       ajustes: sanearAjustes(f.ajustes, opciones),
       canciones: sanearCanciones(f.canciones),
@@ -58,7 +58,7 @@
   }
 
   function renombrarFavorito(lista, id, nombre) {
-    return lista.map(function (f) { return f.id === id ? Object.assign({}, f, { nombre: texto(nombre, MAX.nombre, f.nombre) }) : f; });
+    return lista.map(function (f) { return f.id === id ? Object.assign({}, f, { nombre: limpiarTexto(nombre, MAX.nombre, f.nombre) }) : f; });
   }
 
   /** Quita un favorito, y de las listas, sus apariciones (que ya no apuntan a nada). */

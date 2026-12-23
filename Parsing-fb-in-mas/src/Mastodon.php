@@ -30,14 +30,14 @@ final class Mastodon extends Analizador
 
     protected function extraer(array $d, ?string $url): array
     {
-        $titulo = $d['meta']['og:title'] ?? ($d['titulo'] ?? null);
+        $titulo = self::titulo($d);
         [$nombre] = self::nombreYUsuario($titulo, '[\w.]+@[\w.-]+');
         $usuario = $titulo !== null && preg_match(self::TITULO, $titulo, $m) === 1 ? $m[1] . '@' . $m[2] : null;
 
         return [
             'usuario' => $usuario,
             'nombre' => $nombre,
-            'descripcion' => $d['meta']['og:description'] ?? null,
+            'descripcion' => self::descripcion($d),
         ];
     }
 }

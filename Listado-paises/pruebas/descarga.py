@@ -46,6 +46,12 @@ class Descarga(unittest.TestCase):
         self.assertIn("uno.txt", str(error.exception))
         self.assertIn("viejo.xml", str(sobra.exception))
 
+    def test_un_archivo_que_quedo_de_otra_version_detiene_tambien_al_escribir_el_manifiesto(self):
+        manifiesto.sin_sobrantes({"uno.txt": "x"}, {"uno.txt": "url", "natalidad-bm.json": "url"})
+        with self.assertRaises(SystemExit) as error:
+            manifiesto.sin_sobrantes({"uno.txt": "x", "ud-stats/viejo.xml": "x"}, {"uno.txt": "url"})
+        self.assertIn("viejo.xml", str(error.exception))
+
     def test_los_archivos_sin_hash_no_entran_en_las_sumas(self):
         self.assertEqual(SIN_HASH, {"natalidad-bm.json"})
         (self.carpeta / "natalidad-bm.json").write_text("[]", encoding="utf-8")

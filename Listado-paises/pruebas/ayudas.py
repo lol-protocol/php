@@ -1,9 +1,9 @@
-"""Ayudas comunes de las pruebas: rutas del proyecto, rutas temporales y lectura y escritura de CSV."""
-import csv
+"""Ayudas comunes de las pruebas: rutas del proyecto, rutas temporales y escritura de CSV."""
 import shutil
 import tempfile
 from pathlib import Path
 
+from listado.comun import escribir_filas
 from listado.rutas import Rutas
 
 RUTAS = Rutas()
@@ -17,12 +17,15 @@ def rutas_temporales(prueba):
     rutas.crear_carpetas()
     return rutas
 
-def leer_csv(ruta):
-    with ruta.open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
+
+def proyecto_con_los_csv(prueba):
+    """Rutas temporales con una copia de los tres CSV que valida generar_tabla."""
+    rutas = rutas_temporales(prueba)
+    for nombre in ("paises", "paises_pos", "niveles_lenguas"):
+        shutil.copy(getattr(RUTAS, nombre), getattr(rutas, nombre))
+    return rutas
+
 
 def escribir_serie(ruta, filas, columnas=("codigo", "anio", "poblacion")):
-    with ruta.open("w", encoding="utf-8", newline="") as f:
-        escritor = csv.writer(f)
-        escritor.writerow(columnas)
-        escritor.writerows(filas)
+    """escribir_filas con las columnas de poblacion_larga.csv por defecto."""
+    escribir_filas(ruta, columnas, filas)

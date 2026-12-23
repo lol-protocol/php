@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dominio;
 
+use App\Nucleo\Database;
 use PDOException;
 
 /** Chequeos repetidos entre los distintos formularios de alta/edicion. */
@@ -58,6 +59,17 @@ final class Validacion
      * TEXT, asi que sin tope cabia cualquier cosa: un nombre o una ciudad de
      * 100.000 caracteres se guardaban sin queja.
      */
+    /** El mayor valor de una columna INTEGER de PostgreSQL, el tipo de todos los ids. */
+    public const ID_MAXIMO = 2147483647;
+
+    /** El id que dice $texto (un entero de 1 a ID_MAXIMO, con espacios alrededor o no), o null si no es un id. */
+    public static function idDesdeTexto(string $texto): ?int
+    {
+        $id = filter_var(trim($texto), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => self::ID_MAXIMO]]);
+
+        return $id === false ? null : $id;
+    }
+
     public const MAX_NOMBRE = 120;
     public const MAX_EMAIL = 254;
     public const MAX_CIUDAD = 100;
@@ -81,12 +93,15 @@ final class Validacion
         return null;
     }
 
-    /** true si $fecha es una fecha real en formato Y-m-d (rechaza "2026-02-30", texto suelto, etc.). */
+    /**
+     * true si $fecha es una fecha real en formato Y-m-d (rechaza "2026-02-30", texto suelto, etc.). El anio 0000
+     * tambien se rechaza: PHP lo da por bueno, pero PostgreSQL no lo tiene y la consulta terminaba en un 500.
+     */
     public static function fechaEsValida(string $fecha): bool
     {
-        $d = \DateTimeImmutable::createFromFormat('Y-m-d', $fecha);
+        $leida = \DateTimeImmutable::createFromFormat('Y-m-d', $fecha);
 
-        return $d !== false && $d->format('Y-m-d') === $fecha;
+        return $leida !== false && $leida->format('Y-m-d') === $fecha && $fecha >= '0001-01-01';
     }
 
     /**
@@ -113,7 +128,7 @@ final class Validacion
      */
     public static function mensajeDeConflicto(PDOException $e, string $entidad): string
     {
-        if (str_contains($e->getMessage(), 'unique')) {
+        if (Database::esValorRepetido($e)) {
             return "Ya existe un {$entidad} con ese email.";
         }
         if (str_contains($e->getMessage(), 'mayores de edad')) {

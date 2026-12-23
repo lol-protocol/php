@@ -16,30 +16,15 @@ viene. Para medir (evaluar_literario.py), `equivale` dice si la
 etiqueta que puso el modelo es la de Bosque para lo que Porttinari anotó de otro modo: el informe
 da las dos cifras, la estricta y la que no cuenta esas diferencias como error.
 """
+from .conllu import bloques, es_palabra
+
 PREPOSICIONES_INFINITIVO = frozenset({"de", "para", "a", "por", "sem", "até", "em", "ao", "pelo"})
 MILLONES = frozenset({"milhões", "milhão"})
 
 
 def leer(ruta):
     """Oraciones de un CoNLL-U como listas de [forma, upos, rasgos] (sin rangos ni nodos vacíos)."""
-    oraciones, actual = [], []
-    with open(ruta, encoding="utf-8") as f:
-        for linea in f:
-            linea = linea.rstrip("\n")
-            if not linea:
-                if actual:
-                    oraciones.append(actual)
-                actual = []
-                continue
-            if linea.startswith("#"):
-                continue
-            col = linea.split("\t")
-            if "-" in col[0] or "." in col[0]:
-                continue
-            actual.append([col[1], col[3], col[5]])
-    if actual:
-        oraciones.append(actual)
-    return oraciones
+    return [[[f[1], f[3], f[5]] for f in filas if es_palabra(f)] for _, filas in bloques(ruta)]
 
 
 def a_bosque(ruta):

@@ -1,12 +1,22 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .nvmrc	Pins Node 22, the version CI uses.	1	1	Otro			no	no		n/a	📄
-CHANGELOG.md	What changed, newest first, with the pull request that carries the details.	159	134	Markdown			no	no		n/a	📄
-README.md	What the module is, how to load the data from JavaScript or SQL, run the demo and the tests, the columns, the standards and the accessibility notes.	423	351	Markdown			no	no	💬🗃️🧪📏🔣⚠📄	n/a	📄🔣
+CHANGELOG.md	What changed, newest first, with the pull request that carries the details.	162	137	Markdown			no	no		n/a	📄
+README.md	What the module is, how to load the data from JavaScript or SQL, run the demo and the tests, the columns, the standards and the accessibility notes.	425	353	Markdown			no	no	💬🗃️🧪📏🔣⚠📄	n/a	📄🔣
 api_reference.json	Specification of a REST API over the schema (/formats, /formats/search, /countries/{code}/formats…). No server is included.	407	407	JSON			no	no		n/a	📄
 app/demo.css	Styles of the demo: light and dark colors, responsive grids (down to 320 px), right-to-left, print and reduced motion.	627	531	CSS		80	sí	no		sí	💬🧪📏
-app/demo.js	The demo page: its tabs, lists, filters, comparison, converter, language switch, copy-link button and address state.	791	647	JavaScript	Node 22	70	sí	no	🔍	sí	💬🧪📏🔣
+app/demo.js	Starts the demo page and joins its tabs, the address and the language.	102	83	JavaScript	Node 22	100	sí	no		sí	💬🧪
+app/demo/about-tab.js	The About tab of the demo: when the data changed and how many formats and countries there are.	21	16	JavaScript	Node 22	65	sí	no		no	💬📏
+app/demo/actions.js	"Saving a file made in the page and copying its address, with the ""Copy link"" button."	50	41	JavaScript	Node 22	100	sí	no		sí	💬🧪
+app/demo/compare-tab.js	The Compare tab of the demo: a table of the formats whose names contain the words typed.	47	37	JavaScript	Node 22	75	sí	no		no	💬
+app/demo/converter-tab.js	The Converter tab of the demo: two sheets compared and the closest sheets to the first.	104	86	JavaScript	Node 22	75	sí	no		no	💬
+app/demo/format-browser.js	The Browser tab of the demo: format cards, filters, order and the CSV download.	176	144	JavaScript	Node 22	55	sí	no		no	💬📏
+app/demo/language-select.js	The language picker, the starting language and the translation of the texts in the HTML.	38	29	JavaScript	Node 22	65	sí	no		no	💬📏
+app/demo/language.js	The words of the demo in its language: texts, plurals, numbers, countries and the lang marks of a fallback.	67	44	JavaScript	Node 22	100	sí	no		sí	💬🧪
+app/demo/lists.js	What the tabs share: selects, sheet choices, the filterable list of cards and the rows of a card.	94	67	JavaScript	Node 22	90	sí	no	🔍	sí	💬🧪🔣
+app/demo/page-state.js	Reads and restores the fields the address of the demo keeps.	36	26	JavaScript	Node 22	90	sí	no		sí	💬🧪📏
+app/demo/paper-browser.js	The Paper Types tab of the demo: paper cards and the table that combines them with a sheet size.	129	108	JavaScript	Node 22	55	sí	no		no	💬📏
 app/document-formats.js	The library: CSV loader and parser, FormatConverter, FormatSearcher, FormatValidator, FormatStatistics, DocumentGenerator, FormatBatchProcessor, LocalizationManager, BookMarginManager, ScreenDeviceManager and SpecificationManager.	1536	1102	JavaScript	Node 22	80	sí	no		sí	💬🧪📏
-app/index.html	The demo page: landmarks, five tabs, labelled fields and the script and style tags. No inline CSS or JavaScript.	235	211	HTML		70	sí	no	📄	sí	💬🧪📏🔣
+app/index.html	The demo page: landmarks, five tabs, labelled fields and the script and style tags. No inline CSS or JavaScript.	245	221	HTML		70	sí	no	📄	sí	💬🧪📏🔣
 app/tabs.js	The Tabs class: the WAI-ARIA tabs pattern (arrow keys, Home, End, reversed in right-to-left pages).	70	50	JavaScript	Node 22	100	sí	no		sí	💬🧪
 app/translations/ar.json	All the interface strings of the demo in Arabic, with the plural forms Arabic uses.	228	228	JSON			no	no		n/a	📄
 app/translations/bg.json	All the interface strings of the demo in Bulgarian, with the plural forms Bulgarian uses.	218	218	JSON			no	no		n/a	📄
@@ -106,7 +116,7 @@ src/validator.js	FormatValidator: does a width and height match a catalog format
 tests/coherence.test.js	Checks the pieces agree: importer and schema, importer and library, API examples, file names, .nvmrc, taglines, the manifest.	240	205	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
 tests/data.test.js	Checks every CSV: fields per row, duplicates, mm against inches, device arithmetic, folds, equivalences, standards.	324	270	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
 tests/database_check.php	Checks the imported database against the CSV files: every catalog row is there with its size and nothing else, the views keep every row, and technical and product specifications are complete.	99	73	PHP		100	sí	no		es prueba	💬🧪
-tests/demo.test.js	Checks the demo without a browser: labels, tabs, translation keys, plural forms, numbers and units, the Localization.md statistics.	288	246	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
+tests/demo.test.js	Checks the demo without a browser: labels, tabs, translation keys, plural forms, numbers and units, the Localization.md statistics.	295	252	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
 tests/docs.test.js	Checks that every JavaScript example in the README and docs/ is valid and only calls methods the library has.	128	109	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
 tests/library.test.js	Tests of the library: parsing, loading, converting, searching, validating, statistics, plurals, margins, devices and specifications.	720	615	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
 tests/pruebas_navegador.py	Opens the demo in Chromium and checks the 30 languages, Copy link, translated search, the converter's arrow in Arabic, the two Half Letter sheets and 320 px.	184	155	Python		55	no	no	✗✓	es prueba	🧪📏🔣

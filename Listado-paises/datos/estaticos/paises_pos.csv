@@ -1,6 +1,6 @@
 codigo,idioma_principal,indice_lectura,indice_pos,indice_pos_local,comentarios_pos
 AF,dari; pastún,1,5,5,Alfabetización muy baja
-AL,albanés,3,3,3,Alfabetización alta
+AL,albanés,3,3,3,Alfabetización casi universal
 DE,alemán,5,5,5,Mercado editorial grande
 AD,catalán; español,4,5,5,"Mercado pequeño; lee en catalán y español, dos mercados editoriales grandes"
 AO,portugués,2,5,5,Alfabetización baja
@@ -180,7 +180,7 @@ SO,somalí; árabe,2,5,1,IP por árabe (mejor recurso listado). Alfabetización 
 LK,cingalés; tamil; inglés,4,5,2,IP por inglés (mejor recurso listado).
 ZA,zulú; inglés; afrikáans; xhosa,4,5,3,IP por inglés (mejor recurso listado).
 SD,árabe; árabe sudanés; inglés,2,5,5,
-SS,árabe juba; inglés,1,5,1,IP por inglés (mejor recurso listado). Alfabetización muy baja
+SS,árabe juba; inglés,1,5,1,IP por inglés (mejor recurso listado).
 SE,sueco; inglés,5,5,4,IP por inglés (mejor recurso listado).
 CH,alemán; francés; italiano; romanche,5,5,5,
 SR,neerlandés; sranan tongo,3,5,5,

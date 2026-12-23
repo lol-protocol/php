@@ -12,9 +12,9 @@ class ModeloTest(unittest.TestCase):
 
     def test_reproduce_el_ejemplo_de_demotools(self):
         obtenido = modelo_ajuste.esperanzas_por_edad(50, 65.0, tuple(self.REFERENCIA))
-        for edad, (e, l) in self.REFERENCIA.items():
-            self.assertAlmostEqual(obtenido[edad][0], e, delta=0.01, msg=f"esperanza a los {edad}")
-            self.assertAlmostEqual(obtenido[edad][1], l, delta=0.0005, msg=f"supervivencia a los {edad}")
+        for edad, (esperanza, lx) in self.REFERENCIA.items():
+            self.assertAlmostEqual(obtenido[edad][0], esperanza, delta=0.01, msg=f"esperanza a los {edad}")
+            self.assertAlmostEqual(obtenido[edad][1], lx, delta=0.0005, msg=f"supervivencia a los {edad}")
 
     def test_k_hace_que_la_tabla_tenga_la_e0_pedida(self):
         for q5, e0 in ((0.05, 65.0), (0.4, 28.0), (0.01, 75.0), (0.2, 40.0)):
@@ -28,15 +28,15 @@ class ModeloTest(unittest.TestCase):
     def test_la_supervivencia_a_los_5_es_la_que_se_pidio(self):
         for q5 in (0.01, 0.1, 0.4):
             k = modelo_ajuste.resolver_k(q5, 40.0 if q5 > 0.05 else 70.0)
-            l, _ = modelo.tabla(q5, k)
-            self.assertAlmostEqual(l[modelo.EDADES.index(5)], 1 - q5, places=9)
+            lx, _ = modelo.tabla(q5, k)
+            self.assertAlmostEqual(lx[modelo.EDADES.index(5)], 1 - q5, places=9)
 
     def test_la_tabla_es_coherente(self):
-        l, e = modelo.tabla(0.1, modelo_ajuste.resolver_k(0.1, 50.0))
-        self.assertEqual(len(l), 24)
-        self.assertTrue(all(a > b for a, b in zip(l[:18], l[1:18])))   # hasta los 85 años, estrictamente
-        self.assertTrue(all(a >= b for a, b in zip(l, l[1:])))         # y nunca sube
-        vivos = [i for i in range(24) if l[i] > 0]   # a edades extremas la proporción puede llegar a 0
+        lx, e = modelo.tabla(0.1, modelo_ajuste.resolver_k(0.1, 50.0))
+        self.assertEqual(len(lx), 24)
+        self.assertTrue(all(a > b for a, b in zip(lx[:18], lx[1:18])))   # hasta los 85 años, estrictamente
+        self.assertTrue(all(a >= b for a, b in zip(lx, lx[1:])))         # y nunca sube
+        vivos = [i for i in range(24) if lx[i] > 0]   # a edades extremas la proporción puede llegar a 0
         self.assertGreaterEqual(len(vivos), 20)
         self.assertTrue(all(e[i] > 0 for i in vivos))
         edades = modelo.EDADES

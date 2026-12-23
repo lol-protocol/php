@@ -1,25 +1,17 @@
-import { after, test } from "node:test";
-import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { newPage, settle } from "./browser.js";
-import { app, skip, url } from "./env.js";
+// The tests live in leyes-comunes/tests/e2e-records.js; this file passes what is the module's own.
+import { after } from "node:test";
+import { defineRecords } from "../../../leyes-comunes/tests/e2e-records.js";
+import { app, url } from "./env.js";
 
 after(() => app.close());
 
-test("the comparison links each value to its source, and the export can include sources and history", { skip }, async () => {
-  const { page } = await newPage(app.browser);
-  await settle(page, url());
-  await page.locator('#lawsTableBody input[aria-label^="Select: Uganda"]').check();
-  await page.locator('#lawsTableBody input[aria-label^="Select: Kenya"]').check();
-  await page.click("#compareBtn");
-  assert.ok((await page.locator("#comparisonResults a.field-source").count()) >= 1, "at least one value shows its source");
-  await page.click("#closeComparison");
-
-  await page.check('input[name="region"][value="middle_east_africa"]');
-  await page.check("#exportExtra");
-  const [download] = await Promise.all([page.waitForEvent("download"), page.click("#exportBtn")]);
-  const text = readFileSync(await download.path(), "utf-8").replace(/^﻿/, "");
-  assert.match(text.split("\n")[0], /,field_sources,change_history$/);
-  assert.match(text, /: https?:\/\//);
-  await page.context().close();
+defineRecords({
+  app,
+  url,
+  twoChips: "region=europe&term=life-70",
+  columns: { hidden: "Author rights", kept: "Treaties" },
+  complete: "ug",
+  compare: ["Uganda", "Kenya"],
+  exportRegion: "middle_east_africa",
+  exportedSource: /: https?:\/\//,
 });

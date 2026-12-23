@@ -17,7 +17,7 @@ trait ProgramadosArchivo
     private function modificar(callable $cambio): void
     {
         Archivos::conBloqueo($this->ruta, 'los cambios programados', function () use ($cambio): void {
-            Archivos::escribirAtomico($this->ruta, Archivos::json($cambio($this->leer())));
+            Archivos::escribirAtomico($this->ruta, Archivos::aJson($cambio($this->leer())));
         });
     }
 }

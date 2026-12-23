@@ -2,6 +2,7 @@
 import unicodedata
 
 from listado.comun import filas_csv
+from listado.niveles import lenguas_de
 from listado.rutas import RUTAS
 from listado.sugerencias.desvios import desvios_por_pais
 from listado.tablas.escenarios import ESCENARIOS_GEN, ESCENARIOS_POS
@@ -19,7 +20,7 @@ def esperados():
     registros = []
     for c, f in paises.items():
         p = pos[c]
-        local = p["idioma_principal"].split(";")[0].strip()
+        local = lenguas_de(p)[0]
         registros.append({
             "c": c, "n": f["pais"], "r": f["region"], "ig": int(f["indice_genealogia"]),
             "io": int(f["indice_operabilidad"]), "il": int(p["indice_lectura"]), "ip": int(p["indice_pos"]),
@@ -32,6 +33,7 @@ def esperados():
     marcas = desvios_por_pais(registros)
     return {
         "total": len(registros),
+        "poblacion": {c: f["poblacion_millones"] for c, f in paises.items()},
         "regiones": sorted({d["r"] for d in registros}),
         "excluidos_gen": [sum(1 for d in registros if x(d)) for _, _, x in ESCENARIOS_GEN],
         "excluidos_pos": [sum(1 for d in registros if x(d)) for _, _, x in ESCENARIOS_POS],

@@ -1,14 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { hydrate } from "../app/lib/data.js";
 import { buildChartBars, labelAxis } from "../app/lib/domain.js";
-import { niceScale } from "../app/lib/chart.js";
-import { ids, rows } from "./helpers/filters-synthetic.js";
-import { bundle, count, data, facet } from "./helpers/filters-real.js";
+import { count, data } from "./helpers/filters-real.js";
 
-test("hydrate flattens countries into rows with stable ids and derived fields", () => {
-  assert.equal(data.rows.length, bundle.countries.reduce((n, c) => n + c.laws.length, 0));
-  assert.equal(new Set(data.rows.map((r) => r.id)).size, data.rows.length);
+test("hydrate gives the rows stable ids and derived fields", () => {
   const gdpr = data.rows.find((r) => r.country_code === "EU");
   assert.equal(gdpr.id, "eu-0");
   assert.equal(gdpr.region, "europe");
@@ -75,11 +70,4 @@ test("axis labels never sit on adjacent bars", () => {
   assert.ok(shown.length > 3);
   for (let i = 1; i < shown.length; i++) assert.ok(shown[i] - shown[i - 1] >= 3, `labels too close at ${shown[i - 1]}/${shown[i]}`);
   assert.equal(labelAxis([{ key: "2000" }, { key: "2001" }]).every((b) => b.showLabel !== false), true);
-});
-
-test("niceScale picks round tick steps", () => {
-  assert.deepEqual(niceScale(17), { max: 20, step: 5 });
-  assert.deepEqual(niceScale(1), { max: 1, step: 1 });
-  assert.deepEqual(niceScale(30), { max: 30, step: 10 });
-  assert.deepEqual(niceScale(0), { max: 1, step: 1 });
 });

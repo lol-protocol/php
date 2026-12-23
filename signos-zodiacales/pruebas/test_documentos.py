@@ -1,4 +1,7 @@
 """El README y el manifiesto.tsv de la carpeta."""
+import importlib
+import types
+
 from .apoyo import *  # noqa: F401,F403
 
 
@@ -38,8 +41,20 @@ class PruebasDelManifiesto(unittest.TestCase):
             filas = list(csv.DictReader(f, delimiter="\t"))
         nombrados = {fila["archivo"] for fila in filas}
         esperados = {p.relative_to(generar.RAIZ).as_posix()
-                     for patron in ("*.py", "datos/*.json", "php/src/*.php", "php/pruebas/*.php", "README.md", "CHANGELOG.md")
+                     for patron in ("*.py", "zodiaco_nucleo/*.py", "datos/*.json", "php/src/*.php", "php/pruebas/*.php", "README.md", "CHANGELOG.md")
                      for p in generar.RAIZ.glob(patron)}
         self.assertEqual(sorted(esperados - nombrados), [], "faltan en manifiesto.tsv: corre .github/scripts/manifiesto.py")
         self.assertEqual(sorted(n for n in nombrados if not (generar.RAIZ / n).exists()), [], "sobran en manifiesto.tsv")
         self.assertTrue(all(fila["descripcion"].strip() for fila in filas), "una fila sin descripción")
+
+
+class PruebasDeLaFachada(unittest.TestCase):
+    """zodiaco.py junta lo que hay en zodiaco_nucleo/."""
+
+    def test_la_fachada_ofrece_todo_lo_publico_de_cada_modulo(self):
+        for archivo in sorted((generar.RAIZ / "zodiaco_nucleo").glob("[!_]*.py")):
+            modulo = importlib.import_module(f"zodiaco_nucleo.{archivo.stem}")
+            propios = {n for n, v in vars(modulo).items() if not n.startswith("_") and not isinstance(v, types.ModuleType)}
+            propios -= {"Path", "lru_cache"}
+            faltan = sorted(n for n in propios if getattr(zodiaco, n, None) is not vars(modulo)[n])
+            self.assertEqual(faltan, [], f"zodiaco.py no importa esto de {archivo.name}")

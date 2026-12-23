@@ -224,6 +224,13 @@ igual(Zodiaco::tramosDeDecanatos($piscis), Zodiaco::tramosDeDecanatos($piscis, '
 igual(Zodiaco::tramosDeEspiritus('piscis'), Zodiaco::tramosDeEspiritus('piscis', 2024), 'tramosDeEspiritus ignora el año obsoleto');
 igual([[[2, 19], [2, 28]], [[3, 1], [3, 10]], [[3, 11], [3, 20]]], Zodiaco::tramosDeDecanatos($piscis), 'tramos de Piscis');
 
+// Las piezas que comparten los módulos del núcleo.
+igual([2, 29], SignosZodiacales\Nucleo\Calendario::mesDia(new DateTimeImmutable('2024-02-29', $utc)), 'Calendario::mesDia da [mes, día] sin ceros');
+igual([0, 11, null], [SignosZodiacales\Nucleo\Signos::posicion('occidental', 'aries'), SignosZodiacales\Nucleo\Signos::posicion('occidental', 'piscis'), SignosZodiacales\Nucleo\Signos::posicion('occidental', 'rata')], 'Signos::posicion busca solo entre los de su tipo');
+igual(0, SignosZodiacales\Nucleo\Signos::posicion('chino', 'rata'), 'Signos::posicion: la rata abre el zodiaco chino');
+lanza(fn () => Zodiaco::aniosDelAnimal('aries', 2000, 2030), 'aniosDelAnimal con un signo que no es un animal');
+lanza(fn () => Zodiaco::regentesDeDecanatos('rata'), 'regentesDeDecanatos con un signo que no es occidental');
+
 // Una clave que no está en ningún glosario lanza una excepción clara (antes se descartaba en silencio).
 $frase = new ReflectionMethod(SignosZodiacales\Nucleo\Frases::class, 'frase');
 lanza(fn () => $frase->invoke(null, ['inventada'], 'es', [[]], ['es' => ', ']), 'frase con una clave sin glosario');

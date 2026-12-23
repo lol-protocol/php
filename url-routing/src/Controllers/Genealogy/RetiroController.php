@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
-use App\Controllers\Genealogy\Retiro\Avisos;
+use App\Controllers\Concerns\ConFormularioPublico;
+use App\Controllers\Genealogy\Retiro\ErroresDelFormulario;
 use App\Repositories\Genealogy\RetiroRepository;
 use App\Support\Dominio\FiltroPedidos;
 use App\Support\Nucleo\Config;
 use App\Support\Nucleo\ServiceLocator;
 use App\Support\Nucleo\Textos;
-use App\Support\Web\FormularioPublico;
+use App\Support\Nucleo\Tiempo;
 
 /**
  * /r/{id}/ — anyone, with an account or without one, can ask for a page to be withdrawn: the
@@ -22,7 +23,8 @@ use App\Support\Web\FormularioPublico;
  */
 class RetiroController extends BaseController
 {
-    use Avisos;
+    use ConFormularioPublico;
+    use ErroresDelFormulario;
 
     /** A pedido a visitor may send per hour (RETIRO_MAX_POR_HORA). One hour is \App\Support\Seguridad\RateLimiter::VENTANA_MAXIMA, the longest window it remembers. */
     private const MAX_POR_HORA = 3;
@@ -34,59 +36,48 @@ class RetiroController extends BaseController
      */
     public function pedir(array $params = []): string
     {
-        $denegado = $this->exigirMetodo('GET', 'HEAD', 'POST');
+        $denegado = $this->exigirMetodoDeFormulario();
         if ($denegado !== null) {
             return $denegado;
         }
 
         $id = (string)($params['ruta'][0] ?? '');
-        $tipo = ctype_digit($id) ? ServiceLocator::getInstance()->getRouter()->typeForLength(strlen($id)) : null;
+        $tipo = ServiceLocator::getInstance()->getRouter()->typeForId($id);
         $repo = new RetiroRepository($this->db());
         if ($tipo === null || !$repo->existe($tipo, (int)$id)) {
             return $this->handleNotFound();
         }
 
-        $datos = ['tipo' => $tipo, 'id' => $id, 'motivos' => RetiroRepository::MOTIVOS, 'errores' => [], 'valores' => []];
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            return view('genealogy/retiro/pedir', $datos);
-        }
-        if (!$this->validateCsrfToken()) {
-            return $this->handleForbidden();
-        }
+        $valores = ['motivo' => $this->postString('motivo')] + $this->detalleYContacto();
 
-        if ($this->postString(FormularioPublico::CAMPO_TRAMPA) !== '') {
-            // A bot: the same answer a person gets, without storing anything or saying why.
-            log_info('pedido de retiro descartado: campo trampa', ['tipo' => $tipo, 'id' => (int)$id]);
-            $this->flash(Textos::t('retiro.flash.trampa'));
+        return $this->responderFormulario(
+            'genealogy/retiro/pedir',
+            ['tipo' => $tipo, 'id' => $id, 'motivos' => RetiroRepository::MOTIVOS],
+            $valores,
+            self::errores(...),
+            descartar: function () use ($tipo, $id): string {
+                log_info('pedido de retiro descartado: campo trampa', ['tipo' => $tipo, 'id' => (int)$id]);
+                return $this->redirectConAviso(Textos::t('retiro.flash.trampa'), enlace($tipo, $id));
+            },
+            recibir: fn(): string => $this->recibir($repo, $tipo, $id, $valores),
+        );
+    }
 
-            return $this->redirect(enlace($tipo, $id));
-        }
-
-        $valores = [
-            'motivo' => $this->postString('motivo'),
-            'detalle' => trim($this->postString('detalle')),
-            'contacto' => trim($this->postString('contacto')),
-        ];
-        $errores = self::errores($valores);
-        if ($errores !== []) {
-            http_response_code(422);
-            return view('genealogy/retiro/pedir', ['errores' => $errores, 'valores' => $valores] + $datos);
-        }
-
+    /** @param array{motivo: string, detalle: string, contacto: string} $valores */
+    private function recibir(RetiroRepository $repo, string $tipo, string $id, array $valores): string
+    {
         $titulo429 = Textos::t('error.429_pedidos');
         $sinCupo = $this->sinCupoPorHora('retiro', 'RETIRO_MAX_POR_HORA', self::MAX_POR_HORA, Textos::t('retiro.limite.hora'), $titulo429);
         if ($sinCupo !== null) {
             return $sinCupo;
         }
         if ($repo->pendientesDe($tipo, (int)$id) >= Config::getInt('RETIRO_MAX_PENDIENTES', self::MAX_PENDIENTES)) {
-            return $this->demasiados(Textos::t('retiro.limite.pagina'), 3600, $titulo429);
+            return $this->demasiados(Textos::t('retiro.limite.pagina'), Tiempo::HORA, $titulo429);
         }
 
         $numero = $repo->crear($tipo, (int)$id, $valores['motivo'], $valores['detalle'], $valores['contacto'], FiltroPedidos::marcas($valores['detalle']));
         // The number and the page only: never who asked nor what they wrote.
         log_info('pedido de retiro recibido', ['pedido' => $numero, 'tipo' => $tipo, 'id' => (int)$id]);
-        $this->flash(Textos::t('retiro.flash.ok', ['numero' => $numero, 'correo' => $valores['contacto']]));
-
-        return $this->redirect(enlace($tipo, $id));
+        return $this->redirectConAviso(Textos::t('retiro.flash.ok', ['numero' => $numero, 'correo' => $valores['contacto']]), enlace($tipo, $id));
     }
 }

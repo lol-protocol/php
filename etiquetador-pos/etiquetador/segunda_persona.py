@@ -20,6 +20,7 @@ vosotros desde el infinitivo), y los pronombres y posesivos de segunda persona. 
 tiene formas propias de segunda persona.
 """
 from collections import Counter, defaultdict
+from functools import partial
 
 PRONOMBRES = {
     "tú": "PRON", "ti": "PRON", "te": "PRON", "contigo": "PRON", "vos": "PRON",
@@ -49,6 +50,11 @@ def _desde_infinitivo(raiz, vocal):
     return formas
 
 
+def _es_rara(cuentas, forma):
+    """Si la forma sale menos de FRECUENCIA_PROPIA veces: entonces el modelo no la conoce lo bastante y conviene fijarla."""
+    return sum(cuentas[forma].values()) < FRECUENCIA_PROPIA
+
+
 def _contar_formas(oraciones):
     """{forma en minúsculas: Counter de etiquetas} para `oraciones` = [(palabras, etiquetas)]."""
     cuentas = defaultdict(Counter)
@@ -66,40 +72,42 @@ def _etiqueta_verbal(por_etiqueta):
     return "AUX" if por_etiqueta["AUX"] > por_etiqueta["VERB"] else "VERB"
 
 
-def generar(oraciones):
-    """{forma en minúsculas: "VERB" o "AUX"} para `oraciones` = [(palabras, etiquetas)]."""
+def _generar(oraciones, formas_de, pronombres):
+    """{forma en minúsculas: etiqueta}: las que `formas_de` saca de cada verbo del corpus, y los pronombres.
+
+    Solo las que el corpus casi no trae; si dos verbos dan la misma forma, vale el primero por orden alfabético.
+    """
     cuentas = _contar_formas(oraciones)
-
-    def rara(forma):
-        return sum(cuentas[forma].values()) < FRECUENCIA_PROPIA
-
     nuevas = {}
-
-    def poner(forma, etiqueta):
-        if forma not in nuevas and rara(forma):
-            nuevas[forma] = etiqueta
-
     for forma, por_etiqueta in sorted(cuentas.items()):
         etiqueta = _etiqueta_verbal(por_etiqueta)
         if etiqueta is None:
             continue
-        forma = forma.replace("ír", "ir")   # oír → oir, para la regla del infinitivo
-        if forma[-1:] in ("a", "e", "á") and not forma.endswith(("ar", "er", "ir")):
-            poner(forma + "s", etiqueta)
-        if len(forma) > 3 and forma.endswith("ió"):
-            poner(forma[:-2] + "iste", etiqueta)
-            poner(forma[:-2] + "istes", etiqueta)
-        elif len(forma) > 3 and forma.endswith("ó"):
-            poner(forma[:-1] + "aste", etiqueta)
-            poner(forma[:-1] + "astes", etiqueta)
-        for final, vocal in (("ar", "a"), ("er", "e"), ("ir", "i")):
-            if len(forma) > 2 and forma.endswith(final):
-                for nueva in _desde_infinitivo(forma[:-2], vocal):
-                    poner(nueva, etiqueta)
-    for forma, etiqueta in PRONOMBRES.items():
-        if rara(forma):
-            nuevas[forma] = etiqueta
+        for nueva in formas_de(forma):
+            if nueva not in nuevas and _es_rara(cuentas, nueva):
+                nuevas[nueva] = etiqueta
+    nuevas.update((forma, etiqueta) for forma, etiqueta in pronombres.items() if _es_rara(cuentas, forma))
     return dict(sorted(nuevas.items()))
+
+
+def _formas_espanol(forma):
+    """Formas de tú, vosotros y vos que salen de una forma verbal del corpus."""
+    forma = forma.replace("ír", "ir")   # oír → oir, para la regla del infinitivo
+    formas = []
+    if forma[-1:] in ("a", "e", "á") and not forma.endswith(("ar", "er", "ir")):
+        formas.append(forma + "s")
+    if len(forma) > 3 and forma.endswith("ió"):
+        formas += [forma[:-2] + "iste", forma[:-2] + "istes"]
+    elif len(forma) > 3 and forma.endswith("ó"):
+        formas += [forma[:-1] + "aste", forma[:-1] + "astes"]
+    if len(forma) > 2 and forma.endswith(("ar", "er", "ir")):
+        formas += _desde_infinitivo(forma[:-2], forma[-2])
+    return formas
+
+
+def generar(oraciones):
+    """{forma en minúsculas: "VERB" o "AUX"} (y pronombres) para `oraciones` = [(palabras, etiquetas)]."""
+    return _generar(oraciones, _formas_espanol, PRONOMBRES)
 
 
 PRONOMBRES_OTROS = {
@@ -160,21 +168,5 @@ def _formas_otro(codigo, forma):
 
 
 def generar_otro(codigo, oraciones):
-    """Como `generar`, para portugués, francés o alemán ({forma: "VERB" o "AUX"} y pronombres)."""
-    cuentas = _contar_formas(oraciones)
-
-    def rara(forma):
-        return sum(cuentas[forma].values()) < FRECUENCIA_PROPIA
-
-    nuevas = {}
-    for forma, por_etiqueta in sorted(cuentas.items()):
-        etiqueta = _etiqueta_verbal(por_etiqueta)
-        if etiqueta is None:
-            continue
-        for nueva in _formas_otro(codigo, forma):
-            if nueva not in nuevas and rara(nueva):
-                nuevas[nueva] = etiqueta
-    for forma, etiqueta in PRONOMBRES_OTROS.get(codigo, {}).items():
-        if rara(forma):
-            nuevas[forma] = etiqueta
-    return dict(sorted(nuevas.items()))
+    """Como `generar`, para portugués, francés o alemán."""
+    return _generar(oraciones, partial(_formas_otro, codigo), PRONOMBRES_OTROS.get(codigo, {}))

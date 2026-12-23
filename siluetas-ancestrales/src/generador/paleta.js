@@ -1,10 +1,12 @@
 // Paletas y colores de las prendas.
 
-import { hexAHsl, hexARgb, hslAHex, variar } from '../nucleo/color.js';
+import { esHex, hexAHsl, hexARgb, hslAHex, variar } from '../nucleo/color.js';
 import { crearAzar } from '../nucleo/azar.js';
 import { limitar } from '../nucleo/numeros.js';
 import { TINTES, TINTES_POR_ID } from '../../datos/catalogo/colores/tintes.js';
 import { disponible } from './consulta-catalogo.js';
+import { textoDeAnio } from '../nucleo/texto.js';
+import { validarOpciones } from './validacion.js';
 
 const distanciaColor = (a, b) => { const [r1, g1, b1] = hexARgb(a), [r2, g2, b2] = hexARgb(b); return (r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2; };
 
@@ -38,6 +40,8 @@ function tinteDe(ids, azar, anio) {
  * esquema: 'analogo' | 'complementario' | 'triada' | 'monocromo' | 'tierra' | 'festivo'.
  */
 export function generarPaleta({ esquema = 'analogo', semilla = 1, base } = {}) {
+  validarOpciones({ esquema });
+  if (base !== undefined && !esHex(base)) throw new Error(`Color base no válido: ${JSON.stringify(base)}. Debe ser #rrggbb.`);
   const azar = crearAzar(`paleta:${semilla}`);
   const h0 = base ? hexAHsl(base)[0] : azar.entre(0, 360);
   const s0 = azar.entre(0.35, 0.7), l0 = azar.entre(0.28, 0.5);
@@ -60,7 +64,7 @@ export function paletaDeAtuendo(a, azar, anio) {
   for (const [letra, lista] of Object.entries(a.paleta)) {
     const t = tinteDe(lista, azar, anio);
     p[letra] = t.hex; nombres[letra] = t.nombre; ids[letra] = t.id;
-    if (t.sustituye) avisos.push(`El tinte «${t.sustituye.nombre}» no existía en el año ${anio}: se usó «${t.nombre}», el más parecido de su época.`);
+    if (t.sustituye) avisos.push(`El tinte «${t.sustituye.nombre}» no existía en el año ${textoDeAnio(anio)}: se usó «${t.nombre}», el más parecido de su época.`);
   }
   return { colores: p, nombres, ids, avisos };
 }

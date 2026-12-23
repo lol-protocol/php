@@ -7,7 +7,7 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { Bits, unir } = enNode ? require('./flac-bits.js') : raiz.FlacBits;
+  const { Bits, exigirCanales, unir } = enNode ? require('./flac-bits.js') : raiz.FlacBits;
   const { crc8, crc16, Md5 } = enNode ? require('./flac-hash.js') : raiz.FlacHash;
   const { mejorOrden } = enNode ? require('./flac-rice.js') : raiz.FlacRice;
   const { escribirSubtrama, utf8Numero, CODIGO_FRECUENCIA, CODIGO_BITS } = enNode ? require('./flac-subtrama.js') : raiz.FlacSubtrama;
@@ -209,6 +209,7 @@
 
   /** Codifica de una vez: canales = [Float32Array, ...]. Devuelve un Uint8Array. */
   function codificar(canales, opciones) {
+    exigirCanales(canales);
     const c = new CodificadorFlac(Object.assign({ canales: canales.length }, opciones));
     c.agregar(canales);
     return unir(c.terminar());

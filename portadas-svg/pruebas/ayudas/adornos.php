@@ -13,8 +13,7 @@ declare(strict_types=1);
  */
 function adornos(string $cuerpo): array
 {
-    $doc = new DOMDocument();
-    verdadero($doc->loadXML('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">' . $cuerpo . '</svg>'), 'el dibujo no es XML válido');
+    $doc = documentoDeDibujo($cuerpo);
 
     $adornos = [];
     foreach ($doc->getElementsByTagName('line') as $linea) {

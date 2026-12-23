@@ -4,19 +4,21 @@
 import { crearAzar } from '../nucleo/azar.js';
 import { PIELES, CABELLOS } from '../../datos/catalogo/colores/pieles-cabellos.js';
 import { TINTES, TINTES_POR_ID } from '../../datos/catalogo/colores/tintes.js';
-import { PRENDAS, PRENDAS_POR_ID } from '../../datos/catalogo/prendas/index.js';
+import { PRENDAS } from '../../datos/catalogo/prendas/index.js';
 import { ATUENDOS, REGIONES } from '../../datos/catalogo/atuendos/index.js';
 import { ETNIAS } from '../../datos/catalogo/etnias/index.js';
 import { distribucionColor, catalogoColores, muestrearColor, muestrearColorLibre } from '../../datos/catalogo/colores/distribucion.js';
 import { perfilDe, PERFILES } from '../../datos/catalogo/colores/perfiles.js';
 import { CORPULENCIAS, POSTURAS, POSE_FIRME, poseAleatoria, medidas } from '../figura/cuerpo/cuerpo.js';
 import { renderizar } from '../dibujo/renderizar.js';
+import { redondear } from '../nucleo/numeros.js';
+import { enumerar, textoDeAnio, textoDeEpoca } from '../nucleo/texto.js';
 import { validarOpciones } from './validacion.js';
 import { elegirAtuendo } from './seleccion-atuendo.js';
 import { armarVestuario } from './vestuario.js';
 import { armarCabeza } from './cabeza-persona.js';
 import { armarCuerpo } from './cuerpo-persona.js';
-import { SEXOS, edadAleatoria, elegirCabello, elegirPiel } from './rasgos-persona.js';
+import { edadAleatoria, elegirCabello, elegirPiel, quienEs } from './rasgos-persona.js';
 import { menorConfianza, normalizarEtnia } from './etnia-persona.js';
 import { generarRopaNueva } from './ropa-nueva.js';
 export { buscarAtuendos, edadesDe, listarCatalogo, listarRegiones } from './consulta-catalogo.js';
@@ -26,12 +28,12 @@ export { generarRopaNueva } from './ropa-nueva.js';
 /** Agrega a `estimaciones` lo que se dedujo de la etnia (piel, cabello, estatura, complexión y barba). */
 function estimarPorEtnia({ opc, etnia, sexo, edad, anio, cuerpo, barbaId }, estimaciones) {
   if (!etnia) return;
-    const nombres = etnia.map((x) => x.e.nombre).join(' y ');
-    if (!opc.piel) estimaciones.push(`Piel: ${etnia.length > 1 ? `promedio de ${nombres}` : `rango habitual de ${nombres}`}, con variación individual.`);
-    if (!opc.cabello) estimaciones.push(`Cabello: color habitual de ${nombres}${edad > 45 ? ', con canas según la edad' : ''}.`);
-    if (opc.altura === undefined) estimaciones.push(`Estatura: unos ${Math.round(medidas(cuerpo).cm)} cm, estimada con el promedio de ${nombres}, la edad${anio !== undefined ? ' y el año' : ''}.`);
-    if (!opc.corpulencia) estimaciones.push(`Complexión: ${cuerpo.corpulencia}, la más frecuente en ${nombres}.`);
-    if (sexo === 'm' && edad >= 17 && opc.barba === undefined) estimaciones.push(`Barba: ${barbaId === 'ninguna' ? 'sin barba' : barbaId}, según la frecuencia en ${nombres}.`);
+  const nombres = enumerar(etnia.map((x) => x.e.nombre));
+  if (!opc.piel) estimaciones.push(`Piel: ${etnia.length > 1 ? 'promedio' : 'rango habitual'} de ${nombres}, con variación individual.`);
+  if (!opc.cabello) estimaciones.push(`Cabello: color habitual de ${nombres}${edad > 45 ? ', con canas según la edad' : ''}.`);
+  if (opc.altura === undefined) estimaciones.push(`Estatura: unos ${Math.round(medidas(cuerpo).cm)} cm, estimada con ${enumerar([`el promedio de ${nombres}`, 'la edad', ...(anio !== undefined ? ['el año'] : [])])}.`);
+  if (!opc.corpulencia) estimaciones.push(`Complexión: ${cuerpo.corpulencia}, elegida según lo habitual en ${nombres}.`);
+  if (sexo === 'm' && edad >= 17 && opc.barba === undefined) estimaciones.push(`Barba: ${barbaId === 'ninguna' ? 'sin barba' : barbaId}, según la frecuencia en ${nombres}.`);
 }
 
 /**
@@ -54,29 +56,33 @@ export function generarPersona(opc = {}) {
 
   const seleccion = elegirAtuendo(opc, azar, { sexo, edad, anio, etnia });
   const { atuendo } = seleccion;
-  const vestuario = armarVestuario(opc, atuendo, azar, anio);
-  const { prendas, ids, vestirReal, pal, nombresPaleta } = vestuario;
-  const estimaciones = [...seleccion.estimaciones], avisos = [...seleccion.avisos, ...vestuario.avisos];
+  const vestuario = armarVestuario(opc, atuendo, azar, { anio, epoca: seleccion.epoca });
+  const { prendas, vestirReal, pal, nombresPaleta } = vestuario;
+  // Con prendas elegidas a mano o inventadas, el atuendo solo aporta peinados y tocados: no se describe como si lo llevara puesto.
+  const aMedida = vestirReal || !!opc.prendas;
+  const estimaciones = aMedida ? [] : [...seleccion.estimaciones], avisos = aMedida ? [...vestuario.avisos] : [...seleccion.avisos, ...vestuario.avisos];
   const piel = elegirPiel(azar.hijo('piel'), atuendo, opc, etnia);
   const colorPelo = elegirCabello(azar.hijo('cabello'), piel, edad, opc, etnia);
   const { estilo, barbaId, tocado, rostro } = armarCabeza(opc, atuendo, azar, { etnia, sexo, edad, pal });
   const cuerpo = armarCuerpo(opc, azar, { etnia, sexo, edad, anio });
 
+  const deEtnias = (campo) => (etnia ?? []).map((x) => x.e[campo]);
   estimarPorEtnia({ opc, etnia, sexo, edad, anio, cuerpo, barbaId }, estimaciones);
-  const decada = (n) => (n < 0 ? `${-n} a. C.` : `${n}`);
   return {
-    semilla, titulo: vestirReal ? 'Vestuario a medida' : `${atuendo.nombre}`,
-    descripcion: vestirReal ? `${SEXOS[sexo][0].toUpperCase() + SEXOS[sexo].slice(1)} de ${edad} años con vestuario a medida (${ids.map((i) => PRENDAS_POR_ID[i].nombre).join(', ')}).` : `${SEXOS[sexo][0].toUpperCase() + SEXOS[sexo].slice(1)} de ${edad} años; ${atuendo.nombre} (${REGIONES[atuendo.region]}, ${decada(atuendo.epoca[0])} a ${decada(atuendo.epoca[1])}).`,
-    sexo, edad, atuendo: atuendo.id, region: atuendo.region, epoca: atuendo.epoca, clase: atuendo.clase,
+    semilla, titulo: aMedida ? 'Vestuario a medida' : atuendo.nombre,
+    descripcion: aMedida
+      ? `${quienEs(sexo, edad)} con vestuario a medida (${prendas.map((p) => p.nombre ?? p.id ?? p.plantilla).join(', ')}).`
+      : `${quienEs(sexo, edad)}; ${atuendo.nombre} (${REGIONES[atuendo.region]}, ${textoDeEpoca(atuendo.epoca)}).`,
+    sexo, edad, atuendo: atuendo.id, region: atuendo.region, epoca: atuendo.epoca, clase: atuendo.clase, anioRopa: vestuario.anioRopa,
     cuerpo, rostro, piel,
     cabello: { estilo, color: colorPelo }, barba: { estilo: barbaId, color: colorPelo }, tocado,
     prendas, paleta: pal, nombresPaleta,
     coloresPrendas: prendas.filter((p) => p.colorInfo).map((p) => ({ prenda: p.id, nombre: p.nombre, roles: p.colorInfo })),
-    etnia: etnia ? etnia.map((x) => ({ id: x.e.id, nombre: x.e.nombre, peso: Math.round(x.peso * 100) / 100 })) : null,
+    etnia: etnia ? etnia.map((x) => ({ id: x.e.id, nombre: x.e.nombre, peso: redondear(x.peso, 2) })) : null,
     estimaciones, avisos,
-    confianza: menorConfianza([atuendo.confianza, ...(etnia ? etnia.map((x) => x.e.confianza) : [])]),
-    notas: [atuendo.nota, ...(etnia ? etnia.map((x) => x.e.nota) : [])].filter(Boolean),
-    fuentes: [...new Set([atuendo.fuente, ...(etnia ? etnia.map((x) => x.e.fuente) : [])].filter(Boolean))],
+    confianza: menorConfianza([atuendo.confianza, ...deEtnias('confianza')]),
+    notas: [aMedida ? '' : atuendo.nota, ...deEtnias('nota')].filter(Boolean),
+    fuentes: [...new Set([aMedida ? '' : atuendo.fuente, ...deEtnias('fuente')].filter(Boolean))],
     detalle: opc.detalle ?? 'medio', contorno: opc.contorno ?? 'ninguno', fondo: opc.fondo ?? 'ninguno',
     ...(opc.vista === 'espalda' ? { vista: 'espalda' } : {}),
   };
@@ -86,13 +92,13 @@ export function generarPersona(opc = {}) {
 
 /** Una persona con ropa inventada en lugar de un atuendo del catálogo. */
 export function generarPersonaConRopaNueva(opc = {}) {
-  const semilla = opc.semilla ?? 1;
   validarOpciones(opc);
+  const semilla = opc.semilla ?? 1;
   const sexo = opc.sexo ?? (crearAzar(`persona:${semilla}`).bool() ? 'f' : 'm');
   const ropa = generarRopaNueva({ semilla, sexo, estilo: opc.estilo ?? 'sobrio', esquema: opc.esquema, paleta: opc.paleta });
   const base = generarPersona({ ...opc, sexo, prendas: ropa.prendas, paleta: ropa.paleta });
   base.titulo = ropa.nombre;
-  base.descripcion = `${SEXOS[sexo][0].toUpperCase() + SEXOS[sexo].slice(1)} de ${base.edad} años con ${ropa.nombre.toLowerCase()}.`;
+  base.descripcion = `${quienEs(sexo, base.edad)} con ${ropa.nombre.toLowerCase()}.`;
   base.atuendo = null;
   return base;
 }
@@ -102,7 +108,7 @@ export function generarSVG(opc = {}) {
   return renderizar(persona, { detalle: opc.detalle, fondo: opc.fondo, contorno: opc.contorno, compacto: opc.compacto });
 }
 
-
+export { textoDeAnio };
 export { POSE_FIRME, poseAleatoria, muestrearColorLibre };
 export { renderizar, PIELES, CABELLOS, TINTES, ATUENDOS, PRENDAS, REGIONES, CORPULENCIAS, POSTURAS, ETNIAS, TINTES_POR_ID };
 export { distribucionColor, catalogoColores, muestrearColor, perfilDe, PERFILES };

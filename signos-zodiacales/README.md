@@ -81,6 +81,8 @@ Los 24 nombres son distintos en cada idioma, y una prueba lo comprueba: si Tauro
 
 ## Uso
 
+`zodiaco.py` es la fachada: las consultas están en `zodiaco_nucleo/`, un módulo por tema. Para usarlo en otro sitio, copia los dos y `datos/`.
+
 ```python
 import datetime
 import zodiaco

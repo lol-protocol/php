@@ -2,6 +2,8 @@
 import csv
 import sys
 
+from md import exportables
+
 
 def filas_de(lector, ruta):
     """Las filas de un DictReader. Sale con error si alguna tiene más o menos campos que la cabecera.
@@ -18,6 +20,7 @@ def filas_de(lector, ruta):
 
 
 def leer(ruta, columnas):
+    """Las filas de un CSV de datos como diccionarios. Sale con error si su cabecera no es `columnas`."""
     with ruta.open(encoding="utf-8", newline="") as f:
         lector = csv.DictReader(f)
         if lector.fieldnames != columnas:
@@ -25,4 +28,4 @@ def leer(ruta, columnas):
         return filas_de(lector, ruta)
 
 
-__all__ = ["filas_de", "leer"]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

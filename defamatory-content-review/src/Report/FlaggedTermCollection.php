@@ -8,6 +8,7 @@ namespace DefamatoryContentReview\Report;
  * Colaborador interno — ValidationResult expone los mismos métodos de
  * siempre, delegando aquí.
  *
+ * @phpstan-type TermInput array{found?: string, original?: string, category?: string, riskType?: string, severity?: string, nameCollision?: bool, sourceLanguage?: string, confidence?: float, detectionMethod?: string, fusedFrom?: string|null}
  * @phpstan-type FlaggedEntry array{term: string, category: string, riskType: string, severity: string, nameCollision: bool, sourceLanguage: string, confidence: float, detectionMethod: string, matchedEntry: string|null, fusedFrom: string|null}
  */
 final class FlaggedTermCollection
@@ -20,7 +21,7 @@ final class FlaggedTermCollection
     {
     }
 
-    /** @param array<string,mixed> $term Datos del término tal como los devuelve WordList, más
+    /** @param TermInput $term Datos del término tal como los devuelve WordList, más
      * `sourceLanguage`/`confidence` si viene de un idioma asociado, y `detectionMethod`
      * ('literal' por defecto; 'phonetic_fusion'/'phonetic_variant' si viene de PhoneticFusionDetector). */
     public function add(array $term): void

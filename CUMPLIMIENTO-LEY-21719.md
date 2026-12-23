@@ -276,4 +276,5 @@ cambia una fila de §4:
 Documentos relacionados: [`PRIVACIDAD-Y-HONRA.md`](PRIVACIDAD-Y-HONRA.md),
 [`TERMINOS-DE-USO.md`](TERMINOS-DE-USO.md), [`RECLAMOS.md`](RECLAMOS.md),
 [`PREGUNTAS-PARA-ABOGADO.md`](PREGUNTAS-PARA-ABOGADO.md), [`SECURITY.md`](SECURITY.md),
-[`POLITICA-DE-PRIVACIDAD.md`](POLITICA-DE-PRIVACIDAD.md) (borrador), [`SI-HAY-UNA-FUGA.md`](SI-HAY-UNA-FUGA.md) (borrador).
+[`POLITICA-DE-PRIVACIDAD.md`](POLITICA-DE-PRIVACIDAD.md) (borrador), [`SI-HAY-UNA-FUGA.md`](SI-HAY-UNA-FUGA.md) (borrador),
+[`mortalidad-historica/PRIVACIDAD.md`](mortalidad-historica/PRIVACIDAD.md) (qué hace esa carpeta con causas de muerte y qué decidir antes de ponerla junto a una ficha).
