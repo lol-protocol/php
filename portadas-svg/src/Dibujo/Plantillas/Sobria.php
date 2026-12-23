@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Plantillas;
 
 use PortadasSvg\Dibujo\Adornos\Motivo;
+use PortadasSvg\Dibujo\EstiloDelSubtitulo;
+use PortadasSvg\Dibujo\EstiloDelTitulo;
 use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Libro\Libro;
@@ -70,8 +72,8 @@ final class Sobria extends Plantilla
 
         $svg .= $this->tituloYSubtitulo(
             $libro, $x, $ancho, 'start', $panel->y + self::TITULO_Y, $panel->alto * self::TITULO_ALTO, false,
-            ['max' => self::TITULO_TAMANO_MAX, 'min' => self::TITULO_TAMANO_MIN, 'estilo' => ['font-weight' => 'bold'], 'color' => $colores['texto']],
-            ['alto' => self::SUBTITULO_ALTO, 'max' => self::SUBTITULO_TAMANO_MAX, 'estilo' => [], 'color' => $colores['acento']],
+            new EstiloDelTitulo(max: self::TITULO_TAMANO_MAX, min: self::TITULO_TAMANO_MIN, color: $colores['texto'], estilo: ['font-weight' => 'bold']),
+            new EstiloDelSubtitulo(alto: self::SUBTITULO_ALTO, max: self::SUBTITULO_TAMANO_MAX, color: $colores['acento']),
         );
 
         // Abajo: una regla de acento, el autor en mayúsculas espaciadas, el traductor y la editorial.
