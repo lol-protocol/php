@@ -43,7 +43,7 @@ Registradas también en docs/00-inconsistencias.md.
 37. **Caso del abuelo** (9-dic-2026): dentro del alcance. Aviso neutro a familiares con cuenta en el árbol del titular, automático desde que el titular lo activa, y cada familiar puede apagarlo. El evento suma `familiares`; `sensitive_event_destinatario` y `preferencias_aviso.avisar_familia` son propuestas.
 38. **Versión de PHP** (9-dic-2026): 8.3, igual que `cobros-ingresos-funnels/`.
 39. **Resumen para Conce** (9-dic-2026): se versiona como docs/07; no es fuente de verdad.
-40. **Requisito para empezar a implementar** (9-dic-2026): Conce valida el contrato y la lista sensible, y `docs/06` se coteja con el texto oficial. El resto no bloquea el inicio.
+40. **Requisito para empezar a implementar** (9-dic-2026): Conce valida el contrato y la lista sensible, y `docs/06` se coteja con el texto oficial. El resto no bloquea el inicio. Excepción: los cálculos puros (decisión 55).
 41. **Aceptación del familiar** (9-dic-2026): cada familiar acepta una vez, tras una invitación, antes de recibir avisos; puede retirar su aceptación. Base: su consentimiento. La tabla `familiares_aceptados` y que la invitación salga por el adaptador de notificaciones son propuestas.
 42. **Un aviso por persona** (9-dic-2026): quien ya es titular o persona afectada del mismo evento no recibe además el aviso de familiar.
 43. **Independencia del boletín** (9-dic-2026): la baja del boletín no apaga los avisos sensibles; solo el apagado desde Preferencias lo hace.
@@ -58,10 +58,12 @@ Registradas también en docs/00-inconsistencias.md.
 52. **Límite de enlaces nuevos** (10-dic-2026): máximo 3 solicitudes por correo al día, con la misma respuesta y sin guardar el correo en claro.
 53. **Canal de la alerta** (10-dic-2026): correo a una dirección de la plataforma que define cada integración.
 54. **Respaldo del PostgreSQL** (10-dic-2026): lo cubre el respaldo del VPS del host (pendiente 9).
+55. **Excepción para cálculos puros** (23-dic-2026): se pueden implementar antes de cumplir la decisión 40 las funciones que solo calculan, sin base de datos, sin correo y sin datos de personas. La primera es el perfil de frecuencia de Conce (`plugin/Perfil/PerfilConce.php`). Todo lo demás sigue esperando.
+56. **Quien nunca inició sesión** (23-dic-2026): en Conce tiene el perfil latente, un correo cada 30 días.
 
 ## Decisiones pendientes
 
-Necesarias antes de implementar.
+Necesarias antes de implementar, salvo los cálculos puros (decisión 55).
 
 1. **Base legal del aviso a familiares** (decisión 41): consentimiento del familiar, decidido; falta confirmar con el texto oficial que baste (docs/06, pregunta 12).
 2. **Contrato del carril de notificaciones:** propuesta de firmas en docs/02, pendiente de validación con Conce (decisión 11). Incluye `clasificacion` en el evento (decisión 9).

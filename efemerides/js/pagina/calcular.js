@@ -100,8 +100,7 @@
     var anioDesdeMarzo = !!valores.estiloAntiguo && AVISOS.estiloAntiguoDisponible(valores);
     comprobarQueExiste(fecha, anioDesdeMarzo);
     var resultado = E.posicionesDeUnaFecha(fecha.anio, fecha.mes, fecha.dia, fecha.calendario, leerOpciones(valores, anioDesdeMarzo));
-    var dobleFecha = fecha.calendario === 'juliano' && fecha.anio >= 1 && fecha.anio <= AVISOS.ULTIMO_ANIO_ANTIGUO
-      ? E.dobleFecha(fecha.anio, fecha.mes, fecha.dia) : null;
+    var dobleFecha = AVISOS.enEpocaDeEstiloAntiguo(fecha) ? E.dobleFecha(fecha.anio, fecha.mes, fecha.dia) : null;
     return {
       titulo: tituloDe(fecha, anioDesdeMarzo, resultado, valores),
       equivalente: equivalenteDe(fecha, anioDesdeMarzo, resultado, dobleFecha),

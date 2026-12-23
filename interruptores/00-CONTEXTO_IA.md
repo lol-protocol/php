@@ -5,7 +5,7 @@ Interruptores de función (feature flags) con opciones y dependencias, para dos 
 ## Stack
 - PHP 8.1 o más, sin Composer, sin base de datos, sin extensiones fuera de las del núcleo.
 - Todo el estado vive en archivos JSON dentro de `var/` (fuera de git).
-- PHPStan 2.1 nivel 6 sobre `src`, `bin` y `panel` (`phpstan.neon.dist`).
+- PHPStan 2.1 nivel 8 sobre `src`, `bin` y `panel` (`phpstan.neon.dist`).
 
 ## Arquitectura
 - `catalogo.json`: la fuente de verdad (65 funciones, 315 opciones, 380 interruptores). `FUNCIONES.md` sale de él con `bin/generar.php`; no se edita a mano.

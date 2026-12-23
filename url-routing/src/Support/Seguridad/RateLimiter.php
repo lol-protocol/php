@@ -11,10 +11,8 @@ use App\Support\Seguridad\RateLimiter\Ventana;
 class RateLimiter
 {
     /**
-     * The longest window isAllowed() accepts. A client's file keeps the requests of its window and is swept
-     * (STALE_AFTER) when nothing has touched it for this long, so a longer window would lose requests the
-     * sweep deleted along with the file and the limit would silently stop holding: asking for one is an error.
-     * The pedidos de retiro use all of it (one hour); the rest of the site, a minute.
+     * The longest window isAllowed() accepts: a client's file is swept (STALE_AFTER) after this long, so a longer
+     * window would lose requests along with it. The pedidos de retiro use all of it (one hour); the site, a minute.
      */
     public const VENTANA_MAXIMA = 3600;
 

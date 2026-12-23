@@ -14,6 +14,8 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use App\Dominio\Validacion;
+use App\Nucleo\Argumentos;
 use App\Repositories\AnonimizacionRepository;
 use App\Repositories\ClienteRepository;
 
@@ -26,31 +28,14 @@ Uso:
 
 TEXTO;
 
-// A mano y no con getopt(): getopt ignora en silencio "--confirmar=" vacio (ver bin/respaldar.php).
-$id = null;
-$confirmar = null;
-$simular = false;
-$deshacer = false;
-foreach (array_slice($_SERVER['argv'] ?? [], 1) as $argumento) {
-    if ($argumento === '--ayuda') {
-        echo USO;
-        exit(0);
-    }
-    if ($argumento === '--simular' && !$simular) {
-        $simular = true;
-    } elseif ($argumento === '--deshacer' && !$deshacer) {
-        $deshacer = true;
-    } elseif (preg_match('/^--confirmar=(.+)$/s', $argumento, $m) === 1 && $confirmar === null) {
-        $confirmar = $m[1];
-    } elseif (preg_match('/^[1-9]\d{0,9}$/', $argumento) === 1 && $id === null && (int) $argumento <= 2147483647) {
-        $id = (int) $argumento;
-    } else {
-        fwrite(STDERR, "Argumento desconocido, repetido o sin valor: {$argumento}\n\n" . USO);
-        exit(2);
-    }
-}
+$opciones = Argumentos::oSalir(USO, ['--simular', '--deshacer'], ['--confirmar'], conSuelto: true);
+$id = Validacion::idDesdeTexto($opciones[''] ?? '');
+$confirmar = $opciones['--confirmar'] ?? null;
+$simular = isset($opciones['--simular']);
+$deshacer = isset($opciones['--deshacer']);
+
 if ($id === null) {
-    fwrite(STDERR, "Falta el id del cliente.\n\n" . USO);
+    fwrite(STDERR, (isset($opciones['']) ? "No es un id de cliente: {$opciones['']}" : 'Falta el id del cliente.') . "\n\n" . USO);
     exit(2);
 }
 if ($simular && $deshacer || ($confirmar !== null && ($simular || $deshacer))) {

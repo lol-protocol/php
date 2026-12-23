@@ -1,7 +1,15 @@
 // The checks of the master CSV: the header, then every row. A module gives its columns and the checks of its own fields.
 import { createCheckIdentity } from "./check-identity.js";
 import { headerProblem, todayIso } from "./checks.js";
-import { checkPending, createCheckLastChecked, createCheckStatus } from "./row-checks.js";
+import { checkLastCheckedDate, checkPending, createCheckStatus } from "./check-reliability.js";
+
+/** Whether a row may lack last_checked: never, or (`curatedMayBeUnchecked`) with a warning when it is curated. */
+const createCheckLastChecked = ({ curatedMayBeUnchecked }) => (record, fail, warn, { today }) => {
+  if (record.last_checked) checkLastCheckedDate(record, fail, warn, today);
+  else if (curatedMayBeUnchecked && record.data_status === "curated") {
+    warn(`${record.country_code} "${record.law_name}" is curated and has never been checked: add last_checked once its sources are verified`);
+  } else fail(`last_checked is required (data_status is ${record.data_status})`);
+};
 
 /**
  * @param {object} cfg
@@ -14,7 +22,7 @@ export function createValidateRecords({ columns, regions, requiredFields, checks
     ...checks,
     createCheckStatus({ columns }),
     createCheckLastChecked({ curatedMayBeUnchecked }),
-    checkPending,
+    (record, fail, warn, { today }) => checkPending(record, fail, warn, today),
   ];
   return function validateRecords(records, header = columns, { today = todayIso() } = {}) {
     const errors = [];

@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 
 use App\Cli\Consola;
+use App\Cli\Opciones;
 use App\Repositories\POS\OrdenRepository;
 use App\Support\Nucleo\Config;
 use App\Support\Datos\Database;
@@ -30,10 +31,10 @@ $posicionales = [];
 $detalle = null;
 $guia = null;
 foreach (array_slice($argv, 1) as $arg) {
-    if (str_starts_with($arg, '--detalle=')) {
-        $detalle = substr($arg, 10);
-    } elseif (str_starts_with($arg, '--guia=')) {
-        $guia = substr($arg, 7);
+    if (($texto = Opciones::valor($arg, 'detalle')) !== null) {
+        $detalle = $texto;
+    } elseif (($texto = Opciones::valor($arg, 'guia')) !== null) {
+        $guia = $texto;
     } elseif (!str_starts_with($arg, '--')) {
         $posicionales[] = $arg;
     } else {
@@ -41,8 +42,7 @@ foreach (array_slice($argv, 1) as $arg) {
     }
 }
 
-if (count($posicionales) !== 2 || !ctype_digit($posicionales[0]) || !in_array($posicionales[1], OrdenRepository::ESTADOS, true)
-    || $detalle === '' || $guia === '') {
+if (count($posicionales) !== 2 || !ctype_digit($posicionales[0]) || !in_array($posicionales[1], OrdenRepository::ESTADOS, true)) {
     Consola::salir($uso, Consola::USO);
 }
 

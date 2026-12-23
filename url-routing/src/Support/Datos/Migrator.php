@@ -42,23 +42,16 @@ final class Migrator
             )'
         );
 
-        $applied = array_column($this->db->fetchAll('SELECT version FROM schema_migrations'), 'version');
-        $done = [];
-
-        foreach ($this->files('migrations') as $nombre => $file) {
-            $version = "{$this->namespace}/{$nombre}";
-            if (in_array($version, $applied, true)) {
-                continue;
-            }
-
-            $this->db->transaction(function (Database $db) use ($version, $file): void {
-                $this->runFile($file);
+        $hechas = [];
+        foreach ($this->sinAplicar($this->aplicadas()) as $version => $archivo) {
+            $this->db->transaction(function (Database $db) use ($version, $archivo): void {
+                $this->runFile($archivo);
                 $db->execute('INSERT INTO schema_migrations (version) VALUES (?)', [$version]);
             });
-            $done[] = $version;
+            $hechas[] = $version;
         }
 
-        return $done;
+        return $hechas;
     }
 
     /**
@@ -70,19 +63,18 @@ final class Migrator
     public function pending(): array
     {
         try {
-            $applied = array_column($this->db->fetchAll('SELECT version FROM schema_migrations'), 'version');
+            $aplicadas = $this->aplicadas();
         } catch (\PDOException) {
-            $applied = [];
+            $aplicadas = [];
         }
 
-        $pending = [];
-        foreach (array_keys($this->files('migrations')) as $nombre) {
-            if (!in_array("{$this->namespace}/{$nombre}", $applied, true)) {
-                $pending[] = "{$this->namespace}/{$nombre}";
-            }
-        }
+        return array_keys($this->sinAplicar($aplicadas));
+    }
 
-        return $pending;
+    /** @return list<string> the versions schema_migrations records */
+    private function aplicadas(): array
+    {
+        return array_map('strval', array_column($this->db->fetchAll('SELECT version FROM schema_migrations'), 'version'));
     }
 
     /** Loads the demo data set (development and tests only). */

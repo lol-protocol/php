@@ -21,6 +21,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use App\Nucleo\Argumentos;
 use App\Nucleo\Config;
 use App\Estado\EstadoDelSistema;
 use App\Nucleo\Migrador;
@@ -34,19 +35,8 @@ Uso:
 
 TEXTO;
 
-// A mano y no con getopt(): getopt ignora en silencio "--carpeta=" vacio (ver bin/respaldar.php).
-$carpeta = null;
-foreach (array_slice($_SERVER['argv'] ?? [], 1) as $argumento) {
-    if ($argumento === '--ayuda') {
-        echo USO;
-        exit(0);
-    }
-    if (preg_match('/^--carpeta=(.+)$/s', $argumento, $m) !== 1 || $carpeta !== null) {
-        fwrite(STDERR, "Argumento desconocido, repetido o sin valor: {$argumento}\n\n" . USO);
-        exit(2);
-    }
-    $carpeta = $m[1];
-}
+$opciones = Argumentos::oSalir(USO, [], ['--carpeta']);
+$carpeta = $opciones['--carpeta'] ?? null;
 
 try {
     $estado = new EstadoDelSistema(

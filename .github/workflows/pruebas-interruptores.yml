@@ -64,6 +64,6 @@ jobs:
           coverage: none
           tools: phpstan:2.1
 
-      - name: PHPStan (nivel 6, ver phpstan.neon.dist)
+      - name: PHPStan (nivel 8, ver phpstan.neon.dist)
         working-directory: interruptores
         run: phpstan analyse --no-progress

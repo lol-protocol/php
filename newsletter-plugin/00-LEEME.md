@@ -1,6 +1,6 @@
 # 📬 Plugin de newsletter (Conce y Plataforma POS)
 
-Hoy esta carpeta es **solo diseño**: el plugin todavía no existe. Lo único con código es un revisor que comprueba que los documentos no se contradigan entre sí.
+Hoy esta carpeta es **casi solo diseño**: del plugin existe un único cálculo, el perfil de frecuencia de Conce (`plugin/`). También hay un revisor que comprueba que los documentos no se contradigan entre sí.
 
 ## 🚀 Qué hacer
 
@@ -12,7 +12,7 @@ Hoy esta carpeta es **solo diseño**: el plugin todavía no existe. Lo único co
 
 ## 🖥️ Windows → VPS
 
-Todavía no hay nada que copiar al VPS: el plugin no está implementado, y el país, el respaldo y la versión de PHP del VPS del host siguen sin confirmar (ver [`02-PENDIENTES.md`](02-PENDIENTES.md)). Cuando exista el código, aquí van los pasos.
+Todavía no hay nada que copiar al VPS: el plugin no está implementado (solo un cálculo suelto), y el país, el respaldo y la versión de PHP del VPS del host siguen sin confirmar (ver [`02-PENDIENTES.md`](02-PENDIENTES.md)). Cuando exista el código, aquí van los pasos.
 
 ## 🧭 Más contexto
 

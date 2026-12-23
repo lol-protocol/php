@@ -73,8 +73,6 @@ trait ConBusqueda
     protected function busquedaNoCanonica(int $digitos, string $texto, int $pagina): ?string
     {
         $canonica = busqueda($digitos, $texto, $pagina);
-        $pedida = (string)strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
-
-        return $canonica === $pedida ? null : $this->redirect($canonica, 301);
+        return $canonica === $this->rutaPedida() ? null : $this->redirect($canonica, 301);
     }
 }

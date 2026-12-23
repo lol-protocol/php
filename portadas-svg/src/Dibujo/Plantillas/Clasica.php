@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Dibujo\Plantillas;
 
+use PortadasSvg\Dibujo\EstiloDelSubtitulo;
+use PortadasSvg\Dibujo\EstiloDelTitulo;
 use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Libro\Libro;
@@ -63,8 +65,8 @@ final class Clasica extends Plantilla
 
         $svg .= $this->tituloYSubtitulo(
             $libro, $cx, $ancho, 'middle', $panel->y + $panel->alto * self::TITULO_Y, $panel->alto * self::TITULO_ALTO, true,
-            ['max' => self::TITULO_TAMANO_MAX, 'min' => self::TITULO_TAMANO_MIN, 'estilo' => [], 'color' => $colores['texto']],
-            ['alto' => self::SUBTITULO_ALTO, 'max' => self::SUBTITULO_TAMANO_MAX, 'estilo' => ['font-style' => 'italic'], 'color' => $colores['texto']],
+            new EstiloDelTitulo(max: self::TITULO_TAMANO_MAX, min: self::TITULO_TAMANO_MIN, color: $colores['texto']),
+            new EstiloDelSubtitulo(alto: self::SUBTITULO_ALTO, max: self::SUBTITULO_TAMANO_MAX, color: $colores['texto'], estilo: ['font-style' => 'italic']),
         );
 
         $ornamento = $panel->y + $panel->alto * self::ORNAMENTO_Y;

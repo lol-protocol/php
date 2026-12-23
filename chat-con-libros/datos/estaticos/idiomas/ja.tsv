@@ -58,6 +58,8 @@ mensaje.estilo.moderno	現代語スタイル：現代語で説明し、原文を
 mensaje.estilo.no-disponible	この本には現代語化の表（<本>.modernizar.json）がないため、常にそのまま表示します。
 mensaje.sin-titulo	無題の本
 mensaje.sin-autor	著者不明
+mensaje.sin-capitulo	冒頭
+mensaje.seccion	第{n}節
 mensaje.web.titulo	本とチャット
 mensaje.web.sub	本に質問してください。本の中の一節で答えます。
 mensaje.web.libro	本
@@ -82,6 +84,7 @@ mensaje.web.etiqueta.ia	本の一節をもとに AI が作成
 mensaje.error.libro	その本は利用できません。
 mensaje.error.larga	質問が長すぎます（最大 {max} 文字）。
 mensaje.error.ia	AI モードは利用できません。{motivo}
+mensaje.error.ia-fallo	Claude に接続できませんでした：{motivo} 本に書かれていることを示します。
 mensaje.error.ilegible	その本を読み込めませんでした：{motivo}
 mensaje.error.sin-texto	その本には読めるテキストがありません。
 mensaje.cli.cabecera	『{titulo}』、{autor} — {n} 件の一節（{idioma}）。

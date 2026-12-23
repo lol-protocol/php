@@ -1,6 +1,6 @@
 'use strict';
 
-// Valores derivados y formatos de herramientas/generar.js, y que lo committeado esté al día con el JSON.
+// Valores derivados de herramientas/generar.js, y que lo committeado esté al día con el JSON.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -10,27 +10,9 @@ const path = require('node:path');
 
 const RAIZ = path.join(__dirname, '..', '..');
 const G = require(path.join(RAIZ, 'herramientas', 'generar.js'));
-const DATOS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos', 'estatico', 'astros.json'), 'utf8'));
+const { DATOS } = require('./ayudas-datos.js');
 
 const porId = id => G.ajustarDerivados(DATOS.astros.find(a => a.id === id));
-
-test('numero usa coma decimal y punto de miles', () => {
-  assert.equal(G.numero(2439.7, 1), '2.439,7');
-  assert.equal(G.numero(384400, 0), '384.400');
-  assert.equal(G.numero(0.5, 2), '0,50');
-});
-
-test('cientifico escribe notación con superíndices', () => {
-  assert.equal(G.cientifico(5.972e24), '5,97 × 10²⁴');
-  assert.equal(G.cientifico(3.301e-5), '3,30 × 10⁻⁵');
-});
-
-test('horas: retrógrado con signo menos, días a partir de dos días', () => {
-  assert.equal(G.horas(23.934), '23,9 h');
-  assert.equal(G.horas(-17.24), '−17,2 h');
-  assert.equal(G.horas(1407.6), '58,65 d');
-  assert.equal(G.horas(-5832.5), '−243,02 d');
-});
 
 test('gravedad de la Tierra sale cerca de 9,8 m/s²', () => {
   const g = porId('tierra').gravedad_ms2;

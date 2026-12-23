@@ -19,7 +19,7 @@ trait Miembros
      */
     public function personas(int $id): array
     {
-        return array_map(self::normalizar(...), $this->db->fetchAll(
+        return array_map(self::conBooleano('oculta'), $this->db->fetchAll(
             "SELECT p.id, p.nombres, p.apellidos, p.sexo, p.padre_id, p.madre_id, p.oculta
                FROM coleccion_personas cp JOIN {$this->privacidad->personas()} p ON p.id = cp.persona_id
               WHERE cp.coleccion_id = ?
@@ -36,7 +36,7 @@ trait Miembros
      */
     public function personasParaExportar(int $id): array
     {
-        return array_map(self::normalizar(...), $this->db->fetchAll(
+        return array_map(self::conBooleano('oculta'), $this->db->fetchAll(
             'SELECT p.id, p.nombres, p.apellidos, p.sexo, p.padre_id, p.madre_id, p.oculta,
                     ' . $this->privacidad->siVisible($this->privacidad->sqlEventoDe('p', 'nacimiento', 'fecha')) . ' AS nacimiento,
                     ' . $this->privacidad->siVisible($this->privacidad->sqlEventoDe('p', 'nacimiento', 'lugar_nombre')) . " AS lugar_nacimiento,
@@ -46,18 +46,6 @@ trait Miembros
               ORDER BY p.id",
             [$id]
         ));
-    }
-
-    /**
-     * @param array<string, mixed> $fila
-     * @return array<string, mixed>
-     */
-    private static function normalizar(array $fila): array
-    {
-        // SQLite returns 0/1 where PostgreSQL returns a real boolean.
-        $fila['oculta'] = (bool)$fila['oculta'];
-
-        return $fila;
     }
 
     /** @return list<array> */

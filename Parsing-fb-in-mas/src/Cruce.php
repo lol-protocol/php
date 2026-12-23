@@ -175,7 +175,8 @@ final class Cruce
     private static function ficha(array $p, string $idioma): array
     {
         $anio = null;
-        if (is_string($p['nacimiento'] ?? null) && preg_match('/^(\d{4})/', $p['nacimiento'], $m) === 1) {
+        if (is_string($p['nacimiento'] ?? null) && preg_match('/^(-?\d{4})/', $p['nacimiento'], $m) === 1) {
+            // Un año antes de nuestra era viene con signo («-0500»): sin leerlo, quedaba sin año y se cruzaba con cualquiera.
             $anio = (int) $m[1];
         }
         $palabras = self::plegar(is_string($p['nombre'] ?? null) ? $p['nombre'] : '', $idioma);

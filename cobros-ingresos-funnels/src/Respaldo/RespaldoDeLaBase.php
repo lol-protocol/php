@@ -38,7 +38,7 @@ final class RespaldoDeLaBase
     public const DIAS_POR_DEFECTO = 14;
 
     /** Un respaldo que pesa menos de esta parte del anterior pide atencion (ver TamanoDeRespaldo). */
-    public const FRACCION_MINIMA = TamanoDeRespaldo::FRACCION_MINIMA;
+    public const FRACCION_MINIMA = TamanoDeRespaldo::FRACCION_MINIMA;   // @deprecated Desde 2026-12-23: usar TamanoDeRespaldo.
 
     private readonly string $nombreDeLaBase;
     private readonly ClienteDePostgres $postgres;
@@ -149,7 +149,11 @@ final class RespaldoDeLaBase
         return $base . '-' . $cuando->setTimezone(new DateTimeZone('UTC'))->format('Ymd-His') . '.dump';
     }
 
-    /** Un tamaño legible (ver TamanoDeRespaldo::legible()). */
+    /**
+     * Un tamaño legible.
+     *
+     * @deprecated Desde 2026-12-23: solo reenvia a TamanoDeRespaldo::legible(); el comando ya la llama directo.
+     */
     public static function tamanio(int $bytes): string
     {
         return TamanoDeRespaldo::legible($bytes);

@@ -12,8 +12,10 @@ const fmt = (v, d = 0) => sinDato(v) ? null : nf(d).format(v);
 // Con su unidad («12,3 %»), o null si no hay dato: así el tooltip omite la fila.
 const conUnidad = (v, d, unidad) => sinDato(v) ? null : `${fmt(v, d)} ${unidad}`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-// Población en millones: 3 decimales por debajo de un millón (0,185), como en paises.csv; si no, 2.
-const decimalesPob = (v) => (v !== null && v < 1 ? 3 : 2);
+// Población en millones, con los decimales de paises.csv (formato_millones): 0,185, 4,00 y 67,5.
+const decimalesPob = (v) => (v < 1 ? 3 : v < 10 ? 2 : 1);
+// Nacidos en millones: enteros, salvo en los países pequeños, que saldrían con 0 o sin banda.
+const decimalesNac = (v) => (v < 10 ? 2 : 0);
 const TRAMOS = [[3, "--q1", "1–3"], [6, "--q2", "4–6"], [10, "--q3", "8–10"], [16, "--q4", "12–16"], [25, "--q5", "20–25"]];
 // En otro escenario el puntaje puede pasar de 25 (IG² × IO llega a 125): se lleva a la escala 1–25.
 const tramo = (p) => TRAMOS.find(([max]) => p * 25 / maximo <= max);
@@ -28,13 +30,14 @@ const MODOS = {
     regla: `Se excluye con IO ≤ ${ESCENARIOS.umbral.io}.`, valores: (d) => `IG ${d.ig}, IO ${d.io}`,
     columnas: [
       ["pais", "País", false], ["r", "Región", false], ["pob", `Población ${ANIOS.pob} (M)`, true, decimalesPob],
-      ["nac", "Nacidos en la historia (M)", true, 0], ["idh", `IDH ${ANIOS.idh}`, true, 3], ["net", "Internet (%)", true, 1],
+      ["nac", "Nacidos en la historia (M)", true, decimalesNac], ["idh", `IDH ${ANIOS.idh}`, true, 3], ["net", "Internet (%)", true, 1],
       ["emi", "Emigrantes (%)", true, 1], ["fh", "Libertad (FH)", false], ["cpi", "Corrupción (CPI)", true, 0],
       ["ig", "IG", true, 0], ["io", "IO", true, 0], ["prio", "Prioridad", true, 0],
       ["excl", "Excluido", false],
     ],
     tip: (d) => [[`Población ${ANIOS.pob}`, conUnidad(d.pob, decimalesPob(d.pob), "M")],
-      ["Nacidos en la historia", conUnidad(d.nac, 0, "M" + (sinDato(d.nmin) ? "" : ` (${fmt(d.nmin, 0)}–${fmt(d.nmax, 0)})`))],
+      ["Nacidos en la historia", conUnidad(d.nac, decimalesNac(d.nac), "M" + (sinDato(d.nmin) ? "" :
+        ` (${fmt(d.nmin, decimalesNac(d.nac))}–${fmt(d.nmax, decimalesNac(d.nac))})`))],
       [`IDH ${ANIOS.idh}`, fmt(d.idh, 3)], ["Internet", conUnidad(d.net, 1, "%")], ["Emigrantes", conUnidad(d.emi, 1, "%")],
       ["Libertad (Freedom House)", d.fh], ["Democracia (EIU)", fmt(d.eiu, 1)], ["Corrupción (CPI, 100 = limpio)", fmt(d.cpi, 0)]],
   },
@@ -55,6 +58,9 @@ const MODOS = {
   },
 };
 
+// De menos a más: ordenar por Libertad sigue esta escala, no el alfabeto («no libre» no va entre las otras dos).
+const LIBERTADES = ["no libre", "parcial", "libre"];
+
 let modo = "gen";
 let orden = { clave: "prio", desc: true };
 let fijo = null;
@@ -72,8 +78,9 @@ const formas = {};
 function valor(d, clave) {
   const m = MODOS[modo];
   if (clave === "pais") return d.n;
-  if (clave === "prio") return m.excluido(d) ? -1 : m.prioridad(d);
+  if (clave === "prio") return m.excluido(d) ? null : m.prioridad(d);  // null: al final, en los dos sentidos
   if (clave === "excl") return m.excluido(d) ? 1 : 0;
+  if (clave === "fh") return d.fh ? LIBERTADES.indexOf(d.fh) : null;
   return d[clave];
 }
 
@@ -259,6 +266,16 @@ document.getElementById("pie").textContent = "Datos: Our World in Data, Gapminde
   "Freedom House, EIU, Transparencia Internacional, " +
   "Universal Dependencies, MasakhaPOS, Common Crawl y Natural Earth (mapa). IG, IO e IL son juicio propio. " +
   "Ver el README del proyecto Listado-paises.";
+// Al volver con «atrás», el navegador repone los controles después de dibujar: sin esto quedaba marcado un
+// índice y se veían los datos del otro.
+window.addEventListener("pageshow", () => {
+  const selector = document.getElementById("escenario");
+  const marcado = document.querySelector('input[name="modo"]:checked').value;
+  const elegido = Number(selector.value);
+  if (marcado !== modo) { modo = marcado; llenarEscenarios(); }
+  escenario = elegido; selector.value = String(elegido);
+  todo();
+});
 dibujarMapa();
 llenarEscenarios();
 todo();

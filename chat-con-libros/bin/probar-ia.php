@@ -26,7 +26,7 @@ if (($motivo = GeneradorClaude::motivoNoDisponible()) !== null) {
     Consola::fallar("No se puede probar el modo con IA. $motivo");
 }
 
-$raiz = dirname(__DIR__);
+$raiz = Rutas::raiz();
 $ruta = $raiz . '/' . Rutas::LIBRO_DE_MUESTRA;
 $generador = new GeneradorClaude();
 $dialogo = new Dialogo(Biblioteca::conversadorDeRuta($raiz, $ruta), $generador);

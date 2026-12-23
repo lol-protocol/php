@@ -237,3 +237,27 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - 🐛 `migrar`, `purgar_anonimizados` y `recrear_con_datos_de_ejemplo` ignoraban cualquier argumento: `--ayuda`, `--simular` o una
 	errata migraban, purgaban o borraban la base igual. `actualizar_tasas` ignoraba `--archivo=` vacío y bajaba de la red.
 	Ahora los cuatro leen con `Nucleo/Argumentos`: ayuda con `--ayuda` y, ante lo desconocido, terminan con 2 sin hacer nada.
+
+## Arreglos y limpieza (23-dic-2026)
+- 🐛 El tablero daba error 500 con un periodo de varios siglos o del año 1: `RangosDeFechas` topa en `0001-01-01` los periodos de
+	comparación.
+- 🐛 El navegador no dejaba escribir milésimas (`1.505` dinares) en el alta de una boleta ni en la de un pago: `campo_monto()`.
+- ♻️ La regla «qué es un id» queda en `Validacion::idDesdeTexto()`, y `anonimizar`, `estado` y `respaldar` leen sus argumentos con
+	`Nucleo/Argumentos`. `RespaldoDeLaBase::tamanio()` queda `@deprecated`.
+- 📝 README: decimales y monto mínimo de los formularios al día.
+
+## El despliegue no deja que las carpetas se pisen (23-dic-2026)
+- 🐛 `deploy/desplegar-vps.sh` copiaba el proyecto dentro de sí mismo si `--destino` estaba dentro del origen, y aceptaba
+	`--respaldos` dentro del destino: el `.tar.gz`, que trae el `.env`, quedaba en la carpeta desplegada. Ahora se niega en
+	ambos casos y con los respaldos dentro del origen, antes de escribir nada.
+
+## DATABASE_URL con IPv6 o con un socket local (23-dic-2026)
+- 🐛 `postgresql://u:c@[::1]/base` y `postgresql://u:c@%2Fvar%2Frun%2Fpostgresql/base` fallaban con «could not translate host
+	name»: `UrlDeLaBase` entrega ahora el host sin corchetes y decodificado.
+
+## Dos errores 500 más (23-dic-2026)
+- 🐛 Una fecha del año 0000 (`?desde=0000-01-01`, o en un formulario) daba 500: PHP la acepta y PostgreSQL no.
+  `Validacion::fechaEsValida()` la rechaza.
+- 🐛 Cargar una boleta o un pago a un cliente anonimizado (entrando con `?cliente_id=`) daba 500 al guardar: el trigger de la
+  base lo rechazaba. Ahora el formulario vuelve con el mensaje, el desplegable no lo ofrece y no cuenta para el aviso de «hay
+  más clientes de los que se muestran».

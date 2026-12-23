@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
-use App\Controllers\Genealogy\Solicitud\Avisos;
+use App\Controllers\Genealogy\Solicitud\ErroresDelFormulario;
 use App\Repositories\Genealogy\RetiroRepository;
 use App\Repositories\Genealogy\SolicitudRepository;
 use App\Support\Nucleo\Config;
 use App\Support\Nucleo\ServiceLocator;
+use App\Support\Nucleo\Tiempo;
 use App\Support\Web\FormularioPublico;
 
 /**
@@ -23,7 +24,7 @@ use App\Support\Web\FormularioPublico;
  */
 class SolicitudController extends BaseController
 {
-    use Avisos;
+    use ErroresDelFormulario;
 
     /** A solicitud a visitor may send per hour (SOLICITUD_MAX_POR_HORA). One hour is \App\Support\Seguridad\RateLimiter::VENTANA_MAXIMA. */
     private const MAX_POR_HORA = 3;
@@ -48,7 +49,7 @@ class SolicitudController extends BaseController
         $repo = new SolicitudRepository($this->db());
 
         $datos = ['id' => $id, 'derechos' => SolicitudRepository::DERECHOS, 'errores' => [], 'valores' => []];
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        if (!$this->esPost()) {
             return view('genealogy/solicitud/pedir', $datos);
         }
         if (!$this->validateCsrfToken()) {
@@ -79,7 +80,7 @@ class SolicitudController extends BaseController
             return $sinCupo;
         }
         if ($repo->pendientesDe((int)$id) >= Config::getInt('SOLICITUD_MAX_PENDIENTES', self::MAX_PENDIENTES)) {
-            return $this->demasiados('Ya hay varias solicitudes sobre esta persona esperando a que una persona las revise.', 3600);
+            return $this->demasiados('Ya hay varias solicitudes sobre esta persona esperando a que una persona las revise.', Tiempo::HORA);
         }
 
         $numero = $repo->crear((int)$id, $valores['derecho'], $valores['detalle'], $valores['contacto']);

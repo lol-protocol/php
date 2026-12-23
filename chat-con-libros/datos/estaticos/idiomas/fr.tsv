@@ -58,6 +58,8 @@ mensaje.estilo.moderno	Style moderne : je le raconte en langage actuel, avec le 
 mensaje.estilo.no-disponible	Ce livre n’a pas de table de modernisation (<livre>.modernizar.json) : il est toujours montré tel quel.
 mensaje.sin-titulo	Livre sans titre
 mensaje.sin-autor	auteur inconnu
+mensaje.sin-capitulo	Début
+mensaje.seccion	Section {n}
 mensaje.web.titulo	Discuter avec des livres
 mensaje.web.sub	Posez une question à un livre. Il répond avec ses propres passages.
 mensaje.web.libro	Livre
@@ -82,6 +84,7 @@ mensaje.web.etiqueta.ia	Rédigée avec l’IA à partir de passages du livre
 mensaje.error.libro	Ce livre n’est pas disponible.
 mensaje.error.larga	La question est trop longue ({max} caractères au maximum).
 mensaje.error.ia	Le mode IA n’est pas disponible. {motivo}
+mensaje.error.ia-fallo	Je n’ai pas pu consulter Claude : {motivo} Voici ce que dit le livre.
 mensaje.error.ilegible	Impossible de lire ce livre : {motivo}
 mensaje.error.sin-texto	Ce livre ne contient aucun texte à lire.
 mensaje.cli.cabecera	« {titulo} », {autor} — {n} passages ({idioma}).

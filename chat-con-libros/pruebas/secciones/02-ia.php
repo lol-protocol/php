@@ -125,6 +125,11 @@ $falla = new Dialogo($conversador, $crearGenerador(new GeneradorError('La clave 
 $r = $falla->responder('¿qué pasa con la carta de la hermana?');
 comprobar('si el modelo falla, cae a la búsqueda normal con un aviso', $r['modo'] === 'busqueda' && str_contains($r['texto'], 'Esto dice el libro')
     && str_contains($r['aviso'] ?? '', 'La clave de API no fue aceptada'));
+$r = $falla->responder('¿y la hermana?', [['pregunta' => 'qué decía la carta', 'respuesta' => 'algo']]);
+comprobar('si el modelo falla en una pregunta corta, se busca completada con la anterior', $r['modo'] === 'busqueda' && str_contains($r['texto'], $conversador->pasajesPara('qué decía la carta ¿y la hermana?', 1)[0]['capitulo'])
+    && $r['texto'] === $conversador->citar('qué decía la carta ¿y la hermana?'));
+$r = $falla->responder('What did the letter say about the sister?');
+comprobar('el aviso de que el modelo falló va en el idioma de la pregunta', str_starts_with($r['aviso'] ?? '', 'I could not reach Claude'), $r['aviso'] ?? '');
 comprobar('GeneradorClaude::disponible es false si no hay clave', (function (): bool {
     $antes = getenv('ANTHROPIC_API_KEY');
     putenv('ANTHROPIC_API_KEY=');

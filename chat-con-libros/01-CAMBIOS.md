@@ -61,3 +61,23 @@
 - ✅ `src/Busqueda/BuscadorDePasajes.php` y `java/src/chatlibros/BuscadorDePasajes.java` · en el modo de párrafos (libros cortos) los pasajes se ordenan por BM25 y cada uno tiene que pasar el umbral con su coseno (`porBm25`); `AjustesDeBusqueda::parrafos()` trae `bm25: true`. Capítulo a la primera de 50 % a 76 % forzando ese modo en 8 libros (2.240 preguntas), y de 58 % a 68 % en las 65 a mano; lo que calla no cambia.
 - ✅ `pruebas/datos/vectores-cruzados.tsv` · regenerado (una pregunta cruzada cambia de pasaje); Java da lo mismo.
 - ✅ `docs/medicion.md` y `README.md` · lo describen.
+
+## Índice invertido, comillas y fallo de la IA
+- ✅ `src/Busqueda/Indice.php` y `java/src/chatlibros/Indice.java` · índice invertido: una pregunta solo mira los pasajes con alguna de sus palabras. Mismos puntajes en 2.940 preguntas de 8 libros; en el libro largo en chino, la primera pregunta baja de 1,1 s a 15 ms y la memoria de 1.051 a 545 MB.
+- ✅ `src/Busqueda/BuscadorDePasajes.php` y `src/Chat/Conversador.php` · la búsqueda en dos pasos, en métodos con nombre (`candidatos`, `reordenar`, `capitulosDe`); fuera tres propiedades que solo usaba el constructor.
+- ✅ `src/Libros/Ventanas.php` y `java/src/chatlibros/Ventanas.java` · la comilla o el paréntesis de cierre se queda con su oración (antes se perdía: `«Ya voy.`), y también se corta con comillas tipográficas (“ ” ‘ ’ „).
+- ✅ `src/Chat/Dialogo.php` · si la IA falla, una pregunta corta se responde completada con la anterior, y el aviso (`mensaje.error.ia-fallo`) va en el idioma de la pregunta.
+
+## Libros muy largos: el índice se guarda armado
+- ✅ `src/Busqueda/IndiceCompacto.php` · los datos del índice en unas pocas cadenas de bytes, de las que cada pregunta lee solo sus palabras; `Indice` trabaja sobre él.
+- ✅ `src/Busqueda/CacheDeTerminos.php` · guarda los índices armados (antes, solo los términos), con suma de comprobación. El libro largo en chino se abre en 0,13 s (antes 1,8 s) y con 87 MB (antes 632).
+- ✅ `src/Busqueda/PreparadorDeTerminos.php` y `src/Texto/Idioma.php` · la primera vez ya cabe en los 128 MB que PHP da de fábrica (103 MB; antes 472, y la web fallaba).
+- ✅ `src/Estilo/Parafraseador.php` y `ElectorDeOracion.php` · piden al índice el peso de cada palabra en vez de recibir el de todo el libro.
+- ✅ Mismas citas y puntajes en 2.940 preguntas de 8 libros.
+
+## Menos repeticiones
+- ✅ `src/Consola/Consola.php` · `intentar` (abrir un libro o decir por qué no) y `soloOpciones` (argumentos desconocidos), que repetían cinco scripts de `bin/`.
+- ✅ `src/Texto/Lineas.php` y `Normalizador.php` · `opciones` y `palabrasTalCual`, copiadas en dos clases cada una.
+- ✅ `src/Estilo/ElectorDeOracion.php`, `src/Libros/TablaDeContenido.php` y `src/Manifiesto/` · cada regla repetida, en un solo método.
+- ✅ `java/src/chatlibros/BuscadorDePasajes.java` · los mismos pasos con nombre que en PHP (`candidatos`, `reordenar`, `capitulosDe`).
+- ✅ `pruebas/` · `cuento_de` y `$pedirObra`. Nada cambia en las respuestas.

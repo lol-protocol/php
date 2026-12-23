@@ -24,12 +24,7 @@ final class ColeccionRepository extends Repository
             [$id]
         );
 
-        if ($row !== null) {
-            // SQLite returns 0/1 where PostgreSQL returns a real boolean.
-            $row['publica'] = (bool)$row['publica'];
-        }
-
-        return $row;
+        return $row === null ? null : self::conBooleano('publica')($row);
     }
 
     /**

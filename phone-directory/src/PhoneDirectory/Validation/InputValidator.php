@@ -12,7 +12,7 @@ trait InputValidator
             throw new InvalidCountryCodeException('Country code cannot be empty');
         }
 
-        if (!preg_match('/^[A-Za-z]{2}$/', $countryCode)) {
+        if (!preg_match('/^[A-Za-z]{2}\z/', $countryCode)) {
             throw new InvalidCountryCodeException("Country code must be 2 letters (ISO 3166-1 alpha-2): {$countryCode}");
         }
     }

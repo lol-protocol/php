@@ -35,6 +35,8 @@ El umbral N es política de plataforma. No se configura por usuario.
 | Ocasional | Entre 15 y 90 días | 14 días |
 | Latente | Más de 90 días | 30 días |
 
+Quien nunca inició sesión es latente (decidido el 23-dic-2026).
+
 Señales de contenido que **no** cambian la frecuencia: cantidad de apellidos distintos, tamaño del árbol y ramas con novedades.
 
 ### 2.2 POS (contenido)

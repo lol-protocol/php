@@ -44,10 +44,13 @@ class UrlHelper
         return rtrim($this->enlace($tipo, $id), '/') . '/' . $codigo . '/';
     }
 
-    /** Escapes text for HTML (also inside quoted attributes). Needs no state, so it is static. */
+    /**
+     * Escapes text for HTML (also inside quoted attributes). Needs no state, so it is static. A byte that is not
+     * valid UTF-8 becomes U+FFFD: without ENT_SUBSTITUTE the whole text would come out empty.
+     */
     public static function escape(mixed $text): string
     {
-        return htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8');
+        return htmlspecialchars((string)$text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
     /**

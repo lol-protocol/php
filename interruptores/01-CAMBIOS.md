@@ -57,3 +57,8 @@ Todo es de la carpeta `interruptores/`.
 - ✅ Nombres · `src/todo.php` → `src/cargar-todo.php`; `Archivos::carpeta/json/texto` → `crearCarpeta/aJson/limpiarTexto`; en el panel `$c` → `$contexto` y `$cat` → `$interruptores`; en `bin/`, `$u`, `$int` y `$prog` → `$usuarios`, `$interruptores` y `$programados`.
 - ➖ Sin cambiar, a propósito: `UnknownInterruptor` (en inglés) por ser parte de la API que pueden capturar otros; un `programados.json` o `estado.json` roto sigue dando error en el panel (falla fuerte, no se ignora).
 - 🧪 177 pruebas y 50 del panel OK, `generar.php --comprobar` OK, PHPStan 2.1 nivel 6 sin errores; los 5 consumidores pasan.
+
+## 📈 PHPStan nivel 8 y la última escena dañada
+- ✅ Error · `EscenasUltima::ultima()` · leía `var/ultima-escena.json` y devolvía el arreglo tal cual si traía `escena` y `antes`, sin mirar el tipo: con `antes` de otra forma (un archivo dañado o editado a mano) `deshacer()` recorría algo que no era un mapa. Ahora arma el resultado con tipos comprobados (`soloBooleanos()`) y devuelve `null` si no es un mapa de refs a booleanos. Un archivo de una versión anterior (sin `quien`, `ts` ni `despues`) se sigue leyendo.
+- ✅ Análisis · `phpstan.neon.dist` sube del nivel 6 al 8 (el único aviso era el de arriba); README, `00-CONTEXTO_IA.md`, el workflow y su viñeta del `README.md` raíz dicen nivel 8.
+- 🧪 5 pruebas nuevas en `pruebas/casos/escenas.php` (4 archivos dañados y uno antiguo): 182 pruebas OK, PHPStan 2.1 nivel 8 sin errores.

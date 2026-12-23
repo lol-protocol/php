@@ -22,6 +22,18 @@
   const deslizadorVelocidad = document.getElementById('velocidad');
   const textoVelocidad = document.getElementById('velocidad-texto');
 
+  function avisar(texto) {
+    aviso.hidden = false;
+    aviso.textContent = texto;
+  }
+
+  // Sin WebGL2 no hay nada que dibujar: se dice por qué y se quita el lienzo. La lista y la ficha siguen funcionando.
+  function quedarSinLienzo(motivo) {
+    contexto.gl = null;
+    canvas.hidden = true;
+    avisar(motivo);
+  }
+
   // ---------- WebGL ----------
 
   // `contexto.gl` queda en null si el navegador no tiene WebGL2; `perdido` es true mientras se recupera.
@@ -32,9 +44,7 @@
     contexto.gl = null;
   }
   if (!contexto.gl) {
-    aviso.hidden = false;
-    aviso.textContent = 'Este navegador no tiene WebGL2, así que no se pueden dibujar los astros. La ficha de cada uno sigue disponible.';
-    canvas.hidden = true;
+    quedarSinLienzo('Este navegador no tiene WebGL2, así que no se pueden dibujar los astros. La ficha de cada uno sigue disponible.');
   }
 
   // ---------- Estado ----------
@@ -51,6 +61,7 @@
     giro: 0,
     girando: inicial.girando,
     velocidad: inicial.velocidad,
+    esperaPintar: false,   // hay un astro nuevo elegido y falta que el navegador pinte su ficha antes de generarlo
     sucio: true    // algo cambió y hay que dibujar; con el astro quieto no se dibuja nada más
   };
 
@@ -73,10 +84,18 @@
     estado.ultimoTiempo = ahora;
     const girando = estado.girando && !entrada.hayPunteros();
     if (girando) estado.giro += dt * estado.velocidad;
+    // Generar un astro nuevo bloquea la página unas décimas de segundo: se deja pasar un cuadro para que se vean antes su
+    // ficha y su botón marcado.
+    if (estado.esperaPintar) {
+      estado.esperaPintar = false;
+      requestAnimationFrame(bucle);
+      return;
+    }
     // Dibujar a 60 cuadros por segundo una imagen quieta gasta batería sin mostrar nada nuevo.
     if (girando || estado.sucio) {
       estado.sucio = false;
       dibujante.dibujar();
+      canvas.removeAttribute('aria-busy');
     }
     requestAnimationFrame(bucle);
   }
@@ -86,8 +105,7 @@
   canvas.addEventListener('webglcontextlost', function (e) {
     e.preventDefault();
     contexto.perdido = true;
-    aviso.hidden = false;
-    aviso.textContent = 'Se perdió el contexto gráfico. Se intentará recuperar solo.';
+    avisar('Se perdió el contexto gráfico. Se intentará recuperar solo.');
   });
   canvas.addEventListener('webglcontextrestored', function () {
     astrosEnGpu.vaciar();   // las texturas del contexto anterior ya no existen: no se liberan, se descartan
@@ -98,7 +116,7 @@
       if (estado.actual) astrosEnGpu.preparar(estado.actual);
       pedirDibujo();
     } catch (err) {
-      aviso.textContent = 'No se pudo recuperar WebGL: ' + err.message;
+      avisar('No se pudo recuperar WebGL: ' + err.message);
     }
   });
 
@@ -109,14 +127,16 @@
     if (!a) return;
     estado.actual = a;
     V.ficha.marcarElegido(lista, id);
-    // Las texturas se generan la primera vez; mientras tanto se muestra la ficha.
     V.ficha.mostrarFicha(ficha, canvas, a, DATOS.astros);
     // Con el contexto perdido no se genera nada: al recuperarlo se prepara el astro elegido.
-    if (contexto.gl && !contexto.perdido) {
-      astrosEnGpu.preparar(a);
-      dibujante.dibujar();
-      estado.sucio = false;
+    if (!contexto.gl || contexto.perdido) return;
+    // Las texturas se generan la primera vez, en el bucle. Mientras tanto se ve la ficha y el lienzo, con el astro anterior,
+    // queda atenuado (css/visor.css).
+    if (!astrosEnGpu.estaListo(id)) {
+      estado.esperaPintar = true;
+      canvas.setAttribute('aria-busy', 'true');
     }
+    pedirDibujo();
   }
 
   function actualizarControlesGiro() {
@@ -151,10 +171,7 @@
     try {
       recursos.inicializar();
     } catch (e) {
-      contexto.gl = null;
-      aviso.hidden = false;
-      aviso.textContent = 'No se pudo preparar WebGL: ' + e.message;
-      canvas.hidden = true;
+      quedarSinLienzo('No se pudo preparar WebGL: ' + e.message);
     }
   }
   seleccionar('tierra');

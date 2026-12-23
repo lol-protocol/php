@@ -1,4 +1,5 @@
 """Lo que se comprueba en vista.html, por tema. Cada función recibe la página, el manejador y lo esperado."""
+from listado.sugerencias.modelos import PUNTAJE_LIBERTAD
 from pruebas.navegador.esperados import plano
 
 
@@ -13,6 +14,18 @@ def comprobar_carga(pagina, v, e, exigir):
     regiones = pagina.eval_on_selector_all("#region option", "os => os.slice(1).map(o => o.value)")
     exigir(sorted(regiones) == e["regiones"], f"regiones del filtro: {regiones}")
     exigir(f"{e['excluidos_gen'][0]} excluidos" in v.resumen(), f"resumen de genealogía: {v.resumen()!r}")
+
+
+def comprobar_cifras(pagina, v, e, exigir):
+    """La población con los mismos decimales que paises.csv, y ningún país con 0 nacidos."""
+    titulos = pagina.locator("#tabla thead button").all_text_contents()
+    columna = {t.split(" ")[0]: i for i, t in enumerate(titulos)}
+    codigos = v.codigos()
+    vista = {c: t.replace(".", "").replace(",", ".") for c, t in zip(codigos, v.columna(columna["Población"]))}
+    distintas = [(c, vista[c], p) for c, p in e["poblacion"].items() if vista[c] != p]
+    exigir(not distintas, f"población distinta de paises.csv en {len(distintas)}: {distintas[:3]}")
+    ceros = [c for c, t in zip(codigos, v.columna(columna["Nacidos"])) if not t.strip("0,")]
+    exigir(not ceros, f"países con 0 nacidos en la historia: {ceros}")
 
 
 def comprobar_orden(pagina, v, e, exigir):
@@ -31,6 +44,18 @@ def comprobar_orden(pagina, v, e, exigir):
     pagina.keyboard.press("Enter")
     foco = pagina.evaluate("document.activeElement.dataset.clave || document.activeElement.tagName")
     exigir(foco == "idh", f"tras ordenar con el teclado, el foco queda en {foco}")
+    # Libertad: por su escala, no por el alfabeto; los países sin dato, al final.
+    pagina.click('#tabla thead button[data-clave="fh"]')
+    columna = pagina.locator("#tabla thead button").all_text_contents().index("Libertad (FH)")
+    estatus = list(dict.fromkeys(v.columna(columna)))
+    escala = sorted(PUNTAJE_LIBERTAD, key=PUNTAJE_LIBERTAD.get, reverse=True)
+    exigir(estatus == [*escala, "—"], f"orden por libertad: {estatus}")
+    # Las celdas vacías («—»), al final en los dos sentidos de cualquier columna; en Prioridad son los excluidos.
+    for i, clave in enumerate(pagina.eval_on_selector_all("#tabla thead button", "bs => bs.map(b => b.dataset.clave)")):
+        for sentido in ("primer", "segundo"):
+            pagina.click(f'#tabla thead button[data-clave="{clave}"]')
+            vacias = [t == "—" for t in v.columna(i)]
+            exigir(vacias == sorted(vacias), f"{sentido} clic en «{clave}»: hay celdas vacías antes que datos")
 
 
 def comprobar_busqueda_y_region(pagina, v, e, exigir):
@@ -109,3 +134,17 @@ def comprobar_tooltip(pagina, v, e, exigir):
     # Sin desplazamiento horizontal de la página (la tabla se desplaza dentro de su caja).
     ancho = pagina.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
     exigir(ancho <= 0, f"la página se desplaza {ancho} px a lo ancho")
+
+
+def comprobar_volver_atras(pagina, v, e, exigir):
+    """Al volver con «atrás», los datos son los de los controles que repone el navegador."""
+    v.restablecer()
+    v.modo("pos")
+    v.escenario(1)
+    v.escribir("#buscar", "PERU")
+    antes = (v.resumen(), v.codigos())
+    pagina.goto("about:blank")
+    pagina.go_back()
+    marcado = pagina.eval_on_selector('input[name="modo"]:checked', "e => e.value")
+    exigir(marcado == "pos", f"el navegador no repuso el índice elegido, así que esto no prueba nada: {marcado}")
+    exigir((v.resumen(), v.codigos()) == antes, f"al volver atrás se ve {v.resumen()!r}, y antes {antes[0]!r}")

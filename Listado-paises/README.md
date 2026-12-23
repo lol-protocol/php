@@ -117,7 +117,7 @@ Qué hace cada cosa:
   (`psql -f exportes/paises.sql`). La CI lo carga dos veces en el job `postgresql`.
 - `pruebas_navegador.py`: abre `vista.html` en Chromium, en escritorio y en móvil, y prueba el
   mapa, la tabla, los filtros, el orden, la búsqueda sin acentos, los escenarios, las marcas
-  «≠ datos» y el tooltip. Las cifras esperadas salen de los CSV. Necesita
+  «≠ datos», el tooltip y volver con «atrás». Las cifras esperadas salen de los CSV. Necesita
   `pip install playwright==1.55.0` y Chromium (variable `CHROMIUM` o `/opt/pw-browsers/chromium`);
   la CI lo corre en el job `navegador`.
 - `pruebas/`: pruebas del proyecto. La CI las corre junto con `generar_tabla.py --comprobar`
@@ -171,8 +171,8 @@ Vaticano ni otros territorios menores.
 | `usuarios_internet` | Porcentaje de la población que usa internet (Banco Mundial, `IT.NET.USER.ZS`, vía Gapminder), del último año desde 2020; casi todos son de 2024. Vacía en 21. |
 | `emigrantes_pct` | Personas nacidas en el país que viven en otro, en porcentaje de la población residente, de 2024 (ONU, *International Migrant Stock*, vía Gapminder). Mide la diáspora que puede buscar sus raíces. Vacía en 12, entre ellos los territorios nuevos. |
 | `libertad_fh` | Estatus de Freedom House de 2022: `libre`, `parcial` o `no libre` (vía Gapminder). Vacía en 14. |
-| `democracia_eiu` | Índice de democracia de la EIU de 2020, de 0 a 100 (vía Gapminder). Vacía en 41. |
-| `corrupcion_cpi` | Índice de percepción de la corrupción de Transparencia Internacional de 2024, de 0 a 100; 100 es sin corrupción (vía Our World in Data). Vacía en 27. |
+| `democracia_eiu` | Índice de democracia de la EIU, de 0 a 100 (vía Gapminder), del último año desde 2019; casi todos son de 2020. Vacía en 41. |
+| `corrupcion_cpi` | Índice de percepción de la corrupción de Transparencia Internacional, de 0 a 100; 100 es sin corrupción (vía Our World in Data), del último año desde 2019; casi todos son de 2024. Vacía en 27. |
 | `indice_genealogia` | IG, de 1 a 5. |
 | `indice_operabilidad` | IO, de 1 a 5. |
 | `comentarios` | Motivo de los puntajes de genealogía. |
@@ -502,7 +502,7 @@ Banco Mundial. `ourworldindata.org`, `www.prb.org` y `api.worldbank.org` se habi
   Transparencia Internacional hasta 2024. Tampoco tiene versiones fijas: `fuentes.sha256` guarda el
   SHA-256 del archivo usado.
 - [Our World in Data, *Population*](https://ourworldindata.org/grapher/population)
-  (`population.csv`, columna `population_historical`; datos actualizados el 15 de julio de 2024):
+  (`poblacion-owid.csv`, columna `population_historical`; datos actualizados el 15 de julio de 2024):
   población por país desde el 10 000 a. C. hasta 2023 (HYDE 2023, Gapminder y ONU WPP 2024). El
   grapher no tiene versiones fijas: `fuentes.sha256` guarda el SHA-256 del archivo usado.
 - Population Reference Bureau, [*How Many People Have Ever Lived on
@@ -604,8 +604,8 @@ Léelo antes de usar la tabla para decidir.
 - **Alfabetización, internet y emigrantes: de fuente** (UNESCO, Banco Mundial y ONU, vía
   Gapminder). En alfabetización e internet el año varía por país; es el último disponible.
 - **Libertad, democracia y corrupción: de fuente** (Freedom House 2022 y EIU 2020, vía Gapminder;
-  Transparencia Internacional 2024, vía Our World in Data). Son los últimos años que publican esas
-  fuentes; el de la EIU es el más viejo. La corrupción salió de Our World in Data porque va un año
+  Transparencia Internacional 2024, vía Our World in Data; en unos pocos países, de un año anterior, que
+  está en `datos_detalle.csv`). Son los últimos años que publican esas fuentes; el de la EIU es el más viejo. La corrupción salió de Our World in Data porque va un año
   por delante de Gapminder y trae Hong Kong, Kosovo y Taiwán.
 - **IP: medido** con las palabras anotadas de Universal Dependencies y MasakhaPOS. Solo cuenta
   corpus abiertos con etiqueta gramatical: una lengua con otros recursos (diccionarios, corpus sin

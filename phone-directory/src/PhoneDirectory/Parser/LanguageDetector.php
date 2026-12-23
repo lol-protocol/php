@@ -75,7 +75,7 @@ final class LanguageDetector
 
             $parts = [];
             if ($words !== []) {
-                $parts[] = '\\b(?:' . implode('|', array_map(fn($m) => preg_quote($m, '/'), $words)) . ')\\b';
+                $parts[] = '\\b(?:' . RegexAlternation::of($words) . ')\\b';
             }
             foreach ($suffixes as $suffix) {
                 $parts[] = preg_quote($suffix, '/') . '\\b';

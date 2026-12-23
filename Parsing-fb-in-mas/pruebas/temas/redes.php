@@ -1,0 +1,109 @@
+<?php
+
+declare(strict_types=1);
+
+use ParsingFbInMas\Detector;
+
+/** Cada red social: qué se lee de una página guardada de ejemplo. */
+return [
+    'facebook' => static function (): void {
+        $f = Detector::analizar(muestra('facebook'), '2026-11-04')->aArreglo();
+        igual('facebook: red', 'facebook', $f['red']);
+        igual('facebook: nombre sin « | Facebook»', 'Ana Ejemplo', $f['nombre']);
+        igual('facebook: usuario', 'ana.ejemplo', $f['usuario']);
+        igual('facebook: descripción sin el contador de Me gusta', 'Genealogista aficionada & archivera.', $f['descripcion']);
+        igual('facebook: url', 'https://www.facebook.com/ana.ejemplo/', $f['url']);
+        igual('facebook: captura', '2026-11-04', $f['capturado']);
+        igual('facebook: sin avisos si trae todo', [], $f['avisos']);
+
+        $f = Detector::analizar(muestra('facebook-id'))->aArreglo();
+        igual('facebook profile.php: usuario por id', 'id:100000000000001', $f['usuario']);
+        igual('facebook: sin fecha de captura se avisa', true, in_array('sin fecha de captura: anótala al citar la fuente', $f['avisos'], true));
+    },
+
+    'linkedin' => static function (): void {
+        $l = Detector::analizar(muestra('linkedin'))->aArreglo();
+        igual('linkedin: red (subdominio cl.)', 'linkedin', $l['red']);
+        igual('linkedin: nombre', 'Carla Prueba', $l['nombre']);
+        igual('linkedin: titular', 'Archivista - Archivo Nacional', $l['titular']);
+        igual('linkedin: lugar', 'Santiago, Chile', $l['lugar']);
+        igual('linkedin: usuario', 'carla-prueba-0000', $l['usuario']);
+    },
+
+    'twitter' => static function (): void {
+        $t = Detector::analizar(muestra('twitter'))->aArreglo();
+        igual('twitter: red (x.com)', 'twitter', $t['red']);
+        igual('twitter: nombre', 'Dana Ejemplo', $t['nombre']);
+        igual('twitter: usuario', 'danaejemplo', $t['usuario']);
+        igual('twitter: descripción', 'Historia familiar y registros parroquiales.', $t['descripcion']);
+    },
+
+    'instagram' => static function (): void {
+        $i = Detector::analizar(muestra('instagram'))->aArreglo();
+        igual('instagram: red', 'instagram', $i['red']);
+        igual('instagram: nombre', 'Ana Ejemplo', $i['nombre']);
+        igual('instagram: usuario con punto', 'ana.ejemplo', $i['usuario']);
+        igual('instagram: solo la biografía', 'Fotos de archivos y abuelos.', $i['descripcion']);
+        igual('instagram: los contadores no salen', false, str_contains((string) json_encode($i), 'Followers'));
+    },
+
+    'youtube, tiktok, github y pinterest' => static function (): void {
+        $y = Detector::analizar(muestra('youtube'))->aArreglo();
+        igual('youtube: usuario sin @', 'anaejemplo', $y['usuario']);
+        igual('youtube: nombre', 'Ana Ejemplo', $y['nombre']);
+        $k = Detector::analizar(muestra('tiktok'))->aArreglo();
+        igual('tiktok: usuario con punto', 'ana.ejemplo', $k['usuario']);
+        igual('tiktok: nombre sin «Official | TikTok»', 'Ana Ejemplo', $k['nombre']);
+        $gh = Detector::analizar(muestra('github'))->aArreglo();
+        igual('github: nombre entre paréntesis', 'Ana Ejemplo', $gh['nombre']);
+        igual('github: usuario', 'anaejemplo', $gh['usuario']);
+        igual('github: biografía sin la cola «has N repositories»', 'Transcribo actas con código.', $gh['descripcion']);
+        $pi = Detector::analizar(muestra('pinterest'))->aArreglo();
+        igual('pinterest: usuario', 'anaejemplo', $pi['usuario']);
+        igual('pinterest: nombre', 'Ana Ejemplo', $pi['nombre']);
+    },
+
+    'mastodon, bluesky y threads' => static function (): void {
+        $ma = Detector::analizar(muestra('mastodon'))->aArreglo();
+        igual('mastodon: se reconoce por el título, sin dominio fijo', 'mastodon', $ma['red']);
+        igual('mastodon: usuario con su instancia', 'ana@mastodon.example', $ma['usuario']);
+        igual('mastodon: nombre sin el «(@…)»', 'Ana Ejemplo', $ma['nombre']);
+        igual('mastodon: biografía', 'Archivera. Transcribo actas parroquiales.', $ma['descripcion']);
+        $bs = Detector::analizar(muestra('bluesky'))->aArreglo();
+        igual('bluesky: red, usuario y nombre', ['bluesky', 'ana.bsky.social', 'Ana Ejemplo'], [$bs['red'], $bs['usuario'], $bs['nombre']]);
+        igual('bluesky: sin «(@…)» en el título, el usuario sale de la ruta', 'ana.bsky.social', Detector::analizar('<link rel="canonical" href="https://bsky.app/profile/ana.bsky.social"><meta property="og:title" content="Ana Ejemplo">')->usuario);
+        $th = Detector::analizar(muestra('threads'))->aArreglo();
+        igual('threads: red, usuario y nombre', ['threads', 'ana.ejemplo', 'Ana Ejemplo'], [$th['red'], $th['usuario'], $th['nombre']]);
+        igual('mastodon no se queda con una página de Twitter', 'twitter', Detector::analizar(muestra('twitter'))->red);
+        igual('mastodon no se queda con una persona genérica', 'generico', Detector::analizar(muestra('generico'))->red);
+        igual('un título «(@usuario)» sin instancia no es Mastodon', 'generico', Detector::analizar('<meta property="og:title" content="Ana (@ana)"><script type="application/ld+json">{"@type":"Person","name":"Ana"}</script>')->red);
+    },
+
+    'genérico (schema.org Person)' => static function (): void {
+        $g = Detector::analizar(muestra('generico'))->aArreglo();
+        igual('genérico: red', 'generico', $g['red']);
+        igual('genérico: nombre', 'Elena Ficticia', $g['nombre']);
+        igual('genérico: titular', 'Paleógrafa', $g['titular']);
+        igual('genérico: lugar', 'Valparaíso, CL', $g['lugar']);
+    },
+
+    'el usuario sale de la ruta si el título no lo trae' => static function (): void {
+        igual('tiktok: usuario desde la ruta si el título no lo trae', 'ana.ejemplo', Detector::analizar('<link rel="canonical" href="https://www.tiktok.com/@ana.ejemplo"><meta property="og:title" content="TikTok">')->usuario);
+        igual('youtube: una ruta sin @ no da usuario', null, Detector::analizar('<link rel="canonical" href="https://www.youtube.com/channel/UC123"><meta property="og:title" content="Canal">')->usuario);
+        igual('pinterest: sin paréntesis cae al usuario de la ruta', 'anaejemplo', Detector::analizar('<link rel="canonical" href="https://www.pinterest.com/anaejemplo/"><meta property="og:title" content="Ana Ejemplo | Pinterest">')->usuario);
+        igual('genérico: el titular también sale', 'Paleógrafa', Detector::analizar(muestra('generico'))->titular);
+    },
+
+    'rutas que no son perfiles' => static function (): void {
+        $pagina = static fn (string $url, string $titulo): array => Detector::analizar(
+            '<link rel="canonical" href="' . $url . '"><meta property="og:title" content="' . $titulo . '">'
+        )->aArreglo();
+        igual('facebook /people/: usuario por número', 'id:100000000000001', $pagina('https://www.facebook.com/people/Ana-Ejemplo/100000000000001/', 'Ana Ejemplo')['usuario']);
+        $home = $pagina('https://x.com/home', 'Ana Ejemplo');
+        igual('twitter /home: sin usuario', null, $home['usuario']);
+        igual('twitter /home: avisa que no es un perfil', true, in_array('la dirección parece una publicación u otra página, no un perfil: sin usuario', $home['avisos'], true));
+        igual('instagram /p/: sin usuario', null, $pagina('https://www.instagram.com/p/ABC123/', 'Ana Ejemplo')['usuario']);
+        igual('github /orgs/: sin usuario', null, $pagina('https://github.com/orgs/acme/people', 'Acme')['usuario']);
+        igual('instagram: un usuario normal sigue saliendo', 'ana.ejemplo', $pagina('https://www.instagram.com/ana.ejemplo/', 'Ana (@ana.ejemplo)')['usuario']);
+    },
+];

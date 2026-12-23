@@ -115,7 +115,7 @@ repositorio, porque la mayoría tiene derechos de autor.
 
 `php bin/chat.php datos/dinamicos/mis-libros/mi.epub` (o elígelo en la web). `src/Libros/Epub.php` lee EPUB 2 y 3: el
 título y el autor salen de sus metadatos, los capítulos de su tabla de contenido (si no la tiene,
-del primer encabezado, y si no, «Sección N»), y cada párrafo es un pasaje; los muy cortos (un
+del primer encabezado, y si no, «Sección N» en el idioma del libro), y cada párrafo es un pasaje; los muy cortos (un
 diálogo de frases de tres palabras) se unen con el siguiente para poder buscarlos. Necesita las
 extensiones `zip` y `dom` de PHP.
 
@@ -204,9 +204,11 @@ Si necesitas abrirla desde otra máquina, ponle delante un proxy con autenticaci
 tal cual.
 
 **Libros largos y velocidad.** El servidor de PHP arranca un proceso por pedido, así que sin ayuda cada pregunta volvía a
-normalizar todo el libro (en uno de unos 2.500 pasajes, 0,6 s de los que 0,5 s eran eso). `src/Busqueda/CacheDeTerminos.php` guarda
-en la carpeta temporal del sistema (`chat-con-libros-<resumen de la ruta>/`, con permisos `0700`) los términos de los libros de
-500 unidades o más, como JSON y nunca como objetos serializados: la pregunta baja a 0,1 s. La copia se identifica por un
+normalizar todo el libro y a armar su índice. `src/Busqueda/CacheDeTerminos.php` guarda en la carpeta temporal del sistema
+(`chat-con-libros-<resumen de la ruta>/`, con permisos `0700`) los índices ya armados de los libros de 500 unidades o más, como
+datos y nunca como objetos serializados: abrir una novela tarda unas centésimas de segundo, y un libro muy largo en chino (5.697
+ventanas), 0,13 s en vez de 2,5 s o más. Esa copia pesa 39 MB; la de una novela, unos pocos. Todo cabe en los 128 MB que PHP da de
+fábrica. La copia se identifica por un
 resumen del texto, de los ajustes y del código y los datos que lo normalizan, así que cambiar el libro, un perfil de idioma o la
 tabla de plegado la deja sin uso; si la carpeta no es tuya, si otras cuentas pueden escribir en ella o si la copia está dañada,
 se ignora y todo se calcula como siempre. Guarda 16 copias como máximo. Se borra sin miedo (`rm -r /tmp/chat-con-libros-*`), y

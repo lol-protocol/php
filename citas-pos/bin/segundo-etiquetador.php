@@ -28,12 +28,12 @@ function leerArgumentos(array $argv): array
     foreach (array_slice($argv, 1) as $argumento) {
         if ($argumento === '--comprobar') {
             $opciones['comprobar'] = true;
-        } elseif (str_starts_with($argumento, '--etiquetador=') && strlen($argumento) > 14) {
-            $opciones['carpeta'] = substr($argumento, 14);
-        } elseif (str_starts_with($argumento, '--python=') && strlen($argumento) > 9) {
-            $opciones['python'] = substr($argumento, 9);
+        } elseif (($valor = valorDeOpcion($argumento, 'etiquetador')) !== null && $valor !== '') {
+            $opciones['carpeta'] = $valor;
+        } elseif (($valor = valorDeOpcion($argumento, 'python')) !== null && $valor !== '') {
+            $opciones['python'] = $valor;
         } else {
-            throw new InvalidArgumentException("Argumento desconocido o inválido: $argumento");
+            throw argumentoDesconocido($argumento);
         }
     }
     return $opciones;
@@ -68,7 +68,7 @@ function main(array $argv): int
     try {
         $opciones = leerArgumentos($argv);
     } catch (InvalidArgumentException $error) {
-        fwrite(STDERR, $error->getMessage() . "\n");
+        avisarError($error->getMessage());
         return 1;
     }
 
@@ -76,18 +76,10 @@ function main(array $argv): int
         $citas = leerJson(DATOS_DINAMICOS . '/citas.json')['citas'] ?? [];
         $ejemplos = leerJson(DATOS_ESTATICOS . '/ejemplos.json')['ejemplos'] ?? [];
         $herramienta = herramientaDelEtiquetador($opciones['carpeta']);
-        $etiquetas = [];
-        $contracciones = [];
         $frases = frasesParaElSegundoEtiquetador($citas, $ejemplos);
-        foreach ($frases as $id => $texto) {
-            $resultado = palabrasDelEtiquetador($id, $texto, correrEtiquetador($opciones['python'], $opciones['carpeta'], $texto));
-            $etiquetas[$id] = $resultado['palabras'];
-            if ($resultado['contracciones'] !== []) {
-                $contracciones[$id] = $resultado['contracciones'];
-            }
-        }
+        ['etiquetas' => $etiquetas, 'contracciones' => $contracciones] = etiquetarFrases($frases, $opciones['python'], $opciones['carpeta']);
     } catch (RuntimeException | JsonException $error) {
-        fwrite(STDERR, 'ERROR ' . $error->getMessage() . "\n");
+        avisarError($error->getMessage());
         return 1;
     }
 
@@ -109,7 +101,7 @@ function main(array $argv): int
         return 0;
     }
     if (file_put_contents(ARCHIVO_SEGUNDO_ETIQUETADOR, $nuevo) === false) {
-        fwrite(STDERR, "ERROR No se pudo escribir datos/dinamicos/segundo-etiquetador.json.\n");
+        avisarError('No se pudo escribir datos/dinamicos/segundo-etiquetador.json.');
         return 1;
     }
     echo "datos/dinamicos/segundo-etiquetador.json escrito ($cuantas).\n";

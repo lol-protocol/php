@@ -59,6 +59,8 @@ mensaje.estilo.moderno	Современный стиль: я пересказы�
 mensaje.estilo.no-disponible	У этой книги нет таблицы осовременивания (<книга>.modernizar.json), поэтому текст всегда показывается как есть.
 mensaje.sin-titulo	Книга без названия
 mensaje.sin-autor	автор неизвестен
+mensaje.sin-capitulo	Начало
+mensaje.seccion	Раздел {n}
 mensaje.web.titulo	Чат с книгами
 mensaje.web.sub	Задайте вопрос книге. Она отвечает собственными отрывками.
 mensaje.web.libro	Книга
@@ -83,6 +85,7 @@ mensaje.web.etiqueta.ia	Составлен ИИ по отрывкам из кн�
 mensaje.error.libro	Эта книга недоступна.
 mensaje.error.larga	Вопрос слишком длинный (не больше {max} символов).
 mensaje.error.ia	Режим с ИИ недоступен. {motivo}
+mensaje.error.ia-fallo	Не удалось обратиться к Claude: {motivo} Вот что говорится в книге.
 mensaje.error.ilegible	Не удалось прочитать эту книгу: {motivo}
 mensaje.error.sin-texto	В этой книге нет текста для чтения.
 mensaje.cli.cabecera	«{titulo}», {autor} — отрывков: {n} ({idioma}).

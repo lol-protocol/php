@@ -1,5 +1,5 @@
 // Row checks on the fields only the privacy laws have: their dates, website, frameworks and language.
-import { checkPublicUrl, checkThreeStates, isRealDate } from "../../../../leyes-comunes/js/dataset.js";
+import { checkReferenceUrl, createCheckMemberships, isRealDate } from "../../../../leyes-comunes/js/dataset.js";
 import { FRAMEWORKS } from "./constants.js";
 
 export function checkLawDates(record, fail) {
@@ -12,10 +12,10 @@ export function checkLawDates(record, fail) {
   }
 }
 
-export const checkWebsite = (record, fail) => checkPublicUrl(record, "website_url", fail);
+export const checkWebsite = (record, fail) => checkReferenceUrl(record, "website_url", fail);
 
-export const checkFrameworks = (record, fail) =>
-  checkThreeStates(record, { yes: "frameworks", no: "frameworks_not", allowed: FRAMEWORKS, noun: "framework" }, fail);
+// Three states per framework (see leyes-comunes/js/dataset/check-memberships.js).
+export const checkFrameworks = createCheckMemberships({ noun: "framework", known: FRAMEWORKS, yesField: "frameworks", noField: "frameworks_not" });
 
 export function checkLanguage(record, fail) {
   if (!/^[A-Z][A-Za-z]+(\/[A-Z][A-Za-z]+)*$/.test(record.language)) {

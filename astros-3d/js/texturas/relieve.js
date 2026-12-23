@@ -7,11 +7,11 @@
 
   const RUIDO = typeof module !== 'undefined' && module.exports
     ? require('./ruido.js') : raiz.AstrosTexturasRuido;
-  const { clamp, suavizar, semillaDe, fbm, muestraEsfera, hexARgb, rampa } = RUIDO;
+  const { clamp, semillaDe, fbm, muestraEsfera, hexARgb, rampa, recorrerPixeles } = RUIDO;
 
   const FORMAS = typeof module !== 'undefined' && module.exports
     ? require('./formas.js') : raiz.AstrosTexturasFormas;
-  const { formaCrater, mapaCrateres } = FORMAS;
+  const { formaCrater, mapaCrateres, coberturaDeNubes } = FORMAS;
 
   // Relieve: la misma forma que el color, con más ganancia para que se note al sombrearla con la luz.
   function perfilRelieve(d) {
@@ -21,9 +21,7 @@
   // Mapa de alturas del relieve (Float32Array, 0..1, con 0,5 como nivel medio): cráteres de perfil suave
   // más ruido fino. Solo lo tienen los cuerpos de superficie sólida y a la vista: rocosos y helados.
   // Los cráteres salen de la misma semilla que los del color, así que están en el mismo sitio.
-  function generarRelieve(astro, ancho, alto) {
-    ancho = ancho || 512;
-    alto = alto || 256;
+  function generarRelieve(astro, ancho = 512, alto = 256) {
     const tx = astro.textura;
     if (tx.tipo !== 'rocoso' && tx.tipo !== 'hielo') return null;
     const semilla = semillaDe(astro.id);
@@ -31,15 +29,10 @@
     // Ruido fino del terreno: el hielo es liso (Europa debe verse como hielo con grietas, no arrugado).
     const amplitudDetalle = tx.tipo === 'hielo' ? 0.015 : 0.03;
     const salida = new Float32Array(ancho * alto);
-    for (let y = 0; y < alto; y++) {
-      const v = (y + 0.5) / alto;
-      for (let x = 0; x < ancho; x++) {
-        const u = (x + 0.5) / ancho;
-        const i = y * ancho + x;
-        const detalle = (muestraEsfera(u, v, (tx.escala || 3) * 3, semilla + 21, 4) - 0.5) * amplitudDetalle;
-        salida[i] = clamp(0.5 + detalle + crateres[i] * 1.6, 0, 1);
-      }
-    }
+    recorrerPixeles(ancho, alto, function (u, v, i) {
+      const detalle = (muestraEsfera(u, v, (tx.escala || 3) * 3, semilla + 21, 4) - 0.5) * amplitudDetalle;
+      salida[i] = clamp(0.5 + detalle + crateres[i] * 1.6, 0, 1);
+    });
     return salida;
   }
 
@@ -79,9 +72,7 @@
   // textura.relieve ajusta astro por astro (1 = lo normal).
   const FUERZA_RELIEVE = 0.04;
 
-  function generarNormales(astro, ancho, alto) {
-    ancho = ancho || 512;
-    alto = alto || 256;
+  function generarNormales(astro, ancho = 512, alto = 256) {
     const altura = generarRelieve(astro, ancho, alto);
     if (!altura) return null;
     const tx = astro.textura;
@@ -91,36 +82,24 @@
 
   // Capa de nubes aparte (RGBA): el color de las nubes con su opacidad en el canal alfa. Solo si el astro
   // trae capa_nubes; así se puede dibujar sobre el planeta y moverla con su propia deriva.
-  function generarCapaNubes(astro, ancho, alto) {
-    ancho = ancho || 512;
-    alto = alto || 256;
+  function generarCapaNubes(astro, ancho = 512, alto = 256) {
     const tx = astro.textura;
     if (!tx.capa_nubes) return null;
     const semilla = semillaDe(astro.id);
     const color = hexARgb(tx.nubes || '#ffffff');
-    const umbral = tx.capa_nubes.umbral == null ? 0.52 : tx.capa_nubes.umbral;
     const salida = new Uint8Array(ancho * alto * 4);
-    for (let y = 0; y < alto; y++) {
-      const v = (y + 0.5) / alto;
-      for (let x = 0; x < ancho; x++) {
-        const u = (x + 0.5) / ancho;
-        const i = y * ancho + x;
-        const nube = muestraEsfera(u, v, 3.2, semilla + 11, 5);
-        const alfa = suavizar(clamp((nube - umbral) / 0.12, 0, 1)) * 0.85;
-        salida[i * 4] = color[0];
-        salida[i * 4 + 1] = color[1];
-        salida[i * 4 + 2] = color[2];
-        salida[i * 4 + 3] = Math.round(alfa * 255);
-      }
-    }
+    recorrerPixeles(ancho, alto, function (u, v, i) {
+      salida[i * 4] = color[0];
+      salida[i * 4 + 1] = color[1];
+      salida[i * 4 + 2] = color[2];
+      salida[i * 4 + 3] = Math.round(coberturaDeNubes(u, v, semilla, tx.capa_nubes.umbral) * 255);
+    });
     return salida;
   }
 
   // Anillo: franja 1D de radios interior..exterior, con su propio canal alfa.
   // Devuelve un buffer RGBA de ancho x 1 (la vista lo estira radialmente).
-  function generarAnillo(anillos, ancho, opacidadMaxima) {
-    ancho = ancho || 512;
-    opacidadMaxima = opacidadMaxima == null ? 1 : opacidadMaxima;
+  function generarAnillo(anillos, ancho = 512, opacidadMaxima = 1) {
     const paleta = anillos.colores.map(hexARgb);
     const semilla = semillaDe('anillo' + anillos.interior + anillos.exterior);
     const salida = new Uint8Array(ancho * 4);

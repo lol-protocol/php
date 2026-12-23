@@ -48,17 +48,18 @@ final class Libro
 
     /**
      * Un libro con su idioma: el que se dice (si hay un perfil de él) o, si no, el que se detecta por el
-     * texto; y, donde falte el título o el autor, el valor genérico de ese idioma.
+     * texto; y, donde falte el título, el autor o el capítulo de un pasaje, el valor genérico de ese idioma.
      *
-     * @param list<Pasaje> $pasajes
+     * @param list<Pasaje> $pasajes con el capítulo vacío en los que no tienen
      * @param string $codigoDeclarado el código que dice el libro («es», «fr»…), o vacío
      */
     public static function armar(string $titulo, string $autor, array $pasajes, string $codigoDeclarado = ''): self
     {
-        $idioma = Idioma::porCodigo(strtolower($codigoDeclarado));
-        if ($idioma === null) {
-            $muestra = implode(' ', array_column(array_slice($pasajes, 0, 60), 'texto'));
-            $idioma = DetectorDeIdioma::detectar($muestra);
+        $idioma = self::idiomaDe($pasajes, $codigoDeclarado);
+        foreach ($pasajes as $i => $pasaje) {
+            if ($pasaje['capitulo'] === '') {
+                $pasajes[$i]['capitulo'] = $idioma->mensaje('sin-capitulo');
+            }
         }
         return new self(
             $titulo !== '' ? $titulo : $idioma->mensaje('sin-titulo'),
@@ -67,6 +68,17 @@ final class Libro
             [],
             $idioma->codigo,
         );
+    }
+
+    /**
+     * El idioma que declara un libro, si hay un perfil de él; si no, el que se detecta por sus primeros pasajes.
+     *
+     * @param list<Pasaje> $pasajes
+     */
+    public static function idiomaDe(array $pasajes, string $codigoDeclarado): Idioma
+    {
+        return Idioma::porCodigo(strtolower($codigoDeclarado))
+            ?? DetectorDeIdioma::detectar(implode(' ', array_column(array_slice($pasajes, 0, 60), 'texto')));
     }
 
     /**

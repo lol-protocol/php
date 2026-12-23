@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Support\Rutas\Registro;
 
+use App\Support\Nucleo\Tiempo;
+
 /**
  * What the URL log says: the lines of the last days, counted and sorted. It only reads.
  *
@@ -20,7 +22,7 @@ trait Resumen
     {
         $cuentas = [];
         for ($atras = 0; $atras < $dias; $atras++) {
-            $lineas = $this->dir === null ? false : @file($this->archivo($this->hoy() - $atras * 86400), FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+            $lineas = $this->dir === null ? false : @file($this->archivo($this->hoy() - $atras * Tiempo::DIA), FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
             foreach ($lineas ?: [] as $linea) {
                 if (substr_count($linea, "\t") !== 2) {
                     continue; // half-written line: ignore it

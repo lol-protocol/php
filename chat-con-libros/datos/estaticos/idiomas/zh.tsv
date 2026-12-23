@@ -57,6 +57,8 @@ mensaje.estilo.moderno	现代风格：我用现代语言转述，原文放在下
 mensaje.estilo.no-disponible	这本书没有现代化对照表（<书名>.modernizar.json），所以总是按原样显示。
 mensaje.sin-titulo	无题的书
 mensaje.sin-autor	作者不详
+mensaje.sin-capitulo	开头
+mensaje.seccion	第{n}节
 mensaje.web.titulo	与书对话
 mensaje.web.sub	向一本书提问，它会用自己的段落回答。
 mensaje.web.libro	书
@@ -81,6 +83,7 @@ mensaje.web.etiqueta.ia	由 AI 根据书中段落撰写
 mensaje.error.libro	这本书不可用。
 mensaje.error.larga	问题太长（最多 {max} 个字符）。
 mensaje.error.ia	AI 模式不可用。{motivo}
+mensaje.error.ia-fallo	无法连接 Claude：{motivo} 以下是书中的内容。
 mensaje.error.ilegible	无法读取这本书：{motivo}
 mensaje.error.sin-texto	这本书没有可读的文字。
 mensaje.cli.cabecera	《{titulo}》，{autor} — {n} 段（{idioma}）。

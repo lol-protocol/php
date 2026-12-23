@@ -15,79 +15,89 @@
   // Dirección hacia la luz, fija en la escena (el astro gira, la luz no).
   const LUZ = (function () { const v = [-0.6, 0.35, 0.75]; const n = Math.hypot(v[0], v[1], v[2]); return [v[0] / n, v[1] / n, v[2] / n]; })();
 
+  // Las matrices del vértice: la del modelo y la que lo lleva hasta la pantalla.
+  function ponerMatrices(c, prog, modelo) {
+    c.gl.uniformMatrix4fv(c.gpu.ubic(prog, 'uMVP'), false, mult(c.P, mult(c.V, modelo)));
+    c.gl.uniformMatrix4fv(c.gpu.ubic(prog, 'uModelo'), false, modelo);
+  }
+
+  function ponerTextura(c, prog, nombre, unidad, textura) {
+    c.gl.activeTexture(c.gl.TEXTURE0 + unidad);
+    c.gl.bindTexture(c.gl.TEXTURE_2D, textura);
+    c.gl.uniform1i(c.gpu.ubic(prog, nombre), unidad);
+  }
+
+  function dibujarMalla(gl, malla) {
+    gl.bindVertexArray(malla.vao);
+    gl.drawElements(gl.TRIANGLES, malla.cuenta, gl.UNSIGNED_INT, 0);
+  }
+
+  // Lo que se dibuja encima del cuerpo se mezcla con lo que ya hay y, salvo que se diga, no escribe profundidad.
+  function empezarMezcla(gl, origen, destino) {
+    gl.enable(gl.BLEND);
+    gl.blendFunc(origen, destino);
+    gl.depthMask(false);
+  }
+
+  function terminarMezcla(gl) {
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+  }
+
   function pasoCuerpo(c) {
-    const { gl, gpu, recursos, a, prep, P, V, M } = c;
+    const { gl, gpu, recursos, a, prep, M } = c;
     const ubic = gpu.ubic;
     const prog = recursos.progCuerpo;
     gl.useProgram(prog);
-    gl.uniformMatrix4fv(ubic(prog, 'uMVP'), false, mult(P, mult(V, M)));
-    gl.uniformMatrix4fv(ubic(prog, 'uModelo'), false, M);
-    gl.uniform3f(ubic(prog, 'uLuz'), LUZ[0], LUZ[1], LUZ[2]);
+    ponerMatrices(c, prog, M);
+    gl.uniform3fv(ubic(prog, 'uLuz'), LUZ);
     gl.uniform1f(ubic(prog, 'uEmision'), a.categoria === 'sol' ? 1 : 0);
     gl.uniform1f(ubic(prog, 'uRelieveActivo'), prep.texRelieve ? 1 : 0);
     gl.uniform1f(ubic(prog, 'uAnilloActivo'), prep.geoAnillo ? 1 : 0);
     if (prep.geoAnillo) {
       const eje = SOMBRAS.ejeDeAnillos(a.inclinacion_eje_grados);
-      gl.uniform3f(ubic(prog, 'uEjeAnillo'), eje[0], eje[1], eje[2]);
+      gl.uniform3fv(ubic(prog, 'uEjeAnillo'), eje);
       gl.uniform1f(ubic(prog, 'uAnilloInterior'), a.textura.anillos.interior);
       gl.uniform1f(ubic(prog, 'uAnilloExterior'), a.textura.anillos.exterior);
     }
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, prep.tex);
-    gl.uniform1i(ubic(prog, 'uTex'), 0);
-    gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, prep.texAnillo || recursos.texVaciaRgba);
-    gl.uniform1i(ubic(prog, 'uAnillo'), 1);
-    gl.activeTexture(gl.TEXTURE2);
-    gl.bindTexture(gl.TEXTURE_2D, prep.texRelieve || recursos.texVaciaRgba);
-    gl.uniform1i(ubic(prog, 'uRelieve'), 2);
-    gl.bindVertexArray(recursos.esfera.vao);
-    gl.drawElements(gl.TRIANGLES, recursos.esfera.cuenta, gl.UNSIGNED_INT, 0);
+    ponerTextura(c, prog, 'uTex', 0, prep.tex);
+    ponerTextura(c, prog, 'uAnillo', 1, prep.texAnillo || recursos.texVaciaRgba);
+    ponerTextura(c, prog, 'uRelieve', 2, prep.texRelieve || recursos.texVaciaRgba);
+    dibujarMalla(gl, recursos.esfera);
   }
 
   // Capa de nubes: una esfera apenas más grande, con su propia deriva (solo se nota si el giro está activo).
   function pasoNubes(c) {
-    const { gl, gpu, recursos, prep, P, V, inclinacion, sentido, giro } = c;
+    const { gl, gpu, recursos, prep, inclinacion, sentido, giro } = c;
     const ubic = gpu.ubic;
     const prog = recursos.progNubes;
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.depthMask(false);
+    empezarMezcla(gl, gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(prog);
     const Mn = mult(mult(rotX(inclinacion), rotY(giro * sentido * prep.derivaNubes)), escalar(RADIO_NUBES));
-    gl.uniformMatrix4fv(ubic(prog, 'uMVP'), false, mult(P, mult(V, Mn)));
-    gl.uniformMatrix4fv(ubic(prog, 'uModelo'), false, Mn);
-    gl.uniform3f(ubic(prog, 'uLuz'), LUZ[0], LUZ[1], LUZ[2]);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, prep.texNubes);
-    gl.uniform1i(ubic(prog, 'uTex'), 0);
-    gl.bindVertexArray(recursos.esfera.vao);
-    gl.drawElements(gl.TRIANGLES, recursos.esfera.cuenta, gl.UNSIGNED_INT, 0);
-    gl.depthMask(true);
-    gl.disable(gl.BLEND);
+    ponerMatrices(c, prog, Mn);
+    gl.uniform3fv(ubic(prog, 'uLuz'), LUZ);
+    ponerTextura(c, prog, 'uTex', 0, prep.texNubes);
+    dibujarMalla(gl, recursos.esfera);
+    terminarMezcla(gl);
   }
 
   // Anillos (sin cara trasera: se ven por las dos caras)
   function pasoAnillos(c) {
-    const { gl, gpu, recursos, prep, P, V, inclinacion } = c;
+    const { gl, gpu, recursos, prep, inclinacion } = c;
     const ubic = gpu.ubic;
     const prog = recursos.progAnillo;
     gl.disable(gl.CULL_FACE);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    empezarMezcla(gl, gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(true);   // los anillos sí escriben profundidad
     gl.useProgram(prog);
     gl.uniform1f(ubic(prog, 'uBrillo'), prep.brilloAnillo);
-    gl.uniform3f(ubic(prog, 'uLuz'), LUZ[0], LUZ[1], LUZ[2]);
-    gl.uniformMatrix4fv(ubic(prog, 'uModelo'), false, rotX(inclinacion));
-    gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, prep.texAnillo);
-    gl.uniform1i(ubic(prog, 'uAnillo'), 1);
+    gl.uniform3fv(ubic(prog, 'uLuz'), LUZ);
+    ponerTextura(c, prog, 'uAnillo', 1, prep.texAnillo);
     // Los anillos siguen la inclinación del planeta pero no su giro.
-    gl.uniformMatrix4fv(ubic(prog, 'uMVP'), false, mult(P, mult(V, rotX(inclinacion))));
-    gl.bindVertexArray(prep.geoAnillo.vao);
-    gl.drawElements(gl.TRIANGLES, prep.geoAnillo.cuenta, gl.UNSIGNED_INT, 0);
+    ponerMatrices(c, prog, rotX(inclinacion));
+    dibujarMalla(gl, prep.geoAnillo);
     gl.enable(gl.CULL_FACE);
-    gl.disable(gl.BLEND);
+    terminarMezcla(gl);
   }
 
   // Halo o corona: aditivo, sin escribir profundidad
@@ -95,9 +105,7 @@
     const { gl, gpu, recursos, prep, P, V, R } = c;
     const ubic = gpu.ubic;
     const prog = recursos.progHalo;
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE);
-    gl.depthMask(false);
+    empezarMezcla(gl, gl.ONE, gl.ONE);
     gl.useProgram(prog);
     const Mh = escalar(prep.radioHalo);
     gl.uniformMatrix4fv(ubic(prog, 'uMVP'), false, mult(P, mult(V, Mh)));
@@ -105,10 +113,8 @@
     gl.uniform3fv(ubic(prog, 'uColor'), prep.halo);
     gl.uniform1f(ubic(prog, 'uPot'), prep.potHalo);
     gl.uniform1f(ubic(prog, 'uIntensidad'), prep.intensidadHalo);
-    gl.bindVertexArray(recursos.esfera.vao);
-    gl.drawElements(gl.TRIANGLES, recursos.esfera.cuenta, gl.UNSIGNED_INT, 0);
-    gl.depthMask(true);
-    gl.disable(gl.BLEND);
+    dibujarMalla(gl, recursos.esfera);
+    terminarMezcla(gl);
   }
 
   raiz.AstrosVisor.pasos = { pasoCuerpo: pasoCuerpo, pasoNubes: pasoNubes, pasoAnillos: pasoAnillos, pasoHalo: pasoHalo };
