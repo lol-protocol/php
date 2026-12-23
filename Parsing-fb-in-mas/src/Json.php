@@ -22,6 +22,18 @@ final class Json
     }
 
     /**
+     * `Json::lista($p, 'parientes')` es `$p['parientes']` si es un arreglo, y `[]` si falta o es de otro tipo: se puede
+     * recorrer sin comprobar nada.
+     *
+     * @return array<mixed>
+     */
+    public static function lista(mixed $valor, string ...$ruta): array
+    {
+        $v = self::en($valor, ...$ruta);
+        return is_array($v) ? $v : [];
+    }
+
+    /**
      * Una línea de JSONL como perfil: el objeto con solo sus claves de texto (las numéricas no son de un perfil), o null
      * si la línea no es JSON o es otra cosa (un número, una lista, texto). Un `{}` cuenta como objeto vacío.
      *
