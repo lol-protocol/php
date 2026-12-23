@@ -31,8 +31,8 @@ CZ,Czech Republic,A4,Metric,Europe,Czech,CZE,CZK,ISO 216 standard
 SK,Slovakia,A4,Metric,Europe,Slovak,SVK,EUR,ISO 216 standard
 HU,Hungary,A4,Metric,Europe,Hungarian,HUN,HUF,ISO 216 standard
 RO,Romania,A4,Metric,Europe,Romanian,ROU,RON,ISO 216 standard
-BG,Bulgaria,A4,Metric,Europe,Bulgarian,BGR,BGN,ISO 216 standard
-HR,Croatia,A4,Metric,Europe,Croatian,HRV,HRK,ISO 216 standard
+BG,Bulgaria,A4,Metric,Europe,Bulgarian,BGR,EUR,ISO 216 standard
+HR,Croatia,A4,Metric,Europe,Croatian,HRV,EUR,ISO 216 standard
 SI,Slovenia,A4,Metric,Europe,Slovenian,SVN,EUR,ISO 216 standard
 IE,Ireland,A4,Metric,Europe,English,IRL,EUR,ISO 216 standard
 UA,Ukraine,A4,Metric,Europe,Ukrainian,UKR,UAH,ISO 216 standard
@@ -56,7 +56,7 @@ LA,Laos,A4,Metric,Asia-Pacific,Lao,LAO,LAK,ISO 216 standard
 KH,Cambodia,A4,Metric,Asia-Pacific,Khmer,KHM,KHR,ISO 216 standard
 AE,United Arab Emirates,A4,Metric,Middle East,Arabic,ARE,AED,ISO 216 standard
 SA,Saudi Arabia,A4,Metric,Middle East,Arabic,SAU,SAR,ISO 216 standard
-AQ,Qatar,A4,Metric,Middle East,Arabic,QAT,QAR,ISO 216 standard
+QA,Qatar,A4,Metric,Middle East,Arabic,QAT,QAR,ISO 216 standard
 KW,Kuwait,A4,Metric,Middle East,Arabic,KWT,KWD,ISO 216 standard
 BH,Bahrain,A4,Metric,Middle East,Arabic,BHR,BHD,ISO 216 standard
 OM,Oman,A4,Metric,Middle East,Arabic,OMN,OMR,ISO 216 standard
@@ -82,7 +82,7 @@ ET,Ethiopia,A4,Metric,Africa,Amharic,ETH,ETB,ISO 216 standard
 AO,Angola,A4,Metric,Africa,Portuguese,AGO,AOA,ISO 216 standard
 MZ,Mozambique,A4,Metric,Africa,Portuguese,MOZ,MZN,ISO 216 standard
 ZM,Zambia,A4,Metric,Africa,English,ZMB,ZMW,ISO 216 standard
-ZW,Zimbabwe,A4,Metric,Africa,English,ZWE,ZWL,ISO 216 standard
+ZW,Zimbabwe,A4,Metric,Africa,English,ZWE,ZWG,ISO 216 standard
 BW,Botswana,A4,Metric,Africa,English,BWA,BWP,ISO 216 standard
 NA,Namibia,A4,Metric,Africa,English,NAM,NAD,ISO 216 standard
 AU,Australia,A4,Metric,Oceania,English,AUS,AUD,Uses both metric and imperial
@@ -112,7 +112,7 @@ PA,Panama,A4,Metric,Americas,Spanish,PAN,PAB,ISO 216 standard
 CR,Costa Rica,A4,Metric,Americas,Spanish,CRI,CRC,ISO 216 standard
 NI,Nicaragua,A4,Metric,Americas,Spanish,NIC,NIO,ISO 216 standard
 HN,Honduras,A4,Metric,Americas,Spanish,HND,HNL,ISO 216 standard
-SV,El Salvador,A4,Metric,Americas,Spanish,SLV,SVC,ISO 216 standard
+SV,El Salvador,A4,Metric,Americas,Spanish,SLV,USD,ISO 216 standard
 GT,Guatemala,A4,Metric,Americas,Spanish,GTM,GTQ,ISO 216 standard
 BZ,Belize,Letter,Imperial,Americas,English,BLZ,BZD,Uses USA standards
 GP,Guadeloupe,A4,Metric,Americas,French,GLP,EUR,ISO 216 standard
@@ -122,7 +122,7 @@ GF,French Guiana,A4,Metric,Americas,French,GUF,EUR,ISO 216 standard
 BO,Bolivia,A4,Metric,Americas,Spanish,BOL,BOB,ISO 216 standard
 PY,Paraguay,A4,Metric,Americas,Spanish,PRY,PYG,ISO 216 standard
 UY,Uruguay,A4,Metric,Americas,Spanish,URY,UYU,ISO 216 standard
-CW,Curacao,A4,Metric,Americas,Dutch,CUW,ANG,ISO 216 standard
+CW,Curacao,A4,Metric,Americas,Dutch,CUW,XCG,ISO 216 standard
 AX,Åland Islands,A4,Metric,Europe,Swedish,ALA,EUR,ISO 216 standard
 FO,Faroe Islands,A4,Metric,Europe,Faroese,FRO,DKK,ISO 216 standard
 GL,Greenland,A4,Metric,Europe,Greenlandic,GRL,DKK,ISO 216 standard
@@ -144,7 +144,7 @@ TJ,Tajikistan,A4,Metric,Asia-Pacific,Tajik,TJK,TJS,ISO 216 standard
 TM,Turkmenistan,A4,Metric,Asia-Pacific,Turkmen,TKM,TMT,ISO 216 standard
 UZ,Uzbekistan,A4,Metric,Asia-Pacific,Uzbek,UZB,UZS,ISO 216 standard
 AF,Afghanistan,A4,Metric,Asia-Pacific,Pashto,AFG,AFN,ISO 216 standard
-SL,Sri Lanka,A4,Metric,Asia-Pacific,Sinhala,LKA,LKR,ISO 216 standard
+LK,Sri Lanka,A4,Metric,Asia-Pacific,Sinhala,LKA,LKR,ISO 216 standard
 NP,Nepal,A4,Metric,Asia-Pacific,Nepali,NPL,NPR,ISO 216 standard
 BT,Bhutan,A4,Metric,Asia-Pacific,Dzongkha,BTN,BTN,ISO 216 standard
 MV,Maldives,A4,Metric,Asia-Pacific,Dhivehi,MDV,MVR,ISO 216 standard
@@ -187,7 +187,7 @@ DM,Dominica,A4,Metric,Americas,English,DMA,XCD,ISO 216 standard
 AG,Antigua and Barbuda,A4,Metric,Americas,English,ATG,XCD,ISO 216 standard
 BL,Saint Barthelemy,A4,Metric,Americas,French,BLM,EUR,ISO 216 standard
 MF,Saint Martin,A4,Metric,Americas,French,MAF,EUR,ISO 216 standard
-SX,Sint Maarten,A4,Metric,Americas,Dutch,SXM,ANG,ISO 216 standard
+SX,Sint Maarten,A4,Metric,Americas,Dutch,SXM,XCG,ISO 216 standard
 MO,Macau,A4,Metric,Asia-Pacific,Chinese,MAC,MOP,ISO 216 standard
 PS,Palestinian Territory,A4,Metric,Middle East,Arabic,PSE,ILS,ISO 216 standard
 AW,Aruba,A4,Metric,Americas,Dutch,ABW,AWG,ISO 216 standard

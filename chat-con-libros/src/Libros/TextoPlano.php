@@ -22,6 +22,7 @@ final class TextoPlano
             $texto = substr($texto, 3);
         }
 
+        $texto = self::sinFurigana($texto);
         $etiquetas = self::etiquetasDeTodosLosIdiomas();
         $titulo = '';
         $autor = '';
@@ -58,6 +59,20 @@ final class TextoPlano
         self::cerrarParrafo($parrafo, $pasajes, $capitulo);
 
         return Libro::armar($titulo, $autor, $pasajes, $codigo);
+    }
+
+    /**
+     * Quita las marcas de Aozora Bunko, de donde salen casi todos los libros libres en japonés: la lectura de los ideogramas
+     * («漢字《かんじ》», «｜山田《やまだ》») y las notas de composición («［＃７字下げ］»), que partirían las palabras. Solo si lo
+     * que va entre 《》 es kana y sigue a un ideograma, o si ｜ marca dónde empieza: en chino 《》 encierra títulos.
+     */
+    private static function sinFurigana(string $texto): string
+    {
+        return (string) preg_replace(
+            ['/［＃[^］\n]*］/u', '/｜([^《》｜\n]+)《[^》\n]+》/u', '/(?<=\p{Han})《[ぁ-ゟァ-ヿ]+》/u'],
+            ['', '$1', ''],
+            $texto,
+        );
     }
 
     /**
@@ -145,19 +160,15 @@ final class TextoPlano
     {
         static $juntas = null;
         if ($juntas === null) {
-            $juntas = ['titulo' => [], 'autor' => [], 'idioma' => [], 'capitulo' => [], 'regex' => []];
+            $juntas = ['regex' => []];
+            foreach (['titulo', 'autor', 'idioma', 'capitulo'] as $clave) {
+                $deCadaIdioma = array_map(static fn (Idioma $i): array => $i->etiquetas($clave), Idioma::todos());
+                $juntas[$clave] = array_values(array_unique(array_map(Plegado::plegar(...), array_merge(...$deCadaIdioma))));
+            }
             foreach (Idioma::todos() as $idioma) {
-                foreach (['titulo', 'autor', 'idioma', 'capitulo'] as $clave) {
-                    foreach ($idioma->etiquetas($clave) as $e) {
-                        $juntas[$clave][] = Plegado::plegar($e);
-                    }
-                }
                 if ($idioma->capituloRegex() !== null) {
                     $juntas['regex'][] = $idioma->capituloRegex();
                 }
-            }
-            foreach (['titulo', 'autor', 'idioma', 'capitulo'] as $clave) {
-                $juntas[$clave] = array_values(array_unique($juntas[$clave]));
             }
         }
         return $juntas;

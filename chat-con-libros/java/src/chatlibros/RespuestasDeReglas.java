@@ -71,12 +71,11 @@ final class RespuestasDeReglas {
 
     /** El idioma en que parece estar escrita la pregunta; el del libro si no se reconoce, o si es dudoso. */
     Idioma idiomaDeLaPregunta(String pregunta) {
-        Idioma detectado = DetectorDeIdioma.detectar(pregunta, idioma);
-        return detectado.codigo().equals(Idioma.GENERICO) ? idioma : detectado;
+        return DetectorDeIdioma.deLaPregunta(pregunta, idioma);
     }
 
     private String resumen(Idioma idioma) {
-        String separador = idioma.mensaje("separador") + (idioma.escritura().equals("cjk") ? "" : " ");
+        String separador = idioma.mensaje("separador") + idioma.espacio();
         String lista = temas.isEmpty() ? idioma.mensaje("resumen.sin-temas") : String.join(separador, temas);
         String primero = libro.pasajes().isEmpty() ? "" : libro.pasajes().get(0).texto();
         String inicio = primero.isEmpty() ? "" : idioma.mensaje("resumen.inicio", "texto", Conversador.extracto(primero, 300));

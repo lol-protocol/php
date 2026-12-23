@@ -29,6 +29,9 @@ final class PruebasModulos {
         comprobar("TextoPlano lee título, autor, capítulo y pasaje", libro.titulo().equals("Prueba") && libro.autor().equals("Ana")
                 && libro.pasajes().size() == 1 && libro.pasajes().get(0).capitulo().equals("Uno"));
 
+        List<Pasaje> aozora = TextoPlano.leer("漢字《かんじ》を、｜山田《やまだ》さん［＃７字下げ］が。\n\n他读《红楼梦》。").pasajes();
+        comprobar("TextoPlano quita la furigana y las notas de Aozora Bunko, y deja los títulos chinos entre 《》",
+                aozora.get(0).texto().equals("漢字を、山田さんが。") && aozora.get(1).texto().equals("他读《红楼梦》。"));
         Libro repetido = TextoPlano.leer("# Capítulo I\n\nUno.\n\n# Capítulo I\n\nDos.\n");
         comprobar("TextoPlano numera los capítulos repetidos, como PHP",
                 repetido.pasajes().get(0).capitulo().equals("Capítulo I") && repetido.pasajes().get(1).capitulo().equals("Capítulo I · 2"));

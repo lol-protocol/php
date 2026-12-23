@@ -11,9 +11,21 @@ final class ClasificadorDeArchivos
     /** Lo que declara composer.json («php»: «>=8.1») y lo que prueba la CI (8.1, 8.3 y 8.4): ningún archivo de PHP baja de ahí. */
     public const PISO_PHP = '8.1';
 
+    /** La extensión de un archivo, en minúsculas y sin punto. */
+    public static function extensionDe(string $ruta): string
+    {
+        return strtolower(pathinfo($ruta, PATHINFO_EXTENSION));
+    }
+
+    /** Si una extensión es de las que se miden como código. */
+    public static function esCodigo(string $ext): bool
+    {
+        return in_array($ext, ['php', 'java', 'js'], true);
+    }
+
     public static function tipoDe(string $ruta): string
     {
-        $ext = strtolower(pathinfo($ruta, PATHINFO_EXTENSION));
+        $ext = self::extensionDe($ruta);
         return match (true) {
             str_starts_with($ruta, '_Garbage/') && $ext !== 'php' => 'archivo',
             str_starts_with($ruta, 'pruebas/') && $ext === 'php',
@@ -23,14 +35,14 @@ final class ClasificadorDeArchivos
             str_starts_with($ruta, 'web/') => 'web',
             $ext === 'md' => 'documento',
             in_array($ext, ['tsv', 'json', 'txt'], true) => 'dato',
-            in_array($ext, ['php', 'java', 'js'], true) => 'codigo',
+            self::esCodigo($ext) => 'codigo',
             default => 'configuracion',
         };
     }
 
     public static function lenguajeDe(string $ruta): string
     {
-        return match (strtolower(pathinfo($ruta, PATHINFO_EXTENSION))) {
+        return match (self::extensionDe($ruta)) {
             'php' => 'PHP', 'java' => 'Java', 'js' => 'JavaScript', 'html' => 'HTML', 'css' => 'CSS', 'mmd' => 'Mermaid',
             'tsv' => 'TSV', 'json' => 'JSON', 'txt' => 'texto', 'md' => 'Markdown', default => 'texto',
         };
@@ -56,7 +68,7 @@ final class ClasificadorDeArchivos
     /** El mínimo de PHP, de Java o de JavaScript que pide el archivo, por lo que usa; «-» si no es código. */
     public static function versionMinima(string $ruta, string $texto): string
     {
-        $ext = strtolower(pathinfo($ruta, PATHINFO_EXTENSION));
+        $ext = self::extensionDe($ruta);
         if ($ext === 'php') {
             $reglas = [
                 '8.3' => '/\bconst\s+(?:string|int|float|bool|array)\s+[A-Z_]+\s*=|#\[\\\\?Override\]|\bjson_validate\(|\bmb_str_pad\(/',

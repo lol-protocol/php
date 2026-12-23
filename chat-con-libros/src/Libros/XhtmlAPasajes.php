@@ -17,20 +17,27 @@ final class XhtmlAPasajes
     /** Una unión no pasa de tantos caracteres. */
     public const PASAJE_MAXIMO = 900;
 
-    /** Un encabezado más largo que esto no se toma como título de capítulo. */
-    private const TITULO_MAXIMO = 120;
+    /** Un encabezado más largo que esto no se toma como título de capítulo (los del Quijote pasan de 200 caracteres). */
+    private const TITULO_MAXIMO = 400;
 
     private const BLOQUES = [
         'p', 'div', 'section', 'article', 'body', 'blockquote', 'ul', 'ol', 'li', 'dl', 'dt', 'dd',
         'table', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th', 'caption', 'pre', 'figure', 'figcaption',
-        'header', 'footer', 'aside', 'main', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr',
+        'header', 'footer', 'aside', 'main', 'center', 'address', 'details', 'summary', 'form', 'fieldset', 'hgroup', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr',
     ];
 
-    private const OMITIR = ['script', 'style', 'head', 'nav', 'svg', 'math', 'noscript', 'template'];
+    /** Lo que no es texto del libro; rt y rp son la lectura que va encima de un ideograma (漢字 con «かんじ»), que partiría la palabra. */
+    private const OMITIR = ['script', 'style', 'head', 'nav', 'svg', 'math', 'noscript', 'template', 'rt', 'rp'];
+
+    /** La clase con que Project Gutenberg marca su encabezado y su licencia, que no son texto del libro. */
+    private const LICENCIA = 'pg-boilerplate';
+
+    /** Marcas que van en medio del texto y no se leen: la llamada de una nota y el número de página del libro impreso. */
+    private const MARCAS = ['noteref', 'pagebreak', 'doc-noteref', 'doc-pagebreak'];
 
     /**
-     * Los párrafos de un archivo XHTML, cada uno con el capítulo en que está. Un encabezado h1–h3 abre
-     * capítulo (y no es un pasaje); el título de la tabla de contenido manda sobre el primer
+     * Los párrafos de un archivo XHTML, cada uno con el capítulo en que está. Un encabezado h1–h3 (o uno menor que diga
+     * «IV» o «Capítulo 4») abre capítulo, y no es un pasaje; el título de la tabla de contenido manda sobre el primer
      * encabezado si lo incluye («Capítulo 1: El relojero» sobre «Capítulo 1»). Lo que no tiene ni uno ni otro
      * queda con el capítulo vacío.
      *
@@ -52,9 +59,12 @@ final class XhtmlAPasajes
         foreach ($bloques as [$tipo, $texto]) {
             if ($tipo === 'encabezado') {
                 $texto = self::sinPieDeIlustracion($texto);
-                $valido = $texto !== '' && mb_strlen($texto) <= self::TITULO_MAXIMO;
+                if ($texto === '') {
+                    continue; // un encabezado que es solo una imagen
+                }
+                $valido = mb_strlen($texto) <= self::TITULO_MAXIMO;
                 $contenido = $tituloToc !== null && !$vistoEncabezado
-                    && mb_stripos($tituloToc, $texto) !== false;
+                    && self::contiene($tituloToc, $texto);
                 if ($valido && !$contenido) {
                     $capitulo = $texto;
                 }
@@ -64,6 +74,19 @@ final class XhtmlAPasajes
             }
         }
         return $pasajes;
+    }
+
+    /** Si el texto de un encabezado menor (h4–h6) es el de un capítulo: un número solo, o «Capítulo 4» en cualquier idioma. */
+    private static function esCapitulo(string $texto): bool
+    {
+        return preg_match('/^(?:[IVXLCDM]+|\d{1,3})\.?$/', $texto) === 1 || TextoPlano::abreCapituloEnCualquierIdioma($texto);
+    }
+
+    /** Si un título trae a otro como palabra entera: «Capítulo 1: El relojero» trae «Capítulo 1», y «PRIMERA PARTE» no trae «I». */
+    private static function contiene(string $titulo, string $parte): bool
+    {
+        $letra = '[\p{Latin}\p{Cyrillic}\p{N}]';
+        return preg_match("/(?<!$letra)" . preg_quote($parte, '/') . "(?!$letra)/iu", $titulo) === 1;
     }
 
     /**
@@ -97,19 +120,22 @@ final class XhtmlAPasajes
                 continue;
             }
             $etiqueta = strtolower($hijo->nodeName);
-            if (in_array($etiqueta, self::OMITIR, true)) {
+            if (self::seOmite($hijo)) {
                 continue;
             }
-            if (!in_array($etiqueta, self::BLOQUES, true)) {
+            // Un <a> o un <span> que envuelve párrafos o encabezados no es texto en línea: se recorre.
+            $tieneBloques = self::tieneBloques($hijo);
+            if (!$tieneBloques && !in_array($etiqueta, self::BLOQUES, true)) {
                 $enLinea .= $etiqueta === 'br' ? ' ' : self::textoDe($hijo);
                 continue;
             }
             self::vaciar($enLinea, $bloques);
-            if (preg_match('/^h[1-3]$/', $etiqueta)) {
-                $bloques[] = ['encabezado', self::limpiar(self::textoDe($hijo))];
-            } elseif (self::tieneBloques($hijo)) {
+            if (preg_match('/^h[1-6]$/', $etiqueta)) {
+                $texto = self::limpiar(self::textoDe($hijo));
+                $bloques[] = [$etiqueta <= 'h3' || self::esCapitulo($texto) ? 'encabezado' : 'parrafo', $texto];
+            } elseif ($tieneBloques) {
                 self::recorrer($hijo, $bloques);
-            } else {
+            } elseif (!self::esLineaDeIndice($hijo)) {
                 $bloques[] = ['parrafo', self::limpiar(self::textoDe($hijo))];
             }
         }
@@ -127,15 +153,61 @@ final class XhtmlAPasajes
             if ($hijo instanceof \DOMText) {
                 $texto .= $hijo->nodeValue;
             } elseif ($hijo instanceof \DOMElement) {
-                $etiqueta = strtolower($hijo->nodeName);
-                if ($etiqueta === 'br') {
+                if (strtolower($hijo->nodeName) === 'br') {
                     $texto .= ' ';
-                } elseif (!in_array($etiqueta, self::OMITIR, true)) {
+                } elseif (!self::seOmite($hijo)) {
                     $texto .= self::textoDe($hijo);
                 }
             }
         }
         return $texto;
+    }
+
+    /**
+     * Si un bloque es una línea del índice impreso: todo su texto son enlaces a otra parte del libro. Repite los títulos de los
+     * capítulos, así que se citaba en vez del capítulo que nombra.
+     */
+    private static function esLineaDeIndice(\DOMElement $nodo): bool
+    {
+        $enlazado = '';
+        foreach ($nodo->getElementsByTagName('a') as $enlace) {
+            if (preg_match('/^(?![a-z][a-z0-9+.-]*:)./i', $enlace->getAttribute('href')) === 1) {
+                $enlazado .= $enlace->textContent;
+            }
+        }
+        $sinEspacios = static fn (string $t): string => (string) preg_replace('/\s+/u', '', $t);
+        return $sinEspacios($enlazado) !== '' && $sinEspacios($enlazado) === $sinEspacios($nodo->textContent);
+    }
+
+    /** Si un elemento no es texto que se lea: script, estilos, lo oculto, la lectura de un ideograma, la llamada de una nota… */
+    private static function seOmite(\DOMElement $nodo): bool
+    {
+        $etiqueta = strtolower($nodo->nodeName);
+        if (in_array($etiqueta, self::OMITIR, true) || $nodo->hasAttribute('hidden')
+            || str_contains($nodo->getAttribute('class'), self::LICENCIA)) {
+            return true;
+        }
+        $tipos = preg_split('/\s+/', $nodo->getAttribute('epub:type') . ' ' . $nodo->getAttribute('role')) ?: [];
+        return array_intersect($tipos, self::MARCAS) !== [] || self::esLlamadaDeNota($nodo, $etiqueta);
+    }
+
+    /**
+     * La llamada de una nota sin epub:type, como la escriben casi todos los EPUB 2: un enlace «[12]», o un número o asteriscos
+     * con enlace, en superíndice o hacia algo que se llama nota («#linknote-12», «#fn12»). Sin quitarla, «palabra<sup>12</sup>» se leería «palabra12» y no se encontraría. «m<sup>2</sup>»,
+     * sin enlace, se queda.
+     */
+    private static function esLlamadaDeNota(\DOMElement $nodo, string $etiqueta): bool
+    {
+        if ($etiqueta !== 'a' && $etiqueta !== 'sup') {
+            return false;
+        }
+        $texto = self::limpiar($nodo->textContent);
+        if ($etiqueta === 'a' && $nodo->hasAttribute('href') && preg_match('/^\[(\d{1,4}|\*{1,4})\]$/', $texto) === 1) {
+            return true;
+        }
+        return preg_match('/^[\[(]?(\d{1,4}|\*{1,4})[\])]?$/', $texto) === 1
+            && ($nodo->getElementsByTagName($etiqueta === 'a' ? 'sup' : 'a')->length > 0
+                || preg_match('/#.*(?:note|nota|fu(?:ss|ß)|fn|ftn)/i', $nodo->getAttribute('href')) === 1);
     }
 
     /** @param list<array{0:string, 1:string}> $bloques */
@@ -186,16 +258,13 @@ final class XhtmlAPasajes
     public static function htmlADom(string $html): \DOMDocument
     {
         $doc = new \DOMDocument();
-        $anterior = libxml_use_internal_errors(true);
-        $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_COMPACT);
-        libxml_clear_errors();
-        libxml_use_internal_errors($anterior);
+        ZipDeEpub::sinAvisosDeXml(static fn (): bool => $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_COMPACT));
         return $doc;
     }
 
-    /** Espacios (también el que no parte) y saltos de línea a un solo espacio. */
+    /** Espacios (también el que no parte) y saltos de línea a un solo espacio, y sin guiones opcionales («caza&shy;dor»). */
     public static function limpiar(string $texto): string
     {
-        return trim((string) preg_replace('/\s+/u', ' ', $texto));
+        return trim((string) preg_replace(['/\x{00AD}/u', '/\s+/u'], ['', ' '], $texto));
     }
 }

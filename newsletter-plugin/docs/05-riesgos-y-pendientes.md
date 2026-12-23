@@ -2,17 +2,17 @@
 
 ## Decisiones tomadas
 
-Registradas también en docs/00-inconsistencias.md.
+Esta es la única lista de decisiones. Los problemas que las originaron están en docs/00-inconsistencias.md, que enlaza aquí.
 
 1. **Destinatarios del carril de notificaciones** (18-nov-2026): los titulares del árbol (puede haber varios, decisión 48) y la persona afectada si tiene cuenta. Todos pueden apagar los avisos (decisión 19).
 2. **Cron** (18-nov-2026): en el VPS del host.
 3. **Lenguaje** (18-nov-2026): PHP, igual que el resto del repo (versión: decisión 38). Framework y base de datos: decisiones 21 y 22.
 4. **Doble confirmación en el alta** (18-nov-2026): sí.
 5. **Umbrales de perfil** (18-nov-2026): se implementan con los valores de docs/01 como supuesto, y se calibran con datos de uso.
-6. **Campos sensibles** (18-nov-2026, ampliada el 20-nov-2026): la lista se amplía con salud, origen étnico o racial, creencias o religión, vida sexual u orientación, y opiniones políticas. Falta validarla.
+6. **Campos sensibles** (18-nov-2026, ampliada el 20-nov-2026): la lista se amplía con salud, origen étnico o racial, creencias o religión, vida sexual u orientación, y opiniones políticas, a partir de `PRIVACIDAD-Y-HONRA.md` (Ley 19.628). Falta validarla.
 7. **Letra N** (18-nov-2026): el máximo de envíos por ventana conserva N; el mínimo de títulos del perfil coleccionista pasa a M.
-8. **POS** (18-nov-2026): el perfil solo segmenta contenido. El primer envío no tiene fecha firme.
-9. **Clasificación de cambios sensibles** (20-nov-2026): el host guarda el resultado de `defamatory-content-review/` y lo pasa con el evento. El plugin no llama al revisor ni ve el valor del dato.
+8. **POS** (18-nov-2026): el perfil solo segmenta contenido; la fecha la fija la plataforma. El primer envío no tiene fecha firme.
+9. **Clasificación de cambios sensibles** (20-nov-2026): el host guarda el resultado de `defamatory-content-review/` y lo pasa con el evento. El plugin no llama al revisor ni ve el valor del dato. Si la clasificación no llega o viene incompleta, el evento se trata como sensible (docs/01, §5).
 10. **Validación de la lista sensible** (21-nov-2026): la valida Conce junto con el contrato del carril.
 11. **Contrato del carril** (21-nov-2026): lo envía el usuario a Conce, con un resumen de una página.
 12. **Base del aviso sensible** (25-nov-2026): interés legítimo, con una ponderación documentada. Falta confirmar con el texto oficial que la ley acepte esa base para este caso.
@@ -31,7 +31,7 @@ Registradas también en docs/00-inconsistencias.md.
 25. **Fechas del Gantt de implementación** (26-nov-2026): se dejan como referencia orientativa, con la nota de que el arranque no tiene fecha firme (docs/gantt/conce-implementacion.md).
 26. **Campo en el evento** (2-dic-2026): `EventoSensible` suma `campo`, el identificador del campo que cambió, sin su valor. Los identificadores son una propuesta (docs/02).
 27. **Rebote definitivo** (2-dic-2026): la suscripción pasa a `correo_invalido` y no recibe envíos hasta que la persona corrija su correo y vuelva a confirmar el alta con doble confirmación (confirmado el 2-dic-2026).
-28. **Reintentos del aviso sensible** (2-dic-2026): máximo 3 intentos, como el correo; al tercer fallo el estado del destinatario queda `error`.
+28. **Reintentos del aviso sensible** (2-dic-2026): máximo 3 intentos, uno por ciclo del cron, como el correo; al tercer fallo el estado del destinatario queda `error`.
 29. **Correo existente y proveedor** (2-dic-2026): `MailSender` del host sigue siendo la superficie y envía por el proveedor externo.
 30. **Identificador de ventana** (2-dic-2026): `ventana_id` es la fecha UTC de inicio de la ventana en Conce y el mes en POS.
 31. **Token de los enlaces** (2-dic-2026): los enlaces de baja y de Preferencias caducan a los 30 días, ambos.

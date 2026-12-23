@@ -704,44 +704,39 @@ src/
                       registrar, editar y anular un pago (`RegistroDePago`, `EdicionDePago`,
                       `AnulacionDePago`), dar de alta, editar y anular una boleta (`AltaDeBoleta`, `EdicionDeBoleta`,
                       `AnulacionDeBoleta`, con su nota de crédito), dar de alta a un cliente y corregir su rango
-                      (`AltaDeCliente`, `CorreccionDeRango`). El controlador lee la
-                      petición y muestra el resultado; cada operación devuelve el mensaje
+                      (`AltaDeCliente`, `CorreccionDeRango`) y anotar la devolución de una nota de crédito
+                      (`DevolucionDeNota`). El controlador lee la petición y muestra el resultado; cada operación devuelve el mensaje
                       del formulario o el destino de la redirección.
   Exportaciones/      cada CSV que se descarga (`CsvDePagos`, `CsvDeBoletas`, `CsvDeCobranza`,
                       `CsvDeCohortes`, `CsvDeFlujoDeCaja`, `CsvDeNotasDeCredito`, `CsvDeTasas`): el nombre del archivo, los encabezados
                       y la fila de cada registro; el controlador solo lee los filtros y llama a `Descarga::csv`.
-  Repositories/       un repo de CRUD por entidad (Boleta/Pago/Cliente/...; el listado de Cobros y su
-                      exportación los arma ListadoDeBoletas, que BoletaRepository expone) más
-                      IngresosYCobrosRepository (kpis, ingresos y cobros por mes, por método de pago),
-                      CarteraAbierta (la antigüedad de la cartera; su
-                      `saldosAbiertosSql()` es la única definición de cartera),
-                      ListadoDeNotas (el listado de notas de crédito por estado y su CSV, de la misma consulta),
-                      ListadoDePagos (el listado de pagos por período y cliente y su CSV, de la misma consulta),
-                      SelectoresDeCliente (los clientes e idiomas de los desplegables de alta, que ClienteRepository expone),
-                      CobranzaRepository (esa cartera por cliente, con los totales y los alcances y órdenes que se piden),
-                      ListadoDeCobranza (el listado de esa cartera por cliente y su CSV, de la misma consulta),
-                      FlujoDeCajaRepository (esa cartera por mes de vencimiento; el atraso
-                      habitual de cada cliente sale de AtrasoHabitual y las cubetas las completa
-                      ArmadoDeCubetas),
-                      HistorialDeTasasRepository (el historial de las tasas de cambio) y
-                      AnonimizacionRepository (anonimizar a un cliente y anotarlo; la auditoría de lo
-                      que se le cargó la saca y la devuelve AuditoriaAnonimizada),
-                      RestauracionDeCliente (deshacerlo dentro del plazo) y PurgaDeAnonimizados
-                      (borrar los originales vencidos y contarlos),
-                      FunnelRepository (resumen por etapa, serie mensual y recorrido de un
-                      cliente; sus ingresos por canal y sus cohortes los calculan
-                      IngresosPorCanal y CohortesDeConversion, que él expone),
-                      ConversionPorDimension (esa conversión por canal, país, género y edad) y
-                      SegmentacionRepository (top país/ciudad/idioma/género/edad,
-                      LTV por cohorte; su `cobradoNetoPorClienteSql()` es la única definición
-                      de «cobrado» de un cliente, que usan el LTV y los ingresos por canal)
-                      para el reporting, que no es CRUD y crecía
-                      por separado. AuditoriaRepository concentra el
-                      `auditar()` que usan todos los controllers
-                      en vez de repetirlo cada uno, y HistorialDeAuditoria lee la pantalla
-                      de Auditoria (paginada por cursor). El trait `ConsultasEnRango`
-                      es el prepare + execute con `:desde`/`:hasta` + fetch que
-                      comparten las consultas de reporting por periodo.
+  Repositories/       las consultas a la base, en una carpeta por entidad:
+                        Boletas/    BoletaRepository (guardar, leer, anular) y ListadoDeBoletas (el listado de
+                                    Cobros y su CSV)
+                        Pagos/      PagoRepository y ListadoDePagos (el listado por período y cliente y su CSV)
+                        Notas/      NotaCreditoRepository y ListadoDeNotas (el listado por estado y su CSV)
+                        Clientes/   ClienteRepository, SelectoresDeCliente (los desplegables de alta),
+                                    RangoDeEdadDeCliente (corregirlo a mano), AnonimizacionRepository
+                                    (anonimizar y anotarlo), AuditoriaAnonimizada (saca y devuelve el nombre en la
+                                    auditoría), RestauracionDeCliente (deshacerlo dentro del plazo) y
+                                    PurgaDeAnonimizados (borrar los originales vencidos y contarlos)
+                        Cartera/    lo que falta cobrar: CarteraAbierta (la antigüedad; su `saldosAbiertosSql()` es
+                                    la única definición de cartera), CobranzaRepository (por cliente, con los
+                                    totales, los alcances y los órdenes), ListadoDeCobranza (ese listado y su CSV),
+                                    FlujoDeCajaRepository (por mes de vencimiento), AtrasoHabitual (el de cada
+                                    cliente) y ArmadoDeCubetas (completa los meses)
+                        Funnel/     FunnelRepository (resumen por etapa, serie mensual, recorrido de un cliente),
+                                    ConversionPorDimension (por canal, país, género y edad), CohortesDeConversion e
+                                    IngresosPorCanal
+                        Reportes/   IngresosYCobrosRepository (kpis, por mes, por método de pago),
+                                    DevolucionesEnReportes (lo que se resta por notas de crédito) y
+                                    SegmentacionRepository (top país/ciudad/idioma/género/edad, LTV por cohorte; su
+                                    `cobradoNetoPorClienteSql()` es la única definición de «cobrado» de un cliente)
+                        Catalogos/  MonedaRepository, PaisRepository y HistorialDeTasasRepository
+                        Auditoria/  AuditoriaRepository (el `auditar()` que usan todos) e HistorialDeAuditoria (la
+                                    pantalla, paginada por cursor)
+                      Sueltos quedan los dos traits que comparten varias: Anulable y ConsultasEnRango (prepare +
+                      execute con `:desde`/`:hasta` + fetch de las consultas por período).
   Respaldo/             RespaldoDeLaBase: el pg_dump con comprobación y rotación
                         (bin/respaldar.php), testeado con pg_dump de verdad; la parte de
                         los programas (ClienteDePostgres: pg_dump y pg_restore --list, con
@@ -772,7 +767,7 @@ src/
                         anulada, que devuelve si fue esa llamada la que anulo
                         (chequear antes en PHP dejaba pasar dos anulaciones
                         simultaneas), testeado
-  Repositories/NotaCreditoRepository.php  devoluciones emitidas al anular
+  Repositories/Notas/NotaCreditoRepository.php  devoluciones emitidas al anular
                         una boleta ya cobrada (lo que sale de ellas para los reportes, su total por
                         rango/mes en USD para netear los cobros y lo que falta devolver, está en
                         DevolucionesEnReportes);

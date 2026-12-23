@@ -6,7 +6,7 @@ namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
 use App\Dominio\EstadoBoleta;
-use App\Repositories\BoletaRepository;
+use App\Repositories\Boletas\BoletaRepository;
 use PDO;
 
 /**

@@ -1,10 +1,10 @@
 """Validación de los catálogos: países, causas y hitos del registro civil."""
 from comun import (
-    CONFIANZAS, GRUPOS_CAUSA, HERENCIAS, IDIOMAS, INICIOS, RE_CIE10, RE_MONDO, RE_PAIS, REGIONES,
+    CONFIANZAS, GRUPOS_CAUSA, HERENCIAS, IDIOMAS, INICIOS, RE_CIE10, RE_MONDO, RE_OMIM, RE_PAIS, REGIONES,
 )
 from textos import escritura_coherente
-from validacion_base import como_entero, recorrer_filas, leer_tabla
-from validacion_campos import anios_de_fila, estado_y_fuente, ids_unicos, nombres_es_en, sin_repetir, uno_de
+from validacion_base import recorrer_filas, leer_tabla
+from validacion_campos import anio_valido, anios_de_fila, estado_y_fuente, ids_unicos, nombres_es_en, sin_repetir, uno_de
 
 
 def validar_paises(error):
@@ -12,7 +12,7 @@ def validar_paises(error):
     filas = leer_tabla("paises", error)
     vistos = {}
     for i, fila, aviso in recorrer_filas("paises", filas, error):
-        if not RE_PAIS.match(fila["codigo"]):
+        if not RE_PAIS.fullmatch(fila["codigo"]):
             aviso(f"codigo «{fila['codigo']}» debe ser un ISO alfa-2 en mayúsculas")
         sin_repetir(aviso, i, f"codigo «{fila['codigo']}»", vistos, fila["codigo"])
         if not fila["nombre"].strip():
@@ -28,7 +28,7 @@ def validar_causas_modernas(error):
         nombres_es_en(aviso, fila)
         uno_de(aviso, "grupo", fila["grupo"], GRUPOS_CAUSA)
         for codigo in fila["cie10"].split(";"):
-            if not RE_CIE10.match(codigo):
+            if not RE_CIE10.fullmatch(codigo):
                 aviso(f"cie10 «{codigo}» no tiene la forma A00 ni A00.0")
     return ids
 
@@ -61,9 +61,9 @@ def validar_hereditarias(error):
     for _, fila, aviso in recorrer_filas("hereditarias", filas, error):
         nombres_es_en(aviso, fila)
         uno_de(aviso, "herencia", fila["herencia"], HERENCIAS, femenino=True)
-        if fila["omim"] and not (fila["omim"].isdigit() and len(fila["omim"]) == 6):
+        if fila["omim"] and not RE_OMIM.fullmatch(fila["omim"]):
             aviso(f"omim «{fila['omim']}» debe tener 6 dígitos")
-        if fila["mondo"] and not RE_MONDO.match(fila["mondo"]):
+        if fila["mondo"] and not RE_MONDO.fullmatch(fila["mondo"]):
             aviso(f"mondo «{fila['mondo']}» debe ser MONDO: y 7 dígitos")
         if fila["omim"] and not fila["mondo"]:
             aviso("un código OMIM sin su término MONDO no está verificado (ver «Enfermedades hereditarias»)")
@@ -82,8 +82,7 @@ def validar_hitos(error, paises):
             aviso(f"codigo «{fila['codigo']}» no está en paises.csv")
         if fila["tipo"] not in ("civil", "parroquial"):
             aviso(f"tipo «{fila['tipo']}»: debe ser civil o parroquial")
-        if como_entero(fila["desde"], 0, 2100) is None:
-            aviso(f"desde «{fila['desde']}» no es un año")
+        anio_valido(aviso, fila, "desde", 0, 2100)
         estado_y_fuente(aviso, fila)
         clave = (fila["codigo"], fila["tipo"])
         sin_repetir(aviso, i, clave, vistos, clave)

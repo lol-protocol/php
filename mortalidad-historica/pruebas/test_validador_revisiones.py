@@ -55,11 +55,11 @@ class RevisionesTest(Plantilla):
                  "fecha": ("20/11/2026", "AAAA-MM-DD"), "huella": ("xyz", "huella")}
         for campo, (valor, mensaje) in casos.items():
             escribir(self.datos, "revisiones", [self.revision(**{campo: valor})])
-            self.assertTrue(any(mensaje in e for e in self.errores()), campo)
+            self.assertHayError(mensaje, msg=campo)
         for resultado in ("corregir", "dudoso", "corregido"):
             escribir(self.datos, "revisiones", [self.revision(resultado=resultado)])
-            self.assertTrue(any("necesita su nota" in e for e in self.errores()), resultado)
+            self.assertHayError("necesita su nota", msg=resultado)
 
     def test_un_revisor_no_revisa_dos_veces_lo_mismo(self):
         escribir(self.datos, "revisiones", [self.revision(), self.revision(fecha="2026-11-21")])
-        self.assertTrue(any("ya revisó este término" in e for e in self.errores()))
+        self.assertHayError("ya revisó este término")

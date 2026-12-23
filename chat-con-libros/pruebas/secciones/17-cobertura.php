@@ -71,7 +71,7 @@ comprobar('BM25 satura la frecuencia: el pasaje corto con las dos palabras le ga
 comprobar('BM25 pesa la longitud: con las mismas palabras, el pasaje corto le gana al largo', array_search(1, array_column($porBm25, 'pasaje'), true) < array_search(3, array_column($porBm25, 'pasaje'), true));
 comprobar('BM25 sin palabras conocidas no da nada, y repetir la consulta no suma dos veces', $indiceBm->buscarBm25(['nada'], 5) === [] && $indiceBm->buscarBm25(['alfa', 'alfa'], 5) === $indiceBm->buscarBm25(['alfa'], 5));
 
-echo "Búsqueda por párrafos con BM25 (BuscadorDePasajes)\n";
+echo "Búsqueda por párrafos (BuscadorDePasajes)\n";
 $pasajesPar = [
     ['alfa', 'x'], // corto, con una palabra: el coseno lo pone primero
     ['alfa', 'beta', 'p1', 'p2', 'p3', 'p4'], // trae las dos palabras
@@ -79,11 +79,31 @@ $pasajesPar = [
 ];
 $unidadesPar = array_map(static fn (array $t, int $i): array => ['capitulo' => 'C' . $i, 'texto' => implode(' ', $t)], $pasajesPar, array_keys($pasajesPar));
 $indicePar = new Indice($pasajesPar);
-$porBm25Par = (new ChatLibros\Busqueda\BuscadorDePasajes($indicePar, null, $unidadesPar, 0.1, 5, 0.0, true))->buscar(['alfa', 'beta'], 2);
+$porBm25Par = (new ChatLibros\Busqueda\BuscadorDePasajes($indicePar, null, $unidadesPar, 0.1, 5))->buscar(['alfa', 'beta'], 2);
 $cosenos = array_column($indicePar->buscar(['alfa', 'beta'], 4), 'puntaje', 'pasaje');
-comprobar('por párrafos, con BM25 gana el pasaje que trae las dos palabras', ($porBm25Par[0]['capitulo'] ?? '') === 'C1' && ($porBm25Par[1]['capitulo'] ?? '') === 'C0', json_encode($porBm25Par) ?: '');
-comprobar('por párrafos, con BM25 el puntaje que se cita es el coseno, y solo pasan el umbral y el máximo',
+comprobar('por párrafos, gana el pasaje que trae las dos palabras', ($porBm25Par[0]['capitulo'] ?? '') === 'C1' && ($porBm25Par[1]['capitulo'] ?? '') === 'C0', json_encode($porBm25Par) ?: '');
+comprobar('por párrafos, el puntaje que se cita es el coseno, y solo pasan el umbral y el máximo',
     count($porBm25Par) === 2 && $porBm25Par[0]['puntaje'] === $cosenos[1] && $porBm25Par[1]['puntaje'] === $cosenos[0]
-    && count((new ChatLibros\Busqueda\BuscadorDePasajes($indicePar, null, $unidadesPar, 0.1, 5, 0.0, true))->buscar(['alfa', 'beta'], 1)) === 1
-    && count((new ChatLibros\Busqueda\BuscadorDePasajes($indicePar, null, $unidadesPar, 0.5, 5, 0.0, true))->buscar(['alfa', 'beta'], 2)) === 1);
-comprobar('por párrafos, con BM25 una pregunta sin palabras del libro no cita nada', (new ChatLibros\Busqueda\BuscadorDePasajes($indicePar, null, $unidadesPar, 0.1, 5, 0.0, true))->buscar(['zzz'], 2) === []);
+    && count((new ChatLibros\Busqueda\BuscadorDePasajes($indicePar, null, $unidadesPar, 0.1, 5))->buscar(['alfa', 'beta'], 1)) === 1
+    && count((new ChatLibros\Busqueda\BuscadorDePasajes($indicePar, null, $unidadesPar, 0.5, 5))->buscar(['alfa', 'beta'], 2)) === 1);
+comprobar('por párrafos, una pregunta sin palabras del libro no cita nada', (new ChatLibros\Busqueda\BuscadorDePasajes($indicePar, null, $unidadesPar, 0.1, 5))->buscar(['zzz'], 2) === []);
+
+echo "Una idea, un voto (sinónimos)\n";
+$indiceIdeas = new Indice([['boda', 'enlace', 'x', 'y'], ['boda', 'carta', 'x', 'y'], ['carta', 'x', 'y', 'z'], ['otro', 'x', 'y', 'z']]);
+$ideas = [['boda', 'enlace'], ['carta']];
+comprobar('una palabra y su sinónimo son una sola idea: gana el pasaje con las dos ideas, no el que trae los dos sinónimos',
+    $indiceIdeas->reordenarPorCobertura($indiceIdeas->buscarBm25($ideas, 4), $ideas, 4.0)[0]['pasaje'] === 1
+    && $indiceIdeas->reordenarPorProximidad([['pasaje' => 0, 'puntaje' => 1.0]], $ideas, 3.0)[0]['puntaje'] === 1.0);
+comprobar('un sinónimo basta para cubrir su idea', $indiceIdeas->reordenarPorCobertura([['pasaje' => 0, 'puntaje' => 1.0]], [['enlace', 'boda']], 4.0)[0]['puntaje'] === 5.0);
+$indiceNumeros = new Indice([['10', 'x'], ['1e1', 'x'], ['y', 'z']]);
+comprobar('dos números que PHP cree iguales («10» y «1e1») son ideas distintas', count($indiceNumeros->buscarBm25(['10', '1e1'], 3)) === 2);
+comprobar('ideasParaBuscar agrupa cada palabra con sus sinónimos, con los mismos términos que terminosParaBuscar',
+    (static function () use ($raiz): bool {
+        $c = ChatLibros\Libros\Biblioteca::conversadorDeRuta($raiz, "$raiz/datos/estaticos/ejemplos/muestra.txt");
+        $ideas = $c->ideasParaBuscar('¿Qué decía el mensaje del puerto?');
+        $terminos = $c->terminosParaBuscar('¿Qué decía el mensaje del puerto?');
+        $juntos = array_merge(...$ideas);
+        sort($juntos);
+        sort($terminos);
+        return $juntos === $terminos && array_filter($ideas, static fn (array $i): bool => in_array('carta', $i, true) && in_array('mensaje', $i, true)) !== [];
+    })());

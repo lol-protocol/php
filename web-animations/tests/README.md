@@ -14,6 +14,7 @@ tests/
 ├── gallery-metadata.mjs        # Automático (npm test): galería, páginas y README cuentan lo mismo
 ├── smoke.mjs                   # Automático: abre cada animación en Chromium
 ├── particles-in-bounds.mjs     # Automático: las partículas de G no salen de la ventana
+├── matrix-rain.mjs             # Automático: la lluvia de código de R cae por todo el ancho
 ├── physics-object.mjs          # Automático: PhysicsObject
 ├── toggles-y-red.mjs           # Automático: alternadores, red radial, plantilla y AnimationManager
 ├── dashboard-modal.mjs         # Automático: el modal de la galería

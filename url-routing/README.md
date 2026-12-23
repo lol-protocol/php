@@ -43,14 +43,15 @@ La suite corre siempre contra SQLite en memoria y, si defines `TEST_PG_DSN`, de 
 | `src/Controllers/`, `src/Repositories/`, `src/Routing/` | Una petición: el controlador la atiende, el repositorio habla con la base y `src/Routing/` decide qué controlador. |
 | `src/Support/Nucleo/` | Lo que todo usa: `Config`, `Container`, `ServiceLocator`, `Logger`, `Textos` y `Vista`. |
 | `src/Support/Datos/` | La base: `Database`, `Migrator` y `QueryCache`. |
-| `src/Support/Seguridad/` | Quién puede qué: `AccessPolicy`, `RateLimiter`, `SessionManager`, `RequestValidator` y las cabeceras de seguridad. |
+| `src/Support/Seguridad/` | Quién puede qué: `AccessPolicy`, `RateLimiter`, `SessionManager` y las cabeceras de seguridad. |
 | `src/Support/Web/` | Lo que toca la respuesta HTTP: páginas de error, `Flash`, `HostParser`, `UrlHelper` y las respuestas condicionales. |
 | `src/Support/Rutas/` | `Router`, la tabla de rutas y el registro de URLs que dieron 404 o 301. |
 | `src/Support/Dominio/` | Reglas del sitio: carrito, etiquetas, formatos, exportación GEDCOM, dígito verificador y retiros. |
-| `src/Support/Operacion/` | Lo que usa quien administra: copias, `HealthCheck`, APM, `Benchmark` y `AssetOptimizer`. |
+| `src/Support/Operacion/` | Lo que usa quien administra: copias, `HealthCheck` y APM. |
 | `src/Support/Privacidad.php` | Se queda en la raíz de `src/Support/`: `tests/App/Support/PrivacidadSinAtajosTest.php` lo nombra por ruta. |
 | `config/`, `lang/`, `database/` | Datos estáticos: rutas, textos por idioma y migraciones. |
 | `var/` | Datos dinámicos (bases SQLite, estado, registros). No se versiona. |
+| `_Garbage/` | Código que nadie usaba, guardado como referencia. La aplicación no lo carga; ver su [`README.md`](_Garbage/README.md). |
 | `deploy/`, `docs/` | Artefactos: configuración de nginx, prueba de humo, `desplegar-vps.sh` (simula por omisión) y documentación. |
 
 Cada clase vive en el namespace de su carpeta (`App\Support\Datos\Database`).

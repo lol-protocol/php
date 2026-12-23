@@ -23,9 +23,7 @@
       <div class="header-top">
         <div>
           <h1><span aria-hidden="true">🔐</span> <span data-i18n="page.heading">Privacy Laws by Country</span></h1>
-          <p class="subtitle" data-i18n="page.subtitle">
-            Find privacy legislation and regulations for genealogy, compliance, and research
-          </p>
+          <p class="subtitle" data-i18n="page.subtitle">Find privacy legislation and regulations for genealogy, compliance, and research</p>
         </div>
         <div class="language-switcher">
           <label for="languageSelect" data-i18n="lang.label">Language</label>
@@ -51,7 +49,7 @@
                 data-i18n-placeholder="search.placeholder"
               />
               <datalist id="countryList"></datalist>
-              <small class="field-hint" data-i18n="search.hint"></small>
+              <small class="field-hint" data-i18n="search.hint">Use "quotes" for an exact phrase. Short codes such as US or BR match whole words only.</small>
             </div>
             <div class="search-field">
               <label for="scope" data-i18n="search.scope">Search in</label>
@@ -95,7 +93,7 @@
 
         <div id="tableWrap" class="table-container">
           <table id="lawsTable" class="data-table">
-            <caption class="sr-only" data-i18n="table.caption"></caption>
+            <caption class="sr-only" data-i18n="table.caption">Privacy laws matching the current filters</caption>
             <thead>
               <tr>
                 <th scope="col">
@@ -107,7 +105,7 @@
                 <th scope="col" data-i18n="table.effective">In force</th>
                 <th scope="col" data-i18n="table.authority">Enforcement authority</th>
                 <th scope="col" class="col-optional" data-i18n="table.penalties">Penalties</th>
-                <th scope="col" data-i18n="table.reference">Reference</th>
+                <th scope="col" data-i18n="table.reference">Source</th>
               </tr>
             </thead>
             <tbody id="lawsTableBody"></tbody>
@@ -115,15 +113,15 @@
         </div>
 
         <div id="emptyState" class="empty-state-block" hidden>
-          <p data-i18n="results.none"></p>
-          <p><small data-i18n="results.noneHint"></small></p>
+          <p data-i18n="results.none">No laws match these filters.</p>
+          <p><small data-i18n="results.noneHint">Remove a filter or search for fewer words.</small></p>
         </div>
       </section>
 
       <section class="news-section" id="newsSection" hidden>
         <details>
           <summary data-i18n="news.title">Recent changes</summary>
-          <p class="field-hint" data-i18n="news.hint"></p>
+          <p class="field-hint" data-i18n="news.hint">Latest edits to the laws listed above, newest first</p>
           <ul id="newsList" class="history"></ul>
         </details>
       </section>
@@ -139,7 +137,7 @@
 
     <footer class="footer">
       <p id="footerData"></p>
-      <p><small data-i18n="footer.note"></small></p>
+      <p><small data-i18n="footer.note">For genealogy platforms and privacy compliance research. Always check the official source before relying on an entry.</small></p>
     </footer>
   </div>
 

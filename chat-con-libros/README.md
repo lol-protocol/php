@@ -115,14 +115,16 @@ repositorio, porque la mayoría tiene derechos de autor.
 
 `php bin/chat.php datos/dinamicos/mis-libros/mi.epub` (o elígelo en la web). `src/Libros/Epub.php` lee EPUB 2 y 3: el
 título y el autor salen de sus metadatos, los capítulos de su tabla de contenido (si no la tiene,
-del primer encabezado, y si no, «Sección N» en el idioma del libro), y cada párrafo es un pasaje; los muy cortos (un
+de sus encabezados, y si no, «Sección N» en el idioma del libro; si cada parte empieza de nuevo en «Capítulo I», se
+numeran: «Capítulo I · 2»), y cada párrafo es un pasaje; los muy cortos (un
 diálogo de frases de tres palabras) se unen con el siguiente para poder buscarlos. Necesita las
 extensiones `zip` y `dom` de PHP.
 
 Un EPUB es un zip de otra persona, así que se lee con cuidado: no se extrae nada a disco, las
 rutas internas no pueden salirse del archivo, hay topes de tamaño y no se cargan entidades
 externas ni se abre la red. Un EPUB **con DRM** (cifrado) no se puede leer y lo dice. Solo lee el
-texto: sin imágenes, notas al pie enlazadas ni fórmulas. PDF no está soportado.
+texto: sin imágenes, fórmulas, llamadas de nota, la lectura de los ideogramas japoneses (furigana) ni la licencia de
+Project Gutenberg. PDF no está soportado.
 
 ### Varios libros: la obra de un autor
 
@@ -447,9 +449,9 @@ medida general de calidad. Para tus libros, escribe tus propias preguntas.
 
 Los EPUB se prueban con archivos que las propias pruebas arman al vuelo (EPUB 2 con NCX, EPUB 3 con
 `nav`, entidades de HTML, DRM, rutas hostiles, entradas enormes, archivos que no son zip): no hay
-ningún libro real en el repo, y necesitan `zip` y `dom`. Lo que **no** se probó es un EPUB real de
-una librería (Project Gutenberg no responde desde donde se escribió esto): con el tuyo, si algo sale
-raro, es un caso para agregar.
+ningún libro real en el repo, y necesitan `zip` y `dom`. Aparte, a mano, se leyeron nueve EPUB
+reales de Project Gutenberg en seis idiomas. Lo que **no** se probó es uno de una librería: con el tuyo, si algo sale raro,
+es un caso para agregar.
 
 Con un libro largo sintético se comprueba que la búsqueda para libros largos encuentre el capítulo
 (también cuando la palabra solo sale en el título) y supere a la de párrafos, en español y en inglés.
@@ -470,7 +472,7 @@ El workflow `pruebas-chat-con-libros.yml` corre las dos y comprueba que los `vec
   `@phpstan-import-type`. Dos repeticiones no se unifican: casi siempre cuesta más leer el ayudante que la copia.
 - **Las pruebas** comparten `Lineas::filasDelArchivo` (los TSV), `carpeta_temporal` (se borra sola al terminar) y
   `crear_arbol` (los archivos de un libro de prueba); una aserción de una línea no se factoriza.
-- **El código que queda sin uso se marca `@deprecated`** y se deja donde está (regla del repo), como `lineas_de` en las pruebas.
+- **El código que queda sin uso se marca `@deprecated`** y se deja donde está (regla del repo), como `Libro::AUTOR_POR_DEFECTO`; borrarlo lo decide la persona.
 - **Una variable pegada a un carácter no ASCII se escribe `{$variable}`** (`"«{$titulo}»"`, no `"«$titulo»"`: PHP lee la
   segunda como una variable llamada `titulo»`). Una prueba revisa todo el código.
 

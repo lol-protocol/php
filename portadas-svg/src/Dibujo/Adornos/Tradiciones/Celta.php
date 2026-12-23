@@ -10,10 +10,9 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición celta: parejas de espirales en el friso, y el triskel (tres espirales) en el emblema. */
 final class Celta extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
-        $cy = $zona->y + $zona->alto / 2;
+        $cy = $zona->centroY();
 
         return self::repetir($zona, $zona->alto * 4, static function (float $x, float $ancho) use ($zona, $cy, $color, $grosor): string {
             $r = min($zona->alto / 2 - $grosor, $ancho / 4);
@@ -32,11 +31,9 @@ final class Celta extends Adorno
         [$grosor, $r] = self::trazoYRadio($radio, $trazo);
         $svg = '';
         foreach ([270, 30, 150] as $angulo) {
-            $rad = deg2rad($angulo);
-            $centroX = $cx + 0.55 * $r * cos($rad);
-            $centroY = $cy + 0.55 * $r * sin($rad);
+            [$centroX, $centroY] = self::puntoEn($cx, $cy, 0.55 * $r, $angulo);
             $svg .= self::linea(self::espiral($centroX, $centroY, 0.42 * $r, $angulo + 180, 1.15), $color, $grosor)
-                . self::linea([[$cx, $cy], [$centroX + 0.42 * $r * cos($rad + M_PI), $centroY + 0.42 * $r * sin($rad + M_PI)]], $color, $grosor);
+                . self::linea([[$cx, $cy], self::puntoEn($centroX, $centroY, 0.42 * $r, $angulo + 180)], $color, $grosor);
         }
 
         return $svg;

@@ -114,12 +114,22 @@ final class Epub
         )));
         $idioma = Libro::idiomaDe(XhtmlAPasajes::unirCortos(array_merge(...$secciones)), $codigoDeclarado);
         $pasajes = [];
+        $anterior = $etiqueta = '';
+        $vistos = [];
         foreach ($secciones as $i => $seccion) {
             foreach ($seccion as $pasaje) {
                 if ($pasaje['capitulo'] === '') {
                     $pasaje['capitulo'] = $idioma->mensaje('seccion', ['n' => (string) ($i + 1)]);
                 }
-                $pasajes[] = $pasaje;
+                // Si cada parte reinicia «Capítulo I», se numeran para no fundir capítulos (como en TextoPlano).
+                if ($pasaje['capitulo'] !== $anterior) {
+                    $anterior = $etiqueta = $pasaje['capitulo'];
+                    $vistos[$anterior] = ($vistos[$anterior] ?? 0) + 1;
+                    if ($vistos[$anterior] > 1) {
+                        $etiqueta .= ' · ' . $vistos[$anterior];
+                    }
+                }
+                $pasajes[] = ['capitulo' => $etiqueta, 'texto' => $pasaje['texto']];
             }
         }
         $sinTitulo = Libro::nombreLegible(CarpetaDeLibros::sinExtension($nombreDeArchivo), '');

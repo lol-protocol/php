@@ -10,9 +10,8 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición india: una fila de pétalos de loto en el friso, y el mandala de pétalos en el emblema. */
 final class India extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
         $h = $zona->alto;
         $abajo = $zona->y + $h;
 
@@ -29,19 +28,18 @@ final class India extends Adorno
             };
 
             return $pintar(1.0) . $pintar(0.55);
-        }) . self::linea([[$zona->x, $abajo], [$zona->x + $zona->ancho, $abajo]], $color, $grosor);
+        }) . self::horizontal($zona, $abajo, $color, $grosor);
     }
 
     public function emblema(float $cx, float $cy, float $radio, string $color, ?float $trazo = null): string
     {
         [$grosor, $r] = self::trazoYRadio($radio, $trazo);
-        $svg = '';
-        // Ocho pétalos de loto con su centro.
-        for ($i = 0; $i < 8; $i++) {
-            $angulo = 45 * $i;
-            $svg .= self::linea(self::hoja($cx + 0.55 * $r * cos(deg2rad($angulo)), $cy + 0.55 * $r * sin(deg2rad($angulo)), $r * 0.9, $r * 0.32, $angulo), $color, $grosor, true);
-        }
 
-        return $svg . self::circulo($cx, $cy, $r * 0.2, $color, $grosor);
+        // Ocho pétalos de loto con su centro.
+        return self::alrededor(8, static function (float $grados) use ($cx, $cy, $r, $color, $grosor): string {
+            [$x, $y] = self::puntoEn($cx, $cy, 0.55 * $r, $grados);
+
+            return self::linea(self::hoja($x, $y, $r * 0.9, $r * 0.32, $grados), $color, $grosor, true);
+        }) . self::circulo($cx, $cy, $r * 0.2, $color, $grosor);
     }
 }

@@ -41,6 +41,20 @@ public final class DetectorDeIdioma {
         return new Analisis(letras, kana, han, cirilico, new String(cps, 0, cps.length));
     }
 
+    /** Los idiomas que dice la escritura por sí sola; ninguno sin letras, y null en alfabeto latino (ver DetectorDeIdioma.php). */
+    private static List<String> porEscritura(Analisis a) {
+        if (a.letras == 0) {
+            return List.of();
+        }
+        if (a.kana * 20 >= a.letras) {
+            return List.of("ja");
+        }
+        if (a.han * 5 >= a.letras) {
+            return List.of("zh", "ja");
+        }
+        return a.cirilico * 5 >= a.letras * 2 ? List.of("ru") : null;
+    }
+
     private record Puntajes(Map<String, Integer> aciertos, int terminos) {
     }
 
@@ -75,18 +89,14 @@ public final class DetectorDeIdioma {
     /** Con un idioma preferido (el del libro), un empate lo gana ese; unos ideogramas solos, si es chino o japonés, también. */
     public static Idioma detectar(String texto, Idioma preferido) {
         Analisis a = analizar(texto);
-        if (a.letras == 0) {
-            return Idioma.generico();
+        List<String> codigos = porEscritura(a);
+        if (codigos != null) {
+            // Un texto de solo ideogramas es igual de chino que de japonés: gana el idioma preferido si es uno de los dos.
+            return preferido != null && codigos.contains(preferido.codigo())
+                    ? preferido
+                    : Idioma.cargar(codigos.isEmpty() ? Idioma.GENERICO : codigos.get(0));
         }
-        if (a.kana * 20 >= a.letras) {
-            return Idioma.cargar("ja");
-        }
-        if (a.han * 5 >= a.letras) {
-            return preferido != null && preferido.escritura().equals("cjk") ? preferido : Idioma.cargar("zh");
-        }
-        if (a.cirilico * 5 >= a.letras * 2) {
-            return Idioma.cargar("ru");
-        }
+
         Puntajes p = puntajesLatinos(a.muestra);
         Idioma mejor = null;
         int mejorAciertos = 0;
@@ -105,30 +115,23 @@ public final class DetectorDeIdioma {
         return mejor;
     }
 
+    /** El idioma en que se le contesta a una pregunta: el suyo y, si no se distingue o empata, el que se da (el del libro). */
+    static Idioma deLaPregunta(String pregunta, Idioma porDefecto) {
+        Idioma detectado = detectar(pregunta, porDefecto);
+        return detectado.codigo().equals(Idioma.GENERICO) ? porDefecto : detectado;
+    }
+
     /**
      * Los idiomas, distintos del del libro, en que podría estar escrita una pregunta, para traducirla con el diccionario
      * de equivalencias desde cada uno (ver Idioma.php): vacía si parece estar en el idioma del libro.
      */
     public static List<Idioma> candidatas(String texto, Idioma libro) {
         Analisis a = analizar(texto);
-        if (a.letras == 0) {
-            return List.of();
+        List<String> codigos = porEscritura(a);
+        if (codigos != null) {
+            return codigos.stream().filter(c -> !c.equals(libro.codigo())).map(Idioma::cargar).toList();
         }
-        if (a.kana * 20 >= a.letras) {
-            return libro.codigo().equals("ja") ? List.of() : List.of(Idioma.cargar("ja"));
-        }
-        if (a.han * 5 >= a.letras) {
-            List<Idioma> cjk = new ArrayList<>();
-            for (String c : List.of("zh", "ja")) {
-                if (!c.equals(libro.codigo())) {
-                    cjk.add(Idioma.cargar(c));
-                }
-            }
-            return cjk;
-        }
-        if (a.cirilico * 5 >= a.letras * 2) {
-            return libro.codigo().equals("ru") ? List.of() : List.of(Idioma.cargar("ru"));
-        }
+
         Puntajes p = puntajesLatinos(a.muestra);
         int delLibro = p.aciertos.getOrDefault(libro.codigo(), 0);
         List<Map.Entry<String, Integer>> candidatas = new ArrayList<>();

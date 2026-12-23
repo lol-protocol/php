@@ -20,6 +20,7 @@ vive aquí una sola vez. Cada script del proyecto queda como un envoltorio que d
 | `js/importer-tests.js` | `tests/importer.test.js` | Pruebas del importador que no necesitan servidor: columnas, anchos de `VARCHAR`, `--yes` y fechas. |
 | `comprobar-copias.js` | el job `copias` de `laws-modules.yml` | Comprueba que las copias que se mantienen idénticas a propósito (ver abajo) lo siguen siendo. Sus pruebas son `comprobar-copias.test.js` (`node --test 'leyes-comunes/*.test.js'`). |
 | `copiar-web.js` y `web/` | `app/` y `api/` | La fuente única de la web y la API que son iguales en los dos módulos, y el comando que las copia (ver abajo). Sus pruebas son `copiar-web.test.js`. |
+| `plantillas/` | `app/index.html` | La página, que solo cambia en el icono, las columnas de la tabla y los textos: `index.html` es la plantilla y `pagina.js` la completa con lo propio de cada módulo y su catálogo inglés. La escribe también `copiar-web.js`. |
 | `js/run-main.js` | el final de cada `scripts/*.js` | `runMain(import.meta.url, main)`: corre `main` solo si el archivo es el que arrancó Node, y convierte un error en «Error: …» con código 2. |
 | `js/dataset/validate-sources.js`, `js/dataset/check-identity.js` | `scripts/lib/dataset/validate-sources.js` y `check-identity.js` | `createValidateSources({ columns, metaFields, unit })` y `createCheckIdentity({ columns, regions, requiredFields })`: las reglas de `field_sources.csv` y de identidad de cada fila, que eran idénticas salvo la palabra «country» / «jurisdiction». Cada módulo conserva un envoltorio de tres líneas. |
 | `js/dataset/validate-records.js` | `scripts/lib/dataset/validate-records.js` | `createValidateRecords({ columns, regions, requiredFields, checks })`: recorre las filas del CSV maestro con las reglas comunes (identidad, estado, última revisión, cambio previsto) más las de los campos de cada módulo, que están en su `check-law.js`. |
@@ -112,9 +113,10 @@ Los archivos de código se mantienen en unas 100 líneas o menos. La carpeta se 
   `js/<nombre>/` (`dataset/`, `verify/`, `check-links/`, `apply-research/`, `record-changes/`, `importer-tests/`).
 - `php/`: los núcleos de PHP (`cache-texts/`, `html-to-text/`, `database-check/` e `importer/`, esta última con
   traits). Mismo patrón: `php/<nombre>.php` reúne lo de `php/<nombre>/`.
-- `web/`: la fuente de lo que `app/` y `api/` tienen igual en los dos módulos (`copiar-web.js` lo copia).
+- `web/`: la fuente de lo que `app/` y `api/` tienen igual en los dos módulos (`copiar-web.js` lo copia); `plantillas/`: la de su `app/index.html`.
 - `data/`: datos estáticos (`hosts-that-refuse-runners.txt`).
 - `tests/`: las pruebas compartidas, sus ayudas (`tests/helpers/`) y las páginas de mentira que usan (`tests/fixtures/`).
+- `_Garbage/`: lo que los tres proyectos tenían sin uso, guardado como referencia; nada lo carga (ver su `README.md`).
 - En la raíz quedan `comprobar-copias.js` y `copiar-web.js` (con sus pruebas), `cli-args.test.js`, `csv-php.test.js`, `check-memberships.test.js`, `unconfirmed.test.js` y `robots-parse.test.js`, para que el glob
   `leyes-comunes/*.test.js` de la CI los encuentre.
 

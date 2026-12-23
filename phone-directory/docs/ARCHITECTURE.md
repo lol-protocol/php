@@ -57,7 +57,7 @@ sequenceDiagram
         else no (formato de varias líneas)
             Parser->>Parser: acumula en el bloque actual
         end
-        Parser->>Parser: extractStreet() / isJuridicalEntity()
+        Parser->>Parser: isJuridicalEntity()
     end
 
     Parser-->>Manager: array[{type, entity: PhoneDirectoryEntry|JuridicalEntity}]

@@ -1,4 +1,6 @@
 // Comparing entries of the change history: renames, repeated rows, differences nobody recorded.
+import { CHANGE_COLUMNS } from "../dataset.js";
+
 /** Moves history and sources of renamed laws to the new name. */
 export function followRenames(entries, side, nameField = "law_name") {
   const renames = entries.filter((e) => e.field === "law_name");
@@ -10,15 +12,12 @@ export function followRenames(entries, side, nameField = "law_name") {
   return side;
 }
 
-/** Todas las columnas iguales: la misma fila ya esta en changes.csv, asi que volver a anotarla no agrega nada. */
-export const sameRow = (a, b) =>
-  a.date === b.date && a.country_code === b.country_code && a.law_name === b.law_name && a.field === b.field && a.old_value === b.old_value && a.new_value === b.new_value;
+const sameIn = (columns) => (a, b) => columns.every((column) => a[column] === b[column]);
 
-const sameChange = (entry, recorded) =>
-  recorded.country_code === entry.country_code &&
-  recorded.law_name === entry.law_name &&
-  recorded.field === entry.field &&
-  recorded.new_value === entry.new_value;
+/** Todas las columnas iguales: la misma fila ya esta en changes.csv, asi que volver a anotarla no agrega nada. */
+export const sameRow = sameIn(CHANGE_COLUMNS);
+
+const sameChange = sameIn(["country_code", "law_name", "field", "new_value"]);
 
 /** Differences between the revision and the CSV that no entry of changes.csv describes. */
 export function unrecorded(entries, recorded) {

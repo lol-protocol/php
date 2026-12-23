@@ -10,9 +10,8 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición mesopotámica: la pirámide escalonada (zigurat) en el friso, y la roseta asiria en el emblema. */
 final class Mesopotamica extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
         $h = $zona->alto;
         $abajo = $zona->y + $h;
 
@@ -31,13 +30,12 @@ final class Mesopotamica extends Adorno
     public function emblema(float $cx, float $cy, float $radio, string $color, ?float $trazo = null): string
     {
         [$grosor, $r] = self::trazoYRadio($radio, $trazo);
-        $svg = self::circulo($cx, $cy, $r, $color, $grosor);
-        // Ocho pétalos redondos alrededor de un botón central.
-        for ($i = 0; $i < 8; $i++) {
-            $angulo = 45 * $i;
-            $svg .= self::linea(self::elipse($cx + 0.6 * $r * cos(deg2rad($angulo)), $cy + 0.6 * $r * sin(deg2rad($angulo)), $r * 0.28, $r * 0.13, $angulo), $color, $grosor, true);
-        }
 
-        return $svg . self::circulo($cx, $cy, $r * 0.2, $color, $grosor);
+        // Ocho pétalos redondos alrededor de un botón central, dentro de un círculo.
+        return self::circulo($cx, $cy, $r, $color, $grosor) . self::alrededor(8, static function (float $grados) use ($cx, $cy, $r, $color, $grosor): string {
+            [$x, $y] = self::puntoEn($cx, $cy, 0.6 * $r, $grados);
+
+            return self::linea(self::elipse($x, $y, $r * 0.28, $r * 0.13, $grados), $color, $grosor, true);
+        }) . self::circulo($cx, $cy, $r * 0.2, $color, $grosor);
     }
 }

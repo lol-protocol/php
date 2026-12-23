@@ -98,3 +98,38 @@
 ## Citas cortadas en «Mr.»
 - ✅ `src/Libros/Ventanas.php`, `java/src/chatlibros/Ventanas.java` y `abreviaturas` en `datos/estaticos/idiomas/` · el punto de una abreviatura o de una inicial ya no cierra la oración: en *Pride and Prejudice*, 22 de 300 respuestas terminaban en «Mr.» o parecido. La búsqueda acierta lo mismo (1.200 preguntas: capítulo 1° 986 → 982, 3° 1.140 → 1.144).
 - ✅ `src/Libros/Gutenberg.php` · «_cursiva_» y «--» se limpian al preparar un libro (los ya preparados hay que prepararlos otra vez).
+
+## Una idea, un voto: elección del pasaje
+- ✅ `src/Busqueda/Indice.php`, `src/Busqueda/BuscadorDePasajes.php`, `src/Chat/Conversador.php` (`ideasParaBuscar`) y sus ports a Java · una palabra y sus sinónimos o traducciones cuentan como una sola idea, y pesa más que el pasaje las traiga todas (cobertura de 4 a 12, salvo en chino y japonés). Capítulo a la primera, con 2.400 preguntas generadas: 2.097 → 2.133.
+- ✅ `docs/medicion.md` («Una idea, un voto») · lo medido, y lo que se probó y no ayudó.
+
+## Menos repetición de reglas (sin cambiar resultados)
+- ✅ `src/Texto/Idioma.php` (`esCjk`, `espacio`) y `src/Libros/Libro.php` (`perfil`) · «¿es chino o japonés?», «¿espacio o nada?» y «el idioma de este libro» se preguntan en un solo sitio; en Java, `Idioma.esCjk` y `espacio`.
+- ✅ `src/Texto/DetectorDeIdioma.php` (`porEscritura`) y su port · los umbrales de kana, ideogramas y cirílico, que estaban dos veces.
+- ✅ `src/Chat/Conversador.php` (`traducciones`, `cita`) y su port · la traducción de la pregunta y la forma de citar; sin sinónimos se usa una lista vacía en vez de preguntar cada vez si la hay.
+- ✅ `src/Medicion/Aciertos.php` (`contieneAlguna`), `src/Manifiesto/ClasificadorDeArchivos.php` (`extensionDe`, `esCodigo`), `src/Libros/ZipDeEpub.php` (`sinAvisosDeXml`), `java/src/chatlibros/Indice.java` (`idf`) y `web/app.js` (`ponerTextos`, `mostrarMensaje`) · lo mismo, en su módulo.
+
+## Menos repetición, segunda pasada (sin cambiar resultados)
+- ✅ `src/Texto/DetectorDeIdioma.php` (`deLaPregunta`) y su port · en qué idioma se contesta: estaba en `Conversador` y en la web.
+- ✅ `src/Libros/TextoPlano.php` y su port · las etiquetas («título», «autor»…) de todos los idiomas se juntan de una sola vez.
+- ✅ `src/Vectores/GeneradorDeVectores.php` (`primero`) · la misma búsqueda para los vectores en español y los de cada idioma; `lineas` queda `@deprecated`.
+- ✅ `bin/chat.php`, `bin/medir.php` y `src/Manifiesto/` (`SIN_DESCRIPCION`) · condiciones, totales y textos que se repetían.
+- ✅ Pruebas · `acierta_pasaje` en PHP; `conversadorDe`, `numeroDePasaje` y `aciertaPasaje` en Java.
+
+## Código que no usaba nadie, borrado a pedido de la persona
+- ✅ `pruebas/ejecutar.php` y `EjecutarPruebas.java` · importaciones sin uso y `lineas_de`.
+- ✅ `datos/estaticos/idiomas/` · `mensaje.web.error-carga`: si la lista de libros no carga, la página no tiene textos traducidos que mostrar.
+- ✅ `Dialogo::libro`, `GeneradorDeVectores::lineas` y `Libro::TITULO_POR_DEFECTO` en PHP; en Java, las dos constantes de `Libro`, `Conversador.noEncuentro()` sin pregunta, y `Normalizador.palabras` y `terminos` con idioma.
+
+## Una sola forma de buscar
+- ✅ `BuscadorDePasajes` y `AjustesDeBusqueda` (PHP y Java) · fuera la búsqueda ordenada solo por coseno, que la aplicación nunca activaba, y su interruptor `bm25`. BM25 ordena y el coseno decide si se cita o se calla, como hasta ahora. `Indice::buscar` se queda: con él se calculan los vectores.
+- ✅ `pruebas/secciones/17-cobertura.php` y `PruebasNucleo.java` · adaptadas: ya no hay que pedir BM25. Las de `15-modulos.php`, que pasaban por la búsqueda vieja, prueban ahora la que usa la aplicación.
+
+## EPUB probados con libros reales
+Nueve EPUB de Project Gutenberg (en, es, fr, de, zh, ja), que no se guardan en el repo.
+- ✅ `src/Libros/XhtmlAPasajes.php` · la licencia de Project Gutenberg ya no se cita como texto del libro, ni su índice impreso; las llamadas de nota, los números de página y la furigana no se pegan a las palabras; un título de más de 120 caracteres ya no deja su texto en el capítulo anterior (pasaba en el *Quijote*); «I» en un `h4`–`h6` abre capítulo; `<center>`, `<a>` o `<span>` con párrafos dentro no los juntan.
+- ✅ `src/Libros/Epub.php` · si cada parte reinicia sus capítulos, se numeran («I · 2») en vez de fundirse: *War and Peace* pasa de 42 a 366.
+- ✅ `src/Libros/TablaDeContenido.php` · la NCX se encuentra por su tipo si el spine no dice cuál es.
+- ✅ `src/Libros/Gutenberg.php` · un título de varias líneas queda entero, y con varios idiomas vale el primero.
+- ✅ `src/Libros/TextoPlano.php` y su port · sin la furigana ni las notas de Aozora Bunko.
+- ✅ `src/Web/Api.php` · una pregunta que es solo el espacio ancho japonés cuenta como vacía.

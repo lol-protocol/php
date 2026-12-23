@@ -58,7 +58,13 @@ abstract class Adorno extends Trazos
      * Franja que llena `zona` repitiendo un módulo. Devuelve '' si este adorno no tiene friso: la plantilla
      * pone entonces su adorno de siempre.
      */
-    abstract public function friso(Rectangulo $zona, string $color): string;
+    public function friso(Rectangulo $zona, string $color): string
+    {
+        return $this->trazarFriso($zona, $color, self::grosor($zona->alto));
+    }
+
+    /** El friso de cada tradición, con el grosor de línea que sale del alto de la zona. */
+    abstract protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string;
 
     /**
      * Dibujo centrado en (cx, cy) que cabe en un cuadrado de `2 × $radio` mm de lado. El grosor de la línea
@@ -77,14 +83,20 @@ abstract class Adorno extends Trazos
      * estirados a lo ancho lo justo para llenarla sin sobras.
      *
      * @param callable(float, float): string $modulo recibe la x donde empieza y el ancho que tiene
+     * @param (callable(float): string)|null $union lo que va entre un módulo y el siguiente, nunca en los bordes de la
+     *                                              zona: recibe la x donde se tocan
      */
-    protected static function repetir(Rectangulo $zona, float $ancho, callable $modulo): string
+    protected static function repetir(Rectangulo $zona, float $ancho, callable $modulo, ?callable $union = null): string
     {
         $cuantos = max(1, (int) Numeros::redondear($zona->ancho / $ancho, 0));
         $paso = $zona->ancho / $cuantos;
         $svg = '';
         for ($i = 0; $i < $cuantos; $i++) {
-            $svg .= $modulo($zona->x + $i * $paso, $paso);
+            $x = $zona->x + $i * $paso;
+            $svg .= $modulo($x, $paso);
+            if ($union !== null && $i < $cuantos - 1) {
+                $svg .= $union($x + $paso);
+            }
         }
 
         return $svg;

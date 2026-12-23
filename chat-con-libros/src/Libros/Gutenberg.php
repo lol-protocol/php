@@ -41,7 +41,7 @@ final class Gutenberg
             $cuerpo = substr($texto, $desde, $f[0][1] - $desde);
             $titulo = self::campo($encabezado, 'Title');
             $autor = self::campo($encabezado, 'Author');
-            $codigo = self::IDIOMAS[strtolower(self::campo($encabezado, 'Language'))] ?? '';
+            $codigo = self::IDIOMAS[strtolower(trim(explode(',', self::campo($encabezado, 'Language'))[0]))] ?? '';
         } else {
             $cuerpo = $texto;
             $avisos[] = 'no encontré las marcas de Project Gutenberg: uso todo el archivo y sin título ni autor.';
@@ -60,14 +60,10 @@ final class Gutenberg
         }
 
         $salida = [];
-        if ($titulo !== '') {
-            $salida[] = "Title: $titulo";
-        }
-        if ($autor !== '') {
-            $salida[] = "Author: $autor";
-        }
-        if ($codigo !== '') {
-            $salida[] = "Language: $codigo";
+        foreach (['Title' => $titulo, 'Author' => $autor, 'Language' => $codigo] as $campo => $valor) {
+            if ($valor !== '') {
+                $salida[] = "$campo: $valor";
+            }
         }
         $n = 0;
         foreach ($conTexto as $c) {
@@ -95,9 +91,11 @@ final class Gutenberg
         return (string) preg_replace(['/(?<![\p{L}\p{N}_])_([^_]+)_(?![\p{L}\p{N}_])/u', '/(?<!-)--(?!-)/'], ['$1', '—'], $parrafo);
     }
 
-    /** El valor de «Campo: valor» en el encabezado de Gutenberg, o vacío. */
+    /** El valor de «Campo: valor» en el encabezado de Gutenberg, o vacío. Un título largo sigue en las líneas de abajo, con sangría. */
     private static function campo(string $encabezado, string $campo): string
     {
-        return preg_match('/^' . $campo . ':[ \t]*(.+?)[ \t]*$/mi', $encabezado, $m) === 1 ? trim($m[1]) : '';
+        return preg_match('/^' . $campo . ':[ \t]*(\S.*(?:\n[ \t]+(?![A-Z][\w ]+:)\S.*)*)/mi', $encabezado, $m) === 1
+            ? trim((string) preg_replace('/\s+/u', ' ', $m[1]))
+            : '';
     }
 }

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Adornos;
 
 /**
- * Los puntos de las siluetas cerradas de los adornos: hojas y polígonos regulares.
+ * Los puntos de las siluetas cerradas de los adornos: hojas, polígonos regulares y estrellas.
  *
  * Es parte de `Trazos` (se usa desde ella) y usa su constante `SEGMENTOS`.
  */
@@ -43,8 +43,23 @@ trait Siluetas
     {
         $puntos = [];
         for ($i = 0; $i < $lados; $i++) {
-            $angulo = deg2rad($giro + 360 * $i / $lados);
-            $puntos[] = [$cx + $radio * cos($angulo), $cy + $radio * sin($angulo)];
+            $puntos[] = self::puntoEn($cx, $cy, $radio, $giro + 360 * $i / $lados);
+        }
+
+        return $puntos;
+    }
+
+    /**
+     * Vértices de una estrella de `$puntas` puntas, que llegan a `$mayor` del centro, con los entrantes a `$menor`.
+     * La primera punta mira a `$giro` grados.
+     *
+     * @return list<array{float, float}>
+     */
+    protected static function estrella(float $cx, float $cy, float $mayor, float $menor, int $puntas, float $giro = 0.0): array
+    {
+        $puntos = [];
+        for ($i = 0; $i < 2 * $puntas; $i++) {
+            $puntos[] = self::puntoEn($cx, $cy, $i % 2 === 0 ? $mayor : $menor, $giro + 360 * $i / (2 * $puntas));
         }
 
         return $puntos;

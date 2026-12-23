@@ -1,8 +1,8 @@
 <?php
 
 use App\Nucleo\Config;
-use App\Repositories\AtrasoHabitual;
-use App\Repositories\FlujoDeCajaRepository;
+use App\Repositories\Cartera\AtrasoHabitual;
+use App\Repositories\Cartera\FlujoDeCajaRepository;
 
 /** @var list<array{tipo: string, texto: string}> $avisos */
 /** @var int $meses */
@@ -33,15 +33,11 @@ $conAtraso = $supuesto === FlujoDeCajaRepository::SUPUESTO_ATRASO;
     <input type="hidden" name="page" value="flujo">
     <label for="meses">Horizonte</label>
     <select name="meses" id="meses">
-        <?php foreach (FlujoDeCajaRepository::HORIZONTES as $clave => $texto): ?>
-            <option value="<?= $clave ?>" <?= $meses === $clave ? 'selected' : '' ?>><?= e($texto) ?></option>
-        <?php endforeach; ?>
+        <?= opciones(FlujoDeCajaRepository::HORIZONTES, $meses) ?>
     </select>
     <label for="supuesto">Cobro esperado</label>
     <select name="supuesto" id="supuesto">
-        <?php foreach (FlujoDeCajaRepository::SUPUESTOS as $clave => $texto): ?>
-            <option value="<?= e($clave) ?>" <?= $supuesto === $clave ? 'selected' : '' ?>><?= e($texto) ?></option>
-        <?php endforeach; ?>
+        <?= opciones(FlujoDeCajaRepository::SUPUESTOS, $supuesto) ?>
     </select>
     <button type="submit">Aplicar</button>
 </form>
@@ -99,5 +95,5 @@ $conAtraso = $supuesto === FlujoDeCajaRepository::SUPUESTO_ATRASO;
         <p class="subtitulo" style="margin-top:14px;">De los <?= Config::dinero($totales['por_vencer_usd']) ?> que todavía no vencen, <?= Config::dinero($totales['con_historial_usd']) ?> (<?= number_format($totales['con_historial_usd'] / $totales['por_vencer_usd'] * 100, 0) ?>&nbsp;%) son de clientes con historial de pagos y se movieron según su atraso habitual; el resto, de clientes con menos de <?= AtrasoHabitual::BOLETAS_MINIMAS_DE_HISTORIAL ?> boletas pagadas, se espera el día del vencimiento.</p>
     <?php endif; ?>
     <p class="subtitulo" style="margin-top:14px;">Los clientes de cada fila son los distintos de esa fila: uno con boletas en dos meses aparece en las dos.</p>
-    <p class="subtitulo"><a href="<?= e(url_con_parametro('page', 'flujo-csv')) ?>">Exportar CSV</a> · las mismas filas, con el horizonte y el supuesto elegidos</p>
+    <?= enlace_csv('flujo-csv', 'las mismas filas, con el horizonte y el supuesto elegidos') ?>
 </div>

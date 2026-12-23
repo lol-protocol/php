@@ -4,7 +4,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	54	48	Markdown			no	no		n/a	📄
 00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	175	143	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	180	147	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	35	28	Markdown			no	no	📋🔴🟠🟡✅	n/a	📄🔣
 README.md	Phone Directory Parser for Genealogical Records	614	462	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	97	75	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -53,7 +53,7 @@ ports/python/phone_directory_parser/patterns.py	"Regex pieces shared by the line
 ports/python/phone_directory_parser/phone_pattern.py	"PhonePattern: finds the phone number of a line, with the OCR digit repairs."""""""	84	68	Python		75	sí	no		no	💬
 ports/python/phone_directory_parser/street_rules.py	"StreetFallback and StreetRules: street words by language (the word lists are generated from data/palabras.json)."""""""	136	110	Python		80	sí	no		sí	💬🧪📏
 ports/python/test_evaluation_set.py	Runs the PHP parser's evaluation set (../../tests/fixtures/parser-evaluation.json) through this port.	68	48	Python		85	no	no		es prueba	🧪
-ports/python/test_phone_directory_parser.py	(auto) define PersonNameTest, test_comma_format_puts_surname_before_the_comma, test_last_word_is_the_surname_by_default, test_spanish_takes_two_surnames y más	213	146	Python		80	sí	no		es prueba	💬🧪📏
+ports/python/test_phone_directory_parser.py	(auto) define PersonNameTest, test_comma_format_puts_surname_before_the_comma, test_last_word_is_the_surname_by_default, test_spanish_takes_two_surnames y más	223	153	Python		80	sí	no		es prueba	💬🧪📏
 src/PhoneDirectory/Cli/Application.php	El despachador de `phonedir`: elige el comando y convierte sus errores en «Error: …» con código 1.	46	34	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/CatalogCommand.php	phonedir catalog list|show: el catálogo de guías históricas.	53	40	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/CliError.php	Un error que el usuario del CLI puede corregir: se muestra como «Error: …» y sale con código 1.	8	4	PHP	PHP >=8.1	65	sí	no		no	💬📏
@@ -129,7 +129,7 @@ src/PhoneDirectory/Parser/JavaWordLists.php	The text of the generated word-list 
 src/PhoneDirectory/Parser/LanguageDetector.php	Guesses the language of a directory from its street words: the one whose markers (and the street suffixes	89	56	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/LineBlocks.php	Parte las líneas de un directorio en bloques y registros de una sola línea. Los dos parsers (el de un idioma y el	67	37	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/LineFacts.php	What one line of a block says, worked out once: its phone, its street (with or without the record's name	53	34	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/PhoneDirectory/Parser/LineReader.php	(auto) define LineReader	43	27	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
+src/PhoneDirectory/Parser/LineReader.php	(auto) define LineReader	58	35	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/LineText.php	Small text checks the line splitters share.	26	14	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Parser/MultiLanguageParsing.php	Las puertas de entrada de MultiLanguagePhoneDirectoryParser: de un archivo, de un archivo por lotes o de un texto,	84	39	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/MultiLanguagePhoneDirectoryParser.php	(auto) define MultiLanguagePhoneDirectoryParser	75	47	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
@@ -191,7 +191,7 @@ tests/PhoneDirectory/JuridicalEntityDatabaseCriteriaTest.php	Search by criteria.
 tests/PhoneDirectory/JuridicalEntityDatabaseCrudTest.php	Connecting, inserting and reading entities.	90	69	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/JuridicalEntityDatabaseFindersTest.php	The finders by business name, street, phone and type.	65	47	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/LineBlocksTest.php	(auto) define LineBlocksTest	49	37	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/LineReaderTest.php	(auto) define LineReaderTest	27	20	PHP	PHP >=8.1	90	no	no		es prueba	🧪📏
+tests/PhoneDirectory/LineReaderTest.php	(auto) define LineReaderTest	60	46	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/MovedDatabaseNamesTest.php	The two databases moved to PhoneDirectory\Database: the old names still work, as deprecated aliases.	29	21	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/MultiLanguagePhoneDirectoryParserBatchesTest.php	Parsing files in batches: same entries, no empty batch, flat memory.	104	84	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/MultiLanguagePhoneDirectoryParserBusinessTest.php	Businesses: type, country, source and the languages that have them.	90	67	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪

@@ -31,7 +31,7 @@ class EntregaController extends BaseController
             return $denegado;
         }
 
-        $token = (string)($params['ruta'][0] ?? '');
+        $token = self::primerSegmento($params);
         $repo = new EntregaRepository($this->db());
         if (strlen($token) !== 64 || !ctype_xdigit($token) || !$repo->vigente($token)) {
             return $this->handleNotFound();

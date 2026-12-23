@@ -26,6 +26,20 @@ return [
         igual('purga: un arreglo con datos sigue siendo ilegible', true, Purga::linea('[1]', $excluirPurga)['ilegible']);
     },
 
+    'un JSONL que empieza con la marca BOM' => static function (): void {
+        $excluidos = Exclusiones::desdeTexto("twitter:danaejemplo\n");
+        $dana = "\xEF\xBB\xBF" . '{"red":"twitter","usuario":"danaejemplo","url":"https://x.com/danaejemplo"}';
+        igual('purga: la persona excluida se quita aunque su línea empiece con la marca BOM', [null, false], [Purga::linea($dana, $excluidos)['linea'], Purga::linea($dana, $excluidos)['ilegible']]);
+        igual('Json::objeto: la marca BOM no hace ilegible la línea', ['red' => 'x'], Json::objeto("\xEF\xBB\xBF" . '{"red":"x"}'));
+        igual('Json::objeto: la marca en medio de la línea sigue siendo un error', null, Json::objeto('{"red":' . "\xEF\xBB\xBF" . '"x"}'));
+
+        $tmp = carpetaTemporal();
+        file_put_contents("$tmp/bom.jsonl", $dana . "\r\n" . '{"red":"twitter","usuario":"otra","url":"https://x.com/otra"}' . "\r\n");
+        file_put_contents("$tmp/excluir.txt", "twitter:danaejemplo\n");
+        [$codigo, $salida] = correr('purgar', ["$tmp/bom.jsonl", "--excluir=$tmp/excluir.txt"]);
+        igual('purgar.php: con BOM quita a la primera persona y sale con 0', [0, 1, false], [$codigo, count($salida), str_contains(implode("\n", $salida), 'danaejemplo')]);
+    },
+
     'purgar.php' => static function (): void {
         $tmp = carpetaTemporal();
         escribirGenerado($tmp);

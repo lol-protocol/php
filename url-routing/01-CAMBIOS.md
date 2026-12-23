@@ -245,3 +245,29 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 🧰 `Consola::cuantos()` para los plurales de cinco avisos de `bin/`, `Listo::noListo()` para los tres 503 de `/ready` y un `repo()` en `OrderController`.
 - 📝 `Sesion/Ciclo::isValid()` decía que ni una prueba la llamaba: la llama `SessionManagerTest`.
 - 🧪 Las mismas 167 páginas que en la pasada anterior dicen lo mismo que en `master`, y los 48 usos de `bin/` comparados, también. Dos pruebas nuevas.
+
+## ♻️ Menos código repetido: copias y depuración (#1491)
+- 💾 `Copias\Archivos::conParcial()`: las copias de SQLite, de PostgreSQL y cifradas comparten el archivo «.parcial» (se escribe, se comprueba y toma su nombre, o se borra si falla).
+- 🛠️ `Copias\Procesos::exigir()`: ejecuta una herramienta externa y falla con lo que escribió en stderr. La usan `pg_dump`, `pg_restore`, `psql` y el comando de envío.
+- 🧹 `AvisoUnico::selladas()`: las dos `depurar()` (pedidos y solicitudes) sellan las filas igual que los avisos.
+- 🧪 `SelladasTest`: una fila que otra corrida ya selló no se cuenta otra vez. `CarritoTest` comprueba el aviso de que falta la dirección. Sin cambio de comportamiento.
+
+## 🗄️ Lo prescindible pasa a `_Garbage/`
+- 📦 `PersonaCli`, `AssetOptimizer` (con `Assets/`), `Benchmark` (con `Medicion/`) y `RequestValidator` con su prueba: 745 líneas de código y 103 de pruebas que nada usaba. Lo pidió la persona. Qué era cada cosa y cómo reactivarla, en `_Garbage/README.md`.
+- 🧹 Con ellas salen sus dos variables de `.env.example`, su excepción de `phpstan.neon.dist` y sus menciones en la documentación. `Carpetas::publica()` queda `@deprecated`.
+- ➖ Se quedan en `src/` el monitoreo (`APM`) y `QueryCache`: podrían servir.
+
+## ♻️ Menos código repetido en las pruebas
+- ⚙️ `Proceso` lanza los procesos de verdad (comandos de `bin/` y pedidos al sitio), que seis archivos abrían a mano. Los pedidos de `ConPeticiones` fallan ahora también con un aviso `Deprecated`, como ya hacían los de `PruebaDeSitio`.
+- 🗃️ `ComandoConBase` (cuatro comandos con su base SQLite propia), `ConCarpetaDeCopias`, `ConEntornoDeAcceso`, `ConMigracionPendiente` (qué pasa con lo ya guardado cuando llega una migración) y `CatalogoGrande`.
+- 🛒 `agregar()` y `verCarrito()` en las pruebas del carrito, y `conUnaOrden()` en las de órdenes.
+- 🧪 Las mismas 1679 pruebas que antes, con las mismas comprobaciones.
+
+## ♻️ Tercera pasada de código repetido: guardianes, topes y carrito
+- 🔐 `ConFormulario::conPost()` (las cuatro acciones del carrito) y `exigirFormularioDelPropietario()` (las colas `/0/3/` y `/0/4/` y la marca de persona viva) en vez de repetir la comprobación en cada una.
+- 🚦 `ConLimites::colaLlena()`: el 429 de «ya hay demasiados esperando», igual en retiro y en solicitud. El de exclusión se queda aparte porque además lo anota en el log.
+- 🧭 `ConPeticion::primerSegmento()` (4 usos) y `tipoDeId()` (3 usos).
+- 🛒 `Carrito\Cambios::ponerCantidad()` contesta ella misma; antes `agregar()` y `actualizar()` repetían el 400 y la vuelta al carrito.
+- 👥 `GrupoController::pagina()`: las tres páginas de un grupo, con su salto si se fusionó en otro.
+- ➖ Los `INSERT` de los historiales no se juntan: `ExclusionRepositoryTest` lee ese código para comprobar que un evento escrito no se toca.
+- 🧪 Sin pruebas nuevas ni cambios de comportamiento: las 1679 pasan en SQLite y PostgreSQL.

@@ -57,7 +57,7 @@ Ejemplo: `02_A-install-java.sh` y `02_B-install-php.sh` pueden ejecutarse en cua
 Todos los scripts sourcean `lib.sh`, que centraliza
 patrones repetidos: `print_header`, `service_start_enable`, `ufw_allow`
 (agrega una regla solo si UFW está realmente activo), `check_dependency`,
-`setup_app_directories`, `deploy_files` (copia + permisos correctos),
+`deploy_files` (copia + permisos correctos),
 `get_public_ip` (cacheada por sesión) y `verify_dns_resolution` (un solo
 `dig` para dominio + www). `lib.sh` solo carga los módulos de `lib/` (un tema por
 archivo: `nginx.sh`, `php.sh`, `validacion.sh`…). Si corres un script suelto, `lib.sh`,

@@ -40,7 +40,7 @@ final class Ilustrada extends Plantilla
     private function ilustracionSinImagen(Libro $libro, Rectangulo $panel, Rectangulo $zona, float $alto): string
     {
         $colores = $libro->colores;
-        $cx = $panel->x + $panel->ancho / 2;
+        $cx = $panel->centroX();
         $svg = $this->rectangulo($zona, ['fill' => $colores['acento'], 'fill-opacity' => 0.12]);
         $cy = $panel->y + $alto / 2;
         $mayor = min($panel->ancho * self::ANILLO_RADIO, $alto / 2 - self::ANILLO_MARGEN);
@@ -64,7 +64,7 @@ final class Ilustrada extends Plantilla
         $sangrado = $libro->formato->sangrado;
         $x = $panel->x + self::MARGEN;
         $ancho = $panel->ancho - 2 * self::MARGEN;
-        $cx = $panel->x + $panel->ancho / 2;
+        $cx = $panel->centroX();
 
         // La imagen llega al borde del papel, sangrado incluido, por arriba y por los lados que no son lomo.
         $alto = $panel->alto * self::IMAGEN_ALTO;
@@ -83,7 +83,7 @@ final class Ilustrada extends Plantilla
             new EstiloDelTitulo(max: self::TITULO_TAMANO_MAX, min: self::TITULO_TAMANO_MIN, color: $colores['texto']),
             new EstiloDelSubtitulo(alto: self::SUBTITULO_ALTO, max: self::SUBTITULO_TAMANO_MAX, color: $colores['texto'], estilo: ['font-style' => 'italic']),
         );
-        $svg .= $this->rotuloDelAutor($libro, $cx, $panel->y + $panel->alto - self::AUTOR_ARRIBA_DEL_MARGEN - self::MARGEN / 2, $ancho, 'middle', new EstiloDelAutor(max: self::AUTOR_TAMANO_MAX, min: self::AUTOR_TAMANO_MIN, espaciado: self::AUTOR_ESPACIADO, color: $colores['acento']));
+        $svg .= $this->rotuloDelAutor($libro, $cx, $panel->abajo() - self::AUTOR_ARRIBA_DEL_MARGEN - self::MARGEN / 2, $ancho, 'middle', new EstiloDelAutor(max: self::AUTOR_TAMANO_MAX, min: self::AUTOR_TAMANO_MIN, espaciado: self::AUTOR_ESPACIADO, color: $colores['acento']));
 
         return $svg;
     }

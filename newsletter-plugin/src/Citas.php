@@ -30,7 +30,6 @@ final class Citas
     /** El documento que se nombra justo antes de una cita («docs/06, filas 12 y 15» → «06»), o null si no hay. */
     public static function documentoAntesDe(string $texto, int $posicion): ?string
     {
-        $antes = substr($texto, max(0, $posicion - 60), min(60, $posicion));
-        return Patron::primera('/docs\/(\d\d)[\w\-.]*`?, $/D', $antes);
+        return Patron::primera('/docs\/(\d\d)[\w\-.]*`?, $/D', Markdown::antes($texto, $posicion, 60));
     }
 }

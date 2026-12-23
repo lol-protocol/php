@@ -13,9 +13,9 @@ def uno_de(aviso, campo, valor, permitidos, femenino=False):
 
 def numero_entre(aviso, mensaje, valor, minimo, maximo, exclusivo=False):
     """El número de `valor` si está entre `minimo` y `maximo` (sin los extremos si `exclusivo`); si no, anota `mensaje` y
-    devuelve None. Un texto que no es número, o que es NaN, tampoco sirve."""
+    devuelve None. Un texto que no es número tampoco sirve."""
     n = como_numero(valor)
-    if n is not None and n == n and (minimo < n < maximo if exclusivo else minimo <= n <= maximo):
+    if n is not None and (minimo < n < maximo if exclusivo else minimo <= n <= maximo):
         return n
     aviso(mensaje)
     return None
@@ -38,6 +38,14 @@ def estado_y_fuente(aviso, fila):
         aviso("un dato «verificado» necesita su fuente")
 
 
+def anio_valido(aviso, fila, campo, minimo, maximo):
+    """El año entero de `fila[campo]` entre `minimo` y `maximo`; si no lo es, lo anota y devuelve None."""
+    anio = como_entero(fila[campo], minimo, maximo)
+    if anio is None:
+        aviso(f"{campo} «{fila[campo]}» no es un año")
+    return anio
+
+
 def anios_de_fila(aviso, fila, desde_obligatorio=True):
     """Valida desde y hasta (años enteros; hasta puede quedar vacío) y devuelve (desde, hasta)."""
     desde = como_entero(fila["desde"], -5000, 2100)
@@ -55,7 +63,7 @@ def ids_unicos(nombre, filas, error, clave="id"):
     vistos = {}
     for i, fila, aviso in recorrer_filas(nombre, filas, error):
         valor = fila[clave]
-        if not RE_ID.match(valor):
+        if not RE_ID.fullmatch(valor):
             aviso(f"{clave} «{valor}» debe ser minúsculas, dígitos y guion bajo")
         sin_repetir(aviso, i, f"{clave} «{valor}»", vistos, valor)
     return set(vistos)

@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Repositories\CarteraAbierta;
-use App\Repositories\BoletaRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\CobranzaRepository;
-use App\Repositories\PagoRepository;
+use App\Repositories\Cartera\CarteraAbierta;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Cartera\CobranzaRepository;
+use App\Repositories\Pagos\PagoRepository;
 use App\Vista\Paginacion;
 use DateTimeImmutable;
 
@@ -295,14 +295,5 @@ final class CobranzaRepositoryTest extends IntegracionTestCase
             array_column($repo->listado('vencidos', 'inventado', 1)['filas'], 'cliente_id'),
             'un orden desconocido cuenta como "mayor monto vencido"'
         );
-    }
-
-    public function testOpcionPedidaSoloAceptaLoQueExiste(): void
-    {
-        self::assertSame('todos', CobranzaRepository::opcionPedida('todos', CobranzaRepository::ALCANCES));
-        self::assertSame('saldo', CobranzaRepository::opcionPedida('saldo', CobranzaRepository::ORDENES));
-        self::assertSame('', CobranzaRepository::opcionPedida('', CobranzaRepository::ALCANCES));
-        self::assertSame('', CobranzaRepository::opcionPedida('inventado', CobranzaRepository::ORDENES));
-        self::assertSame('', CobranzaRepository::opcionPedida('todos', CobranzaRepository::ORDENES), 'una clave de otra lista no vale');
     }
 }

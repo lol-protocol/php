@@ -37,7 +37,7 @@ trait Parrafos
         $espaciado = (float) ($extra['letter-spacing'] ?? 0.0);
         $ajuste = Texto::unaLinea($texto, $ancho, $tamano, $this->medidaDe($extra), $espaciado);
 
-        return $this->parrafo([$ajuste['texto']], $x, $y, $ajuste['tamano'], $anclaje, $color, $extra, $ancho);
+        return $this->parrafo([$ajuste->texto], $x, $y, $ajuste->tamano, $anclaje, $color, $extra, $ancho);
     }
 
     /**

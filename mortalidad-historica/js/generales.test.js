@@ -49,10 +49,13 @@ test('huella: la misma que la de Python para todos los casos de los vectores', (
 
 test('las listas que el port repite a mano son las de Python (idiomas, regiones, sexos y confianzas)', () => {
   const { constantes } = vectores;
-  assert.deepEqual(Object.keys(constantes).sort(), ['confianzas', 'idiomas', 'regiones', 'sexos']);
+  assert.deepEqual(Object.keys(constantes).sort(), ['confianzas', 'edad_maxima', 'edades_del_modelo', 'idiomas', 'regiones', 'sexos']);
   assert.deepEqual(Mortalidad.IDIOMAS, constantes.idiomas);
   assert.deepEqual(Mortalidad.REGIONES, constantes.regiones);
   assert.deepEqual(Mortalidad.SEXOS, constantes.sexos);
-  const orden = require('./mortalidad/registro.js').base.ORDEN_CONFIANZA;
+  const modulos = require('./mortalidad/registro.js');
+  assert.deepEqual(modulos.modelo.EDADES, constantes.edades_del_modelo);
+  assert.equal(modulos.modelo.EDAD_MAXIMA, constantes.edad_maxima);
+  const orden = modulos.base.ORDEN_CONFIANZA;
   assert.deepEqual(Object.keys(orden).sort((a, b) => orden[a] - orden[b]), constantes.confianzas);
 });

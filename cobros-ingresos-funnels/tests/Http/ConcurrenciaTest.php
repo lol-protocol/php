@@ -6,9 +6,10 @@ namespace App\Tests\Http;
 
 use App\Nucleo\Database;
 use App\Http\EnvioUnico;
-use App\Repositories\BoletaRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\PagoRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Notas\NotaCreditoRepository;
+use App\Repositories\Pagos\PagoRepository;
 
 /**
  * Plata que se mueve a la vez, con peticiones HTTP de verdad contra procesos distintos del servidor y personas
@@ -17,7 +18,7 @@ use App\Repositories\PagoRepository;
  * controlador deja de tomar el candado o de validar bajo el: quitar un bloquear() del alta de pago no rompe ninguna
  * de aquellas, y si rompe estas.
  *
- * Para que el solapamiento no dependa de la suerte, un trigger temporal duerme unos segundos al insertar en la
+ * Para que el solapamiento no dependa de la suerte, un trigger temporal duerme un momento al escribir en la
  * tabla que se escribe al final del flujo. El candado de la boleta se toma antes: quien lo tiene espera con el
  * dentro de esa pausa, y quien no lo tiene validaria contra datos viejos. Con el candado, el resultado es el mismo
  * sea cual sea el orden en que lleguen las peticiones, asi que estas pruebas no fallan por lentitud; solo podrian
@@ -30,7 +31,7 @@ final class ConcurrenciaTest extends HttpTestCase
 {
     private const PAIS = 'US';
 
-    /** Lo que duerme el trigger al insertar. */
+    /** Lo que duerme el trigger. */
     private const PAUSA = 0.8;
 
     /** Un proceso por peticion simultanea: el mayor numero que lanza una prueba de esta clase es dos. */
@@ -55,15 +56,15 @@ final class ConcurrenciaTest extends HttpTestCase
         $db->exec('DROP FUNCTION IF EXISTS prueba_pausa()');
     }
 
-    /** Hace que cada INSERT en $tabla (pagos o notas_credito) tarde PAUSA segundos mas, dentro de su transaccion. */
-    private function pausarLosInsertEn(string $tabla): void
+    /** Hace que cada $evento en $tabla (pagos o notas_credito) tarde PAUSA segundos mas, dentro de su transaccion. */
+    private function pausarEn(string $tabla, string $evento = 'INSERT'): void
     {
         $db = Database::connection();
         $db->exec(
             'CREATE OR REPLACE FUNCTION prueba_pausa() RETURNS trigger LANGUAGE plpgsql AS $$
              BEGIN PERFORM pg_sleep(' . self::PAUSA . '); RETURN NEW; END $$'
         );
-        $db->exec("CREATE TRIGGER prueba_pausa_en_{$tabla} BEFORE INSERT ON {$tabla} FOR EACH ROW EXECUTE FUNCTION prueba_pausa()");
+        $db->exec("CREATE TRIGGER prueba_pausa_en_{$tabla} BEFORE {$evento} ON {$tabla} FOR EACH ROW EXECUTE FUNCTION prueba_pausa()");
     }
 
     /** @return array{id: int, boleta: int} un cliente y una boleta suya de $monto dolares, emitida en 2020 */
@@ -147,7 +148,7 @@ final class ConcurrenciaTest extends HttpTestCase
     public function testDosPagosSimultaneosQueJuntosSuperanElSaldoSoloRegistranUno(): void
     {
         $cliente = $this->clienteConBoleta(100.0);
-        $this->pausarLosInsertEn('pagos');
+        $this->pausarEn('pagos');
         $primero = $this->pagoDeOtraPersona($cliente, '80.00');
         $segundo = $this->pagoDeOtraPersona($cliente, '80.00');
 
@@ -169,7 +170,7 @@ final class ConcurrenciaTest extends HttpTestCase
     public function testUnPagoQueLlegaMientrasSeAnulaLaBoletaQuedaDentroDeSuNotaORechazado(): void
     {
         $cliente = $this->clienteConBoleta(100.0);
-        $this->pausarLosInsertEn('pagos');
+        $this->pausarEn('pagos');
         $pago = $this->pagoDeOtraPersona($cliente, '80.00');
         $anulacion = $this->anulacionDeOtraPersona($cliente) + ['despues' => 0.3];   // cae en medio de la pausa del INSERT del pago
 
@@ -189,7 +190,7 @@ final class ConcurrenciaTest extends HttpTestCase
             'boleta_id' => $cliente['boleta'], 'cliente_id' => $cliente['id'], 'monto' => 60.0, 'moneda_codigo' => 'USD',
             'fecha_pago' => '2020-01-20', 'metodo' => 'tarjeta',
         ]);
-        $this->pausarLosInsertEn('notas_credito');
+        $this->pausarEn('notas_credito');
         $primera = $this->anulacionDeOtraPersona($cliente);
         $segunda = $this->anulacionDeOtraPersona($cliente);
 
@@ -198,5 +199,31 @@ final class ConcurrenciaTest extends HttpTestCase
         self::assertSame([302, 302], array_column($respuestas, 'status'), 'la segunda no encuentra nada que anular y vuelve al listado');
         self::assertSame(1, self::cuantas('notas_credito', $cliente['boleta']), 'dos notas serian devolverle la plata dos veces');
         self::assertEqualsWithDelta(60.0, self::suma('SELECT COALESCE(SUM(monto), 0) FROM notas_credito WHERE boleta_id = :id', $cliente['boleta']), 0.001);
+    }
+
+    public function testDosDevolucionesSimultaneasDeUnaNotaSeAuditanUnaSolaVez(): void
+    {
+        $cliente = $this->clienteConBoleta(100.0);
+        $notaId = (new NotaCreditoRepository())->crear([
+            'boleta_id' => $cliente['boleta'], 'cliente_id' => $cliente['id'], 'monto' => 60.0, 'moneda_codigo' => 'USD',
+            'fecha' => '2020-03-01', 'motivo' => 'Prueba de concurrencia',
+        ]);
+        $this->alTerminar(static fn () => Database::connection()->exec("DELETE FROM auditoria WHERE entidad = 'nota_credito' AND entidad_id = {$notaId}"));
+        $query = 'page=nota-devolver&id=' . $notaId;
+        $envios = [];
+        foreach (['2020-03-05', '2020-03-09'] as $fecha) {
+            $sesion = $this->sesionAparte($query);
+            $envios[] = ['query' => $query, 'cookie' => $sesion['cookie'], 'datos' => [
+                'csrf_token' => self::campoOculto($sesion['cuerpo'], 'csrf_token'), 'fecha_devolucion' => $fecha,
+            ]];
+        }
+        $this->pausarEn('notas_credito', 'UPDATE');
+
+        $respuestas = $this->enParalelo($envios);
+
+        self::assertSame([302, 302], array_column($respuestas, 'status'));
+        $auditadas = Database::connection()->query("SELECT COUNT(*) FROM auditoria WHERE entidad = 'nota_credito' AND accion = 'devolver' AND entidad_id = {$notaId}");
+        self::assertNotFalse($auditadas);
+        self::assertSame(1, (int) $auditadas->fetchColumn(), 'el que llega segundo no registra ni audita nada');
     }
 }

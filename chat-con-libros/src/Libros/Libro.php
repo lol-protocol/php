@@ -26,9 +26,6 @@ use ChatLibros\Texto\Normalizador;
  */
 final class Libro
 {
-    /** @deprecated desde 2026-11: el valor por defecto sale de mensaje.sin-titulo del perfil del idioma del libro. */
-    public const TITULO_POR_DEFECTO = 'Libro sin título';
-
     /** @deprecated desde 2026-11: el valor por defecto sale de mensaje.sin-autor del perfil del idioma del libro. */
     public const AUTOR_POR_DEFECTO = 'autor desconocido';
 
@@ -70,6 +67,12 @@ final class Libro
         );
     }
 
+    /** El perfil del idioma del libro. */
+    public function perfil(): Idioma
+    {
+        return Idioma::cargar($this->idioma);
+    }
+
     /**
      * El idioma que declara un libro, si hay un perfil de él; si no, el que se detecta por sus primeros pasajes.
      *
@@ -97,7 +100,7 @@ final class Libro
         foreach ($libros as $libro) {
             $obras[] = $libro->titulo;
             $idiomas[$libro->idioma] = ($idiomas[$libro->idioma] ?? 0) + 1;
-            if ($libro->autor !== Idioma::cargar($libro->idioma)->mensaje('sin-autor') && !in_array($libro->autor, $autores, true)) {
+            if ($libro->autor !== $libro->perfil()->mensaje('sin-autor') && !in_array($libro->autor, $autores, true)) {
                 $autores[] = $libro->autor;
             }
             foreach ($libro->pasajes as $pasaje) {

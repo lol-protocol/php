@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Repositories\BoletaRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\ConversionPorDimension;
-use App\Repositories\FunnelRepository;
-use App\Repositories\SegmentacionRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Funnel\ConversionPorDimension;
+use App\Repositories\Funnel\FunnelRepository;
+use App\Repositories\Reportes\SegmentacionRepository;
 
 /**
  * Lo que vale cada canal de adquisicion: de los usuarios que visitaron en el periodo, lo que cobraron los que se

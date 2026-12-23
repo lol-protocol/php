@@ -2,6 +2,8 @@ archivo	emoji	que_es	lenguaje	version_probada	version_minima_detectada	lineas	lo
 .gitignore	⚙️	El catálogo completo es salida del generador y se publica como artefacto de CI	Texto	—	—	10	4	389	—	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 CLAUDE.md	📖	Marcalibros	Markdown	—	—	18	16	3676	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
 README.md	📖	Marcalibros — Identidad de marca para Plataforma POS	Markdown	—	—	45	34	4766	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
+_Garbage/README.md	📖	_Garbage	Markdown	—	—	10	7	546	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
+_Garbage/generator/qa/legibilidad.py	🐍	De qa/legibilidad.py: una función.	Python	3.13	3.8	14	5	631	1	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 datos/estaticos/catalogo/animos.yaml	🧾	Ánimo de una obra -> paletas que lo expresan (ver generator/plantillas/paletas/).	YAML	—	—	50	47	2159	—	3	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
 datos/estaticos/catalogo/escrituras.yaml	🧾	Escrituras no latinas: qué fuente libre (Noto, SIL OFL) dibuja cada idioma y cómo se parte el texto.	YAML	—	—	21	16	1373	—	6	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
 datos/estaticos/catalogo/frases.yaml	🧾	Frases horneadas en la franja de texto de las piezas. Ver `nota`.	YAML	—	—	1000	999	27654	—	2	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
@@ -72,7 +74,7 @@ datos/generados/muestras/surrealismo/surrealismo-aragon-03.svg	🎨	Pieza de mue
 datos/generados/muestras/vanguardias/vanguardias-huidobro-01.jpg	🖼️	Pieza de muestra del catálogo (versionada).	JPG	—	—	—	—	46354	—	—	—	—	no	sí	no	—	Binario o generado: no se evalúa como código
 datos/generados/muestras/vanguardias/vanguardias-huidobro-02.svg	🎨	Pieza de muestra del catálogo (versionada).	SVG	—	—	51	51	3550	—	0	no	sí	no	sí	no	—	Generado: no se evalúa como código
 datos/generados/muestras/vanguardias/vanguardias-huidobro-03.svg	🎨	Pieza de muestra del catálogo (versionada).	SVG	—	—	23	23	8901	—	0	no	sí	no	sí	no	—	Generado: no se evalúa como código
-docs/PLAN.md	📖	Marcalibros — plan, decisiones y estado	Markdown	—	—	422	335	67296	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
+docs/PLAN.md	📖	Marcalibros — plan, decisiones y estado	Markdown	—	—	422	335	67313	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
 docs/REVISION-DUDAS.md	📖	Lo dudoso: revisar solo esto	Markdown	—	—	83	68	7866	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
 editor/editor.css	⚙️	Estilo del editor web (tokens de la marca de Plataforma POS).	CSS	—	—	84	82	6971	—	2	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
 editor/index.html	🌐	El editor web de marcalibros: el HTML de una página estática que carga editor.css, los módulos de editor/js/ y datos/generados/editor-datos.js.	HTML	—	—	104	95	7113	—	0	no	no	no	no	sí	🟢 alta	sin problemas según la regla
@@ -192,12 +194,12 @@ generator/plantillas/paletas/__init__.py	🐍	Las paletas de los 15 movimientos 
 generator/plantillas/paletas/base.py	🐍	Paletas de base: las de Romanticismo, Gótico y Realismo mágico, y las que comparten varios movimientos.	Python	3.13	3.8	81	78	3338	0	1	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
 generator/plantillas/paletas/realismo_a_simbolismo.py	🐍	Paletas de Realismo, Naturalismo, Modernismo, Vanguardias, Barroco, Clasicismo y Simbolismo.	Python	3.13	3.8	54	44	3597	0	8	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
 generator/plantillas/paletas/renacimiento_a_oriente.py	🐍	Paletas de Renacimiento, Ilustración, Expresionismo, Surrealismo y Literaturas de Oriente.	Python	3.13	3.8	42	34	2801	0	6	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
-generator/qa/__init__.py	🐍	Validaciones automáticas, detección de duplicados y hojas de contacto.	Python	3.13	3.8	8	6	1113	0	1	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
+generator/qa/__init__.py	🐍	Validaciones automáticas, detección de duplicados y hojas de contacto.	Python	3.13	3.8	8	6	1073	0	1	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
 generator/qa/archivos.py	🐍	Comprobaciones de los archivos generados: peso, formato y SVG bien formados.	Python	3.13	3.8	54	37	1786	2	3	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/qa/datos.py	🐍	Comprobaciones de los datos: la taxonomía (motivos, ánimos, escenas, Gutenberg) y las frases.	Python	3.13	3.8	76	59	4261	3	8	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/qa/duplicados.py	🐍	Duplicados visuales: la huella de una pieza y su parecido con las de su movimiento.	Python	3.13	3.8	43	26	1781	4	8	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/qa/hojas.py	🐍	Hojas de revisión: de miniaturas (por movimiento) y de contacto (por autor).	Python	3.13	3.8	60	44	2776	4	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-generator/qa/legibilidad.py	🐍	Legibilidad: que el motivo se vea en miniatura y que el texto de la franja tenga contraste.	Python	3.13	3.8	48	18	1943	3	16	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+generator/qa/legibilidad.py	🐍	Legibilidad: que el motivo se vea en miniatura y que el texto de la franja tenga contraste.	Python	3.13	3.8	38	15	1415	2	11	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/requirements-dev.txt	⚙️	Dependencias de desarrollo y de las pruebas del generador.	Texto	—	—	3	3	142	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/requirements.txt	⚙️	Versiones exactas: la salida del generador (hashes de referencia, elección de semillas por	Texto	—	—	7	7	261	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/texto/__init__.py	🐍	Texto como vectores: contornos de glifos de una fuente, sin depender de fuentes del visor.	Python	3.13	3.8	16	4	1529	0	11	sí	no	no	no	sí	🟢 alta	sin problemas según la regla

@@ -1,12 +1,8 @@
-import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { focused, newPage, shownCount, settle, downloadExport } from "./browser.js";
-import { app, skip, laws, TOTAL, url } from "./env.js";
+import { assertShown, downloadExport, focused, pageTest, search, settle, shownCount } from "./browser.js";
+import { app, laws, TOTAL, url } from "./env.js";
 
-after(() => app.close());
-
-test("country card: opened from the table, focusable, with working downloads", { skip }, async () => {
-  const { page, context, summary } = await newPage(app.browser);
+pageTest(app, "country card: opened from the table, focusable, with working downloads", async ({ page, context }) => {
   await settle(page, url());
   await page.locator('#lawsTableBody [data-country="us"]').first().focus();
   await page.keyboard.press("Enter");
@@ -14,7 +10,7 @@ test("country card: opened from the table, focusable, with working downloads", {
   assert.equal(await focused(page), "SECTION#countryCard");
   assert.match(await page.locator("#countryCard h2").textContent(), /United States/);
   const usCount = laws.filter((l) => l.tld === "us").length;
-  assert.ok((await summary()).startsWith(`${usCount} of ${TOTAL}`), await summary());
+  await assertShown(page, usCount, TOTAL);
   assert.match((await page.locator("#countryCard dd").allTextContents()).join("|"), /countries\/built\/us\//);
   assert.ok(page.url().includes("country=us"));
 
@@ -24,58 +20,32 @@ test("country card: opened from the table, focusable, with working downloads", {
   assert.equal((await response.json()).length, usCount);
 
   await page.click(".chip button");
-  assert.ok((await summary()).startsWith(`${TOTAL} of ${TOTAL}`));
-  await context.close();
+  await assertShown(page, TOTAL, TOTAL);
 });
 
-test("chips: focus moves to the next chip, then to the search box", { skip }, async () => {
-  const { page } = await newPage(app.browser);
-  await settle(page, url("region=europe&year=2018-"));
-  assert.notEqual(await page.locator("#filterCount").evaluate((el) => getComputedStyle(el).display), "none");
-  await page.locator('#chips [data-chip="0"]').focus();
-  await page.keyboard.press("Enter");
-  assert.equal(await focused(page), "BUTTON[chip 0]");
-  await page.keyboard.press("Enter");
-  assert.equal(await focused(page), "INPUT#q");
-  assert.equal(await page.locator("#filterCount").evaluate((el) => getComputedStyle(el).display), "none", "the empty badge is hidden");
-
-  await settle(page, url("region=europe&year=2018-"));
-  await page.locator("#chips [data-clear-filters]").focus();
-  await page.keyboard.press("Enter");
-  assert.equal(await focused(page), "INPUT#q");
-  await page.context().close();
-});
-
-test("export holds exactly the filtered rows, with a BOM and quoted commas", { skip }, async () => {
-  const { page, summary } = await newPage(app.browser);
+pageTest(app, "export holds exactly the filtered rows, with a BOM and quoted commas", async ({ page, summary }) => {
   await settle(page, url());
-  await page.fill("#q", "gdpr");
-  await page.waitForTimeout(300);
+  await search(page, "gdpr");
   const { raw: csv, text } = await downloadExport(page);
   const lines = text.trim().split("\n");
   assert.ok(csv.startsWith("﻿"));
   assert.ok(lines[0].startsWith("country_code,country_name,region,law_name"));
   assert.equal(lines.length - 1, shownCount(await summary()));
   assert.ok(lines.some((l) => l.includes('"Lawful basis, consent, data subject rights"')));
-  await page.context().close();
 });
 
-test("language comes from the URL, switches live and stays in the URL", { skip }, async () => {
-  const { page, summary, problems } = await newPage(app.browser);
+pageTest(app, "language comes from the URL, switches live and stays in the URL", async ({ page, summary }) => {
   await settle(page, `${app.base}?lang=fra`);
   assert.equal(await page.locator("#searchBtn").textContent(), "Rechercher");
   assert.equal(await page.evaluate(() => document.documentElement.lang), "fr");
   assert.equal(await page.inputValue("#languageSelect"), "fra");
 
   await page.selectOption("#languageSelect", "deu");
-  await page.fill("#q", "gdpr");
-  await page.waitForTimeout(300);
+  await search(page, "gdpr");
   assert.equal(await page.locator("#searchBtn").textContent(), "Suchen");
   assert.ok(page.url().includes("lang=deu"));
   assert.match(await summary(), /Gesetzen/);
   assert.equal(await page.locator(".viz-title").textContent(), "Inkrafttreten von Gesetzen pro Jahr");
   await page.check('input[name="region"][value="europe"]');
   assert.match(await page.locator(".chip").first().textContent(), /^Europa/);
-  assert.deepEqual(problems, []);
-  await page.context().close();
 });

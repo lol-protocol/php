@@ -50,7 +50,7 @@ def informe(idiomas, anotada, lexico, categorias, conceptos, hex_concepto):
     partes += ["", "## Lemas propuestos por IA", "",
                "Llenan huecos del léxico; los escribió un asistente de IA (muchos son préstamos o transcripciones de la palabra "
                "internacional) y no se prevé que un hablante nativo los revise: el rasgo `origen=ia` deja constancia de su procedencia. "
-               "Si alguien los revisa (en `revisiones.csv`), se quita el rasgo; si no, se corrige o se borra la fila.", ""]
+               "Si alguien los revisa, se quita el rasgo; si no, se corrige o se borra la fila.", ""]
     filas = [[f"{nombre} (`{codigo}`)", f"`{concepto}`", lema] for codigo, nombre in idiomas
              for idioma, concepto, lema in propuestas if idioma == codigo]
     partes += tabla_md(["Idioma", "Concepto", "Lema"], filas, vacio="Ninguno.")

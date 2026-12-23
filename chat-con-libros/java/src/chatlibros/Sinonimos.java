@@ -20,7 +20,7 @@ public final class Sinonimos {
 
     /** El idioma de las palabras de los grupos y de la pregunta; sin decirlo, español. */
     public Sinonimos(Idioma idioma) {
-        this.idioma = idioma != null ? idioma : Idioma.cargar("es");
+        this.idioma = idioma != null ? idioma : Idioma.predeterminado();
     }
 
     public static Sinonimos desdeTexto(String texto) {
@@ -54,7 +54,7 @@ public final class Sinonimos {
      * (&lt;libro&gt;.sinonimos.tsv junto al .txt, si hay).
      */
     public static Sinonimos paraLibro(Libro libro, Path rutaLibro) throws IOException {
-        return desdeArchivos(Idioma.cargar(libro.idioma()),
+        return desdeArchivos(libro.perfil(),
                 Datos.carpeta().resolve("sinonimos").resolve(libro.idioma() + ".tsv"),
                 Path.of(rutaLibro.toString().replaceFirst("(?i)\\.txt$", "") + ".sinonimos.tsv"));
     }

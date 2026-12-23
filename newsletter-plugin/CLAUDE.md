@@ -12,7 +12,7 @@ Resumen de lo que falta, por prioridad: 02-PENDIENTES.md. Contexto corto para ot
 - docs/01-politicas.md: si el código contradice este documento, gana el documento.
 - docs/02-diseno-funcional.md
 - docs/03-arquitectura.md
-- docs/00-inconsistencias.md: historial de decisiones y su resolución.
+- docs/00-inconsistencias.md: las contradicciones encontradas, con un enlace a la decisión que resolvió cada una.
 - docs/05-riesgos-y-pendientes.md: decisiones tomadas, pendientes, riesgos y supuestos.
 - docs/06-ley-21719.md: la Ley 21.719 aplicada al newsletter (no es asesoría legal).
 
@@ -32,7 +32,7 @@ Están marcados en docs/. No implementarlos como definitivos sin validación.
 ## Pendientes [PENDIENTE]
 No implementar hasta que Conce valide el contrato y la lista sensible, y se cotejen docs/06 con el texto oficial (decidido el 9-dic-2026); lo demás no bloquea el inicio. Excepción (23-dic-2026): cálculos puros, sin base de datos, sin correo y sin datos de personas (docs/05, decisión 55).
 
-La lista de pendientes y la de decisiones, con su fecha, están en docs/05: no las copies aquí. El único resumen es 02-PENDIENTES.md. Una decisión nueva se anota en docs/05 (numerada), en docs/00 (una fila) y en el documento cuya regla cambia (docs/01, docs/02 o docs/06).
+La lista de pendientes y la de decisiones, con su fecha, están en docs/05: no las copies aquí. El único resumen es 02-PENDIENTES.md. Una decisión nueva se anota en docs/05 (numerada) y en el documento cuya regla cambia (docs/01, docs/02 o docs/06); si resuelve una contradicción, docs/00 suma una fila con el problema y el enlace, sin repetir la decisión.
 
 ## Stack
 Lenguaje: PHP 8.3 (decidido el 9-dic-2026), igual que el resto del repo, plano y con PDO, sin framework. Base de datos: un PostgreSQL propio del plugin, una base por integración, en el VPS del host (decidido el 26-nov-2026). Falta confirmar que los VPS tengan PHP 8.3.

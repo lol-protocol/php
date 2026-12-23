@@ -57,24 +57,16 @@ public final class Normalizador {
 
     /** Palabras tal como se leen (sin acentos, en minúsculas), sin las vacías del idioma (español por defecto). */
     public static List<String> palabras(String texto) {
-        return Idioma.cargar("es").palabras(texto);
-    }
-
-    public static List<String> palabras(String texto, Idioma idioma) {
-        return idioma.palabras(texto);
+        return Idioma.predeterminado().palabras(texto);
     }
 
     /** Términos de búsqueda: las palabras con la raíz aplicada. */
     public static List<String> terminos(String texto) {
-        return Idioma.cargar("es").terminos(texto);
-    }
-
-    public static List<String> terminos(String texto, Idioma idioma) {
-        return idioma.terminos(texto);
+        return Idioma.predeterminado().terminos(texto);
     }
 
     /** La raíz de una palabra ya normalizada (español por defecto). */
     public static String raiz(String palabra) {
-        return Idioma.cargar("es").raiz(palabra);
+        return Idioma.predeterminado().raiz(palabra);
     }
 }

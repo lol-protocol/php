@@ -10,10 +10,9 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición china: nubes en espiral (yun wen) en el friso, y un disco bi con su cuadrado en el emblema. */
 final class China extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
-        $abajo = $zona->y + $zona->alto;
+        $abajo = $zona->abajo();
         $r = $zona->alto;
 
         // Cada nube son tres arcos concéntricos sobre la línea de base: una cabeza de nube con su cola.

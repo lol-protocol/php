@@ -1,13 +1,10 @@
-import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { COMPARE_CRITERIA } from "../../app/lib/domain.js";
-import { focused, newPage, shownCount, settle, readComparison } from "./browser.js";
-import { app, skip, laws, TOTAL, url } from "./env.js";
+import { checkComparison } from "../../../leyes-comunes/tests/e2e-records.js";
+import { assertShown, pageTest, search, settle, shownCount } from "./browser.js";
+import { app, TOTAL, url } from "./env.js";
 
-after(() => app.close());
-
-test("state is restored from the URL and junk parameters are ignored", { skip }, async () => {
-  const { page, summary, problems } = await newPage(app.browser);
+pageTest(app, "state is restored from the URL and junk parameters are ignored", async ({ page, summary }) => {
   await settle(page, url("q=data&region=americas&year=2018-2024&in=name"));
   assert.match(await summary(), new RegExp(`of ${TOTAL} laws`));
   assert.equal(await page.inputValue("#q"), "data");
@@ -16,13 +13,10 @@ test("state is restored from the URL and junk parameters are ignored", { skip },
   assert.equal(await page.inputValue("#scope"), "name");
 
   await settle(page, url("region=bogus&country=zz&year=abc"));
-  assert.ok((await summary()).startsWith(`${TOTAL} of ${TOTAL}`), await summary());
-  assert.deepEqual(problems, []);
-  await page.context().close();
+  await assertShown(page, TOTAL, TOTAL);
 });
 
-test("comparison needs two countries; select-all and empty state behave", { skip }, async () => {
-  const { page, summary, dialogs, problems } = await newPage(app.browser);
+pageTest(app, "comparison needs two countries; select-all and empty state behave", async ({ page, summary, dialogs }) => {
   await settle(page, url());
   const boxes = page.locator('#lawsTableBody input[type="checkbox"]');
 
@@ -34,17 +28,7 @@ test("comparison needs two countries; select-all and empty state behave", { skip
   await boxes.nth(5).check();
   assert.match(await page.locator("#compareBtn").textContent(), /\(2\)/);
   await page.click("#compareBtn");
-  const { columns, rows: rowsShown, differing } = await readComparison(page);
-  assert.equal(columns, 3);
-  // Criteria where every selected law is empty are left out; the rest are marked as differing or not.
-  assert.ok(rowsShown >= 3 && rowsShown <= COMPARE_CRITERIA.length, `${rowsShown} rows`);
-  assert.ok(differing > 0);
-  await page.check("#onlyDiff");
-  assert.equal(await page.locator("#comparisonResults tbody tr:visible").count(), differing, "only the rows that differ stay visible");
-  await page.uncheck("#onlyDiff");
-  await page.locator("#closeComparison").focus();
-  await page.keyboard.press("Enter");
-  assert.equal(await focused(page), "BUTTON#compareBtn", "closing the comparison returns focus to its button");
+  await checkComparison(page, COMPARE_CRITERIA);
 
   await page.check("#selectAll");
   assert.equal(await page.locator("#lawsTableBody input:checked").count(), TOTAL);
@@ -54,22 +38,16 @@ test("comparison needs two countries; select-all and empty state behave", { skip
   await page.click("#clearBtn");
 
   await boxes.nth(0).check();
-  await page.fill("#q", "zzzz-nothing");
-  await page.waitForTimeout(300);
+  await search(page, "zzzz-nothing");
   assert.ok(await page.locator("#emptyState").isVisible());
   assert.ok(!(await page.locator("#tableWrap").isVisible()));
   assert.doesNotMatch(await page.locator("#compareBtn").textContent(), /\(/, "a hidden selection is dropped");
   assert.equal(shownCount(await summary()), 0);
-  assert.deepEqual(problems, []);
-  await page.context().close();
 });
 
-test("HTML typed into the search box stays inert", { skip }, async () => {
-  const { page } = await newPage(app.browser);
+pageTest(app, "HTML typed into the search box stays inert", async ({ page }) => {
   await settle(page, url());
-  await page.fill("#q", '<img src=x onerror="window.__xss=1"> "unterminated');
-  await page.waitForTimeout(300);
+  await search(page, '<img src=x onerror="window.__xss=1"> "unterminated');
   assert.equal(await page.evaluate(() => window.__xss), undefined);
   assert.equal(await page.locator("#lawsTableBody img").count(), 0);
-  await page.context().close();
 });

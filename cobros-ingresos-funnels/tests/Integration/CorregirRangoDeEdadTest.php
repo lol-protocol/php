@@ -6,19 +6,22 @@ namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
 use App\Dominio\RangoEdad;
-use App\Repositories\AnonimizacionRepository;
-use App\Repositories\ClienteRepository;
+use App\Repositories\Clientes\AnonimizacionRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Clientes\RangoDeEdadDeCliente;
 
 /** Corregir a mano el rango de edad de un cliente: solo tramos de adulto, anota que es de hoy, devuelve el de antes. */
 final class CorregirRangoDeEdadTest extends IntegracionTestCase
 {
     private ClienteRepository $repo;
+    private RangoDeEdadDeCliente $rangos;
     private int $id;
 
     protected function setUp(): void
     {
         parent::setUp();
         $this->repo = new ClienteRepository();
+        $this->rangos = new RangoDeEdadDeCliente();
         $this->id = $this->repo->crear([
             'nombre' => 'Rango a mano', 'email' => 'rango-mano-' . uniqid() . '@example.com', 'segmento' => 'general',
             'fecha_alta' => date('Y-m-d'), 'pais_codigo' => 'AR', 'ciudad' => 'Rosario', 'idioma' => 'Espanol',
@@ -38,7 +41,7 @@ final class CorregirRangoDeEdadTest extends IntegracionTestCase
 
     public function testCambiaElTramoDevuelveElDeAntesYLoMarcaDeHoy(): void
     {
-        self::assertSame('25-34', $this->repo->corregirRango($this->id, '35-44'));
+        self::assertSame('25-34', $this->rangos->corregir($this->id, '35-44'));
 
         $c = $this->cliente();
         self::assertSame('35-44', $c['rango_de_edad']);
@@ -48,7 +51,7 @@ final class CorregirRangoDeEdadTest extends IntegracionTestCase
     public function testAceptaCadaTramoDeAdulto(): void
     {
         foreach (RangoEdad::ADULTOS as $rango) {
-            $this->repo->corregirRango($this->id, $rango);
+            $this->rangos->corregir($this->id, $rango);
             self::assertSame($rango, $this->cliente()['rango_de_edad']);
         }
     }
@@ -56,7 +59,7 @@ final class CorregirRangoDeEdadTest extends IntegracionTestCase
     public function testNoAceptaMenorNiFechaInvalidaNiUnTramoInventado(): void
     {
         foreach (['Menor de 18', 'Fecha inválida', '30-40', '', "25-34'; --"] as $malo) {
-            self::assertNull($this->repo->corregirRango($this->id, $malo), $malo);
+            self::assertNull($this->rangos->corregir($this->id, $malo), $malo);
         }
 
         self::assertSame('25-34', $this->cliente()['rango_de_edad'], 'nada cambio');
@@ -64,14 +67,14 @@ final class CorregirRangoDeEdadTest extends IntegracionTestCase
 
     public function testUnClienteQueNoExisteDaNull(): void
     {
-        self::assertNull($this->repo->corregirRango(2147483000, '25-34'));
+        self::assertNull($this->rangos->corregir(2147483000, '25-34'));
     }
 
     public function testUnClienteAnonimizadoNoSeEdita(): void
     {
         (new AnonimizacionRepository())->anonimizar($this->id);
 
-        self::assertNull($this->repo->corregirRango($this->id, '55-64'));
+        self::assertNull($this->rangos->corregir($this->id, '55-64'));
         self::assertSame('25-34', $this->cliente()['rango_de_edad']);
     }
 
@@ -80,7 +83,7 @@ final class CorregirRangoDeEdadTest extends IntegracionTestCase
         $otro = Database::connection()->query("SELECT id, rango_de_edad FROM clientes WHERE id <> {$this->id} ORDER BY id LIMIT 1")->fetch();
         self::assertNotFalse($otro);
 
-        $this->repo->corregirRango($this->id, '65+');
+        $this->rangos->corregir($this->id, '65+');
 
         $despues = $this->repo->porId((int) $otro['id']);
         self::assertNotNull($despues);

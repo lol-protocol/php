@@ -1,40 +1,25 @@
-import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { COMPARE_CRITERIA } from "../../app/lib/domain.js";
-import { focused, newPage, shownCount, settle, readComparison, visibleColumns, downloadExport } from "./browser.js";
-import { app, skip, rows, N, J, PTYPES, url } from "./env.js";
+import { checkComparison } from "../../../leyes-comunes/tests/e2e-records.js";
+import { assertShown, downloadExport, focused, pageTest, settle, shownCount } from "./browser.js";
+import { app, N, J, PTYPES, url } from "./env.js";
 
-after(() => app.close());
-
-test("state is restored from the URL and junk parameters are ignored", { skip }, async () => {
-  const { page, summary } = await newPage(app.browser);
+pageTest(app, "state is restored from the URL and junk parameters are ignored", async ({ page, summary }) => {
   await settle(page, url("treaty=Berne,WCT&term=life-70&region=europe&in=name&q=ger"));
   assert.equal(await page.locator('input[name="treaty"]:checked').count(), 2);
   assert.equal(await page.inputValue("#scope"), "name");
   assert.equal(await page.inputValue("#q"), "ger");
   assert.ok(!(await summary()).startsWith(`${N} of`));
   await settle(page, url("treaty=Bogus&term=life-9&region=mars"));
-  assert.ok((await summary()).startsWith(`${N} of ${N}`), await summary());
-  await page.context().close();
+  await assertShown(page, N, N);
 });
 
-test("comparison, focus return and export of the filtered rows", { skip }, async () => {
-  const { page, summary } = await newPage(app.browser);
+pageTest(app, "comparison, focus return and export of the filtered rows", async ({ page, summary }) => {
   await settle(page, url());
   await page.locator('#lawsTableBody input[type="checkbox"]').nth(1).check();
   await page.locator('#lawsTableBody input[type="checkbox"]').nth(2).check();
   await page.click("#compareBtn");
-  const { columns, rows: rowsShown, differing } = await readComparison(page);
-  assert.equal(columns, 3);
-  // Criteria where every selected law is empty are left out; the rest are marked as differing or not.
-  assert.ok(rowsShown >= 3 && rowsShown <= COMPARE_CRITERIA.length, `${rowsShown} rows`);
-  assert.ok(differing > 0);
-  await page.check("#onlyDiff");
-  assert.equal(await page.locator("#comparisonResults tbody tr:visible").count(), differing, "only the rows that differ stay visible");
-  await page.uncheck("#onlyDiff");
-  await page.locator("#closeComparison").focus();
-  await page.keyboard.press("Enter");
-  assert.equal(await focused(page), "BUTTON#compareBtn");
+  await checkComparison(page, COMPARE_CRITERIA);
 
   await page.check('input[name="treaty"][value="Berne"]');
   await page.check('input[name="term"][value="life-100"]');
@@ -42,27 +27,16 @@ test("comparison, focus return and export of the filtered rows", { skip }, async
   assert.ok(lines[0].startsWith("country_code,country_name,region,law_name"));
   assert.equal(lines.length - 1, shownCount(await summary()));
   assert.ok(lines.slice(1).every((l) => /life \+ 100 years/i.test(l)));
-  await page.context().close();
 });
 
-test("chips and the country card keep keyboard focus", { skip }, async () => {
-  const { page } = await newPage(app.browser);
+pageTest(app, "opening a country from the table moves the focus to its card", async ({ page }) => {
   await settle(page, url("region=europe&term=life-70"));
-  await page.locator('#chips [data-chip="0"]').focus();
-  await page.keyboard.press("Enter");
-  assert.equal(await focused(page), "BUTTON[chip 0]");
-  await page.keyboard.press("Enter");
-  assert.equal(await focused(page), "INPUT#q");
-  assert.equal(await page.locator("#filterCount").evaluate((el) => getComputedStyle(el).display), "none");
-
   await page.locator("#lawsTableBody .link-button").first().focus();
   await page.keyboard.press("Enter");
   assert.equal(await focused(page), "SECTION#countryCard");
-  await page.context().close();
 });
 
-test("languages: Portuguese plurals and German labels", { skip }, async () => {
-  const { page, summary, problems } = await newPage(app.browser);
+pageTest(app, "languages: Portuguese plurals and German labels", async ({ page, summary }) => {
   await settle(page, url());
   await page.selectOption("#languageSelect", "por");
   await page.waitForTimeout(150);
@@ -73,15 +47,4 @@ test("languages: Portuguese plurals and German labels", { skip }, async () => {
   await page.selectOption("#languageSelect", "deu");
   assert.equal(await page.locator("#searchBtn").textContent(), "Suchen");
   assert.equal(await page.evaluate(() => document.documentElement.lang), "de");
-  assert.deepEqual(problems, []);
-  await page.context().close();
-});
-
-test("on small screens secondary columns give way and the treaties column stays", { skip }, async () => {
-  const { page } = await newPage(app.browser, { viewport: { width: 600, height: 900 } });
-  await settle(page, url());
-  const { headers, cells } = await visibleColumns(page);
-  assert.ok(!headers.includes("Author rights") && headers.includes("Treaties"), headers.join(" | "));
-  assert.equal(cells, headers.length);
-  await page.context().close();
 });

@@ -28,7 +28,7 @@ final class ListaDeLibros
             }
             $libros[] = [
                 'id' => $id, 'titulo' => $libro->titulo, 'autor' => $libro->autor,
-                'idioma' => Idioma::cargar($libro->idioma)->codigo, 'estilos' => $conEstilos,
+                'idioma' => $libro->perfil()->codigo, 'estilos' => $conEstilos,
                 'pasajes' => count($libro->pasajes), 'libros' => count($libro->obras),
             ];
         }

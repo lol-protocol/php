@@ -44,6 +44,25 @@ final class ReadmeNombraLoQueHayTest extends TestCase
         self::assertSame([], $sinNombrar, 'archivos de src/ que el README no nombra: agregales su fila al árbol de «src/»');
     }
 
+    /** Las clases de Repositories/ van por su nombre, sin .php, bajo la carpeta de su entidad. */
+    public function testCadaClaseDeRepositoriesApareceEnElReadmeBajoSuCarpeta(): void
+    {
+        $readme = self::readme();
+        $sinNombrar = [];
+        foreach (glob(self::raiz() . '/src/Repositories/*', GLOB_ONLYDIR) ?: [] as $carpeta) {
+            $entidad = basename($carpeta);
+            // Lo que el arbol dice de esa carpeta: desde su nombre hasta la carpeta siguiente o el final del bloque.
+            $suyo = preg_match('#^ +' . $entidad . '/ .*?(?=^ +[A-Z]\w+/ |^ +Sueltos)#ms', $readme, $m) === 1 ? $m[0] : '';
+            foreach (self::nombresDe("src/Repositories/{$entidad}/*.php") as $archivo) {
+                if (preg_match('/\b' . basename($archivo, '.php') . '\b/', $suyo) !== 1) {
+                    $sinNombrar[] = "{$entidad}/{$archivo}";
+                }
+            }
+        }
+
+        self::assertSame([], $sinNombrar, 'clases de Repositories/ que el README no nombra bajo su carpeta');
+    }
+
     public function testCadaCarpetaDeSrcApareceEnElReadme(): void
     {
         $readme = self::readme();
@@ -103,6 +122,7 @@ final class ReadmeNombraLoQueHayTest extends TestCase
     {
         $existentes = array_merge(
             self::nombresDe('src/*/*.php'),
+            self::nombresDe('src/*/*/*.php'),
             self::nombresDe('public/*.php'),
             self::nombresDe('bin/*.php'),
             self::nombresDe('views/*.php'),

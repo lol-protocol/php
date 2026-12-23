@@ -1,7 +1,7 @@
 <?php
 
 use App\Nucleo\Config;
-use App\Repositories\NotaCreditoRepository;
+use App\Repositories\Notas\NotaCreditoRepository;
 
 /** @var list<array{tipo: string, texto: string}> $avisos */
 /** @var string $estado */
@@ -19,9 +19,7 @@ use App\Repositories\NotaCreditoRepository;
     <input type="hidden" name="page" value="notas">
     <label for="estado">Mostrar</label>
     <select name="estado" id="estado">
-        <?php foreach (NotaCreditoRepository::ESTADOS as $clave => $etiqueta): ?>
-            <option value="<?= $clave ?>" <?= $estado === $clave ? 'selected' : '' ?>><?= $etiqueta ?></option>
-        <?php endforeach; ?>
+        <?= opciones(NotaCreditoRepository::ESTADOS, $estado) ?>
     </select>
     <button type="submit">Aplicar</button>
 </form>
@@ -42,7 +40,7 @@ use App\Repositories\NotaCreditoRepository;
 
 <div class="panel">
     <h2><?= e(NotaCreditoRepository::ESTADOS[$estado]) ?> (<?= $totalNotas ?>)</h2>
-    <p class="subtitulo"><a href="<?= e(url_con_parametros(['page' => 'notas-csv', 'pagina' => null])) ?>">Exportar CSV</a> · todas las notas de este estado, no solo esta página</p>
+    <?= enlace_csv('notas-csv', 'todas las notas de este estado, no solo esta página') ?>
     <div class="table-wrap">
         <table>
             <thead>

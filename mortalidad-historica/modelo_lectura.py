@@ -4,7 +4,7 @@ Solo biblioteca estándar.
 """
 from modelo import EDADES
 
-EDAD_MAXIMA = 110  # el último grupo de edad del modelo es 110+; más allá de ahí no se interpola
+EDAD_MAXIMA = EDADES[-1]  # 110: el último grupo de edad del modelo es 110+; más allá de ahí no se interpola
 
 
 def supervivencia_en(lx, edad):

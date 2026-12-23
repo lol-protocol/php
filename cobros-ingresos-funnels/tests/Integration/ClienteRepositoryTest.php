@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Repositories\ClienteRepository;
+use App\Repositories\Clientes\ClienteRepository;
 
 /** Corre contra la base configurada por las env vars DB_*. Lo que crea se deshace con la transaccion de cada test. */
 final class ClienteRepositoryTest extends IntegracionTestCase

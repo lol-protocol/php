@@ -7,8 +7,8 @@ namespace App\Operaciones;
 use App\Dominio\ReglasDeBoleta;
 use App\Dominio\ReglasDeCliente;
 use App\Http\EnvioUnico;
-use App\Repositories\AuditoriaRepository;
-use App\Repositories\BoletaRepository;
+use App\Repositories\Auditoria\AuditoriaRepository;
+use App\Repositories\Boletas\BoletaRepository;
 
 /**
  * Dar de alta una boleta (BoletasController::nueva): validar el formulario contra el cliente elegido y crear la boleta

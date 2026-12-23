@@ -37,5 +37,7 @@ igual(true, $m->esperanzaRestante('CL', 1900, 15) !== null, 'edad 15: hay dato (
 igual($vectores['constantes']['idiomas'], Mortalidad::IDIOMAS, 'constantes: idiomas');
 igual($vectores['constantes']['regiones'], Mortalidad::REGIONES, 'constantes: regiones');
 igual($vectores['constantes']['sexos'], Mortalidad::SEXOS, 'constantes: sexos');
+igual($vectores['constantes']['edades_del_modelo'], MortalidadHistorica\Modelo::EDADES, 'constantes: grupos de edad del modelo');
+igual($vectores['constantes']['edad_maxima'], MortalidadHistorica\Lectura::EDAD_MAXIMA, 'constantes: edad máxima');
 $ordenDeConfianza = (new ReflectionClassConstant(MortalidadHistorica\Causas::class, 'ORDEN_CONFIANZA'))->getValue();
 igual($vectores['constantes']['confianzas'], array_keys($ordenDeConfianza), 'constantes: confianzas, de la más segura a la menos');

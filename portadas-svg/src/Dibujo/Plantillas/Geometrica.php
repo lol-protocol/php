@@ -70,12 +70,12 @@ final class Geometrica extends Plantilla
         // Las formas: el cuadrado tenue, el cuarto de círculo y, encima, el círculo de acento.
         $svg = $this->rectangulo(new Rectangulo($x + self::CUADRADO_X * $ancho, $arriba + self::CUADRADO_Y * $ancho, self::CUADRADO_LADO * $ancho, self::CUADRADO_LADO * $ancho), ['fill' => $tenue]);
         $radio = self::CUARTO_RADIO * $ancho;
-        $borde = $panel->x + $panel->ancho - self::MARGEN;
+        $borde = $panel->derecha() - self::MARGEN;
         $fondoDeFormas = $arriba + $panel->alto * self::FORMAS_ALTO;
         $svg .= Svg::elemento('path', ['d' => 'M' . Svg::n($borde) . ' ' . Svg::n($fondoDeFormas) . 'v' . Svg::n(-$radio) . 'a' . Svg::n($radio) . ' ' . Svg::n($radio) . ' 0 0 0 ' . Svg::n(-$radio) . ' ' . Svg::n($radio) . 'z', 'fill' => $colores['texto']]);
         $svg .= Svg::elemento('circle', ['cx' => $x + self::CIRCULO_X * $ancho, 'cy' => $arriba + self::CIRCULO_Y * $ancho, 'r' => self::CIRCULO_RADIO * $ancho, 'fill' => $colores['acento']]);
 
-        $autorY = $panel->y + $panel->alto - self::MARGEN - self::AUTOR_ARRIBA_DEL_MARGEN;
+        $autorY = $panel->abajo() - self::MARGEN - self::AUTOR_ARRIBA_DEL_MARGEN;
         $tituloY = $panel->y + $panel->alto * self::TITULO_Y;
         // El título cabe en su fracción del alto y, en formatos bajos, en lo que queda entre él y el autor, con el subtítulo.
         $tituloAlto = min($panel->alto * self::TITULO_ALTO, $autorY - self::AUTOR_TAMANO_MAX * self::ASCENDENTE - self::SUBTITULO_ALTO - $tituloY);

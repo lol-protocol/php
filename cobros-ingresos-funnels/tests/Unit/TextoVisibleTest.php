@@ -52,7 +52,7 @@ final class TextoVisibleTest extends TestCase
             glob($raiz . '/src/Vista/funciones/*.php') ?: [],
             glob($raiz . '/src/Controllers/*.php') ?: [],
             glob($raiz . '/src/Operaciones/*.php') ?: [],
-            glob($raiz . '/src/Repositories/*.php') ?: [],
+            glob($raiz . '/src/Repositories/{*,*/*}.php', GLOB_BRACE) ?: [],
             [$raiz . '/bin/migrar.php'],
         );
         sort($archivos);

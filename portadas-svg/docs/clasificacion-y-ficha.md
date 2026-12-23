@@ -30,7 +30,7 @@ La `tradicion` decide el adorno de la cubierta: un **friso** (una franja que se 
 | `precolombina` | escalinata | chakana (cruz escalonada) |
 | `moderna` | filete con rombos | estrella de cuatro puntas |
 
-Sin tradición, o con una que no tenga adorno, se usa el de siempre: el rombo con dos líneas y una raya o una barra de acento donde iría el friso. Para añadir uno, crea `src/Dibujo/Adornos/Tradiciones/Nombre.php` que extienda `Adorno` (con `friso()` y `emblema()`; los trazos comunes están en `Trazos`) y regístralo en `Adorno::de()`. Una prueba comprueba que ningún adorno se salga de su zona ni pise un texto.
+Sin tradición, o con una que no tenga adorno, se usa el de siempre: el rombo con dos líneas y una raya o una barra de acento donde iría el friso. Para añadir uno, crea `src/Dibujo/Adornos/Tradiciones/Nombre.php` que extienda `Adorno` (con `trazarFriso()` y `emblema()`; los trazos comunes están en `Trazos`: `alrededor()` repite un dibujo en círculo, `estrella()` y `onda()` dan sus puntos, y `repetir()`, en `Adorno`, llena el friso) y regístralo en `Adorno::de()`. Una prueba comprueba que ningún adorno se salga de su zona ni pise un texto.
 
 ## El emblema de la contratapa
 

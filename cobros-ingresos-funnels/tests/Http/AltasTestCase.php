@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Tests\Http;
 
 use App\Nucleo\Database;
-use App\Repositories\BoletaRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\PagoRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Pagos\PagoRepository;
 
 /**
  * Lo que comparten las pruebas de escritura por HTTP: el cliente 1 del seed y las boletas y pagos de prueba, que se borran al terminar.

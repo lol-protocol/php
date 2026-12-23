@@ -51,9 +51,7 @@ final class Exclusiones
     public static function desdeTexto(string $texto): self
     {
         $claves = [];
-        // Un archivo guardado desde Windows puede empezar con la marca BOM de UTF-8: sin quitarla, la primera línea no se entiende.
-        $texto = (string) preg_replace('/^\xEF\xBB\xBF/', '', $texto);
-        foreach (preg_split('/\R/', $texto) ?: [] as $n => $linea) {
+        foreach (preg_split('/\R/', Lote::sinBom($texto)) ?: [] as $n => $linea) {
             $linea = trim($linea);
             if ($linea === '' || str_starts_with($linea, '#')) {
                 continue;
@@ -100,23 +98,5 @@ final class Exclusiones
         $usuario = $perfil['usuario'] ?? null;
         return is_string($red) && is_string($usuario)
             && isset($this->claves['cuenta:' . strtolower($red) . ':' . strtolower(ltrim($usuario, '@'))]);
-    }
-
-    /**
-     * @deprecated desde 2026-11-15: los programas de `bin/` filtran de a uno con {@see contiene()}, en streaming; este
-     *             método carga toda la lista en memoria. Se conserva como referencia y por sus pruebas.
-     *
-     * @param list<array<string, mixed>> $perfiles
-     * @return array{perfiles: list<array<string, mixed>>, excluidos: int}
-     */
-    public function filtrar(array $perfiles): array
-    {
-        $quedan = [];
-        foreach ($perfiles as $p) {
-            if (!$this->contiene($p)) {
-                $quedan[] = $p;
-            }
-        }
-        return ['perfiles' => $quedan, 'excluidos' => count($perfiles) - count($quedan)];
     }
 }

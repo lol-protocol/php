@@ -56,13 +56,11 @@ final class Clasica extends Plantilla
     {
         $colores = $libro->colores;
         $adorno = $this->adorno($libro);
-        $cx = $panel->x + $panel->ancho / 2;
+        $cx = $panel->centroX();
         $ancho = $panel->ancho - 2 * self::MARGEN;
 
-        $exterior = self::MARCO_EXTERIOR;
-        $interior = self::MARCO_INTERIOR;
-        $svg = $this->rectangulo(new Rectangulo($panel->x + $exterior, $panel->y + $exterior, $panel->ancho - 2 * $exterior, $panel->alto - 2 * $exterior), ['fill' => 'none', 'stroke' => $colores['acento'], 'stroke-width' => self::MARCO_EXTERIOR_GROSOR]);
-        $svg .= $this->rectangulo(new Rectangulo($panel->x + $interior, $panel->y + $interior, $panel->ancho - 2 * $interior, $panel->alto - 2 * $interior), ['fill' => 'none', 'stroke' => $colores['acento'], 'stroke-width' => self::MARCO_INTERIOR_GROSOR]);
+        $svg = $this->rectangulo($panel->dentro(self::MARCO_EXTERIOR), ['fill' => 'none', 'stroke' => $colores['acento'], 'stroke-width' => self::MARCO_EXTERIOR_GROSOR]);
+        $svg .= $this->rectangulo($panel->dentro(self::MARCO_INTERIOR), ['fill' => 'none', 'stroke' => $colores['acento'], 'stroke-width' => self::MARCO_INTERIOR_GROSOR]);
 
         $svg .= $adorno->friso(new Rectangulo($panel->x + self::FRISO_MARGEN, $panel->y + self::FRISO_Y, $panel->ancho - 2 * self::FRISO_MARGEN, self::FRISO_ALTO), $colores['acento']);
 
@@ -80,7 +78,7 @@ final class Clasica extends Plantilla
 
         $svg .= $this->rotuloDelTraductor($libro, $cx, $ornamento + self::TRADUCTOR_SEPARACION, $ancho, 'middle', ['font-style' => 'italic']);
         $svg .= $this->rotuloDelAutor($libro, $cx, $panel->y + $panel->alto * self::AUTOR_Y, $ancho, 'middle', new EstiloDelAutor(max: self::AUTOR_TAMANO_MAX, min: self::AUTOR_TAMANO_MIN, espaciado: self::AUTOR_ESPACIADO, color: $colores['texto']));
-        $svg .= $this->editorial($libro, $cx, $panel->y + $panel->alto - self::PIE_ABAJO, 'middle', $ancho);
+        $svg .= $this->editorial($libro, $cx, $panel->abajo() - self::PIE_ABAJO, 'middle', $ancho);
 
         return $svg;
     }

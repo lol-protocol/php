@@ -8,6 +8,9 @@ use ChatLibros\Texto\Lineas;
 /** Lo que se mide de un archivo (líneas, banderas, nota de calidad) para una fila del manifiesto. */
 final class AnalizadorDeArchivo
 {
+    /** Lo que se pone en la columna «descripcion» cuando falta: con esto, --comprobar falla. */
+    public const SIN_DESCRIPCION = '(sin descripción)';
+
     /** Todo el código de las pruebas (PHP y Java) junto, para ver qué clases nombran. */
     public static function textoDePruebas(string $raiz): string
     {
@@ -27,9 +30,9 @@ final class AnalizadorDeArchivo
     {
         $bytes = (string) file_get_contents("{$raiz}/{$ruta}");
         $texto = $bytes;
-        $ext = strtolower(pathinfo($ruta, PATHINFO_EXTENSION));
+        $ext = ClasificadorDeArchivos::extensionDe($ruta);
         $tipo = ClasificadorDeArchivos::tipoDe($ruta);
-        $esCodigo = in_array($ext, ['php', 'java', 'js'], true);
+        $esCodigo = ClasificadorDeArchivos::esCodigo($ext);
         $lineas = $texto === '' ? [] : Lineas::de(str_ends_with($texto, "\n") ? substr($texto, 0, -1) : $texto);
         $total = count($lineas);
         $comentarios = 0;
@@ -113,7 +116,7 @@ final class AnalizadorDeArchivo
      */
     public static function calidad(string $ruta, string $ext, string $tipo, string $bytes, string $texto, array $lineas, int $loc, int $larga, int $pendientes, string $probado): array
     {
-        if (in_array($ext, ['php', 'java', 'js'], true)) {
+        if (ClasificadorDeArchivos::esCodigo($ext)) {
             $p = 0;
             $cabecera = implode("\n", array_slice($lineas, 0, 25));
             $p += preg_match('~/\*|^\s*//~m', $cabecera) === 1
@@ -181,7 +184,7 @@ final class AnalizadorDeArchivo
     public static function primeraFrase(string $ext, string $texto): string
     {
         $bloque = null;
-        if (in_array($ext, ['php', 'java', 'js'], true)) {
+        if (ClasificadorDeArchivos::esCodigo($ext)) {
             if (preg_match('~/\*\*?\s*(.*?)\*/~s', $texto, $m) === 1) {
                 $bloque = $m[1];
             }
@@ -189,7 +192,7 @@ final class AnalizadorDeArchivo
             $bloque = $m[1];
         }
         if ($bloque === null) {
-            return '(sin descripción)';
+            return self::SIN_DESCRIPCION;
         }
         $limpio = trim((string) preg_replace('/\s+/', ' ', (string) preg_replace('/^\s*\*\s?/m', '', $bloque)));
         if (preg_match('/^(.+?\.)(?:\s|$)/u', $limpio, $m) === 1) {

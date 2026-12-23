@@ -45,6 +45,7 @@ web-animations/
 │   ├── smoke.mjs                      Test automático (corre en CI)
 │   ├── particles-in-bounds.mjs        Test automático: las partículas de G no se hunden en el piso ni en las paredes,
 │   │                                  tampoco al achicar o agrandar la ventana
+│   ├── matrix-rain.mjs                Test automático: la lluvia de código de R cae por todo el ancho y sin pisarse
 │   ├── physics-object.mjs             Test automático: PhysicsObject (ceros, modos clamp y reflect, bordes de la ventana)
 │   ├── toggles-y-red.mjs              Test automático: alternadores (un solo callback al reanudar), red radial con los
 │   │                                  anillos cerrados, la plantilla de secuencias junto a common.js y AnimationManager
@@ -132,7 +133,8 @@ la que baja Playwright), pásalo con `CHROMIUM=/ruta/al/chromium npm test`. Desp
 `tests/particles-in-bounds.mjs` avanza la lluvia de partículas (G) 1.500 cuadros, con
 números al azar de semilla fija, y falla si alguna partícula queda bajo el piso o fuera
 de una pared; lo repite al achicar y al agrandar la ventana, porque los bordes siguen
-su tamaño. `tests/physics-object.mjs` prueba `PhysicsObject` en una página
+su tamaño. `tests/matrix-rain.mjs` comprueba que la lluvia de código (R) cae por todo el ancho y sin
+pisarse. `tests/physics-object.mjs` prueba `PhysicsObject` en una página
 mínima: que un `0` pasado como configuración se respete, los dos modos de rebote y que
 los bordes por defecto sean los de la ventana. `tests/toggles-y-red.mjs` fija que
 `SequenceToggle` y `ParticleEmitterToggle` hagan una sola cosa al reanudar con `toggle()`,

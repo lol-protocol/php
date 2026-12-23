@@ -8,9 +8,9 @@ use App\Dominio\ReglasDeCliente;
 use App\Dominio\ReglasDePago;
 use App\Http\EnvioUnico;
 use App\Nucleo\Database;
-use App\Repositories\AuditoriaRepository;
-use App\Repositories\BoletaRepository;
-use App\Repositories\PagoRepository;
+use App\Repositories\Auditoria\AuditoriaRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Pagos\PagoRepository;
 
 /**
  * Registrar un pago (PagosController::nuevo): la validacion de saldo/anulada y el INSERT van bajo el candado de la

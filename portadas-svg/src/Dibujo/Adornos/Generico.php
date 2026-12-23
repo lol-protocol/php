@@ -10,7 +10,7 @@ use PortadasSvg\Dibujo\Svg;
 /** Sin tradición, o con una que aún no tiene adorno propio: un rombo y ningún friso. */
 final class Generico extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
         return '';
     }

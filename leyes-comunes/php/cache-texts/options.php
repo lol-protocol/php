@@ -3,6 +3,16 @@ declare(strict_types=1);
 
 // Command line options and the usage text (taken from the script's doc comment).
 
+/** The options that are either given or not, with the key each one turns on. */
+const FLAG_OPTIONS = [
+    '--dry-run' => 'dryRun',
+    '--force' => 'force',
+    '--convert' => 'convert',
+    '--browser' => 'browser',
+    '--field-sources' => 'fieldSources',
+    '--allow-private-hosts' => 'allowPrivate',
+];
+
 function usage(string $message = ''): never
 {
     if ($message !== '') {
@@ -25,18 +35,8 @@ function parseOptions(array $argv): array
     foreach (array_slice($argv, 1) as $arg) {
         if ($arg === '--help' || $arg === '-h') {
             usage();
-        } elseif ($arg === '--dry-run') {
-            $options['dryRun'] = true;
-        } elseif ($arg === '--force') {
-            $options['force'] = true;
-        } elseif ($arg === '--convert') {
-            $options['convert'] = true;
-        } elseif ($arg === '--browser') {
-            $options['browser'] = true;
-        } elseif ($arg === '--field-sources') {
-            $options['fieldSources'] = true;
-        } elseif ($arg === '--allow-private-hosts') {
-            $options['allowPrivate'] = true;
+        } elseif (isset(FLAG_OPTIONS[$arg])) {
+            $options[FLAG_OPTIONS[$arg]] = true;
         } elseif (preg_match('/^--only=(.+)$/', $arg, $m)) {
             $options['only'] = array_values(array_filter(array_map('strtolower', array_map('trim', explode(',', $m[1])))));
             foreach ($options['only'] as $tld) {

@@ -15,6 +15,11 @@ final class TextoPlano {
     private static final Pattern METADATO = Pattern.compile("^([^:：]{1,30}?)\\s*[:：]\\s*(.*)\\z", Pattern.UNICODE_CHARACTER_CLASS | Pattern.DOTALL);
     private static final Pattern CARACTER_DESPUES_DE_CAPITULO = Pattern.compile("^[\\s\\d:：]$", Pattern.UNICODE_CHARACTER_CLASS);
 
+    /** Las marcas de Aozora Bunko (ver TextoPlano::sinFurigana). */
+    private static final Pattern NOTA_DE_AOZORA = Pattern.compile("［＃[^］\\n]*］");
+    private static final Pattern FURIGANA_MARCADA = Pattern.compile("｜([^《》｜\\n]+)《[^》\\n]+》");
+    private static final Pattern FURIGANA = Pattern.compile("(?<=\\p{IsHan})《[ぁ-ゟァ-ヿ]+》");
+
     private TextoPlano() {
     }
 
@@ -26,31 +31,24 @@ final class TextoPlano {
 
     private static synchronized Etiquetas etiquetas() {
         if (etiquetas == null) {
-            Set<String> titulo = new LinkedHashSet<>();
-            Set<String> autor = new LinkedHashSet<>();
-            Set<String> idioma = new LinkedHashSet<>();
-            Set<String> capitulo = new LinkedHashSet<>();
             List<Pattern> regex = new ArrayList<>();
             for (Idioma i : Idioma.todos()) {
-                for (String e : i.etiquetas("titulo")) {
-                    titulo.add(Plegado.plegar(e));
-                }
-                for (String e : i.etiquetas("autor")) {
-                    autor.add(Plegado.plegar(e));
-                }
-                for (String e : i.etiquetas("idioma")) {
-                    idioma.add(Plegado.plegar(e));
-                }
-                for (String e : i.etiquetas("capitulo")) {
-                    capitulo.add(Plegado.plegar(e));
-                }
                 if (i.capituloRegex() != null) {
                     regex.add(Pattern.compile(i.capituloRegex()));
                 }
             }
-            etiquetas = new Etiquetas(titulo, autor, idioma, capitulo, regex);
+            etiquetas = new Etiquetas(plegadas("titulo"), plegadas("autor"), plegadas("idioma"), plegadas("capitulo"), regex);
         }
         return etiquetas;
+    }
+
+    /** Las palabras que cada idioma usa para una etiqueta («título», «title»…), plegadas y sin repetir. */
+    private static Set<String> plegadas(String clave) {
+        Set<String> palabras = new LinkedHashSet<>();
+        for (Idioma i : Idioma.todos()) {
+            i.etiquetas(clave).forEach(e -> palabras.add(Plegado.plegar(e)));
+        }
+        return palabras;
     }
 
     static Libro leer(String texto) {
@@ -58,6 +56,7 @@ final class TextoPlano {
             texto = texto.substring(1);
         }
 
+        texto = sinFurigana(texto);
         Etiquetas et = etiquetas();
         String titulo = "";
         String autor = "";
@@ -117,6 +116,12 @@ final class TextoPlano {
                 autor.isEmpty() ? idioma.mensaje("sin-autor") : autor,
                 pasajes,
                 idioma.codigo());
+    }
+
+    /** Port de TextoPlano::sinFurigana: sin la lectura de los ideogramas ni las notas de composición. */
+    private static String sinFurigana(String texto) {
+        String sinNotas = NOTA_DE_AOZORA.matcher(texto).replaceAll("");
+        return FURIGANA.matcher(FURIGANA_MARCADA.matcher(sinNotas).replaceAll("$1")).replaceAll("");
     }
 
     private static boolean esMetadato(String etiqueta, Etiquetas et) {

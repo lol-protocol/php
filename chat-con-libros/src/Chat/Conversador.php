@@ -64,19 +64,23 @@ final class Conversador
     /** El idioma del libro: con él se normaliza y se busca. */
     private Idioma $idioma;
 
+    /** Los sinónimos con que se amplía la pregunta; sin ninguno, vacíos. */
+    private Sinonimos $sinonimos;
+
     /** La última pregunta y su idioma, para no detectarlo dos veces en el mismo turno. */
     private string $ultimaPregunta = "\0";
     private Idioma $idiomaUltimaPregunta;
 
     public function __construct(
         private readonly Libro $libro,
-        private readonly ?Sinonimos $sinonimos = null,
+        ?Sinonimos $sinonimos = null,
         ?AjustesDeBusqueda $ajustes = null,
         ?Modernizador $modernizador = null,
         ?Parafraseador $parafrasea = null,
         ?CacheDeTerminos $cache = null,
     ) {
-        $this->idioma = Idioma::cargar($libro->idioma);
+        $this->idioma = $libro->perfil();
+        $this->sinonimos = $sinonimos ?? new Sinonimos($this->idioma);
         $this->idiomaUltimaPregunta = $this->idioma;
         $ajustes ??= AjustesDeBusqueda::paraLibro($libro);
         $unidades = $ajustes->ventana > 0
@@ -94,7 +98,7 @@ final class Conversador
             self::UMBRAL,
             self::PASAJES_PARA_CAPITULO,
             $ajustes->proximidad ? BuscadorDePasajes::PESO_PROXIMIDAD : 0.0,
-            $ajustes->bm25,
+            $this->idioma->esCjk() ? BuscadorDePasajes::PESO_COBERTURA_CJK : BuscadorDePasajes::PESO_COBERTURA,
         );
         // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
         // (<libro>.modernizar.json) es opcional y solo vale para español antiguo.
@@ -190,8 +194,7 @@ final class Conversador
     private function idiomaDeLaPregunta(string $pregunta): Idioma
     {
         if ($this->ultimaPregunta !== $pregunta) {
-            $detectado = DetectorDeIdioma::detectar($pregunta, $this->idioma);
-            $this->idiomaUltimaPregunta = $detectado->codigo === Idioma::GENERICO ? $this->idioma : $detectado;
+            $this->idiomaUltimaPregunta = DetectorDeIdioma::deLaPregunta($pregunta, $this->idioma);
             $this->ultimaPregunta = $pregunta;
         }
         return $this->idiomaUltimaPregunta;
@@ -208,7 +211,7 @@ final class Conversador
         if ($this->ignoraLoQueSePregunta($pregunta)) {
             return [];
         }
-        return $this->buscador->buscar($this->terminosParaBuscar($pregunta), $max);
+        return $this->buscador->buscar($this->ideasParaBuscar($pregunta), $max, $this->terminosParaBuscar($pregunta));
     }
 
     /**
@@ -223,7 +226,7 @@ final class Conversador
         }
         $palabras = [];
         foreach (array_unique($this->idioma->terminos($pregunta)) as $t) {
-            $palabras[] = $this->sinonimos !== null ? $this->sinonimos->expandir([$t]) : [$t];
+            $palabras[] = $this->sinonimos->expandir([$t]);
         }
         return $this->indice->fraccionConocida($palabras) < self::MIN_CONOCIDOS;
     }
@@ -239,14 +242,58 @@ final class Conversador
         // Las palabras de la pregunta tal como las lee el idioma del libro (sirven para los nombres propios) y, si la
         // pregunta puede estar en otro idioma, lo que el diccionario de equivalencias dice de las suyas.
         $terminos = $this->idioma->terminos($pregunta);
-        foreach (DetectorDeIdioma::candidatas($pregunta, $this->idioma) as $de) {
-            foreach (Equivalencias::estandar()->traducir($de->terminos($pregunta), $de->codigo, $this->idioma->codigo) as $t) {
-                if (!in_array($t, $terminos, true)) {
-                    $terminos[] = $t;
-                }
+        foreach (array_merge(...$this->traducciones($pregunta)) as $t) {
+            if (!in_array($t, $terminos, true)) {
+                $terminos[] = $t;
             }
         }
-        return $this->sinonimos !== null ? $this->sinonimos->expandir($terminos) : $terminos;
+        return $this->sinonimos->expandir($terminos);
+    }
+
+    /**
+     * Los mismos términos que terminosParaBuscar, agrupados por idea: cada palabra de la pregunta con sus sinónimos y, si está
+     * en otro idioma, con sus traducciones. Un término va solo en la primera idea en que sale.
+     *
+     * @return list<list<string>>
+     */
+    public function ideasParaBuscar(string $pregunta): array
+    {
+        $ideas = array_chunk($this->idioma->terminos($pregunta), 1);
+        foreach ($this->traducciones($pregunta) as $traducida) {
+            // En chino y japonés una traducción son varios pares de caracteres seguidos: hacen falta todos, no uno cualquiera.
+            array_push($ideas, ...($this->idioma->esCjk() ? array_chunk($traducida, 1) : [$traducida]));
+        }
+        $vistos = [];
+        $salida = [];
+        foreach ($ideas as $idea) {
+            $nuevos = [];
+            foreach ($this->sinonimos->expandir($idea) as $t) {
+                if (!isset($vistos[$t])) {
+                    $vistos[$t] = true;
+                    $nuevos[] = $t;
+                }
+            }
+            if ($nuevos !== []) {
+                $salida[] = $nuevos;
+            }
+        }
+        return $salida;
+    }
+
+    /**
+     * Si la pregunta puede estar en otro idioma, lo que el diccionario de equivalencias da para cada una de sus palabras.
+     *
+     * @return list<list<string>>
+     */
+    private function traducciones(string $pregunta): array
+    {
+        $traducciones = [];
+        foreach (DetectorDeIdioma::candidatas($pregunta, $this->idioma) as $de) {
+            foreach ($de->terminos($pregunta) as $t) {
+                $traducciones[] = Equivalencias::estandar()->traducir([$t], $de->codigo, $this->idioma->codigo);
+            }
+        }
+        return $traducciones;
     }
 
     /** Cuántos términos de búsqueda tiene una pregunta (una muy corta se completa con la anterior: ver Dialogo). */
@@ -280,16 +327,26 @@ final class Conversador
             $r = $this->parafrasea->responder($this->terminosParaBuscar($pregunta), $pregunta, $pasajes[0]['capitulo'], $pasajes[0]['texto'], $this->estilo, $iq);
             $lineas = [$r['texto']];
             if (isset($pasajes[1])) {
-                $lineas[] = $iq->mensaje('tambien') . ' [' . $pasajes[1]['capitulo'] . '] ' . $this->idioma->citarPasaje(self::extracto($pasajes[1]['texto']));
+                $lineas[] = $iq->mensaje('tambien') . ' ' . $this->cita($pasajes[1]);
             }
             return implode("\n\n", $lineas);
         }
 
         $lineas = [$this->idiomaDeLaPregunta($pregunta)->mensaje('cita.cabecera')];
         foreach ($pasajes as $pasaje) {
-            $lineas[] = '— [' . $pasaje['capitulo'] . '] ' . $this->idioma->citarPasaje(self::extracto($pasaje['texto']));
+            $lineas[] = '— ' . $this->cita($pasaje);
         }
         return implode("\n\n", $lineas);
+    }
+
+    /**
+     * Un pasaje como se cita: el capítulo entre corchetes y su extracto entre comillas.
+     *
+     * @param Cita $pasaje
+     */
+    private function cita(array $pasaje): string
+    {
+        return '[' . $pasaje['capitulo'] . '] ' . $this->idioma->citarPasaje(self::extracto($pasaje['texto']));
     }
 
     /** Corta un texto en el último espacio antes de $max caracteres y agrega «…». */

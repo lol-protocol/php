@@ -36,7 +36,7 @@ datos/catalogo/prendas/pueblos.js	Prendas de los pueblos agregados por cobertura
 datos/catalogo/prendas/siglo20.js	Prendas de 1850 a 1980 (ropa de trabajo, de ciudad y de fiesta, uniformes) y prendas de Latinoamérica,	87	75	JavaScript	Node >=22	75	sí	no		no	💬
 datos/ejemplos.json		845	845	JSON			no	no		n/a	📄
 datos/paises-regiones.json	Mapa aproximado país → regiones y etnias del catálogo, para el informe de cobertura	213	213	JSON			no	no		n/a	📄
-dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7257	5856	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7244	5854	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 docs/agregar-datos.md	Cómo agregar atuendos, etnias y prendas al catálogo	98	76	Markdown			no	no		n/a	📄
 docs/vista-lateral.md	Plan (sin implementar) para dibujar la vista lateral	66	48	Markdown			no	no		n/a	📄
 ejemplos/abuelo-gaucho.svg	Gaucho. Hombre de 74 años; Gaucho (Río de la Plata, 1750 a 1950).	1	1	SVG			no	no		n/a	📄
@@ -109,7 +109,7 @@ ejemplos/tipo-abrigo-piel.svg	Dama con abrigo de piel y vestido de 1950. Hombre 
 ejemplos/tipo-halter-palazzo.svg	Joven con top halter y pantalón palazzo. Mujer de 27 años; Joven con top halter y pantalón palazzo (Estados Unidos y Canadá, 1840 a 1980, 1965 a 1985).	1	1	SVG			no	no		n/a	📄
 ejemplos/vikinga.svg	Mujer vikinga. Hombre de 31 años; Mujer vikinga (Pueblos celtas y germanos, 750 a 1100).	1	1	SVG			no	no		n/a	📄
 ejemplos/xix-victoriana.svg	Dama victoriana. Hombre de 41 años; Dama victoriana (Europa, siglos XIX y XX, 1840 a 1900).	1	1	SVG			no	no		n/a	📄
-galeria.html	Galería interactiva: elige región, atuendo y rasgos, genera ropa nueva y descarga el SVG (usa dist/)	275	274	HTML		65	no	no		sí	🧪📏
+galeria.html	Galería interactiva: elige región, atuendo y rasgos, genera ropa nueva y descarga el SVG (usa dist/)	274	273	HTML		65	no	no		sí	🧪📏
 package.json	Metadatos del paquete (ES modules, Node ≥22, sin dependencias) y atajos de npm	16	16	JSON			no	no		n/a	📄
 prendas.html	Muestra cada prenda del catálogo sola y sobre un niño, un adulto y un anciano corpulento	105	100	HTML		85	no	no		sí	🧪
 pruebas/ayuda.js	Ayudantes compartidos por las pruebas (no es una prueba: el glob 'pruebas/*.test.js' no lo ejecuta).	42	33	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
@@ -157,7 +157,7 @@ src/familia/arbol.js	Dibujo del árbol de ascendencia: una figura por persona, c
 src/familia/familia.js	Árbol de ascendencia en un solo SVG: la persona abajo y, encima, sus padres, abuelos y bisabuelos, cada uno con la ropa	59	42	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/familia/linaje.js	Linaje de la familia: nombres de cada lugar del árbol (padre, madre, abuelos…) y validación de la forma del linaje.	30	22	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/figura/cabeza/barbas.js	Barbas y bigotes: funciones (geometría de la cabeza, color) → formas.	21	16	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
-src/figura/cabeza/cabeza.js	Cabeza de frente, orejas, rostro opcional, peinados, barbas y tocados.	73	53	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/figura/cabeza/cabeza.js	Cabeza de frente, orejas, rostro opcional, peinados, barbas y tocados.	62	51	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/figura/cabeza/formas.js	Formas básicas que comparten los peinados, las barbas y los tocados.	21	11	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/figura/cabeza/peinados.js	Peinados y barbas.	141	130	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/figura/cabeza/tocados.js	Tocados.	184	180	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
@@ -209,7 +209,7 @@ src/ropa/plantillas/drapeado.js	Plantilla `drapeado`: mantos de tela sin costura
 src/ropa/plantillas/faja.js	Plantilla `faja`: fajas y cinturones (`y` dice a qué altura), con `ancho`, `doble` vuelta, `hebilla` y la parte que	27	24	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/ropa/plantillas/falda.js	Plantilla `falda`: faldas de toda forma (`forma`: campana, sirena, globo, lápiz…). Lee `largo`, `cintura`,	36	33	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/ropa/plantillas/formas.js	Formas básicas que comparten las plantillas: relleno, partes y líneas del dibujo, sombras y pliegues.	54	38	JavaScript	Node >=22	100	sí	no		sí	💬🧪
-src/ropa/plantillas/index.js	Plantillas de prendas. Cada una recibe las medidas del cuerpo (M), sus parámetros (p), los colores ya	34	24	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+src/ropa/plantillas/index.js	Plantillas de prendas. Cada una recibe las medidas del cuerpo (M), sus parámetros (p), los colores ya	32	23	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/ropa/plantillas/mangas.js	Mangas: dónde terminan, cómo se ensanchan según el tipo y las piezas que se dibujan.	62	55	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/ropa/plantillas/medidas.js	Medidas del cuerpo vestido: a qué altura llega cada largo y qué ancho tiene un perfil a cierta altura.	33	28	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/ropa/plantillas/mono.js	Plantilla `mono`: monos y ropa de trabajo de una pieza. Dibuja un torso con `tunica` y un pantalón con `pantalon`	11	7	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏

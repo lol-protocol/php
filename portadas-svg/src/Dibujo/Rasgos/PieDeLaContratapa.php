@@ -21,8 +21,8 @@ trait PieDeLaContratapa
     protected function pieDeLaContratapa(Libro $libro, Rectangulo $panel, float $x, float $ancho): string
     {
         $anchoDelCodigo = $this->anchoDelCodigo($libro, self::CODIGO_ANCHO);
-        $caja = new Rectangulo($panel->x + $panel->ancho - self::MARGEN - $anchoDelCodigo, $panel->y + $panel->alto - self::CODIGO_Y, $anchoDelCodigo, self::CODIGO_ALTO);
-        $svg = $this->editorial($libro, $x, $panel->y + $panel->alto - self::PIE_Y, 'start', $ancho - $anchoDelCodigo - self::CODIGO_SEPARACION)
+        $caja = new Rectangulo($panel->derecha() - self::MARGEN - $anchoDelCodigo, $panel->abajo() - self::CODIGO_Y, $anchoDelCodigo, self::CODIGO_ALTO);
+        $svg = $this->editorial($libro, $x, $panel->abajo() - self::PIE_Y, 'start', $ancho - $anchoDelCodigo - self::CODIGO_SEPARACION)
             . $this->rectangulo($caja, ['fill' => Color::BLANCO])
             . $this->codigoDeBarras($libro, $caja);
         $numero = $libro->textos->isbn !== '' ? 'ISBN ' . $libro->textos->isbn : ($libro->textos->issn !== '' ? 'ISSN ' . $libro->textos->issn : '');

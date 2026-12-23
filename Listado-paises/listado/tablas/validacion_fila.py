@@ -5,6 +5,10 @@ import re
 from listado.tablas.columnas import ESCALA
 
 
+# Cifras normales y punto decimal: float() lee también «4_2.6», « 42.6», «1e3» o cifras de otros alfabetos.
+RE_NUMERO = re.compile(r"-?[0-9]+(\.[0-9]+)?")
+
+
 def donde(nombre, linea, fila):
     """«paises.csv línea 12 (AR)», con lo que empieza cada mensaje de error."""
     return f"{nombre} línea {linea} ({fila.get('codigo')})"
@@ -38,4 +42,6 @@ def errores_de_fila(nombre, linea, fila, escalas, numericas):
                 errs.append(f"{campo} no es un número finito: '{fila[campo]}'")
             elif valor < 0:
                 errs.append(f"{campo} no puede ser negativo: '{fila[campo]}'")
+            elif not RE_NUMERO.fullmatch(fila[campo]):
+                errs.append(f"{campo} no es numérico: '{fila[campo]}'")
     return [f"{donde(nombre, linea, fila)}: {e}" for e in errs]
