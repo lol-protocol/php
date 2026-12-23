@@ -1,5 +1,5 @@
 // Manos y antebrazo.
-import { lerp } from '../../nucleo/numeros.js';
+import { girarVector, lerp, radianes, unitario } from '../../nucleo/numeros.js';
 import { suavizar, tubo } from '../../nucleo/trazos.js';
 import { brazoEnU, brazoLado } from './miembros.js';
 
@@ -18,11 +18,8 @@ function manoSaludo(M, s) {
   const b = brazoLado(M, s);
   const L = b.linea;
   const W = L[L.length - 1], P = L[L.length - 2];
-  const l = Math.hypot(W[0] - P[0], W[1] - P[1]) || 1;
-  let u = [(W[0] - P[0]) / l, (W[1] - P[1]) / l];
   // La mano puede ir girada respecto del antebrazo: positivo la inclina hacia afuera.
-  const rot = ((b.manoRot ?? 0) * Math.PI) / 180 * (s > 0 ? -1 : 1);
-  u = [u[0] * Math.cos(rot) - u[1] * Math.sin(rot), u[0] * Math.sin(rot) + u[1] * Math.cos(rot)];
+  const u = girarVector(unitario([W[0] - P[0], W[1] - P[1]]), radianes(b.manoRot ?? 0) * -s);
   const v = [-u[1], u[0]];
   const wm = M.w.muneca, largo = M.y.puntaMano - M.y.muneca, palma = largo * 0.5, pw = wm * 1.45;
   const ts = -s; // el pulgar queda del lado del cuerpo
@@ -57,9 +54,7 @@ export function trazoAntebrazo(M, s, uDesde) {
 function manoCerrada(M, s, largoMano = 0.62) {
   const b = brazoLado(M, s);
   const W = b.linea[b.linea.length - 1];
-  const fx = ((b.manoFlex ?? 0) * Math.PI) / 180 * s;
-  const d0 = [b.manoDir[0] * s, b.manoDir[1]];
-  const d = [d0[0] * Math.cos(fx) - d0[1] * Math.sin(fx), d0[0] * Math.sin(fx) + d0[1] * Math.cos(fx)];
+  const d = girarVector([b.manoDir[0] * s, b.manoDir[1]], radianes(b.manoFlex ?? 0) * s);
   const v = [-d[1], d[0]];
   const wm = M.w.muneca, largo = (M.y.puntaMano - M.y.muneca) * largoMano;
   const loc = (a, c) => [W[0] + d[0] * a + v[0] * c, W[1] + d[1] * a + v[1] * c];
@@ -70,7 +65,7 @@ function manoCerrada(M, s, largoMano = 0.62) {
 function manoCaida(M, s) {
   const b = brazoLado(M, s);
   const W = b.linea[b.linea.length - 1];
-  const a = (b.mano.ang * Math.PI) / 180;
+  const a = radianes(b.mano.ang);
   const d = [s * Math.sin(a), Math.cos(a)]; // hacia abajo, abierta hacia afuera
   const v = [-d[1], d[0]];
   const wm = M.w.muneca, largo = M.y.puntaMano - M.y.muneca;
