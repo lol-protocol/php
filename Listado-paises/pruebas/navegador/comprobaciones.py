@@ -16,6 +16,18 @@ def comprobar_carga(pagina, v, e, exigir):
     exigir(f"{e['excluidos_gen'][0]} excluidos" in v.resumen(), f"resumen de genealogía: {v.resumen()!r}")
 
 
+def comprobar_cifras(pagina, v, e, exigir):
+    """La población con los mismos decimales que paises.csv, y ningún país con 0 nacidos."""
+    titulos = pagina.locator("#tabla thead button").all_text_contents()
+    columna = {t.split(" ")[0]: i for i, t in enumerate(titulos)}
+    codigos = v.codigos()
+    vista = {c: t.replace(".", "").replace(",", ".") for c, t in zip(codigos, v.columna(columna["Población"]))}
+    distintas = [(c, vista[c], p) for c, p in e["poblacion"].items() if vista[c] != p]
+    exigir(not distintas, f"población distinta de paises.csv en {len(distintas)}: {distintas[:3]}")
+    ceros = [c for c, t in zip(codigos, v.columna(columna["Nacidos"])) if not t.strip("0,")]
+    exigir(not ceros, f"países con 0 nacidos en la historia: {ceros}")
+
+
 def comprobar_orden(pagina, v, e, exigir):
     """El orden por defecto y por país."""
     # Orden por defecto: prioridad de mayor a menor, los excluidos al final.
@@ -38,6 +50,12 @@ def comprobar_orden(pagina, v, e, exigir):
     estatus = list(dict.fromkeys(v.columna(columna)))
     escala = sorted(PUNTAJE_LIBERTAD, key=PUNTAJE_LIBERTAD.get, reverse=True)
     exigir(estatus == [*escala, "—"], f"orden por libertad: {estatus}")
+    # Las celdas vacías («—»), al final en los dos sentidos de cualquier columna; en Prioridad son los excluidos.
+    for i, clave in enumerate(pagina.eval_on_selector_all("#tabla thead button", "bs => bs.map(b => b.dataset.clave)")):
+        for sentido in ("primer", "segundo"):
+            pagina.click(f'#tabla thead button[data-clave="{clave}"]')
+            vacias = [t == "—" for t in v.columna(i)]
+            exigir(vacias == sorted(vacias), f"{sentido} clic en «{clave}»: hay celdas vacías antes que datos")
 
 
 def comprobar_busqueda_y_region(pagina, v, e, exigir):
