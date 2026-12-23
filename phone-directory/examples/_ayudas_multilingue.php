@@ -11,7 +11,7 @@ function _titulo(string $texto, int $ancho): void
 /**
  * Imprime el resultado de processFile().
  *
- * @param array<string, mixed> $result
+ * @param array{language: string, totalParsed: int, naturalPeople: int, juridicalEntities: int, totalInserted: int} $result
  */
 function _resultado(array $result): void
 {
@@ -25,7 +25,7 @@ function _resultado(array $result): void
 /**
  * Imprime los totales de getStatistics().
  *
- * @param array<string, mixed> $stats
+ * @param array{total: int, natural_people: int, juridical_entities: int} $stats
  */
 function _totales(array $stats): void
 {

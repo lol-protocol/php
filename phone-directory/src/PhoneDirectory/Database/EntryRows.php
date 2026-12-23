@@ -54,19 +54,21 @@ trait EntryRows
     private function rowToEntry(array $row): PhoneDirectoryEntry
     {
         $entry = new PhoneDirectoryEntry(
-            fullName: $row['raw_name'] ?? $row['full_name'],
-            countryCode: $row['country_code'] ?? $this->getDefaultCountryCode(),
-            street: $row['street'],
-            phoneNumber: $row['phone_number'] ?? null,
-            zone: $row['zone'] ?? null,
-            city: $row['city'] ?? null,
-            id: (int) $row['id'],
-            recordDate: new \DateTime($row['record_date']),
-            sourceDirectoryId: $row['source_directory_id'] ?? null,
-            language: $row['language'] ?? null,
-            sourceLine: isset($row['source_line']) ? (int) $row['source_line'] : null
+            fullName: RowValues::nullableString($row, 'raw_name') ?? RowValues::string($row, 'full_name'),
+            countryCode: RowValues::string($row, 'country_code', $this->getDefaultCountryCode()),
+            street: RowValues::string($row, 'street'),
+            phoneNumber: RowValues::nullableString($row, 'phone_number'),
+            zone: RowValues::nullableString($row, 'zone'),
+            city: RowValues::nullableString($row, 'city'),
+            id: RowValues::int($row, 'id'),
+            recordDate: RowValues::dateTime($row, 'record_date'),
+            sourceDirectoryId: RowValues::nullableString($row, 'source_directory_id'),
+            language: RowValues::nullableString($row, 'language'),
+            sourceLine: RowValues::nullableInt($row, 'source_line')
         );
 
-        return isset($row['deceased_year']) ? $entry->withDeceasedYear((int) $row['deceased_year']) : $entry;
+        $deceasedYear = RowValues::nullableInt($row, 'deceased_year');
+
+        return $deceasedYear !== null ? $entry->withDeceasedYear($deceasedYear) : $entry;
     }
 }

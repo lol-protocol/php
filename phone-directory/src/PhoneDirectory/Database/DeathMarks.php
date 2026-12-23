@@ -36,7 +36,7 @@ trait DeathMarks
             return false;
         }
 
-        $this->assertPlausibleDeathYear($year, isset($row['source_directory_id']) ? (string) $row['source_directory_id'] : null);
+        $this->assertPlausibleDeathYear($year, RowValues::nullableString($row, 'source_directory_id'));
 
         return $this->updateColumns($id, ['deceased_year' => $year, 'deceased_evidence' => $evidence]);
     }
@@ -68,7 +68,7 @@ trait DeathMarks
 
         $row = $this->findOneById($id);
 
-        return isset($row['deceased_evidence']) ? (string) $row['deceased_evidence'] : null;
+        return $row === null ? null : RowValues::nullableString($row, 'deceased_evidence');
     }
 
     /**

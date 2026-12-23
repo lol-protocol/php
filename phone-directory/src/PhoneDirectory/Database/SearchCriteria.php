@@ -25,7 +25,7 @@ trait SearchCriteria
      *
      * @param array<string, string> $criteria
      * @param array<string, array{column: string, contains?: bool, fold?: bool}> $fieldMap
-     * @return array{0: string[], 1: array<string, mixed>} [$whereClauses, $params]
+     * @return array{0: string[], 1: array<string, string>} [$whereClauses, $params]
      * @throws \InvalidArgumentException If $criteria has a key that is not in $fieldMap
      */
     protected function buildSearchWhere(array $criteria, array $fieldMap): array
