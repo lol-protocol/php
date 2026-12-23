@@ -82,8 +82,7 @@ foreach (array_slice($argv, 1) as $arg) {
     }
 }
 if (count($archivos) !== 2 || !PhoneticFolderRegistry::isSupported($idioma)) {
-    fwrite(STDERR, $uso);
-    exit(2);
+    Cli::usoIncorrecto($uso);
 }
 foreach ($archivos as $archivo) {
     if (Lote::esUrl($archivo)) {

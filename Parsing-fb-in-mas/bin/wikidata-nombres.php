@@ -26,13 +26,11 @@ foreach (array_slice($argv, 1) as $arg) {
     }
 }
 if (count($archivos) !== 2 || Lote::esUrl($archivos[0]) || Lote::esUrl($archivos[1])) {
-    fwrite(STDERR, $uso);
-    exit(2);
+    Cli::usoIncorrecto($uso);
 }
 
 if (!is_file($archivos[1]) || ($entrada = fopen($archivos[1], 'rb')) === false) {
-    fwrite(STDERR, "{$archivos[1]}: no se pudo leer\n");
-    exit(1);
+    Cli::noSePudoLeer($archivos[1]);
 }
 
 /** Lee los perfiles de uno en uno: en memoria solo hay un perfil y los identificadores pedidos. */

@@ -28,6 +28,20 @@ final class Cli
         return $lista;
     }
 
+    /** Un error de uso (argumentos que no sirven): escribe el uso por la salida de errores y termina con código 2. */
+    public static function usoIncorrecto(string $uso): never
+    {
+        fwrite(STDERR, $uso);
+        exit(2);
+    }
+
+    /** Un archivo de entrada que no existe o no se pudo abrir: lo dice y termina con código 1. */
+    public static function noSePudoLeer(string $ruta): never
+    {
+        fwrite(STDERR, "$ruta: no se pudo leer\n");
+        exit(1);
+    }
+
     /**
      * Revisa los argumentos ANTES de interpretarlos. Una opción desconocida o mal escrita no se toma por un archivo
      * de entrada: `--excluir lista.txt` (con espacio en vez de `=`) o `--sin-revison` no deben dejar que el programa siga
