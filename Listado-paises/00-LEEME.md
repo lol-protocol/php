@@ -4,7 +4,7 @@ Tabla de países con dos juegos de índices (genealogía y etiquetador POS) y lo
 
 ## 👀 Lo que puedes abrir ya
 - 🗺️ `vista.html`: doble clic. Mapa, filtros y tabla. No necesita servidor ni internet (solo las fuentes tipográficas).
-- 📊 `priorizacion.csv` y `paises.csv`: ábrelos con Excel o LibreOffice (codificación UTF-8).
+- 📊 `priorizacion.csv` y `paises.csv`: están en UTF-8. En Excel, impórtalos desde «Datos» → «Desde texto/CSV» y elige UTF-8: con doble clic pueden salir mal los acentos. LibreOffice pregunta la codificación al abrir.
 - 📝 `informes/`: las tablas y resúmenes en Markdown.
 - 🧩 `exportes/paises.json` y `exportes/paises.sql`: para usar los datos desde otros programas.
 
