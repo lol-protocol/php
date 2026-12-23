@@ -5,12 +5,7 @@ const shapes = [
     "M100,20 L145,55 L180,110 L145,145 L55,145 L20,110 L55,55 Z"
 ];
 
-const path = document.querySelector('.morph-shape path');
-
-if (!path) {
-    console.error('Morph shape path not found');
-    throw new Error('Animation setup failed: .morph-shape path not found');
-}
+const path = requireElement('.morph-shape path');
 
 let currentShape = 0;
 

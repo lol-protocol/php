@@ -1,9 +1,4 @@
-const container = document.getElementById('starRainContainer');
-
-if (!container) {
-    console.error('Star rain container not found');
-    throw new Error('Animation setup failed: #starRainContainer not found');
-}
+const container = requireElement('#starRainContainer');
 
 function createFallingStar() {
     const star = createDiv('falling-star');

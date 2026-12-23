@@ -1,10 +1,7 @@
-
-
-
 .clock {
     width: 250px;
     height: 250px;
-    border: var(--radius) solid white;
+    border: 8px solid white;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.2), rgba(100, 150, 255, 0.1));
     position: relative;
@@ -24,7 +21,7 @@
     height: 70px;
     margin-left: -3px;
     border-radius: 3px;
-    animation: rotateHour 12s linear infinite;
+    animation: rotate 720s linear infinite;
 }
 
 .minute {
@@ -32,7 +29,7 @@
     height: 100px;
     margin-left: -2px;
     border-radius: 2px;
-    animation: rotateMinute 60s linear infinite;
+    animation: rotate 60s linear infinite;
 }
 
 .second {
@@ -40,7 +37,7 @@
     height: 110px;
     margin-left: -1px;
     background: var(--color-1);
-    animation: rotateSecond 60s linear infinite;
+    animation: rotate 6s linear infinite;
 }
 
 .center {
@@ -53,8 +50,3 @@
     left: 50%;
     transform: translate(-50%, -50%);
 }
-
-@keyframes rotateHour { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-@keyframes rotateMinute { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-@keyframes rotateSecond { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-

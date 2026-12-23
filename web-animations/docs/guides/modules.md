@@ -81,8 +81,11 @@ const color = Colors.RED.main;  // '#ff6b6b'
 
 ```javascript
 // Generar delays en cascada
-generateCascadeDelay(index, maxIndex, baseDelay)
-// Ej: generateCascadeDelay(2, 10, 0.1) → '0.2s'
+generateCascadeDelay(index, step = 0.1)
+// Ej: generateCascadeDelay(2) → '0.2s'
+
+// Tomar un elemento que tiene que estar en la página (si falta, el error dice cuál)
+requireElement(selector)
 
 // Crear elementos
 createDiv(className, innerHTML)
@@ -112,17 +115,13 @@ Physics.applyBounce(velocity)
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="../helpers/common.css">
     <style>
         .mi-caja {
             width: 100px;
             height: 100px;
             background: var(--color-1);
-            animation: rotar 2s linear infinite;
-        }
-        @keyframes rotar {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            animation: rotate 2s linear infinite; /* de common.css */
         }
     </style>
 </head>
@@ -133,7 +132,7 @@ Physics.applyBounce(velocity)
     <div class="mi-caja"></div>
     <button class="control-btn" onclick="toggle.toggle()">Pausar</button>
     
-    <script src="common.js"></script>
+    <script src="../helpers/common.js"></script>
     <script>
         const toggle = new AnimationToggle('.mi-caja');
     </script>
@@ -174,7 +173,7 @@ const container = document.getElementById('container');
 
 for (let i = 0; i < 10; i++) {
     const element = createDiv('item');
-    element.style.animationDelay = generateCascadeDelay(i, 10);
+    element.style.animationDelay = generateCascadeDelay(i);
     container.appendChild(element);
 }
 ```
@@ -218,7 +217,7 @@ for (let i = 0; i < 10; i++) {
 ### Después (Con Módulos)
 ```html
 <!-- animacion-refactored.html -->
-<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="../helpers/common.css">
 
 <style>
     .rectangle {
@@ -227,7 +226,7 @@ for (let i = 0; i < 10; i++) {
     }
 </style>
 
-<script src="common.js"></script>
+<script src="../helpers/common.js"></script>
 <script>
     const toggle = new AnimationToggle('.rectangle');
 </script>

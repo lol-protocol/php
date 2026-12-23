@@ -1,9 +1,4 @@
-const container = document.getElementById('gridContainer');
-
-if (!container) {
-    console.error('Grid container not found');
-    throw new Error('Animation setup failed: #gridContainer not found');
-}
+const container = requireElement('#gridContainer');
 
 const COLUMNS = 10;
 const ROWS = 6;
@@ -13,7 +8,7 @@ const ROWS = 6;
 for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLUMNS; c++) {
         const dot = createDiv('dot');
-        dot.style.animationDelay = generateCascadeDelay(r + c, ROWS + COLUMNS, 0.1);
+        dot.style.animationDelay = generateCascadeDelay(r + c);
         container.appendChild(dot);
     }
 }

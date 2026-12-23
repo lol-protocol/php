@@ -61,7 +61,7 @@ const animationsData = {
       },
       {
         id: 'g',
-        title: 'Lluvia Partículas',
+        title: 'Lluvia de Partículas',
         category: 'Física',
         difficulty: 'Medio',
         techniques: ['Partículas', 'Gravedad', 'Colisiones'],
@@ -206,7 +206,7 @@ const animationsData = {
     ]
   },
   extended: {
-    title: "🚀 Extended (W-Z)",
+    title: "🚀 Extendidas (W-Z)",
     description: "Extensiones y variaciones - 4 animaciones avanzadas",
     color: "from-emerald-500 to-teal-600",
     animations: [
@@ -249,7 +249,7 @@ const animationsData = {
     ]
   },
   complex: {
-    title: "⚡ Complex (AA-AJ)",
+    title: "⚡ Complejas (AA-AJ)",
     description: "Animaciones complejas y avanzadas - 10 animaciones sofisticadas",
     color: "from-fuchsia-500 to-rose-600",
     animations: [
@@ -336,7 +336,7 @@ const animationsData = {
       },
       {
         id: 'aj',
-        title: 'Arena Cayendo',
+        title: 'Reloj de Arena',
         category: 'Física',
         difficulty: 'Medio',
         techniques: ['Partículas', 'Gravedad', 'Física de arena'],

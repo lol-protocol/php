@@ -1,10 +1,5 @@
 // La lluvia de código: columnas de caracteres que caen por toda la ventana, cada una a su velocidad.
-const fondo = document.querySelector('.matrix-bg');
-
-if (!fondo) {
-    console.error('Matrix container not found');
-    throw new Error('Animation setup failed: .matrix-bg not found');
-}
+const fondo = requireElement('.matrix-bg');
 
 const CARACTERES = '0123456789アイウエオカキクケコサシスセソタチツテトナニヌネノ';
 const ANCHO_DE_COLUMNA = 24; // px: los caracteres miden 18 y no se pisan

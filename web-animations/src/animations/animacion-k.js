@@ -1,9 +1,4 @@
-const container = document.getElementById('eqContainer');
-
-if (!container) {
-    console.error('EQ container not found');
-    throw new Error('Animation setup failed: #eqContainer not found');
-}
+const container = requireElement('#eqContainer');
 
 for (let i = 0; i < 7; i++) {
     const bar = createDiv('bar');

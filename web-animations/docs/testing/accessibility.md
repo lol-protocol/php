@@ -15,11 +15,11 @@ Este proyecto sigue las directrices:
 
 **Propósito**: Respetar preferencias de usuarios sensibles al movimiento
 
-**Estado**: ⚠️ Recomendado mejorar
+**Estado**: ✅ Implementado en `src/helpers/common/accessibility.css`
 
 **Validación**:
 ```css
-/* common.css debe incluir: */
+/* common.css incluye: */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
@@ -42,7 +42,7 @@ Este proyecto sigue las directrices:
 
 **Propósito**: Describir elementos interactivos para lectores de pantalla
 
-**Estado**: ✅ Parcialmente implementado
+**Estado**: ✅ Implementado: todos los botones tienen texto o `aria-label` (lo comprueba `tests/gallery-controls.mjs`)
 
 **Validación**:
 ```html
@@ -61,10 +61,7 @@ Este proyecto sigue las directrices:
 - Enlaces de acción
 - Iconos interactivos
 
-**Elementos que necesitan aria-label en este proyecto**:
-- Botón "Pause/Resume" en animaciones
-- Botones de filtro en galería
-- Enlaces de navegación
+**En este proyecto**: 📋 e ℹ️ de cada tarjeta y la × del modal
 
 **Cómo testar**:
 - Chrome DevTools → Accessibility panel
@@ -84,10 +81,13 @@ Este proyecto sigue las directrices:
 
 | Combinación | Foreground | Background | Ratio | Status |
 |------------|-----------|-----------|-------|--------|
-| Texto principal | #ffffff | #667eea | 7.5:1 | ✅ |
-| Texto secundario | #ffffff | #764ba2 | 5.8:1 | ✅ |
-| Card hover | #667eea | #ffffff | 7.5:1 | ✅ |
-| Tags | #667eea | #f0f0f0 | 5.2:1 | ✅ |
+| Blanco sobre el inicio del degradado | #ffffff | #667eea | 3.66:1 | ⚠️ solo texto grande |
+| Blanco sobre el final del degradado | #ffffff | #764ba2 | 6.37:1 | ✅ |
+| Acento sobre tarjeta | #667eea | #ffffff | 3.66:1 | ⚠️ solo texto grande |
+| Panel y botón de las 36 páginas | #ffffff | degradado oscurecido un 30 % | ≥ 4.5:1 | ✅ |
+
+`AccessibilityTestSuite` los mide sobre las páginas abiertas. Lo que falta en la galería está en
+[`02-PENDIENTES.md`](../../02-PENDIENTES.md).
 
 **Cómo testar**:
 - Herramientas: WebAIM Contrast Checker, Chrome DevTools
@@ -181,21 +181,13 @@ document.getElementById('pauseBtn').onclick =
 
 **Validación**:
 ```css
-/* common.css debe incluir: */
-button:focus,
-a:focus,
-input:focus {
-  outline: 2px solid #667eea;
-  outline-offset: 2px;
-}
-
-/* O alternativamente: */
-button:focus-visible {
-  outline: 2px solid #667eea;
+.control-btn:focus-visible {
+  outline: 3px solid #ffff00;
+  outline-offset: 3px;
 }
 ```
 
-**Estado**: ⚠️ Recomendado mejorar
+**Estado**: ✅ `.control-btn:focus-visible` en `common.css`
 
 **Orden de Tab** (Tab Index):
 ```html
@@ -249,8 +241,7 @@ button:focus-visible {
 - `<header>` - Encabezado de página
 - `<section>` - Secciones de animaciones
 - `<footer>` - Pie de página
-- `<nav>` - Navegación (opcional)
-- `<main>` - Contenido principal (recomendado)
+- `<main>` - Filtros y tarjetas
 
 ---
 
@@ -260,14 +251,14 @@ button:focus-visible {
 
 - [x] Language attribute en `<html>`
 - [x] Viewport meta tag
-- [x] Contraste ≥ 4.5:1 (WCAG AA)
+- [ ] Contraste ≥ 4.5:1 (WCAG AA): cumplen las 36 páginas; falta la galería
 - [x] Descripciones de imágenes (alt text)
 - [x] Navegación por teclado (TAB)
 - [x] Focus visible
 
 ### Recomendado (Nivel AA)
 
-- [ ] prefers-reduced-motion
+- [x] prefers-reduced-motion
 - [x] ARIA labels en botones sin texto
 - [x] Semantic HTML
 - [x] Animaciones pausables
@@ -332,40 +323,6 @@ VO + Space (activar)
 
 ## 📝 Mejoras Recomendadas
 
-### Priority 1 (Crítico)
-
-```javascript
-// ✅ Ya implementado
-// Mantener AnimationToggle funcionando
-class AnimationToggle {
-  pause() { /* ... */ }
-  resume() { /* ... */ }
-}
-```
-
-### Priority 2 (Alto)
-
-```css
-/* Agregar a common.css */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* Mejorar focus states */
-button:focus-visible,
-a:focus-visible {
-  outline: 3px solid #667eea;
-  outline-offset: 4px;
-}
-```
-
-### Priority 3 (Medio)
-
 ```html
 <!-- Agregar skip links -->
 <body>
@@ -428,8 +385,9 @@ src/
     index.html        (Español)
     index-en.html     (Inglés)
     index-fr.html     (Francés)
-    data.js           (Compartido)
-    data-en.js        (Traducido)
+data/
+  catalog.js          (Compartido)
+  catalog-en.js       (Traducido)
 ```
 
 ---
@@ -443,6 +401,5 @@ src/
 
 ---
 
-**Última actualización**: 2026-09-24  
-**Status**: ✅ Producción-ready  
+**Última actualización**: 2026-12-23  
 **Target**: WCAG 2.1 Level AA

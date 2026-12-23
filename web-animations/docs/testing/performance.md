@@ -4,62 +4,15 @@ Documentación de validaciones y optimización de performance para el proyecto d
 
 ## 📊 Métricas de Performance
 
-Los tests de performance miden:
+La suite (`tests/performance-tests.js`) mide, en el equipo donde se abre:
 
-### 1. **FPS (Frames Per Second)**
-- **Métrica**: Fotogramas por segundo durante ejecución
-- **Target**: ≥ 50 FPS para experiencia fluida
-- **Excelente**: 60 FPS (smooth)
-- **Bueno**: 50-59 FPS (aceptable)
-- **Advertencia**: 30-49 FPS (noticiable lag)
-- **Crítico**: <30 FPS (stuttering)
+| Medida | Bien | Aviso | Mal |
+|---|---|---|---|
+| FPS de cada animación de la muestra | ≥ 50 | 30-49 | < 30 |
+| FPS con cinco animaciones a la vez | ≥ 50 | 30-49 | < 30 |
+| Memoria tras abrir y cerrar una animación cinco veces (solo Chromium) | crece ≤ 20 % | crece más | |
 
-**Cómo impacta**:
-- FPS alto = animaciones suave
-- FPS bajo = animaciones entrecortadas, stuttering
-
-### 2. **Memory Usage (MB)**
-- **Métrica**: Memoria JavaScript utilizada
-- **Target**: <50MB por animación
-- **Óptimo**: <30MB
-- **Aceptable**: 30-50MB
-- **Crítico**: >50MB
-
-**Cómo impacta**:
-- Memory alta = navegador más lento
-- Memory muy alta = navegador puede crashear
-
-### 3. **Load Time (ms)**
-- **Métrica**: Tiempo para cargar página HTML
-- **Target**: <500ms
-- **Excelente**: <200ms
-- **Bueno**: 200-500ms
-- **Lento**: >500ms
-
-**Cómo impacta**:
-- Load time alto = experiencia lenta
-- Usuarios se van si tarda >3 segundos
-
-### 4. **Memory Leak Detection**
-- **Métrica**: Crecimiento de memoria después de N ciclos
-- **Target**: <5% de crecimiento
-- **Aceptable**: 5-20% crecimiento
-- **Crítico**: >20% crecimiento
-
-**Cómo impacta**:
-- Memory leak = aumenta con cada ciclo
-- Puede causar crash después de tiempo prolongado
-
-### 5. **Simultaneous Animation Performance**
-- **Métrica**: Degradación de FPS con múltiples animaciones
-- **Target**: <10% degradation
-- **Bueno**: 10-25% degradation
-- **Aceptable**: 25-50% degradation
-- **Crítico**: >50% degradation
-
-**Cómo impacta**:
-- Al ejecutar múltiples animaciones, FPS cae
-- Afecta experiencia si usuario abre múltiples simultáneamente
+De cada animación anota además cuánto tarda en cargar y en responder al botón de pausa.
 
 ---
 
@@ -68,21 +21,21 @@ Los tests de performance miden:
 ### Opción 1: Interfaz Web (Recomendado)
 
 ```bash
-cd tests/
-python -m http.server 8000
+# desde web-animations/ (la suite lee también src/ y data/)
+python3 -m http.server 8000
 ```
 
 Luego:
-1. Abre `http://localhost:8000/`
-2. Haz clic en **"🚀 Performance Tests"**
-3. Espera a que se completen (30-60 segundos)
+1. Abre `http://localhost:8000/tests/`
+2. Haz clic en **"🚀 Rendimiento"**
+3. Espera a que se completen (unos 20 segundos)
 4. Ver resultados
 
 ### Opción 2: Consola del Navegador
 
 ```javascript
 const suite = new PerformanceTestSuite();
-suite.runAll().then(results => {
+suite.runAll({ sample: ['a', 'g'], duration: 2000 }).then(results => {
   console.log('Performance tests completados:', results);
 });
 ```
@@ -102,114 +55,13 @@ const json = suite.exportJSON();
 
 ---
 
-## 📋 Tipos de Tests
+## 📋 Qué animaciones se miden
 
-### 1. Animation Performance (13 animaciones sampledas)
+Una muestra de 13, para no tardar (`PerformanceTestSuite.SAMPLE`): A, B, D, F, G, K, O, P, W, Y, AA, AE y AI.
+Los nombres están en la [tabla del README](../../README.md#animaciones).
 
-Se miden las siguientes animaciones:
-- **a** (Vuelo 3D) - 3D transform
-- **b** (Círculos Rebotadores) - Physics
-- **d** (Cubo 3D) - 3D rotation
-- **f** (Polígono Morphing) - SVG morphing
-- **g** (Lluvia Partículas) - Particle system
-- **k** (Barras Ecualizador) - Cascade timing
-- **o** (Tinta Derramándose) - Filters
-- **p** (Galaxia) - Orbital mechanics
-- **w** (Lava Flow) - Complex gradients
-- **y** (Nebula) - Particle system
-- **aa** (Möbius Strip) - Advanced 3D
-- **ae** (Network Graph) - Force-directed
-- **ai** (Clock Tower) - Gear mechanics
-
-**Mediciones por animación**:
-```
-✅ Load Time (ms)
-✅ FPS durante ejecución
-✅ Memory Usage (MB)
-✅ Interaction Response Time (ms)
-```
-
-### 2. Memory Leak Detection
-
-Prueba:
-- Carga y ejecuta animación 5 veces
-- Mide memoria inicial vs. final
-- Detecta si hay crecimiento sospechoso
-
-**Resultado**:
-- ✅ PASS: <5% crecimiento de memoria
-- ⚠️ WARN: 5-20% crecimiento
-- ❌ FAIL: >20% crecimiento (probable leak)
-
-**Si detecta leak**:
-```javascript
-// Revisar en estas áreas:
-1. setInterval() sin clearInterval()
-2. Event listeners sin removeEventListener()
-3. DOM nodes sin cleanup
-4. Timers sin cancelación
-```
-
-### 3. Simultaneous Animation Performance
-
-Prueba ejecutar 5 animaciones simultáneamente:
-- Mide FPS baseline (sin animaciones)
-- Mide FPS con 5 animaciones simultáneas
-- Calcula degradación porcentual
-
-**Thresholds**:
-- ✅ <10%: Excelente
-- ⚠️ 10-25%: Aceptable
-- 🐢 25-50%: Noticiable
-- ❌ >50%: Crítico
-
----
-
-## 🎯 Interpretación de Resultados
-
-### Ejemplo de Salida
-
-```
-📊 RESULTADOS DE PERFORMANCE TESTS
-=====================================================
-
-⚡ RESUMEN:
-  • FPS Promedio: 58
-  • Memoria Promedio: 28.5MB
-  • Tests Ejecutados: 15
-
-📈 DETALLES POR ANIMACIÓN:
-----------------------------------------------------
-✅ animacion-A
-   Load: 45.32ms | FPS: 60 | Memory: 22MB
-   Status: PASS - 60+ FPS
-
-✅ animacion-B
-   Load: 38.21ms | FPS: 58 | Memory: 26MB
-   Status: PASS - 60+ FPS
-
-⚠️ animacion-K
-   Load: 120.45ms | FPS: 45 | Memory: 35MB
-   Status: WARN - 30-50 FPS
-
-🧠 MEMORY LEAK TEST:
-   PASS - No Memory Leak Detected
-   Memory stable (+2.15%)
-
-⚙️ SIMULTANEOUS ANIMATIONS (5):
-   FPS Degradation: 8%
-   PASS - Good Multi-Animation Performance
-```
-
-### Qué significan los estados
-
-| Estado | Significado | Acción |
-|--------|------------|--------|
-| ✅ PASS - 60+ FPS | Excelente | Mantener |
-| ✅ PASS - 50-59 FPS | Muy bueno | Mantener |
-| ⚠️ WARN - 30-50 FPS | Aceptable | Monitorear |
-| 🐢 SLOW - <30 FPS | Crítico | Optimizar |
-| ❌ FAIL | Error en medición | Revisar |
+No hay una tabla de resultados aquí: los FPS dependen del equipo y del navegador, así que los que valen son
+los que acabas de medir. Se guardan con «Exportar HTML» o «Exportar JSON».
 
 ---
 
@@ -273,25 +125,6 @@ Prueba ejecutar 5 animaciones simultáneamente:
    - Minificar CSS/JS
    - Comprimir imágenes
    - Usar CSS en lugar de imágenes donde sea posible
-
----
-
-## 📈 Benchmarks Actuales
-
-Basado en tests ejecutados:
-
-| Animación | FPS | Memory | Load Time | Status |
-|-----------|-----|--------|-----------|--------|
-| A (3D) | 60 | 22MB | 45ms | ✅ |
-| B (Physics) | 58 | 26MB | 38ms | ✅ |
-| D (3D Cube) | 59 | 24MB | 42ms | ✅ |
-| F (SVG Morph) | 55 | 28MB | 65ms | ✅ |
-| K (Cascade) | 45 | 35MB | 120ms | ⚠️ |
-| P (Galaxy) | 52 | 32MB | 110ms | ✅ |
-| Y (Nebula) | 48 | 38MB | 135ms | ⚠️ |
-| AA (Möbius) | 51 | 30MB | 95ms | ✅ |
-
-**Promedio Global**: 54 FPS, 30MB memory
 
 ---
 
@@ -362,38 +195,6 @@ function animate() {
 
 ---
 
-## 📊 Dashboard de Métricas
-
-**Crear dashboard** (futuro):
-```html
-<!-- Mostrar métricas en tiempo real -->
-<div class="metrics-dashboard">
-  <div>FPS: 60 ✅</div>
-  <div>Memory: 28MB ✅</div>
-  <div>Simultaneous: 8% drop ✅</div>
-</div>
-```
-
----
-
-## 🔄 Continuous Performance Monitoring
-
-**Integrar en CI/CD**:
-```yaml
-# .github/workflows/performance.yml
-- name: Performance Tests
-  run: |
-    cd tests
-    npm run perf
-```
-
-**Resultados**:
-- Se ejecuta en cada push
-- Compara con baseline anterior
-- Alerta si hay regresión >5%
-
----
-
 ## 📚 Recursos
 
 - [Web.dev Performance](https://web.dev/performance/)
@@ -402,6 +203,5 @@ function animate() {
 
 ---
 
-**Última actualización**: 2026-09-24  
-**Status**: ✅ Producción-ready  
-**Target**: 60 FPS, <30MB memory
+**Última actualización**: 2026-12-23  
+**Objetivo**: 60 FPS

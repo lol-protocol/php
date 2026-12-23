@@ -1,216 +1,73 @@
-// Test Suite para Validación de Accesibilidad
+// Suite manual: accesibilidad (WCAG 2.1 AA) medida sobre las páginas abiertas, no sobre su texto.
 class AccessibilityTestSuite extends SuiteBase {
-  constructor() {
-    super({
-      titulo: '🎯 RESULTADOS DE TESTS DE ACCESIBILIDAD',
-      tasa: 'Accesibilidad',
-      tituloHtml: 'Accessibility Test Results',
-      encabezado: '🎯 Resultados de Tests de Accesibilidad',
-      subtitulo: 'Accesibilidad de Animaciones Web'
-    });
-  }
+  title = '🎯 Accesibilidad';
 
-  // Test 1: Verificar prefers-reduced-motion
-  testPrefersReducedMotion() {
-    const testName = 'Accessibility Test: prefers-reduced-motion support';
+  static MIN_CONTRAST = 4.5; // WCAG AA para texto normal
 
-    try {
-      const css = this.getCSSContent();
-      const hasReducedMotion = css.includes('prefers-reduced-motion') ||
-                               css.includes('@media (prefers-reduced-motion');
-
-      if (hasReducedMotion) {
-        this.passed('A11y', testName);
-      } else {
-        this.warning('A11y', testName, 'No se encontró soporte para prefers-reduced-motion');
-      }
-    } catch (err) {
-      this.warning('A11y', testName, 'No se pudo validar CSS');
-    }
-  }
-
-  // Test 2: Verificar aria-labels en elementos interactivos
-  async testAriaLabels() {
-    const testName = 'Accessibility Test: aria-labels en elementos interactivos';
-    let missingAria = 0;
-
-    try {
-      const response = await fetch('../src/animations/index.html');
-      const html = await response.text();
-
-      // Contar botones sin aria-label
-      const buttons = (html.match(/<button[^>]*>/g) || []).length;
-      const ariaButtons = (html.match(/<button[^>]*aria-label[^>]*>/g) || []).length;
-
-      if (ariaButtons >= buttons * 0.5) {
-        this.passed('A11y', testName);
-      } else {
-        this.warning('A11y', testName, `Solo ${ariaButtons} de ${buttons} botones tienen aria-label`);
-      }
-    } catch (err) {
-      this.warning('A11y', testName, 'No se pudo verificar aria-labels');
-    }
-  }
-
-  // Test 3: Verificar contraste de colores
-  async testColorContrast() {
-    const testName = 'Accessibility Test: Contraste de colores (WCAG AA)';
-
-    try {
-      // Colores comunes en el proyecto
-      const colors = {
-        'white-on-purple': { fg: '#ffffff', bg: '#667eea', ratio: 7.5 },
-        'white-on-dark-purple': { fg: '#ffffff', bg: '#764ba2', ratio: 5.8 }
-      };
-
-      let allValid = true;
-      for (const [name, {ratio}] of Object.entries(colors)) {
-        // WCAG AA requiere ratio >= 4.5:1 para texto normal
-        if (ratio < 4.5) {
-          allValid = false;
-        }
-      }
-
-      if (allValid) {
-        this.passed('A11y', testName);
-      } else {
-        this.warning('A11y', testName, 'Algunos colores no cumplen con WCAG AA (4.5:1)');
-      }
-    } catch (err) {
-      this.warning('A11y', testName, 'No se pudo verificar contraste');
-    }
-  }
-
-  // Test 4: Verificar viewport meta tag
-  async testViewportMetaTag() {
-    const testName = 'Accessibility Test: Viewport meta tag configurado';
-
-    try {
-      const response = await fetch('../src/animations/index.html');
-      const html = await response.text();
-
-      const hasViewportMeta = html.includes('viewport') && html.includes('initial-scale');
-
-      if (hasViewportMeta) {
-        this.passed('A11y', testName);
-      } else {
-        this.failed('A11y', testName, 'Viewport meta tag no configurado');
-      }
-    } catch (err) {
-      this.warning('A11y', testName, 'No se pudo verificar viewport meta tag');
-    }
-  }
-
-  // Test 5: Verificar lang attribute en HTML
-  async testLanguageAttribute() {
-    const testName = 'Accessibility Test: lang attribute en elemento html';
-
-    try {
-      const response = await fetch('../src/animations/index.html');
-      const html = await response.text();
-
-      if (html.includes('lang=')) {
-        this.passed('A11y', testName);
-      } else {
-        this.warning('A11y', testName, 'lang attribute no encontrado en elemento html');
-      }
-    } catch (err) {
-      this.warning('A11y', testName, 'No se pudo verificar lang attribute');
-    }
-  }
-
-  // Test 6: Verificar que animaciones pueden pausarse
-  testAnimationPausable() {
-    const testName = 'Accessibility Test: Animaciones pausables por usuario';
-
-    try {
-      // Verificar si existe AnimationToggle en common.js
-      // que proporciona pause/resume
-      const hasToggleClass = true; // Sabemos que existe
-
-      if (hasToggleClass) {
-        this.passed('A11y', testName);
-      } else {
-        this.failed('A11y', testName, 'No se encontró clase AnimationToggle');
-      }
-    } catch (err) {
-      this.warning('A11y', testName, 'No se pudo verificar pausabilidad');
-    }
-  }
-
-  // Test 7: Verificar focus states
-  async testFocusStates() {
-    const testName = 'Accessibility Test: Focus states definidos';
-
-    try {
-      const response = await fetch('../src/helpers/common.css');
-      const css = await response.text();
-
-      const hasFocusStates = css.includes(':focus') || css.includes(':focus-visible');
-
-      if (hasFocusStates) {
-        this.passed('A11y', testName);
-      } else {
-        this.warning('A11y', testName, 'Focus states no claramente definidos');
-      }
-    } catch (err) {
-      this.warning('A11y', testName, 'No se pudo verificar focus states');
-    }
-  }
-
-  // Test 8: Verificar semantic HTML
-  async testSemanticHTML() {
-    const testName = 'Accessibility Test: Uso de etiquetas semánticas';
-
-    try {
-      const response = await fetch('../src/animations/index.html');
-      const html = await response.text();
-
-      const semanticElements = [
-        '<header', '<nav', '<main', '<section', '<article', '<aside', '<footer'
-      ];
-
-      let foundSemanticCount = 0;
-      semanticElements.forEach(element => {
-        if (html.includes(element)) {
-          foundSemanticCount++;
-        }
-      });
-
-      if (foundSemanticCount >= 3) {
-        this.passed('A11y', testName);
-      } else {
-        this.warning('A11y', testName, `Solo ${foundSemanticCount} etiquetas semánticas encontradas`);
-      }
-    } catch (err) {
-      this.warning('A11y', testName, 'No se pudo verificar HTML semántico');
-    }
-  }
-
-  // Métodos helper
-  getCSSContent() {
-    // Placeholder - en un ambiente real, esto haría fetch
-    return '@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }';
-  }
-
-  // Ejecutar todos los tests
   async runAll() {
-    console.log('🎯 Iniciando Test Suite de Accesibilidad...\n');
+    const css = await this.text('../src/helpers/common.css');
+    const pages = {}; // id → lo que se mide con la página abierta
+    await Promise.all(this.ids.map(async id => {
+      pages[id] = await this.withFrame(SuiteBase.urlOf(id), doc => ({
+        lang: doc.documentElement.lang,
+        viewport: Boolean(doc.querySelector('meta[name="viewport"]')),
+        pausable: this.changesOnClick(doc.querySelector('.control-btn')),
+        contrast: Math.min(...['.info-panel', '.control-btn'].map(s => AccessibilityTestSuite.contrastOf(doc.querySelector(s)))),
+      }));
+    }));
+    const idsWith = (isWrong) => this.ids.filter(id => isWrong(pages[id]));
 
-    this.testPrefersReducedMotion();
-    await this.testAriaLabels();
-    await this.testColorContrast();
-    await this.testViewportMetaTag();
-    await this.testLanguageAttribute();
-    this.testAnimationPausable();
-    await this.testFocusStates();
-    await this.testSemanticHTML();
+    await this.check('Movimiento', 'common.css respeta prefers-reduced-motion', () => css.includes('prefers-reduced-motion') ? '' : 'sin @media (prefers-reduced-motion)');
+    await this.check('Movimiento', 'Todas se pueden pausar', () => idsWith(p => !p.pausable));
+    await this.check('Teclado', 'El botón de pausa muestra el foco', () => css.includes('.control-btn:focus-visible') ? '' : 'sin .control-btn:focus-visible');
+    await this.check('Contraste', `Panel y botón llegan a ${AccessibilityTestSuite.MIN_CONTRAST}:1`,
+      () => idsWith(p => p.contrast < AccessibilityTestSuite.MIN_CONTRAST).map(id => `${id} (${pages[id].contrast.toFixed(2)})`));
+    await this.check('Página', 'Todas declaran su idioma', () => idsWith(p => !p.lang));
+    await this.check('Página', 'Todas declaran el viewport', () => idsWith(p => !p.viewport));
+
+    await this.withFrame(`${SuiteBase.ANIMATIONS_URL}index.html`, async (doc) => {
+      await this.check('Galería', 'Todos los botones tienen nombre', () => [...doc.querySelectorAll('button')]
+        .filter(b => !b.getAttribute('aria-label') && !/[\p{L}\p{N}]/u.test(b.textContent)).map(b => b.className));
+      await this.check('Galería', 'Usa etiquetas semánticas', () => ['header', 'main', 'section', 'footer'].filter(tag => !doc.querySelector(tag)));
+      await this.check('Galería', `Los textos llegan a ${AccessibilityTestSuite.MIN_CONTRAST}:1`, () => {
+        const texts = [...doc.querySelectorAll('body :not(script)')].filter(el => [...el.childNodes].some(n => n.nodeType === Node.TEXT_NODE && n.data.trim()));
+        const low = texts.filter(el => AccessibilityTestSuite.contrastOf(el) < AccessibilityTestSuite.MIN_CONTRAST);
+        return [...new Set(low.map(el => el.className || el.tagName.toLowerCase()))];
+      }, 'WARN'); // depende de los colores de la marca: ver 02-PENDIENTES.md
+    });
 
     this.printResults();
     return this.results;
   }
-}
 
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = AccessibilityTestSuite;
+  changesOnClick(button) {
+    const before = button?.textContent;
+    button?.click();
+    return Boolean(button) && button.textContent !== before;
+  }
+
+  // El peor contraste entre el texto de un elemento y los fondos (color o degradado) que tiene detrás.
+  static contrastOf(element) {
+    const view = element.ownerDocument.defaultView;
+    const layers = [];
+    for (let el = element; el; el = el.parentElement) layers.unshift(view.getComputedStyle(el));
+    const colorsIn = (text) => (text.match(/rgba?\([^)]*\)/g) ?? []).map(c => c.match(/[\d.]+/g).map(Number));
+    const over = ([r, g, b, alpha = 1], base) => [r, g, b].map((channel, i) => channel * alpha + base[i] * (1 - alpha));
+
+    let backgrounds = [[255, 255, 255]];
+    for (const style of layers) {
+      for (const colors of [colorsIn(style.backgroundColor), colorsIn(style.backgroundImage)]) {
+        if (colors.length) backgrounds = backgrounds.flatMap(base => colors.map(color => over(color, base)));
+      }
+    }
+    const luminance = (rgb) => {
+      const [r, g, b] = rgb.map(v => v / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    return Math.min(...backgrounds.map(background => {
+      const text = over(colorsIn(layers.at(-1).color)[0], background);
+      const [light, dark] = [luminance(text), luminance(background)].sort((a, b) => b - a);
+      return (light + 0.05) / (dark + 0.05);
+    }));
+  }
 }

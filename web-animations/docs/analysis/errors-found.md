@@ -1,7 +1,7 @@
 # Errores encontrados y su estado
 
 Dos revisiones del código de las animaciones y de `common.js`, verificadas contra el código actual y abriendo cada
-página en Chromium (`npm test` en `web-animations/`, 2026-09-25). **Ninguno sigue abierto**: cada uno quedó arreglado,
+página en Chromium (`npm test` en `web-animations/`, 2026-09-25). **Ninguno de los de estas dos revisiones sigue abierto** (los siguientes están en `../../01-CAMBIOS.md`): cada uno quedó arreglado,
 no era un error, o describía un archivo que ninguna página cargaba y se movió a `_Garbage/`.
 
 ## Revisión de la refactorización DRY (fase 2)
@@ -27,6 +27,6 @@ abortaban al cargar porque `super([], true)` ejecutaba `querySelectorAll([])`. A
 | 11, 16, 18 | `animacion-aj.js`: `HourglassToggle` propio, con un intervalo global sin limpiar y la lógica del botón duplicada | Arreglado: hoy usa `ParticleEmitterToggle`, de `common.js` |
 | 17 | `animacion-b.js`: el listener de `resize` no se quita | No es una fuga: vive lo mismo que la página |
 
-Lo que queda como regla: cada animación toma sus elementos con una validación (`if (!container) return;`) y usa
-`AnimationToggle` en vez de un alternador propio; ver [`../guides/modulos.md`](../guides/modulos.md).
-`tests/smoke.mjs` abre cada página y falla si alguna da error al cargar.
+Lo que queda como regla: cada animación toma sus elementos con `requireElement(selector)` (avisa en la consola si falta) y usa
+`AnimationToggle` en vez de un alternador propio; ver [`../guides/modules.md`](../guides/modules.md).
+`tests/smoke.mjs` abre cada página y falla si alguna da error al cargar, y `tests/animation-motion.mjs` si no se ve nada moverse.

@@ -25,7 +25,7 @@ web-animations/
 │   │   ├── index.html                 Galería (marcado nada más: ~80 líneas)
 │   │   ├── gallery.css                Estilos exclusivos de la galería
 │   │   ├── gallery-controller.js      Busca/filtra las 36 animaciones y arma las tarjetas
-│   │   ├── dashboard-interactive.js   Modal de detalles y «Copiar iframe»
+│   │   ├── gallery-modal.js           Modal de detalles y «Copiar iframe»
 │   │   └── animacion-<id>.{html,css,js}
 │   └── helpers/
 │       ├── common.css                 GENERADO (bin/build-common-css.js) — variables, clases base y keyframes
@@ -47,15 +47,18 @@ web-animations/
 │   │                                  tampoco al achicar o agrandar la ventana
 │   ├── matrix-rain.mjs                Test automático: la lluvia de código de R cae por todo el ancho y sin pisarse
 │   ├── physics-object.mjs             Test automático: PhysicsObject (ceros, modos clamp y reflect, bordes de la ventana)
-│   ├── toggles-y-red.mjs              Test automático: alternadores (un solo callback al reanudar), red radial con los
+│   ├── common-helpers.mjs             Test automático: alternadores (un solo callback al reanudar), red radial con los
 │   │                                  anillos cerrados, la plantilla de secuencias junto a common.js y AnimationManager
 │   │                                  que en pausa no pide cuadros
-│   ├── dashboard-modal.mjs            Test automático: el modal de la galería (cierre con ×, fondo y Escape; diálogo
+│   ├── gallery-modal.mjs              Test automático: el modal de la galería (cierre con ×, fondo y Escape; diálogo
 │   │                                  accesible con el foco dentro; «Copiar iframe»)
 │   ├── gallery-controls.mjs           Test automático: filtros, búsqueda, enlaces del modal y código copiado
-│   ├── pause-freezes.mjs              Test automático: «Pausar» congela por completo las 36 animaciones
-│   └── index.html                     Tests manuales en navegador: validación,
-│                                      accesibilidad y rendimiento
+│   ├── animation-motion.mjs           Test automático: las 36 animaciones se ven moverse y «Pausar» las congela enteras
+│   ├── manual-suites.mjs              Test automático: ejecuta las suites manuales desde sus botones
+│   ├── support.mjs                    Lo que comparten los tests automáticos (rutas, Chromium, informe)
+│   ├── index.html                     Página de las suites manuales: validación, accesibilidad y rendimiento
+│   ├── suite-base.js                  Base común de esas suites (SuiteBase)
+│   └── manual-suites.css              Estilos de su página y de los informes
 ├── docs/
 │   ├── guides/                        Patrones DRY y módulos compartidos
 │   ├── analysis/                      Reportes de errores y su estado actual
@@ -118,13 +121,13 @@ npm ci
 npm test
 ```
 
-`npm test` corre diez chequeos y falla si alguno falla. Primero `node
+`npm test` corre doce chequeos y falla si alguno falla. Primero `node
 bin/build-common.js --comprobar` y `node bin/build-common-css.js --comprobar` (sin navegador):
 que `common.js` y `common.css` estén al día con sus módulos en `src/helpers/common/`. Después
 `tests/gallery-metadata.mjs` (sin navegador): cada animación se nombra en tres
 lugares, la tarjeta de la galería (`data/catalog.js`), la propia página (su `<title>`,
 su encabezado y su descripción) y la tabla de más abajo, y los tres tienen que
-hablar de la misma animación; además, la dificultad de cada tarjeta tiene que
+llamarla igual; además, la dificultad de cada tarjeta tiene que
 tener color en el modal de detalles. Después `tests/smoke.mjs` abre las 37
 páginas en Chromium y falla si alguna tiene un error de JavaScript, un recurso
 que no carga, `common.css`/`common.js` sin aplicar, o un botón de pausa que no
@@ -136,20 +139,21 @@ de una pared; lo repite al achicar y al agrandar la ventana, porque los bordes s
 su tamaño. `tests/matrix-rain.mjs` comprueba que la lluvia de código (R) cae por todo el ancho y sin
 pisarse. `tests/physics-object.mjs` prueba `PhysicsObject` en una página
 mínima: que un `0` pasado como configuración se respete, los dos modos de rebote y que
-los bordes por defecto sean los de la ventana. `tests/toggles-y-red.mjs` fija que
+los bordes por defecto sean los de la ventana. `tests/common-helpers.mjs` fija que
 `SequenceToggle` y `ParticleEmitterToggle` hagan una sola cosa al reanudar con `toggle()`,
 que `createRadialWeb` cierre cada anillo y que el código de la plantilla `jsSequenceAnimation`
-se cargue junto a `common.js`. `tests/dashboard-modal.mjs` abre el modal de detalles
+se cargue junto a `common.js`. `tests/gallery-modal.mjs` abre el modal de detalles
 de la galería y comprueba que se cierre con la ×, con el fondo y con Escape, que sea un diálogo
 accesible (`role`, `aria-modal`, foco dentro, Tab que da la vuelta y foco de vuelta al cerrar) y
 que «Copiar iframe» avise de que copió. `tests/gallery-controls.mjs` prueba el resto de la
 galería: que cada filtro muestre lo suyo y deje marcado solo su botón, que toda categoría tenga
 botón, que la búsqueda no exija tildes, que los enlaces del modal existan y que el código que
-copia 📋 funcione pegado en otra página. Por último `tests/pause-freezes.mjs` pausa las 36
-animaciones y falla si algo sigue moviéndose, aparece o se borra. `AnimationManager` en pausa ya no pide cuadros. Corre en CI en cada push.
+copia 📋 funcione pegado en otra página. `tests/animation-motion.mjs` falla si en
+alguna de las 36 no se ve nada en movimiento, y si al pausarla algo sigue moviéndose, aparece o se
+borra. Por último `tests/manual-suites.mjs` ejecuta las suites manuales. Todo corre en CI en cada push.
 
-`tests/index.html` tiene además suites manuales (validación, accesibilidad
-WCAG 2.1 AA, rendimiento) — ver [`tests/README.md`](tests/README.md).
+`tests/index.html` es la página de esas suites manuales (validación, accesibilidad WCAG 2.1 AA y
+rendimiento) — ver [`tests/README.md`](tests/README.md).
 
 ## Animaciones
 
@@ -161,7 +165,7 @@ WCAG 2.1 AA, rendimiento) — ver [`tests/README.md`](tests/README.md).
 |  | D | Cubo 3D | 3D |
 |  | E | Pirámide Construyéndose | Patrones |
 |  | F | Polígono Morphing | Patrones |
-|  | G | Lluvia Partículas | Física |
+|  | G | Lluvia de Partículas | Física |
 |  | H | Hoja Cayendo | Física |
 |  | I | Péndulo | Mecánico |
 |  | J | Bola Rodando por Laberinto | Movimiento |
@@ -177,11 +181,11 @@ WCAG 2.1 AA, rendimiento) — ver [`tests/README.md`](tests/README.md).
 |  | T | Engranajes Rotando | Mecánico |
 |  | U | Reloj Analógico Animado | Mecánico |
 |  | V | Brújula Girando | Mecánico |
-| Extended | W | Onda Gravitacional | Efectos |
+| Extendidas | W | Onda Gravitacional | Efectos |
 |  | X | Rayos Fractal | Patrones |
 |  | Y | Patrón Hexagonal | Patrones |
 |  | Z | Zoom Infinito | Efectos |
-| Complex | AA | Prisma de Luz | Efectos |
+| Complejas | AA | Prisma de Luz | Efectos |
 |  | AB | Engranajes Giratorios | Mecánico |
 |  | AC | Nebulosa Estelar | Efectos |
 |  | AD | Espejos Recursivos | 3D |
@@ -190,7 +194,7 @@ WCAG 2.1 AA, rendimiento) — ver [`tests/README.md`](tests/README.md).
 |  | AG | ADN Helicoidal | 3D |
 |  | AH | Lluvia de Estrellas | Efectos |
 |  | AI | Telaraña Oscilante | Efectos |
-|  | AJ | Arena Cayendo | Física |
+|  | AJ | Reloj de Arena | Física |
 
 Respetan `prefers-reduced-motion`: con esa preferencia activa, las
 animaciones se reducen a un solo ciclo casi instantáneo.

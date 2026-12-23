@@ -1,6 +1,3 @@
-
-
-
 .pendulum-container {
     width: 400px;
     height: 400px;
@@ -26,6 +23,7 @@
     background: #333;
     top: 60px;
     left: 50%;
+    margin-left: -2px;
     transform-origin: top center;
     animation: swing 2s ease-in-out infinite;
 }
@@ -36,14 +34,13 @@
     height: 60px;
     background: radial-gradient(circle at 35% 35%, var(--color-7), var(--color-8));
     border-radius: 50%;
-    bottom: 100px;
+    bottom: -30px;
     left: 50%;
     transform: translateX(-50%);
     box-shadow: var(--shadow-md);
 }
 
 @keyframes swing {
-    0%, 100% { transform: rotateZ(0deg); }
-    50% { transform: rotateZ(45deg); }
+    0%, 100% { transform: rotateZ(-35deg); }
+    50% { transform: rotateZ(35deg); }
 }
-

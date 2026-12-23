@@ -8,7 +8,8 @@ Galería de demostración de 36 animaciones en HTML, CSS y JS puro, sin framewor
 servidor, sin build de producción: lo que está en `src/` es exactamente lo que carga el navegador.
 
 ## Stack y reglas
-- JavaScript clásico con módulos ES nativos (`type: module` en `package.json`), sin TypeScript.
+- Las páginas usan `<script>` clásicos con variables globales, no módulos ES: así se abren con doble clic
+  (`file://`). `bin/` y `tests/*.mjs` sí son módulos ES de Node. Sin TypeScript.
 - Node solo para herramientas de desarrollo: los dos `bin/build-common*.js` (generan los artefactos
   compartidos) y las pruebas (`node --test` no se usa; son scripts sueltos con `node archivo.mjs`,
   más Playwright para abrir páginas reales en Chromium).
@@ -19,7 +20,7 @@ servidor, sin build de producción: lo que está en `src/` es exactamente lo que
 
 ## Arquitectura
 - `src/animations/`: las 36 páginas (`animacion-a.html` … `animacion-aj.html`), su `index.html`
-  (galería), `gallery-controller.js` (filtros y render de la galería) y `dashboard-interactive.js`
+  (galería), `gallery-controller.js` (filtros y render de la galería) y `gallery-modal.js`
   (modal de detalles y «Copiar iframe»). Los metadatos de las 36 para la galería están en
   `data/catalog.js`, no en esta carpeta.
 - `src/helpers/common.js` y `src/helpers/common.css`: artefactos **generados**, no se editan a mano.
@@ -28,16 +29,17 @@ servidor, sin build de producción: lo que está en `src/` es exactamente lo que
   script generador, nunca el artefacto directamente.
 - `src/helpers/animation-templates.js`: plantillas compartidas que no entraron en el reparto anterior.
 - `tests/`: `gallery-metadata.mjs`, `smoke.mjs`, `particles-in-bounds.mjs`, `matrix-rain.mjs`, `physics-object.mjs`,
-  `toggles-y-red.mjs`, `dashboard-modal.mjs`, `gallery-controls.mjs` y `pause-freezes.mjs` corren en CI. `accessibility-tests.js`,
-  `animation-validation.js` y `performance-tests.js` (más `tests/index.html`) son manuales: se abren
-  en el navegador a mano, no corren en CI (ver `02-PENDIENTES.md`).
+  `common-helpers.mjs`, `gallery-modal.mjs`, `gallery-controls.mjs`, `animation-motion.mjs` y
+  `manual-suites.mjs` corren en CI; lo que comparten está en `support.mjs`. `animation-validation.js`,
+  `accessibility-tests.js` y `performance-tests.js` son las suites manuales de `tests/index.html`:
+  heredan de `SuiteBase` (`suite-base.js`) y `manual-suites.mjs` comprueba que funcionan.
 - `manifiesto.tsv`: un renglón por archivo versionado, generado por `.github/scripts/manifiesto.py`
   (compartido por todo el monorepo). La columna `descripcion` la escribe una persona (o tú) y el
   script la conserva entre regeneraciones; el resto lo recalcula siempre. Nunca la edites a mano
   durante un conflicto de git: resuelve los demás archivos, y para esta corre de nuevo el script.
 
 ## Decisiones a respetar
-- No tocar los 36 `animacion-<id>.*` al modularizar: solo lo compartido. Fue una decisión explícita
+- Al modularizar, los 36 `animacion-<id>.*` no se tocan: solo lo compartido (los errores sí se arreglan en ellos). Fue una decisión explícita
   de la persona (no inventar un alcance más amplio).
 - Patrón para modularizar sin romper consumidores: partir el código fuente en módulos de una sola
   responsabilidad bajo `<nombre>/`, y un `bin/build-<nombre>.js` que los concatena de vuelta al mismo

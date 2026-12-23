@@ -8,10 +8,11 @@ Prioridad: 🔴 alta · 🟡 media · 🟢 baja.
 - 🟢 Falta decidir si `vps-setup/` debe servir esta carpeta; hoy no la menciona, y esta galería
   tampoco aparece en ningún otro lugar del repo con una URL pública.
 
-## 🟡 Las 3 suites de pruebas manuales no corren en CI
-`tests/accessibility-tests.js`, `tests/animation-validation.js` y `tests/performance-tests.js`
-(810 LOC en total, con `tests/suite-base.js`) más `tests/index.html` (458 LOC) se abren a mano en el navegador. Automatizarlas
-no se pidió todavía; si se hace, que sea en un PR aparte, sin mezclarlo con lo demás de esta lista.
+## 🟡 Contraste de la galería
+Con los colores actuales, varios textos de `src/animations/index.html` no llegan al mínimo de 4,5:1 (WCAG AA):
+blanco sobre `#667eea` da 3,66, los filtros 2,76 y la insignia de dificultad del modal 2,16. Arreglarlo cambia los
+colores de la marca (por ejemplo, oscurecer `--accent` en `gallery.css`), así que lo decides tú. La suite de
+accesibilidad lo muestra como aviso.
 
 ## 🟢 Cobertura de pruebas
 Unas 10-12 `animacion-<id>.js` con lógica propia (no solo `AnimationToggle` básico) no están

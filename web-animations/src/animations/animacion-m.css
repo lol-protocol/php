@@ -1,6 +1,3 @@
-
-
-
 .grid-container {
     display: grid;
     grid-template-columns: repeat(10, 30px);
@@ -15,13 +12,7 @@
     height: 10px;
     background: radial-gradient(circle at 35% 35%, var(--color-7), var(--color-8));
     border-radius: 50%;
-    box-shadow: 0 2px var(--radius) rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
-.dot:nth-child(n) { animation: waveDot 2s ease-in-out infinite; }
-
-@keyframes waveDot {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
-}
-
+.dot:nth-child(n) { animation: bounce 2s ease-in-out infinite; }

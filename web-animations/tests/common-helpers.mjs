@@ -5,21 +5,17 @@
 //  - el código que genera jsSequenceAnimation se carga junto a common.js (no vuelve a declarar SequenceToggle);
 //  - la página que genera htmlBase enlaza archivos que existen, y ManagerToggle pausa y reanuda su AnimationManager;
 //  - AnimationManager en pausa no actualiza ni pide cuadros, y al reanudar retoma; stop() permite volver a arrancar.
-import { chromium } from 'playwright';
+import { ANIMACIONES, HELPERS, Informe, abrirNavegador } from './support.mjs';
 import { existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
-const helpers = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'helpers');
-
-// CHROMIUM = un Chromium ya instalado (los contenedores de la nube traen otra version que la que baja Playwright).
-const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+const browser = await abrirNavegador();
 const page = await browser.newPage();
-const errores = [];
-page.on('pageerror', err => errores.push(`JS: ${err.message}`));
+const informe = new Informe();
+informe.vigilar(page);
 await page.setContent('<button>Pausar/Reanudar</button><svg id="web"></svg>');
-await page.addScriptTag({ path: join(helpers, 'common.js') });
-await page.addScriptTag({ path: join(helpers, 'animation-templates.js') });
+await page.addScriptTag({ path: join(HELPERS, 'common.js') });
+await page.addScriptTag({ path: join(HELPERS, 'animation-templates.js') });
 
 const medido = await page.evaluate(async () => {
     const r = {};
@@ -74,6 +70,10 @@ const medido = await page.evaluate(async () => {
     r.gestor = [];
     for (const accion of ['toggle', 'toggle', 'pause', 'resume']) { conGestor[accion](); r.gestor.push(gestionado.isRunning); }
 
+    r.cascada = [generateCascadeDelay(0), generateCascadeDelay(2), generateCascadeDelay(2, 0.5)];
+    r.requerido = requireElement('#web') === svg;
+    try { requireElement('#no-existe'); } catch (error) { r.faltante = error.message; }
+
     // AnimationManager: se cuentan las actualizaciones y los pedidos de cuadro.
     const cuadro = () => new Promise(listo => setTimeout(listo, 60));
     let pedidos = 0;
@@ -106,27 +106,24 @@ const medido = await page.evaluate(async () => {
 
 await browser.close();
 
-const problemas = [...errores];
-const igual = (cosa, obtenido, esperado) => {
-    if (JSON.stringify(obtenido) !== JSON.stringify(esperado)) problemas.push(`${cosa}: ${JSON.stringify(obtenido)} en vez de ${JSON.stringify(esperado)}`);
-};
-igual('callback al pausar', medido.alPausar, 0);
-igual('callback al reanudar con toggle()', medido.alReanudar, 1);
-igual('callback al reanudar con resume()', medido.conResume, 1);
-igual('temporizador tras pausar', medido.temporizadorTrasPausa, null);
-igual('emisores al reanudar con toggle()', medido.emisoresAlReanudar, 1);
-igual('líneas de 3 capas de 6 puntos', medido.lineas, 18 + 2 * 6);
-igual('el anillo se cierra', medido.cierraElAnillo, true);
-igual('la plantilla no declara SequenceToggle', medido.plantilla.declaraLaClase, false);
-igual('la plantilla corre su función una vez al cargarse', medido.plantilla.construyo, 1);
-igual('enlaces rotos en la página de htmlBase', medido.enlaces.filter(e => !existsSync(join(helpers, '..', 'animations', e))), []);
-igual('ManagerToggle pausa y reanuda su AnimationManager', medido.gestor, [false, true, false, true]);
-igual('AnimationManager corre', medido.corriendo, true);
-igual('AnimationManager en pausa no actualiza ni pide cuadros', medido.enPausa, { actualizaciones: 0, pedidos: 0 });
-igual('AnimationManager reanuda', medido.reanuda, true);
-igual('stop() detiene', medido.stopPara, true);
-igual('start() tras stop() arranca de nuevo', medido.arrancaDeNuevo, true);
+informe.igual('callback al pausar', medido.alPausar, 0);
+informe.igual('callback al reanudar con toggle()', medido.alReanudar, 1);
+informe.igual('callback al reanudar con resume()', medido.conResume, 1);
+informe.igual('temporizador tras pausar', medido.temporizadorTrasPausa, null);
+informe.igual('emisores al reanudar con toggle()', medido.emisoresAlReanudar, 1);
+informe.igual('líneas de 3 capas de 6 puntos', medido.lineas, 18 + 2 * 6);
+informe.igual('el anillo se cierra', medido.cierraElAnillo, true);
+informe.igual('la plantilla no declara SequenceToggle', medido.plantilla.declaraLaClase, false);
+informe.igual('la plantilla corre su función una vez al cargarse', medido.plantilla.construyo, 1);
+informe.igual('enlaces rotos en la página de htmlBase', medido.enlaces.filter(e => !existsSync(join(ANIMACIONES, e))), []);
+informe.igual('ManagerToggle pausa y reanuda su AnimationManager', medido.gestor, [false, true, false, true]);
+informe.igual('generateCascadeDelay', medido.cascada, ['0s', '0.2s', '1s']);
+informe.igual('requireElement encuentra el elemento', medido.requerido, true);
+informe.igual('requireElement avisa del que falta', medido.faltante, 'Animation setup failed: #no-existe not found');
+informe.igual('AnimationManager corre', medido.corriendo, true);
+informe.igual('AnimationManager en pausa no actualiza ni pide cuadros', medido.enPausa, { actualizaciones: 0, pedidos: 0 });
+informe.igual('AnimationManager reanuda', medido.reanuda, true);
+informe.igual('stop() detiene', medido.stopPara, true);
+informe.igual('start() tras stop() arranca de nuevo', medido.arrancaDeNuevo, true);
 
-console.log(problemas.length ? '✗ alternadores y red radial' : '✓ alternadores, red radial y plantilla de secuencias');
-problemas.forEach(p => console.log(`    ${p}`));
-process.exit(problemas.length ? 1 : 0);
+informe.terminar('helpers de common.js', 'alternadores, red radial, plantillas y AnimationManager');

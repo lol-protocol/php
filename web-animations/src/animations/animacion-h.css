@@ -1,6 +1,3 @@
-
-
-
 .leaf-container {
     width: 100%;
     height: 600px;
@@ -34,4 +31,3 @@
         transform: translateX(-50%) rotateZ(360deg);
     }
 }
-

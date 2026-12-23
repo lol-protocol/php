@@ -1,10 +1,5 @@
-const container = document.getElementById('particleContainer');
-const colorArray = [Colors.RED.main, Colors.TEAL.main, Colors.YELLOW.main, Colors.GREEN.main, '#c44569'];
-
-if (!container) {
-    console.error('Particle container not found');
-    throw new Error('Animation setup failed: #particleContainer not found');
-}
+const container = requireElement('#particleContainer');
+const particleColors = Object.values(Colors).map(color => color.main);
 
 // Only what is its own: how a particle is born. Gravity, bouncing and drawing come from PhysicsObject,
 // whose x, y are the centre of the circle. It bounces against the window (PhysicsObject's default bounds),
@@ -13,7 +8,7 @@ class Particle extends PhysicsObject {
     constructor() {
         const size = Math.random() * 20 + 5;
         const el = createDiv('particle');
-        el.style.background = colorArray[Math.floor(Math.random() * colorArray.length)];
+        el.style.background = particleColors[Math.floor(Math.random() * particleColors.length)];
         el.style.width = size + 'px';
         el.style.height = size + 'px';
         container.appendChild(el);

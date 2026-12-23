@@ -1,9 +1,4 @@
-const container = document.querySelector('.wave-container');
-
-if (!container) {
-    console.error('Wave container not found');
-    throw new Error('Animation setup failed: .wave-container not found');
-}
+const container = requireElement('.wave-container');
 
 function createWave() {
     const wave = createDiv('wave');
