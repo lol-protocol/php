@@ -55,4 +55,3 @@ function correrComprobarRevisiones(string $filas, string $cabecera = 'idioma,alc
     file_put_contents($archivo, $cabecera . "\n" . $filas);
     return correr(($proyecto ?? RAIZ) . '/bin/comprobar-revisiones.php', [$archivo], $hoy);
 }
-

@@ -236,6 +236,7 @@ Todo se lee de variables de entorno (con PHP-FPM, `env[...]` en el pool):
 | `APP_TIMEZONE` | no (`UTC`) | La zona horaria del negocio, en formato IANA (ej. `America/Argentina/Buenos_Aires`). Define qué día es "hoy" para vencimientos, rangos de fechas y notas de crédito, y se aplica a PHP y a Postgres por igual. |
 | `TASAS_URL` | no (`https://open.er-api.com/v6/latest/USD`) | Solo para `bin/actualizar_tasas.php`: de dónde baja las tasas de cambio (tiene que ser https). Ver «Tasas de cambio». |
 | `TASAS_FUENTE` | no (el host de `TASAS_URL`) | Solo para ese comando: cómo se llama la fuente en las pantallas y en la auditoría. |
+| `RESPALDOS_CARPETA` | no (`datos/dinamicos/respaldos/`) | Dónde dejan y buscan los respaldos `bin/respaldar.php` y `bin/estado.php`. |
 | `APP_ENV` | no | Solo `dev`, en desarrollo. En producción no se define. **Nunca se lee del `.env`.** |
 
 **El archivo `.env`.** Si no hay variables de entorno (por ejemplo, porque el servidor las entrega en un archivo como hace `vps-setup/06_A`, con

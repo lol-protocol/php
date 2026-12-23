@@ -9,6 +9,13 @@
   const { GRADO_MIN, GRADO_MAX } = enNode ? require('./progresiones.js') : raiz.Progresiones;
   const { centrar } = enNode ? require('./voces.js') : raiz.Voces;
 
+  /** Acorta la nota `n` a la mitad de lo que falta para `s` y devuelve el adorno (grado `g`) que llena la otra mitad. */
+  function partirNota(n, s, g, fuerza) {
+    const mitad = (s.inicio - n.inicio) / 2;
+    n.dur = mitad;
+    return { inicio: n.inicio + mitad, dur: mitad, g: g, alt: 0, vel: n.vel * fuerza };
+  }
+
   /** Métodos que generador.js añade al prototipo de Generador. */
   const metodos = {
     /** Variación de un material: adornos, ritmo con puntillo, octava, final distinto. */
@@ -32,13 +39,9 @@
             const s = notas[i + 1];
             out.push(n);
             if (s && Math.abs(s.g - n.g) === 2 && n.dur >= 1 && s.inicio - n.inicio >= 1 && az.prob(0.6)) {
-              const mitad = (s.inicio - n.inicio) / 2;
-              n.dur = mitad;
-              out.push({ inicio: n.inicio + mitad, dur: mitad, g: (n.g + s.g) / 2, alt: 0, vel: n.vel * 0.85 });
+              out.push(partirNota(n, s, (n.g + s.g) / 2, 0.85));
             } else if (s && Math.abs(s.g - n.g) === 0 && n.dur >= 1 && az.prob(0.4)) {
-              const mitad = (s.inicio - n.inicio) / 2;
-              n.dur = mitad;
-              out.push({ inicio: n.inicio + mitad, dur: mitad, g: n.g + 1, alt: 0, vel: n.vel * 0.8 });
+              out.push(partirNota(n, s, n.g + 1, 0.8));
             }
           }
           notas = out;

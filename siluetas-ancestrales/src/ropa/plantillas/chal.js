@@ -2,9 +2,8 @@
 import { suavizar, espejo } from '../../nucleo/trazos.js';
 import { lerp } from '../../nucleo/numeros.js';
 import { yLargo } from './medidas.js';
-import { relleno, parte } from './formas.js';
+import { parte, pliegues, relleno } from './formas.js';
 import { flecos } from './adornos.js';
-import { pliegues } from './formas.js';
 
 export function chal(M, p, k, ctx) {
   const { H, y, cx, w } = M;
@@ -21,6 +20,6 @@ export function chal(M, p, k, ctx) {
     for (const s of [1, -1]) detalles.push(...flecos({ ...M, cx: cx + s * (w.hombro + w.pecho * 0.8) / 2 }, yH + H * 0.006,
       (w.hombro - w.pecho * 0.8) / 2 + 10, k.ribete).slice(0, 6));
   }
-  detalles.push(...pliegues(M, half.slice(2, 9).map(([x, yy]) => [x, yy]), y.hombro + H * 0.04, yH, 3, k.principal, 0.008).map((q) => q));
+  detalles.push(...pliegues(M, half.slice(2, 9), y.hombro + H * 0.04, yH, 3, k.principal, 0.008));
   return { atras: [], partes, detalles };
 }

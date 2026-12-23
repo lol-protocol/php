@@ -26,17 +26,12 @@ trait Solicitudes
      */
     public function solicitudes(array $params = []): string
     {
-        $denegado = $this->exigirMetodo('GET', 'HEAD', 'POST') ?? $this->exigirPropietario(ocultar: false);
-        if ($denegado !== null) {
-            return $denegado;
-        }
-
         $repo = new SolicitudRepository($this->db());
-        if (!$this->esPost()) {
-            return view('genealogy/cuenta/solicitudes', ['solicitudes' => $repo->todas()]);
-        }
-        if (!$this->validateCsrfToken()) {
-            return $this->handleForbidden();
+        $respuesta = $this->exigirMetodo('GET', 'HEAD', 'POST')
+            ?? $this->exigirPropietario(ocultar: false)
+            ?? $this->paginaSinEnviar(static fn(): string => view('genealogy/cuenta/solicitudes', ['solicitudes' => $repo->todas()]));
+        if ($respuesta !== null) {
+            return $respuesta;
         }
 
         $accion = $this->postString('accion', 'cerrar');
@@ -44,18 +39,17 @@ trait Solicitudes
             return $this->accionSobreLaPersona($repo, $accion);
         }
 
-        $numero = $this->postString('solicitud');
-        $decision = $this->postString('decision');
-        $nota = trim($this->postString('nota'));
-        if (!ctype_digit($numero) || !isset(SolicitudRepository::CIERRES[$decision]) || mb_strlen($nota) > 2000) {
+        $enviada = $this->decisionEnviada('solicitud', SolicitudRepository::CIERRES);
+        if ($enviada === null) {
             return $this->handleBadRequest('Solicitud o decisión inválidas');
         }
-        if (!$repo->cerrar((int)$numero, $decision, $nota === '' ? null : $nota)) {
+        [$numero, $decision, $nota] = $enviada;
+        if (!$repo->cerrar($numero, $decision, $nota)) {
             return $this->handleNotFound('No hay una solicitud pendiente con ese número');
         }
 
         // The number and the decision only: never who asked nor what they wrote.
-        log_info('solicitud de datos cerrada', ['solicitud' => (int)$numero, 'decision' => $decision]);
+        log_info('solicitud de datos cerrada', ['solicitud' => $numero, 'decision' => $decision]);
         $this->flash("Solicitud n.º {$numero}: " . SolicitudRepository::CIERRES[$decision] . '.');
 
         return $this->redirect(cuenta(4));

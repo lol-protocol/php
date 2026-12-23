@@ -50,6 +50,11 @@
     return { orden: mejor, estimacion: est };
   }
 
+  /** El residuo sin signo (0, -1, 1, -2… pasan a 0, 1, 2, 3…), que es lo que codifica Rice. */
+  function plegarSigno(res, desde, n, out) {
+    for (let i = desde; i < n; i++) out[i] = res[i] >= 0 ? res[i] * 2 : -res[i] * 2 - 1;
+  }
+
   function bitsRice(u, desde, hasta, k) {
     let s = (hasta - desde) * (k + 1);
     for (let i = desde; i < hasta; i++) s += u[i] >>> k;
@@ -92,6 +97,7 @@
 
   const API = {
     planRice: planRice,
+    plegarSigno: plegarSigno,
     residuo: residuo,
     mejorOrden: mejorOrden,
   };

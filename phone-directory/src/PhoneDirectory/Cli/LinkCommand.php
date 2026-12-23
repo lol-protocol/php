@@ -11,9 +11,9 @@ final class LinkCommand
     {
         $sourcesOption = $options->get('sources')
             ?? throw new CliError('uso: phonedir link --sources=<id1>,<id2>,... [--min-score=0.5]');
-        $sources = array_filter(array_map('trim', explode(',', $sourcesOption)));
+        $sources = array_unique(array_filter(array_map('trim', explode(',', $sourcesOption))));
         if (count($sources) < 2) {
-            throw new CliError('--sources necesita al menos dos ids de directorio, separados por coma');
+            throw new CliError('--sources necesita al menos dos ids de directorio distintos, separados por coma');
         }
 
         $minScore = self::minimumScore($options);

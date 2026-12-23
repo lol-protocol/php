@@ -1,41 +1,18 @@
 // Plantilla `tunica`: túnicas, camisas y vestidos de torso. Es la que más parámetros lee: `forma`, `escote`, `manga`,
 // `largo`, `cintura`, `holgura`, `vuelo`, `pliegues`, `bandas`, `botones`, `cruzada`, `flecos` y los ribetes y
 // bordados.
-import { suavizar, espejo, poligono } from '../../nucleo/trazos.js';
+import { suavizar, espejo } from '../../nucleo/trazos.js';
 import { lerp } from '../../nucleo/numeros.js';
-import { oscurecer } from '../../nucleo/color.js';
 import { yLargo, anchoEn } from './medidas.js';
-import { relleno, parte, linea, sombraDe } from './formas.js';
+import { bandaDelBajo, bordeDeEscote, boton, franja, linea, parte, pliegues, relleno, sombraDe, volantes } from './formas.js';
 import { ESCOTES_SIN_HOMBRO, perfilVestido } from './torso.js';
 import { mangas } from './mangas.js';
-import { adornosTorso } from './adornos.js';
-import { tirantesDe, flecos } from './adornos.js';
-import { pliegues } from './formas.js';
+import { adornosTorso, tirantesDe, flecos } from './adornos.js';
 
 /** Ribete del escote. */
 function ribeteEscote(M, p, k, per) {
-  const det = [];
-  const { H, cx } = M;
-  if (p.ribete !== false && k.ribete) {
-    const E = per.escote.map((q) => [q[0], q[1], q[2]]);
-    const neck = suavizar([...E.slice().reverse().map(([x, yy, c]) => [cx - x, yy, c]).slice(0, -1), ...E.map(([x, yy, c]) => [cx + x, yy, c])], false);
-    det.push(linea(neck, k.ribete, Math.max(3, H * 0.008), 1, { cap: 'butt' }));
-  }
-  return det;
-}
-
-/** Ribete del bajo. */
-function ribeteBajo(M, p, k, ctx, per) {
-  const det = [];
-  const { H, cx } = M;
-  const prof = per.perfil;
-  if (p.ribeteBajo) {
-    const bh = H * (p.ribeteBajo === true ? 0.025 : p.ribeteBajo);
-    const xa = anchoEn(prof, per.yBajo - bh), xb = per.xBajo;
-    const pat = p.bandaPatron ? ctx.patron(p.bandaPatron, k.ribete, k.detalle, 0.8) : k.ribete;
-    det.push({ d: poligono([[cx - xa, per.yBajo - bh], [cx + xa, per.yBajo - bh], [cx + xb, per.yBajo], [cx - xb, per.yBajo]]), fill: pat, op: 1 });
-  }
-  return det;
+  if (p.ribete === false || !k.ribete) return [];
+  return [linea(bordeDeEscote(per.escote, M.cx), k.ribete, Math.max(3, M.H * 0.008), 1, { cap: 'butt' })];
 }
 
 /** Bandas verticales (clavus, rayas de túnica). */
@@ -77,7 +54,7 @@ function botonesCentrales(M, p, k, per) {
     det.push(linea(`M${cx} ${y1}L${cx} ${per.yBajo - 2}`, sombraDe(k.principal), 1.3, 0.6));
     for (let i = 0; i < n; i++) {
       const yy = lerp(y1 + H * 0.02, Math.min(per.yBajo - H * 0.03, y.entrepierna), i / Math.max(1, n - 1));
-      det.push({ d: suavizar([[cx - 3, yy], [cx, yy + 3], [cx + 3, yy], [cx, yy - 3]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4), sw: 0.8 });
+      det.push(boton(cx, yy, 3, k.detalle));
     }
   }
   return det;
@@ -87,17 +64,12 @@ function detallesDeBajo(M, p, k, ctx, per) {
   const det = [];
   const { H, y, cx } = M;
   const prof = per.perfil;
-  if (p.pliegues) det.push(...pliegues(M, prof.map(([x, yy]) => [x, yy]), y.cintura + H * 0.02, per.yBajo, p.pliegues, k.principal));
+  if (p.pliegues) det.push(...pliegues(M, prof, y.cintura + H * 0.02, per.yBajo, p.pliegues, k.principal));
   if (p.flecos) det.push(...flecos(M, per.yBajo, per.xBajo, k.ribete));
-  for (let i = 1; i <= (p.volantes ?? 0); i++) {
-    const yy = lerp(y.cadera, per.yBajo, i / (p.volantes + 1));
-    const xx = anchoEn(prof, yy);
-    det.push(linea(`M${cx - xx} ${yy}Q${cx} ${yy + H * 0.02} ${cx + xx} ${yy}`, k.ribete ?? sombraDe(k.principal), Math.max(2, H * 0.006), 0.95));
-  }
+  det.push(...volantes(M, p, k, { perfil: prof, yBajo: per.yBajo, caida: 0.02 }));
   if (p.bordadoPecho) {
-    const yy = y.pecho + H * 0.02;
-    det.push({ d: poligono([[cx - M.w.pecho * 0.6, yy], [cx + M.w.pecho * 0.6, yy], [cx + M.w.pecho * 0.6, yy + H * 0.03], [cx - M.w.pecho * 0.6,
-      yy + H * 0.03]]), fill: ctx.patron(p.bordadoPecho, k.ribete, k.detalle, 0.7) });
+    const yy = y.pecho + H * 0.02, x = M.w.pecho * 0.6;
+    det.push({ d: franja(cx, x, yy, x, yy + H * 0.03), fill: ctx.patron(p.bordadoPecho, k.ribete, k.detalle, 0.7) });
   }
   return det;
 }
@@ -121,7 +93,7 @@ export function tunica(M, p, k, ctx) {
   partes.push(...ad.partes); detalles.push(...ad.detalles);
   for (const f of [
     ribeteEscote(M, p, k, per),
-    ribeteBajo(M, p, k, ctx, per),
+    bandaDelBajo(M, p, k, ctx, { perfil: per.perfil, xBajo: per.xBajo, yBajo: per.yBajo, alto: 0.025 }),
     bandasVerticales(M, p, k, per),
     cruzada(M, p, k, per),
     botonesCentrales(M, p, k, per),

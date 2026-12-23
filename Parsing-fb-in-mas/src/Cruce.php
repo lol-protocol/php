@@ -175,16 +175,15 @@ final class Cruce
     private static function ficha(array $p, string $idioma): array
     {
         $anio = null;
-        if (is_string($p['nacimiento'] ?? null) && preg_match('/^(-?\d{4})/', $p['nacimiento'], $m) === 1) {
+        if (preg_match('/^(-?\d{4})/', Json::texto($p, 'nacimiento') ?? '', $m) === 1) {
             // Un año antes de nuestra era viene con signo («-0500»): sin leerlo, quedaba sin año y se cruzaba con cualquiera.
             $anio = (int) $m[1];
         }
-        $palabras = self::plegar(is_string($p['nombre'] ?? null) ? $p['nombre'] : '', $idioma);
+        $palabras = self::plegar(Json::texto($p, 'nombre') ?? '', $idioma);
 
         // Parientes con nombre: «padre|palabras plegadas del nombre». Sin nombre (solo un identificador) no se compara.
         $parientes = [];
-        $lista = $p['parientes'] ?? null;
-        foreach (is_array($lista) ? $lista : [] as $pariente) {
+        foreach (Json::lista($p, 'parientes') as $pariente) {
             $nombre = Json::texto($pariente, 'nombre');
             $relacion = Json::texto($pariente, 'relacion');
             if ($nombre !== null && $relacion !== null && ($plegado = self::plegar($nombre, $idioma)) !== []) {
@@ -196,7 +195,7 @@ final class Cruce
             'palabras' => $palabras,
             'primero' => $palabras[0] ?? null,
             'anio' => $anio,
-            'lugares' => self::lugarEspecifico(is_string($p['lugar_nacimiento'] ?? null) ? $p['lugar_nacimiento'] : '', $idioma),
+            'lugares' => self::lugarEspecifico(Json::texto($p, 'lugar_nacimiento') ?? '', $idioma),
             'parientes' => $parientes,
         ];
     }

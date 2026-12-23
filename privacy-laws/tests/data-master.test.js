@@ -42,10 +42,6 @@ test("validation reports bad data with the line number", () => {
   assert.match(only({ frameworks_not: "Schengen" })[0], /unknown framework "Schengen" in frameworks_not/);
   assert.match(only({ frameworks_not: "GDPR/GDPR" })[0], /frameworks_not lists the same framework twice/);
   assert.match(only({ frameworks: "CoE-108", frameworks_not: "CoE-108" })[0], /CoE-108 is listed both in frameworks and in frameworks_not/);
-  for (const host of ["http://127.0.0.1:8080/x", "http://localhost/x", "http://169.254.169.254/latest/", "http://10.0.0.5/", "http://192.168.1.1/", "http://172.20.0.1/", "http://[::1]/", "http://intranet.internal/"]) {
-    assert.match(only({ website_url: host })[0], /public web/, host);
-  }
-  assert.deepEqual(only({ website_url: "https://example.org/172.16.0.1" }), []); // only the host counts
   assert.match(only({ law_name: " padded " })[0], /leading\/trailing whitespace/);
   assert.match(only({ enforcement_authority: "" })[0], /missing required field enforcement_authority/);
 

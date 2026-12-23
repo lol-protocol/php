@@ -8,7 +8,7 @@
     <tbody>
 <?php foreach ($dispersion as $d): ?>
         <tr>
-            <td><a href="<?= esc(enlaceLugar(explode('/', $d['lugar_ruta']))) ?>"><?= esc($d['lugar_nombre']) ?></a> <span class="meta"><?= esc($d['lugar_ruta']) ?></span></td>
+            <td><?= ancla_lugar($d['lugar_ruta'], $d['lugar_nombre']) ?> <span class="meta"><?= esc($d['lugar_ruta']) ?></span></td>
             <td class="num"><?= (int)$d['total'] ?></td>
             <td class="num"><?= esc(number_format(100 * (int)$d['total'] / $totalNacidos, 1)) ?></td>
         </tr>

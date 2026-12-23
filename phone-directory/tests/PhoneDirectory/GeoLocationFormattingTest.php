@@ -88,4 +88,10 @@ class GeoLocationFormattingTest extends TestCase
 
         $this->assertEquals($city, $location->getCity());
     }
+
+    /** "0" es un valor, no un vacío (empty("0") es true en PHP). */
+    public function testAZoneCalledZeroIsPartOfTheAddress(): void
+    {
+        $this->assertSame('Calle 1, 0, ES', (new GeoLocation('ES', 'Calle 1', '0', ''))->getFullAddress());
+    }
 }
