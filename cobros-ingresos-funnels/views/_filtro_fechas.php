@@ -16,9 +16,7 @@ use App\Consulta\FiltroDePeriodo;
 ?>
 <label for="meses">Período</label>
 <select name="meses" id="meses">
-    <?php foreach (FiltroDePeriodo::OPCIONES_MESES as $valor => $texto): ?>
-        <option value="<?= $valor ?>" <?= $meses === $valor ? 'selected' : '' ?>><?= $texto ?></option>
-    <?php endforeach; ?>
+    <?= opciones(FiltroDePeriodo::OPCIONES_MESES, $meses) ?>
 </select>
 <label for="desde">Desde</label>
 <input type="date" name="desde" id="desde" value="<?= e($desdeIngresado) ?>">

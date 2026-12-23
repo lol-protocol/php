@@ -42,6 +42,12 @@ trait InterruptoresRefs
         return [$id, $partes[1]];
     }
 
+    /** @return array<string, mixed>|null la definición de la función, o la de una de sus opciones; null si la opción no existe */
+    private function definicion(string $id, ?string $opcion): ?array
+    {
+        return $opcion === null ? $this->funciones[$id] : $this->opcion($id, $opcion);
+    }
+
     /** @return array<string, mixed>|null la opción de una función, o null si no existe */
     private function opcion(string $id, string $opcion): ?array
     {
@@ -60,14 +66,12 @@ trait InterruptoresRefs
      */
     private function dependenciasDe(string $id, ?string $opcion): array
     {
-        $def = $opcion === null ? $this->funciones[$id] : $this->opcion($id, $opcion);
-        return $def['depende_de'] ?? [];
+        return $this->definicion($id, $opcion)['depende_de'] ?? [];
     }
 
     private function valorPorDefecto(string $ref): bool
     {
         [$id, $opcion] = $this->partir($ref);
-        $def = $opcion === null ? $this->funciones[$id] : $this->opcion($id, $opcion);
-        return (bool) ($def['por_defecto'] ?? false);
+        return (bool) ($this->definicion($id, $opcion)['por_defecto'] ?? false);
     }
 }

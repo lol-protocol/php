@@ -8,6 +8,7 @@ use LolProtocol\NewsletterPlugin\Docs\Comprobacion;
 use LolProtocol\NewsletterPlugin\Docs\Documentos;
 use LolProtocol\NewsletterPlugin\Docs\Indice;
 use LolProtocol\NewsletterPlugin\Docs\Resultado;
+use LolProtocol\NewsletterPlugin\Docs\Rutas;
 
 /**
  * Las listas y tablas numeradas que otros documentos citan por número no tienen huecos ni repetidos:
@@ -33,7 +34,7 @@ final class NumeracionSecuencial implements Comprobacion
                 $problemas[] = "$nombre: la numeración no es 1..N seguida (" . implode(', ', $numeros) . ')';
             }
         }
-        $filas06 = $indice->filasDe06();
+        $filas06 = $indice->filasDe(Rutas::D06);
         $enOrden = array_values(array_unique($filas06));
         sort($enOrden);
         if ($filas06 !== $enOrden) {

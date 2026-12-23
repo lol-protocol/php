@@ -10,59 +10,35 @@ namespace LolProtocol\NewsletterPlugin\Docs;
  */
 final class Indice
 {
+    /** Las listas numeradas: la palabra con que se citan => [nombre para los avisos, documento, sección]. */
+    private const LISTAS = [
+        'decisión' => ['docs/05, decisiones tomadas', Rutas::D05, 'Decisiones tomadas'],
+        'pendiente' => ['docs/05, decisiones pendientes', Rutas::D05, 'Decisiones pendientes'],
+        'punto' => ['docs/06, §3 lo que decide el equipo', Rutas::D06, '3.'],
+        'pregunta' => ['docs/06, §4 preguntas', Rutas::D06, '4.'],
+    ];
+
     public function __construct(private readonly Documentos $docs)
     {
     }
 
-    /** @return list<int> */
-    public function filasDe00(): array
+    /**
+     * Los números de fila de la tabla de un documento. La de docs/06 trae saltos a propósito: ver `filasPorDocumento()`.
+     * @return list<int>
+     */
+    public function filasDe(string $ruta): array
     {
-        return Tabla::numerosDeFila($this->docs->texto(Rutas::D00));
-    }
-
-    /** @return list<int> con saltos a propósito: ver `filasPorDocumento()` */
-    public function filasDe06(): array
-    {
-        return Tabla::numerosDeFila($this->docs->texto(Rutas::D06));
-    }
-
-    /** @return list<int> */
-    public function decisiones(): array
-    {
-        return $this->items(Rutas::D05, 'Decisiones tomadas');
-    }
-
-    /** @return list<int> */
-    public function pendientes(): array
-    {
-        return $this->items(Rutas::D05, 'Decisiones pendientes');
-    }
-
-    /** @return list<int> */
-    public function puntos(): array
-    {
-        return $this->items(Rutas::D06, '3.');
-    }
-
-    /** @return list<int> */
-    public function preguntas(): array
-    {
-        return $this->items(Rutas::D06, '4.');
+        return Tabla::numerosDeFila($this->docs->texto($ruta));
     }
 
     /**
-     * Cada serie con su nombre legible, para mensajes de error.
+     * Cada serie que va de 1 a N, con su nombre legible para los avisos.
      * @return array<string,list<int>>
      */
     public function series(): array
     {
-        return [
-            'docs/00, filas' => $this->filasDe00(),
-            'docs/05, decisiones tomadas' => $this->decisiones(),
-            'docs/05, decisiones pendientes' => $this->pendientes(),
-            'docs/06, §3 lo que decide el equipo' => $this->puntos(),
-            'docs/06, §4 preguntas' => $this->preguntas(),
-        ];
+        return ['docs/00, filas' => $this->filasDe(Rutas::D00)]
+            + array_combine(array_column(self::LISTAS, 0), $this->porTipoDeCita());
     }
 
     /**
@@ -71,12 +47,10 @@ final class Indice
      */
     public function porTipoDeCita(): array
     {
-        return [
-            'decisión' => $this->decisiones(),
-            'pendiente' => $this->pendientes(),
-            'punto' => $this->puntos(),
-            'pregunta' => $this->preguntas(),
-        ];
+        return array_map(
+            fn (array $lista): array => Markdown::itemsNumerados($this->docs->seccion($lista[1], $lista[2])),
+            self::LISTAS,
+        );
     }
 
     /**
@@ -86,13 +60,7 @@ final class Indice
      */
     public function filasPorDocumento(): array
     {
-        $ultima = max([0, ...$this->filasDe06()]);
-        return ['00' => $this->filasDe00(), '06' => $ultima === 0 ? [] : range(1, $ultima)];
-    }
-
-    /** @return list<int> */
-    private function items(string $ruta, string $seccion): array
-    {
-        return Markdown::itemsNumerados($this->docs->seccion($ruta, $seccion));
+        $ultima = max([0, ...$this->filasDe(Rutas::D06)]);
+        return ['00' => $this->filasDe(Rutas::D00), '06' => $ultima === 0 ? [] : range(1, $ultima)];
     }
 }
