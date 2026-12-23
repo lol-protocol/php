@@ -28,7 +28,7 @@ foreach (['repetida' => '1, 3, 3', 'desordenada' => '3, 1'] as $caso => $numeros
     $tabla = '| ' . str_replace(', ', " | a |\n| ", $numeros) . " | a |\n";
     prueba("fila $caso en docs/06", falla(new NumeracionSecuencial(), editado(Rutas::D06, '## 3. Puntos', "$tabla\n## 3. Puntos"), "docs/06, filas: hay números repetidos o desordenados ($numeros)"));
 }
-prueba('docs/06 puede saltarse filas', (new NumeracionSecuencial())->ejecutar(editado(Rutas::D06, '## 3. Puntos', "| 1 | a |\n| 5 | b |\n\n## 3. Puntos"))->esOk());
+prueba('docs/06 puede saltarse filas', pasa(new NumeracionSecuencial(), editado(Rutas::D06, '## 3. Puntos', "| 1 | a |\n| 5 | b |\n\n## 3. Puntos")));
 prueba('fila propia que no existe', falla(new ReferenciasCruzadas(), editado(Rutas::D00, 'Reemplazada por la 2', 'Reemplazada por la fila 9'), 'fila 9'));
 prueba('fila de docs/06 que no existe', falla(new ReferenciasCruzadas(), base([Rutas::D01 => "docs/06, filas 1 y 9\n", Rutas::D06 => "| 1 | a |\n| 3 | b |\n"]), 'fila 9'));
 prueba('fila de docs/06 saltada en la tabla', !falla(new ReferenciasCruzadas(), base([Rutas::D01 => "docs/06, fila 2\n", Rutas::D06 => "| 1 | a |\n| 3 | b |\n"]), 'fila 2'));
@@ -40,7 +40,7 @@ prueba('registro con una tabla que no está en el modelo', falla(new TablasDelMo
 
 // Obsoletos
 prueba('término obsoleto', falla(new TerminosObsoletos(), base([Rutas::D01 => "usa `sensitive_event_familiar` aquí\n"]), 'sensitive_event_familiar'));
-prueba('término obsoleto permitido al contar el reemplazo', (new TerminosObsoletos())->ejecutar(base([Rutas::D01 => "`sensitive_event_familiar` se reemplaza por otra\n"]))->esOk());
+prueba('término obsoleto permitido al contar el reemplazo', pasa(new TerminosObsoletos(), base([Rutas::D01 => "`sensitive_event_familiar` se reemplaza por otra\n"])));
 
 prueba('término obsoleto: sistema existente', falla(new TerminosObsoletos(), base([Rutas::D01 => "se apoya en el sistema existente\n"]), 'sistema existente'));
 
