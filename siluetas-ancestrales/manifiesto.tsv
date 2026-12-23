@@ -36,7 +36,7 @@ datos/catalogo/prendas/pueblos.js	Prendas de los pueblos agregados por cobertura
 datos/catalogo/prendas/siglo20.js	Prendas de 1850 a 1980 (ropa de trabajo, de ciudad y de fiesta, uniformes) y prendas de Latinoamérica,	87	75	JavaScript	Node >=22	75	sí	no		no	💬
 datos/ejemplos.json		845	845	JSON			no	no		n/a	📄
 datos/paises-regiones.json	Mapa aproximado país → regiones y etnias del catálogo, para el informe de cobertura	213	213	JSON			no	no		n/a	📄
-dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7258	5856	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7257	5856	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 docs/agregar-datos.md	Cómo agregar atuendos, etnias y prendas al catálogo	98	76	Markdown			no	no		n/a	📄
 docs/vista-lateral.md	Plan (sin implementar) para dibujar la vista lateral	66	48	Markdown			no	no		n/a	📄
 ejemplos/abuelo-gaucho.svg	Gaucho. Hombre de 74 años; Gaucho (Río de la Plata, 1750 a 1950).	1	1	SVG			no	no		n/a	📄
@@ -131,6 +131,7 @@ pruebas/generador.test.js	Pruebas del generador: semillas, filtros de región, a
 pruebas/hoja.test.js	Hoja de contacto: la rejilla, las semillas de cada figura, las opciones comunes y las de cada una, los rótulos y los errores.	136	119	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/numeros.test.js	Ayudantes de src/nucleo/numeros.js: redondeo, ángulos y vectores.	17	14	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
 pruebas/paginas.test.js	Las páginas HTML (galeria.html, prendas.html) se abren desde el disco con dist/: aquí se comprueba, sin navegador,	71	59	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/piel.test.js	El sorteo de la piel: siempre un tono de la lista del pueblo o del traje, y todos con la misma frecuencia.	36	29	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
 pruebas/pose.test.js	Pruebas de la pose casual y la firme: variantes, rangos naturales y simetría	115	103	JavaScript	Node >=22	65	no	no		es prueba	🧪📏
 pruebas/poses-nuevas.test.js	Poses nuevas: mano sobre el pecho, manos juntas, brazos cruzados y las poses por edad.	185	162	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/prendas-sobre-cuerpos.test.js	Cada prenda del catálogo, sola, sobre un niño, un adulto y un anciano corpulento, de mujer y de hombre: la misma	31	27	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
@@ -177,7 +178,7 @@ src/generador/cuerpo-persona.js	Cuerpo de la persona: pose, complexión, estatur
 src/generador/etnia-persona.js	Etnia de la persona: normalización de lo pedido, pesos, estatura por época y confianza.	54	41	JavaScript	Node >=22	75	sí	no		no	💬
 src/generador/generador.js	Generador de personas: elige un atuendo del catálogo (o inventa uno), le pone colores y devuelve la	116	92	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/generador/paleta.js	Paletas y colores de las prendas.	70	52	JavaScript	Node >=22	100	sí	no		sí	💬🧪
-src/generador/rasgos-persona.js	Rasgos de la persona: sexo, edad, piel y cabello.	61	45	JavaScript	Node >=22	75	sí	no		no	💬
+src/generador/rasgos-persona.js	Rasgos de la persona: sexo, edad, piel y cabello.	60	45	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/generador/ropa-nueva.js	Ropa nueva elegida al azar.	104	81	JavaScript	Node >=22	75	sí	no		no	💬
 src/generador/seleccion-atuendo.js	Elige el atuendo de una persona: el pedido por id, o uno del catálogo que cumpla los filtros. Si no hay ninguno	67	53	JavaScript	Node >=22	75	sí	no		no	💬
 src/generador/validacion.js	Validación de las opciones que recibe el generador. Un valor mal escrito (`sexo: 'z'`, `peinado: 'corot'`,	120	93	JavaScript	Node >=22	100	sí	no		sí	💬🧪
