@@ -1,6 +1,6 @@
 /*
  * Melodía y contramelodía del generador.
- * La melodía libre sale de una cadena de Markov entrenada con las canciones (modelo.js); la
+ * La melodía libre sale de una cadena de Markov entrenada con las canciones (generador-modelo.js); la
  * contramelodía va en terceras o responde en los silencios, con notas del acorde.
  */
 (function (raiz) {
@@ -9,7 +9,7 @@
   const enNode = typeof module !== 'undefined' && module.exports;
   const { GRADO_MIN, GRADO_MAX } = enNode ? require('./progresiones.js') : raiz.Progresiones;
   const { esTiempoFuerte, acordeEnLista, cercaDeTonica, notaDeAcordeCercana } = enNode ? require('./voces.js') : raiz.Voces;
-  const { claveToken, leerToken } = enNode ? require('./modelo.js') : raiz.Modelo;
+  const { claveToken, leerToken } = enNode ? require('./generador-modelo.js') : raiz.GeneradorModelo;
 
   /** Métodos que generador.js añade al prototipo de Generador. */
   const metodos = {
@@ -139,6 +139,6 @@
   if (enNode) {
     module.exports = API;
   } else {
-    raiz.Melodia = API;
+    raiz.GeneradorMelodia = API;
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

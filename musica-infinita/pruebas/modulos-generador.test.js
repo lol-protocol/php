@@ -14,12 +14,12 @@ const Baterias = require('../js/baterias.js');
 const Progresiones = require('../js/progresiones.js');
 const Patrones = require('../js/patrones.js');
 const Voces = require('../js/voces.js');
-const Modelo = require('../js/modelo.js');
-const Secciones = require('../js/secciones.js');
-const Frases = require('../js/frases.js');
-const Melodia = require('../js/melodia.js');
-const Variacion = require('../js/variacion.js');
-const Arreglo = require('../js/arreglo.js');
+const Modelo = require('../js/generador-modelo.js');
+const Secciones = require('../js/generador-secciones.js');
+const Frases = require('../js/generador-frases.js');
+const Melodia = require('../js/generador-melodia.js');
+const Variacion = require('../js/generador-variacion.js');
+const Arreglo = require('../js/generador-arreglo.js');
 
 test('cada módulo exporta lo que dice su cabecera', () => {
   assert.deepEqual(Object.keys(Azar).sort(), ['crearAzar', 'semillaDeTexto']);

@@ -31,8 +31,8 @@
  * Las piezas que no dependen del resto viven en módulos aparte, que este archivo importa y
  * vuelve a exportar (la API pública no cambia): azar.js (semilla), estilos.js, baterias.js y
  * progresiones.js (solo datos), patrones.js (acordes, bajo y arpegio), voces.js (conducción
- * de voces y eventos de un MIDI) y modelo.js (cadenas de Markov). Los métodos de Generador
- * se reparten por tema: secciones.js, frases.js, melodia.js, variacion.js y arreglo.js.
+ * de voces y eventos de un MIDI) y generador-modelo.js (cadenas de Markov). Los métodos de Generador
+ * se reparten por tema: generador-secciones.js, generador-frases.js, generador-melodia.js, generador-variacion.js y generador-arreglo.js.
  */
 (function (raiz) {
   'use strict';
@@ -43,12 +43,12 @@
   const { ESTILOS } = enNode ? require('./estilos.js') : raiz.Estilos;
   const { GRADO_MIN, GRADO_MAX } = enNode ? require('./progresiones.js') : raiz.Progresiones;
   const { conducir, eventosDeMidi } = enNode ? require('./voces.js') : raiz.Voces;
-  const { entrenar } = enNode ? require('./modelo.js') : raiz.Modelo;
-  const metodosSecciones = (enNode ? require('./secciones.js') : raiz.Secciones).metodos;
-  const metodosFrases = (enNode ? require('./frases.js') : raiz.Frases).metodos;
-  const metodosMelodia = (enNode ? require('./melodia.js') : raiz.Melodia).metodos;
-  const metodosVariacion = (enNode ? require('./variacion.js') : raiz.Variacion).metodos;
-  const metodosArreglo = (enNode ? require('./arreglo.js') : raiz.Arreglo).metodos;
+  const { entrenar } = enNode ? require('./generador-modelo.js') : raiz.GeneradorModelo;
+  const metodosSecciones = (enNode ? require('./generador-secciones.js') : raiz.GeneradorSecciones).metodos;
+  const metodosFrases = (enNode ? require('./generador-frases.js') : raiz.GeneradorFrases).metodos;
+  const metodosMelodia = (enNode ? require('./generador-melodia.js') : raiz.GeneradorMelodia).metodos;
+  const metodosVariacion = (enNode ? require('./generador-variacion.js') : raiz.GeneradorVariacion).metodos;
+  const metodosArreglo = (enNode ? require('./generador-arreglo.js') : raiz.GeneradorArreglo).metodos;
 
   // ------------------------------------------------------------ el generador
 
