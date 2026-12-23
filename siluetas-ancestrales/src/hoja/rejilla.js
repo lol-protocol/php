@@ -1,17 +1,15 @@
 // Dibujo de la hoja de contacto: una figura por celda, en filas de izquierda a derecha, con su rótulo al pie.
 
-import { ALTO_FIGURA, ANCHO_FIGURA, crearAnidador, LINEA, TINTA } from '../dibujo/anidar.js';
-import { escapar } from '../nucleo/texto.js';
+import { ALTO_FIGURA, ALTO_TITULO, ANCHO_FIGURA, armarLamina, crearAnidador, pieDeFigura } from '../dibujo/lamina.js';
+import { etapaDeEdad } from '../nucleo/edades.js';
 
 const ANCHO_CELDA = 150;
-const ALTO_PIE = 44, ALTO_TITULO = 44, MARGEN = 12;
+const ALTO_PIE = 44, MARGEN = 12;
 const MAX_ROTULO = 24;
+const QUIEN = { infantil: { f: 'Niña', m: 'Niño' }, adulta: { f: 'Mujer', m: 'Hombre' }, mayor: { f: 'Anciana', m: 'Anciano' } };
+
 /** Cómo se rotula a la persona al pie: niño o niña hasta los 12 años, anciano o anciana desde los 65. */
-function rotuloDe({ sexo, edad }) {
-  const f = sexo === 'f';
-  const quien = edad <= 12 ? (f ? 'Niña' : 'Niño') : edad >= 65 ? (f ? 'Anciana' : 'Anciano') : (f ? 'Mujer' : 'Hombre');
-  return `${quien}, ${edad} años`;
-}
+const rotuloDe = ({ sexo, edad }) => `${QUIEN[etapaDeEdad(edad)][sexo]}, ${edad} años`;
 
 const acortar = (texto) => (texto.length > MAX_ROTULO ? `${texto.slice(0, MAX_ROTULO - 1)}…` : texto);
 
@@ -25,12 +23,7 @@ export function dibujarHoja(figuras, { columnas, filas, titulo, etiquetas, detal
     const col = (indice - 1) % columnas, fila = Math.floor((indice - 1) / columnas);
     const x = MARGEN + col * ANCHO_CELDA + (ANCHO_CELDA - ANCHO_FIGURA) / 2, y = ALTO_TITULO + fila * altoFila;
     cuerpo += anidar(persona, x, y);
-    if (etiquetas) {
-      const cx = MARGEN + col * ANCHO_CELDA + ANCHO_CELDA / 2, yTexto = y + ALTO_FIGURA + 14;
-      cuerpo += `<text x="${cx}" y="${yTexto}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${TINTA}">${escapar(acortar(persona.titulo))}</text>`
-        + `<text x="${cx}" y="${yTexto + 14}" text-anchor="middle" font-size="10.5" fill="${LINEA}">${escapar(rotuloDe(persona))}</text>`;
-    }
+    if (etiquetas) cuerpo += pieDeFigura({ x: x + ANCHO_FIGURA / 2, y: y + ALTO_FIGURA + 14, principal: acortar(persona.titulo), detalle: rotuloDe(persona), cuerpoLetra: 11.5 });
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" font-family="system-ui, -apple-system, sans-serif"><title>${escapar(titulo)}</title>`
-    + `<text x="${W / 2}" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="${TINTA}">${escapar(titulo)}</text>${cuerpo}</svg>`;
+  return armarLamina({ ancho: W, alto: H, titulo, cuerpo });
 }

@@ -4,7 +4,7 @@
 
 import { esInfantil, esMayor } from './generador/consulta-catalogo.js';
 import { ATUENDOS } from '../datos/catalogo/atuendos/index.js';
-import { ETNIAS } from '../datos/catalogo/etnias/index.js';
+import { ETNIAS_POR_ID } from '../datos/catalogo/etnias/index.js';
 
 export const DESDE = 1700, HASTA = 1950; // las décadas que importan para la genealogía
 
@@ -34,9 +34,6 @@ export function leerPrioridades(textoCsv) {
   }));
 }
 
-const NOMBRE_ETNIA = Object.fromEntries(ETNIAS.map((e) => [e.id, e.nombre]));
-const ETNIA_POR_ID = Object.fromEntries(ETNIAS.map((e) => [e.id, e]));
-
 const decadasCon = (mujeres, hombres, desde, hasta) => {
   let cubiertas = 0, total = 0;
   for (let d = desde; d <= hasta; d += 10) {
@@ -63,8 +60,8 @@ export function coberturaDePais(codigo, mapa, { desde = DESDE, hasta = HASTA } =
   const vacio = { regiones: [], etnias: [], propios: { mujeres: 0, hombres: 0 }, genericos: { mujeres: 0, hombres: 0 }, decadas: 0, estado: 'rojo' };
   const m = mapa[codigo];
   if (!m) return { ...vacio, sinMapeo: true };
-  const etnias = m.etnias.map((id) => ({ id, nombre: NOMBRE_ETNIA[id] ?? id, propia: !!ETNIA_POR_ID[id]?.prefijos }));
-  const prefijos = m.etnias.flatMap((id) => ETNIA_POR_ID[id]?.prefijos ?? []);
+  const etnias = m.etnias.map((id) => ({ id, nombre: ETNIAS_POR_ID[id]?.nombre ?? id, propia: !!ETNIAS_POR_ID[id]?.prefijos }));
+  const prefijos = m.etnias.flatMap((id) => ETNIAS_POR_ID[id]?.prefijos ?? []);
   const propios = GENERALES.filter((a) => prefijos.some((p) => a.id.startsWith(p)));
   const genericos = GENERALES.filter((a) => m.regiones.includes(a.region));
   const cuenta = (l) => ({ mujeres: l.filter((a) => a.sexo === 'f').length, hombres: l.filter((a) => a.sexo === 'm').length });

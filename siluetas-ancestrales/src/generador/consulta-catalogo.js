@@ -2,12 +2,12 @@
 import { CABELLOS, PIELES } from '../../datos/catalogo/colores/pieles-cabellos.js';
 import { TINTES } from '../../datos/catalogo/colores/tintes.js';
 import { PRENDAS } from '../../datos/catalogo/prendas/index.js';
-import { ATUENDOS } from '../../datos/catalogo/atuendos/index.js';
+import { ATUENDOS, REGIONES } from '../../datos/catalogo/atuendos/index.js';
 import { BARBAS, PEINADOS, TOCADOS } from '../figura/cabeza/cabeza.js';
 import { PATRONES_ID } from '../nucleo/patrones.js';
 import { ETNIAS } from '../../datos/catalogo/etnias/index.js';
 import { PERFILES } from '../../datos/catalogo/colores/perfiles.js';
-import { REGIONES } from '../../datos/catalogo/atuendos/index.js';
+import { INFANCIA_MAX, VEJEZ_MIN } from '../nucleo/edades.js';
 
 const contiene = (epoca, anio) => anio === undefined || anio === null || (anio >= epoca[0] && anio <= epoca[1]);
 
@@ -20,10 +20,8 @@ export function edadesDe(a) {
   return a.prendas.some((id) => SOLO_ADULTO.has(id)) ? [16, 100] : [2, 100];
 }
 
-const INFANTIL_MAX = 12, MAYOR_MIN = 65;
-
-export const esInfantil = (a) => !!a.edades && a.edades[1] <= INFANTIL_MAX;
-export const esMayor = (a) => !!a.edades && a.edades[0] >= MAYOR_MIN;
+export const esInfantil = (a) => !!a.edades && a.edades[1] <= INFANCIA_MAX;
+export const esMayor = (a) => !!a.edades && a.edades[0] >= VEJEZ_MIN;
 
 /**
  * Atuendos que cumplen los filtros: { region, regiones, prefijos, excluirPrefijos, anio, sexo, clase, edad }.
@@ -44,7 +42,7 @@ export function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, an
     && (!clase || a.clase === clase)
     && (!conEdad || enEdad(a)));
   if (!conEdad) return hallados;
-  const deSuEdad = hallados.filter(edad <= INFANTIL_MAX ? esInfantil : esMayor);
+  const deSuEdad = hallados.filter(edad <= INFANCIA_MAX ? esInfantil : esMayor);
   return deSuEdad.length ? deSuEdad : hallados;
 }
 
@@ -57,4 +55,5 @@ export function listarCatalogo() {
 
 // ---------- Paletas ----------
 
-export const disponible = (t, anio) => anio === undefined || (anio >= t.desde && anio <= t.hasta);
+/** Si un tinte existía en ese año (o no se pidió año). */
+export const disponible = (t, anio) => contiene([t.desde, t.hasta], anio);

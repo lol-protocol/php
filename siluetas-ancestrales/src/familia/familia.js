@@ -10,7 +10,6 @@ import { crearAzar } from '../nucleo/azar.js';
 
 export { GENERACIONES_MIN, GENERACIONES_MAX, nombreDeRuta };
 
-/* Edad con la que se retrata a cada ancestro, y años de diferencia con el hijo (en promedio). */
 const EDAD_RETRATO = 35; // edad con la que se dibuja a cada ancestro
 const NACE_PADRE = 30, NACE_MADRE = 26; // años de diferencia con el hijo, en promedio
 
@@ -33,8 +32,7 @@ export function generarFamilia(opc = {}) {
   const azar = crearAzar(`familia:${semilla}`);
   const personas = [];
 
-  const recorrer = (ruta, nodo, etniaHeredada, nacHijo, generacion) => {
-    const g = generacion;
+  const recorrer = (ruta, nodo, etniaHeredada, nacHijo, g) => {
     const sexoDe = g === 0 ? (sexo ?? azar.hijo('sexo').elegir(['f', 'm'])) : (ruta.endsWith('p') ? 'm' : 'f');
     const e = nodo?.etnia ?? etniaHeredada;
     let nacimiento, anioRetrato, edadRetrato;
@@ -56,5 +54,6 @@ export function generarFamilia(opc = {}) {
   };
   recorrer('', linaje, etnia, anio - edad, 0);
 
-  return { svg: dibujarArbol(personas, generaciones, { detalle, compacto }), personas, titulo: `Árbol de ascendencia de ${generaciones} generaciones` };
+  const titulo = `Árbol de ascendencia de ${generaciones} ${generaciones === 1 ? 'generación' : 'generaciones'}`;
+  return { svg: dibujarArbol(personas, { generaciones, titulo, detalle, compacto }), personas, titulo };
 }

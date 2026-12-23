@@ -3,7 +3,8 @@
 
 import { ATUENDOS_POR_ID, REGIONES } from '../../datos/catalogo/atuendos/index.js';
 import { buscarAtuendos } from './consulta-catalogo.js';
-import { PREFIJOS_AJENOS } from './rasgos-persona.js';
+import { prefijosAjenos } from './etnia-persona.js';
+import { enumerar, textoDeAnio } from '../nucleo/texto.js';
 
 /** Filtros de búsqueda de más estricto a más laxo, con lo que se afloja en cada uno (null en el primero). Sin repetidos seguidos. */
 function intentosDeBusqueda(opc, { sexo, edad, anio, etnia }) {
@@ -11,7 +12,7 @@ function intentosDeBusqueda(opc, { sexo, edad, anio, etnia }) {
   const prefijos = opc.region ? null : (etnia ? etnia[0].e.prefijos : null);
   // Una etnia sin trajes con su nombre usa los de su región, pero no los que otro pueblo ya reclamó con su prefijo
   // (un inuit no se viste de sami, ni un mestizo latinoamericano de criollo de las islas).
-  const excluirPrefijos = !opc.region && etnia && !prefijos ? PREFIJOS_AJENOS(etnia[0].e.id) : null;
+  const excluirPrefijos = !opc.region && etnia && !prefijos ? prefijosAjenos(etnia[0].e.id) : null;
   const f = (extra) => ({ regiones, prefijos, excluirPrefijos, anio, sexo, clase: opc.clase, edad, ...extra });
   return [
     [f({}), null],
@@ -48,11 +49,11 @@ export function elegirAtuendo(opc, azar, { sexo, edad, anio, etnia }) {
       if (r.length) {
         if (relajado && anio !== undefined && filtro.anio === undefined) r = masCercanosAlAnio(r, anio);
         atuendo = azar.elegir(r);
-        if (relajado) avisos.push(`No hay atuendo que cumpla ${relajado}${etnia ? ` para ${etnia[0].e.nombre}` : ''}: se eligió «${atuendo.nombre}» (${atuendo.epoca[0]} a ${atuendo.epoca[1]}).`);
+        if (relajado) avisos.push(`No hay atuendo que cumpla ${relajado}${etnia ? ` para ${etnia[0].e.nombre}` : ''}: se eligió «${atuendo.nombre}» (${textoDeAnio(atuendo.epoca[0])} a ${textoDeAnio(atuendo.epoca[1])}).`);
         break;
       }
     }
-    if (etnia && !opc.region) estimaciones.push(`Atuendo: «${atuendo.nombre}» (${REGIONES[atuendo.region]}), elegido por ser ${etnia.map((x) => x.e.nombre).join(' y ')}.`);
+    if (etnia && !opc.region) estimaciones.push(`Atuendo: «${atuendo.nombre}» (${REGIONES[atuendo.region]}), elegido por ser ${enumerar(etnia.map((x) => x.e.nombre))}.`);
   }
   return { atuendo, estimaciones, avisos };
 }

@@ -21,8 +21,8 @@ export function porTabla(tabla, x) {
   return tabla[tabla.length - 1][1];
 }
 
-// Puntos de referencia verticales (fracción de la altura desde la coronilla): [niño de 2 años, adulto].
-export const Y = {
+// Niveles: puntos de referencia verticales (fracción de la altura desde la coronilla): [niño de 2 años, adulto].
+export const NIVELES = {
   menton: [0.222, 0.133], hombro: [0.30, 0.19], axila: [0.36, 0.245], pecho: [0.385, 0.275],
   cintura: [0.50, 0.385], cadera: [0.535, 0.47], entrepierna: [0.57, 0.50],
   codo: [0.43, 0.352], muneca: [0.54, 0.46], puntaMano: [0.615, 0.55],
@@ -30,7 +30,7 @@ export const Y = {
 };
 
 // Semianchos (fracción de la altura): [niño, adulto hombre, adulto mujer].
-export const A = {
+export const SEMIANCHOS = {
   cuello: [0.032, 0.029, 0.024], hombro: [0.112, 0.132, 0.114], pecho: [0.098, 0.112, 0.104],
   cintura: [0.092, 0.088, 0.075], cadera: [0.090, 0.098, 0.108],
   muslo: [0.045, 0.056, 0.062], rodilla: [0.030, 0.034, 0.034], pantorrilla: [0.028, 0.035, 0.034], tobillo: [0.019, 0.0205, 0.0195],

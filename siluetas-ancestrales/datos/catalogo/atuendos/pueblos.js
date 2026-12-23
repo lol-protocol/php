@@ -1,4 +1,4 @@
-// Atuendos de los pueblos de etnias-pueblos.js (un hombre y una mujer de cada uno). Todos con confianza baja y nota: son
+// Atuendos de los pueblos de etnias/pueblos.js (un hombre y una mujer de cada uno). Todos con confianza baja y nota: son
 // representaciones genéricas con las prendas que ya tiene el catálogo, no trajes reconstruidos prenda por prenda.
 
 import { A, BL, CLAROS } from '../constructores.js';

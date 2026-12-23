@@ -11,20 +11,23 @@ import { prendasDeEspalda } from '../figura/espalda.js';
 import { crearPintor } from './pintor.js';
 import { capasDetras, capasPiel, capasRopa, capaSaludo, capaBrazosAlFrente, capasCabeza } from './capas.js';
 import { ensamblarSvg } from './ensamblar.js';
-import { CAMPOS_DESCRIPTIVOS, compactar, contexto, hashCorto, rotarRuta, validarPersona } from './ayudas.js';
-export { compactar } from './ayudas.js';
+import { CAMPOS_DESCRIPTIVOS, compactar, contexto, hashCorto } from './elementos-svg.js';
+import { validarPersona } from './validar-persona.js';
+import { rotarRuta } from '../nucleo/rutas.js';
+export { compactar } from './elementos-svg.js';
 
 /** Devuelve el SVG (texto) de la persona descrita. `opciones.compacto` da la versión liviana (ver `compactar`). */
 export function renderizar(persona, opciones = {}) {
-  validarPersona(persona);
   const nivel = opciones.detalle ?? persona.detalle ?? 'medio';
   const contorno = opciones.contorno ?? persona.contorno ?? 'ninguno'; // 'ninguno' | 'suave'
   const fondo = opciones.fondo ?? persona.fondo ?? 'ninguno';
+  const vista = opciones.vista ?? persona.vista ?? 'frente';
+  validarPersona(persona, { detalle: nivel, contorno, vista });
   const M = medidas(persona.cuerpo);
   const G = geometriaCabeza(M, persona.rostro);
   const piel = persona.piel;
   const { cx } = M;
-  const espalda = (opciones.vista ?? persona.vista) === 'espalda';
+  const espalda = vista === 'espalda';
   const plano = nivel === 'minimo';
 
   // --- Formas, degradados y sombras ---

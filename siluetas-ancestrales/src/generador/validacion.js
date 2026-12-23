@@ -8,13 +8,14 @@ import { REGIONES } from '../../datos/catalogo/atuendos/index.js';
 import { PEINADOS_ID, TOCADOS_ID } from '../figura/cabeza/cabeza.js';
 import { CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } from '../figura/cuerpo/cuerpo.js';
 import { esHex } from '../nucleo/color.js';
+import { sugerencia } from '../nucleo/texto.js';
 import { BARBAS_ID } from '../figura/cabeza/barbas.js';
 
 const lista = (v) => v.join(', ');
 // El adjetivo concuerda con el campo: «Edad no válida», «Sexo no válido», «pose.manos no válidas», «Colores no válidos».
 const FEMENINOS = new Set(['Edad', 'Altura', 'Corpulencia', 'Clase', 'Región', 'Piel', 'Pose', 'Postura', 'Variación', 'Vista', 'Barba', 'pose.carga']);
 const PLURALES = { Colores: 'no válidos', 'pose.manos': 'no válidas' };
-export const noValido = (campo) => PLURALES[campo] ?? (FEMENINOS.has(campo) ? 'no válida' : 'no válido');
+const noValido = (campo) => PLURALES[campo] ?? (FEMENINOS.has(campo) ? 'no válida' : 'no válido');
 const falla = (campo, valor, validos) => { throw new Error(`${campo} ${noValido(campo)}: ${JSON.stringify(valor)}. Valores posibles: ${lista(validos)}.`); };
 const enLista = (campo, valor, validos) => { if (!validos.includes(valor)) falla(campo, valor, validos); };
 const numero = (campo, valor, min, max, unidad = '') => {
@@ -24,13 +25,13 @@ const numero = (campo, valor, min, max, unidad = '') => {
 };
 const hexOId = (campo, valor, ids) => { if (!esHex(valor) && !ids.includes(valor)) falla(campo, valor, [...ids, '#rrggbb']); };
 
-export const DETALLES = ['minimo', 'medio', 'alto'];
+const DETALLES = ['minimo', 'medio', 'alto'];
 /** Comprueba el nivel de detalle; `campo` es el nombre con el que sale en el error. */
 export const validarDetalle = (valor, campo = 'detalle') => enLista(campo, valor, DETALLES);
 
-export const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
-export const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
-export const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
+const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
+const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
+const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
 const BRAZOS_LIBRES = ['abajo', 'cintura', 'bolsillo', 'pecho', 'espalda'];
 const MANOS = ['juntas', 'plegaria', 'cruzados', 'jarras', 'espalda'];
 
@@ -54,11 +55,16 @@ function validarCuerpo(opc) {
   }
 }
 
-/** Detalle, vista, contorno, clase, año y región. */
+/** Detalle, vista y contorno: lo que también se le puede pedir a `renderizar`. */
+export function validarDibujo({ detalle, vista, contorno }) {
+  if (detalle !== undefined) validarDetalle(detalle, 'Detalle');
+  if (vista !== undefined) enLista('Vista', vista, ['frente', 'espalda']);
+  if (contorno !== undefined) enLista('Contorno', contorno, ['ninguno', 'suave']);
+}
+
+/** Lo que se pide del dibujo, la clase, el año y la región. */
 function validarEscena(opc) {
-  if (opc.detalle !== undefined) validarDetalle(opc.detalle, 'Detalle');
-  if (opc.vista !== undefined) enLista('Vista', opc.vista, ['frente', 'espalda']);
-  if (opc.contorno !== undefined) enLista('Contorno', opc.contorno, ['ninguno', 'suave']);
+  validarDibujo(opc);
   if (opc.clase !== undefined) enLista('Clase', opc.clase, ['baja', 'media', 'alta']);
   if (opc.anio !== undefined) numero('Año', opc.anio, -100000, 3000);
   if (opc.region !== undefined) enLista('Región', opc.region, Object.keys(REGIONES));
@@ -95,10 +101,19 @@ function validarVestir(opc) {
   }
 }
 
+/** Todas las opciones de `generarPersona`, `generarPersonaConRopaNueva` y `generarSVG`. */
+const OPCIONES = ['semilla', 'sexo', 'edad', 'corpulencia', 'altura', 'postura', 'saludo', 'pose', 'atuendo', 'region', 'anio', 'clase', 'etnia', 'piel', 'cabello', 'peinado', 'barba', 'tocado', 'calzado',
+  'paleta', 'variacion', 'colores', 'vestir', 'prendas', 'estilo', 'esquema', 'ropaNueva', 'detalle', 'vista', 'contorno', 'rasgos', 'fondo', 'compacto'];
+
+/** Un nombre de opción mal escrito (`sexoo`) no se ignora. */
+function validarNombres(opc) {
+  for (const k of Object.keys(opc)) if (!OPCIONES.includes(k)) throw new Error(`Opción desconocida: «${k}»${sugerencia(k, OPCIONES)}. Opciones: ${lista(OPCIONES)}.`);
+}
 
 /** Comprueba las opciones de `generarPersona` (y de `generarRopaNueva`); no cambia nada, solo lanza si algo no vale. */
 export function validarOpciones(opc = {}) {
   if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
+  validarNombres(opc);
   validarCuerpo(opc);
   validarEscena(opc);
   validarAspecto(opc);
