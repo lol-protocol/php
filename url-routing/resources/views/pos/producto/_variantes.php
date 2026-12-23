@@ -13,10 +13,8 @@
             <td class="num"><?= (int)$v['stock'] > 0 ? (int)$v['stock'] : '<span class="meta">Agotado</span>' ?></td>
             <td>
 <?php if ($producto['activo'] && (int)$v['stock'] > 0): ?>
-                <form action="/c/1/" method="post">
-                    <?= campo_csrf() ?>
-                    <?= campo_oculto('sku', $v['sku']) ?>
-                    <input type="number" name="cantidad" value="1" aria-label="Cantidad de <?= esc($v['nombre']) ?>" min="1" max="<?= (int)$v['stock'] ?>" style="width: 4em">
+                <?= abrir_formulario('/c/1/', ['sku' => $v['sku']]) ?>
+                    <?= campo_cantidad(1, (int)$v['stock'], $v['nombre']) ?>
                     <button type="submit">Agregar al carrito</button>
                 </form>
 <?php endif; ?>

@@ -9,8 +9,7 @@ alguno o que se borren. No necesitas una cuenta. Lo revisa una persona.</p>
 <p><strong>Esto no entrega, cambia ni borra nada por sí solo.</strong> Antes de hacerlo, una persona te escribirá al correo que dejes
 y te pedirá un dato que solo tú sabrías, para comprobar que eres quien dice.</p>
 <p><a href="<?= esc('/r/' . $id . '/') ?>">¿Lo que quieres es que se oculte una página? Pide su retiro</a></p>
-<form action="<?= esc('/s/' . $id . '/') ?>" method="post">
-    <?= campo_csrf() ?>
+<?= abrir_formulario('/s/' . $id . '/') ?>
     <?= campo_opciones('derecho', 'Qué quieres pedir', $derechos, $valores, $errores) ?>
     <?= campo_trampa('No rellenes este campo') ?>
 <?php

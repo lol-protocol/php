@@ -67,8 +67,8 @@ final class AccesoPersona extends Repository
         return [
             'padre' => $persona['padre_id'] !== null,
             'madre' => $persona['madre_id'] !== null,
-            'hijos' => (int)$this->db->fetchValue('SELECT COUNT(*) FROM personas WHERE padre_id = ? OR madre_id = ?', [$id, $id]),
-            'otros_vinculos' => (int)$this->db->fetchValue('SELECT COUNT(*) FROM vinculos WHERE persona_a = ? OR persona_b = ?', [$id, $id]),
+            'hijos' => $this->contar('FROM personas WHERE padre_id = ? OR madre_id = ?', [$id, $id]),
+            'otros_vinculos' => $this->contar('FROM vinculos WHERE persona_a = ? OR persona_b = ?', [$id, $id]),
         ];
     }
 
