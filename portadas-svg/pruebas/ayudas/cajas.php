@@ -23,6 +23,10 @@ function cajasDeTexto(string $cuerpo, Plantilla $plantilla): array
             continue;
         }
         $tamano = (float) $elemento->getAttribute('font-size');
+        // Con más de 50 mm es la inicial enorme del monograma, detrás del título a propósito: es fondo, no texto que se pise.
+        if ($tamano > 50.0) {
+            continue;
+        }
         $espaciado = (float) $elemento->getAttribute('letter-spacing');
 
         if ($elemento->getAttribute('transform') !== '') {

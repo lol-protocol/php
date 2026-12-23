@@ -12,7 +12,7 @@ return [
     'La imagen es marca de agua tenue detrás del texto en clásica, sobria y tipográfica, y no en el cartel' => function (): void {
         conCarpeta(static function (string $dir): void {
             $png = pngDePrueba("$dir/foto.png");
-            foreach (plantillasConAdornos() as $plantilla) {
+            foreach (plantillasConMarcaDeAgua() as $plantilla) {
                 escribirDeEjemplo(['plantilla' => $plantilla, 'imagen' => $png], "$dir/$plantilla");
                 $portada = leer("$dir/$plantilla/portada.svg");
                 contiene($portada, '<g opacity="0.25">', "$plantilla: la imagen va con opacidad 0.25");
