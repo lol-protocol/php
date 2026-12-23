@@ -9,8 +9,8 @@ use App\Vista\Avisos;
 use App\Http\Descarga;
 use App\Consulta\Filtros;
 use App\Vista\Paginacion;
-use App\Repositories\HistorialDeTasasRepository;
-use App\Repositories\MonedaRepository;
+use App\Repositories\Catalogos\HistorialDeTasasRepository;
+use App\Repositories\Catalogos\MonedaRepository;
 use App\Vista\View;
 
 /**

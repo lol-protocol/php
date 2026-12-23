@@ -5,40 +5,24 @@ declare(strict_types=1);
 namespace Tests\App\Repositories;
 
 use App\Repositories\Genealogy\SolicitudRepository;
+use App\Support\Datos\Database;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Support\ConMigracionPendiente;
 use Tests\Support\TestDatabases;
 
 /** Solicitudes de datos: las de antes de la migración no se anuncian como nuevas, y el panel lista todas las pendientes y las cerradas más recientes. */
 final class SolicitudPanelRepositoryTest extends PruebaDeSolicitudRepository
 {
+    use ConMigracionPendiente;
 
     public function testTheSolicitudesThatWereThereBeforeTheMigrationAreNotAnnouncedAsNew(): void
     {
-        $sitio = sys_get_temp_dir() . '/migraciones-avisadas-' . getmypid();
-        $dir = $sitio . '/migrations';
-        @mkdir($dir, 0777, true);
-        $origen = dirname(__DIR__, 3) . '/database/genealogy/migrations';
-        foreach (glob($origen . '/*.sql') ?: [] as $archivo) {
-            if (!str_contains($archivo, '015_')) {
-                copy($archivo, $dir . '/' . basename($archivo));
-            }
-        }
-        $db = new \App\Support\Datos\Database('sqlite::memory:');
-        $migrar = fn() => (new \App\Support\Datos\Migrator($db, $sitio, 'genealogy'))->migrate();
-        try {
-            $migrar();
+        $db = $this->baseAntesYDespuesDe('015_solicitudes_avisadas.sql', static function (Database $db): void {
             $db->execute("INSERT INTO solicitudes_persona (id, persona_id, derecho, detalle, contacto, creado_en) VALUES (1, 6128479601, 'acceso', 'x', 'a@example.com', '2026-01-02 03:04:05')");
+        });
 
-            copy($origen . '/015_solicitudes_avisadas.sql', $dir . '/015_solicitudes_avisadas.sql');
-            $migrar();
-
-            $this->assertSame('2026-01-02 03:04:05', (string)$db->fetchValue('SELECT avisada_en FROM solicitudes_persona WHERE id = 1'), 'stamped with its arrival');
-            $this->assertSame([], (new SolicitudRepository($db))->avisarNuevas(), 'the morning reminder already covers the old ones');
-        } finally {
-            array_map('unlink', glob($dir . '/*') ?: []);
-            @rmdir($dir);
-            @rmdir($sitio);
-        }
+        $this->assertSame('2026-01-02 03:04:05', (string)$db->fetchValue('SELECT avisada_en FROM solicitudes_persona WHERE id = 1'), 'stamped with its arrival');
+        $this->assertSame([], (new SolicitudRepository($db))->avisarNuevas(), 'the morning reminder already covers the old ones');
     }
 
     #[DataProvider('drivers')]

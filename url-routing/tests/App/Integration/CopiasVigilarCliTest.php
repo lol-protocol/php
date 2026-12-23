@@ -47,7 +47,7 @@ final class CopiasVigilarCliTest extends PruebaDeCopiasCli
 
     public function testVerificarPrintsTheRowsAndAnEncryptedCopyNeedsTheKey(): void
     {
-        $publica = $this->clavePublicaAge();
+        [$publica, $privada] = $this->clavesAge();
         $this->assertSame(0, $this->correr('--destino=' . $this->dir . '/copias', '--sitios=genealogy')[0]);
         $plana = $this->dir . '/copias/genealogy-' . date('Y-m-d') . '.sqlite';
 
@@ -62,7 +62,7 @@ final class CopiasVigilarCliTest extends PruebaDeCopiasCli
         $this->assertSame([1, ''], [$codigo, $salida]);
         $this->assertStringContainsString('--identidad', $error);
 
-        [$codigo, $salida] = $this->correr('--verificar=' . $cifrada, '--identidad=' . $this->dir . '/origen/k.txt');
+        [$codigo, $salida] = $this->correr('--verificar=' . $cifrada, '--identidad=' . $privada);
         $this->assertSame(0, $codigo);
         $this->assertStringContainsString('  t: 0', $salida);
         $this->assertSame([basename($cifrada)], $this->copias(), 'verifying leaves no plain file in the folder');

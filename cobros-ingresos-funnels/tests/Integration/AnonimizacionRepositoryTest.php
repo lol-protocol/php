@@ -8,16 +8,16 @@ use App\Dominio\ReglasDeCliente;
 use App\Nucleo\Database;
 use App\Operaciones\AltaDeBoleta;
 use App\Operaciones\RegistroDePago;
-use App\Repositories\CarteraAbierta;
-use App\Repositories\AnonimizacionRepository;
-use App\Repositories\AuditoriaRepository;
-use App\Repositories\BoletaRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\IngresosYCobrosRepository;
-use App\Repositories\PagoRepository;
-use App\Repositories\PurgaDeAnonimizados;
-use App\Repositories\RestauracionDeCliente;
-use App\Repositories\SegmentacionRepository;
+use App\Repositories\Cartera\CarteraAbierta;
+use App\Repositories\Clientes\AnonimizacionRepository;
+use App\Repositories\Auditoria\AuditoriaRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Reportes\IngresosYCobrosRepository;
+use App\Repositories\Pagos\PagoRepository;
+use App\Repositories\Clientes\PurgaDeAnonimizados;
+use App\Repositories\Clientes\RestauracionDeCliente;
+use App\Repositories\Reportes\SegmentacionRepository;
 use PDOException;
 
 /**

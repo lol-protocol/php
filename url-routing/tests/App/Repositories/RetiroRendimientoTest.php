@@ -7,6 +7,7 @@ namespace Tests\App\Repositories;
 use App\Repositories\Genealogy\PersonaRepository;
 use App\Support\Privacidad;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\CatalogoGrande;
 use Tests\Support\TestDatabases;
 
 /**
@@ -22,20 +23,12 @@ class RetiroRendimientoTest extends TestCase
     private function catalogo(): \App\Support\Datos\Database
     {
         $db = TestDatabases::fresh('sqlite', 'genealogy');
+        CatalogoGrande::poblar($db, self::PERSONAS);
         $pdo = $db->pdo();
         $pdo->beginTransaction();
-        $persona = $pdo->prepare('INSERT INTO personas (id, nombres, apellidos) VALUES (?, ?, ?)');
-        $suceso = $pdo->prepare("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'nacimiento', '1850-05-05')");
-        $participa = $pdo->prepare("INSERT INTO suceso_participantes (suceso_id, persona_id, rol) VALUES (?, ?, 'principal')");
         $pedido = $pdo->prepare("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, estado, creado_en) VALUES (?, 'persona', ?, 'otro', 'x', 'c@example.com', ?, '2026-10-01 00:00:00')");
-        for ($i = 1; $i <= self::PERSONAS; $i++) {
-            $id = 1_000_000_000 + $i;
-            $persona->execute([$id, 'Nombre' . str_pad((string)$i, 4, '0', STR_PAD_LEFT), 'Apellido' . str_pad((string)($i % 7), 2, '0', STR_PAD_LEFT)]);
-            $suceso->execute([100_000_000 + $i]);
-            $participa->execute([100_000_000 + $i, $id]);
-            if ($i <= self::PEDIDOS) {
-                $pedido->execute([$i, $id, $i % 2 === 0 ? 'retirado' : 'rechazado']);
-            }
+        for ($i = 1; $i <= self::PEDIDOS; $i++) {
+            $pedido->execute([$i, 1_000_000_000 + $i, $i % 2 === 0 ? 'retirado' : 'rechazado']);
         }
         $pdo->commit();
 

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Unit;
 
 use App\Dominio\EstadoBoleta;
-use App\Repositories\CarteraAbierta;
+use App\Repositories\Cartera\CarteraAbierta;
 use PHPUnit\Framework\TestCase;
 
 final class TramoAntiguedadTest extends TestCase

@@ -6,8 +6,8 @@ namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
 use App\Vista\Paginacion;
-use App\Repositories\AuditoriaRepository;
-use App\Repositories\HistorialDeAuditoria;
+use App\Repositories\Auditoria\AuditoriaRepository;
+use App\Repositories\Auditoria\HistorialDeAuditoria;
 use PDO;
 use PHPUnit\Framework\Attributes\DataProvider;
 

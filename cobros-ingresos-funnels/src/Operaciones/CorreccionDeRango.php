@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Operaciones;
 
 use App\Nucleo\Database;
-use App\Repositories\AuditoriaRepository;
-use App\Repositories\RangoDeEdadDeCliente;
+use App\Repositories\Auditoria\AuditoriaRepository;
+use App\Repositories\Clientes\RangoDeEdadDeCliente;
 
 /**
  * Corregir a mano el rango de edad de un cliente (CorreccionesDeClienteController::corregirRango): el cambio y su auditoria van en una

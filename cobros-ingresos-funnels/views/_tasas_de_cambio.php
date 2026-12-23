@@ -1,7 +1,7 @@
 <?php
 
 use App\Nucleo\Config;
-use App\Repositories\MonedaRepository;
+use App\Repositories\Catalogos\MonedaRepository;
 
 /** @var array{ultima: ?DateTimeImmutable, fuente: ?string, pendientes: list<string>} $tasas */
 ?>

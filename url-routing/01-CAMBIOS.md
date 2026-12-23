@@ -257,6 +257,12 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 🧹 Con ellas salen sus dos variables de `.env.example`, su excepción de `phpstan.neon.dist` y sus menciones en la documentación. `Carpetas::publica()` queda `@deprecated`.
 - ➖ Se quedan en `src/` el monitoreo (`APM`) y `QueryCache`: podrían servir.
 
+## ♻️ Menos código repetido en las pruebas
+- ⚙️ `Proceso` lanza los procesos de verdad (comandos de `bin/` y pedidos al sitio), que seis archivos abrían a mano. Los pedidos de `ConPeticiones` fallan ahora también con un aviso `Deprecated`, como ya hacían los de `PruebaDeSitio`.
+- 🗃️ `ComandoConBase` (cuatro comandos con su base SQLite propia), `ConCarpetaDeCopias`, `ConEntornoDeAcceso`, `ConMigracionPendiente` (qué pasa con lo ya guardado cuando llega una migración) y `CatalogoGrande`.
+- 🛒 `agregar()` y `verCarrito()` en las pruebas del carrito, y `conUnaOrden()` en las de órdenes.
+- 🧪 Las mismas 1679 pruebas que antes, con las mismas comprobaciones.
+
 ## ♻️ Tercera pasada de código repetido: guardianes, topes y carrito
 - 🔐 `ConFormulario::conPost()` (las cuatro acciones del carrito) y `exigirFormularioDelPropietario()` (las colas `/0/3/` y `/0/4/` y la marca de persona viva) en vez de repetir la comprobación en cada una.
 - 🚦 `ConLimites::colaLlena()`: el 429 de «ya hay demasiados esperando», igual en retiro y en solicitud. El de exclusión se queda aparte porque además lo anota en el log.

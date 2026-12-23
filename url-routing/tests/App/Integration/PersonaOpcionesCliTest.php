@@ -46,26 +46,13 @@ final class PersonaOpcionesCliTest extends PruebaDePersonaCli
     {
         $vacia = tempnam(sys_get_temp_dir(), 'persona_vacia_') . '.sqlite';
         try {
-            $proceso = proc_open(
-                [PHP_BINARY, dirname(__DIR__, 3) . '/bin/persona.php', 'acceso', (string)self::ELLA],
-                [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
-                $pipes,
-                null,
-                ['PATH' => (string)getenv('PATH'), 'DB_DSN_GENEALOGY' => 'sqlite:' . $vacia]
-            );
-            $this->assertIsResource($proceso);
-            $salida = stream_get_contents($pipes[1]);
-            $error = stream_get_contents($pipes[2]);
-            fclose($pipes[1]);
-            fclose($pipes[2]);
+            [$codigo, $salida, $error] = $this->ejecutarComando('persona', ['acceso', (string)self::ELLA], ['DB_DSN_GENEALOGY' => 'sqlite:' . $vacia]);
 
-            $this->assertSame(2, proc_close($proceso));
+            $this->assertSame(2, $codigo);
             $this->assertSame('', $salida);
-            $this->assertStringContainsString('bin/migrate.php genealogy', (string)$error);
+            $this->assertStringContainsString('bin/migrate.php genealogy', $error);
         } finally {
-            foreach ([$vacia, $vacia . '-wal', $vacia . '-shm', substr($vacia, 0, -7)] as $f) {
-                @unlink($f);
-            }
+            self::borrarBase($vacia);
         }
     }
 }

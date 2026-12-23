@@ -25,11 +25,12 @@ final class Perfiles
     }
 
     /**
-     * El perfil de esa década y la supervivencia a `$desdeEdad`, o null si no hay datos o nadie llegaba vivo a esa edad.
+     * `$calcular($lx, $base)`, con la tabla de vida de esa década y la supervivencia a `$desdeEdad`; null si no hay
+     * datos o nadie llegaba vivo a esa edad.
      *
-     * @return array{array{list<float>, list<float>}, float}|null
+     * @param callable(list<float>, float): float $calcular
      */
-    public function perfilDesde(string $codigo, int $anio, float $desdeEdad, string $sexo): ?array
+    public function desdeLaEdad(string $codigo, int $anio, float $desdeEdad, string $sexo, callable $calcular): ?float
     {
         $perfil = $this->perfil($codigo, $anio, $sexo);
         if ($perfil === null) {
@@ -37,7 +38,7 @@ final class Perfiles
         }
         $base = Lectura::supervivenciaEn($perfil[0], $desdeEdad);
 
-        return $base > 0 ? [$perfil, $base] : null;
+        return $base > 0 ? $calcular($perfil[0], $base) : null;
     }
 
     /** @return array{list<float>, list<float>}|null */

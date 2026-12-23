@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Vista\Paginacion;
-use App\Repositories\BoletaRepository;
-use App\Repositories\CobranzaRepository;
-use App\Repositories\PagoRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Cartera\CobranzaRepository;
+use App\Repositories\Pagos\PagoRepository;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**

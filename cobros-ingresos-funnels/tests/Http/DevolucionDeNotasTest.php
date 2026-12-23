@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Tests\Http;
 
 use App\Nucleo\Database;
-use App\Repositories\BoletaRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\NotaCreditoRepository;
-use App\Repositories\PagoRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Notas\NotaCreditoRepository;
+use App\Repositories\Pagos\PagoRepository;
 
 /**
  * La pantalla de Notas de credito y el registro de cuando se devolvio la plata,
