@@ -121,6 +121,10 @@ jobs:
           for intento in 1 2 3; do
             timeout 300 npx playwright install --with-deps chromium && break
             [ "$intento" = 3 ] && exit 1
+            # timeout no puede matar al apt-get que Playwright lanza con sudo: sin esto sigue vivo, con el candado de
+            # dpkg, y los intentos que quedan fallan al momento.
+            sudo pkill -9 -x 'apt-get|dpkg' || true
+            sudo dpkg --configure -a || true
             sleep 20
           done
           npm run test:e2e
