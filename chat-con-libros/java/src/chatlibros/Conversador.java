@@ -160,10 +160,6 @@ public final class Conversador {
     }
 
     /** El mensaje de «no encuentro eso», en el idioma de la pregunta (o del libro, si no se dice la pregunta). */
-    public String noEncuentro() {
-        return noEncuentro("");
-    }
-
     public String noEncuentro(String pregunta) {
         Idioma i = pregunta.isEmpty() ? idioma : reglas.idiomaDeLaPregunta(pregunta);
         return i.mensaje("no-encuentro", "titulo", libro.titulo());
