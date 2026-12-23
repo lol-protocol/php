@@ -77,9 +77,21 @@ generar_validar.py	Validación general de signos.json y de las figuras.	117	103	
 generar_validar_arboles.py	Validación de los árboles: meses, tramos, nakshatras y rasgos.	106	93	Python		75	sí	no		no	💬
 generar_validar_base.py	Validaciones comunes: traducciones, glosarios, fechas y palabras repetidas.	103	83	Python		75	sí	no		no	💬
 generar_validar_espiritus.py	Validación de los 72, la numerología y el Año Nuevo lunar.	97	87	Python		75	sí	no		no	💬
-generar_vectores.py	Arma datos/vectores.json: las respuestas que comparten Python y PHP.	134	126	Python		55	sí	no		no	💬📏
+generar_vectores.py	Arma datos/vectores.json: las respuestas que comparten Python y PHP.	154	138	Python		55	sí	no		no	💬📏
 generar_vectores_casos.py	Las entradas fijas de los vectores: fechas, instantes, nombres y casos de error.	100	74	Python		75	sí	no		no	💬
-php/pruebas/ejecutar.php	Pruebas del port a PHP contra los vectores, los ejemplos del README y los casos de error.	307	239	PHP		80	sí	no		es prueba	💬🧪📏
+php/pruebas/ejecutar.php	Pruebas del port a PHP contra los vectores, los ejemplos del README y los casos de error.	314	244	PHP		80	sí	no		es prueba	💬🧪📏
+php/src/Nucleo/Arboles.php	Los árboles: el calendario celta, el horóscopo de los árboles y los de los 27 nakshatras. Los dos primeros no son antiguos (ver el README). Uso interno: la API 	73	52	PHP		75	sí	no		no	💬
+php/src/Nucleo/Calendario.php	Aritmética de fechas sin huso ni año bisiesto, y los días julianos. Uso interno: la API es Zodiaco.	98	57	PHP		100	sí	no		sí	💬🧪
+php/src/Nucleo/Chino.php	El animal y el año del calendario chino, y su nombre en cada idioma. Uso interno: la API es Zodiaco.	112	80	PHP		75	sí	no		no	💬
+php/src/Nucleo/Compatibilidad.php	La afinidad tradicional entre dos signos del mismo zodiaco. Uso interno: la API es Zodiaco.	115	87	PHP		75	sí	no		no	💬
+php/src/Nucleo/Datos.php	Los JSON de datos/, leídos una sola vez cada uno, y la versión y la revisión de las traducciones. Uso interno: la API es Zodiaco.	93	58	PHP		75	sí	no		no	💬
+php/src/Nucleo/Espiritus.php	Los 72 ángeles del Shem ha-Mephorash y los 72 demonios de la Goetia. Cada uno se atribuye a un tramo de 5° del zodiaco tropical: seis por signo, desde Aries; ca	113	72	PHP		75	sí	no		no	💬
+php/src/Nucleo/Frases.php	Las frases de rasgos y cualidades que se arman con los glosarios de los datos. Uso interno: la API es Zodiaco.	67	42	PHP		100	sí	no		sí	💬🧪
+php/src/Nucleo/Luna.php	La longitud de la Luna y el nakshatra por el que pasa. Uso interno: la API es Zodiaco.	63	42	PHP		100	sí	no		sí	💬🧪
+php/src/Nucleo/Numerologia.php	Numerología: el número del camino de vida y el año personal. La numerología actual se atribuye a Pitágoras, pero es del siglo XX y no tiene respaldo científico.	52	38	PHP		75	sí	no		no	💬
+php/src/Nucleo/Occidental.php	El signo occidental de una fecha (tropical o sideral), las cúspides y los decanatos. Uso interno: la API es Zodiaco.	110	75	PHP		75	sí	no		no	💬
+php/src/Nucleo/Signos.php	Búsqueda de signos en datos/signos.json. Uso interno: la API es Zodiaco.	41	28	PHP		90	sí	no		sí	💬🧪📏
+php/src/Nucleo/Tramos.php	Cómo se parte un signo en tramos (decanatos y los 72 espíritus) con un año de 365 días: el 29/02 cuenta como el 28/02. Uso interno: la API es Zodiaco.	121	71	PHP		75	sí	no		no	💬
 php/src/Zodiaco.php	El port a PHP de zodiaco.py: sin Composer, con la extensión mbstring (intl es opcional).	286	73	PHP		100	sí	no		sí	💬🧪
 por-idioma/README.md	Una ficha por idioma y un índice.	38	35	Markdown			no	no		n/a	📄
 por-idioma/ar.md	Una ficha por idioma y un índice.	516	370	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
