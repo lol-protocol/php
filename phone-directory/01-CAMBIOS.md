@@ -120,3 +120,8 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - ♻️ `RowQueries::findByPhone()` reemplaza los dos `findByPhone()` que copiaban `EntryFinders` y `BusinessFinders` (rama del dueño con `findOneByPhone()`, rama del visitante con `queryShown()` ordenado por `id`). Mismo comportamiento.
 - 🏷️ `Cli/EntryId` pasa a `Cli/EntityId`: lo usan `deceased` (personas) y `publishable` (empresas), así que «entrada» le quedaba corto.
 - 🧪 Sin pruebas nuevas: las de teléfono y las del CLI ya cubren los dos caminos. phpunit 817 OK, PHPStan nivel 9 limpio.
+
+## 🧭 Referencias al día (ronda 18)
+- 📝 `docs/ERRORES_ENCONTRADOS.md` nombraba 13 pruebas por clases que ya no existen (`PotentialErrorsTest`, `RecordLinkerTest`, `PhoneDirectoryDatabaseTest`, `JuridicalEntityDatabaseTest`, `MultiLanguagePhoneDirectoryParserTest`) porque se partieron por tema. Ahora apunta a la clase donde vive cada método (`PotentialErrorsParsingTest`, `PotentialErrorsDatabaseTest`, `RecordLinkerOrderingTest`…), y el comando para correrlas lista las dos clases de `PotentialErrors`.
+- 🗂️ `manifiesto.tsv` de la carpeta regenerado con `.github/scripts/manifiesto.py` (le faltaban los archivos de las rondas 15 a 17: `RowValues`, `RowValuesTest`, `EntityId`).
+- 🔍 Revisados sin hallazgos: identificadores y métodos citados en los `.md` (todos existen), rutas citadas, `php -l` de todo, puerto de Python (36 pruebas OK), duplicados entre helpers de pruebas.
