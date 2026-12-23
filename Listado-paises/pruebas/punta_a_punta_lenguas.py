@@ -17,6 +17,10 @@ class PrepararLenguasDePuntaAPunta(unittest.TestCase):
         escribir_serie(self.d / nombre, filas, columnas)
         return str(self.d / nombre)
 
+    def preparar(self, ud):
+        preparar_lenguas.main(["--ud-stats", str(ud), "--ud-codigos", str(self.d / "codes.yaml"),
+                               "--masakhapos", str(self.d / "masakha"), "--common-crawl", str(self.d / "cc.csv")], self.rutas)
+
     def test_mide_los_niveles_y_recalcula_el_ip(self):
         ud = self.d / "ud"
         ud.mkdir()
@@ -34,8 +38,7 @@ class PrepararLenguasDePuntaAPunta(unittest.TestCase):
         escribir_serie(self.rutas.paises_pos,
                        [("BB", "bolo; alandés", "3", "", "", "IP por x (mejor recurso listado). Alfabetización baja"),
                         ("AA", "alandés", "4", "", "", "")], COLUMNAS_POS)
-        preparar_lenguas.main(["--ud-stats", str(ud), "--ud-codigos", str(self.d / "codes.yaml"),
-                 "--masakhapos", str(self.d / "masakha"), "--common-crawl", str(self.d / "cc.csv")], self.rutas)
+        self.preparar(ud)
 
         lenguas = {f["lengua"]: f for f in filas_csv(self.rutas.niveles_lenguas)}
         self.assertEqual((lenguas["alandés"]["palabras_anotadas"], lenguas["alandés"]["nivel"]), ("600000", "5"))
@@ -68,6 +71,5 @@ class PrepararLenguasDePuntaAPunta(unittest.TestCase):
         (self.d / "codes.yaml").write_text("Aland:\n  iso3: ala\n", encoding="utf-8")
         (self.d / "masakha").mkdir()
         with self.assertRaises(SystemExit) as error:
-            preparar_lenguas.main(["--ud-stats", str(ud), "--ud-codigos", str(self.d / "codes.yaml"),
-                     "--masakhapos", str(self.d / "masakha"), "--common-crawl", str(self.d / "cc.csv")], self.rutas)
+            self.preparar(ud)
         self.assertIn("inventada", str(error.exception))
