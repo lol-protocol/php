@@ -1,6 +1,5 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { hydrate } from "../app/lib/data.js";
 import { buildChartBars, labelAxis } from "../app/lib/domain.js";
 import { niceScale } from "../app/lib/chart.js";
 import { ids, rows } from "./helpers/filters-synthetic.js";

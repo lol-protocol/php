@@ -277,69 +277,80 @@ def check_workflow(folders):
             fail(f'.github/workflows/iconos.yml: {folder} debe estar en el git status que detecta lo que build.py cambia')
 
 
+def check_icon(folder, rel, prefixes, base, seen_ids, seen_shapes, icon_roots, by_name):
+    """Las reglas de un icono (el mismo en las tres variantes): nombre, contenido, marcas y ids únicos."""
+    sub, _, name = rel.partition('/')
+    stem = name[:-4]
+    if not name.endswith('.svg'):
+        fail(f'{folder}/{rel}: no es .svg')
+        return
+    toks = stem.split('_')
+    if not NAME.match(stem) or toks[0] not in prefixes:
+        fail(f'{folder}/{rel}: nombre fuera de convención')
+    if sub != toks[0]:
+        fail(f'{folder}/{rel}: la carpeta debe coincidir con el prefijo')
+    if any(a == b and not a.isdigit() for a, b in zip(toks, toks[1:])):
+        fail(f'{folder}/{rel}: token repetido en el nombre')
+    roots = {}
+    for v in VARIANTS:
+        text = (base / v / rel).read_text(encoding='utf-8')
+        by_name[folder].setdefault(stem, {})[v] = text
+        roots[v] = check_file(f'{folder}/{v}/{rel}', v, text)
+        if v == 'gris':
+            digest = hashlib.md5(re.sub(r'grad_[a-z0-9_]+', 'g', text).encode()).hexdigest()
+            if digest in seen_shapes:
+                fail(f'{folder}/{rel}: idéntico a {seen_shapes[digest]}')
+            seen_shapes[digest] = rel
+    if all(r is not None for r in roots.values()):
+        counts = {v: signature(r) for v, r in roots.items()}
+        if len(set(counts.values())) != 1:
+            fail(f'{folder}/{rel}: distinto número de sólidos y marcas entre variantes {counts}')
+        for v, root in roots.items():
+            for e in root.iter():
+                if e.get('id'):
+                    if e.get('id') in seen_ids:
+                        fail(f'{folder}/{v}/{rel}: id {e.get("id")} repetido en {seen_ids[e.get("id")]}')
+                    seen_ids[e.get('id')] = f'{v}/{rel}'
+            icon_roots[v][stem] = root
+
+
+def check_folder(folder, prefixes, root_readme, by_name):
+    """Las reglas de una carpeta de iconos: variantes, nombres, sprites y README."""
+    base = ROOT / folder
+    if not base.is_dir():
+        fail(f'{folder}: no existe')
+        return
+    extra = sorted(p.name for p in base.iterdir() if p.name not in VARIANTS and p.name != 'README.md')
+    if extra:
+        fail(f'{folder}: elementos fuera de las variantes: {extra}')
+    every = {v: {p.relative_to(base / v).as_posix() for p in (base / v).rglob('*') if p.is_file()} for v in VARIANTS}
+    for v in VARIANTS:
+        if SPRITE not in every[v]:
+            fail(f'{folder}/{v}/{SPRITE}: no existe')
+    files = {v: every[v] - {SPRITE} for v in VARIANTS}
+    if not (files['color'] == files['lineas'] == files['gris']):
+        fail(f'{folder}: las tres variantes no tienen los mismos archivos')
+    seen_ids, seen_shapes = {}, {}
+    icon_roots = {v: {} for v in VARIANTS}  # variante -> nombre -> raíz, para compararlas con el sprite
+    by_name[folder] = {}
+    # Solo los que están en las tres variantes: si falta alguno ya falló arriba, y leerlo rompería en vez de informar.
+    for rel in sorted(files['color'] & files['lineas'] & files['gris']):
+        check_icon(folder, rel, prefixes, base, seen_ids, seen_shapes, icon_roots, by_name)
+    for v in VARIANTS:
+        if SPRITE in every[v]:
+            check_sprite(f'{folder}/{v}/{SPRITE}', v, (base / v / SPRITE).read_text(encoding='utf-8'), icon_roots[v])
+    by_prefix = collections.Counter(Path(r).name.split('_')[0] for r in files['color'])
+    print(f'{folder}: {len(files["color"])} iconos x {len(VARIANTS)} variantes y su {SPRITE} {dict(sorted(by_prefix.items()))}')
+    check_readme(folder, by_prefix, root_readme)
+
+
 def main():
     by_name = {}  # carpeta -> nombre -> variante -> texto, para comparar los iconos que se llaman igual en dos sets
     root_readme = (ROOT / 'README.md').read_text(encoding='utf-8')
     for prefix in sorted({p for prefixes in PREFIXES.values() for p in prefixes} - set(GROUPS)):
         fail(f'catalogo.GROUPS: falta la etiqueta del prefijo {prefix}')
     for folder, prefixes in PREFIXES.items():
-        base = ROOT / folder
-        if not base.is_dir():
-            fail(f'{folder}: no existe')
-            continue
-        extra = sorted(p.name for p in base.iterdir() if p.name not in VARIANTS and p.name != 'README.md')
-        if extra:
-            fail(f'{folder}: elementos fuera de las variantes: {extra}')
-        every = {v: {p.relative_to(base / v).as_posix() for p in (base / v).rglob('*') if p.is_file()} for v in VARIANTS}
-        for v in VARIANTS:
-            if SPRITE not in every[v]:
-                fail(f'{folder}/{v}/{SPRITE}: no existe')
-        files = {v: every[v] - {SPRITE} for v in VARIANTS}
-        if not (files['color'] == files['lineas'] == files['gris']):
-            fail(f'{folder}: las tres variantes no tienen los mismos archivos')
-        seen_ids, seen_shapes = {}, {}
-        icon_roots = {v: {} for v in VARIANTS}  # variante -> nombre -> raíz, para compararlas con el sprite
-        by_name[folder] = {}
-        for rel in sorted(files['color']):
-            sub, _, name = rel.partition('/')
-            stem = name[:-4]
-            if not name.endswith('.svg'):
-                fail(f'{folder}/{rel}: no es .svg')
-                continue
-            toks = stem.split('_')
-            if not NAME.match(stem) or toks[0] not in prefixes:
-                fail(f'{folder}/{rel}: nombre fuera de convención')
-            if sub != toks[0]:
-                fail(f'{folder}/{rel}: la carpeta debe coincidir con el prefijo')
-            if any(a == b and not a.isdigit() for a, b in zip(toks, toks[1:])):
-                fail(f'{folder}/{rel}: token repetido en el nombre')
-            roots = {}
-            for v in VARIANTS:
-                text = (base / v / rel).read_text(encoding='utf-8')
-                by_name[folder].setdefault(stem, {})[v] = text
-                roots[v] = check_file(f'{folder}/{v}/{rel}', v, text)
-                if v == 'gris':
-                    digest = hashlib.md5(re.sub(r'grad_[a-z0-9_]+', 'g', text).encode()).hexdigest()
-                    if digest in seen_shapes:
-                        fail(f'{folder}/{rel}: idéntico a {seen_shapes[digest]}')
-                    seen_shapes[digest] = rel
-            if all(r is not None for r in roots.values()):
-                counts = {v: signature(r) for v, r in roots.items()}
-                if len(set(counts.values())) != 1:
-                    fail(f'{folder}/{rel}: distinto número de sólidos y marcas entre variantes {counts}')
-                for v, root in roots.items():
-                    for e in root.iter():
-                        if e.get('id'):
-                            if e.get('id') in seen_ids:
-                                fail(f'{folder}/{v}/{rel}: id {e.get("id")} repetido en {seen_ids[e.get("id")]}')
-                            seen_ids[e.get('id')] = f'{v}/{rel}'
-                    icon_roots[v][stem] = root
-        for v in VARIANTS:
-            if SPRITE in every[v]:
-                check_sprite(f'{folder}/{v}/{SPRITE}', v, (base / v / SPRITE).read_text(encoding='utf-8'), icon_roots[v])
-        by_prefix = collections.Counter(Path(r).name.split('_')[0] for r in files['color'])
-        print(f'{folder}: {len(files["color"])} iconos x {len(VARIANTS)} variantes y su {SPRITE} {dict(sorted(by_prefix.items()))}')
-        check_readme(folder, by_prefix, root_readme)
+        check_folder(folder, prefixes, root_readme, by_name)
     check_workflow(PREFIXES)
     for first, second in itertools.combinations(by_name, 2):
         for stem in sorted(set(by_name[first]) & set(by_name[second])):

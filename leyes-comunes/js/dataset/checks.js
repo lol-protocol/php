@@ -10,6 +10,10 @@ export const todayIso = () => new Date().toISOString().slice(0, 10);
 
 export const daysBetween = (from, to) => (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000;
 
+// A value that still needs checking ends in "(unconfirmed)"; verifying it removes the mark.
+export const isUnconfirmed = (value) => /\(unconfirmed\)\s*$/i.test(value ?? "");
+export const stripUnconfirmed = (value) => String(value ?? "").replace(/\s*\(unconfirmed\)\s*$/i, "");
+
 export const isHttpUrl = (value) => {
   // new URL() acepta espacios y barras invertidas (los navegadores los arreglan solos); en una fuente de datos son un error de tipeo.
   if (/[\s\\]/.test(value)) return false;

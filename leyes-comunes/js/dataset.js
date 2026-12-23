@@ -10,3 +10,5 @@ export * from "./dataset/side-data.js";
 export * from "./dataset/create.js";
 export * from "./dataset/artifacts.js";
 export * from "./dataset/writes.js";
+export * from "./dataset/validate-sources.js";
+export * from "./dataset/check-identity.js";

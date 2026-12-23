@@ -1,4 +1,4 @@
-import { after, test } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
 
 /** ctx: what is each module's own (checkUrl, classify, mapLimit). */
