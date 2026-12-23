@@ -169,7 +169,8 @@ comprobar('una tabla que no existe da null, y una que sí, un Modernizador', Mod
     && Modernizador::paraRuta("$raiz/pruebas/datos/modernizar-ejemplo.txt") instanceof Modernizador === false);
 
 $parafraseadorModerno = new Parafraseador($es, null, $mod);
-comprobar('comprobar acepta lo que sale del pasaje y de la tabla', $parafraseadorModerno->comprobar('ahora usted', 'agora vuestra merced') === true || $parafraseadorModerno->comprobar('Ahora usted lo vio.', 'Agora vuestra merced lo vido.') === false);
+comprobar('comprobar acepta lo que sale del pasaje y de la tabla', $parafraseadorModerno->comprobar('ahora usted', 'agora vuestra merced')
+    && $parafraseadorModerno->comprobar('Ahora usted lo vio.', 'Agora vuestra merced lo vido.') && !$parafraseadorModerno->comprobar('Ahora usted lo compró.', 'Agora vuestra merced lo vido.'));
 comprobar('comprobar rechaza una palabra que no sale de ningún lado', $parafraseadorModerno->comprobar('Pedro se fue volando', 'Pedro se fue') === false);
 comprobar('comprobar rechaza un texto que no es UTF-8 válido', $parafraseadorModerno->comprobar("Pedro \xC3", 'Pedro') === false);
 $lleno = $parafraseadorModerno->responder(Normalizador::terminos('molinos'), '¿qué pasó con los molinos?', 'Parte I, cap. VIII: x', '— Mire vuestra merced —respondió Pedro— que son molinos de viento.', Parafraseador::MODERNO);
