@@ -6,7 +6,7 @@ from md import exportables, tabla_md
 
 
 def pagina_idioma(codigo, etiqueta, anotada, significados, lexico, completa, evidencia, culturales, alias=None):
-    """Página con nombre, hex, alias y los dos significados de los 148 colores en un idioma."""
+    """Página con nombre, hex, alias y los dos significados de los colores CSS en un idioma."""
     es = codigo == "es"
     alias = alias_de(anotada) if alias is None else alias
     # En inglés la columna de nombre es la forma natural (con espacios); en los demás, la traducción.
@@ -63,6 +63,7 @@ def pagina_idioma(codigo, etiqueta, anotada, significados, lexico, completa, evi
 
 
 def indice_idiomas(anotada):
+    """El texto de colores-por-idioma.md: la lista de las páginas de cada idioma."""
     partes = [
         "# Colores con nombre por idioma",
         "",

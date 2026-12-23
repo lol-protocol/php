@@ -36,7 +36,7 @@ def informe(filas, idiomas):
         "Para cada caso se da la distancia máxima CIEDE2000 (ΔE) entre sus colores, con su banda: *casi iguales* (hasta 3), "
         "*parecidos* (hasta 8) y *distintos* (más de 8). Son los umbrales de cercanía del proyecto, no un estándar.",
         "",
-        "Límites: solo cubre las formas del gazetteer (los colores CSS en 30 idiomas y el léxico básico). No detecta palabras que, "
+        f"Límites: solo cubre las formas del gazetteer (los colores CSS en {len(idiomas)} idiomas y el léxico básico). No detecta palabras que, "
         "además de un color, son otra cosa (una flor, una fruta), ni palabras fuera del listado. Parte de las ambigüedades puede "
         "venir de la traducción, que es una propuesta sin revisión de hablantes nativos: una forma que remite a colores muy "
         "distintos en un idioma es una candidata a revisar. Las listas 3 y 4 usan la forma normalizada (ver el README).",
