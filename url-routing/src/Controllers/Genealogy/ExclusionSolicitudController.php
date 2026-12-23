@@ -54,7 +54,7 @@ class ExclusionSolicitudController extends BaseController
         }
 
         $datos = ['id' => $id, 'errores' => [], 'valores' => []];
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        if (!$this->esPost()) {
             return view('genealogy/exclusion/pedir', $datos);
         }
         if (!$this->validateCsrfToken()) {

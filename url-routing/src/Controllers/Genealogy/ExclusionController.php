@@ -30,7 +30,7 @@ class ExclusionController extends BaseController
             return $denegado;
         }
 
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        if (!$this->esPost()) {
             return view('genealogy/exclusion/panel', (new ExclusionPanel($this->db()))->cola());
         }
         if (!$this->validateCsrfToken()) {

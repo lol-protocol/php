@@ -21,6 +21,7 @@ class UrlHelperTest extends TestCase
             'ampersand' => ['a & b', 'a &amp; b'],
             'entero' => [42, '42'],
             'null' => [null, ''],
+            'un byte que no es UTF-8 no borra el resto' => ["a\xFFb", "a\u{FFFD}b"],
         ];
     }
 

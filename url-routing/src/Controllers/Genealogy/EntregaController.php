@@ -39,7 +39,7 @@ class EntregaController extends BaseController
         header('Referrer-Policy: no-referrer');
 
         $datos = ['token' => $token, 'error' => ''];
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        if (!$this->esPost()) {
             return view('genealogy/entrega/clave', $datos);
         }
         if (!$this->validateCsrfToken()) {

@@ -27,7 +27,7 @@ trait Pasos
             return $resumen;
         }
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if ($this->esPost()) {
             if (!$this->validateCsrfToken()) {
                 return $this->handleForbidden();
             }

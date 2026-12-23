@@ -5,10 +5,12 @@ import { PRENDAS_POR_ID } from '../../datos/catalogo/prendas/index.js';
 import { coloresDePrenda, distinguirCapas, enlazarConjuntos, variarParams } from './colores-de-prenda.js';
 import { paletaDeAtuendo } from './paleta.js';
 
-/** Devuelve { prendas, ids, vestirReal, pal, nombresPaleta, avisos }. `anio` es el año pedido (puede faltar). */
-export function armarVestuario(opc, atuendo, azar, anio) {
+/** Devuelve { prendas, ids, vestirReal, pal, nombresPaleta, avisos }. `anio` es el año pedido y `epoca` la habitual de la etnia (pueden faltar). */
+export function armarVestuario(opc, atuendo, azar, { anio, epoca }) {
   const avisos = [];
-  const anioPaleta = anio ?? Math.round((atuendo.epoca[0] + atuendo.epoca[1]) / 2);
+  // Sin año, los tintes son los de mediados del traje (o de la parte del traje que cae en la época habitual).
+  const desde = Math.max(atuendo.epoca[0], epoca?.[0] ?? -Infinity), hasta = Math.min(atuendo.epoca[1], epoca?.[1] ?? Infinity);
+  const anioPaleta = anio ?? Math.round((desde + hasta) / 2);
   const paletaAtuendo = paletaDeAtuendo(atuendo, azar.hijo('paleta'), anioPaleta);
   const pal = opc.paleta ?? paletaAtuendo.colores;
   const nombresPaleta = opc.paleta ? null : paletaAtuendo.nombres;

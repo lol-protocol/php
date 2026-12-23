@@ -60,7 +60,7 @@ final class EntregaRepository extends Repository
         $token = bin2hex(random_bytes(32));
         $clave = self::claveNueva();
         $hash = password_hash(self::normalizar($clave), PASSWORD_DEFAULT);
-        $vence = Tiempo::marca($ahora + $dias * 86400);
+        $vence = Tiempo::marca($ahora + $dias * Tiempo::DIA);
 
         $numero = $this->db->transaccionConReintento(function () use ($personaId, $token, $hash, $ahora, $vence): int {
             if ($this->db->fetchValue('SELECT 1 FROM personas WHERE id = ?', [$personaId]) === null) {
