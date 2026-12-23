@@ -85,4 +85,33 @@ class PhoneDirectoryDatabaseSurnameSoundTest extends PhoneDirectoryDatabaseCase
         $this->assertSame([], $this->database->findBySurnameSound('Smith'));
         $this->assertCount(1, $this->database->findBySurnameSound('Jones'));
     }
+
+    public function testARomanianSurnameIsFoundWithoutItsMarks(): void
+    {
+        $this->database->insert(new PhoneDirectoryEntry("\u{218}ERBAN, Ion", 'RO', "Strada Bucure\u{219}ti 1"));
+
+        $this->assertCount(1, $this->database->findBySurnameSound('Serban'));
+        $this->assertCount(1, $this->database->findByName('serban'));
+    }
+
+    /** Vaciar full_name_folded y llamar a createTable() recalcula las claves de una base ya creada (ver el README). */
+    public function testRecalculatingTheKeysKeepsTheOneOfTheLanguage(): void
+    {
+        $file = tempnam(sys_get_temp_dir(), 'phonedir');
+        try {
+            $database = new PhoneDirectoryPDODatabase("sqlite:{$file}", privacy: Privacy::forOwner());
+            $database->connect();
+            $database->createTable();
+            $database->insert(new PhoneDirectoryEntry(fullName: 'Juan Valdez Ruiz', countryCode: 'MX', street: 'Calle Hidalgo 4', language: 'es'));
+            (new \PDO("sqlite:{$file}"))->exec("UPDATE phone_directory SET surname_soundex = 'X000', full_name_folded = NULL");
+
+            $database->createTable();
+
+            $this->assertCount(1, $database->findBySurnameSound('Valdez'));
+            $this->assertCount(1, $database->findBySurnameSound('Baldez', 'es'), 'the key of the language is still there');
+            $database->disconnect();
+        } finally {
+            unlink($file);
+        }
+    }
 }

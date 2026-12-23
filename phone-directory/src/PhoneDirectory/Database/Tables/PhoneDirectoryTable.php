@@ -38,7 +38,7 @@ final class PhoneDirectoryTable
         'surname_soundex', 'surname_phonetic', 'full_name_folded', 'street_folded',
     ];
 
-    public const BACKFILL_SELECT = 'SELECT id, full_name, street FROM phone_directory WHERE surname_soundex IS NULL OR full_name_folded IS NULL';
+    public const BACKFILL_SELECT = 'SELECT id, full_name, street, language FROM phone_directory WHERE surname_soundex IS NULL OR full_name_folded IS NULL';
 
     public const BACKFILL_UPDATE = <<<'SQL'
         UPDATE phone_directory

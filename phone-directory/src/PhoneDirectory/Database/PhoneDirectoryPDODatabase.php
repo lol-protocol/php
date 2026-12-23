@@ -36,7 +36,8 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
             $entry = new PhoneDirectoryEntry(
                 fullName: $row['full_name'],
                 countryCode: $this->getDefaultCountryCode(),
-                street: $row['street']
+                street: $row['street'],
+                language: $row['language']
             );
             return $this->surnameKeyParams($entry) + $this->foldedSearchParams($entry) + [':id' => $row['id']];
         });

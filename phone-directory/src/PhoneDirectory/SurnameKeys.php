@@ -2,7 +2,6 @@
 
 namespace PhoneDirectory;
 
-use DefamatoryContentReview\Normalization\AccentFolding;
 use DefamatoryContentReview\Phonetic\PhoneticFolderRegistry;
 use PhoneDirectory\Entity\PersonName;
 
@@ -34,7 +33,7 @@ final class SurnameKeys
         }
 
         $truncated = substr($surname, 0, self::MAX_SURNAME_LENGTH);
-        $letters = preg_replace('/[^a-z]/', '', AccentFolding::fold(mb_strtolower($truncated, 'UTF-8'))) ?? '';
+        $letters = preg_replace('/[^a-z]/', '', TextFolding::lowerWithoutMarks($truncated)) ?? '';
 
         return $letters === '' ? null : soundex($letters);
     }

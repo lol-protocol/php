@@ -143,3 +143,9 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 ## 🔚 Un salto de línea final ya no pasa por válido (ronda 22)
 - 🐞 `InputValidator::validateCountryCode()` aceptaba `"CL\n"` y lo guardaba así (en PHP, `$` deja pasar un salto de línea final). Ahora usa `\z` y lo rechaza, como ya hacían los puertos de Python y Java. `Options::integer()` tenía el mismo descuido.
 - 🧪 2 pruebas nuevas, que fallan sin el arreglo. phpunit 822 → 824 OK, PHPStan nivel 9 limpio.
+
+## 🔤 Las letras de otros alfabetos latinos ya no se pierden en las claves de búsqueda (ronda 23)
+- 🐞 `SurnameKeys::soundex()` borraba las letras que `AccentFolding` no conoce: «Șerban» daba E615 y «Serban», S615, así que no se encontraban entre sí (igual con «Țurcanu», «Ķēniņš» o «Ŵyn»). `TextFolding` añade las 62 que faltaban, y `SurnameKeys` y `LinkText` pasan por ahí en vez de repetir el plegado. No se tocan las listas de `defamatory-content-review/`.
+- 🐞 El recálculo de `createTable()` no leía el idioma de la fila y borraba su clave por idioma (la que une Valdez y Baldez).
+- 📝 `README.md`: cómo poner al día las claves de una base ya creada.
+- 🧪 7 pruebas nuevas, que fallan sin el arreglo. phpunit 824 → 831 OK, PHPStan nivel 9 limpio.

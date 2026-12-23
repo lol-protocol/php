@@ -4,9 +4,9 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	54	48	Markdown			no	no		n/a	📄
 00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	145	117	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	151	122	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	35	28	Markdown			no	no	📋🔴🟠🟡✅	n/a	📄🔣
-README.md	Phone Directory Parser for Genealogical Records	607	457	Markdown			no	no		n/a	📄
+README.md	Phone Directory Parser for Genealogical Records	614	462	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	97	75	PHP	PHP >=8.1	75	sí	no		no	💬
 bin/evaluate-parser.php	Measures MultiLanguagePhoneDirectoryParser against the hand-checked cases in	76	54	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 bin/generar-corpus-paridad.php	Writes tests/fixtures/parser-paridad.json: the inputs of ParityCorpus with what the PHP parser gives, which the	29	14	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
@@ -82,7 +82,7 @@ src/PhoneDirectory/Database/EntryRows.php	Mapping between a PhoneDirectoryEntry 
 src/PhoneDirectory/Database/EvidenceMarks.php	Lo que comparten las marcas con evidencia (fallecido, publicable): solo el dueño las pone, la evidencia es breve	62	36	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/JuridicalEntityPDODatabase.php	(auto) define JuridicalEntityPDODatabase	108	72	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Database/PagedQueries.php	One page of a query, for EntityPDODatabase: paging that never leaves a page short because of rows a reader may not see.	73	37	PHP	PHP >=8.1	75	sí	no		no	💬
-src/PhoneDirectory/Database/PhoneDirectoryPDODatabase.php	(auto) define PhoneDirectoryPDODatabase	99	70	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/PhoneDirectory/Database/PhoneDirectoryPDODatabase.php	(auto) define PhoneDirectoryPDODatabase	100	71	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Database/PublishableMarks.php	Marking a business publishable and taking the mark back (owner only), for JuridicalEntityPDODatabase.	60	23	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Database/RowQueries.php	Las consultas de una fila o de todas, para EntityPDODatabase: buscar por id o teléfono, listar, borrar, contar y vaciar.	107	60	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/RowValues.php	Typed reads of the values of a database row, which PDO hands over as mixed.	68	37	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
@@ -112,7 +112,7 @@ src/PhoneDirectory/GivenNameLists.php	Las listas de GivenNames: nombres de pila 
 src/PhoneDirectory/GivenNames.php	Common given names in the six languages the parser reads, to tell a business named after a person	67	32	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/JuridicalEntityDatabaseInterface.php	The database of businesses. The calls every directory database has (connect, insertBatch,	43	10	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/JuridicalEntityPDODatabase.php	Este nombre sigue funcionando como alias para no romper a quien lo use; usa el nuevo.	13	3	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
-src/PhoneDirectory/LinkText.php	El texto como lo compara RecordLinker: sin tildes, mayúsculas ni signos, y la calle con sus abreviaturas.	27	18	PHP	PHP >=8.1	65	sí	no		no	💬📏
+src/PhoneDirectory/LinkText.php	El texto como lo compara RecordLinker: sin tildes, mayúsculas ni signos, y la calle con sus abreviaturas.	24	17	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Manager/FileImport.php	Importar un archivo de directorio: se lee y se guarda por lotes, así la memoria no crece con el tamaño.	75	44	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Manager/JuridicalEntitiesOperations.php	Lo que el gestor hace con las empresas (jurídicas): lo mismo que NaturalPeopleOperations, para la otra tabla.	93	49	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Manager/NaturalPeopleOperations.php	Lo que el gestor hace con las personas (naturales): agregar, buscar, listar, actualizar, borrar y contar.	93	49	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -157,8 +157,8 @@ src/PhoneDirectory/PrivacyFilters.php	Filtrar lo que quien lee puede ver: una en
 src/PhoneDirectory/RecordLink.php	(auto) define RecordLink	17	12	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/RecordLinker.php	Proposes which entries in different directories are probably the same person.	134	90	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/SqlDialect.php	The SQL that differs between SQLite, MySQL/MariaDB and PostgreSQL.	132	90	PHP	PHP >=8.1	75	sí	no		no	💬
-src/PhoneDirectory/SurnameKeys.php	Phonetic keys for finding spelling variants of a surname.	64	43	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/PhoneDirectory/TextFolding.php	(auto) define TextFolding	32	17	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
+src/PhoneDirectory/SurnameKeys.php	Phonetic keys for finding spelling variants of a surname.	63	42	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/PhoneDirectory/TextFolding.php	(auto) define TextFolding	72	46	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Utf8.php	Checks on the encoding of the text the parsers and the databases read.	29	17	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/PhoneDirectory/Validation/InputValidator.php	(auto) define InputValidator	33	26	PHP	PHP >=8.1	65	no	no		no	📏
 src/PhoneDirectory/Words.php	Splitting a text into words and writing a word in Title Case, as the names and the surname keys need.	23	12	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
@@ -218,7 +218,7 @@ tests/PhoneDirectory/PhoneDirectoryDatabaseCrudTest.php	Connecting, creating the
 tests/PhoneDirectory/PhoneDirectoryDatabaseFindersTest.php	The finders by name and street, and the accent-insensitive search.	78	61	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PhoneDirectoryDatabaseRoundTripTest.php	What survives a trip through the database: surnames, language, provenance, phone.	76	59	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PhoneDirectoryDatabaseSchemaTest.php	Upgrading an old table and sharing a database with the juridical table.	78	67	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/PhoneDirectoryDatabaseSurnameSoundTest.php	Search by the sound of the surname, and the keys it relies on.	88	71	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/PhoneDirectoryDatabaseSurnameSoundTest.php	Search by the sound of the surname, and the keys it relies on.	117	94	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PhoneDirectoryManagerV2Case.php	Fixture of the PhoneDirectoryManagerV2 tests: a manager over in-memory databases.	38	27	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/PhoneDirectoryManagerV2FilesTest.php	Importing files, in batches too.	98	80	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PhoneDirectoryManagerV2NaturalTest.php	Reading, searching, updating and deleting natural people.	102	75	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
@@ -256,7 +256,7 @@ tests/PhoneDirectory/RegexAlternationTest.php	(auto) define RegexAlternationTest
 tests/PhoneDirectory/RowValuesTest.php	(auto) define RowValuesTest	46	37	PHP	PHP >=8.1	85	no	no		es prueba	🧪
 tests/PhoneDirectory/StreetFallbackTest.php	(auto) define StreetFallbackTest	86	73	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/StreetRulesTest.php	(auto) define StreetRulesTest	63	53	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/SurnameKeysTest.php	(auto) define SurnameKeysTest	49	40	PHP	PHP >=8.1	85	no	no		es prueba	🧪
+tests/PhoneDirectory/SurnameKeysTest.php	(auto) define SurnameKeysTest	74	60	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/TextFoldingTest.php	(auto) define TextFoldingTest	23	16	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/Utf8Test.php	(auto) define Utf8Test	26	20	PHP	PHP >=8.1	90	no	no		es prueba	🧪📏
 tests/PhoneDirectory/WordListSyncTest.php	The word lists of the three parsers come from data/palabras.json: none can drift from it unnoticed.	127	99	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
