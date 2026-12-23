@@ -299,7 +299,8 @@ const toggle = new AnimationToggle('.element');
 ### Después: Una sola implementación
 - `AnimationToggle` - Para clases CSS
 - `SequenceToggle` - Para secuencias timed
-- `PhysicsObject + AnimationManager` - Para física
+- `ParticleEmitterToggle` - Para emisores de partículas
+- `PhysicsObject + AnimationManager + ManagerToggle` - Para física
 
 **Reducción: ~70% en código de control**
 

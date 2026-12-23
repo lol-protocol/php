@@ -16,6 +16,8 @@ tests/
 ├── physics-object.mjs          # Automático: PhysicsObject
 ├── toggles-y-red.mjs           # Automático: alternadores, red radial, plantilla y AnimationManager
 ├── dashboard-modal.mjs         # Automático: el modal de la galería
+├── gallery-controls.mjs        # Automático: filtros, búsqueda, enlaces y código copiado de la galería
+├── pause-freezes.mjs           # Automático: «Pausar» congela por completo las 36 animaciones
 ├── test-results.html           # Resultados generados al correr las suites manuales
 ├── test-results.json           # Resultados en JSON (también generados)
 └── README.md                   # Este archivo
