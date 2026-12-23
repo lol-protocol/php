@@ -82,7 +82,7 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
 - **Base:** interés legítimo, con una ponderación documentada (decidido el 25-nov-2026). Falta confirmar con el texto oficial que la ley acepte esta base (docs/06).
 - **Fail-closed:** si la clasificación no llega o viene incompleta, el evento se trata como sensible.
 - **Tiempo real:** no pasa por cola, ventana, umbral ni agrupación. Un solo freno contra ráfagas: si el mismo campo de la misma ficha cambia varias veces, el plugin registra todas las ediciones pero avisa a cada destinatario una vez cada 10 minutos; las demás quedan `omitido` (decidido el 10-dic-2026). **[SUPUESTO]** Los 10 minutos son un valor inicial, a calibrar.
-- **Contenido neutral:** el aviso indica que hubo un cambio y enlaza a la ficha. No reproduce el valor del dato, y no nombra el campo si es categoría especial (decidido el 25-nov-2026).
+- **Contenido neutral:** el aviso indica que hubo un cambio y enlaza a la ficha. No reproduce el valor del dato, y no nombra el campo si es categoría especial (decidido el 25-nov-2026). Tampoco si es `filiacion`, `adopcion` o `marcado_sensible`, ni si falta la clasificación **[PROPUESTA]** (docs/05, pendiente 11).
 - **Categoría especial:** el host manda en `clasificacion` las categorías sensibles que detectó. El plugin las compara con su lista; si coincide alguna, el aviso no nombra el campo (decidido el 26-nov-2026).
 - **Trazabilidad:** cada evento se registra antes de llamar al carril. Si un destinatario apagó los avisos, el evento se registra y no se le envía a él.
 

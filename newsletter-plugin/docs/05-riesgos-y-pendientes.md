@@ -78,6 +78,8 @@ Necesarias antes de implementar, salvo los cálculos puros (decisión 55).
 7. **País del VPS del host** (26-nov-2026): el cron y el PostgreSQL del plugin corren allí; falta saber en qué país está (docs/06, sección 3, punto 5).
 8. **Idioma del boletín y de los avisos** (10-dic-2026): se decide al implementar. No bloquea los documentos.
 9. **Respaldo del VPS del host** (10-dic-2026): confirmar frecuencia, cifrado y conservación de las copias, y que cubran el PostgreSQL del plugin (docs/06, sección 3, punto 9).
+10. **Respuesta del adaptador por persona** (23-dic-2026): con una sola respuesta por evento, si fallaba un destinatario de tres, el reintento repetía el aviso a los otros dos o no llegaba a nadie. Propuesta: `emit` y `estado` responden por persona (docs/02, §2). La valida Conce con el contrato.
+11. **Campos cuyo nombre ya revela el dato** (23-dic-2026): propuesta, el aviso no nombra `filiacion`, `adopcion` ni `marcado_sensible`, ni ningún campo si falta la clasificación. `PRIVACIDAD-Y-HONRA.md` ya trata la filiación y la adopción como datos íntimos.
 
 ## Riesgos
 
