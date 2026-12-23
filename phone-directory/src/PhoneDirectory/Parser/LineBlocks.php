@@ -39,21 +39,18 @@ final class LineBlocks
             $lineNumber++;
             $trimmed = trim($line);
 
-            if ($trimmed === '' || $isSeparator($trimmed)) {
-                if ($buffer !== []) {
-                    yield ['block' => $buffer, 'start' => $bufferStart];
-                    $buffer = [];
-                }
-                continue;
-            }
+            $closesBlock = $trimmed === '' || $isSeparator($trimmed);
+            $single = $closesBlock ? null : $singleLine($trimmed);
 
-            $single = $singleLine($trimmed);
-            if ($single !== null) {
+            // A blank line, a separator and a one-line record all close the block that was open.
+            if ($closesBlock || $single !== null) {
                 if ($buffer !== []) {
                     yield ['block' => $buffer, 'start' => $bufferStart];
                     $buffer = [];
                 }
-                yield ['single' => $single, 'line' => $lineNumber];
+                if ($single !== null) {
+                    yield ['single' => $single, 'line' => $lineNumber];
+                }
                 continue;
             }
 

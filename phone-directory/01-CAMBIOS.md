@@ -160,3 +160,10 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - 🏷️ `LanguageParsing` → `MultiLanguageParsing` y `RecordStreaming` → `MultiLanguageStreaming`, simétricos a `SingleLanguage…`; `processBuffer()` → `blockEntries()`; `SQL_BACKFILL_NOT_NULL_ERROR` → `ERROR_BACKFILL_QUERY_FAILED` (el viejo sigue como `@deprecated`). El CLI dice «Registros leídos» donde decía «Líneas parseadas», que no eran líneas.
 - ♻️ `RowQueries::changeRow()` reemplaza el «preparar, ejecutar, ¿cambió alguna fila?» de los dos `update()` y de `deleteById()`; el recálculo usa `rowToEntity()`; `LineBlocks::isSeparator()` reúne la expresión que copiaban los dos parsers; `finalizeEntry()` devuelve la entrada y desaparecen los dos `entriesSoFar()` y `$pending`.
 - 🧪 Pruebas nuevas para cada fallo, que fallan sin el arreglo. PHPStan nivel 9 limpio.
+
+## 🧩 Menos código repetido (ronda 22)
+- ♻️ `Parser/ParseResults` (trait genérico) reúne lo que `PhoneDirectoryParser` y `MultiLanguagePhoneDirectoryParser` copiaban: las propiedades `entries` y `parseErrors`, `getEntries()`, `getErrors()`, los dos contadores y `reset()`. Cada parser dice sus tipos con `@use ParseResults<Entrada, Error>` (los errores de uno llevan `language` y los del otro no). El multilingüe amplía `reset()` con `detectedLanguage` mediante `reset as private clearResults`.
+- ♻️ `Database/Tables/TimestampColumns` guarda las tres columnas de fecha (`record_date`, `created_at`, `updated_at`) que repetían `PhoneDirectoryTable` y `JuridicalEntitiesTable`; ambas las incluyen con `...TimestampColumns::COLUMNS` y el orden de las columnas no cambia.
+- ♻️ `LineBlocks::split()` cerraba el bloque abierto en dos sitios idénticos (línea en blanco o separador, y registro de una línea); ahora lo hace en uno.
+- 🔍 Tras fusionar #1460 comprobé que la otra sesión ya había unificado los `update()` de las dos bases (`changeRow`), así que no repetí esa mejora.
+- 🧪 Sin pruebas nuevas: las 848 existentes cubren los dos parsers, las tablas y el corte de bloques. PHPStan nivel 9 limpio, evaluación del parser 103 de 103.
