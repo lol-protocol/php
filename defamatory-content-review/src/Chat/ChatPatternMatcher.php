@@ -10,12 +10,15 @@ use DefamatoryContentReview\Normalization\{AccentFolding, EvasionCleaner, Leetsp
  * las rodea. Cada patrón es una expresión regular, sin delimitadores,
  * escrita contra el texto plegado de fold():
  * minúsculas, sin tildes y con espacios en lugar de puntuación.
+ *
+ * @phpstan-type ChatPattern array{pattern: string, riskType: string, severity: string, label?: string, enabled?: bool}
+ * @phpstan-import-type RawMatch from \DefamatoryContentReview\Dictionary\WordListScanner
  */
 final class ChatPatternMatcher
 {
     /**
-     * @param array<int,array<string,mixed>> $patterns cada uno con pattern, riskType, severity y, opcional, label
-     * @return array<int,array<string,mixed>> mismo formato que WordList::findInText()
+     * @param array<int,ChatPattern> $patterns
+     * @return array<int,RawMatch> mismo formato que WordList::findInText()
      */
     public static function find(string $line, array $patterns): array
     {

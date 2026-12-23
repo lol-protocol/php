@@ -9,13 +9,16 @@ use DefamatoryContentReview\Normalization\HackerSpelling;
  * leída sin separadores intercalados («pu-ta», «pu.ta», «p~u~t~a») o con las
  * letras que dibujan los símbolos («p|_|ta», «1d!0t4», «N.4.Z.|»). Cierra la
  * evasión que la búsqueda por ventanas de palabras no ve.
+ *
+ * @phpstan-import-type ScanEntry from WordListScanner
+ * @phpstan-import-type PositionedMatch from WordListScanner
  */
 final class WholeWords
 {
     /**
-     * @param callable(string):(array<string,mixed>|null) $search
-     * @param array<int,array<string,mixed>> $matches los del paso 1, con 'start' y 'end'
-     * @return array<int,array<string,mixed>>
+     * @param callable(string):(ScanEntry|null) $search
+     * @param array<int,PositionedMatch> $matches los del paso 1, con 'start' y 'end'
+     * @return array<int,PositionedMatch>
      */
     public static function apply(string $text, callable $search, array $matches): array
     {

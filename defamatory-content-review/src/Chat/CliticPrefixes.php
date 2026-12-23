@@ -8,6 +8,8 @@ namespace DefamatoryContentReview\Chat;
  * esas letras iniciales (hasta tres) y con un resto de MIN_REST letras o más; lo hallado así
  * trae `prefix => clitic` y nunca bloquea solo: «מחזיר» (devuelve) empieza con «מ» + «חזיר»
  * (cerdo). Solo en los idiomas de PREFIXES. Colaborador de SearchStrategy.
+ *
+ * @phpstan-import-type ScanEntry from \DefamatoryContentReview\Dictionary\WordListScanner
  */
 final class CliticPrefixes
 {
@@ -24,8 +26,8 @@ final class CliticPrefixes
     }
 
     /**
-     * @param callable(string):?array<string,mixed> $search
-     * @return callable(string):?array<string,mixed>
+     * @param callable(string):?ScanEntry $search
+     * @return callable(string):?ScanEntry
      */
     public static function searcher(callable $search, string $language): callable
     {
@@ -41,9 +43,9 @@ final class CliticPrefixes
     }
 
     /**
-     * @param callable(string):?array<string,mixed> $search
+     * @param callable(string):?ScanEntry $search
      * @param list<string> $prefixes
-     * @return array<string,mixed>|null
+     * @return ScanEntry|null
      */
     private static function strip(string $word, callable $search, array $prefixes, int $left): ?array
     {

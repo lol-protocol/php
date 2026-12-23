@@ -10,13 +10,16 @@ use DefamatoryContentReview\Dictionary\WordList;
  * diccionario, se marca. Nunca bloquea sola (la letra tapada podría dar otra
  * palabra): a lo sumo va a revisión, con `masked => true`. Colaborador
  * interno de ChatLineReviewer.
+ *
+ * @phpstan-import-type ChatMatch from ChatMatches
+ * @phpstan-import-type WordEntry from \DefamatoryContentReview\Dictionary\WordListIndex
  */
 final class MaskedTerms
 {
     private const TOKEN = '/(?<![\p{L}\p{N}*])[\p{L}\p{N}]*\*+[\p{L}\p{N}*]*(?![\p{L}\p{N}*])/u';
     private const PLACEHOLDER = "\u{1}";
 
-    /** @return array<int,array<string,mixed>> */
+    /** @return array<int,ChatMatch> */
     public static function find(string $line, WordList $dictionary): array
     {
         if (!str_contains($line, '*') || preg_match_all(self::TOKEN, $line, $tokens) === 0) {
@@ -43,7 +46,7 @@ final class MaskedTerms
         return $matches;
     }
 
-    /** @return array<string,mixed>|null el término más grave que encaja, sin los `ambiguous` */
+    /** @return WordEntry|null el término más grave que encaja, sin los `ambiguous` */
     private static function bestMatch(WordList $dictionary, string $masked): ?array
     {
         $pattern = '/^' . str_replace(preg_quote(self::PLACEHOLDER, '/'), '\p{L}', preg_quote($masked, '/')) . '$/u';

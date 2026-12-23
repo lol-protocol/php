@@ -2,11 +2,14 @@
 
 namespace DefamatoryContentReview\Report;
 
-/** Frase legible de por qué se marcó un término, para el revisor humano de los casos que van a 'review'. */
+/** Frase legible de por qué se marcó un término, para el revisor humano de los casos que van a 'review'.
+ *
+ * @phpstan-import-type FlaggedEntry from FlaggedTermCollection
+ */
 final class TermExplanation
 {
     /**
-     * @param array<string,mixed> $term entrada de FlaggedTermCollection
+     * @param FlaggedEntry $term entrada de FlaggedTermCollection
      * @param string $locale idioma de la frase (ISO 639-3, ver `Messages::locales()`); si no hay mensajes en él, español
      * @param string|null $dir carpeta de mensajes (por omisión la del paquete)
      */
@@ -22,7 +25,7 @@ final class TermExplanation
         };
         $text = Messages::get('explanation.' . $key, $locale, [$written, $entry, $where], $dir);
 
-        if (($term['confidence'] ?? 1.0) < 1.0) {
+        if ($term['confidence'] < 1.0) {
             $text .= Messages::get('explanation.related', $locale, [$term['confidence']], $dir);
         }
 

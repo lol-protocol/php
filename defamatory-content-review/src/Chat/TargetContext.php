@@ -21,15 +21,17 @@ namespace DefamatoryContentReview\Chat;
  * Una entrada con `'whenTargeted' => 'high'` sube a esa severidad cuando sí hay
  * marca: «cerda» es también apellido (Cerda) y sola no pasa de revisión, pero
  * «eres una cerda» se bloquea (`context => targeted`).
+ *
+ * @phpstan-import-type ChatMatch from ChatMatches
  */
 final class TargetContext
 {
     private const CONTENT_TYPES = ['difamatorio', 'burlesco'];
 
     /**
-     * @param array<int,array<string,mixed>> $matches
+     * @param array<int,ChatMatch> $matches
      * @param array{types?:list<string>, before?:list<string>, after?:list<string>} $rules `targeted` de config/chat-topics
-     * @return array<int,array<string,mixed>>
+     * @return array<int,ChatMatch>
      */
     public static function apply(string $line, array $matches, array $rules, string $language): array
     {
@@ -37,11 +39,11 @@ final class TargetContext
             return $matches;
         }
         $types = array_flip($rules['types'] ?? []);
-        $contextual = fn(array $m): bool => in_array($m['contentType'] ?? '', self::CONTENT_TYPES, true)
-            && ($m['targeted'] ?? (isset($types[$m['riskType'] ?? '']) && !str_contains((string) ($m['original'] ?? ''), ' ')));
+        $contextual = fn(array $m): bool => in_array($m['contentType'], self::CONTENT_TYPES, true)
+            && ($m['targeted'] ?? (isset($types[$m['riskType']]) && !str_contains($m['original'], ' ')));
         $firm = false; // ya hay un insulto firme en la línea
         foreach ($matches as $match) {
-            $firm = $firm || (!$contextual($match) && in_array($match['contentType'] ?? '', self::CONTENT_TYPES, true) && $match['severity'] !== 'low');
+            $firm = $firm || (!$contextual($match) && in_array($match['contentType'], self::CONTENT_TYPES, true) && $match['severity'] !== 'low');
         }
         $tokens = TargetWindow::tokens($line, $language);
         $before = TargetWindow::phrases($rules['before'] ?? [], $language);

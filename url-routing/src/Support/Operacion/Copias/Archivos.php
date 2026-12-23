@@ -67,6 +67,25 @@ final class Archivos
         }
     }
 
+    /**
+     * Makes the copy $final without a half-done one ever having that name: $hacer writes and checks «….parcial», which
+     * takes the name when it returns and is deleted when it throws.
+     *
+     * @param callable(string): void $hacer
+     */
+    public static function conParcial(string $final, callable $hacer): void
+    {
+        $parcial = $final . '.parcial';
+        @unlink($parcial);
+        try {
+            $hacer($parcial);
+            self::cerrar($parcial, $final);
+        } catch (\RuntimeException $e) {
+            @unlink($parcial);
+            throw $e;
+        }
+    }
+
     /** Renames the checked copy into place and leaves it readable by its owner only. */
     public static function cerrar(string $parcial, string $final): void
     {

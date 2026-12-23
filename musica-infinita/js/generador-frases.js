@@ -1,7 +1,7 @@
 /*
  * Materiales de un bloque: citas, frases libres, progresiones y cadencias.
  * Una cita toma una frase real de una canción; una frase libre combina una progresión
- * (progresion) con una melodía de Markov (melodia.js).
+ * (progresion) con una melodía de Markov (generador-melodia.js).
  */
 (function (raiz) {
   'use strict';
@@ -10,7 +10,7 @@
   const T = enNode ? require('./teoria.js') : raiz.Teoria;
   const { PROGRESIONES_MODALES, CADENCIAS, PROGRESIONES } = enNode ? require('./progresiones.js') : raiz.Progresiones;
   const { cercaDeTonica, centrar } = enNode ? require('./voces.js') : raiz.Voces;
-  const { simplificarTipo } = enNode ? require('./modelo.js') : raiz.Modelo;
+  const { simplificarTipo } = enNode ? require('./generador-modelo.js') : raiz.GeneradorModelo;
   const { acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
   /** Pone la cadencia en los últimos acordes de una lista de {raizRel, tipo}. */
@@ -150,6 +150,6 @@
   if (enNode) {
     module.exports = API;
   } else {
-    raiz.Frases = API;
+    raiz.GeneradorFrases = API;
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

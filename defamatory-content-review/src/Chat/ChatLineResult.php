@@ -4,13 +4,17 @@ namespace DefamatoryContentReview\Chat;
 
 use DefamatoryContentReview\Dictionary\WordSegmenter;
 
-/** Resultado de ChatLineReviewer::review(): qué se encontró, la decisión y la línea ya censurada. */
+/**
+ * Resultado de ChatLineReviewer::review(): qué se encontró, la decisión y la línea ya censurada.
+ *
+ * @phpstan-import-type ChatMatch from ChatMatches
+ */
 final class ChatLineResult
 {
     /** Lo que separa palabras dentro de una frase: igual que WordListScanner. */
     private const SEPARATOR = '[\s\-.,_·]+';
 
-    /** @param array<int,array<string,mixed>> $matches cada uno con found, riskType, severity y contentType */
+    /** @param array<int,ChatMatch> $matches */
     public function __construct(
         private readonly string $line,
         private readonly array $matches,
@@ -18,7 +22,7 @@ final class ChatLineResult
     ) { }
 
     public function getLine(): string { return $this->line; }
-    /** @return array<int,array<string,mixed>> */
+    /** @return array<int,ChatMatch> */
     public function getMatches(): array { return $this->matches; }
     /** 'approve', 'review' o 'reject'. */
     public function getDecision(): string { return $this->decision; }

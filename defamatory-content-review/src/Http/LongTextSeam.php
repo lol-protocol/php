@@ -8,6 +8,8 @@ use DefamatoryContentReview\Chat\ChatLineResult;
  * La costura de un corte de LongText: el final de una parte unido al principio de la
  * siguiente. Sin ella, lo que cruza el corte no lo ve ninguna de las dos: «heil | hitler»
  * o «white | power», cuyas palabras sueltas son inocentes, aprobaban el texto entero.
+ *
+ * @phpstan-import-type ChatMatch from \DefamatoryContentReview\Chat\ChatMatches
  */
 final class LongTextSeam
 {
@@ -52,9 +54,9 @@ final class LongTextSeam
         return $new === [] ? null : new ChatLineResult($whole->getLine(), $new, $whole->getDecision());
     }
 
-    /** @param array<string,mixed> $match */
+    /** @param ChatMatch $match */
     private static function key(array $match): string
     {
-        return mb_strtolower((string) ($match['found'] ?? '')) . '|' . ($match['riskType'] ?? '') . '|' . ($match['contentType'] ?? '');
+        return mb_strtolower($match['found']) . '|' . $match['riskType'] . '|' . $match['contentType'];
     }
 }
