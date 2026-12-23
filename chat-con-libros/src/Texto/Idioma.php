@@ -125,9 +125,9 @@ final class Idioma
     // ---- texto ------------------------------------------------------------------------------
 
     /** Minúsculas y sin marcas (ver Plegado). */
-    public function normalizar(string $s): string
+    public function normalizar(string $texto): string
     {
-        return Plegado::plegar($s);
+        return Plegado::plegar($texto);
     }
 
     /**
@@ -136,9 +136,9 @@ final class Idioma
      *
      * @return list<string>
      */
-    public function palabras(string $s): array
+    public function palabras(string $texto): array
     {
-        return array_column($this->formas($s), 0);
+        return array_column($this->formas($texto), 0);
     }
 
     /**
@@ -147,13 +147,13 @@ final class Idioma
      *
      * @return list<array{string,string}> [palabra normalizada, forma escrita]
      */
-    public function formas(string $s): array
+    public function formas(string $texto): array
     {
         // Las palabras se repiten mucho: cada forma escrita se normaliza una sola vez (con tope, por si llega texto de todo tipo).
         if (count($this->normalizadas) > self::MAX_NORMALIZADAS || count($this->raices) > self::MAX_NORMALIZADAS || count($this->cjk) > self::MAX_NORMALIZADAS) {
             $this->normalizadas = $this->raices = $this->cjk = [];
         }
-        preg_match_all('/[\p{L}\p{M}\p{N}]+/u', mb_strtolower($s, 'UTF-8'), $m);
+        preg_match_all('/[\p{L}\p{M}\p{N}]+/u', mb_strtolower($texto, 'UTF-8'), $m);
         $formas = [];
         foreach ($m[0] as $escrita) {
             if ($this->escritura === 'cjk') {
@@ -195,9 +195,9 @@ final class Idioma
      *
      * @return list<string>
      */
-    public function terminos(string $s): array
+    public function terminos(string $texto): array
     {
-        return array_map([$this, 'raiz'], $this->palabras($s));
+        return array_map([$this, 'raiz'], $this->palabras($texto));
     }
 
     /**

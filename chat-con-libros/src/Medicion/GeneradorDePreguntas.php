@@ -59,9 +59,9 @@ final class GeneradorDePreguntas
     /**
      * @param int $ruido palabras corrientes del libro (en tres capítulos o más) que se suman a cada pregunta aunque no estén en
      *        el pasaje: así la pregunta ya no comparte todo su vocabulario con la respuesta, como pasa con una pregunta de verdad
-     * @return list<array{pregunta:string, claves:list<string>}> hasta $n preguntas con respuesta (menos si el libro no da para tantas)
+     * @return list<array{pregunta:string, claves:list<string>}> hasta $cantidad preguntas con respuesta (menos si el libro no da para tantas)
      */
-    public function conRespuesta(int $n, int $ruido = 0): array
+    public function conRespuesta(int $cantidad, int $ruido = 0): array
     {
         $comunes = [];
         if ($ruido > 0) {
@@ -75,7 +75,7 @@ final class GeneradorDePreguntas
         $orden = $this->barajar(array_keys($this->libro->pasajes));
         $preguntas = [];
         foreach ($orden as $i) {
-            if (count($preguntas) >= $n) {
+            if (count($preguntas) >= $cantidad) {
                 break;
             }
             $pregunta = $this->deUnPasaje($this->libro->pasajes[$i]['texto']);
@@ -94,9 +94,9 @@ final class GeneradorDePreguntas
     }
 
     /**
-     * @return list<string> hasta $n preguntas que este libro no puede responder: palabras de $otro que no están en él
+     * @return list<string> hasta $cantidad preguntas que este libro no puede responder: palabras de $otro que no están en él
      */
-    public function sinRespuesta(Libro $otro, int $n): array
+    public function sinRespuesta(Libro $otro, int $cantidad): array
     {
         $idiomaOtro = Idioma::cargar($otro->idioma);
         $ajenas = [];
@@ -110,7 +110,7 @@ final class GeneradorDePreguntas
         $ajenas = $this->barajar(array_values($ajenas));
         $preguntas = [];
         foreach (array_chunk($ajenas, 3) as $trozo) {
-            if (count($preguntas) >= $n || count($trozo) < 3) {
+            if (count($preguntas) >= $cantidad || count($trozo) < 3) {
                 break;
             }
             $preguntas[] = implode(' ', $trozo);
