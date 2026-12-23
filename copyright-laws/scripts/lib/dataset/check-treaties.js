@@ -1,4 +1,5 @@
 // Row checks on the kind of protection, its term, the treaties (three states per treaty) and registration.
+import { createCheckMemberships } from "../../../../leyes-comunes/js/dataset.js";
 import { PROTECTION_TYPES, TREATIES } from "./constants.js";
 
 export function checkProtection(record, fail) {
@@ -13,24 +14,5 @@ export function checkProtection(record, fail) {
   }
 }
 
-export function checkTreaties(record, fail) {
-  if (record.treaties_signatory) {
-    const listed = record.treaties_signatory.split("/");
-    for (const treaty of listed) {
-      if (!TREATIES.includes(treaty)) {
-        fail(`unknown treaty ${JSON.stringify(treaty)} (allowed: ${TREATIES.join(", ")})`);
-      }
-    }
-    if (new Set(listed).size !== listed.length) fail(`treaties_signatory lists the same treaty twice: ${record.treaties_signatory}`);
-  }
-  // Three states per treaty: listed in treaties_signatory (party), in treaties_not_party (confirmed not a party), or in neither (not confirmed).
-  if (record.treaties_not_party) {
-    const listed = record.treaties_not_party.split("/");
-    for (const treaty of listed) {
-      if (!TREATIES.includes(treaty)) fail(`unknown treaty ${JSON.stringify(treaty)} in treaties_not_party (allowed: ${TREATIES.join(", ")})`);
-    }
-    if (new Set(listed).size !== listed.length) fail(`treaties_not_party lists the same treaty twice: ${record.treaties_not_party}`);
-    const both = listed.filter((t) => (record.treaties_signatory || "").split("/").includes(t));
-    if (both.length) fail(`${both.join(", ")} is listed both as party and as not a party`);
-  }
-}
+// Three states per treaty (see leyes-comunes/js/dataset/check-memberships.js).
+export const checkTreaties = createCheckMemberships({ noun: "treaty", known: TREATIES, yesField: "treaties_signatory", noField: "treaties_not_party" });

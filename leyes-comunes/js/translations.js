@@ -75,6 +75,7 @@ export function createTranslations({ dataset }) {
       return 0;
     }
     if (importLang) {
+      if (!arg("todo") || !arg("done")) throw new Error("--import needs --todo=<the --missing list> and --done=<its translations>");
       const todo = new Map(lines(arg("todo")).map((l) => [l.id, l.text]));
       const { added, skipped } = importedRows(side.rows, todo, lines(arg("done")), importLang);
       const rows = [...side.rows, ...added].sort((a, b) => a.lang.localeCompare(b.lang) || a.source.localeCompare(b.source));

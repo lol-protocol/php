@@ -1,7 +1,7 @@
 // Checks of the master CSV: the header, then every row (the checks themselves are in check-*.js).
 import { COLUMNS } from "./constants.js";
-import { todayIso } from "../../../../leyes-comunes/js/dataset.js";
-import { checkLastChecked, checkPending } from "./check-dates.js";
+import { checkPending, todayIso } from "../../../../leyes-comunes/js/dataset.js";
+import { checkLastChecked } from "./check-dates.js";
 import { checkIdentity } from "./check-identity.js";
 import { checkLinkedResources, checkStatus } from "./check-status.js";
 import { checkProtection, checkTreaties } from "./check-treaties.js";
