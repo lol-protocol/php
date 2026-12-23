@@ -117,7 +117,7 @@ export interface Atuendo {
 
 export interface Prenda { id: string; nombre: string; ranura: string; plantilla: string; params: unknown; col: unknown }
 export interface Etnia {
-  id: string; nombre: string; grupo: string; regiones: string[]; prefijos: string[] | null; pieles: string[]; cabellos: Array<[string, number]>;
+  id: string; nombre: string; grupo: string; regiones: string[]; prefijos: string[] | null; epoca: [number, number] | null; pieles: string[]; cabellos: Array<[string, number]>;
   peinados: string[]; barba: number; altura: [number, number]; corpulencia: Array<[string, number]>; nota?: string; fuente?: string; confianza: Confianza;
 }
 export interface Piel { id: string; nombre: string; hex: string }

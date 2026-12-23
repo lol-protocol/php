@@ -272,7 +272,7 @@ const A = (id, nombre, region, epoca, sexo, clase, prendas, paleta, extra = {}) 
 
 /** Etnia o cultura (ver etnias/index.js para el significado de cada campo). */
 const E = (id, nombre, d) => ({
-  id, nombre, grupo: d.grupo, regiones: L(d.regiones), prefijos: d.prefijos ? L(d.prefijos) : null,
+  id, nombre, grupo: d.grupo, regiones: L(d.regiones), prefijos: d.prefijos ? L(d.prefijos) : null, epoca: d.epoca ?? null,
   pieles: L(d.pieles), cabellos: d.cabellos, peinados: L(d.peinados ?? ''), barba: d.barba ?? 0.3,
   altura: d.altura, corpulencia: d.corpulencia ?? [['delgada', 1], ['media', 4], ['robusta', 1.5]], nota: d.nota ?? (d.conf === 'baja' ? NOTA_BAJA_ETNIA : ''), fuente: d.fuente ?? '',
   confianza: d.conf ?? 'media',
@@ -989,6 +989,7 @@ const ATUENDOS_BASE = [
   A('vikingo-hombre', 'Vikingo', 'germano', [750, 1100], 'm', 'media', 'tunica-vikinga bragas-holgadas cinturon-cuero capa-medieval botas-cuero', { A: 'rojo-granza indigo verde-musgo lana-parda', B: 'lana-parda', C: 'rojo-granza', D: 'bronce' }, { peinados: 'corto trenza-una', barbas: 'barba-larga barba-completa', tocados: 'casco-nasal ninguno', pieles: 'porcelana clara' }),
   A('vikinga-mujer', 'Mujer vikinga', 'germano', [750, 1100], 'f', 'media', 'tunica-vikinga vestido-delantal-vikingo broche-ovalado zapatos-cuero', { A: 'indigo-claro crudo rojo-granza', B: 'verde-musgo rojo-granza', C: 'azul-celeste', D: 'bronce plata' }, { peinados: 'trenza-una recogido largo-liso', tocados: 'panuelo ninguno', pieles: 'porcelana clara' }),
   A('celta-hombre', 'Celta', 'germano', [-500, 600], 'm', 'media', 'tunica-plebeya pantalones-celtas bratt-celta botas-cuero cinturon-cuero', { A: 'verde-hoja rojo-granza lana-parda indigo', B: 'rojo-granza', C: 'bronce', D: 'bronce oro' }, { peinados: 'largo-liso corto', barbas: 'bigote barba-corta', pieles: 'porcelana clara' }),
+  A('celta-mujer', 'Mujer celta', 'germano', [-500, 600], 'f', 'media', 'vestido-lino-largo bratt-celta cinturon-cuero botas-cuero', { A: 'verde-hoja rojo-granza lana-parda indigo', B: 'rojo-granza', C: 'bronce', D: 'bronce oro' }, { peinados: 'trenza-una trenzas-dos largo-liso', pieles: 'porcelana clara', conf: 'baja', nota: 'Traje genérico con prendas del catálogo; revisar con fuentes antes de publicar.' }),
   A('escoces-highlander', 'Highlander', 'germano', [1500, 1850], 'm', 'media', 'camisa-medieval kilt-plaid plaid-escoces zapatos-cuero cinturon-cuero', { A: 'rojo-granza verde-botella azul-prusia', B: 'verde-botella lana-negra', C: 'plata', D: 'plata' }, { peinados: 'corto largo-ondulado', barbas: 'ninguna bigote barba-corta', tocados: 'boina', pieles: 'porcelana clara' }),
   // ===== Eslavo =====
   A('eslavo-campesino', 'Campesino eslavo', 'eslavo', [900, 1920], 'm', 'baja', 'rubakha bragas-holgadas faja-huasa botas-cuero', { A: 'crudo blanco-lino rojo-ocre', B: 'rojo-granza', C: 'rojo-granza', D: 'rojo-granza' }, { peinados: 'bob flequillo corto', barbas: 'barba-completa barba-corta', tocados: 'ushanka gorra-plana ninguno', pieles: 'porcelana clara' }),
@@ -1017,6 +1018,7 @@ const ATUENDOS_BASE = [
   A('askenazi-hombre', 'Judío askenazi', 'judio', [1600, 1940], 'm', 'media', 'camisa-blanca caftan-askenazi pantalon-recto botas-cuero', { A: 'lana-negra gris-pizarra', B: 'marfil', C: 'lana-negra', D: 'plata' }, { peinados: 'corto', barbas: 'barba-larga patillas barba-completa', tocados: 'gorra-plana kufi sombrero-copa', pieles: 'porcelana clara clara-calida oliva-clara' }),
   A('hebreo-antiguo', 'Hebreo antiguo', 'judio', [-1200, 100], 'm', 'baja', 'tunica-hebrea manto-hebreo cinturon-cuerda sandalias-cuero', { A: 'crudo lana-clara lana-parda', B: 'indigo', C: 'indigo', D: 'cobre' }, { peinados: 'corto largo-ondulado', barbas: 'barba-completa barba-larga', tocados: 'panuelo ninguno', pieles: 'oliva-clara oliva canela' }),
   A('hebrea-antigua', 'Hebrea antigua', 'judio', [-1200, 100], 'f', 'baja', 'tunica-hebrea manto-hebreo cinturon-cuerda sandalias-cuero collar-cuentas', { A: 'indigo-claro rojo-granza crudo', B: 'crudo', C: 'indigo', D: 'cobre' }, { peinados: 'trenzas-dos recogido', tocados: 'velo panuelo', pieles: 'oliva-clara oliva canela' }),
+  A('judia-askenazi-mujer', 'Mujer askenazí', 'judio', [1600, 1940], 'f', 'media', 'vestido-sencillo delantal-blanco chal-lana botas-cuero', { A: 'indigo-claro rojo-granza lana-parda', B: 'crudo', C: 'indigo', D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo', pieles: 'porcelana clara clara-calida oliva-clara', conf: 'baja', nota: 'Traje genérico con prendas del catálogo; revisar con fuentes de la comunidad antes de publicar.' }),
   // ===== Medio Oriente =====
   A('beduino', 'Beduino', 'medio-oriente', [600, 1950], 'm', 'media', 'thobe bisht faja-turbante sandalias-cuero', { A: 'blanco-lino crudo', B: 'lana-parda', C: 'oro lana-negra', D: 'oro' }, { peinados: 'corto', barbas: 'barba-corta bigote barba-completa', tocados: 'turbante', pieles: 'oliva canela bronce' }),
   A('mujer-arabe', 'Mujer árabe', 'medio-oriente', [600, 1950], 'f', 'media', 'abaya zapatillas collar-colgante', { A: 'lana-negra indigo-profundo borravino', B: 'lana-negra', C: 'plata oro', D: 'plata' }, { peinados: 'recogido', tocados: 'velo panuelo', pieles: 'oliva-clara oliva canela' }),
@@ -2044,7 +2046,7 @@ const ETNIAS_AMPLIADAS = [
   E('samoano-tongano', 'Samoano y tongano', { grupo: 'Polinesia', regiones: 'polinesia', prefijos: 'samoan tongan', pieles: PIEL_OSC, cabellos: OSC, peinados: 'largo-ondulado corto mono-alto', barba: 0.3, altura: [160, 174], corpulencia: [['media', 3], ['robusta', 3.5]] }),
   E('fiyiano', 'Fiyiano', { grupo: 'Melanesia y Polinesia', regiones: 'polinesia', prefijos: 'fiyian', pieles: 'castana ebano-claro ebano', cabellos: NEG, peinados: 'rizos trenzas-pegadas corto', barba: 0.3, altura: [157, 170], conf: 'baja' }),
   // ----- Américas modernas -----
-  E('mestizo-latinoamericano', 'Mestizo latinoamericano', { grupo: 'Latinoamérica', regiones: 'latinoamerica-moderna hispanoamerica-colonial', pieles: 'clara-calida oliva-clara oliva canela bronce', cabellos: MESTIZO, peinados: 'corto trenzas-dos recogido', barba: 0.45, altura: [152, 165], nota: 'Mezcla de ascendencia europea, indígena y africana; la piel se estima en un rango amplio.' }),
+  E('mestizo-latinoamericano', 'Mestizo latinoamericano', { grupo: 'Latinoamérica', regiones: 'latinoamerica-moderna hispanoamerica-colonial', epoca: [1850, 1950], pieles: 'clara-calida oliva-clara oliva canela bronce', cabellos: MESTIZO, peinados: 'corto trenzas-dos recogido', barba: 0.45, altura: [152, 165], nota: 'Mezcla de ascendencia europea, indígena y africana; la piel se estima en un rango amplio.' }),
   E('afrolatino', 'Afrolatinoamericano y afrocaribeño', { grupo: 'Pueblos africanos y afrodescendientes', regiones: 'latinoamerica-moderna', pieles: 'canela bronce castana ebano-claro ebano', cabellos: [['negro', 9], ['castano-oscuro', 1]], peinados: 'afro rizos trenzas-pegadas rapado corto', barba: 0.4, altura: [156, 169] }),
   E('angloamericano', 'Estadounidense y canadiense de ascendencia europea', { grupo: 'Norteamérica', regiones: 'norteamerica-moderna', prefijos: 'eeuu-vaquer eeuu-pioner eeuu-colon eeuu-granj eeuu-obrero eeuu-flapper eeuu-ejecutivo eeuu-ama eeuu-soldado eeuu-enfermera eeuu-estudiante eeuu-adolescente eeuu-jeans', pieles: 'porcelana clara clara-calida', cabellos: CLARO, peinados: 'corto bob recogido', barba: 0.35, altura: [162, 176] }),
   E('afroamericano', 'Afroamericano', { grupo: 'Pueblos africanos y afrodescendientes', regiones: 'norteamerica-moderna', prefijos: 'eeuu-domingo eeuu-jeans eeuu-obrero eeuu-granj eeuu-soldado eeuu-ama eeuu-flapper eeuu-ejecutivo eeuu-enfermera eeuu-estudiante eeuu-adolescente', pieles: 'canela bronce castana ebano-claro ebano', cabellos: [['negro', 9], ['castano-oscuro', 1]], peinados: 'rapado corto afro ondas', barba: 0.4, altura: [160, 175] }),
@@ -2115,6 +2117,8 @@ const __e = {};
 //
 // pieles/peinados: listas de ids (colores/tintes.js, figura/cabeza/cabeza.js). cabellos: [id, peso]. altura: [mujer, hombre] en cm de adultos.
 // regiones: de dónde salen los atuendos (atuendos/base.js). prefijos: para separar pueblos que comparten región por el id del atuendo.
+// epoca: [desde, hasta] de la que salen los atuendos si no se pide un año; solo hace falta si sus regiones mezclan épocas. Es un criterio
+// del catálogo (los trajes que hay), no una fecha histórica.
 // barba: probabilidad de que un adulto lleve barba o bigote. corpulencia: [nombre, peso].
 
 const { E, OSC, CLARO, MED, MESTIZO } = __m['datos/catalogo/constructores'];
@@ -2134,20 +2138,20 @@ const ETNIAS = [
   E('kawesqar', 'Kawésqar y yagán', { grupo: 'Pueblos de la Patagonia y Tierra del Fuego', regiones: 'patagonia-fueguina', prefijos: 'kawesqar', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'largo-liso corto', barba: 0.05, altura: [148, 160], nota: 'Pueblos canoeros; el catálogo los representa con trajes de piel genéricos de la región.' }),
   E('rapanui', 'Rapanui', { grupo: 'Polinesia', regiones: 'rapa-nui', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'corto largo-ondulado trenza-una mono-alto', barba: 0.3, altura: [160, 172], corpulencia: [['media', 3], ['robusta', 3]] }),
   E('polinesio', 'Polinesio', { grupo: 'Polinesia', regiones: 'polinesia rapa-nui', prefijos: 'polinesia', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'corto largo-ondulado trenza-una mono-alto', barba: 0.3, altura: [160, 173], corpulencia: [['media', 3], ['robusta', 3]] }),
-  E('criollo-chileno', 'Criollo y mestizo chileno', { grupo: 'Chile', regiones: 'chile-rural hispanoamerica-colonial', pieles: 'clara-calida oliva-clara oliva canela', cabellos: MESTIZO, peinados: 'corto trenzas-dos recogido bob', barba: 0.4, altura: [155, 167], nota: 'Mezcla de ascendencia europea e indígena; la piel se estima en un rango amplio.' }),
-  E('espanol', 'Español y vasco', { grupo: 'Europa', regiones: 'hispanoamerica-colonial europa-moderna europa-xix europa-medieval', pieles: 'porcelana clara clara-calida oliva-clara', cabellos: MED, peinados: 'corto recogido bob', barba: 0.45, altura: [157, 168] }),
+  E('criollo-chileno', 'Criollo y mestizo chileno', { grupo: 'Chile', regiones: 'chile-rural hispanoamerica-colonial', epoca: [1850, 1950], pieles: 'clara-calida oliva-clara oliva canela', cabellos: MESTIZO, peinados: 'corto trenzas-dos recogido bob', barba: 0.4, altura: [155, 167], nota: 'Mezcla de ascendencia europea e indígena; la piel se estima en un rango amplio.' }),
+  E('espanol', 'Español y vasco', { grupo: 'Europa', regiones: 'hispanoamerica-colonial europa-moderna europa-xix europa-medieval', epoca: [1850, 1930], pieles: 'porcelana clara clara-calida oliva-clara', cabellos: MED, peinados: 'corto recogido bob', barba: 0.45, altura: [157, 168] }),
   E('rioplatense', 'Criollo rioplatense', { grupo: 'Río de la Plata', regiones: 'rio-de-la-plata', pieles: 'clara clara-calida oliva-clara oliva', cabellos: MESTIZO, peinados: 'corto', barba: 0.5, altura: [158, 170] }),
-  E('afrodescendiente', 'Afrodescendiente de las Américas', { grupo: 'Pueblos africanos y afrodescendientes', regiones: 'hispanoamerica-colonial africa-oeste', pieles: 'castana ebano-claro ebano', cabellos: [['negro', 9], ['castano-oscuro', 1]], peinados: 'afro rizos trenzas-dos rapado corto', barba: 0.4, altura: [158, 170], nota: 'El catálogo no tiene trajes específicos de comunidades afrodescendientes de las Américas: usa los coloniales y los de África occidental.' }),
+  E('afrodescendiente', 'Afrodescendiente de las Américas', { grupo: 'Pueblos africanos y afrodescendientes', regiones: 'hispanoamerica-colonial africa-oeste', epoca: [1700, 1790], pieles: 'castana ebano-claro ebano', cabellos: [['negro', 9], ['castano-oscuro', 1]], peinados: 'afro rizos trenzas-dos rapado corto', barba: 0.4, altura: [158, 170], nota: 'El catálogo no tiene trajes específicos de comunidades afrodescendientes de las Américas: usa los coloniales y los de África occidental.' }),
   // ----- Mesoamérica y Norteamérica -----
   E('maya', 'Maya', { grupo: 'Pueblos de Mesoamérica', regiones: 'mesoamerica', prefijos: 'maya', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'trenzas-dos largo-liso flequillo', barba: 0.05, altura: [145, 157] }),
   E('nahua', 'Nahua (azteca)', { grupo: 'Pueblos de Mesoamérica', regiones: 'mesoamerica', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'coletas corona-trenzas flequillo corto', barba: 0.05, altura: [147, 160] }),
   E('pueblos-llanuras', 'Pueblos de las llanuras norteamericanas', { grupo: 'Pueblos de Norteamérica', regiones: 'norteamerica', pieles: 'canela bronce cobre oliva', cabellos: OSC, peinados: 'trenzas-dos largo-liso', barba: 0.05, altura: [160, 174] }),
   E('inuit', 'Inuit', { grupo: 'Pueblos del Ártico', regiones: 'artico', prefijos: 'inuit', pieles: 'clara-calida oliva-clara oliva', cabellos: OSC, peinados: 'trenzas-dos largo-liso corto', barba: 0.08, altura: [150, 160], corpulencia: [['media', 3], ['robusta', 3]] }),
   // ----- Europa -----
-  E('europeo-occidental', 'Europeo occidental', { grupo: 'Europa', regiones: 'europa-medieval europa-moderna europa-xix', pieles: 'porcelana clara clara-calida', cabellos: CLARO, peinados: 'corto bob trenza-una recogido', barba: 0.4, altura: [160, 171] }),
-  E('europeo-mediterraneo', 'Europeo mediterráneo (italiano, griego)', { grupo: 'Europa', regiones: 'roma grecia bizancio europa-moderna europa-xix europa-medieval', pieles: 'clara-calida oliva-clara oliva', cabellos: MED, peinados: 'corto recogido romano', barba: 0.5, altura: [157, 169] }),
-  E('europeo-del-norte', 'Europeo del norte (nórdico, germano)', { grupo: 'Europa', regiones: 'germano europa-medieval europa-moderna', pieles: 'porcelana clara', cabellos: [['rubio', 4], ['rubio-oscuro', 3], ['castano-claro', 2], ['pelirrojo', 1.5], ['castano', 1]], peinados: 'trenza-una largo-liso corto recogido', barba: 0.5, altura: [166, 178] }),
-  E('celta', 'Celta (Irlanda, Escocia, Gales)', { grupo: 'Europa', regiones: 'germano', pieles: 'porcelana clara', cabellos: [['pelirrojo', 2.5], ['castano', 3], ['castano-claro', 2], ['castano-oscuro', 2], ['negro', 1], ['rubio-oscuro', 1]], peinados: 'largo-liso corto largo-ondulado', barba: 0.45, altura: [160, 172] }),
+  E('europeo-occidental', 'Europeo occidental', { grupo: 'Europa', regiones: 'europa-medieval europa-moderna europa-xix', epoca: [1850, 1930], pieles: 'porcelana clara clara-calida', cabellos: CLARO, peinados: 'corto bob trenza-una recogido', barba: 0.4, altura: [160, 171] }),
+  E('europeo-mediterraneo', 'Europeo mediterráneo (italiano, griego)', { grupo: 'Europa', regiones: 'roma grecia bizancio europa-moderna europa-xix europa-medieval', epoca: [1850, 1930], pieles: 'clara-calida oliva-clara oliva', cabellos: MED, peinados: 'corto recogido romano', barba: 0.5, altura: [157, 169] }),
+  E('europeo-del-norte', 'Europeo del norte (nórdico, germano)', { grupo: 'Europa', regiones: 'germano europa-medieval europa-moderna', epoca: [800, 990], pieles: 'porcelana clara', cabellos: [['rubio', 4], ['rubio-oscuro', 3], ['castano-claro', 2], ['pelirrojo', 1.5], ['castano', 1]], peinados: 'trenza-una largo-liso corto recogido', barba: 0.5, altura: [166, 178] }),
+  E('celta', 'Celta (Irlanda, Escocia, Gales)', { grupo: 'Europa', regiones: 'germano', epoca: [-500, 600], pieles: 'porcelana clara', cabellos: [['pelirrojo', 2.5], ['castano', 3], ['castano-claro', 2], ['castano-oscuro', 2], ['negro', 1], ['rubio-oscuro', 1]], peinados: 'largo-liso corto largo-ondulado', barba: 0.45, altura: [160, 172] }),
   E('eslavo', 'Eslavo', { grupo: 'Europa', regiones: 'eslavo', pieles: 'porcelana clara clara', cabellos: [['rubio-oscuro', 3], ['castano-claro', 3], ['rubio', 2], ['castano', 2], ['rubio-ceniza', 1]], peinados: 'trenza-una coletas bob corto', barba: 0.55, altura: [162, 174] }),
   E('judio-askenazi', 'Judío askenazi', { grupo: 'Comunidades judías', regiones: 'judio', pieles: 'porcelana clara clara-calida oliva-clara', cabellos: MED, peinados: 'corto', barba: 0.7, altura: [157, 168] }),
   E('hebreo-antiguo', 'Hebreo antiguo', { grupo: 'Comunidades judías', regiones: 'judio', prefijos: 'hebre', pieles: 'oliva-clara oliva canela', cabellos: [['negro', 6], ['castano-oscuro', 3]], peinados: 'corto largo-ondulado trenzas-dos', barba: 0.75, altura: [152, 164] }),
@@ -2160,7 +2164,7 @@ const ETNIAS = [
   E('arabe', 'Árabe', { grupo: 'Medio Oriente y África del norte', regiones: 'medio-oriente africa-norte', prefijos: 'beduino mujer-arabe maghreb palestin liban yemenit arabe-urbano', pieles: 'oliva-clara oliva canela bronce', cabellos: [['negro', 7], ['castano-oscuro', 2]], peinados: 'corto recogido', barba: 0.7, altura: [157, 169] }),
   E('persa', 'Persa', { grupo: 'Medio Oriente y África del norte', regiones: 'medio-oriente', prefijos: 'persa', pieles: 'oliva-clara oliva', cabellos: [['negro', 6], ['castano-oscuro', 3]], peinados: 'corto largo-liso', barba: 0.65, altura: [157, 170] }),
   E('turco-otomano', 'Turco y otomano', { grupo: 'Medio Oriente y África del norte', regiones: 'medio-oriente', prefijos: 'otomano otomana', pieles: 'clara-calida oliva-clara oliva', cabellos: MED, peinados: 'corto', barba: 0.7, altura: [158, 171] }),
-  E('bereber', 'Bereber y magrebí', { grupo: 'Medio Oriente y África del norte', regiones: 'africa-norte', pieles: 'oliva-clara oliva canela bronce', cabellos: [['negro', 6], ['castano-oscuro', 3]], peinados: 'corto trenzas-dos recogido', barba: 0.65, altura: [157, 169] }),
+  E('bereber', 'Bereber y magrebí', { grupo: 'Medio Oriente y África del norte', regiones: 'africa-norte', prefijos: 'maghreb africa-norte-', pieles: 'oliva-clara oliva canela bronce', cabellos: [['negro', 6], ['castano-oscuro', 3]], peinados: 'corto trenzas-dos recogido', barba: 0.65, altura: [157, 169] }),
   // ----- Asia -----
   E('indio-subcontinente', 'Indio del subcontinente', { grupo: 'Asia', regiones: 'asia-sur asia-sur-regional', pieles: 'oliva canela bronce cobre castana', cabellos: [['negro', 8], ['negro-azulado', 2]], peinados: 'trenza-una recogido corto', barba: 0.55, altura: [151, 164] }),
   E('chino-han', 'Chino han', { grupo: 'Asia', regiones: 'asia-este', prefijos: 'china-', pieles: 'clara clara-calida oliva-clara', cabellos: [['negro', 8], ['negro-azulado', 2]], peinados: 'mono-alto recogido trenza-una bob', barba: 0.2, altura: [155, 167] }),
@@ -5988,12 +5992,12 @@ const esInfantil = (a) => !!a.edades && a.edades[1] <= INFANCIA_MAX;
 const esMayor = (a) => !!a.edades && a.edades[0] >= VEJEZ_MIN;
 
 /**
- * Atuendos que cumplen los filtros: { region, regiones, prefijos, excluirPrefijos, anio, sexo, clase, edad }.
- * `prefijos` deja los atuendos cuyo id empieza con alguno de ellos y `excluirPrefijos` los quita. Con `edad` no salen los de
+ * Atuendos que cumplen los filtros: { region, regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase, edad }.
+ * `prefijos` deja los atuendos cuyo id empieza con alguno de ellos y `excluirPrefijos` los quita. `epoca` ([desde, hasta]) deja los que se usaron en algún momento de ella. Con `edad` no salen los de
  * adulto para un niño, ni los infantiles o los de mayores para un adulto; hasta los 12 años se prefieren los infantiles, y
  * desde los 65 los de personas mayores, si los hay.
  */
-function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, anio, sexo, clase, edad } = {}) {
+function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase, edad } = {}) {
   const enRegiones = regiones ?? (region ? [region] : null);
   const conEdad = edad !== undefined && edad !== null;
   const empieza = (a, lista) => lista.some((p) => a.id.startsWith(p));
@@ -6002,6 +6006,7 @@ function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, anio, sex
     && (!prefijos || empieza(a, prefijos))
     && (!excluirPrefijos || !empieza(a, excluirPrefijos))
     && contiene(a.epoca, anio)
+    && (!epoca || (a.epoca[0] <= epoca[1] && a.epoca[1] >= epoca[0]))
     && (!sexo || a.sexo === sexo)
     && (!clase || a.clase === clase)
     && (!conEdad || enEdad(a)));
@@ -6098,19 +6103,20 @@ const { prefijosAjenos } = __m['src/generador/etnia-persona'];
 const { enumerar, textoDeAnio } = __m['src/nucleo/texto'];
 
 /** Filtros de búsqueda de más estricto a más laxo, con lo que se afloja en cada uno (null en el primero). Sin repetidos seguidos. */
-function intentosDeBusqueda(opc, { sexo, edad, anio, etnia }) {
+function intentosDeBusqueda(opc, { sexo, edad, anio, epoca, etnia }) {
   const regiones = opc.region ? [opc.region] : (etnia ? etnia[0].e.regiones : null);
   const prefijos = opc.region ? null : (etnia ? etnia[0].e.prefijos : null);
   // Una etnia sin trajes con su nombre usa los de su región, pero no los que otro pueblo ya reclamó con su prefijo
   // (un inuit no se viste de sami, ni un mestizo latinoamericano de criollo de las islas).
   const excluirPrefijos = !opc.region && etnia && !prefijos ? prefijosAjenos(etnia[0].e.id) : null;
-  const f = (extra) => ({ regiones, prefijos, excluirPrefijos, anio, sexo, clase: opc.clase, edad, ...extra });
+  const f = (extra) => ({ regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase: opc.clase, edad, ...extra });
+  const sinTiempo = { anio: undefined, epoca: undefined }, tiempo = epoca ? 'la época habitual' : 'el año';
   return [
     [f({}), null],
     [f({ clase: undefined }), 'la clase social'],
-    [f({ anio: undefined }), 'el año'],
-    [f({ clase: undefined, anio: undefined }), 'el año y la clase social'],
-    [f({ prefijos: null, excluirPrefijos: null, clase: undefined, anio: undefined }), 'el año, la clase social ni el pueblo concreto: es un atuendo de otro pueblo de la misma región'],
+    [f(sinTiempo), tiempo],
+    [f({ clase: undefined, ...sinTiempo }), `${tiempo} y la clase social`],
+    [f({ prefijos: null, excluirPrefijos: null, clase: undefined, ...sinTiempo }), `${tiempo}, la clase social ni el pueblo concreto: es un atuendo de otro pueblo de la misma región`],
     [{ anio, sexo, clase: opc.clase, edad }, 'la región'],
     [{ anio, sexo, edad }, 'la región y la clase social'],
     [{ sexo, edad }, 'la región, el año y la clase social'],
@@ -6126,27 +6132,34 @@ function masCercanosAlAnio(r, anio) {
   return r.filter((a) => lejania(a) === cerca);
 }
 
-/** Devuelve { atuendo, estimaciones, avisos }. `etnia` es la lista normalizada de `normalizarEtnia` (o null). */
+/** La época de la que se viste la etnia cuando no se pide año, región ni atuendo (null si no tiene una o si se pidió algo). */
+function epocaHabitual(opc, anio, etnia) {
+  return anio === undefined && !opc.region && !opc.atuendo ? (etnia?.[0].e.epoca ?? null) : null;
+}
+
+/** Devuelve { atuendo, epoca, estimaciones, avisos }; `epoca` es la habitual de la etnia, si se usó. `etnia` es la lista normalizada de `normalizarEtnia` (o null). */
 function elegirAtuendo(opc, azar, { sexo, edad, anio, etnia }) {
   const estimaciones = [], avisos = [];
-  let atuendo;
+  let atuendo, epoca = epocaHabitual(opc, anio, etnia);
   if (opc.atuendo) {
     atuendo = ATUENDOS_POR_ID[opc.atuendo];
     if (!atuendo) throw new Error(`Atuendo desconocido: ${opc.atuendo}`);
   } else {
-    const intentos = intentosDeBusqueda(opc, { sexo, edad, anio, etnia });
+    const intentos = intentosDeBusqueda(opc, { sexo, edad, anio, epoca, etnia });
     for (const [filtro, relajado] of intentos) {
       let r = buscarAtuendos(filtro);
       if (r.length) {
         if (relajado && anio !== undefined && filtro.anio === undefined) r = masCercanosAlAnio(r, anio);
         atuendo = azar.elegir(r);
+        if (epoca && !filtro.epoca) epoca = null; // no había nada de esa época
         if (relajado) avisos.push(`No hay atuendo que cumpla ${relajado}${etnia ? ` para ${etnia[0].e.nombre}` : ''}: se eligió «${atuendo.nombre}» (${textoDeAnio(atuendo.epoca[0])} a ${textoDeAnio(atuendo.epoca[1])}).`);
         break;
       }
     }
     if (etnia && !opc.region) estimaciones.push(`Atuendo: «${atuendo.nombre}» (${REGIONES[atuendo.region]}), elegido por ser ${enumerar(etnia.map((x) => x.e.nombre))}.`);
   }
-  return { atuendo, estimaciones, avisos };
+  if (epoca) estimaciones.push(`Época: ${textoDeAnio(epoca[0])} a ${textoDeAnio(epoca[1])}, la que usa el catálogo para ${etnia[0].e.nombre} si no se pide un año.`);
+  return { atuendo, epoca, estimaciones, avisos };
 }
 
 Object.assign(__e, { elegirAtuendo });
@@ -6325,10 +6338,12 @@ const { PRENDAS_POR_ID } = __m['datos/catalogo/prendas/index'];
 const { coloresDePrenda, distinguirCapas, enlazarConjuntos, variarParams } = __m['src/generador/colores-de-prenda'];
 const { paletaDeAtuendo } = __m['src/generador/paleta'];
 
-/** Devuelve { prendas, ids, vestirReal, pal, nombresPaleta, avisos }. `anio` es el año pedido (puede faltar). */
-function armarVestuario(opc, atuendo, azar, anio) {
+/** Devuelve { prendas, ids, vestirReal, pal, nombresPaleta, avisos }. `anio` es el año pedido y `epoca` la habitual de la etnia (pueden faltar). */
+function armarVestuario(opc, atuendo, azar, { anio, epoca }) {
   const avisos = [];
-  const anioPaleta = anio ?? Math.round((atuendo.epoca[0] + atuendo.epoca[1]) / 2);
+  // Sin año, los tintes son los de mediados del traje (o de la parte del traje que cae en la época habitual).
+  const desde = Math.max(atuendo.epoca[0], epoca?.[0] ?? -Infinity), hasta = Math.min(atuendo.epoca[1], epoca?.[1] ?? Infinity);
+  const anioPaleta = anio ?? Math.round((desde + hasta) / 2);
   const paletaAtuendo = paletaDeAtuendo(atuendo, azar.hijo('paleta'), anioPaleta);
   const pal = opc.paleta ?? paletaAtuendo.colores;
   const nombresPaleta = opc.paleta ? null : paletaAtuendo.nombres;
@@ -6679,7 +6694,7 @@ function generarPersona(opc = {}) {
 
   const seleccion = elegirAtuendo(opc, azar, { sexo, edad, anio, etnia });
   const { atuendo } = seleccion;
-  const vestuario = armarVestuario(opc, atuendo, azar, anio);
+  const vestuario = armarVestuario(opc, atuendo, azar, { anio, epoca: seleccion.epoca });
   const { prendas, vestirReal, pal, nombresPaleta } = vestuario;
   // Con prendas elegidas a mano o inventadas, el atuendo solo aporta peinados y tocados: no se describe como si lo llevara puesto.
   const aMedida = vestirReal || !!opc.prendas;
