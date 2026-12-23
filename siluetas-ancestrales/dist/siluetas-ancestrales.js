@@ -795,6 +795,9 @@ const PRENDAS_ASIA_AFRICA_OCEANIA = [
   P('manto-lana-ancho', 'Manto ancho de lana', 'capa', 'drapeado', { largo: 'pantorrilla', lado: 'der', pliegues: 4, orla: true }),
   P('chaleco-pieles', 'Chaleco de piel', 'sobre', 'chaqueta', { largo: 'cadera', manga: 'sin', botones: 0, cintura: 0.8, abertura: 0.012, aberturaBajo: 0.016, patron: pat('piel', 1.1) }),
   P('falda-lana-gruesa', 'Falda gruesa de lana', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.1, pliegues: 6, ribeteBajo: 0.03 }),
+  P('feyli', 'Feyli (paño maldivo de franjas)', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.01, cintura: 'natural', pliegues: 2, ribeteBajo: 0.07, bandaPatron: 'rayas-h' }, { principal: 'B', ribete: 'C', detalle: 'B' }),
+  P('libaas', 'Libaas (vestido maldivo)', 'torso', 'tunica', { largo: 'bajo-rodilla', manga: 'larga', escote: 'redondo', prof: 0.6, cintura: 0.8, holgura: 0.016, vuelo: 0.02, puños: true, ribete: true }, { ribete: 'D', detalle: 'D' }),
+  P('cuello-kasabu', 'Escote bordado del libaas (kasabu)', 'cuello', 'cuello', { tipo: 'pectoral', rayas: 3 }, { principal: 'D', secundario: 'A', ribete: 'D', detalle: 'D' }),
   P('camisa-lino-larga', 'Camisa larga de lino', 'torso', 'tunica', { largo: 'rodilla', manga: 'larga', escote: 'ojal', cintura: 0.9, holgura: 0.02, puños: true, ribete: false }),
   P('tunica-corta-lana', 'Túnica corta de lana', 'torso', 'tunica', { largo: 'muslo-alto', manga: 'larga', escote: 'redondo', cintura: 1, holgura: 0.02, ribete: false }),
   P('vestido-lino-largo', 'Vestido largo de lino', 'torso', 'tunica', { largo: 'tobillo', manga: 'larga', escote: 'redondo', cintura: 0.7, holgura: 0.014, vuelo: 0.05, ribete: false, pliegues: 3 }),
@@ -1872,6 +1875,7 @@ const __e = {};
 const { A, BL, CLAROS } = __m['datos/catalogo/constructores'];
 
 const NOTA = 'Traje genérico de trabajo y de diario con prendas del catálogo; revisar con fuentes antes de publicar.';
+const NOTA_MALDIVAS = 'Libaas y feyli son prendas maldivas conocidas, pero sus formas anteriores al siglo XX están poco documentadas; revisar con fuentes antes de publicar.';
 const OSCURA = 'castana ebano-claro ebano ebano-profundo';
 const dos = (id, nombre, region, sexo, prendas, colores, extra) => A(id, nombre, region, [1700, 1960], sexo, 'baja', prendas, colores, { conf: 'baja', nota: NOTA, ...extra });
 
@@ -1891,6 +1895,8 @@ const ATUENDOS_COBERTURA = [
   dos('maltesa-mujer', 'Campesina maltesa', 'europa-campesina', 'f', 'blusa-campesina falda-larga delantal-blanco chal-lana zapatos-cuero', { A: 'azul-plomo lana-parda rojo-granza', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva' }),
   dos('indochino-hombre', 'Campesino de Camboya o Laos', 'sudeste-regional', 'm', 'camisa-lino-larga pantalon-pescador descalzo', { A: 'indigo crudo algodon-crudo', B: 'indigo', C: 'rojo-granza', D: 'plata' }, { peinados: 'corto', barbas: 'ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: 'oliva canela bronce' }),
   dos('indochino-mujer', 'Campesina de Camboya o Laos', 'sudeste-regional', 'f', 'blusa-campesina falda-larga panuelo-cuello descalzo', { A: 'indigo rojo-granza azafran', B: 'crudo', C: 'rojo-granza', D: 'plata' }, { peinados: 'recogido trenza-una', tocados: 'panuelo ninguno', pieles: 'oliva canela bronce' }),
+  dos('maldivo-hombre', 'Hombre de Maldivas', 'asia-sur-regional', 'm', 'camisa-blanca feyli descalzo', { A: 'blanco-lino', B: 'indigo-profundo lana-negra', C: 'blanco-lino', D: 'plata' }, { peinados: 'corto', barbas: 'ninguna bigote barba-corta', pieles: 'canela bronce cobre castana', nota: NOTA_MALDIVAS }),
+  dos('maldiva-mujer', 'Mujer de Maldivas', 'asia-sur-regional', 'f', 'feyli libaas cuello-kasabu descalzo', { A: 'rojo-granza rojo-cochinilla', B: 'lana-negra', C: 'blanco-lino', D: 'oro plata' }, { peinados: 'recogido', pieles: 'canela bronce cobre castana', nota: NOTA_MALDIVAS }),
 ];
 
 Object.assign(__e, { ATUENDOS_COBERTURA });
@@ -2090,7 +2096,7 @@ return __e;
 __m['datos/catalogo/etnias/cobertura'] = (() => {
 const __e = {};
 // Pueblos que le faltaban al catálogo para que la cobertura por país tuviera ropa propia (ver `src/cobertura.js`):
-// centroamericanos, africanos de la costa atlántica, ucranianos, moldavos, luxemburgueses y malteses.
+// centroamericanos, africanos de la costa atlántica, ucranianos, moldavos, luxemburgueses, malteses y maldivos.
 // Todos de confianza baja y con nota: son imágenes genéricas hechas con prendas del catálogo, sin fuente.
 
 const { E, MED, CLARO, MESTIZO } = __m['datos/catalogo/constructores'];
@@ -2104,6 +2110,7 @@ const ETNIAS_COBERTURA = [
   E('maltes', 'Maltés', { grupo: 'Europa', regiones: 'europa-campesina', prefijos: 'maltes', pieles: 'clara-calida oliva-clara oliva', cabellos: MED, peinados: 'corto recogido', barba: 0.45, altura: [158, 171], conf: 'baja' }),
   E('andino-mestizo', 'Andino mestizo (Bolivia y Ecuador)', { grupo: 'Pueblos andinos', regiones: 'andes', prefijos: 'andin', pieles: 'clara-calida oliva-clara oliva canela bronce cobre', cabellos: MESTIZO, peinados: 'corto trenzas-dos recogido', barba: 0.2, altura: [150, 163], conf: 'baja' }),
   E('indochino', 'Camboyano y laosiano (khmer y lao)', { grupo: 'Sudeste asiático', regiones: 'sudeste-asiatico sudeste-regional', prefijos: 'indochin', pieles: 'oliva canela bronce cobre', cabellos: [['negro', 8], ['negro-azulado', 2]], peinados: 'corto recogido trenza-una', barba: 0.1, altura: [152, 165], conf: 'baja', nota: 'Imagen genérica de la ropa de diario; no distingue entre khmer, lao ni otros pueblos de la región.' }),
+  E('maldivo', 'Maldivo (dhivehi)', { grupo: 'Asia', regiones: 'asia-sur-regional', prefijos: 'maldiv', pieles: 'canela bronce cobre castana', cabellos: [['negro', 8], ['negro-azulado', 1], ['castano-oscuro', 1]], peinados: 'recogido corto', barba: 0.3, altura: [150, 163], conf: 'baja', nota: 'Estatura estimada por semejanza con el sur de la India y Sri Lanka, no medida.' }),
 ];
 
 Object.assign(__e, { ETNIAS_COBERTURA });

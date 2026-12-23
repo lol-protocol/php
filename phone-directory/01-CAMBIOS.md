@@ -125,3 +125,8 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - 📝 `docs/ERRORES_ENCONTRADOS.md` nombraba 13 pruebas por clases que ya no existen (`PotentialErrorsTest`, `RecordLinkerTest`, `PhoneDirectoryDatabaseTest`, `JuridicalEntityDatabaseTest`, `MultiLanguagePhoneDirectoryParserTest`) porque se partieron por tema. Ahora apunta a la clase donde vive cada método (`PotentialErrorsParsingTest`, `PotentialErrorsDatabaseTest`, `RecordLinkerOrderingTest`…), y el comando para correrlas lista las dos clases de `PotentialErrors`.
 - 🗂️ `manifiesto.tsv` de la carpeta regenerado con `.github/scripts/manifiesto.py` (le faltaban los archivos de las rondas 15 a 17: `RowValues`, `RowValuesTest`, `EntityId`).
 - 🔍 Revisados sin hallazgos: identificadores y métodos citados en los `.md` (todos existen), rutas citadas, `php -l` de todo, puerto de Python (36 pruebas OK), duplicados entre helpers de pruebas.
+
+## ☕ Puerto a Java sin avisos (ronda 19)
+- 🏷️ `LineFacts` (un `record`) vivía al final de `StreetRules.java`: `javac -Xlint:all` avisaba 4 veces que una clase auxiliar se usaba fuera de su archivo. Pasa a su propio `LineFacts.java`, como el resto del puerto (una clase por archivo). La CI ya compila `*.java`, así que no hizo falta tocar el workflow.
+- 🧽 El único otro aviso (`unchecked` en el `main` de demostración de `PhoneDirectoryParser`) queda anotado con `@SuppressWarnings("unchecked")` y el porqué. `javac -Xlint:all` sale limpio.
+- 🔍 Revisados sin hallazgos: imports sin uso en el puerto de Python, `bash -n` de `despliegue/desplegar-vps.sh`, y las pruebas del puerto de Java (`All Java port checks passed`).

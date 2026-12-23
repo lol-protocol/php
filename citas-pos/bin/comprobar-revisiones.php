@@ -24,11 +24,11 @@ function main(array $argv): int
         $elementos = elementosRevisables();
         $registro = leerRevisiones($argv[1] ?? ARCHIVO_REVISIONES);
     } catch (RuntimeException $error) {
-        fwrite(STDERR, $error->getMessage() . "\n");
+        avisarError($error->getMessage());
         return 1;
     }
     if ($registro['cabecera'] !== COLUMNAS_DE_REVISION) {
-        fwrite(STDERR, 'Cabecera incorrecta; debe ser: ' . implode(',', COLUMNAS_DE_REVISION) . "\n");
+        avisarError('Cabecera incorrecta; debe ser: ' . implode(',', COLUMNAS_DE_REVISION));
         return 1;
     }
 

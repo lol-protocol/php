@@ -8,10 +8,10 @@ Trae un **catálogo grande de ropa** organizado por región, época, sexo y clas
 
 | | |
 |---|---|
-| Atuendos completos | 735, por región, época, sexo y clase social, **de la Antigüedad a 1985**: mundo antiguo, Europa medieval, moderna y del siglo XX, pueblos de todos los continentes y, para genealogía, la ropa de abuelos y bisabuelos (Chile, Latinoamérica, Estados Unidos y Europa de 1850 a 1980: jeans, overoles, ternos, vestidos de cada década, uniformes, oficios, novias y luto) |
-| Prendas | 486 (túnicas, mantos, faldas, pantalones, chaquetas, calzado, joyas…) sobre 16 plantillas paramétricas con decenas de variantes (escotes, mangas, formas, bolsillos, capuchas, pieles…), cada una con su **catálogo de colores y la probabilidad de cada color** |
+| Atuendos completos | 737, por región, época, sexo y clase social, **de la Antigüedad a 1985**: mundo antiguo, Europa medieval, moderna y del siglo XX, pueblos de todos los continentes y, para genealogía, la ropa de abuelos y bisabuelos (Chile, Latinoamérica, Estados Unidos y Europa de 1850 a 1980: jeans, overoles, ternos, vestidos de cada década, uniformes, oficios, novias y luto) |
+| Prendas | 489 (túnicas, mantos, faldas, pantalones, chaquetas, calzado, joyas…) sobre 16 plantillas paramétricas con decenas de variantes (escotes, mangas, formas, bolsillos, capuchas, pieles…), cada una con su **catálogo de colores y la probabilidad de cada color** |
 | Tintes con nombre | 110, con época y costo aproximados (índigo, cochinilla, púrpura de Tiro, denim, anilinas…) y 70 perfiles de color reutilizables |
-| Etnias y culturas | 137, con los que se estiman región, atuendo, piel, cabello, peinado, barba, complexión y estatura |
+| Etnias y culturas | 138, con los que se estiman región, atuendo, piel, cabello, peinado, barba, complexión y estatura |
 | Pieles, cabellos | 12 tonos de piel y 13 de cabello |
 | Peinados, barbas, tocados | 26, 8 y 44 |
 | Patrones de tela | 19 (rayas, tartán, grecas, escalonado, rombos, escamas, diseños geométricos amazónicos…) |
@@ -334,6 +334,6 @@ Por prioridad (de mayor a menor):
 
 1. **Referencias `fuente` reales** en atuendos y etnias: hoy no se inventa ninguna. Las pone una persona, cuando las tenga.
 2. **Vista lateral**: solo hay plan, sin código (ver [`docs/vista-lateral.md`](docs/vista-lateral.md)).
-3. **Más profundidad por país**: `node bin/cobertura.js --estado amarillo` lista dónde falta ropa propia.
+3. **Más profundidad por país**: todos los países no excluidos tienen ya ropa propia de mujer y de hombre (`node bin/cobertura.js`), pero en muchos es un solo traje de cada uno.
 4. **Más poses y gestos.** Todas las regiones ya tienen trajes infantiles y de personas mayores; falta afinarlos por época y por pueblo dentro de cada región.
 5. **`pruebas/` en subcarpetas**: pide cambiar antes el comando de `CLAUDE.md` de la raíz (`node --test 'pruebas/*.test.js'`), en un PR aparte.

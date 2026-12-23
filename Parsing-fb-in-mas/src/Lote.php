@@ -58,6 +58,7 @@ final class Lote
         'twitter.com' => ['s', 't'],
         'linkedin.com' => ['trk', 'trkemail', 'originalsubdomain'],
         'instagram.com' => ['hl', 'igsh'],
+        'wikidata.org' => ['uselang'],
         'youtube.com' => ['si'],
         'youtu.be' => ['si'],
     ];
@@ -92,6 +93,8 @@ final class Lote
         // Facebook y LinkedIn sirven la misma página en subdominios de idioma o país («es-la.facebook.com», «cl.linkedin.com»):
         // es el mismo perfil, y una persona excluida no puede escaparse por haber guardado esa copia.
         $url = (string) preg_replace('#^[a-z]{2,3}(?:-[a-z]{2})?\.(?=(?:facebook|linkedin)\.com(?:/|$|\?))#i', '', $url);
+        // Wikidata nombra la misma entidad de tres maneras: /wiki/Q42, /entity/Q42 y /wiki/Special:EntityData/Q42(.json).
+        $url = (string) preg_replace('#^(wikidata\.org)/(?:entity|wiki/Special:EntityData)/(Q\d+)(?:\.json)?(?=/|$|\?)#i', '$1/wiki/$2', $url);
         // LinkedIn muestra un perfil traducido en «/in/usuario/es»: es el mismo perfil.
         $url = (string) preg_replace('#^(linkedin\.com/in/[^/?]+)/[a-z]{2}(?=/|$|\?)#i', '$1', $url);
         $partes = explode('?', $url, 2);

@@ -72,7 +72,7 @@ function comprobarPiezas(array $archivos): int
 {
     $diferencias = diferenciasConLoGuardado($archivos);
     foreach ($diferencias as $diferencia) {
-        fwrite(STDERR, "ERROR  $diferencia\n");
+        avisarError($diferencia);
     }
     if ($diferencias !== []) {
         fwrite(STDERR, "Corre: php citas-pos/bin/render.php\n");
@@ -88,7 +88,7 @@ function main(array $argv): int
     try {
         $opciones = leerArgumentos($argv);
     } catch (InvalidArgumentException $error) {
-        fwrite(STDERR, 'ERROR  ' . $error->getMessage() . "\n");
+        avisarError($error->getMessage());
         return 2;
     }
     $destino = $opciones['destino'];
@@ -98,7 +98,7 @@ function main(array $argv): int
         try {
             $canales = canalesActivosDeInterruptores($opciones['interruptores']);
         } catch (Throwable $error) {
-            fwrite(STDERR, 'ERROR  --interruptores: ' . $error->getMessage() . "\n");
+            avisarError('--interruptores: ' . $error->getMessage());
             return 2;
         }
     }
@@ -110,7 +110,7 @@ function main(array $argv): int
             $archivos = filtrarPorCanales($archivos, $canales);
         }
     } catch (RuntimeException $error) {
-        fwrite(STDERR, 'ERROR  ' . $error->getMessage() . "\n");
+        avisarError($error->getMessage());
         return 1;
     }
     if ($pendientes !== []) {

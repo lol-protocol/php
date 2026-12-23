@@ -38,6 +38,23 @@ function posicionDeFilaAutomatica(array $filas, string $clave): ?int
 }
 
 /**
+ * Lo que decide el revisor automático de una cita verificada con texto, por alcance: [veredicto, nota], o null si no
+ * hay con qué comparar (las etiquetas sin segundo etiquetador).
+ *
+ * @param array<string, mixed> $cita
+ * @param array{herramienta: string, etiquetas: array<string, list<array{string, string}>>}|null $segundo
+ * @return array<string, array{string, string}|null> alcance => decisión
+ */
+function decisionesDeUnaCita(array $cita, ?array $segundo, float $minimo): array
+{
+    $decisiones = ['cita' => revisarTextoDeCita($cita)];
+    if (is_array($cita['etiquetas'] ?? null)) {
+        $decisiones['etiquetas'] = revisarEtiquetas($cita, $segundo, $minimo);
+    }
+    return $decisiones;
+}
+
+/**
  * Qué filas pondría o cambiaría el revisor automático.
  *
  * @param list<list<string>> $filas las filas actuales del registro
@@ -56,11 +73,7 @@ function planearRevisionAutomatica(array $filas, array $citas, ?array $segundo, 
         if (($cita['estado'] ?? null) !== 'verificada' || !esTextoNoVacio($cita['texto'] ?? null)) {
             continue;
         }
-        $decisiones = ['cita' => revisarTextoDeCita($cita)];
-        if (is_array($cita['etiquetas'] ?? null)) {
-            $decisiones['etiquetas'] = revisarEtiquetas($cita, $segundo, $minimo);
-        }
-        foreach ($decisiones as $alcance => $decision) {
+        foreach (decisionesDeUnaCita($cita, $segundo, $minimo) as $alcance => $decision) {
             $clave = claveDeElemento($cita['idioma'], $alcance, $cita['id']);
             if ($decision === null) {
                 $avisos[] = "SIN COMPARAR  {$cita['id']} ($alcance): falta el segundo etiquetador.";
