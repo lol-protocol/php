@@ -1714,7 +1714,7 @@ const ATUENDOS_INFANTILES = [
   A('mundo-antiguo-nino', 'Niño del mundo antiguo', 'mundo-antiguo', [-1200, -100], 'm', 'baja', 'tunica-sumeria cinturon-cuero sandalias-cuero', { A: 'lana-clara crudo azafran', B: 'lana-parda', C: 'rojo-granza', D: 'bronce' }, { ...base, peinados: 'corto rizos', pieles: 'clara-calida oliva-clara oliva' }),
   A('mundo-antiguo-nina', 'Niña del mundo antiguo', 'mundo-antiguo', [-1200, -100], 'f', 'baja', 'tunica-fenicia sandalias-cuero', { A: 'blanco-lino rojo-granza azafran azul-celeste', B: 'azafran', C: 'azafran', D: 'bronce' }, { ...base, peinados: 'trenzas-dos recogido', pieles: 'clara-calida oliva-clara oliva' }),
   A('celta-nino', 'Niño celta', 'germano', [-500, 600], 'm', 'baja', 'tunica-plebeya pantalones-celtas botas-cuero', { A: 'verde-hoja rojo-granza lana-parda indigo', B: 'rojo-granza', C: 'bronce', D: 'bronce' }, { ...base, peinados: 'corto largo-liso', pieles: 'porcelana clara' }),
-  A('celta-nina', 'Niña celta', 'germano', [-500, 600], 'f', 'baja', 'tunica-plebeya bratt-celta botas-cuero', { A: 'verde-hoja rojo-granza lana-parda indigo', B: 'rojo-granza', C: 'bronce', D: 'bronce' }, { ...base, peinados: 'trenza-una recogido', pieles: 'porcelana clara' }),
+  A('celta-nina', 'Niña celta', 'germano', [-500, 600], 'f', 'baja', 'vestido-lino-largo bratt-celta cinturon-cuero botas-cuero', { A: 'verde-hoja rojo-granza lana-parda indigo', B: 'rojo-granza', C: 'bronce', D: 'bronce' }, { ...base, peinados: 'trenza-una recogido', pieles: 'porcelana clara' }),
 ];
 
 Object.assign(__e, { ATUENDOS_INFANTILES });
@@ -1831,7 +1831,7 @@ const ATUENDOS_MAYORES = [
   A('mundo-antiguo-mayor', 'Anciano del mundo antiguo', 'mundo-antiguo', [-1200, -100], 'm', 'baja', 'tunica-etrusca himation-corto sandalias-cuero', { A: 'lana-clara crudo azafran', B: 'lana-parda', C: 'rojo-granza', D: 'bronce' }, { ...base, peinados: 'corto', barbas: 'barba-corta ninguna', tocados: 'ninguno', pieles: 'clara-calida oliva-clara oliva' }),
   A('mundo-antiguo-mayora', 'Anciana del mundo antiguo', 'mundo-antiguo', [-1200, -100], 'f', 'baja', 'tunica-fenicia chal-lana sandalias-cuero', { A: 'blanco-lino rojo-granza azafran azul-celeste', B: 'azafran', C: 'azafran', D: 'bronce' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'velo ninguno', pieles: 'clara-calida oliva-clara oliva' }),
   A('celta-mayor', 'Anciano celta', 'germano', [-500, 600], 'm', 'baja', 'tunica-plebeya pantalones-celtas bratt-celta botas-cuero', { A: 'verde-hoja rojo-granza lana-parda indigo', B: 'rojo-granza', C: 'bronce', D: 'bronce' }, { ...base, peinados: 'largo-liso corto', barbas: 'bigote barba-corta', tocados: 'ninguno', pieles: 'porcelana clara' }),
-  A('celta-mayora', 'Anciana celta', 'germano', [-500, 600], 'f', 'baja', 'tunica-plebeya bratt-celta botas-cuero', { A: 'verde-hoja rojo-granza lana-parda indigo', B: 'rojo-granza', C: 'bronce', D: 'bronce' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'panuelo ninguno', pieles: 'porcelana clara' }),
+  A('celta-mayora', 'Anciana celta', 'germano', [-500, 600], 'f', 'baja', 'vestido-lino-largo bratt-celta cinturon-cuero botas-cuero', { A: 'verde-hoja rojo-granza lana-parda indigo', B: 'rojo-granza', C: 'bronce', D: 'bronce' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'panuelo ninguno', pieles: 'porcelana clara' }),
 ];
 
 Object.assign(__e, { ATUENDOS_MAYORES });
