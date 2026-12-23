@@ -2,6 +2,7 @@
 from listado.sugerencias.desvios import DESVIO_MINIMO, desvios
 from listado.sugerencias.modelos import FALTANTES_MAXIMOS, MODELOS, alcanzan, con_datos
 from listado.sugerencias.regresion import ajustar
+from listado.tablas.formato import celda_md
 
 
 def _dato(valor, decimales):
@@ -36,7 +37,7 @@ def sugerencias_md(registros):
                    "| Libertad | CPI | Comentario |",
                    "|---|---|---|---|---|---|---|---|---|---|"]
         for d, sugerido in marcados:
-            comentario = (d["cg"] if clave in ("ig", "io") else d["cp"]).replace("|", "/")
+            comentario = celda_md(d["cg"] if clave in ("ig", "io") else d["cp"])
             partes.append(f"| {d['n']} | {d[clave]} | {sugerido:.1f} | {_dato(d['emi'], 1)} | {_dato(d['idh'], 3)} "
                           f"| {_dato(d['net'], 0)} | {_dato(d['alf'], 0)} | {d['fh'] or '—'} | {_dato(d['cpi'], 0)} "
                           f"| {comentario} |")

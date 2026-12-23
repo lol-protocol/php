@@ -66,7 +66,7 @@ def main(comprobar=False, rutas=RUTAS):
         (rutas.tabla_genealogia, tabla_genealogia(anios, ordenadas([fila_genealogia(c) for c in cuentas]))),
         (rutas.tabla_pos, tabla_pos(ordenadas([fila_pos(c) for c in cuentas]))),
         (rutas.priorizacion, texto_csv(COLUMNAS_FINAL, filas_final)),
-        (rutas.vista, vista_html(registros_de_la_vista(registros), anios_vista)),
+        (rutas.vista, vista_html(registros_de_la_vista(registros), anios_vista, rutas=rutas)),
         (rutas.escenarios, escenarios_md(registros)),
         (rutas.sugerencias, sugerencias_md(registros)),
         (rutas.exporte_json, exportes.json_texto(exportadas)), (rutas.exporte_sql, exportes.sql_texto(exportadas)),
@@ -77,8 +77,8 @@ def main(comprobar=False, rutas=RUTAS):
                  "Ejecuta python3 generar_tabla.py y confirma el resultado.")
 
     accion = "al día" if comprobar else "escritas"
-    print(f"{len(paises)} países. Genealogía: {sum(c.excluida_gen for c in cuentas)} excluidos ({rutas.tabla_genealogia.name}). "
-          f"POS: {sum(c.excluida_pos for c in cuentas)} excluidos ({rutas.tabla_pos.name}). Tablas, {rutas.priorizacion.name}, "
+    print(f"{len(paises)} países. Genealogía: {sum(c.excluido_gen for c in cuentas)} excluidos ({rutas.tabla_genealogia.name}). "
+          f"POS: {sum(c.excluido_pos for c in cuentas)} excluidos ({rutas.tabla_pos.name}). Tablas, {rutas.priorizacion.name}, "
           f"{rutas.vista.name}, {rutas.escenarios.name}, {rutas.sugerencias.name} y exportes/ {accion}.")
 
 

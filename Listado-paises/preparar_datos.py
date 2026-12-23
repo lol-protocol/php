@@ -8,9 +8,11 @@ Uso (desde esta carpeta; las rutas apuntan a copias locales de las fuentes, ver 
         --fecundidad-gapminder fecundidad-gapminder.csv --idh idh-gapminder.csv \
         --alfabetizacion alfabetizacion-gapminder.csv --internet internet-gapminder.csv \
         --emigrantes emigrantes-gapminder.csv --poblacion-gapminder poblacion-gapminder.csv \
+        --poblacion-owid poblacion-owid.csv \
         --libertad libertad-gapminder.csv --democracia democracia-gapminder.csv \
         --corrupcion corrupcion-owid.csv \
-        --pib-ppa pib-ppa-gapminder.csv --pib-pc-bm pib-pc.csv --poblacion-bm population.csv
+        --pib-ppa pib-ppa-gapminder.csv --pib-pc-bm pib-pc.csv --poblacion-bm population.csv \
+        --natalidad-bm natalidad-bm.json
 
 Escribe:
     poblacion_larga.csv  serie larga de población por país (codigo, anio, poblacion)

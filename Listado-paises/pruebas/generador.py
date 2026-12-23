@@ -4,6 +4,7 @@ import sys
 import unittest
 
 import generar_tabla
+from listado.niveles import lenguas_de
 from listado.tablas.escenarios import ESCENARIOS_GEN, ESCENARIOS_POS, puestos
 from pruebas.ayudas import RUTAS, leer_csv
 
@@ -26,7 +27,7 @@ class GeneradorDeTablas(unittest.TestCase):
     def test_ip_es_el_maximo_de_las_lenguas_y_ip_local_el_de_la_primera(self):
         niveles = {f["lengua"]: int(f["nivel"]) for f in leer_csv(RUTAS.niveles_lenguas)}
         for f in leer_csv(RUTAS.paises_pos):
-            lenguas = [l.strip() for l in f["idioma_principal"].split(";")]
+            lenguas = lenguas_de(f)
             self.assertEqual(int(f["indice_pos"]), max(niveles[l] for l in lenguas), f["codigo"])
             self.assertEqual(int(f["indice_pos_local"]), niveles[lenguas[0]], f["codigo"])
 
