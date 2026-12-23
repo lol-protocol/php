@@ -68,6 +68,9 @@ class RequestValidatorTest extends TestCase
     {
         $this->assertSame('hello', RequestValidator::validateString('  hello  '));
         $this->assertSame('hel', RequestValidator::validateString('hello', 3));
+        // «ñ» ocupa 2 bytes: con un tope de 2 no cabe entera, y se quita en vez de dejarla partida.
+        $this->assertSame('a', RequestValidator::validateString('añb', 2));
+        $this->assertSame('añ', RequestValidator::validateString('añb', 3));
     }
 
     public function testValidateStringRejectsNonString(): void

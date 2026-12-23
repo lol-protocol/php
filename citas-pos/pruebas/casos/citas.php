@@ -246,3 +246,43 @@ $pruebas['render rechaza una cita aprobada con una escritura que inyectaría atr
 };
 
 // El registro solo admite revisar lo que ya existe.
+
+$pruebas['leerJson lanza RuntimeException con la ruta si el archivo no existe o no es JSON'] = function (): void {
+    $dir = temporal();
+    file_put_contents($dir . '/rota.json', '{rota');
+    foreach (['rota.json' => 'no es JSON válido', 'no-existe.json' => 'No se pudo leer'] as $archivo => $trozo) {
+        try {
+            leerJson($dir . '/' . $archivo);
+            verdadero(false, "$archivo debería lanzar");
+        } catch (RuntimeException $error) {
+            verdadero(str_contains($error->getMessage(), $archivo) && str_contains($error->getMessage(), $trozo), $error->getMessage());
+        }
+    }
+    rechaza(correr(RAIZ . '/bin/comprobar-citas.php', [$dir . '/rota.json']), 'ERROR  ');
+    borrar($dir);
+};
+
+$pruebas['fechaDesdeTexto acepta solo fechas del calendario; valorDeOpcion lee --nombre=valor'] = function (): void {
+    igual('2024-02-29', fechaDesdeTexto('2024-02-29')?->format('Y-m-d'));
+    igual(null, fechaDesdeTexto('2023-02-29'));
+    igual(null, fechaDesdeTexto('2024-2-9'));
+    verdadero(!esFechaValida(20240229), 'un número no es una fecha');
+    igual('../x', valorDeOpcion('--segundo=../x', 'segundo'));
+    igual('', valorDeOpcion('--segundo=', 'segundo'));
+    igual(null, valorDeOpcion('--segundo-otro=1', 'segundo'));
+    igual(null, valorDeOpcion('segundo=1', 'segundo'));
+};
+
+$pruebas['las filas de revisión: columnas completas y clave del elemento'] = function (): void {
+    verdadero(esFilaDeRevisionCompleta(['spa', 'cita', 'spa-c1', 'correcto', 'x', '2026-01-01', '']), 'siete columnas');
+    verdadero(!esFilaDeRevisionCompleta(['spa', 'cita', 'spa-c1']), 'tres columnas');
+    igual('spa|etiquetas|spa-c1', claveDeElemento('spa', 'etiquetas', 'spa-c1'));
+    igual('spa|cita|spa-c1', claveDeFila(['spa', 'cita', 'spa-c1', 'correcto', 'x', '2026-01-01', '']));
+};
+
+$pruebas['la paleta rechaza un color con salto de línea al final'] = function (): void {
+    $paleta = leerJson(RAIZ . '/datos/estaticos/paleta.json');
+    $paleta['categorias'][0]['claro'] .= "\n";
+    $errores = erroresDeEstructuraDePaleta($paleta, categoriasPorCodigo($paleta));
+    verdadero(count(array_filter($errores, static fn (string $e): bool => str_contains($e, 'no es #rrggbb'))) === 1, implode(' | ', $errores));
+};

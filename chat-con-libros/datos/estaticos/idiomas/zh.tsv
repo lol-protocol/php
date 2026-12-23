@@ -83,6 +83,7 @@ mensaje.web.etiqueta.ia	由 AI 根据书中段落撰写
 mensaje.error.libro	这本书不可用。
 mensaje.error.larga	问题太长（最多 {max} 个字符）。
 mensaje.error.ia	AI 模式不可用。{motivo}
+mensaje.error.ia-fallo	无法连接 Claude：{motivo} 以下是书中的内容。
 mensaje.error.ilegible	无法读取这本书：{motivo}
 mensaje.error.sin-texto	这本书没有可读的文字。
 mensaje.cli.cabecera	《{titulo}》，{autor} — {n} 段（{idioma}）。

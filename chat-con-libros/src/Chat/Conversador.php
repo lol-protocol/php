@@ -26,7 +26,6 @@ use ChatLibros\Texto\Sinonimos;
  * con otras palabras con reglas y tablas (Parafraseador, que descarta lo que no salga del pasaje).
  * Si nada pasa el umbral, lo dice.
  *
- * @phpstan-import-type Pasaje from Libro
  * @phpstan-type Cita array{capitulo:string, texto:string, puntaje:float}
  */
 final class Conversador
@@ -49,14 +48,6 @@ final class Conversador
     /** Índice de los pasajes; en un libro largo, con el título del capítulo sumado a cada uno. */
     private Indice $indice;
 
-    /** Solo en la búsqueda en dos pasos: índice del texto de los pasajes, sin el título. */
-    private ?Indice $indiceTexto = null;
-
-    /** @var list<Pasaje> lo que se busca: párrafos o ventanas de oraciones */
-    private array $unidades;
-
-    private AjustesDeBusqueda $ajustes;
-
     /** Busca en los índices los pasajes que se citan. */
     private BuscadorDePasajes $buscador;
 
@@ -68,9 +59,6 @@ final class Conversador
 
     /** Parafraseador::MODERNO u ORIGINAL; cambia con «/original» y «/moderno» o con estilo(). */
     private string $estilo = Parafraseador::MODERNO;
-
-    /** @var list<string> las palabras más repetidas del libro */
-    private array $temas;
 
     /** El idioma del libro: con él se normaliza y se busca. */
     private Idioma $idioma;
@@ -89,23 +77,27 @@ final class Conversador
     ) {
         $this->idioma = Idioma::cargar($libro->idioma);
         $this->idiomaUltimaPregunta = $this->idioma;
-        $this->ajustes = $ajustes ?? AjustesDeBusqueda::paraLibro($libro);
-        $this->unidades = $this->ajustes->ventana > 0
-            ? Ventanas::partir($libro->pasajes, $this->ajustes->ventana, $this->ajustes->solape, $this->ajustes->corto)
+        $ajustes ??= AjustesDeBusqueda::paraLibro($libro);
+        $unidades = $ajustes->ventana > 0
+            ? Ventanas::partir($libro->pasajes, $ajustes->ventana, $ajustes->solape, $ajustes->corto)
             : $libro->pasajes;
 
-        $preparado = PreparadorDeTerminos::preparar($libro, $this->unidades, $this->idioma, $this->ajustes, $cache);
-        $terminosTexto = $preparado['texto'];
-        $terminosIndice = $preparado['indice'];
-        $this->temas = $preparado['temas'];
-        $this->reglas = new RespuestasDeReglas($libro, $this->temas);
-        $this->indice = new Indice($terminosIndice);
-        $indiceTexto = $this->ajustes->dosPasos ? new Indice($terminosTexto) : null;
-        $this->indiceTexto = $indiceTexto;
-        $this->buscador = new BuscadorDePasajes($this->indice, $this->indiceTexto, $this->unidades, self::UMBRAL, self::PASAJES_PARA_CAPITULO, $this->ajustes->proximidad ? BuscadorDePasajes::PESO_PROXIMIDAD : 0.0, $this->ajustes->bm25);
+        $preparado = PreparadorDeTerminos::preparar($libro, $unidades, $this->idioma, $ajustes, $cache);
+        $this->reglas = new RespuestasDeReglas($libro, $preparado['temas']);
+        $this->indice = new Indice($preparado['indice']);
+        $indiceTexto = $ajustes->dosPasos ? new Indice($preparado['texto']) : null;
+        $this->buscador = new BuscadorDePasajes(
+            $this->indice,
+            $indiceTexto,
+            $unidades,
+            self::UMBRAL,
+            self::PASAJES_PARA_CAPITULO,
+            $ajustes->proximidad ? BuscadorDePasajes::PESO_PROXIMIDAD : 0.0,
+            $ajustes->bm25,
+        );
         // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
         // (<libro>.modernizar.json) es opcional y solo vale para español antiguo.
-        $this->parafrasea = $parafrasea ?? ($this->ajustes->dosPasos
+        $this->parafrasea = $parafrasea ?? ($ajustes->dosPasos
             ? new Parafraseador($this->idioma, $indiceTexto?->pesos() ?? [], $this->idioma->codigo === 'es' ? $modernizador : null)
             : null);
     }
@@ -220,7 +212,8 @@ final class Conversador
 
     /**
      * Si el libro no conoce casi ninguna de las palabras de la pregunta, que parece estar en su idioma. Se miran solo las
-     * palabras propias de la pregunta: cada una cuenta como conocida si el libro tiene ella o algún sinónimo suyo, y una pregunta en otro idioma no se juzga por las palabras que el libro no puede tener.
+     * palabras propias de la pregunta: cada una cuenta como conocida si el libro tiene ella o algún sinónimo suyo, y una
+     * pregunta en otro idioma no se juzga por las palabras que el libro no puede tener.
      */
     private function ignoraLoQueSePregunta(string $pregunta): bool
     {
@@ -268,7 +261,14 @@ final class Conversador
         return $i->mensaje('no-encuentro', ['titulo' => $this->libro->titulo]);
     }
 
-    private function citar(string $pregunta): string
+    /** El aviso de que la IA falló y se responde con la búsqueda normal, en el idioma de la pregunta. */
+    public function avisoDeFalloIa(string $pregunta, string $motivo): string
+    {
+        return $this->idiomaDeLaPregunta($pregunta)->mensaje('error.ia-fallo', ['motivo' => $motivo]);
+    }
+
+    /** Lo que dice el libro sobre una pregunta, sin mirar si es un saludo u otra de las que se contestan con reglas. */
+    public function citar(string $pregunta): string
     {
         $pasajes = $this->pasajesPara($pregunta);
         if ($pasajes === []) {

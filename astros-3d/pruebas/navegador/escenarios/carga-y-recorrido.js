@@ -13,6 +13,21 @@ module.exports = async function cargaYRecorrido({ pagina, errores, peticiones, c
   assert.equal(await pagina.textContent('#ficha h2'), 'Tierra');
   assert.equal(await pagina.getAttribute('#lista-astros button[data-id="tierra"]', 'aria-pressed'), 'true');
 
+  paso('un astro nuevo: la ficha se pinta antes de generar sus texturas; uno ya visto no espera');
+  const elegir = (id) => pagina.evaluate((astro) => new Promise((ok) => {
+    const lienzo = document.getElementById('escena');
+    document.querySelector(`#lista-astros button[data-id="${astro}"]`).click();
+    const ficha = document.querySelector('#ficha h2').textContent;
+    const ocupado = () => lienzo.getAttribute('aria-busy');
+    // En el primer cuadro después del clic todavía no se ha generado nada; en el segundo, ya.
+    requestAnimationFrame(() => {
+      const primero = ocupado();
+      requestAnimationFrame(() => ok({ ficha, primero, segundo: ocupado() }));
+    });
+  }), id);
+  assert.deepEqual(await elegir('luna'), { ficha: 'Luna', primero: 'true', segundo: null });
+  assert.deepEqual(await elegir('tierra'), { ficha: 'Tierra', primero: null, segundo: null });
+
   paso('recorrido: cada astro se dibuja, con su ficha y su botón marcado');
   const huellas = new Set();
   for (const id of await pagina.$$eval('#lista-astros button[data-id]', (bs) => bs.map((b) => b.dataset.id))) {

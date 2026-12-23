@@ -18,7 +18,7 @@ $pruebas['fuentes: un 403 de Cloudflare es un bloqueo y no se reintenta; un 429,
     igual(20, esperaAntesDeReintentar(0, [], 1, 4, 20));
     igual(40, esperaAntesDeReintentar(429, [], 2, 4, 20));
     igual(45, esperaAntesDeReintentar(503, ['retry-after' => '45'], 1, 4, 20));
-    igual(ESPERA_MAXIMA, esperaAntesDeReintentar(429, ['retry-after' => '9999'], 1, 4, 20));
+    igual(ESPERA_MAXIMA_ENTRE_INTENTOS, esperaAntesDeReintentar(429, ['retry-after' => '9999'], 1, 4, 20));
     igual(null, esperaAntesDeReintentar(429, [], 4, 4, 20));
 };
 
@@ -92,3 +92,16 @@ $pruebas['bajar-fuente: rechaza una url que no es https, un destino que falta y 
 };
 
 
+
+$pruebas['fuentes: lineasConTexto con lo buscado vacío no devuelve nada, igual que contieneTexto'] = function (): void {
+    igual([], lineasConTexto("a\nb\nc", ''));
+    igual([], lineasConTexto("a\nb\nc", "  \n "));
+    igual([[2, 'b']], lineasConTexto("a\nb\nc", 'b'));
+};
+
+$pruebas['fuentes: dominioPrincipal deja entera una dirección IP y sigue recortando los subdominios'] = function (): void {
+    igual('10.0.0.1', dominioPrincipal('https://10.0.0.1/x'));
+    verdadero(dominioPrincipal('https://10.0.0.1/x') !== dominioPrincipal('https://192.168.0.1/y'), 'dos IP distintas no son el mismo sitio');
+    igual('wikisource.org', dominioPrincipal('https://es.wikisource.org/wiki/x'));
+    igual('example.co.uk', dominioPrincipal('https://www.example.co.uk/'));
+};

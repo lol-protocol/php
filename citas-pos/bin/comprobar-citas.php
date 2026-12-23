@@ -26,7 +26,7 @@ function main(array $argv): int
         $idiomas = array_column(leerJson(DATOS_ESTATICOS . '/idiomas.json')['idiomas'], null, 'codigo');
         [$errores, $porEstado] = validarCitas(leerJson($argv[1] ?? DATOS_DINAMICOS . '/citas.json'), $idiomas);
     } catch (RuntimeException $error) {
-        fwrite(STDERR, 'ERROR ' . $error->getMessage() . "\n");
+        fwrite(STDERR, 'ERROR  ' . $error->getMessage() . "\n");
         return 1;
     }
 

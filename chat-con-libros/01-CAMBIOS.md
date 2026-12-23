@@ -61,3 +61,9 @@
 - ✅ `src/Busqueda/BuscadorDePasajes.php` y `java/src/chatlibros/BuscadorDePasajes.java` · en el modo de párrafos (libros cortos) los pasajes se ordenan por BM25 y cada uno tiene que pasar el umbral con su coseno (`porBm25`); `AjustesDeBusqueda::parrafos()` trae `bm25: true`. Capítulo a la primera de 50 % a 76 % forzando ese modo en 8 libros (2.240 preguntas), y de 58 % a 68 % en las 65 a mano; lo que calla no cambia.
 - ✅ `pruebas/datos/vectores-cruzados.tsv` · regenerado (una pregunta cruzada cambia de pasaje); Java da lo mismo.
 - ✅ `docs/medicion.md` y `README.md` · lo describen.
+
+## Índice invertido, comillas y fallo de la IA
+- ✅ `src/Busqueda/Indice.php` y `java/src/chatlibros/Indice.java` · índice invertido: una pregunta solo mira los pasajes con alguna de sus palabras. Mismos puntajes en 2.940 preguntas de 8 libros; en el libro largo en chino, la primera pregunta baja de 1,1 s a 15 ms y la memoria de 1.051 a 545 MB.
+- ✅ `src/Busqueda/BuscadorDePasajes.php` y `src/Chat/Conversador.php` · la búsqueda en dos pasos, en métodos con nombre (`candidatos`, `reordenar`, `capitulosDe`); fuera tres propiedades que solo usaba el constructor.
+- ✅ `src/Libros/Ventanas.php` y `java/src/chatlibros/Ventanas.java` · la comilla o el paréntesis de cierre se queda con su oración (antes se perdía: `«Ya voy.`), y también se corta con comillas tipográficas (“ ” ‘ ’ „).
+- ✅ `src/Chat/Dialogo.php` · si la IA falla, una pregunta corta se responde completada con la anterior, y el aviso (`mensaje.error.ia-fallo`) va en el idioma de la pregunta.

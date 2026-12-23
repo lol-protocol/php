@@ -84,6 +84,7 @@ mensaje.web.etiqueta.ia	Rédigée avec l’IA à partir de passages du livre
 mensaje.error.libro	Ce livre n’est pas disponible.
 mensaje.error.larga	La question est trop longue ({max} caractères au maximum).
 mensaje.error.ia	Le mode IA n’est pas disponible. {motivo}
+mensaje.error.ia-fallo	Je n’ai pas pu consulter Claude : {motivo} Voici ce que dit le livre.
 mensaje.error.ilegible	Impossible de lire ce livre : {motivo}
 mensaje.error.sin-texto	Ce livre ne contient aucun texte à lire.
 mensaje.cli.cabecera	« {titulo} », {autor} — {n} passages ({idioma}).

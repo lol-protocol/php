@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 /** La hoja de estilo del sitio (citas-pos.css), con los colores y las marcas de datos/estaticos/paleta.json. */
 
+/** Los colores de la tinta y del texto suave de la hoja del sitio, en cada modo (el fondo sale de la paleta). */
+const TINTA_CLARA = '#1d1d22';
+const TINTA_SUAVE_CLARA = '#55555e';
+const TINTA_OSCURA = '#ececf1';
+const TINTA_SUAVE_OSCURA = '#a4a4b0';
+
 /** @param array<string, mixed> $paleta */
 function hojaDeEstilos(array $paleta): string
 {
@@ -13,18 +19,20 @@ function hojaDeEstilos(array $paleta): string
     $marcasPorGrupo = reglasDeMarca($paleta, '.citas-pos .w', '');
     $fondoClaro = $paleta['fondo']['claro'];
     $fondoOscuro = $paleta['fondo']['oscuro'];
+    $baseClara = '--cp-fondo: ' . $fondoClaro . '; --cp-tinta: ' . TINTA_CLARA . '; --cp-suave: ' . TINTA_SUAVE_CLARA . ';';
+    $baseOscura = '--cp-fondo: ' . $fondoOscuro . '; --cp-tinta: ' . TINTA_OSCURA . '; --cp-suave: ' . TINTA_SUAVE_OSCURA . ';';
     return <<<CSS
 /* Generado por citas-pos/bin/render.php desde datos/estaticos/paleta.json. No editar a mano. */
 .citas-pos {
-  --cp-fondo: $fondoClaro; --cp-tinta: #1d1d22; --cp-suave: #55555e;
+  $baseClara
 $variablesClaro}
 @media (prefers-color-scheme: dark) {
   .citas-pos:not([data-tema="claro"]) {
-    --cp-fondo: $fondoOscuro; --cp-tinta: #ececf1; --cp-suave: #a4a4b0;
+    $baseOscura
 $variablesOscuro  }
 }
 .citas-pos[data-tema="oscuro"] {
-  --cp-fondo: $fondoOscuro; --cp-tinta: #ececf1; --cp-suave: #a4a4b0;
+  $baseOscura
 $variablesOscuro}
 .citas-pos { margin: 0; padding: 16px 20px; border-radius: 8px; background: var(--cp-fondo); color: var(--cp-tinta); }
 .citas-pos blockquote { margin: 0; font: 1.375rem/2 Georgia, "Times New Roman", serif; }

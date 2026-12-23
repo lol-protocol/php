@@ -8,7 +8,8 @@ import java.util.Map;
 
 /**
  * Port de src/Busqueda/Indice.php: TF-IDF con similitud coseno. Suma en el mismo orden que la versión
- * PHP (orden de aparición de los términos) para que los puntajes coincidan.
+ * PHP (orden de aparición de los términos) para que los puntajes coincidan. Es un índice invertido: una pregunta solo mira
+ * los pasajes que tienen alguna de sus palabras.
  */
 public final class Indice {
     /** Un resultado: número de pasaje y puntaje coseno. */
@@ -16,10 +17,13 @@ public final class Indice {
     }
 
     private final Map<String, Double> idf = new HashMap<>();
-    private final List<Map<String, Double>> vectores = new ArrayList<>();
-    private final List<List<String>> terminosDe = new ArrayList<>();
-    /** término → [pasaje, veces] de cada pasaje que lo tiene; se arma al primer uso de buscarBm25 */
-    private Map<String, List<int[]>> posteo;
+    private final List<List<String>> terminosDe;
+    /** término → [pasaje, veces] de cada pasaje que lo tiene, por orden de pasaje */
+    private final Map<String, List<int[]>> posteo = new HashMap<>();
+    /** La longitud del vector de cada pasaje (por la que se divide para que mida 1). */
+    private final double[] normas;
+    /** Cuántos términos tiene un pasaje en promedio. */
+    private final double largoMedio;
 
     /** Parámetros de BM25: saturación de la frecuencia del término y peso de la longitud del pasaje. */
     public static final double BM25_K1 = 1.2;
@@ -28,38 +32,51 @@ public final class Indice {
     /** @param pasajes términos normalizados de cada pasaje */
     public Indice(List<List<String>> pasajes) {
         int n = pasajes.size();
-        Map<String, Integer> df = new HashMap<>();
-        for (List<String> terminos : pasajes) {
-            for (String t : new java.util.LinkedHashSet<>(terminos)) {
-                df.merge(t, 1, Integer::sum);
+        terminosDe = List.copyOf(pasajes);
+        List<Map<String, Integer>> veces = new ArrayList<>();
+        long suma = 0;
+        for (int i = 0; i < n; i++) {
+            Map<String, Integer> delPasaje = contar(pasajes.get(i));
+            veces.add(delPasaje);
+            suma += pasajes.get(i).size();
+            for (Map.Entry<String, Integer> e : delPasaje.entrySet()) {
+                posteo.computeIfAbsent(e.getKey(), x -> new ArrayList<>()).add(new int[] {i, e.getValue()});
             }
         }
-        for (Map.Entry<String, Integer> e : df.entrySet()) {
-            idf.put(e.getKey(), Math.log((double) (n + 1) / (e.getValue() + 1)) + 1.0);
+        for (Map.Entry<String, List<int[]>> e : posteo.entrySet()) {
+            idf.put(e.getKey(), Math.log((double) (n + 1) / (e.getValue().size() + 1)) + 1.0);
         }
-        for (List<String> terminos : pasajes) {
-            terminosDe.add(terminos);
-            vectores.add(vector(terminos));
+        normas = new double[n];
+        for (int i = 0; i < n; i++) {
+            normas[i] = norma(veces.get(i));
         }
+        largoMedio = n > 0 ? (double) suma / n : 0.0;
     }
 
     /** Pasajes más parecidos a la consulta, del más parecido al menos parecido. */
     public List<Resultado> buscar(List<String> terminos, int k) {
-        Map<String, Double> consulta = vector(terminos);
+        double[] cosenos = cosenos(terminos);
         List<Resultado> resultados = new ArrayList<>();
-        for (int i = 0; i < vectores.size(); i++) {
-            Map<String, Double> vector = vectores.get(i);
-            double puntaje = 0.0;
-            for (Map.Entry<String, Double> e : consulta.entrySet()) {
-                Double peso = vector.get(e.getKey());
-                if (peso != null) {
-                    puntaje += e.getValue() * peso;
-                }
-            }
-            resultados.add(new Resultado(i, puntaje));
+        for (int i = 0; i < cosenos.length; i++) {
+            resultados.add(new Resultado(i, cosenos[i]));
         }
-        resultados.sort(Indice::compararPorPuntaje);
-        return List.copyOf(resultados.subList(0, Math.min(Math.max(0, k), resultados.size())));
+        return primeros(resultados, k);
+    }
+
+    /** El coseno de la consulta con cada pasaje (0 si no comparten palabras). Suma por término, en orden de aparición. */
+    double[] cosenos(List<String> terminos) {
+        Map<String, Integer> veces = contar(terminos);
+        veces.keySet().retainAll(idf.keySet());
+        double norma = norma(veces);
+        double[] cosenos = new double[terminosDe.size()];
+        for (Map.Entry<String, Integer> e : veces.entrySet()) {
+            double idfTermino = idf.get(e.getKey());
+            double peso = e.getValue() * idfTermino / norma;
+            for (int[] par : posteo.get(e.getKey())) {
+                cosenos[par[0]] += peso * (par[1] * idfTermino / normas[par[0]]);
+            }
+        }
+        return cosenos;
     }
 
     /**
@@ -88,23 +105,6 @@ public final class Indice {
      */
     public List<Resultado> buscarBm25(List<String> terminos, int k) {
         int n = terminosDe.size();
-        if (posteo == null) {
-            posteo = new HashMap<>();
-            for (int i = 0; i < n; i++) {
-                Map<String, Integer> veces = new LinkedHashMap<>();
-                for (String t : terminosDe.get(i)) {
-                    veces.merge(t, 1, Integer::sum);
-                }
-                for (Map.Entry<String, Integer> e : veces.entrySet()) {
-                    posteo.computeIfAbsent(e.getKey(), x -> new ArrayList<>()).add(new int[] {i, e.getValue()});
-                }
-            }
-        }
-        long suma = 0;
-        for (List<String> ts : terminosDe) {
-            suma += ts.size();
-        }
-        double media = n > 0 ? (double) suma / n : 0.0;
         Map<Integer, Double> puntajes = new HashMap<>();
         for (String t : new java.util.LinkedHashSet<>(terminos)) {
             List<int[]> lista = posteo.get(t);
@@ -115,15 +115,14 @@ public final class Indice {
             for (int[] par : lista) {
                 int largo = terminosDe.get(par[0]).size();
                 double veces = par[1];
-                puntajes.merge(par[0], idfBm * veces * (BM25_K1 + 1.0) / (veces + BM25_K1 * (1.0 - BM25_B + BM25_B * largo / media)), Double::sum);
+                puntajes.merge(par[0], idfBm * veces * (BM25_K1 + 1.0) / (veces + BM25_K1 * (1.0 - BM25_B + BM25_B * largo / largoMedio)), Double::sum);
             }
         }
         List<Resultado> resultados = new ArrayList<>();
         for (Map.Entry<Integer, Double> e : puntajes.entrySet()) {
             resultados.add(new Resultado(e.getKey(), e.getValue()));
         }
-        resultados.sort(Indice::compararPorPuntaje);
-        return List.copyOf(resultados.subList(0, Math.min(Math.max(0, k), resultados.size())));
+        return primeros(resultados, k);
     }
 
     /**
@@ -148,7 +147,7 @@ public final class Indice {
         for (Resultado r : resultados) {
             double dentro = 0.0;
             for (Map.Entry<String, Double> e : idfConsulta.entrySet()) {
-                if (vectores.get(r.pasaje()).containsKey(e.getKey())) {
+                if (estaEn(e.getKey(), r.pasaje())) {
                     dentro += e.getValue();
                 }
             }
@@ -183,26 +182,43 @@ public final class Indice {
                 salida.add(r);
                 continue;
             }
-            Map<String, Integer> cuenta = new java.util.HashMap<>();
-            int dentro = 0;
-            int mejor = Integer.MAX_VALUE;
-            int ini = 0;
-            for (int fin = 0; fin < posiciones.size(); fin++) {
-                if (cuenta.merge(palabras.get(fin), 1, Integer::sum) == 1) {
-                    dentro++;
-                }
-                while (dentro == k) {
-                    mejor = Math.min(mejor, posiciones.get(fin) - posiciones.get(ini) + 1);
-                    if (cuenta.merge(palabras.get(ini), -1, Integer::sum) == 0) {
-                        dentro--;
-                    }
-                    ini++;
-                }
-            }
-            salida.add(new Resultado(r.pasaje(), r.puntaje() * (1.0 + peso * k / mejor)));
+            salida.add(new Resultado(r.pasaje(), r.puntaje() * (1.0 + peso * k / tramoMinimo(posiciones, palabras, k))));
         }
         salida.sort(Indice::compararPorPuntaje);
         return salida;
+    }
+
+    /** La menor cantidad de términos seguidos que contiene las k palabras distintas (ver Indice.php). */
+    private static int tramoMinimo(List<Integer> posiciones, List<String> palabras, int k) {
+        Map<String, Integer> cuenta = new HashMap<>();
+        int distintas = 0;
+        int minimo = Integer.MAX_VALUE;
+        int izquierda = 0;
+        for (int derecha = 0; derecha < posiciones.size(); derecha++) {
+            if (cuenta.merge(palabras.get(derecha), 1, Integer::sum) == 1) {
+                distintas++;
+            }
+            while (distintas == k) {
+                minimo = Math.min(minimo, posiciones.get(derecha) - posiciones.get(izquierda) + 1);
+                if (cuenta.merge(palabras.get(izquierda), -1, Integer::sum) == 0) {
+                    distintas--;
+                }
+                izquierda++;
+            }
+        }
+        return minimo;
+    }
+
+    /** Si el pasaje tiene el término: el posteo está por orden de pasaje, así que se busca por mitades. */
+    private boolean estaEn(String termino, int pasaje) {
+        List<int[]> lista = posteo.get(termino);
+        return java.util.Collections.binarySearch(lista, new int[] {pasaje, 0}, (a, b) -> Integer.compare(a[0], b[0])) >= 0;
+    }
+
+    /** Los k mejores, ya ordenados. */
+    private static List<Resultado> primeros(List<Resultado> resultados, int k) {
+        resultados.sort(Indice::compararPorPuntaje);
+        return List.copyOf(resultados.subList(0, Math.min(Math.max(0, k), resultados.size())));
     }
 
     /** Del puntaje más alto al más bajo; a igual puntaje, el pasaje de número menor (el primero gana). */
@@ -211,25 +227,22 @@ public final class Indice {
         return porPuntaje != 0 ? porPuntaje : Integer.compare(a.pasaje(), b.pasaje());
     }
 
-    private Map<String, Double> vector(List<String> terminos) {
-        Map<String, Double> v = new LinkedHashMap<>();
+    /** Cuántas veces está cada término, en orden de aparición. */
+    private static Map<String, Integer> contar(List<String> terminos) {
+        Map<String, Integer> veces = new LinkedHashMap<>();
         for (String t : terminos) {
-            if (!idf.containsKey(t)) {
-                continue;
-            }
-            v.merge(t, 1.0, Double::sum);
+            veces.merge(t, 1, Integer::sum);
         }
-        double norma = 0.0;
-        for (Map.Entry<String, Double> e : v.entrySet()) {
-            e.setValue(e.getValue() * idf.get(e.getKey()));
-            norma += e.getValue() * e.getValue();
+        return veces;
+    }
+
+    /** La longitud del vector TF-IDF de unos términos (el orden de la suma importa). */
+    private double norma(Map<String, Integer> veces) {
+        double suma = 0.0;
+        for (Map.Entry<String, Integer> e : veces.entrySet()) {
+            double peso = e.getValue() * idf.get(e.getKey());
+            suma += peso * peso;
         }
-        norma = Math.sqrt(norma);
-        if (norma > 0.0) {
-            for (Map.Entry<String, Double> e : v.entrySet()) {
-                e.setValue(e.getValue() / norma);
-            }
-        }
-        return v;
+        return Math.sqrt(suma);
     }
 }

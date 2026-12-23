@@ -36,6 +36,10 @@ return [
             count(Cruce::candidatos([$fallecido($compuesto, '1850')], [$fallecido(is_string($descompuesto) ? $descompuesto : '', '1850')])['candidatos']),
             count(Cruce::candidatos([$fallecido(is_string($descompuesto) ? $descompuesto : '', '1850')], [$fallecido(is_string($descompuesto) ? $descompuesto : '', '1850')])['candidatos']),
         ]);
+        // Años antes de nuestra era («-0500», como los escribe Wikidata): se leen con su signo, no se pierden
+        $conAnio = static fn (string $nacimiento): array => $fallecido('Ana Pérez', $nacimiento);
+        igual('cruce: -0500 y 0500 no son el mismo año', 0, count(Cruce::candidatos([$conAnio('-0500')], [$conAnio('0500')])['candidatos']));
+        igual('cruce: -0500 y -0500 sí', 1, count(Cruce::candidatos([$conAnio('-0500')], [$conAnio('-0500')])['candidatos']));
         // Puntuación que no es espacio ni guion corto: separa palabras («Jean–Luc», «(de Soto)») y el apóstrofo une («O'Brien» = «OBrien»)
         foreach ([['Jean–Luc Picard', 'Jean Luc Picard'], ['Ana López (de Soto)', 'Ana López Soto'], ["Patrick O'Brien", 'Patrick OBrien'], ['Patrick O’Brien', "Patrick O'Brien"], ['Ana "Anita" Soto', 'Ana Anita Soto']] as [$uno, $otro]) {
             igual("cruce: «{$uno}» se cruza con «{$otro}»", 1, count(Cruce::candidatos([$fallecido($uno, '1850')], [$fallecido($otro, '1850')])['candidatos']));

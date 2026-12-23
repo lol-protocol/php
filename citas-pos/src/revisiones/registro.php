@@ -11,6 +11,24 @@ const VEREDICTOS_QUE_APRUEBAN = ['correcto', 'corregido'];
 /** Mientras una fila diga esto, el elemento no se da por bueno aunque otro revisor haya puesto «correcto». */
 const VEREDICTOS_QUE_BLOQUEAN = ['corregir', 'dudoso'];
 
+/** ¿Tiene la fila todas las columnas del registro (COLUMNAS_DE_REVISION)? Las demás se ignoran al leer y se avisan al validar. */
+function esFilaDeRevisionCompleta(array $fila): bool
+{
+    return count($fila) === count(COLUMNAS_DE_REVISION);
+}
+
+/** «idioma|alcance|elemento»: cómo se identifica algo que se puede revisar, en el registro y en los datos. */
+function claveDeElemento(string $idioma, string $alcance, string $elemento): string
+{
+    return "$idioma|$alcance|$elemento";
+}
+
+/** La clave del elemento al que se refiere una fila del registro (sus tres primeras columnas). @param list<string|null> $fila */
+function claveDeFila(array $fila): string
+{
+    return claveDeElemento((string) $fila[0], (string) $fila[1], (string) $fila[2]);
+}
+
 /**
  * Lee datos/dinamicos/revisiones.csv: la cabecera y cada fila con su número de línea (la cabecera es la 1; las vacías se saltan).
  *
@@ -45,10 +63,10 @@ function elementosAprobados(string $ruta): array
 {
     $aprobados = $bloqueados = [];
     foreach (leerRevisiones($ruta)['filas'] as [, $fila]) {
-        if (count($fila) !== 7) {
+        if (!esFilaDeRevisionCompleta($fila)) {
             continue;
         }
-        $clave = "{$fila[0]}|{$fila[1]}|{$fila[2]}";
+        $clave = claveDeFila($fila);
         if (in_array($fila[3], VEREDICTOS_QUE_APRUEBAN, true)) {
             $aprobados[$clave] = true;
         } elseif (in_array($fila[3], VEREDICTOS_QUE_BLOQUEAN, true)) {

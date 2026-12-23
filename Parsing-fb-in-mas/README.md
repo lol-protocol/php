@@ -120,7 +120,7 @@ Pruebas: `php pruebas/ejecutar.php` (con un texto detrás, solo los temas que lo
 
 ## Nombres en Wikidata
 
-`wikidata.php` deja los lugares y los parientes como identificadores (`Q2887`). `wikidata-nombres.php` hace un
+`wikidata.php` deja los lugares y los parientes como identificadores (`Q2887`). Una fecha con precisión menor que un año (década, siglo, milenio) no se escribe como si fuera un año: se descarta, y una persona cuya muerte solo se sabe por siglo queda fuera, como cualquiera sin fecha de muerte. `wikidata-nombres.php` hace un
 segundo recorrido del volcado, lee solo las líneas que se pidieron y se detiene al encontrarlas todas: los
 lugares ganan `lugar_nacimiento_nombre` y `lugar_muerte_nombre`. **El nombre de un pariente solo se resuelve si
 el propio volcado lo da por fallecido**: un hijo o una hija de alguien que murió puede estar vivo, y de una

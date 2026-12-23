@@ -51,6 +51,7 @@
     giro: 0,
     girando: inicial.girando,
     velocidad: inicial.velocidad,
+    esperaPintar: false,   // hay un astro nuevo elegido y falta que el navegador pinte su ficha antes de generarlo
     sucio: true    // algo cambió y hay que dibujar; con el astro quieto no se dibuja nada más
   };
 
@@ -73,10 +74,18 @@
     estado.ultimoTiempo = ahora;
     const girando = estado.girando && !entrada.hayPunteros();
     if (girando) estado.giro += dt * estado.velocidad;
+    // Generar un astro nuevo bloquea la página unas décimas de segundo: se deja pasar un cuadro para que se vean antes su
+    // ficha y su botón marcado.
+    if (estado.esperaPintar) {
+      estado.esperaPintar = false;
+      requestAnimationFrame(bucle);
+      return;
+    }
     // Dibujar a 60 cuadros por segundo una imagen quieta gasta batería sin mostrar nada nuevo.
     if (girando || estado.sucio) {
       estado.sucio = false;
       dibujante.dibujar();
+      canvas.removeAttribute('aria-busy');
     }
     requestAnimationFrame(bucle);
   }
@@ -109,14 +118,16 @@
     if (!a) return;
     estado.actual = a;
     V.ficha.marcarElegido(lista, id);
-    // Las texturas se generan la primera vez; mientras tanto se muestra la ficha.
     V.ficha.mostrarFicha(ficha, canvas, a, DATOS.astros);
     // Con el contexto perdido no se genera nada: al recuperarlo se prepara el astro elegido.
-    if (contexto.gl && !contexto.perdido) {
-      astrosEnGpu.preparar(a);
-      dibujante.dibujar();
-      estado.sucio = false;
+    if (!contexto.gl || contexto.perdido) return;
+    // Las texturas se generan la primera vez, en el bucle. Mientras tanto se ve la ficha y el lienzo, con el astro anterior,
+    // queda atenuado (css/visor.css).
+    if (!astrosEnGpu.estaListo(id)) {
+      estado.esperaPintar = true;
+      canvas.setAttribute('aria-busy', 'true');
     }
+    pedirDibujo();
   }
 
   function actualizarControlesGiro() {

@@ -69,7 +69,11 @@
       return entrada;
     }
 
-    return { preparar: prepararAstro, vaciar: function () { cache.vaciar(); } };
+    return {
+      preparar: prepararAstro,
+      estaListo: function (id) { return cache.tiene(id); },
+      vaciar: function () { cache.vaciar(); }
+    };
   }
 
   V.astrosEnGpu = { crearAstrosEnGpu: crearAstrosEnGpu };

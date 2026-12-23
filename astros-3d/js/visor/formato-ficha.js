@@ -12,7 +12,9 @@
   }
 
   function cientifico(valor) {
-    const exp = Math.floor(Math.log10(Math.abs(valor)));
+    let exp = Math.floor(Math.log10(Math.abs(valor)));
+    // 9,996 × 10²² con dos decimales daría «10,00 × 10²²»: es 1,00 × 10²³.
+    if (Math.abs(valor / Math.pow(10, exp)).toFixed(2) === '10.00') exp++;
     const sup = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
     return numeroEs(valor / Math.pow(10, exp), 2) + ' × 10' + String(exp).split('').map(c => sup[c]).join('');
   }
