@@ -163,7 +163,15 @@
 
   // ---------- Arranque ----------
 
-  V.ficha.construirLista(lista, DATOS.astros, seleccionar);
+  // La dirección nombra el astro que se ve (index.html#marte): se puede enlazar, y volver atrás lo repone.
+  const pedido = () => V.enlaces.astroDelFragmento(window.location.hash, DATOS.astros);
+  window.addEventListener('hashchange', function () {
+    if (pedido()) seleccionar(pedido());
+  });
+  V.ficha.construirLista(lista, DATOS.astros, function (id) {
+    window.history.replaceState(null, '', '#' + id);
+    seleccionar(id);
+  });
   deslizadorVelocidad.min = String(AJUSTES.VELOCIDAD_MINIMA);
   deslizadorVelocidad.max = String(AJUSTES.VELOCIDAD_MAXIMA);
   actualizarControlesGiro();
@@ -174,6 +182,6 @@
       quedarSinLienzo('No se pudo preparar WebGL: ' + e.message);
     }
   }
-  seleccionar('tierra');
+  seleccionar(pedido() || 'tierra');
   if (contexto.gl) requestAnimationFrame(bucle);
 })();
