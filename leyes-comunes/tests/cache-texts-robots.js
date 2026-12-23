@@ -1,16 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { startPhpServer } from "./helpers/php-server.js";
 import { isolatedCache } from "./helpers/isolated-cache.js";
 
 /** ctx: what is each module's own (fixtures, index, php, skip, live, P). */
 export function defineCacheTextsRobots({ fixtures, index, php, skip, live, P }) {
   test("robots.txt is honoured: our group wins over *, longest rule wins, every redirect hop is checked", { skip }, async () => {
-    const site = await startPhpServer(live.pageDir, { router: join(fixtures, "router.php"), env: { FIXTURE_DIR: live.pageDir, ROBOTS: "rules" } });
+    const site = await startPhpServer(live.pageDir, { router: join(fixtures, "router.php"), env: { FIXTURE_DIR: live.pageDir, ROBOTS: "rules", BOT: `${basename(live.root)}-text-cache` } });
     const broken = await startPhpServer(live.pageDir, { router: join(fixtures, "router.php"), env: { FIXTURE_DIR: live.pageDir, ROBOTS: "500" } });
     const iso = isolatedCache("laws-robots-");
-    const isolated = iso.dir;
     try {
       const law = (law_name, base, path) => ({ law_name, [P.urlField]: `${base}${path}` });
       const bundle = { [P.bundleKey]: [{ code: "XR", tld: "xr", name: "R", region: "europe", lawCount: 6, laws: [

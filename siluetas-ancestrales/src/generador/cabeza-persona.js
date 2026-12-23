@@ -25,11 +25,10 @@ export function armarCabeza(opc, atuendo, azar, { etnia, sexo, edad, pal }) {
   const tocado = tocadoId && tocadoId !== 'ninguno' && TOCADOS[tocadoId]
     ? { id: tocadoId, colores: { principal: pal.A ?? '#c9b99a', secundario: pal.C ?? pal.B ?? '#8a6a3a', detalle: pal.D ?? '#caa24a' } }
     : null;
-  if (tocado && (tocado.id === 'diadema' || tocado.id === 'corona' || tocado.id === 'trarilonko')) {
-    tocado.colores.principal = pal.D ?? tocado.colores.principal;
+  if (tocado && ['diadema', 'corona', 'trarilonko'].includes(tocado.id)) {
+    tocado.colores.principal = tocado.id === 'trarilonko' ? '#b9bec6' : (pal.D ?? tocado.colores.principal); // el trarilonko es de plata
     tocado.colores.secundario = pal.B ?? tocado.colores.secundario;
   }
-  if (tocado && ['trarilonko'].includes(tocado.id)) tocado.colores.principal = '#b9bec6';
 
   const rostro = { ancho: 0.96 + ah.n() * 0.12, mandibula: ah.elegir(MANDIBULAS_ID), rasgos: !!opc.rasgos };
   return { estilo, barbaId, tocado, rostro };

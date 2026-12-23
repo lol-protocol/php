@@ -1,12 +1,6 @@
-// Finding a law, and the warnings about sources older or newer than their row.
+// The warnings about sources older or newer than their row.
 import { isRealDate } from "./checks.js";
-
-/** The row a side-file entry belongs to: same law name, or the only law of the country when law_name is empty. */
-export function findLaw(records, code, lawName) {
-  const laws = records.filter((r) => r.country_code === code);
-  if (lawName) return laws.find((r) => r.law_name === lawName) ?? null;
-  return laws.length === 1 ? laws[0] : null;
-}
+import { findLaw } from "./find-law.js";
 
 export function newerSourceWarnings(sources, records) {
   const warnings = [];

@@ -16,23 +16,23 @@ trait BusinessRows
     protected function rowToEntity(array $row): JuridicalEntity
     {
         $entity = new JuridicalEntity(
-            businessName: $row['business_name'],
-            street: $row['street'],
-            legalName: $row['legal_name'],
-            businessType: $row['business_type'],
-            phoneNumber: $row['phone_number'],
-            id: (int) $row['id'],
-            recordDate: new \DateTime($row['record_date']),
-            countryCode: $row['country_code'] ?? $this->getDefaultCountryCode(),
-            sourceDirectoryId: $row['source_directory_id'] ?? null,
-            sourceLine: isset($row['source_line']) ? (int) $row['source_line'] : null
+            businessName: RowValues::string($row, 'business_name'),
+            street: RowValues::string($row, 'street'),
+            legalName: RowValues::nullableString($row, 'legal_name'),
+            businessType: RowValues::nullableString($row, 'business_type'),
+            phoneNumber: RowValues::nullableString($row, 'phone_number'),
+            id: RowValues::int($row, 'id'),
+            recordDate: RowValues::dateTime($row, 'record_date'),
+            countryCode: RowValues::string($row, 'country_code', $this->getDefaultCountryCode()),
+            sourceDirectoryId: RowValues::nullableString($row, 'source_directory_id'),
+            sourceLine: RowValues::nullableInt($row, 'source_line')
         );
 
         return isset($row['publishable_evidence']) ? $entity->withPublishable(true) : $entity;
     }
 
     /** @return SqlParams */
-    private function entityParams(JuridicalEntity $entity): array
+    private function businessParams(JuridicalEntity $entity): array
     {
         return [
             ':businessName' => $entity->getBusinessName(),

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Dibujo;
 
+use PortadasSvg\Apoyo\Archivos;
+use PortadasSvg\Libro\RutaDeImagen;
+
 /**
  * Una muestra de los colores de una imagen (PNG, JPG, GIF o WebP), para saber si el texto se lee sobre ella. Con la
  * extensión `gd` se reduce la imagen a una cuadrícula de `$lado` × `$lado` y se devuelve el color medio de cada celda.
@@ -19,11 +22,11 @@ final class MuestraDeImagen
      */
     public static function colores(string $ruta, int $lado = 16): ?array
     {
-        if (strtolower(pathinfo($ruta, PATHINFO_EXTENSION)) === 'svg' || !function_exists('imagecreatefromstring') || !is_file($ruta)) {
+        if (RutaDeImagen::tipoDe($ruta) === 'image/svg+xml' || !function_exists('imagecreatefromstring')) {
             return null;
         }
-        $contenido = file_get_contents($ruta);
-        $imagen = $contenido === false ? false : @imagecreatefromstring($contenido);
+        $contenido = Archivos::leerONulo($ruta);
+        $imagen = $contenido === null ? false : @imagecreatefromstring($contenido);
         if ($imagen === false) {
             return null;
         }

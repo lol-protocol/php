@@ -42,9 +42,9 @@ function fetchOnce(string $url, array $conditional, int $timeout, ?string $pinne
     ]);
     if ($pinnedIp !== null) {
         // Connect to the address that was just checked, so DNS cannot change its answer in between.
-        $parts = parse_url($url);
+        $parts = parse_url($url) ?: [];
         $port = $parts['port'] ?? (strtolower($parts['scheme'] ?? '') === 'https' ? 443 : 80);
-        curl_setopt($ch, CURLOPT_RESOLVE, ["{$parts['host']}:$port:$pinnedIp"]);
+        curl_setopt($ch, CURLOPT_RESOLVE, [($parts['host'] ?? '') . ":$port:$pinnedIp"]);
     }
     $ca = getenv('CURL_CA_BUNDLE') ?: getenv('SSL_CERT_FILE');
     if ($ca && is_readable($ca)) {

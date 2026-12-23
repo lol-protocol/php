@@ -1,14 +1,14 @@
-// Editor: receta.
+// Receta: el JSON del diseño, sus errores y el aviso de estado.
 "use strict";
 function construir() {
   var fondo;
   if (estado.fondo === "imagen") {
-    var r = ultimo.recorte || { x: 0, y: 0, ancho: 50, alto: 350 };
+    var r = ultimo.recorte || { x: 0, y: 0, ancho: MIN_ANCHO, alto: MIN_ALTO };
     fondo = { tipo: "imagen", imagen: "0".repeat(32), recorte: { x: r.x, y: r.y, ancho: r.ancho, alto: r.alto } };
   } else if (estado.fondo === "plantilla") fondo = { tipo: "plantilla", pieza: estado.pieza || "" };
   else fondo = { tipo: "generado", paleta: estado.paleta, arquetipo: estado.arq, motivo: estado.motivo, semilla: estado.semilla };
   var receta = { fondo: fondo }, frase = $("frase").value.trim();
-  if (frase) { receta.texto = { frase: frase }; var a = $("autor").value.trim(); if (a) receta.texto.autor = a; if ($("tono").value !== "auto") receta.texto.tono = $("tono").value; else receta.texto.tono = ultimo.tono; }
+  if (frase) { receta.texto = { frase: frase }; var a = $("autor").value.trim(); if (a) receta.texto.autor = a; var tono = $("tono").value; receta.texto.tono = tono === "auto" ? ultimo.tono : tono; }
   return { id: "usr:" + estado.uid, origen: "usuario", version: 1, propietario: "tu-cuenta", creado: new Date().toISOString().replace(/\.\d+Z$/, "Z"), visibilidad: "privado", receta: receta };
 }
 function problemas(doc) {
@@ -16,7 +16,7 @@ function problemas(doc) {
   if (f.tipo === "imagen") {
     if (!estado.img) e.push("Falta la imagen.");
     if (ultimo.errorImagen) e.push(ultimo.errorImagen);
-    if (f.recorte.alto - 7 * f.recorte.ancho > 1 || 7 * f.recorte.ancho - f.recorte.alto > 1) e.push("El recorte no es 1:7.");
+    if (Math.abs(f.recorte.alto - 7 * f.recorte.ancho) > 1) e.push("El recorte no es 1:7.");
   } else if (f.tipo === "plantilla") {
     if (!f.pieza) e.push("Elige una plantilla del catálogo.");
     else if (!datosPieza(f.pieza)) e.push("La plantilla no existe en el catálogo.");

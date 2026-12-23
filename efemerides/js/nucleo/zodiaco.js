@@ -33,8 +33,8 @@
   function signoDeLongitud(longitud, sistema, jdUT) {
     var sistemaElegido = sistema === undefined ? 'tropical' : sistema;
     V.comprobarSistema(sistemaElegido);
-    if (typeof longitud !== 'number' || !isFinite(longitud)) throw new TypeError('longitud debe ser un número');
-    if (sistemaElegido === 'sideral' && (typeof jdUT !== 'number' || !isFinite(jdUT))) {
+    V.comprobarNumero(longitud, 'longitud');
+    if (sistemaElegido === 'sideral' && !V.esFinito(jdUT)) {
       throw new TypeError('con el zodiaco sideral hace falta jdUT, el día juliano: la ayanamsa cambia con los años');
     }
     var longitudEnElSigno = longitudEnZodiaco(longitud, sistemaElegido, jdUT);

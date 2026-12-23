@@ -2,34 +2,34 @@
 from md import cabecera, con_espacios, documento, tabla
 
 
-def _anios_de(f):
-    if not f["hasta"]:
-        return f"{f['desde']}-…"
-    return f["desde"] if f["desde"] == f["hasta"] else f"{f['desde']}-{f['hasta']}"
+def _anios_de(fila):
+    if not fila["hasta"]:
+        return f"{fila['desde']}-…"
+    return fila["desde"] if fila["desde"] == fila["hasta"] else f"{fila['desde']}-{fila['hasta']}"
 
 
-def _donde(f, nombres):
-    if f["paises"]:
-        return ", ".join(nombres[c] for c in f["paises"].split(";") if c)
-    return f["regiones"].replace(";", ", ")
+def _donde(fila, nombres):
+    if fila["paises"]:
+        return ", ".join(nombres[c] for c in fila["paises"].split(";") if c)
+    return fila["regiones"].replace(";", ", ")
 
 
-def _muertes(f):
-    if f["muertes_min"] and f["muertes_min"] == f["muertes_max"]:
-        muertes = con_espacios(f["muertes_min"])
-    elif f["muertes_min"]:
-        muertes = f"{con_espacios(f['muertes_min'])}–{con_espacios(f['muertes_max'])}"
+def _muertes(fila):
+    if fila["muertes_min"] and fila["muertes_min"] == fila["muertes_max"]:
+        muertes = con_espacios(fila["muertes_min"])
+    elif fila["muertes_min"]:
+        muertes = f"{con_espacios(fila['muertes_min'])}–{con_espacios(fila['muertes_max'])}"
     else:
         muertes = ""
-    if f["mortalidad"]:
-        return f"{muertes}: {f['mortalidad']}" if muertes else f["mortalidad"]
+    if fila["mortalidad"]:
+        return f"{muertes}: {fila['mortalidad']}" if muertes else fila["mortalidad"]
     return muertes
 
 
 def tabla_epidemias(datos):
     """epidemias.md: las epidemias en orden cronológico, para leerlas de corrido."""
     nombres = {p["codigo"]: p["nombre"] for p in datos["paises"]}
-    filas = sorted(datos["epidemias"], key=lambda f: (int(f["desde"]), f["id"]))
+    filas = sorted(datos["epidemias"], key=lambda fila: (int(fila["desde"]), fila["id"]))
     return documento([
         *cabecera("Epidemias y pandemias"),
         "En orden cronológico. **Salvo las filas `verificado`, es un borrador de memoria sin comprobar contra una fuente:** "
@@ -37,5 +37,5 @@ def tabla_epidemias(datos):
         "`confianza` dice qué tan firme es la fila; con `paises` vacío, la epidemia cubre toda la región.",
         "",
         *tabla(["Años", "Epidemia", "Dónde", "Muertes", "Confianza", "Estado"],
-               [[_anios_de(f), f["nombre"], _donde(f, nombres), _muertes(f), f["confianza"], f["estado"]] for f in filas]),
+               [[_anios_de(fila), fila["nombre"], _donde(fila, nombres), _muertes(fila), fila["confianza"], fila["estado"]] for fila in filas]),
     ])

@@ -7,6 +7,9 @@ import { cliArgs } from "./cli-args.js";
 
 const lines = (path) => readFileSync(path, "utf-8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
 
+/** The English texts already translated into `lang`. */
+const translatedInto = (rows, lang) => new Set(rows.filter((r) => r.lang === lang).map((r) => r.source));
+
 /**
  * New rows for `importLang` out of a --done list, skipping any id whose source already has a translation in
  * `rows` (reimporting a done.jsonl after a partial failure, or two sessions importing the same language, would
@@ -14,7 +17,7 @@ const lines = (path) => readFileSync(path, "utf-8").split("\n").filter((l) => l.
  * already committed).
  */
 export function importedRows(rows, todo, done, importLang) {
-  const have = new Set(rows.filter((r) => r.lang === importLang).map((r) => r.source));
+  const have = translatedInto(rows, importLang);
   const added = [];
   let skipped = 0;
   for (const entry of done) {
@@ -38,14 +41,14 @@ export function createTranslations({ dataset }) {
     const live = translatableValues(records);
     return Object.fromEntries(
       TRANSLATION_LANGS.map((lang) => {
-        const have = new Set(rows.filter((r) => r.lang === lang).map((r) => r.source));
+        const have = translatedInto(rows, lang);
         return [lang, { translated: [...live].filter((v) => have.has(v)).length, total: live.size }];
       })
     );
   }
 
   function missing(records, rows, lang) {
-    const have = new Set(rows.filter((r) => r.lang === lang).map((r) => r.source));
+    const have = translatedInto(rows, lang);
     return [...translatableValues(records)].filter((v) => !have.has(v)).sort();
   }
 
@@ -75,6 +78,7 @@ export function createTranslations({ dataset }) {
       return 0;
     }
     if (importLang) {
+      if (!arg("todo") || !arg("done")) throw new Error("--import needs --todo=<the --missing list> and --done=<its translations>");
       const todo = new Map(lines(arg("todo")).map((l) => [l.id, l.text]));
       const { added, skipped } = importedRows(side.rows, todo, lines(arg("done")), importLang);
       const rows = [...side.rows, ...added].sort((a, b) => a.lang.localeCompare(b.lang) || a.source.localeCompare(b.source));

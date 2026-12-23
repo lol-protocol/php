@@ -1,6 +1,7 @@
 """Los países cuyo puntaje se aparta de lo que predicen sus datos."""
 from listado.sugerencias.modelos import MODELOS, alcanzan, con_datos
 from listado.sugerencias.regresion import ajustar
+from listado.tablas.formato import clave_nombre
 
 DESVIO_MINIMO = 1.5
 
@@ -13,7 +14,7 @@ def desvios(registros, clave, prediccion, minimo=DESVIO_MINIMO):
         sugerido = min(5.0, max(1.0, prediccion[d["c"]]))
         if abs(d[clave] - sugerido) >= minimo:
             marcados.append((d, sugerido))
-    return sorted(marcados, key=lambda par: (-abs(par[0][clave] - par[1]), par[0]["n"]))
+    return sorted(marcados, key=lambda par: (-abs(par[0][clave] - par[1]), clave_nombre(par[0]["n"])))
 
 
 def desvios_por_pais(registros):

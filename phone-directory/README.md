@@ -186,6 +186,13 @@ El cuarto parámetro del constructor es quién pregunta (`Privacy`; ver más aba
 
 `createTable()` es segura de llamar repetidamente: en una base ya creada con una versión anterior de este módulo, agrega las columnas que falten (país, zona, ciudad, claves de búsqueda fonética, columnas de búsqueda sin acentos...) y recalcula esos valores para las filas existentes.
 
+Una base creada antes de que las claves reconocieran las letras `ș`, `ț`, `ķ`, `ŵ` y parecidas (ver `TextFolding`) guarda las claves de antes. Para ponerlas al día, vacía la columna que marca lo pendiente y vuelve a llamar a `createTable()` de cada base:
+
+```sql
+UPDATE phone_directory SET full_name_folded = NULL;
+UPDATE juridical_entities SET business_name_folded = NULL;
+```
+
 ```php
 $db->findByName('garcia');        // encuentra "García", insensible a mayúsculas y acentos
 $db->findByStreet('Oak Avenue');
@@ -504,7 +511,7 @@ PHONEDIR_MYSQL_USER=usuario PHONEDIR_MYSQL_PASSWORD=contraseña \
 ./vendor/bin/phpunit
 ```
 
-El análisis estático (PHPStan, nivel 8; configuración en `phpstan.neon.dist`) también lo corre la CI, en PHP 8.1 a 8.4:
+El análisis estático (PHPStan, nivel 9; configuración en `phpstan.neon.dist`) también lo corre la CI, en PHP 8.1 a 8.4:
 
 ```bash
 phpstan analyse

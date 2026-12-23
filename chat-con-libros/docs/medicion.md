@@ -235,3 +235,16 @@ Ninguna diferencia en 3.900 preguntas, cada libro en el modo que el chat elige p
 ## Qué sigue
 
 Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura, la proximidad, BM25 y el voto por el mejor pasaje ya están (la realimentación de pseudo-relevancia ya se probó y no ayuda; el umbral relativo para callar tampoco; callar cuando el libro conoce menos del 40 % de las palabras de la pregunta sí: ver arriba). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.
+
+## Corrección: el ruido en chino
+
+Hasta diciembre de 2026, `--ruido` no hacía nada en chino ni en japonés: el generador pedía palabras de cuatro letras o más, y allí los términos son pares de caracteres. Las cifras de *紅樓夢* «con ruido» de las secciones anteriores son, por tanto, **sin** ruido, y los totales que lo incluyen quedan algo optimistas. No se rehicieron. Con el generador corregido (300 preguntas, semilla 1):
+
+| Configuración | ruido | cap 1° | cap 3° | clave |
+|---|---|---|---|---|
+| La de hoy (BM25, sin proximidad) | 0 | 247 (82 %) | 268 (89 %) | 246 (82 %) |
+| La de hoy (BM25, sin proximidad) | 2 | 190 (63 %) | 222 (74 %) | 182 (61 %) |
+| Con proximidad | 2 | 177 (59 %) | 221 (74 %) | 172 (57 %) |
+| Con coseno en vez de BM25 | 2 | 170 (57 %) | 214 (71 %) | 163 (54 %) |
+
+Las dos decisiones que se tomaron con aquellas cifras se sostienen: en chino conviene BM25 y conviene apagar la proximidad.

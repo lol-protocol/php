@@ -3,7 +3,9 @@ declare(strict_types=1);
 
 namespace ChatLibros\Estilo;
 
+use ChatLibros\Busqueda\Indice;
 use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Normalizador;
 
 /**
  * Dice con otras palabras —las del propio libro— el pasaje que responde, solo con reglas: no inventa nada. Funciona
@@ -39,16 +41,16 @@ final class Parafraseador
 
     /**
      * @param Idioma $idioma el idioma del libro (sus comillas y su escritura)
-     * @param array<string,float> $pesos peso de cada término de búsqueda (su idf en el libro); uno sin peso vale 1
+     * @param Indice|null $indice de él sale el peso de cada término de búsqueda (su idf en el libro); sin él, todos valen 1
      * @param float $castigoPregunta por cuánto se multiplica el puntaje de una oración que es una pregunta
      */
     public function __construct(
         private readonly Idioma $idioma,
-        array $pesos = [],
+        ?Indice $indice = null,
         private readonly ?Modernizador $modernizador = null,
         float $castigoPregunta = 0.5,
     ) {
-        $this->elector = new ElectorDeOracion($idioma, $pesos, $castigoPregunta);
+        $this->elector = new ElectorDeOracion($idioma, $indice, $castigoPregunta);
     }
 
     /** Si el libro tiene tabla de modernización, y por tanto dos estilos. */
@@ -64,20 +66,20 @@ final class Parafraseador
      */
     public function responder(array $terminos, string $pregunta, string $capitulo, string $pasaje, string $estilo = self::MODERNO, ?Idioma $deLaPregunta = null): array
     {
-        $i = $deLaPregunta ?? $this->idioma;
+        $idiomaDeLaPregunta = $deLaPregunta ?? $this->idioma;
         $elegido = $this->elector->elegir($pasaje, $terminos);
-        $intro = $this->presentacion($pregunta, $capitulo, $i);
-        $tal = "$intro " . $this->idioma->citar($elegido);
+        $intro = $this->presentacion($pregunta, $capitulo, $idiomaDeLaPregunta);
+        $sinModernizar = "$intro " . $this->idioma->citarPasaje($elegido);
 
         if ($this->modernizador === null || $estilo === self::ORIGINAL) {
-            return ['texto' => $tal, 'parafraseado' => false];
+            return ['texto' => $sinModernizar, 'parafraseado' => false];
         }
         $nuevo = $this->modernizador->aplicar($elegido);
         if (!$this->comprobar("$intro $nuevo", "$pasaje $intro")) {
-            return ['texto' => $tal, 'parafraseado' => false];
+            return ['texto' => $sinModernizar, 'parafraseado' => false];
         }
         return [
-            'texto' => "$intro $nuevo" . ($nuevo === $elegido ? '' : "\n   " . $i->mensaje('texto-original') . ' ' . $this->idioma->citar($elegido)),
+            'texto' => "$intro $nuevo" . ($nuevo === $elegido ? '' : "\n   " . $idiomaDeLaPregunta->mensaje('texto-original') . ' ' . $this->idioma->citarPasaje($elegido)),
             'parafraseado' => $nuevo !== $elegido,
         ];
     }
@@ -94,12 +96,12 @@ final class Parafraseador
 
     // ---- (2) presentar --------------------------------------------------------------------
 
-    /** «Según «Chapter 2»:», «La razón está en «Capítulo 3»:»…, según qué se pregunta, en el idioma $i. */
-    public function presentacion(string $pregunta, string $capitulo, Idioma $i): string
+    /** «Según «Chapter 2»:», «La razón está en «Capítulo 3»:»…, según qué se pregunta, en el idioma $idiomaDeLaPregunta. */
+    public function presentacion(string $pregunta, string $capitulo, Idioma $idiomaDeLaPregunta): string
     {
-        $intro = $i->mensaje('presentacion.' . $i->tipoDePregunta($pregunta), ['donde' => $this->idioma->citar(self::etiqueta($capitulo))]);
-        foreach (preg_split('/[^\p{L}\p{M}\p{N}]+/u', mb_strtolower($intro), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $w) {
-            $this->permitidas[$w] = true;
+        $intro = $idiomaDeLaPregunta->mensaje('presentacion.' . $idiomaDeLaPregunta->tipoDePregunta($pregunta), ['donde' => $this->idioma->citar(self::etiqueta($capitulo))]);
+        foreach (preg_split('/[^\p{L}\p{M}\p{N}]+/u', mb_strtolower($intro), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $palabra) {
+            $this->permitidas[$palabra] = true;
         }
         return $intro;
     }
@@ -121,19 +123,12 @@ final class Parafraseador
         if (!mb_check_encoding($resultado, 'UTF-8')) {
             return false;
         }
-        $base = array_fill_keys(self::palabrasDe($origen), true) + $this->permitidas + ($this->modernizador?->permitidas() ?? []);
-        foreach (self::palabrasDe($resultado) as $w) {
-            if (!isset($base[$w])) {
+        $base = array_fill_keys(Normalizador::palabrasTalCual($origen), true) + $this->permitidas + ($this->modernizador?->permitidas() ?? []);
+        foreach (Normalizador::palabrasTalCual($resultado) as $palabra) {
+            if (!isset($base[$palabra])) {
                 return false;
             }
         }
         return true;
-    }
-
-    /** @return list<string> */
-    private static function palabrasDe(string $s): array
-    {
-        preg_match_all('/\p{L}+/u', mb_strtolower($s), $m);
-        return $m[0];
     }
 }

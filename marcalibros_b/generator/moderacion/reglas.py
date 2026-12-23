@@ -6,8 +6,6 @@ from functools import lru_cache
 from nucleo.rutas import del_catalogo
 
 
-
-
 class ErrorModeracion(ValueError):
     """Operación no permitida; el mensaje se puede mostrar a quien la pide."""
 
@@ -26,6 +24,10 @@ CORREO = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 TELEFONO = re.compile(r"(?:\+?\d[\s().-]?){8,}")
 
 
+# Dos años (1000–2099) unidos por un guion y sin más cifras al lado: «García Lorca (1898-1936)» no es un teléfono.
+PERIODO = re.compile(r"(?<![\d+])(?<!\d[\s().-])(?:1\d{3}|20\d{2})\s?[-–—]\s?(?:1\d{3}|20\d{2})(?![\s().-]?\d)")
+
+
 def ahora_utc():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -37,17 +39,17 @@ def revisar_texto(texto):
         motivos.append("enlace")
     if CORREO.search(texto):
         motivos.append("correo")
-    if TELEFONO.search(texto):
+    if TELEFONO.search(PERIODO.sub(" ", texto)):
         motivos.append("telefono")
     plano = re.sub(r"\s+", " ", texto.lower())
-    if any(n in plano for n in r["nombres_protegidos"]):
+    if any(n.lower() in plano for n in r["nombres_protegidos"]):
         motivos.append("suplantacion")
     if any(re.search(rf"\b{re.escape(p.lower())}\b", plano) for p in r["palabras_bloqueadas"]):
         motivos.append("palabra_bloqueada")
     letras = [c for c in texto if c.isalpha()]
     if len(letras) >= r["mayusculas_minimo"] and all(c.isupper() for c in letras):
         motivos.append("mayusculas")
-    if re.search(r"(.)\1{%d,}" % r["repeticion_maxima"], texto):
+    if re.search(rf"(.)\1{{{r['repeticion_maxima']},}}", texto):
         motivos.append("repeticion")
     return motivos
 

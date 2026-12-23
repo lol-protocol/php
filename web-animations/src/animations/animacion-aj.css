@@ -42,7 +42,7 @@
     background: var(--color-5);
     border-radius: 50%;
     left: 145px;
-    animation: fallSand 3s ease-in infinite;
+    animation: fallSand 3s ease-in;
 }
 
 @keyframes fallSand {

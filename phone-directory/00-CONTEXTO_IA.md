@@ -4,7 +4,7 @@ Módulo `phone-directory/` del monorepo `lol-protocol/php`. Lee directorios tele
 y los guarda como registros genealógicos. Escrito en español; responde y documenta en español.
 
 ## Stack
-- PHP >= 8.1 (la CI prueba 8.1 a 8.4 en ubuntu-24.04), PHPUnit ^10, PHPStan 2.1 más reciente (nivel 8).
+- PHP >= 8.1 (la CI prueba 8.1 a 8.4 en ubuntu-24.04), PHPUnit ^10, PHPStan 2.1 más reciente (nivel 9).
 - PDO con SQLite, MySQL o PostgreSQL. Extensiones: `mbstring` y `pdo` (las dos las exige `composer.json`) y la del motor: `pdo_sqlite`, `pdo_mysql` o `pdo_pgsql`.
 - Dependencia local `../defamatory-content-review` (^6.0, repositorio `path` con symlink): debe estar al lado.
 - Puertos sin dependencias: Python (`ports/python/phone_directory_parser/`, un paquete con un módulo por pieza; CI con 3.12) y Java (`ports/java`, un archivo por clase en el paquete por omisión; CI con 21).
@@ -21,7 +21,7 @@ y los guarda como registros genealógicos. Escrito en español; responde y docum
 - Orquesta: `Manager/PhoneDirectoryManagerV2` (`processFile`, por lotes de 5000). Enlaza registros: `RecordLinker`.
 - Catálogo: `PhoneDirectoryCatalog` lee la tabla de directorios históricos de `data/directorios.php` (dato, no código).
 - Privacidad: `Privacy` (vista de visitante por omisión; `Privacy::forOwner()` ve todo).
-- CLI: `bin/phonedir` solo despacha; los comandos están en `Cli/` (`Application`, `Options`, `Databases`, `Formatter`, `Help`, `EntryId` y un
+- CLI: `bin/phonedir` solo despacha; los comandos están en `Cli/` (`Application`, `Options`, `Databases`, `Formatter`, `Help`, `EntityId` y un
 `*Command` por comando). Los errores del usuario se lanzan como `CliError`.
 
 ## Decisiones que no se cambian sin preguntar

@@ -10,7 +10,7 @@ Uso (desde esta carpeta):
 Cada archivo se compara con datos/estaticos/fuentes.sha256; si alguno no coincide, el script se detiene. Con
 --rehacer corre preparar_datos.py, historia_poblacion.py, preparar_lenguas.py, preparar_mapa.py
 y generar_tabla.py sobre lo bajado: si las fuentes son las mismas, los archivos del proyecto
-deben quedar idénticos (la CI lo comprueba con git diff). --escribir-manifiesto rehace
+deben quedar idénticos (la CI lo comprueba con git status). --escribir-manifiesto rehace
 fuentes.sha256 con lo bajado; úsalo solo al cambiar de versión una fuente.
 
 Solo biblioteca estándar.
@@ -36,9 +36,11 @@ def main(argv=None):
     bajar_todas(FIJAS, destino)
     # Los treebanks de UD salen de la lista de la versión, que acaba de bajarse.
     treebanks = json.loads((destino / "releases.json").read_text(encoding="utf-8"))["releases"][UD_VERSION]["treebanks"]
-    bajar_todas(fuentes_ud(treebanks), destino)
+    de_ud = fuentes_ud(treebanks)
+    bajar_todas(de_ud, destino)
 
     sumas = manifiesto.sumas_de(destino)
+    manifiesto.sin_sobrantes(sumas, {**FIJAS, **de_ud})
     (manifiesto.escribir if args.escribir_manifiesto else manifiesto.comprobar)(sumas)
     if args.rehacer:
         rehacer(destino)

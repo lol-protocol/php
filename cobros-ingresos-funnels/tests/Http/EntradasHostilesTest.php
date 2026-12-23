@@ -23,6 +23,8 @@ final class EntradasHostilesTest extends HttpTestCase
         yield 'ficha de un id enorme' => ['page=cliente&id=99999999999999999999', 404];
         yield 'edicion de un id enorme' => ['page=boleta-editar&id=2147483648', 404];
         yield 'alta de pago de un cliente enorme' => ['page=pago-nuevo&cliente_id=99999999999', 200];
+        yield 'tablero de todos los siglos' => ['page=dashboard&desde=1000-01-01&hasta=9999-12-31', 200];
+        yield 'tablero del primer anio' => ['page=dashboard&desde=0001-01-01&hasta=0001-12-31', 200];
     }
 
     #[DataProvider('consultas')]

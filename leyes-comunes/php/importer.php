@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 /**
  * Importador de CSV a MySQL / MariaDB, compartido por privacy-laws/ y copyright-laws/.
  *
@@ -27,6 +29,7 @@
  *   extraValidation            función opcional (PDO, callable $log): lo que valida solo ese módulo
  */
 require_once __DIR__ . '/csv.php';
+require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/importer/Messages.php';
 require_once __DIR__ . '/importer/Dates.php';
 require_once __DIR__ . '/importer/Commands.php';

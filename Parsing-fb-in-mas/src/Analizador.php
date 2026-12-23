@@ -84,8 +84,14 @@ abstract class Analizador
     /** El usuario que dice la ruta de la dirección, o null si ese segmento está reservado. */
     protected function usuarioDeRuta(?string $url): ?string
     {
+        return $this->rutaReservada($url) ? null : self::primerSegmento($url);
+    }
+
+    /** Si la ruta empieza por un segmento reservado ({@see reservados()}): no es la página de un usuario. */
+    private function rutaReservada(?string $url): bool
+    {
         $segmento = self::primerSegmento($url);
-        return $segmento !== null && in_array(strtolower($segmento), $this->reservados(), true) ? null : $segmento;
+        return $segmento !== null && in_array(strtolower($segmento), $this->reservados(), true);
     }
 
     /**
@@ -121,12 +127,50 @@ abstract class Analizador
         // De una publicación no se guarda ningún texto: ni la descripción ni el nombre ni el titular ni el lugar, porque el
         // título de la página suele ser el texto de la publicación («Ana on X: "mi número es…"»). Queda la URL y el usuario.
         $publicacion = $this->esPublicacion($url);
-        $nombre = $publicacion ? null : self::texto($c['nombre'] ?? null);
-        $descripcion = $publicacion ? null : self::texto($c['descripcion'] ?? null);
-        if ($descripcion !== null && mb_strlen($descripcion) > self::LARGO_MAXIMO_DESCRIPCION) {
-            $descripcion = rtrim(mb_substr($descripcion, 0, self::LARGO_MAXIMO_DESCRIPCION - 1)) . '…';
+        if ($publicacion) {
+            unset($c['nombre'], $c['titular'], $c['lugar'], $c['descripcion']);
+        }
+        $nombre = self::textoLimpio($c['nombre'] ?? null);
+        $titular = self::textoLimpio($c['titular'] ?? null);
+        $descripcion = self::recortar(self::textoLimpio($c['descripcion'] ?? null));
+
+        $avisos = $this->avisosDeLaPagina($url, $capturado, $publicacion, $nombre);
+        // Sin texto no hay nada que revisar: ni se llama al filtro (que cuesta unos 5 ms por texto) ni se avisa de su falta.
+        $texto = implode("\n", array_filter([$titular, $descripcion]));
+        $marcas = $revisar && $texto !== '' ? Revision::marcas($texto) : [];
+        if ($revisar && $texto !== '' && !Revision::hayFiltro()) {
+            $avisos[] = 'sin filtro de difamación (falta ../defamatory-content-review/): solo se marcan términos sensibles';
+        }
+        if ($marcas !== []) {
+            $avisos[] = 'leer el texto con cuidado: ' . implode(', ', $marcas);
         }
 
+        return new Perfil(
+            $this->red(),
+            $url,
+            self::textoLimpio($c['usuario'] ?? null),
+            $nombre,
+            $titular,
+            self::textoLimpio($c['lugar'] ?? null),
+            $descripcion,
+            $capturado,
+            $avisos,
+            self::textoLimpio($c['nacimiento'] ?? null),
+            self::textoLimpio($c['muerte'] ?? null),
+            self::textoLimpio($c['lugar_nacimiento'] ?? null),
+            self::textoLimpio($c['lugar_muerte'] ?? null),
+            [],
+            $marcas,
+        );
+    }
+
+    /**
+     * Lo que falta o hay que tener en cuenta de la página, antes de revisar su texto.
+     *
+     * @return list<string>
+     */
+    private function avisosDeLaPagina(?string $url, ?string $capturado, bool $publicacion, ?string $nombre): array
+    {
         $avisos = [];
         if ($nombre === null && !$publicacion) {
             $avisos[] = 'sin nombre: la página no trae las etiquetas que se leen; quizá pide iniciar sesión';
@@ -140,42 +184,19 @@ abstract class Analizador
         if ($publicacion) {
             $avisos[] = 'la dirección es de una publicación, no de un perfil: su texto no se guarda (ni descripción, ni nombre, ni titular, ni lugar)';
         }
-        $segmento = self::primerSegmento($url);
-        if ($segmento !== null && in_array(strtolower($segmento), $this->reservados(), true)) {
+        if ($this->rutaReservada($url)) {
             $avisos[] = 'la dirección parece una publicación u otra página, no un perfil: sin usuario';
         }
+        return $avisos;
+    }
 
-        $titular = $publicacion ? null : self::texto($c['titular'] ?? null);
-        $marcas = [];
-        // Sin texto no hay nada que revisar: ni se llama al filtro (que cuesta unos 5 ms por texto) ni se avisa de su falta.
-        $texto = implode("\n", array_filter([$titular, $descripcion]));
-        if ($revisar && $texto !== '') {
-            $marcas = Revision::marcas($texto);
-            if (!Revision::hayFiltro()) {
-                $avisos[] = 'sin filtro de difamación (falta ../defamatory-content-review/): solo se marcan términos sensibles';
-            }
-            if ($marcas !== []) {
-                $avisos[] = 'leer el texto con cuidado: ' . implode(', ', $marcas);
-            }
+    /** La descripción, cortada con «…» si pasa del largo máximo. */
+    private static function recortar(?string $descripcion): ?string
+    {
+        if ($descripcion === null || mb_strlen($descripcion) <= self::LARGO_MAXIMO_DESCRIPCION) {
+            return $descripcion;
         }
-
-        return new Perfil(
-            $this->red(),
-            $url,
-            self::texto($c['usuario'] ?? null),
-            $nombre,
-            $titular,
-            $publicacion ? null : self::texto($c['lugar'] ?? null),
-            $descripcion,
-            $capturado,
-            $avisos,
-            self::texto($c['nacimiento'] ?? null),
-            self::texto($c['muerte'] ?? null),
-            self::texto($c['lugar_nacimiento'] ?? null),
-            self::texto($c['lugar_muerte'] ?? null),
-            [],
-            $marcas,
-        );
+        return rtrim(mb_substr($descripcion, 0, self::LARGO_MAXIMO_DESCRIPCION - 1)) . '…';
     }
 
     /**
@@ -220,6 +241,39 @@ abstract class Analizador
         return [null, null];
     }
 
+    /**
+     * El título de la página: el de `og:title` o, si no lo trae, el de la etiqueta `<title>`.
+     *
+     * @param array{meta: array<string, string>, canonica: ?string, titulo: ?string, persona: ?array<string, string>} $d
+     */
+    protected static function titulo(array $d): ?string
+    {
+        return $d['meta']['og:title'] ?? ($d['titulo'] ?? null);
+    }
+
+    /**
+     * La descripción de `og:description`, o null.
+     *
+     * @param array{meta: array<string, string>, canonica: ?string, titulo: ?string, persona: ?array<string, string>} $d
+     */
+    protected static function descripcion(array $d): ?string
+    {
+        return $d['meta']['og:description'] ?? null;
+    }
+
+    /**
+     * Lo que comparten las redes cuyo título dice «Ana Ejemplo (@ana) …»: nombre y usuario del título, el usuario de la
+     * dirección si el título no lo trae, y la descripción tal cual.
+     *
+     * @param ?string $usuarioDeLaRuta el usuario que dice la dirección, para cuando el título no lo dice
+     * @return array{usuario: ?string, nombre: ?string, descripcion: ?string}
+     */
+    protected static function perfilDeTitulo(?string $titulo, ?string $descripcion, ?string $usuarioDeLaRuta, string $patronUsuario = '[\w.]{1,30}', bool $arroba = true): array
+    {
+        [$nombre, $usuario] = self::nombreYUsuario($titulo, $patronUsuario, $arroba);
+        return ['usuario' => $usuario ?? $usuarioDeLaRuta, 'nombre' => $nombre, 'descripcion' => $descripcion];
+    }
+
     /** El usuario de una ruta que lo lleva con arroba (`/@ana`), o null si la ruta no empieza por «@». */
     protected static function usuarioConArroba(?string $url): ?string
     {
@@ -259,7 +313,8 @@ abstract class Analizador
         return $segmento === '' ? null : rawurldecode($segmento);
     }
 
-    private static function texto(?string $valor): ?string
+    /** El texto sin espacios ni basura de maquetación (ver {@see Metadatos::limpiar()}), o null si no queda nada. */
+    private static function textoLimpio(?string $valor): ?string
     {
         if ($valor === null) {
             return null;

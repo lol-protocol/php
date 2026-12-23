@@ -5,45 +5,11 @@
 //   node bin/generar.js --nueva --estilo festivo --semilla 12 > nueva.svg
 //   node bin/generar.js --listar atuendos|regiones|prendas|tintes
 
-import { writeFileSync } from 'node:fs';
-import { readFileSync } from 'node:fs';
-import { generarFamilia, generarHoja, renderizar, generarPersona, generarPersonaConRopaNueva, PEINADOS, BARBAS, TOCADOS, ATUENDOS, PRENDAS, TINTES, REGIONES, ETNIAS, listarCatalogo, distribucionColor, catalogoColores } from '../src/index.js';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { generarFamilia, generarHoja, renderizar, generarPersona, generarPersonaConRopaNueva, PEINADOS, BARBAS, TOCADOS, ATUENDOS, PRENDAS, TINTES, REGIONES, ETNIAS, listarCatalogo, distribucionColor, catalogoColores, textoDeAnio } from '../src/index.js';
+import { ejecutar, leerArgumentos } from './argumentos.js';
 
-const args = process.argv.slice(2);
-const val = (n) => { const i = args.findIndex((a) => a === `--${n}` || (n === 'o' && a === '-o')); return i >= 0 ? args[i + 1] : undefined; };
-const flag = (n) => args.includes(`--${n}`);
-
-// Una opción mal escrita o sin su valor es un error (antes se ignoraba en silencio y salía otra persona).
-const BOOLEANAS = ['ayuda', 'help', 'avisos', 'compacto', 'familia', 'hoja', 'nueva', 'rasgos'];
-const CON_VALOR = ['altura', 'cantidad', 'columnas', 'anio', 'atuendo', 'barba', 'brazo-libre', 'cabello', 'clase', 'colores', 'colores-modo', 'contorno', 'corpulencia', 'detalle', 'edad', 'esquema', 'estilo', 'etnia', 'fondo', 'generaciones', 'linaje', 'listar', 'manos', 'peinado', 'piel', 'pose', 'postura', 'region', 'saludo', 'saludo-estilo', 'semilla', 'sexo', 'tocado', 'vestir', 'vista'];
-function distancia(a, b) {
-  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
-  for (let j = 1; j <= b.length; j++) d[0][j] = j;
-  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-  return d[a.length][b.length];
-}
-function revisarArgumentos() {
-  const conocidas = [...BOOLEANAS, ...CON_VALOR];
-  for (let i = 0; i < args.length; i++) {
-    const a = args[i];
-    if (a === '-o') { if (args[i + 1] === undefined || args[i + 1].startsWith('--')) throw new Error('Falta el valor de -o (el archivo de salida).'); i++; continue; }
-    if (!a.startsWith('--')) throw new Error(`Argumento inesperado: ${JSON.stringify(a)}. Las opciones empiezan con -- (usa --ayuda).`);
-    const nombre = a.slice(2);
-    if (!conocidas.includes(nombre)) {
-      const cerca = conocidas.map((c) => [c, distancia(nombre, c)]).sort((x, y) => x[1] - y[1])[0];
-      throw new Error(`Opción desconocida: ${a}${cerca && cerca[1] <= 2 ? ` (¿quisiste decir --${cerca[0]}?)` : ''}. Usa --ayuda para ver las opciones.`);
-    }
-    if (CON_VALOR.includes(nombre)) {
-      const v = args[i + 1];
-      if (v === undefined || v.startsWith('--') || v === '-o') throw new Error(`Falta el valor de ${a}.`);
-      i++;
-    }
-  }
-}
-try { revisarArgumentos(); } catch (e) { console.error(`Error: ${e.message}`); process.exit(2); }
-
-if (flag('ayuda') || flag('help')) {
-  console.log(`Uso: node bin/generar.js [opciones]
+const AYUDA = `Uso: node bin/generar.js [opciones]
   --semilla N        misma semilla, misma persona (por defecto 1)
   --atuendo ID       atuendo del catálogo (--listar atuendos)
   --region ID --anio N --clase baja|media|alta
@@ -51,14 +17,14 @@ if (flag('ayuda') || flag('help')) {
   --saludo derecha|izquierda|ambas|ninguno   mano en saludo (por defecto derecha: la de la persona, a la izquierda de quien mira)
   --avisos           imprime en la salida de error lo que se estimó y los filtros que hubo que aflojar
   --sexo f|m  --edad N  --corpulencia delgada|media|robusta|corpulenta  --altura CM
-  --pose casual|firme|infantil|mayor|segun-edad   casual (por defecto): cabeza inclinada, peso en una pierna, brazo libre en la cintura o el bolsillo… distinto con cada semilla; firme: simétrica; infantil, mayor o segun-edad: poses propias de cada edad; con --saludo ninguno se puede usar pose.manos (juntas o cruzados) y pose.brazoLibre pecho desde la biblioteca
+  --pose casual|firme|infantil|mayor|segun-edad   casual (por defecto): cabeza inclinada, peso en una pierna, brazo libre en la cintura o el bolsillo… distinto con cada semilla; firme: simétrica; infantil, mayor o segun-edad: poses propias de cada edad
   --manos juntas|plegaria|cruzados|jarras|espalda   ambas manos al frente, en plegaria, brazos cruzados, manos en las caderas o a la espalda (con --saludo ninguno)
   --brazo-libre abajo|cintura|bolsillo|pecho|espalda   --saludo-estilo alto|medio|bajo|inclinado   cómo levanta la mano el saludo
   --contorno suave   por defecto no hay bordes; 'suave' añade un borde fino y tenue
   --postura firme|relajada|abierta  --piel ID|#hex  --cabello ID|#hex
   --vista frente|espalda   de espalda la figura sale reflejada, sin rostro ni barba y sin lo que solo se ve por delante (botones, collares, delantales…)
   --familia          árbol de ascendencia en un SVG: --generaciones 1 a 4, --linaje archivo.json ({ etnia, padre: {...}, madre: {...} }), y --etnia --anio --edad --sexo --semilla de la persona
-  --hoja             hoja de contacto: varias siluetas en un SVG, cada una con su semilla (--semilla:1, --semilla:2…): --cantidad 1 a 60 (12 por defecto), --columnas 1 a 12, y --region --anio --sexo --etnia… para todas
+  --hoja             hoja de contacto: varias siluetas en un SVG, cada una con su semilla (--semilla:1, --semilla:2…): --cantidad 1 a 60 (12 por defecto), --columnas 1 a 12, --agrupar region|epoca (un rótulo por grupo), y --region --anio --sexo --etnia… para todas
   --compacto         SVG unos 7 % más liviano (coordenadas con 1 decimal)
   --detalle minimo|medio|alto  --rasgos  --fondo '#efe9dd'
   --vestir ID,ID,…   viste prenda por prenda (--listar prendas); los colores salen del catálogo de cada una
@@ -67,71 +33,126 @@ if (flag('ayuda') || flag('help')) {
   --colores ID       catálogo de colores de una prenda, con el % de cada color (usa --anio para quitar tintes que aún no existían)
   --colores-modo atuendo   los colores salen de la paleta del atuendo en vez de los perfiles de cada prenda
   --listar atuendos|regiones|etnias|prendas|tintes|colores|peinados|barbas|tocados|resumen|auditoria|fuentes   (auditoria: lo que conviene revisar con fuentes del propio pueblo; fuentes: la referencia de cada etnia y atuendo, o «(sin fuente)»)
-  -o archivo.svg`);
-  process.exit(0);
+  -o archivo.svg`;
+
+const OPCIONES = {
+  booleanas: ['avisos', 'compacto', 'familia', 'hoja', 'nueva', 'rasgos'],
+  conValor: ['agrupar', 'altura', 'anio', 'atuendo', 'barba', 'brazo-libre', 'cabello', 'cantidad', 'clase', 'colores', 'colores-modo', 'columnas', 'contorno', 'corpulencia', 'detalle', 'edad', 'esquema', 'estilo', 'etnia',
+    'fondo', 'generaciones', 'linaje', 'listar', 'manos', 'o', 'peinado', 'piel', 'pose', 'postura', 'region', 'saludo', 'saludo-estilo', 'semilla', 'sexo', 'tocado', 'vestir', 'vista'],
+};
+/** Opciones que solo sirven con otra: sin ella se ignorarían. */
+const SOLO_CON = { agrupar: ['hoja'], cantidad: ['hoja'], columnas: ['hoja'], generaciones: ['familia'], linaje: ['familia'], esquema: ['nueva', 'estilo'] };
+
+const LISTAS = {
+  atuendos: () => ATUENDOS.map((a) => `${a.id}\t${a.sexo}\t${a.region}\t${a.epoca.join('..')}\t${a.confianza}\t${a.nombre}`),
+  etnias: () => ETNIAS.map((e) => `${e.id}\t${e.confianza}\t${e.grupo}\t${e.nombre}`),
+  auditoria: () => [...ETNIAS.filter((e) => e.confianza === 'baja').map((e) => `etnia\t${e.id}\t${e.nombre}\t${e.nota}`), ...ATUENDOS.filter((a) => a.confianza === 'baja').map((a) => `atuendo\t${a.id}\t${a.nombre}\t${a.nota}`)],
+  fuentes: () => [...ETNIAS.map((e) => ['etnia', e]), ...ATUENDOS.map((a) => ['atuendo', a])].map(([t, x]) => `${t}\t${x.id}\t${x.confianza}\t${x.fuente || '(sin fuente)'}`),
+  regiones: () => Object.entries(REGIONES).map(([k, v]) => `${k}\t${v}`),
+  prendas: () => PRENDAS.map((p) => `${p.id}\t${p.ranura}\t${p.nombre}`),
+  tintes: () => TINTES.map((t) => `${t.id}\t${t.hex}\t${t.nombre}`),
+  peinados: () => Object.keys(PEINADOS),
+  barbas: () => Object.keys(BARBAS),
+  tocados: () => Object.keys(TOCADOS),
+  colores: () => PRENDAS.map((p) => `${p.id}\t${distribucionColor(p.id, 'principal').slice(0, 3).map((x) => `${x.nombre} ${x.pct.toFixed(0)}%`).join(', ')}`),
+  resumen: () => Object.entries(listarCatalogo()).map(([k, v]) => `${k}\t${v}`),
+};
+
+/** `--listar`: imprime una de las listas del catálogo. */
+function listar(cual) {
+  if (!Object.hasOwn(LISTAS, cual)) throw new Error(`Nada que listar con el nombre ${JSON.stringify(cual)}. Listas: ${Object.keys(LISTAS).join(', ')}.`);
+  console.log(LISTAS[cual]().join('\n'));
 }
-const prendaColores = val('colores');
-if (prendaColores) {
-  const anioC = val('anio') === undefined ? undefined : Number(val('anio'));
-  const pr = PRENDAS.find((p) => p.id === prendaColores);
-  if (!pr) { console.error(`Prenda desconocida: ${prendaColores}. Usa --listar prendas.`); process.exit(2); }
-  console.log(`${pr.nombre} (${pr.id})${anioC === undefined ? '' : ` en el año ${anioC}`}`);
-  for (const [rol, lista] of Object.entries(catalogoColores(prendaColores, { anio: anioC }))) {
+
+/** `--colores`: los colores de una prenda, con su probabilidad. */
+function mostrarColores(prendaId, anio) {
+  const prenda = PRENDAS.find((p) => p.id === prendaId);
+  if (!prenda) throw new Error(`Prenda desconocida: ${prendaId}. Usa --listar prendas.`);
+  console.log(`${prenda.nombre} (${prenda.id})${anio === undefined ? '' : ` en el año ${textoDeAnio(anio)}`}`);
+  for (const [rol, lista] of Object.entries(catalogoColores(prendaId, { anio }))) {
     console.log(`\n  ${rol}:`);
     for (const x of lista) console.log(`    ${String(x.pct.toFixed(1)).padStart(5)} %  ${x.hex}  ${x.nombre}  [${x.origen}]`);
   }
-  process.exit(0);
-}
-const listar = val('listar');
-if (listar) {
-  const f = { atuendos: () => ATUENDOS.map((a) => `${a.id}\t${a.sexo}\t${a.region}\t${a.epoca.join('..')}\t${a.confianza}\t${a.nombre}`),
-    etnias: () => ETNIAS.map((e) => `${e.id}\t${e.confianza}\t${e.grupo}\t${e.nombre}`),
-    auditoria: () => [...ETNIAS.filter((e) => e.confianza === 'baja').map((e) => `etnia\t${e.id}\t${e.nombre}\t${e.nota}`), ...ATUENDOS.filter((a) => a.confianza === 'baja').map((a) => `atuendo\t${a.id}\t${a.nombre}\t${a.nota}`)],
-    fuentes: () => [...ETNIAS.map((e) => ['etnia', e]), ...ATUENDOS.map((a) => ['atuendo', a])].map(([t, x]) => `${t}\t${x.id}\t${x.confianza}\t${x.fuente || '(sin fuente)'}`),
-    regiones: () => Object.entries(REGIONES).map(([k, v]) => `${k}\t${v}`),
-    prendas: () => PRENDAS.map((p) => `${p.id}\t${p.ranura}\t${p.nombre}`),
-    tintes: () => TINTES.map((t) => `${t.id}\t${t.hex}\t${t.nombre}`),
-    peinados: () => Object.keys(PEINADOS),
-    barbas: () => Object.keys(BARBAS),
-    tocados: () => Object.keys(TOCADOS),
-    colores: () => PRENDAS.map((p) => `${p.id}\t${distribucionColor(p.id, 'principal').slice(0, 3).map((x) => `${x.nombre} ${x.pct.toFixed(0)}%`).join(', ')}`),
-    resumen: () => Object.entries(listarCatalogo()).map(([k, v]) => `${k}\t${v}`) }[listar];
-  if (!f) { console.error('Nada que listar con ese nombre.'); process.exit(2); }
-  console.log(f().join('\n'));
-  process.exit(0);
 }
 
-const num = (n) => (val(n) === undefined ? undefined : Number(val(n)));
-const opc = {
-  semilla: val('semilla') === undefined ? 1 : (Number.isNaN(Number(val('semilla'))) ? val('semilla') : Number(val('semilla'))),
-  atuendo: val('atuendo'), region: val('region'), anio: num('anio'), clase: val('clase'), sexo: val('sexo'), edad: num('edad'),
-  corpulencia: val('corpulencia') !== undefined && val('corpulencia') !== '' && !Number.isNaN(Number(val('corpulencia'))) ? Number(val('corpulencia')) : val('corpulencia'), altura: num('altura'), postura: val('postura'), piel: val('piel'), cabello: val('cabello'),
-  detalle: val('detalle'), rasgos: flag('rasgos'), fondo: val('fondo'), pose: (val('manos') || val('brazo-libre') || val('saludo-estilo')) ? { ...(val('manos') ? { manos: val('manos') } : {}), ...(val('brazo-libre') ? { brazoLibre: val('brazo-libre') } : {}), ...(val('saludo-estilo') ? { saludoEstilo: val('saludo-estilo') } : {}) } : (val('pose') === 'casual' ? undefined : val('pose')), contorno: val('contorno'),
-  compacto: flag('compacto') || undefined, vista: val('vista'), ropaNueva: flag('nueva'), estilo: val('estilo'), esquema: val('esquema'), colores: val('colores-modo'),
-  etnia: val('etnia'), saludo: val('saludo'), vestir: val('vestir') ? val('vestir').split(',').map((x) => x.trim()).filter(Boolean) : undefined, peinado: val('peinado'), barba: val('barba'), tocado: val('tocado'),
-};
-for (const k of Object.keys(opc)) if (opc[k] === undefined) delete opc[k];
-let svg, p;
-try {
-  if (flag('hoja')) {
-    const { semilla, detalle, ...comun } = opc;
-    const h = generarHoja({ semilla, personas: num('cantidad') ?? 12, columnas: num('columnas'), detalle, comun });
-    const salidaH = val('o');
-    if (salidaH) { writeFileSync(salidaH, h.svg + '\n'); console.error(`Escrito ${salidaH} (${h.svg.length} bytes, ${h.personas.length} siluetas)`); } else console.log(h.svg);
-    process.exit(0);
-  }
-  if (flag('familia')) {
-    const linaje = val('linaje') ? JSON.parse(readFileSync(val('linaje'), 'utf8')) : undefined;
-    const f = generarFamilia({ semilla: opc.semilla, generaciones: val('generaciones') === undefined ? 3 : Number(val('generaciones')), anio: opc.anio ?? 1950, edad: opc.edad ?? 30, sexo: opc.sexo, etnia: opc.etnia, linaje, saludo: opc.saludo, detalle: opc.detalle });
-    const salidaF = val('o');
-    if (salidaF) { writeFileSync(salidaF, f.svg + '\n'); console.error(`Escrito ${salidaF} (${f.svg.length} bytes, ${f.personas.length} personas)`); } else console.log(f.svg);
-    process.exit(0);
-  }
-  p = opc.ropaNueva ? generarPersonaConRopaNueva(opc) : generarPersona(opc);
-  svg = renderizar(p, { detalle: opc.detalle, fondo: opc.fondo, contorno: opc.contorno, compacto: opc.compacto });
-} catch (e) { console.error(`Error: ${e.message}`); process.exit(2); }
-if (flag('avisos')) {
-  for (const t of [...(p.estimaciones ?? []), ...(p.avisos ?? []).map((a) => `Aviso: ${a}`), ...(p.coloresPrendas ?? []).map((c) => `Color de ${c.nombre}: ${Object.entries(c.roles).map(([r, x]) => `${r} ${x.nombre}${x.pct == null ? '' : ` (${x.pct} %)`}`).join(', ')}`)]) console.error(t);
+/** Lo que muestra `--avisos`: estimaciones, avisos y de qué color salió cada prenda. */
+function lineasDeAvisos(p) {
+  const color = (rol, x) => `${rol} ${x.nombre}${x.pct == null ? '' : ` (${x.pct} %)`}`;
+  return [
+    ...(p.estimaciones ?? []),
+    ...(p.avisos ?? []).map((a) => `Aviso: ${a}`),
+    ...(p.coloresPrendas ?? []).map((c) => `Color de ${c.nombre}: ${Object.entries(c.roles).map(([rol, x]) => color(rol, x)).join(', ')}`),
+  ];
 }
-const salida = val('o');
-if (salida) { writeFileSync(salida, svg + '\n'); console.error(`Escrito ${salida} (${svg.length} bytes)`); } else console.log(svg);
+
+/** `--linaje`: el objeto de un archivo JSON. */
+function leerLinaje(ruta) {
+  let texto, linaje;
+  try { texto = readFileSync(ruta, 'utf8'); } catch (e) { throw new Error(`No se pudo leer ${ruta}.`, { cause: e }); }
+  try { linaje = JSON.parse(texto); } catch (e) { throw new Error(`${ruta} no es JSON válido: ${e.message}`, { cause: e }); }
+  if (linaje === null || typeof linaje !== 'object' || Array.isArray(linaje)) throw new Error(`${ruta} debe ser un objeto: { etnia, padre: {...}, madre: {...} }.`);
+  return linaje;
+}
+
+/** `--vestir`: los ids de una lista con comas. Vacía es un error: sin prendas saldría un atuendo cualquiera. */
+function idsDePrendas(lista) {
+  const ids = lista.split(',').map((x) => x.trim()).filter(Boolean);
+  if (!ids.length) throw new Error('--vestir necesita al menos una prenda (usa --listar prendas).');
+  return ids;
+}
+
+const sinVacios = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
+/** Un número si lo parece; si no, el texto tal cual (`--corpulencia 1.2` o `--corpulencia robusta`). */
+const numeroOTexto = (v) => (v === undefined || v.trim() === '' || Number.isNaN(Number(v)) ? v : Number(v));
+
+/** Las opciones de la biblioteca que salen de los argumentos. */
+function opcionesDePersona({ val, num, flag }) {
+  const partesDePose = sinVacios({ manos: val('manos'), brazoLibre: val('brazo-libre'), saludoEstilo: val('saludo-estilo') });
+  const poseAMano = Object.keys(partesDePose).length > 0;
+  if (poseAMano && val('pose') !== undefined && val('pose') !== 'casual') throw new Error(`--pose ${val('pose')} no se combina con --manos, --brazo-libre ni --saludo-estilo.`);
+  return sinVacios({
+    semilla: numeroOTexto(val('semilla')) ?? 1,
+    sexo: val('sexo'), edad: num('edad'), altura: num('altura'), corpulencia: numeroOTexto(val('corpulencia')), postura: numeroOTexto(val('postura')),
+    atuendo: val('atuendo'), region: val('region'), anio: num('anio'), clase: val('clase'), etnia: val('etnia'),
+    piel: val('piel'), cabello: val('cabello'), peinado: val('peinado'), barba: val('barba'), tocado: val('tocado'),
+    vestir: flag('vestir') ? idsDePrendas(val('vestir')) : undefined, colores: val('colores-modo'),
+    ropaNueva: flag('nueva') || val('estilo') !== undefined || undefined, estilo: val('estilo'), esquema: val('esquema'),
+    pose: poseAMano ? partesDePose : val('pose'), saludo: val('saludo'), vista: val('vista'),
+    detalle: val('detalle'), contorno: val('contorno'), fondo: val('fondo'), rasgos: flag('rasgos') || undefined, compacto: flag('compacto') || undefined,
+  });
+}
+
+ejecutar(() => {
+  const argumentos = leerArgumentos(process.argv.slice(2), OPCIONES);
+  const { val, num, flag, pideAyuda } = argumentos;
+  if (pideAyuda) { console.log(AYUDA); return; }
+  if (flag('colores')) { mostrarColores(val('colores'), num('anio')); return; }
+  if (flag('listar')) { listar(val('listar')); return; }
+
+  for (const [n, otras] of Object.entries(SOLO_CON)) if (flag(n) && !otras.some(flag)) throw new Error(`--${n} solo sirve con ${otras.map((o) => `--${o}`).join(' o ')}.`);
+  if (flag('hoja') && flag('familia')) throw new Error('--hoja y --familia no van juntas: elige una.');
+  const lamina = ['hoja', 'familia'].find(flag);
+  for (const n of ['nueva', 'estilo', 'avisos']) if (lamina && flag(n)) throw new Error(`--${n} no funciona con --${lamina}.`);
+
+  /** Escribe el SVG en el archivo de `-o`, o lo imprime si no se dio. */
+  const escribir = (svg, extra = '') => {
+    if (!val('o')) { console.log(svg); return; }
+    writeFileSync(val('o'), `${svg}\n`);
+    console.error(`Escrito ${val('o')} (${Buffer.byteLength(svg)} bytes${extra})`);
+  };
+  const opc = opcionesDePersona(argumentos);
+  if (lamina === 'hoja') {
+    const { semilla, detalle, compacto, ...comun } = opc;
+    const h = generarHoja({ semilla, personas: num('cantidad'), columnas: num('columnas'), agrupar: val('agrupar'), detalle, compacto, comun });
+    escribir(h.svg, `, ${h.personas.length} siluetas`);
+  } else if (lamina === 'familia') {
+    const linaje = flag('linaje') ? leerLinaje(val('linaje')) : undefined;
+    const f = generarFamilia({ ...opc, generaciones: num('generaciones'), linaje });
+    escribir(f.svg, `, ${f.personas.length} personas`);
+  } else {
+    const persona = opc.ropaNueva ? generarPersonaConRopaNueva(opc) : generarPersona(opc);
+    const svg = renderizar(persona, { compacto: opc.compacto });
+    if (flag('avisos')) for (const linea of lineasDeAvisos(persona)) console.error(linea);
+    escribir(svg);
+  }
+});

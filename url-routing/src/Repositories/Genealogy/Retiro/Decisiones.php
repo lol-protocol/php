@@ -35,7 +35,7 @@ trait Decisiones
             $this->evento($numero, 'recibido', null, $cuando);
 
             return $numero;
-        }, self::INTENTOS_DE_NUMERO);
+        });
     }
 
     /** The owner's decision ($decision a DECISIONES key) on pedido $numero; false when there is no such pedido. */

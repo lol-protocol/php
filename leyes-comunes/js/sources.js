@@ -6,23 +6,24 @@
 //       sets the source of one value (replaces the one it had; --law is needed when the country has several laws)
 //   fix  rewrites both files in their canonical form: ids recomputed from the URLs (so a URL edited by hand in
 //        source_urls.csv keeps its sources), URLs sorted, URLs nobody uses dropped
-import { isHttpUrl, isPrivateHost } from "./dataset.js";
+import { findSourceIndex, isContentField, isPublicUrl, isRealDate, isUnconfirmed, sourceLawName } from "./dataset.js";
 import { cliArgs } from "./cli-args.js";
 
 /** The `add` command: returns the stored source. Throws on anything the validation would reject. */
-export function addSource({ dataset, code, field, url, confidence = "medium", law = "", checked, write = true }) {
-  const { COLUMNS, CONFIDENCE_LEVELS, COUNTRY_FIELDS, META_FIELDS, MASTER_CSV, findLaw, loadMaster, loadSources, todayIso, writeSources } = dataset;
+export function addSource({ dataset, code, field, url, confidence = "medium", law = "", checked = dataset.todayIso(), write = true }) {
+  const { COLUMNS, CONFIDENCE_LEVELS, META_FIELDS, MASTER_CSV, findLaw, loadMaster, loadSources, writeSources } = dataset;
   const { records } = loadMaster(MASTER_CSV);
   const upper = String(code ?? "").toUpperCase();
   const target = findLaw(records, upper, law);
   if (!target) throw new Error(`no law for ${upper}${law ? ` named "${law}"` : " (the country has none, or several: pass --law)"}`);
-  if (!COLUMNS.includes(field) || META_FIELDS.includes(field) || COUNTRY_FIELDS.includes(field)) throw new Error(`field must be a content column, got ${JSON.stringify(field)}`);
-  if (!isHttpUrl(url) || isPrivateHost(url)) throw new Error(`the URL must be a public http(s) URL, got ${JSON.stringify(url)}`);
+  if (!isContentField(field, { columns: COLUMNS, metaFields: META_FIELDS })) throw new Error(`field must be a content column, got ${JSON.stringify(field)}`);
+  if (!isPublicUrl(url)) throw new Error(`the URL must be a public http(s) URL, got ${JSON.stringify(url)}`);
   if (!CONFIDENCE_LEVELS.includes(confidence)) throw new Error(`confidence must be one of ${CONFIDENCE_LEVELS.join("|")}`);
+  if (!isRealDate(checked) || checked > dataset.todayIso()) throw new Error(`checked must be a real YYYY-MM-DD date, not in the future, got ${JSON.stringify(checked)}`);
+  if (isUnconfirmed(target[field]) && confidence !== "low") throw new Error(`${upper} ${field} ends in "(unconfirmed)": use --confidence=low, or remove the mark if the source confirms the value`);
   const side = loadSources(MASTER_CSV);
-  const several = records.filter((r) => r.country_code === upper).length > 1;
-  const entry = { country_code: upper, law_name: several ? target.law_name : "", field, url, confidence, checked: checked ?? todayIso() };
-  const index = side.rows.findIndex((s) => s.country_code === upper && s.field === field && findLaw(records, s.country_code, s.law_name) === target);
+  const entry = { country_code: upper, law_name: sourceLawName(records, target), field, url, confidence, checked };
+  const index = findSourceIndex(side.rows, records, target, field);
   if (index >= 0) side.rows[index] = { ...entry, law_name: side.rows[index].law_name };
   else side.rows.push(entry);
   if (write) writeSources(MASTER_CSV, side.rows);

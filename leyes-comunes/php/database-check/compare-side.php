@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 // The side files (field sources, changes, translations), row by row: the key of a row is all its columns joined.
 
 function compareKeys(string $label, array $csvKeys, array $dbKeys, callable $fail): void
@@ -24,10 +26,7 @@ function compareSources(PDO $pdo, array $settings, array $expected, callable $fa
     foreach ($expected as $row) {
         $onlyLaw[$row['country_code']][] = $row['law_name'];
     }
-    $urls = [];
-    foreach (readSideCsv($settings, 'source_urls.csv') as $row) {
-        $urls[$row['source_id']] = $row['url'];
-    }
+    $urls = csvReadSourceUrls(sideFolder($settings));
     $csv = [];
     foreach (readSideCsv($settings, 'field_sources.csv') as $row) {
         $law = $row['law_name'] !== '' ? $row['law_name'] : ($onlyLaw[$row['country_code']][0] ?? '');

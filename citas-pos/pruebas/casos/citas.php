@@ -2,36 +2,7 @@
 
 declare(strict_types=1);
 
-/** Datos del repositorio, validador de citas, fechas e idiomas. */
-
-$pruebas['Los datos del repositorio pasan todos los comprobadores'] = function (): void {
-    // Con el reloj de verdad: los datos reales llevan fechas de consulta y de revisión posteriores a HOY_EN_PRUEBAS.
-    $hoy = date('Y-m-d');
-    pasa(correr(RAIZ . '/bin/comprobar-paleta.php', [], $hoy), 'Paleta correcta');
-    pasa(correr(RAIZ . '/bin/prototipo.php', ['--comprobar'], $hoy), 'al día');
-    pasa(correr(RAIZ . '/bin/render.php', ['--comprobar'], $hoy), 'al día');
-    pasa(correr(RAIZ . '/bin/comprobar-citas.php', [], $hoy), 'Citas correctas');
-    pasa(correr(RAIZ . '/bin/comprobar-revisiones.php', [], $hoy), 'Registro correcto');
-};
-
-$pruebas['datos/estaticos/idiomas.json tiene 30 idiomas, con códigos de 3 y de 2 letras únicos'] = function (): void {
-    $idiomas = leerJson(RAIZ . '/datos/estaticos/idiomas.json')['idiomas'];
-    igual(30, count($idiomas));
-    foreach (['codigo' => '/^[a-z]{3}$/', 'codigo2' => '/^[a-z]{2}$/'] as $campo => $patron) {
-        $valores = array_column($idiomas, $campo);
-        igual(30, count(array_unique($valores)));
-        foreach ($valores as $v) {
-            verdadero(preg_match($patron, $v) === 1, "$campo mal formado: $v");
-        }
-    }
-};
-
-$pruebas['esListaDeTextos: solo una lista no vacía de textos no vacíos'] = function (): void {
-    verdadero(esListaDeTextos(['a', 'b c']), 'una lista de textos debería pasar');
-    foreach ([null, 'a', [], [''], ['a', '  '], ['a', 1], ['a', null]] as $valor) {
-        verdadero(!esListaDeTextos($valor), 'no debería pasar: ' . json_encode($valor));
-    }
-};
+/** El validador de citas (bin/comprobar-citas.php): lo que debe pasar, lo que debe rechazar y el largo del texto. */
 
 // Citas: lo que debe pasar, incluidos los límites exactos.
 $pasan = [
@@ -92,21 +63,6 @@ foreach ($rechazan as $nombre => [$citas, $mensaje]) {
     };
 }
 
-// elementosAprobados(): lo que cuenta como revisado para el generador.
-$pruebas['aprobadas: correcto y corregido aprueban'] = function (): void {
-    $archivo = temporal() . '/r.csv';
-    file_put_contents($archivo, "idioma,alcance,elemento,veredicto,revisor,fecha,nota\nspa,cita,spa-1,correcto,Ana,2026-10-26,\nspa,cita,spa-2,corregido,Ana,2026-10-26,\n");
-    igual(['spa|cita|spa-1' => true, 'spa|cita|spa-2' => true], elementosAprobados($archivo));
-};
-$pruebas['aprobadas: un «corregir» o «dudoso» de otro revisor bloquea aunque haya un «correcto»'] = function (): void {
-    $archivo = temporal() . '/r.csv';
-    file_put_contents($archivo, "idioma,alcance,elemento,veredicto,revisor,fecha,nota\n"
-        . "spa,cita,spa-1,correcto,Ana,2026-10-26,\nspa,cita,spa-1,corregir,Bob,2026-10-26,cambia una coma\n"
-        . "spa,cita,spa-2,dudoso,Bob,2026-10-26,no sé\nspa,cita,spa-2,correcto,Ana,2026-10-26,\n"
-        . "spa,cita,spa-3,correcto,Ana,2026-10-26,\n");
-    igual(['spa|cita|spa-3' => true], elementosAprobados($archivo));
-};
-
 // El largo del texto: un signo suelto no es una palabra, y en singular se dice «palabra».
 $pruebas['comprobar-citas: un signo suelto («—») no cuenta como palabra'] = function (): void {
     rechaza(correrComprobarCitas([verificada('spa-p1', ['texto' => 'Una — frase — de — prueba — con'])]), 'el texto tiene 5 palabras');
@@ -128,121 +84,3 @@ $pruebas['comprobar-citas: un japonés sin etiquetas se cuenta con intl (o avisa
         rechaza(correrComprobarCitas([$japones]), 'hacen falta las etiquetas');
     }
 };
-
-// Las fuentes: «sitios distintos» se mide por el dominio principal.
-$pruebas['dominioPrincipal: sin mayúsculas, sin www. ni subdominios, y con los sufijos de dos niveles'] = function (): void {
-    $casos = [
-        'https://es.wikisource.org/wiki/X' => 'wikisource.org',
-        'https://EN.Wikisource.ORG/x' => 'wikisource.org',
-        'https://www.gutenberg.org:443/ebooks/1' => 'gutenberg.org',
-        'https://gutenberg.org./x' => 'gutenberg.org',
-        'https://www.cervantesvirtual.com/obra' => 'cervantesvirtual.com',
-        'https://archivo.example.co.uk/x' => 'example.co.uk',
-        'https://a.b.example.com.mx/x' => 'example.com.mx',
-        'https://localhost/x' => 'localhost',
-    ];
-    $obtenidos = [];
-    foreach (array_keys($casos) as $url) {
-        $obtenidos[$url] = dominioPrincipal($url);
-    }
-    igual($casos, $obtenidos);
-};
-foreach ([
-    'a.org y A.ORG' => ['a.org', 'A.ORG'],
-    'es.wikisource.org y www.es.wikisource.org' => ['es.wikisource.org', 'www.es.wikisource.org'],
-    'es.wikisource.org y en.wikisource.org' => ['es.wikisource.org', 'en.wikisource.org'],
-    'gutenberg.org y www.gutenberg.org' => ['gutenberg.org', 'www.gutenberg.org'],
-] as $nombre => [$a, $b]) {
-    $pruebas["comprobar-citas rechaza dos fuentes que son del mismo sitio: $nombre"] = function () use ($a, $b): void {
-        rechaza(correrComprobarCitas([verificada('spa-m1', ['fuentes' => [fuente($a), fuente($b)]])]), 'al menos dos fuentes de sitios distintos');
-    };
-}
-$pruebas['comprobar-citas acepta dos fuentes de sitios distintos'] = function (): void {
-    pasa(correrComprobarCitas([verificada('spa-m1', ['fuentes' => [fuente('www.gutenberg.org'), fuente('www.cervantesvirtual.com')]])]), 'Citas correctas');
-};
-$pruebas['comprobar-citas rechaza una fuente cuya url no tiene dominio'] = function (): void {
-    rechaza(correrComprobarCitas([verificada('spa-m1', ['fuentes' => [array_merge(fuente('a.org'), ['url' => 'https:///x']), fuente('b.org')]])]), 'necesita una url con dominio');
-};
-
-// Las fechas y el año de corte salen de «hoy», que se fija para que las pruebas no dependan del reloj.
-$pruebas['comprobar-citas: el último año de fallecimiento avanza con el año (vida+100: el de hoy menos 101)'] = function (): void {
-    $de = static fn (int $anio): array => [cita('spa-a1', ['fallecimiento' => $anio])];
-    pasa(correrComprobarCitas($de(1925), '2026-11-06'), 'Citas correctas');
-    rechaza(correrComprobarCitas($de(1926), '2026-11-06'), 'solo entran fallecidos hasta 1925');
-    rechaza(correrComprobarCitas($de(1926), '2026-12-31'), 'solo entran fallecidos hasta 1925');
-    pasa(correrComprobarCitas($de(1926), '2027-01-01'), 'Citas correctas');
-    rechaza(correrComprobarCitas($de(1927), '2027-01-01'), 'solo entran fallecidos hasta 1926');
-};
-$pruebas['ultimoAnioDeFallecimiento() sale del año de hoy'] = function (): void {
-    foreach (['2026-11-06' => 1925, '2026-12-31' => 1925, '2027-01-01' => 1926, '2030-06-15' => 1929] as $hoy => $esperado) {
-        putenv('CITAS_POS_HOY=' . $hoy);
-        $obtenido = ultimoAnioDeFallecimiento();
-        putenv('CITAS_POS_HOY=' . HOY_EN_PRUEBAS);
-        igual($esperado, $obtenido);
-    }
-};
-$pruebas['comprobar-citas: una fuente consultada después de hoy se rechaza, y la de hoy se acepta'] = function (): void {
-    $con = static fn (string $fecha): array => [verificada('spa-f1', ['fuentes' => [array_merge(fuente('a.org'), ['consultada' => $fecha]), fuente('b.org')]])];
-    pasa(correrComprobarCitas($con('2026-11-06')), 'Citas correctas');
-    rechaza(correrComprobarCitas($con('2026-11-07')), 'la fuente 1 necesita');
-    rechaza(correrComprobarCitas($con('2099-01-01')), 'no posterior a hoy');
-};
-$pruebas['comprobar-revisiones: una revisión fechada después de hoy se rechaza, y la de hoy se acepta'] = function (): void {
-    pasa(correrComprobarRevisiones("spa,etiquetas,spa-1,correcto,Ana,2026-11-06,\n"), '1 fila(s)');
-    rechaza(correrComprobarRevisiones("spa,etiquetas,spa-1,correcto,Ana,2026-11-07,\n"), 'es posterior a hoy');
-    rechaza(correrComprobarRevisiones("spa,etiquetas,spa-1,correcto,Ana,2099-01-01,\n"), 'es posterior a hoy');
-};
-$pruebas['una CITAS_POS_HOY que no es una fecha la avisan los dos validadores'] = function (): void {
-    rechaza(correr(RAIZ . '/bin/comprobar-citas.php', [], 'ayer'), 'CITAS_POS_HOY');
-    rechaza(correr(RAIZ . '/bin/comprobar-revisiones.php', [], 'ayer'), 'CITAS_POS_HOY');
-};
-
-// lang y escritura: lo que acaba en un atributo HTML.
-$pruebas['langValido y escrituraValida'] = function (): void {
-    foreach (['es', 'eng', 'zh-Hans', 'sr-Latn'] as $bien) {
-        verdadero(esLangValido($bien), "lang $bien debía valer");
-    }
-    foreach (['', 'E', 'español', 'es"', 'es" onfocus="x', 'zh-hans', 'zh-Han', 'es-', ' es', "es\n"] as $mal) {
-        verdadero(!esLangValido($mal), 'lang «' . $mal . '» no debía valer');
-    }
-    foreach (['Hans', 'Latn', 'Arab'] as $bien) {
-        verdadero(esEscrituraValida($bien), "escritura $bien debía valer");
-    }
-    foreach (['hans', 'HANS', 'Han', 'Hanss', '<script>', 'Han"', '', null, 5] as $mal) {
-        verdadero(!esEscrituraValida($mal), 'escritura ' . var_export($mal, true) . ' no debía valer');
-    }
-};
-$pruebas['langDelGrupoDeEjemplos devuelve el lang del grupo y rechaza uno que no vale'] = function (): void {
-    igual('zh-Hans', langDelGrupoDeEjemplos(['html' => 'zh-Hans']));
-    try {
-        langDelGrupoDeEjemplos(['html' => 'es" onfocus="x']);
-        verdadero(false, 'un lang con comillas debía lanzar');
-    } catch (RuntimeException $e) {
-        verdadero(str_contains($e->getMessage(), 'es" onfocus="x') && str_contains($e->getMessage(), 'ejemplos.json'), 'el mensaje nombra el archivo y el valor');
-    }
-};
-$pruebas['comprobar-citas rechaza una escritura que no es un código ISO 15924, y acepta Hans'] = function (): void {
-    foreach (['<script>x</script>', 'hans', 'Han', 'x" onfocus="y'] as $mala) {
-        rechaza(correrComprobarCitas([cita('spa-e1', ['escritura' => $mala])]), 'escritura debe ser un código ISO 15924');
-    }
-    pasa(correrComprobarCitas([cita('spa-e1', ['escritura' => 'Latn'])]), 'Citas correctas');
-    pasa(correrComprobarCitas([cita('spa-e1', ['escritura' => null])]), 'Citas correctas');
-};
-$pruebas['render y prototipo rechazan un lang que cerraría el atributo (en las frases de prueba)'] = function (): void {
-    $dir = proyecto();
-    $e = leerJson($dir . '/datos/estaticos/ejemplos.json');
-    $e['ejemplos'][0]['html'] = 'es" onfocus="alert(1)" x="';
-    escribirJson($dir . '/datos/estaticos/ejemplos.json', $e);
-    rechaza(correr($dir . '/bin/render.php'), 'no es un valor válido para lang');
-    rechaza(correr($dir . '/bin/prototipo.php'), 'no es un valor válido para lang');
-};
-$pruebas['render rechaza una cita aprobada con una escritura que inyectaría atributos, aunque el validador no la haya visto'] = function (): void {
-    $dir = proyecto();
-    $c = leerJson($dir . '/datos/dinamicos/citas.json');
-    $c['citas'][] = verificadaEnChino(['escritura' => 'x" onfocus="y']);
-    escribirJson($dir . '/datos/dinamicos/citas.json', $c);
-    file_put_contents($dir . '/datos/dinamicos/revisiones.csv', "zho,cita,zho-v1,correcto,Ana,2026-10-26,\nzho,etiquetas,zho-v1,correcto,Ana,2026-10-26,\n", FILE_APPEND);
-    rechaza(correr($dir . '/bin/render.php'), 'no es un valor válido para lang');
-};
-
-// El registro solo admite revisar lo que ya existe.

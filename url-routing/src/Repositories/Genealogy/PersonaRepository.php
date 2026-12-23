@@ -39,7 +39,7 @@ final class PersonaRepository extends Repository
             [$id]
         );
 
-        return $fila === null ? null : self::normalizar($fila);
+        return $fila === null ? null : self::conBooleano('oculta')($fila);
     }
 
     /** The persona an id that was merged away now points to (see persona_alias); null if it isn't an alias. */

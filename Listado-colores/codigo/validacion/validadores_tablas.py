@@ -5,6 +5,7 @@ from md import exportables
 
 
 def validar_anotada(filas, errores):
+    """Reglas de colores.csv: sin campos vacíos ni barras, nombres sin repetir, hex válido y filas ordenadas por color."""
     av = Avisos("colores.csv", errores)
     vistos = set()
     for n, fila in enumerate(filas, start=2):
@@ -26,6 +27,7 @@ def validar_anotada(filas, errores):
 
 
 def validar_completa(filas, errores):
+    """Reglas de nombres-completos.csv: nombres sin caracteres prohibidos ni repetidos, hex válido, `curada` vacía o «x» y filas ordenadas."""
     av = Avisos("nombres-completos.csv", errores)
     vistos = set()
     for n, fila in enumerate(filas, start=2):

@@ -92,8 +92,8 @@ trait InterruptoresEstado
     /** @param array<string, bool> $estado */
     private function escribirEstado(array $estado): void
     {
-        Archivos::carpeta(dirname($this->rutaEstado));
+        Archivos::crearCarpeta(dirname($this->rutaEstado));
         ksort($estado);
-        Archivos::escribirAtomico($this->rutaEstado, Archivos::json($estado));
+        Archivos::escribirAtomico($this->rutaEstado, Archivos::aJson($estado));
     }
 }

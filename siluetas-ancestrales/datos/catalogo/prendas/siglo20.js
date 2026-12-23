@@ -2,9 +2,8 @@
 // Norteamérica y Europa de esa época. Misma forma que prendas/base.js. Sus colores (el denim solo en azules y grises,
 // la camisa blanca casi siempre blanca…) están en colores/perfiles.js.
 
-import { P } from '../constructores.js';
+import { P, pat } from '../constructores.js';
 
-const pat = (tipo, escala = 1, rol = 'secundario') => ({ tipo, escala, rol });
 
 export const PRENDAS_SIGLO20 = [
   // ===== Camisas, poleras, suéteres y blusas =====

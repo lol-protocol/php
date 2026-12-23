@@ -200,7 +200,7 @@ final class FuncionesDeVistaTest extends TestCase
     public function testCampoMontoLlevaLosLimitesDelServidor(): void
     {
         self::assertSame(
-            '<input type="number" name="monto" id="monto" required min="0.01" max="999999999999.99" step="0.01" value="">',
+            '<input type="number" name="monto" id="monto" required min="0.001" max="999999999999.999" step="0.001" value="">',
             campo_monto()
         );
         self::assertSame(\App\Dominio\Validacion::MONTO_MAXIMO, 999_999_999_999.999, 'el max del HTML sale de esta constante, cortada a los decimales de la moneda');

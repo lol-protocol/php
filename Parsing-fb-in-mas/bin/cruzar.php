@@ -20,6 +20,7 @@ use DefamatoryContentReview\Phonetic\PhoneticFolderRegistry;
 use ParsingFbInMas\Cli;
 use ParsingFbInMas\Cruce;
 use ParsingFbInMas\Exclusiones;
+use ParsingFbInMas\Json;
 use ParsingFbInMas\Lote;
 use ParsingFbInMas\OpcionesCruce;
 
@@ -39,13 +40,11 @@ function leerPerfiles(string $ruta, Exclusiones $exclusiones, array &$cuenta): G
     try {
         while (($linea = fgets($f)) !== false) {
             $texto = rtrim($linea, "\r\n");
-            $p = json_decode($texto, true);
-            if (!is_array($p) || ($p !== [] && array_is_list($p))) {
+            $perfil = Json::objeto($texto);
+            if ($perfil === null) {
                 $cuenta['ilegibles'] += $texto === '' ? 0 : 1;
                 continue;
             }
-            // Un objeto JSON: se descartan las claves numéricas, que no son de un perfil.
-            $perfil = array_filter($p, 'is_string', ARRAY_FILTER_USE_KEY);
             if ($exclusiones->contiene($perfil)) {
                 $cuenta['quitados']++;
                 continue;
@@ -67,23 +66,22 @@ $uso = "Uso: php bin/cruzar.php a.jsonl b.jsonl [--idioma=spa] [--excluir=lista.
 Cli::validar(array_slice($argv, 1), ['--idioma=', '--umbral=', '--anios=', '--palabras=', '--excluir='], $uso);
 
 foreach (array_slice($argv, 1) as $arg) {
-    if (str_starts_with($arg, '--idioma=')) {
-        $idioma = substr($arg, 9);
-    } elseif (str_starts_with($arg, '--umbral=')) {
-        $umbral = Cli::decimal('--umbral', substr($arg, 9));
-    } elseif (str_starts_with($arg, '--anios=')) {
-        $anios = Cli::entero('--anios', substr($arg, 8), 0);
-    } elseif (str_starts_with($arg, '--palabras=')) {
-        $palabras = Cli::entero('--palabras', substr($arg, 11), 1);
-    } elseif (str_starts_with($arg, '--excluir=')) {
-        $exclusiones = Cli::exclusiones(substr($arg, 10));
+    if (($valor = Cli::valor($arg, '--idioma')) !== null) {
+        $idioma = $valor;
+    } elseif (($valor = Cli::valor($arg, '--umbral')) !== null) {
+        $umbral = Cli::decimal('--umbral', $valor);
+    } elseif (($valor = Cli::valor($arg, '--anios')) !== null) {
+        $anios = Cli::entero('--anios', $valor, 0);
+    } elseif (($valor = Cli::valor($arg, '--palabras')) !== null) {
+        $palabras = Cli::entero('--palabras', $valor, 1);
+    } elseif (($valor = Cli::valor($arg, '--excluir')) !== null) {
+        $exclusiones = Cli::exclusiones($valor);
     } else {
         $archivos[] = $arg;
     }
 }
 if (count($archivos) !== 2 || !PhoneticFolderRegistry::isSupported($idioma)) {
-    fwrite(STDERR, $uso);
-    exit(2);
+    Cli::usoIncorrecto($uso);
 }
 foreach ($archivos as $archivo) {
     if (Lote::esUrl($archivo)) {

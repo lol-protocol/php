@@ -1,7 +1,10 @@
 """Pruebas del catálogo de fuentes (listado/descarga/catalogo.py)."""
 import unittest
+from pathlib import Path
 
+import preparar_datos
 from listado.descarga.catalogo import FIJAS, UD_VERSION, fuentes_ud, gapminder, owid
+from listado.descarga.pasos import pasos
 
 
 class Catalogo(unittest.TestCase):
@@ -19,3 +22,11 @@ class Catalogo(unittest.TestCase):
         fuentes = fuentes_ud(["UD_Spanish-AnCora"])
         self.assertEqual(list(fuentes), ["ud-stats/UD_Spanish-AnCora.xml"])
         self.assertTrue(next(iter(fuentes.values())).endswith(f"/UD_Spanish-AnCora/r{UD_VERSION}/stats.xml"))
+
+    def test_rehacer_pasa_a_preparar_datos_todas_sus_fuentes_y_todas_se_bajan(self):
+        script, *argumentos = pasos(Path("x"))[0]
+        self.assertEqual(script, "preparar_datos.py")
+        self.assertEqual({a.removeprefix("--") for a in argumentos[::2]}, set(preparar_datos.FUENTES))
+        self.assertLessEqual({Path(a).name for a in argumentos[1::2]}, set(FIJAS))
+        for fuente in preparar_datos.FUENTES:  # y la cabecera, que es la ayuda, las nombra todas
+            self.assertIn(f"--{fuente} ", preparar_datos.__doc__)

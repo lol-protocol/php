@@ -44,4 +44,13 @@ class GedcomExporterTest extends TestCase
     {
         $this->assertStringStartsWith("1 BIRT\r\n2 PLAC Oviedo\r\n", $this->eventos(null, 'Oviedo'));
     }
+
+    /** What is not known of a date is written 00 (see Format::fecha()): it is left out, not exported as day 0 of month 0. */
+    public function testAPartialDateLeavesOutWhatIsNotKnown(): void
+    {
+        $this->assertStringContainsString("2 DATE 1925\r\n", $this->eventos('1925-00-00', null));
+        $this->assertStringContainsString("2 DATE FEB 1925\r\n", $this->eventos('1925-02-00', null));
+        $this->assertStringNotContainsString('2 DATE', $this->eventos('1925-13-05', null), 'not a date');
+        $this->assertStringNotContainsString('2 DATE', $this->eventos('1925-02-30', null), 'not a date');
+    }
 }

@@ -10,7 +10,7 @@ from plantillas import NOMBRES_ARQUETIPOS
 from nucleo.render_svg import a_svg
 
 
-from nucleo.rutas import GENERADOS, RAIZ, del_catalogo, taxonomia  # noqa: E402, F401
+from nucleo.rutas import GENERADOS, RAIZ, del_catalogo, taxonomia  # noqa: F401
 
 
 REFERENCIA = GENERADOS / "hashes_referencia.json"

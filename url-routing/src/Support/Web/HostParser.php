@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace App\Support\Web;
 
 use App\Support\Nucleo\Config;
-use App\Support\Nucleo\Textos;
-use App\Support\Seguridad\HttpSecurityHeaders;
 use App\Support\Web\Host\Idiomas;
 use App\Support\Web\Host\Origen;
 
@@ -34,6 +32,9 @@ class HostParser
     /** The languages served when IDIOMAS_ACTIVOS says nothing. */
     public const IDIOMAS_POR_OMISION = 'spa,eng';
 
+    /** The domains of the POS when POS_DOMAINS names none (development and the tests). */
+    private const DOMINIOS_POS_POR_OMISION = ['contrastocolor.local', 'contrastocolor.test', 'contrastocolor.app'];
+
     /**
      * @return array{host_without_port: string, parts: list<string>}
      */
@@ -59,7 +60,7 @@ class HostParser
      */
     public static function sitio(string $host): string
     {
-        $dominios = array_map('trim', explode(',', getenv('POS_DOMAINS') ?: 'contrastocolor.local,contrastocolor.test,contrastocolor.app'));
+        $dominios = Config::lista((string)Config::get('POS_DOMAINS', '')) ?: self::DOMINIOS_POS_POR_OMISION;
 
         return self::matchesDomain($host, $dominios) !== null ? 'pos' : 'genealogy';
     }

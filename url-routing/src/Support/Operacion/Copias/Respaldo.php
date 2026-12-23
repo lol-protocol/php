@@ -16,7 +16,7 @@ final class Respaldo
      */
     public static function hacer(string $destino, array $destinatarios, string $sitio, string $dsn, string $usuario, string $clave): string
     {
-        if (preg_match('/^[a-z0-9_]+$/', $sitio) !== 1) {
+        if (preg_match('/^[a-z0-9_]+\z/', $sitio) !== 1) {
             throw new \InvalidArgumentException("«{$sitio}» no es un nombre de sitio.");
         }
         Archivos::prepararDestino($destino);

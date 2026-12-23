@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Plantillas;
 
 use PortadasSvg\Dibujo\Color;
+use PortadasSvg\Dibujo\EstiloDelAutor;
+use PortadasSvg\Dibujo\EstiloDelSubtitulo;
+use PortadasSvg\Dibujo\EstiloDelTitulo;
 use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Dibujo\Svg;
@@ -32,7 +35,7 @@ final class Geometrica extends Plantilla
     private const TENUE = 0.32;
     /** Título: arranque (fracción del alto), alto disponible (fracción del alto) y tamaño. */
     private const TITULO_Y = 0.6;
-    private const TITULO_ALTO = 0.22;
+    private const TITULO_ALTO = 0.20;
     private const TITULO_TAMANO_MAX = 15.0;
     private const TITULO_TAMANO_MIN = 8.0;
     /** Subtítulo: alto disponible y tamaño. */
@@ -40,14 +43,16 @@ final class Geometrica extends Plantilla
     private const SUBTITULO_TAMANO_MAX = 4.8;
     /** Autor: distancia de su línea base al margen inferior, tamaño y espaciado entre letras. */
     private const AUTOR_ARRIBA_DEL_MARGEN = 10.0;
-    private const AUTOR = [5.0, 3.4, 1.4];
+    private const AUTOR_TAMANO_MAX = 5.0;
+    private const AUTOR_TAMANO_MIN = 3.4;
+    private const AUTOR_ESPACIADO = 1.4;
     /** Traductor: separación bajo el autor y tamaño. */
     private const TRADUCTOR_SEPARACION = 6.5;
 
     protected const COLORES = ['fondo' => '#f1eee8', 'texto' => '#1d2227', 'acento' => '#c8452a'];
 
     /** Saturación y luminosidad de cada color de un libro con categoría; el tono lo da la categoría. */
-    protected const PALETA = ['fondo' => [0.30, 0.93], 'texto' => [0.25, 0.12], 'acento' => [0.60, 0.42]];
+    protected const PALETA = ['fondo' => [0.30, 0.93], 'texto' => [0.25, 0.12], 'acento' => [0.60, 0.35]];
 
     public function familia(): string
     {
@@ -70,14 +75,17 @@ final class Geometrica extends Plantilla
         $svg .= Svg::elemento('path', ['d' => 'M' . Svg::n($borde) . ' ' . Svg::n($fondoDeFormas) . 'v' . Svg::n(-$radio) . 'a' . Svg::n($radio) . ' ' . Svg::n($radio) . ' 0 0 0 ' . Svg::n(-$radio) . ' ' . Svg::n($radio) . 'z', 'fill' => $colores['texto']]);
         $svg .= Svg::elemento('circle', ['cx' => $x + self::CIRCULO_X * $ancho, 'cy' => $arriba + self::CIRCULO_Y * $ancho, 'r' => self::CIRCULO_RADIO * $ancho, 'fill' => $colores['acento']]);
 
+        $autorY = $panel->y + $panel->alto - self::MARGEN - self::AUTOR_ARRIBA_DEL_MARGEN;
+        $tituloY = $panel->y + $panel->alto * self::TITULO_Y;
+        // El título cabe en su fracción del alto y, en formatos bajos, en lo que queda entre él y el autor, con el subtítulo.
+        $tituloAlto = min($panel->alto * self::TITULO_ALTO, $autorY - self::AUTOR_TAMANO_MAX * self::ASCENDENTE - self::SUBTITULO_ALTO - $tituloY);
         $svg .= $this->tituloYSubtitulo(
-            $libro, $x, $ancho, 'start', $panel->y + $panel->alto * self::TITULO_Y, $panel->alto * self::TITULO_ALTO, false,
-            ['max' => self::TITULO_TAMANO_MAX, 'min' => self::TITULO_TAMANO_MIN, 'estilo' => ['font-weight' => 'bold'], 'color' => $colores['texto']],
-            ['alto' => self::SUBTITULO_ALTO, 'max' => self::SUBTITULO_TAMANO_MAX, 'estilo' => [], 'color' => $colores['acento']],
+            $libro, $x, $ancho, 'start', $tituloY, $tituloAlto, false,
+            new EstiloDelTitulo(max: self::TITULO_TAMANO_MAX, min: self::TITULO_TAMANO_MIN, color: $colores['texto'], estilo: ['font-weight' => 'bold']),
+            new EstiloDelSubtitulo(alto: self::SUBTITULO_ALTO, max: self::SUBTITULO_TAMANO_MAX, color: $colores['acento']),
         );
 
-        $autorY = $panel->y + $panel->alto - self::MARGEN - self::AUTOR_ARRIBA_DEL_MARGEN;
-        $svg .= $this->autorYTraductor($libro, $x, $autorY, $ancho, self::AUTOR, 'start', self::TRADUCTOR_SEPARACION, $colores['texto']);
+        $svg .= $this->autorYTraductor($libro, $x, $autorY, $ancho, 'start', self::TRADUCTOR_SEPARACION, new EstiloDelAutor(max: self::AUTOR_TAMANO_MAX, min: self::AUTOR_TAMANO_MIN, espaciado: self::AUTOR_ESPACIADO, color: $colores['texto']));
         $svg .= $this->pieDeLaPortada($libro, $panel, $x, 'start', $ancho);
 
         return $svg;

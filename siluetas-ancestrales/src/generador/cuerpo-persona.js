@@ -1,6 +1,7 @@
 // Cuerpo de la persona: pose, complexión, estatura y saludo, según la etnia, la edad, el sexo y el año.
 
 import { POSTURAS, POSE_FIRME, SALUDOS_ESTILO, poseAleatoria } from '../figura/cuerpo/cuerpo.js';
+import { etapaDeEdad } from '../nucleo/edades.js';
 import { ESTATURA_REF, ajusteEstaturaAnio, sumaPesos } from './etnia-persona.js';
 
 /** Devuelve la descripción del cuerpo que `renderizar` dibuja. */
@@ -8,7 +9,8 @@ export function armarCuerpo(opc, azar, { etnia, sexo, edad, anio }) {
   let pose;
   if (opc.pose === 'firme') pose = POSE_FIRME;
   else {
-    const perfilPose = opc.pose === 'segun-edad' ? (edad <= 12 ? 'infantil' : edad >= 65 ? 'mayor' : undefined) : (opc.pose === 'infantil' || opc.pose === 'mayor' ? opc.pose : undefined);
+    const etapa = opc.pose === 'segun-edad' ? etapaDeEdad(edad) : opc.pose;
+    const perfilPose = etapa === 'infantil' || etapa === 'mayor' ? etapa : undefined;
     pose = poseAleatoria(azar.hijo('pose'), 1, perfilPose);
     if (opc.pose && typeof opc.pose === 'object') pose = { ...pose, ...opc.pose, saludo: { ...pose.saludo, ...(SALUDOS_ESTILO[opc.pose.saludoEstilo] ?? {}), ...(opc.pose.saludo ?? {}) } };
     if (opc.postura !== undefined && !(opc.pose && opc.pose.angulos)) {

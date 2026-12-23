@@ -28,13 +28,18 @@ _ejecutar() {
 }
 
 _uso() {
-	sed -n '2,9p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+	# La cabecera de este archivo: los comentarios hasta la primera línea de código.
+	sed -n '2,/^[^#]/{/^#/{s/^# \{0,1\}//;p;};}' "${BASH_SOURCE[0]}"
 }
 
 while [ $# -gt 0 ]; do
 	case "$1" in
 		--aplicar) APLICAR=1 ;;
-		--destino) DESTINO="${2:?falta la ruta tras --destino}"; shift ;;
+		--destino)
+			case "${2:-}" in
+				""|-*) echo "Falta la ruta tras --destino." >&2; exit 2 ;;
+			esac
+			DESTINO="$2"; shift ;;
 		-h|--help) _uso; exit 0 ;;
 		*) echo "Argumento desconocido: $1" >&2; _uso >&2; exit 2 ;;
 	esac

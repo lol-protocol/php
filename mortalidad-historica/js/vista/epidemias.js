@@ -3,13 +3,13 @@
   'use strict';
 
   M.vistaEpidemias = function (ctx) {
-    var m = ctx.m, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, miles = ctx.miles, llenar = ctx.llenar,
-        escuchar = ctx.escuchar, vacio = ctx.vacio, tablaDe = ctx.tablaDe, paises = ctx.paises;
+    var m = ctx.m, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, miles = ctx.miles, llenar = ctx.llenar, entero = ctx.entero,
+        escuchar = ctx.escuchar, vacio = ctx.vacio, tablaDe = ctx.tablaDe, llenarPaises = ctx.llenarPaises;
     function seccionEpidemias() {
-      llenar('epi-pais', [['', '(todos)']].concat(paises));
+      llenarPaises('epi-pais', '(todos)');
       llenar('epi-region', [['', '(todas)']].concat(Mortalidad.REGIONES.map(function (r) { return [r, r]; })));
       function epidemias() {
-        var anio = parseInt($('epi-anio').value, 10);
+        var anio = entero('epi-anio');
         var salida = limpiar($('epi-resultado'));
         if (isNaN(anio)) { salida.appendChild(vacio('Escribe un año.')); return; }
         var r = m.epidemiasEn(anio, $('epi-region').value || null, $('epi-pais').value || null);

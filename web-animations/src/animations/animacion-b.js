@@ -30,19 +30,7 @@ const balls = [
 ];
 
 const manager = new AnimationManager(balls);
-const toggle = new AnimationToggle();
-
-// Bridge AnimationToggle to AnimationManager
-const originalToggle = toggle.toggle.bind(toggle);
-toggle.toggle = function() {
-    originalToggle();
-    if (this.isAnimating) {
-        manager.resume();
-    } else {
-        manager.pause();
-    }
-};
-
+const toggle = new ManagerToggle(manager);
 manager.start();
 
 window.addEventListener('resize', () => {

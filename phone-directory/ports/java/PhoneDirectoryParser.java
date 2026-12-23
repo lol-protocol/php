@@ -10,6 +10,7 @@ import java.util.*;
  */
 public class PhoneDirectoryParser {
 
+    @SuppressWarnings("unchecked") // the parser returns plain maps; person_name is always a map
     public static void main(String[] args) {
         // Create parser
         MultiLanguagePhoneDirectoryParser parser =

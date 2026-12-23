@@ -56,9 +56,9 @@ final class Chino
     {
         $datos = Datos::cargarDatos();
         $chinos = Signos::signosDeTipo('chino');
-        $tronco = $datos['troncos'][Calendario::modulo($anioLunar - self::ANIO_BASE, 10)];
+        $tronco = $datos['troncos'][self::posicionEnElCiclo($anioLunar, 10)];
         return [
-            'signo' => $chinos[Calendario::modulo($anioLunar - self::ANIO_BASE, 12)],
+            'signo' => $chinos[self::posicionEnElCiclo($anioLunar, 12)],
             'tronco' => $tronco,
             'elemento_del_anio' => $tronco['elemento'],
             'polaridad' => $tronco['polaridad'],
@@ -88,16 +88,22 @@ final class Chino
         return $nombre;
     }
 
+    /** La posición (desde 0) de un año lunar en un ciclo de $largo: 10 troncos o 12 animales. */
+    private static function posicionEnElCiclo(int $anioLunar, int $largo): int
+    {
+        return Calendario::modulo($anioLunar - self::ANIO_BASE, $largo);
+    }
+
     /** @return list<int> Los años lunares entre $desde y $hasta (inclusive) que corresponden a un animal. */
     public static function aniosDelAnimal(string $idAnimal, int $desde, int $hasta): array
     {
-        $indice = array_search($idAnimal, array_column(Signos::signosDeTipo('chino'), 'id'), true);
-        if ($indice === false) {
+        $indice = Signos::posicion('chino', $idAnimal);
+        if ($indice === null) {
             throw new InvalidArgumentException("animal desconocido: '$idAnimal'");
         }
         $anios = [];
         for ($a = $desde; $a <= $hasta; $a++) {
-            if (Calendario::modulo($a - self::ANIO_BASE, 12) === $indice) {
+            if (self::posicionEnElCiclo($a, 12) === $indice) {
                 $anios[] = $a;
             }
         }

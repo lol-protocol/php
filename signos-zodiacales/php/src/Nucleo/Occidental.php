@@ -20,7 +20,7 @@ final class Occidental
     public static function signoOccidental(DateTimeInterface $fecha, string $sistema = 'tropical'): array
     {
         self::sistemaValido($sistema);
-        $clave = [(int) $fecha->format('n'), (int) $fecha->format('j')];
+        $clave = Calendario::mesDia($fecha);
         foreach (Datos::cargarDatos()['signos'] as $signo) {
             if ($signo['tipo'] === 'occidental' && Calendario::enRango($clave, $signo[$sistema]['desde'], $signo[$sistema]['hasta'])) {
                 return $signo;
@@ -70,7 +70,7 @@ final class Occidental
         $signo = self::signoOccidental($fecha, $sistema);
         $numero = Tramos::tramoQueContiene($fecha, Tramos::tramosDelSigno($signo, $sistema, Tramos::largosDeDecanatos(...))) + 1;
         $occidentales = Signos::occidentales();
-        $indice = (int) array_search($signo['id'], array_column($occidentales, 'id'), true);
+        $indice = (int) Signos::posicion('occidental', $signo['id']);
         return [
             'signo' => $signo,
             'numero' => $numero,
@@ -82,8 +82,8 @@ final class Occidental
     /** @return list<string> Los astros regentes de los tres decanatos de un signo, en el orden caldeo. */
     public static function regentesDeDecanatos(string $idSigno): array
     {
-        $indice = array_search($idSigno, array_column(Signos::occidentales(), 'id'), true);
-        if ($indice === false) {
+        $indice = Signos::posicion('occidental', $idSigno);
+        if ($indice === null) {
             throw new InvalidArgumentException("signo occidental desconocido: '$idSigno'");
         }
         return array_map(fn (int $n): string => Zodiaco::ORDEN_CALDEO[($indice * 3 + $n) % 7], [0, 1, 2]);

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from nucleo.rutas import RAIZ, taxonomia  # noqa: E402, F401
+from nucleo.rutas import taxonomia  # noqa: E402, F401
 
 from construccion.asignacion import cargar_animos  # noqa: E402
 from construccion.franja_texto import calmar_cielo  # noqa: E402

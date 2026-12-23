@@ -15,6 +15,9 @@ use DefamatoryContentReview\Phonetic\PhoneticFolderRegistry;
  * empareja con registros de fallecidos ni con nada (ver PRIVACIDAD-Y-HONRA.md).
  * Usa el plegado fonético de `defamatory-content-review/` para que «Gonzalez» y «Gonsales»
  * coincidan.
+ *
+ * @phpstan-import-type Ficha from IndiceCruce
+ * @phpstan-import-type FichaIndexada from IndiceCruce
  */
 final class Cruce
 {
@@ -80,52 +83,16 @@ final class Cruce
                 continue;
             }
             $x = self::ficha($perfil, $idioma);
-            // Candidatas: las de B cuyo nombre de pila está en el nombre de A («María de la Cruz» no es «José
-            // de la Cruz»); además el de A debe estar en el nombre de ellas (se comprueba abajo).
-            $candidatasB = [];
-            foreach ($x['palabras'] as $palabra) {
-                foreach ($indice->porPrimero[$palabra] ?? [] as $i) {
-                    $candidatasB[$i] = true;
-                }
-            }
-            foreach (array_keys($candidatasB) as $i) {
-                $y = $indice->fichas[$i];
-                if (!in_array($x['primero'], $y['palabras'], true)) {
-                    continue;
-                }
-                $cuantas = count(array_intersect($x['palabras'], $y['palabras']));
-                if ($cuantas < $opciones->palabrasMinimas) {
-                    continue;
-                }
-                $union = count($x['palabras']) + count($y['palabras']) - $cuantas;
-                $puntaje = $cuantas / $union;
-                $evidencia = [$cuantas . ' palabras del nombre coinciden (plegado fonético)'];
-                if ($x['anio'] !== null && $y['anio'] !== null) {
-                    $diferencia = abs($x['anio'] - $y['anio']);
-                    if ($diferencia > $opciones->maxAnios) {
-                        continue;
-                    }
-                    if ($diferencia <= 1) {
-                        $puntaje += 0.2;
-                        $evidencia[] = 'nacimientos con un año de diferencia o menos';
-                    }
-                }
-                if (array_intersect($x['lugares'], $y['lugares']) !== []) {
-                    $puntaje += 0.1;
-                    $evidencia[] = 'comparten una palabra de lugar';
-                }
-                if (array_intersect($x['parientes'], $y['parientes']) !== []) {
-                    $puntaje += 0.15;
-                    $evidencia[] = 'comparten un pariente por nombre';
-                }
-                if ($puntaje < $opciones->puntajeMinimo) {
+            foreach (self::posiblesEn($indice, $x) as $y) {
+                $parecido = self::comparar($x, $y, $opciones);
+                if ($parecido === null) {
                     continue;
                 }
                 $candidatos[] = [
                     'a' => self::referencia($perfil),
                     'b' => $y['ref'],
-                    'puntaje' => round(min($puntaje, 1.0), 2),
-                    'evidencia' => $evidencia,
+                    'puntaje' => round(min($parecido['puntaje'], 1.0), 2),
+                    'evidencia' => $parecido['evidencia'],
                     'estado' => 'candidato: requiere revisión humana, no es una fusión',
                 ];
             }
@@ -133,6 +100,64 @@ final class Cruce
         usort($candidatos, static fn (array $p, array $q): int => $q['puntaje'] <=> $p['puntaje']);
 
         return $candidatos;
+    }
+
+    /**
+     * Las fichas de B que vale la pena comparar con $x: su nombre de pila está en el nombre de $x, y el de $x en el de
+     * ellas («María de la Cruz» no es «José de la Cruz»).
+     *
+     * @param Ficha $x
+     * @return list<FichaIndexada>
+     */
+    private static function posiblesEn(IndiceCruce $indice, array $x): array
+    {
+        $posibles = [];
+        foreach ($x['palabras'] as $palabra) {
+            foreach ($indice->porPrimero[$palabra] ?? [] as $i) {
+                if (in_array($x['primero'], $indice->fichas[$i]['palabras'], true)) {
+                    $posibles[] = $indice->fichas[$i];
+                }
+            }
+        }
+        return $posibles;
+    }
+
+    /**
+     * Cuánto se parecen dos fichas y por qué, o null si no llegan a candidatas (pocas palabras en común, nacimientos
+     * demasiado lejanos o puntaje bajo). El puntaje puede pasar de 1.
+     *
+     * @param Ficha $x
+     * @param FichaIndexada $y
+     * @return array{puntaje: float, evidencia: list<string>}|null
+     */
+    private static function comparar(array $x, array $y, OpcionesCruce $opciones): ?array
+    {
+        $cuantas = count(array_intersect($x['palabras'], $y['palabras']));
+        if ($cuantas < $opciones->palabrasMinimas) {
+            return null;
+        }
+        $union = count($x['palabras']) + count($y['palabras']) - $cuantas;
+        $puntaje = $cuantas / $union;
+        $evidencia = [$cuantas . ' palabras del nombre coinciden (plegado fonético)'];
+        if ($x['anio'] !== null && $y['anio'] !== null) {
+            $diferencia = abs($x['anio'] - $y['anio']);
+            if ($diferencia > $opciones->maxAnios) {
+                return null;
+            }
+            if ($diferencia <= 1) {
+                $puntaje += 0.2;
+                $evidencia[] = 'nacimientos con un año de diferencia o menos';
+            }
+        }
+        if (array_intersect($x['lugares'], $y['lugares']) !== []) {
+            $puntaje += 0.1;
+            $evidencia[] = 'comparten una palabra de lugar';
+        }
+        if (array_intersect($x['parientes'], $y['parientes']) !== []) {
+            $puntaje += 0.15;
+            $evidencia[] = 'comparten un pariente por nombre';
+        }
+        return $puntaje < $opciones->puntajeMinimo ? null : ['puntaje' => $puntaje, 'evidencia' => $evidencia];
     }
 
     /**
@@ -145,12 +170,13 @@ final class Cruce
 
     /**
      * @param array<string, mixed> $p
-     * @return array{palabras: list<string>, primero: ?string, anio: ?int, lugares: list<string>, parientes: list<string>}
+     * @return Ficha
      */
     private static function ficha(array $p, string $idioma): array
     {
         $anio = null;
-        if (is_string($p['nacimiento'] ?? null) && preg_match('/^(\d{4})/', $p['nacimiento'], $m) === 1) {
+        if (is_string($p['nacimiento'] ?? null) && preg_match('/^(-?\d{4})/', $p['nacimiento'], $m) === 1) {
+            // Un año antes de nuestra era viene con signo («-0500»): sin leerlo, quedaba sin año y se cruzaba con cualquiera.
             $anio = (int) $m[1];
         }
         $palabras = self::plegar(is_string($p['nombre'] ?? null) ? $p['nombre'] : '', $idioma);
@@ -185,7 +211,7 @@ final class Cruce
     private static function lugarEspecifico(string $lugar, string $idioma): array
     {
         $lugar = trim($lugar);
-        if (preg_match('/^Q\d+$/', $lugar) === 1) {
+        if (Wikidata::esId($lugar)) {
             return [$lugar];
         }
         $partes = array_map('trim', explode(',', $lugar));

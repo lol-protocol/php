@@ -18,12 +18,16 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/cargar.php';
 
+use ChatLibros\Chat\Conversador;
 use ChatLibros\Chat\Dialogo;
 use ChatLibros\Consola\Consola;
 use ChatLibros\Estilo\Parafraseador;
 use ChatLibros\Ia\GeneradorClaude;
 use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Rutas;
 use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Lineas;
+use ChatLibros\Texto\Normalizador;
 
 function uso(): string
 {
@@ -52,7 +56,7 @@ foreach (array_slice($argv, 1) as $argumento) {
     if (!$soloRutas && $argumento === '--') {
         $soloRutas = true;
     } elseif (!$soloRutas && in_array($argumento, ['-h', '--help', '--ayuda'], true)) {
-        echo uso();
+        echo uso(), "\n";
         exit(0);
     } elseif (!$soloRutas && $argumento === '--ia') {
         $usarIa = true;
@@ -71,7 +75,7 @@ foreach (array_slice($argv, 1) as $argumento) {
         Consola::fallar("Solo se acepta un libro o una carpeta de libros (llegó también: $argumento).");
     }
 }
-$ruta ??= __DIR__ . '/../datos/estaticos/ejemplos/muestra.txt';
+$ruta ??= Rutas::raiz() . '/' . Rutas::LIBRO_DE_MUESTRA;
 
 if (!is_file($ruta) && !is_dir($ruta)) {
     Consola::fallar("No encuentro el libro ni la carpeta de libros: $ruta");
@@ -80,13 +84,9 @@ if ($usarIa && ($motivo = GeneradorClaude::motivoNoDisponible()) !== null) {
     Consola::fallar("No se puede usar --ia. $motivo");
 }
 
-try {
-    // Un .txt, un .epub o una carpeta con libros (se consulta como una colección), con los sinónimos del idioma y
-    // los suyos («<libro>.sinonimos.tsv» o «sinonimos.tsv» en la carpeta) y su modernización, si la tiene.
-    $conversador = Biblioteca::conversadorDeRuta(dirname(__DIR__), $ruta);
-} catch (\RuntimeException $e) {
-    Consola::fallar($e->getMessage());
-}
+// Un .txt, un .epub o una carpeta con libros (se consulta como una colección), con los sinónimos del idioma y
+// los suyos («<libro>.sinonimos.tsv» o «sinonimos.tsv» en la carpeta) y su modernización, si la tiene.
+$conversador = Consola::intentar(static fn (): Conversador => Biblioteca::conversadorDeRuta(Rutas::raiz(), $ruta));
 $libro = $conversador->libro();
 if ($libro->pasajes === []) {
     Consola::fallar("No hay texto que leer en: $ruta");
@@ -115,7 +115,7 @@ while (true) {
         echo "\n";
         break;
     }
-    $pregunta = trim($linea);
+    $pregunta = Lineas::recortar(Normalizador::aUtf8($linea)); // una terminal vieja puede escribir en Windows-1252
     if (in_array(mb_strtolower($pregunta), ['salir', 'exit', 'chao'], true)) {
         break;
     }

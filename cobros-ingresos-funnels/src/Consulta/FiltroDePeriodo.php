@@ -27,7 +27,7 @@ final class FiltroDePeriodo
     /** Lo que vino en ?meses=, o null si no vino (vacio cuenta como que no vino). */
     private static function mesesPedido(): ?string
     {
-        $pedido = trim((string) ($_GET['meses'] ?? ''));
+        $pedido = Filtros::texto('meses');
 
         return $pedido === '' ? null : $pedido;
     }
@@ -62,7 +62,7 @@ final class FiltroDePeriodo
      */
     public static function rangoIngresado(): array
     {
-        return [trim((string) ($_GET['desde'] ?? '')), trim((string) ($_GET['hasta'] ?? ''))];
+        return [Filtros::texto('desde'), Filtros::texto('hasta')];
     }
 
     /**

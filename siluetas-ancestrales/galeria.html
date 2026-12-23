@@ -59,7 +59,7 @@
     <fieldset><legend>Origen</legend>
       <label for="etnia">Etnia o cultura</label><select id="etnia"></select>
       <label for="etnia2">Mezclada con</label><select id="etnia2"></select>
-      <label for="anio">Año (negativo = antes de nuestra era)</label><input id="anio" type="number" min="-3500" max="2100" placeholder="cualquiera">
+      <label for="anio">Año (negativo = antes de nuestra era)</label><input id="anio" type="number" min="-3500" max="2100" placeholder="sin fijar">
       <p class="nota">Con una etnia se estiman región, atuendo, piel, cabello, peinado, barba y estatura. Lo que elijas a mano abajo manda sobre la estimación.</p>
     </fieldset>
     <fieldset><legend>Atuendo</legend>
@@ -150,7 +150,7 @@
   function llenarAtuendos() {
     const lista = atuendosDe();
     const previo = $('atuendo').value;
-    $('atuendo').innerHTML = '<option value="">Cualquiera de la región</option>' + lista.map((a) => `<option value="${a.id}">${a.nombre} (${a.epoca[0]} a ${a.epoca[1]})</option>`).join('');
+    $('atuendo').innerHTML = '<option value="">Cualquiera de la región</option>' + lista.map((a) => `<option value="${a.id}">${a.nombre} (${S.textoDeAnio(a.epoca[0])} a ${S.textoDeAnio(a.epoca[1])})</option>`).join('');
     if (lista.some((a) => a.id === previo)) $('atuendo').value = previo;
   }
   function opciones(extra = {}) {

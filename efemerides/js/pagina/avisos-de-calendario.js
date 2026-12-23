@@ -15,6 +15,11 @@
    */
   var ULTIMO_ANIO_ANTIGUO = 1750;
 
+  /** ¿Pudo escribirse esta fecha (la de leerFecha) con doble fecha? Solo con el calendario juliano y entre los años 1 y 1750. */
+  function enEpocaDeEstiloAntiguo(fecha) {
+    return fecha.calendario === 'juliano' && fecha.anio >= 1 && fecha.anio <= ULTIMO_ANIO_ANTIGUO;
+  }
+
   /**
    * ¿Tiene sentido ofrecer «el año empezaba el 25 de marzo»? Solo con el calendario juliano, de enero al 24 de marzo (el
    * resto del año no cambia) y entre los años 1 y 1750 (después, ningún lugar lo usó). Con una fecha que no se pueda leer, no.
@@ -22,7 +27,7 @@
   function estiloAntiguoDisponible(valores) {
     try {
       var f = LEER.leerFecha(valores);
-      return f.calendario === 'juliano' && f.anio >= 1 && f.anio <= ULTIMO_ANIO_ANTIGUO && E.anioDeEstiloAntiguo(f.anio, f.mes, f.dia) !== f.anio;
+      return enEpocaDeEstiloAntiguo(f) && E.anioDeEstiloAntiguo(f.anio, f.mes, f.dia) !== f.anio;
     } catch (e) {
       return false;
     }
@@ -45,5 +50,10 @@
     return '';
   }
 
-  return { ULTIMO_ANIO_ANTIGUO: ULTIMO_ANIO_ANTIGUO, estiloAntiguoDisponible: estiloAntiguoDisponible, notaDelCalendario: notaDelCalendario };
+  return {
+    ULTIMO_ANIO_ANTIGUO: ULTIMO_ANIO_ANTIGUO,
+    enEpocaDeEstiloAntiguo: enEpocaDeEstiloAntiguo,
+    estiloAntiguoDisponible: estiloAntiguoDisponible,
+    notaDelCalendario: notaDelCalendario
+  };
 }));

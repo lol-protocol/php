@@ -1,0 +1,21 @@
+# Analisis estatico: phpstan analyse. Lo corre la CI (job `phpstan` de pruebas-chat-con-libros.yml).
+#
+# Nivel 6: tipos de argumentos y de retornos, comparaciones que no pueden cambiar, propiedades que nadie lee,
+# metodos y clases que no existen, y que cada array diga de que es en el docblock. Es el mismo nivel que
+# interruptores/, defamatory-content-review/ y phone-directory/.
+#
+# Entran el nucleo (src/) y los scripts (bin/). Las pruebas no: son un script propio, sin PHPUnit.
+parameters:
+    level: 6
+    # El piso de composer.json (>=8.1): se analiza como si fuera 8.1 aunque la CI corra en otra version.
+    phpVersion: 80100
+    paths:
+        - src
+        - bin
+    ignoreErrors:
+        # El SDK de Anthropic es opcional (composer.json lo sugiere, no lo exige) y la CI no lo instala:
+        # GeneradorClaude lo usa solo si esta, y sus pruebas van con un cliente falso. Por eso PHPStan no
+        # ve sus clases.
+        -
+            identifier: class.notFound
+            path: src/Ia/GeneradorClaude.php

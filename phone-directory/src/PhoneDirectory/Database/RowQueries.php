@@ -21,7 +21,24 @@ trait RowQueries
         $stmt = $this->connection()->prepare($sql);
         $stmt->execute([':id' => $id]);
 
-        return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
+        return RowValues::fetched($stmt->fetch(\PDO::FETCH_ASSOC));
+    }
+
+    /**
+     * The entity with that phone number, or null. Public through the two PDO databases' interfaces.
+     *
+     * @return TEntity|null
+     */
+    public function findByPhone(string $phone): ?object
+    {
+        if (!$this->privacy->hidesLiving()) {
+            $row = $this->findOneByPhone($phone);
+
+            return $row ? $this->rowToEntity($row) : null;
+        }
+
+        // A number is reused from one edition to the next: the first row may be hidden and a later one shown.
+        return $this->queryShown('phone_number = :phone', [':phone' => $phone], 'id')[0] ?? null;
     }
 
     /** @return Row|null */
@@ -31,10 +48,13 @@ trait RowQueries
         $stmt = $this->connection()->prepare($sql);
         $stmt->execute([':phone' => $phone]);
 
-        return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
+        return RowValues::fetched($stmt->fetch(\PDO::FETCH_ASSOC));
     }
 
     /**
+     * @deprecated since 2026-12: nothing calls it; the finders go through queryShown(), and this one returns every
+     * row without the privacy filter, so a new reader should not use it.
+     *
      * @param SqlParams $params
      * @return list<TEntity>
      */
@@ -47,7 +67,12 @@ trait RowQueries
         return array_map([$this, 'rowToEntity'], $stmt->fetchAll(\PDO::FETCH_ASSOC));
     }
 
-    /** @return list<TEntity> */
+    /**
+     * @deprecated since 2026-12: nothing calls it; getAll() goes through queryShown(), and this one returns every
+     * row without the privacy filter, so a new reader should not use it.
+     *
+     * @return list<TEntity>
+     */
     protected function getAllOrdered(string $orderBy = 'id'): array
     {
         $sql = sprintf(DatabaseConstants::QUERY_GET_ALL, $this->getTableName(), $orderBy);
@@ -69,9 +94,9 @@ trait RowQueries
     {
         $sql = sprintf(DatabaseConstants::QUERY_COUNT, $this->getTableName());
         $stmt = $this->connection()->query($sql) ?: throw new DatabaseException('Could not count the rows of ' . $this->getTableName());
-        $row = $stmt->fetch(\PDO::FETCH_ASSOC);
+        $row = RowValues::fetched($stmt->fetch(\PDO::FETCH_ASSOC));
 
-        return (int) ($row['count'] ?? 0);
+        return $row === null ? 0 : RowValues::int($row, 'count');
     }
 
     protected function clearTable(): bool

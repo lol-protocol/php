@@ -7,8 +7,8 @@ if (!container) {
 
 function createWave() {
     const wave = createDiv('wave');
+    wave.addEventListener('animationend', () => wave.remove());
     container.appendChild(wave);
-    setTimeout(() => wave.remove(), 2000);
 }
 
 const toggle = new ParticleEmitterToggle(createWave, 600);

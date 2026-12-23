@@ -58,7 +58,8 @@ Listado-paises/
 ├── informes/                       tablas y resúmenes en Markdown, generados
 │                                   (tabla_genealogia.md, tabla_pos.md, escenarios.md,
 │                                   sugerencias_indices.md)
-└── exportes/                       paises.json y paises.sql, para otros proyectos
+├── exportes/                       paises.json y paises.sql, para otros proyectos
+└── despliegue/                     desplegar-vps.sh: copia la vista y los exportes a un servidor
 ```
 
 Quedan en la raíz `paises.csv`, `codigos_iso.csv` y `priorizacion.csv` porque otros proyectos los leen por
@@ -84,8 +85,8 @@ Qué hace cada cosa:
   trazados que usa la vista.
 - `preparar_datos.py` (con el paquete `listado/preparacion/`: constantes, serie de población,
   lectores de las fuentes, natalidad y columnas): lee las fuentes de Our World in Data, Gapminder y el Banco Mundial (ver
-  «Fuentes») y escribe `poblacion_larga.csv`, `natalidad.csv` y las columnas de datos de
-  `paises.csv`.
+  «Fuentes») y escribe `poblacion_larga.csv`, `natalidad.csv`, `ajuste_america.csv`,
+  `datos_detalle.csv` y las columnas de datos de `paises.csv`.
 - `codigos_iso.csv`: código ISO alfa-2 del repositorio y su alfa-3, con el que se cruzan Our World
   in Data, Gapminder y el Banco Mundial (Kosovo es `OWID_KOS`, y `XKX` en el Banco Mundial). Se
   generó con `pycountry` para que los scripts no dependan de él.
@@ -94,7 +95,7 @@ Qué hace cada cosa:
   América, sirve para el escenario sin ajuste de la banda).
 - `listado/comun.py`: lectura y escritura de CSV y años de los datos, compartidos por todos los
   scripts. `listado/rutas.py`: dónde está cada archivo.
-- `historia_poblacion.py`: calcula los nacidos en la historia de cada país a partir de esos dos
+- `historia_poblacion.py`: calcula los nacidos en la historia de cada país a partir de esos tres
   archivos, y escribe la columna de `paises.csv` y `poblacion_historica_detalle.csv` (cada
   escenario y la banda de incertidumbre).
 - el paquete `listado/sugerencias/` y `informes/sugerencias_indices.md`: IG, IO e IL estimados desde los
@@ -116,7 +117,7 @@ Qué hace cada cosa:
   (`psql -f exportes/paises.sql`). La CI lo carga dos veces en el job `postgresql`.
 - `pruebas_navegador.py`: abre `vista.html` en Chromium, en escritorio y en móvil, y prueba el
   mapa, la tabla, los filtros, el orden, la búsqueda sin acentos, los escenarios, las marcas
-  «≠ datos» y el tooltip. Las cifras esperadas salen de los CSV. Necesita
+  «≠ datos», el tooltip y volver con «atrás». Las cifras esperadas salen de los CSV. Necesita
   `pip install playwright==1.55.0` y Chromium (variable `CHROMIUM` o `/opt/pw-browsers/chromium`);
   la CI lo corre en el job `navegador`.
 - `pruebas/`: pruebas del proyecto. La CI las corre junto con `generar_tabla.py --comprobar`
@@ -130,7 +131,7 @@ este README son salida generada — no se editan a mano. Se regeneran con `pytho
 python3 generar_tabla.py              # valida y regenera las tablas, priorizacion.csv y vista.html
 python3 generar_tabla.py --comprobar  # valida y falla si alguna salida no está al día (no escribe)
 python3 -m unittest -v pruebas        # pruebas
-python3 preparar_datos.py ...         # datos de los países; argumentos en descargar_fuentes.py
+python3 preparar_datos.py ...         # datos de los países; argumentos en listado/descarga/pasos.py
 python3 historia_poblacion.py         # recalcula los nacidos en la historia
 python3 preparar_lenguas.py ...       # recursos de cada lengua; ídem
 python3 preparar_mapa.py ...          # trazados del mapa; ídem
@@ -138,7 +139,7 @@ python3 descargar_fuentes.py --destino /tmp/fuentes --rehacer   # baja todo y re
 ```
 
 Todos los scripts usan solo la biblioteca estándar de Python 3. `generar_tabla.py` se detiene con
-un mensaje si una fila está mal: encabezado distinto, índice fuera de 1–5, código repetido o que
+un mensaje si una fila está mal: encabezado distinto, índice fuera de 1–5, código, país o lengua repetidos, código que
 no coincida entre los archivos, un número negativo, no finito o fuera de su rango (los emigrantes,
 como el IDH o el internet, no pasan del 100 %), nivel de una lengua que no sale de sus palabras
 anotadas, o un IL o IO por encima del tope que fijan sus datos (ver las rúbricas). Los empates de
@@ -170,8 +171,8 @@ Vaticano ni otros territorios menores.
 | `usuarios_internet` | Porcentaje de la población que usa internet (Banco Mundial, `IT.NET.USER.ZS`, vía Gapminder), del último año desde 2020; casi todos son de 2024. Vacía en 21. |
 | `emigrantes_pct` | Personas nacidas en el país que viven en otro, en porcentaje de la población residente, de 2024 (ONU, *International Migrant Stock*, vía Gapminder). Mide la diáspora que puede buscar sus raíces. Vacía en 12, entre ellos los territorios nuevos. |
 | `libertad_fh` | Estatus de Freedom House de 2022: `libre`, `parcial` o `no libre` (vía Gapminder). Vacía en 14. |
-| `democracia_eiu` | Índice de democracia de la EIU de 2020, de 0 a 100 (vía Gapminder). Vacía en 41. |
-| `corrupcion_cpi` | Índice de percepción de la corrupción de Transparencia Internacional de 2024, de 0 a 100; 100 es sin corrupción (vía Our World in Data). Vacía en 27. |
+| `democracia_eiu` | Índice de democracia de la EIU, de 0 a 100 (vía Gapminder), del último año desde 2019; casi todos son de 2020. Vacía en 41. |
+| `corrupcion_cpi` | Índice de percepción de la corrupción de Transparencia Internacional, de 0 a 100; 100 es sin corrupción (vía Our World in Data), del último año desde 2019; casi todos son de 2024. Vacía en 27. |
 | `indice_genealogia` | IG, de 1 a 5. |
 | `indice_operabilidad` | IO, de 1 a 5. |
 | `comentarios` | Motivo de los puntajes de genealogía. |
@@ -231,7 +232,7 @@ coincide con ellas en general: la corrupción mediana sube con IO (ver «Resumen
 IO 5 solo Singapur no es «libre» (es «parcial»).
 **Ajustes hechos al contrastar** (decididos): bajaron de IO 4 a IO 3 las cinco monarquías del
 Golfo (Arabia Saudita, Baréin, Catar, Emiratos Árabes Unidos y Omán), por el control estatal de
-internet, y Paraguay, Filipinas e Indonesia, por su corrupción alta (índice por debajo de 35). El
+internet, y Paraguay, Filipinas e Indonesia, por su corrupción alta (índices de 24, 33 y 37). El
 comentario de cada uno nombra el factor.
 
 **Prioridad** = IG × IO (1 a 25). Ordena la tabla; no es un tercer índice.
@@ -245,7 +246,7 @@ de medios e internet) son los mismos que los de Vietnam, que la rúbrica ya marc
 Camboya y Vietnam tienen IO = 2 («difícil»): sus índices los marcan como difíciles, no como
 inviables, así que con este umbral **siguen dentro**. Esa fue la decisión tomada. Para sacarlos
 habría que bajar su IO a 1, lo que la rúbrica no justifica, o subir el umbral a IO ≤ 2, que deja
-fuera 54 países. El umbral está en `UMBRAL_GENEALOGIA` de `generar_tabla.py`.
+fuera 54 países. El umbral está en `UMBRAL_GENEALOGIA` de `listado/tablas/columnas.py`.
 
 **IO sin factor en el comentario (resuelto).** Había 18 países con IO 2 o 3 cuyo comentario no
 nombraba ningún factor de operabilidad. En 13 se añadió el factor al comentario y se mantuvo el
@@ -253,7 +254,8 @@ puntaje: pagos o conectividad limitados (Benín, Comoras, Costa de Marfil, Gambi
 Tomé y Príncipe, Sierra Leona, Islas Marshall y Samoa), golpe militar en 2023 (Gabón), riesgo
 regional (Jordania), fronteras cerradas (Armenia) y crisis de deuda (Surinam). Los otros cinco no
 tenían ningún factor y subieron de 3 a 4, como pide la rúbrica: Albania, Belice, Montenegro,
-Paraguay y República Dominicana.
+Paraguay y República Dominicana. Después, al contrastar con la corrupción, Albania, Paraguay y
+República Dominicana volvieron a 3.
 
 **Botsuana** bajó de IO 4 a IO 3 al cruzar IO con los usuarios de internet: tiene un 57 %, el más
 bajo de los IO 4 (el siguiente, Namibia, tiene 65 %), y la conectividad limitada es una fricción
@@ -297,7 +299,7 @@ africanas). **No usa sanciones ni política**: eso lo cubre IO.
 | alguna | 2 | recursos mínimos |
 | ninguna | 1 | sin corpus anotado abierto |
 
-Los umbrales están en `UMBRALES_NIVEL` de `generar_tabla.py`; cuántas lenguas hay en cada nivel,
+Los umbrales están en `UMBRALES_NIVEL` de `listado/niveles.py`; cuántas lenguas hay en cada nivel,
 en «Resumen». El porcentaje de texto web (Common Crawl) va al lado
 como contexto: no cambia el nivel. Antes los niveles venían de memoria; entre la medición y el
 nuevo orden de lenguas (árabe y criollos, ver abajo) cambió el IP local de 93 de los 199 países que
@@ -401,7 +403,7 @@ de Our World in Data, y las demás fuentes solo cubren los años anteriores a su
   personas** (`empieza_poblado`): islas del Caribe, Malta, Mauricio, Reunión, Nueva Zelanda,
   Tonga, Samoa… (25 países, con las Seychelles, que HYDE da desde 1800 pero se poblaron en 1770).
   A esos no se les agrega nada antes: la cuota de su región inventaría gente donde no la había.
-- **Los demás que empiezan tarde** (18 micro-estados y territorios desde 1800, Irlanda y Curazao
+- **Los demás que empiezan tarde** (17 micro-estados y territorios desde 1800, Irlanda y Curazao
   desde 1950, y Sudán del Sur, con 859 000 personas en 1600) se completan hacia atrás:
   - **Maddison 2020:** sus puntos anteriores (años 1, 1000, 1500, 1600, 1700, 1820…), si los hay.
   - **Clio-Infra (2016):** puntos cada 50 años desde 1500, empalmados: se escalan para coincidir
@@ -430,7 +432,7 @@ de Our World in Data, y las demás fuentes solo cubren los años anteriores a su
 Many People Have Ever Lived on Earth?*: 80 por mil antes del año 1, 60 hasta 1650, 50 hasta 1750 y
 40 desde entonces. Las tasas altas de la antigüedad reflejan una mortalidad infantil enorme: para
 que la población apenas creciera, tenían que nacer muchos. Las cifras (`EPOCAS` en
-`historia_poblacion.py`) se contrastaron con la versión de noviembre de 2022 de ese artículo y
+`listado/poblacion/nacimientos.py`) se contrastaron con la versión de noviembre de 2022 de ese artículo y
 coinciden.
 
 **Reglas del cálculo:**
@@ -457,10 +459,10 @@ comparar países entre sí, no como conteo exacto.**
   contra 5,8). No es un error del cálculo, y la cifra de esos dos países no sirve como «nacidos en
   su territorio».
 - **Un salto de la fuente entre 1790 y 1800.** La serie de Our World in Data empalma HYDE (hasta 1790)
-  con Gapminder (desde 1800), y en diez países las dos no coinciden: Benín baja de 3,0 a 0,6
-  millones, Etiopía sube de 2,8 a 12,0, Sierra Leona de 21 mil a 794 mil, y también Bután, Brunéi,
-  Catar, Gambia, Macao, Mauricio y Samoa. Se dejó como viene, porque no se puede saber cuál de los
-  dos lados es el correcto. Pesa poco: esos diez años suman unos 3 millones de nacidos de los
+  con Gapminder (desde 1800), y en nueve países una es más de tres veces la otra: Benín baja de 3,0 a
+  0,6 millones, Etiopía sube de 2,8 a 12,0, Sierra Leona de 21 mil a 794 mil, y también Bután, Brunéi,
+  Catar, Gambia, Mauricio y Samoa. En otros trece, entre dos y tres veces. Se dejó como viene, porque no se puede saber cuál de los
+  dos lados es el correcto. Pesa poco: en esos nueve países, esos diez años suman unos 3 millones de nacidos de los
   88 600 millones del total.
 - Antes de 1500, casi todo viene de las estimaciones de HYDE por país, que son gruesas.
 - **América precolombina, ajustada a Denevan** (`ajustar_america`). HYDE da unos 60 millones para
@@ -500,7 +502,7 @@ Banco Mundial. `ourworldindata.org`, `www.prb.org` y `api.worldbank.org` se habi
   Transparencia Internacional hasta 2024. Tampoco tiene versiones fijas: `fuentes.sha256` guarda el
   SHA-256 del archivo usado.
 - [Our World in Data, *Population*](https://ourworldindata.org/grapher/population)
-  (`population.csv`, columna `population_historical`; datos actualizados el 15 de julio de 2024):
+  (`poblacion-owid.csv`, columna `population_historical`; datos actualizados el 15 de julio de 2024):
   población por país desde el 10 000 a. C. hasta 2023 (HYDE 2023, Gapminder y ONU WPP 2024). El
   grapher no tiene versiones fijas: `fuentes.sha256` guarda el SHA-256 del archivo usado.
 - Population Reference Bureau, [*How Many People Have Ever Lived on
@@ -513,7 +515,7 @@ Banco Mundial. `ourworldindata.org`, `www.prb.org` y `api.worldbank.org` se habi
   el `git diff` de `--rehacer`, no la verificación del manifiesto.
 - William M. Denevan (ed.), *The Native Population of the Americas in 1492*, 2.ª ed., University of
   Wisconsin Press, 1992: población de América en 1492 por región (`DENEVAN` en
-  `preparar_datos.py`).
+  `listado/preparacion/constantes.py`).
 
 - [`owid/co2-data`](https://github.com/owid/co2-data), commit `382ee6c` (2 de junio de 2026),
   archivo `owid-co2-data.csv`: población por país hasta 2024.
@@ -551,7 +553,7 @@ Para los recursos de las lenguas y el mapa:
   (25 de junio de 2025): MasakhaPOS, carpeta `data/`.
 - [`commoncrawl/cc-crawl-statistics`](https://github.com/commoncrawl/cc-crawl-statistics), commit
   `ea9a79e` (17 de octubre de 2026), archivo `plots/languages.csv`: porcentaje de páginas por
-  lengua del rastreo `CC-MAIN-2026-39` (`CRAWL` en `preparar_lenguas.py`).
+  lengua del rastreo `CC-MAIN-2026-39` (`CRAWL` en `listado/lenguas/recursos.py`).
 - [`unicode-org/cldr-json`](https://github.com/unicode-org/cldr-json), commit `7d2b9cb` (CLDR 49),
   archivo `cldr-json/cldr-core/supplemental/territoryInfo.json`: lenguas oficiales de cada país.
   Se usó una vez para completar `idioma_principal`; no lo lee ningún script.
@@ -560,7 +562,7 @@ Para los recursos de las lenguas y el mapa:
   Natural Earth (dominio público), escala 1:50 millones.
 
 **Para reproducir todo de una vez:** `python3 descargar_fuentes.py --destino /tmp/fuentes --rehacer`
-baja las 436 fuentes (unos 35 MB) desde sus commits fijos, compara cada una con su SHA-256 en
+baja las 436 fuentes (unos 35 MB) desde sus commits fijos, compara cada una (salvo la de la API del Banco Mundial) con su SHA-256 en
 `fuentes.sha256` y corre todos los scripts. Si las fuentes no cambiaron, el proyecto queda
 idéntico. El job `reproducir` de `pruebas-listado-paises.yml` lo hace en la CI cuando se lanza a
 mano (*Run workflow*) y el día 3 de cada mes, y falla si algún archivo cambia; la corrida mensual, si falla, abre un issue (uno solo mientras siga abierto) con el enlace y los pasos para rehacer el manifiesto. Como el grapher de
@@ -569,9 +571,9 @@ hay que bajarlo, revisar el cambio y rehacer el manifiesto con `--escribir-manif
 Banco Mundial tampoco, pero no está en el manifiesto: si cambia y eso altera algún dato, la corrida
 falla en «Comprobar que nada cambió», y los archivos cambiados se commitean tras revisarlos.
 
-`descargar_fuentes.py` es la única lista de fuentes: tiene la URL fija de cada archivo y los
-argumentos con que se llama a cada script. Para correr un paso suelto, mira ahí sus argumentos.
-
+`listado/descarga/catalogo.py` es la única lista de fuentes, con la URL de cada archivo, y
+`listado/descarga/pasos.py` tiene los argumentos con que se llama a cada script: míralos ahí para
+correr un paso suelto.
 
 ## Estado de los datos
 
@@ -602,8 +604,8 @@ Léelo antes de usar la tabla para decidir.
 - **Alfabetización, internet y emigrantes: de fuente** (UNESCO, Banco Mundial y ONU, vía
   Gapminder). En alfabetización e internet el año varía por país; es el último disponible.
 - **Libertad, democracia y corrupción: de fuente** (Freedom House 2022 y EIU 2020, vía Gapminder;
-  Transparencia Internacional 2024, vía Our World in Data). Son los últimos años que publican esas
-  fuentes; el de la EIU es el más viejo. La corrupción salió de Our World in Data porque va un año
+  Transparencia Internacional 2024, vía Our World in Data; en unos pocos países, de un año anterior, que
+  está en `datos_detalle.csv`). Son los últimos años que publican esas fuentes; el de la EIU es el más viejo. La corrupción salió de Our World in Data porque va un año
   por delante de Gapminder y trae Hong Kong, Kosovo y Taiwán.
 - **IP: medido** con las palabras anotadas de Universal Dependencies y MasakhaPOS. Solo cuenta
   corpus abiertos con etiqueta gramatical: una lengua con otros recursos (diccionarios, corpus sin
@@ -611,6 +613,9 @@ Léelo antes de usar la tabla para decidir.
 - **IG, IO e IL:** son juicio propio, con las rúbricas de arriba y los topes por datos. No son
   datos oficiales. Las menciones a la alfabetización en `comentarios_pos` coinciden con la columna
   de alfabetización.
+- **Los comentarios de `paises.csv` describen la situación del momento en que se escribieron** y no se
+  actualizan solos. En diciembre de 2026 se contrastaron con noticias y fuentes oficiales los de Guinea-Bisáu,
+  Libia, Madagascar, República Centroafricana, Siria y Venezuela; los demás no tienen fecha de revisión.
 
 ## Sugerencias desde los datos
 
@@ -623,17 +628,18 @@ regresión lineal para cada índice, con los puntajes actuales como objetivo:
 
 Lista los países cuyo puntaje se aparta 1,5 puntos o más de lo que predicen sus datos. Los que no
 tienen datos suficientes (más de uno faltante) quedan fuera. Con los datos actuales, IO e IL siguen
-bien el patrón (R² de 0,81 y 0,79) y no marcan ningún país. IG lo sigue poco (R² 0,48): el interés
+bien el patrón y no marcan ningún país. IG lo sigue poco (el R² de cada uno está en el informe): el interés
 en la genealogía depende de la cultura y del mercado más que del desarrollo. Por eso marca países
-con mucha tradición genealógica, como China, Corea del Sur, Italia, Portugal y Estados Unidos, y a
-las monarquías del Golfo, donde se puso IG 1 por los registros poco públicos. Esos desvíos están
-justificados en sus comentarios. La lista sirve para revisar, cada vez que cambian los datos, si
+con mucha tradición y buenos registros, como Italia, Portugal, Canadá y Estados Unidos.
+Esos desvíos están justificados en sus comentarios. La lista sirve para revisar, cada vez que cambian los datos, si
 aparece un caso nuevo.
 
 ## Pendientes
 
 1. **Revisar los índices** IG, IO e IL con la persona que decide. La rúbrica es el criterio. Ya
-   se revisaron los que chocaban con los datos (emigrantes, corrupción): Tonga, Comoras, Nauru y
+   se revisaron los 15 IG que más se apartaban de sus datos: China y Corea del Sur bajaron a 4, porque
+   sus registros no están completos en línea, y Baréin, Brunéi, Catar, Kuwait y Omán subieron a 2, como
+   Arabia Saudita. Antes se habían revisado los que chocaban con los emigrantes y la corrupción: Tonga, Comoras, Nauru y
    Palaos subieron de IG, y Albania, Panamá y República Dominicana bajaron a IO 3. En IL,
    cruzado con alfabetización, internet e IDH, Andorra, Arabia Saudita y los Emiratos subieron a 4,
    y Tayikistán bajó a 3. En un segundo repaso (por región), Baréin, Catar, Omán, Kuwait, Polonia y

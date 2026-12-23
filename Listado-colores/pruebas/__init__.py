@@ -11,7 +11,7 @@ Solo biblioteca estándar. Dos tipos de prueba:
 
 La CI corre además `python3 generar-tabla.py --comprobar` sobre los archivos reales.
 
-Cada módulo de esta carpeta (test_*.py) prueba una parte; apoyo.py guarda lo que comparten. `python3 -m unittest pruebas`
+Cada módulo de esta carpeta (test_*.py) prueba un tema; apoyo.py es la fachada que junta lo que comparten (carga, proyecto, casos y bases). `python3 -m unittest pruebas`
 los encuentra todos con load_tests.
 """
 from pathlib import Path

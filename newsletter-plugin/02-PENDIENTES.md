@@ -4,6 +4,8 @@ Lo que falta, por prioridad. La lista completa y su historia están en [`docs/05
 
 ## 🔴 Bloquean empezar a implementar
 
+Salvo los cálculos puros, que ya se pueden escribir (docs/05, decisión 55).
+
 - Que Conce valide el contrato del carril de notificaciones y la lista de campos sensibles (docs/05, pendientes 2 y 3).
 - Cotejar `docs/06` con el texto oficial de la Ley 21.719, incluido si basta el consentimiento del familiar (docs/05, pendientes 1 y 4).
 

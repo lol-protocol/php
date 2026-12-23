@@ -43,13 +43,13 @@ final class Huella
      *
      * @param list<string> $ocultas
      */
-    public static function vigente(Libro $libro, string $directorio, bool $textoATrazos, array $ocultas = []): bool
+    public static function vigente(Libro $libro, string $carpeta, bool $textoATrazos, array $ocultas = []): bool
     {
-        if (Archivos::leerONulo("$directorio/" . self::ARCHIVO) !== self::de($libro, $textoATrazos, $ocultas)) {
+        if (Archivos::leerONulo("$carpeta/" . self::ARCHIVO) !== self::de($libro, $textoATrazos, $ocultas)) {
             return false;
         }
         foreach ([...array_keys(Piezas::de($libro)), Generador::RESUMEN] as $archivo) {
-            if (!in_array($archivo, $ocultas, true) && !is_file("$directorio/$archivo")) {
+            if (!in_array($archivo, $ocultas, true) && !is_file("$carpeta/$archivo")) {
                 return false;
             }
         }

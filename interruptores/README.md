@@ -58,8 +58,9 @@ No necesita Composer ni base de datos. El estado se guarda en `var/estado.json`,
   - `Ip.php`: enmascara la IP antes de guardarla.
   - `Archivos.php`: lo que comparten los archivos de `var/`: dónde está (`carpetaVar()`), crear la carpeta, escribir de forma atómica, leer el JSON, limpiar los textos del registro y trabajar con el archivo bloqueado. `ConReloj` es la hora que las pruebas pueden fijar.
   - `GeneradorFunciones.php` y `TablasMarkdown.php`: lo que escribe `FUNCIONES.md`.
+  - `Tiempo.php`: las horas en UTC (`iso()` y `corto()`).
   - `Consola.php`: el aviso de uso y el error con su código de salida, para los scripts de `bin/`.
-  - `todo.php`: carga todo de una vez (para el panel, `bin/` y las pruebas).
+  - `cargar-todo.php`: carga todo de una vez (para el panel, `bin/` y las pruebas).
   - `panel/`: el código del panel (acciones, sesión y una vista por sección). Está fuera de `panel/` a propósito: el servidor web solo sirve esa carpeta.
 - `panel/index.php`: el panel interno; solo arranca `src/panel/`.
 - `bin/generar.php`: genera `FUNCIONES.md`.
@@ -67,7 +68,7 @@ No necesita Composer ni base de datos. El estado se guarda en `var/estado.json`,
 - `bin/usuarios.php`: alta, baja, cambio de rol y de clave.
 - `bin/programados.php`: agendar, listar, cancelar y `ejecutar` (el del cron).
 - `pruebas/ejecutar.php` y `pruebas/panel.php`: las pruebas; cada tema está en `pruebas/casos/` y `pruebas/panel/`.
-- `phpstan.neon.dist`: PHPStan nivel 6 sobre `src`, `bin` y `panel` (lo corre la CI).
+- `phpstan.neon.dist`: PHPStan nivel 8 sobre `src`, `bin` y `panel` (lo corre la CI).
 - `00-CONTEXTO_IA.md`, `02-PENDIENTES.md` y `01-CAMBIOS.md`: el contexto para otra IA, lo que queda por hacer y el registro de los pulidos.
 - `var/`: estado (`estado.json`), registros (`cambios.jsonl` y `accesos.jsonl`), usuarios, la última escena y los cambios programados. Fuera de git.
 

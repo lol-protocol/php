@@ -5,12 +5,10 @@ declare(strict_types=1);
 namespace App\Controllers\POS;
 
 use App\Controllers\BaseController;
+use App\Controllers\POS\Checkout\Confirmacion;
 use App\Controllers\POS\Checkout\Pasos;
-use App\Repositories\POS\OrdenRepository;
 use App\Repositories\POS\ProductoRepository;
-use App\Repositories\POS\SinStock;
 use App\Support\Dominio\Cart;
-use App\Support\Seguridad\SessionManager;
 
 /**
  * /p/ — the purchase: summary (/p/), shipping address (/p/1/), payment
@@ -21,6 +19,7 @@ use App\Support\Seguridad\SessionManager;
 class CheckoutController extends BaseController
 {
     use Pasos;
+    use Confirmacion;
 
     /** The shipping address is free text: these bound it. */
     private const DIRECCION_MIN = 10;

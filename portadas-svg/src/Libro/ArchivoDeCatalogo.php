@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg\Libro;
 
 use PortadasSvg\Apoyo\ArchivoJson;
+use PortadasSvg\Apoyo\Nombres;
 use PortadasSvg\Apoyo\Rutas;
 
 /** Un catálogo de `datos/catalogos/` en disco: se lee y se comprueba fila por fila. */
@@ -23,7 +24,7 @@ final class ArchivoDeCatalogo
         $vistos = [];
         foreach ($filas as $fila) {
             if (!is_array($fila) || !is_string($fila['slug'] ?? null) || !is_string($fila['nombre'] ?? null)
-                || !preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/D', $fila['slug']) || isset($vistos[$fila['slug']])) {
+                || !Nombres::esSlug($fila['slug']) || isset($vistos[$fila['slug']])) {
                 throw new \RuntimeException("datos/catalogos/$nombre.json: cada elemento necesita un 'slug' único (a-z, cifras y guiones) y un 'nombre'.");
             }
             $vistos[$fila['slug']] = true;

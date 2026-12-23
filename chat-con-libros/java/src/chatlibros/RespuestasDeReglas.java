@@ -23,10 +23,10 @@ final class RespuestasDeReglas {
      * autor, título o resumen), en el idioma del libro; null si hay que buscar en el contenido.
      */
     String intencion(String pregunta) {
-        if (pregunta.trim().isEmpty()) {
+        if (Lineas.recortar(pregunta).isEmpty()) {
             return idioma.mensaje("vacia");
         }
-        if (pregunta.trim().toLowerCase(java.util.Locale.ROOT).matches("/(original|moderno)")) {
+        if (Lineas.recortar(pregunta).toLowerCase(java.util.Locale.ROOT).matches("/(original|moderno)")) {
             // La paráfrasis y sus estilos son de PHP (libros largos en español); aquí nunca están.
             return idioma.mensaje("estilo.no-disponible");
         }

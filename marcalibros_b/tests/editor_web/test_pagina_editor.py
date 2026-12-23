@@ -4,6 +4,7 @@ import re
 import shutil
 import subprocess
 
+import datos_editor
 import editor_datos
 import plantillas
 import pytest
@@ -28,10 +29,10 @@ def test_la_pagina_enlaza_sus_datos():
 
 def test_las_paletas_de_la_pagina_son_las_legibles_del_catalogo():
     d = _datos_del_js(pagina.DATOS_JS.read_text(encoding="utf-8"))
-    assert set(d["paletas"]) == set(editor_datos.PALETAS_EDITOR)
+    assert set(d["paletas"]) == set(datos_editor.PALETAS_EDITOR)
     for nombre, p in d["paletas"].items():
         legible = plantillas.paleta_legible(nombre)
-        assert {k: p[c] for k, c in editor_datos.CLAVES.items()} == {k: legible[k] for k in editor_datos.CLAVES}
+        assert {k: p[c] for k, c in datos_editor.CLAVES.items()} == {k: legible[k] for k in datos_editor.CLAVES}
     assert d["franja"] == {"x0": 16, "y0": 440, "x1": 184, "y1": 860} and (d["ancho"], d["alto"]) == (200, 1400)
 
 
@@ -59,7 +60,7 @@ def test_la_pagina_autocontenida_lleva_los_datos_dentro(tmp_path, monkeypatch):
     texto = (tmp_path / "editor" / "index.html").read_text(encoding="utf-8")
     assert texto.startswith("<!DOCTYPE html>") and pagina.ENLACE not in texto
     assert 'src="' not in texto and 'href="editor.css"' not in texto and "<style>" in texto and "function render()" in texto and "js/" not in texto
-    assert _datos_del_js(re.search(r"<script>\n(// Generado.*?)</script>", texto, re.S).group(1)) == editor_datos.datos()
+    assert _datos_del_js(re.search(r"<script>\n(// Generado.*?)</script>", texto, re.S).group(1)) == datos_editor.datos()
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="hace falta node")
@@ -70,19 +71,19 @@ def test_los_scripts_de_la_pagina_y_de_sus_datos_tienen_sintaxis_valida(tmp_path
 
 
 def test_el_catalogo_de_la_pagina_son_las_piezas_del_manifest():
-    cat = editor_datos.catalogo()
+    cat = datos_editor.catalogo()
     manifiesto = del_manifest()["entradas"]
     assert [p[0] for p in cat["piezas"]] == [e["id"] for e in manifiesto] and len(cat["piezas"]) == 2000
     assert len(cat["movs"]) == 15
     for p in cat["piezas"]:
         autor = cat["autores"][p[1]]
         assert p[0].startswith(autor["m"] + "-" + autor["id"] + "-")
-    datos = editor_datos.datos()
+    datos = datos_editor.datos()
     assert {p[3] for p in cat["piezas"]} <= set(datos["paletas"]) | set(datos["paletasCatalogo"])
 
 
 def test_cada_plantilla_lleva_su_genero():
-    cat = editor_datos.catalogo()
+    cat = datos_editor.catalogo()
     assert [g["id"] for g in cat["generos"]] == ["poesia", "epica", "narrativa", "teatro", "ensayo"]
     assert all(0 <= p[6] < len(cat["generos"]) for p in cat["piezas"])
     assert len({p[6] for p in cat["piezas"]}) == len(cat["generos"])  # los cinco géneros aparecen

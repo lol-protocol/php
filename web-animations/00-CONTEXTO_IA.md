@@ -28,7 +28,7 @@ servidor, sin build de producción: lo que está en `src/` es exactamente lo que
   script generador, nunca el artefacto directamente.
 - `src/helpers/animation-templates.js`: plantillas compartidas que no entraron en el reparto anterior.
 - `tests/`: `gallery-metadata.mjs`, `smoke.mjs`, `particles-in-bounds.mjs`, `physics-object.mjs`,
-  `toggles-y-red.mjs`, `dashboard-modal.mjs` corren en CI. `accessibility-tests.js`,
+  `toggles-y-red.mjs`, `dashboard-modal.mjs`, `gallery-controls.mjs` y `pause-freezes.mjs` corren en CI. `accessibility-tests.js`,
   `animation-validation.js` y `performance-tests.js` (más `tests/index.html`) son manuales: se abren
   en el navegador a mano, no corren en CI (ver `02-PENDIENTES.md`).
 - `manifiesto.tsv`: un renglón por archivo versionado, generado por `.github/scripts/manifiesto.py`

@@ -47,6 +47,7 @@ require __DIR__ . '/cache-texts/options.php';
 require __DIR__ . '/cache-texts/fetch-once.php';
 require __DIR__ . '/cache-texts/network.php';
 require __DIR__ . '/cache-texts/fetch-url.php';
+require __DIR__ . '/cache-texts/run-program.php';
 require __DIR__ . '/cache-texts/pdf.php';
 require __DIR__ . '/cache-texts/browser.php';
 require __DIR__ . '/cache-texts/extract.php';

@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 // AAAA-MM-DD → AAAA-MM-DD; vacío o N/A → null.
 
 trait Dates

@@ -53,7 +53,7 @@ final class ZipDeEpub
      */
     public static function resolver(string $carpeta, string $href): ?string
     {
-        $href = rawurldecode((string) strtok($href, '#'));
+        $href = rawurldecode(explode('#', $href, 2)[0]);
         if ($href === '' || preg_match('#^[a-z][a-z0-9+.-]*:#i', $href) || str_contains($href, "\0")) {
             return null;
         }

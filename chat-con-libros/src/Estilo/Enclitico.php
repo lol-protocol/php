@@ -21,23 +21,23 @@ final class Enclitico
      * pretérito o imperfecto: son los que llevan pronombre pegado en el español antiguo y ya no en el
      * de hoy. Los gerundios e infinitivos con pronombre («diciéndole») se dejan igual.
      */
-    public static function separar(string $w): ?string
+    public static function separar(string $palabra): ?string
     {
-        if (!preg_match('/^(?<verbo>\p{L}{3,}?)(?<pron>les|los|las|nos|le|la|lo|se|me|te)$/u', $w, $m)
-            || in_array($w, self::NO_ENCLITICOS, true)
+        if (!preg_match('/^(?<verbo>\p{L}{3,}?)(?<pron>les|los|las|nos|le|la|lo|se|me|te)$/u', $palabra, $m)
+            || in_array($palabra, self::NO_ENCLITICOS, true)
             || in_array($m['verbo'], self::IMPERATIVOS_EN_IAR, true)) {
             return null;
         }
-        $v = $m['verbo'];
-        $sin = strtr($v, ['á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u']);
-        if (preg_match('/[^i]ó$|ió$/u', $v) || in_array($v, ['dio', 'vio'], true)) {
-            $verbo = $v;                                        // preguntóle, volvióse, diole
-        } elseif (in_array($sin, self::IRREGULARES, true) && $sin !== $v) {
-            $verbo = $sin;                                      // díjole → dijo, pusiéronle → pusieron
-        } elseif (preg_match('/ába$|ában$/u', $v)) {
-            $verbo = $sin;                                      // mirábale → miraba
-        } elseif (preg_match('/(?:[^aeiou]|(?<=g)u)ían?$/u', $v) && mb_strlen($v) > 4) {
-            $verbo = $v;                                        // seguíale → seguía
+        $escrito = $m['verbo'];
+        $sinTilde = strtr($escrito, ['á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u']);
+        if (preg_match('/[^i]ó$|ió$/u', $escrito) || in_array($escrito, ['dio', 'vio'], true)) {
+            $verbo = $escrito;                                        // preguntóle, volvióse, diole
+        } elseif (in_array($sinTilde, self::IRREGULARES, true) && $sinTilde !== $escrito) {
+            $verbo = $sinTilde;                                      // díjole → dijo, pusiéronle → pusieron
+        } elseif (preg_match('/ába$|ában$/u', $escrito)) {
+            $verbo = $sinTilde;                                      // mirábale → miraba
+        } elseif (preg_match('/(?:[^aeiou]|(?<=g)u)ían?$/u', $escrito) && mb_strlen($escrito) > 4) {
+            $verbo = $escrito;                                        // seguíale → seguía
         } else {
             return null;
         }

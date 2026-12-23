@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Cli\Solicitudes;
 
+use App\Cli\Consola;
 use App\Repositories\Genealogy\SolicitudRepository;
+use App\Support\Nucleo\Tiempo;
 
 /** Lo que solo lee: una solicitud (`--ver`), las que llegaron (`--solo-nuevas`) y las que esperan (sin opciones). */
 final class Consultar
@@ -13,9 +15,7 @@ final class Consultar
     {
         $s = $repo->ver((int)$a->numero);
         if ($s === null) {
-            fwrite(STDERR, "No existe la solicitud {$a->numero}.\n");
-
-            return 1;
+            return Consola::error("No existe la solicitud {$a->numero}.\n");
         }
         printf("Solicitud n.º %d — %s sobre la persona %d (%s, recibida el %s)\n", $s['id'], SolicitudRepository::DERECHOS[$s['derecho']], $s['persona_id'], $s['estado'], $s['creado_en']);
         if ($s['depurado_en'] !== null) {
@@ -52,13 +52,12 @@ final class Consultar
         }
         echo count($pendientes) === 1 ? "1 solicitud de datos espera respuesta:\n" : count($pendientes) . " solicitudes de datos esperan respuesta:\n";
         foreach ($pendientes as $p) {
-            $horas = $p['horas'];
             printf(
                 "  n.º %d  %s  persona %d  lleva %s\n",
                 $p['id'],
                 $p['derecho'],
                 $p['persona_id'],
-                $horas < 24 ? "{$horas} h" : intdiv($horas, 24) . ' d ' . ($horas % 24) . ' h'
+                Tiempo::duracion($p['horas'])
             );
         }
         echo "\nLéelas con: php bin/solicitudes.php --ver=N (y recuerda comprobar quién pide: docs/SOLICITUDES.md).\n";

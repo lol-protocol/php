@@ -2,7 +2,7 @@
 import math
 
 FALTANTES_MAXIMOS = 1  # un país con más datos faltantes que esto no entra en el ajuste ni en la lista
-LIBERTAD = {"no libre": 0.0, "parcial": 1.0, "libre": 2.0}
+PUNTAJE_LIBERTAD = {"no libre": 0.0, "parcial": 1.0, "libre": 2.0}
 
 
 def _log_emigrantes(d):
@@ -10,7 +10,7 @@ def _log_emigrantes(d):
 
 
 def _libertad(d):
-    return LIBERTAD.get(d["fh"])
+    return PUNTAJE_LIBERTAD.get(d["fh"])
 
 
 def _escala(clave, divisor=1.0):

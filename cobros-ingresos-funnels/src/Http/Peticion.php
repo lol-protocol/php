@@ -5,14 +5,15 @@ declare(strict_types=1);
 namespace App\Http;
 
 use App\Dominio\Dinero;
+use App\Dominio\Validacion;
 use InvalidArgumentException;
 
-/** Guard clauses repetidas en los controllers que buscan una entidad por id antes de operar sobre ella. */
+/**
+ * La peticion HTTP en curso, lo que los controladores comparten: limpiar $_GET/$_POST, leer el id y los montos,
+ * redirigir y cortar con 404/409 cuando no se puede seguir.
+ */
 final class Peticion
 {
-    /** El mayor valor de una columna INTEGER de PostgreSQL, el tipo de todos los ids. */
-    private const MAXIMO_ID = 2147483647;
-
     /**
      * Deja $_GET/$_POST como las pantallas los esperan. Ninguna usa parametros repetidos, asi que un "?page[]=x"
      * solo puede venir de una URL armada a mano: se descarta y cada pantalla cae en su valor por defecto. Lo mismo
@@ -41,7 +42,7 @@ final class Peticion
                 $valor = str_replace("\0", '', mb_scrub($valor, 'UTF-8'));
             }
             $esId = $nombre === 'id' || str_ends_with((string) $nombre, '_id');
-            $limpios[$nombre] = $esId && abs((float) $valor) > self::MAXIMO_ID ? (string) self::MAXIMO_ID : $valor;
+            $limpios[$nombre] = $esId && abs((float) $valor) > Validacion::ID_MAXIMO ? (string) Validacion::ID_MAXIMO : $valor;
         }
 
         return $limpios;

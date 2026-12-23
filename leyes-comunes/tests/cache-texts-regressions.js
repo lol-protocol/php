@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { isolatedCache } from "./helpers/isolated-cache.js";
 
-/** ctx: what is each module's own (index, index_of, php, run, skip, live, P). */
-export function defineCacheTextsRegressions({ index, index_of, php, run, skip, live, P }) {
+/** ctx: what is each module's own (index, readIndex, php, run, skip, live, P). */
+export function defineCacheTextsRegressions({ index, readIndex, php, run, skip, live, P }) {
   // Regressions found in review.
   test("switching the format without --force rewrites the file instead of keeping a stale 304", { skip }, () => {
     assert.equal(run(["--only=xa", "--format=txt", "--force"]).status, 0); // start from plain-text copies
@@ -49,6 +49,22 @@ export function defineCacheTextsRegressions({ index, index_of, php, run, skip, l
     assert.ok(existsSync(join(dir, "README-by-hand.docx")));
   });
 
+  test("a country left with nothing to fetch loses its old texts too", { skip }, () => {
+    const iso = isolatedCache("laws-empty-");
+    try {
+      iso.writeIndex({ [P.bundleKey]: [{ code: "XD", tld: "xd", name: "D", region: "europe", lawCount: 1, laws: [{ law_name: "No link", [P.urlField]: "" }] }] });
+      const dir = join(iso.dir, "xd", "texts");
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, "old.md"), "old text");
+      writeFileSync(join(dir, "index.json"), JSON.stringify([{ slug: "old", file: "old.md", status: "ok" }]));
+      assert.equal(php(["--delay=0"], { env: iso.env }).status, 0);
+      assert.ok(!existsSync(join(dir, "old.md")));
+      assert.deepEqual(readIndex(iso.dir, "xd"), []);
+    } finally {
+      iso.remove();
+    }
+  });
+
   test("private and loopback addresses are refused unless explicitly allowed", { skip }, () => {
     const iso = isolatedCache("laws-ssrf-");
     const isolated = iso.dir;
@@ -64,7 +80,7 @@ export function defineCacheTextsRegressions({ index, index_of, php, run, skip, l
       assert.match(result.stdout, /\[fail\] xc\/internal {2}refusing to fetch a private address \(127\.0\.0\.1\)/);
       assert.match(result.stdout, /\[fail\] xc\/metadata {2}refusing to fetch a private address \(169\.254\.169\.254\)/);
       assert.doesNotMatch(result.stdout, /xc\/other-scheme/); // not http(s): never even attempted
-      assert.deepEqual(index_of(isolated, "xc").map((e) => e.status), ["error", "error"]);
+      assert.deepEqual(readIndex(isolated, "xc").map((e) => e.status), ["error", "error"]);
       assert.ok(!existsSync(join(isolated, "xc", "texts", "internal.md")));
     } finally {
       iso.remove();

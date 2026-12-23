@@ -37,7 +37,7 @@ Todo es de la carpeta `interruptores/`.
 
 ## 🧩 Módulos de unas 100 líneas
 - ✅ `src/` · `Interruptores.php` (587 líneas) se reparte en traits por tema (`InterruptoresCatalogo`, `Refs`, `Estado`, `Dependencias`, `Validacion`, `Cambios`, `Registro`) y dos clases (`CargadorCatalogo`, `NormalizadorFuncion`); `Usuarios`, `Escenas`, `Programados` y `RegistroJsonl` también (`Intentos`, `AccionProgramada`, `CargadorEscenas`, `LectorJsonl`…). La API pública no cambia.
-- ✅ `src/Archivos.php` · `carpetaVar()` (la resolución de `INTERRUPTORES_VAR` estaba repetida en cinco scripts) y `ConReloj` (el reloj de `Usuarios` y `Programados`). `src/todo.php` carga todo, y `bin/`, el panel y las pruebas dejan de listar `require_once` a mano.
+- ✅ `src/Archivos.php` · `carpetaVar()` (la resolución de `INTERRUPTORES_VAR` estaba repetida en cinco scripts) y `ConReloj` (el reloj de `Usuarios` y `Programados`). `src/cargar-todo.php` carga todo, y `bin/`, el panel y las pruebas dejan de listar `require_once` a mano.
 - ✅ `panel/index.php` (470 líneas) queda en un arranque; el código está en `src/panel/` (contexto, sesión, acciones y una vista por sección). `bin/generar.php` pasa su Markdown a `GeneradorFunciones`.
 - ✅ `pruebas/` · `ejecutar.php` y `panel.php` cargan un archivo por tema (`pruebas/casos/`, `pruebas/panel/`). Mismas 172 y 50 pruebas.
 - ➖ Sin cambios de comportamiento: `FUNCIONES.md` sale idéntico y los cinco consumidores (sistema-nuevo, citas-pos, marketing, marcalibros app, portadas-svg) pasan con el código nuevo.
@@ -46,5 +46,19 @@ Todo es de la carpeta `interruptores/`.
 ## 🖥️ Ayudas para los scripts de `bin/`
 - ✅ `src/Consola.php` (nuevo, 23 líneas) · `Consola::uso()` y `Consola::fallar()` reemplazan los 8 bloques `fwrite(STDERR…)` + `exit` de `bin/estado.php`, `registro.php`, `usuarios.php` y `programados.php`.
 - ✅ `bin/registro.php` · seguía resolviendo `INTERRUPTORES_VAR` a mano: ahora usa `Archivos::carpetaVar()` (se había escapado del cambio anterior).
-- ✅ `bin/estado.php` · usa `Archivos::json()` en vez de repetir las banderas de `json_encode`; los demás scripts importan `Archivos` en vez de escribir el nombre completo.
+- ✅ `bin/estado.php` · usa `Archivos::aJson()` en vez de repetir las banderas de `json_encode`; los demás scripts importan `Archivos` en vez de escribir el nombre completo.
 - 🧪 172 pruebas y 50 del panel OK, `generar.php --comprobar` OK, PHPStan 2.1 nivel 6 sin errores.
+
+## 🔎 Revisión de errores, nombres y repetición
+- ✅ Error · `Usuarios::NOMBRE_VALIDO`, `CargadorEscenas` y la fecha de `agendar` · `$` en una expresión regular también acepta un salto de línea al final: «ana\n» valía como nombre de usuario. Ahora usan `\z`. Prueba nueva.
+- ✅ Inconsistencia · `cambiar()` escribía el estado y anotaba un «encendido → encendido» cuando el valor no cambiaba; `aplicar()` ya lo saltaba. Ahora los dos se comportan igual (se sigue validando antes). Pruebas nuevas.
+- ✅ DRY · `Tiempo` (nuevo): `iso()` y `corto()` reemplazan 8 `gmdate('Y-m-d\TH:i:s\Z')` y 2 `gmdate('Y-m-d H:i')`.
+- ✅ DRY · `Archivos`: constantes `MODO_*` y `LARGO_*` en vez de `0660`, `0600`, `0770`, `0644`, `64` y `80` sueltos; `leerJsonExigido()` en vez de la lectura repetida del catálogo y de las escenas; `Usuarios::NOMBRE_VALIDO` en vez de dos copias de la misma expresión.
+- ✅ Nombres · `src/todo.php` → `src/cargar-todo.php`; `Archivos::carpeta/json/texto` → `crearCarpeta/aJson/limpiarTexto`; en el panel `$c` → `$contexto` y `$cat` → `$interruptores`; en `bin/`, `$u`, `$int` y `$prog` → `$usuarios`, `$interruptores` y `$programados`.
+- ➖ Sin cambiar, a propósito: `UnknownInterruptor` (en inglés) por ser parte de la API que pueden capturar otros; un `programados.json` o `estado.json` roto sigue dando error en el panel (falla fuerte, no se ignora).
+- 🧪 177 pruebas y 50 del panel OK, `generar.php --comprobar` OK, PHPStan 2.1 nivel 6 sin errores; los 5 consumidores pasan.
+
+## 📈 PHPStan nivel 8 y la última escena dañada
+- ✅ Error · `EscenasUltima::ultima()` · leía `var/ultima-escena.json` y devolvía el arreglo tal cual si traía `escena` y `antes`, sin mirar el tipo: con `antes` de otra forma (un archivo dañado o editado a mano) `deshacer()` recorría algo que no era un mapa. Ahora arma el resultado con tipos comprobados (`soloBooleanos()`) y devuelve `null` si no es un mapa de refs a booleanos. Un archivo de una versión anterior (sin `quien`, `ts` ni `despues`) se sigue leyendo.
+- ✅ Análisis · `phpstan.neon.dist` sube del nivel 6 al 8 (el único aviso era el de arriba); README, `00-CONTEXTO_IA.md`, el workflow y su viñeta del `README.md` raíz dicen nivel 8.
+- 🧪 5 pruebas nuevas en `pruebas/casos/escenas.php` (4 archivos dañados y uno antiguo): 182 pruebas OK, PHPStan 2.1 nivel 8 sin errores.

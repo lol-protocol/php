@@ -48,18 +48,7 @@ class ByLengthMatchStrategy implements MatchStrategy
             return null;
         }
 
-        $actionCode = $segments[1] ?? null;
-        $method = $this->resolveAction($entry['actions'] ?? [], $actionCode, 'show');
-
-        if ($method === null) {
-            return null;
-        }
-
-        return [
-            'controller' => $entry['controller'],
-            'method' => $method,
-            'params' => ['id' => $id],
-        ];
+        return $this->acierto($entry, $segments[1] ?? null, 'show', ['id' => $id]);
     }
 
     /**

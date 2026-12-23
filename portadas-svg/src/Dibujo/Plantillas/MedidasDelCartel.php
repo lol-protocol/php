@@ -23,7 +23,9 @@ trait MedidasDelCartel
     private const SUBTITULO_TAMANO_MAX = 5.0;
     /** Autor: distancia de su línea base al margen inferior, tamaño y espaciado entre letras. */
     private const AUTOR_ARRIBA_DEL_MARGEN = 6.0;
-    private const AUTOR = [6.0, 3.4, 1.6];
+    private const AUTOR_TAMANO_MAX = 6.0;
+    private const AUTOR_TAMANO_MIN = 3.4;
+    private const AUTOR_ESPACIADO = 1.6;
     /** Línea de arriba con la colección y el volumen: distancia de su línea base al borde superior del corte, tamaño y espaciado, y separación de la regla fina que la subraya. */
     private const CABECERA_Y = 19.0;
     private const CABECERA_TAMANO_MAX = 3.2;

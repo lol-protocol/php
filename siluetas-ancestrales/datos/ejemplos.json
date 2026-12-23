@@ -726,5 +726,67 @@
         }
       ]
     }
+  },
+  {
+    "archivo": "hoja-por-epoca",
+    "tipo": "hoja",
+    "opciones": {
+      "semilla": 2,
+      "titulo": "Hoja de contacto por época",
+      "columnas": 5,
+      "agrupar": "epoca",
+      "personas": [
+        {
+          "atuendo": "egipto-mujer-comun",
+          "sexo": "f",
+          "edad": 30
+        },
+        {
+          "atuendo": "roma-mujer-comun",
+          "sexo": "f",
+          "edad": 40
+        },
+        {
+          "atuendo": "vikingo-hombre",
+          "sexo": "m",
+          "edad": 35
+        },
+        {
+          "atuendo": "inca-mujer",
+          "sexo": "f",
+          "edad": 30
+        },
+        {
+          "atuendo": "colonial-mestizo",
+          "sexo": "m",
+          "edad": 45
+        },
+        {
+          "atuendo": "bavaro-antiguo-hombre",
+          "sexo": "m",
+          "edad": 50
+        },
+        {
+          "atuendo": "eeuu-pionera",
+          "sexo": "f",
+          "edad": 33
+        },
+        {
+          "atuendo": "vasco-pastor-1930",
+          "sexo": "m",
+          "edad": 60
+        },
+        {
+          "atuendo": "cubana-1950",
+          "sexo": "f",
+          "edad": 28
+        },
+        {
+          "atuendo": "huaso",
+          "sexo": "m",
+          "edad": 55
+        }
+      ]
+    }
   }
 ]

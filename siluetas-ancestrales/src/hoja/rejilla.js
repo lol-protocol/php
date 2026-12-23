@@ -1,43 +1,46 @@
-// Dibujo de la hoja de contacto: una figura por celda, en filas de izquierda a derecha, con su rótulo al pie.
+// Dibujo de la hoja de contacto: una figura por celda, en filas de izquierda a derecha, con su rótulo al pie
+// y, si la hoja va por grupos, el nombre de cada grupo encima de sus figuras.
 
-import { renderizar } from '../generador/generador.js';
+import { ALTO_FIGURA, ALTO_TITULO, ANCHO_FIGURA, armarLamina, crearAnidador, LINEA, pieDeFigura, TINTA } from '../dibujo/lamina.js';
 import { escapar } from '../nucleo/texto.js';
+import { etapaDeEdad } from '../nucleo/edades.js';
 
 const ANCHO_CELDA = 150;
-const ANCHO_FIGURA = 130, ALTO_FIGURA = Math.round((ANCHO_FIGURA * 1000) / 600);
-const ALTO_PIE = 44, ALTO_TITULO = 44, MARGEN = 12;
+const ALTO_PIE = 44, MARGEN = 12;
+const ALTO_GRUPO = 30; // el rótulo de un grupo
 const MAX_ROTULO = 24;
-const TINTA = '#2b2620', LINEA = '#8a7f6e';
+const QUIEN = { infantil: { f: 'Niña', m: 'Niño' }, adulta: { f: 'Mujer', m: 'Hombre' }, mayor: { f: 'Anciana', m: 'Anciano' } };
+
 /** Cómo se rotula a la persona al pie: niño o niña hasta los 12 años, anciano o anciana desde los 65. */
-function rotuloDe({ sexo, edad }) {
-  const f = sexo === 'f';
-  const quien = edad <= 12 ? (f ? 'Niña' : 'Niño') : edad >= 65 ? (f ? 'Anciana' : 'Anciano') : (f ? 'Mujer' : 'Hombre');
-  return `${quien}, ${edad} años`;
+const rotuloDe = ({ sexo, edad }) => `${QUIEN[etapaDeEdad(edad)][sexo]}, ${edad} años`;
+
+const acortar = (texto, max = MAX_ROTULO) => (texto.length > max ? `${texto.slice(0, max - 1)}…` : texto);
+
+/** El nombre del grupo con una línea debajo, a lo ancho de sus columnas. Si no cabe se acorta, y el nombre entero queda en su <title>. */
+function rotuloDeGrupo({ titulo, ancho }, x, y) {
+  const fin = x + ancho * ANCHO_CELDA - 12;
+  return `<g><title>${escapar(titulo)}</title><text x="${x + 6}" y="${y + 14}" font-size="12.5" font-weight="700" fill="${TINTA}">${escapar(acortar(titulo, ancho * 22 - 4))}</text>`
+    + `<path d="M${x + 6} ${y + 20}H${fin}" stroke="${LINEA}" stroke-width="1" fill="none"/></g>`;
 }
 
-/** El <svg> de una persona como figura anidada en (x, y). */
-function figuraAnidada(persona, x, y, detalle) {
-  const svg = renderizar(persona, { detalle });
-  return svg.replace(/^<svg [^>]*>/, `<svg x="${x}" y="${y}" width="${ANCHO_FIGURA}" height="${ALTO_FIGURA}" viewBox="0 0 600 1000" role="img">`);
-}
-
-const acortar = (texto) => (texto.length > MAX_ROTULO ? `${texto.slice(0, MAX_ROTULO - 1)}…` : texto);
-
-export function dibujarHoja(figuras, { columnas, filas, titulo, etiquetas, detalle }) {
+/** `grupos`: los de `colocarGrupos`. Sin `conGrupos` hay uno solo y no se rotula. */
+export function dibujarHoja(grupos, { columnas, filas, titulo, etiquetas, conGrupos, detalle, compacto }) {
+  const anidar = crearAnidador({ detalle, compacto });
   const altoFila = ALTO_FIGURA + (etiquetas ? ALTO_PIE : 12);
   const W = columnas * ANCHO_CELDA + MARGEN * 2;
-  const H = ALTO_TITULO + filas * altoFila + MARGEN;
+  // Las filas donde empieza algún grupo llevan encima el lugar de su rótulo.
+  const conRotulo = new Set(conGrupos ? grupos.map((g) => g.fila) : []);
+  const yDeFila = (fila) => ALTO_TITULO + fila * altoFila + [...conRotulo].filter((f) => f <= fila).length * ALTO_GRUPO;
+  const H = yDeFila(filas - 1) + altoFila + MARGEN;
   let cuerpo = '';
-  for (const { indice, persona } of figuras) {
-    const col = (indice - 1) % columnas, fila = Math.floor((indice - 1) / columnas);
-    const x = MARGEN + col * ANCHO_CELDA + (ANCHO_CELDA - ANCHO_FIGURA) / 2, y = ALTO_TITULO + fila * altoFila;
-    cuerpo += figuraAnidada(persona, x, y, detalle);
-    if (etiquetas) {
-      const cx = MARGEN + col * ANCHO_CELDA + ANCHO_CELDA / 2, yTexto = y + ALTO_FIGURA + 14;
-      cuerpo += `<text x="${cx}" y="${yTexto}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${TINTA}">${escapar(acortar(persona.titulo))}</text>`
-        + `<text x="${cx}" y="${yTexto + 14}" text-anchor="middle" font-size="10.5" fill="${LINEA}">${escapar(rotuloDe(persona))}</text>`;
-    }
+  for (const g of grupos) {
+    if (conGrupos) cuerpo += rotuloDeGrupo(g, MARGEN + g.columna * ANCHO_CELDA, yDeFila(g.fila) - ALTO_GRUPO);
+    g.figuras.forEach(({ persona }, i) => {
+      const col = g.columna + (i % columnas), fila = g.fila + Math.floor(i / columnas);
+      const x = MARGEN + col * ANCHO_CELDA + (ANCHO_CELDA - ANCHO_FIGURA) / 2, y = yDeFila(fila);
+      cuerpo += anidar(persona, x, y);
+      if (etiquetas) cuerpo += pieDeFigura({ x: x + ANCHO_FIGURA / 2, y: y + ALTO_FIGURA + 14, principal: acortar(persona.titulo), detalle: rotuloDe(persona), cuerpoLetra: 11.5 });
+    });
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" font-family="system-ui, -apple-system, sans-serif"><title>${escapar(titulo)}</title>`
-    + `<text x="${W / 2}" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="${TINTA}">${escapar(titulo)}</text>${cuerpo}</svg>`;
+  return armarLamina({ ancho: W, alto: H, titulo, cuerpo });
 }

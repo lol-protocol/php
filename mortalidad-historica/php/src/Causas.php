@@ -52,21 +52,18 @@ final class Causas
         if (!in_array($idioma, self::IDIOMAS, true)) {
             throw new InvalidArgumentException("idioma «{$idioma}»: debe ser un código ISO 639-3 de " . implode(', ', self::IDIOMAS));
         }
-        $modernas = [];
-        foreach ($this->tablas->filas('causas_modernas') as $c) {
-            $modernas[$c['id']] = $c;
-        }
+        $modernas = $this->tablas->causasModernasPorId();
         $clave = self::normalizar($termino);
         $encontradas = [];
-        foreach ($this->tablas->filas('causas_historicas') as $f) {
-            if ($f['idioma'] === $idioma && self::normalizar($f['termino']) === $clave) {
-                $m = $modernas[$f['causa_id']];
+        foreach ($this->tablas->filas('causas_historicas') as $fila) {
+            if ($fila['idioma'] === $idioma && self::normalizar($fila['termino']) === $clave) {
+                $moderna = $modernas[$fila['causa_id']];
                 $encontradas[] = [
-                    'causa_id' => $f['causa_id'],
-                    'nombre' => $m['nombre_spa'],
-                    'cie10' => explode(';', $m['cie10']),
-                    'confianza' => $f['confianza'],
-                    'nota' => $f['nota'],
+                    'causa_id' => $fila['causa_id'],
+                    'nombre' => $moderna['nombre_spa'],
+                    'cie10' => explode(';', $moderna['cie10']),
+                    'confianza' => $fila['confianza'],
+                    'nota' => $fila['nota'],
                 ];
             }
         }

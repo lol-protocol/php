@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LolProtocol\Interruptores;
 
 require_once __DIR__ . '/Archivos.php';
+require_once __DIR__ . '/Tiempo.php';
 require_once __DIR__ . '/Excepciones.php';
 require_once __DIR__ . '/RegistroJsonl.php';
 require_once __DIR__ . '/CargadorCatalogo.php';

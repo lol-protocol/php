@@ -293,6 +293,12 @@ final class AltasMontosTest extends AltasTestCase
             ];
         };
 
+        // Lo que ve el navegador: el campo tiene que dejar escribir milesimas, en las dos altas (un paso de 0.01
+        // rechaza 1.505 antes de enviar nada).
+        foreach (['page=boleta-nueva', "page=pago-nuevo&cliente_id={$clienteId}"] as $pantalla) {
+            self::assertStringContainsString('min="0.001" max="999999999999.999" step="0.001"', $this->get($pantalla)['cuerpo'], $pantalla);
+        }
+
         $alta = $this->post('page=boleta-nueva', $datosDeLaBoleta('1.505'));
         $this->assertStatus(302, $alta, 'una boleta en dinares con milesimas');
         $boletaId = self::idDeLaRedireccion($alta, 'creada');
@@ -311,8 +317,9 @@ final class AltasMontosTest extends AltasTestCase
     }
 
     /**
-     * El campo del monto lleva en el HTML los mismos limites que aplica el servidor (de un centavo a
-     * Validacion::MONTO_MAXIMO, de a centavos) en las cuatro pantallas que lo tienen: el navegador
+     * El campo del monto lleva en el HTML los limites que aplica el servidor (de la unidad menor de la moneda a
+     * Validacion::MONTO_MAXIMO) en las cuatro pantallas que lo tienen; en el alta de una boleta la moneda aun no se
+     * sabe y deja hasta milesimas, que el servidor revisa segun la del cliente. El navegador
      * rechaza un monto fuera de rango antes de enviarlo, como ya hace maxlength con los textos. Sin
      * max, un 1e20 solo se rechazaba despues del envio.
      */
@@ -331,8 +338,9 @@ final class AltasMontosTest extends AltasTestCase
             $respuesta = $this->get($query);
 
             $this->assertStatus(200, $respuesta, $nombre);
+            [$paso, $tope] = $nombre === 'alta de boleta' ? ['0\.001', '999999999999\.999'] : ['0\.01', '999999999999\.99'];
             self::assertMatchesRegularExpression(
-                '/<input type="number" name="monto" id="monto" required min="0\.01" max="999999999999\.99" step="0\.01" value="[^"]*">/',
+                "/<input type=\"number\" name=\"monto\" id=\"monto\" required min=\"{$paso}\" max=\"{$tope}\" step=\"{$paso}\" value=\"[^\"]*\">/",
                 $respuesta['cuerpo'],
                 $nombre
             );

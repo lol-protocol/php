@@ -52,7 +52,7 @@ como `phone-directory/`).
   como publicación; una con identificador (`/usuario/photos/123`) sí.
 - **Lista de exclusión (`--excluir=lista.txt`)** en `analizar.php`, `wikidata.php`, `wikidata-nombres.php` y
   `cruzar.php`: una entrada por línea, una URL o `red:usuario` (`twitter:ana`, `wikidata:Q42`, `wikitree:Ejemplo-1`; vale el nombre corto de la red: `x:`, `fb:`, `ig:`, `yt:`, `bsky:`);
-  `#` es comentario. Una URL vale también para su versión móvil (`m.`), para la copia en un subdominio de idioma o país de Facebook y LinkedIn (`es-la.facebook.com`, `cl.linkedin.com`), para los nombres cortos (`x.com` es `twitter.com`, `fb.com` es `facebook.com`), para el perfil de LinkedIn traducido (`/in/usuario/es`), para las pestañas de un perfil (`/about`, `/photos` en Facebook; `/with_replies` en X; `?tab=repositories` en GitHub: solo al excluir, no al buscar repetidas), con barra final, con parámetros de rastreo
+  `#` es comentario. Una URL vale también para su versión móvil (`m.`), para la copia en un subdominio de idioma o país de Facebook y LinkedIn (`es-la.facebook.com`, `cl.linkedin.com`), para los nombres cortos (`x.com` es `twitter.com`, `fb.com` es `facebook.com`), para el perfil de LinkedIn traducido (`/in/usuario/es`), para las tres formas de una entidad de Wikidata (`/wiki/Q42`, `/entity/Q42`, `/wiki/Special:EntityData/Q42`), para las pestañas de un perfil (`/about`, `/photos` en Facebook; `/with_replies` en X; `?tab=repositories` en GitHub; el nombre tras el número de un memorial de Find a Grave: solo al excluir, no al buscar repetidas), para los subdominios de idioma de Pinterest y Find a Grave y para `threads.net` (que es `threads.com`), con barra final, con parámetros de rastreo
   (`utm_*`, `fbclid`, y `ref` solo en Facebook, `s` y `t` solo en X, `trk` solo en LinkedIn, `hl` e `igsh` solo en Instagram…) o con fragmento (menos el de los enlaces
   antiguos `#!/usuario`, que cuenta), y `twitter:@ana` es lo mismo que `twitter:ana` (`twitter:@` sin usuario falla en
   voz alta); en la exclusión todo va en minúsculas (se excluye de más antes que de menos), mientras que al quitar
@@ -116,16 +116,16 @@ php bin/diagnostico.php pagina-guardada.html              # qué analizador la r
 php bin/diagnostico.php --esqueleto pagina-guardada.html  # su estructura, con letras y dígitos enmascarados
 ```
 
-Pruebas: `php pruebas/ejecutar.php`; análisis estático: `phpstan analyse` (nivel `max`, ver `phpstan.neon.dist`; la CI usa PHPStan 2.1).
+Pruebas: `php pruebas/ejecutar.php` (con un texto detrás, solo los temas que lo lleven en el nombre: `php pruebas/ejecutar.php wikidata`); análisis estático: `phpstan analyse` (nivel `max`, ver `phpstan.neon.dist`; la CI usa PHPStan 2.1).
 
 ## Nombres en Wikidata
 
-`wikidata.php` deja los lugares y los parientes como identificadores (`Q2887`). `wikidata-nombres.php` hace un
+`wikidata.php` deja los lugares y los parientes como identificadores (`Q2887`). Una fecha con precisión menor que un año (década, siglo, milenio) no se escribe como si fuera un año: se descarta, y una persona cuya muerte solo se sabe por siglo queda fuera, como cualquiera sin fecha de muerte. `wikidata-nombres.php` hace un
 segundo recorrido del volcado, lee solo las líneas que se pidieron y se detiene al encontrarlas todas: los
 lugares ganan `lugar_nacimiento_nombre` y `lugar_muerte_nombre`. **El nombre de un pariente solo se resuelve si
 el propio volcado lo da por fallecido**: un hijo o una hija de alguien que murió puede estar vivo, y de una
 persona viva no se saca el nombre; esos parientes quedan con su identificador, `nombre` en null y un aviso. Los
-parientes que están en la lista de exclusión se quitan del perfil. Lee `wikidata.jsonl` en streaming: primero recoge solo los identificadores que piden los perfiles, luego recorre el
+parientes que están en la lista de exclusión se quitan del perfil. Una línea del archivo de perfiles que no es un objeto JSON sale tal cual (no se pierde) y se cuenta al final. Lee `wikidata.jsonl` en streaming: primero recoge solo los identificadores que piden los perfiles, luego recorre el
 volcado, y al final vuelve a leer los perfiles de uno en uno y los escribe. En memoria hay un perfil y los
 identificadores pedidos, así que el archivo de perfiles puede ser tan grande como se quiera (la entrada tiene que ser
 un archivo, no `stdin`, porque se lee dos veces).
@@ -180,7 +180,7 @@ perfil de red social no se empareja con registros de fallecidos ni con nada.
 
 Una clase en `src/` que extienda `Analizador` (`red()`, `dominios()` y `extraer()`),
 registrada en `Detector::analizadores()` y en `src/cargar.php`, con su muestra en
-`pruebas/muestras/` y sus comprobaciones en `pruebas/ejecutar.php`. Cualquier otra que
+`pruebas/muestras/` y sus comprobaciones en `pruebas/temas/redes.php`. Cualquier otra que
 ponga Open Graph (Pleroma, Misskey…) se hace igual que `Twitter.php`; Mastodon, que no tiene un dominio fijo,
 se reconoce por la forma del título (`Mastodon::reconoce()`).
 

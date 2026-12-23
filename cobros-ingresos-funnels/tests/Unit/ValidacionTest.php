@@ -140,6 +140,13 @@ final class ValidacionTest extends TestCase
         self::assertSame(999_999_999_999.999, Validacion::MONTO_MAXIMO);
     }
 
+    public function testElAnioCeroNoEsUnaFecha(): void
+    {
+        $this->assertFalse(Validacion::fechaEsValida('0000-01-01'));
+        $this->assertFalse(Validacion::fechaEsValida('0000-12-31'));
+        $this->assertTrue(Validacion::fechaEsValida('0001-01-01'));
+    }
+
     /** El texto del error cambia con el idioma del servidor; el codigo no. Antes se buscaba "unique" en el mensaje. */
     public function testUnEmailRepetidoSeReconoceAunqueElServidorHableOtroIdioma(): void
     {

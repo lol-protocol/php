@@ -9,6 +9,7 @@ use ChatLibros\Chat\Conversador;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Libros\Ventanas;
+use ChatLibros\Rutas;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
@@ -44,9 +45,26 @@ final class GeneradorDeVectores
         return implode("\n", $filas) . "\n";
     }
 
+    /**
+     * Los cuentos de ejemplo (muestra*.txt), por orden de nombre: la ruta relativa a la raíz (la que se escribe en los archivos de
+     * vectores) y el archivo.
+     *
+     * @return array<string,string>
+     */
+    private static function cuentosDeMuestra(string $raiz): array
+    {
+        $archivos = glob("$raiz/" . Rutas::EJEMPLOS . '/muestra*.txt') ?: [];
+        sort($archivos);
+        $cuentos = [];
+        foreach ($archivos as $archivo) {
+            $cuentos[Rutas::EJEMPLOS . '/' . basename($archivo)] = $archivo;
+        }
+        return $cuentos;
+    }
+
     public static function vectoresEspanol(string $raiz): string
     {
-        $libro = Libro::desdeArchivo("$raiz/datos/estaticos/ejemplos/muestra.txt");
+        $libro = Libro::desdeArchivo("$raiz/" . Rutas::LIBRO_DE_MUESTRA);
         $terminos = [];
         foreach ($libro->pasajes as $pasaje) {
             $terminos[] = Normalizador::terminos($pasaje['texto']);
@@ -74,11 +92,8 @@ final class GeneradorDeVectores
     public static function vectoresLibros(string $raiz): string
     {
         $salida = ["# @libro\truta\tidioma\ttítulo\tautor\tpasajes   |   pregunta\truta\tpregunta\tpasaje_primero\tpuntaje"];
-        $archivos = glob("$raiz/datos/estaticos/ejemplos/muestra*.txt") ?: [];
-        sort($archivos);
         $libros = [];
-        foreach ($archivos as $archivo) {
-            $ruta = 'datos/estaticos/ejemplos/' . basename($archivo);
+        foreach (self::cuentosDeMuestra($raiz) as $ruta => $archivo) {
             $libros[$ruta] = Libro::desdeArchivo($archivo);
             $l = $libros[$ruta];
             $salida[] = "@libro\t$ruta\t{$l->idioma}\t{$l->titulo}\t{$l->autor}\t" . count($l->pasajes);
@@ -129,10 +144,7 @@ final class GeneradorDeVectores
             $salida[] = "@oraciones\t$texto\t" . implode('‖', Ventanas::oraciones($texto));
         }
         $conversadores = [];
-        $archivos = glob("$raiz/datos/estaticos/ejemplos/muestra*.txt") ?: [];
-        sort($archivos);
-        foreach ($archivos as $archivo) {
-            $ruta = 'datos/estaticos/ejemplos/' . basename($archivo);
+        foreach (self::cuentosDeMuestra($raiz) as $ruta => $archivo) {
             $libro = self::unirPorCapitulo(Libro::desdeArchivo($archivo));
             $ajustes = AjustesDeBusqueda::largo(Idioma::cargar($libro->idioma)->escritura === 'cjk');
             $unidades = Ventanas::partir($libro->pasajes, $ajustes->ventana, $ajustes->solape, $ajustes->corto);

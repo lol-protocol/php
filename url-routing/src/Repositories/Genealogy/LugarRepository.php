@@ -6,7 +6,6 @@ namespace App\Repositories\Genealogy;
 
 use App\Repositories\Genealogy\Lugar\Listas;
 use App\Repositories\Repository;
-use App\Support\Privacidad;
 
 /**
  * Places are addressed by their code path ("mx/jal/gdl"). Queries about a
@@ -43,9 +42,8 @@ final class LugarRepository extends Repository
             $prefijos[] = implode('/', array_slice($partes, 0, $i));
         }
 
-        $marcas = implode(', ', array_fill(0, count($prefijos), '?'));
         return $this->db->fetchAll(
-            "SELECT ruta, nombre, nivel FROM lugares WHERE ruta IN ({$marcas}) ORDER BY nivel",
+            'SELECT ruta, nombre, nivel FROM lugares WHERE ruta IN (' . self::interrogantes(count($prefijos)) . ') ORDER BY nivel',
             $prefijos
         );
     }

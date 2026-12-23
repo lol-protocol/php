@@ -4,26 +4,12 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
 
 const F = require('../../js/visor/formato-ficha.js');
 const AG = require('../../js/visor/ajustes-guardados.js');
 const G = require('../../herramientas/generar.js');
-
-const DATOS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'datos', 'estatico', 'astros.json'), 'utf8'));
+const { DATOS } = require('./ayudas-datos.js');
 const ASTROS = DATOS.astros.map(G.ajustarDerivados);
-
-test('numeroEs usa coma decimal y punto de miles', () => {
-  assert.equal(F.numeroEs(1234567.891, 2), '1.234.567,89');
-  assert.equal(F.numeroEs(12, 0), '12');
-});
-
-test('cientifico y horas dan el mismo texto que las tablas de generar.js', () => {
-  assert.equal(F.cientifico(5.97e24), G.cientifico(5.97e24));
-  assert.equal(F.horas(24), G.horas(24));
-  assert.equal(F.horas(-243), G.horas(-243) + ' (retrógrado)');
-});
 
 test('cada astro del catálogo tiene filas de ficha con etiqueta y valor de texto', () => {
   for (const a of ASTROS) {
@@ -35,6 +21,12 @@ test('cada astro del catálogo tiene filas de ficha con etiqueta y valor de text
       assert.ok(!/undefined|NaN|null/.test(valor), a.id + ': ' + etiqueta + ' = ' + valor);
     }
   }
+});
+
+test('la rotación retrógrada lleva el signo y además se dice con palabras', () => {
+  const rotacionDe = id => F.filasFicha(ASTROS.find(a => a.id === id), ASTROS).find(f => f[0] === 'Rotación')[1];
+  assert.equal(rotacionDe('venus'), '−243,02 d (retrógrado)');
+  assert.equal(rotacionDe('tierra'), '23,9 h');
 });
 
 test('las lunas muestran el nombre de su cuerpo padre, y los planetas, sus anillos', () => {

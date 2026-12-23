@@ -14,7 +14,37 @@ trait EscenasUltima
             return null;
         }
         $datos = json_decode((string) file_get_contents($this->rutaUltima), true);
-        return is_array($datos) && isset($datos['escena'], $datos['antes']) ? $datos : null;
+        if (!is_array($datos) || !is_string($datos['escena'] ?? null)) {
+            return null;
+        }
+        $antes = self::soloBooleanos($datos['antes'] ?? null);
+        if ($antes === null) {
+            return null;
+        }
+        $ultima = [
+            'escena' => $datos['escena'],
+            'quien' => is_string($datos['quien'] ?? null) ? $datos['quien'] : '',
+            'ts' => is_string($datos['ts'] ?? null) ? $datos['ts'] : '',
+            'antes' => $antes,
+        ];
+        $despues = self::soloBooleanos($datos['despues'] ?? null);
+        return $despues === null ? $ultima : $ultima + ['despues' => $despues];
+    }
+
+    /** @return array<string, bool>|null el mapa ref => valor, o null si no es uno (un archivo dañado no se deshace a medias) */
+    private static function soloBooleanos(mixed $mapa): ?array
+    {
+        if (!is_array($mapa)) {
+            return null;
+        }
+        $limpio = [];
+        foreach ($mapa as $ref => $valor) {
+            if (!is_bool($valor)) {
+                return null;
+            }
+            $limpio[(string) $ref] = $valor;
+        }
+        return $limpio;
     }
 
     /**
@@ -52,7 +82,7 @@ trait EscenasUltima
     /** @param array<string, mixed> $datos */
     private function guardarUltima(array $datos): void
     {
-        Archivos::carpeta(dirname($this->rutaUltima));
-        Archivos::escribirAtomico($this->rutaUltima, Archivos::json($datos));
+        Archivos::crearCarpeta(dirname($this->rutaUltima));
+        Archivos::escribirAtomico($this->rutaUltima, Archivos::aJson($datos));
     }
 }

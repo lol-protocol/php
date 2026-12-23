@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
+use App\Dominio\ReglasDeCliente;
 use App\Nucleo\Database;
+use App\Operaciones\AltaDeBoleta;
+use App\Operaciones\RegistroDePago;
 use App\Repositories\CarteraAbierta;
 use App\Repositories\AnonimizacionRepository;
 use App\Repositories\AuditoriaRepository;
@@ -262,6 +265,28 @@ final class AnonimizacionRepositoryTest extends IntegracionTestCase
         $this->repo->anonimizar($this->clienteId);
 
         self::assertNotContains($this->clienteId, array_map('intval', array_column($clientes->paraSelector(), 'id')));
+    }
+
+    public function testUnAnonimizadoNoSePuedeElegirNiConSuId(): void
+    {
+        $this->repo->anonimizar($this->clienteId);
+
+        $lista = (new ClienteRepository())->paraSelector($this->clienteId);
+
+        self::assertNotContains($this->clienteId, array_map('intval', array_column($lista, 'id')));
+    }
+
+    /** La base lo rechaza con un trigger: sin este chequeo el formulario terminaba en un 500. */
+    public function testElAltaDeUnaBoletaOUnPagoDeUnAnonimizadoVuelveConSuMensaje(): void
+    {
+        $this->repo->anonimizar($this->clienteId);
+        $hoy = date('Y-m-d');
+
+        $boleta = AltaDeBoleta::crear(str_repeat('a', 64), $this->cliente(), $this->clienteId, 'x', 10.0, $hoy, $hoy);
+        $pago = RegistroDePago::registrar(str_repeat('b', 64), $this->cliente(), $this->clienteId, 0, 10.0, $hoy, 'transferencia');
+
+        self::assertSame(['error' => ReglasDeCliente::MENSAJE_ANONIMIZADO], $boleta);
+        self::assertSame(['error' => ReglasDeCliente::MENSAJE_ANONIMIZADO], $pago);
     }
 
     public function testLaAuditoriaDeAnonimizarNoLlevaDatosPersonales(): void

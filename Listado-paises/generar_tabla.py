@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Valida paises.csv y paises_pos.csv y genera dos tablas ordenadas por prioridad.
+"""Valida los CSV y genera las tablas, priorizacion.csv, la vista, los informes, los exportes y el resumen del README.
 
-Uso: python3 generar_tabla.py               valida y escribe las dos tablas y priorizacion.csv
+Uso: python3 generar_tabla.py               valida y escribe todas las salidas
      python3 generar_tabla.py --comprobar   valida y falla si las salidas no están al día (no escribe)
      (solo biblioteca estándar de Python 3)
 
@@ -21,12 +21,12 @@ from listado.rutas import RUTAS
 from listado.sugerencias.desvios import desvios_por_pais
 from listado.sugerencias.informe import sugerencias_md
 from listado.tablas import exportes
-from listado.tablas.columnas import COLUMNAS_FINAL, COLUMNAS_NIVELES, COLUMNAS_PAISES, COLUMNAS_POS
+from listado.tablas.columnas import COLUMNAS_PRIORIZACION, COLUMNAS_NIVELES, COLUMNAS_PAISES, COLUMNAS_POS
 from listado.tablas.escenarios import ESCENARIOS_GEN, ESCENARIOS_POS, escenarios_md
 from listado.tablas.formato import comprobar_o_escribir
 from listado.tablas.lectura import anios_tipicos, leer, leer_banda
-from listado.tablas.registros import (fila_genealogia, fila_pos, fila_priorizacion, paises_con_indices,
-                                      registro_de_la_vista)
+from listado.tablas.registros import (CLAVES_SIN_USO_EN_LA_VISTA, fila_genealogia, fila_pos, fila_priorizacion,
+                                      paises_con_indices, registro_de_la_vista)
 from listado.tablas.resumen import readme_con_resumen, resumen_md
 from listado.tablas.textos import tabla_genealogia, tabla_pos
 from listado.tablas.validacion import validar
@@ -41,7 +41,8 @@ def ordenadas(filas):
 def registros_de_la_vista(registros):
     """Los registros con el puntaje y la exclusión de cada escenario, y los índices que se apartan de los datos."""
     marcas = desvios_por_pais(registros)
-    return [{**d, "eg": [[puntaje(d), excluido(d)] for _, puntaje, excluido in ESCENARIOS_GEN],
+    return [{**{k: v for k, v in d.items() if k not in CLAVES_SIN_USO_EN_LA_VISTA},
+             "eg": [[puntaje(d), excluido(d)] for _, puntaje, excluido in ESCENARIOS_GEN],
              "ep": [[puntaje(d), excluido(d)] for _, puntaje, excluido in ESCENARIOS_POS],
              "sg": marcas.get(d["c"], {})} for d in registros]
 
@@ -57,16 +58,16 @@ def main(comprobar=False, rutas=RUTAS):
     banda = leer_banda(rutas.banda_nacidos)
     cuentas = paises_con_indices(paises, pos_por_codigo, lenguas)
     registros = [registro_de_la_vista(c, banda) for c in cuentas]
-    filas_final = [fila_priorizacion(c) for c in cuentas]
+    filas_priorizacion = [fila_priorizacion(c) for c in cuentas]
 
     anios = anios_tipicos(rutas.datos_detalle)
     anios_vista = {"pob": anios["poblacion_millones"], "idh": anios["idh"]}
-    exportadas = exportes.filas([f for _, f in paises], pos_por_codigo, {f["codigo"]: f for f in filas_final}, banda)
+    exportadas = exportes.filas([f for _, f in paises], pos_por_codigo, {f["codigo"]: f for f in filas_priorizacion}, banda)
     salidas = [
         (rutas.tabla_genealogia, tabla_genealogia(anios, ordenadas([fila_genealogia(c) for c in cuentas]))),
         (rutas.tabla_pos, tabla_pos(ordenadas([fila_pos(c) for c in cuentas]))),
-        (rutas.priorizacion, texto_csv(COLUMNAS_FINAL, filas_final)),
-        (rutas.vista, vista_html(registros_de_la_vista(registros), anios_vista)),
+        (rutas.priorizacion, texto_csv(COLUMNAS_PRIORIZACION, filas_priorizacion)),
+        (rutas.vista, vista_html(registros_de_la_vista(registros), anios_vista, rutas=rutas)),
         (rutas.escenarios, escenarios_md(registros)),
         (rutas.sugerencias, sugerencias_md(registros)),
         (rutas.exporte_json, exportes.json_texto(exportadas)), (rutas.exporte_sql, exportes.sql_texto(exportadas)),
@@ -77,8 +78,8 @@ def main(comprobar=False, rutas=RUTAS):
                  "Ejecuta python3 generar_tabla.py y confirma el resultado.")
 
     accion = "al día" if comprobar else "escritas"
-    print(f"{len(paises)} países. Genealogía: {sum(c.excluida_gen for c in cuentas)} excluidos ({rutas.tabla_genealogia.name}). "
-          f"POS: {sum(c.excluida_pos for c in cuentas)} excluidos ({rutas.tabla_pos.name}). Tablas, {rutas.priorizacion.name}, "
+    print(f"{len(paises)} países. Genealogía: {sum(c.excluido_gen for c in cuentas)} excluidos ({rutas.tabla_genealogia.name}). "
+          f"POS: {sum(c.excluido_pos for c in cuentas)} excluidos ({rutas.tabla_pos.name}). Tablas, {rutas.priorizacion.name}, "
           f"{rutas.vista.name}, {rutas.escenarios.name}, {rutas.sugerencias.name} y exportes/ {accion}.")
 
 

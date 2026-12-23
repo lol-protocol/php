@@ -92,8 +92,7 @@ final class Epub
         }
         $titulos = TablaDeContenido::leer($this->zip, $opf, $manifiesto);
 
-        $pasajes = [];
-        $n = 0;
+        $secciones = [];
         foreach ($opf->query("//*[local-name()='spine']/*[local-name()='itemref']") ?: [] as $ref) {
             /** @var \DOMElement $ref */
             $item = $manifiesto[$ref->getAttribute('idref')] ?? null;
@@ -106,20 +105,29 @@ final class Epub
             if ($html === null) {
                 continue;
             }
-            $n++;
-            array_push($pasajes, ...XhtmlAPasajes::pasajes($html, $titulos[$item['ruta']] ?? null, $n));
+            $secciones[] = XhtmlAPasajes::pasajes($html, $titulos[$item['ruta']] ?? null);
         }
 
         // El idioma que dice el EPUB (dc:language, «es» o «en-GB»); si no hay un perfil de él, se detecta por el texto.
-        $idioma = strtolower((string) preg_replace('/[-_].*$/', '', XhtmlAPasajes::limpiar(
+        $codigoDeclarado = strtolower((string) preg_replace('/[-_].*$/', '', XhtmlAPasajes::limpiar(
             (string) $opf->evaluate("string(//*[local-name()='metadata']/*[local-name()='language'][1])"),
         )));
-        $sinTitulo = Libro::nombreLegible((string) preg_replace('/\.epub$/i', '', $nombreDeArchivo), '');
+        $idioma = Libro::idiomaDe(XhtmlAPasajes::unirCortos(array_merge(...$secciones)), $codigoDeclarado);
+        $pasajes = [];
+        foreach ($secciones as $i => $seccion) {
+            foreach ($seccion as $pasaje) {
+                if ($pasaje['capitulo'] === '') {
+                    $pasaje['capitulo'] = $idioma->mensaje('seccion', ['n' => (string) ($i + 1)]);
+                }
+                $pasajes[] = $pasaje;
+            }
+        }
+        $sinTitulo = Libro::nombreLegible(CarpetaDeLibros::sinExtension($nombreDeArchivo), '');
         return Libro::armar(
             $titulo !== '' ? $titulo : $sinTitulo,
             implode(', ', $autores),
             XhtmlAPasajes::unirCortos($pasajes),
-            $idioma,
+            $idioma->codigo,
         );
     }
 

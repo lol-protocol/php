@@ -478,8 +478,8 @@ nuevos es 18, salvo Puerto Rico, que es 21 según su código civil (migración `
 **Decimales de cada moneda.** `monedas.decimales` guarda los de ISO 4217: 0 para el yen, el
 won, el peso chileno o los francos CFA; 3 para los dinares y el rial omani; 2 para el resto.
 La aplicación hace con ellos lo siguiente: en las monedas **sin decimales** los montos de
-boletas y pagos tienen que ser enteros (`Validacion::montoCabeEnLosDecimales()`, el formulario
-de edición pide `step="1"`) y se muestran sin decimales (`dinero_en_moneda()`); un monto viejo
+boletas y pagos tienen que ser enteros (`Validacion::montoCabeEnLosDecimales()`; la edición y el
+alta de un pago piden `step="1"`) y se muestran sin decimales (`dinero_en_moneda()`); un monto viejo
 que traiga centavos se sigue mostrando con ellos. Las monedas de **3 decimales** (dinar kuwaiti,
 bahreiní, jordano, iraquí, libio y tunecino, y el rial omaní) guardan y muestran las milésimas
 completas desde la migración `019`: `boletas.monto`, `pagos.monto` y `notas_credito.monto` son
@@ -778,6 +778,8 @@ src/
                         el registro de la
                         devolución (un UPDATE que solo pasa si seguía pendiente,
                         como la anulación)
+  Nucleo/Argumentos.php       los argumentos de los comandos de bin/ que borran o cambian datos (migrar,
+                        purgar, recrear, tasas): lo que no se entiende termina con error sin hacer nada
   Nucleo/Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona
                         horaria para PHP y Postgres) y transaccion(), anidable
   Nucleo/Transaccion.php      correr una operación en una transacción o, si ya hay una abierta, en un
@@ -1071,11 +1073,15 @@ un residuo de redondeo no deje una boleta pendiente para siempre: una boleta con
 ofrece en el selector del formulario de pagos, la cartera por antigüedad no cuenta saldos
 de 0,01 USD o menos, y anular una boleta con 0,01 o menos cobrado no emite nota de crédito.
 Ese 0,01 está escrito en un solo lugar, `Dinero::UN_CENTAVO` (y `Dinero::cuentaComoCero()` para
-compararlo): lo leen el PHP, las consultas SQL y las vistas. Es también el monto mínimo que
-acepta `Validacion::montoEnRango()`, y el HTML de los cuatro formularios de monto (alta y
-edición de boletas y de pagos) sale de `campo_monto()`, que le pone `min`, `max` y `step` desde
-los decimales de la moneda (`MonedaRepository::decimales()`) y `Validacion::MONTO_MAXIMO`: el navegador rechaza un monto fuera de rango
-antes de enviarlo, y el servidor lo vuelve a validar.
+compararlo): lo leen el PHP, las consultas SQL y las vistas.
+
+El monto mínimo que acepta `Validacion::montoEnRango()` es la unidad menor de la moneda (un
+centavo, o una milésima en las de tres decimales). El HTML de los cuatro formularios de monto
+(alta y edición de boletas y de pagos) sale de `campo_monto()`, que le pone `min`, `max` y `step`
+desde los decimales de la moneda (`MonedaRepository::decimales()`) y `Validacion::MONTO_MAXIMO`. En
+el alta de una boleta la moneda depende del cliente que se elige en el mismo formulario, así que
+ahí admite hasta milésimas. El navegador rechaza un monto fuera de rango antes de enviarlo, y el
+servidor lo vuelve a validar con la moneda ya conocida.
 
 ## Notas de diseño
 

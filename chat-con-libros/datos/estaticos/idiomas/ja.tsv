@@ -21,7 +21,7 @@ etiqueta.titulo	タイトル|題名|書名|title
 etiqueta.autor	著者|作者
 etiqueta.idioma	言語
 etiqueta.capitulo	chapter
-capitulo-regex	^第[0-9零〇一二三四五六七八九十百千]+[章節話回幕]
+capitulo-regex	^第[0-9０-９零〇一二三四五六七八九十百千]+[章節話回幕]
 intencion.saludo.inicio	こんにちは|こんばんは|おはよう|やあ|はじめまして
 intencion.ayuda.contiene	ヘルプ|使い方|何を聞け|何が聞け
 intencion.autor.contiene	誰が書|作者は誰|著者は誰|作者は|著者は|誰の作品
@@ -44,6 +44,7 @@ mensaje.varios-autores	複数の著者
 mensaje.coleccion.titulo	このコレクションは『{titulo}』で、次の本をまとめています：{obras}。
 mensaje.coleccion.resumen	『{titulo}』（{autor}）は {n} 冊をまとめています：{obras}。よく出てくる言葉：{temas}。
 mensaje.comillas	『{texto}』
+mensaje.comillas-de-cita	「{texto}」
 intencion.por-que.contiene	なぜ|どうして
 intencion.quien.contiene	誰
 intencion.donde.contiene	どこ
@@ -58,9 +59,13 @@ mensaje.estilo.moderno	現代語スタイル：現代語で説明し、原文を
 mensaje.estilo.no-disponible	この本には現代語化の表（<本>.modernizar.json）がないため、常にそのまま表示します。
 mensaje.sin-titulo	無題の本
 mensaje.sin-autor	著者不明
+mensaje.sin-capitulo	冒頭
+mensaje.seccion	第{n}節
 mensaje.web.titulo	本とチャット
 mensaje.web.sub	本に質問してください。本の中の一節で答えます。
 mensaje.web.libro	本
+mensaje.web.opciones	オプション
+mensaje.web.conversacion	会話
 mensaje.web.estilo-original	著者が書いたとおりに表示する
 mensaje.web.usar-ia	AI（Claude）で回答を作成する
 mensaje.web.ia-nota	使うと、質問、直近のやり取り、見つかった一節が Anthropic の API に送られます（本全体は送りません）。
@@ -82,6 +87,7 @@ mensaje.web.etiqueta.ia	本の一節をもとに AI が作成
 mensaje.error.libro	その本は利用できません。
 mensaje.error.larga	質問が長すぎます（最大 {max} 文字）。
 mensaje.error.ia	AI モードは利用できません。{motivo}
+mensaje.error.ia-fallo	Claude に接続できませんでした：{motivo} 本に書かれていることを示します。
 mensaje.error.ilegible	その本を読み込めませんでした：{motivo}
 mensaje.error.sin-texto	その本には読めるテキストがありません。
 mensaje.cli.cabecera	『{titulo}』、{autor} — {n} 件の一節（{idioma}）。

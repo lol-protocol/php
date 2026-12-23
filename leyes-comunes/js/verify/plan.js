@@ -1,5 +1,5 @@
 // The countries that still have unconfirmed values, and what each of them needs checked.
-const MARK = /\(unconfirmed\)\s*$/i;
+import { isNotSpecified, isUnconfirmed, stripUnconfirmed } from "../dataset.js";
 
 /**
  * The countries that still have values marked unconfirmed: `{ code, values: [{ law, field, current }] }`, most values first.
@@ -14,10 +14,10 @@ export function planVerification({ dataset, skip = [], only = [], limit = Infini
     if (skip.includes(code) || (only.length && !only.includes(code))) continue;
     for (const field of COLUMNS) {
       const value = record[field] ?? "";
-      const neverChecked = curated && !(record.last_checked ?? "").trim() && TRANSLATED_FIELDS.includes(field) && value.trim() && !/^not specified$/i.test(value.trim());
-      if (MARK.test(value) || neverChecked) {
+      const neverChecked = curated && !(record.last_checked ?? "").trim() && TRANSLATED_FIELDS.includes(field) && value.trim() && !isNotSpecified(value);
+      if (isUnconfirmed(value) || neverChecked) {
         if (!byCountry.has(code)) byCountry.set(code, []);
-        byCountry.get(code).push({ law: record.law_name, field, current: value.replace(MARK, "") });
+        byCountry.get(code).push({ law: record.law_name, field, current: stripUnconfirmed(value) });
       }
     }
   }

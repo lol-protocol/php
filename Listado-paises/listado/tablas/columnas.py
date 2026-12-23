@@ -1,6 +1,7 @@
 """Las columnas de cada CSV y las reglas de sus valores (escalas, rangos, umbrales de exclusión)."""
+from listado.sugerencias.modelos import PUNTAJE_LIBERTAD
 
-COLUMNAS_FINAL = [
+COLUMNAS_PRIORIZACION = [
     "codigo", "pais", "tipo", "region",
     "indice_genealogia", "indice_operabilidad", "prioridad_genealogia", "excluido_genealogia",
     "motivo_exclusion_genealogia",
@@ -28,7 +29,7 @@ NUMERICAS_PAISES = ["poblacion_millones", "poblacion_historica_acumulada", "idh"
 ESCALA = {"1", "2", "3", "4", "5"}  # los valores de los índices IG, IO, IL, IP e IP local
 
 REGIONES = {"África", "América", "Asia", "Europa", "Oceanía"}
-LIBERTADES = {"", "libre", "parcial", "no libre"}
+LIBERTADES = {"", *PUNTAJE_LIBERTAD}  # vacía si no hay dato
 
 RANGOS = {"idh": (0, 1), "alfabetizacion_adultos": (0, 100), "usuarios_internet": (0, 100),
           "emigrantes_pct": (0, 100), "democracia_eiu": (0, 100), "corrupcion_cpi": (0, 100)}

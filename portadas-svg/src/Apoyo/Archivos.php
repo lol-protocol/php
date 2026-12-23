@@ -8,30 +8,30 @@ namespace PortadasSvg\Apoyo;
 final class Archivos
 {
     /** Borra una carpeta con todo lo que tiene dentro. */
-    public static function borrarDirectorio(string $directorio): void
+    public static function borrarCarpeta(string $carpeta): void
     {
-        foreach (scandir($directorio) ?: [] as $nombre) {
+        foreach (scandir($carpeta) ?: [] as $nombre) {
             if ($nombre === '.' || $nombre === '..') {
                 continue;
             }
-            $ruta = "$directorio/$nombre";
+            $ruta = "$carpeta/$nombre";
             if (is_dir($ruta) && !is_link($ruta)) {
-                self::borrarDirectorio($ruta);
+                self::borrarCarpeta($ruta);
             } else {
                 unlink($ruta);
             }
         }
-        rmdir($directorio);
+        rmdir($carpeta);
     }
 
     /**
      * Crea la carpeta (y las que falten) o lanza una excepción con un mensaje en español. El `@` es a propósito:
      * el aviso de PHP diría lo mismo y saldría además del error, con la ruta en inglés.
      */
-    public static function crearCarpeta(string $directorio): void
+    public static function crearCarpeta(string $carpeta): void
     {
-        if (!is_dir($directorio) && !@mkdir($directorio, 0777, true) && !is_dir($directorio)) {
-            throw new \RuntimeException("No se pudo crear la carpeta $directorio.");
+        if (!is_dir($carpeta) && !@mkdir($carpeta, 0777, true) && !is_dir($carpeta)) {
+            throw new \RuntimeException("No se pudo crear la carpeta $carpeta.");
         }
     }
 

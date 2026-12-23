@@ -42,7 +42,7 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
     /** @return SqlParams */
     private function insertParams(JuridicalEntity $entity): array
     {
-        return $this->entityParams($entity) + [
+        return $this->businessParams($entity) + [
             ':recordDate' => $this->formatDatetime($entity->getRecordDate()),
         ];
     }
@@ -75,7 +75,7 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
         $this->validateEntityId($entity->getId());
 
         $stmt = $this->connection()->prepare(JuridicalEntitiesTable::UPDATE);
-        $stmt->execute($this->entityParams($entity) + [':id' => $entity->getId()]);
+        $stmt->execute($this->businessParams($entity) + [':id' => $entity->getId()]);
 
         return $stmt->rowCount() > 0;
     }

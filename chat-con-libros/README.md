@@ -93,7 +93,7 @@ repositorio, porque la mayoría tiene derechos de autor.
   para la raíz, cómo se escriben «Título», «Autor» y «Capítulo», las frases con que se pregunta
   por el saludo, la ayuda, el autor, el título o el resumen, y los mensajes de respuesta. PHP y
   Java leen los mismos archivos.
-- **Letras:** `datos/estaticos/plegado.tsv` dice cómo se pliega cada letra (é → e, ñ → n, ß → ss, ё → е, y ѣ → е, ѳ → ф, ѵ e і → и de la ortografía rusa anterior a 1918), sin
+- **Letras:** `datos/estaticos/plegado.tsv` dice cómo se pliega cada letra (é → e, ñ → n, ß → ss, ё → е, ς → σ, y ѣ → е, ѳ → ф, ѵ e і → и de la ortografía rusa anterior a 1918), sin
   depender de la extensión `intl` de PHP. Todo lo que sea letra o cifra Unicode se indexa, así que
   el cirílico, el griego o el hangul también (sin perfil, pero con sus palabras enteras).
 - **Detección:** por la escritura (kana → japonés, ideogramas → chino, cirílico → ruso) y, en
@@ -115,7 +115,7 @@ repositorio, porque la mayoría tiene derechos de autor.
 
 `php bin/chat.php datos/dinamicos/mis-libros/mi.epub` (o elígelo en la web). `src/Libros/Epub.php` lee EPUB 2 y 3: el
 título y el autor salen de sus metadatos, los capítulos de su tabla de contenido (si no la tiene,
-del primer encabezado, y si no, «Sección N»), y cada párrafo es un pasaje; los muy cortos (un
+del primer encabezado, y si no, «Sección N» en el idioma del libro), y cada párrafo es un pasaje; los muy cortos (un
 diálogo de frases de tres palabras) se unen con el siguiente para poder buscarlos. Necesita las
 extensiones `zip` y `dom` de PHP.
 
@@ -204,9 +204,11 @@ Si necesitas abrirla desde otra máquina, ponle delante un proxy con autenticaci
 tal cual.
 
 **Libros largos y velocidad.** El servidor de PHP arranca un proceso por pedido, así que sin ayuda cada pregunta volvía a
-normalizar todo el libro (en uno de unos 2.500 pasajes, 0,6 s de los que 0,5 s eran eso). `src/Busqueda/CacheDeTerminos.php` guarda
-en la carpeta temporal del sistema (`chat-con-libros-<resumen de la ruta>/`, con permisos `0700`) los términos de los libros de
-500 unidades o más, como JSON y nunca como objetos serializados: la pregunta baja a 0,1 s. La copia se identifica por un
+normalizar todo el libro y a armar su índice. `src/Busqueda/CacheDeTerminos.php` guarda en la carpeta temporal del sistema
+(`chat-con-libros-<resumen de la ruta>/`, con permisos `0700`) los índices ya armados de los libros de 500 unidades o más, como
+datos y nunca como objetos serializados: abrir una novela tarda unas centésimas de segundo, y un libro muy largo en chino (5.697
+ventanas), 0,13 s en vez de 2,5 s o más. Esa copia pesa 39 MB; la de una novela, unos pocos. Todo cabe en los 128 MB que PHP da de
+fábrica. La copia se identifica por un
 resumen del texto, de los ajustes y del código y los datos que lo normalizan, así que cambiar el libro, un perfil de idioma o la
 tabla de plegado la deja sin uso; si la carpeta no es tuya, si otras cuentas pueden escribir en ella o si la copia está dañada,
 se ignora y todo se calcula como siempre. Guarda 16 copias como máximo. Se borra sin miedo (`rm -r /tmp/chat-con-libros-*`), y
@@ -405,6 +407,7 @@ editores los dibujan, y `mmdc` (mermaid-cli) los convierte a SVG o PNG.
 php pruebas/ejecutar.php              # el núcleo, los 9 idiomas, los libros largos y su paráfrasis, Gutenberg, los EPUB, las colecciones, la API web y el modo con IA (con un cliente falso)
 php bin/vectores.php --comprobar      # que pruebas/datos/vectores*.tsv estén al día
 php bin/manifiesto.php --comprobar    # que manifiesto.tsv esté al día
+phpstan analyse --no-progress        # análisis estático, nivel 6 (phpstan.neon.dist); la CI usa PHPStan 2.1
 ```
 
 `pruebas/ejecutar.php` solo trae los ayudantes y carga, en orden, los temas de `pruebas/secciones/*.php` (comparten sus
@@ -477,7 +480,7 @@ Cada cosa está donde se espera, separada por lo que es:
 
 | Carpeta | Qué hay | Cambia con el uso |
 |---|---|---|
-| `src/` | El código PHP, un módulo por carpeta: `Texto/` (idiomas y su raíz, intenciones, plegado, sinónimos, equivalencias, chino y japonés), `Libros/` (libro, texto plano, EPUB y su zip, Gutenberg y sus capítulos, biblioteca y su carpeta, ventanas), `Busqueda/` (índice, buscador, ajustes, términos y su caché con su carpeta segura), `Chat/` (conversador, diálogo, respuestas de reglas), `Estilo/` (paráfrasis, elección de la oración, modernización), `Ia/` (el modo con IA y sus instrucciones), `Web/` (la API, la lista de libros y sus defensas), `Consola/`, `Manifiesto/` (lo que arma `manifiesto.tsv`), `Vectores/` (los vectores de paridad con Java) y `Medicion/` (cuándo acierta una cita en `bin/medir.php`). `Rutas.php` dice dónde están los datos | no |
+| `src/` | El código PHP, un módulo por carpeta: `Texto/` (idiomas y su raíz, intenciones, plegado, sinónimos, equivalencias, mayúsculas, chino y japonés), `Libros/` (libro, texto plano, EPUB y su zip, Gutenberg y sus capítulos, biblioteca y su carpeta, ventanas), `Busqueda/` (índice, buscador, ajustes, términos y su caché con su carpeta segura), `Chat/` (conversador, diálogo, respuestas de reglas), `Estilo/` (paráfrasis, elección de la oración, modernización), `Ia/` (el modo con IA y sus instrucciones), `Web/` (la API, la lista de libros y sus defensas), `Consola/`, `Manifiesto/` (lo que arma `manifiesto.tsv`), `Vectores/` (los vectores de paridad con Java) y `Medicion/` (cuándo acierta una cita en `bin/medir.php`). `Rutas.php` dice dónde están los datos | no |
 | `java/` | El port a Java de la búsqueda (un solo paquete, `chatlibros`) y sus pruebas | no |
 | `bin/` | Los programas de la línea de comandos | no |
 | `web/` | La página y su `api.php` | no |

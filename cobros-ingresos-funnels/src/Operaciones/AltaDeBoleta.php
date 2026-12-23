@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Operaciones;
 
 use App\Dominio\ReglasDeBoleta;
+use App\Dominio\ReglasDeCliente;
 use App\Http\EnvioUnico;
 use App\Repositories\AuditoriaRepository;
 use App\Repositories\BoletaRepository;
@@ -26,6 +27,9 @@ final class AltaDeBoleta
         }
         if ($cliente === null) {
             return ['error' => 'Elegí un cliente válido.'];
+        }
+        if ($cliente['anonimizado_en'] !== null) {
+            return ['error' => ReglasDeCliente::MENSAJE_ANONIMIZADO];
         }
         $errorDeCampos = ReglasDeBoleta::errorDeLosCampos($concepto, $monto, $fechaEmision, $fechaVencimiento, $cliente['moneda_codigo']);
         if ($errorDeCampos !== null) {

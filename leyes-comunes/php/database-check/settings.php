@@ -1,5 +1,7 @@
 <?php
-// Which database and files belong to the module being checked, and the connection to it.
+declare(strict_types=1);
+
+// Which database and files belong to the module being checked.
 
 function checkSettings(string $module): array
 {
@@ -18,16 +20,4 @@ function checkSettings(string $module): array
         exit(2);
     }
     return $settings;
-}
-
-function checkConnect(array $settings): PDO
-{
-    $host = getenv('DB_HOST') ?: 'localhost';
-    $port = getenv('DB_PORT') ?: '3306';
-    return new PDO(
-        "mysql:host=$host;port=$port;dbname={$settings['db']};charset=utf8mb4",
-        getenv('DB_USER') ?: 'root',
-        getenv('DB_PASSWORD') ?: '',
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]
-    );
 }
