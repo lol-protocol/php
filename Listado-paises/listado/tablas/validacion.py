@@ -1,12 +1,17 @@
 """Validar paises.csv, paises_pos.csv y niveles_lenguas.csv: cada error, con su archivo y su línea."""
+import re
 import sys
 from collections import Counter
 
 from listado.niveles import TOPE_IO_INTERNET, nivel_por_palabras, tope_il
 from listado.tablas.columnas import ESCALA, ESCALAS_PAISES, LIBERTADES, NUMERICAS_PAISES, RANGOS, REGIONES, TIPOS
+from listado.tablas.exportes import ENTEROS
 from listado.tablas.formato import numero
-from listado.tablas.validacion_fila import donde, error_de_columnas, errores_de_fila
+from listado.tablas.validacion_fila import RE_NUMERO, donde, error_de_columnas, errores_de_fila
 from listado.tablas.validacion_pos import errores_de_pos
+
+RE_CANTIDAD = re.compile(r"[0-9]+")
+RE_CODIGOS = re.compile(r"[a-z]{3}( [a-z]{3})*")  # «zho cmn»: las tres letras de ISO 639-3
 
 
 def repetidos(valores):
@@ -21,6 +26,13 @@ def errores_de_paises(paises):
         for campo, validos in (("tipo", TIPOS), ("region", REGIONES), ("libertad_fh", LIBERTADES)):
             if f.get(campo) not in validos:
                 errores.append(f"{aqui}: {campo} '{f.get(campo)}' no es un valor válido")
+        pais = f.get("pais") or ""
+        if not pais or pais != pais.strip():
+            errores.append(f"{aqui}: pais '{pais}' está vacío o tiene espacios de más")
+        for campo in NUMERICAS_PAISES:
+            valor = numero(f.get(campo))
+            if campo in ENTEROS and valor is not None and valor % 1:  # el exporte lo recortaría sin avisar
+                errores.append(f"{aqui}: {campo} debe ser un entero: {f[campo]}")
         for campo, (minimo, maximo) in RANGOS.items():
             valor = numero(f.get(campo))  # None si no es un número: eso ya lo informa errores_de_fila
             if valor is not None and not minimo <= valor <= maximo:
@@ -35,12 +47,16 @@ def errores_de_lenguas(lenguas):
         if mal_formada:
             errores.append(mal_formada)
             continue
-        try:
-            palabras, _ = int(f["palabras_anotadas"]), int(f["treebanks_ud"])
-            float(f["paginas_web_pct"] or 0)
-        except ValueError:
+        web = f["paginas_web_pct"] or "0"
+        if not (RE_CANTIDAD.fullmatch(f["palabras_anotadas"]) and RE_CANTIDAD.fullmatch(f["treebanks_ud"])
+                and RE_NUMERO.fullmatch(web) and float(web) >= 0):
             errores.append(f"niveles_lenguas.csv ({lengua}): columnas numéricas no válidas")
             continue
+        if float(web) > 100:
+            errores.append(f"niveles_lenguas.csv ({lengua}): paginas_web_pct fuera de 0–100: {web}")
+        if not RE_CODIGOS.fullmatch(f["codigos"]):
+            errores.append(f"niveles_lenguas.csv ({lengua}): codigos '{f['codigos']}' debe ser uno o más ISO 639-3 separados por un espacio")
+        palabras = int(f["palabras_anotadas"])
         if f["nivel"] != str(nivel_por_palabras(palabras)):
             errores.append(f"niveles_lenguas.csv ({lengua}): nivel {f['nivel']} debería ser "
                            f"{nivel_por_palabras(palabras)} ({palabras} palabras anotadas)")

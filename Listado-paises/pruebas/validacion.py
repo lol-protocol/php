@@ -39,6 +39,11 @@ class ValidacionDeFilas(unittest.TestCase):
             errores = self.errores(self.fila_de_ejemplo(**{campo: valor}))
             self.assertTrue(any(campo in e and texto in e for e in errores), (campo, valor, errores))
 
+    def test_un_numero_que_solo_entiende_python_es_un_error(self):
+        for valor in ("4_2.6", " 42.6", "42.6 ", "٤٢", "1e3", "+5", "42,6"):
+            errores = self.errores(self.fila_de_ejemplo(poblacion_millones=valor))
+            self.assertEqual(errores, [f"x línea 2 (AF): poblacion_millones no es numérico: '{valor}'"])
+
     def test_los_emigrantes_no_pasan_del_100_por_ciento(self):
         self.assertIn("emigrantes_pct", RANGOS)
         with self.assertRaises(SystemExit) as error:
@@ -72,6 +77,16 @@ class ReglasEntreArchivos(unittest.TestCase):
         casos = [
             ("niveles_lenguas", "chichewa", {"nivel": "4"}, "(chichewa): nivel 4 debería ser 3"),
             ("niveles_lenguas", "chichewa", {"palabras_anotadas": "muchas"}, "columnas numéricas no válidas"),
+            ("niveles_lenguas", "chichewa", {"palabras_anotadas": "-5", "nivel": "1"}, "columnas numéricas no válidas"),
+            ("niveles_lenguas", "chichewa", {"treebanks_ud": "-1"}, "columnas numéricas no válidas"),
+            ("niveles_lenguas", "chichewa", {"paginas_web_pct": "nan"}, "columnas numéricas no válidas"),
+            ("niveles_lenguas", "chichewa", {"paginas_web_pct": "-3"}, "columnas numéricas no válidas"),
+            ("niveles_lenguas", "chichewa", {"paginas_web_pct": "250"}, "paginas_web_pct fuera de 0–100: 250"),
+            ("niveles_lenguas", "chichewa", {"codigos": "NY"}, "(chichewa): codigos 'NY' debe ser uno o más ISO 639-3"),
+            ("niveles_lenguas", "chichewa", {"codigos": ""}, "(chichewa): codigos '' debe ser uno o más ISO 639-3"),
+            ("paises", "MW", {"pais": ""}, "pais '' está vacío o tiene espacios de más"),
+            ("paises", "MW", {"pais": " Malaui"}, "pais ' Malaui' está vacío o tiene espacios de más"),
+            ("paises", "MW", {"pib_per_capita_usd": "417.9"}, "pib_per_capita_usd debe ser un entero: 417.9"),
             ("paises_pos", "MW", {"indice_pos": "4"}, "IP 4 debería ser 5"),
             ("paises_pos", "MW", {"indice_pos_local": "2"}, "IP local 2 debería ser 3 (nivel de «chichewa»)"),
             ("paises_pos", "MW", {"idioma_principal": "chichewa; inventada"}, "lenguas sin nivel en niveles_lenguas.csv: ['inventada']"),
