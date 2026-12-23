@@ -19,7 +19,7 @@ trait UsuariosAdministracion
             $datos[$nombre] = [
                 'hash' => password_hash($clave, PASSWORD_DEFAULT),
                 'rol' => $rol,
-                'creado' => gmdate('Y-m-d\TH:i:s\Z', $this->ahora()),
+                'creado' => Tiempo::iso($this->ahora()),
                 'intentos' => [],
             ];
             return $datos;

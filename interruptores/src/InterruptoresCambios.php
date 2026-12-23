@@ -24,6 +24,9 @@ trait InterruptoresCambios
             try {
                 $antes = $this->propio($ref);
                 $this->validarCambio($ref, $encendido);
+                if ($antes === $encendido) {
+                    return; // ya estaba así: nada que guardar ni que anotar (igual que aplicar())
+                }
                 $estado = $this->leerEstado();
                 $estado[$ref] = $encendido;
                 $this->escribirEstado($estado);
