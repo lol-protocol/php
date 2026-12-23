@@ -19,7 +19,7 @@ sequenceDiagram
         V->>V: términos + sinónimos (mensaje → carta)
         Note over V,I: libro largo (1000 pasajes o más):<br/>ventanas, primero el capítulo y, solo en PHP, paráfrasis
         V->>I: buscar(términos, 2)
-        I-->>V: pasajes por puntaje coseno
+        I-->>V: pasajes ordenados por BM25, con su coseno
         alt algún puntaje >= UMBRAL (0,10)
             V-->>D: "Esto dice el libro:" + citas con capítulo
         else ninguno
