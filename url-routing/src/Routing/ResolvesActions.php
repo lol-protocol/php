@@ -25,4 +25,19 @@ trait ResolvesActions
 
         return $actions[(int) $code] ?? null;
     }
+
+    /**
+     * The match of a route entry: its controller, the method that $code selects (see resolveAction()) and $params.
+     * Null when $code names an action the entry does not have.
+     *
+     * @param array<string, mixed> $entry
+     * @param array<string, mixed> $params
+     * @return array{controller: string, method: string, params: array<string, mixed>}|null
+     */
+    private function acierto(array $entry, string|null $code, string $default, array $params): array|null
+    {
+        $method = $this->resolveAction($entry['actions'] ?? [], $code, $default);
+
+        return $method === null ? null : ['controller' => $entry['controller'], 'method' => $method, 'params' => $params];
+    }
 }

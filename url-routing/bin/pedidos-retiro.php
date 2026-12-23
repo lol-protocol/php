@@ -48,6 +48,7 @@ declare(strict_types=1);
  * or when the database is not ready.
  */
 
+use App\Cli\Consola;
 use App\Cli\PedidosRetiro\Argumentos;
 use App\Cli\PedidosRetiro\AvisoDeNuevos;
 use App\Cli\PedidosRetiro\Listado;
@@ -59,15 +60,11 @@ require __DIR__ . '/../vendor/autoload.php';
 
 Config::load();
 
-$argumentos = Argumentos::leer(
+$argumentos = Consola::oUso(Argumentos::leer(
     $argv,
     Config::getInt('RETIRO_PLAZO_HORAS', RetiroRepository::PLAZO_HORAS),
     Config::getInt('RETIRO_CONSERVAR_MESES', RetiroRepository::CONSERVAR_MESES),
-);
-if (is_string($argumentos)) {
-    fwrite(STDERR, $argumentos);
-    exit(2);
-}
+));
 
 try {
     $repo = new RetiroRepository(Database::forSite('genealogy'));
@@ -80,8 +77,7 @@ try {
     $ocultados = $argumentos->ocultar ? $repo->ocultarVencidos($argumentos->horas) : [];
     $depurados = $argumentos->depurar ? $repo->depurar($argumentos->meses) : [];
 } catch (\PDOException $e) {
-    fwrite(STDERR, "No se pudo leer los pedidos de retiro (¿falta correr bin/migrate.php genealogy?).\n");
-    exit(2);
+    Consola::baseNoLista('los pedidos de retiro');
 }
 
 exit(Listado::imprimir($pendientes, $ocultos, $ocultados, $depurados, $argumentos));

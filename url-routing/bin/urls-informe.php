@@ -11,6 +11,7 @@ declare(strict_types=1);
  * It reads the day files in URL_LOG_DIR (or the folder in the system temp dir). Nothing is changed.
  */
 
+use App\Cli\Consola;
 use App\Support\Nucleo\Config;
 use App\Support\Rutas\RegistroDeUrls;
 
@@ -26,8 +27,7 @@ foreach (array_slice($argv, 1) as $argumento) {
     } elseif (preg_match('/^--maximo=(\d{1,4})$/', $argumento, $m) === 1 && (int)$m[1] >= 1) {
         $maximo = (int)$m[1];
     } else {
-        fwrite(STDERR, "Uso: php bin/urls-informe.php [--dias=7] [--maximo=20]\n");
-        exit(2);
+        Consola::salir("Uso: php bin/urls-informe.php [--dias=7] [--maximo=20]\n", Consola::USO);
     }
 }
 

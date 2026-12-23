@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Cli\Respaldo;
 
+use App\Cli\Consola;
 use App\Support\Operacion\Copias;
 
 /** `--verificar`: restaura una copia en una base temporal y cuenta sus tablas y sus filas. */
@@ -20,9 +21,7 @@ final class Verificar
         try {
             $tablas = (new Copias(''))->verificar($a->verificar, $a->identidad !== '' ? $a->identidad : null, $entornoPg);
         } catch (\RuntimeException $e) {
-            fwrite(STDERR, 'No se pudo verificar: ' . $e->getMessage() . "\n");
-
-            return 1;
+            return Consola::error('No se pudo verificar: ' . $e->getMessage() . "\n");
         }
         echo 'La copia se restauró y tiene ' . count($tablas) . ' tablas (' . array_sum($tablas) . " filas):\n";
         foreach ($tablas as $nombre => $filas) {

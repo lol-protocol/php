@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Cli\Solicitudes;
 
+use App\Cli\Consola;
 use App\Repositories\Genealogy\SolicitudRepository;
 
 /** Lo que solo lee: una solicitud (`--ver`), las que llegaron (`--solo-nuevas`) y las que esperan (sin opciones). */
@@ -13,9 +14,7 @@ final class Consultar
     {
         $s = $repo->ver((int)$a->numero);
         if ($s === null) {
-            fwrite(STDERR, "No existe la solicitud {$a->numero}.\n");
-
-            return 1;
+            return Consola::error("No existe la solicitud {$a->numero}.\n");
         }
         printf("Solicitud n.º %d — %s sobre la persona %d (%s, recibida el %s)\n", $s['id'], SolicitudRepository::DERECHOS[$s['derecho']], $s['persona_id'], $s['estado'], $s['creado_en']);
         if ($s['depurado_en'] !== null) {
