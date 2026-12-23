@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/cargar.php';
 
+use ParsingFbInMas\Cli;
 use ParsingFbInMas\Cruce;
 use ParsingFbInMas\Detector;
-use ParsingFbInMas\Cli;
 use ParsingFbInMas\Diagnostico;
 use ParsingFbInMas\Exclusiones;
 use ParsingFbInMas\Json;
