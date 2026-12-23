@@ -22,6 +22,7 @@ etiqueta.titulo	titolo
 etiqueta.autor	autore|autrice
 etiqueta.idioma	lingua
 etiqueta.capitulo	capitolo|cap.
+abreviaturas	Sig|Sigg|Dott|Prof|Avv|Ing|Mons
 intencion.saludo.inicio	ciao|buongiorno|buonasera|salve|buonanotte
 intencion.ayuda.contiene	aiuto|cosa posso chiedere
 intencion.autor.contiene	chi ha scritto|chi e l autore|chi e l autrice|autore del libro|autrice del libro|chi l ha scritto

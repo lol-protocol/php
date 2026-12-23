@@ -23,6 +23,7 @@ etiqueta.titulo	название|заглавие
 etiqueta.autor	автор
 etiqueta.idioma	язык
 etiqueta.capitulo	глава
+abreviaturas	Проф|проф|Св|св|Гр|гр
 intencion.saludo.inicio	привет|здравствуйте|добрый день|доброе утро|добрый вечер
 intencion.ayuda.contiene	помощь|помоги|что можно спросить|что я могу спросить
 intencion.autor.contiene	кто написал|кто автор|кто автор этой книги|автор книги|кто ее написал

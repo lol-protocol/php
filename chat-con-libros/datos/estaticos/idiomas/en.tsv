@@ -23,6 +23,7 @@ etiqueta.titulo	title
 etiqueta.autor	author
 etiqueta.idioma	language|lang
 etiqueta.capitulo	chapter
+abreviaturas	Mr|Mrs|Ms|Messrs|Dr|St|Rev|Hon|Capt|Col|Gen|Lieut|Lt|Sgt|Prof
 intencion.saludo.inicio	hello|hi|hey|good morning|good afternoon|good evening|greetings
 intencion.ayuda.contiene	help|what can i ask
 intencion.autor.contiene	who wrote|who is the author|who is its author|who authored|author of the book|who wrote this book
