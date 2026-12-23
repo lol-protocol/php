@@ -25,4 +25,5 @@ Solo se agregaron archivos nuevos; no se tocó ningún archivo existente.
 - 🛡️ E · `sf2.leer`, `flac.codificar`, `flac.wav`, `analizar`, `importarSesion` · errores con mensaje claro (`TypeError`) en vez de fallos internos.
 - 🏷️ N · `js/generador-{modelo,secciones,frases,melodia,variacion,arreglo}.js` · prefijo `generador-` como las demás familias; sus globales pasan a `Generador…`.
 - 🐞 T · `pruebas/navegador.js` · la prueba del panel de la MilkDrop fallaba a ratos: con `vis.fijo = false` el visualizador cambiaba solo de ajuste entre elegir y borrar. Ahora lo fija durante el bloque.
-
+- 🧩 D · `js/comun.js` · `limpiarTexto()` (quitar control y `<` `>`, recortar, nombre por omisión) estaba escrita dos veces (sesiones y ajustes de la MilkDrop); queda una sola, con su prueba (#1556). También: el hash del grafo de audio de las pruebas pasa a `pruebas/ayudas/audio-falso.js`.
+- 🗃️ `@deprecated` (sin borrar) · `acordeEn()`, `mezclar()` y los campos `confianzaTonalidad` y `duracionPulsos` del análisis: la aplicación no los usa (#1556).
