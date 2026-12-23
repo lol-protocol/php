@@ -340,6 +340,8 @@ foreach ([
 ] as $entrada => $clave) {
     igual("claveUrl: {$entrada}", $clave, Lote::claveUrl($entrada));
 }
+// Cli::valor: el valor de «--nombre=valor» (aunque sea vacío), y null si es otra opción o no lleva «=»
+igual('Cli::valor', ['x', '', null, null, 'a=b'], [Cli::valor('--n=x', '--n'), Cli::valor('--n=', '--n'), Cli::valor('--n', '--n'), Cli::valor('--nn=x', '--n'), Cli::valor('--n=a=b', '--n')]);
 // Identificador de Wikidata: «Q42» sí; una palabra que empieza por Q, un número solo o texto de más, no
 igual('wikidata: esId', [true, false, false, false, false], array_map([Wikidata::class, 'esId'], ['Q42', 'Quito', '42', 'Q42 ', 'P31']));
 // Nombres cortos de la red y espacio tras los dos puntos en la lista de exclusión
