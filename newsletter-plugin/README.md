@@ -19,7 +19,7 @@ Plugin reutilizable que envía el boletín de cada plataforma. Se integra a una 
 | [`docs/04-mockups.md`](docs/04-mockups.md) | Plantillas de correo en texto. |
 | [`docs/05-riesgos-y-pendientes.md`](docs/05-riesgos-y-pendientes.md) | Decisiones pendientes, riesgos y supuestos sin validar. |
 | [`docs/06-ley-21719.md`](docs/06-ley-21719.md) | Cómo afecta la Ley 21.719 al newsletter: datos que trata, obligaciones y preguntas para el texto oficial. No es asesoría legal. |
-| [`docs/07-resumen-para-conce.md`](docs/07-resumen-para-conce.md) | Resumen de una página del contrato del carril de notificaciones, para enviar a Conce. Resume docs/02; si difieren, gana docs/02. |
+| [`docs/07-resumen-para-conce.md`](docs/07-resumen-para-conce.md) | Resumen del contrato del carril de notificaciones, con 10 preguntas, para enviar a Conce. Resume docs/02; si difieren, gana docs/02. |
 | [`docs/gantt/`](docs/gantt/) | Escenarios de uso de Conce y POS, y el calendario de implementación de Conce. |
 | [`plugin/`](plugin/) | El código del plugin. `Perfil/PerfilConce.php`: el perfil de frecuencia según el último login y los días entre correos. `Ventana/VentanaConce.php`: cuándo vence la ventana de una persona y su `ventana_id`. `PerfilPos.php` y `VentanaPos.php`: lo mismo para POS, con el perfil de contenido y la fecha fija mensual. `Cola/Agrupacion.php`: qué novedades pendientes van en el correo y cuáles se retiran. Las pruebas comparan sus números con las tablas de docs/01. |
 
