@@ -13,15 +13,15 @@ const ARGUMENTOS_CHROMIUM = ['--use-angle=swiftshader', '--enable-unsafe-swiftsh
 
 const paso = (texto) => console.log('· ' + texto);
 
-/** Abre la página y anota los errores de consola y toda petición que no sea a un archivo local ni a un data:. */
-async function abrir(contexto) {
+/** Abre la página (con un fragmento, si se da: '#marte') y anota los errores de consola y toda petición que no sea a un archivo local ni a un data:. */
+async function abrir(contexto, fragmento = '') {
   const pagina = await contexto.newPage();
   const errores = [];
   const peticiones = [];
   pagina.on('pageerror', (e) => errores.push(e.message));
   pagina.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
   pagina.on('request', (r) => { if (!r.url().startsWith('file:') && !r.url().startsWith('data:')) peticiones.push(r.url()); });
-  await pagina.goto(URL_PAGINA);
+  await pagina.goto(URL_PAGINA + fragmento);
   await esperarCuadro(pagina);
   return { pagina, errores, peticiones };
 }
