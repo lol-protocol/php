@@ -33,10 +33,7 @@ export const COPIAS = [
   "api/listing.php",
   "api/params.php",
   "api/routes.php",
-  "tests/fixtures/router.php",
-  "tests/fixtures/links-router.php",
   "tests/e2e/browser.js",
-  "tests/e2e/page-helpers.js",
   "api/send.php",
   "app/page/events-table.js",
   "app/translations/languages.js",
@@ -62,6 +59,8 @@ export const COPIAS = [
   "tests/cache-texts-run.test.js",
   "tests/verify-2.test.js",
   "tests/helpers/verify-env.js",
+  "tests/helpers/data-env.js",
+  "tests/apply-research.test.js",
   "scripts/lib/dataset/core.js",
   "tests/helpers/cache-texts-env.js",
   "tests/helpers/api-env.js",
@@ -73,7 +72,6 @@ export const COPIAS = [
   "tests/cache-texts-regressions.test.js",
   "tests/cache-texts-robots.test.js",
   "scripts/verify.js",
-  "tests/fixtures/law-page.html",
 ];
 
 export function comprobar(raiz = RAIZ, copias = COPIAS) {
