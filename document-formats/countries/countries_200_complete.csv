@@ -196,3 +196,32 @@ JE,Jersey,A4,Metric,Europe,English,JEY,GBP,ISO 216 standard
 GG,Guernsey,A4,Metric,Europe,English,GGY,GBP,ISO 216 standard
 IM,Isle of Man,A4,Metric,Europe,English,IMN,GBP,ISO 216 standard
 BV,Bouvet Island,A4,Metric,Oceania,Norwegian,BVT,NOK,ISO 216 standard
+AL,Albania,A4,Metric,Europe,Albanian,ALB,ALL,ISO 216 standard
+BB,Barbados,A4,Metric,Americas,English,BRB,BBD,ISO 216 standard
+BA,Bosnia and Herzegovina,A4,Metric,Europe,Bosnian,BIH,BAM,ISO 216 standard
+BN,Brunei,A4,Metric,Asia-Pacific,Malay,BRN,BND,ISO 216 standard
+TD,Chad,A4,Metric,Africa,Arabic,TCD,XAF,ISO 216 standard
+KM,Comoros,A4,Metric,Africa,Comorian,COM,KMF,ISO 216 standard
+KP,North Korea,A4,Metric,Asia-Pacific,Korean,PRK,KPW,ISO 216 standard
+SZ,Eswatini,A4,Metric,Africa,English,SWZ,SZL,ISO 216 standard
+EE,Estonia,A4,Metric,Europe,Estonian,EST,EUR,ISO 216 standard
+GA,Gabon,A4,Metric,Africa,French,GAB,XAF,ISO 216 standard
+GI,Gibraltar,A4,Metric,Europe,English,GIB,GIP,ISO 216 standard
+GQ,Equatorial Guinea,A4,Metric,Africa,Spanish,GNQ,XAF,ISO 216 standard
+GY,Guyana,A4,Metric,Americas,English,GUY,GYD,ISO 216 standard
+SB,Solomon Islands,A4,Metric,Oceania,English,SLB,SBD,ISO 216 standard
+XK,Kosovo,A4,Metric,Europe,Albanian,XKX,EUR,ISO 216 standard; XK and XKX are user-assigned codes
+LV,Latvia,A4,Metric,Europe,Latvian,LVA,EUR,ISO 216 standard
+LR,Liberia,A4,Imperial,Africa,English,LBR,LRD,ISO 216 paper and USA units
+LT,Lithuania,A4,Metric,Europe,Lithuanian,LTU,EUR,ISO 216 standard
+MK,North Macedonia,A4,Metric,Europe,Macedonian,MKD,MKD,ISO 216 standard
+MW,Malawi,A4,Metric,Africa,English,MWI,MWK,ISO 216 standard
+MD,Moldova,A4,Metric,Europe,Romanian,MDA,MDL,ISO 216 standard
+MN,Mongolia,A4,Metric,Asia-Pacific,Mongolian,MNG,MNT,ISO 216 standard
+ME,Montenegro,A4,Metric,Europe,Montenegrin,MNE,EUR,ISO 216 standard
+NR,Nauru,A4,Metric,Oceania,English,NRU,AUD,ISO 216 standard
+RE,Reunion,A4,Metric,Africa,French,REU,EUR,ISO 216 standard
+RS,Serbia,A4,Metric,Europe,Serbian,SRB,RSD,ISO 216 standard
+SL,Sierra Leone,A4,Metric,Africa,English,SLE,SLE,ISO 216 standard
+TL,Timor-Leste,A4,Metric,Asia-Pacific,Tetum,TLS,USD,ISO 216 standard
+TV,Tuvalu,A4,Metric,Oceania,Tuvaluan,TUV,AUD,ISO 216 standard

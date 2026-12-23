@@ -1,6 +1,6 @@
 # Localization System (i18n) - Complete Guide
 
-The Document Formats Database includes a multi-language localization system with **30 languages**. The country catalog (`countries/countries_200_complete.csv`) covers 197 countries and territories.
+The Document Formats Database includes a multi-language localization system with **30 languages**. The country catalog (`countries/countries_200_complete.csv`) covers 226 countries and territories.
 
 ## Supported Languages
 
