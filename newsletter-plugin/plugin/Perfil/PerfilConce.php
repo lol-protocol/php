@@ -24,9 +24,13 @@ enum PerfilConce: string
     /**
      * El perfil que toca en un momento dado. Cuenta días completos de 24 horas: con 14 días y 23 horas sigue activo.
      * Un login posterior a `$ahora` (relojes desfasados entre el host y el cron) cuenta como de hoy.
+     * Quien nunca inició sesión (`null`) es latente (docs/05, decisión 56).
      */
-    public static function segunUltimoLogin(DateTimeImmutable $ultimoLogin, DateTimeImmutable $ahora): self
+    public static function segunUltimoLogin(?DateTimeImmutable $ultimoLogin, DateTimeImmutable $ahora): self
     {
+        if ($ultimoLogin === null) {
+            return self::Latente;
+        }
         $dias = intdiv(max(0, $ahora->getTimestamp() - $ultimoLogin->getTimestamp()), self::SEGUNDOS_POR_DIA);
         return match (true) {
             $dias <= 14 => self::Activo,

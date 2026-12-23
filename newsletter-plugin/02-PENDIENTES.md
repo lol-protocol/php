@@ -19,5 +19,4 @@ Salvo los cálculos puros, que ya se pueden escribir (docs/05, decisión 55).
 ## 🟢 No bloquean
 
 - Idioma del boletín y de los avisos: se decide al implementar (pendiente 8).
-- Qué perfil le toca a quien nunca inició sesión: `docs/01`, §2.1 no lo dice.
 - Qué PHP trae Ubuntu 26.04, para decidir si se suma a la matriz de CI de `.github/workflows/pruebas-newsletter-plugin.yml`.

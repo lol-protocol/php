@@ -59,6 +59,7 @@ Registradas también en docs/00-inconsistencias.md.
 53. **Canal de la alerta** (10-dic-2026): correo a una dirección de la plataforma que define cada integración.
 54. **Respaldo del PostgreSQL** (10-dic-2026): lo cubre el respaldo del VPS del host (pendiente 9).
 55. **Excepción para cálculos puros** (23-dic-2026): se pueden implementar antes de cumplir la decisión 40 las funciones que solo calculan, sin base de datos, sin correo y sin datos de personas. La primera es el perfil de frecuencia de Conce (`plugin/Perfil/PerfilConce.php`). Todo lo demás sigue esperando.
+56. **Quien nunca inició sesión** (23-dic-2026): en Conce tiene el perfil latente, un correo cada 30 días.
 
 ## Decisiones pendientes
 
