@@ -16,6 +16,12 @@ namespace PhoneDirectory\Parser;
  */
 final class LineBlocks
 {
+    /** A line of dashes, equals signs, underscores or asterisks ("-----", "= = ="), which ends the record above it. */
+    public static function isSeparator(string $line): bool
+    {
+        return preg_match('/^(?:[-=_*]\s*){2,}$/', $line) === 1;
+    }
+
     /**
      * @template T of array<string, mixed>
      * @param iterable<string> $lines

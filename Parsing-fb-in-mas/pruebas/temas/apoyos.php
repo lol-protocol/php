@@ -14,6 +14,9 @@ return [
         foreach ([['{"a":1}', ['a' => 1]], ['{}', []], ['[1,2]', null], ['no es json', null], ['"texto"', null], ['{"0":1,"a":2}', ['a' => 2]]] as [$linea, $objeto]) {
             igual("Json::objeto({$linea})", $objeto, Json::objeto($linea));
         }
+        igual('Json::lista: un arreglo se devuelve; falta, texto o null dan []', [['x'], [], [], []], [
+            Json::lista(['a' => ['x']], 'a'), Json::lista(['a' => ['x']], 'b'), Json::lista(['a' => 'texto'], 'a'), Json::lista(null, 'a'),
+        ]);
     },
 
     'Cli::valor: el valor de «--nombre=valor» (aunque sea vacío), y null si es otra opción o no lleva «=»' => static function (): void {

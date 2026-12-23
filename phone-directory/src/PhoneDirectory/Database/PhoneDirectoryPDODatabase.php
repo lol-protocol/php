@@ -33,12 +33,8 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
     protected function backfillColumns(): void
     {
         $this->executeWithBackfill(PhoneDirectoryTable::BACKFILL_SELECT, PhoneDirectoryTable::BACKFILL_UPDATE, function (array $row) {
-            $entry = new PhoneDirectoryEntry(
-                fullName: $row['full_name'],
-                countryCode: $this->getDefaultCountryCode(),
-                street: $row['street'],
-                language: $row['language']
-            );
+            $entry = $this->rowToEntity($row);
+
             return $this->surnameKeyParams($entry) + $this->foldedSearchParams($entry) + [':id' => $row['id']];
         });
     }
@@ -87,10 +83,7 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
     {
         $this->validateEntityId($entry->getId());
 
-        $stmt = $this->connection()->prepare(PhoneDirectoryTable::UPDATE);
-        $stmt->execute($this->entryParams($entry) + [':id' => $entry->getId()]);
-
-        return $stmt->rowCount() > 0;
+        return $this->changeRow(PhoneDirectoryTable::UPDATE, $this->entryParams($entry) + [':id' => $entry->getId()]);
     }
 
     public function delete(int $id): bool

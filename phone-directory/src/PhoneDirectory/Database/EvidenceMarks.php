@@ -2,7 +2,6 @@
 
 namespace PhoneDirectory\Database;
 
-
 /**
  * Lo que comparten las marcas con evidencia (fallecido, publicable): solo el dueño las pone, la evidencia es breve
  * y se guardan en columnas de una fila existente. Lo usan DeathMarks y PublishableMarks, por EntityPDODatabase.

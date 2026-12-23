@@ -11,3 +11,10 @@ export function parseLifeTerm(text) {
 export const termBucket = (years) => (years == null ? "other" : `life-${years}`);
 
 export const bucketYears = (bucket) => (bucket.startsWith("life-") ? Number(bucket.slice(5)) : Infinity);
+
+/** Sorts the terms from the shortest to the longest, with "other" last. */
+export function byTerm(a, b) {
+  const x = bucketYears(a);
+  const y = bucketYears(b);
+  return x === y ? 0 : x < y ? -1 : 1;
+}

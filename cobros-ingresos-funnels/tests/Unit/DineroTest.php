@@ -171,4 +171,12 @@ final class DineroTest extends TestCase
 
         Dinero::centavos(NAN);
     }
+
+    /** Un float convertido tal cual lleva 14 cifras: el maximo se volvia "1.0E+12". */
+    public function testElMontoParaLaBaseConservaSusTresDecimales(): void
+    {
+        $this->assertSame('999999999999.999', Dinero::paraLaBase(999999999999.999));
+        $this->assertSame('123456789012.345', Dinero::paraLaBase(123456789012.345));
+        $this->assertSame('0.001', Dinero::paraLaBase(0.001));
+    }
 }

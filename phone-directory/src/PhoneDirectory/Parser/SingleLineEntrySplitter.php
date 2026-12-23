@@ -2,8 +2,9 @@
 
 namespace PhoneDirectory\Parser;
 
-use PhoneDirectory\Words;
 use PhoneDirectory\Utf8;
+use PhoneDirectory\Words;
+
 /**
  * Splits a single "NAME ... STREET ... PHONE" line, the layout most historical directories actually use
  * (one printed line per person), as opposed to this project's original one-field-per-physical-line
