@@ -16,14 +16,11 @@ trait Quitados
      */
     public function quitar(array $params = []): string
     {
-        $denegado = $this->exigirPost();
-        if ($denegado !== null) {
-            return $denegado;
-        }
+        return $this->conPost(function (): string {
+            $this->carrito()->quitar($this->postString('sku'));
 
-        $this->carrito()->quitar($this->postString('sku'));
-
-        return $this->redirect('/c/');
+            return $this->redirect('/c/');
+        });
     }
 
     /**
@@ -31,13 +28,10 @@ trait Quitados
      */
     public function vaciar(array $params = []): string
     {
-        $denegado = $this->exigirPost();
-        if ($denegado !== null) {
-            return $denegado;
-        }
+        return $this->conPost(function (): string {
+            $this->carrito()->vaciar();
 
-        $this->carrito()->vaciar();
-
-        return $this->redirect('/c/');
+            return $this->redirect('/c/');
+        });
     }
 }

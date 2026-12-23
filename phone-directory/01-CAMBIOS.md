@@ -178,3 +178,13 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - 🐞 La marca BOM de un archivo «UTF-8 con BOM» quedaba pegada al primer apellido, y buscarlo por nombre no lo encontraba. `LineReader` la quita, y el puerto de Python también (el de Java recibe el texto, no el archivo).
 - 🐞 Un archivo UTF-16 («Unicode» en el Bloc de notas) se importaba como basura con nulos y el programa decía que había insertado personas. Ahora se rechaza y dice que se guarde como UTF-8.
 - 🧪 3 pruebas nuevas de PHP y 1 de Python, que fallan sin el arreglo. PHPStan nivel 9 limpio.
+
+## 🧩 Pruebas con menos repetición e informe de prescindibles (ronda 24)
+- ♻️ `CliCase::assertCliRejects()` reemplaza el bloque de cuatro comprobaciones («sale con 1, dice el porqué en stderr, nada en stdout») que copiaban `CliArgumentsTest` y `CliOptionsTest`.
+- ♻️ `TestDatabases::freshPeopleDatabase()` y `freshBusinessDatabase()` reemplazan las tres líneas «vaciar, abrir la base, crear la tabla» que repetía seis veces `CrossDatabaseSearchTest`; salen tres `use` que ya no hacían falta.
+- 📋 `02-PENDIENTES.md` suma «Candidatos a prescindibles»: qué código, qué documentos y qué parte del puerto de Python no tiene uso o se solapa, con líneas y qué se pierde al quitarlo. Es solo un informe: no se borró nada.
+- 🧪 Sin pruebas nuevas: las 853 existentes cubren los dos cambios de pruebas. PHPStan nivel 9 limpio.
+
+## 📈 Cifras de rendimiento rehechas (ronda 25)
+- 📝 `docs/ESTIMATES_AND_SCALABILITY.md`: la tabla de la sección 1 se midió de nuevo con `php bin/benchmark.php 100000` y `300000` (PHP 8.3.6, 4 núcleos). Parseo: ~30 500 y ~25 100 entradas/s (antes ~39 000 y ~29 000, medidas con PHP 8.4); inserción por lotes: ~38 200 y ~36 400 filas/s; memoria pico y tamaño por fila casi iguales (182 y 544 MB; 337 y 339 bytes). La velocidad de extremo a extremo de la sección 3 pasa de ~16 000 a ~17 000 entradas/s, y los tiempos de los escenarios siguen redondeando igual.
+- 📋 `02-PENDIENTES.md`: anota la decisión de conservar los métodos sin llamadas, los alias y `ParserConfig`.

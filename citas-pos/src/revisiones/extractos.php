@@ -31,7 +31,7 @@ function revisarTextoDeCita(array $cita): array
     $dominios = [];
     $fallos = [];
     $vistos = []; // huella del extracto => número de la primera fuente que lo trajo
-    foreach (is_array($cita['fuentes'] ?? null) ? $cita['fuentes'] : [] as $indice => $fuente) {
+    foreach (is_array($cita['fuentes'] ?? null) ? array_values($cita['fuentes']) : [] as $indice => $fuente) { // array_values: un objeto en vez de una lista también se numera
         $numero = $indice + 1;
         if (!is_array($fuente) || !is_string($fuente['url'] ?? null)) {
             $fallos[] = "la fuente $numero no tiene el formato de una fuente";

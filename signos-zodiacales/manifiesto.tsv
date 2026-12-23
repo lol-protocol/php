@@ -91,7 +91,7 @@ php/src/Nucleo/Luna.php	La longitud de la Luna y el nakshatra por el que pasa. U
 php/src/Nucleo/Numerologia.php	Numerología: el número del camino de vida y el año personal. La numerología actual se atribuye a Pitágoras, pero es del siglo XX y no tiene respaldo científico.	52	38	PHP		75	sí	no		no	💬
 php/src/Nucleo/Occidental.php	El signo occidental de una fecha (tropical o sideral), las cúspides y los decanatos. Uso interno: la API es Zodiaco.	110	75	PHP		75	sí	no		no	💬
 php/src/Nucleo/Signos.php	Búsqueda de signos en datos/signos.json. Uso interno: la API es Zodiaco.	41	28	PHP		90	sí	no		sí	💬🧪📏
-php/src/Nucleo/Tramos.php	Cómo se parte un signo en tramos (decanatos y los 72 espíritus) con un año de 365 días: el 29/02 cuenta como el 28/02. Uso interno: la API es Zodiaco.	121	71	PHP		75	sí	no		no	💬
+php/src/Nucleo/Tramos.php	Cómo se parte un signo en tramos (decanatos y los 72 espíritus) con un año de 365 días: el 29/02 cuenta como el 28/02. Uso interno: la API es Zodiaco.	61	38	PHP		75	sí	no		no	💬
 php/src/Zodiaco.php	El port a PHP de zodiaco.py: sin Composer, con la extensión mbstring (intl es opcional).	286	73	PHP		100	sí	no		sí	💬🧪
 por-idioma/README.md	Una ficha por idioma y un índice.	38	35	Markdown			no	no		n/a	📄
 por-idioma/ar.md	Una ficha por idioma y un índice.	516	370	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
@@ -177,4 +177,4 @@ zodiaco_nucleo/frases.py	Los rasgos de un glosario dichos en un idioma, en una f
 zodiaco_nucleo/luna.py	La longitud de la Luna (Meeus) y el nakshatra de un instante.	66	51	Python		100	sí	no		sí	💬🧪
 zodiaco_nucleo/numerologia.py	El camino de vida, el año personal y los rasgos de cada número.	47	35	Python		100	sí	no		sí	💬🧪
 zodiaco_nucleo/occidental.py	El signo occidental de una fecha y las cúspides.	62	48	Python		85	no	no		sí	🧪
-zodiaco_nucleo/tramos.py	Los decanatos y los seis tramos de cada signo.	111	83	Python		100	sí	no		sí	💬🧪
+zodiaco_nucleo/tramos.py	Los decanatos y los seis tramos de cada signo.	79	60	Python		100	sí	no		sí	💬🧪

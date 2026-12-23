@@ -9,9 +9,6 @@ use App\Controllers\Concerns\ConFormularioPublico;
 use App\Controllers\Genealogy\Solicitud\ErroresDelFormulario;
 use App\Repositories\Genealogy\RetiroRepository;
 use App\Repositories\Genealogy\SolicitudRepository;
-use App\Support\Nucleo\Config;
-use App\Support\Nucleo\ServiceLocator;
-use App\Support\Nucleo\Tiempo;
 
 /**
  * /s/{id}/ — anyone, with an account or without one, can ask what the site holds about a persona, to correct it or to
@@ -42,8 +39,8 @@ class SolicitudController extends BaseController
             return $denegado;
         }
 
-        $id = (string)($params['ruta'][0] ?? '');
-        if (ServiceLocator::getInstance()->getRouter()->typeForId($id) !== 'persona' || !(new RetiroRepository($this->db()))->existe('persona', (int)$id)) {
+        $id = self::primerSegmento($params);
+        if (self::tipoDeId($id) !== 'persona' || !(new RetiroRepository($this->db()))->existe('persona', (int)$id)) {
             return $this->handleNotFound();
         }
 
@@ -66,12 +63,10 @@ class SolicitudController extends BaseController
     private function recibir(string $id, array $valores): string
     {
         $repo = new SolicitudRepository($this->db());
-        $sinCupo = $this->sinCupoPorHora('solicitud', 'SOLICITUD_MAX_POR_HORA', self::MAX_POR_HORA, 'Enviaste varias solicitudes seguidas. Vuelve a intentarlo más tarde.');
-        if ($sinCupo !== null) {
-            return $sinCupo;
-        }
-        if ($repo->pendientesDe((int)$id) >= Config::getInt('SOLICITUD_MAX_PENDIENTES', self::MAX_PENDIENTES)) {
-            return $this->demasiados('Ya hay varias solicitudes sobre esta persona esperando a que una persona las revise.', Tiempo::HORA);
+        $negado = $this->sinCupoPorHora('solicitud', 'SOLICITUD_MAX_POR_HORA', self::MAX_POR_HORA, 'Enviaste varias solicitudes seguidas. Vuelve a intentarlo más tarde.')
+            ?? $this->colaLlena($repo->pendientesDe((int)$id), 'SOLICITUD_MAX_PENDIENTES', self::MAX_PENDIENTES, 'Ya hay varias solicitudes sobre esta persona esperando a que una persona las revise.');
+        if ($negado !== null) {
+            return $negado;
         }
 
         $numero = $repo->crear((int)$id, $valores['derecho'], $valores['detalle'], $valores['contacto']);

@@ -1,4 +1,4 @@
-"""Ayudas comunes de los módulos de esta carpeta (ambiguedad, auditoria, categorias, exportes y revision).
+"""Ayudas comunes de los módulos de esta carpeta (ambiguedad, auditoria, categorias y exportes).
 
 Solo biblioteca estándar. Antes cada módulo tenía su copia de `celda`; una corrección en una dejaba las otras viejas.
 """

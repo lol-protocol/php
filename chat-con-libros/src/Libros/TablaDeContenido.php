@@ -37,7 +37,9 @@ final class TablaDeContenido
         }
 
         $idNcx = (string) $opf->evaluate("string(//*[local-name()='spine']/@toc)");
-        $ncx = $manifiesto[$idNcx] ?? null;
+        // Hay libros que no dicen en el spine cuál es su NCX: se busca por su tipo.
+        $porTipo = array_filter($manifiesto, static fn (array $item): bool => $item['tipo'] === 'application/x-dtbncx+xml');
+        $ncx = $manifiesto[$idNcx] ?? (array_values($porTipo)[0] ?? null);
         $xp = $ncx !== null && $ncx['ruta'] !== null ? $zip->xpathDe($ncx['ruta']) : null;
         if ($ncx !== null && $ncx['ruta'] !== null && $xp !== null) {
             $carpeta = ZipDeEpub::carpetaDe($ncx['ruta']);

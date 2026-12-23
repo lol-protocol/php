@@ -2,7 +2,7 @@
 // y los rasgos de su pueblo y de su época. Los nacimientos son coherentes entre generaciones (el padre unos 30 años mayor
 // que el hijo y la madre unos 26, con variación) y cada ancestro se retrata a los 35 años, en su propio año.
 
-import { generarPersona } from '../generador/generador.js';
+import { generarPersona, generarPersonaConRopaNueva } from '../generador/generador.js';
 import { validarDetalle } from '../generador/validacion.js';
 import { GENERACIONES_MAX, GENERACIONES_MIN, nombreDeRuta, validarLinaje } from './linaje.js';
 import { dibujarArbol } from './arbol.js';
@@ -45,7 +45,7 @@ export function generarFamilia(opc = {}) {
     if (saludo !== undefined) opciones.saludo = saludo; // el mismo saludo para todos
     if (e !== undefined) opciones.etnia = e;
     let persona;
-    try { persona = generarPersona(opciones); } catch (err) { throw new Error(`${nombreDeRuta(ruta)}: ${err.message}`, { cause: err }); }
+    try { persona = opciones.ropaNueva || opciones.estilo ? generarPersonaConRopaNueva(opciones) : generarPersona(opciones); } catch (err) { throw new Error(`${nombreDeRuta(ruta)}: ${err.message}`, { cause: err }); }
     personas.push({ ruta, rol: nodo?.nombre ?? nombreDeRuta(ruta), generacion: g, sexo: sexoDe, edad: edadRetrato, anio: anioRetrato, nacimiento, etnia: persona.etnia, nombre: nodo?.nombre ?? null, persona });
     if (g < generaciones - 1) {
       recorrer(`${ruta}p`, nodo?.padre, e, nacimiento, g + 1);

@@ -46,7 +46,7 @@ trait Consultas
     /** How many requests wait for a decision: what the public form caps. */
     public function pendientesEnTotal(): int
     {
-        return (int)$this->db->fetchValue("SELECT COUNT(*) FROM exclusion WHERE estado = 'pendiente'");
+        return $this->contar("FROM exclusion WHERE estado = 'pendiente'");
     }
 
     /** Whether a request on this persona is already waiting or in force: asking again adds nothing. */

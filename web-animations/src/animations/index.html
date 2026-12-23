@@ -20,8 +20,9 @@
             </div>
         </header>
 
+        <main>
         <!-- Filtros -->
-        <div class="filters-section">
+        <section class="filters-section" aria-label="Filtros">
             <div class="search-bar">
                 <input
                     type="text"
@@ -36,8 +37,8 @@
                 <div class="filter-buttons">
                     <button class="filter-btn active" data-filter="all">Todas (36)</button>
                     <button class="filter-btn" data-filter="initial">Iniciales (22)</button>
-                    <button class="filter-btn" data-filter="extended">Extended (4)</button>
-                    <button class="filter-btn" data-filter="complex">Complex (10)</button>
+                    <button class="filter-btn" data-filter="extended">Extendidas (4)</button>
+                    <button class="filter-btn" data-filter="complex">Complejas (10)</button>
                     <button class="filter-btn" data-filter-category="3D">3D</button>
                     <button class="filter-btn" data-filter-category="Física">Física</button>
                     <button class="filter-btn" data-filter-category="Patrones">Patrones</button>
@@ -49,38 +50,39 @@
             <div class="results-info">
                 <span id="resultCount">Mostrando 36 animaciones</span>
             </div>
-        </div>
+        </section>
 
         <!-- Iniciales -->
-        <div id="initial-section" class="category-section">
+        <section id="initial-section" class="category-section">
             <h2 class="category-title">🎬 Iniciales (A-V)</h2>
             <div id="initial-grid" class="grid"></div>
-        </div>
+        </section>
 
-        <!-- Extended -->
-        <div id="extended-section" class="category-section">
-            <h2 class="category-title">🚀 Extended (W-Z)</h2>
+        <!-- Extendidas -->
+        <section id="extended-section" class="category-section">
+            <h2 class="category-title">🚀 Extendidas (W-Z)</h2>
             <div id="extended-grid" class="grid"></div>
-        </div>
+        </section>
 
-        <!-- Complex -->
-        <div id="complex-section" class="category-section">
-            <h2 class="category-title">⚡ Complex (AA-AJ)</h2>
+        <!-- Complejas -->
+        <section id="complex-section" class="category-section">
+            <h2 class="category-title">⚡ Complejas (AA-AJ)</h2>
             <div id="complex-grid" class="grid"></div>
-        </div>
+        </section>
+        </main>
 
         <footer>
             <p>🎨 Animaciones Web - Proyecto Completo de 36 Animaciones Interactivas</p>
-            <p style="margin-top: 10px; opacity: 0.8;">Optimizadas para navegadores modernos | Arquitectura DRY | CI: 10/10 checks ✅</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Optimizadas para navegadores modernos | Arquitectura DRY | CI: 12/12 checks ✅</p>
             <div class="footer-links">
                 <a href="../../docs/guides/dry-guide.md">📚 Guía DRY</a>
-                <a href="../../docs/guides/modulos.md">📦 Módulos</a>
+                <a href="../../docs/guides/modules.md">📦 Módulos</a>
                 <a href="../../README.md">📖 README</a>
             </div>
         </footer>
     </div>
 
     <script src="gallery-controller.js"></script>
-    <script src="dashboard-interactive.js"></script>
+    <script src="gallery-modal.js"></script>
 </body>
 </html>

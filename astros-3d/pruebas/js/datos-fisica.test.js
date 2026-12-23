@@ -4,7 +4,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { DATOS, ASTROS, HEX, TIPOS_TEXTURA } = require('./ayudas-datos.js');
+const { ASTROS } = require('./ayudas-datos.js');
 
 const G = 6.674e-11;
 const MASA_SOL_KG = 1.989e30;

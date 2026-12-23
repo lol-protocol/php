@@ -51,7 +51,7 @@ El generador solo exige lema en los 30 idiomas para los 11 conceptos básicos; e
 
 ## Lemas propuestos por IA
 
-Llenan huecos del léxico; los escribió un asistente de IA (muchos son préstamos o transcripciones de la palabra internacional) y no se prevé que un hablante nativo los revise: el rasgo `origen=ia` deja constancia de su procedencia. Si alguien los revisa (en `revisiones.csv`), se quita el rasgo; si no, se corrige o se borra la fila.
+Llenan huecos del léxico; los escribió un asistente de IA (muchos son préstamos o transcripciones de la palabra internacional) y no se prevé que un hablante nativo los revise: el rasgo `origen=ia` deja constancia de su procedencia. Si alguien los revisa, se quita el rasgo; si no, se corrige o se borra la fila.
 
 | Idioma | Concepto | Lema |
 |---|---|---|

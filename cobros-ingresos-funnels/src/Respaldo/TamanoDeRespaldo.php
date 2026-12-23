@@ -7,7 +7,7 @@ namespace App\Respaldo;
 /**
  * Lo que se dice del peso de un respaldo: como se escribe ("1.5 MB") y cuando un respaldo nuevo pesa tan
  * poco respecto del anterior que pide atencion (puede ser una base vacia o rota que "respalda" bien lo que no
- * tiene). Salio de RespaldoDeLaBase, que conserva tamanio() y FRACCION_MINIMA.
+ * tiene). Salio de RespaldoDeLaBase.
  */
 final class TamanoDeRespaldo
 {

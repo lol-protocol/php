@@ -9,7 +9,7 @@ use App\Support\Seguridad\SessionManager;
 /** One-shot message stored in the session: set after a redirect, read and cleared by the next page render. */
 final class Flash
 {
-    public function set(string $mensaje): void
+    public function guardar(string $mensaje): void
     {
         SessionManager::getInstance()->ensureStarted();
         $_SESSION['flash'] = $mensaje;

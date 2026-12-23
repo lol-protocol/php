@@ -48,17 +48,17 @@ class UrlHelper
      * Escapes text for HTML (also inside quoted attributes). Needs no state, so it is static. A byte that is not
      * valid UTF-8 becomes U+FFFD: without ENT_SUBSTITUTE the whole text would come out empty.
      */
-    public static function escape(mixed $text): string
+    public static function escapar(mixed $text): string
     {
         return htmlspecialchars((string)$text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
     /**
-     * @deprecated since 2026-11-07: use the static UrlHelper::escape(). The global esc() no longer goes
+     * @deprecated since 2026-11-07: use the static UrlHelper::escapar(). The global esc() no longer goes
      *             through the ServiceLocator and this method; it stays as a reference.
      */
     public function esc(mixed $text): string
     {
-        return self::escape($text);
+        return self::escapar($text);
     }
 }

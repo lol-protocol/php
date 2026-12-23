@@ -12,7 +12,7 @@ import { crearPintor } from './pintor.js';
 import { capasDetras, capasPiel, capasRopa, capaSaludo, capaBrazosAlFrente, capasCabeza, capaManoEnCabeza } from './capas.js';
 import { ensamblarSvg } from './ensamblar.js';
 import { CAMPOS_DESCRIPTIVOS, compactar, contexto, hashCorto } from './elementos-svg.js';
-import { validarPersona } from './validar-persona.js';
+import { dibujarConColores, validarPersona } from './validar-persona.js';
 import { rotarRuta } from '../nucleo/rutas.js';
 export { compactar } from './elementos-svg.js';
 
@@ -45,14 +45,15 @@ export function renderizar(persona, opciones = {}) {
   const prendas = (espalda ? prendasDeEspalda(persona.prendas) : persona.prendas).map((pr) => {
     const f = PLANTILLAS[pr.plantilla];
     if (!f) throw new Error(`Plantilla desconocida: ${pr.plantilla}`);
-    return { ...pr, r: f(M, pr.params ?? {}, pr.colores, ctx) };
+    return { ...pr, r: dibujarConColores(`Prenda «${pr.id ?? pr.plantilla}»`, pr.colores, () => f(M, pr.params ?? {}, pr.colores, ctx)) };
   });
 
   // --- Cabello, barba y tocado ---
   const colorPelo = persona.cabello?.color ?? '#3b2a20';
   const peinado = (PEINADOS[persona.cabello?.estilo] ?? PEINADOS.calvo)(G, colorPelo);
   const barba = (BARBAS[persona.barba?.estilo] ?? BARBAS.ninguna)(G, persona.barba?.color ?? colorPelo).flat();
-  const toc = persona.tocado ? (TOCADOS[persona.tocado.id] ?? TOCADOS.ninguno)(G, persona.tocado.colores) : { atras: [], frente: [] };
+  const { tocado } = persona;
+  const toc = tocado ? dibujarConColores(`Tocado «${tocado.id}»`, tocado.colores, () => (TOCADOS[tocado.id] ?? TOCADOS.ninguno)(G, tocado.colores)) : { atras: [], frente: [] };
 
   const sp = { fill: piel };
   const E = { M, G, persona, piel, espalda, prendas, peinado, barba, toc, girar, giraLista, sp, capa, detalles, figuras, colorPelo };

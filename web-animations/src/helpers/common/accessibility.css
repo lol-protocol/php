@@ -1,6 +1,8 @@
 /* Accesibilidad: Respeto a preferencias de movimiento */
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    /* .motion-requested la pone «Reanudar» (toggles.js): quien pide ver la animación la ve entera. */
+    :root:not(.motion-requested) *, :root:not(.motion-requested) *::before, :root:not(.motion-requested) *::after {
+        animation-delay: 0s !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;

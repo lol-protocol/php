@@ -262,3 +262,35 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 🗃️ `ComandoConBase` (cuatro comandos con su base SQLite propia), `ConCarpetaDeCopias`, `ConEntornoDeAcceso`, `ConMigracionPendiente` (qué pasa con lo ya guardado cuando llega una migración) y `CatalogoGrande`.
 - 🛒 `agregar()` y `verCarrito()` en las pruebas del carrito, y `conUnaOrden()` en las de órdenes.
 - 🧪 Las mismas 1679 pruebas que antes, con las mismas comprobaciones.
+
+## ♻️ Tercera pasada de código repetido: guardianes, topes y carrito
+- 🔐 `ConFormulario::conPost()` (las cuatro acciones del carrito) y `exigirFormularioDelPropietario()` (las colas `/0/3/` y `/0/4/` y la marca de persona viva) en vez de repetir la comprobación en cada una.
+- 🚦 `ConLimites::colaLlena()`: el 429 de «ya hay demasiados esperando», igual en retiro y en solicitud. El de exclusión se queda aparte porque además lo anota en el log.
+- 🧭 `ConPeticion::primerSegmento()` (4 usos) y `tipoDeId()` (3 usos).
+- 🛒 `Carrito\Cambios::ponerCantidad()` contesta ella misma; antes `agregar()` y `actualizar()` repetían el 400 y la vuelta al carrito.
+- 👥 `GrupoController::pagina()`: las tres páginas de un grupo, con su salto si se fusionó en otro.
+- ➖ Los `INSERT` de los historiales no se juntan: `ExclusionRepositoryTest` lee ese código para comprobar que un evento escrito no se toca.
+- 🧪 Sin pruebas nuevas ni cambios de comportamiento: las 1679 pasan en SQLite y PostgreSQL.
+
+## ♻️ Tercera pasada de código repetido: fusiones, formularios y rutas (#1567)
+- 👥 `Fusion\Traspaso`: los pasos que repetían la fusión de personas y la de apellidos. `Sql::contar()`: 15 cuentas de filas; recibe el `FROM …` escrito para que `PrivacidadSinAtajosTest` lo siga viendo.
+- 🔐 `abrir_formulario()`: los 17 formularios POST empiezan con su ficha CSRF; una prueba impide escribir uno a mano. También `parrafo()` y `campo_cantidad()`.
+- 📥 `cuenta/_encabezado.php` y `_lo-enviado.php` (absorbe `_contacto.php`) para las dos colas. `ConfigValidator` se parte por sección, con los mismos mensajes.
+- 🧪 167 páginas, 25 fusiones y 48 usos de `bin/` comparados con `master`: iguales.
+
+## 🎨 Cada variante dice su color y su talla
+- ✨ La tabla de variantes de un producto (`/{id}/` y `/{id}/1/`) muestra el color, con su muestra, y la talla de cada una, con enlace a los demás productos que los tienen. El dato ya estaba en `variante_atributos` y nadie lo leía. `ProductoRepository::variantes()` lo trae en una sola consulta más.
+- ♻️ `muestra_de_color()` reúne el cuadrito que dibujaban dos vistas.
+- 🐞 En un teléfono, todas las páginas eran más anchas que la pantalla (502 px en una de 390) por el buscador del encabezado; también los cuadros de texto y dos tablas. Ahora caben a 360 px; una tabla que no quepa se desplaza sola en su caja (`.tabla`), y hay una prueba de navegador que lo vigila.
+
+## 🏷️ Nombres en español en `Support/Web/` (ronda 16)
+- ♻️ `HostParser`: `parse()` → `analizar()` (y sus claves `host_without_port`/`parts` → `host_sin_puerto`/`partes`), `matchesDomain()` → `dominioQueCoincide()` y `getLocale()` → `idiomaDe()`; las variables internas también.
+- ♻️ `ErrorPage`: `page()` → `pagina()`, `body()` → `cuerpo()` y `NOT_FOUND` → `NO_ENCONTRADA`; `Flash::set()` → `guardar()` y `UrlHelper::escape()` → `escapar()`.
+- ➖ No se renombran `ServiceLocator::getLocale()` ni la función `get_locale()` (otra clase y otro nombre), ni `UrlHelper::esc()`, que repite el de la función `esc()` de las vistas.
+- 🧪 Mismas pruebas antes y después; PHPStan sin errores. Los llamadores (código, vistas, pruebas y documentos) cambian con el nombre.
+
+## 🗃️ `QueryCache` y APM a `_Garbage/` (ronda 17)
+
+- 📦 A pedido de la persona, lo que estaba `@deprecated` pasa a `_Garbage/` con la misma estructura de carpetas: `QueryCache` (`Datos/QueryCache.php` y `Cache/`, 227 LOC) y `APM` (`Operacion/APM.php` y `Apm/`, 270 LOC), con sus pruebas (109 y 91 LOC). Total 697 LOC en 11 archivos.
+- 🧹 Se quita el bloque `APM_*` de `.env.example` (nada lo lee) y se corrigen `README.md`, `00-CONTEXTO_IA.md` y `02-PENDIENTES.md`.
+- 🔙 Para reactivarlos, se devuelven a la misma ruta fuera de `_Garbage/`.

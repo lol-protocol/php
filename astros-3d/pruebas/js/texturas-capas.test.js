@@ -4,7 +4,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { T, ASTROS, ANCHO, ALTO, mediaCanal } = require('./ayudas-texturas.js');
+const { T, ASTROS, ANCHO, ALTO } = require('./ayudas-texturas.js');
 
 test('generarAnillo: alfa entre 0 y 255, con los bordes más transparentes que el centro', () => {
   const anillo = ASTROS.find(a => a.id === 'saturno').textura.anillos;

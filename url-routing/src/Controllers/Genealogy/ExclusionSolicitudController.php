@@ -10,7 +10,6 @@ use App\Controllers\Genealogy\ExclusionSolicitud\Confirmacion;
 use App\Controllers\Genealogy\ExclusionSolicitud\Cupo;
 use App\Controllers\Genealogy\ExclusionSolicitud\ErroresDelFormulario;
 use App\Repositories\Genealogy\ExclusionRepository;
-use App\Support\Nucleo\ServiceLocator;
 
 /**
  * /q/{id}/ — anyone can ask for a persona not to be shown: the person, a direct relative if they died, or a proxy.
@@ -51,8 +50,8 @@ class ExclusionSolicitudController extends BaseController
         }
 
         // The shape of the id, never whether it exists.
-        $id = (string)($params['ruta'][0] ?? '');
-        if (ServiceLocator::getInstance()->getRouter()->typeForId($id) !== 'persona' || $id[0] === '0') {
+        $id = self::primerSegmento($params);
+        if (self::tipoDeId($id) !== 'persona' || $id[0] === '0') {
             return $this->handleNotFound();
         }
 

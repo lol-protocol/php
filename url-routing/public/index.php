@@ -52,7 +52,7 @@ $container = Container::getInstance();
 
 $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
 $site = HostParser::sitio($host);
-$locale = HostParser::getLocale($host);
+$locale = HostParser::idiomaDe($host);
 
 $container->singleton('router', function ($c) use ($site) {
     $router = new Router();
@@ -72,7 +72,7 @@ ServiceLocator::initialize($container, $locale);
 $locator = ServiceLocator::getInstance();
 
 if (!RateLimiter::getInstance()->checkLimit(100, 60)) {
-    echo ErrorPage::body(429, 'Demasiadas solicitudes');
+    echo ErrorPage::cuerpo(429, 'Demasiadas solicitudes');
     exit;
 }
 

@@ -114,12 +114,18 @@ final class Epub
         )));
         $idioma = Libro::idiomaDe(XhtmlAPasajes::unirCortos(array_merge(...$secciones)), $codigoDeclarado);
         $pasajes = [];
+        $anterior = $etiqueta = '';
+        $vistos = [];
         foreach ($secciones as $i => $seccion) {
             foreach ($seccion as $pasaje) {
                 if ($pasaje['capitulo'] === '') {
                     $pasaje['capitulo'] = $idioma->mensaje('seccion', ['n' => (string) ($i + 1)]);
                 }
-                $pasajes[] = $pasaje;
+                if ($pasaje['capitulo'] !== $anterior) {
+                    $anterior = $pasaje['capitulo'];
+                    $etiqueta = Libro::numerarRepetido($anterior, $vistos);
+                }
+                $pasajes[] = ['capitulo' => $etiqueta, 'texto' => $pasaje['texto']];
             }
         }
         $sinTitulo = Libro::nombreLegible(CarpetaDeLibros::sinExtension($nombreDeArchivo), '');

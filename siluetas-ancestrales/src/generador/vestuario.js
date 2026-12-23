@@ -12,7 +12,7 @@ export function armarVestuario(opc, atuendo, azar, { anio, epoca }) {
   const desde = Math.max(atuendo.epoca[0], epoca?.[0] ?? -Infinity), hasta = Math.min(atuendo.epoca[1], epoca?.[1] ?? Infinity);
   const anioPaleta = anio ?? Math.round((desde + hasta) / 2);
   const paletaAtuendo = paletaDeAtuendo(atuendo, azar.hijo('paleta'), anioPaleta);
-  const pal = opc.paleta ?? paletaAtuendo.colores;
+  const pal = opc.paleta ? { ...paletaAtuendo.colores, ...opc.paleta } : paletaAtuendo.colores; // lo que falte sale del atuendo
   const nombresPaleta = opc.paleta ? null : paletaAtuendo.nombres;
   const paletaIds = paletaAtuendo.ids;
   if (!opc.paleta && !opc.prendas) avisos.push(...paletaAtuendo.avisos);
