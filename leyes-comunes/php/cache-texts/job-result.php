@@ -14,6 +14,7 @@ function failedEntry(array $job, string $slug, string $label, array $page, ?arra
     $failed = $page['failure'] !== null;
     $reason = $page['failure'] ?? $page['skip'];
     $run['totals'][$failed ? 'failed' : 'skipped']++;
+    // @deprecated since 2026-12-23: written and never read, the reason is already printed below. Kept as a reference.
     $run['problems'][] = "$label: $reason";
     echo '[' . ($failed ? 'fail' : 'skip') . "] $label  $reason\n";
     return $haveFile

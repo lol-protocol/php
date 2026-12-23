@@ -58,7 +58,8 @@
   box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
 }
 
-/* Suggestions Dropdown */
+/* Suggestions Dropdown
+   @deprecated since 2026-12-23: unused, the search box suggests with the browser's own <datalist>. Kept as a reference. */
 .suggestions-list {
   position: absolute;
   top: 100%;
@@ -201,6 +202,7 @@
   }
 }
 
+/* @deprecated since 2026-12-23: unused, the page shows .empty-state-block (filters.css) instead. Kept as a reference. */
 .data-table tbody tr.empty-state {
   text-align: center;
   color: var(--color-text-muted);
