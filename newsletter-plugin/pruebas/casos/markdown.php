@@ -23,6 +23,7 @@ igual('lineas de un texto vacío', [1 => ''], Markdown::lineas(''));
 igual('sección hasta la siguiente', "x\ny", Markdown::seccion("## 1. Uno\nx\ny\n## 2. Dos\nz", '1.'));
 igual('sección que no existe', '', Markdown::seccion("## 1. Uno\nx", '9.'));
 igual('items numerados', [1, 2], Markdown::itemsNumerados("1. **a**\n2. **b**\n3. sin negrita"));
+igual('antes: con margen, desde el inicio y en la posición 0', ['bc', 'abc', ''], [Markdown::antes('abcd', 3, 2), Markdown::antes('abcd', 3, 9), Markdown::antes('abcd', 0, 9)]);
 prueba('antesMenciona dentro del margen', Markdown::antesMenciona('ver docs/06 punto 5', 14, 'docs/06'));
 prueba('antesMenciona fuera del margen', !Markdown::antesMenciona(str_repeat('x', 200) . 'docs/06' . str_repeat('y', 100), 310, 'docs/06'));
 

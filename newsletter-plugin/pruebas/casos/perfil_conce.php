@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 // Casos del perfil de frecuencia de Conce, con fechas inventadas.
 
-use LolProtocol\NewsletterPlugin\Docs\Patron;
-use LolProtocol\NewsletterPlugin\Docs\Rutas;
 use LolProtocol\NewsletterPlugin\Perfil\PerfilConce;
 
 $ahora = new DateTimeImmutable('2027-03-01T12:00:00Z');
@@ -28,15 +26,15 @@ $trasCambio = new DateTimeImmutable('2027-04-10T12:00:00Z');
 igual('perfil: cambio de hora', PerfilConce::Activo, PerfilConce::segunUltimoLogin($trasCambio->modify('-15 days +1 second')->setTimezone($santiago), $trasCambio));
 
 // El documento manda: los números del código son los de las tablas de docs/01.
-$politicas = reales()->texto(Rutas::D01);
-$hasta = Patron::numeros('/^\| Activo \| Hasta (\d+) días \|/m', $politicas)[0] ?? null;
-$desde = Patron::numeros('/^\| Ocasional \| Entre (\d+) y \d+ días \|/m', $politicas)[0] ?? null;
-$tope = Patron::numeros('/^\| Ocasional \| Entre \d+ y (\d+) días \|/m', $politicas)[0] ?? null;
-$masDe = Patron::numeros('/^\| Latente \| Más de (\d+) días \|/m', $politicas)[0] ?? null;
-igual('docs/01: cortes', [14, 15, 90, 90], [$hasta, $desde, $tope, $masDe]);
+igual('docs/01: cortes', [[14], [15], [90], [90]], array_map(enPoliticas(...), [
+    '/^\| Activo \| Hasta (\d+) días \|/m',
+    '/^\| Ocasional \| Entre (\d+) y \d+ días \|/m',
+    '/^\| Ocasional \| Entre \d+ y (\d+) días \|/m',
+    '/^\| Latente \| Más de (\d+) días \|/m',
+]));
 foreach (PerfilConce::cases() as $caso) {
-    $enDocumento = Patron::numeros("/^\\| {$caso->name} \\|.*\\| (\\d+) días \\|$/m", $politicas);
+    $enDocumento = enPoliticas("/^\\| {$caso->name} \\|.*\\| (\\d+) días \\|$/m");
     igual("docs/01: intervalo de {$caso->value}", $enDocumento, [$caso->intervaloDias()]);
     igual("intervalo efectivo de {$caso->value}", max($caso->intervaloDias(), PerfilConce::INTERVALO_MINIMO_DIAS), $caso->intervaloEfectivoDias());
 }
-igual('docs/01: intervalo mínimo', [PerfilConce::INTERVALO_MINIMO_DIAS], Patron::numeros('/^\| Intervalo mínimo entre envíos \|.*\| (\d+) días \|$/m', $politicas));
+igual('docs/01: intervalo mínimo', [PerfilConce::INTERVALO_MINIMO_DIAS], enPoliticas('/^\| Intervalo mínimo entre envíos \|.*\| (\d+) días \|$/m'));
