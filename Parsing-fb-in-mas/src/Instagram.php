@@ -29,13 +29,13 @@ final class Instagram extends Analizador
     protected function extraer(array $d, ?string $url): array
     {
         // «Ana Ejemplo (@ana.ejemplo) • Fotos y videos de Instagram»
-        [$nombre, $usuario] = self::nombreYUsuario($d['meta']['og:title'] ?? ($d['titulo'] ?? null));
+        [$nombre, $usuario] = self::nombreYUsuario(self::titulo($d));
         $usuario ??= $this->usuarioDeRuta($url);
 
         // «1,234 Followers, 56 Following, 78 Posts - Ana (@ana) on Instagram: "la biografía"».
         // Los contadores de seguidores no se guardan: solo la biografía, si viene.
         $descripcion = null;
-        $texto = $d['meta']['og:description'] ?? null;
+        $texto = self::descripcion($d);
         if ($texto !== null
             && preg_match('/(?:on|en) Instagram:\s*[“"«](.*)[”"»]\s*$/su', $texto, $m) === 1) {
             $descripcion = $m[1];

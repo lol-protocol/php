@@ -15,7 +15,7 @@ function piezaDeJuego(array $categorias, array $frase): string
     $vistas = [];
     foreach (piezasDeFrase($categorias, $frase['id'], $frase['texto'], $frase['palabras']) as $pieza) {
         if ($pieza['categoria'] === null) {
-            $cuerpo .= nl2br(escaparHtml($pieza['texto']), false);
+            $cuerpo .= htmlConSaltos($pieza['texto']);
             continue;
         }
         if ($pieza['codigo'] === 'PUNCT') {
@@ -53,6 +53,8 @@ function paginaDemoDelJuego(string $css, string $js, array $fragmentos): string
         throw new RuntimeException('web/juego.js no puede contener «</script».');
     }
     $figuras = implode("\n", $fragmentos);
+    $tintaClara = TINTA_CLARA;
+    $tintaOscura = TINTA_OSCURA;
     return <<<HTML
 <!doctype html>
 <html lang="es">
@@ -63,8 +65,8 @@ function paginaDemoDelJuego(string $css, string $js, array $fragmentos): string
 <title>Adivina la categoría</title>
 <!-- Generado por citas-pos/bin/render.php. No editar a mano. -->
 <style>
-body { margin: 0; padding: 24px 16px 48px; font-family: system-ui, sans-serif; background: #d9d9de; color: #1d1d22; }
-@media (prefers-color-scheme: dark) { body { background: #0c0c10; color: #ececf1; } }
+body { margin: 0; padding: 24px 16px 48px; font-family: system-ui, sans-serif; background: #d9d9de; color: $tintaClara; }
+@media (prefers-color-scheme: dark) { body { background: #0c0c10; color: $tintaOscura; } }
 main { max-width: 52rem; margin: 0 auto; display: grid; gap: 20px; }
 h1 { font-size: 1.4rem; margin: 0; }
 .nota { margin: 0; font-size: 0.875rem; opacity: 0.8; }

@@ -4,13 +4,21 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 /**
  * Port de src/Texto/Lineas.php: lo que se repetía en cada lector de archivos de texto de datos/: partir en líneas, saltar
  * las vacías y los comentarios, y partir cada línea en campos por tabuladores.
  */
 public final class Lineas {
+    private static final Pattern ESPACIOS_DE_LOS_LADOS = Pattern.compile("^[\\p{Z}\\p{Cc}]+|[\\p{Z}\\p{Cc}]+\\z");
+
     private Lineas() {
+    }
+
+    /** El texto sin los espacios de los lados, también los de Unicode, como «　» en chino y japonés (ver Lineas.php). */
+    public static String recortar(String texto) {
+        return ESPACIOS_DE_LOS_LADOS.matcher(texto).replaceAll("");
     }
 
     /** Las líneas de un texto, con cualquier salto de línea (CRLF, LF o CR). */
@@ -22,7 +30,7 @@ public final class Lineas {
     public static List<String> utiles(String texto) {
         List<String> utiles = new ArrayList<>();
         for (String linea : de(texto)) {
-            String sinSangria = linea.stripLeading();
+            String sinSangria = recortar(linea);
             if (!sinSangria.isEmpty() && sinSangria.charAt(0) != '#') {
                 utiles.add(linea);
             }

@@ -23,9 +23,9 @@ final class Londres
      */
     public function muertesLondres(int $anio): ?array
     {
-        $m = $this->tablas->londres()[$anio] ?? null;
+        $muertes = $this->tablas->londres()[$anio] ?? null;
 
-        return $m === null ? null : ['totales' => $m[0], 'viruela' => $m[1]];
+        return $muertes === null ? null : ['totales' => $muertes[0], 'viruela' => $muertes[1]];
     }
 
     /**
@@ -34,16 +34,7 @@ final class Londres
     public function excesoDeMuertesLondres(int $anio, int $ventana = 5): ?float
     {
         $serie = $this->tablas->londres();
-        if (!isset($serie[$anio])) {
-            return null;
-        }
-        $vecinos = [];
-        for ($a = $anio - $ventana; $a <= $anio + $ventana; $a++) {
-            if ($a !== $anio && isset($serie[$a])) {
-                $vecinos[] = $serie[$a][0];
-            }
-        }
 
-        return Vecinos::exceso($serie[$anio][0], $vecinos);
+        return Vecinos::excesoEnVentana(fn (int $a): ?int => $serie[$a][0] ?? null, $anio, $ventana);
     }
 }

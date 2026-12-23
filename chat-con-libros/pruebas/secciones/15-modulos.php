@@ -53,7 +53,7 @@ comprobar('Intenciones: qué se pregunta (por qué, quién, dónde)', Intencione
 $texto = TextoPlano::leer("Título: Un cuento\nAutor: Ana\n\nCapítulo 1\n\nHabía una vez un reloj.\n\n# Fin\n\nY ya.");
 comprobar('TextoPlano: título, autor y capítulos', $texto->titulo === 'Un cuento' && $texto->autor === 'Ana' && $texto->pasajes[0]['capitulo'] === 'Capítulo 1' && $texto->pasajes[1]['capitulo'] === 'Fin');
 comprobar('TextoPlano: una línea que abre capítulo, en cualquier idioma', TextoPlano::abreCapituloEnCualquierIdioma('Chapter 3') && TextoPlano::abreCapituloEnCualquierIdioma('第一章') && !TextoPlano::abreCapituloEnCualquierIdioma('Una frase.'));
-$pasajes = XhtmlAPasajes::pasajes('<html><body><h2>Uno</h2><p>Hola.</p><p>Adiós.</p></body></html>', null, 1);
+$pasajes = XhtmlAPasajes::pasajes('<html><body><h2>Uno</h2><p>Hola.</p><p>Adiós.</p></body></html>', null);
 comprobar('XhtmlAPasajes: el encabezado abre capítulo y cada párrafo es un pasaje', count($pasajes) === 2 && $pasajes[0]['capitulo'] === 'Uno' && $pasajes[1]['texto'] === 'Adiós.');
 $unidos = XhtmlAPasajes::unirCortos([['capitulo' => 'A', 'texto' => 'Uno.'], ['capitulo' => 'A', 'texto' => 'Dos.'], ['capitulo' => 'B', 'texto' => 'Tres.']]);
 comprobar('XhtmlAPasajes: los pasajes cortos de un capítulo se unen, y no con los de otro', count($unidos) === 2 && $unidos[0]['texto'] === 'Uno. Dos.');
@@ -61,8 +61,8 @@ comprobar('XhtmlAPasajes: los pasajes cortos de un capítulo se unen, y no con l
 // Búsqueda y conversación: PreparadorDeTerminos, BuscadorDePasajes, RespuestasDeReglas
 $libroDePrueba = TextoPlano::leer("Título: Prueba\nAutor: Ana\n\n# Uno\n\nEl relojero abrió la tienda.\n\n# Dos\n\nLa carta llegó por la noche.");
 $preparado = PreparadorDeTerminos::preparar($libroDePrueba, $libroDePrueba->pasajes, $es, \ChatLibros\Busqueda\AjustesDeBusqueda::paraLibro($libroDePrueba), null);
-comprobar('PreparadorDeTerminos: términos por unidad y temas', count($preparado['texto']) === 2 && $preparado['temas'] !== []);
-$buscador = new BuscadorDePasajes(new Indice($preparado['indice']), null, $libroDePrueba->pasajes, 0.10, 5);
+comprobar('PreparadorDeTerminos: términos por unidad y temas', $preparado['indice']->datos()->pasajes() === 2 && $preparado['temas'] !== []);
+$buscador = new BuscadorDePasajes($preparado['indice'], null, $libroDePrueba->pasajes, 0.10, 5);
 $citas = $buscador->buscar($es->terminos('relojero'), 2);
 comprobar('BuscadorDePasajes: devuelve el pasaje que más se parece, con su capítulo', $citas !== [] && $citas[0]['capitulo'] === 'Uno');
 comprobar('BuscadorDePasajes: no devuelve lo que no pasa el umbral', $buscador->buscar($es->terminos('submarino'), 2) === []);
@@ -128,7 +128,7 @@ $copias->guardar('a', '{"x":1}');
 comprobar('CarpetaDeCopias: lo que se guarda se lee, y lo que no está es null', $copias->leer('a') === '{"x":1}' && $copias->leer('b') === null);
 $copias->guardar('b', '{}');
 $copias->guardar('c', '{}');
-comprobar('CarpetaDeCopias: se queda con las más nuevas y nunca borra la que acaba de guardar', $copias->leer('c') === '{}' && count(glob("$carpetaCopias/c/*.json") ?: []) <= 2);
+comprobar('CarpetaDeCopias: se queda con las más nuevas y nunca borra la que acaba de guardar', $copias->leer('c') === '{}' && count(glob("$carpetaCopias/c/*.copia") ?: []) <= 2);
 $vectores = GeneradorDeVectores::archivos(Rutas::raiz());
 comprobar('GeneradorDeVectores: los cinco archivos de vectores, con su encabezado', array_keys($vectores) === ['pruebas/datos/vectores.tsv', 'pruebas/datos/vectores-idiomas.tsv', 'pruebas/datos/vectores-libros.tsv', 'pruebas/datos/vectores-cruzados.tsv', 'pruebas/datos/vectores-largo.tsv']
     && str_starts_with($vectores['pruebas/datos/vectores.tsv'], '# consulta'));
@@ -137,3 +137,32 @@ $capCorrectos = Aciertos::capitulosCorrectos($libroDePrueba, ['relojero'], $es);
 comprobar('Aciertos: los capítulos que traen la respuesta', $capCorrectos === ['Uno']);
 comprobar('Mayusculas::inicial pone en mayúscula solo la primera letra (con acentos), y el vacío sigue vacío',
     Mayusculas::inicial('élan vital') === 'Élan vital' && Mayusculas::inicial('ñandú') === 'Ñandú' && Mayusculas::inicial('ya Está') === 'Ya Está' && Mayusculas::inicial('') === '');
+
+// Errores que ya pasaron: que no vuelvan
+$carpetaRota = carpeta_temporal('tabla-rota');
+file_put_contents("$carpetaRota/bueno.txt", "Título: Bueno\n\nHola mundo.\n");
+file_put_contents("$carpetaRota/malo.txt", "Título: Malo\n\nHola mundo.\n");
+$errorDeTabla = static function (string $json) use ($carpetaRota): string {
+    file_put_contents("$carpetaRota/malo.modernizar.json", $json);
+    try {
+        new \ChatLibros\Estilo\Modernizador("$carpetaRota/malo.modernizar.json");
+    } catch (\RuntimeException $e) {
+        return $e->getMessage();
+    }
+    return '';
+};
+comprobar('Modernizador: una tabla que no es JSON, o con otra forma, falla con un mensaje que nombra el archivo',
+    str_contains($errorDeTabla('{"palabras": {"mesmo": 3}}'), 'malo.modernizar.json') && str_contains($errorDeTabla('{"palabras": "x"}'), 'malo.modernizar.json')
+    && str_contains($errorDeTabla('{roto'), 'malo.modernizar.json') && $errorDeTabla('{}') === '');
+$errorDeTabla('{roto');
+$listaRota = ListaDeLibros::armar(new \ChatLibros\Libros\Biblioteca($carpetaRota, ['.']), true)['libros'];
+comprobar('ListaDeLibros: una tabla de modernización rota no tumba la lista: solo ese libro sale con su motivo',
+    count($listaRota) === 2 && !isset($listaRota[0]['error']) && str_contains($listaRota[1]['error'] ?? '', 'modernizar.json'));
+comprobar('Idioma::enumerar usa la coma y la «y» de cada idioma, sin espacios en chino', $es->enumerar([]) === '' && $es->enumerar(['A']) === 'A'
+    && $es->enumerar(['A', 'B']) === 'A y B' && $es->enumerar(['A', 'B', 'C']) === 'A, B y C' && Idioma::cargar('zh')->enumerar(['甲', '乙', '丙']) === '甲、乙和丙');
+comprobar('CarpetaDeLibros::sinExtension quita solo .txt y .epub', \ChatLibros\Libros\CarpetaDeLibros::sinExtension('a/Libro.EPUB') === 'a/Libro'
+    && \ChatLibros\Libros\CarpetaDeLibros::sinExtension('v1.2.txt') === 'v1.2' && \ChatLibros\Libros\CarpetaDeLibros::sinExtension('notas.md') === 'notas.md');
+$appJs = (string) file_get_contents(Rutas::raiz() . '/web/app.js');
+comprobar('web/app.js usa los mismos topes de historial que valida el servidor',
+    str_contains($appJs, 'const MAX_TURNOS = ' . \ChatLibros\Chat\Dialogo::MAX_HISTORIAL . ';')
+    && str_contains($appJs, 'const MAX_TURNO = ' . \ChatLibros\Web\HistorialDelCliente::MAX_TURNO . ';'));

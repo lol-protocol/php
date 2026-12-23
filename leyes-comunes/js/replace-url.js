@@ -3,7 +3,7 @@
 // sources (source_urls.csv, where each URL is stored once). A dead link used to mean editing the same URL by hand in several rows of two files.
 // What differs between the two projects, their own ./lib/dataset.js and the name of the URL column, is passed in.
 
-import { isHttpUrl, isPrivateHost } from "./dataset.js";
+import { isPublicUrl } from "./dataset.js";
 import { cliArgs } from "./cli-args.js";
 
 /** Replaces `from` by `to` in the URL column of the master and in the url column of the field sources. */
@@ -11,15 +11,16 @@ export function replaceUrl({ dataset, urlField, from, to, write = true }) {
   const { COLUMNS, MASTER_CSV, loadMaster, loadSources, writeCsv, writeSources } = dataset;
   if (!from || !to) throw new Error("both the old and the new URL are required");
   if (from === to) throw new Error("the old and the new URL are the same");
-  if (!isHttpUrl(to) || isPrivateHost(to)) throw new Error(`the new URL must be a public http(s) URL, got ${JSON.stringify(to)}`);
+  if (!isPublicUrl(to)) throw new Error(`the new URL must be a public http(s) URL, got ${JSON.stringify(to)}`);
 
   const { records } = loadMaster(MASTER_CSV);
   const side = loadSources(MASTER_CSV);
 
   let master = 0;
   for (const record of records) {
-    if ((record[urlField] ?? "").includes(from)) {
-      record[urlField] = record[urlField].split(from).join(to);
+    // The whole value: as a substring, "https://a.gov/" would also rewrite "https://a.gov/law".
+    if (record[urlField] === from) {
+      record[urlField] = to;
       master++;
     }
   }
@@ -39,13 +40,12 @@ export function replaceUrl({ dataset, urlField, from, to, write = true }) {
 /** main() bound to one project: `replace-url <old> <new>`. */
 export function createReplaceUrl({ dataset, urlField }) {
   function main(argv = process.argv.slice(2)) {
-    const { positional: [from, to], has } = cliArgs(argv);
+    const { positional: [from, to], has, dry } = cliArgs(argv);
     if (!from || !to || has("help")) {
       console.log("Usage: npm run replace-url -- <old URL> <new URL> [--dry]");
       console.log("Swaps the URL in the master CSV and in field_sources.csv; then run `npm run build` and `npm run changes`.");
       return from && to ? 0 : 2;
     }
-    const dry = has("dry");
     const { master, sources } = replaceUrl({ dataset, urlField, from, to, write: !dry });
     console.log(`${dry ? "Would replace" : "Replaced"} ${master} row(s) of the master CSV (${urlField}) and ${sources} field source(s).`);
     if (!master && !sources) {

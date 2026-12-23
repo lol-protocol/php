@@ -25,7 +25,7 @@ def resolver_k(q5, e0, sexo="T"):
 
 
 def perfil(q5_por_mil, e0, sexo="T"):
-    """(l, e): proporción de sobrevivientes y esperanza restante en los 24 grupos de edad (l(0) = 1) para esa mortalidad
+    """(lx, e): proporción de sobrevivientes y esperanza restante en los 24 grupos de edad (lx(0) = 1) para esa mortalidad
     de 0 a 5 años (por mil) y esa esperanza al nacer, o None si el modelo no puede cuadrarlas."""
     q5 = q5_por_mil / 1000.0
     if not 0 < q5 < 1:
@@ -41,5 +41,5 @@ def esperanzas_por_edad(q5_por_mil, e0, edades, sexo="T"):
     resultado = perfil(q5_por_mil, e0, sexo)
     if resultado is None:
         return None
-    l, e = resultado
-    return {edad: (e[EDADES.index(edad)], l[EDADES.index(edad)]) for edad in edades}
+    lx, e = resultado
+    return {edad: (e[EDADES.index(edad)], lx[EDADES.index(edad)]) for edad in edades}

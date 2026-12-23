@@ -22,6 +22,8 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use App\Nucleo\Argumentos;
+use App\Respaldo\TamanoDeRespaldo;
 use App\Nucleo\Config;
 use App\Respaldo\RespaldoDeLaBase;
 use App\Respaldo\RespaldoFallido;
@@ -35,23 +37,9 @@ Uso:
 
 TEXTO;
 
-// A mano y no con getopt(): getopt ignora en silencio "--carpeta=" (vacio, p. ej. de una variable de shell sin
-// definir) y el respaldo terminaria en la carpeta por defecto sin que nadie lo note.
-$valores = ['carpeta' => null, 'dias' => null];
-foreach (array_slice($_SERVER['argv'] ?? [], 1) as $argumento) {
-    if ($argumento === '--ayuda') {
-        echo USO;
-        exit(0);
-    }
-    if (preg_match('/^--(carpeta|dias)=(.+)$/s', $argumento, $m) !== 1 || $valores[$m[1]] !== null) {
-        fwrite(STDERR, "Argumento desconocido, repetido o sin valor: {$argumento}\n\n" . USO);
-        exit(2);
-    }
-    $valores[$m[1]] = $m[2];
-}
-
-$carpeta = $valores['carpeta'] ?? Config::variable('RESPALDOS_CARPETA', dirname(__DIR__) . '/datos/dinamicos/respaldos');
-$dias = $valores['dias'] ?? (string) RespaldoDeLaBase::DIAS_POR_DEFECTO;
+$opciones = Argumentos::oSalir(USO, [], ['--carpeta', '--dias']);
+$carpeta = $opciones['--carpeta'] ?? Config::variable('RESPALDOS_CARPETA', dirname(__DIR__) . '/datos/dinamicos/respaldos');
+$dias = $opciones['--dias'] ?? (string) RespaldoDeLaBase::DIAS_POR_DEFECTO;
 if (preg_match('/^[1-9]\d{0,3}$/', $dias) !== 1) {
     fwrite(STDERR, "--dias es un número de días de 1 en adelante.\n\n" . USO);
     exit(2);
@@ -64,7 +52,7 @@ try {
     exit(1);
 }
 
-printf("Respaldo hecho: %s (%s)\n", $resultado['archivo'], RespaldoDeLaBase::tamanio($resultado['bytes']));
+printf("Respaldo hecho: %s (%s)\n", $resultado['archivo'], TamanoDeRespaldo::legible($resultado['bytes']));
 if ($resultado['eliminados'] !== []) {
     printf("Borrados por viejos (más de %d días): %s\n", (int) $dias, implode(', ', $resultado['eliminados']));
 }

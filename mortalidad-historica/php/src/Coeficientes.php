@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace MortalidadHistorica;
 
-use InvalidArgumentException;
 use RuntimeException;
 
 require_once __DIR__ . '/Csv.php';
+require_once __DIR__ . '/Esperanza.php';
 
 /**
  * Los coeficientes del modelo log-cuadrático, leídos de datos/modelo_logcuadratico.csv (coeficientes() de modelo.py).
@@ -28,9 +28,7 @@ final class Coeficientes
      */
     public function de(string $sexo): array
     {
-        if (!in_array($sexo, Modelo::SEXOS, true)) {
-            throw new InvalidArgumentException("sexo «{$sexo}»: debe ser uno de " . implode(', ', Modelo::SEXOS));
-        }
+        Esperanza::comprobarSexo($sexo);
         if (isset($this->porSexo[$sexo])) {
             return $this->porSexo[$sexo];
         }

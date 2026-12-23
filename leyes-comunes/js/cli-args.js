@@ -3,7 +3,7 @@
 
 /**
  * Lectura suelta de `argv`.
- * @returns {{positional: string[], option: (name: string) => string | undefined, list: (name: string) => string[], has: (flag: string) => boolean}}
+ * @returns {{positional: string[], option: (name: string) => string | undefined, list: (name: string) => string[], has: (flag: string) => boolean, dry: boolean}}
  */
 export function cliArgs(argv) {
   const positional = argv.filter((a) => !a.startsWith("--"));
@@ -11,7 +11,9 @@ export function cliArgs(argv) {
   /** `--only=us, CA` → ["us", "ca"] (en minúsculas, sin vacíos). */
   const list = (name) => splitList(option(name));
   const has = (flag) => argv.includes(`--${flag}`);
-  return { positional, option, list, has };
+  /** Solo contar o informar, sin escribir. Vale `--dry-run`, como en cache-texts: ignorarla escribía los archivos. */
+  const dry = has("dry") || has("dry-run");
+  return { positional, option, list, has, dry };
 }
 
 /** `"us, CA,,"` → ["us", "ca"]; sin valor, []. */

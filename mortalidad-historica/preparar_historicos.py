@@ -9,15 +9,23 @@ def _columna(fila, prefijo):
     return next(c for c in fila if c.startswith(prefijo))
 
 
+def _serie_de_owid(ruta, columnas, convertir, fuente):
+    """Las filas [año, *valores, "verificado", fuente] de un CSV de OWID, ordenadas.
+
+    `columnas` son los prefijos de las columnas que se leen y `convertir` pasa el texto de cada una al valor que se
+    guarda; se saltan los años en que falta alguna."""
+    filas = []
+    for fila in leer_csv(ruta)[1]:
+        textos = [fila[_columna(fila, prefijo)] for prefijo in columnas]
+        if "" in textos:
+            continue
+        filas.append([int(fila["Year"]), *(convertir(texto) for texto in textos), "verificado", fuente])
+    return sorted(filas)
+
+
 def construir_londres(ruta):
     """Las filas de londres_muertes.csv: [año, muertes totales, muertes por viruela, estado, fuente]."""
-    filas = []
-    for f in leer_csv(ruta)[1]:
-        viruela, totales = f[_columna(f, "Deaths from Smallpox")], f[_columna(f, "Deaths from all causes")]
-        if viruela == "" or totales == "":
-            continue
-        filas.append([int(f["Year"]), int(float(totales)), int(float(viruela)), "verificado", FUENTE_LONDRES])
-    return sorted(filas)
+    return _serie_de_owid(ruta, ("Deaths from all causes", "Deaths from Smallpox"), lambda texto: int(float(texto)), FUENTE_LONDRES)
 
 
 def construir_inglaterra(ruta):
@@ -25,18 +33,12 @@ def construir_inglaterra(ruta):
 
     Hasta 1861 la fuente (Wrigley y Schofield) da quinquenios, y el año de cada fila es el primero del quinquenio;
     desde 1862 son anuales (Mitchell) y, desde 2004, de la ONS del Reino Unido."""
-    filas = []
-    for f in leer_csv(ruta)[1]:
-        natalidad, mortalidad = f[_columna(f, "Crude Birth Rate")], f[_columna(f, "Crude Death Rate")]
-        if natalidad == "" or mortalidad == "":
-            continue
-        filas.append([int(f["Year"]), f"{float(natalidad):g}", f"{float(mortalidad):g}", "verificado", FUENTE_INGLATERRA])
-    return sorted(filas)
+    return _serie_de_owid(ruta, ("Crude Birth Rate", "Crude Death Rate"), lambda texto: f"{float(texto):g}", FUENTE_INGLATERRA)
 
 
 def construir_paises(ruta):
     """Las filas de paises.csv: [código, nombre, región], de Listado-paises/paises.csv."""
-    return sorted([f["codigo"], f["pais"], f["region"]] for f in leer_csv(ruta)[1])
+    return sorted([fila["codigo"], fila["pais"], fila["region"]] for fila in leer_csv(ruta)[1])
 
 
 def comprobar_colera(ruta, epidemias):
@@ -45,14 +47,14 @@ def comprobar_colera(ruta, epidemias):
     `epidemias` son las filas de epidemias.csv; las que traen la fuente `thomas-2015-owid` deben tener como
     muertes mínimas y máximas el valor de la serie en su último año (el de 1832 suma el brote de 1831-1832).
     """
-    serie = {int(f["Year"]): int(float(f["Cholera deaths"])) for f in leer_csv(ruta)[1]}
-    for f in epidemias:
-        if f["fuente"] != FUENTE_COLERA:
+    serie = {int(fila["Year"]): int(float(fila["Cholera deaths"])) for fila in leer_csv(ruta)[1]}
+    for fila in epidemias:
+        if fila["fuente"] != FUENTE_COLERA:
             continue
-        esperado = serie.get(int(f["hasta"]))
-        if esperado is None or f["muertes_min"] != str(esperado) or f["muertes_max"] != str(esperado):
-            raise SystemExit(f"epidemias.csv: {f['id']} dice {f['muertes_min']}-{f['muertes_max']} muertes y la "
-                             f"fuente dice {esperado} en {f['hasta']}")
+        esperado = serie.get(int(fila["hasta"]))
+        if esperado is None or fila["muertes_min"] != str(esperado) or fila["muertes_max"] != str(esperado):
+            raise SystemExit(f"epidemias.csv: {fila['id']} dice {fila['muertes_min']}-{fila['muertes_max']} muertes y la "
+                             f"fuente dice {esperado} en {fila['hasta']}")
 
 
 def omim_de_mondo(ruta):
@@ -78,10 +80,10 @@ def omim_de_mondo(ruta):
 def comprobar_omim(ruta, hereditarias):
     """Falla si el código OMIM de una enfermedad hereditaria no es un xref de su término MONDO (o este es obsoleto)."""
     mondo = omim_de_mondo(ruta)
-    for f in hereditarias:
-        if not f["omim"]:
+    for fila in hereditarias:
+        if not fila["omim"]:
             continue
-        omim, obsoleto = mondo.get(f["mondo"], ([], False))
-        if f["omim"] not in omim or obsoleto:
-            raise SystemExit(f"hereditarias.csv: {f['id']}: OMIM {f['omim']} no es un xref de {f['mondo']} en MONDO"
+        omim, obsoleto = mondo.get(fila["mondo"], ([], False))
+        if fila["omim"] not in omim or obsoleto:
+            raise SystemExit(f"hereditarias.csv: {fila['id']}: OMIM {fila['omim']} no es un xref de {fila['mondo']} en MONDO"
                              + (" (término obsoleto)" if obsoleto else ""))

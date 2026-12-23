@@ -17,16 +17,14 @@ require __DIR__ . '/../src/cargar.php';
 
 use ChatLibros\Consola\Consola;
 use ChatLibros\Manifiesto\TablaDelManifiesto;
+use ChatLibros\Rutas;
 
-foreach (array_slice($argv, 1) as $argumento) {
-    if ($argumento !== '--comprobar') {
-        Consola::fallar("Argumento desconocido: $argumento\nuso: php bin/manifiesto.php [--comprobar]", 2);
-    }
-}
+Consola::soloOpciones($argv, ['--comprobar'], 'uso: php bin/manifiesto.php [--comprobar]');
 
-$raiz = dirname(__DIR__);
+$raiz = Rutas::raiz();
 $guardado = $raiz . '/manifiesto.tsv';
 $nuevo = TablaDelManifiesto::tabla($raiz, $guardado);
+$filas = substr_count($nuevo, "\n") - 1;
 
 if (in_array('--comprobar', $argv, true)) {
     if (!is_file($guardado)) {
@@ -38,10 +36,9 @@ if (in_array('--comprobar', $argv, true)) {
     if ($nuevo !== file_get_contents($guardado)) {
         Consola::fallar('manifiesto.tsv no está al día con los archivos: corre  php bin/manifiesto.php  y sube lo que cambie.');
     }
-    $n = substr_count($nuevo, "\n") - 1;
-    echo "manifiesto.tsv al día ({$n} filas).\n";
+    echo "manifiesto.tsv al día ($filas filas).\n";
     exit(0);
 }
 
-file_put_contents($guardado, $nuevo);
-echo 'manifiesto.tsv escrito (' . (substr_count($nuevo, "\n") - 1) . " filas).\n";
+Consola::escribir($guardado, $nuevo);
+echo "manifiesto.tsv escrito ($filas filas).\n";

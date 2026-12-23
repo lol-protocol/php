@@ -12,21 +12,8 @@ final class Intenciones
      */
     public static function de(Idioma $idioma, string $pregunta): ?string
     {
-        $q = trim((string) preg_replace('/[^\p{L}\p{M}\p{N}]+/u', ' ', $idioma->normalizar($pregunta)));
-        if ($q === '') {
-            return null;
-        }
-        $cjk = $idioma->escritura === 'cjk';
-        $texto = $cjk ? str_replace(' ', '', $q) : " $q ";
-        $coincide = static function (string $clave, bool $alInicio) use ($texto, $cjk, $idioma): bool {
-            foreach ($idioma->frases($clave) as $frase) {
-                $f = $cjk ? str_replace(' ', '', $frase) : " $frase ";
-                if ($alInicio ? str_starts_with($texto, $f) : str_contains($texto, $f)) {
-                    return true;
-                }
-            }
-            return false;
-        };
+        $texto = self::comparable($idioma, self::soloPalabras($idioma, $pregunta));
+        $coincide = static fn (string $clave, bool $alInicio): bool => self::coincide($idioma, $clave, $texto, $alInicio);
         return match (true) {
             $coincide('intencion.saludo.inicio', true) => 'saludo',
             $coincide('intencion.ayuda.contiene', false) => 'ayuda',
@@ -43,16 +30,36 @@ final class Intenciones
      */
     public static function tipo(Idioma $idioma, string $pregunta): string
     {
-        $q = trim((string) preg_replace('/[^\p{L}\p{M}\p{N}]+/u', ' ', $idioma->normalizar($pregunta)));
-        $cjk = $idioma->escritura === 'cjk';
-        $texto = $cjk ? str_replace(' ', '', $q) : " $q ";
+        $texto = self::comparable($idioma, self::soloPalabras($idioma, $pregunta));
         foreach (['por-que', 'quien', 'donde'] as $tipo) {
-            foreach ($idioma->frases("intencion.$tipo.contiene") as $frase) {
-                if (str_contains($texto, $cjk ? str_replace(' ', '', $frase) : " $frase ")) {
-                    return $tipo;
-                }
+            if (self::coincide($idioma, "intencion.$tipo.contiene", $texto, false)) {
+                return $tipo;
             }
         }
         return 'defecto';
+    }
+
+    /** Si el texto (ver comparable) empieza por alguna de las frases de la clave, o la contiene. */
+    private static function coincide(Idioma $idioma, string $clave, string $texto, bool $alInicio): bool
+    {
+        foreach ($idioma->frases($clave) as $frase) {
+            $buscada = self::comparable($idioma, $frase);
+            if ($alInicio ? str_starts_with($texto, $buscada) : str_contains($texto, $buscada)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** La pregunta normalizada, sin signos y con un solo espacio entre palabras. */
+    private static function soloPalabras(Idioma $idioma, string $pregunta): string
+    {
+        return trim((string) preg_replace('/[^\p{L}\p{M}\p{N}]+/u', ' ', $idioma->normalizar($pregunta)));
+    }
+
+    /** Con un espacio a cada lado, para no acertar a media palabra; en chino y japonés, sin espacios. */
+    private static function comparable(Idioma $idioma, string $texto): string
+    {
+        return $idioma->escritura === 'cjk' ? str_replace(' ', '', $texto) : " $texto ";
     }
 }

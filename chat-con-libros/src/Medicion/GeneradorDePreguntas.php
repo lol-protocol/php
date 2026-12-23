@@ -43,7 +43,7 @@ final class GeneradorDePreguntas
 
     public function __construct(private readonly Libro $libro, int $semilla = 1)
     {
-        $this->estado = $semilla === 0 ? 0x9E3779B9 : $semilla & 0x7FFFFFFF;
+        $this->estado = ($semilla & 0x7FFFFFFF) ?: 0x9E3779B9; // con estado 0, xorshift da siempre 0
         $this->idioma = Idioma::cargar($libro->idioma);
         $capitulos = [];
         foreach ($libro->pasajes as $pasaje) {
@@ -59,14 +59,14 @@ final class GeneradorDePreguntas
     /**
      * @param int $ruido palabras corrientes del libro (en tres capítulos o más) que se suman a cada pregunta aunque no estén en
      *        el pasaje: así la pregunta ya no comparte todo su vocabulario con la respuesta, como pasa con una pregunta de verdad
-     * @return list<array{pregunta:string, claves:list<string>}> hasta $n preguntas con respuesta (menos si el libro no da para tantas)
+     * @return list<array{pregunta:string, claves:list<string>}> hasta $cantidad preguntas con respuesta (menos si el libro no da para tantas)
      */
-    public function conRespuesta(int $n, int $ruido = 0): array
+    public function conRespuesta(int $cantidad, int $ruido = 0): array
     {
         $comunes = [];
         if ($ruido > 0) {
             foreach ($this->capitulosPorPalabra as $palabra => $en) {
-                if ($en >= self::MIN_CAPITULOS_DEL_RUIDO && mb_strlen((string) $palabra) >= 4) {
+                if ($en >= self::MIN_CAPITULOS_DEL_RUIDO && mb_strlen((string) $palabra) >= self::minimoDeLetras($this->idioma)) {
                     $comunes[] = (string) $palabra;
                 }
             }
@@ -75,7 +75,7 @@ final class GeneradorDePreguntas
         $orden = $this->barajar(array_keys($this->libro->pasajes));
         $preguntas = [];
         foreach ($orden as $i) {
-            if (count($preguntas) >= $n) {
+            if (count($preguntas) >= $cantidad) {
                 break;
             }
             $pregunta = $this->deUnPasaje($this->libro->pasajes[$i]['texto']);
@@ -94,15 +94,15 @@ final class GeneradorDePreguntas
     }
 
     /**
-     * @return list<string> hasta $n preguntas que este libro no puede responder: palabras de $otro que no están en él
+     * @return list<string> hasta $cantidad preguntas que este libro no puede responder: palabras de $otro que no están en él
      */
-    public function sinRespuesta(Libro $otro, int $n): array
+    public function sinRespuesta(Libro $otro, int $cantidad): array
     {
         $idiomaOtro = Idioma::cargar($otro->idioma);
         $ajenas = [];
         foreach ($otro->pasajes as $pasaje) {
             foreach ($idiomaOtro->formas($pasaje['texto']) as [$palabra, $escrita]) {
-                if (!isset($this->capitulosPorPalabra[$palabra]) && mb_strlen($escrita) >= 4) {
+                if (!isset($this->capitulosPorPalabra[$palabra]) && mb_strlen($escrita) >= self::minimoDeLetras($idiomaOtro)) {
                     $ajenas[$palabra] = $escrita;
                 }
             }
@@ -110,7 +110,7 @@ final class GeneradorDePreguntas
         $ajenas = $this->barajar(array_values($ajenas));
         $preguntas = [];
         foreach (array_chunk($ajenas, 3) as $trozo) {
-            if (count($preguntas) >= $n || count($trozo) < 3) {
+            if (count($preguntas) >= $cantidad || count($trozo) < 3) {
                 break;
             }
             $preguntas[] = implode(' ', $trozo);
@@ -158,7 +158,7 @@ final class GeneradorDePreguntas
     private function laMasRara(array $palabras): ?string
     {
         $mejor = null;
-        $minimo = $this->idioma->escritura === 'cjk' ? 2 : 4;
+        $minimo = self::minimoDeLetras($this->idioma);
         foreach ($palabras as $palabra => $escrita) {
             $en = $this->capitulosPorPalabra[(string) $palabra] ?? 0;
             if ($en < 1 || $en > self::MAX_CAPITULOS_DE_LA_CLAVE || mb_strlen($escrita) < $minimo) {
@@ -169,6 +169,12 @@ final class GeneradorDePreguntas
             }
         }
         return $mejor[0] ?? null;
+    }
+
+    /** Desde cuántas letras sirve una palabra para una pregunta: en chino y japonés las «palabras» son pares de caracteres. */
+    private static function minimoDeLetras(Idioma $idioma): int
+    {
+        return $idioma->escritura === 'cjk' ? 2 : 4;
     }
 
     /**

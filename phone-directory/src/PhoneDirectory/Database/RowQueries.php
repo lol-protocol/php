@@ -24,6 +24,23 @@ trait RowQueries
         return RowValues::fetched($stmt->fetch(\PDO::FETCH_ASSOC));
     }
 
+    /**
+     * The entity with that phone number, or null. Public through the two PDO databases' interfaces.
+     *
+     * @return TEntity|null
+     */
+    public function findByPhone(string $phone): ?object
+    {
+        if (!$this->privacy->hidesLiving()) {
+            $row = $this->findOneByPhone($phone);
+
+            return $row ? $this->rowToEntity($row) : null;
+        }
+
+        // A number is reused from one edition to the next: the first row may be hidden and a later one shown.
+        return $this->queryShown('phone_number = :phone', [':phone' => $phone], 'id')[0] ?? null;
+    }
+
     /** @return Row|null */
     protected function findOneByPhone(string $phone): ?array
     {
@@ -35,6 +52,9 @@ trait RowQueries
     }
 
     /**
+     * @deprecated since 2026-12: nothing calls it; the finders go through queryShown(), and this one returns every
+     * row without the privacy filter, so a new reader should not use it.
+     *
      * @param SqlParams $params
      * @return list<TEntity>
      */
@@ -47,7 +67,12 @@ trait RowQueries
         return array_map([$this, 'rowToEntity'], $stmt->fetchAll(\PDO::FETCH_ASSOC));
     }
 
-    /** @return list<TEntity> */
+    /**
+     * @deprecated since 2026-12: nothing calls it; getAll() goes through queryShown(), and this one returns every
+     * row without the privacy filter, so a new reader should not use it.
+     *
+     * @return list<TEntity>
+     */
     protected function getAllOrdered(string $orderBy = 'id'): array
     {
         $sql = sprintf(DatabaseConstants::QUERY_GET_ALL, $this->getTableName(), $orderBy);

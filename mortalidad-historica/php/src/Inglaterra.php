@@ -48,13 +48,8 @@ final class Inglaterra
         if ($indice === null) {
             return null;
         }
-        $valores = [];
-        for ($j = $indice - $vecinos; $j <= $indice + $vecinos; $j++) {
-            if ($j !== $indice && isset($serie[$j])) {
-                $valores[] = $serie[$j][2];
-            }
-        }
-        return Vecinos::exceso($serie[$indice][2], $valores);
+
+        return Vecinos::excesoEnVentana(fn (int $j): ?float => $serie[$j][2] ?? null, $indice, $vecinos);
     }
 
     /**

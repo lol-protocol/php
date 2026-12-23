@@ -52,12 +52,19 @@ final class Database
      */
     public static function forSite(string $site): self
     {
-        $suffix = strtoupper($site);
-        $env = static fn(string $name): string => (string)(getenv("{$name}_{$suffix}") ?: '');
+        return new self(...self::credenciales($site));
+    }
 
-        $dsn = $env('DB_DSN') ?: 'sqlite:' . Carpetas::datos() . "/{$site}.sqlite";
+    /**
+     * How $site connects: DB_DSN_{SITE}, DB_USER_{SITE} and DB_PASSWORD_{SITE}; with no DSN, its SQLite file under var/.
+     *
+     * @return array{0: string, 1: string, 2: string} DSN, user and password
+     */
+    public static function credenciales(string $site): array
+    {
+        $env = static fn(string $name): string => (string)(getenv($name . '_' . strtoupper($site)) ?: '');
 
-        return new self($dsn, $env('DB_USER'), $env('DB_PASSWORD'));
+        return [$env('DB_DSN') ?: 'sqlite:' . Carpetas::datos() . "/{$site}.sqlite", $env('DB_USER'), $env('DB_PASSWORD')];
     }
 
     public function pdo(): \PDO

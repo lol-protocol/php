@@ -24,12 +24,12 @@ export const esInfantil = (a) => !!a.edades && a.edades[1] <= INFANCIA_MAX;
 export const esMayor = (a) => !!a.edades && a.edades[0] >= VEJEZ_MIN;
 
 /**
- * Atuendos que cumplen los filtros: { region, regiones, prefijos, excluirPrefijos, anio, sexo, clase, edad }.
- * `prefijos` deja los atuendos cuyo id empieza con alguno de ellos y `excluirPrefijos` los quita. Con `edad` no salen los de
+ * Atuendos que cumplen los filtros: { region, regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase, edad }.
+ * `prefijos` deja los atuendos cuyo id empieza con alguno de ellos y `excluirPrefijos` los quita. `epoca` ([desde, hasta]) deja los que se usaron en algún momento de ella. Con `edad` no salen los de
  * adulto para un niño, ni los infantiles o los de mayores para un adulto; hasta los 12 años se prefieren los infantiles, y
  * desde los 65 los de personas mayores, si los hay.
  */
-export function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, anio, sexo, clase, edad } = {}) {
+export function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase, edad } = {}) {
   const enRegiones = regiones ?? (region ? [region] : null);
   const conEdad = edad !== undefined && edad !== null;
   const empieza = (a, lista) => lista.some((p) => a.id.startsWith(p));
@@ -38,6 +38,7 @@ export function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, an
     && (!prefijos || empieza(a, prefijos))
     && (!excluirPrefijos || !empieza(a, excluirPrefijos))
     && contiene(a.epoca, anio)
+    && (!epoca || (a.epoca[0] <= epoca[1] && a.epoca[1] >= epoca[0]))
     && (!sexo || a.sexo === sexo)
     && (!clase || a.clase === clase)
     && (!conEdad || enEdad(a)));

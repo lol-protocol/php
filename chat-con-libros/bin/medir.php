@@ -29,8 +29,10 @@ use ChatLibros\Busqueda\AjustesDeBusqueda;
 use ChatLibros\Chat\Conversador;
 use ChatLibros\Consola\Consola;
 use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Libros\CarpetaDeLibros;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Medicion\Aciertos;
+use ChatLibros\Rutas;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
@@ -61,31 +63,25 @@ function leerArgumentos(array $argv): array
 }
 
 
-
-
 [$archivos, $modo, $detalle] = leerArgumentos($argv);
 $filas = [];
 for ($i = 0; $i < count($archivos); $i += 2) {
-    try {
-        $libro = Libro::desdeArchivo($archivos[$i]);
-    } catch (\RuntimeException $e) {
-        Consola::fallar($e->getMessage());
-    }
+    $libro = Consola::intentar(static fn (): Libro => Libro::desdeArchivo($archivos[$i]));
     $idioma = Idioma::cargar($libro->idioma);
     $ajustes = match ($modo) {
         'parrafos' => AjustesDeBusqueda::parrafos(),
         'largo' => AjustesDeBusqueda::largo($idioma->escritura === 'cjk'),
         default => AjustesDeBusqueda::paraLibro($libro),
     };
-    $textoPreguntas = @file_get_contents($archivos[$i + 1]);
-    if ($textoPreguntas === false) {
+    $textoPreguntas = Normalizador::leer($archivos[$i + 1]);
+    if ($textoPreguntas === null) {
         Consola::fallar('No se pudo leer el archivo de preguntas: ' . $archivos[$i + 1]);
     }
     $t0 = hrtime(true);
-    $sinonimos = Biblioteca::sinonimosDeRuta(dirname(__DIR__), $archivos[$i], $libro);
+    $sinonimos = Biblioteca::sinonimosDeRuta(Rutas::raiz(), $archivos[$i], $libro);
     $conversador = new Conversador($libro, $sinonimos, $ajustes);
     $msIndice = (hrtime(true) - $t0) / 1e6;
-    $nombre = basename($archivos[$i], '.txt');
+    $nombre = CarpetaDeLibros::sinExtension(basename($archivos[$i]));
     $capitulosDelLibro = count(array_unique(array_column($libro->pasajes, 'capitulo')));
 
     $validas = $descartadas = $cap1 = $cap3 = $conClave = $sinRespuesta = $callan = 0;
@@ -146,11 +142,11 @@ foreach ($filas as $f) {
         $total[$k] += $f[$k];
     }
 }
+$conPorcentaje = static fn (string $k): string => sprintf('%d (%.0f %%)', $total[$k], 100 * $total[$k] / $total['validas']);
 if ($total['validas'] > 0) {
     printf(
-        "\nEn total, %d preguntas válidas: capítulo 1° %d (%.0f %%), capítulo 3° %d (%.0f %%), clave en el primer pasaje %d (%.0f %%).\n",
-        $total['validas'], $total['cap1'], 100 * $total['cap1'] / $total['validas'], $total['cap3'], 100 * $total['cap3'] / $total['validas'],
-        $total['clave'], 100 * $total['clave'] / $total['validas'],
+        "\nEn total, %d preguntas válidas: capítulo 1° %s, capítulo 3° %s, clave en el primer pasaje %s.\n",
+        $total['validas'], $conPorcentaje('cap1'), $conPorcentaje('cap3'), $conPorcentaje('clave'),
     );
 }
 if ($total['sinRespuesta'] > 0) {

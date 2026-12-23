@@ -71,6 +71,8 @@ export interface Persona {
   atuendo: string | null;
   region: string;
   epoca: [number, number];
+  /** El año de la ropa: el pedido o, sin él, el de mediados del traje. */
+  anioRopa: number;
   clase: string;
   cuerpo: unknown;
   rostro: unknown;
@@ -117,7 +119,7 @@ export interface Atuendo {
 
 export interface Prenda { id: string; nombre: string; ranura: string; plantilla: string; params: unknown; col: unknown }
 export interface Etnia {
-  id: string; nombre: string; grupo: string; regiones: string[]; prefijos: string[] | null; pieles: string[]; cabellos: Array<[string, number]>;
+  id: string; nombre: string; grupo: string; regiones: string[]; prefijos: string[] | null; epoca: [number, number] | null; pieles: string[]; cabellos: Array<[string, number]>;
   peinados: string[]; barba: number; altura: [number, number]; corpulencia: Array<[string, number]>; nota?: string; fuente?: string; confianza: Confianza;
 }
 export interface Piel { id: string; nombre: string; hex: string }
@@ -144,10 +146,11 @@ export interface OpcionesHoja {
   columnas?: number;
   titulo?: string;
   etiquetas?: boolean;
+  agrupar?: 'region' | 'epoca';
   detalle?: Detalle;
   compacto?: boolean;
 }
-export interface Hoja { svg: string; titulo: string; columnas: number; filas: number; personas: Array<{ indice: number; persona: Persona }> }
+export interface Hoja { svg: string; titulo: string; columnas: number; filas: number; personas: Array<{ indice: number; persona: Persona }>; grupos: Array<{ titulo: string; indices: number[] }> }
 export const PERSONAS_MIN: number;
 export const PERSONAS_MAX: number;
 export const COLUMNAS_MIN: number;

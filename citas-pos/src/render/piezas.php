@@ -14,7 +14,7 @@ function palabrasHtml(array $categorias, array $frase, bool $enLinea, array $gru
     $html = '';
     foreach (piezasDeFrase($categorias, $frase['id'], $frase['texto'], $frase['palabras']) as $pieza) {
         if ($pieza['categoria'] === null) {
-            $html .= nl2br(escaparHtml($pieza['texto']), false);
+            $html .= htmlConSaltos($pieza['texto']);
             continue;
         }
         $categoria = $pieza['categoria'];
@@ -49,8 +49,8 @@ function piezaDeCorreo(array $paleta, array $categorias, array $frase): string
     $fondo = $paleta['fondo']['claro'];
     $cuerpo = palabrasHtml($categorias, $frase, true, $paleta['grupos']);
     $html = '<div lang="' . escaparHtml($frase['lang']) . "\" style=\"background:$fondo;padding:16px 20px;border-radius:8px;\">\n"
-        . "<p style=\"margin:0;font:22px/2 Georgia,'Times New Roman',serif;color:#1d1d22;\">$cuerpo</p>\n"
-        . '<p style="margin:8px 0 0;font:13px/1.4 Arial,Helvetica,sans-serif;color:#55555e;">' . pieHtml($frase['pie']) . "</p>\n"
+        . "<p style=\"margin:0;font:22px/2 Georgia,'Times New Roman',serif;color:" . TINTA_CLARA . ";\">$cuerpo</p>\n"
+        . '<p style="margin:8px 0 0;font:13px/1.4 Arial,Helvetica,sans-serif;color:' . TINTA_SUAVE_CLARA . ';">' . pieHtml($frase['pie']) . "</p>\n"
         . "</div>\n";
     foreach (['<style', 'class=', 'http', '<script', '<img', 'url('] as $prohibido) {
         if (str_contains($html, $prohibido)) {

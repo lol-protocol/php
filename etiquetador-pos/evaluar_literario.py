@@ -32,6 +32,7 @@ from etiquetador import porttinari
 from etiquetador.conllu import leer
 from etiquetador.etiquetador import Etiquetador
 from etiquetador.idiomas import IDIOMAS, idioma as buscar_idioma
+from etiquetador.markdown import porcentaje, tabla, tabla_confusiones, tabla_fuentes
 
 CARPETA = Path(__file__).resolve().parent
 ORO = CARPETA / "oro"
@@ -63,10 +64,6 @@ def leer_oro(ruta):
     return oraciones
 
 
-def _pct(a, b):
-    return 100.0 * a / b if b else 0.0
-
-
 def medir(etiquetador, oraciones):
     """{"partes": {parte: (bien, total)}, "fuentes": {...}, "confusiones": Counter}"""
     partes, fuentes = defaultdict(lambda: [0, 0]), defaultdict(lambda: [0, 0])
@@ -82,6 +79,30 @@ def medir(etiquetador, oraciones):
     return {"partes": dict(partes), "fuentes": dict(fuentes), "confusiones": confusiones}
 
 
+def _tabla_por_fuente(resultado):
+    """Las líneas de la tabla de palabras y aciertos de cada fuente (prueba y ajuste juntas).
+
+    @deprecated desde el 23 dic 2026: nadie la llama; la reemplaza `tabla_fuentes` de `etiquetador/markdown.py`, que
+    comparten los dos informes de evaluación. Se conserva como referencia.
+    """
+    lineas = ["| Fuente | Palabras | Correctas |", "|---|---|---|"]
+    for fuente, (bien, total) in sorted(resultado["fuentes"].items()):
+        lineas.append(f"| {fuente} | {total} | {porcentaje(bien, total):.1f} % |")
+    return lineas
+
+
+def _tabla_confusiones(resultado):
+    """Las líneas de la tabla de las 8 confusiones más frecuentes de la parte de prueba.
+
+    @deprecated desde el 23 dic 2026: nadie la llama; la reemplaza `tabla_confusiones` de `etiquetador/markdown.py`, que
+    comparten los dos informes de evaluación. Se conserva como referencia.
+    """
+    lineas = ["| Debía ser | Salió | Veces |", "|---|---|---|"]
+    for (verdad, salio), veces in sorted(resultado["confusiones"].items(), key=lambda x: (-x[1], x[0]))[:8]:
+        lineas.append(f"| {verdad} | {salio} | {veces} |")
+    return lineas
+
+
 def informe(resultados):
     lineas = [
         "# Evaluación del etiquetador en texto literario y en segunda persona",
@@ -92,24 +113,18 @@ def informe(resultados):
         "Palabras con la UPOS correcta, con las palabras ya partidas como en `oro/`. La parte de "
         "**prueba** es la que vale: la de **ajuste** se usó para decidir los cambios del etiquetador.",
         "",
-        "| Conjunto | Prueba | Ajuste | Todo |",
-        "|---|---|---|---|",
     ]
+    conjuntos = []
     for nombre, titulo in CONJUNTOS:
         p = resultados[nombre]["partes"]
-        celdas = [f"{_pct(*p[k]):.2f} % ({p[k][1]} palabras)" for k in ("prueba", "ajuste", "todo")]
+        celdas = [f"{porcentaje(*p[k]):.2f} % ({p[k][1]} palabras)" for k in ("prueba", "ajuste", "todo")]
         celdas[0] = f"**{celdas[0].split(' (')[0]}** ({p['prueba'][1]} palabras)"
-        lineas.append(f"| {titulo} (`oro/{nombre}.conllu`) | " + " | ".join(celdas) + " |")
+        conjuntos.append((f"{titulo} (`oro/{nombre}.conllu`)", *celdas))
+    lineas += tabla(["Conjunto", "Prueba", "Ajuste", "Todo"], conjuntos)
     for nombre, titulo in CONJUNTOS:
         r = resultados[nombre]
-        lineas += ["", f"## {titulo}: por fuente (prueba y ajuste juntas)", "",
-                   "| Fuente | Palabras | Correctas |", "|---|---|---|"]
-        for fuente, (bien, total) in sorted(r["fuentes"].items()):
-            lineas.append(f"| {fuente} | {total} | {_pct(bien, total):.1f} % |")
-        lineas += ["", f"Confusiones más frecuentes en la parte de prueba:", "",
-                   "| Debía ser | Salió | Veces |", "|---|---|---|"]
-        for (verdad, salio), veces in sorted(r["confusiones"].items(), key=lambda x: (-x[1], x[0]))[:8]:
-            lineas.append(f"| {verdad} | {salio} | {veces} |")
+        lineas += ["", f"## {titulo}: por fuente (prueba y ajuste juntas)", "", *tabla_fuentes(r["fuentes"]),
+                   "", "Confusiones más frecuentes en la parte de prueba:", "", *tabla_confusiones(r["confusiones"], 8)]
     return "\n".join(lineas) + "\n"
 
 
@@ -187,34 +202,28 @@ def informe_otro(idioma, conjuntos, resultados):
             "que se entrena el modelo (la preposición ante infinitivo, «onde», «quando», «milhões»: ver "
             "`etiquetador/porttinari.py`). La última columna no cuenta esas diferencias como error.",
             "",
-            "| Conjunto | Prueba | Ajuste | Prueba, con las convenciones de Bosque |",
-            "|---|---|---|---|",
         ]
-    else:
-        lineas += ["| Conjunto | Prueba | Ajuste | Todo |", "|---|---|---|---|"]
+    cabecera = ["Conjunto", "Prueba", "Ajuste", "Prueba, con las convenciones de Bosque" if portugues else "Todo"]
+    filas = []
     for nombre, titulo, _, nota in conjuntos:
         p = resultados[nombre]["partes"]
         def celda(k, negrita=False):
             if k not in p:
                 return "—"
-            texto = f"{_pct(*p[k]):.2f} %"
+            texto = f"{porcentaje(*p[k]):.2f} %"
             return (f"**{texto}**" if negrita else texto) + f" ({p[k][1]} palabras)"
-        ultima = (f"{_pct(*resultados[nombre]['prueba_convenciones']):.2f} %" if portugues else celda("todo"))
-        lineas.append(f"| {titulo} (`{nombre}`){' ¹' if nota else ''} | {celda('prueba', True)} | "
-                      f"{celda('ajuste')} | {ultima} |")
+        ultima = (f"{porcentaje(*resultados[nombre]['prueba_convenciones']):.2f} %" if portugues else celda("todo"))
+        filas.append((f"{titulo} (`{nombre}`){' ¹' if nota else ''}", celda("prueba", True), celda("ajuste"), ultima))
+    lineas += tabla(cabecera, filas)
     notas = [nota for *_, nota in conjuntos if nota]
     if notas:
         lineas += ["", "¹ " + notas[0][0].upper() + notas[0][1:] + "."]
     for nombre, titulo, _, _ in conjuntos:
         r = resultados[nombre]
         if not idioma.extra:
-            lineas += ["", "## Por fuente (prueba y ajuste juntas)", "", "| Fuente | Palabras | Correctas |", "|---|---|---|"]
-            for fuente, (bien, total) in sorted(r["fuentes"].items()):
-                lineas.append(f"| {fuente} | {total} | {_pct(bien, total):.1f} % |")
+            lineas += ["", "## Por fuente (prueba y ajuste juntas)", "", *tabla_fuentes(r["fuentes"])]
         lineas += ["", f"Confusiones más frecuentes en la parte de prueba{'' if not idioma.extra else ': ' + titulo}:", "",
-                   "| Debía ser | Salió | Veces |", "|---|---|---|"]
-        for (verdad, salio), veces in sorted(r["confusiones"].items(), key=lambda x: (-x[1], x[0]))[:8]:
-            lineas.append(f"| {verdad} | {salio} | {veces} |")
+                   *tabla_confusiones(r["confusiones"], 8)]
     return "\n".join(lineas) + "\n"
 
 
@@ -254,7 +263,7 @@ def main(argv=None):
         print(texto, end="")
     if args.minimo is not None:
         for nombre in nombres:
-            acierto = _pct(*resultados[nombre]["partes"]["prueba"])
+            acierto = porcentaje(*resultados[nombre]["partes"]["prueba"])
             if acierto < args.minimo:
                 print(f"ERROR: {nombre}: {acierto:.2f} % en la parte de prueba, bajo el mínimo de {args.minimo} %.",
                       file=sys.stderr)

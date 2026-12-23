@@ -38,4 +38,9 @@ final class TiempoTest extends TestCase
         $this->assertSame(0, Tiempo::diasDesde('2026-12-22 10:00:00', $this->ahora));
         $this->assertSame(0, Tiempo::horasDesde('2026-12-23 00:00:00', $this->ahora), 'a mark in the future is 0, not -13');
     }
+
+    public function testLaDuracionPasaADiasDesdeLas24Horas(): void
+    {
+        $this->assertSame(['0 h', '23 h', '1 d 0 h', '2 d 12 h'], array_map(Tiempo::duracion(...), [0, 23, 24, 60]));
+    }
 }

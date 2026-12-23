@@ -49,6 +49,11 @@ def _desde_infinitivo(raiz, vocal):
     return formas
 
 
+def _es_rara(cuentas, forma):
+    """Si la forma sale menos de FRECUENCIA_PROPIA veces: entonces el modelo no la conoce lo bastante y conviene fijarla."""
+    return sum(cuentas[forma].values()) < FRECUENCIA_PROPIA
+
+
 def _contar_formas(oraciones):
     """{forma en minúsculas: Counter de etiquetas} para `oraciones` = [(palabras, etiquetas)]."""
     cuentas = defaultdict(Counter)
@@ -69,14 +74,10 @@ def _etiqueta_verbal(por_etiqueta):
 def generar(oraciones):
     """{forma en minúsculas: "VERB" o "AUX"} para `oraciones` = [(palabras, etiquetas)]."""
     cuentas = _contar_formas(oraciones)
-
-    def rara(forma):
-        return sum(cuentas[forma].values()) < FRECUENCIA_PROPIA
-
     nuevas = {}
 
     def poner(forma, etiqueta):
-        if forma not in nuevas and rara(forma):
+        if forma not in nuevas and _es_rara(cuentas, forma):
             nuevas[forma] = etiqueta
 
     for forma, por_etiqueta in sorted(cuentas.items()):
@@ -97,7 +98,7 @@ def generar(oraciones):
                 for nueva in _desde_infinitivo(forma[:-2], vocal):
                     poner(nueva, etiqueta)
     for forma, etiqueta in PRONOMBRES.items():
-        if rara(forma):
+        if _es_rara(cuentas, forma):
             nuevas[forma] = etiqueta
     return dict(sorted(nuevas.items()))
 
@@ -162,19 +163,15 @@ def _formas_otro(codigo, forma):
 def generar_otro(codigo, oraciones):
     """Como `generar`, para portugués, francés o alemán ({forma: "VERB" o "AUX"} y pronombres)."""
     cuentas = _contar_formas(oraciones)
-
-    def rara(forma):
-        return sum(cuentas[forma].values()) < FRECUENCIA_PROPIA
-
     nuevas = {}
     for forma, por_etiqueta in sorted(cuentas.items()):
         etiqueta = _etiqueta_verbal(por_etiqueta)
         if etiqueta is None:
             continue
         for nueva in _formas_otro(codigo, forma):
-            if nueva not in nuevas and rara(nueva):
+            if nueva not in nuevas and _es_rara(cuentas, nueva):
                 nuevas[nueva] = etiqueta
     for forma, etiqueta in PRONOMBRES_OTROS.get(codigo, {}).items():
-        if rara(forma):
+        if _es_rara(cuentas, forma):
             nuevas[forma] = etiqueta
     return dict(sorted(nuevas.items()))

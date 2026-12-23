@@ -1,4 +1,5 @@
 """datos/vectores.json: los casos que prueban los ports a PHP y a JS contra consultas.py."""
+import comun
 import consultas
 import vectores_catalogos
 
@@ -12,6 +13,12 @@ def _esperanza():
             for anio in (1545, 1760, 1775, 1799, 1800, 1855, 1900, 1949, 1950, 1985, 2009, 2010)
             for edad in (0, 5, 15)
             for sexo in SEXOS_DE_PRUEBA]
+
+
+def _constantes():
+    """Las listas que los ports repiten a mano: si una cambia aquí y no allá, sus pruebas lo avisan."""
+    return {"idiomas": list(comun.IDIOMAS), "regiones": list(comun.REGIONES), "sexos": list(comun.SEXOS),
+            "confianzas": list(comun.CONFIANZAS)}
 
 
 def _lista_o_nulo(valor):
@@ -31,7 +38,7 @@ def _inglaterra(datos):
     def punto(anio):
         return [anio, consultas.tasas_inglaterra(anio), consultas.exceso_de_mortalidad_inglaterra(anio)]
     return {
-        "puntos": [punto(int(f["anio"])) for f in datos["inglaterra_tasas"]] + [punto(1542)],
+        "puntos": [punto(int(fila["anio"])) for fila in datos["inglaterra_tasas"]] + [punto(1542)],
         "anormales": consultas.anios_de_mortalidad_anormal_inglaterra(),
         "anormales_1_3": consultas.anios_de_mortalidad_anormal_inglaterra(1.3),
     }
@@ -65,6 +72,7 @@ def vectores(datos):
     historicas = datos["causas_historicas"]
     paises = sorted(p["codigo"] for p in datos["paises"])
     return {
+        "constantes": _constantes(),
         "huellas": vectores_catalogos.huellas(historicas),
         "plausibilidad": _plausibilidad(),
         "causa_moderna": vectores_catalogos.causa_moderna(historicas),

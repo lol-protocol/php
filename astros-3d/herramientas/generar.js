@@ -12,7 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ajustarDerivados } = require('./generar/derivados.js');
-const { numero, cientifico, horas } = require('./generar/formato.js');
+const { numero, cientifico, horas } = require('../js/nucleo/formato.js');
 const { generarMarkdown } = require('./generar/markdown.js');
 const { generarJs } = require('./generar/modulo-js.js');
 

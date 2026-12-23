@@ -12,10 +12,7 @@ declare(strict_types=1);
  */
 function loadFieldSources(string $dir): array
 {
-    $urls = [];
-    foreach (csvReadRows("$dir/source_urls.csv") as $row) {
-        $urls[$row['source_id'] ?? ''] = trim($row['url'] ?? '');
-    }
+    $urls = csvReadSourceUrls($dir);
     $out = [];
     foreach (csvReadRows("$dir/field_sources.csv") as $row) {
         $url = $urls[$row['source_id'] ?? ''] ?? '';

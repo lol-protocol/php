@@ -20,8 +20,8 @@ Dos modos: sin IA (TF-IDF + coseno + sinónimos) y con IA opcional (Claude redac
 ## Decisiones
 - La web es **solo local**: comprueba `Host` y `Origin`, solo POST JSON, lista fija de libros, tamaños acotados.
 - El modo con IA envía solo la pregunta, los últimos 3 turnos y hasta 4 pasajes.
-- La caché guarda solo JSON (nunca `unserialize`), carpeta 0700.
-- PHP y Java deben dar lo mismo en el modo de párrafos: `pruebas/datos/vectores*.tsv` los genera `bin/vectores.php`. La búsqueda de libro largo también es igual (`vectores-largo.tsv`); la paráfrasis y la caché de términos son solo PHP. En el libro largo, el puntaje coseno se reordena por cobertura y por proximidad de las palabras (`Indice`, también en Java); el umbral para callar mira el coseno antes de reordenar. Medidas en `docs/medicion.md`.
+- La caché guarda solo datos: una línea JSON y los índices en bytes (`IndiceCompacto`), con suma de comprobación; nunca `unserialize`. Carpeta 0700.
+- PHP y Java deben dar lo mismo en el modo de párrafos: `pruebas/datos/vectores*.tsv` los genera `bin/vectores.php`. La búsqueda de libro largo también es igual (`vectores-largo.tsv`); la paráfrasis y la caché de índices son solo PHP. En el libro largo, el puntaje coseno se reordena por cobertura y por proximidad de las palabras (`Indice`, también en Java); el umbral para callar mira el coseno antes de reordenar. Medidas en `docs/medicion.md`.
 
 ## Comandos
 - `php pruebas/ejecutar.php` · `php bin/vectores.php --comprobar` · `php bin/manifiesto.php --comprobar`

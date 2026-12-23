@@ -1,9 +1,7 @@
 """Pruebas de natalidad y columnas que arma preparar_datos (listado/preparacion/)."""
 import json
 import shutil
-import tempfile
 import unittest
-from pathlib import Path
 
 import historia_poblacion
 from listado.comun import ANIO_PIB_NOMINAL, ANIO_PIB_NOMINAL_MINIMO, filas_csv
@@ -25,9 +23,7 @@ class ColumnasPreparadas(unittest.TestCase):
         self.assertNotIn(fin + 1, natalidad_pais({fin + 1: 30.0}, {}))
 
     def test_la_api_del_banco_mundial_en_varias_paginas_se_rechaza(self):
-        carpeta = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, carpeta)
-        ruta = Path(carpeta) / "bm.json"
+        ruta = rutas_temporales(self).raiz / "bm.json"
         ruta.write_text(json.dumps([{"pages": 2}, []]), encoding="utf-8")
         with self.assertRaises(SystemExit):
             leer_bm_api(ruta)

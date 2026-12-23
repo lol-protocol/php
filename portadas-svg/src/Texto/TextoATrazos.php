@@ -47,14 +47,14 @@ final class TextoATrazos
      * @param float $espaciado espacio entre letras, en mm
      * @param string $antes transformación previa del grupo, para el texto girado del lomo
      */
-    public function escribir(array $lineas, float $x, float $y, float $tamano, string $anclaje, string $color, string $familia, string $estilo, int $peso, MedidorConFuente $medida, float $espaciado, float $interlineado, string $antes = ''): string
+    public function escribir(array $lineas, float $x, float $y, float $tamano, string $anclaje, string $color, LetraDeTrazos $letra, float $espaciado, float $interlineado, string $antes = ''): string
     {
         $escala = $tamano / 1000;
         $entreLetras = $espaciado / $escala; // en milésimas de em
-        $cara = $this->caras["$familia/$estilo/$peso"] ??= chr(97 + count($this->caras));
+        $cara = $this->caras[$letra->clave()] ??= chr(97 + count($this->caras));
         $svg = '';
         foreach ($lineas as $indice => $linea) {
-            [$letras, $avance] = $this->linea->letras($linea, $cara, $familia, $estilo, $peso, $medida, $entreLetras);
+            [$letras, $avance] = $this->linea->letras($linea, $cara, $letra, $entreLetras);
             if ($letras === '') {
                 continue;
             }

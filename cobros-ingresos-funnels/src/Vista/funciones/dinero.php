@@ -37,12 +37,14 @@ function dinero_en_moneda(float $monto, string $codigoMoneda): string
  * Validacion::MONTO_MAXIMO, de a una unidad menor. Asi el
  * navegador rechaza un monto fuera de rango antes de enviarlo, igual que maxlength lo hace con los
  * textos. $valor es lo que se muestra de entrada (lo ya escrito, o el monto guardado) y se escapa aca.
- * $codigoMoneda, cuando la moneda ya esta fija (la edicion de una boleta o de un pago), hace que una moneda sin
- * decimales (yen, won) pida enteros. En el alta de un pago no se pasa: la moneda la decide la boleta que elija.
+ * $codigoMoneda, cuando ya se sabe (la edicion, y el alta de un pago: la del cliente), hace que una moneda sin decimales
+ * (yen, won) pida enteros. Sin ella (el alta de una boleta, donde el cliente se elige en el mismo formulario) acepta
+ * hasta milesimas, la moneda mas fina: con pasos de 0.01 el navegador no dejaba escribir 1.505 dinares. El servidor
+ * sigue revisando los decimales de cada moneda.
  */
 function campo_monto(string|int|float|null $valor = null, ?string $codigoMoneda = null): string
 {
-    $decimales = $codigoMoneda !== null ? \App\Repositories\MonedaRepository::decimales($codigoMoneda) : 2;
+    $decimales = $codigoMoneda !== null ? \App\Repositories\MonedaRepository::decimales($codigoMoneda) : 3;
     $sinDecimales = $decimales === 0;
     // El paso es la unidad menor de la moneda: 1 (yen), 0.01 o 0.001 (dinar kuwaiti).
     $minimo = $sinDecimales ? '1' : number_format(1 / (10 ** $decimales), $decimales, '.', '');

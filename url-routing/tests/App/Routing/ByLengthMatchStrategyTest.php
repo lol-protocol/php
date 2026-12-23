@@ -68,4 +68,14 @@ class ByLengthMatchStrategyTest extends TestCase
     {
         $this->assertNull($this->strategy->resolve(['1234', 'abc'], $this->config));
     }
+
+    public function testAnActionWithALeadingZeroIsNotThatAction(): void
+    {
+        $config = ['by_length' => [5 => ['type' => 'x', 'controller' => 'C', 'actions' => [1 => 'uno']]]];
+        $estrategia = new ByLengthMatchStrategy();
+
+        $this->assertSame('uno', $estrategia->resolve(['12345', '1'], $config)['method'] ?? null);
+        $this->assertNull($estrategia->resolve(['12345', '01'], $config), 'the page would have two addresses');
+        $this->assertNull($estrategia->resolve(['12345', '0001'], $config));
+    }
 }

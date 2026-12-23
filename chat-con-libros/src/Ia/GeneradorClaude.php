@@ -42,7 +42,7 @@ final class GeneradorClaude implements Generador
     /** ¿Están el SDK y la clave? Es lo único que mira: no llama a la API. */
     public static function disponible(): bool
     {
-        return class_exists(\Anthropic\Client::class) && self::clave() !== '';
+        return self::motivoNoDisponible() === null;
     }
 
     /** Por qué no está disponible, en una frase con lo que hay que hacer; null si lo está. */

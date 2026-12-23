@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Repositories\Base;
 
 use App\Repositories\Genealogy\RetiroRepository;
-use App\Support\Datos\Database;
 
 /**
  * The pieces of SQL every repository shares: pagination, text without accents, a LIKE pattern and the filter of withdrawn rows.
@@ -21,6 +20,22 @@ trait Sql
     protected function sinRetiradas(string $tipo, string $columna): string
     {
         return $this->privacidad->ocultaVivas() ? ' AND NOT ' . RetiroRepository::sqlRetirado($tipo, $columna) : '';
+    }
+
+    /** The «?, ?, ?» of an `IN (…)` with $cuantos values. */
+    protected static function interrogantes(int $cuantos): string
+    {
+        return implode(', ', array_fill(0, $cuantos, '?'));
+    }
+
+    /**
+     * What turns $columna of a row into a real boolean, for array_map(): SQLite returns 0/1 where PostgreSQL returns one.
+     *
+     * @return \Closure(array<string, mixed>): array<string, mixed>
+     */
+    protected static function conBooleano(string $columna): \Closure
+    {
+        return static fn(array $fila): array => array_replace($fila, [$columna => (bool)$fila[$columna]]);
     }
 
     /**
@@ -42,7 +57,7 @@ trait Sql
      * characters of "from" that have no counterpart in "to", on both engines.
      *
      * TRANSLATE() is the expensive part: PostgreSQL walks the whole "from" list for every character of every
-     * row it reads (4 µs a row with the 48 entries this had, 10 µs with today's 137). No entry of the list is
+     * row it reads (4 µs a row with the 48 entries this had, 11 µs with today's 158). No entry of the list is
      * ASCII, so for a text that is all ASCII it changes nothing, and that is most of the rows: a text whose
      * length in bytes equals its length in characters is only lowercased (0.4 µs a row). Each entry added
      * to ACENTOS only costs the rows that have accents.

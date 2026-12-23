@@ -26,8 +26,8 @@ def paisaje(ident, x, y, w, h, pal, semilla, redondeo=0, sol_rel=(0.7, 0.28), ar
     cuerpo = [f'<defs>{cielo}</defs><g clip-path="url(#{ident}-k)">',
               f'<rect x="{numero_svg(x)}" y="{numero_svg(y)}" width="{numero_svg(w)}" height="{numero_svg(h)}" fill="url(#{ident}-c)"/>',
               f'<circle cx="{numero_svg(x + w * sol_rel[0])}" cy="{numero_svg(y + h * sol_rel[1])}" r="{numero_svg(ref * 0.14 if w < h else h * 0.09)}" fill="{p["sol"]}"/>']
-    lejos = colinas_svg(rng, x, x + w, y + h * 0.66, h * 0.16, p["lejos"], paso=max(4, w / 24))
-    cerca = colinas_svg(rng, x, x + w, y + h * 0.84, h * 0.12, p["cerca"], paso=max(4, w / 24))
+    lejos = colinas_svg(rng, x, x + w, y + h * 0.66, h * 0.16, paso=max(4, w / 24))
+    cerca = colinas_svg(rng, x, x + w, y + h * 0.84, h * 0.12, paso=max(4, w / 24))
     cuerpo.append(poligono_cerrado(lejos, y + h, p["lejos"]))
     for k in range(arboles):
         px = x + w * (0.2 + 0.5 * (k + rng.random() * 0.3) / max(1, arboles))
@@ -77,7 +77,7 @@ def logo_simbolo_plataforma():
 
 def logo_horizontal(variante, claro=True):
     tinta, papel = (TINTA, PAPEL) if claro else (PAPEL, TINTA)
-    fondo = f'<rect width="760" height="200" fill="{papel}"/>' if claro else f'<rect width="760" height="200" fill="{papel}"/>'
+    fondo = f'<rect width="760" height="200" fill="{papel}"/>'
     if variante == "marcalibros":
         sim = tira("m", 50, 9, 26, "atardecer")
         cuerpo = (texto_svg("Marcalibros", 130, 112, 78, tinta) + texto_svg("de Plataforma POS", 134, 156, 32, _mezcla(tinta, papel, 0.35)))

@@ -9,6 +9,9 @@ CLAVES_DE_LA_VISTA = (
     ("pob", "poblacion_millones"), ("nac", "poblacion_historica_acumulada"), ("idh", "idh"),
     ("pib", "pib_per_capita_usd"), ("ppa", "pib_per_capita_ppa_usd"), ("alf", "alfabetizacion_adultos"),
     ("net", "usuarios_internet"), ("emi", "emigrantes_pct"), ("eiu", "democracia_eiu"), ("cpi", "corrupcion_cpi"))
+# Claves de los registros que la página no lee: no se incrustan en vista.html. La prioridad y la exclusión
+# (pg, xg, pp, xp) le llegan por escenario, en eg y ep.
+CLAVES_SIN_USO_EN_LA_VISTA = {"pib", "ppa", "pg", "xg", "pp", "xp"}
 
 
 class Pais:

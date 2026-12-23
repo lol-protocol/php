@@ -12,12 +12,21 @@ final class Lineas
         return preg_split('/\r\n|\n|\r/', $texto) ?: [];
     }
 
+    /**
+     * El texto sin los espacios de los lados, también los que trim() no conoce: el espacio ancho «　» con que se sangra
+     * en chino y japonés, el que no se parte y los demás de Unicode. Java: Lineas.recortar.
+     */
+    public static function recortar(string $texto): string
+    {
+        return preg_replace('/^[\p{Z}\p{Cc}]+|[\p{Z}\p{Cc}]+$/Du', '', $texto) ?? trim($texto);
+    }
+
     /** @return list<string> las líneas que no están vacías ni empiezan con «#» (sin recortarlas) */
     public static function utiles(string $texto): array
     {
         return array_values(array_filter(
             self::de($texto),
-            static fn (string $l): bool => ($t = ltrim($l)) !== '' && $t[0] !== '#',
+            static fn (string $l): bool => ($t = self::recortar($l)) !== '' && $t[0] !== '#',
         ));
     }
 
@@ -42,5 +51,11 @@ final class Lineas
     public static function filasDelArchivo(string $ruta, int $campos = PHP_INT_MAX): array
     {
         return self::filas(Normalizador::leer($ruta) ?? '', $campos);
+    }
+
+    /** @return list<string> las opciones de un valor de un perfil, separadas por «|» (ninguna si está vacío) */
+    public static function opciones(string $valor): array
+    {
+        return $valor === '' ? [] : explode('|', $valor);
     }
 }

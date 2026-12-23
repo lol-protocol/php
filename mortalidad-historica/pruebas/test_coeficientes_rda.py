@@ -1,4 +1,4 @@
-"""preparar_lectores.leer_coeficientes y preparar_bandas._atributos, con objetos de R armados a mano (sin .rda)."""
+"""preparar_lectores.leer_coeficientes y los atributos de leer_rda, con objetos de R armados a mano (sin .rda)."""
 from .apoyo import *  # noqa: F401,F403
 
 
@@ -16,10 +16,16 @@ def objeto_de_demotools(columnas):
 class AtributosTest(unittest.TestCase):
     def test_los_atributos_salen_en_orden_como_pares(self):
         par = ("par", "names", ["a"], ("par", "class", ["tabla"], None, None), None)
-        self.assertEqual(preparar_bandas._atributos(("attr", [], par)), [("names", ["a"]), ("class", ["tabla"])])
+        self.assertEqual(leer_rda.atributos_de(("attr", [], par)), [("names", ["a"]), ("class", ["tabla"])])
+
+    def test_un_atributo_por_nombre_y_su_ausencia(self):
+        objeto = con_nombres([], ["a", "b"])
+        self.assertEqual(leer_rda.atributo_de(objeto, "names"), ["a", "b"])
+        with self.assertRaisesRegex(KeyError, "class"):
+            leer_rda.atributo_de(objeto, "class")
 
     def test_sin_atributos_la_lista_es_vacia(self):
-        self.assertEqual(preparar_bandas._atributos(("attr", [], None)), [])
+        self.assertEqual(leer_rda.atributos_de(("attr", [], None)), [])
 
 
 class CoeficientesTest(unittest.TestCase):

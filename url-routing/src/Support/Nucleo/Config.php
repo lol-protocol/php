@@ -18,26 +18,7 @@ class Config
 
         $envFile ??= Carpetas::env();
         if (file_exists($envFile)) {
-            // An unreadable .env must stop the request: running without it silently drops OWNER_TOKEN and falls back
-            // to an empty SQLite file under var/, which looks like a working site with no data.
-            $lines = is_file($envFile) && is_readable($envFile)
-                ? file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES)
-                : false;
-            if ($lines === false) {
-                throw new \RuntimeException('No se pudo leer el archivo de configuración ' . basename($envFile) . ': revisa que sea un archivo y que PHP pueda leerlo.');
-            }
-            foreach ($lines as $line) {
-                if (strpos($line, '=') === false || strpos($line, '#') === 0) {
-                    continue;
-                }
-                [$key, $value] = explode('=', $line, 2);
-                $key = trim($key);
-                // The real environment wins: .env only fills in what's unset.
-                if (getenv($key) !== false) {
-                    continue;
-                }
-                putenv($key . '=' . trim(trim($value), '"\''));
-            }
+            ArchivoEnv::aplicar($envFile);
         }
 
         self::fijarZonaHoraria();
@@ -95,6 +76,16 @@ class Config
         if (is_array($value)) {
             return $value;
         }
-        return array_map('trim', explode(',', (string)$value));
+        return self::lista((string)$value);
+    }
+
+    /**
+     * «a, b ,,c» → ['a', 'b', 'c']: the items of a comma-separated setting or option. An empty one («a,») is not an item.
+     *
+     * @return list<string>
+     */
+    public static function lista(string $texto): array
+    {
+        return array_values(array_filter(array_map('trim', explode(',', $texto)), static fn(string $parte): bool => $parte !== ''));
     }
 }

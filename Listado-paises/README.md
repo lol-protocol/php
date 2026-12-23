@@ -117,7 +117,7 @@ Qué hace cada cosa:
   (`psql -f exportes/paises.sql`). La CI lo carga dos veces en el job `postgresql`.
 - `pruebas_navegador.py`: abre `vista.html` en Chromium, en escritorio y en móvil, y prueba el
   mapa, la tabla, los filtros, el orden, la búsqueda sin acentos, los escenarios, las marcas
-  «≠ datos» y el tooltip. Las cifras esperadas salen de los CSV. Necesita
+  «≠ datos», el tooltip y volver con «atrás». Las cifras esperadas salen de los CSV. Necesita
   `pip install playwright==1.55.0` y Chromium (variable `CHROMIUM` o `/opt/pw-browsers/chromium`);
   la CI lo corre en el job `navegador`.
 - `pruebas/`: pruebas del proyecto. La CI las corre junto con `generar_tabla.py --comprobar`
@@ -171,8 +171,8 @@ Vaticano ni otros territorios menores.
 | `usuarios_internet` | Porcentaje de la población que usa internet (Banco Mundial, `IT.NET.USER.ZS`, vía Gapminder), del último año desde 2020; casi todos son de 2024. Vacía en 21. |
 | `emigrantes_pct` | Personas nacidas en el país que viven en otro, en porcentaje de la población residente, de 2024 (ONU, *International Migrant Stock*, vía Gapminder). Mide la diáspora que puede buscar sus raíces. Vacía en 12, entre ellos los territorios nuevos. |
 | `libertad_fh` | Estatus de Freedom House de 2022: `libre`, `parcial` o `no libre` (vía Gapminder). Vacía en 14. |
-| `democracia_eiu` | Índice de democracia de la EIU de 2020, de 0 a 100 (vía Gapminder). Vacía en 41. |
-| `corrupcion_cpi` | Índice de percepción de la corrupción de Transparencia Internacional de 2024, de 0 a 100; 100 es sin corrupción (vía Our World in Data). Vacía en 27. |
+| `democracia_eiu` | Índice de democracia de la EIU, de 0 a 100 (vía Gapminder), del último año desde 2019; casi todos son de 2020. Vacía en 41. |
+| `corrupcion_cpi` | Índice de percepción de la corrupción de Transparencia Internacional, de 0 a 100; 100 es sin corrupción (vía Our World in Data), del último año desde 2019; casi todos son de 2024. Vacía en 27. |
 | `indice_genealogia` | IG, de 1 a 5. |
 | `indice_operabilidad` | IO, de 1 a 5. |
 | `comentarios` | Motivo de los puntajes de genealogía. |
@@ -232,7 +232,7 @@ coincide con ellas en general: la corrupción mediana sube con IO (ver «Resumen
 IO 5 solo Singapur no es «libre» (es «parcial»).
 **Ajustes hechos al contrastar** (decididos): bajaron de IO 4 a IO 3 las cinco monarquías del
 Golfo (Arabia Saudita, Baréin, Catar, Emiratos Árabes Unidos y Omán), por el control estatal de
-internet, y Paraguay, Filipinas e Indonesia, por su corrupción alta (índice por debajo de 35). El
+internet, y Paraguay, Filipinas e Indonesia, por su corrupción alta (índices de 24, 33 y 37). El
 comentario de cada uno nombra el factor.
 
 **Prioridad** = IG × IO (1 a 25). Ordena la tabla; no es un tercer índice.
@@ -459,10 +459,10 @@ comparar países entre sí, no como conteo exacto.**
   contra 5,8). No es un error del cálculo, y la cifra de esos dos países no sirve como «nacidos en
   su territorio».
 - **Un salto de la fuente entre 1790 y 1800.** La serie de Our World in Data empalma HYDE (hasta 1790)
-  con Gapminder (desde 1800), y en diez países las dos no coinciden: Benín baja de 3,0 a 0,6
-  millones, Etiopía sube de 2,8 a 12,0, Sierra Leona de 21 mil a 794 mil, y también Bután, Brunéi,
-  Catar, Gambia, Macao, Mauricio y Samoa. Se dejó como viene, porque no se puede saber cuál de los
-  dos lados es el correcto. Pesa poco: esos diez años suman unos 3 millones de nacidos de los
+  con Gapminder (desde 1800), y en nueve países una es más de tres veces la otra: Benín baja de 3,0 a
+  0,6 millones, Etiopía sube de 2,8 a 12,0, Sierra Leona de 21 mil a 794 mil, y también Bután, Brunéi,
+  Catar, Gambia, Mauricio y Samoa. En otros trece, entre dos y tres veces. Se dejó como viene, porque no se puede saber cuál de los
+  dos lados es el correcto. Pesa poco: en esos nueve países, esos diez años suman unos 3 millones de nacidos de los
   88 600 millones del total.
 - Antes de 1500, casi todo viene de las estimaciones de HYDE por país, que son gruesas.
 - **América precolombina, ajustada a Denevan** (`ajustar_america`). HYDE da unos 60 millones para
@@ -502,7 +502,7 @@ Banco Mundial. `ourworldindata.org`, `www.prb.org` y `api.worldbank.org` se habi
   Transparencia Internacional hasta 2024. Tampoco tiene versiones fijas: `fuentes.sha256` guarda el
   SHA-256 del archivo usado.
 - [Our World in Data, *Population*](https://ourworldindata.org/grapher/population)
-  (`population.csv`, columna `population_historical`; datos actualizados el 15 de julio de 2024):
+  (`poblacion-owid.csv`, columna `population_historical`; datos actualizados el 15 de julio de 2024):
   población por país desde el 10 000 a. C. hasta 2023 (HYDE 2023, Gapminder y ONU WPP 2024). El
   grapher no tiene versiones fijas: `fuentes.sha256` guarda el SHA-256 del archivo usado.
 - Population Reference Bureau, [*How Many People Have Ever Lived on
@@ -604,8 +604,8 @@ Léelo antes de usar la tabla para decidir.
 - **Alfabetización, internet y emigrantes: de fuente** (UNESCO, Banco Mundial y ONU, vía
   Gapminder). En alfabetización e internet el año varía por país; es el último disponible.
 - **Libertad, democracia y corrupción: de fuente** (Freedom House 2022 y EIU 2020, vía Gapminder;
-  Transparencia Internacional 2024, vía Our World in Data). Son los últimos años que publican esas
-  fuentes; el de la EIU es el más viejo. La corrupción salió de Our World in Data porque va un año
+  Transparencia Internacional 2024, vía Our World in Data; en unos pocos países, de un año anterior, que
+  está en `datos_detalle.csv`). Son los últimos años que publican esas fuentes; el de la EIU es el más viejo. La corrupción salió de Our World in Data porque va un año
   por delante de Gapminder y trae Hong Kong, Kosovo y Taiwán.
 - **IP: medido** con las palabras anotadas de Universal Dependencies y MasakhaPOS. Solo cuenta
   corpus abiertos con etiqueta gramatical: una lengua con otros recursos (diccionarios, corpus sin
@@ -613,6 +613,9 @@ Léelo antes de usar la tabla para decidir.
 - **IG, IO e IL:** son juicio propio, con las rúbricas de arriba y los topes por datos. No son
   datos oficiales. Las menciones a la alfabetización en `comentarios_pos` coinciden con la columna
   de alfabetización.
+- **Los comentarios de `paises.csv` describen la situación del momento en que se escribieron** y no se
+  actualizan solos. En diciembre de 2026 se contrastaron con noticias y fuentes oficiales los de Guinea-Bisáu,
+  Libia, Madagascar, República Centroafricana, Siria y Venezuela; los demás no tienen fecha de revisión.
 
 ## Sugerencias desde los datos
 
@@ -627,15 +630,16 @@ Lista los países cuyo puntaje se aparta 1,5 puntos o más de lo que predicen su
 tienen datos suficientes (más de uno faltante) quedan fuera. Con los datos actuales, IO e IL siguen
 bien el patrón y no marcan ningún país. IG lo sigue poco (el R² de cada uno está en el informe): el interés
 en la genealogía depende de la cultura y del mercado más que del desarrollo. Por eso marca países
-con mucha tradición genealógica, como China, Corea del Sur, Italia, Portugal y Estados Unidos, y a
-las monarquías del Golfo, donde se puso IG 1 por los registros poco públicos. Esos desvíos están
-justificados en sus comentarios. La lista sirve para revisar, cada vez que cambian los datos, si
+con mucha tradición y buenos registros, como Italia, Portugal, Canadá y Estados Unidos.
+Esos desvíos están justificados en sus comentarios. La lista sirve para revisar, cada vez que cambian los datos, si
 aparece un caso nuevo.
 
 ## Pendientes
 
 1. **Revisar los índices** IG, IO e IL con la persona que decide. La rúbrica es el criterio. Ya
-   se revisaron los que chocaban con los datos (emigrantes, corrupción): Tonga, Comoras, Nauru y
+   se revisaron los 15 IG que más se apartaban de sus datos: China y Corea del Sur bajaron a 4, porque
+   sus registros no están completos en línea, y Baréin, Brunéi, Catar, Kuwait y Omán subieron a 2, como
+   Arabia Saudita. Antes se habían revisado los que chocaban con los emigrantes y la corrupción: Tonga, Comoras, Nauru y
    Palaos subieron de IG, y Albania, Panamá y República Dominicana bajaron a IO 3. En IL,
    cruzado con alfabetización, internet e IDH, Andorra, Arabia Saudita y los Emiratos subieron a 4,
    y Tayikistán bajó a 3. En un segundo repaso (por región), Baréin, Catar, Omán, Kuwait, Polonia y

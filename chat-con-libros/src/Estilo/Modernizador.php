@@ -5,6 +5,7 @@ namespace ChatLibros\Estilo;
 
 use ChatLibros\Libros\CarpetaDeLibros;
 use ChatLibros\Texto\Mayusculas;
+use ChatLibros\Texto\Normalizador;
 
 /**
  * Pone en español de hoy un texto en español antiguo, solo con reglas y tablas: es opcional y va por libro
@@ -31,16 +32,36 @@ final class Modernizador
     /** @var array<string,true> palabras que pueden salir sin estar en el pasaje: las de las tablas y las de «le dijo» */
     private array $permitidas = [];
 
+    /** @throws \RuntimeException si el archivo no es un JSON con la forma esperada */
     public function __construct(string $rutaTablas)
     {
-        $t = json_decode((string) file_get_contents($rutaTablas), true, 512, JSON_THROW_ON_ERROR);
-        $this->frases = $t['frases'] ?? [];
-        $this->palabras = ($t['palabras'] ?? []) + ($t['infinitivos'] ?? []) + ($t['sinonimos'] ?? []);
+        $tablas = json_decode(Normalizador::leer($rutaTablas) ?? '', true);
+        if (!is_array($tablas)) {
+            throw new \RuntimeException('La tabla de modernización no es un JSON válido: ' . basename($rutaTablas));
+        }
+        $this->frases = self::tabla($tablas, 'frases', $rutaTablas);
+        $this->palabras = self::tabla($tablas, 'palabras', $rutaTablas) + self::tabla($tablas, 'infinitivos', $rutaTablas)
+            + self::tabla($tablas, 'sinonimos', $rutaTablas);
         foreach ([$this->frases, $this->palabras] as $tabla) {
             foreach ($tabla as $nueva) {
                 $this->permitir($nueva);
             }
         }
+    }
+
+    /**
+     * Una de las tablas del archivo (vacía si no está): palabra antigua → palabra de hoy.
+     *
+     * @param array<mixed> $tablas
+     * @return array<string,string>
+     */
+    private static function tabla(array $tablas, string $nombre, string $rutaTablas): array
+    {
+        $tabla = $tablas[$nombre] ?? [];
+        if (!is_array($tabla) || array_filter($tabla, 'is_string') !== $tabla) {
+            throw new \RuntimeException("«{$nombre}» debe ser una lista de palabra → palabra en " . basename($rutaTablas));
+        }
+        return $tabla;
     }
 
     /** La tabla de un libro o de una colección si existe junto a él; null si no. */
@@ -97,8 +118,7 @@ final class Modernizador
 
     private function permitir(string $texto): void
     {
-        preg_match_all('/\p{L}+/u', mb_strtolower($texto), $m);
-        foreach ($m[0] as $palabra) {
+        foreach (Normalizador::palabrasTalCual($texto) as $palabra) {
             $this->permitidas[$palabra] = true;
         }
     }

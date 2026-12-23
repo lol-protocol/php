@@ -1,10 +1,10 @@
 """Consultas de causas de muerte, regiones, epidemias y hitos del registro civil."""
 import functools
-from comun import IDIOMAS, REGIONES, filas_csv, exportados
+from comun import CONFIANZAS, IDIOMAS, REGIONES, filas_csv, exportados
 from textos import normalizar
 
 
-_ORDEN_CONFIANZA = {"alta": 0, "media": 1, "baja": 2}
+_ORDEN_CONFIANZA = {confianza: orden for orden, confianza in enumerate(CONFIANZAS)}   # de la más segura a la menos
 
 
 def causa_moderna(termino, idioma):
@@ -20,21 +20,21 @@ def causa_moderna(termino, idioma):
     clave = normalizar(termino)
     encontradas = [
         {
-            "causa_id": f["causa_id"],
-            "nombre": modernas[f["causa_id"]]["nombre_spa"],
-            "cie10": modernas[f["causa_id"]]["cie10"].split(";"),
-            "confianza": f["confianza"],
-            "nota": f["nota"],
+            "causa_id": fila["causa_id"],
+            "nombre": modernas[fila["causa_id"]]["nombre_spa"],
+            "cie10": modernas[fila["causa_id"]]["cie10"].split(";"),
+            "confianza": fila["confianza"],
+            "nota": fila["nota"],
         }
-        for f in filas_csv("causas_historicas")
-        if f["idioma"] == idioma and normalizar(f["termino"]) == clave
+        for fila in filas_csv("causas_historicas")
+        if fila["idioma"] == idioma and normalizar(fila["termino"]) == clave
     ]
     return sorted(encontradas, key=lambda r: (_ORDEN_CONFIANZA[r["confianza"]], r["nombre"]))
 
 
 @functools.cache
 def _region_por_pais():
-    return {f["codigo"]: f["region"] for f in filas_csv("paises")}
+    return {fila["codigo"]: fila["region"] for fila in filas_csv("paises")}
 
 
 def region_de(pais):
@@ -56,24 +56,24 @@ def epidemias_en(anio, region=None, pais=None):
     if pais is not None and region_de(pais) is None:
         raise ValueError(f"país «{pais}»: no está en paises.csv (ISO alfa-2 en mayúsculas)")
     resultado = []
-    for f in filas_csv("epidemias"):
-        desde = int(f["desde"])
-        hasta = int(f["hasta"]) if f["hasta"] else None
-        regiones = f["regiones"].split(";")
-        paises = [c for c in f["paises"].split(";") if c]
+    for fila in filas_csv("epidemias"):
+        desde = int(fila["desde"])
+        hasta = int(fila["hasta"]) if fila["hasta"] else None
+        regiones = fila["regiones"].split(";")
+        paises = [c for c in fila["paises"].split(";") if c]
         if not (desde <= anio and (hasta is None or anio <= hasta)):
             continue
         if region is not None and region not in regiones:
             continue
         if pais is not None and not (pais in paises or (not paises and region_de(pais) in regiones)):
             continue
-        resultado.append({**f, "regiones": regiones, "paises": paises})
-    return sorted(resultado, key=lambda f: (int(f["desde"]), f["id"]))
+        resultado.append({**fila, "regiones": regiones, "paises": paises})
+    return sorted(resultado, key=lambda fila: (int(fila["desde"]), fila["id"]))
 
 
 def hitos_de(codigo):
     """Hitos de registro (civil o parroquial) de un país (ISO alfa-2), del más antiguo al más reciente."""
-    return sorted((f for f in filas_csv("hitos_registro") if f["codigo"] == codigo), key=lambda f: int(f["desde"]))
+    return sorted((fila for fila in filas_csv("hitos_registro") if fila["codigo"] == codigo), key=lambda fila: int(fila["desde"]))
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.

@@ -58,12 +58,6 @@ final class RespuestasDeReglas
      */
     private function lista(array $titulos, Idioma $i): string
     {
-        $citados = array_map($i->citar(...), $titulos);
-        if (count($citados) <= 1) {
-            return implode('', $citados);
-        }
-        $cjk = $i->escritura === 'cjk';
-        $y = $cjk ? $i->mensaje('y') : ' ' . $i->mensaje('y') . ' ';
-        return implode($i->coma(), array_slice($citados, 0, -1)) . $y . $citados[count($citados) - 1];
+        return $i->enumerar(array_map($i->citar(...), $titulos));
     }
 }

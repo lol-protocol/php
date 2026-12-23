@@ -1,6 +1,5 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { hydrate } from "../app/lib/data.js";
 import { bucketYears, parseLifeTerm, termBucket } from "../app/lib/domain.js";
 import { facetOptions } from "../app/lib/filters.js";
 import { rows } from "./helpers/filters-synthetic.js";

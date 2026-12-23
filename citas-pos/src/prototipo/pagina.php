@@ -76,6 +76,10 @@ function generarPrototipo(): string
     return plantillaDelPrototipo([
         'fondoClaro' => $paleta['fondo']['claro'],
         'fondoOscuro' => $paleta['fondo']['oscuro'],
+        'tintaClara' => TINTA_CLARA,
+        'tintaSuaveClara' => TINTA_SUAVE_CLARA,
+        'tintaOscura' => TINTA_OSCURA,
+        'tintaSuaveOscura' => TINTA_SUAVE_OSCURA,
         'aviso' => escaparHtml($ejemplos['aviso']),
         'variablesClaro' => variablesCss($paleta, 'claro', 'c', '    '),
         'variablesOscuro' => variablesCss($paleta, 'oscuro', 'c', '    '),

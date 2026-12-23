@@ -22,15 +22,15 @@
     function periodos(clave) {
       if (indice === null) {
         indice = {};
-        var t = tablas.esperanza_vida;
-        var c = T.columnasDe(t);
-        t.filas.forEach(function (f) {
-          var k = f[c.codigo] + '|' + f[c.sexo] + '|' + Number(f[c.edad]);
-          var bajo = T.numeroOpcional(f[c.incertidumbre_baja]);
-          (indice[k] = indice[k] || []).push([
-            Number(f[c.desde]), Number(f[c.hasta]), Number(f[c.esperanza_restante]),
-            T.numeroOpcional(f[c.supervivencia_hasta_edad]),
-            bajo === null ? null : [bajo, Number(f[c.incertidumbre_alta])]]);
+        var tabla = tablas.esperanza_vida;
+        var columnas = T.columnasDe(tabla);
+        tabla.filas.forEach(function (fila) {
+          var claveDeFila = fila[columnas.codigo] + '|' + fila[columnas.sexo] + '|' + Number(fila[columnas.edad]);
+          var bajo = T.numeroOpcional(fila[columnas.incertidumbre_baja]);
+          (indice[claveDeFila] = indice[claveDeFila] || []).push([
+            Number(fila[columnas.desde]), Number(fila[columnas.hasta]), Number(fila[columnas.esperanza_restante]),
+            T.numeroOpcional(fila[columnas.supervivencia_hasta_edad]),
+            bajo === null ? null : [bajo, Number(fila[columnas.incertidumbre_alta])]]);
         });
       }
       return indice[clave] || [];

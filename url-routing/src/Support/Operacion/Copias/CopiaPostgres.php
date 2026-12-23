@@ -12,8 +12,8 @@ final class CopiaPostgres
         $partes = [];
         foreach (explode(';', substr($dsn, strlen('pgsql:'))) as $par) {
             if (str_contains($par, '=')) {
-                [$k, $v] = explode('=', $par, 2);
-                $partes[trim($k)] = trim($v);
+                [$nombre, $valor] = explode('=', $par, 2);
+                $partes[trim($nombre)] = trim($valor);
             }
         }
         if (($partes['dbname'] ?? '') === '') {
@@ -23,9 +23,9 @@ final class CopiaPostgres
         $parcial = $final . '.parcial';
         @unlink($parcial);
         $comando = ['pg_dump', '-Fc', '--file=' . $parcial];
-        foreach (['host' => '-h', 'port' => '-p'] as $clavePartes => $opcion) {
-            if (($partes[$clavePartes] ?? '') !== '') {
-                array_push($comando, $opcion, $partes[$clavePartes]);
+        foreach (['host' => '-h', 'port' => '-p'] as $parte => $opcion) {
+            if (($partes[$parte] ?? '') !== '') {
+                array_push($comando, $opcion, $partes[$parte]);
             }
         }
         if ($usuario !== '') {

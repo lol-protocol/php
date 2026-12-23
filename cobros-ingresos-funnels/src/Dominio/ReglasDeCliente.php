@@ -27,6 +27,9 @@ final class ReglasDeCliente
     /** Lo que queda escrito en la auditoria del alta. */
     public const DECLARACION_AUDITADA = 'Se confirmó que la persona no está privada de libertad ni interdicta.';
 
+    /** Lo que dice el alta de una boleta o de un pago para un cliente anonimizado (la base lo rechaza igual, migracion 022). */
+    public const MENSAJE_ANONIMIZADO = 'Ese cliente está anonimizado: no se le pueden cargar boletas ni pagos nuevos.';
+
     /**
      * Nadie nacio despues de hoy. Las dos fechas son Y-m-d y ya validadas, asi
      * que alcanza con compararlas como texto. Que ademas sea mayor de edad, segun

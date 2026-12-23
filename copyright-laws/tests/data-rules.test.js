@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { join } from "node:path";
 import { COLUMNS, TRANSLATED_FIELDS, validateRecords } from "../scripts/lib/dataset.js";
-import { errors, records } from "./helpers/data-env.js";
+import { env } from "./helpers/data-env.js";
+
+const { records } = env;
 
 test("treaty data has three states and the known non-members are recorded", () => {
   const row = (code) => records.find((r) => r.country_code === code);

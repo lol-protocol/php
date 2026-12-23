@@ -37,19 +37,19 @@ final class FuncionesSqlite
      */
     public static function traducir(?string $texto, string $de, string $a): ?string
     {
-        static $de0 = null, $a0 = null, $mapa = [];
+        static $deAnterior = null, $aAnterior = null, $mapa = [];
 
         if ($texto === null) {
             return null;
         }
 
-        if ($de !== $de0 || $a !== $a0) {
+        if ($de !== $deAnterior || $a !== $aAnterior) {
             $nuevos = mb_str_split($a);
             $mapa = [];
             foreach (mb_str_split($de) as $i => $caracter) {
                 $mapa[$caracter] ??= $nuevos[$i] ?? '';
             }
-            [$de0, $a0] = [$de, $a];
+            [$deAnterior, $aAnterior] = [$de, $a];
         }
 
         return $mapa === [] ? $texto : strtr($texto, $mapa);
