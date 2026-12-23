@@ -62,3 +62,15 @@ Si en algún momento se decide que esto no vuelve nunca, lo que sigue es una
 migración nueva (con el siguiente número libre de `database/migraciones/`) que
 dropee ambas tablas (y la columna o el `LEFT JOIN` en `AuditoriaRepository` si
 `usuarios_sistema` desaparece del todo).
+
+## Métodos sin uso (23 dic 2026, a pedido de la persona)
+
+Cada archivo tiene la ruta del que lo contenía. `tests/Integration/RetiradosTest.php` y `RangoEdadTest.php` son sus pruebas.
+
+| Qué | Archivo | Por qué estaba sin uso |
+|---|---|---|
+| `RangoEdad::expresionSql()` | `src/Dominio/RangoEdad.php` | Desde la migración 021 el tramo se calcula en PHP con `deFecha()` y se guarda. |
+| `CobranzaRepository::opcionPedida()` | `src/Repositories/Cartera/CobranzaRepository.php` | La pantalla usa `Filtros::opcion()`. |
+| `NotaCreditoRepository::estadoPedido()` | `src/Repositories/Notas/NotaCreditoRepository.php` | Igual. |
+| `PaisRepository::existe()` | `src/Repositories/Catalogos/PaisRepository.php` | El alta valida con `mayoriaDeEdad()`, que devuelve null si el país no existe. |
+| `RespaldoDeLaBase::tamanio()` y `FRACCION_MINIMA` | `src/Respaldo/RespaldoDeLaBase.php` | Solo reenviaban a `TamanoDeRespaldo`. |
