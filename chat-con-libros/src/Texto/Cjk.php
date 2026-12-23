@@ -56,6 +56,7 @@ final class Cjk
     public static function terminos(string $trozo, callable $corta): array
     {
         $terminos = [];
+        /** @var list<string> $segmento */
         $segmento = [];
         $cerrar = function () use (&$segmento, &$terminos): void {
             $n = count($segmento);
