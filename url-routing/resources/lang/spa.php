@@ -29,7 +29,7 @@ return [
     'tipo.etiquetas' => 'Etiquetas',
     'tipo.atributos' => 'Atributos',
 
-    // Páginas de error (ErrorPage::page)
+    // Páginas de error (ErrorPage::pagina)
     'error.400' => 'Solicitud incorrecta',
     'error.401' => 'Acceso restringido',
     'error.403' => 'Prohibido',

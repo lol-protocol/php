@@ -31,7 +31,7 @@ final class Negativas
     public static function ocultar(): string
     {
 
-        return ErrorPage::page(404, Textos::t('error.404'));
+        return ErrorPage::pagina(404, Textos::t('error.404'));
     }
 
     /**
@@ -57,6 +57,6 @@ final class Negativas
             header('WWW-Authenticate: Basic realm="' . AccessPolicy::REALM . '", charset="UTF-8"');
         }
 
-        return ErrorPage::page(401, Textos::t('error.401'));
+        return ErrorPage::pagina(401, Textos::t('error.401'));
     }
 }

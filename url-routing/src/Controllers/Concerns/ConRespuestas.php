@@ -65,17 +65,17 @@ trait ConRespuestas
 
     protected function handleNotFound(?string $message = null): string
     {
-        return ErrorPage::page(404, $message ?? Textos::t('error.404'));
+        return ErrorPage::pagina(404, $message ?? Textos::t('error.404'));
     }
 
     protected function handleBadRequest(?string $message = null): string
     {
-        return ErrorPage::page(400, $message ?? Textos::t('error.400'));
+        return ErrorPage::pagina(400, $message ?? Textos::t('error.400'));
     }
 
     protected function handleForbidden(?string $message = null): string
     {
-        return ErrorPage::page(403, $message ?? Textos::t('error.403'));
+        return ErrorPage::pagina(403, $message ?? Textos::t('error.403'));
     }
 
     /** redirect(), with a one-shot message on the page the visitor lands on (see ConPeticion::flash()). */
