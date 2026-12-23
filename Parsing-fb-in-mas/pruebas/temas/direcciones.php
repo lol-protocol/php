@@ -35,6 +35,13 @@ return [
         }
     },
 
+    'Wikidata: las tres formas de la misma entidad y el parámetro de idioma' => static function (): void {
+        foreach (['https://www.wikidata.org/entity/Q42', 'http://www.wikidata.org/wiki/Special:EntityData/Q42', 'https://www.wikidata.org/wiki/Special:EntityData/Q42.json', 'https://m.wikidata.org/wiki/Q42?uselang=es'] as $forma) {
+            igual("claveUrl: {$forma} es Q42", 'wikidata.org/wiki/q42', Lote::claveUrl($forma));
+        }
+        igual('claveUrl: Q4 no es Q42', 'wikidata.org/wiki/q4', Lote::claveUrl('https://www.wikidata.org/entity/Q4'));
+    },
+
     'pestañas y parámetros de idioma: valen para excluir, no para detectar repetidas' => static function (): void {
         foreach ([
             'https://www.facebook.com/juan.soto/about' => 'facebook.com/juan.soto',
