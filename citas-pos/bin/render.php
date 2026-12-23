@@ -44,10 +44,10 @@ function leerArgumentos(array $argv): array
     $carpetaDeInterruptores = null;
     $destino = CARPETA_PIEZAS;
     foreach ($argv as $argumento) {
-        if (str_starts_with($argumento, '--interruptores=')) {
-            $carpetaDeInterruptores = substr($argumento, strlen('--interruptores='));
-        } elseif (str_starts_with($argumento, '--destino=')) {
-            $destino = rtrim(substr($argumento, strlen('--destino=')), '/');
+        if (($valor = valorDeOpcion($argumento, 'interruptores')) !== null) {
+            $carpetaDeInterruptores = $valor;
+        } elseif (($valor = valorDeOpcion($argumento, 'destino')) !== null) {
+            $destino = rtrim($valor, '/');
         }
     }
     $comprobando = in_array('--comprobar', $argv, true);
@@ -110,7 +110,7 @@ function main(array $argv): int
             $archivos = filtrarPorCanales($archivos, $canales);
         }
     } catch (RuntimeException $error) {
-        fwrite(STDERR, 'ERROR ' . $error->getMessage() . "\n");
+        fwrite(STDERR, 'ERROR  ' . $error->getMessage() . "\n");
         return 1;
     }
     if ($pendientes !== []) {

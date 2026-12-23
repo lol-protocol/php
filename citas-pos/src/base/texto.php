@@ -7,6 +7,12 @@ function escaparHtml(string $texto): string
     return htmlspecialchars($texto, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+/** Un texto para HTML: escapado y con cada salto de línea como <br>. */
+function htmlConSaltos(string $texto): string
+{
+    return nl2br(escaparHtml($texto), false);
+}
+
 function esTextoNoVacio(mixed $valor): bool
 {
     return is_string($valor) && trim($valor) !== '';
@@ -51,6 +57,9 @@ function conPlural(int $cantidad, string $singular, string $plural): string
 function lineasConTexto(string $texto, string $buscado, int $maximo = 5): array
 {
     $buscado = normalizarTexto($buscado);
+    if ($buscado === '') {
+        return []; // como contieneTexto(): lo vacío no está en ninguna parte
+    }
     $halladas = [];
     foreach (preg_split('/\R/u', $texto) ?: [] as $indice => $linea) {
         if (str_contains(normalizarTexto($linea), $buscado)) {

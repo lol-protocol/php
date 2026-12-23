@@ -20,7 +20,7 @@ function main(array $argv): int
     try {
         $html = generarPrototipo();
     } catch (RuntimeException $error) {
-        fwrite(STDERR, 'ERROR ' . $error->getMessage() . "\n");
+        fwrite(STDERR, 'ERROR  ' . $error->getMessage() . "\n");
         return 1;
     }
     if (in_array('--comprobar', $argv, true)) {

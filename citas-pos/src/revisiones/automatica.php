@@ -8,11 +8,6 @@ const REVISOR_AUTO = 'auto:revisar-auto';
 const MIN_ACUERDO_POR_DEFECTO = 90.0;
 const NOTA_DE_OBSOLETA = 'El revisor automático ya no puede comprobarlo: la cita ya no está verificada, no tiene texto o etiquetas, o falta el segundo etiquetador. Hay que volver a revisarla.';
 
-function claveDeFila(array $fila): string
-{
-    return "{$fila[0]}|{$fila[1]}|{$fila[2]}";
-}
-
 /**
  * Los elementos que una persona dejó en «corregir» o «dudoso»: el revisor automático no los toca.
  *
@@ -23,7 +18,7 @@ function bloqueadosPorPersona(array $filas): array
 {
     $bloqueados = [];
     foreach ($filas as $fila) {
-        if (count($fila) === 7 && $fila[4] !== REVISOR_AUTO && in_array($fila[3], VEREDICTOS_QUE_BLOQUEAN, true)) {
+        if (esFilaDeRevisionCompleta($fila) && $fila[4] !== REVISOR_AUTO && in_array($fila[3], VEREDICTOS_QUE_BLOQUEAN, true)) {
             $bloqueados[claveDeFila($fila)] = $fila[4];
         }
     }
@@ -35,7 +30,7 @@ function posicionDeFilaAutomatica(array $filas, string $clave): ?int
 {
     $donde = null;
     foreach ($filas as $posicion => $fila) {
-        if (count($fila) === 7 && claveDeFila($fila) === $clave && $fila[4] === REVISOR_AUTO) {
+        if (esFilaDeRevisionCompleta($fila) && claveDeFila($fila) === $clave && $fila[4] === REVISOR_AUTO) {
             $donde = $posicion;
         }
     }
@@ -66,7 +61,7 @@ function planearRevisionAutomatica(array $filas, array $citas, ?array $segundo, 
             $decisiones['etiquetas'] = revisarEtiquetas($cita, $segundo, $minimo);
         }
         foreach ($decisiones as $alcance => $decision) {
-            $clave = "{$cita['idioma']}|$alcance|{$cita['id']}";
+            $clave = claveDeElemento($cita['idioma'], $alcance, $cita['id']);
             if ($decision === null) {
                 $avisos[] = "SIN COMPARAR  {$cita['id']} ($alcance): falta el segundo etiquetador.";
                 continue;
@@ -95,7 +90,7 @@ function planearRevisionAutomatica(array $filas, array $citas, ?array $segundo, 
     // Un «correcto» suyo que ya no se puede volver a comprobar no se queda aprobando: pasa a «dudoso» hasta que se
     // vuelva a revisar.
     foreach ($filas as $posicion => $fila) {
-        if (count($fila) === 7 && $fila[4] === REVISOR_AUTO && in_array($fila[3], VEREDICTOS_QUE_APRUEBAN, true) && !isset($vigentes[claveDeFila($fila)])) {
+        if (esFilaDeRevisionCompleta($fila) && $fila[4] === REVISOR_AUTO && in_array($fila[3], VEREDICTOS_QUE_APRUEBAN, true) && !isset($vigentes[claveDeFila($fila)])) {
             $pendientes++;
             $avisos[] = "OBSOLETA      {$fila[2]} ({$fila[1]}): el «correcto» automático ya no se puede comprobar; pasa a dudoso.";
             $filas[$posicion] = [$fila[0], $fila[1], $fila[2], 'dudoso', REVISOR_AUTO, $hoy, NOTA_DE_OBSOLETA];
