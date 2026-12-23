@@ -134,3 +134,8 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 ## 🔤 Una sola alternancia de palabras (ronda 20)
 - ♻️ `Parser/RegexAlternation::of()` reemplaza el `implode('|', array_map(fn($m) => preg_quote($m, '/'), ...))` que copiaban `LanguageDetector`, `BusinessTypeDetector` y `StreetRules` (tres veces: marcadores, sufijos y abreviaturas). En `StreetRules` los sufijos ya llegan como texto, y `if ($suffixes)` pasa a `!== ''`. Los patrones salen idénticos: evaluación 103 de 103 y corpus de paridad sin cambios.
 - 🧪 `RegexAlternationTest`: 3 pruebas (unión, vacío y que lo escapado solo calza consigo mismo). phpunit 819 → 822 OK, PHPStan nivel 9 limpio, puerto de Python OK.
+
+## 🏷️ Código sin uso marcado y pendientes al día (ronda 21)
+- 🏷️ `RowQueries::findMany()` y `RowQueries::getAllOrdered()` no los llama nadie y devuelven todas las filas sin pasar por el filtro de privacidad (los buscadores usan `queryShown()`). Se marcan `@deprecated` (desde 2026-12, con el porqué) y se dejan donde están, como pide el repositorio.
+- 📝 `02-PENDIENTES.md` tenía dos cifras viejas: los archivos del puerto Java que superan 100 líneas (ahora cuatro, y `StreetRules.java` mide 161 desde que `LineFacts` salió) y el tamaño de `PhoneDirectoryManagerV2` (120 líneas, que delega en tres traits, no 362).
+- 🔍 Revisados sin hallazgos: constantes sin uso (ninguna) y el resto de los métodos sin llamadas, que son API pública del gestor y de la configuración.
