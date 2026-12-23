@@ -9,7 +9,7 @@ bin/generar.js	CLI: genera una silueta y la escribe en un archivo SVG o la impri
 datos/catalogo/atuendos/abrigo-gala-oficios.js	Más atuendos: invierno y abrigo, gala, viaje, oficios y ceremonias, de la Antigüedad a 1985. Misma forma que atuendos/base.js.	64	56	JavaScript	Node >=22	75	sí	no		no	💬
 datos/catalogo/atuendos/ampliacion.js	Atuendos de la ampliación. Misma forma que atuendos/base.js. El campo `conf` marca cuán específica y respaldada es la	171	151	JavaScript	Node >=22	55	sí	no		no	💬📏
 datos/catalogo/atuendos/base.js	Atuendos base: Egipto, Mesopotamia, el mundo clásico, la Edad Media y los pueblos de América, Asia y África.	154	128	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
-datos/catalogo/atuendos/cobertura.js	Ropa de trabajo y de diario (1700–1960) de los pueblos de `etnias-cobertura.js`, más el hombre maya posterior al	26	21	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+datos/catalogo/atuendos/cobertura.js	Ropa de trabajo y de diario (1700–1960) de los pueblos de `etnias-cobertura.js`, más el hombre maya posterior al	29	24	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 datos/catalogo/atuendos/epocas.js	Atuendos de épocas que le faltaban a pueblos que ya tenían trajes de los siglos XIX y XX (bávaros, estadounidenses,	17	11	JavaScript	Node >=22	65	sí	no		no	💬📏
 datos/catalogo/atuendos/index.js	Atuendos completos: una combinación de prendas del catálogo (prendas/base.js) típica de una región, una época,	31	24	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 datos/catalogo/atuendos/infantiles.js	Atuendos de niños y niñas (hasta 12 años) de las regiones y épocas más usadas. Sin ellos un niño se vestía como un adulto	108	102	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
@@ -24,11 +24,11 @@ datos/catalogo/colores/pieles-cabellos.js	Tonos de piel y colores de cabello: lo
 datos/catalogo/colores/tintes.js	Tintes con nombre. Traen época y costo aproximados para que el generador no vista a un campesino medieval	128	114	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 datos/catalogo/constructores.js	Ayudantes para escribir los datos de forma compacta.	65	43	JavaScript	Node >=22	75	sí	no		no	💬
 datos/catalogo/etnias/ampliacion.js	Etnias y culturas de la ampliación. Misma forma y misma advertencia que etnias/index.js: promedios aproximados de	94	79	JavaScript	Node >=22	75	sí	no		no	💬
-datos/catalogo/etnias/cobertura.js	Pueblos que le faltaban al catálogo para que la cobertura por país tuviera ropa propia (ver `src/cobertura.js`):	16	11	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+datos/catalogo/etnias/cobertura.js	Pueblos que le faltaban al catálogo para que la cobertura por país tuviera ropa propia (ver `src/cobertura.js`):	17	12	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 datos/catalogo/etnias/index.js	Pueblos y culturas para estimar, a partir de la etnia, la región del atuendo, la piel, el cabello, los peinados,	71	52	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 datos/catalogo/etnias/pueblos.js	Pueblos que faltaban respecto de los países de mayor prioridad genealógica de Listado-paises/: sami, finés, romaní,	22	16	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 datos/catalogo/prendas/ampliacion.js	Prendas de la ampliación: Asia central y el Himalaya, Europa regional, el mundo antiguo, África, la India y el	118	105	JavaScript	Node >=22	55	sí	no		no	💬📏
-datos/catalogo/prendas/asia-africa-oceania.js	Más prendas regionales: Asia, África, Oceanía y Medio Oriente. Misma forma que prendas/base.js.	33	29	JavaScript	Node >=22	65	sí	no		no	💬📏
+datos/catalogo/prendas/asia-africa-oceania.js	Más prendas regionales: Asia, África, Oceanía y Medio Oriente. Misma forma que prendas/base.js.	36	32	JavaScript	Node >=22	75	sí	no		no	💬
 datos/catalogo/prendas/base.js	Prendas base: Egipto y Mesopotamia, el mundo clásico, la Edad Media, los pueblos americanos y la ropa de uso corriente.	232	217	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 datos/catalogo/prendas/index.js	Catálogo de prendas. Cada una es una plantilla (src/ropa/plantillas/) con sus parámetros, la ranura donde se	21	15	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 datos/catalogo/prendas/moda.js	Prendas con los tipos de ropa nuevos: escotes de tirantes, halter, asimétrico y corazón; mangas farol, pagoda, cap y	87	74	JavaScript	Node >=22	100	sí	no		sí	💬🧪
@@ -36,7 +36,7 @@ datos/catalogo/prendas/pueblos.js	Prendas de los pueblos agregados por cobertura
 datos/catalogo/prendas/siglo20.js	Prendas de 1850 a 1980 (ropa de trabajo, de ciudad y de fiesta, uniformes) y prendas de Latinoamérica,	87	75	JavaScript	Node >=22	75	sí	no		no	💬
 datos/ejemplos.json		730	730	JSON			no	no		n/a	📄
 datos/paises-regiones.json	Mapa aproximado país → regiones y etnias del catálogo, para el informe de cobertura	213	213	JSON			no	no		n/a	📄
-dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7059	5756	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7066	5763	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 docs/agregar-datos.md	Cómo agregar atuendos, etnias y prendas al catálogo	98	76	Markdown			no	no		n/a	📄
 docs/vista-lateral.md	Plan (sin implementar) para dibujar la vista lateral	66	48	Markdown			no	no		n/a	📄
 ejemplos/abuelo-gaucho.svg	Gaucho. Hombre de 74 años; Gaucho (Río de la Plata, 1750 a 1950).	1	1	SVG			no	no		n/a	📄
@@ -111,7 +111,7 @@ pruebas/ayuda.js	Ayudantes compartidos por las pruebas (no es una prueba: el glo
 pruebas/catalogo-integridad.test.js	Revisiones del catálogo que no se ven al dibujar: que un traje no use un tinte de otra época sin avisar	101	87	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/catalogo.test.js	Pruebas del catálogo: ids únicos y en ASCII, colores hex válidos, plantillas y ranuras que existen	96	84	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/cli.test.js	La línea de comandos: una opción mal escrita o sin valor es un error claro (antes se ignoraba y salía otra persona).	71	61	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/cobertura.test.js	Informe de cobertura por país: lector de CSV, mapeo país→región→etnia y semáforo.	111	100	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/cobertura.test.js	Informe de cobertura por país: lector de CSV, mapeo país→región→etnia y semáforo.	125	111	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/colores-prendas.test.js	Pruebas de los perfiles de color: tintes que existen, pesos positivos y catálogos que suman 100 %	152	134	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/consistencia.test.js	Lo que antes se ignoraba o se contaba mal en silencio: opciones mal escritas, textos de años negativos, ropa a medida y programas de bin/.	102	90	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/documentacion.test.js	El README de la carpeta no debe quedarse atrás del código: las cifras del catálogo y los archivos que describe.	40	34	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪

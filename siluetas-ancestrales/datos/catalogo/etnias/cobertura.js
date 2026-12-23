@@ -1,5 +1,5 @@
 // Pueblos que le faltaban al catálogo para que la cobertura por país tuviera ropa propia (ver `src/cobertura.js`):
-// centroamericanos, africanos de la costa atlántica, ucranianos, moldavos, luxemburgueses y malteses.
+// centroamericanos, africanos de la costa atlántica, ucranianos, moldavos, luxemburgueses, malteses y maldivos.
 // Todos de confianza baja y con nota: son imágenes genéricas hechas con prendas del catálogo, sin fuente.
 
 import { E, MED, CLARO, MESTIZO } from '../constructores.js';
@@ -13,4 +13,5 @@ export const ETNIAS_COBERTURA = [
   E('maltes', 'Maltés', { grupo: 'Europa', regiones: 'europa-campesina', prefijos: 'maltes', pieles: 'clara-calida oliva-clara oliva', cabellos: MED, peinados: 'corto recogido', barba: 0.45, altura: [158, 171], conf: 'baja' }),
   E('andino-mestizo', 'Andino mestizo (Bolivia y Ecuador)', { grupo: 'Pueblos andinos', regiones: 'andes', prefijos: 'andin', pieles: 'clara-calida oliva-clara oliva canela bronce cobre', cabellos: MESTIZO, peinados: 'corto trenzas-dos recogido', barba: 0.2, altura: [150, 163], conf: 'baja' }),
   E('indochino', 'Camboyano y laosiano (khmer y lao)', { grupo: 'Sudeste asiático', regiones: 'sudeste-asiatico sudeste-regional', prefijos: 'indochin', pieles: 'oliva canela bronce cobre', cabellos: [['negro', 8], ['negro-azulado', 2]], peinados: 'corto recogido trenza-una', barba: 0.1, altura: [152, 165], conf: 'baja', nota: 'Imagen genérica de la ropa de diario; no distingue entre khmer, lao ni otros pueblos de la región.' }),
+  E('maldivo', 'Maldivo (dhivehi)', { grupo: 'Asia', regiones: 'asia-sur-regional', prefijos: 'maldiv', pieles: 'canela bronce cobre castana', cabellos: [['negro', 8], ['negro-azulado', 1], ['castano-oscuro', 1]], peinados: 'recogido corto', barba: 0.3, altura: [150, 163], conf: 'baja', nota: 'Estatura estimada por semejanza con el sur de la India y Sri Lanka, no medida.' }),
 ];
