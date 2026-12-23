@@ -20,6 +20,20 @@ function posicionesDePalabras(array $palabras): array
     return $mapa;
 }
 
+/** ¿Es una lista de pares [palabra, categoría], los dos textos? (La validez de la categoría la mira bin/comprobar-citas.php.) */
+function sonParesDeEtiqueta(mixed $etiquetas): bool
+{
+    if (!is_array($etiquetas) || !array_is_list($etiquetas)) {
+        return false;
+    }
+    foreach ($etiquetas as $par) {
+        if (!is_array($par) || !array_is_list($par) || count($par) !== 2 || !is_string($par[0]) || !is_string($par[1])) {
+            return false;
+        }
+    }
+    return true;
+}
+
 function porcentajeSinCerosFinales(float $porcentaje): string
 {
     return rtrim(rtrim(sprintf('%.1f', $porcentaje), '0'), '.');
@@ -34,6 +48,9 @@ function porcentajeSinCerosFinales(float $porcentaje): string
  */
 function revisarEtiquetas(array $cita, ?array $segundo, float $minimo): ?array
 {
+    if (!sonParesDeEtiqueta($cita['etiquetas'])) {
+        return ['dudoso', 'Las etiquetas no tienen la forma [palabra, categoría].'];
+    }
     try {
         repartirFraseEnPalabras((string) $cita['id'], (string) $cita['texto'], $cita['etiquetas']);
     } catch (RuntimeException $error) {
