@@ -1,5 +1,5 @@
 """Escribir los archivos generados, o comprobar que los del disco están al día."""
-from md import relativa
+from md import exportables, relativa
 
 
 def comprobar_o_escribir(base, archivos, comprobar, sobrantes=()):
@@ -24,4 +24,4 @@ def comprobar_o_escribir(base, archivos, comprobar, sobrantes=()):
     return []
 
 
-__all__ = ["comprobar_o_escribir"]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado
