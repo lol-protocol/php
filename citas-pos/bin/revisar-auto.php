@@ -12,7 +12,8 @@ declare(strict_types=1);
  *   … --segundo=<json> --min-acuerdo=90                   # el segundo etiquetador y el acuerdo mínimo (por ciento)
  *
  * Alcance «cita»: «correcto» si al menos dos fuentes de dominios distintos traen un extracto guardado (el campo
- * «extracto» de la fuente, una ruta bajo datos/dinamicos/) que contiene el texto exacto; si no, «dudoso» con lo que falló.
+ * «extracto» de la fuente, una ruta bajo datos/dinamicos/) que contiene el texto exacto (dos extractos idénticos cuentan
+ * como uno); si no, «dudoso» con lo que falló.
  * Alcance «etiquetas»: las etiquetas deben reconstruir el texto y coincidir, palabra por palabra y en su lugar, con las
  * de un segundo etiquetador independiente (datos/dinamicos/segundo-etiquetador.json: {"herramienta": …, "etiquetas": {id: […]}});
  * con el acuerdo mínimo es «correcto», con menos «dudoso». Sin segundo etiquetador no se pone fila de etiquetas.
