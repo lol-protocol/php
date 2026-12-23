@@ -2,14 +2,12 @@
 import re
 import modelo
 from comun import CONFIANZAS, IDIOMAS, RE_FECHA, RESULTADOS_REVISION, REGIONES
-from validacion_base import como_entero, recorrer_filas, leer_tabla
+from validacion_base import como_entero, recorrer_filas, leer_tabla, leer_tabla_o_nada
 from validacion_campos import anios_de_fila, estado_y_fuente, ids_unicos, numero_entre, uno_de
 
 
 def validar_epidemias(error, causas, paises):
     filas = leer_tabla("epidemias", error)
-    if filas is None:
-        return []
     ids_unicos("epidemias", filas, error)
     for _, fila, aviso in recorrer_filas("epidemias", filas, error):
         anios_de_fila(aviso, fila)
@@ -41,8 +39,6 @@ def validar_epidemias(error, causas, paises):
 def validar_revisiones(error):
     """Valida revisiones.csv. Una revisión de un término que ya no existe («huérfana») no es un error: sale en el informe."""
     filas = leer_tabla("revisiones", error)
-    if filas is None:
-        return []
     vistos = {}
     for i, fila, aviso in recorrer_filas("revisiones", filas, error):
         if fila["idioma"] not in IDIOMAS:
@@ -66,7 +62,7 @@ def validar_revisiones(error):
 
 
 def validar_modelo(error):
-    filas = leer_tabla("modelo_logcuadratico", error)
+    filas = leer_tabla_o_nada("modelo_logcuadratico", error)
     if filas is None:
         return []
     esperadas = [(sexo, str(edad)) for sexo in modelo.SEXOS for edad in modelo.EDADES]

@@ -613,6 +613,9 @@ Léelo antes de usar la tabla para decidir.
 - **IG, IO e IL:** son juicio propio, con las rúbricas de arriba y los topes por datos. No son
   datos oficiales. Las menciones a la alfabetización en `comentarios_pos` coinciden con la columna
   de alfabetización.
+- **Los comentarios de `paises.csv` describen la situación del momento en que se escribieron** y no se
+  actualizan solos. En diciembre de 2026 se contrastaron con noticias y fuentes oficiales los de Guinea-Bisáu,
+  Libia, Madagascar, República Centroafricana, Siria y Venezuela; los demás no tienen fecha de revisión.
 
 ## Sugerencias desde los datos
 
