@@ -4,7 +4,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	54	48	Markdown			no	no		n/a	📄
 00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	132	107	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	136	110	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	35	28	Markdown			no	no	📋🔴🟠🟡✅	n/a	📄🔣
 README.md	Phone Directory Parser for Genealogical Records	607	457	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	97	75	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -141,6 +141,7 @@ src/PhoneDirectory/Parser/PhpWordLists.php	The text of the generated word-list r
 src/PhoneDirectory/Parser/PythonWordLists.php	The text of the generated word-list regions in the Python parser, from the lists of data/palabras.json	55	36	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/RecordFinalizer.php	Turns one raw record (name, phone, street, type) into a natural person or a business, or into the	116	68	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/RecordStreaming.php	Leer las líneas y entregar cada entrada en cuanto su registro está completo, para MultiLanguagePhoneDirectoryParser:	126	78	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/Parser/RegexAlternation.php	Lo común de los patrones que buscan una de varias palabras: sus literales, escapados y unidos con «|».	22	12	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/PhoneDirectory/Parser/SingleLanguageParsing.php	Las puertas de entrada de PhoneDirectoryParser: de un archivo, de un archivo por lotes o de un texto.	63	31	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/SingleLanguageStreaming.php	Leer las líneas y entregar cada entrada en cuanto su bloque está completo, para PhoneDirectoryParser (el parser de un	112	77	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/SingleLineEntrySplitter.php	"Splits a single ""NAME ... STREET ... PHONE"" line, the layout most historical directories actually use"	101	45	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -251,6 +252,7 @@ tests/PhoneDirectory/RecordLinkerCase.php	Builds the entries the RecordLinker te
 tests/PhoneDirectory/RecordLinkerMatchingTest.php	Who is linked to whom, the minimum score and the order by score.	114	92	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/RecordLinkerOrderingTest.php	Blocking by initial, and the order of directories by catalog year or year in the id.	57	44	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/RecordLinkerPrivacyTest.php	A visitor gets no link that involves an entry that may be alive.	64	47	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/RegexAlternationTest.php	(auto) define RegexAlternationTest	29	22	PHP	PHP >=8.1	90	no	no		es prueba	🧪📏
 tests/PhoneDirectory/RowValuesTest.php	(auto) define RowValuesTest	46	37	PHP	PHP >=8.1	85	no	no		es prueba	🧪
 tests/PhoneDirectory/StreetFallbackTest.php	(auto) define StreetFallbackTest	86	73	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/StreetRulesTest.php	(auto) define StreetRulesTest	63	53	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪

@@ -130,3 +130,7 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - 🏷️ `LineFacts` (un `record`) vivía al final de `StreetRules.java`: `javac -Xlint:all` avisaba 4 veces que una clase auxiliar se usaba fuera de su archivo. Pasa a su propio `LineFacts.java`, como el resto del puerto (una clase por archivo). La CI ya compila `*.java`, así que no hizo falta tocar el workflow.
 - 🧽 El único otro aviso (`unchecked` en el `main` de demostración de `PhoneDirectoryParser`) queda anotado con `@SuppressWarnings("unchecked")` y el porqué. `javac -Xlint:all` sale limpio.
 - 🔍 Revisados sin hallazgos: imports sin uso en el puerto de Python, `bash -n` de `despliegue/desplegar-vps.sh`, y las pruebas del puerto de Java (`All Java port checks passed`).
+
+## 🔤 Una sola alternancia de palabras (ronda 20)
+- ♻️ `Parser/RegexAlternation::of()` reemplaza el `implode('|', array_map(fn($m) => preg_quote($m, '/'), ...))` que copiaban `LanguageDetector`, `BusinessTypeDetector` y `StreetRules` (tres veces: marcadores, sufijos y abreviaturas). En `StreetRules` los sufijos ya llegan como texto, y `if ($suffixes)` pasa a `!== ''`. Los patrones salen idénticos: evaluación 103 de 103 y corpus de paridad sin cambios.
+- 🧪 `RegexAlternationTest`: 3 pruebas (unión, vacío y que lo escapado solo calza consigo mismo). phpunit 819 → 822 OK, PHPStan nivel 9 limpio, puerto de Python OK.
