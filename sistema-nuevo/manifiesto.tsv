@@ -143,6 +143,7 @@ pruebas/php-integracion/cargar-postgres-test.php	Prueba de integración de la ca
 pruebas/php-integracion/cliente-estadisticas-test.php	No depende de que el microservicio Java esté corriendo: apunta a un puerto	71	38	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php-integracion/esquema-datos-ejemplo-test.php	esquema-datos-ejemplo.sql son INSERT sueltos que el sistema no carga solo, así que	40	23	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php-integracion/insertar-filas-test.php	Prueba de integración de la inserción de filas por lotes	61	46	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php-integracion/notas-endpoint-test.php	NotasEndpoint::guardar() contra la base real: lo que atender() hace una vez leído el cuerpo (sin sesión ni CSRF).	63	50	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php-integracion/sembrar-si-falta-test.php	Prueba de integración de sembrar-si-falta.php	82	53	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php/alertas-config-validacion-test.php		36	29	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php/api-delta-pct-test.php	Prueba de api_delta_pct(): cuánto se aparta una acción del promedio de su universo	28	18	PHP		90	sí	no		es prueba	💬🧪📏
