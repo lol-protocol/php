@@ -118,12 +118,13 @@ export interface Etnia {
 export interface Piel { id: string; nombre: string; hex: string }
 export interface Tinte { id: string; nombre: string; hex: string; familia: string; origen: string; costo: string; desde?: number; hasta?: number }
 
-export interface OpcionesRenderizado { detalle?: Detalle; fondo?: string; contorno?: Contorno }
+export interface OpcionesRenderizado { detalle?: Detalle; fondo?: string; contorno?: Contorno; compacto?: boolean }
 
 export interface OpcionesFamilia extends OpcionesPersona {
   /** De 1 a 4 (por defecto 3). */
   generaciones?: number;
   linaje?: Linaje;
+  compacto?: boolean;
 }
 export interface Linaje { etnia?: string; nombre?: string; padre?: Linaje; madre?: Linaje }
 export interface Familia {
@@ -140,6 +141,7 @@ export interface OpcionesHoja {
   titulo?: string;
   etiquetas?: boolean;
   detalle?: 'minimo' | 'medio' | 'alto';
+  compacto?: boolean;
 }
 export interface Hoja { svg: string; titulo: string; columnas: number; filas: number; personas: Array<{ indice: number; persona: Persona }> }
 export const PERSONAS_MIN: number;

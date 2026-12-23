@@ -19,7 +19,6 @@ export function renderizar(persona, opciones = {}) {
   validarPersona(persona);
   const nivel = opciones.detalle ?? persona.detalle ?? 'medio';
   const contorno = opciones.contorno ?? persona.contorno ?? 'ninguno'; // 'ninguno' | 'suave'
-  validarPersona(persona);
   const fondo = opciones.fondo ?? persona.fondo ?? 'ninguno';
   const M = medidas(persona.cuerpo);
   const G = geometriaCabeza(M, persona.rostro);

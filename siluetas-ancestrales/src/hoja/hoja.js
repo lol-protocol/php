@@ -2,6 +2,7 @@
 // Sirve para ver de un vistazo qué sale con unas mismas opciones (o con una lista de opciones distintas) y para comparar atuendos.
 
 import { generarPersona } from '../generador/generador.js';
+import { validarDetalle } from '../generador/validacion.js';
 import { dibujarHoja } from './rejilla.js';
 
 export const PERSONAS_MIN = 1, PERSONAS_MAX = 60;
@@ -16,12 +17,12 @@ const columnasDe = (n) => Math.min(n, Math.ceil(Math.sqrt(n * 1.5)));
  * opc: { semilla (1 por defecto), personas (un entero de 1 a 60, por defecto 12: cada una con la semilla `${semilla}:${i}`; o una
  * lista de objetos con las opciones de `generarPersona` de cada una), comun (opciones de `generarPersona` para todas, que cada
  * objeto de la lista puede pisar), columnas (1 a 12; por defecto la rejilla sale algo más ancha que alta), titulo, etiquetas
- * (true por defecto: atuendo, sexo y edad al pie de cada figura) y detalle ('minimo' por defecto, 'medio'|'alto') }.
+ * (true por defecto: atuendo, sexo y edad al pie de cada figura), detalle ('minimo' por defecto, 'medio'|'alto') y compacto (true: SVG más liviano) }.
  * Devuelve { svg, personas: [{ indice, persona }], titulo, columnas, filas }.
  */
 export function generarHoja(opc = {}) {
-  const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, detalle = 'minimo' } = opc;
-  if (!['minimo', 'medio', 'alto'].includes(detalle)) throw new Error(`detalle no válido: ${JSON.stringify(detalle)}. Valores posibles: minimo, medio, alto.`);
+  const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, detalle = 'minimo', compacto } = opc;
+  validarDetalle(detalle);
   if (typeof comun !== 'object' || comun === null || Array.isArray(comun)) throw new Error('comun debe ser un objeto con opciones de generarPersona.');
   if (titulo !== undefined && typeof titulo !== 'string') throw new Error(`titulo debe ser un texto, no ${JSON.stringify(titulo)}.`);
   if (typeof etiquetas !== 'boolean') throw new Error(`etiquetas debe ser true o false, no ${JSON.stringify(etiquetas)}.`);
@@ -40,5 +41,5 @@ export function generarHoja(opc = {}) {
   });
   const filas = Math.ceil(cantidad / cols);
   const nombre = titulo ?? `Hoja de contacto de ${cantidad} ${cantidad === 1 ? 'silueta' : 'siluetas'}`;
-  return { svg: dibujarHoja(figuras, { columnas: cols, filas, titulo: nombre, etiquetas, detalle }), personas: figuras, titulo: nombre, columnas: cols, filas };
+  return { svg: dibujarHoja(figuras, { columnas: cols, filas, titulo: nombre, etiquetas, detalle, compacto }), personas: figuras, titulo: nombre, columnas: cols, filas };
 }

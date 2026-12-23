@@ -65,6 +65,17 @@ test('el SVG está bien formado, sin scripts ni referencias externas, y los ids 
   assert.equal(svg.split('</svg>').length - 1, 9);
   const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(ids).size, ids.length, 'ids repetidos');
+  // Dos figuras idénticas tampoco comparten ids, y cada referencia apunta a uno que existe.
+  const gemelas = generarHoja({ personas: [{ semilla: 1 }, { semilla: 1 }, { semilla: 1 }], detalle: 'medio' }).svg;
+  const suyos = [...gemelas.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(suyos).size, suyos.length, 'ids repetidos entre figuras idénticas');
+  for (const [, ref] of gemelas.matchAll(/(?:url\(|href=")#([^")]+)/g)) assert.ok(suyos.includes(ref), `referencia rota: ${ref}`);
+});
+
+test('compacto da un SVG más liviano con las mismas figuras', () => {
+  const normal = generarHoja({ personas: 3 }), liviana = generarHoja({ personas: 3, compacto: true });
+  assert.ok(liviana.svg.length < normal.svg.length);
+  assert.equal(figuras(liviana.svg), 3);
 });
 
 test('los errores dicen qué opción falla y cuál es el rango válido', () => {

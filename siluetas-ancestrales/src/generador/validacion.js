@@ -24,6 +24,10 @@ const numero = (campo, valor, min, max, unidad = '') => {
 };
 const hexOId = (campo, valor, ids) => { if (!esHex(valor) && !ids.includes(valor)) falla(campo, valor, [...ids, '#rrggbb']); };
 
+export const DETALLES = ['minimo', 'medio', 'alto'];
+/** Comprueba el nivel de detalle; `campo` es el nombre con el que sale en el error. */
+export const validarDetalle = (valor, campo = 'detalle') => enLista(campo, valor, DETALLES);
+
 export const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
 export const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
 export const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
@@ -52,7 +56,7 @@ function validarCuerpo(opc) {
 
 /** Detalle, vista, contorno, clase, año y región. */
 function validarEscena(opc) {
-  if (opc.detalle !== undefined) enLista('Detalle', opc.detalle, ['minimo', 'medio', 'alto']);
+  if (opc.detalle !== undefined) validarDetalle(opc.detalle, 'Detalle');
   if (opc.vista !== undefined) enLista('Vista', opc.vista, ['frente', 'espalda']);
   if (opc.contorno !== undefined) enLista('Contorno', opc.contorno, ['ninguno', 'suave']);
   if (opc.clase !== undefined) enLista('Clase', opc.clase, ['baja', 'media', 'alta']);

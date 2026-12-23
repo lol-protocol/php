@@ -1,21 +1,14 @@
 // Dibujo del árbol de ascendencia: una figura por persona, con su rol y su generación, en un solo SVG.
 
-import { renderizar } from '../generador/generador.js';
+import { ALTO_FIGURA, ANCHO_FIGURA, crearAnidador, LINEA, TINTA } from '../dibujo/anidar.js';
 import { escapar } from '../nucleo/texto.js';
 
 const GENERACION = ['Persona', 'Padres', 'Abuelos', 'Bisabuelos'];
 const ANCHO_HUECO = 150; // ancho de cada lugar de la última generación
-const ANCHO_FIGURA = 130, ALTO_FIGURA = Math.round((ANCHO_FIGURA * 1000) / 600);
 const ALTO_PIE = 40, ALTO_ESPACIO = 34, ALTO_TITULO = 44;
-const TINTA = '#2b2620', LINEA = '#8a7f6e';
 
-/** El <svg> de una persona como figura anidada en (x, y). */
-function figuraAnidada(persona, x, y, detalle) {
-  const svg = renderizar(persona, { detalle });
-  return svg.replace(/^<svg [^>]*>/, `<svg x="${x}" y="${y}" width="${ANCHO_FIGURA}" height="${ALTO_FIGURA}" viewBox="0 0 600 1000" role="img">`);
-}
-
-export function dibujarArbol(personas, generaciones, detalle) {
+export function dibujarArbol(personas, generaciones, { detalle, compacto }) {
+  const anidar = crearAnidador({ detalle, compacto });
   const W = 2 ** (generaciones - 1) * ANCHO_HUECO;
   const altoFila = ALTO_FIGURA + ALTO_PIE + ALTO_ESPACIO;
   const H = ALTO_TITULO + generaciones * altoFila;
@@ -26,7 +19,7 @@ export function dibujarArbol(personas, generaciones, detalle) {
 
   for (const p of personas) {
     const { x, y } = lugar[p.ruta];
-    figuras += figuraAnidada(p.persona, x - ANCHO_FIGURA / 2, y, detalle);
+    figuras += anidar(p.persona, x - ANCHO_FIGURA / 2, y);
     const yTexto = y + ALTO_FIGURA + 14;
     const etnia = p.etnia ? p.etnia.map((e) => e.nombre).join(' y ') : '';
     const lema = `${etnia}${etnia ? ' · ' : ''}${p.anio < 0 ? `${-Math.round(p.anio)} a. C.` : Math.round(p.anio)}`;
