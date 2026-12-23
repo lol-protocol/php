@@ -31,7 +31,7 @@ def _photo(ic, x, y):
 reg(tile('ui_photo', 'sky', _photo))
 
 ic = new('ui_place')
-ic.ring(31, 40, 14, tone='green', ink='green', w=3.4)
+ic.ring(31, 40, 14, hue='green', w=3.4)
 ic.solid(Disc(31, 24, 9.5), 'green', d=3)
 
 
@@ -91,7 +91,7 @@ node(ic, 'sq', 49, 46, 'other', r=5.6, d=2.4)
 
 # colecciones de la cuenta: varios árboles, cada uno con su nodo, dentro de un marco discontinuo
 ic = new('ui_collections')
-ic.poly([(6, 8), (58, 8), (58, 56), (6, 56)], True, tone='slate', ink='slate', w=2.2, dash='3.5 3.8', behind=True)
+ic.poly([(6, 8), (58, 8), (58, 56), (6, 56)], True, hue='slate', w=2.2, dash='3.5 3.8', behind=True)
 for x, y, kind in ((12, 14, 'ci'), (34, 14, 'di'), (12, 35, 'sq'), (34, 35, 'ci')):
     ic.solid(Block(x, y, 18, 17, r=4.5), 'mist', d=2.4)
     node(ic, kind, x + 9, y + 8.5, 'self' if kind == 'ci' else 'rel', r=4.6, d=1.4)

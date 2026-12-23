@@ -22,8 +22,8 @@ ic.solid(Block(23, 13, 18, 32, r=2.5), 'sky', d=0)
 
 ic = new('book_audiobook')
 volume(ic, 'brown', 10, 14, 28, 34, d=5)
-ic.arc(38, 31, 9, -55, 55, tone='indigo', ink='indigo', w=3.2)
-ic.arc(38, 31, 16, -55, 55, tone='indigo', ink='indigo', w=3.2)
+ic.arc(38, 31, 9, -55, 55, hue='indigo', w=3.2)
+ic.arc(38, 31, 16, -55, 55, hue='indigo', w=3.2)
 
 ic = new('book_hardcover')
 volume(ic, 'brown', d=10)
@@ -34,7 +34,7 @@ volume(ic, 'teal', 17, 10, 28, 38, d=2)
 ic.mark('M22 14Q26 29 22 44', w=2, op=0.55)
 
 ic = new('book_pocket')
-ic.poly([(10, 6), (40, 6), (40, 50), (10, 50)], True, tone='slate', ink='slate', w=2, dash='3 3.5', behind=True)
+ic.poly([(10, 6), (40, 6), (40, 50), (10, 50)], True, hue='slate', w=2, dash='3 3.5', behind=True)
 volume(ic, 'orange', 26, 25, 20, 26, d=3.2, r=4)
 
 ic = new('book_boxset')

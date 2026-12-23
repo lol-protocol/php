@@ -1,9 +1,10 @@
 """person_: la familia directa y los colaterales."""
 from kit import catalog
 
-from .nodos import Scene
+from .nodos import by_gender, Scene, scenes
 
 ICONS, reg, _ = catalog()
+scene = scenes(reg)
 
 CHAIN = {1: dict(r=7.4, h=34), 2: dict(r=6.4, h=40), 3: dict(r=5.6, h=42)}
 SMALL = {3: 3.3}
@@ -56,34 +57,29 @@ def collateral(stem, u, d, gender):
     return reg(s.build())
 
 
-for suffix, gender in (('father', 'm'), ('mother', 'f'), ('parent', 'u')):
+for suffix, gender in by_gender('father mother parent'):
     ancestor(f'person_{suffix}', 1, gender)
-for suffix, gender in (('grandfather', 'm'), ('grandmother', 'f'), ('grandparent', 'u')):
+for suffix, gender in by_gender('grandfather grandmother grandparent'):
     ancestor(f'person_{suffix}', 2, gender)
-ancestor('person_grandfather_paternal', 2, 'm', 'p')
-ancestor('person_grandmother_paternal', 2, 'f', 'p')
-ancestor('person_grandfather_maternal', 2, 'm', 'm')
-ancestor('person_grandmother_maternal', 2, 'f', 'm')
-ancestor('person_grandparent_paternal', 2, 'u', 'p')
-ancestor('person_grandparent_maternal', 2, 'u', 'm')
-for suffix, gender in (('great_grandfather', 'm'), ('great_grandmother', 'f'), ('great_grandparent', 'u')):
+    for line in ('paternal', 'maternal'):
+        ancestor(f'person_{suffix}_{line}', 2, gender, line[0])
+for suffix, gender in by_gender('great_grandfather great_grandmother great_grandparent'):
     ancestor(f'person_{suffix}', 3, gender)
 
-for suffix, gender in (('son', 'm'), ('daughter', 'f'), ('child', 'u')):
+for suffix, gender in by_gender('son daughter child'):
     descendant(f'person_{suffix}', 1, gender)
-for suffix, gender in (('grandson', 'm'), ('granddaughter', 'f'), ('grandchild', 'u')):
+for suffix, gender in by_gender('grandson granddaughter grandchild'):
     descendant(f'person_{suffix}', 2, gender)
-for suffix, gender in (('great_grandson', 'm'), ('great_granddaughter', 'f'), ('great_grandchild', 'u')):
+for suffix, gender in by_gender('great_grandson great_granddaughter great_grandchild'):
     descendant(f'person_{suffix}', 3, gender)
 
 # hermanos
-for suffix, gender in (('brother', 'm'), ('sister', 'f'), ('sibling', 'u')):
+for suffix, gender in by_gender('brother sister sibling'):
     collateral(f'person_{suffix}', 1, 1, gender)
-for suffix, gender in (('half_brother', 'm'), ('half_sister', 'f'), ('half_sibling', 'u')):
-    s = Scene(f'person_{suffix}')
-    s.n('a', 'u', 1, 0).n('me', 'f', 0, 1, 'self').n('rel', gender, 2, 1, 'rel')
-    s.desc('a', 'me').desc('a', 'rel', 'dashed')
-    reg(s.build())
+for suffix, gender in by_gender('half_brother half_sister half_sibling'):
+    with scene(f'person_{suffix}') as s:
+        s.n('a', 'u', 1, 0).n('me', 'f', 0, 1, 'self').n('rel', gender, 2, 1, 'rel')
+        s.desc('a', 'me').desc('a', 'rel', 'dashed')
 
 # colaterales
 for suffix, u, d, gender in (

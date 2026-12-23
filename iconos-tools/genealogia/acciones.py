@@ -29,8 +29,8 @@ def _lens(stem, r, sign):
     cy = 30 - (k + 5.5 - r - 2.3) / 2
     ic = new(stem)
     ic.solid(Disc(cx + k, cy + k, 5.5), 'sky', d=2.4)
-    ic.ring(cx, cy, r, tone='sky', ink='sky', w=4.6)
-    ic.mark(f'M{fmt(cx - 0.5 * r)} {fmt(cy)}h{fmt(r)}' + (f'M{fmt(cx)} {fmt(cy - 0.5 * r)}v{fmt(r)}' if sign else ''), tone='sky', ink='sky', w=3)
+    ic.ring(cx, cy, r, hue='sky', w=4.6)
+    ic.mark(f'M{fmt(cx - 0.5 * r)} {fmt(cy)}h{fmt(r)}' + (f'M{fmt(cx)} {fmt(cy - 0.5 * r)}v{fmt(r)}' if sign else ''), hue='sky', w=3)
 
 
 _lens('action_zoom_in', 14, True)
@@ -49,35 +49,35 @@ _spread('action_expand', True)
 _spread('action_collapse', False)
 
 ic = new('action_download')
-ic.mark('M23.5 7v4M31 5v4M38.5 7v4', tone='blue', ink='blue', w=2.8)
+ic.mark('M23.5 7v4M31 5v4M38.5 7v4', hue='blue', w=2.8)
 ic.solid(Disc(31, 24, 7), 'blue', d=2.6)
 ic.solid(Block(11, 42, 42, 8, r=4), 'ink', d=3)
 
 ic = new('action_upload')
 ic.solid(Disc(31, 14, 7), 'blue', d=2.6)
-ic.mark('M23.5 27v5M31 27v7M38.5 27v5', tone='blue', ink='blue', w=2.8)
+ic.mark('M23.5 27v5M31 27v7M38.5 27v5', hue='blue', w=2.8)
 ic.solid(Block(11, 42, 42, 8, r=4), 'ink', d=3)
 
 ic = new('action_sync')
 for a0, a1 in ((-170, -20), (10, 160)):
-    ic.arc(31, 30, 14, a0, a1, tone='green', ink='green', w=4.4)
+    ic.arc(31, 30, 14, a0, a1, hue='green', w=4.4)
     x, y = pt_on(31, 30, 14, a1)
     ic.solid(Disc(x, y, 3.6), 'green', d=1.4)
 
 ic = new('action_import')
-ic.mark('M7 30h3M12.5 30h3', tone='violet', ink='violet', w=2.8)
+ic.mark('M7 30h3M12.5 30h3', hue='violet', w=2.8)
 ic.solid(Disc(24, 30, 6), 'violet', d=2.4)
 ic.solid(Block(37, 12, 19, 36, r=6), 'ink', d=3)
 
 ic = new('action_export')
 ic.solid(Block(8, 12, 18, 36, r=6), 'ink', d=3)
-ic.mark('M30 30h4', tone='violet', ink='violet', w=2.8)
+ic.mark('M30 30h4', hue='violet', w=2.8)
 ic.solid(Disc(43, 30, 6), 'violet', d=2.4)
 
 
 def _turn(stem, back):
     ic = new(stem)
-    ic.arc(31, 36, 17, 190, 350, tone='amber', ink='amber', w=4.4)
+    ic.arc(31, 36, 17, 190, 350, hue='amber', w=4.4)
     x, y = pt_on(31, 36, 17, 190 if back else 350)
     ic.solid(Disc(x, y, 4.6), 'amber', d=1.8)
 
@@ -97,7 +97,7 @@ ic.solid(Disc(39, 30, 12), 'teal', d=3)
 ic = new('action_unlink')
 ic.solid(Disc(16, 30, 10.5), 'red', d=3)
 ic.solid(Disc(46, 30, 10.5), 'red', d=3)
-ic.mark('M28.5 30h2M33.5 30h2', tone='red', ink='red', w=2.6)
+ic.mark('M28.5 30h2M33.5 30h2', hue='red', w=2.6)
 
 ic = new('action_merge')
 ic.link([(14, 19), (44, 30)], w=2.6)
@@ -134,7 +134,7 @@ ic.link([(10, 31), (24, 31)], w=3)
 ic.link([(38, 31), (52, 31)], w=3)
 node(ic, 'ci', 10, 31, 'other', r=6.5, d=3)
 node(ic, 'ci', 52, 31, 'other', r=6.5, d=3)
-ic.cross(31, 31, 3.4, w=2.4, tone='red', ink='red')
+ic.cross(31, 31, 3.4, w=2.4, hue='red')
 
 ic = new('action_share_tree')
 ic.link([(22, 14), (22, 24), (12, 24), (12, 33)], w=2.2)
