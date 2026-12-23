@@ -105,7 +105,7 @@ $pruebas['segundo-etiquetador: si el etiquetador falla, devuelve otra cosa o no 
 };
 
 $pruebas['segundo-etiquetador: rechaza argumentos desconocidos o vacíos'] = function (): void {
-    rechaza(correr(RAIZ . '/bin/segundo-etiquetador.php', ['--nada']), 'Argumento desconocido');
+    rechaza(correr(RAIZ . '/bin/segundo-etiquetador.php', ['--nada']), 'ERROR  Argumento desconocido');
     rechaza(correr(RAIZ . '/bin/segundo-etiquetador.php', ['--etiquetador=']), 'inválido');
     rechaza(correr(RAIZ . '/bin/segundo-etiquetador.php', ['--python=']), 'inválido');
 };
