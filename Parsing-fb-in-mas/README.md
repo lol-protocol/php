@@ -5,6 +5,10 @@ un punto de partida al buscar a una persona en un proyecto de genealogía. PHP 8
 dependencias propias (el cruce usa el plegado fonético de `../defamatory-content-review/`,
 como `phone-directory/`).
 
+**Requisitos.** PHP 8.3 con las extensiones `mbstring`, `dom` y `libxml` (en Ubuntu 24.04:
+`apt install php8.3-cli php8.3-mbstring php8.3-xml`; `src/cargar.php` avisa cuál falta y sale con código 2).
+Opcionales: `bz2` (volcados de Wikidata `.json.bz2`) e `intl` (normalización Unicode del filtro de difamación; sin ella ese paso se omite).
+
 | Qué lee | Archivo | Personas |
 |---|---|---|
 | Facebook, LinkedIn, Twitter/X, Instagram, TikTok, YouTube (canales), GitHub, Pinterest, Bluesky, Threads, Mastodon (cualquier instancia) | una página HTML guardada | casi siempre vivas |
