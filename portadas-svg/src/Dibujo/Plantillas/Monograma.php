@@ -6,6 +6,8 @@ namespace PortadasSvg\Dibujo\Plantillas;
 
 use PortadasSvg\Apoyo\Mayusculas;
 use PortadasSvg\Dibujo\Color;
+use PortadasSvg\Dibujo\EstiloDelSubtitulo;
+use PortadasSvg\Dibujo\EstiloDelTitulo;
 use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Libro\Libro;
@@ -69,8 +71,8 @@ final class Monograma extends Plantilla
 
         $svg .= $this->tituloYSubtitulo(
             $libro, $centro, $ancho, 'middle', $panel->y + $panel->alto * self::TITULO_Y, $panel->alto * self::TITULO_ALTO, true,
-            ['max' => self::TITULO_TAMANO_MAX, 'min' => self::TITULO_TAMANO_MIN, 'estilo' => [], 'color' => $colores['texto']],
-            ['alto' => self::SUBTITULO_ALTO, 'max' => self::SUBTITULO_TAMANO_MAX, 'estilo' => ['font-style' => 'italic'], 'color' => $colores['acento']],
+            new EstiloDelTitulo(max: self::TITULO_TAMANO_MAX, min: self::TITULO_TAMANO_MIN, color: $colores['texto']),
+            new EstiloDelSubtitulo(alto: self::SUBTITULO_ALTO, max: self::SUBTITULO_TAMANO_MAX, color: $colores['acento'], estilo: ['font-style' => 'italic']),
         );
 
         $svg .= $this->autorYTraductor($libro, $centro, $autorY, $ancho, self::AUTOR, 'middle', self::TRADUCTOR_SEPARACION, $colores['texto']);

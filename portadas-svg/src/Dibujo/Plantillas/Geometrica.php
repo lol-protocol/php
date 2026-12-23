@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Plantillas;
 
 use PortadasSvg\Dibujo\Color;
+use PortadasSvg\Dibujo\EstiloDelSubtitulo;
+use PortadasSvg\Dibujo\EstiloDelTitulo;
 use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Dibujo\Svg;
@@ -76,8 +78,8 @@ final class Geometrica extends Plantilla
         $tituloAlto = min($panel->alto * self::TITULO_ALTO, $autorY - self::AUTOR[0] * self::ASCENDENTE - self::SUBTITULO_ALTO - $tituloY);
         $svg .= $this->tituloYSubtitulo(
             $libro, $x, $ancho, 'start', $tituloY, $tituloAlto, false,
-            ['max' => self::TITULO_TAMANO_MAX, 'min' => self::TITULO_TAMANO_MIN, 'estilo' => ['font-weight' => 'bold'], 'color' => $colores['texto']],
-            ['alto' => self::SUBTITULO_ALTO, 'max' => self::SUBTITULO_TAMANO_MAX, 'estilo' => [], 'color' => $colores['acento']],
+            new EstiloDelTitulo(max: self::TITULO_TAMANO_MAX, min: self::TITULO_TAMANO_MIN, color: $colores['texto'], estilo: ['font-weight' => 'bold']),
+            new EstiloDelSubtitulo(alto: self::SUBTITULO_ALTO, max: self::SUBTITULO_TAMANO_MAX, color: $colores['acento']),
         );
 
         $svg .= $this->autorYTraductor($libro, $x, $autorY, $ancho, self::AUTOR, 'start', self::TRADUCTOR_SEPARACION, $colores['texto']);
