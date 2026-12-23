@@ -10,6 +10,12 @@ final class Lote
     /** Formato JSON de todo lo que escriben los programas de `bin/`. */
     public const JSON = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
 
+    /** El contenido de un archivo, o false si no existe, no es un archivo o no se pudo leer. */
+    public static function leer(string $ruta): string|false
+    {
+        return is_file($ruta) ? file_get_contents($ruta) : false;
+    }
+
     /** Si el argumento es una dirección (`https://…`): los programas de `bin/` no descargan nada. */
     public static function esUrl(string $texto): bool
     {

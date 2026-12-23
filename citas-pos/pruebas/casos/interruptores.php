@@ -141,4 +141,3 @@ $pruebas['filtrarPorCanales: un archivo que no es de ningún canal es un error']
     verdadero($lanzo, 'tenía que lanzar RuntimeException');
     igual(['a.sitio.html' => '1', 'citas-pos.css' => '2'], filtrarPorCanales(['a.sitio.html' => '1', 'b.correo.html' => '3', 'citas-pos.css' => '2'], ['sitio']));
 };
-

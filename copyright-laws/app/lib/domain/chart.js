@@ -1,5 +1,5 @@
 // The bars of the chart of laws.
-import { bucketYears } from "./term.js";
+import { bucketYears, byTerm } from "./term.js";
 
 /**
  * One bar per protection-term bucket. Buckets come from the whole dataset
@@ -7,11 +7,7 @@ import { bucketYears } from "./term.js";
  * simply drop to zero.
  */
 export function buildChartBars(rows, allRows = rows) {
-  const buckets = [...new Set(allRows.map((row) => row.termBucket))].sort((a, b) => {
-    const x = bucketYears(a);
-    const y = bucketYears(b);
-    return x === y ? 0 : x < y ? -1 : 1;
-  });
+  const buckets = [...new Set(allRows.map((row) => row.termBucket))].sort(byTerm);
   const grouped = new Map(buckets.map((bucket) => [bucket, []]));
   for (const row of rows) grouped.get(row.termBucket)?.push(row);
   return buckets.map((bucket) => ({

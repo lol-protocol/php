@@ -7,20 +7,20 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
+  const { cadaPaso } = enNode ? require('./patrones-ritmo.js') : raiz.PatronesRitmo;
 
   function patronAcordes(conf, v, a, pc, emitir) {
     const p = conf.programa;
     const vel = 62;
+    function acorde(inicio, dur, fuerza) {
+      for (const n of v) emitir('acordes', p, n, inicio, dur, fuerza);
+    }
     switch (conf.patron) {
       case 'contratiempo':
-        for (let b = 0; b < a.pulsos; b += 1) {
-          for (const n of v) emitir('acordes', p, n, a.inicio + b + 0.5, 0.4, vel);
-        }
+        cadaPaso(a.pulsos, 1, function (b) { acorde(a.inicio + b + 0.5, 0.4, vel); });
         break;
       case 'pulsos':
-        for (let b = 0; b < a.pulsos; b += 1) {
-          for (const n of v) emitir('acordes', p, n, a.inicio + b, 0.9, b === 0 ? vel + 6 : vel - 6);
-        }
+        cadaPaso(a.pulsos, 1, function (b) { acorde(a.inicio + b, 0.9, b === 0 ? vel + 6 : vel - 6); });
         break;
       case 'perezoso':
         // el acorde se toca un poco tarde, arpegiado hacia arriba
@@ -29,9 +29,9 @@
         });
         break;
       case 'arpegio-rapido':
-        for (let b = 0, i = 0; b < a.pulsos - 1e-6; b += 0.25, i++) {
+        cadaPaso(a.pulsos, 0.25, function (b, i) {
           emitir('acordes', p, v[i % v.length] + 12, a.inicio + b, 0.22, vel - 10);
-        }
+        });
         break;
       case 'bossa':
         // la guitarra de la bossa: golpes en 1, en la y del 2 y en el 4 (en el compás de 4)
@@ -44,23 +44,19 @@
         // el piano del jazz: un golpe en 1 y otro en la y del 2
         for (const b of [0, 1.5]) {
           if (b >= a.pulsos - 1e-6) continue;
-          for (const n of v) emitir('acordes', p, n, a.inicio + b, b === 0 ? 1.2 : 0.5, b === 0 ? vel : vel - 8);
+          acorde(a.inicio + b, b === 0 ? 1.2 : 0.5, b === 0 ? vel : vel - 8);
         }
         break;
       case 'marcato':
         // el tango marca los cuatro tiempos, cortos y secos
-        for (let b = 0; b < a.pulsos - 1e-6; b += 1) {
-          for (const n of v) emitir('acordes', p, n, a.inicio + b, 0.45, b % 2 === 0 ? vel + 8 : vel - 2);
-        }
+        cadaPaso(a.pulsos, 1, function (b) { acorde(a.inicio + b, 0.45, b % 2 === 0 ? vel + 8 : vel - 2); });
         break;
       case 'corcheas-acordes':
         // rock: rasgueo a corcheas, apagado
-        for (let b = 0; b < a.pulsos - 1e-6; b += 0.5) {
-          for (const n of v) emitir('acordes', p, n - 12, a.inicio + b, 0.42, b % 1 === 0 ? vel + 2 : vel - 8);
-        }
+        cadaPaso(a.pulsos, 0.5, function (b) { for (const n of v) emitir('acordes', p, n - 12, a.inicio + b, 0.42, b % 1 === 0 ? vel + 2 : vel - 8); });
         break;
       default: // sostenido
-        for (const n of v) emitir('acordes', p, n, a.inicio, a.pulsos, vel - 8);
+        acorde(a.inicio, a.pulsos, vel - 8);
     }
   }
 

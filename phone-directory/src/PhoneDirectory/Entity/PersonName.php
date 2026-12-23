@@ -27,6 +27,7 @@ class PersonName
 
     public const PARTICLES = NameWords::PARTICLES;
     public const LANGUAGE_SURNAME_COUNT = NameWords::LANGUAGE_SURNAME_COUNT;
+
     /** @var list<string> */
     private array $firstNames;
     /** @var list<string> */
@@ -115,5 +116,4 @@ class PersonName
         $this->firstNames = $parts;
         $this->lastNames = $lastNames;
     }
-
 }

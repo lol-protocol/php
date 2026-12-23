@@ -2,7 +2,6 @@
 
 namespace PhoneDirectory\Entity;
 
-
 /**
  * Lo que PhoneDirectoryEntry le pregunta a su GeoLocation: país, zona, ciudad, calle y la dirección completa.
  */

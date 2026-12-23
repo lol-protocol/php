@@ -8,13 +8,13 @@
     <tbody>
 <?php foreach ($lineas as $l): ?>
         <tr>
-            <td><a href="<?= esc(enlace('producto', $l['producto_id'])) ?>"><?= esc($l['producto_nombre']) ?></a>
+            <td><?= ancla(enlace('producto', $l['producto_id']), $l['producto_nombre']) ?>
                 <br><span class="meta"><?= esc($l['variante_nombre']) ?> · <?= esc($l['sku']) ?></span></td>
             <td class="num"><?= esc(dinero($l['precio_centavos'], $l['moneda'])) ?></td>
             <td class="num">
                 <form action="/c/2/" method="post">
                     <?= campo_csrf() ?>
-                    <input type="hidden" name="sku" value="<?= esc($l['sku']) ?>">
+                    <?= campo_oculto('sku', $l['sku']) ?>
                     <input type="number" name="cantidad" value="<?= (int)$l['cantidad'] ?>" aria-label="Cantidad de <?= esc($l['producto_nombre']) ?> (<?= esc($l['variante_nombre']) ?>)" min="1" max="<?= (int)$l['stock'] ?>" style="width: 4em">
                     <button type="submit">Actualizar</button>
                 </form>
@@ -23,7 +23,7 @@
             <td>
                 <form action="/c/3/" method="post">
                     <?= campo_csrf() ?>
-                    <input type="hidden" name="sku" value="<?= esc($l['sku']) ?>">
+                    <?= campo_oculto('sku', $l['sku']) ?>
                     <button type="submit">Quitar</button>
                 </form>
             </td>

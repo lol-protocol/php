@@ -11,7 +11,8 @@ import { distribucionColor, catalogoColores, muestrearColor, muestrearColorLibre
 import { perfilDe, PERFILES } from '../../datos/catalogo/colores/perfiles.js';
 import { CORPULENCIAS, POSTURAS, POSE_FIRME, poseAleatoria, medidas } from '../figura/cuerpo/cuerpo.js';
 import { renderizar } from '../dibujo/renderizar.js';
-import { enumerar, textoDeAnio } from '../nucleo/texto.js';
+import { redondear } from '../nucleo/numeros.js';
+import { enumerar, textoDeAnio, textoDeEpoca } from '../nucleo/texto.js';
 import { validarOpciones } from './validacion.js';
 import { elegirAtuendo } from './seleccion-atuendo.js';
 import { armarVestuario } from './vestuario.js';
@@ -65,22 +66,23 @@ export function generarPersona(opc = {}) {
   const { estilo, barbaId, tocado, rostro } = armarCabeza(opc, atuendo, azar, { etnia, sexo, edad, pal });
   const cuerpo = armarCuerpo(opc, azar, { etnia, sexo, edad, anio });
 
+  const deEtnias = (campo) => (etnia ?? []).map((x) => x.e[campo]);
   estimarPorEtnia({ opc, etnia, sexo, edad, anio, cuerpo, barbaId }, estimaciones);
   return {
     semilla, titulo: aMedida ? 'Vestuario a medida' : atuendo.nombre,
     descripcion: aMedida
       ? `${quienEs(sexo, edad)} con vestuario a medida (${prendas.map((p) => p.nombre ?? p.id ?? p.plantilla).join(', ')}).`
-      : `${quienEs(sexo, edad)}; ${atuendo.nombre} (${REGIONES[atuendo.region]}, ${textoDeAnio(atuendo.epoca[0])} a ${textoDeAnio(atuendo.epoca[1])}).`,
+      : `${quienEs(sexo, edad)}; ${atuendo.nombre} (${REGIONES[atuendo.region]}, ${textoDeEpoca(atuendo.epoca)}).`,
     sexo, edad, atuendo: atuendo.id, region: atuendo.region, epoca: atuendo.epoca, clase: atuendo.clase, anioRopa: vestuario.anioRopa,
     cuerpo, rostro, piel,
     cabello: { estilo, color: colorPelo }, barba: { estilo: barbaId, color: colorPelo }, tocado,
     prendas, paleta: pal, nombresPaleta,
     coloresPrendas: prendas.filter((p) => p.colorInfo).map((p) => ({ prenda: p.id, nombre: p.nombre, roles: p.colorInfo })),
-    etnia: etnia ? etnia.map((x) => ({ id: x.e.id, nombre: x.e.nombre, peso: Math.round(x.peso * 100) / 100 })) : null,
+    etnia: etnia ? etnia.map((x) => ({ id: x.e.id, nombre: x.e.nombre, peso: redondear(x.peso, 2) })) : null,
     estimaciones, avisos,
-    confianza: menorConfianza([atuendo.confianza, ...(etnia ? etnia.map((x) => x.e.confianza) : [])]),
-    notas: [aMedida ? '' : atuendo.nota, ...(etnia ? etnia.map((x) => x.e.nota) : [])].filter(Boolean),
-    fuentes: [...new Set([aMedida ? '' : atuendo.fuente, ...(etnia ? etnia.map((x) => x.e.fuente) : [])].filter(Boolean))],
+    confianza: menorConfianza([atuendo.confianza, ...deEtnias('confianza')]),
+    notas: [aMedida ? '' : atuendo.nota, ...deEtnias('nota')].filter(Boolean),
+    fuentes: [...new Set([aMedida ? '' : atuendo.fuente, ...deEtnias('fuente')].filter(Boolean))],
     detalle: opc.detalle ?? 'medio', contorno: opc.contorno ?? 'ninguno', fondo: opc.fondo ?? 'ninguno',
     ...(opc.vista === 'espalda' ? { vista: 'espalda' } : {}),
   };

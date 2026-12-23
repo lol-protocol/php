@@ -86,7 +86,7 @@ final class GrupoRepository extends Repository
     public function buscar(string $texto, int $limit = 50, int $offset = 0): array
     {
         return $this->db->fetchAll(
-            'SELECT id, apellido FROM grupos WHERE ' . self::sinAcentos('apellido') . self::LIKE_ESCAPED
+            'SELECT id, apellido FROM grupos WHERE ' . self::contiene('apellido')
                 . $this->sinRetiradas('grupo', 'grupos.id') . ' ORDER BY apellido, id'
                 . self::page($limit, $offset),
             [self::patron($texto)]

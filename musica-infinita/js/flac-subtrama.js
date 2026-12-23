@@ -7,7 +7,7 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { residuo, mejorOrden, planRice } = enNode ? require('./flac-rice.js') : raiz.FlacRice;
+  const { residuo, mejorOrden, planRice, plegarSigno } = enNode ? require('./flac-rice.js') : raiz.FlacRice;
   const { PRECISION_LPC, mejorLpc } = enNode ? require('./flac-lpc.js') : raiz.FlacLpc;
 
   function escribirResiduo(w, res, n, orden, plan, maxParam) {
@@ -45,7 +45,7 @@
     const maxParam = bps > 16 ? 30 : 14;
     const o = mejorOrden(x, n, tmp).orden;
     residuo(x, n, o, tmp);
-    for (let i = o; i < n; i++) u[i] = tmp[i] >= 0 ? tmp[i] * 2 : -tmp[i] * 2 - 1;
+    plegarSigno(tmp, o, n, u);
     const plan = planRice(u, n, o, maxParam);
     const bitsFijo = 8 + o * bps + 2 + 4 + plan.bits;
     const resFijo = Int32Array.from(tmp.subarray(0, n));

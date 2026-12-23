@@ -69,4 +69,3 @@ prueba('juego: las flechas, Inicio y Fin mueven el foco entre las palabras', () 
   await p.keyboard.press('Space');
   igual('true', await p.evaluate(() => document.activeElement.getAttribute('aria-pressed')), 'Espacio descubre la palabra con el foco:');
 }));
-

@@ -2,7 +2,6 @@
 
 namespace PhoneDirectory;
 
-
 /**
  * Lo que Privacy sabe de las guías del catálogo: cuáles son demasiado recientes para mostrar y cuáles bastante antiguas,
  * para que una base las deje fuera en SQL en vez de traer las filas y descartarlas.

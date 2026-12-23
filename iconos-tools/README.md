@@ -11,6 +11,10 @@ README para qué iconos tiene cada uno y cómo usarlos) y la galería compartida
   (forma, color, variantes).
 - `lib.py` / `kit.py`: piezas comunes a los sets (primitivas SVG, paleta,
   composición, y `catalog()`, el registro de iconos que usa cada módulo de set).
+- `piezas/`: el código de `lib.py`, que es su fachada. `color.py` (paleta), `geometria.py`,
+  `barrido.py` (la pared de la extrusión), `formas.py` (disco, bloque y polígono),
+  `volumenes.py`, `enlaces.py`, `marcas.py`, `construccion.py` (con qué se arma un
+  icono) e `icono.py` (cómo se dibuja en cada variante, y el sprite).
 - `comunes.py`: los iconos que se llaman igual en más de un set (`ui_profile`,
   `ui_menu`, `action_filter`, `action_search`...), definidos una vez y que cada
   set incluye según su tabla `USADO_EN`, para que no se separen.
@@ -34,7 +38,7 @@ README para qué iconos tiene cada uno y cómo usarlos) y la galería compartida
 ## Regenerar y validar
 
 Los SVG de los tres sets son salida generada — nunca se editan a mano. Después
-de cambiar `genealogia.py`, `biblioteca.py`, `pos.py`, `lib.py` o `kit.py`:
+de cambiar `genealogia.py`, `biblioteca.py`, `pos.py`, `kit.py` o `piezas/`:
 
 ```bash
 python3 iconos-tools/build.py      # escribe los tres sets, sus sprites y galeria-iconos.html
@@ -87,7 +91,7 @@ en `ACEPTADOS` (hoy está vacío).
 
 ## Cómo se dibuja el volumen
 
-Cada sólido es su cara frontal más una pared extruida hacia abajo y a la derecha (`LIGHT` en `lib.py`).
+Cada sólido es su cara frontal más una pared extruida hacia abajo y a la derecha (`LIGHT` en `piezas/volumenes.py`).
 La pared se dibuja con las mismas rectas y arcos de la forma (`exact_sweep`), no con un polígono que
 la aproxime: se ve igual de suave a 16 px que a 512 px. Seis detalles:
 

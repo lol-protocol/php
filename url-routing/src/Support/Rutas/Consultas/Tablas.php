@@ -30,6 +30,12 @@ trait Tablas
         return Tipos::paraLargo($this->config, $length);
     }
 
+    /** The type of a numeric id (its digit count selects it); null when it is not all digits or no type has that length. */
+    public function typeForId(string $id): string|null
+    {
+        return ctype_digit($id) ? $this->typeForLength(strlen($id)) : null;
+    }
+
     /**
      * Whether this request is for a functional page (the account, search, the cart...) that must stay out
      * of search results: its `reserved` entry says `noindex`. robots.txt only keeps crawlers from walking

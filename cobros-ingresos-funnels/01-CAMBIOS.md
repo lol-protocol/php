@@ -261,3 +261,12 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - 🐛 Cargar una boleta o un pago a un cliente anonimizado (entrando con `?cliente_id=`) daba 500 al guardar: el trigger de la
   base lo rechazaba. Ahora el formulario vuelve con el mensaje, el desplegable no lo ofrece y no cuenta para el aviso de «hay
   más clientes de los que se muestran».
+
+## Montos grandes y boleta negativa (23-dic-2026)
+- 🐛 Un monto de 15 cifras se escribía en la base con 14: `123456789012.345` se guardaba como `123456789012.35` sin avisar, y
+  el máximo (`999999999999.999`) daba 500. `Dinero::paraLaBase()` manda los montos como texto con sus tres decimales.
+- 🐛 Un `boleta_id` negativo en el alta de un pago daba 500 (clave foránea). Ahora responde «La boleta elegida no es válida».
+
+## Variables de entorno documentadas (23-dic-2026)
+- 📝 La tabla del README no traía `RESPALDOS_CARPETA`, y `.env.ejemplo` omitía `DB_PERSISTENT`, `APP_TIMEZONE`, `TASAS_URL`
+  y `TASAS_FUENTE`. Una prueba compara ahora los dos con `ArchivoDeEntorno::VARIABLES`.

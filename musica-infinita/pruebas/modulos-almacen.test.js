@@ -6,25 +6,15 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
+const { cargar: cargarModulos } = require('./ayudas/modulos.js');
 
 function cargar() {
   const datos = new Map();
-  const ventana = {
-    localStorage: {
-      getItem: (k) => (datos.has(k) ? datos.get(k) : null),
-      setItem: (k, v) => datos.set(k, String(v)),
-    },
+  const localStorage = {
+    getItem: (k) => (datos.has(k) ? datos.get(k) : null),
+    setItem: (k, v) => datos.set(k, String(v)),
   };
-  ventana.window = ventana;
-  const contexto = vm.createContext(ventana);
-  for (const nombre of ['almacen-bd', 'almacen-local', 'almacen']) {
-    // sin filename a propósito: así la cobertura no cuenta estos archivos de navegador
-    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js', nombre + '.js'), 'utf8'), contexto);
-  }
-  return ventana;
+  return cargarModulos({ localStorage }, ['almacen-bd', 'almacen-local', 'almacen']);
 }
 
 test('Almacen conserva la misma API de siempre', () => {

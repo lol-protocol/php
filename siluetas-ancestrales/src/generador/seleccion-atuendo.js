@@ -4,7 +4,7 @@
 import { ATUENDOS_POR_ID, REGIONES } from '../../datos/catalogo/atuendos/index.js';
 import { buscarAtuendos } from './consulta-catalogo.js';
 import { prefijosAjenos } from './etnia-persona.js';
-import { enumerar, textoDeAnio } from '../nucleo/texto.js';
+import { enumerar, textoDeEpoca } from '../nucleo/texto.js';
 
 /** Filtros de búsqueda de más estricto a más laxo, con lo que se afloja en cada uno (null en el primero). Sin repetidos seguidos. */
 function intentosDeBusqueda(opc, { sexo, edad, anio, epoca, etnia }) {
@@ -56,12 +56,12 @@ export function elegirAtuendo(opc, azar, { sexo, edad, anio, etnia }) {
         if (relajado && anio !== undefined && filtro.anio === undefined) r = masCercanosAlAnio(r, anio);
         atuendo = azar.elegir(r);
         if (epoca && !filtro.epoca) epoca = null; // no había nada de esa época
-        if (relajado) avisos.push(`No hay atuendo que cumpla ${relajado}${etnia ? ` para ${etnia[0].e.nombre}` : ''}: se eligió «${atuendo.nombre}» (${textoDeAnio(atuendo.epoca[0])} a ${textoDeAnio(atuendo.epoca[1])}).`);
+        if (relajado) avisos.push(`No hay atuendo que cumpla ${relajado}${etnia ? ` para ${etnia[0].e.nombre}` : ''}: se eligió «${atuendo.nombre}» (${textoDeEpoca(atuendo.epoca)}).`);
         break;
       }
     }
     if (etnia && !opc.region) estimaciones.push(`Atuendo: «${atuendo.nombre}» (${REGIONES[atuendo.region]}), elegido por ser ${enumerar(etnia.map((x) => x.e.nombre))}.`);
   }
-  if (epoca) estimaciones.push(`Época: ${textoDeAnio(epoca[0])} a ${textoDeAnio(epoca[1])}, la que usa el catálogo para ${etnia[0].e.nombre} si no se pide un año.`);
+  if (epoca) estimaciones.push(`Época: ${textoDeEpoca(epoca)}, la que usa el catálogo para ${etnia[0].e.nombre} si no se pide un año.`);
   return { atuendo, epoca, estimaciones, avisos };
 }
