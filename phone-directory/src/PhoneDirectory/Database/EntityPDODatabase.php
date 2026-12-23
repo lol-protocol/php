@@ -63,6 +63,11 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
         return $this->privacy->hidesLiving() ? count($this->getAll()) : $this->countAll();
     }
 
+    public function delete(int $id): bool
+    {
+        return $this->deleteById($id);
+    }
+
     public function clear(): bool
     {
         return $this->clearTable();

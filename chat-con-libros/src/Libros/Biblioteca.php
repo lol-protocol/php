@@ -7,7 +7,6 @@ use ChatLibros\Busqueda\CacheDeTerminos;
 use ChatLibros\Chat\Conversador;
 use ChatLibros\Estilo\Modernizador;
 use ChatLibros\Rutas;
-use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Sinonimos;
 
 /**
@@ -106,7 +105,7 @@ final class Biblioteca
         return Sinonimos::desdeArchivos([
             "$raiz/datos/estaticos/sinonimos/{$libro->idioma}.tsv",
             CarpetaDeLibros::junto($ruta, 'sinonimos.tsv'),
-        ], Idioma::cargar($libro->idioma));
+        ], $libro->perfil());
     }
 
     /**

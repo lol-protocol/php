@@ -23,14 +23,7 @@ trait PrivacyFilters
      */
     public function filter(iterable $entries): array
     {
-        $shown = [];
-        foreach ($entries as $entry) {
-            if ($this->allows($entry)) {
-                $shown[] = $entry;
-            }
-        }
-
-        return $shown;
+        return self::keep($entries, $this->allows(...));
     }
 
     /**
@@ -41,13 +34,24 @@ trait PrivacyFilters
      */
     public function filterBusinesses(iterable $businesses): array
     {
-        $shown = [];
-        foreach ($businesses as $business) {
-            if (!$this->mayNameALivingPerson($business)) {
-                $shown[] = $business;
+        return self::keep($businesses, fn(JuridicalEntity $business) => !$this->mayNameALivingPerson($business));
+    }
+
+    /**
+     * @template T
+     * @param iterable<T> $items
+     * @param callable(T): bool $mayShow
+     * @return list<T>
+     */
+    private static function keep(iterable $items, callable $mayShow): array
+    {
+        $kept = [];
+        foreach ($items as $item) {
+            if ($mayShow($item)) {
+                $kept[] = $item;
             }
         }
 
-        return $shown;
+        return $kept;
     }
 }

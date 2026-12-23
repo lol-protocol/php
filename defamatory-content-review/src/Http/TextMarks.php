@@ -34,7 +34,7 @@ final class TextMarks
             array_map(static fn(string $language): ChatLineResult => self::reviewer($configDir, $language, $topics, $topicsOnly)->review($part), $languages)
         ));
         $marks = array_map(
-            static fn(array $match): string => in_array($match['category'] ?? null, self::DESCRIPTIVE, true) ? (string) $match['original'] : 'insulto',
+            static fn(array $match): string => in_array($match['category'], self::DESCRIPTIVE, true) ? $match['original'] : 'insulto',
             $result->getMatches()
         );
 

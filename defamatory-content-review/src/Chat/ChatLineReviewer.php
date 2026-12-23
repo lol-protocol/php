@@ -21,6 +21,8 @@ use DefamatoryContentReview\Normalization\EvasionCleaner;
  * invertido. Las letras sueltas («p u t a») se unen y las repetidas («puuuta») se leen antes de buscar; las rachas largas («h o l a p u t a») van aparte (SpacedRunTerms), y
  * «p*ta» también (MaskedTerms). Una entrada `'ambiguous' => true` («яйца», «leche») se
  * ignora aquí. Animales, discapacidad y `targeted` sólo cuentan dirigidos a alguien (TargetContext).
+ *
+ * @phpstan-import-type ChatMatch from ChatMatches
  */
 final class ChatLineReviewer
 {
@@ -54,8 +56,8 @@ final class ChatLineReviewer
         $matches = TargetContext::apply($line, $this->find($line, $topics), $targeting, $language);
         $clean = EvasionCleaner::clean($line, $language);
         if ($clean !== $line) { // lo que sólo se ve con la línea entera limpia
-            $seen = array_map(fn(array $m): string => $m['original'] ?? $m['found'], $matches);
-            $extra = array_filter($this->find($clean, $topics), fn(array $m): bool => !in_array($m['original'] ?? $m['found'], $seen, true));
+            $seen = array_map(fn(array $m): string => $m['original'], $matches);
+            $extra = array_filter($this->find($clean, $topics), fn(array $m): bool => !in_array($m['original'], $seen, true));
             $matches = [...$matches, ...TargetContext::apply($clean, array_values($extra), $targeting, $language)];
         }
         if (!$this->topicsOnly) {
@@ -65,7 +67,7 @@ final class ChatLineReviewer
         return new ChatLineResult($line, $matches, ChatMatches::decision($matches));
     }
 
-    /** @return array<int,array<string,mixed>> */
+    /** @return array<int,ChatMatch> */
     private function find(string $line, ?ChatTopics $topics): array
     {
         $matches = [];
@@ -82,7 +84,7 @@ final class ChatLineReviewer
 
     /**
      * @param string $text una lectura de la línea (con las letras sueltas unidas)
-     * @return array<int,array<string,mixed>>
+     * @return array<int,ChatMatch>
      */
     private function scan(string $text, ?ChatTopics $topics): array
     {

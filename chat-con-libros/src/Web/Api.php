@@ -139,7 +139,7 @@ final class Api
         }
         $libro = $conversador->libro();
         // Desde aquí el libro está cargado: sus errores van en el idioma de la pregunta, y si no se distingue, en el del libro.
-        $idioma = self::idiomaDe($pregunta, Idioma::cargar($libro->idioma));
+        $idioma = self::idiomaDe($pregunta, $libro->perfil());
         if ($libro->pasajes === []) {
             return self::error(422, $idioma->mensaje('error.sin-texto'));
         }

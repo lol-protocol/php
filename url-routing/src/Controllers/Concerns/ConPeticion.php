@@ -6,29 +6,11 @@ namespace App\Controllers\Concerns;
 
 use App\Support\Web\ErrorPage;
 use App\Support\Web\Flash;
-use App\Support\Nucleo\ServiceLocator;
 use App\Support\Nucleo\Textos;
 
-/** What a request carries and must prove: CSRF token, ids, POST fields, the HTTP method, flash messages. */
+/** What a request carries: ids, POST fields, the HTTP method, flash messages (the forms are ConFormulario's). */
 trait ConPeticion
 {
-    protected function validateCsrfToken(): bool
-    {
-        $token = $_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? null;
-        // is_string: "csrf_token[]=x" arrives as an array and must be a 403, not a TypeError.
-        if (is_string($token) && ServiceLocator::getInstance()->getSessionManager()->validateCsrfToken($token)) {
-            return true;
-        }
-
-        http_response_code(403);
-        return false;
-    }
-
-    protected function getCsrfToken(): string
-    {
-        return ServiceLocator::getInstance()->getSessionManager()->setCsrfToken();
-    }
-
     protected function validateId(mixed $id): string|null
     {
         if (!isset($id) || !ctype_digit((string)$id)) {
@@ -72,26 +54,5 @@ trait ConPeticion
 
         header('Allow: ' . implode(', ', $permitidos));
         return ErrorPage::page(405, Textos::t('error.405'));
-    }
-
-    /**
-     * For a URL that shows a form on GET and receives it on POST: null when it was sent with a valid CSRF token;
-     * otherwise the answer, which is the page ($pagina draws it) or the 403 that refuses it.
-     *
-     * @param callable(): string $pagina
-     */
-    protected function paginaSinEnviar(callable $pagina): ?string
-    {
-        if (!$this->esPost()) {
-            return $pagina();
-        }
-
-        return $this->validateCsrfToken() ? null : $this->handleForbidden();
-    }
-
-    /** Null when this request is a POST with a valid CSRF token; otherwise the 405 or 403 that refuses it. */
-    protected function exigirPost(): ?string
-    {
-        return $this->exigirMetodo('POST') ?? ($this->validateCsrfToken() ? null : $this->handleForbidden());
     }
 }

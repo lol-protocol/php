@@ -20,6 +20,12 @@
 
 ### Cambiado
 
+- **PHPStan sube del nivel 8 al 9**, el de `phone-directory/`: los hallazgos de una línea ya no viajan como `array<string,mixed>` sino
+  con la forma que tienen de verdad (`ScanEntry` y `RawMatch` en `WordListScanner`, `ChatMatch` en `ChatMatches`, `ChatPattern` en
+  `ChatPatternMatcher`, `TopicEntry` en `TopicInflector`, `TopicsConfig` en `ChatTopics`, `WordListConfig` en `WordList`,
+  `LanguageMeta` y `FamiliesConfig` en `LanguageRegistry`, `PhoneticMatch` en `PhoneticFusionDetector`, `TermInput` en
+  `FlaggedTermCollection`). Eran 70 avisos de `mixed`, sin `@phpstan-ignore` ni casts para callarlos: con las formas a la vista se quitaron
+  unos 15 `(string)` y `?? …` que ya no hacían nada. El comportamiento no cambia (2504 pruebas y las de los consumidores igual que antes).
 - **Menos código repetido**: los plurales del español, francés, italiano y portugués compartían el esqueleto (la palabra,
   sus plurales por regla, sin repetir) y ahora lo hace `Chat/Inflection/Support/PluralForms.php`, que sólo deja la regla de
   cada idioma. En las pruebas, `WithSpanishReviewer` (el revisor y el registro armados en `setUp`, en tres clases) y

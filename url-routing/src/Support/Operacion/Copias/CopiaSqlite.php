@@ -12,34 +12,28 @@ final class CopiaSqlite
         if ($origen === '' || $origen === ':memory:' || !is_file($origen)) {
             throw new \RuntimeException("No existe la base SQLite {$origen}.");
         }
-        $parcial = $final . '.parcial';
-        @unlink($parcial);
-
         try {
-            // VACUUM INTO is SQLite's own consistent copy (it reads through the WAL), unlike cp.
-            $pdo = self::abrir($origen);
-            $pdo->exec('VACUUM INTO ' . $pdo->quote($parcial));
-            $pdo = null;
+            Archivos::conParcial($final, static function (string $parcial) use ($origen): void {
+                // VACUUM INTO is SQLite's own consistent copy (it reads through the WAL), unlike cp.
+                $pdo = self::abrir($origen);
+                $pdo->exec('VACUUM INTO ' . $pdo->quote($parcial));
+                $pdo = null;
 
-            $copia = self::abrir($parcial);
-            $integridad = $copia->query('PRAGMA integrity_check');
-            $tablas = $copia->query("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table'");
-            if ($integridad === false || $tablas === false) {
-                throw new \RuntimeException('No se pudo comprobar la copia de SQLite.');
-            }
-            $integridad = $integridad->fetchColumn();
-            $tablas = (int)$tablas->fetchColumn();
-            $copia = null;
-            if ($integridad !== 'ok' || $tablas === 0) {
-                throw new \RuntimeException('La copia de SQLite no pasó la comprobación (integrity_check o sin tablas).');
-            }
-            Archivos::cerrar($parcial, $final);
+                $copia = self::abrir($parcial);
+                $integridad = $copia->query('PRAGMA integrity_check');
+                $tablas = $copia->query("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table'");
+                if ($integridad === false || $tablas === false) {
+                    throw new \RuntimeException('No se pudo comprobar la copia de SQLite.');
+                }
+                $integridad = $integridad->fetchColumn();
+                $tablas = (int)$tablas->fetchColumn();
+                $copia = null;
+                if ($integridad !== 'ok' || $tablas === 0) {
+                    throw new \RuntimeException('La copia de SQLite no pasó la comprobación (integrity_check o sin tablas).');
+                }
+            });
         } catch (\PDOException $e) {
-            @unlink($parcial);
             throw new \RuntimeException('No se pudo copiar la base SQLite: ' . $e->getMessage(), 0, $e);
-        } catch (\RuntimeException $e) {
-            @unlink($parcial);
-            throw $e;
         }
     }
 

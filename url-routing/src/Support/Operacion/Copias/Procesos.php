@@ -36,6 +36,25 @@ final class Procesos
     }
 
     /**
+     * The same, for a command that has to work.
+     *
+     * @param list<string>|string $comando
+     * @param array<string, string>|null $entorno
+     * @param string $fallo what to say when it does not, before what the command wrote to stderr; «{codigo}» is its exit code
+     * @return string what the command wrote to stdout
+     * @throws \RuntimeException when it ends with another code than 0
+     */
+    public static function exigir(array|string $comando, ?array $entorno, string $fallo): string
+    {
+        [$codigo, $error, $salida] = self::correr($comando, $entorno);
+        if ($codigo !== 0) {
+            throw new \RuntimeException(str_replace('{codigo}', (string)$codigo, $fallo) . ($error !== '' ? ": {$error}" : '.'));
+        }
+
+        return $salida;
+    }
+
+    /**
      * The environment a tool runs with: the PATH to find it, and nothing else of ours, plus what the tool needs.
      *
      * @param array<string, string> $extra

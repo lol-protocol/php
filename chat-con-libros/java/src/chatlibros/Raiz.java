@@ -34,7 +34,7 @@ final class Raiz {
             sufijos.add(flecha >= 0 ? new String[] {s.substring(0, flecha), s.substring(flecha + 1)} : new String[] {s, ""});
         }
         // De la terminación más larga a la más corta (estable: a igual largo, el orden del archivo).
-        sufijos.sort(Comparator.comparingInt((String[] a) -> -a[0].codePointCount(0, a[0].length())));
+        sufijos.sort(Comparator.comparingInt((String[] a) -> -Idioma.largo(a[0])));
         return new Raiz(plural, sufijos, raizMinima, dobleConsonante);
     }
 

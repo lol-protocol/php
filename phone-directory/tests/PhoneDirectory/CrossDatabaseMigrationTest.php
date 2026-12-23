@@ -19,7 +19,7 @@ class CrossDatabaseMigrationTest extends CrossDatabaseCase
     #[DataProvider('databases')]
     public function testLegacyTableIsMigrated(string $dsn, ?string $user, ?string $password): void
     {
-        $pdo = $this->rawConnection($dsn, $user, $password);
+        $pdo = self::emptyDatabase($dsn, $user, $password);
         $pdo->exec('CREATE TABLE phone_directory (
             id ' . self::LEGACY_ID[$pdo->getAttribute(\PDO::ATTR_DRIVER_NAME)] . ',
             full_name VARCHAR(255) NOT NULL,

@@ -20,7 +20,7 @@ public final class Sinonimos {
 
     /** El idioma de las palabras de los grupos y de la pregunta; sin decirlo, español. */
     public Sinonimos(Idioma idioma) {
-        this.idioma = idioma != null ? idioma : Idioma.cargar("es");
+        this.idioma = idioma != null ? idioma : Idioma.predeterminado();
     }
 
     public static Sinonimos desdeTexto(String texto) {

@@ -66,7 +66,7 @@ final class Ventanas {
                 salida.add(pendiente);
             }
             pendiente = null;
-            if (p.texto().codePointCount(0, p.texto().length()) < corto) {
+            if (Idioma.largo(p.texto()) < corto) {
                 pendiente = p;
                 continue;
             }

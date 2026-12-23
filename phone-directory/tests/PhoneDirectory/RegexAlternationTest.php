@@ -26,4 +26,14 @@ class RegexAlternationTest extends TestCase
         $this->assertSame(1, preg_match($pattern, 'c+'));
         $this->assertSame(0, preg_match($pattern, 'cc'));
     }
+
+    public function testWholeWordsDoNotMatchInsideAnotherWordButMatchAWordThatEndsInASlash(): void
+    {
+        $regex = '/' . RegexAlternation::wholeWords(['calle', 'c/']) . '/iu';
+
+        $this->assertSame(1, preg_match($regex, 'c/ Mayor 1'));
+        $this->assertSame(1, preg_match($regex, 'Mi Calle 1'));
+        $this->assertSame(0, preg_match($regex, 'Callejón 1'));
+        $this->assertSame(0, preg_match($regex, 'Étcalle 1'));
+    }
 }

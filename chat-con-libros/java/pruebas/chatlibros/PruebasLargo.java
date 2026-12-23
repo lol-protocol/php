@@ -46,7 +46,7 @@ final class PruebasLargo {
                 comprobar("oraciones de «" + c[1].substring(0, Math.min(25, c[1].length())) + "…»", obtenidas.equals(c[2]), "obtuve «" + obtenidas + "»");
             } else if (c[0].equals("@libro")) {
                 Libro l = unirPorCapitulo(Libro.desdeArchivo(raiz.resolve(c[1])));
-                AjustesDeBusqueda ajustes = AjustesDeBusqueda.largo(Idioma.cargar(l.idioma()).escritura().equals("cjk"));
+                AjustesDeBusqueda ajustes = AjustesDeBusqueda.largo(Idioma.cargar(l.idioma()).esCjk());
                 List<Pasaje> unidades = Ventanas.partir(l.pasajes(), ajustes.ventana(), ajustes.solape(), ajustes.corto());
                 String huella = huella(String.join("\n", unidades.stream().map(Pasaje::texto).toList()));
                 comprobar(c[1] + ": " + c[2] + " unidades, con la misma huella", unidades.size() == Integer.parseInt(c[2]) && huella.equals(c[3]), unidades.size() + " " + huella);
@@ -77,9 +77,10 @@ final class PruebasLargo {
             List.of("alfa", "beta", "uno", "dos", "tres", "cuatro"),
             List.of("alfa", "uno", "dos", "tres", "cuatro", "cinco")));
         List<String> consulta = List.of("alfa", "beta");
+        List<List<String>> ideas = List.of(List.of("alfa"), List.of("beta"));
         List<Indice.Resultado> porCoseno = indice.buscar(consulta, 3);
         comprobar("sin reordenar, empatan y gana el primer pasaje", porCoseno.get(0).pasaje() == 0);
-        List<Indice.Resultado> reordenados = indice.reordenarPorProximidad(porCoseno, consulta, 3.0);
+        List<Indice.Resultado> reordenados = indice.reordenarPorProximidad(porCoseno, ideas, 3.0);
         comprobar("por proximidad, gana el pasaje con las palabras pegadas", reordenados.get(0).pasaje() == 1 && reordenados.get(1).pasaje() == 0);
         double sola = 0.0;
         double antes = 0.0;
@@ -90,9 +91,9 @@ final class PruebasLargo {
             antes += r.pasaje() == 2 ? r.puntaje() : 0.0;
         }
         comprobar("un pasaje con una sola palabra de la pregunta conserva su puntaje", Math.abs(sola - antes) < 1e-12);
-        comprobar("con peso 0 no cambia nada", indice.reordenarPorProximidad(porCoseno, consulta, 0.0) == porCoseno);
+        comprobar("con peso 0 no cambia nada", indice.reordenarPorProximidad(porCoseno, ideas, 0.0) == porCoseno);
         Indice repetida = new Indice(List.of(List.of("alfa", "alfa", "alfa", "beta"), List.of("alfa", "x", "x", "beta")));
-        List<Indice.Resultado> dos = repetida.reordenarPorProximidad(List.of(new Indice.Resultado(0, 1.0), new Indice.Resultado(1, 1.0)), consulta, 1.0);
+        List<Indice.Resultado> dos = repetida.reordenarPorProximidad(List.of(new Indice.Resultado(0, 1.0), new Indice.Resultado(1, 1.0)), ideas, 1.0);
         comprobar("una palabra repetida no cuenta como dos", dos.get(0).pasaje() == 0 && dos.get(1).pasaje() == 1);
     }
 }

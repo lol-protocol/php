@@ -7,13 +7,7 @@
 //   node bin/build-common.js              escribe src/helpers/common.js
 //   node bin/build-common.js --comprobar  falla si common.js no está al día con los módulos
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
-const dirModulos = join(raiz, 'src', 'helpers', 'common');
-const destino = join(raiz, 'src', 'helpers', 'common.js');
+import { armarComun } from './armar-comun.js';
 
 // Orden de lectura humana: alternadores, DOM/ventana, física, ciclo de animación, visuales, patrones.
 const MODULOS = [
@@ -26,24 +20,10 @@ const MODULOS = [
     'svg-patterns.js',
 ];
 
-function construir() {
-    const partes = MODULOS.map(nombre => readFileSync(join(dirModulos, nombre), 'utf8').trimEnd());
-    return '// Utilidades Compartidas\n'
-        + '// GENERADO por bin/build-common.js a partir de src/helpers/common/*.js — no editar a mano.\n\n'
-        + partes.join('\n\n') + '\n';
-}
-
-const contenido = construir();
-
-if (process.argv.includes('--comprobar')) {
-    const actual = existsSync(destino) ? readFileSync(destino, 'utf8') : null;
-    if (actual !== contenido) {
-        console.log('src/helpers/common.js no está al día: corre node bin/build-common.js');
-        process.exit(1);
-    }
-    console.log('src/helpers/common.js al día');
-    process.exit(0);
-}
-
-writeFileSync(destino, contenido);
-console.log(`src/helpers/common.js: ${MODULOS.length} módulos`);
+armarComun({
+    nombre: 'common.js',
+    script: 'build-common.js',
+    modulos: MODULOS,
+    cabecera: '// Utilidades Compartidas\n'
+        + '// GENERADO por bin/build-common.js a partir de src/helpers/common/*.js — no editar a mano.\n\n',
+});

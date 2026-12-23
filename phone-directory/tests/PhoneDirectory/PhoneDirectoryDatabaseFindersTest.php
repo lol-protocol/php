@@ -9,6 +9,8 @@ use PhoneDirectory\Privacy;
 /** The finders by name and street, and the accent-insensitive search. */
 class PhoneDirectoryDatabaseFindersTest extends PhoneDirectoryDatabaseCase
 {
+    use TestDatabases;
+
     public function testFindByName(): void
     {
         $entry1 = new PhoneDirectoryEntry('SMITH, John', 'US', '123 Main Street');
@@ -53,18 +55,7 @@ class PhoneDirectoryDatabaseFindersTest extends PhoneDirectoryDatabaseCase
     {
         $file = tempnam(sys_get_temp_dir(), 'phonedir_');
         try {
-            $legacy = new \PDO("sqlite:{$file}");
-            $legacy->exec('CREATE TABLE phone_directory (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                full_name TEXT NOT NULL,
-                street TEXT NOT NULL,
-                phone_number TEXT,
-                record_date DATETIME DEFAULT CURRENT_TIMESTAMP,
-                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-                updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
-            )');
-            $legacy->exec("INSERT INTO phone_directory (full_name, street) VALUES ('José García', '123 Main Street')");
-            $legacy = null;
+            self::createLegacyDatabase($file, 'José García');
 
             $database = new PhoneDirectoryPDODatabase("sqlite:{$file}", privacy: Privacy::forOwner());
             $database->createTable();

@@ -41,6 +41,12 @@ final class Consola
         return is_string($leido) ? self::salir($leido, self::USO) : $leido;
     }
 
+    /** «1 pedido» o «3 pedidos»: la frase que toca a $n, con `%d` donde va el número. */
+    public static function cuantos(int $n, string $uno, string $varios): string
+    {
+        return sprintf($n === 1 ? $uno : $varios, $n);
+    }
+
     /** La base de datos no está al día: el mismo aviso en todos los scripts, con lo que no se pudo leer. */
     public static function baseNoLista(string $que): never
     {

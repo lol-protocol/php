@@ -57,19 +57,12 @@ trait Mantenimiento
                   ORDER BY p.id",
                 [$limite]
             );
-            $depurados = [];
-            foreach (array_column($ids, 'id') as $id) {
-                // The guard makes a run that overlaps another leave the rows to whoever got there first, and not count them.
-                $filas = $this->db->execute(
-                    "UPDATE pedidos_retiro SET detalle = '', contacto = '', marcas = NULL, depurado_en = ? WHERE id = ? AND depurado_en IS NULL",
-                    [Tiempo::marca($ahora), $id]
-                );
-                if ($filas === 1) {
-                    $depurados[] = (int)$id;
-                }
-            }
 
-            return $depurados;
+            return array_map('intval', array_column($this->selladas(
+                $ids,
+                "UPDATE pedidos_retiro SET detalle = '', contacto = '', marcas = NULL, depurado_en = ? WHERE id = ? AND depurado_en IS NULL",
+                $ahora
+            ), 'id'));
         });
     }
 }

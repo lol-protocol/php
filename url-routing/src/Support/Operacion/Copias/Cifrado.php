@@ -31,15 +31,13 @@ final class Cifrado
      */
     public static function cifrar(array $destinatarios, string $plano, string $final): void
     {
-        $parcial = $final . '.parcial';
-        @unlink($parcial);
-        $comando = ['age'];
-        foreach ($destinatarios as $destinatario) {
-            array_push($comando, '-r', $destinatario);
-        }
-        array_push($comando, '-o', $parcial, $plano);
+        Archivos::conParcial($final, static function (string $parcial) use ($destinatarios, $plano): void {
+            $comando = ['age'];
+            foreach ($destinatarios as $destinatario) {
+                array_push($comando, '-r', $destinatario);
+            }
+            array_push($comando, '-o', $parcial, $plano);
 
-        try {
             [$codigo, $error] = Procesos::correr($comando, Procesos::entorno());
             if ($codigo !== 0) {
                 throw new \RuntimeException('age falló (código ' . $codigo . ')' . ($error !== '' ? ": {$error}" : '.') . ' ¿Está instalado? (apt install age)');
@@ -48,11 +46,7 @@ final class Cifrado
             if ($cabecera !== self::CABECERA_AGE) {
                 throw new \RuntimeException('age no dejó un archivo cifrado.');
             }
-            Archivos::cerrar($parcial, $final);
-        } catch (\RuntimeException $e) {
-            @unlink($parcial);
-            throw $e;
-        }
+        });
     }
 
     /**

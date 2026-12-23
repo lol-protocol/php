@@ -21,6 +21,8 @@ use DefamatoryContentReview\Dictionary\WordList;
  * La fusión funciona para los idiomas de FusionSupport; la variante, sólo
  * para los que tienen reglas en PhoneticFolderRegistry. Para el resto,
  * ambos métodos devuelven vacío.
+ *
+ * @phpstan-type PhoneticMatch array{found: string, detectionMethod: string, original: string, category: string, riskType: string, severity: string, nameCollision: bool, ambiguous: bool, targeted: bool|null, whenTargeted: string|null, generated?: bool}
  */
 class PhoneticFusionDetector
 {
@@ -33,7 +35,7 @@ class PhoneticFusionDetector
         $this->minLength = $minLength;
     }
 
-    /** @return array<int,array<string,mixed>> coincidencias, cada una con los datos del término del diccionario más 'found' y 'detectionMethod' => 'phonetic_fusion' */
+    /** @return array<int,PhoneticMatch> coincidencias, cada una con los datos del término del diccionario más 'found' y 'detectionMethod' => 'phonetic_fusion' */
     public function detectFusion(string $firstName, string $lastName): array
     {
         if (!$this->wordList->supportsFusion()) {
@@ -76,7 +78,7 @@ class PhoneticFusionDetector
         return $matches;
     }
 
-    /** @return array<string,mixed>|null Un único campo que suena igual a un término del diccionario con otra grafía ("Cojes"/"Coges"). */
+    /** @return PhoneticMatch|null Un único campo que suena igual a un término del diccionario con otra grafía ("Cojes"/"Coges"). */
     public function detectVariant(string $word): ?array
     {
         $match = $this->wordList->searchPhoneticExact($word);

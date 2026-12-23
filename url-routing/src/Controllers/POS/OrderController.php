@@ -16,13 +16,18 @@ use App\Support\Seguridad\AccessPolicy;
  */
 class OrderController extends BaseController
 {
+    private function repo(): OrdenRepository
+    {
+        return new OrdenRepository($this->db());
+    }
+
     /**
      * @param array<string, mixed> $params
      */
     private function render(array $params, string $view, callable $extra): string
     {
         $mostrar = function () use ($params, $view, $extra): string {
-            $repo = new OrdenRepository($this->db());
+            $repo = $this->repo();
             // $extra gets the row id: items and events hang off it, not off the code.
             return $this->renderFound($params, $repo->porCodigo(...), $view, 'orden',
                 static fn(int $codigo, array $orden): array => $extra((int)$orden['id']));
@@ -45,8 +50,7 @@ class OrderController extends BaseController
     public function show(array $params = []): string
     {
         return $this->render($params, 'pos/order/show', function (int $id): array {
-            $repo = new OrdenRepository($this->db());
-            return ['items' => $repo->items($id), 'eventos' => $repo->eventos($id)];
+            return ['items' => $this->repo()->items($id), 'eventos' => $this->repo()->eventos($id)];
         });
     }
 
@@ -56,7 +60,7 @@ class OrderController extends BaseController
     public function invoice(array $params = []): string
     {
         return $this->render($params, 'pos/order/invoice',
-            fn(int $id) => ['items' => (new OrdenRepository($this->db()))->items($id)]);
+            fn(int $id) => ['items' => $this->repo()->items($id)]);
     }
 
     /**
@@ -65,7 +69,7 @@ class OrderController extends BaseController
     public function track(array $params = []): string
     {
         return $this->render($params, 'pos/order/track',
-            fn(int $id) => ['eventos' => (new OrdenRepository($this->db()))->eventos($id)]);
+            fn(int $id) => ['eventos' => $this->repo()->eventos($id)]);
     }
 
     /**
@@ -74,6 +78,6 @@ class OrderController extends BaseController
     public function devolucion(array $params = []): string
     {
         return $this->render($params, 'pos/order/devolucion',
-            fn(int $id) => ['items' => (new OrdenRepository($this->db()))->items($id)]);
+            fn(int $id) => ['items' => $this->repo()->items($id)]);
     }
 }

@@ -14,13 +14,19 @@ use DefamatoryContentReview\Dictionary\{WordList, WordListScanner};
  * también es un nombre) sólo cuentan si la misma línea trae, del mismo
  * riskType, algo que no sea ambiguo ni de severidad `low`. Sin eso, «vamos a
  * coger el bus» sería contenido sexual.
+ *
+ * @phpstan-import-type ChatPattern from ChatPatternMatcher
+ * @phpstan-import-type RawMatch from \DefamatoryContentReview\Dictionary\WordListScanner
+ * @phpstan-import-type WordEntry from \DefamatoryContentReview\Dictionary\WordListIndex
+ * @phpstan-import-type TopicEntry from TopicInflector
+ * @phpstan-type TopicsConfig array{meta?: array{code?: string, kind?: string, collapseRepeats?: bool|string}, words?: array<string, array<int, TopicEntry>>, legit?: list<string>, everyday?: list<string>, targeted?: array{types?: list<string>, before?: list<string>, after?: list<string>}, patterns?: list<ChatPattern>}
  */
 final class ChatTopics
 {
     private const AMBIGUOUS = 'ambiguous';
 
     private WordList $words;
-    /** @var array<int,array<string,mixed>> */
+    /** @var array<int,ChatPattern> */
     private array $patterns;
     /** @var array<string,true> */
     private array $legit = [];
@@ -32,7 +38,7 @@ final class ChatTopics
     /** @var array{types?:list<string>, before?:list<string>, after?:list<string>} */
     private array $targeting;
 
-    /** @param array<string,mixed> $config ['meta' => …, 'words' => categoría => entradas, 'patterns' => …] */
+    /** @param TopicsConfig $config ['meta' => …, 'words' => categoría => entradas, 'patterns' => …] */
     public function __construct(array $config, string $language)
     {
         $this->language = $language;
@@ -54,7 +60,16 @@ final class ChatTopics
             : $patterns;
     }
 
-    public static function fromFile(string $path, string $language): ?self { return is_file($path) ? new self(require $path, $language) : null; }
+    public static function fromFile(string $path, string $language): ?self
+    {
+        if (!is_file($path)) {
+            return null;
+        }
+        /** @var TopicsConfig $config el archivo es parte de la librería: config/chat-topics/<código>.php */
+        $config = require $path;
+
+        return new self($config, $language);
+    }
 
     /**
      * Los términos de `$list` en la línea, también los escritos con 3 o más
@@ -64,7 +79,7 @@ final class ChatTopics
      * con false, ninguno. Ver RepeatedLetters. Las palabras de `everyday`
      * («moc», «sık») no se buscan: ver EverydayWords.
      *
-     * @return array<int,array<string,mixed>>
+     * @return array<int,RawMatch>
      */
     public function scan(WordList $list, string $text): array
     {
@@ -75,14 +90,14 @@ final class ChatTopics
     /** @return array{types?:list<string>, before?:list<string>, after?:list<string>} ver TargetContext */
     public function targeting(): array { return $this->targeting; }
 
-    /** @return array<string,mixed>|null la entrada de la lista de temas para esa palabra exacta */
+    /** @return WordEntry|null la entrada de la lista de temas para esa palabra exacta */
     public function word(string $word): ?array { return $this->words->search($word); }
-    /** @return array<int,array<string,mixed>> las frases con forma («te voy a matar»), ver ChatPatternMatcher */
+    /** @return array<int,ChatPattern> las frases con forma («te voy a matar»), ver ChatPatternMatcher */
     public function patterns(): array { return $this->patterns; }
 
     /**
      * @param string $text una lectura de la línea (ver SpacedLetters::variants())
-     * @return array<int,array<string,mixed>>
+     * @return array<int,RawMatch>
      */
     public function find(string $text): array
     {

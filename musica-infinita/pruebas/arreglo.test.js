@@ -1,6 +1,6 @@
 'use strict';
 
-// arreglo.js convierte un material en los eventos de las voces (melodía, acordes, bajo, arpegio,
+// generador-arreglo.js convierte un material en los eventos de las voces (melodía, acordes, bajo, arpegio,
 // contramelodía y batería). Aquí se genera música con cada estilo, con dos semillas, con y sin
 // humanización y con compases de 3/4, y un hash resume la lista completa de eventos, con todos sus
 // campos. Si se reordena el código de `realizar` y el hash no cambia, la música es exactamente la

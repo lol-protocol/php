@@ -6,7 +6,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -27,7 +26,7 @@ public final class Idioma {
     public static final List<String> CODIGOS = List.of("es", "en", "fr", "pt", "it", "de", "ru", "zh", "ja");
 
     static final Pattern LETRAS_Y_CIFRAS = Pattern.compile("[\\p{L}\\p{M}\\p{N}]+");
-    private static final Pattern NO_LETRAS = Pattern.compile("[^\\p{L}\\p{M}\\p{N}]+");
+    static final Pattern NO_LETRAS = Pattern.compile("[^\\p{L}\\p{M}\\p{N}]+");
     private static final Map<String, Idioma> CACHE = new HashMap<>();
 
     private final String codigo;
@@ -60,6 +59,16 @@ public final class Idioma {
         return escritura;
     }
 
+    /** Si se escribe sin espacios (chino y japonés). */
+    public boolean esCjk() {
+        return escritura.equals("cjk");
+    }
+
+    /** Lo que separa dos palabras u oraciones: un espacio, o nada en chino y japonés. */
+    public String espacio() {
+        return esCjk() ? "" : " ";
+    }
+
     /** El perfil de un código («es», «zh»…); null si no hay uno. */
     public static synchronized Idioma porCodigo(String codigo) {
         if (CACHE.containsKey(codigo)) {
@@ -89,6 +98,11 @@ public final class Idioma {
     public static Idioma cargar(String codigo) {
         Idioma idioma = porCodigo(codigo);
         return idioma != null ? idioma : generico();
+    }
+
+    /** El idioma con que se lee lo que no dice el suyo: español. */
+    public static Idioma predeterminado() {
+        return cargar("es");
     }
 
     public static Idioma generico() {
@@ -142,7 +156,7 @@ public final class Idioma {
         while (m.find()) {
             String escrita = m.group();
             String corrida = normalizar(escrita);
-            if (escritura.equals("cjk")) {
+            if (esCjk()) {
                 for (Cjk.Trozo trozo : Cjk.partirPorEscritura(corrida)) {
                     if (trozo.esCjk()) {
                         for (String t : Cjk.terminos(trozo.texto(), this::corta)) {
@@ -196,7 +210,7 @@ public final class Idioma {
 
     /** Raíz muy simple de una palabra (ver Raiz). En chino y japonés no hay raíz. */
     public String raiz(String palabra) {
-        return escritura.equals("cjk") ? palabra : raiz.de(palabra);
+        return esCjk() ? palabra : raiz.de(palabra);
     }
 
     /** «saludo», «ayuda», «autor», «titulo» o «resumen» si la pregunta se contesta con reglas; si no, null (ver Intenciones). */

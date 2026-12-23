@@ -237,3 +237,11 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 🗄️ `_partials/error-de-campo.php` queda `@deprecated`: ya nadie lo incluye.
 - ℹ️ Único cambio de contenido posible: un enlace sin nombre en la base muestra su dirección en vez de quedar vacío.
 - 🧪 Se pidieron 167 páginas a `master` y a esta rama (visitante, propietaria, revisor, formularios con errores y la compra): mismo texto, enlaces, estado y cabeceras; en 72 cambian solo los espacios del HTML. Pruebas nuevas: `ElementosDeVistaTest` y `ActionCodeTest::testTheDigitsOfAnIdSayItsType`.
+
+## ♻️ Segunda pasada de código repetido: tablas, búsquedas y formularios
+- 📊 `tabla()` (`src/ayudas/tablas.php`): encabezado, filas, clase por columna, pie y frase de vacío. La usan nueve vistas que escribían todo eso a mano.
+- 🔎 `Repositories\Base\Busqueda` separa de `Sql` lo de buscar texto y añade `filasQueContienen()`: la consulta de siete buscadores, con su patrón y su página.
+- 📨 `Concerns\ConFormulario` reúne lo de los formularios que estaba en `ConPeticion` y añade `exigirMetodoDeFormulario()` (10 usos); `ConRespuestas::redirectConAviso()` (15 usos); `FormularioPublico::errores()` y `detalleYContacto()` para retiro y solicitud.
+- 🧰 `Consola::cuantos()` para los plurales de cinco avisos de `bin/`, `Listo::noListo()` para los tres 503 de `/ready` y un `repo()` en `OrderController`.
+- 📝 `Sesion/Ciclo::isValid()` decía que ni una prueba la llamaba: la llama `SessionManagerTest`.
+- 🧪 Las mismas 167 páginas que en la pasada anterior dicen lo mismo que en `master`, y los 48 usos de `bin/` comparados, también. Dos pruebas nuevas.

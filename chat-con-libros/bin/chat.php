@@ -25,7 +25,6 @@ use ChatLibros\Estilo\Parafraseador;
 use ChatLibros\Ia\GeneradorClaude;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Rutas;
-use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
 
@@ -95,7 +94,7 @@ $conversador->conEstilo($estilo);
 $dialogo = new Dialogo($conversador, $usarIa ? new GeneradorClaude() : null);
 
 // Los textos de arranque van en el idioma del libro.
-$idiomaLibro = Idioma::cargar($libro->idioma);
+$idiomaLibro = $libro->perfil();
 $datosCabecera = ['titulo' => $libro->titulo, 'autor' => $libro->autor, 'libros' => (string) count($libro->obras),
     'n' => (string) count($libro->pasajes), 'idioma' => $libro->idioma];
 echo $idiomaLibro->mensaje($libro->obras !== [] ? 'cli.cabecera-coleccion' : 'cli.cabecera', $datosCabecera), "\n";

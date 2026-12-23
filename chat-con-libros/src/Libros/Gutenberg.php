@@ -60,14 +60,10 @@ final class Gutenberg
         }
 
         $salida = [];
-        if ($titulo !== '') {
-            $salida[] = "Title: $titulo";
-        }
-        if ($autor !== '') {
-            $salida[] = "Author: $autor";
-        }
-        if ($codigo !== '') {
-            $salida[] = "Language: $codigo";
+        foreach (['Title' => $titulo, 'Author' => $autor, 'Language' => $codigo] as $campo => $valor) {
+            if ($valor !== '') {
+                $salida[] = "$campo: $valor";
+            }
         }
         $n = 0;
         foreach ($conTexto as $c) {

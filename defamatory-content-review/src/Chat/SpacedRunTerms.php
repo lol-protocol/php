@@ -12,6 +12,10 @@ use DefamatoryContentReview\Dictionary\WordList;
  * un insulto («c o m p u t a d o r a»): lo de aquí a lo sumo va a revisión
  * (`spaced => inside`). Sólo términos de MIN_LETTERS letras o más, ni `low` ni
  * ambiguos, de más largo a más corto y sin solaparse. Colaborador de ChatLineReviewer.
+ *
+ * @phpstan-import-type ChatMatch from ChatMatches
+ *
+ * @phpstan-type LookupHit array{original: string, category: string, riskType: string, severity: string, nameCollision: bool, ambiguous: bool, targeted: bool|null, whenTargeted: string|null, generated?: bool, contentType: string}
  */
 final class SpacedRunTerms
 {
@@ -24,8 +28,8 @@ final class SpacedRunTerms
     private const MAX_SPELLED = 120;
 
     /**
-     * @param array<int,array<string,mixed>> $known lo ya encontrado en la línea: no se cuenta dos veces
-     * @return array<int,array<string,mixed>>
+     * @param array<int,ChatMatch> $known lo ya encontrado en la línea: no se cuenta dos veces
+     * @return array<int,ChatMatch>
      */
     public static function find(string $line, WordList $dictionary, ?ChatTopics $topics, array $known): array
     {
@@ -67,17 +71,17 @@ final class SpacedRunTerms
      * no hay fronteras de palabra). Nadie deletrea una amenaza sin querer: esto sí puede bloquear.
      *
      * @param list<string> $letters
-     * @return array<int,array<string,mixed>>
+     * @return array<int,ChatMatch>
      */
     private static function spelledPhrases(array $letters, ?ChatTopics $topics): array
     {
-        $patterns = array_map(fn(array $p): array => ['pattern' => preg_replace(['/\\\\s[+*]?/', '/\\\\b/'], ['\\s*', ''], $p['pattern'])] + $p, $topics?->patterns() ?? []);
+        $patterns = array_map(fn(array $p): array => ['pattern' => preg_replace(['/\\\\s[+*]?/', '/\\\\b/'], ['\\s*', ''], $p['pattern']) ?? $p['pattern']] + $p, $topics?->patterns() ?? []);
         $found = ChatPatternMatcher::find(implode('', $letters), $patterns);
 
         return array_map(fn(array $match): array => ['found' => implode(' ', $letters), 'contentType' => $match['riskType'], 'spaced' => 'phrase'] + $match, $found);
     }
 
-    /** @return array<int,array<string,mixed>> el término en el diccionario y en los temas, con su tipo y la severidad tope */
+    /** @return array<int,LookupHit> el término en el diccionario y en los temas, con su tipo y la severidad tope */
     private static function lookup(string $word, WordList $dictionary, ?ChatTopics $topics): array
     {
         $hits = [];

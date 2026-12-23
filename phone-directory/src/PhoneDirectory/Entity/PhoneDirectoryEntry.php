@@ -119,7 +119,7 @@ class PhoneDirectoryEntry
             'person' => $this->personName->toArray(),
             'location' => $this->geoLocation->toArray(),
             'phoneNumber' => $this->phoneNumber,
-            'recordDate' => $this->recordDate->format('Y-m-d H:i:s'),
+            'recordDate' => $this->recordDateText(),
             'sourceDirectoryId' => $this->sourceDirectoryId,
             'sourceLine' => $this->sourceLine,
             'deceasedYear' => $this->deceasedYear,

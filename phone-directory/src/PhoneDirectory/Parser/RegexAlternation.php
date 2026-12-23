@@ -19,4 +19,15 @@ final class RegexAlternation
 
         return implode('|', $quoted);
     }
+
+    /**
+     * The words as whole words: not \b, because "c/" ends in a slash and \b only sees a word edge after a letter
+     * or digit.
+     *
+     * @param iterable<string> $words
+     */
+    public static function wholeWords(iterable $words): string
+    {
+        return '(?<![\p{L}\d])(?:' . self::of($words) . ')(?![\p{L}\d])';
+    }
 }

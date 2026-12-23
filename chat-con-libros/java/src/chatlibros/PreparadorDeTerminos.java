@@ -24,7 +24,7 @@ record PreparadorDeTerminos(List<String> temas, List<List<String>> texto, List<L
             // Para mostrar los temas se cuenta la palabra tal como está escrita, no su raíz.
             for (String[] forma : idioma.formas(pasaje.texto())) {
                 // En chino y japonés, los pares de caracteres (los de uno solo no dicen nada).
-                if (idioma.escritura().equals("cjk") && forma[0].codePointCount(0, forma[0].length()) < 2) {
+                if (idioma.esCjk() && Idioma.largo(forma[0]) < 2) {
                     continue;
                 }
                 cuenta.merge(forma[0], 1, Integer::sum);

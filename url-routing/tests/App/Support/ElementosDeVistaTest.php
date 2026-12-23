@@ -59,4 +59,19 @@ final class ElementosDeVistaTest extends TestCase
         $this->assertStringNotContainsString('checked', $nuevo);
         $this->assertStringNotContainsString('role="alert"', $nuevo);
     }
+
+    public function testATableTakesTheClassOfEachColumnAndSaysWhenThereIsNothing(): void
+    {
+        [$tabla, $vacia, $sinFrase] = $this->evaluar("[
+            tabla(['Qué <es>', 'Precio' => 'num'], [['n' => 'uno']], fn(\$f) => [esc(\$f['n']), '<b>3</b>'], 'Nada.', '<tr><td>pie</td></tr>'),
+            tabla(['Qué'], [], fn(\$f) => [''], 'Nada <aquí>.'),
+            tabla(['Qué'], [], fn(\$f) => ['']),
+        ]");
+
+        $this->assertStringContainsString('<thead><tr><th>Qué &lt;es&gt;</th><th class="num">Precio</th></tr></thead>', $tabla);
+        $this->assertStringContainsString('<tr><td>uno</td><td class="num"><b>3</b></td></tr>', $tabla);
+        $this->assertStringContainsString('<tfoot><tr><td>pie</td></tr></tfoot>', $tabla);
+        $this->assertSame('<p class="vacio">Nada &lt;aquí&gt;.</p>', trim($vacia));
+        $this->assertStringContainsString('<thead><tr><th>Qué</th></tr></thead>', $sinFrase, 'with nothing to say, the empty table');
+    }
 }

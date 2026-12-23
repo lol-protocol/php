@@ -9,6 +9,8 @@ namespace DefamatoryContentReview\Chat;
  * Publicarlos sobre un tercero expone su vida privada aunque nadie lo insulte
  * (ver PRIVACIDAD-Y-HONRA.md): van a revisión, nunca se bloquean solos. No
  * dependen del idioma. Colaborador interno de ChatLineReviewer.
+ *
+ * @phpstan-import-type ChatMatch from ChatMatches
  */
 final class PersonalData
 {
@@ -23,7 +25,7 @@ final class PersonalData
      * Los datos de la línea y de su versión limpia: «juan＠gmail.com» (arroba de ancho completo) sólo es un
      * correo después de limpiarla, y se publicaría igual con la forma original.
      *
-     * @return array<int,array<string,mixed>>
+     * @return array<int,ChatMatch>
      */
     public static function findIn(string $line, string $clean): array
     {
@@ -38,7 +40,7 @@ final class PersonalData
         return $found;
     }
 
-    /** @return array<int,array<string,mixed>> */
+    /** @return array<int,ChatMatch> */
     public static function find(string $line): array
     {
         $matches = [];

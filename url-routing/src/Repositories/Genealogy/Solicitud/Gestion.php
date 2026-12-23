@@ -63,22 +63,14 @@ trait Gestion
     {
         $ahora ??= time();
         $limite = Tiempo::marca(Tiempo::haceMeses($meses, $ahora));
-        $borradas = [];
 
-        $candidatas = $this->db->fetchAll(
-            "SELECT id FROM solicitudes_persona WHERE estado <> 'pendiente' AND depurado_en IS NULL AND cerrada_en < ? ORDER BY id",
-            [$limite]
-        );
-        foreach ($candidatas as $fila) {
-            $cambiadas = $this->db->execute(
-                "UPDATE solicitudes_persona SET contacto = '', detalle = '', nota = NULL, depurado_en = ? WHERE id = ? AND depurado_en IS NULL",
-                [Tiempo::marca($ahora), (int)$fila['id']]
-            );
-            if ($cambiadas === 1) {
-                $borradas[] = (int)$fila['id'];
-            }
-        }
-
-        return $borradas;
+        return array_map('intval', array_column($this->selladas(
+            $this->db->fetchAll(
+                "SELECT id FROM solicitudes_persona WHERE estado <> 'pendiente' AND depurado_en IS NULL AND cerrada_en < ? ORDER BY id",
+                [$limite]
+            ),
+            "UPDATE solicitudes_persona SET contacto = '', detalle = '', nota = NULL, depurado_en = ? WHERE id = ? AND depurado_en IS NULL",
+            $ahora
+        ), 'id'));
     }
 }

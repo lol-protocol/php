@@ -100,7 +100,7 @@ final class GeneradorDeVectores
         }
         foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/evaluacion-idiomas.tsv") as [$ruta, $pregunta]) {
             $libro = $libros[$ruta];
-            $idioma = Idioma::cargar($libro->idioma);
+            $idioma = $libro->perfil();
             $indice = new Indice(array_map(static fn (array $p): array => $idioma->terminos($p['texto']), $libro->pasajes));
             $sinonimos = Biblioteca::sinonimosDeRuta($raiz, "$raiz/$ruta", $libro);
             $mejor = $indice->buscar($sinonimos->expandir($idioma->terminos($pregunta)), 1)[0];
@@ -146,7 +146,7 @@ final class GeneradorDeVectores
         $conversadores = [];
         foreach (self::cuentosDeMuestra($raiz) as $ruta => $archivo) {
             $libro = self::unirPorCapitulo(Libro::desdeArchivo($archivo));
-            $ajustes = AjustesDeBusqueda::largo(Idioma::cargar($libro->idioma)->escritura === 'cjk');
+            $ajustes = AjustesDeBusqueda::largo($libro->perfil()->esCjk());
             $unidades = Ventanas::partir($libro->pasajes, $ajustes->ventana, $ajustes->solape, $ajustes->corto);
             $conversadores[$ruta] = new Conversador($libro, Biblioteca::sinonimosDeRuta($raiz, $archivo, $libro), $ajustes);
             $salida[] = "@libro\t$ruta\t" . count($unidades) . "\t" . md5(implode("\n", array_column($unidades, 'texto')));

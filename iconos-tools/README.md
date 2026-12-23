@@ -7,8 +7,10 @@ README para qué iconos tiene cada uno y cómo usarlos) y la galería compartida
 
 ## Archivos
 
-- `genealogia.py` / `biblioteca.py` / `pos.py`: definen cada icono una sola vez
-  (forma, color, variantes).
+- `genealogia/` / `biblioteca/` / `pos.py`: definen cada icono una sola vez
+  (forma, color, variantes). Los dos primeros tienen un módulo por prefijo
+  (`genealogia/vistas.py` son los `view_*`); los nodos y diagramas de parentesco
+  están en `genealogia/nodos.py`.
 - `lib.py` / `kit.py`: piezas comunes a los sets (primitivas SVG, paleta,
   composición, y `catalog()`, el registro de iconos que usa cada módulo de set).
 - `piezas/`: el código de `lib.py`, que es su fachada. `color.py` (paleta), `geometria.py`,
@@ -38,7 +40,7 @@ README para qué iconos tiene cada uno y cómo usarlos) y la galería compartida
 ## Regenerar y validar
 
 Los SVG de los tres sets son salida generada — nunca se editan a mano. Después
-de cambiar `genealogia.py`, `biblioteca.py`, `pos.py`, `kit.py` o `piezas/`:
+de cambiar `genealogia/`, `biblioteca/`, `pos.py`, `kit.py` o `piezas/`:
 
 ```bash
 python3 iconos-tools/build.py      # escribe los tres sets, sus sprites y galeria-iconos.html
