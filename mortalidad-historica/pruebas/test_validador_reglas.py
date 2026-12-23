@@ -30,21 +30,21 @@ class ReglasPorCampoTest(Plantilla):
                 original = ruta.read_text(encoding="utf-8")
                 self.cambiar(tabla, 0, columna, malo)
                 errores = [e for e in self.errores() if e.startswith(tabla)]
-                self.assertTrue(any(fragmento in e for e in errores), errores)
+                self.assertHayError(fragmento, errores=errores)
                 ruta.write_text(original, encoding="utf-8", newline="")
 
     def test_las_muertes_minimas_no_pasan_de_las_maximas(self):
         self.cambiar("epidemias", 0, "muertes_min", "10")
         self.cambiar("epidemias", 0, "muertes_max", "5")
-        self.assertTrue(any("muertes_min es mayor que muertes_max" in e for e in self.errores()))
+        self.assertHayError("muertes_min es mayor que muertes_max")
 
     def test_las_revisiones_piden_termino_y_causa(self):
         escribir(self.datos, "revisiones", [("spa", " ", "tuberculosis", "0" * 8, "correcto", "ana", "2026-01-01", "")])
-        self.assertTrue(any("faltan el término o la causa" in e for e in self.errores()))
+        self.assertHayError("faltan el término o la causa")
 
     def test_el_modelo_pide_una_fila_por_sexo_y_edad(self):
         escribir(self.datos, "modelo_logcuadratico", [("M", "0", "-1", "1", "0", "0")])
-        self.assertTrue(any("debe haber una fila por sexo" in e for e in self.errores()))
+        self.assertHayError("debe haber una fila por sexo")
 
     def test_la_esperanza_pide_edad_e_incertidumbre_completas(self):
         fila = ["CL", "1900", "1909", "T", "0", "30", "", "", "", "A", "verificado", "x"]
@@ -53,4 +53,4 @@ class ReglasPorCampoTest(Plantilla):
             malo = list(fila)
             malo[validacion_base.COLUMNAS["esperanza_vida"].index(columna)] = valor
             escribir(self.datos, "esperanza_vida", [malo])
-            self.assertTrue(any(fragmento in e for e in self.errores()), columna)
+            self.assertHayError(fragmento, msg=columna)
