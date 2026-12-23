@@ -139,3 +139,7 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - 🏷️ `RowQueries::findMany()` y `RowQueries::getAllOrdered()` no los llama nadie y devuelven todas las filas sin pasar por el filtro de privacidad (los buscadores usan `queryShown()`). Se marcan `@deprecated` (desde 2026-12, con el porqué) y se dejan donde están, como pide el repositorio.
 - 📝 `02-PENDIENTES.md` tenía dos cifras viejas: los archivos del puerto Java que superan 100 líneas (ahora cuatro, y `StreetRules.java` mide 161 desde que `LineFacts` salió) y el tamaño de `PhoneDirectoryManagerV2` (120 líneas, que delega en tres traits, no 362).
 - 🔍 Revisados sin hallazgos: constantes sin uso (ninguna) y el resto de los métodos sin llamadas, que son API pública del gestor y de la configuración.
+
+## 🔚 Un salto de línea final ya no pasa por válido (ronda 22)
+- 🐞 `InputValidator::validateCountryCode()` aceptaba `"CL\n"` y lo guardaba así (en PHP, `$` deja pasar un salto de línea final). Ahora usa `\z` y lo rechaza, como ya hacían los puertos de Python y Java. `Options::integer()` tenía el mismo descuido.
+- 🧪 2 pruebas nuevas, que fallan sin el arreglo. phpunit 822 → 824 OK, PHPStan nivel 9 limpio.
