@@ -99,8 +99,8 @@ al monorepo. No sustituye al `composer install` de cada carpeta (Composer no ins
 
 ## Carpetas `_Garbage/`
 
-Cinco proyectos (`defamatory-content-review/`, `cobros-ingresos-funnels/`, `web-animations/`,
-`vps-setup/` y `chat-con-libros/`) tienen una carpeta `_Garbage/` con material obsoleto: código que se sacó de uso,
+Siete proyectos (`defamatory-content-review/`, `cobros-ingresos-funnels/`, `web-animations/`,
+`vps-setup/`, `chat-con-libros/`, `url-routing/` y `leyes-comunes/`) tienen una carpeta `_Garbage/` con material obsoleto: código que se sacó de uso,
 versiones viejas y restos de iteraciones tempranas. **Se conserva a propósito**: la decisión del
 repositorio es guardar lo obsoleto como referencia en vez de borrarlo (la de
 `defamatory-content-review/` se restauró en #23 después de que #14 la borrara como "peso muerto").
