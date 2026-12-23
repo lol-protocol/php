@@ -60,3 +60,33 @@ comprobar('bin/generar-preguntas.php sin libro explica el uso y sale con 2', str
 file_put_contents("$carpetaGen/preguntas.tsv", $salida);
 $medida = (string) shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg("$raiz/bin/medir.php") . ' ' . escapeshellarg("$carpetaGen/libro.txt") . ' ' . escapeshellarg("$carpetaGen/preguntas.tsv") . ' 2>&1');
 comprobar('medir.php mide las generadas y cuenta aparte las que el libro no responde', str_contains($medida, 'En total, 5 preguntas válidas') && str_contains($medida, 'Preguntas que el libro no responde: el chat calla en 2 de 2'), $medida);
+
+// Errores que ya pasaron: que no vuelvan
+$cuentoZh = \ChatLibros\Libros\Libro::desdeArchivo(\ChatLibros\Rutas::raiz() . '/' . \ChatLibros\Rutas::EJEMPLOS . '/muestra-zh.txt');
+$cuentoJa = \ChatLibros\Libros\Libro::desdeArchivo(\ChatLibros\Rutas::raiz() . '/' . \ChatLibros\Rutas::EJEMPLOS . '/muestra-ja.txt');
+comprobar('en chino el ruido se suma de verdad, y hay preguntas sin respuesta (antes pedía palabras de cuatro letras)',
+    (new GeneradorDePreguntas($cuentoZh, 1))->conRespuesta(5, 2) !== (new GeneradorDePreguntas($cuentoZh, 1))->conRespuesta(5, 0)
+    && (new GeneradorDePreguntas($cuentoZh, 1))->sinRespuesta($cuentoJa, 2) !== []);
+comprobar('una semilla cuyos 31 bits bajos son 0 también baraja',
+    (new GeneradorDePreguntas($libroGenerado, 0x80000000))->conRespuesta(5) === (new GeneradorDePreguntas($libroGenerado, 0))->conRespuesta(5));
+$libroNumerado = \ChatLibros\Libros\Libro::desdeTexto("Idioma: es\n\n# 12\n\nEl relojero abrió la tienda.");
+comprobar('un capítulo titulado solo con un número cuenta como acierto', \ChatLibros\Medicion\Aciertos::capitulosCorrectos($libroNumerado, ['relojero'], \ChatLibros\Texto\Idioma::cargar('es')) === ['12']);
+exec(PHP_BINARY . ' ' . escapeshellarg(\ChatLibros\Rutas::raiz() . '/bin/generar-preguntas.php') . ' ' . escapeshellarg(\ChatLibros\Rutas::raiz() . '/' . \ChatLibros\Rutas::LIBRO_DE_MUESTRA)
+    . ' --n=2 --salida=/no/existe/x.tsv 2>&1', $salidaImposible, $codigoImposible);
+comprobar('generar-preguntas.php no dice «Escribí» si no pudo escribir', $codigoImposible === 1 && $salidaImposible === ['No pude escribir /no/existe/x.tsv']);
+$avisosGutenberg = \ChatLibros\Libros\Gutenberg::convertir("*** START OF THE PROJECT GUTENBERG EBOOK X ***\n\nCHAPTER I\n\nTitre: autre chose\n\nHola.\n\nTítulo: otro\n\n*** END OF THE PROJECT GUTENBERG EBOOK X ***")['avisos'];
+comprobar('Gutenberg avisa de un párrafo que se leería como metadato en cualquier idioma, con o sin acento', count($avisosGutenberg) === 2);
+
+// El despliegue, con un ssh y un rsync de mentira que solo anotan lo que se les pide
+$carpetaVps = carpeta_temporal('vps');
+mkdir("$carpetaVps/despliegue");
+mkdir("$carpetaVps/falsos");
+copy(\ChatLibros\Rutas::raiz() . '/despliegue/desplegar-vps.sh', "$carpetaVps/despliegue/desplegar-vps.sh");
+file_put_contents("$carpetaVps/.env", "VPS_USUARIO=u\nVPS_HOST=h\nVPS_PUERTO=22\nVPS_RUTA=/srv/chat/\n");
+foreach (['ssh', 'rsync'] as $falso) {
+    file_put_contents("$carpetaVps/falsos/$falso", "#!/bin/sh\necho \"$falso \$*\"\n");
+    chmod("$carpetaVps/falsos/$falso", 0755);
+}
+$ordenesVps = (string) shell_exec('PATH=' . escapeshellarg("$carpetaVps/falsos") . ':$PATH bash ' . escapeshellarg("$carpetaVps/despliegue/desplegar-vps.sh") . ' --aplicar 2>&1');
+comprobar('desplegar-vps.sh: con «/» al final de VPS_RUTA, el respaldo queda al lado de la carpeta y no dentro',
+    str_contains($ordenesVps, "'/srv/chat.respaldo-") && !str_contains($ordenesVps, '/srv/chat/.respaldo-'), $ordenesVps);

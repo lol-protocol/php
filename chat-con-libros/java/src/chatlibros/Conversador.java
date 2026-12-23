@@ -143,12 +143,13 @@ public final class Conversador {
 
     /** Corta un texto en el último espacio antes de max caracteres y agrega «…». */
     public static String extracto(String texto, int max) {
-        if (texto.length() <= max) {
+        // Se cuenta por caracteres, como PHP: length() cuenta doble un emoji o un ideograma raro, y podría partirlo.
+        if (Idioma.largo(texto) <= max) {
             return texto;
         }
-        String corte = texto.substring(0, max);
+        String corte = texto.substring(0, texto.offsetByCodePoints(0, max));
         int espacio = corte.lastIndexOf(' ');
-        if (espacio >= 0 && espacio > max * 0.6) {
+        if (espacio >= 0 && corte.codePointCount(0, espacio) > max * 0.6) {
             corte = corte.substring(0, espacio);
         }
         int fin = corte.length();

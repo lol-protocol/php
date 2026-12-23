@@ -17,6 +17,7 @@ require __DIR__ . '/../src/cargar.php';
 
 use ChatLibros\Consola\Consola;
 use ChatLibros\Manifiesto\TablaDelManifiesto;
+use ChatLibros\Rutas;
 
 foreach (array_slice($argv, 1) as $argumento) {
     if ($argumento !== '--comprobar') {
@@ -24,7 +25,7 @@ foreach (array_slice($argv, 1) as $argumento) {
     }
 }
 
-$raiz = dirname(__DIR__);
+$raiz = Rutas::raiz();
 $guardado = $raiz . '/manifiesto.tsv';
 $nuevo = TablaDelManifiesto::tabla($raiz, $guardado);
 
@@ -43,5 +44,5 @@ if (in_array('--comprobar', $argv, true)) {
     exit(0);
 }
 
-file_put_contents($guardado, $nuevo);
+Consola::escribir($guardado, $nuevo);
 echo 'manifiesto.tsv escrito (' . (substr_count($nuevo, "\n") - 1) . " filas).\n";

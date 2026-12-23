@@ -23,6 +23,8 @@ _cargar_env() {
 }
 
 _cargar_env
+# Sin la barra final: con ella, el respaldo caería dentro de la propia carpeta y cada uno copiaría los anteriores.
+VPS_RUTA="${VPS_RUTA%/}"
 _destino="$VPS_USUARIO@$VPS_HOST"
 _ssh="ssh -p $VPS_PUERTO"
 # Los libros propios y los secretos no se suben nunca.

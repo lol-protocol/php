@@ -96,6 +96,14 @@ final class TextoPlano
         return null;
     }
 
+    /** Si, dentro de un libro, la línea se leería como metadato («Titre: …») o como encabezado y no como texto. */
+    public static function seLeeComoEncabezado(string $linea): bool
+    {
+        $linea = trim($linea);
+        return str_starts_with($linea, '#') || self::metadato($linea, self::etiquetasDeTodosLosIdiomas()) !== null
+            || self::abreCapituloEnCualquierIdioma($linea);
+    }
+
     /** Si una línea abre un capítulo según las palabras de todos los idiomas con perfil («Chapter 3», «Kapitel 3», «第一章»…). */
     public static function abreCapituloEnCualquierIdioma(string $linea): bool
     {

@@ -12,4 +12,12 @@ final class Consola
         fwrite(STDERR, rtrim($mensaje) . "\n");
         exit($codigo);
     }
+
+    /** Escribe un archivo entero, o falla diciendo cuál no se pudo escribir. */
+    public static function escribir(string $ruta, string $contenido): void
+    {
+        if (@file_put_contents($ruta, $contenido) === false) {
+            self::fallar("No pude escribir $ruta");
+        }
+    }
 }

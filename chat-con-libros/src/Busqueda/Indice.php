@@ -212,7 +212,7 @@ final class Indice
     /**
      * Reordena por proximidad: multiplica el puntaje por 1 + peso × k / tramo, con k los términos distintos de la consulta
      * que el pasaje tiene (al menos 2) y tramo la menor cantidad de términos seguidos del pasaje que los contiene a todos.
-     * Vale 1 si están pegados y baja si están lejos. Solo lo usa la búsqueda de libro largo (PHP).
+     * Vale 1 si están pegados y baja si están lejos. Solo lo usa la búsqueda de libro largo (Java hace lo mismo).
      *
      * @param list<array{pasaje:int, puntaje:float}> $resultados
      * @param list<string> $terminos

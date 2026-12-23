@@ -318,8 +318,8 @@ final class Idioma
         return isset($this->vacias[$caracter]) || ($this->cortarHiragana && Cjk::esHiragana(mb_ord($caracter)));
     }
 
-    /** @return list<string> */
-    private static function lista(string $valor): array
+    /** @return list<string> los elementos de un valor «a|b|c» del perfil */
+    public static function lista(string $valor): array
     {
         return $valor === '' ? [] : explode('|', $valor);
     }

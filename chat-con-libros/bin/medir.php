@@ -29,8 +29,10 @@ use ChatLibros\Busqueda\AjustesDeBusqueda;
 use ChatLibros\Chat\Conversador;
 use ChatLibros\Consola\Consola;
 use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Libros\CarpetaDeLibros;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Medicion\Aciertos;
+use ChatLibros\Rutas;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
@@ -77,15 +79,15 @@ for ($i = 0; $i < count($archivos); $i += 2) {
         'largo' => AjustesDeBusqueda::largo($idioma->escritura === 'cjk'),
         default => AjustesDeBusqueda::paraLibro($libro),
     };
-    $textoPreguntas = @file_get_contents($archivos[$i + 1]);
-    if ($textoPreguntas === false) {
+    $textoPreguntas = Normalizador::leer($archivos[$i + 1]);
+    if ($textoPreguntas === null) {
         Consola::fallar('No se pudo leer el archivo de preguntas: ' . $archivos[$i + 1]);
     }
     $t0 = hrtime(true);
-    $sinonimos = Biblioteca::sinonimosDeRuta(dirname(__DIR__), $archivos[$i], $libro);
+    $sinonimos = Biblioteca::sinonimosDeRuta(Rutas::raiz(), $archivos[$i], $libro);
     $conversador = new Conversador($libro, $sinonimos, $ajustes);
     $msIndice = (hrtime(true) - $t0) / 1e6;
-    $nombre = basename($archivos[$i], '.txt');
+    $nombre = CarpetaDeLibros::sinExtension(basename($archivos[$i]));
     $capitulosDelLibro = count(array_unique(array_column($libro->pasajes, 'capitulo')));
 
     $validas = $descartadas = $cap1 = $cap3 = $conClave = $sinRespuesta = $callan = 0;
