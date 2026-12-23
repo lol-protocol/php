@@ -251,3 +251,7 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	`--respaldos` dentro del destino: el `.tar.gz`, que trae el `.env`, quedaba en la carpeta desplegada. Ahora se niega en
 	ambos casos y con los respaldos dentro del origen, antes de escribir nada.
 
+## DATABASE_URL con IPv6 o con un socket local (23-dic-2026)
+- 🐛 `postgresql://u:c@[::1]/base` y `postgresql://u:c@%2Fvar%2Frun%2Fpostgresql/base` fallaban con «could not translate host
+	name»: `UrlDeLaBase` entrega ahora el host sin corchetes y decodificado.
+
