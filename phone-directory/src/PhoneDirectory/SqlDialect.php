@@ -20,8 +20,8 @@ final class SqlDialect
     public function __construct(\PDO $pdo)
     {
         $driver = $pdo->getAttribute(\PDO::ATTR_DRIVER_NAME);
-        if (!ColumnTypes::supports($driver)) {
-            throw new \InvalidArgumentException("Unsupported database driver: {$driver}");
+        if (!is_string($driver) || !ColumnTypes::supports($driver)) {
+            throw new \InvalidArgumentException('Unsupported database driver: ' . (is_string($driver) ? $driver : get_debug_type($driver)));
         }
 
         $this->pdo = $pdo;

@@ -8,7 +8,6 @@ use PhoneDirectory\Entity\PhoneDirectoryEntry;
 
 /**
  * @extends EntityPDODatabase<PhoneDirectoryEntry>
- * @phpstan-import-type Row from EntityPDODatabase
  * @phpstan-import-type SqlParams from EntityPDODatabase
  */
 class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirectoryDatabaseInterface
@@ -70,7 +69,7 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
     public function findById(int $id): ?PhoneDirectoryEntry
     {
         $row = $this->findOneById($id);
-        $entry = $row ? $this->rowToEntry($row) : null;
+        $entry = $row ? $this->rowToEntity($row) : null;
 
         if ($entry === null || !$this->privacy->allows($entry)) {
             return null;
@@ -96,11 +95,5 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
     public function delete(int $id): bool
     {
         return $this->deleteById($id);
-    }
-
-    /** @param Row $row */
-    protected function rowToEntity(array $row): PhoneDirectoryEntry
-    {
-        return $this->rowToEntry($row);
     }
 }

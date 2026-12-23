@@ -25,7 +25,7 @@ trait SearchCriteria
      *
      * @param array<string, string> $criteria
      * @param array<string, array{column: string, contains?: bool, fold?: bool}> $fieldMap
-     * @return array{0: string[], 1: array<string, mixed>} [$whereClauses, $params]
+     * @return array{0: string[], 1: array<string, string>} [$whereClauses, $params]
      * @throws \InvalidArgumentException If $criteria has a key that is not in $fieldMap
      */
     protected function buildSearchWhere(array $criteria, array $fieldMap): array
@@ -61,6 +61,22 @@ trait SearchCriteria
         }
 
         return [$where, $params];
+    }
+
+    /**
+     * Lo común de search(): las entidades visibles que cumplen todos los criterios dados, o todas si no hay ninguno.
+     *
+     * @param array<string, string> $criteria
+     * @param array<string, array{column: string, contains?: bool, fold?: bool}> $fieldMap
+     * @return list<TEntity>
+     */
+    protected function searchShown(array $criteria, array $fieldMap, string $orderBy, ?int $limit, int $offset): array
+    {
+        [$where, $params] = $this->buildSearchWhere($criteria, $fieldMap);
+
+        return $where === []
+            ? $this->getAll($limit, $offset)
+            : $this->queryShown(implode(' AND ', $where), $params, $orderBy, $limit, $offset);
     }
 
     /**

@@ -81,7 +81,7 @@ trait VisibleEntries
     private function shown(array $rows): array
     {
         $shown = [];
-        foreach ($this->privacy->filter(array_map([$this, 'rowToEntry'], $rows)) as $entry) {
+        foreach ($this->privacy->filter(array_map([$this, 'rowToEntity'], $rows)) as $entry) {
             // The SQL already left out the recorded deaths that share a phone or address with someone who may be
             // alive; this catches the ones it could not tell apart (an id outside the catalog).
             if (!$this->privacy->showsOnlyBecauseOfDeath($entry) || !$this->sharesWithSomeoneAlive($entry->getId())) {

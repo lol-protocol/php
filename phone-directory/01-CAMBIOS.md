@@ -101,3 +101,17 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 ## ✂️ Un solo recorrido de las líneas (ronda 14)
 - ♻️ `Parser/LineBlocks::split()` reemplaza el bucle que copiaban `SingleLanguageStreaming` y `RecordStreaming` (bufer de líneas, número de la primera línea, separadores, registro de una línea que cierra el bloque abierto). Cada parser le pasa solo qué línea separa y cómo se lee un registro de una línea, y procesa lo que sale. El orden de las entradas y los errores no cambia: las 804 pruebas anteriores pasan igual.
 - 🧪 `LineBlocksTest`: 4 pruebas (separadores y líneas en blanco, registro de una línea que cierra el bloque, número de la primera línea, nada que partir). PHPStan nivel 8 limpio.
+
+## 🔬 PHPStan nivel 9 (ronda 15)
+- ♻️ `Database/RowValues` lee las filas de PDO (`mixed`) con tipo: `string()`, `nullableString()`, `int()`, `nullableInt()`, `dateTime()` y `fetched()`. `BusinessRows`, `EntryRows`, `DeathMarks`, `PublishableMarks` y `RowQueries` lo usan en vez de `(int) $row[...]` y `isset(...) ? (string) ... : null`. Una columna NULL o ausente se lee igual que antes; `'0'` y `''` siguen siendo valores.
+- ♻️ `SqlDialect` comprueba que el nombre del driver sea texto antes de usarlo; los `@return` de `tableColumns()` y `buildSearchWhere()` y los `@param` de los ejemplos dicen su forma exacta.
+- ⚙️ `phpstan.neon.dist` sube de nivel 8 a 9 (de 44 errores a 0).
+- 🧪 `RowValuesTest`: 5 pruebas. phpunit 817 OK (812 + 5), PHPStan nivel 9 sin errores.
+
+## 🧹 Nombres y repeticiones de `Database/` (ronda 16)
+- ♻️ `SearchCriteria::searchShown()` reemplaza el cuerpo que copiaban los dos `search()` («armar el WHERE; si no hay criterios, `getAll()`; si no, `queryShown()`»).
+- ♻️ `BusinessFinders::findByPhone()` usa `queryShown()` como el de personas, en vez de su SQL propio con `juridical_entities` escrito a mano.
+- 🏷️ `EntryRows::rowToEntry()` pasa a llamarse `rowToEntity()` (es el método que pide `EntityPDODatabase`) y desaparece el envoltorio de `PhoneDirectoryPDODatabase` que solo lo llamaba; `BusinessRows::entityParams()` pasa a `businessParams()`, simétrico a `entryParams()`.
+- 🧽 Siete `@phpstan-import-type` que ya nadie usaba (`Row`, `SqlParams`, `ParseError`) fuera.
+- 🐞 `NameAccessors::getFormattedName()` y `RecordFinalizer::isJuridical()` usaban `empty()`, que trata `"0"` como vacío (el mismo problema que ya se corrigió en `RecordFinalizer` por los puertos); ahora comparan con `''`.
+- 🧪 Sin pruebas nuevas: las 817 existentes cubren la búsqueda, el teléfono y el nombre. PHPStan nivel 9 limpio.
