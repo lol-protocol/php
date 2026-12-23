@@ -5,6 +5,7 @@ namespace ChatLibros\Estilo;
 
 use ChatLibros\Busqueda\Indice;
 use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Normalizador;
 
 /**
  * Dice con otras palabras —las del propio libro— el pasaje que responde, solo con reglas: no inventa nada. Funciona
@@ -122,19 +123,12 @@ final class Parafraseador
         if (!mb_check_encoding($resultado, 'UTF-8')) {
             return false;
         }
-        $base = array_fill_keys(self::palabrasDe($origen), true) + $this->permitidas + ($this->modernizador?->permitidas() ?? []);
-        foreach (self::palabrasDe($resultado) as $palabra) {
+        $base = array_fill_keys(Normalizador::palabrasTalCual($origen), true) + $this->permitidas + ($this->modernizador?->permitidas() ?? []);
+        foreach (Normalizador::palabrasTalCual($resultado) as $palabra) {
             if (!isset($base[$palabra])) {
                 return false;
             }
         }
         return true;
-    }
-
-    /** @return list<string> */
-    private static function palabrasDe(string $texto): array
-    {
-        preg_match_all('/\p{L}+/u', mb_strtolower($texto), $m);
-        return $m[0];
     }
 }
