@@ -212,3 +212,10 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `ComprobadorDeAcceso` (153 → 110): validar la dirección (`normalizar`) pasa a `DireccionDelPanel` (37) y el GET sin credenciales
 	(`pedirPorHttp`) a `PedidoSinCredenciales` (52). `ComprobadorDeAcceso` conserva `normalizar()` y `pedirPorHttp()`, delegando, y se
 	queda con las rutas, los veredictos y el resultado; `bin/comprobar_acceso.php` y las pruebas no cambian.
+
+## Vigésima pasada (23-dic-2026): archivos de más de 100 líneas
+- ♻️ `Database` (154 → 105): correr una operación en una transacción, o en un `SAVEPOINT` si ya hay una abierta (`transaccion`,
+	`conSavepoint` y el contador de savepoints), pasa a `Transaccion` (75). `Database::transaccion()` se queda y delega con la conexión
+	compartida, así que las 42 llamadas no cambian; la conexión, la zona horaria y el reintento de la persistente siguen en `Database`.
+	Prueba nueva `TransaccionTest` (7 casos): quién abre y cierra la transacción, el relanzado de la misma excepción, el anidado con
+	`SAVEPOINT` (se libera al terminar bien y al fallar) y el nombre de cada savepoint.

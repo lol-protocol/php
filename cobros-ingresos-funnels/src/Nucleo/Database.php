@@ -6,14 +6,10 @@ namespace App\Nucleo;
 
 use PDO;
 use PDOException;
-use Throwable;
 
 final class Database
 {
     private static ?PDO $connection = null;
-
-    /** Cuantos SAVEPOINT anidados hay abiertos ahora mismo, para darle a cada uno un nombre propio. */
-    private static int $savepointsAbiertos = 0;
 
     /** La conexion compartida del request (o del proceso de CLI). */
     public static function connection(): PDO
@@ -95,18 +91,8 @@ final class Database
     }
 
     /**
-     * Corre $operacion dentro de una transaccion y devuelve lo que ella
-     * devuelva: o quedan todas sus escrituras o ninguna. Para los flujos que
-     * escriben mas de una fila relacionada (ej. anular una boleta y emitir su
-     * nota de credito, o cualquier cambio junto con su entrada de auditoria).
-     * La excepcion se vuelve a lanzar tras el rollback, para que la maneje el
-     * ManejadorDeErrores global.
-     *
-     * Si ya hay una transaccion abierta -una operacion que llama a otra, o un
-     * test que envuelve todo para deshacerlo al final- se anida con un
-     * SAVEPOINT en vez de fallar: PDO no admite dos beginTransaction()
-     * seguidos. Si la operacion anidada falla, se deshace solo lo suyo y la
-     * de afuera decide que hacer con la excepcion.
+     * Corre $operacion dentro de una transaccion de la conexion compartida y devuelve lo que ella devuelva: o quedan todas sus
+     * escrituras o ninguna. Si ya hay una abierta, se anida con un SAVEPOINT. Los detalles, en Transaccion::correr().
      *
      * @template T
      * @param callable(): T $operacion
@@ -114,41 +100,6 @@ final class Database
      */
     public static function transaccion(callable $operacion): mixed
     {
-        $db = self::connection();
-        if ($db->inTransaction()) {
-            return self::conSavepoint($db, $operacion);
-        }
-
-        $db->beginTransaction();
-        try {
-            $resultado = $operacion();
-            $db->commit();
-            return $resultado;
-        } catch (Throwable $e) {
-            $db->rollBack();
-            throw $e;
-        }
-    }
-
-    /**
-     * @template T
-     * @param callable(): T $operacion
-     * @return T
-     */
-    private static function conSavepoint(PDO $db, callable $operacion): mixed
-    {
-        $nombre = 'anidada_' . (++self::$savepointsAbiertos);
-        $db->exec("SAVEPOINT {$nombre}");
-        try {
-            $resultado = $operacion();
-            $db->exec("RELEASE SAVEPOINT {$nombre}");
-            return $resultado;
-        } catch (Throwable $e) {
-            $db->exec("ROLLBACK TO SAVEPOINT {$nombre}");
-            $db->exec("RELEASE SAVEPOINT {$nombre}");
-            throw $e;
-        } finally {
-            self::$savepointsAbiertos--;
-        }
+        return Transaccion::correr(self::connection(), $operacion);
     }
 }

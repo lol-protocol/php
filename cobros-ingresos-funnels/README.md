@@ -779,6 +779,8 @@ src/
                         como la anulación)
   Nucleo/Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona
                         horaria para PHP y Postgres) y transaccion(), anidable
+  Nucleo/Transaccion.php      correr una operación en una transacción o, si ya hay una abierta, en un
+                        SAVEPOINT: lo que transaccion() de Database hace por dentro
   Nucleo/Config.php           variables de entorno: obligatorias fuera de desarrollo,
                         zona horaria IANA validada, testeado
   Nucleo/ArchivoDeEntorno.php   el .env del servidor: solo las variables de una lista cerrada
