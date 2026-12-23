@@ -12,6 +12,8 @@ public final class Conversador {
     public static final double UMBRAL = 0.10;
     /** Con menos de esta parte de las palabras de la pregunta en el vocabulario del libro, se calla. */
     public static final double MIN_CONOCIDOS = 0.4;
+    /** Si conoce la mitad o menos, en qué parte de los pasajes tiene que estar alguna de ellas para no callar (ver Conversador.php). */
+    public static final double MIN_PRESENCIA = 0.002;
     /** Cuántos pasajes se citan como mucho. */
     public static final int MAX_CITAS = 2;
     /** En la búsqueda en dos pasos: cuántos pasajes de los mejores votan por su capítulo. */
@@ -84,7 +86,8 @@ public final class Conversador {
     }
 
     /**
-     * Si el libro no conoce casi ninguna de las palabras de la pregunta, que parece estar en su idioma. Cada palabra cuenta
+     * Si el libro no conoce casi ninguna de las palabras de la pregunta, que parece estar en su idioma, o conoce la
+     * mitad y solo las dice de paso. Cada palabra cuenta
      * como conocida si el libro tiene ella o algún sinónimo suyo.
      */
     private boolean ignoraLoQueSePregunta(String pregunta) {
@@ -95,7 +98,8 @@ public final class Conversador {
         for (String t : new java.util.LinkedHashSet<>(idioma.terminos(pregunta))) {
             palabras.add(sinonimos.expandir(List.of(t)));
         }
-        return indice.fraccionConocida(palabras) < MIN_CONOCIDOS;
+        double conocidas = indice.fraccionConocida(palabras);
+        return conocidas < MIN_CONOCIDOS || (conocidas <= 0.5 && indice.presenciaMaxima(palabras) < MIN_PRESENCIA);
     }
 
     /**

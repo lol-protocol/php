@@ -75,6 +75,10 @@
 - ✅ `src/Estilo/Parafraseador.php` y `ElectorDeOracion.php` · piden al índice el peso de cada palabra en vez de recibir el de todo el libro.
 - ✅ Mismas citas y puntajes en 2.940 preguntas de 8 libros.
 
+## Callar mejor: palabras dichas de paso
+- ✅ `src/Busqueda/Indice.php`, `src/Chat/Conversador.php` y sus iguales en Java · calla si el libro conoce la mitad de las palabras o menos y ninguna está en el 2 ‰ de sus pasajes: de 76 a 101 de 248 preguntas fuera de tema.
+- ✅ `pruebas/datos/real/fuera/` · esas 248 preguntas, en ocho idiomas, para `bin/medir.php`.
+
 ## Menos repeticiones
 - ✅ `src/Chat/Dialogo.php` · `iaActiva` queda marcada `@deprecated`: no la usa la aplicación.
 - ✅ `pruebas/secciones/05-libros-largos.php` · la prueba de `Parafraseador::comprobar` pasaba aunque fallara la mitad; ahora comprueba las dos frases y una que debe rechazar.
