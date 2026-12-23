@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Consulta\Filtros;
+use App\Dominio\Validacion;
 use App\Vista\Avisos;
 use App\Http\EnvioUnico;
 use App\Dominio\MayoriaDeEdad;
@@ -24,12 +26,12 @@ final class ClientesController
 {
     public function index(): void
     {
-        $q = trim((string) ($_GET['q'] ?? ''));
+        $busqueda = Filtros::texto('q');
         $pagina = Paginacion::pagina();
-        $listado = (new ClienteRepository())->buscar($q, $pagina);
+        $listado = (new ClienteRepository())->buscar($busqueda, $pagina);
 
         View::render('clientes/listado', [
-            'q' => $q,
+            'q' => $busqueda,
             'pagina' => $listado['pagina'],
             'clientes' => $listado['filas'],
             'totalClientes' => $listado['total'],
@@ -68,9 +70,7 @@ final class ClientesController
     /** El id entero positivo del parametro $nombre de la URL, o null: lo que no es un id se ignora, igual que en Avisos. */
     private static function idEnLaUrl(string $nombre): ?int
     {
-        $id = filter_var(trim((string) ($_GET[$nombre] ?? '')), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 2147483647]]);
-
-        return $id === false ? null : $id;
+        return Validacion::idDesdeTexto(Filtros::texto($nombre));
     }
 
     public function nuevo(): void
