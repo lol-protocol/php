@@ -33,8 +33,22 @@
     return valor / mediana;
   }
 
+  // El valor de `clave` entre la mediana de los de las claves a ±`ventana` de ella (sin la propia). `valorDe(k)` da el
+  // número de la clave `k` o undefined si no está en la serie; null si falta `clave` o hay menos de 4 vecinos con dato.
+  function excesoEnVentana(valorDe, clave, ventana) {
+    var valor = valorDe(clave);
+    if (valor === undefined) return null;
+    var vecinos = [];
+    for (var k = clave - ventana; k <= clave + ventana; k++) {
+      var v = valorDe(k);
+      if (k !== clave && v !== undefined) vecinos.push(v);
+    }
+    return excesoSobreVecinos(valor, vecinos);
+  }
+
   M.base = {
     IDIOMAS: IDIOMAS, REGIONES: REGIONES, SEXOS: SEXOS, ORDEN_CONFIANZA: ORDEN_CONFIANZA,
     lanzar: lanzar, comprobarSexo: comprobarSexo, porOmision: porOmision, excesoSobreVecinos: excesoSobreVecinos,
+    excesoEnVentana: excesoEnVentana,
   };
 })(typeof module === 'object' && module.exports ? require('./registro.js') : (globalThis.MortalidadModulos = globalThis.MortalidadModulos || {}));

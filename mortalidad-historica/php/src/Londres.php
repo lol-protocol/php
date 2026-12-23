@@ -34,16 +34,7 @@ final class Londres
     public function excesoDeMuertesLondres(int $anio, int $ventana = 5): ?float
     {
         $serie = $this->tablas->londres();
-        if (!isset($serie[$anio])) {
-            return null;
-        }
-        $vecinos = [];
-        for ($a = $anio - $ventana; $a <= $anio + $ventana; $a++) {
-            if ($a !== $anio && isset($serie[$a])) {
-                $vecinos[] = $serie[$a][0];
-            }
-        }
 
-        return Vecinos::exceso($serie[$anio][0], $vecinos);
+        return Vecinos::excesoEnVentana(fn (int $a): ?int => $serie[$a][0] ?? null, $anio, $ventana);
     }
 }
