@@ -68,8 +68,7 @@ function main(array $argv): int
     try {
         $opciones = leerArgumentos($argv);
     } catch (InvalidArgumentException $error) {
-        avisarError($error->getMessage());
-        return 1;
+        return salirConError($error);
     }
 
     try {
@@ -79,8 +78,7 @@ function main(array $argv): int
         $frases = frasesParaElSegundoEtiquetador($citas, $ejemplos);
         ['etiquetas' => $etiquetas, 'contracciones' => $contracciones] = etiquetarFrases($frases, $opciones['python'], $opciones['carpeta']);
     } catch (RuntimeException | JsonException $error) {
-        avisarError($error->getMessage());
-        return 1;
+        return salirConError($error);
     }
 
     mostrarAcuerdos($citas, $ejemplos, ['herramienta' => $herramienta, 'etiquetas' => $etiquetas], $frases, $contracciones);
