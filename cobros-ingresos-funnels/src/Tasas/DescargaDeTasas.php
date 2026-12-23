@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tasas;
 
+use App\Http\PedidoHttp;
+
 /**
  * Baja el JSON de las tasas de una URL, solo con lo que trae PHP (sin curl ni
  * librerias).
@@ -30,36 +32,24 @@ final class DescargaDeTasas
             throw new TasasInvalidas("La URL de las tasas tiene que ser https (recibida: {$visible}).");
         }
 
-        $contexto = stream_context_create(['http' => [
-            'method' => 'GET',
-            'timeout' => $segundosDeEspera,
-            'ignore_errors' => true,
-            'follow_location' => 0,
-            'header' => "Accept: application/json\r\nUser-Agent: cobros-ingresos-funnels\r\n",
-        ]]);
-
-        error_clear_last();
-        // fopen y no file_get_contents: las cabeceras salen de stream_get_meta_data(), porque
-        // $http_response_header esta deprecada desde PHP 8.5 (y el piso del proyecto es 8.3).
-        $flujo = @fopen($url, 'r', false, $contexto);
-        if ($flujo === false) {
+        $respuesta = PedidoHttp::get(
+            $url,
+            $segundosDeEspera,
+            ['Accept: application/json', 'User-Agent: cobros-ingresos-funnels'],
+            self::MAXIMO_DE_BYTES + 1
+        );
+        if ($respuesta['error'] !== null) {
             // El aviso de PHP trae la URL entera ("fopen(https://...?app_id=CLAVE): Failed to open stream").
-            $motivo = str_replace($url, $visible, error_get_last()['message'] ?? 'sin detalle');
-            throw new TasasInvalidas("No se pudo descargar {$visible}: {$motivo}");
+            throw new TasasInvalidas("No se pudo descargar {$visible}: " . str_replace($url, $visible, $respuesta['error']));
         }
-
-        $cabeceras = stream_get_meta_data($flujo)['wrapper_data'] ?? [];
-        $cuerpo = (string) stream_get_contents($flujo, self::MAXIMO_DE_BYTES + 1, 0);
-        fclose($flujo);
-        $estado = self::estadoHttp($cabeceras);
-        if ($estado !== 200) {
-            throw new TasasInvalidas("{$visible} respondió HTTP " . ($estado ?? '?') . '.');
+        if ($respuesta['estado'] !== 200) {
+            throw new TasasInvalidas("{$visible} respondió HTTP " . ($respuesta['estado'] ?? '?') . '.');
         }
-        if (strlen($cuerpo) > self::MAXIMO_DE_BYTES) {
+        if (strlen($respuesta['cuerpo']) > self::MAXIMO_DE_BYTES) {
             throw new TasasInvalidas("La respuesta de {$visible} es demasiado grande para ser una lista de tasas.");
         }
 
-        return $cuerpo;
+        return $respuesta['cuerpo'];
     }
 
     /**
@@ -76,22 +66,5 @@ final class DescargaDeTasas
         }
 
         return (isset($partes['scheme']) ? $partes['scheme'] . '://' : '') . $partes['host'] . (isset($partes['port']) ? ':' . $partes['port'] : '');
-    }
-
-    /**
-     * El codigo de la ultima linea de estado ("HTTP/1.1 200 OK") de las cabeceras.
-     *
-     * @param array<int, string> $cabeceras
-     */
-    private static function estadoHttp(array $cabeceras): ?int
-    {
-        $estado = null;
-        foreach ($cabeceras as $linea) {
-            if (preg_match('#^HTTP/\d(?:\.\d)? (\d{3})#', $linea, $m) === 1) {
-                $estado = (int) $m[1];
-            }
-        }
-
-        return $estado;
     }
 }

@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Nucleo\Database;
 use App\Dominio\RangoEdad;
 use App\Http\Peticion;
 use App\Operaciones\CorreccionDeRango;
 use App\Repositories\AnonimizacionRepository;
 use App\Repositories\ClienteRepository;
 use App\Vista\View;
+use PDOException;
 
 /** Las correcciones sobre un cliente que ya existe: anonimizarlo, deshacerlo y corregir su rango de edad. */
 final class CorreccionesDeClienteController
@@ -21,12 +23,9 @@ final class CorreccionesDeClienteController
     public function anonimizar(): void
     {
         $id = Peticion::id();
-        $cliente = (new ClienteRepository())->porId($id);
-        if (Peticion::abortarSiNoExiste($cliente, 'Cliente no encontrado.')) {
+        $cliente = self::clienteCorregible($id);
+        if ($cliente === null) {
             return;
-        }
-        if ($cliente['anonimizado_en'] !== null) {
-            Peticion::redirigir('?page=cliente&id=' . $id);
         }
 
         $error = null;
@@ -56,12 +55,9 @@ final class CorreccionesDeClienteController
     public function corregirRango(): void
     {
         $id = Peticion::id();
-        $cliente = (new ClienteRepository())->porId($id);
-        if (Peticion::abortarSiNoExiste($cliente, 'Cliente no encontrado.')) {
+        $cliente = self::clienteCorregible($id);
+        if ($cliente === null) {
             return;
-        }
-        if ($cliente['anonimizado_en'] !== null) {
-            Peticion::redirigir('?page=cliente&id=' . $id);
         }
 
         $error = null;
@@ -97,10 +93,32 @@ final class CorreccionesDeClienteController
 
         try {
             $hecho = (new AnonimizacionRepository())->deshacerYAuditar($id, 'desde la pantalla');
-        } catch (\PDOException) {
+        } catch (PDOException $e) {
+            if (!Database::esValorRepetido($e)) {
+                throw $e;
+            }
             // El email original lo tomo otro cliente mientras tanto (unico): no se cambia nada.
             Peticion::redirigir('?page=cliente&id=' . $id . '&sin_restaurar=' . $id);
         }
         Peticion::redirigir('?page=cliente&id=' . $id . ($hecho ? '&restaurado=' : '&sin_restaurar=') . $id);
+    }
+
+    /**
+     * El cliente que se va a corregir, o null si no existe (ya se respondio el 404: solo queda volver). Uno anonimizado no se
+     * corrige: se vuelve a su ficha.
+     *
+     * @return array<string, mixed>|null
+     */
+    private static function clienteCorregible(int $id): ?array
+    {
+        $cliente = (new ClienteRepository())->porId($id);
+        if (Peticion::abortarSiNoExiste($cliente, 'Cliente no encontrado.')) {
+            return null;
+        }
+        if ($cliente['anonimizado_en'] !== null) {
+            Peticion::redirigir('?page=cliente&id=' . $id);
+        }
+
+        return $cliente;
     }
 }

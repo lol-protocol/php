@@ -274,3 +274,16 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 ## Variables de entorno documentadas (23-dic-2026)
 - 📝 La tabla del README no traía `RESPALDOS_CARPETA`, y `.env.ejemplo` omitía `DB_PERSISTENT`, `APP_TIMEZONE`, `TASAS_URL`
   y `TASAS_FUENTE`. Una prueba compara ahora los dos con `ArchivoDeEntorno::VARIABLES`.
+
+## Barrido de errores, nombres y repeticiones (23-dic-2026)
+- 🐛 Deshacer una anonimización contaba cualquier error de la base como «el email original ya lo usa otro cliente». Ahora solo un valor
+	repetido da ese aviso; lo demás es un error 500 y queda en el log.
+- 🐛 Un email repetido se reconocía buscando «unique» en el mensaje de PostgreSQL, que cambia con el idioma del servidor. Ahora se mira el
+	código `23505`, en un solo lugar: `Database::esValorRepetido()`.
+- 🐛 Si la base rechaza el alta de un cliente, queda en el log el código del error (sin el mensaje, que trae datos del cliente).
+- ♻️ Menos repetición: `Paginacion::consultarArmada()` y `recorrerArmada()` (los cuatro `ListadoDe…`), `Http/PedidoHttp` (`DescargaDeTasas`
+	y `PedidoSinCredenciales`), `totalesPorMes()` en `ConsultasEnRango`, una sola rama en `HistorialDeAuditoria::pagina()`,
+	`clienteCorregible()` y `suBoletaEstaAnulada()` en los controladores de correcciones, y `porcentaje()`, `porcentaje_de()`,
+	`cambio_de_tasa()` y `cotizacion_de_tasa()` en las vistas.
+- 🏷️ Nombres: los cuatro `ListadoDe…` usan `pagina()` y `exportar()` (antes también `listado()`, `todas()` y `todos()`); `$amount`, `$row` y
+	`$rows` pasan a `$monto`, `$fila` y `$filas`.

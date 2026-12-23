@@ -34,7 +34,7 @@ final class NotasCreditoController
             $avisos[] = Avisos::atencion('El estado pedido no existe; se muestran las notas pendientes de devolver.');
         }
 
-        $listado = (new ListadoDeNotas())->listado($estado, Paginacion::pagina());
+        $listado = (new ListadoDeNotas())->pagina($estado, Paginacion::pagina());
 
         View::render('notas/listado', [
             'avisos' => $avisos,

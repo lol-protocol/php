@@ -809,6 +809,8 @@ src/
                         del formulario (0 si no es un monto) y redirigir() (la
                         redirección y el exit en un solo lugar),
                         testeado
+  Http/PedidoHttp.php   un GET a otro servidor sin seguir redirecciones: lo comparten DescargaDeTasas
+                        y PedidoSinCredenciales
   Http/Router.php       el enrutador: verifica el token CSRF de cada POST y despacha la pantalla
   Vista/Etiquetas.php         traduce estado de boleta/metodo de pago/canal a su
                         etiqueta en español, en un solo lugar para no repetir

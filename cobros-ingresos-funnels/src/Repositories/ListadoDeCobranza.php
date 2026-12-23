@@ -38,14 +38,7 @@ final class ListadoDeCobranza
     {
         $consulta = self::consultaDelListado($alcance, $orden);
 
-        return Paginacion::consultar(
-            $this->db,
-            columnas: $consulta['columnas'],
-            desde: $consulta['desde'],
-            orden: $consulta['orden'],
-            params: [],
-            pagina: $pagina,
-        );
+        return Paginacion::consultarArmada($this->db, $consulta, $pagina);
     }
 
     /**
@@ -54,11 +47,11 @@ final class ListadoDeCobranza
      *
      * @return Generator<int, array<string, mixed>>
      */
-    public function todos(string $alcance, string $orden): Generator
+    public function exportar(string $alcance, string $orden): Generator
     {
         $consulta = self::consultaDelListado($alcance, $orden);
 
-        return Paginacion::recorrer($this->db, $consulta['columnas'], $consulta['desde'], $consulta['orden'], []);
+        return Paginacion::recorrerArmada($this->db, $consulta);
     }
 
     /**
