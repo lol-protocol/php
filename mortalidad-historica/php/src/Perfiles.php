@@ -10,6 +10,8 @@ require_once __DIR__ . '/Lectura.php';
 require_once __DIR__ . '/Modelo.php';
 require_once __DIR__ . '/Tablas.php';
 
+use InvalidArgumentException;
+
 /**
  * El perfil de supervivencia de una década (el modelo log-cuadrático desde e0 y 5q0) y la supervivencia desde una edad.
  */

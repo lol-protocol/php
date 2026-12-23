@@ -22,7 +22,13 @@ final class Epidemias
     /** Ver Mortalidad::regionDe(). */
     public function regionDe(string $pais): ?string
     {
-        return $this->tablas->regionesPorPais()[$pais] ?? null;
+        foreach ($this->tablas->filas('paises') as $f) {
+            if ($f['codigo'] === $pais) {
+                return $f['region'];
+            }
+        }
+
+        return null;
     }
 
     /**

@@ -52,7 +52,10 @@ final class Causas
         if (!in_array($idioma, self::IDIOMAS, true)) {
             throw new InvalidArgumentException("idioma «{$idioma}»: debe ser un código ISO 639-3 de " . implode(', ', self::IDIOMAS));
         }
-        $modernas = $this->tablas->causasModernasPorId();
+        $modernas = [];
+        foreach ($this->tablas->filas('causas_modernas') as $c) {
+            $modernas[$c['id']] = $c;
+        }
         $clave = self::normalizar($termino);
         $encontradas = [];
         foreach ($this->tablas->filas('causas_historicas') as $f) {
