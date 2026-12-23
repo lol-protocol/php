@@ -8,7 +8,6 @@
 |---|---|---|---|---|
 | Australia | 1 | 1 | 1 | 1 |
 | Canadá | 1 | 1 | 1 | 1 |
-| Corea del Sur | 1 | 1 | 1 | 1 |
 | Dinamarca | 1 | 1 | 1 | 1 |
 | Estados Unidos | 1 | 1 | 1 | 1 |
 | Irlanda | 1 | 1 | 1 | 1 |
@@ -17,12 +16,13 @@
 | Portugal | 1 | 1 | 1 | 1 |
 | Reino Unido | 1 | 1 | 1 | 1 |
 | Suecia | 1 | 1 | 1 | 1 |
-| Alemania | 12 | 12 | 13 | 12 |
-| Austria | 12 | 12 | 13 | 12 |
-| Finlandia | 12 | 12 | 13 | 12 |
-| Italia | 12 | 12 | 12 | 17 |
-| Nueva Zelanda | 12 | 12 | 13 | 12 |
-| Suiza | 12 | 12 | 13 | 12 |
+| Alemania | 11 | 11 | 12 | 11 |
+| Austria | 11 | 11 | 12 | 11 |
+| Corea del Sur | 11 | 11 | 12 | 11 |
+| Finlandia | 11 | 11 | 12 | 11 |
+| Italia | 11 | 11 | 11 | 17 |
+| Nueva Zelanda | 11 | 11 | 12 | 11 |
+| Suiza | 11 | 11 | 12 | 11 |
 | Bélgica | 18 | 18 | 18 | 22 |
 | Curazao | 18 | 18 | 18 | 22 |
 | España | 18 | 18 | 18 | 22 |
@@ -37,10 +37,10 @@
 | Puerto Rico | 18 | 18 | 18 | 22 |
 | Reunión | 18 | 18 | 18 | 22 |
 | Sudáfrica | 18 | 18 | 18 | 22 |
-| Estonia | 32 | 32 | 37 | 18 |
-| Japón | 32 | 32 | 37 | 18 |
-| Luxemburgo | 32 | 32 | 37 | 18 |
-| Singapur | 32 | 32 | 37 | 18 |
+| Estonia | 32 | 32 | 36 | 18 |
+| Japón | 32 | 32 | 36 | 18 |
+| Luxemburgo | 32 | 32 | 36 | 18 |
+| Singapur | 32 | 32 | 36 | 18 |
 
 ## Etiquetador POS
 

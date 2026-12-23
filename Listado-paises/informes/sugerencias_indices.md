@@ -4,25 +4,19 @@
 
 ## IG
 
-194 países (14 sin datos suficientes). R² = 0.48. Modelo: IG ≈ -1.86 − 0.01 × ln(1 + emigrantes %) + 6.42 × IDH − 0.75 × internet / 100.
+194 países (14 sin datos suficientes). R² = 0.53. Modelo: IG ≈ -1.83 − 0.02 × ln(1 + emigrantes %) + 6.36 × IDH − 0.65 × internet / 100.
 
 | País | IG actual | Sugerido | Emigrantes (%) | IDH | Internet (%) | Alfabetización (%) | Libertad | CPI | Comentario |
 |---|---|---|---|---|---|---|---|---|---|
-| China | 5 | 2.6 | 0.8 | 0.797 | 92 | 97 | no libre | 43 | Gran tradición de jiapu, pero cortafuegos, licencias y localización obligatoria de datos; difícil de operar |
-| Baréin | 1 | 3.2 | 3.6 | 0.899 | 100 | 98 | no libre | 53 | Reino pequeño; árabe e inglés; registros poco públicos; control estatal de internet (no libre según Freedom House) |
-| Catar | 1 | 3.1 | 0.7 | 0.886 | 98 | 98 | no libre | 59 | Muy rico y estable; registros poco públicos; árabe e inglés; control estatal de internet (no libre según Freedom House) |
-| Omán | 1 | 2.9 | 0.3 | 0.858 | 95 | 97 | no libre | 55 | Estable; restricciones a contenidos en línea; árabe e inglés; control estatal de internet (no libre según Freedom House) |
-| Kuwait | 1 | 2.9 | 3.4 | 0.852 | 100 | 96 | parcial | 46 | Estable y solvente; sin registros civiles públicos de acceso abierto; árabe e inglés |
 | Portugal | 5 | 3.2 | 17.3 | 0.890 | 88 | 94 | libre | 57 | Torre do Tombo y registros parroquiales muy completos; vínculo con la diáspora de Brasil; portugués; RGPD |
-| Brunéi | 1 | 2.8 | 10.1 | 0.837 | 96 | 96 | no libre | 60 | Monarquía absoluta con código penal islámico desde 2019; mercado muy pequeño |
+| Brunéi | 1 | 2.8 | 10.1 | 0.837 | 96 | 96 | no libre | 60 | Monarquía absoluta con código penal islámico desde 2019; registro civil centralizado y sin acceso abierto en línea (nacimientos desde 1932); mercado muy pequeño |
 | Sudáfrica | 4 | 2.3 | 1.6 | 0.741 | 78 | 91 | libre | 41 | Diáspora europea y británica; archivos y registros accesibles; inglés; apagones y crimen; ley de datos (POPIA) |
-| Italia | 5 | 3.3 | 5.0 | 0.915 | 89 | 99 | libre | 54 | Portal Antenati con registros civiles digitalizados; diáspora gigantesca en América; italiano; burocracia lenta |
-| Corea del Sur | 5 | 3.4 | 3.9 | 0.937 | 98 | — | libre | 64 | Tradición de jokbo muy fuerte; registros familiares parcialmente digitalizados; coreano; ley de datos (PIPA) estricta |
-| Estados Unidos | 5 | 3.4 | 0.9 | 0.938 | 95 | — | libre | 65 | Mayor mercado y diáspora; registros censales y de inmigración accesibles; inglés; privacidad regulada por estado |
-| Canadá | 5 | 3.5 | 3.4 | 0.939 | 94 | — | libre | 75 | Registros civiles y de inmigración muy buenos; inglés y francés; leyes de privacidad fuertes (PIPEDA) |
-| Reino Unido | 5 | 3.5 | 6.9 | 0.946 | 96 | — | libre | 71 | Registros civiles y censales muy completos; diáspora mundial; inglés; RGPD del Reino Unido |
+| Italia | 5 | 3.4 | 5.0 | 0.915 | 89 | 99 | libre | 54 | Portal Antenati con registros civiles digitalizados; diáspora gigantesca en América; italiano; burocracia lenta |
 | Cuba | 4 | 2.5 | 17.1 | 0.762 | 70 | 98 | no libre | 41 | Embargo de EE. UU.; control estatal de internet y de medios; pagos casi imposibles; registros coloniales valiosos pero de acceso restringido |
-| Irlanda | 5 | 3.5 | 13.6 | 0.949 | 97 | — | libre | 77 | Gran diáspora irlandesa; inglés; sede europea de muchas tecnológicas y de su autoridad de datos |
+| Canadá | 5 | 3.5 | 3.4 | 0.939 | 94 | — | libre | 75 | Registros civiles y de inmigración muy buenos; inglés y francés; leyes de privacidad fuertes (PIPEDA) |
+| Estados Unidos | 5 | 3.5 | 0.9 | 0.938 | 95 | — | libre | 65 | Mayor mercado y diáspora; registros censales y de inmigración accesibles; inglés; privacidad regulada por estado |
+| Turkmenistán | 1 | 2.5 | 4.9 | 0.764 | — | 100 | no libre | 17 | Régimen autoritario; internet muy restringido; sin registros accesibles; turcomano y ruso |
+| Irlanda | 5 | 3.5 | 13.6 | 0.949 | 97 | — | libre | 77 | Gran diáspora irlandesa; censos de 1901 y 1911 y registros civiles históricos gratuitos en línea; inglés; sede europea de muchas tecnológicas y de su autoridad de datos |
 
 ## IO
 
