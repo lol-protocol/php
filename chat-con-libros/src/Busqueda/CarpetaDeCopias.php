@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace ChatLibros\Busqueda;
 
 /**
- * Una carpeta de copias JSON en la que se puede confiar: es de esta persona, no es un enlace y nadie más la puede
+ * Una carpeta de copias en la que se puede confiar: es de esta persona, no es un enlace y nadie más la puede
  * escribir (otra cuenta podría dejar ahí una copia falsa). Se escribe aparte y se renombra, y se borran las más viejas.
  */
 final class CarpetaDeCopias
@@ -20,11 +20,12 @@ final class CarpetaDeCopias
         if (!$this->segura() || !is_file($ruta)) {
             return null;
         }
-        $json = @file_get_contents($ruta);
-        return $json === false ? null : $json;
+        $contenido = @file_get_contents($ruta);
+        return $contenido === false ? null : $contenido;
     }
 
-    public function guardar(string $clave, string $json): void
+    /** @param string|list<string> $contenido si viene en partes, se escriben seguidas */
+    public function guardar(string $clave, string|array $contenido): void
     {
         if (!$this->segura(true)) {
             return;
@@ -34,7 +35,7 @@ final class CarpetaDeCopias
             return;
         }
         // Se escribe aparte y se renombra, para que otro pedido nunca lea un archivo a medias.
-        if (@file_put_contents($temporal, $json) === false || !@rename($temporal, $this->ruta($clave))) {
+        if (@file_put_contents($temporal, $contenido) === false || !@rename($temporal, $this->ruta($clave))) {
             @unlink($temporal);
             return;
         }
@@ -43,7 +44,7 @@ final class CarpetaDeCopias
 
     private function ruta(string $clave): string
     {
-        return $this->carpeta . '/' . $clave . '.json';
+        return $this->carpeta . '/' . $clave . '.copia';
     }
 
     private function segura(bool $crear = false): bool
@@ -61,10 +62,10 @@ final class CarpetaDeCopias
         return $permisos !== false && ($permisos & 0022) === 0;
     }
 
-    /** Borra las copias más viejas hasta dejar $maxCopias; nunca la que se acaba de guardar. */
+    /** Borra las copias más viejas (también las «.json» de versiones anteriores) hasta dejar $maxCopias; nunca la que se acaba de guardar. */
     private function podar(string $conservar): void
     {
-        $archivos = array_values(array_filter(glob($this->carpeta . '/*.json') ?: [], static fn (string $a): bool => $a !== $conservar));
+        $archivos = array_values(array_filter(array_merge(glob($this->carpeta . '/*.copia') ?: [], glob($this->carpeta . '/*.json') ?: []), static fn (string $a): bool => $a !== $conservar));
         if (count($archivos) < $this->maxCopias) {
             return;
         }

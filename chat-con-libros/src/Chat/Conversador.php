@@ -84,8 +84,8 @@ final class Conversador
 
         $preparado = PreparadorDeTerminos::preparar($libro, $unidades, $this->idioma, $ajustes, $cache);
         $this->reglas = new RespuestasDeReglas($libro, $preparado['temas']);
-        $this->indice = new Indice($preparado['indice']);
-        $indiceTexto = $ajustes->dosPasos ? new Indice($preparado['texto']) : null;
+        $this->indice = $preparado['indice'];
+        $indiceTexto = $preparado['texto'];
         $this->buscador = new BuscadorDePasajes(
             $this->indice,
             $indiceTexto,
@@ -98,7 +98,7 @@ final class Conversador
         // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
         // (<libro>.modernizar.json) es opcional y solo vale para español antiguo.
         $this->parafrasea = $parafrasea ?? ($ajustes->dosPasos
-            ? new Parafraseador($this->idioma, $indiceTexto?->pesos() ?? [], $this->idioma->codigo === 'es' ? $modernizador : null)
+            ? new Parafraseador($this->idioma, $indiceTexto, $this->idioma->codigo === 'es' ? $modernizador : null)
             : null);
     }
 

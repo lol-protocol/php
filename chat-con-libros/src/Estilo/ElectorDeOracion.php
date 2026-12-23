@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace ChatLibros\Estilo;
 
+use ChatLibros\Busqueda\Indice;
 use ChatLibros\Libros\Ventanas;
 use ChatLibros\Texto\Idioma;
 
@@ -17,12 +18,12 @@ final class ElectorDeOracion
     private const ORACION_CORTA = 90;
 
     /**
-     * @param array<string,float> $pesos peso de cada término de búsqueda (su idf en el libro); uno sin peso vale 1
+     * @param Indice|null $indice de él sale el peso de cada término de búsqueda (su idf en el libro); sin él, todos valen 1
      * @param float $castigoPregunta por cuánto se multiplica el puntaje de una oración que es una pregunta
      */
     public function __construct(
         private readonly Idioma $idioma,
-        private readonly array $pesos = [],
+        private readonly ?Indice $indice = null,
         private readonly float $castigoPregunta = 0.5,
     ) {
     }
@@ -71,7 +72,7 @@ final class ElectorDeOracion
     {
         $p = 0.0;
         foreach (array_intersect(array_unique($this->idioma->terminos($texto)), $terminos) as $t) {
-            $p += $this->pesos[$t] ?? 1.0;
+            $p += $this->indice?->peso($t) ?? 1.0;
         }
         return $p;
     }

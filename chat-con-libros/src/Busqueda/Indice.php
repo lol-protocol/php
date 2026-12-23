@@ -12,18 +12,14 @@ namespace ChatLibros\Busqueda;
  * los puntajes coincidan con `pruebas/datos/vectores.tsv`.
  *
  * Es un índice invertido: de cada término se guarda en qué pasajes está y cuántas veces, así que una pregunta solo mira los
- * pasajes que tienen alguna de sus palabras, y no hace falta guardar el vector de cada pasaje (en un libro largo en chino
- * eran cientos de MB).
+ * pasajes que tienen alguna de sus palabras. Los datos van en un IndiceCompacto, del que se saca cada término la primera vez
+ * que se pide.
  */
 final class Indice
 {
-    /** @var array<string,float> */
-    private array $idf = [];
+    private readonly IndiceCompacto $datos;
 
-    /** @var list<list<string>> */
-    private array $terminosDe = [];
-
-    /** @var array<string,array<int,int>> término → pasaje → cuántas veces está en él */
+    /** @var array<string,array<int,int>> término → pasaje → cuántas veces está en él, de los que ya se pidieron */
     private array $posteo = [];
 
     /** @var list<float> la longitud del vector de cada pasaje (por la que se divide para que mida 1) */
@@ -40,37 +36,57 @@ final class Indice
     public const BM25_B = 0.75;
 
     /**
-     * @param list<list<string>> $pasajes términos normalizados de cada pasaje
+     * @param IndiceCompacto|iterable<list<string>> $pasajes términos normalizados de cada pasaje, o el índice ya armado
      */
-    public function __construct(array $pasajes)
+    public function __construct(IndiceCompacto|iterable $pasajes)
     {
-        $n = count($pasajes);
-        $veces = [];
-        foreach ($pasajes as $i => $terminos) {
-            $this->terminosDe[] = $terminos;
-            $this->largos[] = count($terminos);
-            $veces[] = array_count_values($terminos);
-            foreach ($veces[$i] as $t => $cuantas) {
-                $this->posteo[(string) $t][$i] = $cuantas;
-            }
-        }
-        foreach ($this->posteo as $t => $donde) {
-            $this->idf[(string) $t] = log(($n + 1) / (count($donde) + 1)) + 1.0;
-        }
-        foreach ($veces as $delPasaje) {
-            $this->normas[] = $this->norma($delPasaje);
-        }
-        $this->largoMedio = $n > 0 ? array_sum($this->largos) / $n : 0.0;
+        $this->datos = $pasajes instanceof IndiceCompacto ? $pasajes : IndiceCompacto::armar($pasajes);
+        $this->normas = $this->datos->normas();
+        $this->largos = $this->datos->largos();
+        $this->largoMedio = $this->largos !== [] ? array_sum($this->largos) / count($this->largos) : 0.0;
+    }
+
+    /** El idf de un término que está en $enCuantos de $n pasajes. */
+    public static function idf(int $n, int $enCuantos): float
+    {
+        return log(($n + 1) / ($enCuantos + 1)) + 1.0;
+    }
+
+    /** El idf de un término sobre los pasajes (lo raro pesa más); null si no está en ninguno. */
+    public function peso(string $termino): ?float
+    {
+        $donde = $this->posteoDe($termino);
+        return $donde === [] ? null : self::idf(count($this->largos), count($donde));
+    }
+
+    /** El índice sin lo que se saca de él al usarlo, para guardarlo. */
+    public function datos(): IndiceCompacto
+    {
+        return $this->datos;
+    }
+
+    /** @return array<int,int> pasaje → cuántas veces está el término en él */
+    private function posteoDe(string $termino): array
+    {
+        return $this->posteo[$termino] ??= $this->datos->posteoDe($termino);
     }
 
     /**
-     * El idf de cada término sobre los pasajes (para pesar las palabras raras al elegir una oración: ver Parafraseador).
+     * El idf de cada término que está en el libro, sin repetir y en orden de aparición.
      *
-     * @return array<string,float>
+     * @param list<string> $terminos
+     * @return array<int|string,float>
      */
-    public function pesos(): array
+    private function pesosDe(array $terminos): array
     {
-        return $this->idf;
+        $pesos = [];
+        foreach (array_unique($terminos) as $t) {
+            $peso = $this->peso($t);
+            if ($peso !== null) {
+                $pesos[$t] = $peso;
+            }
+        }
+        return $pesos;
     }
 
     /**
@@ -89,7 +105,7 @@ final class Indice
         $conocidas = 0;
         foreach ($palabras as $terminos) {
             foreach ($terminos as $t) {
-                if (isset($this->idf[$t])) {
+                if ($this->posteoDe($t) !== []) {
                     $conocidas++;
                     break;
                 }
@@ -121,7 +137,7 @@ final class Indice
         $resultados = array_slice(self::ordenados($resultados), 0, $k);
         if (count($resultados) < $k) {
             $con = array_flip(array_column($resultados, 'pasaje'));
-            for ($i = 0, $n = count($this->terminosDe); $i < $n && count($resultados) < $k; $i++) {
+            for ($i = 0, $n = count($this->largos); $i < $n && count($resultados) < $k; $i++) {
                 if (!isset($con[$i])) {
                     $resultados[] = ['pasaje' => $i, 'puntaje' => 0.0];
                 }
@@ -139,13 +155,14 @@ final class Indice
      */
     public function cosenos(array $terminos): array
     {
-        $veces = array_intersect_key(array_count_values($terminos), $this->idf);
-        $norma = $this->norma($veces);
+        $pesos = $this->pesosDe($terminos);
+        $veces = array_intersect_key(array_count_values($terminos), $pesos);
+        $norma = self::norma($veces, $pesos);
         $cosenos = [];
         foreach ($veces as $t => $enConsulta) {
-            $idf = $this->idf[$t];
+            $idf = $pesos[$t];
             $peso = $enConsulta * $idf / $norma;
-            foreach ($this->posteo[$t] as $i => $enPasaje) {
+            foreach ($this->posteoDe((string) $t) as $i => $enPasaje) {
                 $cosenos[$i] = ($cosenos[$i] ?? 0.0) + $peso * ($enPasaje * $idf / $this->normas[$i]);
             }
         }
@@ -162,11 +179,11 @@ final class Indice
      */
     public function buscarBm25(array $terminos, int $k = 3): array
     {
-        $n = count($this->terminosDe);
+        $n = count($this->largos);
         $puntajes = [];
         foreach (array_unique($terminos) as $t) {
-            $lista = $this->posteo[$t] ?? null;
-            if ($lista === null) {
+            $lista = $this->posteoDe($t);
+            if ($lista === []) {
                 continue;
             }
             $idf = log(1.0 + ($n - count($lista) + 0.5) / (count($lista) + 0.5));
@@ -189,12 +206,7 @@ final class Indice
      */
     public function reordenarPorCobertura(array $resultados, array $terminos, float $peso): array
     {
-        $idf = [];
-        foreach (array_unique($terminos) as $t) {
-            if (isset($this->idf[$t])) {
-                $idf[$t] = $this->idf[$t];
-            }
-        }
+        $idf = $this->pesosDe($terminos);
         $total = array_sum($idf);
         if ($total <= 0.0 || $peso <= 0.0) {
             return $resultados;
@@ -202,7 +214,7 @@ final class Indice
         foreach ($resultados as $i => $r) {
             $dentro = 0.0;
             foreach ($idf as $t => $valor) {
-                if (isset($this->posteo[(string) $t][$r['pasaje']])) {
+                if (isset($this->posteoDe((string) $t)[$r['pasaje']])) {
                     $dentro += $valor;
                 }
             }
@@ -228,7 +240,7 @@ final class Indice
         $buscados = array_flip(array_unique($terminos));
         foreach ($resultados as $i => $r) {
             $puestos = [];
-            foreach ($this->terminosDe[$r['pasaje']] as $pos => $t) {
+            foreach ($this->datos->terminosDe($r['pasaje']) as $pos => $t) {
                 if (isset($buscados[$t])) {
                     $puestos[] = [$pos, $t];
                 }
@@ -302,12 +314,13 @@ final class Indice
      * La longitud del vector TF-IDF de unos términos.
      *
      * @param array<int|string,int> $veces cuántas veces está cada uno, en orden de aparición (el orden de la suma importa)
+     * @param array<int|string,float> $idf el de cada uno
      */
-    private function norma(array $veces): float
+    public static function norma(array $veces, array $idf): float
     {
         $suma = 0.0;
         foreach ($veces as $t => $cuantas) {
-            $peso = $cuantas * $this->idf[$t];
+            $peso = $cuantas * $idf[$t];
             $suma += $peso * $peso;
         }
         return sqrt($suma);
