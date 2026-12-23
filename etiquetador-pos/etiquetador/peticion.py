@@ -6,6 +6,7 @@ from urllib.parse import parse_qsl
 MAX_BYTES = 100_000
 FORMATOS = ("json", "conllu")
 CAMPOS = {"texto", "idioma", "lexico", "formato"}
+LEXICO_INVALIDO = "«lexico» tiene que ser true o false"
 
 
 class ErrorPeticion(Exception):
@@ -31,14 +32,13 @@ def _consulta(cadena):
     return datos
 
 
-
 def _booleano(valor):
     v = valor.strip().lower()
     if v in ("1", "true", "si", "sí"):
         return True
     if v in ("0", "false", "no"):
         return False
-    raise ErrorPeticion(400, "«lexico» tiene que ser true o false")
+    raise ErrorPeticion(400, LEXICO_INVALIDO)
 
 
 def leer_cuerpo(entorno, maximo):
@@ -99,7 +99,7 @@ def leer_peticion(entorno, max_bytes, idiomas, predeterminado):
                                  "los códigos son ISO 639-3, de tres letras)")
     lexico = datos.get("lexico", True)
     if not isinstance(lexico, bool):
-        raise ErrorPeticion(400, "«lexico» tiene que ser true o false")
+        raise ErrorPeticion(400, LEXICO_INVALIDO)
     formato = datos.get("formato", "json")
     if formato not in FORMATOS:
         raise ErrorPeticion(400, f"formato desconocido: {formato!r} (hay {', '.join(FORMATOS)})")
