@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use PortadasSvg\Apoyo\Rutas;
+use PortadasSvg\Dibujo\Plantillas\Registro;
 use PortadasSvg\Libro\Catalogo;
 use PortadasSvg\Libro\Libro;
 
@@ -44,13 +45,23 @@ function libroLargo(string $plantilla, float $solapas, array $extra = []): Libro
 }
 
 /**
- * Las plantillas que dibujan adornos y se prueban con todos los textos, tradiciones y motivos.
+ * Las plantillas donde la imagen del libro es una marca de agua tenue detrás del texto (no la ilustración ni el cartel).
  *
  * @return list<string>
  */
-function plantillasConAdornos(): array
+function plantillasConMarcaDeAgua(): array
 {
     return ['clasica', 'sobria', 'tipografica'];
+}
+
+/**
+ * Todas las plantillas, por nombre: las que se prueban con todos los textos, tradiciones y motivos.
+ *
+ * @return list<string>
+ */
+function todasLasPlantillas(): array
+{
+    return array_keys(Registro::CLASES);
 }
 
 /**
@@ -62,7 +73,7 @@ function plantillasConAdornos(): array
 function librosParaGeometria(): array
 {
     $libros = [];
-    foreach (plantillasConAdornos() as $plantilla) {
+    foreach (todasLasPlantillas() as $plantilla) {
         foreach ([0.0, 90.0] as $solapas) {
             // Sin tradición y con cada una de las que tienen adorno propio.
             foreach ([null, ...array_column(Catalogo::tradiciones(), 'slug')] as $indice => $tradicion) {

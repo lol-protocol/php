@@ -30,7 +30,7 @@ final class ComprobarEjemplos
             $diferencias = self::comparar($raiz, $temporal);
         } finally {
             if (is_dir($temporal)) {
-                Archivos::borrarDirectorio($temporal);
+                Archivos::borrarCarpeta($temporal);
             }
         }
 

@@ -50,7 +50,7 @@ return [
 
         $mal = [];
         foreach (Catalogo::categorias() as $categoria) {
-            foreach (plantillasConAdornos() as $plantilla) {
+            foreach (todasLasPlantillas() as $plantilla) {
                 $colores = Plantilla::crear($plantilla)->paleta((float) $categoria['tono']);
                 $texto = $contraste($colores['texto'], $colores['fondo']);
                 $acento = $contraste($colores['acento'], $colores['fondo']);
