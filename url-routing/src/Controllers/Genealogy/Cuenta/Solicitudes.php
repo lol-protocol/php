@@ -32,7 +32,7 @@ trait Solicitudes
         }
 
         $repo = new SolicitudRepository($this->db());
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        if (!$this->esPost()) {
             return view('genealogy/cuenta/solicitudes', ['solicitudes' => $repo->todas()]);
         }
         if (!$this->validateCsrfToken()) {

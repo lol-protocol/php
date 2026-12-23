@@ -47,7 +47,7 @@ class RetiroController extends BaseController
         }
 
         $datos = ['tipo' => $tipo, 'id' => $id, 'motivos' => RetiroRepository::MOTIVOS, 'errores' => [], 'valores' => []];
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        if (!$this->esPost()) {
             return view('genealogy/retiro/pedir', $datos);
         }
         if (!$this->validateCsrfToken()) {

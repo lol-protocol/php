@@ -51,6 +51,18 @@ trait ConPeticion
         (new Flash())->set($mensaje);
     }
 
+    /** Whether this request is a POST (a form being sent, not a page being asked for). */
+    protected function esPost(): bool
+    {
+        return ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
+    }
+
+    /** The path this request asked for, without the query string. */
+    protected function rutaPedida(): string
+    {
+        return (string)strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+    }
+
     /** Null when this request's method is one of $permitidos; otherwise a 405 that names them (Allow). */
     protected function exigirMetodo(string ...$permitidos): ?string
     {

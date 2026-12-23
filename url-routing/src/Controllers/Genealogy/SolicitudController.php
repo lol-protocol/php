@@ -48,7 +48,7 @@ class SolicitudController extends BaseController
         $repo = new SolicitudRepository($this->db());
 
         $datos = ['id' => $id, 'derechos' => SolicitudRepository::DERECHOS, 'errores' => [], 'valores' => []];
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        if (!$this->esPost()) {
             return view('genealogy/solicitud/pedir', $datos);
         }
         if (!$this->validateCsrfToken()) {

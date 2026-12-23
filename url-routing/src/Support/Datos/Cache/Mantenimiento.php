@@ -39,11 +39,11 @@ trait Mantenimiento
 
     public static function cleanup(): void
     {
-        $now = time();
+        $ahora = time();
         $keysToDelete = [];
 
         foreach (self::$cache as $key => $item) {
-            if ($item['expiry'] <= $now) {
+            if ($item['expiry'] <= $ahora) {
                 $keysToDelete[] = $key;
             }
         }
