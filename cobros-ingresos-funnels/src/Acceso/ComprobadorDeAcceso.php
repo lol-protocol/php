@@ -89,65 +89,22 @@ final class ComprobadorDeAcceso
     }
 
     /**
-     * La direccion sin barra final, con esquema y servidor. Puede llevar una ruta (el panel
-     * colgado de /panel) pero no una consulta ni un fragmento: las pantallas la agregan ellas.
+     * La direccion sin barra final, con esquema y servidor: ver DireccionDelPanel.
      *
      * @throws InvalidArgumentException
      */
     public static function normalizar(string $base): string
     {
-        $partes = parse_url(trim($base));
-        $esquema = strtolower((string) ($partes['scheme'] ?? ''));
-        if ($partes === false || !in_array($esquema, ['http', 'https'], true) || ($partes['host'] ?? '') === '') {
-            throw new InvalidArgumentException('La dirección tiene que empezar con http:// o https:// y llevar el servidor (ej. https://panel.ejemplo.com).');
-        }
-        if (isset($partes['query']) || isset($partes['fragment'])) {
-            throw new InvalidArgumentException('La dirección no lleva consulta ni fragmento: se agregan solas las pantallas.');
-        }
-        if (isset($partes['user']) || isset($partes['pass'])) {
-            throw new InvalidArgumentException('La dirección no lleva usuario ni clave: la idea es comprobar qué pasa sin credenciales.');
-        }
-
-        return $esquema . '://' . $partes['host'] . (isset($partes['port']) ? ':' . $partes['port'] : '') . rtrim((string) ($partes['path'] ?? ''), '/');
+        return DireccionDelPanel::normalizar($base);
     }
 
     /**
-     * Un GET sin credenciales, sin seguir redirecciones y con la verificacion del certificado
-     * de siempre. Solo importa el estado: se lee un poco del cuerpo y nada mas.
+     * Un GET sin credenciales y sin seguir redirecciones: ver PedidoSinCredenciales.
      *
      * @return array{estado: ?int, destino: ?string, error: ?string}
      */
     public static function pedirPorHttp(string $url): array
     {
-        $contexto = stream_context_create(['http' => [
-            'method' => 'GET',
-            'timeout' => 15,
-            'ignore_errors' => true,
-            'follow_location' => 0,
-            'header' => "User-Agent: cobros-ingresos-funnels/comprobar-acceso\r\n",
-        ]]);
-
-        error_clear_last();
-        // fopen y no file_get_contents: las cabeceras salen de stream_get_meta_data(), porque
-        // $http_response_header esta deprecada desde PHP 8.5 (y el piso del proyecto es 8.3).
-        $flujo = @fopen($url, 'r', false, $contexto);
-        if ($flujo === false) {
-            return ['estado' => null, 'destino' => null, 'error' => 'no se pudo conectar: ' . (error_get_last()['message'] ?? 'sin detalle')];
-        }
-
-        $estado = null;
-        $destino = null;
-        $cabeceras = stream_get_meta_data($flujo)['wrapper_data'] ?? [];
-        fclose($flujo);
-        foreach ($cabeceras as $linea) {
-            if (preg_match('#^HTTP/\d(?:\.\d)? (\d{3})#', $linea, $m) === 1) {
-                $estado = (int) $m[1];
-                $destino = null;   // cada redireccion trae su linea de estado: vale el Location de la ultima
-            } elseif (stripos($linea, 'Location:') === 0) {
-                $destino = trim(substr($linea, 9));
-            }
-        }
-
-        return ['estado' => $estado, 'destino' => $destino, 'error' => null];
+        return PedidoSinCredenciales::get($url);
     }
 }

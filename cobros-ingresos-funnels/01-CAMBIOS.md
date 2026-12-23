@@ -207,3 +207,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - 🧪 `PaginacionRecorrerTest` (+4 pruebas): el lote por FETCH (el pedido y el de 1000 por defecto), el cierre del cursor cuando la transacción es de
 	afuera y dos recorridos a la vez sin pisarse. Cubren lo que dejaba sin vigilar la separación en `RecorridoDeFilas`: sin ellas, cambiar
 	el lote, quitar el `CLOSE` o repetir el nombre del cursor no hacía fallar nada.
+
+## Decimonovena pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `ComprobadorDeAcceso` (153 → 110): validar la dirección (`normalizar`) pasa a `DireccionDelPanel` (37) y el GET sin credenciales
+	(`pedirPorHttp`) a `PedidoSinCredenciales` (52). `ComprobadorDeAcceso` conserva `normalizar()` y `pedirPorHttp()`, delegando, y se
+	queda con las rutas, los veredictos y el resultado; `bin/comprobar_acceso.php` y las pruebas no cambian.

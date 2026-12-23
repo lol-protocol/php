@@ -750,7 +750,8 @@ src/
                         (las de tasas y respaldos, en ComprobacionDeTasas y ComprobacionDeRespaldos)
   Acceso/               ComprobadorDeAcceso: pide el panel sin credenciales y dice si
                         el servidor web lo protege (bin/comprobar_acceso.php),
-                        testeado con un php -S que hace de panel
+                        testeado con un php -S que hace de panel; DireccionDelPanel valida la
+                        dirección y PedidoSinCredenciales hace el GET, y él decide qué dice cada estado
   Desarrollo/           SOLO desarrollo: lo que usa bin/recrear_con_datos_de_ejemplo.php para
                         inventar datos (Azar, Perfiles y Formato); todo el azar sale de mt_rand()
                         para que la misma fecha dé siempre los mismos datos (SeedReproducibleTest)
