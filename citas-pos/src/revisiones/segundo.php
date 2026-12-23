@@ -109,11 +109,10 @@ function palabrasDelEtiquetador(string $id, string $texto, array $oraciones): ar
 }
 
 /**
- * Corre «python3 etiquetar.py --formato json» en la carpeta del etiquetador, con el texto por la entrada estándar.
- *
- * @return list<list<array<string, mixed>>> las oraciones
+ * Corre «python3 etiquetar.py --formato json» en la carpeta del etiquetador, con el texto por la entrada estándar, y
+ * devuelve lo que escribió en la salida estándar.
  */
-function correrEtiquetador(string $python, string $carpeta, string $texto): array
+function salidaDelEtiquetador(string $python, string $carpeta, string $texto): string
 {
     $variables = getenv();
     $variables['PYTHONUTF8'] = '1';
@@ -139,8 +138,18 @@ function correrEtiquetador(string $python, string $carpeta, string $texto): arra
     if ($codigo !== 0) {
         throw new RuntimeException("El etiquetador salió con código $codigo: " . trim($errores));
     }
+    return $salida;
+}
+
+/**
+ * Las oraciones que devuelve el etiquetador para un texto.
+ *
+ * @return list<list<array<string, mixed>>>
+ */
+function correrEtiquetador(string $python, string $carpeta, string $texto): array
+{
     try {
-        $oraciones = json_decode($salida, true, 512, JSON_THROW_ON_ERROR);
+        $oraciones = json_decode(salidaDelEtiquetador($python, $carpeta, $texto), true, 512, JSON_THROW_ON_ERROR);
     } catch (JsonException $error) {
         throw new RuntimeException('El etiquetador no devolvió JSON: ' . $error->getMessage());
     }

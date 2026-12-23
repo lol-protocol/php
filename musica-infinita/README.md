@@ -136,7 +136,10 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/estilos.js` | Los estilos musicales (instrumentos, patrones, tempo y color). Solo datos. |
 | `js/baterias.js` | Patrones de batería y su volumen por juego. Solo datos. |
 | `js/progresiones.js` | Progresiones, cadencias, modos de color y rango de la melodía. Solo datos. |
-| `js/patrones.js` | Cómo se tocan los acordes, el bajo y el arpegio de cada bloque. |
+| `js/patrones.js` | Patrones con que se tocan los acordes, el bajo y el arpegio: la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/patrones-acordes.js` | El patrón de los acordes. |
+| `js/patrones-bajo.js` | El patrón del bajo. |
+| `js/patrones-arpegio.js` | El patrón del arpegio. |
 | `js/voces.js` | Conducción de voces y eventos de un MIDI «tal cual». |
 | `js/sf2.js` | Lector de SoundFont 2 y 3: la API pública, que junta las piezas de abajo. Navegador y Node. |
 | `js/sf2-generadores.js` | Tabla de generadores y valores por omisión. |
@@ -177,7 +180,9 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/visual-milkdrop.js` | MilkDrop en canvas 2D (respaldo), paso entre ajustes y forma de la onda. |
 | `js/visual-shaders.js` | Shaders de la MilkDrop en WebGL2 y el compilador de programas. |
 | `js/visual-milkdrop-gl.js` | MilkDrop en WebGL2: programas, texturas y cada cuadro. |
-| `js/panel-visual.js` | El panel de ajustes de la MilkDrop. Solo navegador. |
+| `js/panel-visual.js` | El panel de ajustes de la MilkDrop: crea el espacio que comparten los módulos de abajo. Solo navegador. |
+| `js/panel-visual-controles.js` | Los controles del panel: deslizadores, forma de la onda, espejo y lista de ajustes. |
+| `js/panel-visual-acciones.js` | Guardar, borrar, exportar e importar los ajustes propios. |
 | `js/sesiones.js` | Favoritos, historial, listas de reproducción y exportación e importación de la biblioteca con su configuración: la API pública, que junta las piezas de abajo. Lógica pura. |
 | `js/sesiones-saneado.js` | Saneado y comparación de lo que viene de fuera: ajustes, canciones, pistas e identificadores. |
 | `js/sesiones-favoritos.js` | Favoritos: crear, validar, renombrar y quitar. |

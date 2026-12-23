@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Dibujo\Rasgos;
 
+use PortadasSvg\Apoyo\Partes;
+use PortadasSvg\Dibujo\Color;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Libro\Libro;
 
@@ -20,7 +22,7 @@ trait PieDeLaContratapa
         $anchoDelCodigo = $this->anchoDelCodigo($libro, self::CODIGO_ANCHO);
         $caja = new Rectangulo($panel->x + $panel->ancho - self::MARGEN - $anchoDelCodigo, $panel->y + $panel->alto - self::CODIGO_Y, $anchoDelCodigo, self::CODIGO_ALTO);
         $svg = $this->editorial($libro, $x, $panel->y + $panel->alto - self::PIE_Y, 'start', $ancho - $anchoDelCodigo - self::CODIGO_SEPARACION)
-            . $this->rectangulo($caja, ['fill' => '#ffffff'])
+            . $this->rectangulo($caja, ['fill' => Color::BLANCO])
             . $this->codigoDeBarras($libro, $caja);
         $numero = $libro->textos->isbn !== '' ? 'ISBN ' . $libro->textos->isbn : ($libro->textos->issn !== '' ? 'ISSN ' . $libro->textos->issn : '');
         if ($numero !== '') {
@@ -33,7 +35,7 @@ trait PieDeLaContratapa
     /** Pie con editorial y colección, si hay alguna, en una sola línea que cabe en `ancho`. */
     protected function editorial(Libro $libro, float $x, float $y, string $anclaje, float $ancho): string
     {
-        $pie = implode(' · ', array_filter([$libro->textos->editorial, $libro->textos->coleccion, $this->rotuloDeVolumen($libro)], static fn (string $dato): bool => $dato !== ''));
+        $pie = Partes::unir([$libro->textos->editorial, $libro->textos->coleccion, $this->rotuloDeVolumen($libro)]);
 
         return $pie === '' ? '' : $this->rotulo($pie, $x, $y, $ancho, self::PIE_TAMANO_MAX, self::PIE_TAMANO_MIN, $anclaje, $libro->colores['texto']);
     }

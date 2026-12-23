@@ -6,24 +6,13 @@ namespace Tests\App\Support;
 
 use App\Support\Web\HostParser;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
+use Tests\Support\PruebaDeHostParser;
 
-class HostParserTest extends TestCase
+/**
+ * HostParser: the languages (known, active, alternates, origin and base language).
+ */
+class HostParserTest extends PruebaDeHostParser
 {
-    protected function setUp(): void
-    {
-        putenv('IDIOMAS_ACTIVOS');
-        $_SERVER['HTTP_HOST'] = 'tudominio.com';
-        $_SERVER['SERVER_PORT'] = '80';
-        unset($_SERVER['HTTPS']);
-    }
-
-    protected function tearDown(): void
-    {
-        putenv('IDIOMAS_ACTIVOS');
-        unset($_SERVER['HTTP_HOST'], $_SERVER['SERVER_PORT']);
-    }
-
     public function testSinConfiguracionSeSirvenEspanolEIngles(): void
     {
         $this->assertSame(['spa' => 'es', 'eng' => 'en'], HostParser::idiomas());
@@ -37,19 +26,6 @@ class HostParserTest extends TestCase
             $this->assertMatchesRegularExpression('/^[a-z]{3}$/', $subdominio);
             $this->assertMatchesRegularExpression('/^[a-z]{2}$/', $hreflang);
         }
-    }
-
-    /** @return array<string, array{string, list<string>}> */
-    public static function listas(): array
-    {
-        return [
-            'tres idiomas' => ['spa,eng,fra', ['spa', 'eng', 'fra']],
-            'espacios y mayúsculas' => [' FRA , Deu ', ['spa', 'fra', 'deu']],
-            'el español siempre está, primero' => ['eng,por', ['spa', 'eng', 'por']],
-            'sin repetir el español' => ['spa,spa,eng', ['spa', 'eng']],
-            'un código que no se conoce no cuenta' => ['eng,xxx,api,es', ['spa', 'eng']],
-            'vacío: solo español' => ['', ['spa']],
-        ];
     }
 
     /** @param list<string> $esperados */
@@ -127,41 +103,16 @@ class HostParserTest extends TestCase
         $this->assertArrayHasKey(HostParser::IDIOMA_BASE, HostParser::IDIOMAS_CONOCIDOS);
     }
 
-    public function testSitioIsPosForThePosDomainsAndTheirSubdomainsAndGenealogyForTheRest(): void
+    /** @return array<string, array{string, list<string>}> */
+    public static function listas(): array
     {
-        putenv('POS_DOMAINS=tienda.example, otra.test');
-        try {
-            $this->assertSame('pos', HostParser::sitio('tienda.example'));
-            $this->assertSame('pos', HostParser::sitio('eng.tienda.example:8080'), 'a language subdomain and a port');
-            $this->assertSame('pos', HostParser::sitio('otra.test'), 'the list is trimmed');
-            $this->assertSame('genealogy', HostParser::sitio('conce.com'));
-            $this->assertSame('genealogy', HostParser::sitio('notienda.example'), 'a suffix that is not a subdomain');
-        } finally {
-            putenv('POS_DOMAINS');
-        }
-        $this->assertSame('pos', HostParser::sitio('contrastocolor.test'), 'the default list');
-    }
-
-    public function testElHostNoDistingueMayusculasNiElPuntoFinal(): void
-    {
-        $this->assertSame('pos.example.com', HostParser::parse('POS.Example.COM')['host_without_port']);
-        $this->assertSame('pos.example.com', HostParser::parse('pos.example.com.')['host_without_port'], 'FQDN');
-        $this->assertSame('pos.example.com', HostParser::parse(' pos.example.com:8080 ')['host_without_port']);
-        $this->assertSame(['pos', 'example', 'com'], HostParser::parse('POS.example.com.:443')['parts']);
-    }
-
-    public function testUnaDireccionIPv6SeCortaEnElCorcheteNoEnLosDosPuntos(): void
-    {
-        $this->assertSame('[::1]', HostParser::parse('[::1]:8080')['host_without_port']);
-        $this->assertSame('[2001:db8::1]', HostParser::parse('[2001:DB8::1]')['host_without_port']);
-    }
-
-    public function testElSitioYElIdiomaNoDependenDeComoEscribeElHostElCliente(): void
-    {
-        $this->assertSame('pos', HostParser::sitio('CONTRASTOCOLOR.APP'));
-        $this->assertSame('pos', HostParser::sitio('contrastocolor.app.'), 'a fully qualified host name');
-        $this->assertSame('genealogy', HostParser::sitio('[::1]:8080'));
-        $this->assertSame('eng', HostParser::getLocale('ENG.example.com.', ['spa', 'eng']));
-        $this->assertSame('spa', HostParser::getLocale('example.com.', ['spa', 'eng']), 'the bare domain with a trailing dot');
+        return [
+            'tres idiomas' => ['spa,eng,fra', ['spa', 'eng', 'fra']],
+            'espacios y mayúsculas' => [' FRA , Deu ', ['spa', 'fra', 'deu']],
+            'el español siempre está, primero' => ['eng,por', ['spa', 'eng', 'por']],
+            'sin repetir el español' => ['spa,spa,eng', ['spa', 'eng']],
+            'un código que no se conoce no cuenta' => ['eng,xxx,api,es', ['spa', 'eng']],
+            'vacío: solo español' => ['', ['spa']],
+        ];
     }
 }

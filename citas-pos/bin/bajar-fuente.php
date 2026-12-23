@@ -22,8 +22,12 @@ require_once __DIR__ . '/../src/cargar.php';
 
 const SALIDA_BLOQUEO = 2;
 
-/** @param list<string> $argv */
-function main(array $argv): int
+/**
+ * @param list<string> $argv
+ * @return array{url: string, destino: string, intentos: int, espera: int, buscar: string|null}
+ * @throws InvalidArgumentException con el mensaje de uso o del argumento que no vale (la salida es 1)
+ */
+function leerArgumentos(array $argv): array
 {
     $url = null;
     $opciones = ['destino' => null, 'intentos' => '4', 'espera' => '20', 'buscar' => null];
@@ -33,27 +37,48 @@ function main(array $argv): int
         } elseif ($url === null && !str_starts_with($argumento, '--')) {
             $url = $argumento;
         } else {
-            fwrite(STDERR, "Argumento desconocido: $argumento\n");
-            return 1;
+            throw new InvalidArgumentException("Argumento desconocido: $argumento");
         }
     }
     if ($url === null || !esTextoNoVacio($opciones['destino'])) {
-        fwrite(STDERR, "Uso: bajar-fuente.php <url> --destino=<archivo> [--intentos=4] [--espera=20] [--buscar=<texto>]\n");
-        return 1;
+        throw new InvalidArgumentException('Uso: bajar-fuente.php <url> --destino=<archivo> [--intentos=4] [--espera=20] [--buscar=<texto>]');
     }
     if (!esUrlPermitida($url)) {
-        fwrite(STDERR, "La url debe ser https:// (o http:// hacia 127.0.0.1 o localhost): $url\n");
-        return 1;
+        throw new InvalidArgumentException("La url debe ser https:// (o http:// hacia 127.0.0.1 o localhost): $url");
     }
-    foreach (['intentos', 'espera'] as $nombre) {
-        if (!ctype_digit((string) $opciones[$nombre]) || (int) $opciones[$nombre] < ($nombre === 'intentos' ? 1 : 0)) {
-            fwrite(STDERR, "--$nombre debe ser un entero" . ($nombre === 'intentos' ? ' de 1 o más' : '') . ".\n");
-            return 1;
+    foreach (['intentos' => 1, 'espera' => 0] as $nombre => $minimo) {
+        if (!ctype_digit((string) $opciones[$nombre]) || (int) $opciones[$nombre] < $minimo) {
+            throw new InvalidArgumentException("--$nombre debe ser un entero" . ($minimo === 1 ? ' de 1 o más' : '') . '.');
         }
+    }
+    return [
+        'url' => $url, 'destino' => (string) $opciones['destino'], 'intentos' => (int) $opciones['intentos'],
+        'espera' => (int) $opciones['espera'], 'buscar' => esTextoNoVacio($opciones['buscar']) ? (string) $opciones['buscar'] : null,
+    ];
+}
+
+/** Muestra hasta 5 líneas de $cuerpo que contienen $texto, o avisa de que no aparece. */
+function mostrarBusqueda(string $cuerpo, string $texto): void
+{
+    $halladas = lineasConTexto($cuerpo, $texto);
+    foreach ($halladas as [$numero, $linea]) {
+        printf("  línea %d: %s\n", $numero, $linea);
+    }
+    echo $halladas === [] ? "  «{$texto}» no aparece línea a línea (puede estar partido entre dos).\n" : '';
+}
+
+/** @param list<string> $argv */
+function main(array $argv): int
+{
+    try {
+        $opciones = leerArgumentos($argv);
+    } catch (InvalidArgumentException $e) {
+        fwrite(STDERR, $e->getMessage() . "\n");
+        return 1;
     }
 
     try {
-        [$estado, $cuerpo] = descargarConReintentos($url, (int) $opciones['intentos'], (int) $opciones['espera'], static fn (string $aviso) => fwrite(STDERR, "$aviso\n"));
+        [$estado, $cuerpo] = descargarConReintentos($opciones['url'], $opciones['intentos'], $opciones['espera'], static fn (string $aviso) => fwrite(STDERR, "$aviso\n"));
     } catch (BloqueoAntibotsException $e) {
         fwrite(STDERR, 'BLOQUEO  ' . $e->getMessage() . "\n");
         return SALIDA_BLOQUEO;
@@ -62,19 +87,15 @@ function main(array $argv): int
         return 1;
     }
 
-    $destino = (string) $opciones['destino'];
+    $destino = $opciones['destino'];
     if (@file_put_contents($destino, $cuerpo) === false) {
         fwrite(STDERR, "ERROR  no se pudo escribir $destino\n");
         return 1;
     }
     printf("estado %d, %d bytes, sha256 %s, guardado en %s\n", $estado, strlen($cuerpo), hash('sha256', $cuerpo), $destino);
 
-    if (esTextoNoVacio($opciones['buscar'])) {
-        $halladas = lineasConTexto($cuerpo, (string) $opciones['buscar']);
-        foreach ($halladas as [$numero, $linea]) {
-            printf("  línea %d: %s\n", $numero, $linea);
-        }
-        echo $halladas === [] ? "  «{$opciones['buscar']}» no aparece línea a línea (puede estar partido entre dos).\n" : '';
+    if ($opciones['buscar'] !== null) {
+        mostrarBusqueda($cuerpo, $opciones['buscar']);
     }
     return 0;
 }

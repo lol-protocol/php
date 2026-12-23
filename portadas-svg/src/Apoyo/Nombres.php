@@ -57,4 +57,10 @@ final class Nombres
 
         return substr($slug, 0, $corte === false || $corte === 0 ? $largo : $corte);
     }
+
+    /** Si `$valor` es un nombre de carpeta válido: letras minúsculas sin tilde, cifras y guiones sueltos entre ellas. */
+    public static function esSlug(string $valor): bool
+    {
+        return preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/D', $valor) === 1;
+    }
 }

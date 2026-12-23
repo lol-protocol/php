@@ -12,6 +12,12 @@ function esTextoNoVacio(mixed $valor): bool
     return is_string($valor) && trim($valor) !== '';
 }
 
+/** ¿Es una lista (no vacía) cuyos elementos son todos textos no vacíos? */
+function esListaDeTextos(mixed $valor): bool
+{
+    return is_array($valor) && $valor !== [] && array_filter($valor, static fn (mixed $texto): bool => !esTextoNoVacio($texto)) === [];
+}
+
 /** Un texto para compararlo: en NFC (si hay intl) y con todo espacio, salto de línea incluido, reducido a uno. */
 function normalizarTexto(string $texto): string
 {

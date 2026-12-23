@@ -33,9 +33,19 @@ final class NotasEndpoint
         }
 
         $body = Peticion::cuerpoJson();
-        $accionId = is_string($body['accion_id'] ?? null) ? $body['accion_id'] : '';
-        $texto = is_string($body['texto'] ?? null) ? $body['texto'] : '';
+        self::guardar(
+            is_string($body['accion_id'] ?? null) ? $body['accion_id'] : '',
+            is_string($body['texto'] ?? null) ? $body['texto'] : '',
+            Sesion::usuarioActual() ?? ''
+        );
+    }
 
+    /**
+     * Valida el pedido, pasa la nota por el filtro y la guarda (o la borra, si viene en blanco), y responde.
+     * Es lo que atender() hace una vez leído el cuerpo: separado para probarlo sin sesión ni CSRF.
+     */
+    public static function guardar(string $accionId, string $texto, string $administrador): void
+    {
         if ($accionId === '') {
             Respuestas::error(400, 'accion_id_requerido', 'accion_id es requerido');
             return;
@@ -56,7 +66,6 @@ final class NotasEndpoint
         }
 
         $registro = AlmacenRegistroNotas::abrir();
-        $administrador = Sesion::usuarioActual() ?? '';
         if (trim($texto) === '') {
             $almacen->guardar($accionId, $texto);
             $registro->anotar($accionId, $administrador, 'borrada', [], '');

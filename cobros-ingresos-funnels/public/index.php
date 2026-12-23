@@ -6,6 +6,7 @@ require_once __DIR__ . '/../vendor/autoload.php';
 
 use App\Controllers\AuditoriaController;
 use App\Controllers\ClientesController;
+use App\Controllers\CorreccionesDeBoletaController;
 use App\Controllers\CorreccionesDeClienteController;
 use App\Controllers\CorreccionesDePagoController;
 use App\Controllers\BoletasController;
@@ -50,8 +51,8 @@ $paginas = [
     'cobros' => fn () => (new BoletasController())->index(),
     'cobros-csv' => fn () => (new BoletasController())->exportar(),
     'boleta-nueva' => fn () => (new BoletasController())->nueva(),
-    'boleta-editar' => fn () => (new BoletasController())->editar(),
-    'boleta-anular' => fn () => (new BoletasController())->anular(),
+    'boleta-editar' => fn () => (new CorreccionesDeBoletaController())->editar(),
+    'boleta-anular' => fn () => (new CorreccionesDeBoletaController())->anular(),
     'cobranza' => fn () => (new CobranzaController())->index(),
     'cobranza-csv' => fn () => (new CobranzaController())->exportar(),
     'flujo' => fn () => (new FlujoDeCajaController())->index(),

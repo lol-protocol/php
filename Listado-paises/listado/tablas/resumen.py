@@ -12,7 +12,6 @@ INICIO_RESUMEN = "<!-- resumen: lo escribe generar_tabla.py; no editar a mano --
 FIN_RESUMEN = "<!-- fin del resumen -->"
 
 
-
 def resumen_md(registros, niveles):
     """Las cifras que cambian con los datos, para el bloque «Resumen» del README."""
     def reparto(valores):

@@ -26,6 +26,13 @@ $pruebas['datos/estaticos/idiomas.json tiene 30 idiomas, con códigos de 3 y de 
     }
 };
 
+$pruebas['esListaDeTextos: solo una lista no vacía de textos no vacíos'] = function (): void {
+    verdadero(esListaDeTextos(['a', 'b c']), 'una lista de textos debería pasar');
+    foreach ([null, 'a', [], [''], ['a', '  '], ['a', 1], ['a', null]] as $valor) {
+        verdadero(!esListaDeTextos($valor), 'no debería pasar: ' . json_encode($valor));
+    }
+};
+
 // Citas: lo que debe pasar, incluidos los límites exactos.
 $pasan = [
     'una cita verificada correcta, con etiquetas' => [verificada('spa-v1', ['etiquetas' => ETIQUETAS_DE_PRUEBA])],

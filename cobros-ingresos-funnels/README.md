@@ -696,7 +696,7 @@ las tres suites, contra un Postgres 16, en PHP 8.3 (el mínimo), 8.4 y 8.5.
 public/            front controller (index.php) + CSS
 src/
   Controllers/       un controlador por sección (dashboard, boletas —la pantalla
-                      «Cobros e ingresos», `?page=cobros`—, cobranza, flujo de caja, pagos,
+                      «Cobros e ingresos», `?page=cobros`— y sus correcciones —editar, anular—, cobranza, flujo de caja, pagos,
                       notas de crédito, funnel, cohortes, clientes y sus correcciones —anonimizar, rango de edad—, tasas de cambio, auditoria). Todas las páginas son públicas, no hay
                       login (ver `_Garbage/README.md`).
   Operaciones/        lo que un controlador hace bajo candado y en una transacción:
@@ -707,7 +707,7 @@ src/
                       petición y muestra el resultado; cada operación devuelve el mensaje
                       del formulario o el destino de la redirección.
   Exportaciones/      cada CSV que se descarga (`CsvDePagos`, `CsvDeBoletas`, `CsvDeCobranza`,
-                      `CsvDeCohortes`, `CsvDeFlujoDeCaja`, `CsvDeNotasDeCredito`): el nombre del archivo, los encabezados
+                      `CsvDeCohortes`, `CsvDeFlujoDeCaja`, `CsvDeNotasDeCredito`, `CsvDeTasas`): el nombre del archivo, los encabezados
                       y la fila de cada registro; el controlador solo lee los filtros y llama a `Descarga::csv`.
   Repositories/       un repo de CRUD por entidad (Boleta/Pago/Cliente/...; el listado de Cobros y su
                       exportación los arma ListadoDeBoletas, que BoletaRepository expone) más
@@ -715,8 +715,10 @@ src/
                       CarteraAbierta (la antigüedad de la cartera; su
                       `saldosAbiertosSql()` es la única definición de cartera),
                       ListadoDeNotas (el listado de notas de crédito por estado y su CSV, de la misma consulta),
+                      ListadoDePagos (el listado de pagos por período y cliente y su CSV, de la misma consulta),
                       SelectoresDeCliente (los clientes e idiomas de los desplegables de alta, que ClienteRepository expone),
-                      CobranzaRepository (esa cartera por cliente),
+                      CobranzaRepository (esa cartera por cliente, con los totales y los alcances y órdenes que se piden),
+                      ListadoDeCobranza (el listado de esa cartera por cliente y su CSV, de la misma consulta),
                       FlujoDeCajaRepository (esa cartera por mes de vencimiento; el atraso
                       habitual de cada cliente sale de AtrasoHabitual y las cubetas las completa
                       ArmadoDeCubetas),
@@ -749,7 +751,8 @@ src/
                         (las de tasas y respaldos, en ComprobacionDeTasas y ComprobacionDeRespaldos)
   Acceso/               ComprobadorDeAcceso: pide el panel sin credenciales y dice si
                         el servidor web lo protege (bin/comprobar_acceso.php),
-                        testeado con un php -S que hace de panel
+                        testeado con un php -S que hace de panel; DireccionDelPanel valida la
+                        dirección y PedidoSinCredenciales hace el GET, y él decide qué dice cada estado
   Desarrollo/           SOLO desarrollo: lo que usa bin/recrear_con_datos_de_ejemplo.php para
                         inventar datos (Azar, Perfiles y Formato); todo el azar sale de mt_rand()
                         para que la misma fecha dé siempre los mismos datos (SeedReproducibleTest)
@@ -779,6 +782,8 @@ src/
                         purgar, recrear, tasas): lo que no se entiende termina con error sin hacer nada
   Nucleo/Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona
                         horaria para PHP y Postgres) y transaccion(), anidable
+  Nucleo/Transaccion.php      correr una operación en una transacción o, si ya hay una abierta, en un
+                        SAVEPOINT: lo que transaccion() de Database hace por dentro
   Nucleo/Config.php           variables de entorno: obligatorias fuera de desarrollo,
                         zona horaria IANA validada, testeado
   Nucleo/ArchivoDeEntorno.php   el .env del servidor: solo las variables de una lista cerrada
@@ -810,8 +815,10 @@ src/
   Vista/Paginacion.php        helper de paginación (página/offset/total, testeado) y
                         consultar(), el esqueleto único de los listados paginados
                         (contar, acotar la página, traer solo esa), y recorrer(), lo
-                        mismo sin paginar: todas las filas de la consulta, de a mil
-                        con un cursor de PostgreSQL, para exportar; testeado
+                        mismo sin paginar: todas las filas de la consulta, para exportar;
+                        testeado
+  Vista/RecorridoDeFilas.php  lo que hay detrás de recorrer(): las filas de a mil con un
+                        cursor de PostgreSQL, sin tenerlas juntas en memoria
   Vista/CeldaNumerica.php     un número de una celda de CSV con los decimales que se le piden
                         (los de su moneda: `1500` en yenes, `1500.000` en dinares): lo
                         escribe EscritorCsv; testeado

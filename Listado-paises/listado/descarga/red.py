@@ -1,11 +1,17 @@
 """Bajar archivos por HTTP, con reintentos y varios a la vez."""
+import http.client
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 # Se identifica en vez de usar el agente de urllib, que algunos sitios (Our World in Data, desde los
 # servidores de la CI) rechazan con 403.
 CLIENTE = "listado-paises-descargar-fuentes (+https://github.com/lol-protocol/php)"
+
+
+# De los 4xx solo estos cambian al reintentar; un 404 o un 403 no, y esperar 14 s por nada retrasa la CI.
+REINTENTABLES = {408, 429}
 
 
 def bajar(url, ruta, intentos=4):
@@ -20,8 +26,9 @@ def bajar(url, ruta, intentos=4):
                 parcial.write_bytes(respuesta.read())
             parcial.replace(ruta)
             return
-        except OSError as error:
-            if intento == intentos - 1:
+        except (OSError, http.client.HTTPException) as error:  # IncompleteRead (se cortó) no es OSError
+            permanente = isinstance(error, urllib.error.HTTPError) and 400 <= error.code < 500 and error.code not in REINTENTABLES
+            if permanente or intento == intentos - 1:
                 raise SystemExit(f"No se pudo bajar {url}: {error}")
             time.sleep(2 ** (intento + 1))
 

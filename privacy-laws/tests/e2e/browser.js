@@ -61,41 +61,6 @@ export async function newPage(browser, options = {}) {
   return { page, context, problems, dialogs, summary: () => page.locator("#resultsSummary").textContent() };
 }
 
-/** Shown/total from "12 of 102 laws · …" (English UI). */
-/** Opens `target` and waits until the app has finished loading its data. */
-export const settle = (page, target) => page.goto(target, { waitUntil: "networkidle" });
-
-/** The text of one row ("Data status", "Completeness"…) of the country card, trimmed. */
-export const cardField = async (page, label) =>
-  (await page.locator("#countryCard .card-grid > div", { hasText: label }).first().locator("dd").textContent()).trim();
-
-/** Opens the news section and reads it: whether it shows, how many items, their dates and the first country link. */
-export async function readNews(page) {
-  const news = page.locator("#newsSection");
-  const visible = await news.isVisible();
-  await news.locator("summary").click();
-  const items = await news.locator("#newsList li").count();
-  const dates = await news.locator("#newsList li > time:first-of-type").evaluateAll((els) => els.map((el) => el.getAttribute("datetime")));
-  return { visible, items, dates, first: news.locator("#newsList [data-news-country]").first() };
-}
-
-/** The columns of the laws table that are not hidden at this width: their headers and how many cells the first row shows. */
-export async function visibleColumns(page) {
-  const headers = await page.locator("#lawsTable thead th").evaluateAll((ths) =>
-    ths.filter((th) => getComputedStyle(th).display !== "none").map((th) => th.textContent.trim())
-  );
-  const cells = await page.locator("#lawsTableBody tr").first().locator("td").evaluateAll((tds) => tds.filter((td) => getComputedStyle(td).display !== "none").length);
-  return { headers, cells };
-}
-
-/** The open comparison: its columns, the criteria rows it shows and how many of them differ. */
-export async function readComparison(page) {
-  const count = (selector) => page.locator(`#comparisonResults ${selector}`).count();
-  return { columns: await count("thead th"), rows: await count("tbody tr"), differing: await count("tbody tr.is-diff") };
-}
-
-export const shownCount = (summary) => Number(summary.match(/^(\d+)/)[1]);
-
 let axeSource;
 /** axe-core violations on the current page, as "rule: selector | selector" strings. */
 export async function axeViolations(page) {
@@ -111,10 +76,4 @@ export async function axeViolations(page) {
   );
 }
 
-/** Which element has focus, in a readable form. */
-export const focused = (page) =>
-  page.evaluate(() => {
-    const a = document.activeElement;
-    if (!a) return "none";
-    return `${a.tagName}${a.id ? `#${a.id}` : ""}${a.dataset.chip != null ? `[chip ${a.dataset.chip}]` : ""}`;
-  });
+export * from "./page-helpers.js"; // what the parts import from here keeps working
