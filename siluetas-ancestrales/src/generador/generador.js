@@ -55,7 +55,7 @@ export function generarPersona(opc = {}) {
 
   const seleccion = elegirAtuendo(opc, azar, { sexo, edad, anio, etnia });
   const { atuendo } = seleccion;
-  const vestuario = armarVestuario(opc, atuendo, azar, anio);
+  const vestuario = armarVestuario(opc, atuendo, azar, { anio, epoca: seleccion.epoca });
   const { prendas, vestirReal, pal, nombresPaleta } = vestuario;
   // Con prendas elegidas a mano o inventadas, el atuendo solo aporta peinados y tocados: no se describe como si lo llevara puesto.
   const aMedida = vestirReal || !!opc.prendas;
