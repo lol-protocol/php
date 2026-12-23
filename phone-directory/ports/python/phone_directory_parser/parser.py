@@ -78,8 +78,8 @@ class MultiLanguagePhoneDirectoryParser:
         return best if scores[best] > 0 else 'en'
 
     def parse_file(self, filepath: str, language: Optional[str] = None) -> List[Dict]:
-        """Parse phone directory file."""
-        with open(filepath, 'r', encoding='utf-8') as f:
+        """Parse phone directory file (UTF-8, with or without the byte order mark of Windows editors)."""
+        with open(filepath, 'r', encoding='utf-8-sig') as f:
             content = f.read()
 
         return self.parse_content(content, language)
