@@ -55,8 +55,7 @@ function leerArgumentos(array $argv): array
         }
     }
     if (!in_array($modo, ['auto', 'parrafos', 'largo'], true) || $archivos === [] || count($archivos) % 2 !== 0) {
-        fwrite(STDERR, "uso: php bin/medir.php libro.txt preguntas.tsv [libro2.txt preguntas2.tsv …] [--modo=auto|parrafos|largo] [--detalle]\n");
-        exit(2);
+        Consola::fallar('uso: php bin/medir.php libro.txt preguntas.tsv [libro2.txt preguntas2.tsv …] [--modo=auto|parrafos|largo] [--detalle]', 2);
     }
     return [$archivos, $modo, $detalle];
 }

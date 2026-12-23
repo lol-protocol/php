@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace ChatLibros\Manifiesto;
 
+use ChatLibros\Rutas;
+
 /** Qué es cada archivo: su tipo, su lenguaje, su emoji, la versión mínima que pide y si una línea es comentario. */
 final class ClasificadorDeArchivos
 {
@@ -13,10 +15,10 @@ final class ClasificadorDeArchivos
     {
         $ext = strtolower(pathinfo($ruta, PATHINFO_EXTENSION));
         return match (true) {
-            str_starts_with($ruta, '_Garbage/') && !in_array($ext, ['php'], true) => 'archivo',
-            str_starts_with($ruta, 'pruebas/') && in_array($ext, ['php'], true),
+            str_starts_with($ruta, '_Garbage/') && $ext !== 'php' => 'archivo',
+            str_starts_with($ruta, 'pruebas/') && $ext === 'php',
             str_starts_with($ruta, 'java/pruebas/') => 'prueba',
-            str_starts_with($ruta, 'datos/estaticos/ejemplos/') => 'ejemplo',
+            str_starts_with($ruta, Rutas::EJEMPLOS . '/') => 'ejemplo',
             str_starts_with($ruta, 'docs/'), $ext === 'mmd' => 'diagrama',
             str_starts_with($ruta, 'web/') => 'web',
             $ext === 'md' => 'documento',

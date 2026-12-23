@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace ChatLibros\Estilo;
 
 use ChatLibros\Libros\CarpetaDeLibros;
+use ChatLibros\Texto\Mayusculas;
 
 /**
  * Pone en español de hoy un texto en español antiguo, solo con reglas y tablas: es opcional y va por libro
@@ -66,9 +67,9 @@ final class Modernizador
     }
 
     /** «díjole» → «le dijo» (ver Enclitico); lo que agrega se anota como permitido. */
-    public function enclitico(string $w): ?string
+    public function enclitico(string $palabra): ?string
     {
-        $nueva = Enclitico::separar($w);
+        $nueva = Enclitico::separar($palabra);
         if ($nueva !== null) {
             $this->permitir($nueva);
         }
@@ -97,8 +98,8 @@ final class Modernizador
     private function permitir(string $texto): void
     {
         preg_match_all('/\p{L}+/u', mb_strtolower($texto), $m);
-        foreach ($m[0] as $w) {
-            $this->permitidas[$w] = true;
+        foreach ($m[0] as $palabra) {
+            $this->permitidas[$palabra] = true;
         }
     }
 
@@ -114,11 +115,6 @@ final class Modernizador
     private static function comoMayuscula(string $original, string $nueva): string
     {
         $primera = mb_substr($original, 0, 1);
-        return $primera !== mb_strtolower($primera) ? self::mayuscula($nueva) : $nueva;
-    }
-
-    private static function mayuscula(string $s): string
-    {
-        return mb_strtoupper(mb_substr($s, 0, 1)) . mb_substr($s, 1);
+        return $primera !== mb_strtolower($primera) ? Mayusculas::inicial($nueva) : $nueva;
     }
 }

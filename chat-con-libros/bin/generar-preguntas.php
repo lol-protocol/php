@@ -33,8 +33,7 @@ $n = (int) $opciones['n'];
 $fuera = (int) $opciones['fuera'];
 $numerosBien = ctype_digit($opciones['n']) && ctype_digit($opciones['fuera']) && ctype_digit($opciones['semilla']) && ctype_digit($opciones['ruido']);
 if ($archivo === null || $archivo === '' || !$numerosBien || ($fuera > 0 && $opciones['de'] === '')) {
-    fwrite(STDERR, "uso: php bin/generar-preguntas.php libro.txt [--n=300] [--semilla=1] [--ruido=2] [--fuera=100 --de=otro-libro.txt] [--salida=preguntas.tsv]\n");
-    exit(2);
+    Consola::fallar('uso: php bin/generar-preguntas.php libro.txt [--n=300] [--semilla=1] [--ruido=2] [--fuera=100 --de=otro-libro.txt] [--salida=preguntas.tsv]', 2);
 }
 
 try {
