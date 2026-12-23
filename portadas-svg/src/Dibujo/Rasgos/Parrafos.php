@@ -55,7 +55,7 @@ trait Parrafos
         }
         $this->usar($extra, implode('', $lineas));
         if ($this->textoATrazos) {
-            return $this->trazos()->escribir($lineas, $x, $y, $tamano, $anclaje, $color, $this->familia(), self::estiloDe($extra), self::pesoDe($extra), $this->medidaDe($extra), (float) ($extra['letter-spacing'] ?? 0.0), self::INTERLINEADO);
+            return $this->trazos()->escribir($lineas, $x, $y, $tamano, $anclaje, $color, $this->letraDe($extra), (float) ($extra['letter-spacing'] ?? 0.0), self::INTERLINEADO);
         }
 
         return Svg::elemento('text', [
