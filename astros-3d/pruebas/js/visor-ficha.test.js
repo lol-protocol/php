@@ -25,6 +25,15 @@ test('cientifico y horas dan el mismo texto que las tablas de generar.js', () =>
   assert.equal(F.horas(-243), G.horas(-243) + ' (retrógrado)');
 });
 
+test('cientifico no escribe nunca «10,00 ×»: al redondear hacia arriba pasa a la potencia siguiente', () => {
+  for (const f of [F.cientifico, G.cientifico]) {
+    assert.equal(f(9.996e22), '1,00 × 10²³');
+    assert.equal(f(9.994e22), '9,99 × 10²²');
+    assert.equal(f(9.996e-6), '1,00 × 10⁻⁵');
+    assert.equal(f(1e21), '1,00 × 10²¹');
+  }
+});
+
 test('cada astro del catálogo tiene filas de ficha con etiqueta y valor de texto', () => {
   for (const a of ASTROS) {
     const filas = F.filasFicha(a, ASTROS);
