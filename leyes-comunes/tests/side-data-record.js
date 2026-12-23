@@ -1,13 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { editedMaster } from "./helpers/edited-master.js";
 
-/** ctx: what is each module's own (CHANGE_COLUMNS, COLUMNS, diffRecords, loadSide, writeCsv, writeSources, recordChanges, unrecorded, writeRecorded, base, changes, check, sources, P). */
-export function defineSideDataRecord({ CHANGE_COLUMNS, COLUMNS, diffRecords, loadSide, writeCsv, writeSources, recordChanges, unrecorded, writeRecorded, base, changes, check, sources, P }) {
+/** ctx: what is each module's own (CHANGE_COLUMNS, COLUMNS, diffRecords, loadSide, writeCsv, writeSources, recordChanges, unrecorded, writeRecorded, base, P). */
+export function defineSideDataRecord({ CHANGE_COLUMNS, COLUMNS, diffRecords, loadSide, writeCsv, writeSources, recordChanges, unrecorded, writeRecorded, base, P }) {
+  const oldAct = { ...base, country_code: "AA", law_name: "Old Act", [P.freeField]: "1" };
+  const oldSource = { country_code: "AA", law_name: "Old Act", field: "notes", url: "https://example.org/", confidence: "low", checked: "2026-01-01" };
+
   test("diffRecords reports changed fields, renames, additions and removals", () => {
-    const a = { ...base, country_code: "AA", law_name: "Old Act", [P.freeField]: "1", confidence: "low" };
+    const a = { ...oldAct, confidence: "low" };
     const b = { ...base, country_code: "BB", law_name: "Gone Act" };
     const after = [
       { ...a, law_name: "New Act", [P.freeField]: "2", confidence: "high" }, // renamed + changed; confidence is bookkeeping
@@ -23,19 +26,12 @@ export function defineSideDataRecord({ CHANGE_COLUMNS, COLUMNS, diffRecords, loa
   });
 
   test("record-changes appends the diff and moves history and sources to a renamed law", () => {
-    const dir = mkdtempSync(join(tmpdir(), "changes-"));
-    const master = join(dir, "master.csv");
-    const before = [{ ...base, country_code: "AA", law_name: "Old Act", [P.freeField]: "1" }];
-    writeCsv(master, COLUMNS, before);
-    const committed = readFileSync(master, "utf-8");
-    writeCsv(master, COLUMNS, [{ ...before[0], law_name: "New Act", [P.freeField]: "2" }]);
+    const { dir, master, options } = editedMaster({ COLUMNS, writeCsv }, oldAct, { law_name: "New Act", [P.freeField]: "2" });
     writeCsv(join(dir, "changes.csv"), CHANGE_COLUMNS, [
       { date: "2026-01-01", country_code: "AA", law_name: "Old Act", field: "notes", old_value: "", new_value: "x" },
     ]);
-    writeSources(master, [
-      { country_code: "AA", law_name: "Old Act", field: "notes", url: "https://example.org/", confidence: "low", checked: "2026-01-01" },
-    ]);
-    const { entries, all, sources: side } = recordChanges({ since: "HEAD", date: "2026-10-15", masterPath: master, gitShow: () => committed });
+    writeSources(master, [oldSource]);
+    const { entries, all, sources: side } = recordChanges(options);
     assert.equal(entries.length, 2);
     assert.deepEqual(all.map((e) => `${e.date} ${e.law_name} ${e.field}`), [
       "2026-01-01 New Act notes",
@@ -47,17 +43,10 @@ export function defineSideDataRecord({ CHANGE_COLUMNS, COLUMNS, diffRecords, loa
   });
 
   test("writeRecorded saves changes.csv and moves field_sources.csv to the renamed law (the step the CLI runs after a rename)", () => {
-    const dir = mkdtempSync(join(tmpdir(), "changes-write-"));
-    const master = join(dir, "master.csv");
-    const before = [{ ...base, country_code: "AA", law_name: "Old Act", fair_use_exceptions: "1" }];
-    writeCsv(master, COLUMNS, before);
-    const committed = readFileSync(master, "utf-8");
-    writeCsv(master, COLUMNS, [{ ...before[0], law_name: "New Act" }]);
+    const { dir, master, options } = editedMaster({ COLUMNS, writeCsv }, oldAct, { law_name: "New Act" });
     writeCsv(join(dir, "changes.csv"), CHANGE_COLUMNS, []);
-    writeSources(master, [
-      { country_code: "AA", law_name: "Old Act", field: "notes", url: "https://example.org/", confidence: "low", checked: "2026-01-01" },
-    ]);
-    writeRecorded(recordChanges({ since: "HEAD", date: "2026-10-15", masterPath: master, gitShow: () => committed }));
+    writeSources(master, [oldSource]);
+    writeRecorded(recordChanges(options));
     assert.match(readFileSync(join(dir, "changes.csv"), "utf-8"), /New Act,law_name,Old Act,New Act/);
     const sourcesFile = readFileSync(join(dir, "field_sources.csv"), "utf-8");
     assert.match(sourcesFile, /AA,New Act,notes,/);

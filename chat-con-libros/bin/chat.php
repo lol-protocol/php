@@ -52,26 +52,27 @@ $estilo = Parafraseador::MODERNO;
 $ruta = null;
 $soloRutas = false;
 foreach (array_slice($argv, 1) as $argumento) {
-    if (!$soloRutas && $argumento === '--') {
+    if ($soloRutas || !str_starts_with($argumento, '-')) {
+        if ($ruta !== null) {
+            Consola::fallar("Solo se acepta un libro o una carpeta de libros (llegó también: $argumento).");
+        }
+        $ruta = $argumento;
+    } elseif ($argumento === '--') {
         $soloRutas = true;
-    } elseif (!$soloRutas && in_array($argumento, ['-h', '--help', '--ayuda'], true)) {
+    } elseif (in_array($argumento, ['-h', '--help', '--ayuda'], true)) {
         echo uso(), "\n";
         exit(0);
-    } elseif (!$soloRutas && $argumento === '--ia') {
+    } elseif ($argumento === '--ia') {
         $usarIa = true;
-    } elseif (!$soloRutas && $argumento === '--estilo') {
+    } elseif ($argumento === '--estilo') {
         Consola::fallar('--estilo necesita un valor: --estilo=moderno o --estilo=original.');
-    } elseif (!$soloRutas && str_starts_with($argumento, '--estilo=')) {
+    } elseif (str_starts_with($argumento, '--estilo=')) {
         $estilo = substr($argumento, strlen('--estilo='));
         if (!Parafraseador::esEstilo($estilo)) {
             Consola::fallar('--estilo debe ser «moderno» o «original».');
         }
-    } elseif (!$soloRutas && str_starts_with($argumento, '-')) {
-        Consola::fallar("Opción desconocida: $argumento\n\n" . uso());
-    } elseif ($ruta === null) {
-        $ruta = $argumento;
     } else {
-        Consola::fallar("Solo se acepta un libro o una carpeta de libros (llegó también: $argumento).");
+        Consola::fallar("Opción desconocida: $argumento\n\n" . uso());
     }
 }
 $ruta ??= Rutas::raiz() . '/' . Rutas::LIBRO_DE_MUESTRA;

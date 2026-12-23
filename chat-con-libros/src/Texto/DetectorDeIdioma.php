@@ -51,6 +51,13 @@ final class DetectorDeIdioma
         return $mejor;
     }
 
+    /** El idioma en que se le contesta a una pregunta: el suyo y, si no se distingue o empata, $porDefecto (el del libro). */
+    public static function deLaPregunta(string $pregunta, Idioma $porDefecto): Idioma
+    {
+        $detectado = self::detectar($pregunta, $porDefecto);
+        return $detectado->codigo === Idioma::GENERICO ? $porDefecto : $detectado;
+    }
+
     /**
      * Los idiomas, distintos del del libro, en que podría estar escrita una pregunta, para traducirla con el diccionario
      * de equivalencias desde cada uno: no solo el más probable, porque una pregunta corta se confunde con un idioma

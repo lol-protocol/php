@@ -5,14 +5,10 @@ import { fileURLToPath } from "node:url";
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 export const MODULE = "copyright-laws";
 // The data folder: what people edit (source/), what the build writes (built/) and what is downloaded (cache/, not in git).
-export const DATA_ROOT = join(ROOT, "jurisdictions");
+const DATA_ROOT = join(ROOT, "jurisdictions");
 export const SOURCE_DIR = join(DATA_ROOT, "source");
 export const BUILT_DIR = join(DATA_ROOT, "built");
 export const MASTER_CSV = join(SOURCE_DIR, "copyright_laws_master.csv");
-// Where the master CSV was before source/ and built/ existed: `npm run changes` still reads a base that has it there.
-// @deprecated since 2026-12-17 (#1014): only for `npm run changes --since=<a revision from before the split>`; kept as a
-// reference, it can stop being read once no open PR has its base before that commit.
-export const LEGACY_MASTER_CSVS = [join(DATA_ROOT, "copyright_laws_master.csv")];
 
 export const COLUMNS = [
   "country_code",

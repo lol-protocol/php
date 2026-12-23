@@ -5,8 +5,8 @@ import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { splitByLaw } from "../js/verify.js";
 
-/** ctx: what is each module's own (sandbox, csv). */
-export function defineVerify2({ sandbox, csv }) {
+/** ctx: what is each module's own (sandbox). */
+export function defineVerify2({ sandbox }) {
   test("splitByLaw starts a block at each law_name row", () => {
     const rows = [
       { code: "US", field: "law_name", value: "A" },

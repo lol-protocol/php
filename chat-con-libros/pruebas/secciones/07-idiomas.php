@@ -7,7 +7,6 @@ declare(strict_types=1);
  */
 
 use ChatLibros\Busqueda\Indice;
-use ChatLibros\Chat\Conversador;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Texto\DetectorDeIdioma;
@@ -119,22 +118,16 @@ comprobar('los temas del resumen de un libro en chino son pares de caracteres', 
 echo "Evaluación en cada idioma (pruebas/datos/evaluacion-idiomas.tsv)\n";
 $porLibro = [];
 foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/evaluacion-idiomas.tsv") as [$ruta, $pregunta, $aceptables]) {
-    $porLibro[$ruta][] = [$pregunta, explode(',', $aceptables)];
+    $porLibro[$ruta][] = [$pregunta, $aceptables];
 }
 $resumenEval = [];
 $peor = 8;
 foreach ($porLibro as $ruta => $preguntas) {
     $conversador = Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
     $libro = $conversador->libro();
-    $textos = array_column($libro->pasajes, 'texto');
     $aciertos = 0;
     foreach ($preguntas as [$pregunta, $aceptables]) {
-        foreach ($conversador->pasajesPara($pregunta, Conversador::MAX_CITAS) as $r) {
-            if (in_array((string) array_search($r['texto'], $textos, true), $aceptables, true)) {
-                $aciertos++;
-                break;
-            }
-        }
+        $aciertos += (int) acierta_pasaje($conversador, $pregunta, $aceptables);
     }
     $resumenEval[$libro->idioma] = "$aciertos/" . count($preguntas);
     $peor = min($peor, $aciertos);

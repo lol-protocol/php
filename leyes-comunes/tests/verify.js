@@ -5,8 +5,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { isUnconfirmed } from "../js/dataset.js";
 
-/** ctx: what is each module's own (parse, real, sandbox, MARK, csv). */
-export function defineVerify({ parse, real, sandbox, MARK, csv }) {
+/** ctx: what is each module's own (real, sandbox, MARK, csv). */
+export function defineVerify({ real, sandbox, MARK, csv }) {
   test("plan lists the countries with unconfirmed values, most first, and honours only, skip and limit", () => {
     const { verify } = sandbox();
     const all = verify.plan({});

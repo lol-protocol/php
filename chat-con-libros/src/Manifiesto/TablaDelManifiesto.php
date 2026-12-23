@@ -66,7 +66,7 @@ final class TablaDelManifiesto
             sort($lenguajes);
             $fila = [
                 'ruta' => $dir, 'emoji' => str_starts_with($dir, '_Garbage') ? '🚧' : '📁', 'tipo' => 'carpeta',
-                'nombre' => basename($dir), 'descripcion' => $descripciones[$dir] ?? '(sin descripción)',
+                'nombre' => basename($dir), 'descripcion' => $descripciones[$dir] ?? AnalizadorDeArchivo::SIN_DESCRIPCION,
                 'lenguaje' => implode('+', $lenguajes), 'version_minima' => '-',
                 'lineas' => $suma('lineas'), 'loc' => $suma('loc'), 'comentarios' => $suma('comentarios'), 'bytes' => $suma('bytes'),
                 'calidad' => $media === null ? '-' : AnalizadorDeArchivo::letra($media), 'puntaje' => $media ?? '-',

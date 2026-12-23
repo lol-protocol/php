@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { COMPARE_CRITERIA } from "../../app/lib/domain.js";
 import { checkComparison } from "../../../leyes-comunes/tests/e2e-records.js";
 import { newPage, shownCount, settle } from "./browser.js";
-import { app, skip, laws, TOTAL, url } from "./env.js";
+import { app, skip, TOTAL, url } from "./env.js";
 
 after(() => app.close());
 

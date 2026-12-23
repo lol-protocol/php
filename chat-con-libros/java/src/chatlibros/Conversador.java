@@ -39,7 +39,7 @@ public final class Conversador {
     /** @param ajustes cómo se busca; null = por párrafos o, si el libro es largo, por ventanas y en dos pasos */
     public Conversador(Libro libro, Sinonimos sinonimos, AjustesDeBusqueda ajustes) {
         this.libro = libro;
-        this.idioma = Idioma.cargar(libro.idioma());
+        this.idioma = libro.perfil();
         this.sinonimos = sinonimos != null ? sinonimos : new Sinonimos(idioma);
         AjustesDeBusqueda a = ajustes != null ? ajustes : AjustesDeBusqueda.paraLibro(libro);
         List<Pasaje> unidades = a.ventana() > 0

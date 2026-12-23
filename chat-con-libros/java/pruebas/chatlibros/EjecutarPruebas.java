@@ -57,6 +57,23 @@ public final class EjecutarPruebas {
         return Idioma.cargar(codigo).terminos(texto);
     }
 
+    /** El conversador de un libro de la carpeta del proyecto, con sus sinónimos. */
+    static Conversador conversadorDe(String ruta) throws IOException {
+        Libro l = Libro.desdeArchivo(raiz.resolve(ruta));
+        return new Conversador(l, Sinonimos.paraLibro(l, raiz.resolve(ruta)));
+    }
+
+    /** Qué número de pasaje del libro es una cita; -1 si no es ninguno. */
+    static int numeroDePasaje(Conversador conversador, Conversador.Cita cita) {
+        return conversador.libro().pasajes().stream().map(Pasaje::texto).toList().indexOf(cita.texto());
+    }
+
+    /** Si entre las citas de una pregunta está alguno de los pasajes aceptables («3,4»: sus números en el libro). */
+    static boolean aciertaPasaje(Conversador conversador, String pregunta, String aceptables) {
+        return conversador.pasajesPara(pregunta, Conversador.MAX_CITAS).stream()
+                .anyMatch(cita -> List.of(aceptables.split(",")).contains(String.valueOf(numeroDePasaje(conversador, cita))));
+    }
+
     /** Aciertos y total de pruebas/datos/evaluacion.tsv: el primer o segundo resultado es un pasaje aceptable. */
     static int[] evaluar(Path raiz, Indice indice, Sinonimos sinonimos) throws IOException {
         int aciertos = 0;
