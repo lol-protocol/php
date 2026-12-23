@@ -26,6 +26,8 @@ trait EntryFinders
     /** @return list<PhoneDirectoryEntry> */
     public function findBySurnameSound(string $surname, ?string $language = null, ?int $limit = null, int $offset = 0): array
     {
+        // PersonName guarda el idioma en minúsculas.
+        $language = $language === null ? null : strtolower($language);
         $root = SurnameKeys::root($surname);
         $soundex = SurnameKeys::soundex($root);
         if ($soundex === null) {

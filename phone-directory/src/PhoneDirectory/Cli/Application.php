@@ -21,7 +21,7 @@ final class Application
         $tokens = array_slice($argv, 1);
         $command = array_shift($tokens);
 
-        if ($command === null || $command === 'help') {
+        if ($command === null || in_array($command, ['help', '--help', '-h'], true)) {
             echo Help::text();
 
             return 0;

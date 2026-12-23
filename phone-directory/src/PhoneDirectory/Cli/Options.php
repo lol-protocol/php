@@ -13,6 +13,15 @@ final class Options
 {
     private const DEFAULT_DSN = 'sqlite:phonedirectory.sqlite';
 
+    /** Las que se escriben sin valor. */
+    private const FLAGS = ['clear', 'publico'];
+
+    /** Las que llevan valor, de todos los comandos. */
+    private const WITH_VALUE = [
+        'dsn', 'user', 'password', 'hoy', 'catalog', 'country', 'source', 'language', 'lote', 'type', 'limite', 'desde',
+        'name', 'street', 'phone', 'surname-sound', 'sources', 'min-score', 'year', 'evidence', 'year-from', 'year-to',
+    ];
+
     /**
      * @param list<string> $args
      * @param array<string, string|true> $values
@@ -31,16 +40,26 @@ final class Options
                 $args[] = $token;
                 continue;
             }
-            $body = substr($token, 2);
-            if (str_contains($body, '=')) {
-                [$key, $value] = explode('=', $body, 2);
-                $values[$key] = $value;
-            } else {
-                $values[$body] = true;
-            }
+            $parts = explode('=', substr($token, 2), 2);
+            $key = $parts[0];
+            $value = $parts[1] ?? true;
+            self::assertKnown($key, $value);
+            $values[$key] = $value;
         }
 
         return new self($args, $values);
+    }
+
+    /** Una opción mal escrita falla: ignorarla cambiaría el resultado sin avisar (--publco daría la vista del propietario). */
+    private static function assertKnown(string $key, string|bool $value): void
+    {
+        $isFlag = in_array($key, self::FLAGS, true);
+        if (!$isFlag && !in_array($key, self::WITH_VALUE, true)) {
+            throw new CliError("opción desconocida: --{$key} (ver 'phonedir help')");
+        }
+        if ($isFlag && $value !== true) {
+            throw new CliError("--{$key} no lleva valor");
+        }
     }
 
     public function has(string $key): bool

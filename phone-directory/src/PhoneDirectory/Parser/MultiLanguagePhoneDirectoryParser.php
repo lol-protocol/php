@@ -2,9 +2,9 @@
 
 namespace PhoneDirectory\Parser;
 
-use PhoneDirectory\Validation\InputValidator;
 use PhoneDirectory\Entity\JuridicalEntity;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
+use PhoneDirectory\Validation\InputValidator;
 
 /**
  * @phpstan-type RawEntry array{name: string|null, phone: string|null, street: string|null, type: string|null}
@@ -18,8 +18,9 @@ class MultiLanguagePhoneDirectoryParser
     use InputValidator;
     use ParserSource;
     use BatchedEntries;
-    use LanguageParsing;
-    use RecordStreaming;
+    use MultiLanguageParsing;
+    use MultiLanguageStreaming;
+
     private const SUPPORTED_LANGUAGES = StreetRules::SUPPORTED_LANGUAGES;
 
     private LanguageDetector $languages;
