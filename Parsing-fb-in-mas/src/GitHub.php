@@ -35,7 +35,7 @@ final class GitHub extends Analizador
             }
         }
         // «Biografía - octocat has 8 repositories available. Follow their code on GitHub.»
-        $desc = $d['meta']['og:description'] ?? null;
+        $desc = self::descripcion($d);
         if ($desc !== null) {
             $desc = (string) preg_replace('/\s*[-–]?\s*\S+ has \d+ repositor(?:y|ies) available\.\s*Follow their code on GitHub\.\s*$/u', '', $desc);
         }

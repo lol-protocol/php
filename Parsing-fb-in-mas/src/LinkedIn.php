@@ -24,7 +24,7 @@ final class LinkedIn extends Analizador
     protected function extraer(array $d, ?string $url): array
     {
         // «Ana Ejemplo - Ingeniera - Acme | LinkedIn»
-        $titulo = $d['meta']['og:title'] ?? ($d['titulo'] ?? null);
+        $titulo = self::titulo($d);
         $nombre = $d['persona']['nombre'] ?? null;
         $titular = $d['persona']['titular'] ?? null;
         if ($titulo !== null) {
