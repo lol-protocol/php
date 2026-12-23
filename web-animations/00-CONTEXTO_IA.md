@@ -29,7 +29,7 @@ servidor, sin build de producción: lo que está en `src/` es exactamente lo que
   script generador, nunca el artefacto directamente.
 - `src/helpers/animation-templates.js`: plantillas compartidas que no entraron en el reparto anterior.
 - `tests/`: `gallery-metadata.mjs`, `smoke.mjs`, `particles-in-bounds.mjs`, `matrix-rain.mjs`, `physics-object.mjs`,
-  `common-helpers.mjs`, `gallery-modal.mjs`, `gallery-controls.mjs`, `animation-motion.mjs` y
+  `common-helpers.mjs`, `gallery-modal.mjs`, `gallery-controls.mjs`, `animation-motion.mjs`, `adapts-to-viewer.mjs` y
   `manual-suites.mjs` corren en CI; lo que comparten está en `support.mjs`. `animation-validation.js`,
   `accessibility-tests.js` y `performance-tests.js` son las suites manuales de `tests/index.html`:
   heredan de `SuiteBase` (`suite-base.js`) y `manual-suites.mjs` comprueba que funcionan.
@@ -59,4 +59,5 @@ servidor, sin build de producción: lo que está en `src/` es exactamente lo que
 ## CI
 `.github/workflows/pruebas-web-animations.yml`: `ubuntu-24.04`, Node 22, instala Chromium con
 `npx playwright install --with-deps` y corre `npm test`. Solo corre si cambia esta carpeta o ese
-workflow. Los PR van en borrador y los fusiona la persona, nunca la IA por su cuenta.
+workflow. Los PR van en borrador y los fusiona la sesión que los abrió cuando terminan todos
+los checks en verde y sin conflictos, sin preguntar (regla de la persona, en el `CLAUDE.md` raíz).

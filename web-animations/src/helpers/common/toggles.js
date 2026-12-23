@@ -7,6 +7,19 @@ class AnimationToggle {
         this.elements = selector ? document.querySelectorAll(selector) : [];
         this.isAnimating = animationState;
         this.button = document.querySelector('button');
+        if (AnimationToggle.prefersReducedMotion()) this._startStill();
+    }
+
+    static prefersReducedMotion() {
+        return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    // Con «reducir movimiento» la página empieza quieta y se mueve solo si se pulsa «Reanudar». accessibility.css
+    // detiene el CSS; esto, lo que mueve el JS (secuencias, emisores y AnimationManager), que antes seguía igual.
+    // No usa pause(): congelaría las entradas en su primer cuadro, y las que empiezan invisibles no se verían.
+    _startStill() {
+        this.isAnimating = false;
+        if (this.button) this.button.textContent = 'Reanudar';
     }
 
     toggle() {
@@ -32,6 +45,7 @@ class AnimationToggle {
             el.style.animationPlayState = 'running';
         });
         document.body.classList.remove('animations-paused');
+        document.documentElement.classList.add('motion-requested');
         this.isAnimating = true;
         if (this.button) this.button.textContent = 'Pausar/Reanudar';
     }
@@ -103,6 +117,7 @@ class ParticleEmitterToggle extends AnimationToggle {
 
     startEmitting() {
         this._stopEmitting();
+        if (!this.isAnimating) return;
         this.emitterIntervalId = setInterval(() => {
             if (this.isAnimating) this.emitFn();
         }, this.emitInterval);
@@ -114,6 +129,10 @@ class ManagerToggle extends AnimationToggle {
     constructor(manager) {
         super();
         this.manager = manager;
+        if (!this.isAnimating) {
+            manager.pause();
+            manager.objects.forEach(obj => obj.render?.());  // quietos, pero cada uno en su sitio
+        }
     }
 
     pause() {

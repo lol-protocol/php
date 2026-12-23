@@ -14,6 +14,10 @@ blanco sobre `#667eea` da 3,66, los filtros 2,76 y la insignia de dificultad del
 colores de la marca (por ejemplo, oscurecer `--accent` en `gallery.css`), así que lo decides tú. La suite de
 accesibilidad lo muestra como aviso.
 
+## 🟢 Animación F: cambia de forma de golpe
+El catálogo dice que «se transforma fluidamente», pero el salto entre figuras es instantáneo: los trazados tienen
+distinto número de puntos y no se pueden interpolar. Falta decidir si se redibujan o se cambia la descripción.
+
 ## 🟢 Cobertura de pruebas
 Unas 10-12 `animacion-<id>.js` con lógica propia (no solo `AnimationToggle` básico) no están
 referenciadas por ninguna prueba (columna `pruebas` de `manifiesto.tsv` en `n/a`). Es la razón de la

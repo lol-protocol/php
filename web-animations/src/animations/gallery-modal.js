@@ -5,7 +5,8 @@ class GalleryModal {
     COPY_BTN: '.copy-code-btn',
     DETAILS_BTN: '.view-details-btn',
     MODAL_CLOSE: '.modal-close',
-    MODAL_OVERLAY: '.modal-overlay',
+    // El que se está cerrando sigue 300 ms en la página: contarlo dejaba sin cerrar uno abierto enseguida.
+    MODAL_OVERLAY: '.modal-overlay:not(.closing)',
     COPY_IFRAME_BTN: '.copy-iframe-btn',
   };
 
@@ -167,6 +168,7 @@ class GalleryModal {
     const modal = document.querySelector(GalleryModal.SELECTORS.MODAL_OVERLAY);
     if (modal) {
       modal.classList.remove('active');
+      modal.classList.add('closing');
       setTimeout(() => modal.remove(), 300);
       // El foco vuelve al botón que abrió el modal (si sigue en la página).
       if (this.opener?.isConnected) this.opener.focus();

@@ -340,6 +340,10 @@ footer {
     opacity: 1;
 }
 
+.modal-overlay.closing {
+    pointer-events: none;
+}
+
 .modal-content {
     background: white;
     border-radius: 12px;

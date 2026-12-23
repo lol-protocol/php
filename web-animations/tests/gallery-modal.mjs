@@ -65,6 +65,14 @@ await abrir();
 await page.keyboard.press('Escape');
 medido.cierraConEscape = await esperarCierre();
 
+// Cerrar y reabrir antes de que el primero termine de irse: Escape cierra el nuevo, no otra vez el viejo.
+await abrir();
+await page.keyboard.press('Escape');
+await page.keyboard.press('Enter');                        // el foco volvió al botón que lo abrió
+medido.reabre = await page.$$eval('.modal-overlay:not(.closing)', m => m.length);
+await page.keyboard.press('Escape');
+medido.cierraElReabierto = await esperarCierre();
+
 await browser.close();
 
 informe.igual('el modal se abre', medido.abre, 1);
@@ -72,6 +80,8 @@ informe.igual('un clic dentro del contenido no lo cierra', medido.contenidoNoCie
 informe.igual('la × lo cierra', medido.cierraConLaX, true);
 informe.igual('un clic en el fondo lo cierra', medido.cierraConElFondo, true);
 informe.igual('Escape lo cierra', medido.cierraConEscape, true);
+informe.igual('se reabre enseguida', medido.reabre, 1);
+informe.igual('Escape cierra el reabierto', medido.cierraElReabierto, true);
 informe.igual('es un diálogo modal con nombre', medido.dialogo, { role: 'dialog', modal: 'true', nombre: true });
 informe.igual('el foco entra en el modal', medido.focoAlAbrir, 'modal-close');
 informe.igual('la × tiene nombre accesible', medido.etiquetaDeLaX, 'Cerrar');

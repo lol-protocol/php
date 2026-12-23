@@ -1,3 +1,21 @@
+# Cambios: se adaptan a quien las mira
+
+## 🐛 Errores
+- **C1 · Pantallas bajas** · con el teléfono en horizontal, el título o el botón de ocho animaciones (E, F, J, K, M, N,
+  T, V) quedaba fuera y no se podía desplazar; J, también en vertical a 320 px. Ahora se desplaza.
+- **C2 · «Reducir movimiento»** · B, G, S, AH y AJ seguían moviéndose y F cambiaba de forma. Ahora las 36 empiezan
+  quietas y se mueven al pulsar «Reanudar».
+- **C3 · Velocidad según la pantalla** · B y G iban al doble a 120 Hz. Ahora avanzan según el reloj.
+- **C4 · Modal** · al cerrarlo y reabrirlo en menos de 300 ms, Escape no cerraba el nuevo.
+- **C5 · F** · el hexágono tenía 7 vértices.
+- **C6 · Despliegue** · copiaba `_Garbage/`, las notas internas y dos carpetas de `docs/`. `README.md` y `docs/guides/`
+  se siguen copiando porque el pie de la galería los enlaza.
+- **C7 · Despliegue** · sin argumentos daba error; ahora simula. `--aplicar` sin carpeta da error.
+
+## 🧪 Pruebas
+- `adapts-to-viewer.mjs`, nueva (C1, C2 y C3), y un caso más en `gallery-modal.mjs` (C4). Las dos fallan con el código
+  anterior.
+
 # Cambios de esta revisión (errores, nombres y DRY)
 
 Entre paréntesis, líneas sumadas y quitadas. Aparte quedan los `common.*` generados.

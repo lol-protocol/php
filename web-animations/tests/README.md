@@ -15,6 +15,7 @@ Cómo correrlas y cómo agregar una: [guía de testing](../docs/testing/test-gui
 | `gallery-modal.mjs` | El modal de la galería |
 | `gallery-controls.mjs` | Filtros, búsqueda, enlaces y código copiado de la galería |
 | `animation-motion.mjs` | Las 36 animaciones se ven moverse y «Pausar» las congela enteras |
+| `adapts-to-viewer.mjs` | «Reducir movimiento», pantallas bajas y la misma velocidad a cualquier Hz |
 | `manual-suites.mjs` | Las suites manuales terminan y no dan fallos |
 
 `support.mjs` tiene lo que comparten: las rutas, abrir Chromium y el informe.
