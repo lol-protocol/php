@@ -79,7 +79,6 @@ mensaje.web.coleccion	{n} 本书的合集
 mensaje.web.ilegible	无法读取：{motivo}
 mensaje.web.sin-libros	没有书：请把 .txt 或 .epub 放进 datos/estaticos/ejemplos/ 或 datos/dinamicos/mis-libros/（或放入含多本书的文件夹）。
 mensaje.web.error	出了点问题。
-mensaje.web.error-carga	无法加载书籍。
 mensaje.web.etiqueta.reglas	规则回答
 mensaje.web.etiqueta.busqueda	书中的段落（未使用 AI）
 mensaje.web.etiqueta.ia	由 AI 根据书中段落撰写

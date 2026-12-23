@@ -115,3 +115,8 @@
 - ✅ `src/Vectores/GeneradorDeVectores.php` (`primero`) · la misma búsqueda para los vectores en español y los de cada idioma; `lineas` queda `@deprecated`.
 - ✅ `bin/chat.php`, `bin/medir.php` y `src/Manifiesto/` (`SIN_DESCRIPCION`) · condiciones, totales y textos que se repetían.
 - ✅ Pruebas · `acierta_pasaje` en PHP; `conversadorDe`, `numeroDePasaje` y `aciertaPasaje` en Java.
+
+## Código que no usaba nadie, borrado a pedido de la persona
+- ✅ `pruebas/ejecutar.php` y `EjecutarPruebas.java` · importaciones sin uso y `lineas_de`.
+- ✅ `datos/estaticos/idiomas/` · `mensaje.web.error-carga`: si la lista de libros no carga, la página no tiene textos traducidos que mostrar.
+- ✅ `Dialogo::libro`, `GeneradorDeVectores::lineas` y `Libro::TITULO_POR_DEFECTO` en PHP; en Java, las dos constantes de `Libro`, `Conversador.noEncuentro()` sin pregunta, y `Normalizador.palabras` y `terminos` con idioma.
