@@ -1,7 +1,6 @@
 // por — compare strings of the interface.
 export default {
   "compare.title": "Comparação de leis",
-  "compare.criterion": "Critério",
   "compare.scope": "Âmbito",
   "compare.applies_to": "Aplica-se a",
   "compare.key_requirements": "Requisitos principais",
@@ -15,7 +14,6 @@ export default {
   "compare.frameworks": "Participa de",
   "compare.frameworks_not": "Não participa de",
   "compare.needTwo": "Selecione leis de pelo menos 2 países diferentes para comparar.",
-  "compare.onlyDiff": "Mostrar só as linhas que diferem ({count})",
   "compare.enactment_date": "Promulgada",
   "compare.effective_date": "Em vigor",
   "compare.jurisdiction": "Jurisdição",

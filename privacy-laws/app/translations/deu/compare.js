@@ -1,7 +1,6 @@
 // deu — compare strings of the interface.
 export default {
   "compare.title": "Gesetzesvergleich",
-  "compare.criterion": "Kriterium",
   "compare.scope": "Anwendungsbereich",
   "compare.applies_to": "Gilt für",
   "compare.key_requirements": "Wesentliche Anforderungen",
@@ -15,7 +14,6 @@ export default {
   "compare.frameworks": "Beteiligt an",
   "compare.frameworks_not": "Nicht beteiligt an",
   "compare.needTwo": "Wählen Sie Gesetze aus mindestens 2 verschiedenen Ländern zum Vergleichen aus.",
-  "compare.onlyDiff": "Nur abweichende Zeilen zeigen ({count})",
   "compare.enactment_date": "Erlassen",
   "compare.effective_date": "In Kraft",
   "compare.jurisdiction": "Zuständigkeit",

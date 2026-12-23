@@ -1,5 +1,6 @@
 // The filters offered, and the config the filtering engine takes.
-import { FLAG_ORDER, REGION_ORDER, SOURCE_ORDER, TREATY_ORDER, rank } from "./orders.js";
+import { TREATY_ORDER } from "./module.js";
+import { FLAG_ORDER, REGION_ORDER, SOURCE_ORDER, rank } from "./orders.js";
 import { SEARCH_SCOPES } from "./search.js";
 import { bucketYears } from "./term.js";
 

@@ -54,7 +54,10 @@ export function defineI18nCatalog({ env, real, app, ownKeys }) {
     // Keys can also be handed to helpers ("filters.region", hintKey: "filters.treatyHint"…)
     const PREFIXES = "page|lang|search|scope|btn|filters|chip|region|treaty|term|results|table|compare|chart|unit|card|footer|status";
     for (const m of js.matchAll(new RegExp(`["'\`]((?:${PREFIXES})\\.[\\w.]+)["'\`]`, "g"))) {
-      if (!(m[1] in english) && `${m[1]}.one` in english) continue; // a plural base such as "unit.law"
+      if (!(m[1] in english) && `${m[1]}.one` in english) {
+        used.add(`${m[1]}.one`).add(`${m[1]}.other`); // a plural base such as "unit.law"
+        continue;
+      }
       used.add(m[1]);
     }
     const pluralBases = [...js.matchAll(/\bplural\(\s*["'`]([\w.]+)["'`]/g)].map((m) => m[1]);

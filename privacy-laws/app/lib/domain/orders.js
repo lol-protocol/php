@@ -1,8 +1,6 @@
-// The fixed orders of regions, frameworks, sources and flags.
+// The fixed orders of regions, sources and flags.
 
 export const REGION_ORDER = ["europe", "americas", "asia_pacific", "middle_east_africa"];
-
-export const FRAMEWORK_ORDER = ["GDPR", "EU-Adequacy", "CoE-108", "APEC-CBPR"];
 
 export const SOURCE_ORDER = ["verified", "researched", "curated"];
 

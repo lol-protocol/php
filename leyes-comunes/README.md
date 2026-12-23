@@ -67,8 +67,9 @@ corriendo contra el script de su propio proyecto.
 - **`app/` y `api/`**: se sirven como archivos estáticos desde la carpeta de cada proyecto, sin paso de build, así que no
   pueden importar de aquí. Lo que es igual en los dos se edita **una sola vez en `web/`** y `node leyes-comunes/copiar-web.js`
   lo copia a los dos módulos (con `--comprobar`, que corre la CI, falla si una copia no está al día). Un archivo se comparte
-  por estar en `web/`; si deja de ser igual en los dos módulos, se saca de ahí. Lo propio de cada módulo se registra en `hooks`
-  (vista), `CONFIG` (filtros) y las constantes de `api.php`.
+  por estar en `web/`; si deja de ser igual en los dos módulos, se saca de ahí. Lo propio de cada módulo está en
+  `app/lib/domain/module.js` (cómo llama a sus entradas y qué membresías sigue: marcos o tratados), `hooks` (vista), `CONFIG`
+  (filtros) y las constantes de `api.php`. Los textos iguales en los dos están en `translations/<idioma>/common.js`.
 - **`scripts/lib/dataset/`**: quedan las columnas de cada módulo (`constants.js`), las reglas de sus campos (`check-law.js`)
   y envoltorios de pocas líneas. El núcleo está en `js/dataset/`.
 - **`tests/`**: las pruebas que dicen lo mismo en los dos módulos viven una vez en `leyes-comunes/tests/` como

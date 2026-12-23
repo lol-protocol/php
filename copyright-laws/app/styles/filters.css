@@ -311,7 +311,7 @@ label.check .count {
   margin: 0;
 }
 
-/* "Not a party" badges: outlined so they never read as a membership. */
+/* "Does not take part" badges: outlined so they never read as a membership. */
 .badge.badge-outline {
   background-color: transparent;
   color: var(--color-text);
