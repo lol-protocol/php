@@ -56,7 +56,7 @@
    "indice_operabilidad": 3,
    "prioridad_genealogia": 6,
    "excluido_genealogia": false,
-   "comentarios": "Registros parroquiales dispersos; mercado pequeño; diáspora grande en Italia, Grecia y EE. UU; corrupción percibida alta (CPI 42)",
+   "comentarios": "Registros parroquiales dispersos; mercado pequeño; diáspora grande en Italia, Grecia y EE. UU.; corrupción percibida alta (CPI 42)",
    "idiomas": [
     "albanés"
    ],
@@ -65,7 +65,7 @@
    "indice_pos_local": 3,
    "prioridad_pos": 9,
    "excluido_pos": false,
-   "comentarios_pos": "Alfabetización alta"
+   "comentarios_pos": "Alfabetización casi universal"
   },
   {
    "codigo": "DE",
@@ -2994,7 +2994,7 @@
    "indice_operabilidad": 3,
    "prioridad_genealogia": 6,
    "excluido_genealogia": false,
-   "comentarios": "Mercado enorme; registros civiles en proceso de digitalización; regulación de datos (UU PDP) y de plataformas; corrupción alta (índice de Transparencia Internacional por debajo de 35)",
+   "comentarios": "Mercado enorme; registros civiles en proceso de digitalización; regulación de datos (UU PDP) y de plataformas; corrupción percibida alta (CPI 37)",
    "idiomas": [
     "indonesio"
    ],
@@ -6165,7 +6165,7 @@
    "indice_pos_local": 1,
    "prioridad_pos": 1,
    "excluido_pos": true,
-   "comentarios_pos": "IP por inglés (mejor recurso listado). Alfabetización muy baja"
+   "comentarios_pos": "IP por inglés (mejor recurso listado)."
   },
   {
    "codigo": "SE",

@@ -5,6 +5,9 @@ from pruebas.navegador.esperados import plano
 
 def comprobar_carga(pagina, v, e, exigir):
     """La tabla completa, el mapa dibujado, el resumen y las regiones."""
+    exigir(pagina.locator("main #tabla").count() == 1, "la tabla no está dentro de <main>")
+    titulos = pagina.locator("#tabla thead button").all_text_contents()
+    exigir("Democracia (EIU)" in titulos, f"la democracia solo se ve en el mapa: {titulos}")
     total = e["total"]
     exigir(v.filas() == total, f"la tabla tiene {v.filas()} filas, se esperaban {total}")
     exigir(pagina.inner_text("#cuenta") == f"{total} de {total}", f"cuenta: {pagina.inner_text('#cuenta')!r}")
@@ -67,7 +70,10 @@ def comprobar_busqueda_y_region(pagina, v, e, exigir):
     exigir("AD" in v.codigos(), "buscar «catalan» no encuentra Andorra (por su lengua)")
     v.escribir("#buscar", "zzzz")
     exigir(v.filas() == 0, "una búsqueda sin resultados deja filas")
+    exigir(pagina.is_visible("#sin-resultados"), "una búsqueda sin resultados no lo dice")
+    exigir(pagina.get_attribute("#cuenta", "role") == "status", "un lector de pantalla no anuncia la cuenta de países")
     v.escribir("#buscar", "")
+    exigir(not pagina.is_visible("#sin-resultados"), "el aviso de sin resultados se queda al borrar la búsqueda")
 
     v.region("Europa")
     regiones_filas = v.columna(1)
