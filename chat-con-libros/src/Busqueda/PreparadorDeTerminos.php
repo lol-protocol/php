@@ -64,7 +64,7 @@ final class PreparadorDeTerminos
         foreach ($libro->pasajes as $pasaje) {
             foreach ($idioma->formas($pasaje['texto']) as [$palabra, $escrita]) {
                 // En chino y japonés, los pares de caracteres (los de uno solo no dicen nada).
-                if ($idioma->escritura === 'cjk' && mb_strlen($palabra) < 2) {
+                if ($idioma->esCjk() && mb_strlen($palabra) < 2) {
                     continue;
                 }
                 $cuenta[$palabra] = ($cuenta[$palabra] ?? 0) + 1;

@@ -20,9 +20,7 @@ use App\Http\Csrf;
         <?= Csrf::campo() ?>
         <label for="rango_de_edad">Rango de edad de hoy</label>
         <select name="rango_de_edad" id="rango_de_edad">
-            <?php foreach ($rangos as $r): ?>
-                <option value="<?= e($r) ?>" <?= ($_POST['rango_de_edad'] ?? $cliente['rango_de_edad']) === $r ? 'selected' : '' ?>><?= e($r) ?></option>
-            <?php endforeach; ?>
+            <?= opciones(array_combine($rangos, $rangos), $_POST['rango_de_edad'] ?? $cliente['rango_de_edad']) ?>
         </select>
         <p class="nota">Solo hay rangos de adulto: la empresa no atiende a menores. Queda anotado en la auditoría sin ningún dato personal.</p>
         <button type="submit">Guardar</button>

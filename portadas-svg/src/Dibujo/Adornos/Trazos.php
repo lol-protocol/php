@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Adornos;
 
 use PortadasSvg\Apoyo\Numeros;
+use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Dibujo\Svg;
 
 /** Trazos de línea con los que se dibujan los adornos y los motivos: líneas quebradas, círculos y curvas. */
@@ -32,6 +33,12 @@ abstract class Trazos
             'stroke-linejoin' => 'miter',
             'stroke-linecap' => 'square',
         ]);
+    }
+
+    /** Una línea de lado a lado de `$zona`, a la altura `$y`: el filete de un friso. */
+    protected static function horizontal(Rectangulo $zona, float $y, string $color, float $grosor): string
+    {
+        return self::linea([[$zona->x, $y], [$zona->x + $zona->ancho, $y]], $color, $grosor);
     }
 
     protected static function circulo(float $cx, float $cy, float $radio, string $color, float $grosor, bool $relleno = false): string

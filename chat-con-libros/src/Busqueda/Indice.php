@@ -72,6 +72,42 @@ final class Indice
     }
 
     /**
+     * En qué pasajes está una idea (una palabra o cualquiera de sus sinónimos) y cuántas veces, sumando las de todos.
+     *
+     * @param string|list<string> $idea
+     * @return array<int,int> pasaje → veces
+     */
+    private function posteoDeIdea(string|array $idea): array
+    {
+        $terminos = array_values(array_unique((array) $idea));
+        if (count($terminos) === 1) {
+            return $this->posteoDe($terminos[0]);
+        }
+        $junto = [];
+        foreach ($terminos as $t) {
+            foreach ($this->posteoDe($t) as $pasaje => $veces) {
+                $junto[$pasaje] = ($junto[$pasaje] ?? 0) + $veces;
+            }
+        }
+        return $junto;
+    }
+
+    /**
+     * Las ideas de una consulta sin repetir, en orden de aparición.
+     *
+     * @param list<string|list<string>> $ideas
+     * @return list<string|list<string>>
+     */
+    private static function sinRepetir(array $ideas): array
+    {
+        $distintas = [];
+        foreach ($ideas as $idea) {
+            $distintas[implode("\0", (array) $idea)] ??= $idea;
+        }
+        return array_values($distintas);
+    }
+
+    /**
      * El idf de cada término que está en el libro, sin repetir y en orden de aparición.
      *
      * @param list<string> $terminos
@@ -174,15 +210,18 @@ final class Indice
      * que buscar(), pero su puntaje no es un coseno (no sirve para el umbral). Se suma por término, en orden de aparición, como
      * la versión en Java.
      *
-     * @param list<string> $terminos términos ya normalizados
+     * Una palabra y sus sinónimos son una sola idea: cuentan como si fueran la misma palabra. Sumados por separado, ganaría el
+     * pasaje que los trae todos sobre el que trae las demás palabras de la pregunta.
+     *
+     * @param list<string|list<string>> $ideas términos ya normalizados, o listas de términos que dicen lo mismo
      * @return list<array{pasaje:int, puntaje:float}>
      */
-    public function buscarBm25(array $terminos, int $k = 3): array
+    public function buscarBm25(array $ideas, int $k = 3): array
     {
         $n = count($this->largos);
         $puntajes = [];
-        foreach (array_unique($terminos) as $t) {
-            $lista = $this->posteoDe($t);
+        foreach (self::sinRepetir($ideas) as $idea) {
+            $lista = $this->posteoDeIdea($idea);
             if ($lista === []) {
                 continue;
             }
@@ -197,24 +236,25 @@ final class Indice
 
     /**
      * Reordena resultados por cobertura: el puntaje de cada pasaje se multiplica por 1 + $peso × (la parte del idf de los
-     * términos de la consulta que el pasaje contiene). El coseno ya premia las palabras en común, pero no que estén todas.
+     * ideas de la consulta que el pasaje contiene, sea con la palabra o con un sinónimo). El coseno ya premia las palabras en común, pero no que estén todas.
      * Solo lo usa la búsqueda de libro largo (la versión en Java hace lo mismo, en el mismo orden).
      *
      * @param list<array{pasaje:int, puntaje:float}> $resultados
-     * @param list<string> $terminos
+     * @param list<string|list<string>> $ideas ver buscarBm25
      * @return list<array{pasaje:int, puntaje:float}> del mejor al peor, con el puntaje ya ajustado
      */
-    public function reordenarPorCobertura(array $resultados, array $terminos, float $peso): array
+    public function reordenarPorCobertura(array $resultados, array $ideas, float $peso): array
     {
-        $idf = $this->pesosDe($terminos);
+        $donde = array_values(array_filter(array_map($this->posteoDeIdea(...), self::sinRepetir($ideas)), static fn (array $p): bool => $p !== []));
+        $idf = array_map(fn (array $pasajes): float => self::idf(count($this->largos), count($pasajes)), $donde);
         $total = array_sum($idf);
         if ($total <= 0.0 || $peso <= 0.0) {
             return $resultados;
         }
         foreach ($resultados as $i => $r) {
             $dentro = 0.0;
-            foreach ($idf as $t => $valor) {
-                if (isset($this->posteoDe((string) $t)[$r['pasaje']])) {
+            foreach ($idf as $n => $valor) {
+                if (isset($donde[$n][$r['pasaje']])) {
                     $dentro += $valor;
                 }
             }
@@ -224,25 +264,30 @@ final class Indice
     }
 
     /**
-     * Reordena por proximidad: multiplica el puntaje por 1 + peso × k / tramo, con k los términos distintos de la consulta
+     * Reordena por proximidad: multiplica el puntaje por 1 + peso × k / tramo, con k las ideas distintas de la consulta
      * que el pasaje tiene (al menos 2) y tramo la menor cantidad de términos seguidos del pasaje que los contiene a todos.
      * Vale 1 si están pegados y baja si están lejos. Solo lo usa la búsqueda de libro largo (la versión en Java hace lo mismo).
      *
      * @param list<array{pasaje:int, puntaje:float}> $resultados
-     * @param list<string> $terminos
+     * @param list<string|list<string>> $ideas ver buscarBm25
      * @return list<array{pasaje:int, puntaje:float}>
      */
-    public function reordenarPorProximidad(array $resultados, array $terminos, float $peso): array
+    public function reordenarPorProximidad(array $resultados, array $ideas, float $peso): array
     {
         if ($peso <= 0.0) {
             return $resultados;
         }
-        $buscados = array_flip(array_unique($terminos));
+        $buscados = []; // término → su idea
+        foreach ($ideas as $n => $idea) {
+            foreach ((array) $idea as $t) {
+                $buscados[$t] ??= $n;
+            }
+        }
         foreach ($resultados as $i => $r) {
             $puestos = [];
             foreach ($this->datos->terminosDe($r['pasaje']) as $pos => $t) {
                 if (isset($buscados[$t])) {
-                    $puestos[] = [$pos, $t];
+                    $puestos[] = [$pos, $buscados[$t]];
                 }
             }
             $k = count(array_unique(array_column($puestos, 1)));
@@ -255,10 +300,10 @@ final class Indice
     }
 
     /**
-     * La menor cantidad de términos seguidos que contiene las $k palabras distintas de $puestos: una ventana que crece por
+     * La menor cantidad de términos seguidos que contiene las $k ideas distintas de $puestos: una ventana que crece por
      * la derecha y, mientras las tenga todas, se achica por la izquierda.
      *
-     * @param list<array{0:int, 1:string}> $puestos la posición y la palabra de cada aparición, en orden
+     * @param list<array{0:int, 1:int}> $puestos la posición y la idea de cada aparición, en orden
      */
     private static function tramoMinimo(array $puestos, int $k): int
     {
@@ -266,9 +311,9 @@ final class Indice
         $distintas = 0;
         $minimo = PHP_INT_MAX;
         $izquierda = 0;
-        foreach ($puestos as [$posicion, $palabra]) {
-            $cuenta[$palabra] = ($cuenta[$palabra] ?? 0) + 1;
-            if ($cuenta[$palabra] === 1) {
+        foreach ($puestos as [$posicion, $idea]) {
+            $cuenta[$idea] = ($cuenta[$idea] ?? 0) + 1;
+            if ($cuenta[$idea] === 1) {
                 $distintas++;
             }
             while ($distintas === $k) {

@@ -15,10 +15,13 @@ final class BuscadorDePasajes
 {
     /**
      * En la búsqueda de libro largo, cuánto pesa que el pasaje traiga todas las palabras de la pregunta (ver
-     * Indice::reordenarPorCobertura). Con 4 el capítulo a la primera pasó de 59 % a 75 % en las preguntas generadas con ruido;
-     * con 8 y 16, a 77 % y 78 %: se deja en 4 porque con las preguntas escritas a mano no se nota y no conviene pasarse.
+     * Indice::reordenarPorCobertura). Con más de 12 ya casi no sube; con menos, un pasaje que repite una palabra le gana al que
+     * las trae todas. Las medidas, en docs/medicion.md («Una idea, un voto»).
      */
-    private const PESO_COBERTURA = 4.0;
+    public const PESO_COBERTURA = 12.0;
+
+    /** El de chino y japonés: los pares de caracteres se solapan, cuentan varias veces lo mismo, y con 12 empeora un poco. */
+    public const PESO_COBERTURA_CJK = 4.0;
 
     /** Cuántos de los mejores resultados se reordenan por cobertura (con 15, 30 o 60 el resultado fue el mismo). */
     private const CANDIDATOS = 30;
@@ -45,22 +48,25 @@ final class BuscadorDePasajes
         private readonly int $pasajesParaCapitulo,
         private readonly float $pesoProximidad = 0.0,
         private readonly bool $bm25 = false,
+        private readonly float $pesoCobertura = self::PESO_COBERTURA,
     ) {
     }
 
     /**
-     * Los pasajes que más se parecen a los términos, del más parecido al menos, y solo los que pasan el umbral.
+     * Los pasajes que más se parecen a la pregunta, del más parecido al menos, y solo los que pasan el umbral.
      *
-     * @param list<string> $terminos
+     * @param list<string|list<string>> $ideas los términos de la pregunta; uno con sinónimos, como lista (ver Indice::buscarBm25)
+     * @param list<string>|null $terminos los de la pregunta con sus repeticiones, para el coseno; sin decirlos, los de las ideas
      * @return list<Cita>
      */
-    public function buscar(array $terminos, int $max): array
+    public function buscar(array $ideas, int $max, ?array $terminos = null): array
     {
+        $terminos ??= self::terminosDe($ideas);
         if ($this->indiceTexto !== null) {
-            return $this->enDosPasos($this->indiceTexto, $terminos, $max);
+            return $this->enDosPasos($this->indiceTexto, $ideas, $terminos, $max);
         }
         if ($this->bm25) {
-            return $this->porBm25($terminos, $max);
+            return $this->porBm25($ideas, $terminos, $max);
         }
         $pasajes = [];
         foreach ($this->indice->buscar($terminos, $max) as $r) {
@@ -76,14 +82,15 @@ final class BuscadorDePasajes
      * Búsqueda por párrafos con BM25: se ordena por BM25 y cada pasaje tiene que pasar el umbral con su coseno (el que se
      * cita es el coseno, que sí está acotado: BM25 solo ordena).
      *
-     * @param list<string> $terminos
+     * @param list<string|list<string>> $ideas
+     * @param list<string> $terminos los de todas las ideas, para el coseno
      * @return list<Cita>
      */
-    private function porBm25(array $terminos, int $max): array
+    private function porBm25(array $ideas, array $terminos, int $max): array
     {
         $coseno = $this->indice->cosenos($terminos);
         $pasajes = [];
-        foreach ($this->indice->buscarBm25($terminos, count($this->unidades)) as $r) {
+        foreach ($this->indice->buscarBm25($ideas, count($this->unidades)) as $r) {
             if (count($pasajes) >= $max) {
                 break;
             }
@@ -99,23 +106,24 @@ final class BuscadorDePasajes
      * uno de los $max primeros, el pasaje que más se parece a la pregunta por su texto solo. Los títulos de capítulo suelen
      * resumirlo, así que sirven para elegirlo, pero no para elegir una frase dentro de él.
      *
-     * @param list<string> $terminos
+     * @param list<string|list<string>> $ideas
+     * @param list<string> $terminos los de todas las ideas, para el coseno
      * @return list<Cita>
      */
-    private function enDosPasos(Indice $indiceTexto, array $terminos, int $max): array
+    private function enDosPasos(Indice $indiceTexto, array $ideas, array $terminos, int $max): array
     {
         // El umbral para callar mira el coseno puro, antes de reordenar.
         $cosenos = $this->indice->cosenos($terminos);
         if ($cosenos === [] || max($cosenos) < $this->umbral) {
             return [];
         }
-        $candidatos = $this->candidatos($this->indice, $terminos, max($this->pasajesParaCapitulo, self::CANDIDATOS));
-        $mejores = array_slice($this->reordenar($this->indice, $candidatos, $terminos), 0, $this->pasajesParaCapitulo);
+        $candidatos = $this->candidatos($this->indice, $ideas, max($this->pasajesParaCapitulo, self::CANDIDATOS));
+        $mejores = array_slice($this->reordenar($this->indice, $candidatos, $ideas), 0, $this->pasajesParaCapitulo);
 
-        $porTexto = $this->candidatos($indiceTexto, $terminos, count($this->unidades));
+        $porTexto = $this->candidatos($indiceTexto, $ideas, count($this->unidades));
         $corte = self::CANDIDATOS * 3;
         $porTexto = array_merge(
-            $this->reordenar($indiceTexto, array_slice($porTexto, 0, $corte), $terminos),
+            $this->reordenar($indiceTexto, array_slice($porTexto, 0, $corte), $ideas),
             array_slice($porTexto, $corte),
         );
         $pasajes = [];
@@ -132,25 +140,25 @@ final class BuscadorDePasajes
     /**
      * Los $k pasajes que más se parecen a los términos en un índice, por BM25 o por coseno.
      *
-     * @param list<string> $terminos
+     * @param list<string|list<string>> $ideas
      * @return list<array{pasaje:int, puntaje:float}>
      */
-    private function candidatos(Indice $indice, array $terminos, int $k): array
+    private function candidatos(Indice $indice, array $ideas, int $k): array
     {
-        return $this->bm25 ? $indice->buscarBm25($terminos, $k) : $indice->buscar($terminos, $k);
+        return $this->bm25 ? $indice->buscarBm25($ideas, $k) : $indice->buscar(self::terminosDe($ideas), $k);
     }
 
     /**
      * Los candidatos reordenados por cobertura y después por proximidad.
      *
      * @param list<array{pasaje:int, puntaje:float}> $candidatos
-     * @param list<string> $terminos
+     * @param list<string|list<string>> $ideas
      * @return list<array{pasaje:int, puntaje:float}>
      */
-    private function reordenar(Indice $indice, array $candidatos, array $terminos): array
+    private function reordenar(Indice $indice, array $candidatos, array $ideas): array
     {
-        $porCobertura = $indice->reordenarPorCobertura($candidatos, $terminos, self::PESO_COBERTURA);
-        return $indice->reordenarPorProximidad($porCobertura, $terminos, $this->pesoProximidad);
+        $porCobertura = $indice->reordenarPorCobertura($candidatos, $ideas, $this->pesoCobertura);
+        return $indice->reordenarPorProximidad($porCobertura, $ideas, $this->pesoProximidad);
     }
 
     /**
@@ -191,5 +199,14 @@ final class BuscadorDePasajes
     private function resultado(int $i, float $puntaje): array
     {
         return ['capitulo' => $this->unidades[$i]['capitulo'], 'texto' => $this->unidades[$i]['texto'], 'puntaje' => $puntaje];
+    }
+
+    /**
+     * @param list<string|list<string>> $ideas
+     * @return list<string> los términos de todas, seguidos
+     */
+    private static function terminosDe(array $ideas): array
+    {
+        return array_merge(...array_map(static fn (string|array $idea): array => (array) $idea, $ideas));
     }
 }

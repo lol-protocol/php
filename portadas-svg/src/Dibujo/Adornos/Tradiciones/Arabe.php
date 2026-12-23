@@ -10,15 +10,14 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición árabe: la estrella de ocho puntas (dos cuadrados cruzados) de la geometría islámica. */
 final class Arabe extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
         $cy = $zona->y + $zona->alto / 2;
         $r = $zona->alto / 2;
 
         // Estrellas unidas por rombos pequeños, entre dos filetes.
-        $svg = self::linea([[$zona->x, $zona->y], [$zona->x + $zona->ancho, $zona->y]], $color, $grosor)
-            . self::linea([[$zona->x, $zona->y + $zona->alto], [$zona->x + $zona->ancho, $zona->y + $zona->alto]], $color, $grosor);
+        $svg = self::horizontal($zona, $zona->y, $color, $grosor)
+            . self::horizontal($zona, $zona->y + $zona->alto, $color, $grosor);
 
         $fin = $zona->x + $zona->ancho;
 

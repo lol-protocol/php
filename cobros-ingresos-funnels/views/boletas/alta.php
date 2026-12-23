@@ -26,11 +26,7 @@ $vencimientoDefault = date('Y-m-d', strtotime('+30 days'));
         <label for="cliente_id">Cliente</label>
         <select name="cliente_id" id="cliente_id" required>
             <option value="">Seleccioná un cliente...</option>
-            <?php foreach ($clientes as $c): ?>
-                <option value="<?= (int) $c['id'] ?>" <?= (string) ($valores['cliente_id'] ?? '') === (string) $c['id'] ? 'selected' : '' ?>>
-                    <?= e($c['nombre']) ?> (<?= e($c['email']) ?>)
-                </option>
-            <?php endforeach; ?>
+            <?= opciones(opciones_de_clientes($clientes), $valores['cliente_id'] ?? null) ?>
         </select>
         <?php if ($clientesTruncados): ?>
             <p class="nota">Se muestran los primeros <?= ClienteRepository::LIMITE_SELECTOR ?> clientes por nombre. Para cargar una boleta a otro, buscalo en <a href="?page=clientes">Clientes</a> y usá «Nueva boleta» desde su ficha.</p>

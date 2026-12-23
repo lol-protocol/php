@@ -58,7 +58,13 @@ abstract class Adorno extends Trazos
      * Franja que llena `zona` repitiendo un módulo. Devuelve '' si este adorno no tiene friso: la plantilla
      * pone entonces su adorno de siempre.
      */
-    abstract public function friso(Rectangulo $zona, string $color): string;
+    public function friso(Rectangulo $zona, string $color): string
+    {
+        return $this->trazarFriso($zona, $color, self::grosor($zona->alto));
+    }
+
+    /** El friso de cada tradición, con el grosor de línea que sale del alto de la zona. */
+    abstract protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string;
 
     /**
      * Dibujo centrado en (cx, cy) que cabe en un cuadrado de `2 × $radio` mm de lado. El grosor de la línea

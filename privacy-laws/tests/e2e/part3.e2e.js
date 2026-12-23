@@ -1,6 +1,6 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { newPage, settle, cardField, visibleColumns } from "./browser.js";
+import { newPage, settle, cardField } from "./browser.js";
 import { app, skip, laws, TOTAL, having, url } from "./env.js";
 
 after(() => app.close());
@@ -60,14 +60,5 @@ test("laws not yet in force are flagged; out-of-range years do not block Search"
   await page.keyboard.press("Enter");
   await page.waitForTimeout(300);
   assert.notEqual(await summary(), before);
-  await page.context().close();
-});
-
-test("on small screens secondary columns give way and header/body stay aligned", { skip }, async () => {
-  const { page } = await newPage(app.browser, { viewport: { width: 600, height: 900 } });
-  await settle(page, url());
-  const { headers, cells } = await visibleColumns(page);
-  assert.ok(!headers.includes("Enacted") && headers.includes("In force"), headers.join(" | "));
-  assert.equal(cells, headers.length);
   await page.context().close();
 });

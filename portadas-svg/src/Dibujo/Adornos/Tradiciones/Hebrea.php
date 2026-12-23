@@ -10,9 +10,8 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición hebrea: granadas con su corona en el friso, y doce piedras en círculo en el emblema. */
 final class Hebrea extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
         $h = $zona->alto;
         $y = $zona->y;
         $fin = $zona->x + $zona->ancho;

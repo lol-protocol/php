@@ -24,6 +24,9 @@ final class Idioma
     /** El idioma de los textos cuando no se sabe cuál es el de la persona (el de la mayoría de los libros del repositorio). */
     public const PREDETERMINADO = 'es';
 
+    /** Una corrida de letras, marcas y cifras. */
+    public const PALABRA = '/[\p{L}\p{M}\p{N}]+/u';
+
     /** Cuántas formas escritas se recuerdan como máximo (un libro tiene unas decenas de miles distintas). */
     private const MAX_NORMALIZADAS = 200000;
 
@@ -124,6 +127,18 @@ final class Idioma
 
     // ---- texto ------------------------------------------------------------------------------
 
+    /** Si se escribe sin espacios (chino y japonés): se busca por caracteres y pares de caracteres, y todo «corto» mide menos. */
+    public function esCjk(): bool
+    {
+        return $this->escritura === 'cjk';
+    }
+
+    /** Lo que separa dos palabras u oraciones: un espacio, o nada en chino y japonés. */
+    public function espacio(): string
+    {
+        return $this->esCjk() ? '' : ' ';
+    }
+
     /** Minúsculas y sin marcas (ver Plegado). */
     public function normalizar(string $texto): string
     {
@@ -153,10 +168,10 @@ final class Idioma
         if (count($this->normalizadas) > self::MAX_NORMALIZADAS || count($this->raices) > self::MAX_NORMALIZADAS || count($this->cjk) > self::MAX_NORMALIZADAS) {
             $this->normalizadas = $this->raices = $this->cjk = [];
         }
-        preg_match_all('/[\p{L}\p{M}\p{N}]+/u', mb_strtolower($texto, 'UTF-8'), $m);
+        preg_match_all(self::PALABRA, mb_strtolower($texto, 'UTF-8'), $m);
         $formas = [];
         foreach ($m[0] as $escrita) {
-            if ($this->escritura === 'cjk') {
+            if ($this->esCjk()) {
                 // Las ventanas de un libro largo se solapan: la misma corrida de caracteres sale varias veces, y se parte una sola.
                 // Se recuerda como una sola cadena: en arrays, los de un libro largo ocupaban decenas de MB.
                 $juntos = $this->cjk[$escrita] ??= implode("\t", $this->terminosCjk($this->normalizar($escrita)));
@@ -209,7 +224,7 @@ final class Idioma
      */
     public function raiz(string $palabra): string
     {
-        return $this->escritura === 'cjk' ? $palabra : ($this->raices[$palabra] ??= $this->raiz->de($palabra));
+        return $this->esCjk() ? $palabra : ($this->raices[$palabra] ??= $this->raiz->de($palabra));
     }
 
     // ---- preguntas y respuestas ---------------------------------------------------------------
@@ -265,7 +280,7 @@ final class Idioma
     /** Lo que separa los elementos de una lista en este idioma: «, » (sin espacio en chino y japonés). */
     public function coma(): string
     {
-        return $this->mensaje('separador') . ($this->escritura === 'cjk' ? '' : ' ');
+        return $this->mensaje('separador') . $this->espacio();
     }
 
     /**
@@ -279,7 +294,7 @@ final class Idioma
         if ($elementos === []) {
             return $ultimo ?? '';
         }
-        $espacio = $this->escritura === 'cjk' ? '' : ' ';
+        $espacio = $this->espacio();
         return implode($this->coma(), $elementos) . $espacio . $this->mensaje('y') . $espacio . $ultimo;
     }
 

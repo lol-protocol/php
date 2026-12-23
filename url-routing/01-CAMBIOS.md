@@ -245,3 +245,8 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 🧰 `Consola::cuantos()` para los plurales de cinco avisos de `bin/`, `Listo::noListo()` para los tres 503 de `/ready` y un `repo()` en `OrderController`.
 - 📝 `Sesion/Ciclo::isValid()` decía que ni una prueba la llamaba: la llama `SessionManagerTest`.
 - 🧪 Las mismas 167 páginas que en la pasada anterior dicen lo mismo que en `master`, y los 48 usos de `bin/` comparados, también. Dos pruebas nuevas.
+
+## 🗄️ Lo prescindible pasa a `_Garbage/`
+- 📦 `PersonaCli`, `AssetOptimizer` (con `Assets/`), `Benchmark` (con `Medicion/`) y `RequestValidator` con su prueba: 745 líneas de código y 103 de pruebas que nada usaba. Lo pidió la persona. Qué era cada cosa y cómo reactivarla, en `_Garbage/README.md`.
+- 🧹 Con ellas salen sus dos variables de `.env.example`, su excepción de `phpstan.neon.dist` y sus menciones en la documentación. `Carpetas::publica()` queda `@deprecated`.
+- ➖ Se quedan en `src/` el monitoreo (`APM`) y `QueryCache`: podrían servir.

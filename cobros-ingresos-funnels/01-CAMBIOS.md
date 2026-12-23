@@ -262,6 +262,9 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
   base lo rechazaba. Ahora el formulario vuelve con el mensaje, el desplegable no lo ofrece y no cuenta para el aviso de «hay
   más clientes de los que se muestran».
 
+## Menos repetición en las vistas (23-dic-2026)
+- ♻️ Los desplegables salen de `opciones()` (y `opciones_de_clientes()`), y el enlace «Exportar CSV» de `enlace_csv()`. El HTML no cambia.
+
 ## Una boleta no puede nacer pagada (23-dic-2026)
 - 🐛 Se admitía una boleta de `0,01` o menos (en dinares, desde `0,001`), que por la regla del centavo quedaba «pagada» sin
   ningún pago. Ahora tiene que ser mayor que `0,01`, en el servidor y en el `min` del formulario. Decisión de la persona.
@@ -287,3 +290,9 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	`cambio_de_tasa()` y `cotizacion_de_tasa()` en las vistas.
 - 🏷️ Nombres: los cuatro `ListadoDe…` usan `pagina()` y `exportar()` (antes también `listado()`, `todas()` y `todos()`); `$amount`, `$row` y
 	`$rows` pasan a `$monto`, `$fila` y `$filas`.
+
+## La devolución de una nota pasa a Operaciones (23-dic-2026)
+- ♻️ `NotasCreditoController` (125 → 93): registrar la devolución y auditarla pasa a `Operaciones/DevolucionDeNota`, como las demás
+	escrituras. La nota se vuelve a leer dentro de la transacción: si el cliente se anonimizó mientras el formulario se enviaba, la
+	auditoría no lleva su nombre.
+- 🧪 Dos devoluciones simultáneas de la misma nota se auditan una sola vez (`ConcurrenciaTest`), y la operación tiene sus pruebas.

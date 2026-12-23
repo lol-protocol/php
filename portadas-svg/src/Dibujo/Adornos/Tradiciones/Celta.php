@@ -10,9 +10,8 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición celta: parejas de espirales en el friso, y el triskel (tres espirales) en el emblema. */
 final class Celta extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
         $cy = $zona->y + $zona->alto / 2;
 
         return self::repetir($zona, $zona->alto * 4, static function (float $x, float $ancho) use ($zona, $cy, $color, $grosor): string {

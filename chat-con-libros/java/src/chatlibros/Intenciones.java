@@ -1,21 +1,17 @@
 package chatlibros;
 
-import java.util.regex.Pattern;
-
 /** Port de src/Texto/Intenciones.php: qué se le está diciendo al libro, según las frases del perfil del idioma. */
 final class Intenciones {
-    private static final Pattern NO_LETRAS = Pattern.compile("[^\\p{L}\\p{M}\\p{N}]+");
-
     private Intenciones() {
     }
 
     /** «saludo», «ayuda», «autor», «titulo» o «resumen» si la pregunta se contesta con reglas; si no, null. */
     static String de(Idioma idioma, String pregunta) {
-        String q = NO_LETRAS.matcher(idioma.normalizar(pregunta)).replaceAll(" ").trim();
+        String q = Idioma.NO_LETRAS.matcher(idioma.normalizar(pregunta)).replaceAll(" ").trim();
         if (q.isEmpty()) {
             return null;
         }
-        boolean cjk = idioma.escritura().equals("cjk");
+        boolean cjk = idioma.esCjk();
         String texto = cjk ? q.replace(" ", "") : " " + q + " ";
         if (coincide(idioma, "intencion.saludo.inicio", true, texto, cjk)) {
             return "saludo";
