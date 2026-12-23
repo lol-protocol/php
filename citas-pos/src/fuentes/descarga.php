@@ -13,6 +13,9 @@ const AGENTE_DE_DESCARGA = 'citas-pos-verificacion/1.0 (comprobacion de citas; r
 /** Más que esto no se espera entre dos intentos, aunque el sitio pida más en Retry-After. */
 const ESPERA_MAXIMA_ENTRE_INTENTOS = 120;
 
+/** Cuántas redirecciones se siguen antes de rendirse. */
+const REDIRECCIONES_MAXIMAS = 5;
+
 /** El sitio respondió con el desafío de un servicio anti-bots (Cloudflare): no se reintenta ni se esquiva. */
 final class BloqueoAntibotsException extends RuntimeException
 {
@@ -77,18 +80,63 @@ function esUrlPermitida(string $url): bool
         || $esquema === 'http' && in_array($host, ['127.0.0.1', 'localhost'], true);
 }
 
-/** @return array{int, array<string, string>, string} estado (0 si no hubo respuesta), cabeceras y cuerpo */
+/** La url absoluta a la que apunta la cabecera Location de una respuesta a $actual (absoluta, //host, /ruta o relativa). */
+function resolverRedireccion(string $actual, string $location): string
+{
+    if (preg_match('#^[a-z][a-z0-9+.-]*:#i', $location) === 1) {
+        return $location;
+    }
+    $esquema = (string) parse_url($actual, PHP_URL_SCHEME);
+    $puerto = parse_url($actual, PHP_URL_PORT);
+    $origen = $esquema . '://' . parse_url($actual, PHP_URL_HOST) . ($puerto !== null ? ":$puerto" : '');
+    if (str_starts_with($location, '//')) {
+        return $esquema . ':' . $location;
+    }
+    if (str_starts_with($location, '/')) {
+        return $origen . $location;
+    }
+    $ruta = (string) parse_url($actual, PHP_URL_PATH);
+    $ruta = $ruta === '' ? '/' : $ruta;
+    return $origen . substr($ruta, 0, (int) strrpos($ruta, '/') + 1) . $location;
+}
+
+/** ¿Se puede seguir una redirección de $actual a $destino? Debe ser una url permitida y no bajar de https a http. */
+function redireccionPermitida(string $actual, string $destino): bool
+{
+    return esUrlPermitida($destino)
+        && !(parse_url($actual, PHP_URL_SCHEME) === 'https' && parse_url($destino, PHP_URL_SCHEME) !== 'https');
+}
+
+/**
+ * Pide una url y sigue sus redirecciones a mano, comprobando cada destino: PHP las seguiría a cualquier host y a http://.
+ *
+ * @return array{int, array<string, string>, string} estado (0 si no hubo respuesta), cabeceras y cuerpo
+ * @throws RuntimeException si redirige a una url no permitida o hay demasiadas redirecciones
+ */
 function pedirUrl(string $url): array
 {
     $contexto = stream_context_create(['http' => [
         'method' => 'GET', 'header' => "User-Agent: " . AGENTE_DE_DESCARGA . "\r\nAccept: text/plain, text/html, application/json\r\n",
-        'timeout' => 60, 'ignore_errors' => true, 'follow_location' => 1, 'max_redirects' => 5,
+        'timeout' => 60, 'ignore_errors' => true, 'follow_location' => 0,
     ]]);
-    $cuerpo = @file_get_contents($url, false, $contexto);
-    // PHP 8.4 añade http_get_last_response_headers() y 8.5 da por obsoleta la variable local $http_response_header.
-    $lineas = function_exists('http_get_last_response_headers') ? http_get_last_response_headers() : ($http_response_header ?? []);
-    [$estado, $cabeceras] = leerCabeceras($lineas ?? []);
-    return [$estado, $cabeceras, $cuerpo === false ? '' : $cuerpo];
+    $actual = $url;
+    for ($redirecciones = 0;; $redirecciones++) {
+        $cuerpo = @file_get_contents($actual, false, $contexto);
+        // PHP 8.4 añade http_get_last_response_headers() y 8.5 da por obsoleta la variable local $http_response_header.
+        $lineas = function_exists('http_get_last_response_headers') ? http_get_last_response_headers() : ($http_response_header ?? []);
+        [$estado, $cabeceras] = leerCabeceras($lineas ?? []);
+        if (!in_array($estado, [301, 302, 303, 307, 308], true) || !isset($cabeceras['location'])) {
+            return [$estado, $cabeceras, $cuerpo === false ? '' : $cuerpo];
+        }
+        if ($redirecciones >= REDIRECCIONES_MAXIMAS) {
+            throw new RuntimeException("$url: más de " . REDIRECCIONES_MAXIMAS . ' redirecciones.');
+        }
+        $destino = resolverRedireccion($actual, $cabeceras['location']);
+        if (!redireccionPermitida($actual, $destino)) {
+            throw new RuntimeException("$url redirige a una url no permitida (solo https://, sin bajar de https a http): $destino");
+        }
+        $actual = $destino;
+    }
 }
 
 /**
