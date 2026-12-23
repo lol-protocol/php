@@ -70,8 +70,26 @@ jobs:
       # Un nginx preinstalado/arrancado en el runner ocuparia el puerto 80. El puerto 53 ya no
       # importa: el test de named real escucha en uno alto (tools.bats), asi que tampoco hay que
       # parar systemd-resolved y dejar al runner sin DNS.
-      - name: Stop preinstalled services (nginx, apache)
-        run: sudo systemctl stop nginx apache2 2>/dev/null || true
+      #
+      # A veces el runner llega con otro proceso en el 443 y nginx no arranca («Address already in use»:
+      # paso el 21 y el 23 dic 2026 en tres ramas). Se dice quien es, para saberlo la proxima vez, y se
+      # cierra: el runner es desechable. Si el puerto sigue ocupado, falla aqui y no a mitad de las pruebas.
+      - name: Stop preinstalled services and free ports 80 and 443
+        run: |
+          sudo systemctl stop nginx apache2 2>/dev/null || true
+          for puerto in 80 443; do
+            for _ in 1 2 3 4 5; do
+              ocupa=$(sudo ss -Hltnp "sport = :$puerto")
+              [ -n "$ocupa" ] || continue 2
+              echo "::warning::el puerto $puerto estaba ocupado: $(tr -s ' \n' ' ' <<< "$ocupa")"
+              grep -oP 'pid=\K[0-9]+' <<< "$ocupa" | sort -u | xargs -r sudo kill || true
+              sleep 1
+            done
+            if sudo ss -Hltnp "sport = :$puerto" | grep .; then
+              echo "::error::el puerto $puerto sigue ocupado"
+              exit 1
+            fi
+          done
 
       # Un test saltado (herramienta ausente, puerto 80 ocupado, no root) saldria en
       # verde sin probar nada: aqui un skip o menos de 25 tests ejecutados es un fallo.
