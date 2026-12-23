@@ -9,6 +9,7 @@ namespace DefamatoryContentReview\Report;
  * mismos métodos de siempre, delegando ahí.
  *
  * @phpstan-import-type FlaggedEntry from FlaggedTermCollection
+ * @phpstan-import-type TermInput from FlaggedTermCollection
  */
 class ValidationResult
 {
@@ -33,7 +34,7 @@ class ValidationResult
     public function isValid(): bool { return $this->isValid; }
     public function setValid(bool $valid): self { $this->isValid = $valid; return $this; }
 
-    /** @param array<string,mixed> $term */ public function addFlaggedTerm(array $term): self { $this->terms->add($term); return $this; }
+    /** @param TermInput $term */ public function addFlaggedTerm(array $term): self { $this->terms->add($term); return $this; }
 
     /** @return array<int,FlaggedEntry> */ public function getFlaggedTerms(): array { return $this->terms->all(); }
     /** @return array<int,string> */ public function getFlaggedCategories(): array { return $this->terms->categories(); }
