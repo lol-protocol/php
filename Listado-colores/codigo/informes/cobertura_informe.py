@@ -40,7 +40,7 @@ def informe(idiomas, anotada, lexico, categorias, conceptos, hex_concepto):
         "",
         "## Conceptos del léxico sin lema",
         "",
-        "El generador solo exige lema en los 30 idiomas para los 11 conceptos básicos; el resto puede faltar. Los huecos que quedan son "
+        f"El generador solo exige lema en los {len(idiomas)} idiomas para los 11 conceptos básicos; el resto puede faltar. Los huecos que quedan son "
         "conceptos sin una palabra de uso corriente en ese idioma, o cuya única candidata repetiría el lema de otro concepto: no se inventan.",
         "",
     ]
