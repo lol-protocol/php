@@ -10,6 +10,14 @@ Cuándo subir cada número es decisión de quien cambia los datos; el generador 
 
 Cada entrada empieza por `## X.Y.Z - AAAA-MM-DD`, va de la más reciente a la más antigua y dice qué cambió. `generar-tabla.py` comprueba el formato.
 
+## 3.0.0 - 2026-12-23
+
+Quita el registro de la revisión por hablantes nativos, que no se hará (mayor: un lector que usaba esos archivos deja de encontrarlos). Los demás CSV y los exportes no cambian.
+
+- **`datos/revisiones.csv` (vacío), `generado/revisiones.md` y la opción `--visor`** pasan a `_Garbage/`, con su código, su plantilla y sus pruebas.
+- `cobertura.md` ya no remite a `revisiones.csv`.
+- `NOMBRES_UPOS` y `CONTAN`, sin uso desde la 2.0.0, pasan también a `_Garbage/`.
+
 ## 2.1.0 - 2026-11-12
 
 Llena huecos del léxico (menor: filas nuevas en `lexico-basico.csv`); no cambia la estructura de ningún CSV.
