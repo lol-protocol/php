@@ -9,6 +9,8 @@ use PhoneDirectory\Privacy;
 /** Search by the sound of the surname, and the keys it relies on. */
 class PhoneDirectoryDatabaseSurnameSoundTest extends PhoneDirectoryDatabaseCase
 {
+    use TestDatabases;
+
     private function surnames(array $entries): array
     {
         $names = array_map(fn($e) => $e->getFormattedName(), $entries);
@@ -54,18 +56,7 @@ class PhoneDirectoryDatabaseSurnameSoundTest extends PhoneDirectoryDatabaseCase
     {
         $file = tempnam(sys_get_temp_dir(), 'phonedir_');
         try {
-            $legacy = new \PDO("sqlite:{$file}");
-            $legacy->exec('CREATE TABLE phone_directory (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                full_name TEXT NOT NULL,
-                street TEXT NOT NULL,
-                phone_number TEXT,
-                record_date DATETIME DEFAULT CURRENT_TIMESTAMP,
-                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-                updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
-            )');
-            $legacy->exec("INSERT INTO phone_directory (full_name, street) VALUES ('John Smyth', '123 Main Street')");
-            $legacy = null;
+            self::createLegacyDatabase($file, 'John Smyth');
 
             $database = new PhoneDirectoryPDODatabase("sqlite:{$file}", privacy: Privacy::forOwner());
             $database->createTable();

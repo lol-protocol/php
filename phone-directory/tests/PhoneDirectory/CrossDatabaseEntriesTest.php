@@ -15,7 +15,7 @@ class CrossDatabaseEntriesTest extends CrossDatabaseCase
     #[DataProvider('databases')]
     public function testEntryRoundTripWithHistoricalDate(string $dsn, ?string $user, ?string $password): void
     {
-        $this->rawConnection($dsn, $user, $password);
+        self::emptyDatabase($dsn, $user, $password);
         $database = new PhoneDirectoryPDODatabase($dsn, $user, $password, Privacy::forOwner());
         $database->createTable();
         $database->createTable();
@@ -56,7 +56,7 @@ class CrossDatabaseEntriesTest extends CrossDatabaseCase
     #[DataProvider('databases')]
     public function testJuridicalEntityRoundTrip(string $dsn, ?string $user, ?string $password): void
     {
-        $this->rawConnection($dsn, $user, $password);
+        self::emptyDatabase($dsn, $user, $password);
         $database = new JuridicalEntityPDODatabase($dsn, $user, $password);
         $database->createTable();
         $database->createTable();

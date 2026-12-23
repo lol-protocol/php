@@ -17,6 +17,7 @@ class MultiLanguagePhoneDirectoryParser
 {
     use InputValidator;
     use ParserSource;
+    /** @use BatchedEntries<ParsedEntry> */
     use BatchedEntries;
     /** @use ParseResults<ParsedEntry, ParseError> */
     use ParseResults {

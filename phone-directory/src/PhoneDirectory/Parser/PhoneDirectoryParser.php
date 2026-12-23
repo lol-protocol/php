@@ -13,6 +13,7 @@ class PhoneDirectoryParser
 {
     use InputValidator;
     use ParserSource;
+    /** @use BatchedEntries<PhoneDirectoryEntry> */
     use BatchedEntries;
     /** @use ParseResults<PhoneDirectoryEntry, ParseError> */
     use ParseResults;

@@ -10,20 +10,13 @@ class MultiLanguagePhoneDirectoryParserBusinessTest extends MultiLanguagePhoneDi
     /** A person who lives on "Bank Street" or "Calle del Banco" is still a person: the street says where, not what. */
     public function testABusinessWordInTheStreetLineDoesNotMakeAPersonABusiness(): void
     {
-        $cases = [
+        $this->assertEachIsOne('natural', [
             ['en', "SMITH, John\n12 Bank Street\n555-123-4567"],
             ['en', "SMITH, John\n3 Hospital Road\n555-123-4568"],
             ['es', "GARCÍA LÓPEZ, José\nCalle del Banco 4\n555-123-4569"],
             ['es', "GARCÍA LÓPEZ, José\nCalle Hospital 4\n555-123-4570"],
             ['it', "ROSSI, Mario\nVia della Farmacia 3\n555-123-4571"],
-        ];
-
-        foreach ($cases as [$language, $content]) {
-            $entries = $this->parser->parseContent($content, $language);
-
-            $this->assertCount(1, $entries, $content);
-            $this->assertSame('natural', $entries[0]['type'], $content);
-        }
+        ]);
     }
 
     /** A line of text that is neither street nor phone can still say what the business is. */
