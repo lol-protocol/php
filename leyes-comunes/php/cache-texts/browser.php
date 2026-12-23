@@ -44,39 +44,12 @@ function renderWithBrowser(string $url, int $timeout): ?string
     $profile = sys_get_temp_dir() . '/laws-browser-' . bin2hex(random_bytes(6));
     $command = [$browser, str_ends_with($browser, 'chrome-headless-shell') ? '--headless' : '--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--no-first-run',
         '--disable-extensions', '--window-size=1280,40000', '--user-data-dir=' . $profile, '--virtual-time-budget=' . (max(5, $timeout) * 1000), '--dump-dom', $url];
-    $process = @proc_open($command, [0 => ['file', '/dev/null', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
-    if (!is_resource($process)) {
-        return null;
-    }
-    stream_set_blocking($pipes[1], false);
-    stream_set_blocking($pipes[2], false);
-    $html = '';
-    $deadline = microtime(true) + max(30, $timeout * 2);
-    $finished = false;
-    while (microtime(true) < $deadline) {
-        $html .= (string) stream_get_contents($pipes[1]);
-        stream_get_contents($pipes[2]);
-        if (!proc_get_status($process)['running']) {
-            $html .= (string) stream_get_contents($pipes[1]);
-            $finished = true;
-            break;
-        }
-        if (strlen($html) > 4 * MAX_DOWNLOAD_BYTES) {
-            break;
-        }
-        usleep(50_000);
-    }
-    if (!$finished) {
-        proc_terminate($process, 9);
-    }
-    fclose($pipes[1]);
-    fclose($pipes[2]);
-    proc_close($process);
+    $html = trim(runProgram($command, max(30, $timeout * 2))['output'] ?? '');
     if (is_dir($profile)) {
         foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($profile, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST) as $item) {
             $item->isDir() && !$item->isLink() ? @rmdir($item->getPathname()) : @unlink($item->getPathname());
         }
         @rmdir($profile);
     }
-    return $finished && trim($html) !== '' ? $html : null;
+    return $html === '' ? null : $html;
 }

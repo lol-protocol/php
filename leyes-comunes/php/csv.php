@@ -39,4 +39,10 @@ if (!function_exists('stripUtf8Bom')) {
     {
         return csvReadFile($path)['rows'];
     }
+
+    /** @return array<string, string> source_urls.csv of a folder: source_id => URL (each URL is stored once) */
+    function csvReadSourceUrls(string $dir): array
+    {
+        return array_map('trim', array_column(csvReadRows("$dir/source_urls.csv"), 'url', 'source_id'));
+    }
 }
