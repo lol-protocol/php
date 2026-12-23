@@ -116,7 +116,7 @@ php bin/diagnostico.php pagina-guardada.html              # qué analizador la r
 php bin/diagnostico.php --esqueleto pagina-guardada.html  # su estructura, con letras y dígitos enmascarados
 ```
 
-Pruebas: `php pruebas/ejecutar.php`; análisis estático: `phpstan analyse` (nivel `max`, ver `phpstan.neon.dist`; la CI usa PHPStan 2.1).
+Pruebas: `php pruebas/ejecutar.php` (con un texto detrás, solo los temas que lo lleven en el nombre: `php pruebas/ejecutar.php wikidata`); análisis estático: `phpstan analyse` (nivel `max`, ver `phpstan.neon.dist`; la CI usa PHPStan 2.1).
 
 ## Nombres en Wikidata
 
@@ -180,7 +180,7 @@ perfil de red social no se empareja con registros de fallecidos ni con nada.
 
 Una clase en `src/` que extienda `Analizador` (`red()`, `dominios()` y `extraer()`),
 registrada en `Detector::analizadores()` y en `src/cargar.php`, con su muestra en
-`pruebas/muestras/` y sus comprobaciones en `pruebas/ejecutar.php`. Cualquier otra que
+`pruebas/muestras/` y sus comprobaciones en `pruebas/temas/redes.php`. Cualquier otra que
 ponga Open Graph (Pleroma, Misskey…) se hace igual que `Twitter.php`; Mastodon, que no tiene un dominio fijo,
 se reconoce por la forma del título (`Mastodon::reconoce()`).
 
