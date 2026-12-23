@@ -82,6 +82,22 @@ def medir(etiquetador, oraciones):
     return {"partes": dict(partes), "fuentes": dict(fuentes), "confusiones": confusiones}
 
 
+def _tabla_por_fuente(resultado):
+    """Las líneas de la tabla de palabras y aciertos de cada fuente (prueba y ajuste juntas)."""
+    lineas = ["| Fuente | Palabras | Correctas |", "|---|---|---|"]
+    for fuente, (bien, total) in sorted(resultado["fuentes"].items()):
+        lineas.append(f"| {fuente} | {total} | {_pct(bien, total):.1f} % |")
+    return lineas
+
+
+def _tabla_confusiones(resultado):
+    """Las líneas de la tabla de las 8 confusiones más frecuentes de la parte de prueba."""
+    lineas = ["| Debía ser | Salió | Veces |", "|---|---|---|"]
+    for (verdad, salio), veces in sorted(resultado["confusiones"].items(), key=lambda x: (-x[1], x[0]))[:8]:
+        lineas.append(f"| {verdad} | {salio} | {veces} |")
+    return lineas
+
+
 def informe(resultados):
     lineas = [
         "# Evaluación del etiquetador en texto literario y en segunda persona",
@@ -102,14 +118,8 @@ def informe(resultados):
         lineas.append(f"| {titulo} (`oro/{nombre}.conllu`) | " + " | ".join(celdas) + " |")
     for nombre, titulo in CONJUNTOS:
         r = resultados[nombre]
-        lineas += ["", f"## {titulo}: por fuente (prueba y ajuste juntas)", "",
-                   "| Fuente | Palabras | Correctas |", "|---|---|---|"]
-        for fuente, (bien, total) in sorted(r["fuentes"].items()):
-            lineas.append(f"| {fuente} | {total} | {_pct(bien, total):.1f} % |")
-        lineas += ["", f"Confusiones más frecuentes en la parte de prueba:", "",
-                   "| Debía ser | Salió | Veces |", "|---|---|---|"]
-        for (verdad, salio), veces in sorted(r["confusiones"].items(), key=lambda x: (-x[1], x[0]))[:8]:
-            lineas.append(f"| {verdad} | {salio} | {veces} |")
+        lineas += ["", f"## {titulo}: por fuente (prueba y ajuste juntas)", "", *_tabla_por_fuente(r),
+                   "", "Confusiones más frecuentes en la parte de prueba:", "", *_tabla_confusiones(r)]
     return "\n".join(lineas) + "\n"
 
 
@@ -208,13 +218,9 @@ def informe_otro(idioma, conjuntos, resultados):
     for nombre, titulo, _, _ in conjuntos:
         r = resultados[nombre]
         if not idioma.extra:
-            lineas += ["", "## Por fuente (prueba y ajuste juntas)", "", "| Fuente | Palabras | Correctas |", "|---|---|---|"]
-            for fuente, (bien, total) in sorted(r["fuentes"].items()):
-                lineas.append(f"| {fuente} | {total} | {_pct(bien, total):.1f} % |")
+            lineas += ["", "## Por fuente (prueba y ajuste juntas)", "", *_tabla_por_fuente(r)]
         lineas += ["", f"Confusiones más frecuentes en la parte de prueba{'' if not idioma.extra else ': ' + titulo}:", "",
-                   "| Debía ser | Salió | Veces |", "|---|---|---|"]
-        for (verdad, salio), veces in sorted(r["confusiones"].items(), key=lambda x: (-x[1], x[0]))[:8]:
-            lineas.append(f"| {verdad} | {salio} | {veces} |")
+                   *_tabla_confusiones(r)]
     return "\n".join(lineas) + "\n"
 
 
