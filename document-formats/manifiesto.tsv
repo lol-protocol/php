@@ -3,7 +3,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 CHANGELOG.md	What changed, newest first, with the pull request that carries the details.	166	141	Markdown			no	no		n/a	📄
 README.md	What the module is, how to load the data from JavaScript or SQL, run the demo and the tests, the columns, the standards and the accessibility notes.	425	353	Markdown			no	no	💬🗃️🧪📏🔣⚠📄	n/a	📄🔣
 api_reference.json	Specification of a REST API over the schema (/formats, /formats/search, /countries/{code}/formats…). No server is included.	407	407	JSON			no	no		n/a	📄
-app/demo.css	Styles of the demo: light and dark colors, responsive grids (down to 320 px), right-to-left, print and reduced motion.	627	531	CSS		80	sí	no		sí	💬🧪📏
+app/demo.css	Styles of the demo: light and dark colors, responsive grids (down to 320 px), right-to-left, print and reduced motion.	601	509	CSS		80	sí	no		sí	💬🧪📏
 app/demo.js	Starts the demo page and joins its tabs, the address and the language.	102	83	JavaScript	Node 22	100	sí	no		sí	💬🧪
 app/demo/about-tab.js	The About tab of the demo: when the data changed and how many formats and countries there are.	21	16	JavaScript	Node 22	65	sí	no		no	💬📏
 app/demo/actions.js	"Saving a file made in the page and copying its address, with the ""Copy link"" button."	50	41	JavaScript	Node 22	100	sí	no		sí	💬🧪
