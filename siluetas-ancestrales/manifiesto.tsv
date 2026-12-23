@@ -13,7 +13,7 @@ datos/catalogo/atuendos/cobertura.js	Ropa de trabajo y de diario (1700–1960) d
 datos/catalogo/atuendos/epocas.js	Atuendos de épocas que le faltaban a pueblos que ya tenían trajes de los siglos XIX y XX (bávaros, estadounidenses,	17	11	JavaScript	Node >=22	65	sí	no		no	💬📏
 datos/catalogo/atuendos/index.js	Atuendos completos: una combinación de prendas del catálogo (prendas/base.js) típica de una región, una época,	31	24	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 datos/catalogo/atuendos/infantiles.js	Atuendos de niños y niñas (hasta 12 años) de las regiones y épocas más usadas. Sin ellos un niño se vestía como un adulto	108	102	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
-datos/catalogo/atuendos/mayores.js	Atuendos de personas mayores (65 años o más). Para quien tiene esa edad, `buscarAtuendos` prefiere estos si la región	110	104	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+datos/catalogo/atuendos/mayores.js	Atuendos de personas mayores (65 años o más). Para quien tiene esa edad, `buscarAtuendos` prefiere estos si la región	112	104	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 datos/catalogo/atuendos/moda.js	Atuendos que usan los tipos de ropa nuevos (tirantes, halter, sirena, trapecio, capuchas, pieles, pantalones y faldas	66	57	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 datos/catalogo/atuendos/pueblos.js	Atuendos de los pueblos de etnias-pueblos.js (un hombre y una mujer de cada uno). Todos con confianza baja y nota: son	35	30	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 datos/catalogo/atuendos/regiones.js	Regiones de los atuendos: id → nombre para mostrar.	14	12	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
@@ -36,7 +36,7 @@ datos/catalogo/prendas/pueblos.js	Prendas de los pueblos agregados por cobertura
 datos/catalogo/prendas/siglo20.js	Prendas de 1850 a 1980 (ropa de trabajo, de ciudad y de fiesta, uniformes) y prendas de Latinoamérica,	87	75	JavaScript	Node >=22	75	sí	no		no	💬
 datos/ejemplos.json		730	730	JSON			no	no		n/a	📄
 datos/paises-regiones.json	Mapa aproximado país → regiones y etnias del catálogo, para el informe de cobertura	213	213	JSON			no	no		n/a	📄
-dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7057	5756	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7059	5756	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 docs/agregar-datos.md	Cómo agregar atuendos, etnias y prendas al catálogo	98	76	Markdown			no	no		n/a	📄
 docs/vista-lateral.md	Plan (sin implementar) para dibujar la vista lateral	66	48	Markdown			no	no		n/a	📄
 ejemplos/abuelo-gaucho.svg	Gaucho. Hombre de 74 años; Gaucho (Río de la Plata, 1750 a 1950).	1	1	SVG			no	no		n/a	📄
@@ -131,7 +131,7 @@ pruebas/prendas-sobre-cuerpos.test.js	Cada prenda del catálogo, sola, sobre un 
 pruebas/propiedades.test.js	Pruebas de propiedades: en vez de casos escogidos, se barren muchas combinaciones de opciones con un generador	61	53	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/pueblos.test.js	Los pueblos agregados por cobertura de país (sami, finés, romaní, bálticos, afrikáner, malayo del Cabo, francocanadiense,	44	38	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/ropa-nueva.test.js	Pruebas de la ropa nueva: escotes, mangas, formas de falda y demás variantes de las plantillas	158	142	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
-pruebas/ropa-por-edad.test.js	La ropa depende de la edad: un niño no se viste con la armadura de un legionario ni un adulto con un traje infantil.	130	113	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/ropa-por-edad.test.js	La ropa depende de la edad: un niño no se viste con la armadura de un legionario ni un adulto con un traje infantil.	140	122	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/saludo.test.js	Pruebas del saludo: mano derecha o izquierda, altura de la mano y sin saludo	72	63	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/svg.test.js	Pruebas del SVG: cada atuendo se dibuja a varias edades y complexiones; niveles de detalle, fondo y título	130	115	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/tipos.test.js	Los tipos de src/index.d.ts se escriben a mano: esta prueba evita que se queden atrás del código.	32	26	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
