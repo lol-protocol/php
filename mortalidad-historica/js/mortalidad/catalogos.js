@@ -18,10 +18,10 @@
       filas('causas_modernas').forEach(function (c) { porId[c.id] = c; });
       var clave = normalizar(termino);
       var encontradas = filas('causas_historicas')
-        .filter(function (f) { return f.idioma === idioma && normalizar(f.termino) === clave; })
-        .map(function (f) {
-          var m = porId[f.causa_id];
-          return { causa_id: f.causa_id, nombre: m.nombre_spa, cie10: m.cie10.split(';'), confianza: f.confianza, nota: f.nota };
+        .filter(function (fila) { return fila.idioma === idioma && normalizar(fila.termino) === clave; })
+        .map(function (fila) {
+          var moderna = porId[fila.causa_id];
+          return { causa_id: fila.causa_id, nombre: moderna.nombre_spa, cie10: moderna.cie10.split(';'), confianza: fila.confianza, nota: fila.nota };
         });
       return encontradas.sort(function (a, b) {
         return B.ORDEN_CONFIANZA[a.confianza] - B.ORDEN_CONFIANZA[b.confianza] || porTexto(a.nombre, b.nombre);

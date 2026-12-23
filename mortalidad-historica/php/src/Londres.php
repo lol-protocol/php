@@ -23,9 +23,9 @@ final class Londres
      */
     public function muertesLondres(int $anio): ?array
     {
-        $m = $this->tablas->londres()[$anio] ?? null;
+        $muertes = $this->tablas->londres()[$anio] ?? null;
 
-        return $m === null ? null : ['totales' => $m[0], 'viruela' => $m[1]];
+        return $muertes === null ? null : ['totales' => $muertes[0], 'viruela' => $muertes[1]];
     }
 
     /**

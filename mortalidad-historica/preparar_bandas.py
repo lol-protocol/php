@@ -3,16 +3,6 @@ import modelo_ajuste
 from preparar_series import esperanza_a_los_5
 
 
-def _atributos(objeto):
-    """[(nombre, valor)] de los atributos de un objeto leído con leer_rda (la pareja ("attr", valor, pairlist))."""
-    resultado, par = [], objeto[2]
-    while par:
-        _, nombre, valor, siguiente, _ = par
-        resultado.append((nombre, valor))
-        par = siguiente
-    return resultado
-
-
 def _extremos(valores):
     """(mínimo, máximo) de una lista de valores, o None si falta alguno."""
     return None if any(v is None for v in valores) else (min(valores), max(valores))

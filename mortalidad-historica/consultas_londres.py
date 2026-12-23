@@ -18,7 +18,7 @@ def _exceso_sobre_vecinos(valor, vecinos):
 
 @functools.cache
 def _muertes_de_londres():
-    return {int(f["anio"]): (int(f["muertes_totales"]), int(f["muertes_viruela"])) for f in filas_csv("londres_muertes")}
+    return {int(fila["anio"]): (int(fila["muertes_totales"]), int(fila["muertes_viruela"])) for fila in filas_csv("londres_muertes")}
 
 
 def muertes_londres(anio):
@@ -47,7 +47,7 @@ def exceso_de_muertes_londres(anio, ventana=5):
 
 @functools.cache
 def _tasas_de_inglaterra():
-    return tuple((int(f["anio"]), float(f["natalidad"]), float(f["mortalidad"])) for f in filas_csv("inglaterra_tasas"))
+    return tuple((int(fila["anio"]), float(fila["natalidad"]), float(fila["mortalidad"])) for fila in filas_csv("inglaterra_tasas"))
 
 
 def tasas_inglaterra(anio):
@@ -72,12 +72,12 @@ def exceso_de_mortalidad_inglaterra(anio, vecinos=2):
     de 4 vecinos con dato (los extremos de la serie).
     """
     serie = _tasas_de_inglaterra()
-    for i, (a, _natalidad, mortalidad) in enumerate(serie):
-        if a == anio:
-            break
-    else:
+    posicion = next((i for i, punto in enumerate(serie) if punto[0] == anio), None)
+    if posicion is None:
         return None
-    return _exceso_sobre_vecinos(mortalidad, [serie[j][2] for j in range(i - vecinos, i + vecinos + 1) if j != i and 0 <= j < len(serie)])
+    mortalidades_vecinas = [serie[j][2] for j in range(posicion - vecinos, posicion + vecinos + 1)
+                            if j != posicion and 0 <= j < len(serie)]
+    return _exceso_sobre_vecinos(serie[posicion][2], mortalidades_vecinas)
 
 
 def anios_de_mortalidad_anormal_inglaterra(umbral=1.15):
