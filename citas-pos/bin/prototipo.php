@@ -18,8 +18,9 @@ require_once __DIR__ . '/../src/cargar.php';
 function main(array $argv): int
 {
     try {
+        exigirSoloBanderas($argv, ['--comprobar']);
         $html = generarPrototipo();
-    } catch (RuntimeException $error) {
+    } catch (RuntimeException | InvalidArgumentException $error) {
         avisarError($error->getMessage());
         return 1;
     }

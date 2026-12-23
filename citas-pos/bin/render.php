@@ -43,14 +43,18 @@ function leerArgumentos(array $argv): array
 {
     $carpetaDeInterruptores = null;
     $destino = CARPETA_PIEZAS;
-    foreach ($argv as $argumento) {
-        if (($valor = valorDeOpcion($argumento, 'interruptores')) !== null) {
+    $comprobando = false;
+    foreach (array_slice($argv, 1) as $argumento) {
+        if ($argumento === '--comprobar') {
+            $comprobando = true;
+        } elseif (($valor = valorDeOpcion($argumento, 'interruptores')) !== null) {
             $carpetaDeInterruptores = $valor;
         } elseif (($valor = valorDeOpcion($argumento, 'destino')) !== null) {
             $destino = rtrim($valor, '/');
+        } else {
+            throw argumentoDesconocido($argumento);
         }
     }
-    $comprobando = in_array('--comprobar', $argv, true);
     if ($carpetaDeInterruptores === '' || $destino === '') {
         throw new InvalidArgumentException("--interruptores y --destino necesitan una carpeta: --interruptores=../interruptores --destino=/ruta");
     }

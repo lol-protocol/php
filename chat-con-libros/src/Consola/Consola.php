@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ChatLibros\Consola;
 
-/** Lo que repetían los scripts de bin/ cada vez que algo salía mal: decirlo por la salida de errores y terminar. */
+/** Lo que repetían los scripts de bin/: decir por la salida de errores qué salió mal y terminar, y revisar los argumentos. */
 final class Consola
 {
     /** Escribe el mensaje en STDERR (con un solo salto de línea al final) y termina con ese código. */
@@ -11,5 +11,34 @@ final class Consola
     {
         fwrite(STDERR, rtrim($mensaje) . "\n");
         exit($codigo);
+    }
+
+    /**
+     * Lo que devuelve $accion; si no se puede (un libro que no existe o no se lee), dice por qué y termina.
+     *
+     * @template T
+     * @param callable(): T $accion
+     * @return T
+     */
+    public static function intentar(callable $accion): mixed
+    {
+        try {
+            return $accion();
+        } catch (\RuntimeException $e) {
+            self::fallar($e->getMessage());
+        }
+    }
+
+    /**
+     * Termina con el uso si hay algún argumento que no sea una de las opciones.
+     *
+     * @param list<string> $argv
+     * @param list<string> $opciones
+     */
+    public static function soloOpciones(array $argv, array $opciones, string $uso): void
+    {
+        foreach (array_diff(array_slice($argv, 1), $opciones) as $argumento) {
+            self::fallar("Argumento desconocido: $argumento\n$uso", 2);
+        }
     }
 }

@@ -56,7 +56,7 @@ final class Idioma
         private readonly bool $cortarHiragana,
         private readonly array $datos,
     ) {
-        foreach (self::lista($datos['vacias'] ?? '') as $v) {
+        foreach (Lineas::opciones($datos['vacias'] ?? '') as $v) {
             $this->vacias[$v] = true;
         }
         $this->raiz = Raiz::desdePerfil(
@@ -233,7 +233,7 @@ final class Idioma
      */
     public function frases(string $clave): array
     {
-        return self::lista($this->datos[$clave] ?? '');
+        return Lineas::opciones($this->datos[$clave] ?? '');
     }
 
     /**
@@ -300,7 +300,7 @@ final class Idioma
      */
     public function etiquetas(string $nombre): array
     {
-        return self::lista($this->datos["etiqueta.$nombre"] ?? '');
+        return Lineas::opciones($this->datos["etiqueta.$nombre"] ?? '');
     }
 
     public function capituloRegex(): ?string
@@ -318,11 +318,5 @@ final class Idioma
     private function corta(string $caracter): bool
     {
         return isset($this->vacias[$caracter]) || ($this->cortarHiragana && Cjk::esHiragana(mb_ord($caracter)));
-    }
-
-    /** @return list<string> */
-    private static function lista(string $valor): array
-    {
-        return $valor === '' ? [] : explode('|', $valor);
     }
 }
