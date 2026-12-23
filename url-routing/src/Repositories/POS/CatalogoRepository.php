@@ -37,10 +37,9 @@ final class CatalogoRepository extends Repository
             default => throw new \InvalidArgumentException("Not a catalog type: {$tipo}"),
         };
 
-        return array_map(static fn(array $fila): array => ['id' => (int)$fila['id'], 'nombre' => (string)$fila['nombre']], $this->db->fetchAll(
-            "SELECT id, nombre FROM {$tabla} WHERE " . self::contiene('nombre') . " ORDER BY nombre, id"
-                . self::page($limit, $offset),
-            [self::patron($texto)]
-        ));
+        return array_map(
+            static fn(array $fila): array => ['id' => (int)$fila['id'], 'nombre' => (string)$fila['nombre']],
+            $this->filasQueContienen("SELECT id, nombre FROM {$tabla}", 'nombre', $texto, '', 'nombre, id', $limit, $offset)
+        );
     }
 }

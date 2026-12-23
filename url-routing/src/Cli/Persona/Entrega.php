@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Cli\Persona;
 
+use App\Cli\Consola;
 use App\Repositories\Genealogy\EntregaRepository;
 use App\Support\Datos\Database;
 use App\Support\Web\SitioUrl;
@@ -19,7 +20,7 @@ final class Entrega
             $n = $entregas->revocar($id);
             echo $n === 0
                 ? "La persona {$id} no tenía entregas vigentes.\n"
-                : ($n === 1 ? 'Se terminó 1 entrega vigente' : "Se terminaron {$n} entregas vigentes") . " de la persona {$id}.\n";
+                : Consola::cuantos($n, 'Se terminó %d entrega vigente', 'Se terminaron %d entregas vigentes') . " de la persona {$id}.\n";
 
             return 0;
         }

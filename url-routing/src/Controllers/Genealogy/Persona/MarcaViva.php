@@ -24,7 +24,7 @@ trait MarcaViva
      */
     public function viva(array $params = []): string
     {
-        $denegado = $this->exigirMetodo('GET', 'HEAD', 'POST') ?? $this->exigirPropietario(ocultar: false);
+        $denegado = $this->exigirMetodoDeFormulario() ?? $this->exigirPropietario(ocultar: false);
         if ($denegado !== null) {
             return $denegado;
         }
@@ -67,8 +67,6 @@ trait MarcaViva
         $repo->fijarViva($id, self::MARCAS[$valor]);
         // The id and the new value only: never a name.
         log_info('personas.viva changed', ['persona_id' => $id, 'viva' => $valor]);
-        $this->flash('Guardado.');
-
-        return $this->redirect(accion('persona', $id, 5));
+        return $this->redirectConAviso('Guardado.', accion('persona', $id, 5));
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
+use App\Repositories\Base\Busqueda;
 use App\Repositories\Base\Sql;
 use App\Support\Datos\Database;
 use App\Support\Privacidad;
@@ -11,6 +12,7 @@ use App\Support\Privacidad;
 abstract class Repository
 {
     use Sql;
+    use Busqueda;
 
     /** Use with patron(): both SQLite and PostgreSQL honor ESCAPE. */
     protected const LIKE_ESCAPED = " LIKE ? ESCAPE '!'";

@@ -34,7 +34,7 @@ final class Consultar
     {
         $nuevas = $repo->avisarNuevas();
         if ($nuevas !== []) {
-            echo count($nuevas) === 1 ? "Llegó 1 solicitud de datos:\n" : 'Llegaron ' . count($nuevas) . " solicitudes de datos:\n";
+            echo Consola::cuantos(count($nuevas), "Llegó %d solicitud de datos:\n", "Llegaron %d solicitudes de datos:\n");
             foreach ($nuevas as $n) {
                 printf("  n.º %d  %s  persona %d\n", $n['id'], $n['derecho'], $n['persona_id']);
             }
@@ -50,7 +50,7 @@ final class Consultar
         if ($pendientes === []) {
             return 0;
         }
-        echo count($pendientes) === 1 ? "1 solicitud de datos espera respuesta:\n" : count($pendientes) . " solicitudes de datos esperan respuesta:\n";
+        echo Consola::cuantos(count($pendientes), "%d solicitud de datos espera respuesta:\n", "%d solicitudes de datos esperan respuesta:\n");
         foreach ($pendientes as $p) {
             printf(
                 "  n.º %d  %s  persona %d  lleva %s\n",

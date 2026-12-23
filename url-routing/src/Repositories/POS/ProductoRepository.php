@@ -36,11 +36,14 @@ final class ProductoRepository extends Repository
     /** @return list<array> active products whose name matches */
     public function buscar(string $texto, int $limit = 50, int $offset = 0): array
     {
-        return $this->db->fetchAll(
-            'SELECT ' . self::RESUMEN . ' FROM productos p
-              WHERE p.activo = ? AND ' . self::contiene('p.nombre') . '
-              ORDER BY p.nombre, p.id' . self::page($limit, $offset),
-            [true, self::patron($texto)]
+        return $this->filasQueContienen(
+            'SELECT ' . self::RESUMEN . ' FROM productos p',
+            'p.nombre',
+            $texto,
+            ' AND p.activo',
+            'p.nombre, p.id',
+            $limit,
+            $offset
         );
     }
 }

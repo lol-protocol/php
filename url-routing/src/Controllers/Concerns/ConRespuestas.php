@@ -78,6 +78,14 @@ trait ConRespuestas
         return ErrorPage::page(403, $message ?? Textos::t('error.403'));
     }
 
+    /** redirect(), with a one-shot message on the page the visitor lands on (see ConPeticion::flash()). */
+    protected function redirectConAviso(string $mensaje, string $location): string
+    {
+        $this->flash($mensaje);
+
+        return $this->redirect($location);
+    }
+
     /** 303 (the default) so a browser re-fetches the target with GET instead of replaying the POST; 301 for a URL that moved for good. */
     protected function redirect(string $location, int $status = 303): string
     {

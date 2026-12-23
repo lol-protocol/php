@@ -18,7 +18,7 @@ trait Pasos
      */
     public function shipping(array $params = []): string
     {
-        $denegado = $this->exigirMetodo('GET', 'HEAD', 'POST');
+        $denegado = $this->exigirMetodoDeFormulario();
         if ($denegado !== null) {
             return $denegado;
         }
@@ -55,8 +55,7 @@ trait Pasos
             return $resumen;
         }
         if (self::direccion() === null) {
-            $this->flash('Primero indica a dónde enviamos tu compra.');
-            return $this->redirect('/p/1/');
+            return $this->redirectConAviso('Primero indica a dónde enviamos tu compra.', '/p/1/');
         }
 
         return view('pos/checkout/payment');

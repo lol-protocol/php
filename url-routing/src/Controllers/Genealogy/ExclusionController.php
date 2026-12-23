@@ -25,7 +25,7 @@ class ExclusionController extends BaseController
      */
     public function index(array $params = []): string
     {
-        return $this->exigirMetodo('GET', 'HEAD', 'POST')
+        return $this->exigirMetodoDeFormulario()
             ?? $this->exigirRevisor()
             ?? $this->paginaSinEnviar(fn(): string => view('genealogy/exclusion/panel', (new ExclusionPanel($this->db()))->cola()))
             ?? $this->decidir(new ExclusionRepository($this->db()));
@@ -56,9 +56,7 @@ class ExclusionController extends BaseController
 
         // The action and who did it only: never the proof, the reason nor the person.
         log_info('exclusión resuelta', ['accion' => $accion, 'actor' => $actor]);
-        $this->flash(['verificar' => 'Verificada: la persona ya no se muestra.', 'rechazar' => 'Rechazada.', 'revocar' => 'Revocada: la persona se vuelve a mostrar.'][$accion]);
-
-        return $this->redirect('/x/');
+        return $this->redirectConAviso(['verificar' => 'Verificada: la persona ya no se muestra.', 'rechazar' => 'Rechazada.', 'revocar' => 'Revocada: la persona se vuelve a mostrar.'][$accion], '/x/');
     }
 
     /**

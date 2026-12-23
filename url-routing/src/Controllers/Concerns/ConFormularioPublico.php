@@ -15,6 +15,16 @@ use App\Support\Web\FormularioPublico;
 trait ConFormularioPublico
 {
     /**
+     * El texto libre y el correo que se enviaron, sin espacios alrededor (ver FormularioPublico::errores()).
+     *
+     * @return array{detalle: string, contacto: string}
+     */
+    protected function detalleYContacto(): array
+    {
+        return ['detalle' => trim($this->postString('detalle')), 'contacto' => trim($this->postString('contacto'))];
+    }
+
+    /**
      * @template V of array<string, string>
      * @param array<string, mixed> $datos lo que la vista necesita además de `errores` y `valores`
      * @param V $valores campo => lo enviado (vacíos si aún no se envía)

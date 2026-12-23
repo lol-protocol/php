@@ -35,11 +35,14 @@ final class ColeccionRepository extends Repository
      */
     public function buscar(string $texto, int $limit = 50, int $offset = 0, bool $incluirPrivadas = false): array
     {
-        return $this->db->fetchAll(
-            'SELECT id, nombre FROM colecciones WHERE ' . self::contiene('nombre')
-                . ($incluirPrivadas ? '' : ' AND publica') . $this->sinRetiradas('coleccion', 'colecciones.id') . ' ORDER BY nombre, id'
-                . self::page($limit, $offset),
-            [self::patron($texto)]
+        return $this->filasQueContienen(
+            'SELECT id, nombre FROM colecciones',
+            'nombre',
+            $texto,
+            ($incluirPrivadas ? '' : ' AND publica') . $this->sinRetiradas('coleccion', 'colecciones.id'),
+            'nombre, id',
+            $limit,
+            $offset
         );
     }
 }

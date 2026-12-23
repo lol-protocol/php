@@ -19,7 +19,7 @@ final class AyudasDeVistaTest extends TestCase
         'view', 'vista_con_error500', 'enlace', 'filtrado', 'accion', 'enlaceLugar', 'accionLugar', 'busqueda', 'cuenta',
         'esc', 't', 'et', 'fecha', 'vida', 'dinero', 'es_propietario', 'get_locale', 'get_csrf_token', 'campo_csrf',
         'campo_oculto', 'campo_trampa', 'campo_opciones', 'error_de_campo', 'error_descrito_en', 'log_info', 'log_error',
-        'ancla', 'nombre_completo', 'ancla_persona', 'ancla_suceso', 'ancla_lugar', 'lista_de_enlaces', 'secciones',
+        'ancla', 'nombre_completo', 'ancla_persona', 'ancla_suceso', 'ancla_lugar', 'lista_de_enlaces', 'tabla', 'secciones',
         'secciones_de', 'secciones_de_cuenta',
     ];
 

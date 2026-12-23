@@ -42,7 +42,7 @@ trait Ciclo
     }
 
     /**
-     * @deprecated Sin uso desde que se comprobó (2026-11-07): nadie la llama, ni siquiera una prueba. El vencimiento
+     * @deprecated Sin uso desde que se comprobó (2026-11-07): solo la llama su prueba (SessionManagerTest). El vencimiento
      *             de la sesión del propietario lo decide AccessPolicy::sesionValida() (INACTIVIDAD_MAXIMA y
      *             DURACION_MAXIMA), no este plazo fijo de una hora desde que empezó la sesión. Se conserva
      *             como referencia, no se borra.
