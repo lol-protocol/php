@@ -115,15 +115,15 @@ pruebas/datos/real/de-34811.tsv	🗂️	dato	de-34811.tsv	Preguntas y claves par
 pruebas/datos/real/en-1342.tsv	🗂️	dato	en-1342.tsv	Preguntas y claves para Pride and Prejudice (Jane Austen), en inglés.	TSV	-	13	12	1	909	A	100	-	-	-	-	-	-	no	-	152	🏆
 pruebas/datos/real/es-47584.tsv	🗂️	dato	es-47584.tsv	Preguntas y claves para Noli me tángere (José Rizal), en español.	TSV	-	9	8	1	431	A	100	-	-	-	-	-	-	no	-	63	🏆
 pruebas/datos/real/fr-14155.tsv	🗂️	dato	fr-14155.tsv	Preguntas y claves para Madame Bovary (Flaubert), en francés.	TSV	-	11	10	1	519	A	100	-	-	-	-	-	-	no	-	57	🏆
-pruebas/datos/real/fuera/	📁	carpeta	fuera	(sin descripción)	TSV	-	256	248	8	10341	-	-	-	-	-	-	-	-	-	-	120	
-pruebas/datos/real/fuera/de-34811.tsv	🗂️	dato	de-34811.tsv	(sin descripción)	TSV	-	37	36	1	1469	A	90	-	-	-	-	-	-	no	-	120	🏆
-pruebas/datos/real/fuera/en-1342.tsv	🗂️	dato	en-1342.tsv	(sin descripción)	TSV	-	37	36	1	1361	A	90	-	-	-	-	-	-	no	-	120	🏆
-pruebas/datos/real/fuera/es-47584.tsv	🗂️	dato	es-47584.tsv	(sin descripción)	TSV	-	37	36	1	1529	A	90	-	-	-	-	-	-	no	-	120	🏆
-pruebas/datos/real/fuera/fr-14155.tsv	🗂️	dato	fr-14155.tsv	(sin descripción)	TSV	-	37	36	1	1628	A	90	-	-	-	-	-	-	no	-	120	🏆
-pruebas/datos/real/fuera/it-52484.tsv	🗂️	dato	it-52484.tsv	(sin descripción)	TSV	-	37	36	1	1420	A	90	-	-	-	-	-	-	no	-	120	🏆
-pruebas/datos/real/fuera/pt-55752.tsv	🗂️	dato	pt-55752.tsv	(sin descripción)	TSV	-	37	36	1	1372	A	90	-	-	-	-	-	-	no	-	120	🏆
-pruebas/datos/real/fuera/ru-30774.tsv	🗂️	dato	ru-30774.tsv	(sin descripción)	TSV	-	17	16	1	1005	A	90	-	-	-	-	-	-	no	-	120	🏆
-pruebas/datos/real/fuera/zh-24264.tsv	🗂️	dato	zh-24264.tsv	(sin descripción)	TSV	-	17	16	1	557	A	90	-	-	-	-	-	-	no	-	120	🏆
+pruebas/datos/real/fuera/	📁	carpeta	fuera	Preguntas que cada libro real no responde: el chat debe callar.	TSV	-	256	248	8	10341	-	-	-	-	-	-	-	-	-	-	120	
+pruebas/datos/real/fuera/de-34811.tsv	🗂️	dato	de-34811.tsv	Preguntas fuera de tema para Buddenbrooks, en alemán: el chat debe callar.	TSV	-	37	36	1	1469	A	90	-	-	-	-	-	-	no	-	120	🏆
+pruebas/datos/real/fuera/en-1342.tsv	🗂️	dato	en-1342.tsv	Preguntas fuera de tema para Pride and Prejudice, en inglés: el chat debe callar.	TSV	-	37	36	1	1361	A	90	-	-	-	-	-	-	no	-	120	🏆
+pruebas/datos/real/fuera/es-47584.tsv	🗂️	dato	es-47584.tsv	Preguntas fuera de tema para Noli me tángere, en español: el chat debe callar.	TSV	-	37	36	1	1529	A	90	-	-	-	-	-	-	no	-	120	🏆
+pruebas/datos/real/fuera/fr-14155.tsv	🗂️	dato	fr-14155.tsv	Preguntas fuera de tema para Madame Bovary, en francés: el chat debe callar.	TSV	-	37	36	1	1628	A	90	-	-	-	-	-	-	no	-	120	🏆
+pruebas/datos/real/fuera/it-52484.tsv	🗂️	dato	it-52484.tsv	Preguntas fuera de tema para Pinocchio, en italiano: el chat debe callar.	TSV	-	37	36	1	1420	A	90	-	-	-	-	-	-	no	-	120	🏆
+pruebas/datos/real/fuera/pt-55752.tsv	🗂️	dato	pt-55752.tsv	Preguntas fuera de tema para Dom Casmurro, en portugués: el chat debe callar.	TSV	-	37	36	1	1372	A	90	-	-	-	-	-	-	no	-	120	🏆
+pruebas/datos/real/fuera/ru-30774.tsv	🗂️	dato	ru-30774.tsv	Preguntas fuera de tema para el libro ruso de Gutenberg 30774, en ruso: el chat debe callar.	TSV	-	17	16	1	1005	A	90	-	-	-	-	-	-	no	-	120	🏆
+pruebas/datos/real/fuera/zh-24264.tsv	🗂️	dato	zh-24264.tsv	Preguntas fuera de tema para 紅樓夢, en chino: el chat debe callar.	TSV	-	17	16	1	557	A	90	-	-	-	-	-	-	no	-	120	🏆
 pruebas/datos/real/it-52484.tsv	🗂️	dato	it-52484.tsv	Preguntas y claves para Le avventure di Pinocchio (Collodi), en italiano.	TSV	-	10	9	1	554	A	100	-	-	-	-	-	-	no	-	75	🏆
 pruebas/datos/real/mas/	📁	carpeta	mas	Más preguntas escritas a mano sobre los mismos libros, para medir la elección del pasaje.	TSV	-	97	97	0	5562	-	-	-	-	-	-	-	-	-	-	112	
 pruebas/datos/real/mas/de-34811.tsv	🗂️	dato	de-34811.tsv	Más preguntas y claves para Buddenbrooks (Thomas Mann), en alemán.	TSV	-	15	15	0	752	A	100	-	-	-	-	-	-	no	-	89	🏆
