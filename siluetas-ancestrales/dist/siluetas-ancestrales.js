@@ -45,15 +45,6 @@ function crearAzar(semilla = 1) {
       for (const [v, w] of pares) { if ((r -= w) <= 0) return v; }
       return pares[pares.length - 1][0];
     },
-    /**
-     * La lista en otro orden.
-     * @deprecated Sin uso (revisado en 2026-12): ningún generador baraja listas; se conserva como referencia.
-     */
-    mezclar(lista) {
-      const a = lista.slice();
-      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-      return a;
-    },
     /** Otro azar independiente derivado de este y de una etiqueta. */
     hijo: (etiqueta) => crearAzar(`${n}:${etiqueta}`),
   };
@@ -3056,11 +3047,8 @@ const __e = {};
 const { espejo, suavizar, tubo } = __m['src/nucleo/trazos'];
 const { girarVector, lerp, limitar, radianes } = __m['src/nucleo/numeros'];
 
-/**
- * Mitad derecha del contorno del torso (de la base del cuello a la entrepierna), desplazada `d` hacia afuera.
- * @deprecated `desde` y `hasta` (desde 2026-11, PR de limpieza) no se usan: ninguna llamada los pasa y la función siempre devuelve el torso completo. Se conservan como referencia.
- */
-function perfilTorso(M, d = 0, { desde = 'cuello', hasta = 'entrepierna' } = {}) {
+/** Mitad derecha del contorno del torso (de la base del cuello a la entrepierna), desplazada `d` hacia afuera. */
+function perfilTorso(M, d = 0) {
   const { y, w, H } = M;
   const f = M.sexo === 'f' && M.u > 0.6 ? 1 : 0;
   const pts = [
@@ -4030,16 +4018,15 @@ function escotePts(M, tipo, prof = 1) {
 }
 
 function puntosBajo(estilo, xH, yH, H) {
-  const base = (a) => [xH, yH + (a ?? 0), true];
+  const base = [xH, yH, true];
   switch (estilo) {
-    case 'curvo': return [base(), [xH * 0.5, yH + H * 0.011], [0, yH + H * 0.015, true]];
-    case 'ondulado': return [base(), [xH * 0.75, yH + H * 0.012], [xH * 0.5, yH - H * 0.004], [xH * 0.25, yH + H * 0.012], [0, yH + H * 0.002, true]];
-    case 'dentado': return [base(), [xH * 0.8, yH + H * 0.022, true], [xH * 0.6, yH, true], [xH * 0.4, yH + H * 0.022, true], [xH * 0.2, yH, true], [0,
+    case 'curvo': return [base, [xH * 0.5, yH + H * 0.011], [0, yH + H * 0.015, true]];
+    case 'ondulado': return [base, [xH * 0.75, yH + H * 0.012], [xH * 0.5, yH - H * 0.004], [xH * 0.25, yH + H * 0.012], [0, yH + H * 0.002, true]];
+    case 'dentado': return [base, [xH * 0.8, yH + H * 0.022, true], [xH * 0.6, yH, true], [xH * 0.4, yH + H * 0.022, true], [xH * 0.2, yH, true], [0,
       yH + H * 0.018, true]];
-    case 'pico': return [base(), [xH * 0.5, yH + H * 0.02], [0, yH + H * 0.055, true]];
-    case 'curvo-alto': return [base(), [xH * 0.5, yH - H * 0.008], [0, yH - H * 0.02, true]];
-    case 'flecos': return [base(), [0, yH + H * 0.004, true]];
-    default: return [base(), [0, yH + H * 0.004, true]];
+    case 'pico': return [base, [xH * 0.5, yH + H * 0.02], [0, yH + H * 0.055, true]];
+    case 'curvo-alto': return [base, [xH * 0.5, yH - H * 0.008], [0, yH - H * 0.02, true]];
+    default: return [base, [0, yH + H * 0.004, true]];
   }
 }
 
@@ -4123,8 +4110,6 @@ const { lerp } = __m['src/nucleo/numeros'];
 const { brazoEnU } = __m['src/figura/cuerpo/cuerpo'];
 const { parte, linea } = __m['src/ropa/plantillas/formas'];
 
-const brazoEnY = brazoEnU;
-
 function finManga(M, tipo) {
   const { y, H } = M;
   const y0 = y.hombro + H * 0.02;
@@ -4145,7 +4130,7 @@ function mangaForma(M, s, tipo, d, vuelo = 0) {
   const n = 6, linea = [], anchos = [];
   for (let i = 0; i < n; i++) {
     const t = i / (n - 1);
-    const q = brazoEnY(M, s, lerp(yA, yB, t));
+    const q = brazoEnU(M, s, lerp(yA, yB, t));
     let f = 1, desp = 0;
     if (tipo === 'campana') f = 1 + (1.2 + vuelo * 10) * t ** 1.6;
     else if (tipo === 'ancha') f = 1 + 0.7 * t;
@@ -4179,7 +4164,7 @@ function mangas(M, tipo, d, k, F, vuelo, puño) {
   return { partes, detalles, fins };
 }
 
-Object.assign(__e, { brazoEnY, finManga, mangaForma, mangas });
+Object.assign(__e, { finManga, mangaForma, mangas });
 return __e;
 })();
 
@@ -5152,7 +5137,7 @@ const __e = {};
 // colocan.
 const { oscurecer } = __m['src/nucleo/color'];
 const { franja, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
-const { brazoEnY } = __m['src/ropa/plantillas/mangas'];
+const { brazoEnU } = __m['src/figura/cuerpo/cuerpo'];
 
 function accesorio(M, p, k) {
   const { H, y, cx } = M;
@@ -5161,7 +5146,7 @@ function accesorio(M, p, k) {
   if (tipo === 'brazaletes') {
     for (const s of [1, -1]) {
       for (const yy of p.alto ? [y.codo - H * 0.07] : [y.muneca - H * 0.008]) {
-        const q = brazoEnY(M, s, yy);
+        const q = brazoEnU(M, s, yy);
         det.push(linea(`M${q.x - q.w * 1.05} ${q.y}L${q.x + q.w * 1.05} ${q.y + 1}`, k.principal, Math.max(3, H * 0.008), 1, { cap: 'butt', contorno: oscurecer(k.principal, 0.5) }));
       }
     }
@@ -6649,7 +6634,7 @@ function patronAzar(azar, prob) {
 }
 
 /** Parámetros de la túnica o vestido. El azar de `extra` es propio: no altera los valores de arriba. */
-function paramsTorso(azar, { sexo, estilo, vestido, festivo, ornato }) {
+function paramsTorso(azar, { estilo, vestido, festivo, ornato }) {
   const torso = {
     largo: vestido ? azar.elegir(['pantorrilla', 'tobillo', 'suelo']) : azar.elegir(['cadera', 'muslo-alto', 'muslo', 'rodilla']),
     manga: estilo === 'trabajo' ? azar.elegir(['corta', 'tres-cuartos', 'larga']) : azar.elegir(MANGAS.filter((m) => m !== 'sin' || azar.bool(0.5))),
@@ -6703,7 +6688,7 @@ function generarRopaNueva({ semilla = 1, sexo = 'f', estilo = 'sobrio', esquema,
   const ornato = festivo ? 0.8 : estilo === 'trabajo' ? 0.1 : 0.4;
 
   const vestido = largoLargo && azar.bool(0.55);
-  const torso = paramsTorso(azar, { sexo, estilo, vestido, festivo, ornato });
+  const torso = paramsTorso(azar, { estilo, vestido, festivo, ornato });
   add('torso', 'tunica', torso, col(), vestido ? 'Vestido nuevo' : 'Túnica nueva');
 
   if (!vestido) {

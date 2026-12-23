@@ -19,16 +19,15 @@ export function escotePts(M, tipo, prof = 1) {
 }
 
 export function puntosBajo(estilo, xH, yH, H) {
-  const base = (a) => [xH, yH + (a ?? 0), true];
+  const base = [xH, yH, true];
   switch (estilo) {
-    case 'curvo': return [base(), [xH * 0.5, yH + H * 0.011], [0, yH + H * 0.015, true]];
-    case 'ondulado': return [base(), [xH * 0.75, yH + H * 0.012], [xH * 0.5, yH - H * 0.004], [xH * 0.25, yH + H * 0.012], [0, yH + H * 0.002, true]];
-    case 'dentado': return [base(), [xH * 0.8, yH + H * 0.022, true], [xH * 0.6, yH, true], [xH * 0.4, yH + H * 0.022, true], [xH * 0.2, yH, true], [0,
+    case 'curvo': return [base, [xH * 0.5, yH + H * 0.011], [0, yH + H * 0.015, true]];
+    case 'ondulado': return [base, [xH * 0.75, yH + H * 0.012], [xH * 0.5, yH - H * 0.004], [xH * 0.25, yH + H * 0.012], [0, yH + H * 0.002, true]];
+    case 'dentado': return [base, [xH * 0.8, yH + H * 0.022, true], [xH * 0.6, yH, true], [xH * 0.4, yH + H * 0.022, true], [xH * 0.2, yH, true], [0,
       yH + H * 0.018, true]];
-    case 'pico': return [base(), [xH * 0.5, yH + H * 0.02], [0, yH + H * 0.055, true]];
-    case 'curvo-alto': return [base(), [xH * 0.5, yH - H * 0.008], [0, yH - H * 0.02, true]];
-    case 'flecos': return [base(), [0, yH + H * 0.004, true]];
-    default: return [base(), [0, yH + H * 0.004, true]];
+    case 'pico': return [base, [xH * 0.5, yH + H * 0.02], [0, yH + H * 0.055, true]];
+    case 'curvo-alto': return [base, [xH * 0.5, yH - H * 0.008], [0, yH - H * 0.02, true]];
+    default: return [base, [0, yH + H * 0.004, true]];
   }
 }
 
