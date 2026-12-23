@@ -10,9 +10,8 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición precolombina: una escalinata en el friso, y la chakana (la cruz escalonada andina) en el emblema. */
 final class Precolombina extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
         $h = $zona->alto;
         $abajo = $zona->y + $h;
 
@@ -22,7 +21,7 @@ final class Precolombina extends Adorno
                 [$x + $w / 2, $abajo - $h / 2], [$x + $w / 2, $abajo - 3 * $h / 4], [$x + 3 * $w / 4, $abajo - 3 * $h / 4],
                 [$x + 3 * $w / 4, $zona->y], [$x + $w, $zona->y], [$x + $w, $abajo],
             ], $color, $grosor);
-        }) . self::linea([[$zona->x, $abajo], [$zona->x + $zona->ancho, $abajo]], $color, $grosor);
+        }) . self::horizontal($zona, $abajo, $color, $grosor);
     }
 
     public function emblema(float $cx, float $cy, float $radio, string $color, ?float $trazo = null): string

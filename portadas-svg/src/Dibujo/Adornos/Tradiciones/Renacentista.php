@@ -10,9 +10,8 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición renacentista: una onda con perlas (rinceau) en el friso, y una cartela ovalada en el emblema. */
 final class Renacentista extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
         $h = $zona->alto;
         $cy = $zona->y + $h / 2;
         $amplitud = $h * 0.22;
