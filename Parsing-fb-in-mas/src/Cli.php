@@ -64,7 +64,7 @@ final class Cli
      */
     public static function abrirLectura(string $ruta)
     {
-        $f = is_file($ruta) ? @fopen($ruta, 'rb') : false;
+        $f = Lote::abrir($ruta);
         return $f === false ? self::noSePudoLeer($ruta) : $f;
     }
 

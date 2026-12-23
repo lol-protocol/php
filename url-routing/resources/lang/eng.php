@@ -26,7 +26,7 @@ return [
     'tipo.etiquetas' => 'Tags',
     'tipo.atributos' => 'Attributes',
 
-    // Error pages (ErrorPage::page)
+    // Error pages (ErrorPage::pagina)
     'error.400' => 'Bad request',
     'error.401' => 'Restricted access',
     'error.403' => 'Forbidden',

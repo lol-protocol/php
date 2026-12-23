@@ -8,7 +8,7 @@ Lo que queda, por prioridad. 🧑 = lo decide o lo hace una persona.
 
 ## 🟡 Media
 - 🧑 Un solo usuario admin demo: para un despliegue real hay que sacarlo del código y permitir más de uno.
-- 🪟 Documentar cómo se copian los cambios desde Windows al VPS (no consta).
+- 🧑 Probar en un servidor real los pasos de Windows al VPS (`00-LEEME.md`): están escritos con git, pero todavía no hay servidor.
 
 ## 🟢 Baja
 - 🔎 Archivos que aún pasan de 100 líneas y son cohesivos: `AlmacenAcciones`, `Primitivas`, `InterruptoresApi`, los diccionarios i18n y las hojas de estilo.

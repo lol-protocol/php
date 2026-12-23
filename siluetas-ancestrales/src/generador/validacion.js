@@ -13,7 +13,7 @@ import { BARBAS_ID } from '../figura/cabeza/barbas.js';
 
 const lista = (v) => v.join(', ');
 // El adjetivo concuerda con el campo: «Edad no válida», «Sexo no válido», «pose.manos no válidas», «Colores no válidos».
-const FEMENINOS = new Set(['Edad', 'Altura', 'Corpulencia', 'Clase', 'Región', 'Piel', 'Pose', 'Postura', 'Variación', 'Vista', 'Barba', 'pose.carga']);
+const FEMENINOS = new Set(['Edad', 'Altura', 'Corpulencia', 'Clase', 'Región', 'Piel', 'Pose', 'Postura', 'Variación', 'Vista', 'Barba', 'Letra de paleta', 'pose.carga']);
 const PLURALES = { Colores: 'no válidos', 'pose.manos': 'no válidas' };
 const noValido = (campo) => PLURALES[campo] ?? (FEMENINOS.has(campo) ? 'no válida' : 'no válido');
 const falla = (campo, valor, validos) => { throw new Error(`${campo} ${noValido(campo)}: ${JSON.stringify(valor)}. Valores posibles: ${lista(validos)}.`); };
@@ -33,6 +33,17 @@ const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
 const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
 const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
 
+// Las partes numéricas de una pose: sueltas y dentro de cada grupo (`angulos`, `codos` y `munecas` van por lado, 1 y -1).
+const NUMEROS_DE_POSE = ['cabeza', 'inclinacion', 'abre', 'giro', 'hombros', 'columna', 'cinturaCodo', 'dedos'];
+const GRUPOS_DE_POSE = { saludo: ['codo', 'antebrazo', 'mano'], angulos: ['1', '-1'], codos: ['1', '-1'], munecas: ['1', '-1'] };
+const finito = (campo, valor) => {
+  if (valor !== undefined && valor !== null && !Number.isFinite(valor)) throw new Error(`${campo} ${noValido(campo)}: ${typeof valor === 'number' ? valor : JSON.stringify(valor)}. Debe ser un número.`);
+};
+function validarNumerosDePose(pose) {
+  for (const k of NUMEROS_DE_POSE) finito(`pose.${k}`, pose[k]);
+  for (const [grupo, claves] of Object.entries(GRUPOS_DE_POSE)) for (const k of claves) finito(`pose.${grupo}.${k}`, pose[grupo]?.[k]);
+}
+
 /** Sexo, edad, medidas, postura, saludo y pose. */
 function validarCuerpo(opc) {
   if (opc.sexo !== undefined) enLista('Sexo', opc.sexo, ['f', 'm']);
@@ -42,7 +53,8 @@ function validarCuerpo(opc) {
     if (typeof opc.corpulencia === 'number') numero('Corpulencia', opc.corpulencia, CORPULENCIA_MIN, CORPULENCIA_MAX);
     else enLista('Corpulencia', opc.corpulencia, Object.keys(CORPULENCIAS));
   }
-  if (opc.postura !== undefined && typeof opc.postura !== 'number') enLista('Postura', opc.postura, Object.keys(POSTURAS));
+  if (typeof opc.postura === 'number') finito('Postura', opc.postura);
+  else if (opc.postura !== undefined) enLista('Postura', opc.postura, Object.keys(POSTURAS));
   if (opc.saludo !== undefined && opc.saludo !== false && opc.saludo !== null) enLista('Saludo', opc.saludo, SALUDOS);
   if (opc.pose !== undefined && opc.pose !== null && typeof opc.pose !== 'object') enLista('Pose', opc.pose, ['casual', 'firme', 'infantil', 'mayor', 'segun-edad']);
   if (opc.pose && typeof opc.pose === 'object') {
@@ -50,6 +62,7 @@ function validarCuerpo(opc) {
     if (opc.pose.saludoEstilo !== undefined) enLista('pose.saludoEstilo', opc.pose.saludoEstilo, Object.keys(SALUDOS_ESTILO));
     if (opc.pose.manos !== undefined) enLista('pose.manos', opc.pose.manos, MANOS);
     if (opc.pose.carga !== undefined) enLista('pose.carga', opc.pose.carga, [-1, 0, 1]);
+    validarNumerosDePose(opc.pose);
   }
 }
 
@@ -87,6 +100,7 @@ function validarColor(opc) {
   if (opc.esquema !== undefined) enLista('Esquema', opc.esquema, ESQUEMAS);
   if (opc.paleta !== undefined) {
     if (opc.paleta === null || typeof opc.paleta !== 'object') throw new Error('La paleta debe ser un objeto {A, B, C, D} con colores #rrggbb.');
+    for (const k of Object.keys(opc.paleta)) enLista('Letra de paleta', k, ['A', 'B', 'C', 'D']);
     for (const [k, v] of Object.entries(opc.paleta)) if (!esHex(v)) throw new Error(`Color de paleta no válido en ${k}: ${JSON.stringify(v)}. Debe ser #rrggbb.`);
   }
 }
@@ -104,8 +118,8 @@ const OPCIONES = ['semilla', 'sexo', 'edad', 'corpulencia', 'altura', 'postura',
   'paleta', 'variacion', 'colores', 'vestir', 'prendas', 'estilo', 'esquema', 'ropaNueva', 'detalle', 'vista', 'contorno', 'rasgos', 'fondo', 'compacto'];
 
 /** Un nombre de opción mal escrito (`sexoo`) no se ignora. */
-function validarNombres(opc) {
-  for (const k of Object.keys(opc)) if (!OPCIONES.includes(k)) throw new Error(`Opción desconocida: «${k}»${sugerencia(k, OPCIONES)}. Opciones: ${lista(OPCIONES)}.`);
+export function validarNombres(opc, opciones = OPCIONES) {
+  for (const k of Object.keys(opc)) if (!opciones.includes(k)) throw new Error(`Opción desconocida: «${k}»${sugerencia(k, opciones)}. Opciones: ${lista(opciones)}.`);
 }
 
 /** Comprueba las opciones de `generarPersona` (y de `generarRopaNueva`); no cambia nada, solo lanza si algo no vale. */

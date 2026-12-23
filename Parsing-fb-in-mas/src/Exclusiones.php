@@ -80,6 +80,10 @@ final class Exclusiones
         return $this->claves === [];
     }
 
+    /**
+     * @deprecated desde 2026-12-23: ningún programa de `bin/` ni de `src/` lo llama; solo lo usan sus pruebas. Se
+     *             conserva como parte de la API de la lista («cuántas entradas tiene»).
+     */
     public function cantidad(): int
     {
         return count($this->claves);

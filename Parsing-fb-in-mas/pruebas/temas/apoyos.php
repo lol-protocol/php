@@ -24,6 +24,11 @@ return [
     },
 
     'Lote: archivos de una carpeta' => static function (): void {
+        $f = Lote::abrir(MUESTRAS . '/wikidata-muestra.json');
+        igual('Lote::abrir: un archivo se abre; uno que no existe o una carpeta dan false', [true, false, false], [is_resource($f), Lote::abrir(MUESTRAS . '/no-existe.html'), Lote::abrir(MUESTRAS)]);
+        if (is_resource($f)) {
+            fclose($f);
+        }
         igual('Lote::leer: el contenido de un archivo; false si no existe o es una carpeta', [true, false, false], [
             Lote::leer(MUESTRAS . '/wikidata-muestra.json') !== false, Lote::leer(MUESTRAS . '/no-existe.html'), Lote::leer(MUESTRAS),
         ]);

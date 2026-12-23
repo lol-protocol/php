@@ -1,7 +1,6 @@
 // Busca/filtra las 36 animaciones y arma las tarjetas de la galería (index.html); separado de
-// dashboard-interactive.js, que maneja el modal de detalles y «Copiar iframe».
+// gallery-modal.js, que maneja el modal de detalles y «Copiar iframe».
 
-// Gallery Controller
 class GalleryController {
     constructor() {
         this.groups = ['initial', 'extended', 'complex'];
@@ -79,8 +78,8 @@ class GalleryController {
             <div class="techniques">${techniques}</div>
             <div class="card-actions">
                 <a href="animacion-${anim.id}.html" class="action-btn card-link">Abrir →</a>
-                <button class="action-btn copy-code-btn" title="Copiar código HTML">📋</button>
-                <button class="action-btn view-details-btn" title="Ver detalles">ℹ️</button>
+                <button class="action-btn copy-code-btn" title="Copiar código HTML" aria-label="Copiar código de ${anim.title}">📋</button>
+                <button class="action-btn view-details-btn" title="Ver detalles" aria-label="Ver detalles de ${anim.title}">ℹ️</button>
             </div>
         `;
         return card;
@@ -106,7 +105,7 @@ class GalleryController {
 
     render() {
         const total = this.groups.reduce((sum, group) => sum + this.renderGroup(group), 0);
-        this.resultCountEl.textContent = `Mostrando ${total} de 36 animaciones`;
+        this.resultCountEl.textContent = `Mostrando ${total} de ${getAllAnimations().length} animaciones`;
     }
 }
 

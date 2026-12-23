@@ -12,6 +12,7 @@ use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Libros\CarpetaDeLibros;
 use ChatLibros\Libros\Gutenberg;
 use ChatLibros\Libros\Libro;
+use ChatLibros\Texto\DetectorDeIdioma;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
@@ -86,3 +87,14 @@ foreach (['vectores.php --mal', 'manifiesto.php --mal', 'medir.php no-existe.txt
     exec(escapeshellarg(PHP_BINARY) . " $raiz/bin/$orden 2>&1", $salidaDeOrden, $codigosDeSalida[$orden]);
 }
 comprobar('los scripts salen con 2 si un argumento está mal y con 1 si el libro no se puede leer', array_values($codigosDeSalida) === [2, 2, 1, 1], json_encode($codigosDeSalida) ?: '');
+$codigosDe = static fn (array $idiomas): array => array_map(static fn (Idioma $i): string => $i->codigo, $idiomas);
+$cjk = $codigosDe(array_values(array_filter(Idioma::todos(), static fn (Idioma $i): bool => $i->esCjk())));
+sort($cjk);
+comprobar('Idioma::esCjk: solo el chino y el japonés', $cjk === ['ja', 'zh']);
+comprobar('DetectorDeIdioma: unos ideogramas solos son chino, o el del libro si es japonés, y se traducen desde el otro',
+    DetectorDeIdioma::detectar('山田太郎')->codigo === 'zh' && DetectorDeIdioma::detectar('山田太郎', Idioma::cargar('ja'))->codigo === 'ja'
+    && $codigosDe(DetectorDeIdioma::candidatas('山田太郎', Idioma::cargar('es'))) === ['zh', 'ja'] && $codigosDe(DetectorDeIdioma::candidatas('山田太郎', Idioma::cargar('ja'))) === ['zh']);
+$vistos = [];
+comprobar('Libro::numerarRepetido: el primero va igual y los que se repiten llevan su número', array_map(static function (string $c) use (&$vistos): string {
+    return Libro::numerarRepetido($c, $vistos);
+}, ['I', 'II', 'I', 'I']) === ['I', 'II', 'I · 2', 'I · 3']);

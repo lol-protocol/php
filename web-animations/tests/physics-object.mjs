@@ -4,19 +4,15 @@
 //  - 'reflect' (la bola de B) sigue el camino de un espejo y no pierde velocidad, 'clamp' (el default) sí rebota con
 //    bounceCoeff y recorta contra el borde;
 //  - sin bordes propios, el objeto usa el tamaño de la ventana y lo sigue cuando cambia.
-import { chromium } from 'playwright';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { HELPERS, Informe, abrirNavegador } from './support.mjs';
 
-const common = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'helpers', 'common.js');
-
-// CHROMIUM = un Chromium ya instalado (los contenedores de la nube traen otra version que la que baja Playwright).
-const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+const browser = await abrirNavegador();
 const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
-const errores = [];
-page.on('pageerror', err => errores.push(`JS: ${err.message}`));
+const informe = new Informe();
+informe.vigilar(page);
 await page.setContent('<div id="e"></div>');
-await page.addScriptTag({ path: common });
+await page.addScriptTag({ path: join(HELPERS, 'common.js') });
 
 const medido = await page.evaluate(() => {
     const el = () => document.createElement('div');
@@ -64,20 +60,14 @@ const achicada = await page.evaluate(() => ({ width: window.__a.bounds.width, he
 
 await browser.close();
 
-const problemas = [...errores];
-const igual = (cosa, obtenido, esperado) => {
-    if (JSON.stringify(obtenido) !== JSON.stringify(esperado)) problemas.push(`${cosa}: ${JSON.stringify(obtenido)} en vez de ${JSON.stringify(esperado)}`);
-};
-igual('valores por defecto', medido.porDefecto, { x: 0, radius: 10, bounceCoeff: 0.8, bounceMode: 'clamp' });
-igual('los ceros pasados', medido.ceros, { x: 0, vx: 0, bounceCoeff: 0 });
-igual('bounceCoeff 0 en el piso', medido.sinRebote, { y: 90, vy: 0 });
-igual('bounceCoeff 0.5 en el piso', medido.conRebote, { y: 90, vy: -2.5 });
-igual('reflect contra la pared', medido.espejo, { x: 75, vx: -3 });
-igual('clamp contra la pared', medido.recorte, { x: 90, vx: -3 });
-igual('bordes propios', medido.bordesPropios, true);
-igual('bordes de la ventana', medido.ventana, { igual: true, width: 800, height: 600 });
-igual('bordes de la ventana tras achicarla', achicada, { width: 400, height: 300 });
+informe.igual('valores por defecto', medido.porDefecto, { x: 0, radius: 10, bounceCoeff: 0.8, bounceMode: 'clamp' });
+informe.igual('los ceros pasados', medido.ceros, { x: 0, vx: 0, bounceCoeff: 0 });
+informe.igual('bounceCoeff 0 en el piso', medido.sinRebote, { y: 90, vy: 0 });
+informe.igual('bounceCoeff 0.5 en el piso', medido.conRebote, { y: 90, vy: -2.5 });
+informe.igual('reflect contra la pared', medido.espejo, { x: 75, vx: -3 });
+informe.igual('clamp contra la pared', medido.recorte, { x: 90, vx: -3 });
+informe.igual('bordes propios', medido.bordesPropios, true);
+informe.igual('bordes de la ventana', medido.ventana, { igual: true, width: 800, height: 600 });
+informe.igual('bordes de la ventana tras achicarla', achicada, { width: 400, height: 300 });
 
-console.log(problemas.length ? '✗ PhysicsObject' : '✓ PhysicsObject: ceros, reflect, clamp y bordes de la ventana');
-problemas.forEach(p => console.log(`    ${p}`));
-process.exit(problemas.length ? 1 : 0);
+informe.terminar('PhysicsObject', 'ceros, reflect, clamp y bordes de la ventana');

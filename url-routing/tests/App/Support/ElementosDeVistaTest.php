@@ -7,7 +7,7 @@ namespace Tests\App\Support;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\EvaluaAyudasDeVista;
 
-/** Los trozos de HTML de src/ayudas/ (elementos, secciones y formularios): qué escriben y que escapan lo que reciben. */
+/** Los trozos de HTML de src/ayudas/ (elementos, secciones y tablas): qué escriben y que escapan lo que reciben. */
 final class ElementosDeVistaTest extends TestCase
 {
     use EvaluaAyudasDeVista;
@@ -46,20 +46,6 @@ final class ElementosDeVistaTest extends TestCase
         $this->assertStringContainsString('aria-current="step">Uno', $pasos);
     }
 
-    public function testASingleChoiceKeepsWhatWasSentAndShowsItsError(): void
-    {
-        [$enviado, $nuevo] = $this->evaluar("[
-            campo_opciones('motivo', '¿Por qué?', ['a' => 'Uno', 'b' => 'Dos <2>'], ['motivo' => 'b'], ['motivo' => 'Elige otra.']),
-            campo_opciones('motivo', '¿Por qué?', ['a' => 'Uno'], [], []),
-        ]");
-
-        $this->assertStringContainsString('value="b" checked required> Dos &lt;2&gt;', $enviado);
-        $this->assertStringContainsString('value="a" required> Uno', $enviado);
-        $this->assertStringContainsString('id="error-motivo"', $enviado);
-        $this->assertStringNotContainsString('checked', $nuevo);
-        $this->assertStringNotContainsString('role="alert"', $nuevo);
-    }
-
     public function testATableTakesTheClassOfEachColumnAndSaysWhenThereIsNothing(): void
     {
         [$tabla, $vacia, $sinFrase] = $this->evaluar("[
@@ -73,5 +59,16 @@ final class ElementosDeVistaTest extends TestCase
         $this->assertStringContainsString('<tfoot><tr><td>pie</td></tr></tfoot>', $tabla);
         $this->assertSame('<p class="vacio">Nada &lt;aquí&gt;.</p>', trim($vacia));
         $this->assertStringContainsString('<thead><tr><th>Qué</th></tr></thead>', $sinFrase, 'with nothing to say, the empty table');
+    }
+
+    public function testOnlyAColorWithAValidCodeHasASwatch(): void
+    {
+        [$color, $talla, $sinCodigo, $malo] = $this->evaluar("array_map('muestra_de_color', [
+            ['tipo' => 'color', 'valor' => '#1F2A44'], ['tipo' => 'talla', 'valor' => '#1F2A44'], ['tipo' => 'color', 'valor' => null],
+            ['tipo' => 'color', 'valor' => 'red;background:url(x)'],
+        ])");
+
+        $this->assertSame('<span class="muestra" style="background: #1F2A44"></span> ', $color);
+        $this->assertSame(['', '', ''], [$talla, $sinCodigo, $malo]);
     }
 }

@@ -1,0 +1,13 @@
+# Cambios del pulido
+
+## Primera vuelta
+- ✅ C1 · `README.md` · sección «Requisitos»: PHP 8.3 y extensiones `mbstring`, `dom`, `libxml` (obligatorias), `bz2` e `intl` (opcionales), con el `apt install` de Ubuntu 24.04.
+- ✅ C1 · `src/cargar.php` · si falta una extensión obligatoria, avisa cuál y sale con código 2 (probado con `php -n`).
+- ✅ D2 · `00-CONTEXTO_IA.md` · contexto para otra IA: stack, arquitectura, decisiones y comandos.
+- ✅ D4 · `02-PENDIENTES.md` · lo que queda, con prioridad.
+
+## Segunda vuelta (respuestas: VPS Ubuntu desde Windows; se copian Parsing-fb-in-mas y defamatory-content-review)
+- ✅ D3 · `despliegue/desplegar-vps.sh` · sin argumentos simula; `--aplicar` respalda lo que hay en el VPS y copia con `tar` sobre `ssh`. Nunca borra. Probado en simulación y con el `.env.ejemplo` sin completar; **la copia real por ssh no se pudo probar aquí** (no hay `ssh` en este entorno).
+- ✅ D3 · `despliegue/.env.ejemplo` y `despliegue/.gitignore` · variables del VPS con `<<COMPLETAR_...>>`; el `.env` no se sube.
+- ✅ D1 · `00-LEEME.md` · pasos cortos de Windows al VPS.
+- ✅ `02-PENDIENTES.md` · agrega probar el despliegue real.

@@ -75,7 +75,15 @@
 - ✅ `src/Estilo/Parafraseador.php` y `ElectorDeOracion.php` · piden al índice el peso de cada palabra en vez de recibir el de todo el libro.
 - ✅ Mismas citas y puntajes en 2.940 preguntas de 8 libros.
 
+## Callar mejor: palabras dichas de paso
+- ✅ `src/Busqueda/Indice.php`, `src/Chat/Conversador.php` y sus iguales en Java · calla si el libro conoce la mitad de las palabras o menos y ninguna está en el 2 ‰ de sus pasajes: de 76 a 101 de 248 preguntas fuera de tema.
+- ✅ `pruebas/datos/real/fuera/` · esas 248 preguntas, en ocho idiomas, para `bin/medir.php`.
+
 ## Menos repeticiones
+- ✅ `src/Chat/Dialogo.php` · `iaActiva` queda marcada `@deprecated`: no la usa la aplicación.
+- ✅ `pruebas/secciones/05-libros-largos.php` · la prueba de `Parafraseador::comprobar` pasaba aunque fallara la mitad; ahora comprueba las dos frases y una que debe rechazar.
+- ✅ `src/Libros/Libro.php` · `numerarRepetido`: la numeración de los capítulos repetidos, que estaba en `Epub` y en `TextoPlano`.
+- ✅ `pruebas/` · `correr_script`, `$rechaza` y `$codigoCon`, para no repetir cómo se corre un script o se pide algo a la web.
 - ✅ `src/Consola/Consola.php` · `intentar` (abrir un libro o decir por qué no) y `soloOpciones` (argumentos desconocidos), que repetían cinco scripts de `bin/`.
 - ✅ `src/Texto/Lineas.php` y `Normalizador.php` · `opciones` y `palabrasTalCual`, copiadas en dos clases cada una.
 - ✅ `src/Estilo/ElectorDeOracion.php`, `src/Libros/TablaDeContenido.php` y `src/Manifiesto/` · cada regla repetida, en un solo método.
@@ -133,3 +141,12 @@ Nueve EPUB de Project Gutenberg (en, es, fr, de, zh, ja), que no se guardan en e
 - ✅ `src/Libros/Gutenberg.php` · un título de varias líneas queda entero, y con varios idiomas vale el primero.
 - ✅ `src/Libros/TextoPlano.php` y su port · sin la furigana ni las notas de Aozora Bunko.
 - ✅ `src/Web/Api.php` · una pregunta que es solo el espacio ancho japonés cuenta como vacía.
+
+## Cuarto pulido
+- ✅ C1 · `src/Ia/GeneradorClaude.php` · una respuesta que llega al largo máximo dice que quedó cortada, en vez de parecer completa.
+- ✅ C2 · `src/Ia/GeneradorClaude.php` · cualquier otra falla del modo con IA (sin Guzzle, una página web en vez de la respuesta) muestra la búsqueda con un aviso; antes cortaba la terminal y daba un 500 vacío en la web.
+- ✅ C3 · `despliegue/desplegar-vps.sh` · rechaza `~`, `/` y `.` como `VPS_RUTA`: con `~` copiaba sobre la carpeta personal sin respaldo.
+- ✅ C4 y D4 · `02-PENDIENTES.md` · Ubuntu 24.04 y 26.04 ya probados; quitada una afirmación sin probar sobre el modo con IA.
+- ✅ D2 · `00-CONTEXTO_IA.md` · la regla para callar, qué pasa si falla la IA y las versiones probadas.
+- ✅ Pruebas · `pruebas/secciones/02-ia.php` (C1 y C2) y `17-sangrias-y-citas.php` (C3).
+- ➖ D1 y D3 · ya existían y estaban al día (D3 solo cambia por C3).

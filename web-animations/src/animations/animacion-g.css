@@ -28,3 +28,9 @@ body {
 .info-panel {
     z-index: 10;
 }
+
+.control-btn {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+}

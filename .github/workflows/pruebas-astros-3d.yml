@@ -8,11 +8,17 @@ on:
     branches: [master]
     paths:
       - "astros-3d/**"
+      # La ficha enlaza a efemerides/: una prueba compara los astros de las dos.
+      - "efemerides/index.html"
+      - "efemerides/js/**"
       - ".github/workflows/pruebas-astros-3d.yml"
       - ".github/actions/instalar-chromium/**"
   pull_request:
     paths:
       - "astros-3d/**"
+      # La ficha enlaza a efemerides/: una prueba compara los astros de las dos.
+      - "efemerides/index.html"
+      - "efemerides/js/**"
       - ".github/workflows/pruebas-astros-3d.yml"
       - ".github/actions/instalar-chromium/**"
   workflow_dispatch:

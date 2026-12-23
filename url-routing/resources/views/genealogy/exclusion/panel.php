@@ -23,18 +23,12 @@ la escribes tú, no la ve nadie más aquí, y no entra al historial.</p>
         <dt>Motivo</dt><dd><?= esc($motivos[$s['motivo']] ?? $s['motivo']) ?></dd>
 <?php $eventos = $s['eventos']; include __DIR__ . '/_historial.php'; ?>
     </dl>
-    <form action="/x/" method="post">
-        <?= campo_csrf() ?>
-        <?= campo_oculto('exclusion', $s['id']) ?>
-        <?= campo_oculto('accion', 'verificar') ?>
+    <?= abrir_formulario('/x/', ['exclusion' => $s['id'], 'accion' => 'verificar']) ?>
         <p><label>Prueba que viste (hasta 1000 caracteres: qué documento y qué comprobaste, no una copia)<br>
         <textarea name="prueba" rows="3" cols="60" maxlength="1000" required></textarea></label></p>
         <p><button type="submit">Verificar: ocultar a la persona</button></p>
     </form>
-    <form action="/x/" method="post">
-        <?= campo_csrf() ?>
-        <?= campo_oculto('exclusion', $s['id']) ?>
-        <?= campo_oculto('accion', 'rechazar') ?>
+    <?= abrir_formulario('/x/', ['exclusion' => $s['id'], 'accion' => 'rechazar']) ?>
         <p><label>Razón del rechazo
         <select name="razon" required>
 <?php foreach ($razones as $clave => $etiqueta): ?>
@@ -59,10 +53,7 @@ la escribes tú, no la ve nadie más aquí, y no entra al historial.</p>
         <dt>Pidió</dt><dd><?= esc($solicitantes[$s['solicitante']] ?? $s['solicitante']) ?> · <?= esc($motivos[$s['motivo']] ?? $s['motivo']) ?></dd>
 <?php $eventos = $s['eventos']; include __DIR__ . '/_historial.php'; ?>
     </dl>
-    <form action="/x/" method="post">
-        <?= campo_csrf() ?>
-        <?= campo_oculto('exclusion', $s['id']) ?>
-        <?= campo_oculto('accion', 'revocar') ?>
+    <?= abrir_formulario('/x/', ['exclusion' => $s['id'], 'accion' => 'revocar']) ?>
         <p><button type="submit">Revocar: la persona se vuelve a mostrar</button></p>
     </form>
 </section>

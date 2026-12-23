@@ -9,7 +9,7 @@ use App\Support\Web\UrlHelper;
 
 function esc(mixed $text): string
 {
-    return UrlHelper::escape($text);
+    return UrlHelper::escapar($text);
 }
 
 /**

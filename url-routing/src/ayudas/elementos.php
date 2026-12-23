@@ -12,6 +12,12 @@ function ancla(string $url, mixed $texto = null): string
     return '<a href="' . esc($url) . '">' . esc($texto ?? $url) . '</a>';
 }
 
+/** Un párrafo con el texto escapado, o '' si no hay texto (la descripción de casi todo es opcional). */
+function parrafo(?string $texto): string
+{
+    return $texto === null ? '' : '<p>' . esc($texto) . "</p>\n";
+}
+
 /**
  * El nombre de una persona, tal como se lee: nombres y apellidos.
  *
@@ -40,6 +46,17 @@ function ancla_persona(array $persona): string
 function ancla_suceso(array $suceso): string
 {
     return ancla(enlace('suceso', $suceso['id']), Etiquetas::suceso($suceso['tipo']));
+}
+
+/**
+ * El cuadrito del color de un atributo, o '' si no es un color o su valor no es un código «#1F2A44».
+ *
+ * @param array<string, mixed> $atributo fila con tipo y valor
+ */
+function muestra_de_color(array $atributo): string
+{
+    return $atributo['tipo'] === 'color' && preg_match('/^#[0-9A-Fa-f]{6}\z/', (string)$atributo['valor']) === 1
+        ? '<span class="muestra" style="background: ' . esc($atributo['valor']) . '"></span> ' : '';
 }
 
 /** El enlace a un lugar a partir de su ruta («mx/jal/gdl»); el texto es la ruta si no se da otro. */

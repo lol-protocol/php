@@ -19,7 +19,7 @@
 <?php if ($vinculos === []): ?>
 <p class="vacio">Sin familiares registrados.</p>
 <?php else: ?>
-<table>
+<div class="tabla"><table>
 <?php foreach ($vinculos as $v): ?>
     <tr>
         <th scope="row"><?= esc(Etiquetas::relacion($v['relacion'])) ?></th>
@@ -27,7 +27,7 @@
             <span class="meta"><?= esc(vida($v['nacimiento'], $v['defuncion'])) ?></span></td>
     </tr>
 <?php endforeach; ?>
-</table>
+</table></div>
 <?php endif; ?>
 
 <h2>Sucesos</h2>

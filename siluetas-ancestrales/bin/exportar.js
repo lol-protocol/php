@@ -5,12 +5,13 @@
 //   node bin/exportar.js huaso.svg huaso.pdf --fondo '#efe9dd'
 // El navegador se busca en la variable CHROMIUM, en /opt/pw-browsers y en los nombres habituales del PATH.
 // `--ancho` (px, por defecto 900) fija el ancho del PNG; el alto sale de la proporción del `viewBox`.
+// Lo intermedio va en una carpeta temporal junto a la salida, que se borra al terminar. Con el Chromium de Ubuntu (snap),
+// la salida debe estar en tu carpeta personal, fuera de carpetas ocultas.
 // Sin `--fondo` el PNG sale con fondo transparente y el PDF con fondo blanco.
 
 import { copyFileSync, readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { tmpdir } from 'node:os';
-import { join, extname, resolve } from 'node:path';
+import { dirname, join, extname, resolve } from 'node:path';
 import { ejecutar, leerArgumentos } from './argumentos.js';
 
 const USO = 'Uso: node bin/exportar.js entrada.svg salida.png|salida.pdf [--ancho 900] [--fondo "#efe9dd"]';
@@ -43,7 +44,8 @@ function altoPara(svg, ancho, entrada) {
 function convertir({ svg, salida, formato, ancho, alto, fondo }) {
   const navegador = buscarNavegador();
   if (!navegador) throw new Error('No encontré Chromium. Instálalo o define la variable CHROMIUM con la ruta del ejecutable.');
-  const dir = mkdtempSync(join(tmpdir(), 'siluetas-'));
+  // Junto a la salida y no en /tmp: el Chromium de Ubuntu es un snap y no ve el /tmp del sistema.
+  const dir = mkdtempSync(join(dirname(resolve(salida)), 'siluetas-'));
   try {
     const css = `@page{size:${ancho}px ${alto}px;margin:0}html,body{margin:0;padding:0;background:${fondo ?? (formato === 'pdf' ? '#ffffff' : 'transparent')}}svg{display:block;width:${ancho}px;height:${alto}px}`;
     const html = join(dir, 'p.html'), temporal = join(dir, `salida.${formato}`);

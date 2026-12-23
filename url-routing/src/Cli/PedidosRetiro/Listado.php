@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Cli\PedidosRetiro;
 
+use App\Cli\Consola;
 use App\Repositories\Genealogy\RetiroRepository;
 use App\Support\Nucleo\Tiempo;
 
@@ -25,9 +26,11 @@ final class Listado
         $meses = $a->meses;
         $horas = $a->horas;
         if ($depurados !== []) {
-            echo count($depurados) === 1
-                ? "Se borraron los datos personales de 1 pedido resuelto hace más de {$meses} meses.\n"
-                : 'Se borraron los datos personales de ' . count($depurados) . " pedidos resueltos hace más de {$meses} meses.\n";
+            echo Consola::cuantos(
+                count($depurados),
+                "Se borraron los datos personales de %d pedido resuelto hace más de {$meses} meses.\n",
+                "Se borraron los datos personales de %d pedidos resueltos hace más de {$meses} meses.\n"
+            );
         }
         if (($pendientes === [] && $ocultos === []) || ($a->soloOcultados && $ocultados === [])) {
             return 0;
@@ -37,9 +40,11 @@ final class Listado
 
         $vencidos = 0;
         if ($pendientes !== []) {
-            echo count($pendientes) === 1
-                ? "1 pedido de retiro espera respuesta (plazo: {$horas} h):\n"
-                : count($pendientes) . " pedidos de retiro esperan respuesta (plazo: {$horas} h):\n";
+            echo Consola::cuantos(
+                count($pendientes),
+                "%d pedido de retiro espera respuesta (plazo: {$horas} h):\n",
+                "%d pedidos de retiro esperan respuesta (plazo: {$horas} h):\n"
+            );
         }
         foreach ($pendientes as $p) {
             $queda = in_array($p['id'], $ocultados, true) ? 'VENCIDO: oculto automáticamente' : ($tarde($p) ? 'VENCIDO' : '');
@@ -47,11 +52,8 @@ final class Listado
                 $vencidos++;
             }
             printf(
-                "  n.º %d  %s %d  «%s»  espera hace %s%s\n",
-                $p['id'],
-                $p['tipo'],
-                $p['recurso_id'],
-                RetiroRepository::MOTIVOS[$p['motivo']] ?? $p['motivo'],
+                "%s  espera hace %s%s\n",
+                self::pedido($p),
                 Tiempo::duracion($p['horas']),
                 $queda === '' ? '' : "  {$queda}"
             );
@@ -67,19 +69,28 @@ final class Listado
         return $vencidos > 0 ? 1 : 0;
     }
 
+    /**
+     * Un pedido en una línea: número, página y motivo, nunca quién pidió ni qué escribió.
+     *
+     * @param array<string, mixed> $pedido
+     */
+    public static function pedido(array $pedido): string
+    {
+        return sprintf('  n.º %d  %s %d  «%s»', $pedido['id'], $pedido['tipo'], $pedido['recurso_id'], RetiroRepository::MOTIVOS[$pedido['motivo']] ?? $pedido['motivo']);
+    }
+
     /** @param list<array<string, mixed>> $ocultos */
     private static function ocultosSinDecidir(array $ocultos, bool $sinPendientes, int $meses): void
     {
-        echo ($sinPendientes ? '' : "\n") . (count($ocultos) === 1
-            ? "1 pedido de retiro oculto sigue sin decidirse (su página sigue en 410):\n"
-            : count($ocultos) . " pedidos de retiro ocultos siguen sin decidirse (sus páginas siguen en 410):\n");
+        echo ($sinPendientes ? '' : "\n") . Consola::cuantos(
+            count($ocultos),
+            "%d pedido de retiro oculto sigue sin decidirse (su página sigue en 410):\n",
+            "%d pedidos de retiro ocultos siguen sin decidirse (sus páginas siguen en 410):\n"
+        );
         foreach ($ocultos as $o) {
             printf(
-                "  n.º %d  %s %d  «%s»  oculto hace %d d%s\n",
-                $o['id'],
-                $o['tipo'],
-                $o['recurso_id'],
-                RetiroRepository::MOTIVOS[$o['motivo']] ?? $o['motivo'],
+                "%s  oculto hace %d d%s\n",
+                self::pedido($o),
                 $o['dias'],
                 $o['dias'] >= $meses * 30 ? "  (más de {$meses} meses: sus datos personales siguen guardados hasta que lo decidas)" : ''
             );

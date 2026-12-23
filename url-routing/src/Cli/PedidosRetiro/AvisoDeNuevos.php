@@ -19,7 +19,7 @@ final class AvisoDeNuevos
         if ($nuevos !== []) {
             echo Consola::cuantos(count($nuevos), "Llegó %d pedido de retiro:\n", "Llegaron %d pedidos de retiro:\n");
             foreach ($nuevos as $n) {
-                printf("  n.º %d  %s %d  «%s»\n", $n['id'], $n['tipo'], $n['recurso_id'], RetiroRepository::MOTIVOS[$n['motivo']] ?? $n['motivo']);
+                echo Listado::pedido($n) . "\n";
             }
             echo "\nDecide en /0/3/: ocultar mientras revisa, retirar o rechazar.\n";
         }
