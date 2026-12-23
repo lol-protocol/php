@@ -9,12 +9,12 @@
 <?php if ($participantes === []): ?>
 <p class="vacio">Sin participantes registrados.</p>
 <?php else: ?>
-<table>
+<div class="tabla"><table>
 <?php foreach ($participantes as $p): ?>
     <tr><th scope="row"><?= esc($p['rol']) ?></th>
         <td><?= ancla_persona($p) ?></td></tr>
 <?php endforeach; ?>
-</table>
+</table></div>
 <?php endif; ?>
 
 <h2>Documentado en</h2>

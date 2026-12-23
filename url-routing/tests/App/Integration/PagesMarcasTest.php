@@ -94,4 +94,14 @@ final class PagesMarcasTest extends PruebaDeSitio
         $this->assertStringNotContainsString('SQLSTATE', $body);
         $this->assertStringNotContainsString($roto, $body);
     }
+
+    public function testEachVariantOfAProductSaysItsColorAndSizeAndLeadsToTheProductsThatHaveThem(): void
+    {
+        foreach (['/81372048/', '/81372048/1/'] as $pagina) {
+            [, $body] = $this->get(self::POS, $pagina);
+
+            $this->assertMatchesRegularExpression('#Rojo / M\s*<div class="meta">Color: <span class="muestra" style="background: \#C62828"></span> <a href="/48215/1/">Rojo</a> · Talla: <a href="/48301/1/">M</a></div>#', $body, $pagina);
+        }
+        $this->assertStringContainsString('<a href="/81372048/">', $this->get(self::POS, '/48301/1/')[1], 'the link leads to a list with this product');
+    }
 }

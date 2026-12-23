@@ -68,7 +68,8 @@ export function generarRopaNueva({ semilla = 1, sexo = 'f', estilo = 'sobrio', e
   validarOpciones({ sexo, estilo, esquema, paleta });
   const azar = crearAzar(`ropa:${semilla}:${sexo}:${estilo}`);
   const festivo = estilo === 'festivo' || estilo === 'ceremonial';
-  const pal = paleta ?? generarPaleta({ semilla, esquema: esquema ?? (estilo === 'trabajo' ? 'tierra' : festivo ? 'festivo' : azar.elegir(['analogo', 'monocromo', 'complementario'])) });
+  const completa = paleta && ['A', 'B', 'C', 'D'].every((k) => paleta[k]);
+  const pal = completa ? paleta : { ...generarPaleta({ semilla, esquema: esquema ?? (estilo === 'trabajo' ? 'tierra' : festivo ? 'festivo' : azar.elegir(['analogo', 'monocromo', 'complementario'])) }), ...paleta };
   const col = (r = {}) => ({ principal: pal.A, secundario: pal.B, ribete: pal.C, detalle: pal.D, ...r });
   const out = [];
   const add = (ranura, plantilla, params, colores, nombre) => out.push({ id: `nueva-${plantilla}-${out.length}`, nombre, ranura, plantilla, params, colores: colores ?? col() });

@@ -34,7 +34,8 @@ Pasos (desde PowerShell con OpenSSH, o desde WSL / Git Bash):
 
 (`/var/www/animaciones` es solo un ejemplo: usa tu carpeta real.)
 
-El script hace un respaldo del destino antes de copiar y nunca borra archivos que ya estén ahí.
+El script hace un respaldo del destino antes de copiar y nunca borra archivos que ya estén ahí. No copia pruebas, notas
+internas ni `_Garbage/`. Sin argumentos simula con esa ruta de ejemplo.
 
 ## 🧪 Pruebas
 
@@ -45,6 +46,6 @@ contenedores en la nube, `CHROMIUM=/ruta/al/chromium npm test`). El detalle est�
 ## 📚 Más
 
 - `README.md`: estructura, cómo agregar una animación nueva y el detalle de cada chequeo.
-- `docs/guides/dry-guide.md` y `docs/guides/modulos.md`: la arquitectura compartida.
-- `docs/testing/`: guías de pruebas de accesibilidad y performance (manuales, no corren en CI).
+- `docs/guides/dry-guide.md` y `docs/guides/modules.md`: la arquitectura compartida.
+- `docs/testing/`: guías de las suites manuales, de accesibilidad y de rendimiento.
 - `02-PENDIENTES.md`: lo que queda por hacer.

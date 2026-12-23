@@ -7,6 +7,8 @@ declare(strict_types=1);
  */
 
 use ChatLibros\Busqueda\Indice;
+use ChatLibros\Chat\Conversador;
+use ChatLibros\Libros\Libro;
 
 echo "Reordenamiento por cobertura (libro largo)\n";
 $indiceCob = new Indice([
@@ -28,6 +30,21 @@ echo "Palabras de la pregunta que el libro conoce (Indice::fraccionConocida)\n";
 comprobar('si el libro conoce una de cuatro palabras, la fracción es 0,25', abs($indiceCob->fraccionConocida([['alfa'], ['zeta'], ['eta'], ['teta']]) - 0.25) < 1e-9);
 comprobar('una palabra cuenta como conocida si el libro tiene algún sinónimo suyo', $indiceCob->fraccionConocida([['zeta', 'beta'], ['eta']]) === 0.5);
 comprobar('sin palabras no hay nada que desconocer: 1', $indiceCob->fraccionConocida([]) === 1.0);
+
+echo "Palabras que el libro solo dice de paso (Indice::presenciaMaxima)\n";
+comprobar('la palabra más presente manda: alfa está en 2 de 4 pasajes', $indiceCob->presenciaMaxima([['otro'], ['alfa'], ['zeta']]) === 0.5);
+comprobar('una palabra y su sinónimo suman sus pasajes, sin contar dos veces el mismo', $indiceCob->presenciaMaxima([['alfa', 'gamma', 'otro']]) === 0.75);
+comprobar('sin palabras conocidas la presencia es 0', $indiceCob->presenciaMaxima([['zeta']]) === 0.0 && $indiceCob->presenciaMaxima([]) === 0.0);
+/** Un libro donde el barco sale siempre y la capital una sola vez. */
+$delBarco = static fn (int $pasajes): Conversador => new Conversador(new Libro('El barco', 'N. N.', array_map(
+    static fn (int $i): array => ['capitulo' => 'Capítulo I', 'texto' => $i === 7 ? 'Llegaron a la capital de noche.' : "El barco siguió la costa hasta el faro $i."],
+    range(1, $pasajes),
+), [], 'es'));
+$barcoLargo = $delBarco(600);
+comprobar('calla si conoce la mitad de las palabras y la que conoce sale una vez en 600 pasajes', $barcoLargo->pasajesPara('¿Cuál es la capital de Francia?') === []);
+comprobar('cita si la palabra conocida es tema del libro, aunque no conozca la otra', $barcoLargo->pasajesPara('¿Naufragó el barco?') !== []);
+comprobar('cita si conoce todas las palabras, aunque salgan una sola vez', $barcoLargo->pasajesPara('¿Qué pasó en la capital?') !== [] && $barcoLargo->pasajesPara('¿Llegaron a la capital de noche?') !== []);
+comprobar('en un libro corto una sola aparición basta para citar', $delBarco(400)->pasajesPara('¿Cuál es la capital de Francia?') !== []);
 
 echo "Reordenamiento por proximidad (libro largo)\n";
 $indiceProx = new Indice([

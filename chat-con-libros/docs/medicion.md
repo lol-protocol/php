@@ -145,6 +145,30 @@ Ocho libros (inglés, francés, portugués, italiano, español, alemán, chino y
 - **Una primera versión falló:** medir la fracción sobre todos los términos de búsqueda (sinónimos y traducciones incluidos) hacía callar la pregunta «mensaje» sobre el libro que dice «carta» y las preguntas en otro idioma: 82 fallos de las pruebas. Por eso se miden las palabras propias y por grupos.
 - **En Java:** `Conversador.pasajesPara` hace lo mismo; `pruebas/datos/vectores-libros.tsv` trae las filas `silencio` (64 preguntas que citan y 14 que callan, 6 de ellas solo por esta regla).
 
+## Palabras dichas de paso (sí ayudó)
+
+«¿Cuál es la capital de Francia?» a *Pride and Prejudice*: el libro conoce una de las dos palabras (50 %), así que la regla del 40 % no la calla. Subir ese 40 % callaría también «¿Es Darcy millonario?», que conoce una de dos y sí es sobre el libro. La diferencia está en **cuánto habla el libro de lo que conoce**: «Darcy» está en 431 de sus 2.754 pasajes y «capital» en 5.
+
+La regla (`Indice::presenciaMaxima`, `Conversador::MIN_PRESENCIA`): si el libro conoce la mitad de las palabras o menos, y la más presente de ellas (con sus sinónimos) está en menos del 2 ‰ de los pasajes, calla.
+
+Se midió con preguntas naturales, no generadas: 248 fuera de tema (`pruebas/datos/real/fuera/`, ocho libros) y 422 sobre los libros (las 165 de `pruebas/datos/real/` y otras 257 cortas, sin nombres propios o de detalles raros, que son las que más fácil se callan por error).
+
+| | Antes | Ahora |
+|---|---|---|
+| Fuera de tema, con las que se eligió la regla: callan | 50 de 176 (28 %) | 65 de 176 (37 %) |
+| Fuera de tema, escritas después: callan | 26 de 72 (36 %) | 36 de 72 (50 %) |
+| Sobre el libro: callan por error | 4 de 422 | 5 de 422 |
+| Generadas con respuesta (2.193): claves acertadas | 1.973 | 1.973 |
+
+La única que se pierde es «¿Dónde entierran el tesoro?» a *Noli me tángere*: lo que se citaba («orgulloso con su tesoro», de una planta) no la respondía.
+
+- **Por qué 2 ‰ y no más:** con 4 ‰ callan 12 fuera de tema más, pero también «Wie verläuft die Revolution?» a *Buddenbrooks* (la palabra está en 13 de 5.149 pasajes), cuya cita sí respondía, y «Quem reza na capela?» a *Dom Casmurro*. El 2 ‰ se fijó después de ver los dos grupos de preguntas, así que el segundo no es una validación del todo ajena.
+- **Qué se probó y se descartó:** callar con la mitad o menos de las palabras conocidas sin mirar más (52 fuera de tema más, pero 39 preguntas buenas calladas de más); salvar solo las que traen un nombre propio del libro (47 más, 17 buenas de más); pesar cada palabra por su idf con un corte de 0,65 (calla 10 de las 153 hechas a mano en seis libros, 4 de ellas bien contestadas).
+- **Lo que sigue sin callar:** las que tienen todas sus palabras en la novela («What is the speed of light?», «¿Por qué el cielo es azul?»). Contando palabras no se distinguen de una pregunta sobre el libro.
+- **Límites:** en un libro de 500 pasajes o menos la regla no actúa (una sola aparición ya supera el 2 ‰). Las preguntas las escribió quien hizo la regla.
+- **En Java:** igual. Las 505 preguntas nuevas dan la misma decisión en PHP y en Java con los ocho libros.
+- **Cómo repetirlo:** `php bin/medir.php libro.txt pruebas/datos/real/fuera/<libro>.tsv`.
+
 ## Premiar la proximidad entre las palabras
 
 Dos pasajes pueden traer las mismas palabras de la pregunta, uno con ellas pegadas y otro con una al principio y otra al final. `Indice::reordenarPorProximidad` multiplica el puntaje por 1 + peso × k / tramo, con k las palabras distintas de la pregunta que el pasaje tiene (al menos 2) y tramo la menor cantidad de términos seguidos que las contiene a todas: vale 1 si están pegadas. Va después de la cobertura, sobre los mismos candidatos, y solo en la búsqueda de libro largo (PHP). El umbral para callar no cambia, porque mira el coseno antes de reordenar.
@@ -267,7 +291,7 @@ Ninguna diferencia en 3.900 preguntas, cada libro en el modo que el chat elige p
 
 ## Qué sigue
 
-Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura, la proximidad, BM25 y el voto por el mejor pasaje ya están (la realimentación de pseudo-relevancia ya se probó y no ayuda; el umbral relativo para callar tampoco; callar cuando el libro conoce menos del 40 % de las palabras de la pregunta sí: ver arriba). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.
+Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura, la proximidad, BM25 y el voto por el mejor pasaje ya están (la realimentación de pseudo-relevancia ya se probó y no ayuda; el umbral relativo para callar tampoco; callar cuando el libro conoce menos del 40 % de las palabras de la pregunta, o la mitad y solo de paso, sí: ver arriba). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.
 
 ## Corrección: el ruido en chino
 

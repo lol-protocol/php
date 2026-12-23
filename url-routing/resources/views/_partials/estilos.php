@@ -14,7 +14,7 @@
         header { border-bottom: 1px solid var(--line); background: var(--soft); }
         .barra { max-width: 60rem; margin: 0 auto; padding: .75rem 1rem; display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; }
         .marca { font-weight: 700; color: var(--fg); }
-        .barra form { display: flex; gap: .4rem; flex: 1 1 18rem; }
+        .barra form { display: flex; gap: .4rem; flex: 1 1 18rem; min-width: 0; }
         .barra input, .barra select, .barra button { font: inherit; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--bg); color: var(--fg); }
         .barra input { flex: 1; min-width: 0; }
         main { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
@@ -24,6 +24,7 @@
         nav.acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.5rem; }
         nav.acciones a { padding: .25rem .7rem; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; }
         nav.acciones a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+        .tabla { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; }
         th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
         th { font-size: .85rem; color: var(--muted); font-weight: 600; }
@@ -37,6 +38,8 @@
         dl.ficha dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
         .aviso { padding: .75rem 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--soft); }
         .muestra { display: inline-block; width: 1em; height: 1em; border: 1px solid var(--line); border-radius: .2em; vertical-align: -.15em; }
+        textarea, main input { max-width: 100%; box-sizing: border-box; }
+        @media (max-width: 30rem) { th, td { padding-left: .25rem; padding-right: .25rem; font-size: .85rem; } }
         ul.arbol, ul.arbol ul { list-style: none; margin: 0; padding-left: 1.25rem; border-left: 1px solid var(--line); }
         ul.arbol { padding-left: 0; border: 0; }
         ul.arbol li { padding: .2rem 0; }

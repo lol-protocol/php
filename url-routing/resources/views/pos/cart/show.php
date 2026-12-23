@@ -3,7 +3,7 @@
 <?php if ($lineas === []): ?>
 <p class="vacio">El carrito está vacío.</p>
 <?php else: ?>
-<table>
+<div class="tabla"><table>
     <thead><tr><th>Producto</th><th class="num">Precio</th><th class="num">Cantidad</th><th class="num">Subtotal</th><th><span class="solo-lector">Acciones</span></th></tr></thead>
     <tbody>
 <?php foreach ($lineas as $l): ?>
@@ -31,7 +31,7 @@
         <tr><td colspan="3"><strong>Total<?= count($totales) > 1 ? ' ' . esc($moneda) : '' ?></strong></td><td class="num"><strong><?= esc(dinero($centavos, $moneda)) ?></strong></td><td></td></tr>
 <?php endforeach; ?>
     </tfoot>
-</table>
+</table></div>
 <p class="acciones">
     <a href="/">Seguir comprando</a>
     <a href="/p/">Continuar a pagar</a>

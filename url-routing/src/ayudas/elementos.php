@@ -48,6 +48,17 @@ function ancla_suceso(array $suceso): string
     return ancla(enlace('suceso', $suceso['id']), Etiquetas::suceso($suceso['tipo']));
 }
 
+/**
+ * El cuadrito del color de un atributo, o '' si no es un color o su valor no es un código «#1F2A44».
+ *
+ * @param array<string, mixed> $atributo fila con tipo y valor
+ */
+function muestra_de_color(array $atributo): string
+{
+    return $atributo['tipo'] === 'color' && preg_match('/^#[0-9A-Fa-f]{6}\z/', (string)$atributo['valor']) === 1
+        ? '<span class="muestra" style="background: ' . esc($atributo['valor']) . '"></span> ' : '';
+}
+
 /** El enlace a un lugar a partir de su ruta («mx/jal/gdl»); el texto es la ruta si no se da otro. */
 function ancla_lugar(string $ruta, ?string $nombre = null): string
 {
