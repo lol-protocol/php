@@ -43,4 +43,10 @@ final class Lineas
     {
         return self::filas(Normalizador::leer($ruta) ?? '', $campos);
     }
+
+    /** @return list<string> las opciones de un valor de un perfil, separadas por «|» (ninguna si está vacío) */
+    public static function opciones(string $valor): array
+    {
+        return $valor === '' ? [] : explode('|', $valor);
+    }
 }

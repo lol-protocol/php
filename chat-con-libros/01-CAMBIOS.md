@@ -74,3 +74,10 @@
 - ✅ `src/Busqueda/PreparadorDeTerminos.php` y `src/Texto/Idioma.php` · la primera vez ya cabe en los 128 MB que PHP da de fábrica (103 MB; antes 472, y la web fallaba).
 - ✅ `src/Estilo/Parafraseador.php` y `ElectorDeOracion.php` · piden al índice el peso de cada palabra en vez de recibir el de todo el libro.
 - ✅ Mismas citas y puntajes en 2.940 preguntas de 8 libros.
+
+## Menos repeticiones
+- ✅ `src/Consola/Consola.php` · `intentar` (abrir un libro o decir por qué no) y `soloOpciones` (argumentos desconocidos), que repetían cinco scripts de `bin/`.
+- ✅ `src/Texto/Lineas.php` y `Normalizador.php` · `opciones` y `palabrasTalCual`, copiadas en dos clases cada una.
+- ✅ `src/Estilo/ElectorDeOracion.php`, `src/Libros/TablaDeContenido.php` y `src/Manifiesto/` · cada regla repetida, en un solo método.
+- ✅ `java/src/chatlibros/BuscadorDePasajes.java` · los mismos pasos con nombre que en PHP (`candidatos`, `reordenar`, `capitulosDe`).
+- ✅ `pruebas/` · `cuento_de` y `$pedirObra`. Nada cambia en las respuestas.

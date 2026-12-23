@@ -61,16 +61,10 @@ function leerArgumentos(array $argv): array
 }
 
 
-
-
 [$archivos, $modo, $detalle] = leerArgumentos($argv);
 $filas = [];
 for ($i = 0; $i < count($archivos); $i += 2) {
-    try {
-        $libro = Libro::desdeArchivo($archivos[$i]);
-    } catch (\RuntimeException $e) {
-        Consola::fallar($e->getMessage());
-    }
+    $libro = Consola::intentar(static fn (): Libro => Libro::desdeArchivo($archivos[$i]));
     $idioma = Idioma::cargar($libro->idioma);
     $ajustes = match ($modo) {
         'parrafos' => AjustesDeBusqueda::parrafos(),
@@ -146,11 +140,11 @@ foreach ($filas as $f) {
         $total[$k] += $f[$k];
     }
 }
+$conPorcentaje = static fn (string $k): string => sprintf('%d (%.0f %%)', $total[$k], 100 * $total[$k] / $total['validas']);
 if ($total['validas'] > 0) {
     printf(
-        "\nEn total, %d preguntas válidas: capítulo 1° %d (%.0f %%), capítulo 3° %d (%.0f %%), clave en el primer pasaje %d (%.0f %%).\n",
-        $total['validas'], $total['cap1'], 100 * $total['cap1'] / $total['validas'], $total['cap3'], 100 * $total['cap3'] / $total['validas'],
-        $total['clave'], 100 * $total['clave'] / $total['validas'],
+        "\nEn total, %d preguntas válidas: capítulo 1° %s, capítulo 3° %s, clave en el primer pasaje %s.\n",
+        $total['validas'], $conPorcentaje('cap1'), $conPorcentaje('cap3'), $conPorcentaje('clave'),
     );
 }
 if ($total['sinRespuesta'] > 0) {
