@@ -1,26 +1,29 @@
 """Consultas de esperanza de vida y supervivencia por país, año, edad y sexo."""
+import collections
 import functools
 from comun import comprobar_sexo, exportados, filas_csv
 
 
+_Periodo = collections.namedtuple("_Periodo", "desde hasta esperanza supervivencia banda")
+_SIN_PERIODO = _Periodo(None, None, None, None, None)
+
+
 @functools.cache
 def _periodos_de_esperanza():
-    """{(código, sexo, edad): [(desde, hasta, esperanza, supervivencia o None, banda o None)]} de esperanza_vida.csv."""
+    """{(código, sexo, edad): [_Periodo]} de esperanza_vida.csv; la supervivencia y la banda son None si el CSV no las trae."""
     indice = {}
     for fila in filas_csv("esperanza_vida"):
         supervivencia = float(fila["supervivencia_hasta_edad"]) if fila["supervivencia_hasta_edad"] else None
         banda = (float(fila["incertidumbre_baja"]), float(fila["incertidumbre_alta"])) if fila["incertidumbre_baja"] else None
         indice.setdefault((fila["codigo"], fila["sexo"], int(fila["edad"])), []).append(
-            (int(fila["desde"]), int(fila["hasta"]), float(fila["esperanza_restante"]), supervivencia, banda))
+            _Periodo(int(fila["desde"]), int(fila["hasta"]), float(fila["esperanza_restante"]), supervivencia, banda))
     return indice
 
 
 def _periodo_que_cubre(codigo, anio, edad, sexo):
+    """El `_Periodo` de esa edad y ese sexo que contiene `anio`, o `_SIN_PERIODO` (todo None) si no hay."""
     comprobar_sexo(sexo)
-    for desde, hasta, esperanza, supervivencia, banda in _periodos_de_esperanza().get((codigo, sexo, edad), ()):
-        if desde <= anio <= hasta:
-            return esperanza, supervivencia, banda
-    return None
+    return next((p for p in _periodos_de_esperanza().get((codigo, sexo, edad), ()) if p.desde <= anio <= p.hasta), _SIN_PERIODO)
 
 
 def esperanza_restante(codigo, anio, edad=0, sexo="T"):
@@ -33,8 +36,7 @@ def esperanza_restante(codigo, anio, edad=0, sexo="T"):
     no está (hoy 0, 5, 15, 30, 45 y 60). Mujeres y hombres, solo desde 1950. No interpola entre edades. De los 15 años
     en adelante la cifra es **modelada** (ver modelo.py), no medida.
     """
-    encontrado = _periodo_que_cubre(codigo, anio, edad, sexo)
-    return None if encontrado is None else encontrado[0]
+    return _periodo_que_cubre(codigo, anio, edad, sexo).esperanza
 
 
 def supervivencia(codigo, anio, edad=5, sexo="T"):
@@ -43,8 +45,7 @@ def supervivencia(codigo, anio, edad=5, sexo="T"):
     Mismas reglas y límites que `esperanza_restante`; se guarda desde la edad 5 (una mortalidad de
     0 a 5 años de 300 por mil es una supervivencia de 0,7). Devuelve None si no hay dato.
     """
-    encontrado = _periodo_que_cubre(codigo, anio, edad, sexo)
-    return None if encontrado is None else encontrado[1]
+    return _periodo_que_cubre(codigo, anio, edad, sexo).supervivencia
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.

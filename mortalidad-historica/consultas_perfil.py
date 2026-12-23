@@ -2,7 +2,7 @@
 import functools
 import modelo_ajuste
 import modelo_lectura
-from comun import comprobar_sexo, exportados
+from comun import exportados
 from consultas_esperanza import _periodo_que_cubre, _periodos_de_esperanza
 
 
@@ -13,8 +13,7 @@ def banda_esperanza(codigo, anio, edad=0, sexo="T"):
     proyecto**, no una medición: está para que ninguna cifra parezca más firme de lo que es. Mismas reglas y límites
     que `esperanza_restante`.
     """
-    encontrado = _periodo_que_cubre(codigo, anio, edad, sexo)
-    return None if encontrado is None else encontrado[2]
+    return _periodo_que_cubre(codigo, anio, edad, sexo).banda
 
 
 PARAMETROS_PERMITIDOS = frozenset({"codigo", "anio", "sexo", "edad", "desde_edad", "p", "nacidos"})
@@ -22,20 +21,16 @@ PARAMETROS_PERMITIDOS = frozenset({"codigo", "anio", "sexo", "edad", "desde_edad
 
 @functools.cache
 def _perfil_de_periodo(codigo, desde, sexo):
-    e0 = _periodos_de_esperanza().get((codigo, sexo, 0), ())
-    e0 = next((fila[2] for fila in e0 if fila[0] == desde), None)
-    l5 = next((fila[3] for fila in _periodos_de_esperanza().get((codigo, "T", 5), ()) if fila[0] == desde), None)
+    e0 = next((p.esperanza for p in _periodos_de_esperanza().get((codigo, sexo, 0), ()) if p.desde == desde), None)
+    l5 = next((p.supervivencia for p in _periodos_de_esperanza().get((codigo, "T", 5), ()) if p.desde == desde), None)
     if e0 is None or l5 is None:
         return None
     return modelo_ajuste.perfil((1 - l5) * 1000, e0, sexo)
 
 
 def _perfil(codigo, anio, sexo):
-    comprobar_sexo(sexo)
-    for desde, hasta, *_ in _periodos_de_esperanza().get((codigo, sexo, 0), ()):
-        if desde <= anio <= hasta:
-            return _perfil_de_periodo(codigo, desde, sexo)
-    return None
+    desde = _periodo_que_cubre(codigo, anio, 0, sexo).desde
+    return None if desde is None else _perfil_de_periodo(codigo, desde, sexo)
 
 
 def _desde_la_edad(codigo, anio, desde_edad, sexo, calcular):

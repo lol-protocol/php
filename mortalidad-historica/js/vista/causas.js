@@ -5,7 +5,7 @@
   M.vistaCausas = function (ctx) {
     var m = ctx.m, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, llenar = ctx.llenar, vacio = ctx.vacio,
         tablaDe = ctx.tablaDe, idiomaDe = ctx.idiomaDe, opcionesDeIdioma = ctx.opcionesDeIdioma,
-        esDelicada = ctx.esDelicada;
+        esDelicada = ctx.esDelicada, escuchar = ctx.escuchar, activar = ctx.activar;
     // Las series de 4 o más códigos consecutivos («X60, …, X84») se acortan a «X60–X84»; igual que cie10_compacto de textos.py.
     function cie10Compacto(codigos) {
       var salida = [], i = 0;
@@ -48,9 +48,8 @@
         });
         salida.appendChild(tablaDe(['Causa moderna posible', 'CIE-10', 'Confianza', 'Nota'], cuerpo, { dir: 'ltr' }));
       }
-      $('causa-termino').addEventListener('input', causas);
-      $('causa-idioma').addEventListener('change', causas);
-      causas();
+      escuchar(['causa-termino'], 'input', causas);
+      activar(['causa-idioma'], 'change', causas);
     }
 
     seccionCausas();

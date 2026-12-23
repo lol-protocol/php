@@ -4,7 +4,7 @@
 
   M.vistaMuertes = function (ctx) {
     var m = ctx.m, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, coma = ctx.coma, entero = ctx.entero,
-        escuchar = ctx.escuchar, vacio = ctx.vacio, tablaDe = ctx.tablaDe, llenarPaises = ctx.llenarPaises;
+        activar = ctx.activar, vacio = ctx.vacio, tablaDe = ctx.tablaDe, llenarPaises = ctx.llenarPaises;
     function seccionMuertes() {
       llenarPaises('mue-pais', '(elige un país)');
       $('mue-pais').value = 'CL';
@@ -35,8 +35,7 @@
           salida.appendChild(tablaDe(['Supervivencia', ['Proporción', 'num'], ['De 10 niños', 'num']], filas));
         }
       }
-      escuchar(['mue-pais', 'mue-anio', 'mue-sexo', 'mue-desde'], 'input', muertes);
-      muertes();
+      activar(['mue-pais', 'mue-anio', 'mue-sexo', 'mue-desde'], 'input', muertes);
     }
 
     seccionMuertes();

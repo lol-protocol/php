@@ -37,6 +37,8 @@
       // El número entero escrito en el campo `id` (NaN si está vacío o no es un número).
       function entero(id) { return parseInt($(id).value, 10); }
       function escuchar(ids, evento, funcion) { ids.forEach(function (id) { $(id).addEventListener(evento, funcion); }); }
+      // `escuchar` y, además, pinta la sección una vez con lo que ya hay escrito.
+      function activar(ids, evento, funcion) { escuchar(ids, evento, funcion); funcion(); }
       function vacio(texto, extra) { return h('p', Object.assign({ 'class': 'vacio' }, extra), texto); }
       // Una tabla con su cabecera: cada cabecera es un texto o [texto, clase]; `titulo` es un <caption> solo para lectores de pantalla.
       function tablaDe(cabeceras, cuerpo, atributos, titulo) {
@@ -45,7 +47,7 @@
       }
       function idiomaDe(codigo) { return IDIOMAS.filter(function (i) { return i[0] === codigo; })[0]; }
 
-      return { $: $, conAtributos: conAtributos, h: h, s: s, limpiar: limpiar, miles: miles, coma: coma, opcion: opcion, llenar: llenar, entero: entero, escuchar: escuchar, vacio: vacio, tablaDe: tablaDe, idiomaDe: idiomaDe };
+      return { $: $, conAtributos: conAtributos, h: h, s: s, limpiar: limpiar, miles: miles, coma: coma, opcion: opcion, llenar: llenar, entero: entero, escuchar: escuchar, activar: activar, vacio: vacio, tablaDe: tablaDe, idiomaDe: idiomaDe };
     },
   };
 
