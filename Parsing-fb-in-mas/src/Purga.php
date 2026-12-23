@@ -20,11 +20,10 @@ final class Purga
      */
     public static function linea(string $linea, Exclusiones $excluidos): array
     {
-        $datos = json_decode($linea, true);
-        if (!is_array($datos) || ($datos !== [] && array_is_list($datos))) {
+        $perfil = Json::objeto($linea);
+        if ($perfil === null) {
             return ['linea' => $linea, 'parientes' => 0, 'ilegible' => true];
         }
-        $perfil = array_filter($datos, 'is_string', ARRAY_FILTER_USE_KEY);
         if ($excluidos->contiene($perfil)) {
             return ['linea' => null, 'parientes' => 0, 'ilegible' => false];
         }
