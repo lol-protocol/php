@@ -29,3 +29,10 @@ function url_con_parametros(array $cambios): string
     }
     return '?' . http_build_query($params);
 }
+
+/** El enlace «Exportar CSV» de una pantalla (con los mismos filtros de la URL, sin la pagina) y que trae el archivo. */
+function enlace_csv(string $pagina, string $detalle): string
+{
+    return '<p class="subtitulo"><a href="' . e(url_con_parametros(['page' => $pagina, 'pagina' => null])) . '">Exportar CSV</a> · '
+        . e($detalle) . '</p>';
+}

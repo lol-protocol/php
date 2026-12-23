@@ -27,15 +27,11 @@ $claseDelTramo = ['Al día' => 'pagada', '1-30 días' => 'pendiente', '31-60 dí
     <input type="hidden" name="page" value="cobranza">
     <label for="alcance">Mostrar</label>
     <select name="alcance" id="alcance">
-        <?php foreach (CobranzaRepository::ALCANCES as $clave => $etiqueta): ?>
-            <option value="<?= $clave ?>" <?= $alcance === $clave ? 'selected' : '' ?>><?= $etiqueta ?></option>
-        <?php endforeach; ?>
+        <?= opciones(CobranzaRepository::ALCANCES, $alcance) ?>
     </select>
     <label for="orden">Ordenar por</label>
     <select name="orden" id="orden">
-        <?php foreach (CobranzaRepository::ORDENES as $clave => $etiqueta): ?>
-            <option value="<?= $clave ?>" <?= $orden === $clave ? 'selected' : '' ?>><?= $etiqueta ?></option>
-        <?php endforeach; ?>
+        <?= opciones(CobranzaRepository::ORDENES, $orden) ?>
     </select>
     <button type="submit">Aplicar</button>
 </form>
@@ -57,7 +53,7 @@ $claseDelTramo = ['Al día' => 'pagada', '1-30 días' => 'pendiente', '31-60 dí
 
 <div class="panel">
     <h2><?= e(CobranzaRepository::ALCANCES[$alcance]) ?> (<?= $totalClientes ?>)</h2>
-    <p class="subtitulo"><a href="<?= e(url_con_parametros(['page' => 'cobranza-csv', 'pagina' => null])) ?>">Exportar CSV</a> · todas las filas con estos filtros, no solo esta página</p>
+    <?= enlace_csv('cobranza-csv', 'todas las filas con estos filtros, no solo esta página') ?>
     <div class="table-wrap">
         <table>
             <thead>

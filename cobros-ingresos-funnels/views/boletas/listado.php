@@ -30,9 +30,7 @@ use App\Vista\Etiquetas;
     <label for="estado">Estado</label>
     <select name="estado" id="estado">
         <option value="">Todos</option>
-        <?php foreach (Etiquetas::estadosBoleta() as $clave => $etiqueta): ?>
-            <option value="<?= $clave ?>" <?= $estado === $clave ? 'selected' : '' ?>><?= $etiqueta ?></option>
-        <?php endforeach; ?>
+        <?= opciones(Etiquetas::estadosBoleta(), $estado) ?>
     </select>
     <label for="cliente">Cliente</label>
     <input type="search" name="cliente" id="cliente" placeholder="Buscar por nombre..." value="<?= e($cliente) ?>">
@@ -67,7 +65,7 @@ use App\Vista\Etiquetas;
 
 <div class="panel">
     <h2>Boletas (<?= $totalBoletas ?>)</h2>
-    <p class="subtitulo"><a href="<?= e(url_con_parametros(['page' => 'cobros-csv', 'pagina' => null])) ?>">Exportar CSV</a> · todas las filas con estos filtros, no solo esta página</p>
+    <?= enlace_csv('cobros-csv', 'todas las filas con estos filtros, no solo esta página') ?>
     <div class="table-wrap">
         <table>
             <thead>

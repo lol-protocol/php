@@ -28,9 +28,7 @@ use App\Vista\Etiquetas;
 
         <label for="metodo">Método</label>
         <select name="metodo" id="metodo" required>
-            <?php foreach (Etiquetas::metodosPago() as $clave => $etiqueta): ?>
-                <option value="<?= $clave ?>" <?= $pago['metodo'] === $clave ? 'selected' : '' ?>><?= $etiqueta ?></option>
-            <?php endforeach; ?>
+            <?= opciones(Etiquetas::metodosPago(), $pago['metodo']) ?>
         </select>
 
         <button type="submit">Guardar cambios</button>

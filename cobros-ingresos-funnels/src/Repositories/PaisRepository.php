@@ -27,7 +27,11 @@ final class PaisRepository
         )->fetchAll();
     }
 
-    /** true si $codigo es el codigo de un pais del catalogo (el formulario solo ofrece esos). */
+    /**
+     * true si $codigo es el codigo de un pais del catalogo (el formulario solo ofrece esos).
+     *
+     * @deprecated Sin usos en src/ (visto el 2026-12-23): el alta valida el pais con mayoriaDeEdad(), que devuelve null si no existe.
+     */
     public function existe(string $codigo): bool
     {
         $stmt = $this->db->prepare('SELECT EXISTS (SELECT 1 FROM paises WHERE codigo = :codigo)');
