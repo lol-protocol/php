@@ -370,3 +370,18 @@ test('suavizarBarras: sube rápido, baja despacio y no pasa de lo pedido', funct
   VP.suavizarBarras(b, [], 0.5, 0.5);
   assert.deepEqual(Array.from(b), [0.5, 0.5]);
 });
+
+test('ajustes propios: no pisan los de fábrica, reemplazan al que se llama igual y no cambian lo que reciben', function () {
+  const fabrica = VP.PRESETS[0];
+  assert.equal(VP.comoPropio(fabrica).nombre, fabrica.nombre + ' (mío)');
+  assert.equal(VP.PRESETS[0].nombre, fabrica.nombre);
+  const uno = { nombre: 'Uno', zoom: 1 };
+  assert.equal(VP.comoPropio(uno), uno);
+  const lista = VP.agregarPropio(VP.agregarPropio([], uno), fabrica);
+  assert.deepEqual(lista.map(function (p) { return p.nombre; }), ['Uno', fabrica.nombre + ' (mío)']);
+  const otra = VP.agregarPropio(lista, { nombre: 'Uno', zoom: 2 });
+  assert.deepEqual(otra.map(function (p) { return p.nombre; }), [fabrica.nombre + ' (mío)', 'Uno']);
+  assert.equal(otra[1].zoom, 2);
+  assert.equal(lista[0].zoom, 1, 'la lista de antes no cambia');
+  assert.deepEqual(VP.sinPropio(otra, 'Uno').length, 1);
+});

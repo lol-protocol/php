@@ -20,20 +20,7 @@ const PROGRAMAS = [0, 4, 6, 11, 12, 14, 16, 24, 33, 38, 45, 46, 48, 52, 56, 64, 
 const NOTAS_BATERIA = [35, 36, 38, 40, 41, 42, 44, 46, 49, 50, 99];
 
 function motor(registro, ctx) {
-  const m = {
-    ctx: ctx,
-    buffers: new Map(),
-    ondas: {},
-    voces: [],
-    registrar: function (v) {
-      registro.push('registrar(inicio=' + v.inicio + ',fin=' + v.fin + ',clase=' + v.clase + ',gain=' + v.gain._id + ',fuentes=' + v.fuentes.map((f) => f._id).join('|') + ')');
-      this.voces.push(v);
-    },
-    apagar: function (v, t, d) {
-      registro.push('apagar(' + v.clase + ',' + t + ',' + d + ')');
-    },
-  };
-  return Object.assign(m, globalThis.SintetizadorInterno.metodos);
+  return audio.motor(registro, ctx, ['inicio', 'fin', 'clase'], globalThis.SintetizadorInterno.metodos);
 }
 
 function trazar() {

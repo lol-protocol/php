@@ -106,9 +106,7 @@
       const c = this.c2d;
       const W = this.canvas.width;
       const H = this.canvas.height;
-      const ya = performance.now();
-      const dt = Math.min(0.1, (ya - this.ultimoCuadro) / 1000);
-      this.ultimoCuadro = ya;
+      const dt = this.pasoDeTiempo();
       const calma = this.movimientoReducido ? 0.5 : 1;
       if (this.limpiarCascada !== this.canvas) {
         c.globalCompositeOperation = 'source-over';
