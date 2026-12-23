@@ -15,7 +15,7 @@ function piezaDeJuego(array $categorias, array $frase): string
     $vistas = [];
     foreach (piezasDeFrase($categorias, $frase['id'], $frase['texto'], $frase['palabras']) as $pieza) {
         if ($pieza['categoria'] === null) {
-            $cuerpo .= nl2br(escaparHtml($pieza['texto']), false);
+            $cuerpo .= htmlConSaltos($pieza['texto']);
             continue;
         }
         if ($pieza['codigo'] === 'PUNCT') {

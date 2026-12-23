@@ -31,8 +31,9 @@ function canalesActivosDeInterruptores(string $carpeta): array
     $interruptores = new \LolProtocol\Interruptores\Interruptores("$carpeta/catalogo.json", "$carpeta/var/estado.json");
 
     $activos = [];
+    $funcionEncendida = $interruptores->activo('pos.citas');
     foreach (CANALES_DE_CITAS as $canal) {
-        if ($interruptores->activo('pos.citas') && $interruptores->activo("pos.citas:{$canal}")) {
+        if ($funcionEncendida && $interruptores->activo("pos.citas:{$canal}")) {
             $activos[] = $canal;
         }
     }

@@ -28,10 +28,10 @@ function leerArgumentos(array $argv): array
     foreach (array_slice($argv, 1) as $argumento) {
         if ($argumento === '--comprobar') {
             $opciones['comprobar'] = true;
-        } elseif (str_starts_with($argumento, '--etiquetador=') && strlen($argumento) > 14) {
-            $opciones['carpeta'] = substr($argumento, 14);
-        } elseif (str_starts_with($argumento, '--python=') && strlen($argumento) > 9) {
-            $opciones['python'] = substr($argumento, 9);
+        } elseif (($valor = valorDeOpcion($argumento, 'etiquetador')) !== null && $valor !== '') {
+            $opciones['carpeta'] = $valor;
+        } elseif (($valor = valorDeOpcion($argumento, 'python')) !== null && $valor !== '') {
+            $opciones['python'] = $valor;
         } else {
             throw new InvalidArgumentException("Argumento desconocido o inválido: $argumento");
         }
@@ -87,7 +87,7 @@ function main(array $argv): int
             }
         }
     } catch (RuntimeException | JsonException $error) {
-        fwrite(STDERR, 'ERROR ' . $error->getMessage() . "\n");
+        fwrite(STDERR, 'ERROR  ' . $error->getMessage() . "\n");
         return 1;
     }
 
@@ -109,7 +109,7 @@ function main(array $argv): int
         return 0;
     }
     if (file_put_contents(ARCHIVO_SEGUNDO_ETIQUETADOR, $nuevo) === false) {
-        fwrite(STDERR, "ERROR No se pudo escribir datos/dinamicos/segundo-etiquetador.json.\n");
+        fwrite(STDERR, "ERROR  No se pudo escribir datos/dinamicos/segundo-etiquetador.json.\n");
         return 1;
     }
     echo "datos/dinamicos/segundo-etiquetador.json escrito ($cuantas).\n";
