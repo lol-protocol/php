@@ -1,9 +1,14 @@
 // Lista de plantillas del catálogo: filtros, paginación, autores y la elegida.
 "use strict";
 var MOSTRAR = 60, visibles = MOSTRAR;
+// ¿El autor `a` pasa los filtros de movimiento, zona y lengua?
+function autorVisible(a) {
+  var m = $("f-mov").value, z = $("f-zona").value, l = $("f-len").value;
+  return (!m || a.m === m) && (z === "" || String(a.z) === z) && (l === "" || String(a.l) === l);
+}
 function filtradas() {
-  var m = $("f-mov").value, a = $("f-autor").value, g = $("f-gen").value, z = $("f-zona").value, l = $("f-len").value, q = $("f-buscar").value.trim().toLowerCase();
-  return CAT.piezas.filter(function (p) { var au = CAT.autores[p[1]]; return (!m || au.m === m) && (!a || au.m + "/" + au.id === a) && (g === "" || String(p[6]) === g) && (z === "" || String(au.z) === z) && (l === "" || String(au.l) === l) && (!q || p[2].toLowerCase().indexOf(q) >= 0); });
+  var a = $("f-autor").value, g = $("f-gen").value, q = $("f-buscar").value.trim().toLowerCase();
+  return CAT.piezas.filter(function (p) { var au = CAT.autores[p[1]]; return autorVisible(au) && (!a || au.m + "/" + au.id === a) && (g === "" || String(p[6]) === g) && (!q || p[2].toLowerCase().indexOf(q) >= 0); });
 }
 function listarPiezas() {
   var todas = filtradas(), cont = $("piezas"), k = D.sprites.columnas;
@@ -18,7 +23,7 @@ function listarPiezas() {
       i.style.backgroundImage = "url(plantillas/" + pos[0] + ".jpg)"; i.style.backgroundSize = (k * 100) + "% " + (filas * 100) + "%";
       i.style.backgroundPosition = (k > 1 ? col * 100 / (k - 1) : 0) + "% " + (filas > 1 ? fila * 100 / (filas - 1) : 0) + "%";
     }
-    else i.style.background = "linear-gradient(" + pal.a + "," + pal.b + " 62%," + pal.c + " 62%)";
+    else i.style.background = muestra(pal);
     b.appendChild(i);
     b.onclick = function () { estado.pieza = p[0]; mostrarElegida(); listarPiezas(); render(); };
     cont.appendChild(b);
@@ -35,10 +40,10 @@ function opcion(select, valor, texto) { var o = document.createElement("option")
 function filtrar() { visibles = MOSTRAR; listarPiezas(); }  // un filtro nuevo vuelve a la primera página
 function filtrarAutores() { llenarAutores(); filtrar(); }  // los que además cambian qué autores hay
 function llenarAutores() {
-  var m = $("f-mov").value, z = $("f-zona").value, l = $("f-len").value, sel = $("f-autor"), antes = sel.value;
+  var sel = $("f-autor"), antes = sel.value;
   sel.innerHTML = '<option value="">Todos</option>';
   CAT.autores.forEach(function (a) {
-    if ((!m || a.m === m) && (z === "" || String(a.z) === z) && (l === "" || String(a.l) === l)) opcion(sel, a.m + "/" + a.id, a.nombre);
+    if (autorVisible(a)) opcion(sel, a.m + "/" + a.id, a.nombre);
   });
   if (antes && Array.prototype.some.call(sel.options, function (o) { return o.value === antes; })) sel.value = antes;
 }

@@ -1,5 +1,5 @@
 """Los colores de la marca y los tokens por movimiento (con el contraste mínimo del acento)."""
-from nucleo.color import contraste, mezclar as _mezcla
+from nucleo.color import contraste, mezclar
 from plantillas import PALETAS
 
 
@@ -24,7 +24,7 @@ def acento_sobre_papel(pal):
             return pal[clave]
     color = pal["cerca"]
     for k in range(1, 21):
-        color = _mezcla(pal["cerca"], "#000000", k / 20)
+        color = mezclar(pal["cerca"], "#000000", k / 20)
         if contraste(color, PAPEL) >= MIN_ACENTO:
             return color
     return color
@@ -39,7 +39,7 @@ def tokens():
                      "cielo_alto": pal["cielo_alto"], "cielo_bajo": pal["cielo_bajo"]}
     return {
         "version": 1,
-        "base": {"tinta": TINTA, "papel": PAPEL, "acento": ACENTO, "tinta_suave": _mezcla(TINTA, PAPEL, 0.35)},
+        "base": {"tinta": TINTA, "papel": PAPEL, "acento": ACENTO, "tinta_suave": mezclar(TINTA, PAPEL, 0.35)},
         "tipografia": {"titulo": "Liberation Serif Italic (OFL)", "interfaz": "sistema (system-ui)"},
         "contraste_minimo_acento_sobre_papel": MIN_ACENTO,
         "movimientos": movs,

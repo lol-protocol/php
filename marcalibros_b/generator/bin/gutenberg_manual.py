@@ -12,13 +12,13 @@ taxonomía (el resto del archivo queda igual) y la valida antes de escribir.
 """
 import _arranque  # noqa: F401
 import argparse
-import csv
 import sys
 
-from nucleo.rutas import RAIZ, cargar_yaml
+from nucleo.rutas import RAIZ, taxonomia
 
 from csv_gutenberg.aplicar import aplicar
-from csv_gutenberg.lista import CAMPOS, CSV_LISTA, TAXONOMIA, filas
+from csv_gutenberg.lista import CSV_LISTA, escribir_csv, filas
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
@@ -26,11 +26,7 @@ def main(argv=None):
     ap.add_argument("archivo", nargs="?")
     args = ap.parse_args(argv)
     if args.orden == "lista":
-        config = cargar_yaml(TAXONOMIA)
-        with open(CSV_LISTA, "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, CAMPOS)
-            w.writeheader()
-            w.writerows(filas(config))
+        escribir_csv(filas(taxonomia()), CSV_LISTA)
         print(f"{CSV_LISTA.relative_to(RAIZ)}: rellena `estado` e `id` y aplica con: aplicar <archivo>")
         return 0
     if not args.archivo:

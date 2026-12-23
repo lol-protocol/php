@@ -4,6 +4,7 @@ import urllib.parse
 import urllib.request
 
 from modelo import autor_del_libro, obras_del_libro
+from nucleo.piezas import recorrer_autores
 
 
 API = "https://gutendex.com/books/"
@@ -31,14 +32,11 @@ def informe(config, movimiento=None, buscar=consultar):
     lineas = ["# Candidatos de Gutenberg (sin verificar)", "",
               "Generado por `generator/bin/verificar_gutenberg.py`. Marcar `verificado` en la taxonomía "
               "solo con id comprobado a mano contra gutenberg.org/ebooks/<id>.", ""]
-    for mov in config["movimientos"]:
-        if movimiento and mov["id"] != movimiento:
-            continue
-        for autor in mov["autores"]:
-            todos = buscar(autor["nombre"])
-            libros = [b for b in todos if autor_del_libro(b, autor)]  # la búsqueda por nombre trae también a otros
-            lineas += [f"## {autor['nombre']} ({mov['id']}/{autor['id']}) — {len(libros)} del autor, {len(todos) - len(libros)} descartados", "",
-                       "Obras de la taxonomía: " + (", ".join(o["titulo"] for o in autor["obras"]) or "(ninguna aún)"),
-                       "", "| id | título | idiomas | autores | coincide con |", "|---|---|---|---|---|"]
-            lineas += [fila_de_libro(b, autor) for b in libros] + [""]
+    for mov, autor in recorrer_autores(config, movimiento):
+        todos = buscar(autor["nombre"])
+        libros = [b for b in todos if autor_del_libro(b, autor)]  # la búsqueda por nombre trae también a otros
+        lineas += [f"## {autor['nombre']} ({mov['id']}/{autor['id']}) — {len(libros)} del autor, {len(todos) - len(libros)} descartados", "",
+                   "Obras de la taxonomía: " + (", ".join(o["titulo"] for o in autor["obras"]) or "(ninguna aún)"),
+                   "", "| id | título | idiomas | autores | coincide con |", "|---|---|---|---|---|"]
+        lineas += [fila_de_libro(b, autor) for b in libros] + [""]
     return "\n".join(lineas) + "\n"

@@ -47,6 +47,9 @@ salida/jpg/             salida del generador (JPG con grano)
 datos/generados/manifest.json    índice generado
 salida/revision/        hojas de contacto para revisión humana
 generator/nucleo/escena.py       modelo de escena compartido (degradado, círculo, polígono)
+generator/nucleo/piezas.py       id de cada pieza y recorrido de la taxonomía
+generator/nucleo/archivos.py     escritura atómica y sha256 de archivos
+generator/nucleo/rejilla.py      hojas de sprites y filas de una rejilla
 generator/plantillas/    paquete: paletas, motivos, adornos, arquetipos y paisaje por movimiento
 generator/nucleo/render_svg.py  escena → SVG determinista
 generator/nucleo/render_raster.py  escena → imagen (2× supersampling, grano opcional)
@@ -420,3 +423,12 @@ Con una prueba por cada error corregido, salvo el límite de lado, las subidas s
 - **CSV de Gutenberg:** el error dice la fila real del CSV y se acepta el BOM con el que guarda Excel.
 - **`manifiesto.tsv`:** `loc` restaba una línea de más por archivo, y las vacías de cada docstring dos veces. Los módulos de `editor/js/` traen su propia descripción, y los `.js` y `.css` cuentan comentarios.
 - **DRY y nombres:** los mínimos 50×350 y el lado máximo viajan en `editor-datos.js`; `MUERTE_MAXIMA` se define solo en `qa`; las pruebas importan de `datos_editor`, no del script `editor_datos.py`.
+
+### Tercera pasada DRY (diciembre)
+La salida no cambia: las piezas de referencia, `marca/` y `editor-datos.js` salen idénticos. Sí cambia el código de `MODULOS_DE_RENDER`, así que la primera ejecución de la CI rehace la caché.
+- **`nucleo/piezas.py`:** `id_de_pieza`, `recorrer_autores` y `recorrer`. El id se escribía a mano en ocho archivos.
+- **`nucleo/archivos.py`:** `escribir_atomico` (antes en `construccion/cache.py`) sirve también a las subidas y a los almacenes JSON; `sha256_de_archivo`.
+- **`nucleo/rejilla.py`:** `guardar_sprites` la comparten el editor y la página de revisión.
+- **`nucleo/color.py`:** `a_hex` y `degradado`, que `muestreo` y `render_raster` calculaban cada uno por su lado. `nucleo/escena.py`: `es_uno_a_siete`.
+- **`qa.color_contrario`**, **`identidad.rect_svg`**, **`editor.subidas.a_jpeg`** y **`csv_gutenberg.escribir_csv`**: un solo sitio cada una. La moderación arma los campos de estado en `_estado`.
+- `qa.huella_visual` y `qa.revisar_duplicados` quedan `@deprecated`: no las llama nadie.

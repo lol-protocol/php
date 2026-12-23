@@ -80,8 +80,7 @@ def test_cada_movimiento_tiene_plantillas_que_se_dibujan():
         vistos.setdefault(e["movimiento"], e["id"])  # la primera de cada movimiento
     assert len(vistos) == 15
     for ident in vistos.values():
-        d = {"id": "usr:" + "cd" * 16, "origen": "usuario", "version": 1, "propietario": "u1", "creado": "2026-10-18T09:30:00Z",
-             "receta": {"fondo": {"tipo": "plantilla", "pieza": ident}}}
+        d = receta_de_prueba({"tipo": "plantilla", "pieza": ident})
         assert modelo.validar_diseno(d, PIEZAS) == [], ident
         img, _ = editor.renderizar_receta(d["receta"], MANIFIESTO, usuario="u1")
         assert img.size == (200, 1400), ident

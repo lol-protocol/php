@@ -2,11 +2,12 @@
 import json
 import shutil
 
+from nucleo.archivos import escribir_atomico
 from nucleo.rutas import cargar_json
 
 from . import ajustes
 from .ajustes import VERSION_GENERADOR
-from .cache import bloqueo_de_cache, escribir_atomico
+from .cache import bloqueo_de_cache
 from .seleccion import movimiento_de
 
 

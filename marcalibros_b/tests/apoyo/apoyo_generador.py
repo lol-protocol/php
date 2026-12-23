@@ -4,9 +4,10 @@ import hashlib
 import json
 
 
-from construccion.asignacion import cargar_animos, recorrer
+from construccion.asignacion import cargar_animos
 from construccion.seleccion import elegir_pieza
 from plantillas import NOMBRES_ARQUETIPOS
+from nucleo.piezas import recorrer
 from nucleo.render_svg import a_svg
 
 

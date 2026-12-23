@@ -13,9 +13,11 @@ def estirar_huella(v):
 
 
 def huella_visual(img: Image.Image):
-    """Miniatura en color 8×56 de una imagen, como vector, para comparar parecido visual.
-    Con gris, las piezas oscuras de paletas distintas se confunden entre sí. (El generador usa
-    muestreo.huella, que no depende de Pillow; esta sirve para comparar imágenes ya dibujadas.)"""
+    """@deprecated desde diciembre de 2026: nadie la llama (el generador usa muestreo.huella). Se conserva como referencia.
+
+    Miniatura en color 8×56 de una imagen, como vector, para comparar parecido visual.
+    Con gris, las piezas oscuras de paletas distintas se confunden entre sí. Sirve para
+    comparar imágenes ya dibujadas; muestreo.huella no depende de Pillow."""
     miniatura = img.convert("RGB").resize((8, 56), Image.Resampling.BILINEAR)
     return estirar_huella(np.asarray(miniatura, dtype=float).ravel())
 
@@ -31,6 +33,9 @@ def parecido_a(huella, otras: dict, umbral: float = UMBRAL_DUPLICADO):
 
 
 def revisar_duplicados(huellas: dict, umbral: float = UMBRAL_DUPLICADO):
+    """@deprecated desde diciembre de 2026: nadie la llama (el generador usa parecido_a, pieza a pieza). Se conserva como referencia.
+
+    Avisos de todos los pares de huellas que caen bajo el umbral."""
     ids = list(huellas)
     if len(ids) < 2:
         return []

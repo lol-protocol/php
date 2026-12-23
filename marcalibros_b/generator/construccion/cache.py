@@ -1,10 +1,10 @@
 """La caché incremental: qué se guardó de cada pieza y cómo se escribe sin pisar a otros procesos."""
-import hashlib
 import json
 import os
 import time
 from contextlib import contextmanager
 
+from nucleo.archivos import escribir_atomico, sha256_de_archivo
 from nucleo.rutas import cargar_json
 
 from . import ajustes
@@ -17,15 +17,6 @@ def rutas_de_cache(ident):
 def cargar_cache():
     ruta = ajustes.SALIDA / ".cache" / "piezas.json"
     return cargar_json(ruta) if ruta.exists() else {}
-
-
-def escribir_atomico(ruta, texto):
-    """Escribe en un archivo temporal y lo renombra: quien lea a la vez ve el contenido viejo o el nuevo, nunca
-    uno a medias (con varios procesos generando, un `write_text` deja el archivo vacío un instante)."""
-    ruta.parent.mkdir(parents=True, exist_ok=True)
-    tmp = ruta.with_name(f"{ruta.name}.{os.getpid()}.tmp")
-    tmp.write_text(texto, encoding="utf-8")
-    os.replace(tmp, ruta)
 
 
 def guardar_cache(cache):
@@ -76,7 +67,7 @@ def reutilizable(hit, clave):
     mini, rev = rutas_de_cache(hit["entrada"]["id"])
     if hit["entrada"]["formato"] == "jpg":
         ruta2 = ajustes.RAIZ / hit["entrada"].get("archivo_2x", "")
-        if not ruta2.is_file() or hashlib.sha256(ruta2.read_bytes()).hexdigest() != hit["entrada"].get("sha256_2x"):
+        if not ruta2.is_file() or sha256_de_archivo(ruta2) != hit["entrada"].get("sha256_2x"):
             return False
     return (ruta.exists() and mini.exists() and rev.exists()
-            and hashlib.sha256(ruta.read_bytes()).hexdigest() == hit["entrada"]["sha256"])
+            and sha256_de_archivo(ruta) == hit["entrada"]["sha256"])

@@ -3,6 +3,7 @@
 from construccion.frases import cargar_frases, elegir_frase
 
 from apoyo_generador import CONFIG
+from nucleo.piezas import id_de_pieza
 from nucleo.rutas import RAIZ, del_manifest
 
 
@@ -26,7 +27,7 @@ def test_una_autoria_con_derechos_se_rechaza():
 
 def test_reparto_de_frases_es_reproducible_y_ronda_la_mitad():
     frases = cargar_frases()
-    ids = [f"{m['id']}-{a['id']}-{v:02d}" for m in CONFIG["movimientos"] for a in m["autores"] for v in range(1, 11)]
+    ids = [id_de_pieza(m["id"], a["id"], v) for m in CONFIG["movimientos"] for a in m["autores"] for v in range(1, 11)]
     primera = [elegir_frase(i, i.split("-")[0], frases) is not None for i in ids]
     assert primera == [elegir_frase(i, i.split("-")[0], frases) is not None for i in ids]
     assert 0.4 < sum(primera) / len(primera) < 0.6
@@ -71,7 +72,7 @@ def test_la_proporcion_de_frases_por_movimiento():
     ids = {m["id"] for m in CONFIG["movimientos"]}
     assert set(por_mov) <= ids and all(0 <= p <= 1 for p in por_mov.values())
     for mov, proporcion in por_mov.items():
-        piezas = [f"{mov}-{a['id']}-{v:02d}" for m in CONFIG["movimientos"] if m["id"] == mov for a in m["autores"] for v in range(1, 11)]
+        piezas = [id_de_pieza(mov, a["id"], v) for m in CONFIG["movimientos"] if m["id"] == mov for a in m["autores"] for v in range(1, 11)]
         con = [elegir_frase(i, mov, frases) for i in piezas]
         usadas = [f["texto"] for f in con if f]
         assert abs(len(usadas) / len(piezas) - proporcion) < 0.1, (mov, len(usadas))

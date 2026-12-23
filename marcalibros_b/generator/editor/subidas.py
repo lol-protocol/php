@@ -43,6 +43,13 @@ def firma_de_imagen(datos):
     return None
 
 
+def a_jpeg(img, calidad=85):
+    """Los bytes JPEG de una imagen, sin exif, sin icc y sin comentarios."""
+    salida = io.BytesIO()
+    img.save(salida, "JPEG", quality=calidad, optimize=True)
+    return salida.getvalue()
+
+
 def recodificar(datos):
     """Bytes subidos → bytes JPEG limpios. Lanza ErrorEditor si algo no cuadra."""
     if len(datos) > MAX_BYTES:
@@ -80,6 +87,4 @@ def recodificar(datos):
     else:
         im = im.convert("RGB")
     im.thumbnail((LADO_MAXIMO_GUARDADO, LADO_MAXIMO_GUARDADO), Image.Resampling.LANCZOS)
-    salida = io.BytesIO()
-    im.save(salida, "JPEG", quality=88, optimize=True)  # sin exif, sin icc, sin comentarios
-    return salida.getvalue()
+    return a_jpeg(im, calidad=88)

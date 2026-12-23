@@ -1,9 +1,8 @@
 """Los sprites de las plantillas (miniaturas y escenas en vectores) que carga el editor."""
 import json
 
-from PIL import Image
-
 import editor
+from nucleo.rejilla import guardar_sprites
 from nucleo.render_raster import a_imagen
 from nucleo.rutas import RAIZ
 from nucleo.escena import CELDA_REVISION, ESCALA_REVISION
@@ -46,15 +45,8 @@ def sprites(movimientos=None):
     for mov, ids in por_mov.items():
         if movimientos and mov not in movimientos:
             continue
-        ancho, alto = CELDA_REVISION
-        escenas = []
-        hoja = Image.new("RGB", (COLUMNAS * ancho, ((len(ids) + COLUMNAS - 1) // COLUMNAS) * alto), (0, 0, 0))
-        for k, ident in enumerate(ids):
-            esc = editor.fondo_de_pieza(ident, manifiesto)
-            escenas.append(escena_compacta(esc))
-            img = a_imagen(esc, ESCALA_REVISION)
-            hoja.paste(img, ((k % COLUMNAS) * ancho, (k // COLUMNAS) * alto))
-        hoja.save(SPRITES / f"{mov}.jpg", "JPEG", quality=78, optimize=True, progressive=True)
-        (SPRITES / f"{mov}.json").write_text(json.dumps(escenas, separators=(",", ":")), encoding="utf-8")
+        escenas = [editor.fondo_de_pieza(ident, manifiesto) for ident in ids]
+        guardar_sprites(SPRITES / f"{mov}.jpg", [a_imagen(esc, ESCALA_REVISION) for esc in escenas], CELDA_REVISION, COLUMNAS)
+        (SPRITES / f"{mov}.json").write_text(json.dumps([escena_compacta(esc) for esc in escenas], separators=(",", ":")), encoding="utf-8")
         hechos.append(mov)
     return hechos

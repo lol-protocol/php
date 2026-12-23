@@ -47,6 +47,12 @@ class AlmacenDisenos:
             return nuevo
 
 
+def _estado(moderacion, motivo):
+    """Los campos que cambian juntos al moderar: solo lo aprobado se comparte y solo lo resuelto lleva fecha de revisión."""
+    return {"moderacion": moderacion, "visibilidad": "compartido" if moderacion == "aprobado" else "privado",
+            "moderacion_motivo": motivo, **({} if moderacion == "pendiente" else {"revisado": ahora_utc()})}
+
+
 def pedir_publicacion(almacen, ident, usuario, clasificador=None):
     """El dueño pide compartir un diseño privado. Devuelve el diseño y el veredicto de las reglas:
     rechazar → queda rechazado con los motivos; aprobar → queda compartido; revisión → pendiente de una persona."""
@@ -57,14 +63,11 @@ def pedir_publicacion(almacen, ident, usuario, clasificador=None):
         raise ErrorModeracion("el diseño ya está " + ("pendiente de revisión" if doc["moderacion"] == "pendiente" else "compartido"))
     veredicto = evaluar(doc, clasificador)
     if veredicto["veredicto"] == "rechazar":
-        nuevo = almacen._cambiar(ident, {"moderacion": "rechazado", "visibilidad": "privado", "revisado": ahora_utc(),
-                                         "moderacion_motivo": ", ".join(veredicto["motivos"])})
+        nuevo = almacen._cambiar(ident, _estado("rechazado", ", ".join(veredicto["motivos"])))
     elif veredicto["veredicto"] == "aprobar":
-        nuevo = almacen._cambiar(ident, {"moderacion": "aprobado", "visibilidad": "compartido", "revisado": ahora_utc(),
-                                         "moderacion_motivo": None})  # sin el motivo de un rechazo anterior
+        nuevo = almacen._cambiar(ident, _estado("aprobado", None))  # sin el motivo de un rechazo anterior
     else:
-        nuevo = almacen._cambiar(ident, {"moderacion": "pendiente", "visibilidad": "privado",
-                                         "moderacion_motivo": ", ".join(veredicto["motivos"])})
+        nuevo = almacen._cambiar(ident, _estado("pendiente", ", ".join(veredicto["motivos"])))
     return nuevo, veredicto
 
 
@@ -77,16 +80,16 @@ def _exigir_pendiente(almacen, ident, accion):
     doc = almacen.obtener(ident)
     if doc is None or doc.get("moderacion") != "pendiente":
         raise ErrorModeracion(f"solo se {accion} un diseño pendiente de revisión")
+    return doc
 
 
 def aprobar(almacen, ident):
-    _exigir_pendiente(almacen, ident, "aprueba")
-    return almacen._cambiar(ident, {"moderacion": "aprobado", "visibilidad": "compartido", "revisado": ahora_utc()})
+    doc = _exigir_pendiente(almacen, ident, "aprueba")
+    return almacen._cambiar(ident, _estado("aprobado", doc.get("moderacion_motivo")))
 
 
 def rechazar(almacen, ident, motivo):
     _exigir_pendiente(almacen, ident, "rechaza")
     if not motivo.strip():
         raise ErrorModeracion("hace falta un motivo para rechazar")
-    return almacen._cambiar(ident, {"moderacion": "rechazado", "visibilidad": "privado", "revisado": ahora_utc(),
-                                    "moderacion_motivo": motivo.strip()[:200]})
+    return almacen._cambiar(ident, _estado("rechazado", motivo.strip()[:200]))

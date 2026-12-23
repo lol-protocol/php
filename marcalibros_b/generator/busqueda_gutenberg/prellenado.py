@@ -1,8 +1,7 @@
 """El CSV prellenado con los ids que Gutendex da sin ambigüedad."""
-import csv
-
-from csv_gutenberg.lista import CAMPOS, filas as filas_de_lista
+from csv_gutenberg.lista import filas as filas_de_lista
 from modelo import anios_de_vida, autor_del_libro, obra_base, obras_del_libro
+from nucleo.piezas import id_de_pieza, recorrer_autores
 from qa import MUERTE_MAXIMA  # un autor muerto después sigue con derechos: no está en Gutenberg salvo excepciones
 
 from .consulta import consultar
@@ -24,42 +23,31 @@ def prellenar(config, buscar=consultar, movimiento=None):
     - tema «de» otra obra: el id de esa obra, solo si ella quedó verificada;
     - autor sin ningún libro y muerto después de 1955: `no_disponible`. Gutendex no da ids de autor: los demás quedan en blanco."""
     filas = {f["pieza"] or f["autor"]: f for f in filas_de_lista(config)}
-    for mov in config["movimientos"]:
-        if movimiento and mov["id"] != movimiento:
-            continue
-        for autor in mov["autores"]:
-            libros = [b for b in buscar(autor["nombre"]) if autor_del_libro(b, autor)]
-            por_obra = {}
-            for libro in libros:
-                for v, coincide in enumerate(obras_del_libro(libro, autor), 1):
-                    if coincide and not autor["obras"][v - 1].get("de"):
-                        por_obra.setdefault(v, []).append(libro)
-            ids_base = {}
-            for v in range(1, len(autor["obras"]) + 1):
-                fila = filas[f"{mov['id']}-{autor['id']}-{v:02d}"]
-                if v in por_obra:
-                    elegido = elegir_candidato(por_obra[v])
-                    if elegido:
-                        fila.update(estado="verificado", id=str(elegido["id"]),
-                                    nota=f"Gutendex: «{elegido['title']}», {len(por_obra[v])} edición(es)")
-                        ids_base[v - 1] = fila
-                    else:
-                        fila["nota"] = "ambiguo: " + "; ".join(sorted({f"{c['id']} «{c['title']}»" for c in por_obra[v]}))
-            for v, obra in enumerate(autor["obras"], 1):  # los temas «de» una obra heredan su id
-                base_i = obra_base(autor, obra["de"]) if obra.get("de") else None
-                if base_i in ids_base:
-                    base = ids_base[base_i]
-                    filas[f"{mov['id']}-{autor['id']}-{v:02d}"].update(
-                        estado="verificado", id=base["id"], nota=f"tema de «{obra['de']}» (id de la obra)")
-            anios = anios_de_vida(autor.get("epoca"))
-            if not libros and anios and anios[1] > MUERTE_MAXIMA:
-                filas[f"{mov['id']}/{autor['id']}"].update(estado="no_disponible", nota=f"sin libros en Gutendex; murió en {anios[1]}")
+    for mov, autor in recorrer_autores(config, movimiento):
+        libros = [b for b in buscar(autor["nombre"]) if autor_del_libro(b, autor)]
+        por_obra = {}
+        for libro in libros:
+            for v, coincide in enumerate(obras_del_libro(libro, autor), 1):
+                if coincide and not autor["obras"][v - 1].get("de"):
+                    por_obra.setdefault(v, []).append(libro)
+        ids_base = {}
+        for v in range(1, len(autor["obras"]) + 1):
+            fila = filas[id_de_pieza(mov["id"], autor["id"], v)]
+            if v in por_obra:
+                elegido = elegir_candidato(por_obra[v])
+                if elegido:
+                    fila.update(estado="verificado", id=str(elegido["id"]),
+                                nota=f"Gutendex: «{elegido['title']}», {len(por_obra[v])} edición(es)")
+                    ids_base[v - 1] = fila
+                else:
+                    fila["nota"] = "ambiguo: " + "; ".join(sorted({f"{c['id']} «{c['title']}»" for c in por_obra[v]}))
+        for v, obra in enumerate(autor["obras"], 1):  # los temas «de» una obra heredan su id
+            base_i = obra_base(autor, obra["de"]) if obra.get("de") else None
+            if base_i in ids_base:
+                base = ids_base[base_i]
+                filas[id_de_pieza(mov["id"], autor["id"], v)].update(
+                    estado="verificado", id=base["id"], nota=f"tema de «{obra['de']}» (id de la obra)")
+        anios = anios_de_vida(autor.get("epoca"))
+        if not libros and anios and anios[1] > MUERTE_MAXIMA:
+            filas[f"{mov['id']}/{autor['id']}"].update(estado="no_disponible", nota=f"sin libros en Gutendex; murió en {anios[1]}")
     return list(filas.values())
-
-
-def escribir_csv(filas, ruta):
-    ruta.parent.mkdir(parents=True, exist_ok=True)
-    with open(ruta, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, CAMPOS)
-        w.writeheader()
-        w.writerows(filas)

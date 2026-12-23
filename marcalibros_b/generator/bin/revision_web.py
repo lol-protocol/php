@@ -16,11 +16,19 @@ from pathlib import Path
 from PIL import Image
 
 from nucleo.escena import CELDA_REVISION
+from nucleo.piezas import id_de_pieza
+from nucleo.rejilla import guardar_sprites
 from nucleo.rutas import RAIZ, SALIDA, del_catalogo, entradas_del_manifest, taxonomia
 
 PAGINA_WEB = SALIDA / "revision" / "web"
 CELDA = CELDA_REVISION  # vistas de revisión que guarda el build
 COLUMNAS = 20
+
+
+def _vista(ident):
+    """La vista de revisión que guardó el build, a tamaño de celda."""
+    img = Image.open(SALIDA / ".cache" / "rev" / f"{ident}.png").convert("RGB")
+    return img if img.size == CELDA else img.resize(CELDA, Image.Resampling.LANCZOS)
 
 
 def main():
@@ -37,7 +45,7 @@ def main():
             autores.append({"m": mov["id"], "id": autor["id"], "nombre": autor["nombre"],
                             "epoca": autor["epoca"], "region": autor["region"]})
             for v, obra in enumerate(autor.get("obras", []), 1):
-                ident = f"{mov['id']}-{autor['id']}-{v:02d}"
+                ident = id_de_pieza(mov["id"], autor["id"], v)
                 e = manifiesto[ident]
                 piezas.append({
                     "id": ident, "m": mov["id"], "a": autor["id"], "v": v, "t": obra["titulo"], "tp": obra["tipo"],
@@ -47,14 +55,7 @@ def main():
                     "s": [mi, len(ids)],
                 })
                 ids.append(ident)
-        filas = (len(ids) + COLUMNAS - 1) // COLUMNAS
-        hoja = Image.new("RGB", (COLUMNAS * CELDA[0], filas * CELDA[1]), (0, 0, 0))
-        for k, ident in enumerate(ids):
-            img = Image.open(SALIDA / ".cache" / "rev" / f"{ident}.png").convert("RGB")
-            if img.size != CELDA:
-                img = img.resize(CELDA, Image.Resampling.LANCZOS)
-            hoja.paste(img, ((k % COLUMNAS) * CELDA[0], (k // COLUMNAS) * CELDA[1]))
-        hoja.save(PAGINA_WEB / "sprites" / f"{mov['id']}.jpg", "JPEG", quality=78, optimize=True, progressive=True)
+        guardar_sprites(PAGINA_WEB / "sprites" / f"{mov['id']}.jpg", [_vista(ident) for ident in ids], CELDA, COLUMNAS)
 
     datos = {
         "movimientos": movimientos, "autores": autores, "piezas": piezas,

@@ -4,6 +4,7 @@ from functools import lru_cache
 from PIL import Image
 
 from plantillas import CONSTRUCTORES, NOMBRES_ARQUETIPOS, PALETAS
+from nucleo.escena import es_uno_a_siete
 from nucleo.rutas import del_catalogo
 
 from .subidas import ErrorEditor
@@ -37,6 +38,6 @@ def recorte_imagen(ruta, rec):
     x, y, w, h = rec["x"], rec["y"], rec["ancho"], rec["alto"]
     if x + w > im.width or y + h > im.height:
         raise ErrorEditor("el recorte se sale de la imagen")
-    if abs(h - 7 * w) > 1:
+    if not es_uno_a_siete(w, h):
         raise ErrorEditor("el recorte debe ser 1:7")
     return im.crop((x, y, x + w, y + h))

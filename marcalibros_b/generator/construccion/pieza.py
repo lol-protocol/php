@@ -1,7 +1,7 @@
 """Una pieza: su escena, su entrada del manifest y su archivo."""
-import hashlib
-
 from plantillas import CONSTRUCTORES
+from nucleo.archivos import sha256_de_archivo
+from nucleo.piezas import id_de_pieza
 from nucleo.regiones import lengua_de_autor, zona_de_autor
 from nucleo.render_raster import a_imagen
 from nucleo.render_svg import a_svg
@@ -25,7 +25,7 @@ def construir(config, mov, autor, v, intento=0, animos=None, ocultar_motivo=Fals
     formato = "jpg" if v == config["variante_jpg"] else "svg"
     grano = GRANO_JPG if formato == "jpg" else 0.0
     esc = CONSTRUCTORES[mov["id"]](s, paleta, motivo, grano, arquetipo, ocultar_motivo)
-    ident = f"{mov['id']}-{autor['id']}-{v:02d}"
+    ident = id_de_pieza(mov["id"], autor["id"], v)
     entrada = {
         "id": ident,
         "movimiento": mov["id"],
@@ -69,6 +69,6 @@ def escribir(entrada, esc):
         ruta2 = ajustes.RAIZ / entrada["archivo_2x"]
         ruta2.parent.mkdir(parents=True, exist_ok=True)
         a_imagen(esc, DENSIDAD_ALTA).save(ruta2, "JPEG", quality=85, optimize=True)
-        entrada["sha256_2x"] = hashlib.sha256(ruta2.read_bytes()).hexdigest()
-    entrada["sha256"] = hashlib.sha256(ruta.read_bytes()).hexdigest()
+        entrada["sha256_2x"] = sha256_de_archivo(ruta2)
+    entrada["sha256"] = sha256_de_archivo(ruta)
     return ruta

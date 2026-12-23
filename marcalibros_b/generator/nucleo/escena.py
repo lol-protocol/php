@@ -9,6 +9,12 @@ from dataclasses import dataclass, field
 ANCHO = 200
 ALTO = 1400  # proporción 1:7, solo vertical (decisión del plan)
 
+
+def es_uno_a_siete(ancho, alto):
+    """¿Un recorte tiene la proporción de una pieza? Se tolera un píxel de redondeo."""
+    return abs(alto - 7 * ancho) <= 1
+
+
 # Franja reservada para el texto: una sola definición para el catálogo, el editor y la página del editor.
 FRANJA_X = (16, ANCHO - 16)  # 168 px de ancho
 FRANJA_ALTO = 420

@@ -1,5 +1,5 @@
 """Estados vacíos, cabeceras y previews sociales."""
-from nucleo.color import mezclar as _mezcla
+from nucleo.color import mezclar
 
 from .colores import ACENTO, PAPEL, TINTA
 from .logos import libro, paisaje, tira
@@ -16,7 +16,7 @@ def caja_punteada(x, y, w, color):
 
 
 def estado(nombre):
-    t, ts = TINTA, _mezcla(TINTA, PAPEL, 0.55)
+    t, ts = TINTA, mezclar(TINTA, PAPEL, 0.55)
     fondo = f'<rect width="480" height="320" fill="{PAPEL}"/>'
     if nombre == "biblioteca-vacia":
         c = caja_punteada(126, 82, 30, ts) + caja_punteada(225, 82, 30, ts) + caja_punteada(324, 82, 30, ts)
@@ -70,6 +70,6 @@ def preview(nombre):
         sim = libro("s", 92, 176, 124, pal="noche")
         x_txt = 244
     cuerpo = texto_svg(titulo, x_txt, 295, 66 if len(titulo) < 16 else 52, TINTA)
-    cuerpo += texto_svg(sub, x_txt + 2, 355, 24, _mezcla(TINTA, PAPEL, 0.3))
+    cuerpo += texto_svg(sub, x_txt + 2, 355, 24, mezclar(TINTA, PAPEL, 0.3))
     cuerpo += f'<rect x="{x_txt + 2}" y="392" width="90" height="6" rx="3" fill="{ACENTO}"/>'
     return documento_svg(1200, 630, escena + panel + sim + cuerpo, titulo)

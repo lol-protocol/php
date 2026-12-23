@@ -8,7 +8,7 @@ elección solo depende de la geometría de la escena.
 """
 import numpy as np
 
-from nucleo.color import rgb
+from nucleo.color import degradado, rgb
 from nucleo.escena import ALTO, ANCHO
 
 PASO_HUELLA = 5  # separación de las muestras dentro de cada celda de 25 px de la huella
@@ -44,10 +44,7 @@ def colores(esc, xs, ys):
     for prim in esc.primitivas:
         tipo = prim["tipo"]
         if tipo == "degradado":
-            pos = [0.0] + [p for p, _ in prim.get("paradas", ())] + [1.0]
-            cols = np.array([rgb(prim["arriba"])] + [rgb(c) for _, c in prim.get("paradas", ())] + [rgb(prim["abajo"])], dtype=float)
-            t = ys / ALTO
-            col = np.stack([np.interp(t, pos, cols[:, k]) for k in range(3)], axis=1)
+            col = degradado(prim["arriba"], prim["abajo"], ys / ALTO, prim.get("paradas", ()))
         elif col is None:
             raise ValueError("la escena necesita un degradado de fondo")
         elif tipo == "circulo":
