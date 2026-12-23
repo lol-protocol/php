@@ -19,15 +19,15 @@ for x, y, h in ((10, 34, 16), (25, 24, 26), (40, 12, 38)):
     ic.solid(Block(x, y, 12, h, r=3), 'blue', d=2.6)
 
 ic = new('ui_history')
-ic.arc(31, 30, 16, -60, 215, tone='ink', ink='ink', w=4.4)
+ic.arc(31, 30, 16, -60, 215, hue='ink', w=4.4)
 ic.solid(Disc(31, 30, 5), 'ink', d=2)
 ic.solid(Disc(40.5, 14.4, 3.4), 'ink', d=1.4)
 
 ic = new('ui_notifications')
 ic.solid(Disc(31, 31, 6), 'amber', d=2.4)
-ic.ring(31, 31, 13, tone='amber', ink='amber', w=3, op=0.85)
-ic.ring(31, 31, 20, tone='amber', ink='amber', w=3, op=0.55)
-ic.ring(31, 31, 27, tone='amber', ink='amber', w=3, op=0.3)
+ic.ring(31, 31, 13, hue='amber', w=3, op=0.85)
+ic.ring(31, 31, 20, hue='amber', w=3, op=0.55)
+ic.ring(31, 31, 27, hue='amber', w=3, op=0.3)
 
 ic = new('ui_collection')
 for dx, dy, hue in ((0, 0, 'indigo'), (6, 6, 'violet'), (12, 12, 'pink')):
@@ -50,7 +50,7 @@ ic.solid(Block(20, 24, 20, 14, r=2), 'mist', d=0)
 
 ic = new('ui_newspaper')
 ic.solid(Block(12, 8, 40, 45, r=3.5), 'paper', d=3.6, depth='slate')
-ic.line(18, 17, 46, 17, tone='night', ink='night', w=4.6)
+ic.line(18, 17, 46, 17, hue='night', w=4.6)
 ic.solid(Block(18, 24, 13, 13, r=2), 'mist', d=0)
 ic.bars(35, 26, [11, 11, 7], 5, tone='#94A3B8', ink='slate', w=2)
 ic.bars(18, 44, [28, 20], 5, tone='#94A3B8', ink='slate', w=2)

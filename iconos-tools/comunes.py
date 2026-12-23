@@ -57,7 +57,7 @@ for x, y in ((47, 14), (51, 31), (47, 48)):
 
 ic = new('action_search')
 ic.solid(Disc(43, 43, 5.5), 'indigo', d=2.4)
-ic.ring(27, 26, 12, tone='indigo', ink='indigo', w=4.6)
+ic.ring(27, 26, 12, hue='indigo', w=4.6)
 
 
 def for_set(name):

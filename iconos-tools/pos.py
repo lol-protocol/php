@@ -4,7 +4,7 @@ import comunes
 from kit import catalog, volume
 from lib import Block, Disc, RPoly
 
-ICONS, reg, new = catalog()
+ICONS, _, new = catalog()
 
 
 # --------------------------------------------------------------------------- catalog_: lo que se vende
@@ -46,7 +46,7 @@ ic.link([(35, 22), (35, 47), (52, 47)], 'dotted', w=2.6)
 ic.solid(Disc(11, 47, 4.6), 'green', d=2)
 ic.solid(Disc(11, 22, 4.6), 'green', d=2)
 ic.solid(Disc(35, 22, 7.4), 'orange', d=2.8)
-ic.ring(52, 47, 5, tone='slate', ink='slate', w=2.4, dash='3 3.2')
+ic.ring(52, 47, 5, hue='slate', w=2.4, dash='3 3.2')
 
 # --------------------------------------------------------------------------- account_: lo que guarda el cliente
 # deseos: un volumen aún no comprado, con la gema de lo deseado
@@ -56,14 +56,14 @@ ic.poly([(31, 20), (40, 29), (31, 40), (22, 29)], True, filled=True)
 
 # direcciones: dos marcadores, uno por lugar de entrega
 ic = new('account_addresses')
-ic.ring(17, 39, 7.5, tone='teal', ink='teal', w=3)
+ic.ring(17, 39, 7.5, hue='teal', w=3)
 ic.solid(Disc(17, 25, 6), 'teal', d=2.2)
-ic.ring(43, 39, 10, tone='orange', ink='orange', w=3.2)
+ic.ring(43, 39, 10, hue='orange', w=3.2)
 ic.solid(Disc(43, 23, 8), 'orange', d=2.8)
 
 # colección: varios productos juntos, dentro de un marco discontinuo
 ic = new('catalog_collection')
-ic.poly([(7, 9), (57, 9), (57, 55), (7, 55)], True, tone='slate', ink='slate', w=2.2, dash='3.5 3.8', behind=True)
+ic.poly([(7, 9), (57, 9), (57, 55), (7, 55)], True, hue='slate', w=2.2, dash='3.5 3.8', behind=True)
 for x, y, hue in ((13, 15, 'amber'), (34, 15, 'teal'), (13, 34, 'rose'), (34, 34, 'indigo')):
     ic.solid(Block(x, y, 17, 15, r=4), hue, d=2.4)
 
@@ -81,8 +81,8 @@ ic.solid(Disc(32, 23, 12), 'teal', d=3)
 # devolución: el paquete y la flecha de checkout_shipping, en sentido contrario
 ic = new('order_return')
 volume(ic, 'amber', 30, 16, 28, 30, d=5, r=5)
-ic.arrow(24, 31, 7, 31, head=5, tone='orange', ink='orange', w=3.6)
-ic.mark('M15 22h8M15 40h8', tone='orange', ink='orange', w=2.6, op=0.6)
+ic.arrow(24, 31, 7, 31, head=5, hue='orange', w=3.6)
+ic.mark('M15 22h8M15 40h8', hue='orange', w=2.6, op=0.6)
 
 
 # --------------------------------------------------------------------------- cart_: el carrito
@@ -124,15 +124,15 @@ _badge(ic, 'amber', lambda x, y: [ic.arc(x, y, 4.3, a0, a0 + 130, w=2.2) for a0 
 ic = new('cart_clear')
 _basket(ic, False, ())
 for x, y, w, h in ((14, 12, 12, 18), (28, 8, 12, 22), (41, 14, 10, 16)):
-    ic.poly([(x, y), (x + w, y), (x + w, y + h - 3), (x, y + h - 3)], True, tone='sky', ink='sky', w=2, dash='2.6 3')
+    ic.poly([(x, y), (x + w, y), (x + w, y + h - 3), (x, y + h - 3)], True, hue='sky', w=2, dash='2.6 3')
 
 
 # --------------------------------------------------------------------------- checkout_: el pago
 # envío: el paquete y su flecha
 ic = new('checkout_shipping')
 volume(ic, 'amber', 7, 16, 28, 30, d=5, r=5)
-ic.arrow(40, 31, 57, 31, head=5, tone='sky', ink='sky', w=3.6)
-ic.mark('M41 22h8M41 40h8', tone='sky', ink='sky', w=2.6, op=0.6)
+ic.arrow(40, 31, 57, 31, head=5, hue='sky', w=3.6)
+ic.mark('M41 22h8M41 40h8', hue='sky', w=2.6, op=0.6)
 
 # pago: una tarjeta con su banda y su chip
 ic = new('checkout_payment')

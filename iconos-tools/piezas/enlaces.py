@@ -14,25 +14,28 @@ def _middle(a, b):
     return ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
 
 
+def _axis(points):
+    """(inicio, final, dirección x, dirección y) de la recta que une los extremos."""
+    a, b = points[0], points[-1]
+    return a, b, *unit((b[0] - a[0], b[1] - a[1]))
+
+
 def _tie(points, visible):
     """Vínculo lateral (entre hermanos, hermanastros, cuñados): una raya con un travesaño en el medio."""
-    a, b = points[0], points[-1]
-    ux, uy = unit((b[0] - a[0], b[1] - a[1]))
+    a, b, ux, uy = _axis(points)
     x, y = _middle(a, b)
     return visible(points) + f'M{pt((x - uy * 3.6, y + ux * 3.6))}L{pt((x + uy * 3.6, y - ux * 3.6))}'
 
 
 def _double(points, visible):
     """Dos rayas paralelas."""
-    a, b = points[0], points[-1]
-    ux, uy = unit((b[0] - a[0], b[1] - a[1]))
+    a, b, ux, uy = _axis(points)
     return ''.join(visible([(a[0] - uy * s, a[1] + ux * s), (b[0] - uy * s, b[1] + ux * s)]) for s in (-1.9, 1.9))
 
 
 def _cut(points, visible):
     """Una raya interrumpida por dos trazos inclinados."""
-    a, b = points[0], points[-1]
-    ux, uy = unit((b[0] - a[0], b[1] - a[1]))
+    a, b, ux, uy = _axis(points)
     x, y = _middle(a, b)
     gap, ang = 5.6, math.radians(62)
     vx, vy = unit((ux * math.cos(ang) - uy * math.sin(ang), ux * math.sin(ang) + uy * math.cos(ang)))

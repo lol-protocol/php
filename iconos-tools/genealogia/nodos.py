@@ -1,5 +1,6 @@
 """Los nodos y los diagramas de parentesco: una rejilla de nodos (col, fila) y los enlaces entre ellos."""
 import math
+from contextlib import contextmanager
 
 from lib import Block, Disc, Icon
 
@@ -47,14 +48,14 @@ def _parent_to_child(ps, pc):
 def _draw_mark(ic, mark, mx, my, k):
     """La marca (anillo, flecha, punto o cuadrado) de una filiación, centrada en (mx, my) y a escala k."""
     if mark == 'ring':
-        ic.ring(mx, my, 3.6 * k, tone='orange', ink='orange', w=2.4 * k ** 0.5)
+        ic.ring(mx, my, 3.6 * k, hue='orange', w=2.4 * k ** 0.5)
     elif mark == 'arrow':
-        ic.poly([(mx - 3.4 * k, my - 2 * k), (mx, my + 2.2 * k), (mx + 3.4 * k, my - 2 * k)], tone='orange', ink='orange', w=2.6 * k ** 0.5)
+        ic.poly([(mx - 3.4 * k, my - 2 * k), (mx, my + 2.2 * k), (mx + 3.4 * k, my - 2 * k)], hue='orange', w=2.6 * k ** 0.5)
     elif mark == 'dot':
-        ic.dot(mx, my, 3.0 * k, tone='orange', ink='orange')
+        ic.dot(mx, my, 3.0 * k, hue='orange')
     elif mark == 'square':
         ic.poly([(mx - 3.6 * k, my - 3.6 * k), (mx + 3.6 * k, my - 3.6 * k), (mx + 3.6 * k, my + 3.6 * k), (mx - 3.6 * k, my + 3.6 * k)], True,
-                filled=True, tone='orange', ink='orange', w=2.2)
+                filled=True, hue='orange', w=2.2)
 
 
 class Scene:
@@ -127,7 +128,23 @@ class Scene:
         return ic
 
 
+def scenes(reg):
+    """El `scene` de un módulo: `with scene(nombre) as s:` arma un diagrama y, al salir del bloque, lo dibuja y lo registra."""
+    @contextmanager
+    def scene(stem, **kw):
+        s = Scene(stem, **kw)
+        yield s
+        reg(s.build())
+
+    return scene
+
+
+def by_gender(names):
+    """[(nombre, género)] de los tres nombres de un parentesco: masculino, femenino y sin género."""
+    return list(zip(names.split(), 'mfu', strict=True))
+
+
 def wedding_rings(ic, y, r=5.2, w=2.6):
     """Los dos anillos de un matrimonio, a la altura y."""
     for x in (27.5, 34.5):
-        ic.ring(x, y, r, tone='orange', ink='orange', w=w)
+        ic.ring(x, y, r, hue='orange', w=w)

@@ -17,9 +17,12 @@ class Builder:
         self.links.append(dict(pts=distinct if len(distinct) > 1 else pts, style=style, hue=hue, w=w))
         return self
 
-    def mark(self, d, filled=False, tone='white', ink='ink', w=2.4, op=1.0, dash=None, behind=False, pts=None):
-        """behind: la marca va detrás de los volúmenes (un contorno de referencia, no un detalle sobre uno).
+    def mark(self, d, filled=False, tone='white', ink='ink', w=2.4, op=1.0, dash=None, behind=False, pts=None, hue=None):
+        """hue: un solo color, para tone e ink a la vez.
+        behind: la marca va detrás de los volúmenes (un contorno de referencia, no un detalle sobre uno).
         pts: sus puntos, si es una polilínea, para ocultar en lineas lo que tapa un volumen."""
+        if hue:
+            tone = ink = hue
         self.marks.append(dict(d=d, filled=filled, tone=tone, ink=ink, w=w, op=op, dash=dash, behind=behind, pts=pts))
         return self
 
