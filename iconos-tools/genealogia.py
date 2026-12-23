@@ -49,6 +49,27 @@ def node(ic, kind, x, y, role='other', r=6.0, d=None):
         ic.dot(x, y, max(1.6, r * 0.34))
 
 
+def _parent_to_child(ps, pc):
+    """Los puntos del trazo del punto de los padres al hijo: recto si están alineados, y si no, bajando, cruzando y bajando."""
+    if abs(ps[0] - pc[0]) < 0.5:
+        return [ps, pc]
+    ym = ps[1] + 0.5 * (pc[1] - ps[1])
+    return [ps, (ps[0], ym), (pc[0], ym), pc]
+
+
+def _draw_mark(ic, mark, mx, my, k):
+    """La marca (anillo, flecha, punto o cuadrado) de una filiación, centrada en (mx, my) y a escala k."""
+    if mark == 'ring':
+        ic.ring(mx, my, 3.6 * k, tone='orange', ink='orange', w=2.4 * k ** 0.5)
+    elif mark == 'arrow':
+        ic.poly([(mx - 3.4 * k, my - 2 * k), (mx, my + 2.2 * k), (mx + 3.4 * k, my - 2 * k)], tone='orange', ink='orange', w=2.6 * k ** 0.5)
+    elif mark == 'dot':
+        ic.dot(mx, my, 3.0 * k, tone='orange', ink='orange')
+    elif mark == 'square':
+        ic.poly([(mx - 3.6 * k, my - 3.6 * k), (mx + 3.6 * k, my - 3.6 * k), (mx + 3.6 * k, my + 3.6 * k), (mx - 3.6 * k, my + 3.6 * k)], True,
+                filled=True, tone='orange', ink='orange', w=2.2)
+
+
 class Scene:
     """Diagrama de parentesco: nodos en una rejilla (col, fila) y enlaces entre ellos."""
 
@@ -104,11 +125,7 @@ class Scene:
             else:
                 _, parents, child, style, mark = e
                 ps, pc = at(parents), pos[child]
-                if abs(ps[0] - pc[0]) < 0.5:
-                    pts = [ps, pc]
-                else:
-                    ym = ps[1] + 0.5 * (pc[1] - ps[1])
-                    pts = [ps, (ps[0], ym), (pc[0], ym), pc]
+                pts = _parent_to_child(ps, pc)
                 ic.link(pts, style)
                 if mark:
                     marks.append((mark, pts, pc, ps))
@@ -117,16 +134,7 @@ class Scene:
         for mark, pts, pc, ps in marks:
             # marca sobre el tramo vertical final, entre el nudo y el hijo
             mx, my = pc[0], (pc[1] + (pts[-2][1] if len(pts) > 2 else ps[1])) / 2
-            k = self.mark
-            if mark == 'ring':
-                ic.ring(mx, my, 3.6 * k, tone='orange', ink='orange', w=2.4 * k ** 0.5)
-            elif mark == 'arrow':
-                ic.poly([(mx - 3.4 * k, my - 2 * k), (mx, my + 2.2 * k), (mx + 3.4 * k, my - 2 * k)], tone='orange', ink='orange', w=2.6 * k ** 0.5)
-            elif mark == 'dot':
-                ic.dot(mx, my, 3.0 * k, tone='orange', ink='orange')
-            elif mark == 'square':
-                ic.poly([(mx - 3.6 * k, my - 3.6 * k), (mx + 3.6 * k, my - 3.6 * k), (mx + 3.6 * k, my + 3.6 * k), (mx - 3.6 * k, my + 3.6 * k)], True,
-                        filled=True, tone='orange', ink='orange', w=2.2)
+            _draw_mark(ic, mark, mx, my, self.mark)
         for fn in self.decor:
             fn(ic, pos, r)
         return ic
