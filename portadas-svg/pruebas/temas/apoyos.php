@@ -51,6 +51,15 @@ return [
         igual('', Nombres::slug('道德經'));
     },
 
+    'Nombres::esSlug acepta minúsculas, cifras y guiones sueltos, y rechaza lo demás' => function (): void {
+        foreach (['quijote', 'don-quijote-1605', 'a'] as $bueno) {
+            verdadero(Nombres::esSlug($bueno), "$bueno debería ser un slug");
+        }
+        foreach (['', 'Quijote', '-quijote', 'quijote-', 'don--quijote', 'año', 'don quijote'] as $malo) {
+            verdadero(!Nombres::esSlug($malo), "«{$malo}» no debería ser un slug");
+        }
+    },
+
     'Isbn comprueba el dígito de control' => function (): void {
         foreach (['978-84-376-0494-7', '9788437604947', 'ISBN 978-84-376-0494-7', '0-306-40615-2', '080442957X'] as $bueno) {
             verdadero(Isbn::valido($bueno), "$bueno debería ser válido");
