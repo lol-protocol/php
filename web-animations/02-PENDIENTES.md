@@ -10,7 +10,7 @@ Prioridad: 🔴 alta · 🟡 media · 🟢 baja.
 
 ## 🟡 Las 3 suites de pruebas manuales no corren en CI
 `tests/accessibility-tests.js`, `tests/animation-validation.js` y `tests/performance-tests.js`
-(948 LOC en total) más `tests/index.html` (457 LOC) se abren a mano en el navegador. Automatizarlas
+(810 LOC en total, con `tests/suite-base.js`) más `tests/index.html` (458 LOC) se abren a mano en el navegador. Automatizarlas
 no se pidió todavía; si se hace, que sea en un PR aparte, sin mezclarlo con lo demás de esta lista.
 
 ## 🟢 Cobertura de pruebas
