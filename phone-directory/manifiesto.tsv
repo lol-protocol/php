@@ -31,6 +31,7 @@ ports/fallas-conocidas.txt	Casos de ../tests/fixtures/parser-evaluation.json que
 ports/java/BlockReader.java	Reads a block of lines (between two blank lines) into records, looking at each line once (LineFacts). Same	91	70	Java		100	sí	no		sí	💬🧪
 ports/java/EvaluationSetCheck.java	Runs the PHP parser's evaluation set (../../tests/fixtures/parser-evaluation.json) through this port.	187	162	Java		80	sí	no		sí	💬🧪📏
 ports/java/GeoLocation.java	Geographic location with country, zone, city, street.	49	40	Java		100	sí	no		sí	💬🧪
+ports/java/LineFacts.java	What one line of a block says, worked out once: its phone, its street (with or without the record's name	30	20	Java		90	sí	no		sí	💬🧪📏
 ports/java/MultiLanguagePhoneDirectoryParser.java	Multi-language phone directory parser (same parsing as the PHP MultiLanguagePhoneDirectoryParser: one-line	267	210	Java		80	sí	no		sí	💬🧪📏
 ports/java/PersonName.java	Parse and decompose personal names into components.	158	124	Java		80	sí	no		sí	💬🧪📏
 ports/java/PhoneDirectoryCatalog.java	Historical phone directory catalog.	60	47	Java		100	sí	no		sí	💬🧪
