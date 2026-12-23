@@ -1,4 +1,4 @@
--- Generado por generar_tabla.py (exportes.py). No editar a mano. Para PostgreSQL.
+-- Generado por generar_tabla.py (listado/tablas/exportes.py). No editar a mano. Para PostgreSQL.
 BEGIN;
 DROP TABLE IF EXISTS listado_paises;
 CREATE TABLE listado_paises (

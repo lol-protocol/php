@@ -1,4 +1,5 @@
 """Bajar archivos por HTTP, con reintentos y varios a la vez."""
+import http.client
 import time
 import urllib.error
 import urllib.request
@@ -25,7 +26,7 @@ def bajar(url, ruta, intentos=4):
                 parcial.write_bytes(respuesta.read())
             parcial.replace(ruta)
             return
-        except OSError as error:
+        except (OSError, http.client.HTTPException) as error:  # IncompleteRead (se cortó) no es OSError
             permanente = isinstance(error, urllib.error.HTTPError) and 400 <= error.code < 500 and error.code not in REINTENTABLES
             if permanente or intento == intentos - 1:
                 raise SystemExit(f"No se pudo bajar {url}: {error}")
