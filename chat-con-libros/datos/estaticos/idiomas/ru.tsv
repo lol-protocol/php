@@ -85,6 +85,7 @@ mensaje.web.etiqueta.ia	Составлен ИИ по отрывкам из кн�
 mensaje.error.libro	Эта книга недоступна.
 mensaje.error.larga	Вопрос слишком длинный (не больше {max} символов).
 mensaje.error.ia	Режим с ИИ недоступен. {motivo}
+mensaje.error.ia-fallo	Не удалось обратиться к Claude: {motivo} Вот что говорится в книге.
 mensaje.error.ilegible	Не удалось прочитать эту книгу: {motivo}
 mensaje.error.sin-texto	В этой книге нет текста для чтения.
 mensaje.cli.cabecera	«{titulo}», {autor} — отрывков: {n} ({idioma}).

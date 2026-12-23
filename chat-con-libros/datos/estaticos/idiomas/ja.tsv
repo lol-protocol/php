@@ -84,6 +84,7 @@ mensaje.web.etiqueta.ia	本の一節をもとに AI が作成
 mensaje.error.libro	その本は利用できません。
 mensaje.error.larga	質問が長すぎます（最大 {max} 文字）。
 mensaje.error.ia	AI モードは利用できません。{motivo}
+mensaje.error.ia-fallo	Claude に接続できませんでした：{motivo} 本に書かれていることを示します。
 mensaje.error.ilegible	その本を読み込めませんでした：{motivo}
 mensaje.error.sin-texto	その本には読めるテキストがありません。
 mensaje.cli.cabecera	『{titulo}』、{autor} — {n} 件の一節（{idioma}）。

@@ -261,7 +261,14 @@ final class Conversador
         return $i->mensaje('no-encuentro', ['titulo' => $this->libro->titulo]);
     }
 
-    private function citar(string $pregunta): string
+    /** El aviso de que la IA falló y se responde con la búsqueda normal, en el idioma de la pregunta. */
+    public function avisoDeFalloIa(string $pregunta, string $motivo): string
+    {
+        return $this->idiomaDeLaPregunta($pregunta)->mensaje('error.ia-fallo', ['motivo' => $motivo]);
+    }
+
+    /** Lo que dice el libro sobre una pregunta, sin mirar si es un saludo u otra de las que se contestan con reglas. */
+    public function citar(string $pregunta): string
     {
         $pasajes = $this->pasajesPara($pregunta);
         if ($pasajes === []) {
