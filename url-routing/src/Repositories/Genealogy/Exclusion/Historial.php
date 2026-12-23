@@ -16,20 +16,20 @@ use App\Support\Nucleo\Tiempo;
 trait Historial
 {
     /**
-     * Moves the request from $desde to $hacia (adding $extra to the SET: the proof or the reason) and appends $evento,
+     * Moves the request from $desde to $hacia (adding $asignacionExtra to the SET: the proof or the reason) and appends $evento,
      * together. The WHERE has the state it must still be in. False when no request changed.
      *
-     * @param list<string> $valores the values of $extra
+     * @param list<string> $valores the values of $asignacionExtra
      */
-    private function cambiar(string $id, string $desde, string $hacia, string $evento, string $actor, ?int $ahora, ?string $extra, array $valores): bool
+    private function cambiar(string $id, string $desde, string $hacia, string $evento, string $actor, ?int $ahora, ?string $asignacionExtra, array $valores): bool
     {
         $actor = self::limpio($actor, 'actor', self::ACTOR_MAX);
         $cuando = Tiempo::marca($ahora);
-        $asigna = "estado = ?, cambiada_en = ?" . ($extra === null ? '' : ", {$extra}");
+        $asignaciones = "estado = ?, cambiada_en = ?" . ($asignacionExtra === null ? '' : ", {$asignacionExtra}");
 
-        return $this->db->transaction(function () use ($id, $desde, $hacia, $evento, $actor, $cuando, $asigna, $valores): bool {
+        return $this->db->transaction(function () use ($id, $desde, $hacia, $evento, $actor, $cuando, $asignaciones, $valores): bool {
             $cambiadas = $this->db->execute(
-                "UPDATE exclusion SET {$asigna} WHERE id = ? AND estado = ?",
+                "UPDATE exclusion SET {$asignaciones} WHERE id = ? AND estado = ?",
                 [$hacia, $cuando, ...$valores, $id, $desde]
             );
             if ($cambiadas !== 1) {

@@ -73,7 +73,7 @@ function main(array $argv): int
     try {
         $opciones = leerArgumentos($argv);
     } catch (InvalidArgumentException $e) {
-        fwrite(STDERR, $e->getMessage() . "\n");
+        avisarError($e->getMessage());
         return 1;
     }
 
@@ -83,13 +83,13 @@ function main(array $argv): int
         fwrite(STDERR, 'BLOQUEO  ' . $e->getMessage() . "\n");
         return SALIDA_BLOQUEO;
     } catch (RuntimeException $e) {
-        fwrite(STDERR, 'ERROR  ' . $e->getMessage() . "\n");
+        avisarError($e->getMessage());
         return 1;
     }
 
     $destino = $opciones['destino'];
     if (@file_put_contents($destino, $cuerpo) === false) {
-        fwrite(STDERR, "ERROR  no se pudo escribir $destino\n");
+        avisarError("no se pudo escribir $destino");
         return 1;
     }
     printf("estado %d, %d bytes, sha256 %s, guardado en %s\n", $estado, strlen($cuerpo), hash('sha256', $cuerpo), $destino);

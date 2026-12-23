@@ -12,7 +12,7 @@ use App\Support\Web\FormularioPublico;
  *
  * Part of App\Controllers\Genealogy\SolicitudController (its constants and state): it only holds the methods.
  */
-trait Avisos
+trait ErroresDelFormulario
 {
     /**
      * @param array{derecho: string, detalle: string, contacto: string} $valores

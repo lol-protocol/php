@@ -12,6 +12,7 @@ declare(strict_types=1);
  */
 
 use App\Cli\Consola;
+use App\Cli\Opciones;
 use App\Support\Nucleo\Config;
 use App\Support\Rutas\RegistroDeUrls;
 
@@ -22,10 +23,10 @@ Config::load();
 $dias = 7;
 $maximo = 20;
 foreach (array_slice($argv, 1) as $argumento) {
-    if (preg_match('/^--dias=(\d{1,3})$/', $argumento, $m) === 1 && (int)$m[1] >= 1) {
-        $dias = (int)$m[1];
-    } elseif (preg_match('/^--maximo=(\d{1,4})$/', $argumento, $m) === 1 && (int)$m[1] >= 1) {
-        $maximo = (int)$m[1];
+    if (($cantidad = Opciones::valor($argumento, 'dias', '\d{1,3}')) !== null && (int)$cantidad >= 1) {
+        $dias = (int)$cantidad;
+    } elseif (($cantidad = Opciones::valor($argumento, 'maximo', '\d{1,4}')) !== null && (int)$cantidad >= 1) {
+        $maximo = (int)$cantidad;
     } else {
         Consola::salir("Uso: php bin/urls-informe.php [--dias=7] [--maximo=20]\n", Consola::USO);
     }

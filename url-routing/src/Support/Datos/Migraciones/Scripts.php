@@ -22,6 +22,23 @@ trait Scripts
         return $files;
     }
 
+    /**
+     * @param list<string> $aplicadas
+     * @return array<string, string> version => file of the migrations that are not in $aplicadas, in order
+     */
+    private function sinAplicar(array $aplicadas): array
+    {
+        $faltan = [];
+        foreach ($this->files('migrations') as $nombre => $archivo) {
+            $version = "{$this->namespace}/{$nombre}";
+            if (!in_array($version, $aplicadas, true)) {
+                $faltan[$version] = $archivo;
+            }
+        }
+
+        return $faltan;
+    }
+
     private function runFile(string $path): void
     {
         foreach (self::statements((string)file_get_contents($path)) as $sql) {

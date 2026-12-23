@@ -30,6 +30,35 @@ function claveDeFila(array $fila): string
 }
 
 /**
+ * Una fila del registro, en el orden de COLUMNAS_DE_REVISION. Es el único lugar que arma una; los accesores de abajo,
+ * el único que las lee por posición.
+ *
+ * @return list<string>
+ */
+function filaDeRevision(string $idioma, string $alcance, string $elemento, string $veredicto, string $revisor, string $fecha, string $nota): array
+{
+    return [$idioma, $alcance, $elemento, $veredicto, $revisor, $fecha, $nota];
+}
+
+/** @param list<string|null> $fila */
+function veredictoDeFila(array $fila): string
+{
+    return (string) $fila[3];
+}
+
+/** @param list<string|null> $fila */
+function revisorDeFila(array $fila): string
+{
+    return (string) $fila[4];
+}
+
+/** @param list<string|null> $fila */
+function notaDeFila(array $fila): string
+{
+    return (string) $fila[6];
+}
+
+/**
  * Lee datos/dinamicos/revisiones.csv: la cabecera y cada fila con su número de línea (la cabecera es la 1; las vacías se saltan).
  *
  * @return array{cabecera: list<string|null>, filas: list<array{int, list<string|null>}>}
@@ -67,9 +96,9 @@ function elementosAprobados(string $ruta): array
             continue;
         }
         $clave = claveDeFila($fila);
-        if (in_array($fila[3], VEREDICTOS_QUE_APRUEBAN, true)) {
+        if (in_array(veredictoDeFila($fila), VEREDICTOS_QUE_APRUEBAN, true)) {
             $aprobados[$clave] = true;
-        } elseif (in_array($fila[3], VEREDICTOS_QUE_BLOQUEAN, true)) {
+        } elseif (in_array(veredictoDeFila($fila), VEREDICTOS_QUE_BLOQUEAN, true)) {
             $bloqueados[$clave] = true;
         }
     }

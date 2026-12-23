@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Repositories\Genealogy\Persona;
 
 /**
- * The columns a persona summary reads (her own birth and death, as the visitor may see them) and the row it is normalised into.
+ * The columns a persona summary reads (her own birth and death, as the visitor may see them).
  *
  * Part of App\Repositories\Genealogy\PersonaRepository (its constants and state): it only holds the methods.
  */
@@ -23,17 +23,5 @@ trait Resumen
         return 'p.id, p.nombres, p.apellidos, p.sexo, p.oculta, '
             . $this->privacidad->siVisible($this->evento('fecha', 'nacimiento')) . ' AS nacimiento, '
             . $this->privacidad->siVisible($this->evento('fecha', 'defuncion')) . ' AS defuncion';
-    }
-
-    /**
-     * @param array<string, mixed> $fila
-     * @return array<string, mixed>
-     */
-    private static function normalizar(array $fila): array
-    {
-        // SQLite returns 0/1 where PostgreSQL returns a real boolean.
-        $fila['oculta'] = (bool)$fila['oculta'];
-
-        return $fila;
     }
 }
