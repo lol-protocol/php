@@ -14,6 +14,7 @@ return [
     'layout.carrito' => 'Cart',
     'layout.pedir_retiro' => 'Ask for this page to be withdrawn',
     'layout.pedir_datos' => 'Ask to see, correct or delete my data',
+    'layout.pedir_exclusion' => 'Ask for this person not to be shown',
     'tipo.persona' => 'People',
     'tipo.apellido' => 'Surnames',
     'tipo.suceso' => 'Events',

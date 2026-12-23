@@ -154,3 +154,8 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `DatabaseTransaccionesTest` (198) → dos, sobre `PruebaDeTransacciones` (se quitó su separador `// ---`); `ConfigTest` (181) → tres, sobre `PruebaDeConfig`; `RectificacionRepositoryTest` (179) → dos, sobre `PruebaDeRectificacionRepository`; `SolicitudesCliTest` (179) → dos, sobre `PruebaDeSolicitudesCli`.
 - ♻️ `EnlacesTest` (189): el rastreador (`enlacesDe`, `semillas`, `recorrer`, `tipos`) pasa a `Tests\Support\ConRastreoDeEnlaces`, que cualquier prueba que quiera seguir los enlaces de un sitio puede usar.
 - 🧪 Las cinco conservan sus 72 pruebas y 961 aserciones; la suite completa (1.652 sobre el `master` de ahora) y PHPStan 2.1 pasan.
+
+## 🔗 El formulario de exclusión se enlaza desde el pie de cada persona
+- 🔗 El pie de toda página de persona que existe (visible, enmascarada, retirada o excluida: todas dan 200) lleva «Pedir que no se muestre esta persona» → `/q/{id}/`. Es el mismo enlace en todas, así que su presencia no delata cuáles están excluidas. No sale en una página que no existe, en la portada ni para el propietario (decide desde `/x/`). Decidido por la persona a cargo: pie de las páginas de persona, no una página de ayuda aparte.
+- 🌐 Texto nuevo `layout.pedir_exclusion` en `spa` y `eng`; la plantilla (`genealogy/_layout.php` y `_layout.php`) lo pinta tras «Pedir ver, corregir o borrar mis datos».
+- 🧪 `ExclusionEnlaceTest` (3 pruebas): el enlace sale igual en una persona libre y en una excluida (200 las dos, y de la excluida no sale su nombre), y no sale en un 404, en la portada ni para el propietario. Quitar el enlace o la condición del propietario hace fallar la prueba.

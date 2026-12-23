@@ -4,6 +4,7 @@ Todos los CSV del proyecto se escriben con el módulo csv (fines de línea \\r\\
 newline="" para conservarlos tal cual. Solo biblioteca estándar.
 """
 import csv
+import io
 from pathlib import Path
 
 # Año de cada dato de paises.csv. Los demás (alfabetización, internet, libertad, democracia y
@@ -47,15 +48,32 @@ def lista(elementos, vacio="ninguno"):
     return ", ".join(elementos) or vacio
 
 
+def texto_csv(columnas, filas):
+    """El CSV de unas filas dict, como texto."""
+    salida = io.StringIO()
+    escritor = csv.DictWriter(salida, fieldnames=columnas)
+    escritor.writeheader()
+    escritor.writerows(filas)
+    return salida.getvalue()
+
+
+def escribir_texto(ruta, texto):
+    """Escribe a un archivo aparte y lo renombra al final: si algo falla a la mitad, `ruta` queda como
+    estaba. paises.csv y paises_pos.csv tienen juicio propio escrito a mano, que no se puede rehacer."""
+    ruta = Path(ruta)
+    parcial = ruta.with_name(ruta.name + ".parcial")
+    with parcial.open("w", encoding="utf-8", newline="") as f:
+        f.write(texto)
+    parcial.replace(ruta)
+
+
 def escribir_dicts(ruta, columnas, filas):
-    with Path(ruta).open("w", encoding="utf-8", newline="") as f:
-        escritor = csv.DictWriter(f, fieldnames=columnas)
-        escritor.writeheader()
-        escritor.writerows(filas)
+    escribir_texto(ruta, texto_csv(columnas, filas))
 
 
 def escribir_filas(ruta, encabezado, filas):
-    with Path(ruta).open("w", encoding="utf-8", newline="") as f:
-        escritor = csv.writer(f)
-        escritor.writerow(encabezado)
-        escritor.writerows(filas)
+    salida = io.StringIO()
+    escritor = csv.writer(salida)
+    escritor.writerow(encabezado)
+    escritor.writerows(filas)
+    escribir_texto(ruta, salida.getvalue())

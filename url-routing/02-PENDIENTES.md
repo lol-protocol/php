@@ -13,7 +13,6 @@ Lo que queda, por prioridad. Lo que no depende de código está marcado 🧑 (lo
 - **Revisión de un hablante nativo del inglés** de `resources/lang/eng.php` (unos 55 textos, escritos por una IA).
 - **Probar la guía en Ubuntu 26.04.** La CI ya corre PHP 8.5 (el de esa versión de Ubuntu) y bloquea como las demás: sus avisos de obsolescencia se corrigieron y el job pasa. Falta probar la guía en un servidor real. Está probada en 24.04 con PHP 8.3; el nombre del servicio y del socket de PHP-FPM cambia con la versión de PHP.
 - **Lo que sigue sin probarse** (`docs/DESPLIEGUE.md`, «Lo que sigue sin probarse»): Apache y su `.htaccess`, un certificado de verdad (certbot), las unidades de systemd, un proxy inverso con `TRUSTED_PROXIES`, y las copias con un cron, un `rsync` y un servidor de correo reales.
-- 🧑 **Enlazar el formulario de exclusión** (`/q/{id}/`): ninguna página lo enlaza todavía. Decidir dónde y con qué texto; si va en las páginas de persona, tiene que salir igual en todas, o el enlace delataría cuáles están excluidas.
 - 🧑 **Pregunta 34 de `PREGUNTAS-PARA-ABOGADO.md`**: si el sitio guarda un contacto de quien pide una exclusión y cómo se le responde. Hoy no se guarda nada y no hay respuesta; el formulario lo dice.
 - 🧑 Ensayo con datos reales (`docs/ENSAYO-SOLICITUDES.md`).
 - 🧑 Cifrar la base en reposo (infraestructura). Las copias van sin cifrar por ahora, decisión de la persona.
