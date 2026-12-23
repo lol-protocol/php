@@ -5,8 +5,7 @@
 //   node bin/generar.js --nueva --estilo festivo --semilla 12 > nueva.svg
 //   node bin/generar.js --listar atuendos|regiones|prendas|tintes
 
-import { writeFileSync } from 'node:fs';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { generarFamilia, generarHoja, renderizar, generarPersona, generarPersonaConRopaNueva, PEINADOS, BARBAS, TOCADOS, ATUENDOS, PRENDAS, TINTES, REGIONES, ETNIAS, listarCatalogo, distribucionColor, catalogoColores } from '../src/index.js';
 
 const args = process.argv.slice(2);
@@ -82,8 +81,9 @@ if (prendaColores) {
   }
   process.exit(0);
 }
-const listar = val('listar');
-if (listar) {
+
+/** `--listar`: imprime una de las listas del catálogo. */
+function listarEnPantalla(cual) {
   const f = { atuendos: () => ATUENDOS.map((a) => `${a.id}\t${a.sexo}\t${a.region}\t${a.epoca.join('..')}\t${a.confianza}\t${a.nombre}`),
     etnias: () => ETNIAS.map((e) => `${e.id}\t${e.confianza}\t${e.grupo}\t${e.nombre}`),
     auditoria: () => [...ETNIAS.filter((e) => e.confianza === 'baja').map((e) => `etnia\t${e.id}\t${e.nombre}\t${e.nota}`), ...ATUENDOS.filter((a) => a.confianza === 'baja').map((a) => `atuendo\t${a.id}\t${a.nombre}\t${a.nota}`)],
@@ -95,10 +95,9 @@ if (listar) {
     barbas: () => Object.keys(BARBAS),
     tocados: () => Object.keys(TOCADOS),
     colores: () => PRENDAS.map((p) => `${p.id}\t${distribucionColor(p.id, 'principal').slice(0, 3).map((x) => `${x.nombre} ${x.pct.toFixed(0)}%`).join(', ')}`),
-    resumen: () => Object.entries(listarCatalogo()).map(([k, v]) => `${k}\t${v}`) }[listar];
-  if (!f) { console.error('Nada que listar con ese nombre.'); process.exit(2); }
+    resumen: () => Object.entries(listarCatalogo()).map(([k, v]) => `${k}\t${v}`) }[cual];
+  if (!f) throw new Error('Nada que listar con ese nombre.');
   console.log(f().join('\n'));
-  process.exit(0);
 }
 
 const num = (n) => (val(n) === undefined ? undefined : Number(val(n)));
@@ -111,27 +110,52 @@ const opc = {
   etnia: val('etnia'), saludo: val('saludo'), vestir: val('vestir') ? val('vestir').split(',').map((x) => x.trim()).filter(Boolean) : undefined, peinado: val('peinado'), barba: val('barba'), tocado: val('tocado'),
 };
 for (const k of Object.keys(opc)) if (opc[k] === undefined) delete opc[k];
-let svg, p;
-try {
-  if (flag('hoja')) {
-    const { semilla, detalle, ...comun } = opc;
-    const h = generarHoja({ semilla, personas: num('cantidad') ?? 12, columnas: num('columnas'), detalle, comun });
-    const salidaH = val('o');
-    if (salidaH) { writeFileSync(salidaH, h.svg + '\n'); console.error(`Escrito ${salidaH} (${h.svg.length} bytes, ${h.personas.length} siluetas)`); } else console.log(h.svg);
-    process.exit(0);
-  }
-  if (flag('familia')) {
-    const linaje = val('linaje') ? JSON.parse(readFileSync(val('linaje'), 'utf8')) : undefined;
-    const f = generarFamilia({ semilla: opc.semilla, generaciones: val('generaciones') === undefined ? 3 : Number(val('generaciones')), anio: opc.anio ?? 1950, edad: opc.edad ?? 30, sexo: opc.sexo, etnia: opc.etnia, linaje, saludo: opc.saludo, detalle: opc.detalle });
-    const salidaF = val('o');
-    if (salidaF) { writeFileSync(salidaF, f.svg + '\n'); console.error(`Escrito ${salidaF} (${f.svg.length} bytes, ${f.personas.length} personas)`); } else console.log(f.svg);
-    process.exit(0);
-  }
-  p = opc.ropaNueva ? generarPersonaConRopaNueva(opc) : generarPersona(opc);
-  svg = renderizar(p, { detalle: opc.detalle, fondo: opc.fondo, contorno: opc.contorno, compacto: opc.compacto });
-} catch (e) { console.error(`Error: ${e.message}`); process.exit(2); }
-if (flag('avisos')) {
-  for (const t of [...(p.estimaciones ?? []), ...(p.avisos ?? []).map((a) => `Aviso: ${a}`), ...(p.coloresPrendas ?? []).map((c) => `Color de ${c.nombre}: ${Object.entries(c.roles).map(([r, x]) => `${r} ${x.nombre}${x.pct == null ? '' : ` (${x.pct} %)`}`).join(', ')}`)]) console.error(t);
+
+/** Escribe el SVG en el archivo de `-o`, o lo imprime si no se dio. */
+function escribir(contenido, extra = '') {
+  const salida = val('o');
+  if (!salida) { console.log(contenido); return; }
+  writeFileSync(salida, `${contenido}\n`);
+  console.error(`Escrito ${salida} (${contenido.length} bytes${extra})`);
 }
-const salida = val('o');
-if (salida) { writeFileSync(salida, svg + '\n'); console.error(`Escrito ${salida} (${svg.length} bytes)`); } else console.log(svg);
+
+function dibujarHojaDeContacto() {
+  const { semilla, detalle, compacto, ...comun } = opc;
+  const h = generarHoja({ semilla, personas: num('cantidad'), columnas: num('columnas'), detalle, compacto, comun });
+  escribir(h.svg, `, ${h.personas.length} siluetas`);
+}
+
+function dibujarFamilia() {
+  const linaje = val('linaje') ? JSON.parse(readFileSync(val('linaje'), 'utf8')) : undefined;
+  const { semilla, anio, edad, sexo, etnia, saludo, detalle, compacto } = opc;
+  const f = generarFamilia({ semilla, generaciones: num('generaciones'), anio, edad, sexo, etnia, linaje, saludo, detalle, compacto });
+  escribir(f.svg, `, ${f.personas.length} personas`);
+}
+
+function dibujarPersona() {
+  const p = opc.ropaNueva ? generarPersonaConRopaNueva(opc) : generarPersona(opc);
+  const svg = renderizar(p, { detalle: opc.detalle, fondo: opc.fondo, contorno: opc.contorno, compacto: opc.compacto });
+  if (flag('avisos')) for (const linea of lineasDeAvisos(p)) console.error(linea);
+  escribir(svg);
+}
+
+/** Lo que muestra `--avisos`: estimaciones, avisos y de qué color salió cada prenda. */
+function lineasDeAvisos(p) {
+  const color = (rol, x) => `${rol} ${x.nombre}${x.pct == null ? '' : ` (${x.pct} %)`}`;
+  return [
+    ...(p.estimaciones ?? []),
+    ...(p.avisos ?? []).map((a) => `Aviso: ${a}`),
+    ...(p.coloresPrendas ?? []).map((c) => `Color de ${c.nombre}: ${Object.entries(c.roles).map(([rol, x]) => color(rol, x)).join(', ')}`),
+  ];
+}
+
+// Sin process.exit(0): cortaría la salida por una tubería, que Node vacía después de console.log.
+try {
+  const varias = ['hoja', 'familia'].filter(flag);
+  if (varias.length > 1) throw new Error('--hoja y --familia no van juntas: elige una.');
+  if (varias.length && opc.ropaNueva) throw new Error(`--nueva no funciona con --${varias[0]}.`);
+  if (val('listar')) listarEnPantalla(val('listar'));
+  else if (flag('hoja')) dibujarHojaDeContacto();
+  else if (flag('familia')) dibujarFamilia();
+  else dibujarPersona();
+} catch (e) { console.error(`Error: ${e.message}`); process.exit(2); }
