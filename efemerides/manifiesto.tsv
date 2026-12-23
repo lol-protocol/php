@@ -23,20 +23,20 @@ herramientas/tablas-jpl.py	Saca las Tablas 1, 2a y 2b de la página del JPL y re
 index.html	Página de demostración: fecha, calendario, estilo antiguo, hora y zodiaco; muestra signo, grado, aviso de cúspide y fase de cada astro, todo en el navegador y sin red. Solo pinta: la lógica está en js/pagina.js.	93	89	HTML		85	no	no		sí	🧪
 js/efemerides.js	La fachada del cálculo: junta en el objeto Efemerides lo que calculan los módulos de js/nucleo/.	74	48	JavaScript		100	sí	no		sí	💬🧪
 js/interfaz.js	Lo único que toca el DOM de index.html: llena el formulario, pinta lo que devuelve js/pagina.js y muestra los errores.	85	72	JavaScript		65	sí	no	⚠	no	💬🔣
-js/nucleo/calendario.js	Calendarios juliano y gregoriano: día juliano, fecha de un día juliano, validación y conversión entre calendarios. Los	119	90	JavaScript		100	sí	no		sí	💬🧪
+js/nucleo/calendario.js	Calendarios juliano y gregoriano: día juliano, fecha de un día juliano, validación y conversión entre calendarios. Los	117	88	JavaScript		100	sí	no		sí	💬🧪
 js/nucleo/constantes.js	Constantes del cálculo y las listas que salen del modelo (datos/estatico/modelo.json, cargado como EfemeridesDatos desde	34	25	JavaScript		65	sí	no		no	💬📏
-js/nucleo/estilo-antiguo.js	El año de «estilo antiguo»: en varios lugares el año empezaba el 25 de marzo (Inglaterra y sus colonias hasta 1751, Escocia hasta	52	33	JavaScript		100	sí	no		sí	💬🧪
+js/nucleo/estilo-antiguo.js	El año de «estilo antiguo»: en varios lugares el año empezaba el 25 de marzo (Inglaterra y sus colonias hasta 1751, Escocia hasta	50	31	JavaScript		100	sí	no		sí	💬🧪
 js/nucleo/luna.js	La Luna: su longitud (los 32 términos mayores de la serie de Meeus) y su fase a partir de las longitudes del Sol y de la Luna.	48	41	JavaScript		100	sí	no		sí	💬🧪
 js/nucleo/matematicas.js	Aritmética de ángulos y polinomios que comparten el Sol, la Luna y los planetas. Funciones puras.	28	21	JavaScript		65	sí	no		no	💬📏
 js/nucleo/planetas.js	El Sol y los siete planetas: elementos keplerianos aproximados del JPL (Standish y Williams), la Tabla 1 entre 1800 y 2050 y la	90	69	JavaScript		100	sí	no		sí	💬🧪
-js/nucleo/posiciones-de-una-fecha.js	Las posiciones de una fecha de calendario (no de un día juliano): valida la fecha y las opciones, la pasa a día juliano y	77	55	JavaScript		75	sí	no		no	💬
+js/nucleo/posiciones-de-una-fecha.js	Las posiciones de una fecha de calendario (no de un día juliano): valida la fecha y las opciones, la pasa a día juliano y	76	52	JavaScript		75	sí	no		no	💬
 js/nucleo/posiciones.js	Las posiciones de los cuerpos en un instante: las longitudes de todos, su signo y grado, el margen al límite del signo, la fase	76	53	JavaScript		100	sí	no		sí	💬🧪
 js/nucleo/tiempo.js	Escalas de tiempo: el año con decimales de un día juliano y ΔT (la diferencia entre el tiempo terrestre y el universal).	28	19	JavaScript		90	sí	no		sí	💬🧪📏
-js/nucleo/validacion.js	Las comprobaciones de entrada del núcleo. Todas lanzan TypeError si el tipo no es el esperado y RangeError si el valor	59	46	JavaScript		75	sí	no		no	💬
+js/nucleo/validacion.js	Las comprobaciones de entrada del núcleo. Todas lanzan TypeError si el tipo no es el esperado y RangeError si el valor	68	52	JavaScript		75	sí	no		no	💬
 js/nucleo/zodiaco.js	El zodiaco: el signo de una longitud (tropical, o sideral con la ayanamsa de Lahiri), qué tan cerca está del límite de su signo	83	57	JavaScript		100	sí	no		sí	💬🧪
 js/pagina.js	La lógica de index.html sin DOM: lee y valida lo que escribió la persona, calcula y redacta títulos, avisos de cúspide y de calendario, y la casilla del estilo antiguo; se prueba en Node.	37	27	JavaScript		90	sí	no		sí	💬🧪📏
-js/pagina/avisos-de-calendario.js	Lo que la página avisa sobre el calendario elegido: la nota de la reforma de 1582 y cuándo ofrecer el estilo antiguo.	49	35	JavaScript		75	sí	no		no	💬
-js/pagina/calcular.js	Calcula las posiciones para lo que escribió la persona y redacta el resultado: título, equivalencias, una fila por astro y la Luna.	117	93	JavaScript		100	sí	no		sí	💬🧪
+js/pagina/avisos-de-calendario.js	Lo que la página avisa sobre el calendario elegido: la nota de la reforma de 1582 y cuándo ofrecer el estilo antiguo.	59	43	JavaScript		75	sí	no		no	💬
+js/pagina/calcular.js	Calcula las posiciones para lo que escribió la persona y redacta el resultado: título, equivalencias, una fila por astro y la Luna.	116	92	JavaScript		100	sí	no		sí	💬🧪
 js/pagina/formato.js	Cómo se escriben los grados, los signos y las fechas en la página.	35	21	JavaScript		55	sí	no	♑♒	no	💬📏🔣
 js/pagina/leer-fecha.js	Lee la fecha como la entrega el formulario (texto) y la valida. Los mensajes de error están escritos para mostrarse a la	41	30	JavaScript		75	sí	no		no	💬
 js/pagina/textos.js	Los nombres que muestra la página: meses, signos (con su símbolo), astros y fases de la Luna.	27	25	JavaScript		55	sí	no	♈♉♊♋♌♍♎♏♐♑♒♓	no	💬📏🔣
@@ -56,7 +56,7 @@ php/src/Nucleo/Matematicas.php	Aritmética de ángulos y polinomios que comparte
 php/src/Nucleo/Modelo.php	El modelo del cálculo: datos/estatico/modelo.json, el mismo que usa JS. Se lee una vez.	53	36	PHP		75	sí	no		no	💬
 php/src/Nucleo/Planetas.php	El Sol y los siete planetas: elementos keplerianos aproximados del JPL (Standish y Williams), la Tabla 1 entre 1800 y 2050	107	75	PHP		75	sí	no		no	💬
 php/src/Nucleo/Posiciones.php	Las posiciones de los cuerpos en un instante: las longitudes de todos, su signo y grado, el margen al límite del signo, la	86	56	PHP		100	sí	no		sí	💬🧪
-php/src/Nucleo/PosicionesDeUnaFecha.php	Las posiciones de una fecha de calendario (no de un día juliano): valida la fecha y las opciones, la pasa a día juliano y	98	64	PHP		75	sí	no		no	💬
+php/src/Nucleo/PosicionesDeUnaFecha.php	Las posiciones de una fecha de calendario (no de un día juliano): valida la fecha y las opciones, la pasa a día juliano y	90	55	PHP		75	sí	no		no	💬
 php/src/Nucleo/Tiempo.php	Escalas de tiempo: el año con decimales de un día juliano y ΔT (la diferencia entre el tiempo terrestre y el universal).	23	15	PHP		65	sí	no		no	💬📏
 php/src/Nucleo/Validacion.php	Las comprobaciones de entrada del núcleo: todas lanzan InvalidArgumentException con un mensaje que dice qué se esperaba.	46	36	PHP		75	sí	no		no	💬
 php/src/Nucleo/Zodiaco.php	El zodiaco: el signo de una longitud (tropical, o sideral con la ayanamsa de Lahiri), qué tan cerca está del límite de su	84	53	PHP		100	sí	no		sí	💬🧪

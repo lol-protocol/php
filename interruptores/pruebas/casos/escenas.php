@@ -39,6 +39,15 @@ comprobar('una escena inexistente lanza UnknownInterruptor', lanza(fn () => $esc
 $esc->deshacer('ana'); // solo se recuerda la última escena: deshace la campaña
 comprobar('solo se deshace la última escena', $esc->ultima() === null);
 
+// un archivo de «última escena» dañado o con otra forma no se deshace a medias: es como si no hubiera
+foreach (['antes no es un mapa' => '{"escena":"mantenimiento","antes":"x"}', 'un valor que no es booleano' => '{"escena":"mantenimiento","antes":{"gen.pagos":"si"}}', 'sin escena' => '{"antes":{"gen.pagos":true}}', 'no es JSON' => '{'] as $caso => $contenido) {
+    file_put_contents($ultima, $contenido);
+    comprobar("una última escena dañada ({$caso}) se ignora", $esc->ultima() === null);
+}
+file_put_contents($ultima, '{"escena":"mantenimiento","antes":{"gen.pagos":true}}');
+comprobar('un archivo de una versión anterior (sin quien, ts ni despues) se sigue leyendo', ($esc->ultima()['antes'] ?? null) === ['gen.pagos' => true]);
+@unlink($ultima);
+
 // deshacer respeta lo que alguien cambió después de la escena
 $esc->aplicar('mantenimiento', 'ana');
 $i->cambiar('gen.pagos', true, 'bea'); // alguien vuelve a encender los pagos a mano

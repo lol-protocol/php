@@ -33,7 +33,8 @@ final class UrlDeLaBase
         }
 
         return match ($nombre) {
-            'DB_HOST' => $partes['host'],
+            // Una IPv6 va entre corchetes y la ruta de un socket, codificada: PDO quiere las dos sin eso.
+            'DB_HOST' => rawurldecode(trim($partes['host'], '[]')),
             'DB_PORT' => isset($partes['port']) ? (string) $partes['port'] : null,
             'DB_NAME' => rawurldecode(trim($partes['path'], '/')),
             'DB_USER' => rawurldecode($partes['user']),

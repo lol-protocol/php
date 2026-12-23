@@ -84,6 +84,7 @@ mensaje.web.etiqueta.ia	Scritta con l’IA a partire da passi del libro
 mensaje.error.libro	Quel libro non è disponibile.
 mensaje.error.larga	La domanda è troppo lunga (al massimo {max} caratteri).
 mensaje.error.ia	La modalità con IA non è disponibile. {motivo}
+mensaje.error.ia-fallo	Non sono riuscito a consultare Claude: {motivo} Ecco cosa dice il libro.
 mensaje.error.ilegible	Impossibile leggere quel libro: {motivo}
 mensaje.error.sin-texto	Quel libro non ha testo da leggere.
 mensaje.cli.cabecera	«{titulo}», {autor} — {n} passi ({idioma}).

@@ -85,6 +85,7 @@ mensaje.web.etiqueta.ia	Mit KI aus Stellen des Buchs formuliert
 mensaje.error.libro	Dieses Buch ist nicht verfügbar.
 mensaje.error.larga	Die Frage ist zu lang (höchstens {max} Zeichen).
 mensaje.error.ia	Der KI-Modus ist nicht verfügbar. {motivo}
+mensaje.error.ia-fallo	Claude war nicht erreichbar: {motivo} Das steht im Buch.
 mensaje.error.ilegible	Dieses Buch konnte nicht gelesen werden: {motivo}
 mensaje.error.sin-texto	Dieses Buch enthält keinen lesbaren Text.
 mensaje.cli.cabecera	„{titulo}“, {autor} — {n} Textstellen ({idioma}).

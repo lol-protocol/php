@@ -34,7 +34,7 @@ export const A = (id, nombre, region, epoca, sexo, clase, prendas, paleta, extra
 
 /** Etnia o cultura (ver etnias/index.js para el significado de cada campo). */
 export const E = (id, nombre, d) => ({
-  id, nombre, grupo: d.grupo, regiones: L(d.regiones), prefijos: d.prefijos ? L(d.prefijos) : null,
+  id, nombre, grupo: d.grupo, regiones: L(d.regiones), prefijos: d.prefijos ? L(d.prefijos) : null, epoca: d.epoca ?? null,
   pieles: L(d.pieles), cabellos: d.cabellos, peinados: L(d.peinados ?? ''), barba: d.barba ?? 0.3,
   altura: d.altura, corpulencia: d.corpulencia ?? [['delgada', 1], ['media', 4], ['robusta', 1.5]], nota: d.nota ?? (d.conf === 'baja' ? NOTA_BAJA_ETNIA : ''), fuente: d.fuente ?? '',
   confianza: d.conf ?? 'media',

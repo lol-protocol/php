@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support\Seguridad\Sesion;
 
+use App\Support\Nucleo\Tiempo;
 use App\Support\Seguridad\AccessPolicy;
 use App\Support\Seguridad\HttpSecurityHeaders;
 
@@ -49,7 +50,7 @@ trait Ciclo
     public function isValid(): bool
     {
         // Check session timeout (1 hour default)
-        $timeout = 3600;
+        $timeout = Tiempo::HORA;
         if (isset($_SESSION['_session_started'])) {
             if (time() - $_SESSION['_session_started'] > $timeout) {
                 $this->destroy();

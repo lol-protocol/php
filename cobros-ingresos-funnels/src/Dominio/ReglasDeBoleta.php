@@ -35,7 +35,7 @@ final class ReglasDeBoleta
     /**
      * Al editar, la emision no puede quedar despues del primer pago que la
      * boleta ya tiene: seria una boleta cobrada antes de existir (el espejo
-     * de la validacion que ya hace PagosController del lado del pago).
+     * de ReglasDePago::fechaPagoEsValida(), que lo mira desde el lado del pago).
      */
     public static function emisionNoPosteriorAlPrimerPago(string $fechaEmision, array $boleta): bool
     {

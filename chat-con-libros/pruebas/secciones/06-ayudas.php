@@ -16,7 +16,7 @@ use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
 
-echo "Ayudas compartidas (Lineas, CarpetaDeLibros::junto, Idioma::citar y coma, Indice::pesos)\n";
+echo "Ayudas compartidas (Lineas, CarpetaDeLibros::junto, Idioma::citar y coma, Indice::peso)\n";
 comprobar('Lineas::utiles salta las líneas vacías, las de solo espacios y los comentarios, con cualquier salto de línea',
     Lineas::utiles("a\tb\r\n\r\n# nota\n   # otra\n  \nc\rd") === ["a\tb", 'c', 'd']);
 comprobar('Lineas::de parte con \r\n, \n y \r', Lineas::de("a\r\nb\nc\rd") === ['a', 'b', 'c', 'd']);
@@ -45,9 +45,9 @@ comprobar('Idioma::citar usa las comillas del idioma y Idioma::coma no deja espa
     Idioma::cargar('es')->citar('x') === '«x»' && Idioma::cargar('en')->citar('x') === '“x”'
     && str_ends_with(Idioma::cargar('es')->coma(), ' ') && !str_ends_with(Idioma::cargar('zh')->coma(), ' ') && !str_ends_with(Idioma::cargar('ja')->coma(), ' '));
 $indicePesos = new Indice([['gato', 'perro'], ['gato', 'raton'], ['gato']]);
-comprobar('Indice::pesos da el idf de cada término: lo raro pesa más que lo común',
-    $indicePesos->pesos()['raton'] > $indicePesos->pesos()['gato'] && abs($indicePesos->pesos()['gato'] - 1.0) < 1e-9
-    && abs($indicePesos->pesos()['perro'] - (log(4 / 2) + 1.0)) < 1e-9);
+comprobar('Indice::peso da el idf de cada término: lo raro pesa más que lo común, y lo que no está no pesa',
+    $indicePesos->peso('raton') > $indicePesos->peso('gato') && abs($indicePesos->peso('gato') - 1.0) < 1e-9 && $indicePesos->peso('nada') === null
+    && abs($indicePesos->peso('perro') - (log(4 / 2) + 1.0)) < 1e-9);
 
 echo "Libros de Project Gutenberg (src/Libros/Gutenberg.php, bin/preparar-gutenberg.php)\n";
 $gutEn = "\xEF\xBB\xBFThe Project Gutenberg eBook of A Small Story\r\n\r\nTitle: A Small Story\r\nAuthor: Jane Doe\r\nLanguage: English\r\n\r\n*** START OF THE PROJECT GUTENBERG EBOOK A SMALL STORY ***\r\n\r\n"

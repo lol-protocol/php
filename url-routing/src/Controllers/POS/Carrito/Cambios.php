@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers\POS\Carrito;
 
 use App\Repositories\POS\ProductoRepository;
+use App\Support\Dominio\Cart;
 
 /**
  * Adding to and updating the quantity of a line of the cart (Quitados removes and empties).
@@ -32,16 +33,8 @@ trait Cambios
             return $this->handleBadRequest('Variante no disponible');
         }
 
-        $carrito = $this->carrito();
-        $deseado = $carrito->cantidadDe($sku) + $cantidad;
-        $final = min($deseado, $variante['stock']);
-
-        if (!$carrito->actualizar($sku, $final)) {
+        if (!$this->fijarCantidad($sku, $this->carrito()->cantidadDe($sku) + $cantidad, (int)$variante['stock'])) {
             return $this->handleBadRequest('El carrito ya tiene demasiados productos distintos');
-        }
-
-        if ($final < $deseado) {
-            $this->flash('Se agregó menos de lo pedido: no hay suficiente stock.');
         }
 
         return $this->redirect('/c/');
@@ -58,11 +51,10 @@ trait Cambios
         }
 
         $sku = $this->postString('sku');
-        $cantidadRaw = $this->postString('cantidad');
-        if (!ctype_digit($cantidadRaw)) {
+        $cantidad = $this->postString('cantidad');
+        if (!ctype_digit($cantidad)) {
             return $this->handleBadRequest('Cantidad inválida');
         }
-        $cantidad = (int)$cantidadRaw;
 
         $repo = new ProductoRepository($this->db());
         $variante = $this->variante($repo, $sku);
@@ -72,8 +64,30 @@ trait Cambios
             return $this->redirect('/c/');
         }
 
-        $this->carrito()->actualizar($sku, min($cantidad, $variante['stock']));
+        if (!$this->fijarCantidad($sku, (int)$cantidad, (int)$variante['stock'])) {
+            return $this->handleBadRequest('El carrito ya tiene demasiados productos distintos');
+        }
 
         return $this->redirect('/c/');
+    }
+
+    /**
+     * Leaves $sku with $deseado units, or as many as the stock and Cart::MAX_CANTIDAD allow, and says so when they are
+     * fewer: a quantity that changes by itself on the way to the checkout is a surprise. False, changing nothing, when the
+     * cart takes no more lines. ($deseado is a float when adding to a line goes past the largest int.)
+     */
+    private function fijarCantidad(string $sku, int|float $deseado, int $stock): bool
+    {
+        $carrito = $this->carrito();
+        if (!$carrito->actualizar($sku, (int)min($deseado, $stock))) {
+            return false;
+        }
+        $queda = $carrito->cantidadDe($sku);
+        if ($queda < $deseado) {
+            $this->flash("Quedan {$queda} en el carrito, menos de lo pedido: "
+                . ($queda < $stock ? 'el máximo por producto es ' . Cart::MAX_CANTIDAD . '.' : 'no hay suficiente stock.'));
+        }
+
+        return true;
     }
 }

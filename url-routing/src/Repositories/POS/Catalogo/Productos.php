@@ -65,8 +65,7 @@ trait Productos
         }
 
         return $this->db->fetchAll(
-            self::PRODUCTO . 'WHERE p.activo = ?
-                AND (p.grupo_id = ? OR p.grupo_id IN (SELECT id FROM grupos WHERE padre_id = ?))' . $donde . '
+            self::PRODUCTO . 'WHERE ' . self::DE_LA_CATEGORIA . $donde . '
               ORDER BY p.nombre, p.id',
             $params
         );
@@ -80,7 +79,7 @@ trait Productos
      */
     public function filtrosDeGrupo(int $id): array
     {
-        $deLaCategoria = 'p.activo = ? AND (p.grupo_id = ? OR p.grupo_id IN (SELECT id FROM grupos WHERE padre_id = ?))';
+        $deLaCategoria = self::DE_LA_CATEGORIA;
 
         return [
             'atributo' => $this->db->fetchAll(

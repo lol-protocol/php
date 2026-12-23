@@ -20,8 +20,8 @@ $uso = "Uso: php bin/wikidata-nombres.php volcado.json[.gz] perfiles.jsonl [--ex
 Cli::validar(array_slice($argv, 1), ['--excluir='], $uso);
 
 foreach (array_slice($argv, 1) as $arg) {
-    if (str_starts_with($arg, '--excluir=')) {
-        $exclusiones = Cli::exclusiones(substr($arg, 10));
+    if (($valor = Cli::valor($arg, '--excluir')) !== null) {
+        $exclusiones = Cli::exclusiones($valor);
     } else {
         $archivos[] = $arg;
     }
@@ -30,9 +30,7 @@ if (count($archivos) !== 2 || Lote::esUrl($archivos[0]) || Lote::esUrl($archivos
     Cli::usoIncorrecto($uso);
 }
 
-if (!is_file($archivos[1]) || ($entrada = fopen($archivos[1], 'rb')) === false) {
-    Cli::noSePudoLeer($archivos[1]);
-}
+$entrada = Cli::abrirLectura($archivos[1]);
 
 /**
  * Las líneas del archivo de perfiles, de una en una: el texto y su perfil (null si la línea no es un objeto JSON).

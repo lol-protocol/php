@@ -43,6 +43,17 @@ final class Cli
     }
 
     /**
+     * Abre un archivo de entrada para leerlo; si no existe o no se puede abrir, lo dice y termina con código 1.
+     *
+     * @return resource
+     */
+    public static function abrirLectura(string $ruta)
+    {
+        $f = is_file($ruta) ? @fopen($ruta, 'rb') : false;
+        return $f === false ? self::noSePudoLeer($ruta) : $f;
+    }
+
+    /**
      * Revisa los argumentos ANTES de interpretarlos. Una opción desconocida o mal escrita no se toma por un archivo
      * de entrada: `--excluir lista.txt` (con espacio en vez de `=`) o `--sin-revison` no deben dejar que el programa siga
      * sin la exclusión que se quería. Termina con código 2 y el uso; `-h` y `--help` escriben el uso y terminan con 0.
@@ -76,6 +87,12 @@ final class Cli
             fwrite(STDERR, 'Opción desconocida «' . explode('=', $arg, 2)[0] . "».\n$uso");
             exit(2);
         }
+    }
+
+    /** El valor de una opción `--nombre=valor` (puede ser vacío), o null si `$arg` no es esa opción. */
+    public static function valor(string $arg, string $nombre): ?string
+    {
+        return str_starts_with($arg, $nombre . '=') ? substr($arg, strlen($nombre) + 1) : null;
     }
 
     /** Un entero de `$minimo` en adelante; si el valor no lo es, lo dice y termina con código 2. */
