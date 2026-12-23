@@ -54,6 +54,8 @@ web-animations/
 │   │                                  accesible con el foco dentro; «Copiar iframe»)
 │   ├── gallery-controls.mjs           Test automático: filtros, búsqueda, enlaces del modal y código copiado
 │   ├── animation-motion.mjs           Test automático: las 36 animaciones se ven moverse y «Pausar» las congela enteras
+│   ├── adapts-to-viewer.mjs           Test automático: quietas con «reducir movimiento», alcanzables en pantallas bajas y
+│   │                                  física a la misma velocidad de 30 a 144 Hz
 │   ├── manual-suites.mjs              Test automático: ejecuta las suites manuales desde sus botones
 │   ├── support.mjs                    Lo que comparten los tests automáticos (rutas, Chromium, informe)
 │   ├── index.html                     Página de las suites manuales: validación, accesibilidad y rendimiento
@@ -150,7 +152,9 @@ galería: que cada filtro muestre lo suyo y deje marcado solo su botón, que tod
 botón, que la búsqueda no exija tildes, que los enlaces del modal existan y que el código que
 copia 📋 funcione pegado en otra página. `tests/animation-motion.mjs` falla si en
 alguna de las 36 no se ve nada en movimiento, y si al pausarla algo sigue moviéndose, aparece o se
-borra. Por último `tests/manual-suites.mjs` ejecuta las suites manuales. Todo corre en CI en cada push.
+borra. `tests/adapts-to-viewer.mjs` comprueba que con «reducir movimiento» empiecen quietas, que en
+una pantalla baja se alcancen el título y el botón, y que la física no dependa de los Hz de la
+pantalla. Por último `tests/manual-suites.mjs` ejecuta las suites manuales. Todo corre en CI en cada push.
 
 `tests/index.html` es la página de esas suites manuales (validación, accesibilidad WCAG 2.1 AA y
 rendimiento) — ver [`tests/README.md`](tests/README.md).
@@ -196,5 +200,6 @@ rendimiento) — ver [`tests/README.md`](tests/README.md).
 |  | AI | Telaraña Oscilante | Efectos |
 |  | AJ | Reloj de Arena | Física |
 
-Respetan `prefers-reduced-motion`: con esa preferencia activa, las
-animaciones se reducen a un solo ciclo casi instantáneo.
+Respetan `prefers-reduced-motion`: con esa preferencia activa, las animaciones empiezan
+quietas y se mueven solo si se pulsa «Reanudar». W, AH y AJ, que sueltan ondas, estrellas
+y arena, empiezan sin ellas.

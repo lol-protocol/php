@@ -1,15 +1,15 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .gitignore	Ignora /node_modules/	1	1	Otro			no	no		n/a	📄
-00-CONTEXTO_IA.md	Contexto para otra IA: web-animations/	62	55	Markdown			no	no		n/a	📄
-00-LEEME.md	🎬 Web animations: guía corta	50	34	Markdown			no	no	🎬💻🚀⚠️🧪📚	n/a	📄🔣
-01-CAMBIOS.md	Cambios de la última revisión: errores, nombres, DRY y pruebas	38	32	Markdown			no	no	🐛🏷️♻🧪🗄	n/a	📄🔣
-02-PENDIENTES.md	Pendientes de web-animations/	21	17	Markdown			no	no	🔴🟡🟢	n/a	📄🔣
-README.md	Animaciones Web	200	177	Markdown			no	no	📋	n/a	📄🔣
+00-CONTEXTO_IA.md	Contexto para otra IA: web-animations/	63	56	Markdown			no	no		n/a	📄
+00-LEEME.md	🎬 Web animations: guía corta	51	35	Markdown			no	no	🎬💻🚀⚠️🧪📚	n/a	📄🔣
+01-CAMBIOS.md	Cambios de la última revisión: errores, nombres, DRY y pruebas	56	47	Markdown			no	no	🐛🧪🏷️♻🗄	n/a	📄🔣
+02-PENDIENTES.md	Pendientes de web-animations/	25	20	Markdown			no	no	🔴🟡🟢	n/a	📄🔣
+README.md	Animaciones Web	205	182	Markdown			no	no	📋	n/a	📄🔣
 bin/armar-comun.js	Lo que comparten build-common.js y build-common-css.js: unir los módulos y --comprobar	27	20	JavaScript	Node >=22	65	sí	no		no	💬📏
 bin/build-common-css.js	Arma src/helpers/common.css (y --comprobar lo valida) a partir de los módulos de src/helpers/common/	28	14	JavaScript	Node >=22	65	sí	no		no	💬📏
 bin/build-common.js	Arma src/helpers/common.js (y --comprobar lo valida) a partir de los módulos de src/helpers/common/	29	17	JavaScript	Node >=22	65	sí	no		no	💬📏
 data/catalog.js	Datos de las 36 animaciones y dos funciones para leerlos	362	357	JavaScript	Node >=22	70	sí	no	🎬🚀⚡	sí	💬🧪📏🔣
-despliegue/desplegar-vps.sh	Copia web-animations/ a una carpeta de destino (por ejemplo, la del servidor web).	53	36	Shell	bash	75	sí	no		no	💬
+despliegue/desplegar-vps.sh	Copia web-animations/ a una carpeta de destino (por ejemplo, la del servidor web).	62	43	Shell	bash	75	sí	no		no	💬
 docs/analysis/errors-found.md	Errores encontrados y su estado	32	25	Markdown			no	no		n/a	📄
 docs/guides/dry-guide.md	📐 Guía DRY - Reduciendo Duplicación de Código	362	279	Markdown			no	no	📐	n/a	📄🔣
 docs/guides/modules.md	📦 Guía de Módulos - Arquitectura Refactorizada	268	213	Markdown			no	no	📦📝🔄🎯📋📂	n/a	📄🔣
@@ -75,9 +75,9 @@ src/animations/animacion-h.js	AnimationToggle para `.leaf` (animación 100% CSS)
 src/animations/animacion-i.css	Estilos y @keyframes de «Péndulo»	46	42	CSS		60	no	no		no	
 src/animations/animacion-i.html	Página de la animación I) Péndulo: Un péndulo oscila con movimiento natural	27	25	HTML		65	no	no		no	📏
 src/animations/animacion-i.js	AnimationToggle para `.rod` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
-src/animations/animacion-j.css	Estilos y @keyframes de «Bola Rodando por Laberinto»	30	27	CSS		65	no	no		no	📏
-src/animations/animacion-j.html	Página de la animación J) Bola Rodando por Laberinto: Una bola rueda a través de un laberinto simple	30	28	HTML		65	no	no		no	📏
-src/animations/animacion-j.js	AnimationToggle para `.ball` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-j.css	Estilos y @keyframes de «Bola Rodando por Laberinto»	30	27	CSS		90	no	no		sí	🧪📏
+src/animations/animacion-j.html	Página de la animación J) Bola Rodando por Laberinto: Una bola rueda a través de un laberinto simple	30	28	HTML		90	no	no		sí	🧪📏
+src/animations/animacion-j.js	AnimationToggle para `.ball` (animación 100% CSS)	1	1	JavaScript	Node >=22	90	no	no		sí	🧪📏
 src/animations/animacion-k.css	Estilos y @keyframes de «Barras Ecualizador»	33	30	CSS		60	no	no		no	
 src/animations/animacion-k.html	Página de la animación K) Barras Ecualizador: Barras que suben y bajan como un ecualizador de música	22	20	HTML		65	no	no		no	📏
 src/animations/animacion-k.js	Crea 7 barras (createDiv) dentro de #eqContainer; AnimationToggle para `.bar`	8	6	JavaScript	Node >=22	65	no	no		no	📏
@@ -127,38 +127,39 @@ src/animations/animacion-z.css	Estilos y @keyframes de «Zoom Infinito»	61	54	C
 src/animations/animacion-z.html	Página de la animación Z) Zoom Infinito: Efecto de zoom infinito con capas anidadas	28	26	HTML		65	no	no		no	📏
 src/animations/animacion-z.js	AnimationToggle para `.zoom-layer` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
 src/animations/gallery-controller.js	Busca/filtra las 36 animaciones y arma las tarjetas de la galería; separado de gallery-modal.js (el modal de detalles)	113	92	JavaScript	Node >=22	65	sí	no	📋️	no	💬🔣
-src/animations/gallery-modal.js	Modal de detalles de la galería y copia del código para insertar una animación	180	148	JavaScript	Node >=22	70	sí	no	✅❌📝📊🏷️⚙📋💻🔗	sí	💬🧪📏🔣
-src/animations/gallery.css	Estilos exclusivos de la galería (index.html): no los usa ninguna animacion-<id>.*.	501	428	CSS		80	sí	no		sí	💬🧪📏
+src/animations/gallery-modal.js	Modal de detalles de la galería y copia del código para insertar una animación	182	149	JavaScript	Node >=22	70	sí	no	✅❌📝📊🏷️⚙📋💻🔗	sí	💬🧪📏🔣
+src/animations/gallery.css	Estilos exclusivos de la galería (index.html): no los usa ninguna animacion-<id>.*.	505	431	CSS		80	sí	no		sí	💬🧪📏
 src/animations/index.html	Galería interactiva de las 36 animaciones: búsqueda, filtros por grupo/categoría, tarjetas con 'Copiar iframe' y modal de detalles	88	78	HTML		90	sí	no	🎬📁🎯⚙️✅🔍🚀⚡🎨📚📦📖	sí	💬🧪🔣
 src/helpers/animation-templates.js	Plantillas para generar animaciones nuevas	132	100	JavaScript	Node >=22	100	sí	no		sí	💬🧪
-src/helpers/common.css	Variables, clases base y keyframes compartidos	220	174	CSS		80	sí	no		sí	💬🧪📏
-src/helpers/common.js	AnimationToggle, AnimationManager, helpers	492	381	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
-src/helpers/common/accessibility.css	prefers-reduced-motion: reduce toda animación/transición a un ciclo casi instantáneo	9	7	CSS		90	sí	no		sí	💬🧪📏
-src/helpers/common/animation-manager.js	AnimationManager: el bucle de requestAnimationFrame para animaciones con varios objetos de física (B, G)	54	41	JavaScript	Node >=22	75	sí	no		no	💬
+src/helpers/common.css	Variables, clases base y keyframes compartidos	225	177	CSS		80	sí	no		sí	💬🧪📏
+src/helpers/common.js	AnimationToggle, AnimationManager, helpers	530	410	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/helpers/common/accessibility.css	prefers-reduced-motion: reduce toda animación/transición a un ciclo casi instantáneo	11	9	CSS		90	sí	no		sí	💬🧪📏
+src/helpers/common/animation-manager.js	AnimationManager: el bucle de requestAnimationFrame para animaciones con varios objetos de física (B, G)	73	56	JavaScript	Node >=22	75	sí	no		no	💬
 src/helpers/common/animations.css	Las clases animate-* y sus @keyframes compartidos (fade, pulse, bounce, scale, glow, rotate, spin, sway)	84	65	CSS		100	sí	no		sí	💬🧪
-src/helpers/common/base.css	Reset universal (margin/padding/box-sizing) y estilos base de body	11	9	CSS		90	sí	no		sí	💬🧪📏
-src/helpers/common/chrome.css	El panel de info, el botón de pausar/reanudar (con sus estados de foco) y los dos layouts (pantalla completa, escena 3D) que usa cada página	70	60	CSS		75	sí	no		no	💬
+src/helpers/common/base.css	Reset universal (margin/padding/box-sizing) y estilos base de body	12	9	CSS		90	sí	no		sí	💬🧪📏
+src/helpers/common/chrome.css	El panel de info, el botón de pausar/reanudar (con sus estados de foco) y los dos layouts (pantalla completa, escena 3D) que usa cada página	72	61	CSS		75	sí	no		no	💬
 src/helpers/common/dom.js	Tomar un elemento obligatorio, crear elementos (div, SVG), poblar un contenedor, delay de cascada, click del botón y tamaño de ventana	65	50	JavaScript	Node >=22	75	sí	no		no	💬
 src/helpers/common/gradients.css	Las 3 clases de gradiente radial 3D (cálido, frío, rojo) que reutilizan varias animaciones	12	9	CSS		65	sí	no		no	💬📏
 src/helpers/common/patterns.js	Geometría pura de patrones (Patterns): puntos de una grilla y puntos distribuidos en círculo, sin tocar el DOM	35	30	JavaScript	Node >=22	75	sí	no		no	💬
 src/helpers/common/physics.js	Physics (gravedad, rebote, bordes de la ventana) y PhysicsObject, la base de los elementos que caen/rebotan	87	65	JavaScript	Node >=22	75	sí	no		no	💬
 src/helpers/common/svg-patterns.js	SVGPatterns: dibuja los patrones de Patterns (y variantes propias) como elementos SVG	76	64	JavaScript	Node >=22	75	sí	no		no	💬
-src/helpers/common/toggles.js	AnimationToggle y sus tres variantes: SequenceToggle (secuencias), ParticleEmitterToggle (emisores) y ManagerToggle (física)	128	101	JavaScript	Node >=22	55	sí	no		no	💬📏
+src/helpers/common/toggles.js	AnimationToggle y sus tres variantes: SequenceToggle (secuencias), ParticleEmitterToggle (emisores) y ManagerToggle (física)	147	115	JavaScript	Node >=22	55	sí	no		no	💬📏
 src/helpers/common/tokens.css	Variables CSS compartidas: paleta de colores, sombras, radio, transición y tiempos/easing estándar	29	24	CSS		65	sí	no		no	💬📏
 src/helpers/common/visuals.js	Paleta de colores compartida (Colors), generadores de transform CSS (Transform) y azar para efectos (Effects)	38	30	JavaScript	Node >=22	75	sí	no		no	💬
-tests/README.md	🧪 Índice de las pruebas automáticas y manuales	32	25	Markdown			no	no	🧪🤖🖐️⚠	n/a	📄🔣
+tests/README.md	🧪 Índice de las pruebas automáticas y manuales	33	26	Markdown			no	no	🧪🤖🖐️⚠	n/a	📄🔣
 tests/accessibility-tests.js	Suite manual: accesibilidad (WCAG 2.1 AA) medida sobre las páginas abiertas	73	63	JavaScript	Node >=22	90	sí	no	🎯	es prueba	💬🧪🔣
+tests/adapts-to-viewer.mjs	Test automático: quietas con «reducir movimiento», alcanzables en pantallas bajas y física igual de 30 a 144 Hz	80	65	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 tests/animation-motion.mjs	Test automático: las 36 animaciones se ven moverse y «Pausar» las congela enteras	50	33	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 tests/animation-validation.js	Suite manual: los archivos de las animaciones, los compartidos y las guías están y se enlazan bien	36	30	JavaScript	Node >=22	90	sí	no	🧪	es prueba	💬🧪🔣
 tests/common-helpers.mjs	Test automático: alternadores, red radial con los anillos cerrados, plantilla de secuencias, requireElement y AnimationManager en pausa	129	105	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 tests/gallery-controls.mjs	Controles de la galería: filtros, categorías, búsqueda sin tildes, enlaces del modal y código copiado	68	56	JavaScript	Node >=22	90	sí	no	📋	es prueba	💬🧪🔣
 tests/gallery-metadata.mjs	Test automático: la galería, las páginas y esta tabla cuentan lo mismo	72	54	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-tests/gallery-modal.mjs	Test automático: el modal de detalles de la galería cierra con ×, fondo y Escape; diálogo accesible (foco, Tab); 'Copiar iframe' avisa	83	62	JavaScript	Node >=22	90	sí	no	✅	es prueba	💬🧪🔣
+tests/gallery-modal.mjs	Test automático: el modal de detalles de la galería cierra con ×, fondo y Escape; diálogo accesible (foco, Tab); 'Copiar iframe' avisa	93	70	JavaScript	Node >=22	90	sí	no	✅	es prueba	💬🧪🔣
 tests/index.html	Página con los botones para correr las tres suites manuales y exportar su informe	86	77	HTML		75	no	no	🧪️🎯🚀📄📋🗑✨❌	es prueba	🧪🔣
 tests/manual-suites.css	Estilos de la página de las suites manuales y de sus informes exportados	249	207	CSS		80	sí	no		es prueba	💬🧪📏
 tests/manual-suites.mjs	Test automático: las suites manuales terminan y no dan fallos	47	39	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 tests/matrix-rain.mjs	La lluvia de código (animación R) tiene que llover: columnas de caracteres por todo el ancho, moviéndose y sin pisarse.	29	22	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
-tests/particles-in-bounds.mjs	Test automático: las partículas de G no se hunden en el piso ni salen por una pared, tampoco al redimensionar la ventana	93	66	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+tests/particles-in-bounds.mjs	Test automático: las partículas de G no se hunden en el piso ni salen por una pared, tampoco al redimensionar la ventana	94	67	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 tests/performance-tests.js	Suite manual: FPS, carga, respuesta al botón y memoria en el equipo donde se abre	85	70	JavaScript	Node >=22	90	sí	no	🚀	es prueba	💬🧪🔣
 tests/physics-object.mjs	Test automático: PhysicsObject (ceros, modos clamp y reflect, bordes de la ventana)	73	49	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 tests/smoke.mjs	Test automático: las 37 páginas abren sin errores y su botón de pausa responde	35	27	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏

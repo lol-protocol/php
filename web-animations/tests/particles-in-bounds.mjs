@@ -26,12 +26,13 @@ await page.addInitScript(() => {
         return semilla / 4294967296;
     };
     let pendiente = null;
+    let hora = 0; // la física avanza según el reloj: cada cuadro de la prueba dura 1/60 s
     window.requestAnimationFrame = (cb) => { pendiente = cb; return 1; };
     window.cancelAnimationFrame = () => { pendiente = null; };
     window.__cuadro = () => {
         const cb = pendiente;
         pendiente = null;
-        if (cb) cb(performance.now());
+        if (cb) cb(hora += 1000 / 60);
     };
 });
 await page.goto(urlDe(ANIMACIONES, 'animacion-g.html'), { waitUntil: 'load' });

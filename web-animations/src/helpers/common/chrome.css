@@ -53,6 +53,8 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+    /* safe: si no cabe, empieza arriba; centrado a secas, el título quedaba por encima del borde, inalcanzable. */
+    justify-content: safe center;
     align-items: center;
     gap: 30px;
     padding: 30px;

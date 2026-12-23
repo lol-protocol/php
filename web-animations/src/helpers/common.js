@@ -10,6 +10,19 @@ class AnimationToggle {
         this.elements = selector ? document.querySelectorAll(selector) : [];
         this.isAnimating = animationState;
         this.button = document.querySelector('button');
+        if (AnimationToggle.prefersReducedMotion()) this._startStill();
+    }
+
+    static prefersReducedMotion() {
+        return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    // Con «reducir movimiento» la página empieza quieta y se mueve solo si se pulsa «Reanudar». accessibility.css
+    // detiene el CSS; esto, lo que mueve el JS (secuencias, emisores y AnimationManager), que antes seguía igual.
+    // No usa pause(): congelaría las entradas en su primer cuadro, y las que empiezan invisibles no se verían.
+    _startStill() {
+        this.isAnimating = false;
+        if (this.button) this.button.textContent = 'Reanudar';
     }
 
     toggle() {
@@ -35,6 +48,7 @@ class AnimationToggle {
             el.style.animationPlayState = 'running';
         });
         document.body.classList.remove('animations-paused');
+        document.documentElement.classList.add('motion-requested');
         this.isAnimating = true;
         if (this.button) this.button.textContent = 'Pausar/Reanudar';
     }
@@ -106,6 +120,7 @@ class ParticleEmitterToggle extends AnimationToggle {
 
     startEmitting() {
         this._stopEmitting();
+        if (!this.isAnimating) return;
         this.emitterIntervalId = setInterval(() => {
             if (this.isAnimating) this.emitFn();
         }, this.emitInterval);
@@ -117,6 +132,10 @@ class ManagerToggle extends AnimationToggle {
     constructor(manager) {
         super();
         this.manager = manager;
+        if (!this.isAnimating) {
+            manager.pause();
+            manager.objects.forEach(obj => obj.render?.());  // quietos, pero cada uno en su sitio
+        }
     }
 
     pause() {
@@ -289,11 +308,18 @@ class PhysicsObject {
 
 // Animation manager for objects with animation loop
 class AnimationManager {
+    // La física avanza en pasos de 1/60 s, sea cual sea la pantalla: con un paso por cuadro, a 120 Hz iba al doble.
+    static STEP_MS = 1000 / 60;
+    static STEP_TOLERANCE_MS = 1;   // los cuadros de 60 Hz no llegan exactos: sin esto, algunos no avanzarían
+    static MAX_STEPS = 5;           // al volver de una pestaña oculta no se recupera de golpe todo lo perdido
+
     constructor(objects = []) {
         this.objects = objects;
         this.isRunning = true;
         this.animationId = null;
         this.isStarted = false;
+        this.lastTime = null;
+        this.pendingMs = 0;
     }
 
     start() {
@@ -307,18 +333,30 @@ class AnimationManager {
 
     // Un cuadro y el pedido del siguiente. En pausa no se pide ninguno: antes el ciclo seguía corriendo
     // (y despertando a la página 60 veces por segundo) solo para no actualizar nada.
-    _loop = () => {
+    _loop = (time = null) => {
         if (!this.isRunning) {
             this.animationId = null;
             return;
         }
-        this.objects.forEach(obj => obj.update());
+        for (let steps = this._stepsUntil(time); steps > 0; steps--) this.objects.forEach(obj => obj.update());
         this.animationId = requestAnimationFrame(this._loop);
     };
+
+    // Cuántos pasos tocan en este cuadro. Al arrancar o reanudar (sin hora anterior) es uno.
+    _stepsUntil(time) {
+        const elapsed = time === null || this.lastTime === null ? AnimationManager.STEP_MS : time - this.lastTime;
+        this.lastTime = time;
+        this.pendingMs += elapsed;
+        const steps = Math.max(0, Math.floor((this.pendingMs + AnimationManager.STEP_TOLERANCE_MS) / AnimationManager.STEP_MS));
+        this.pendingMs = steps > AnimationManager.MAX_STEPS ? 0 : this.pendingMs - steps * AnimationManager.STEP_MS;
+        return Math.min(steps, AnimationManager.MAX_STEPS);
+    }
 
     _cancelFrame() {
         if (this.animationId) cancelAnimationFrame(this.animationId);
         this.animationId = null;
+        this.lastTime = null;
+        this.pendingMs = 0;
     }
 
     stop() {

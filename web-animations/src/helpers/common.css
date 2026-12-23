@@ -30,7 +30,9 @@
 
 /* Accesibilidad: Respeto a preferencias de movimiento */
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    /* .motion-requested la pone «Reanudar» (toggles.js): quien pide ver la animación la ve entera. */
+    :root:not(.motion-requested) *, :root:not(.motion-requested) *::before, :root:not(.motion-requested) *::after {
+        animation-delay: 0s !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
@@ -47,7 +49,8 @@
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: var(--primary-gradient);
-    overflow: hidden;
+    /* Lo que no cabe a lo alto (un teléfono en horizontal) se alcanza desplazando; a lo ancho no se desplaza. */
+    overflow: hidden auto;
 }
 
 /* Contenedores Base */
@@ -105,6 +108,8 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    /* safe: si no cabe, empieza arriba; centrado a secas, el título quedaba por encima del borde, inalcanzable. */
+    justify-content: safe center;
     align-items: center;
     gap: 30px;
     padding: 30px;
