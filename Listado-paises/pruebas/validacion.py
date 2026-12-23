@@ -82,8 +82,18 @@ class ErroresDeEdicion(unittest.TestCase):
             "paises_pos", lambda l: [l[0], ",".join(l[1].split(",")[:5]), *l[2:]]))
 
     def test_una_region_mal_escrita(self):
-        self.assertIn("región 'Azia' no válida", self.error_al_agregar(
+        self.assertIn("region 'Azia' no es un valor válido", self.error_al_agregar(
             "paises", lambda l: [x.replace(",Asia,", ",Azia,") for x in l]))
+
+    def test_un_pais_o_una_lengua_repetidos_y_un_codigo_en_minusculas(self):
+        repetir_pais = lambda l: [*l, l[1].replace(l[1].split(",")[0], "ZZ", 1)]
+        self.assertIn("país repetido", self.error_al_agregar("paises", repetir_pais))
+        self.assertIn("mayúsculas", self.error_al_agregar("paises", lambda l: [l[0], l[1][:2].lower() + l[1][2:], *l[2:]]))
+
+        def repetir_lengua(lineas):
+            codigo, idiomas, resto = lineas[1].split(",", 2)
+            return [lineas[0], f"{codigo},{idiomas}; {idiomas.split(';')[0]},{resto}", *lineas[2:]]
+        self.assertIn("una lengua está repetida", self.error_al_agregar("paises_pos", repetir_lengua))
 
 
 class OrdenYTextos(unittest.TestCase):

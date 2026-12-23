@@ -1,6 +1,6 @@
 """Escenarios de ranking: el puesto de cada país con la regla vigente y con alternativas."""
 from listado.tablas.columnas import UMBRAL_GENEALOGIA, UMBRAL_POS
-from listado.tablas.formato import clave_nombre
+from listado.tablas.formato import clave_nombre, lineas_de_tabla
 
 
 def _inviable(d):
@@ -55,11 +55,8 @@ def escenarios_md(registros):
         excluidos = [sum(1 for v in t.values() if v is None) for t in tablas]
         codigos = [c for c in nombres if any(t[c] is not None and t[c] <= PUESTOS_MOSTRADOS for t in tablas)]
         codigos.sort(key=lambda c: (tablas[0][c] is None, tablas[0][c] or 0, clave_nombre(nombres[c])))
-        enc = ["País"] + [f"{nombre} ({n} excl.)" for (nombre, _, _), n in zip(escenarios, excluidos)]
-        partes += [f"## {titulo}", "", "| " + " | ".join(enc) + " |", "|" + "|".join(["---"] * len(enc)) + "|"]
-        for c in codigos:
-            partes.append("| " + " | ".join([nombres[c]] + [str(t[c]) if t[c] is not None else "excl."
-                                                            for t in tablas]) + " |")
-        partes.append("")
+        encabezados = ["País"] + [f"{nombre} ({n} excl.)" for (nombre, _, _), n in zip(escenarios, excluidos)]
+        filas = [[nombres[c], *(str(t[c]) if t[c] is not None else "excl." for t in tablas)] for c in codigos]
+        partes += [f"## {titulo}", "", *lineas_de_tabla(encabezados, filas), ""]
     return "\n".join(partes)
 

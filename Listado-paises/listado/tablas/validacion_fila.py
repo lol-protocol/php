@@ -1,7 +1,13 @@
 """Validar una fila de cualquiera de los CSV: que tenga todas sus columnas y que los números lo sean."""
 import math
+import re
 
 from listado.tablas.columnas import ESCALA
+
+
+def donde(nombre, linea, fila):
+    """«paises.csv línea 12 (AR)», con lo que empieza cada mensaje de error."""
+    return f"{nombre} línea {linea} ({fila.get('codigo')})"
 
 
 def error_de_columnas(nombre, linea, fila):
@@ -16,8 +22,8 @@ def errores_de_fila(nombre, linea, fila, escalas, numericas):
     if mal_formada:
         return [mal_formada]
     errs = []
-    if len(fila["codigo"]) != 2:
-        errs.append("codigo debe tener 2 letras (ISO 3166-1 alfa-2)")
+    if not re.fullmatch("[A-Z]{2}", fila["codigo"]):
+        errs.append("codigo debe tener 2 letras mayúsculas (ISO 3166-1 alfa-2)")
     for campo in escalas:
         if fila[campo] not in ESCALA:
             errs.append(f"{campo} debe ser un entero de 1 a 5, es '{fila[campo]}'")
@@ -32,4 +38,4 @@ def errores_de_fila(nombre, linea, fila, escalas, numericas):
                 errs.append(f"{campo} no es un número finito: '{fila[campo]}'")
             elif valor < 0:
                 errs.append(f"{campo} no puede ser negativo: '{fila[campo]}'")
-    return [f"{nombre} línea {linea} ({fila['codigo']}): {e}" for e in errs]
+    return [f"{donde(nombre, linea, fila)}: {e}" for e in errs]
