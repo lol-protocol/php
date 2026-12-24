@@ -9,6 +9,7 @@ function crear() {
   const registro = [];
   const escuchas = []; // { donde, evento, fn, opciones }
   const elementos = new Map();
+  const creados = []; // los que salen de createElement, en orden
   const temporizadores = [];
   let contador = 0;
 
@@ -39,9 +40,13 @@ function crear() {
         registro.push(nombre + '.addEventListener(' + evento + (opciones ? ',' + JSON.stringify(opciones) : '') + ')');
         escuchas.push({ donde: nombre, evento: evento, fn: fn, opciones: opciones });
       },
-      append: function (hijo) {
-        registro.push(nombre + '.append(' + hijo.nombre + ' value=' + texto(hijo.value) + ' text=' + texto(hijo.textContent) + ')');
-        base.children.push(hijo);
+      // como el real, acepta varios hijos, y textos sueltos entre ellos
+      append: function () {
+        const hijos = Array.from(arguments);
+        registro.push(nombre + '.append(' + hijos.map(function (h) {
+          return typeof h === 'string' ? 'texto=' + JSON.stringify(h) : h.nombre + ' value=' + texto(h.value) + ' text=' + texto(h.textContent);
+        }).join(' + ') + ')');
+        for (const h of hijos) base.children.push(h);
       },
       focus: function () { registro.push(nombre + '.focus()'); },
       matches: function (sel) {
@@ -62,7 +67,11 @@ function crear() {
       if (!elementos.has(id)) elementos.set(id, elemento(id, TIPOS[id]));
       return elementos.get(id);
     },
-    createElement: function (etiqueta) { return elemento(etiqueta + '#' + (++contador)); },
+    createElement: function (etiqueta) {
+      const el = elemento(etiqueta + '#' + (++contador));
+      creados.push(el);
+      return el;
+    },
     body: elemento('body'),
     addEventListener: function (evento, fn, opciones) {
       registro.push('document.addEventListener(' + evento + ')');
@@ -76,6 +85,7 @@ function crear() {
     registro: registro,
     escuchas: escuchas,
     elementos: elementos,
+    creados: creados,
     temporizadores: temporizadores,
     documento: documento,
     elemento: elemento,
