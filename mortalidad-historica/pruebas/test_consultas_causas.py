@@ -33,6 +33,14 @@ class ConsultasTest(unittest.TestCase):
             confianzas = [x["confianza"] for x in consultas.causa_moderna(termino, "eng")]
             self.assertEqual(confianzas, sorted(confianzas, key=("alta", "media", "baja").index))
 
+    def test_cambiar_un_resultado_no_cambia_la_consulta_siguiente(self):
+        antes = consultas.causa_moderna("tisis", "spa")
+        recibido = consultas.causa_moderna("tisis", "spa")
+        recibido[0]["cie10"].append("X")
+        recibido[0]["nombre"] = "otro"
+        recibido.clear()
+        self.assertEqual(consultas.causa_moderna("tisis", "spa"), antes)
+
     def test_epidemias_en_un_anio_y_una_region(self):
         ids = [e["id"] for e in consultas.epidemias_en(1348, "Europa")]
         self.assertIn("peste_negra", ids)
