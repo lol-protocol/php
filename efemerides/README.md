@@ -9,7 +9,7 @@ Dónde estaban el Sol, la Luna y los siete planetas (de Mercurio a Neptuno) en u
 - **Avisa cuando un signo es dudoso:** si un astro está más cerca del límite de su signo que la incertidumbre del cálculo, lo marca (`dudoso`) y dice qué signo hay al otro lado.
 - **Dice qué hay alrededor de la fecha:** qué planetas retroceden (retrógrados), las lunas nuevas y llenas más cercanas, los solsticios y equinoccios del año y los ángulos entre astros, solo como geometría.
 - **Salida y puesta del Sol**, si se escriben las coordenadas del lugar. Solo en JavaScript: el lugar tampoco sale del navegador.
-- **Enlaza con [`astros-3d/`](../astros-3d/README.md).** El nombre de cada astro abre su ficha en 3D en otra pestaña. El enlace no lleva la fecha, y es relativo: las dos carpetas van una al lado de la otra, en el disco y en el servidor.
+- **Enlaza con [`astros-3d/`](../astros-3d/README.md).** El nombre de cada astro abre su ficha en 3D en otra pestaña. De esa carpeta salen también los **nombres en 30 idiomas** del selector «Nombres en» (Wikidata, CC0; ninguna persona nativa los ha revisado); si no está al lado, el selector no aparece y los nombres quedan en español. El enlace no lleva la fecha, y es relativo: las dos carpetas van una al lado de la otra, en el disco y en el servidor.
 - **La fecha no sale del navegador.** El cálculo en JavaScript corre en la máquina de quien lo abre, sin red y sin guardar nada, así que sirve también para personas vivas.
 - JS y PHP, con **las mismas respuestas** (menos `salidaYPuesta`, que solo está en JS): JS es la fuente de verdad, genera `datos/generado/vectores.json` y el port a PHP lo repite.
 
@@ -198,6 +198,6 @@ La página (`index.html`) se prueba en Chromium con Playwright y axe-core (`prue
 - **Aproximado, no exacto.** Se pidió ±1°; un cálculo de precisión de segundos de arco necesitaría las series completas (VSOP87, ELP/MPP02), que pesan cientos de kilobytes y no cambian el signo en casi ningún caso. Hace falta saber a qué hora nació una persona antes de que importe la diferencia.
 - **Sin dependencias**, y los datos fuera del código: cambiar una tabla es cambiar `datos/estatico/modelo.json` y correr `node herramientas/generar.js`.
 - **Una sola fuente de verdad:** JS genera los vectores y PHP los repite, como `signos-zodiacales/` (allí, Python). Una prueba separada compara a PHP con Horizons, sin pasar por JS, para que un error de JS no se cuele en los dos.
-- **Todo en español.** La página y los nombres de los astros están en español; los nombres en los 30 idiomas de `signos-zodiacales/` no están todavía.
+- **La página está en español; los nombres de los astros, en 30 idiomas.** Son los de `astros-3d/`, sin copiarlos aquí. El idioma elegido no se recuerda, porque la página no guarda nada.
 - **Los ids de los signos** son los de `signos-zodiacales/` (`aries`, `tauro`, `geminis`…, sin tildes); una prueba comprueba que el orden coincida si esa carpeta está al lado.
 - **Solo una fecha y su día.** No guarda nada ni identifica a nadie.
