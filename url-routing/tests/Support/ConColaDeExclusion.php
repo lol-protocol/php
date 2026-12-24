@@ -15,6 +15,7 @@ trait ConColaDeExclusion
 {
     protected function setUp(): void
     {
+        $this->db()->execute('DELETE FROM exclusion_contacto');
         $this->db()->execute('DELETE FROM exclusion_evento');
         $this->db()->execute('DELETE FROM exclusion');
     }
