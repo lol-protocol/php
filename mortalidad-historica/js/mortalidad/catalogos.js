@@ -12,20 +12,31 @@
   }
 
   function crear(filas) {
+    var porTermino = {};  // {idioma: {término normalizado: sus causas}}: cada idioma se arma la primera vez que se consulta
+
+    function causasPorTermino(idioma) {
+      var porId = {}, causas = Object.create(null);
+      filas('causas_modernas').forEach(function (c) { porId[c.id] = c; });
+      filas('causas_historicas').forEach(function (fila) {
+        if (fila.idioma !== idioma) return;
+        var clave = normalizar(fila.termino), moderna = porId[fila.causa_id];
+        (causas[clave] = causas[clave] || []).push({
+          causa_id: fila.causa_id, nombre: moderna.nombre_spa, cie10: moderna.cie10.split(';'), confianza: fila.confianza, nota: fila.nota,
+        });
+      });
+      Object.keys(causas).forEach(function (clave) {
+        causas[clave].sort(function (a, b) {
+          return B.ORDEN_CONFIANZA[a.confianza] - B.ORDEN_CONFIANZA[b.confianza] || porTexto(a.nombre, b.nombre);
+        });
+      });
+      return causas;
+    }
+
     function causaModerna(termino, idioma) {
       if (B.IDIOMAS.indexOf(idioma) < 0) lanzar('idioma «' + idioma + '»: debe ser un código ISO 639-3');
-      var porId = {};
-      filas('causas_modernas').forEach(function (c) { porId[c.id] = c; });
-      var clave = normalizar(termino);
-      var encontradas = filas('causas_historicas')
-        .filter(function (fila) { return fila.idioma === idioma && normalizar(fila.termino) === clave; })
-        .map(function (fila) {
-          var moderna = porId[fila.causa_id];
-          return { causa_id: fila.causa_id, nombre: moderna.nombre_spa, cie10: moderna.cie10.split(';'), confianza: fila.confianza, nota: fila.nota };
-        });
-      return encontradas.sort(function (a, b) {
-        return B.ORDEN_CONFIANZA[a.confianza] - B.ORDEN_CONFIANZA[b.confianza] || porTexto(a.nombre, b.nombre);
-      });
+      var causas = porTermino[idioma] || (porTermino[idioma] = causasPorTermino(idioma));
+      // Copias: quien llama puede cambiar lo que recibe sin tocar el índice.
+      return (causas[normalizar(termino)] || []).map(function (c) { return Object.assign({}, c, { cie10: c.cie10.slice() }); });
     }
 
     function regionDe(pais) {
