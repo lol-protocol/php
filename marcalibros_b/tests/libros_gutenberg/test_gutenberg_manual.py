@@ -5,6 +5,7 @@ import shutil
 import yaml
 
 import gutenberg_manual as gm
+from csv_gutenberg.lista import CAMPOS
 
 from nucleo.rutas import CATALOGO, taxonomia
 
@@ -14,7 +15,7 @@ CONFIG = taxonomia()
 def _csv(tmp_path, filas):
     ruta = tmp_path / "r.csv"
     with open(ruta, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, gm.CAMPOS)
+        w = csv.DictWriter(f, CAMPOS)
         w.writeheader()
         w.writerows(filas)
     return ruta

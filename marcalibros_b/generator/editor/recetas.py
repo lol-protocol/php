@@ -1,10 +1,8 @@
 """Renderizar una receta (fondo, texto y su legibilidad) con el mismo motor que el catálogo."""
-import io
-
 from PIL import Image
 
 import texto as tx
-from qa import MIN_CONTRASTE_TEXTO, OPACIDADES_VELO, TONOS_TEXTO, contraste_texto, mejor_texto
+from qa import MIN_CONTRASTE_TEXTO, OPACIDADES_VELO, TONOS_TEXTO, color_contrario, contraste_texto, mejor_texto
 from nucleo.render_raster import ESCALA, pintar_texto, a_imagen
 from nucleo.escena import ALTO, ANCHO, FRANJA_CENTRAL
 
@@ -49,11 +47,6 @@ def renderizar_receta(receta, manifiesto, *, usuario, almacen=None, densidad=1):
     return base, info
 
 
-def color_contrario(tono):
-    """El color del velo: el del otro tono de texto."""
-    return TONOS_TEXTO["oscuro" if tono == "claro" else "claro"]
-
-
 def tono_legible(caja, pedido):
     """(tono, contraste, velo) que llega a 4,5:1 sobre `caja`. Prueba primero el tono pedido (o el mejor),
     sin velo y luego con velo del color contrario; después el otro tono. Si nada llega, error:
@@ -69,9 +62,3 @@ def tono_legible(caja, pedido):
             if r >= MIN_CONTRASTE_TEXTO:
                 return tono, r, op
     raise ErrorEditor("el texto no se puede leer sobre esta imagen; prueba con otra o sin texto")
-
-
-def a_jpeg(img):
-    salida = io.BytesIO()
-    img.save(salida, "JPEG", quality=85, optimize=True)  # sin metadatos
-    return salida.getvalue()

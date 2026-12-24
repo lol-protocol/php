@@ -25,10 +25,6 @@ def paleta_del_editor(nombre, mostrado=None):
     return {**({"n": mostrado} if mostrado else {}), **{corto: p[largo] for largo, corto in CLAVES.items()}}
 
 
-def manifiesto_del_editor():
-    return entradas_del_manifest()
-
-
 def catalogo():
     """Las plantillas del catálogo, en forma compacta. Cada pieza: [id, autor, obra, paleta, composición,
     motivo, género]; su posición dentro de su movimiento es su lugar en el sprite de ese movimiento."""
@@ -44,7 +40,7 @@ def catalogo():
     indice_lengua = {lengua["id"]: i for i, lengua in enumerate(lista_lenguas)}
     obras = {(m["id"], a["id"], o["id"]): (a, o) for m in config["movimientos"] for a in m["autores"] for o in a["obras"]}
     autores, piezas, indice_autor = [], [], {}
-    for e in manifiesto_del_editor():
+    for e in entradas_del_manifest():
         clave = (e["movimiento"], e["autor_id"])
         if clave not in indice_autor:
             indice_autor[clave] = len(autores)

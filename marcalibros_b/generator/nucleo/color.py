@@ -8,6 +8,18 @@ def rgb(hex_color):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
+def a_hex(canales):
+    """Color #RRGGBB de tres canales 0–255 (con decimales o fuera de rango: se redondean y se recortan)."""
+    return "#" + "".join(f"{max(0, min(255, round(v))):02X}" for v in canales)
+
+
+def degradado(arriba, abajo, t, paradas=()):
+    """Colores (n, 3) de un degradado vertical en las posiciones `t` (0–1); `paradas` son (posición, color) intermedias, en orden."""
+    pos = [0.0] + [q for q, _ in paradas] + [1.0]
+    cols = np.array([rgb(arriba)] + [rgb(c) for _, c in paradas] + [rgb(abajo)], dtype=float)
+    return np.stack([np.interp(t, pos, cols[:, k]) for k in range(3)], axis=1)
+
+
 def _lineal(v):
     """Canal sRGB 0–1 a lineal; sirve para un número y para un array de numpy."""
     v = np.asarray(v, dtype=float)
@@ -38,5 +50,4 @@ def contraste(a, b):
 
 def mezclar(a, b, t):
     """Mezcla lineal de dos colores #RRGGBB: a con t = 0, b con t = 1."""
-    ca, cb = rgb(a), rgb(b)
-    return "#" + "".join(f"{round(x + (y - x) * t):02X}" for x, y in zip(ca, cb))
+    return a_hex(x + (y - x) * t for x, y in zip(rgb(a), rgb(b)))

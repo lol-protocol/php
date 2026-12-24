@@ -9,7 +9,7 @@ function fondo(t) {
 $("t-generado").onclick = function () { fondo("generado"); }; $("t-plantilla").onclick = function () { fondo("plantilla"); }; $("t-imagen").onclick = function () { fondo("imagen"); };
 Object.keys(PALETAS).forEach(function (k) {
   var p = PALETAS[k], b = document.createElement("button"); b.type = "button"; b.className = "paleta"; b.setAttribute("aria-pressed", k === estado.paleta); b.dataset.k = k;
-  b.innerHTML = "<i style='background:linear-gradient(" + p.a + "," + p.b + " 62%," + p.c + " 62%)'></i>" + p.n;
+  b.innerHTML = "<i style='background:" + muestra(p) + "'></i>" + p.n;
   b.onclick = function () { estado.paleta = k; document.querySelectorAll(".paleta").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.k === k); }); render(); };
   $("paletas").appendChild(b);
 });

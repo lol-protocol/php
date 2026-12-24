@@ -23,6 +23,11 @@ MIN_CONTRASTE_TEXTO = 4.5  # texto normal WCAG AA, medido solo dentro de la fran
 OPACIDADES_VELO = (0.35, 0.5, 0.65, 0.8)
 
 
+def color_contrario(tono):
+    """El color del velo que va detrás de un texto: el del otro tono."""
+    return TONOS_TEXTO["oscuro" if tono == "claro" else "claro"]
+
+
 def contraste_texto(img, tono):
     """Contraste que alcanza el 90 % de los píxeles (percentil 10) de `img` con el tono de
     texto dado. Se usa el percentil, no la media: un solo tono medio ya vuelve ilegible

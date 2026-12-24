@@ -16,7 +16,8 @@ import _arranque  # noqa: F401
 import argparse
 
 from busqueda_gutenberg.consulta import informe
-from busqueda_gutenberg.prellenado import escribir_csv, prellenar
+from busqueda_gutenberg.prellenado import prellenar
+from csv_gutenberg.lista import escribir_csv
 from nucleo.rutas import RAIZ, SALIDA, taxonomia
 
 
