@@ -21,7 +21,7 @@
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-10-17",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
         "url": "https://www.wipo.int/wipolex/fr/legislation/details/5090",
@@ -34,9 +34,9 @@
         "checked": "2026-10-16"
       },
       "term_of_protection": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Haiti.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Haiti",
         "confidence": "medium",
-        "checked": "2026-10-16"
+        "checked": "2026-12-24"
       },
       "moral_rights": {
         "url": "https://gpg-pdf.chambers.com/Trade-Marks-and-Copyright-2026/166/",

@@ -18,7 +18,7 @@ En Windows, usa **WSL** (Ubuntu) o **Git Bash** para esos comandos.
 
 ## 🔌 Usarla
 
-- 🌐 **Endpoint:** `POST /moderar.php` con `{"text": "…", "language": "spa"}`.
+- 🌐 **Endpoint:** `POST /moderar.php` con `{"text": "…", "language": "spa"}`. En la demo de arriba la ruta es `/moderar` (con `.php` da 404).
 - 🔤 El idioma va **siempre en tres letras** (`spa`, `por`, `yue`). Con dos (`es`) responde error.
 - 🚦 Límite por IP: 30 peticiones por minuto (`MODERAR_POR_MINUTO`).
 - 🗂️ En un servidor compartido define `MODERAR_LIMITES_DIR` con una carpeta tuya.
@@ -26,9 +26,15 @@ En Windows, usa **WSL** (Ubuntu) o **Git Bash** para esos comandos.
 
 ## 🖥️ De tu Windows al VPS
 
-- 📖 La guía paso a paso es la de `vps-setup`: [vps-setup/docs/00-LEEME.md](../vps-setup/docs/00-LEEME.md).
+- 📖 Para preparar el servidor: [vps-setup/docs/00-LEEME.md](../vps-setup/docs/00-LEEME.md). Después, para publicar esta carpeta:
+  1. 📦 En PowerShell, desde la carpeta que la contiene:
+     `tar --exclude=vendor --exclude=.git -czf moderacion.tar.gz defamatory-content-review`
+     `scp .\moderacion.tar.gz <COMPLETAR_USUARIO>@<COMPLETAR_IP_DEL_VPS>:/tmp/`
+  2. 🔌 En el VPS: `mkdir -p /tmp/moderacion && tar -xzf /tmp/moderacion.tar.gz -C /tmp/moderacion --strip-components=1`
+  3. 🔎 Simula: `cd /tmp/moderacion && bash despliegue/desplegar-vps.sh --destino=<COMPLETAR_RUTA_EN_EL_VPS>`
+  4. ✅ Aplica: el mismo comando con `--aplicar` al final. Respalda lo que había y no borra nada; al terminar dice qué sigue.
 - 📤 `vps-setup/remote-run.sh` sube esta carpeta al VPS solo junto con los scripts de Marcalibros (`06_E-…`).
-- ❓ **Faltante:** no hay un script que publique `public/moderar.php` en un dominio propio. Hoy se hace a mano.
+- ❓ **Faltante:** el script no configura nginx ni el dominio: publicar `public/moderar.php` se hace a mano.
 
 ## ⚠️ Cuidados
 

@@ -320,3 +320,9 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 🧹 `php bin/solicitudes.php --depurar` lo borra 12 meses después de verificar o rechazar la solicitud: sirve el cron que ya había.
 - 👪 El formulario dice quién puede pedir por una persona fallecida: un familiar hasta el segundo grado o cualquier heredero.
 - ♻️ El campo de correo de los tres formularios públicos sale de una sola vista (`_partials/contacto.php`) y de un solo mensaje de error (`FormularioPublico::errorDeContacto()`).
+
+## ⏸️ Bloqueo temporal de una solicitud de exclusión
+
+- ⏸️ Quien pide puede marcar que no se la muestre mientras se resuelve (art. 11 de la ley: dos días hábiles para responder). Marcarlo no oculta nada: el revisor lo aplica en `/x/` cuando comprobó quién es, y termina solo al verificar o rechazar.
+- 🗃️ Tabla `exclusion_bloqueo` (migración 020). `Privacidad::sqlExcluida()` la cuenta, así que vale en todas las consultas, el GEDCOM y el sitemap.
+- ⚠️ Falta un aviso cuando llega una solicitud: ver `02-PENDIENTES.md`.

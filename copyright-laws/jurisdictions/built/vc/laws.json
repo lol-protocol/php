@@ -21,7 +21,7 @@
     "pending_date": "",
     "data_status": "researched",
     "confidence": "low",
-    "last_checked": "2026-11-25",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
         "url": "https://www.wipo.int/wipolex/fr/legislation/details/11336",
@@ -49,9 +49,9 @@
         "checked": "2026-11-25"
       },
       "treaties_signatory": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Saint_Vincent_and_the_Grenadines.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Saint_Vincent_and_the_Grenadines",
         "confidence": "medium",
-        "checked": "2026-10-25"
+        "checked": "2026-12-24"
       }
     },
     "changes": [

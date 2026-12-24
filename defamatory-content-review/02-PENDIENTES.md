@@ -10,18 +10,21 @@ Lo que queda, por prioridad. Todo sale de lo que ya dicen el README, el CHANGELO
 
 ## 🟡 Media
 
-4. 🔧 **PHPStan en `phone-directory/`:** sigue en nivel 6 y `defamatory-content-review/` ya está en 8, mientras que el `CLAUDE.md` raíz dice que comparten nivel y criterio. Hay que subir `phone-directory/` o corregir esa frase (archivo raíz: PR aparte); lo decide la persona.
-5. 🧩 **Fusión fonética:** no cubre inglés, árabe, hebreo, japonés, tailandés, cantonés ni vietnamita.
-6. 🌐 **Sin `intl`:** japonés, cantonés y tailandés solo se reconocen por palabra suelta.
+4. 🧩 **Fusión fonética:** no cubre inglés, árabe, hebreo, japonés, tailandés, cantonés ni vietnamita.
+5. 🌐 **Sin `intl`:** japonés, cantonés y tailandés solo se reconocen por palabra suelta.
 
 ## 🟢 Baja
 
-7. 🔡 **Evasiones no cubiertas:** distancia de edición («Cerrda»), árabe dialectal y variedades regionales del chino.
-8. 🧮 **Flexión de idiomas sin reglas:** suajili (decidido: sin reglas) e islandés (adjetivos no añadidos; UniMorph no permite llegar al 50 %).
-9. 🖥️ **Publicación de `public/moderar.php`** en un dominio propio: no hay script en `vps-setup/` que lo haga.
+6. 🔡 **Evasiones no cubiertas:** distancia de edición («Cerrda»), árabe dialectal y variedades regionales del chino.
+7. 🧮 **Flexión de idiomas sin reglas:** suajili (decidido: sin reglas) e islandés (adjetivos no añadidos; UniMorph no permite llegar al 50 %).
+8. 🖥️ **Dominio propio para `public/moderar.php`:** `despliegue/desplegar-vps.sh` copia la librería al VPS, pero nginx y el dominio se configuran a mano. Falta también probarlo en un VPS real.
 
 ## ✔️ Decidido, no es pendiente
 
 - Los códigos de idioma son siempre ISO 639-3.
 - Las traducciones de `config/messages/` no pasan por revisión nativa ni se anuncian como pendientes de ella.
 - El cantonés es solo `yue`, sin lista de frecuencia.
+
+## ✅ Ya resuelto
+
+- PHPStan en `phone-directory/`: está en nivel 9, igual que esta carpeta, como dice el `CLAUDE.md` raíz.

@@ -11,17 +11,17 @@
     "orphan_works": "Not specified (unconfirmed)",
     "digital_protection": "Not specified",
     "fair_use_exceptions": "Not specified",
-    "registration_required": "No (copyright arises from creation)",
+    "registration_required": "No (no registration requirement found; unconfirmed)",
     "enforcement_body": "Commissario della Legge (Law Commissioner) imposes administrative fines per copy and orders confiscation of pirated goods (Law 63/1997, Art. 3)",
     "treaties_signatory": "Berne/WCT/WPPT",
     "treaties_not_party": "",
     "linked_resources": "https://www.wipo.int/wipolex/en/legislation/details/8234",
-    "notes": "Berne, WCT, WPPT in force 2 Sep 2020 (Council Decrees 69-71). WIPO Lex notes no consolidated text; a copyright reform bill was requested in Jan 2025, status unknown. Term from Commons summary; a Generis explainer says 70 years (not relied on).",
+    "notes": "Berne, WCT, WPPT in force 2 Sep 2020 (Council Decrees 69-71). WIPO Lex notes no consolidated text; a copyright reform bill was requested in Jan 2025, status unknown. Term from Commons summary; a Generis explainer says 70 years (not relied on). Commons still gives photographs 30 years from production (Art. 84 of 1991) and anonymous works 60 years; Law 43/1998 reportedly rewrote Art. 84 to life + 50 (WIPO Lex text not opened).",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "low",
-    "last_checked": "2026-11-25",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
         "url": "https://www.wipo.int/wipolex/en/legislation/details/8234",
@@ -34,9 +34,9 @@
         "checked": "2026-10-22"
       },
       "term_of_protection": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/San_Marino.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/San_Marino",
         "confidence": "medium",
-        "checked": "2026-10-22"
+        "checked": "2026-12-24"
       },
       "author_rights": {
         "url": "https://www.wipo.int/wipolex/en/legislation/details/8234",
@@ -49,9 +49,9 @@
         "checked": "2026-10-22"
       },
       "registration_required": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/San_Marino.html",
-        "confidence": "medium",
-        "checked": "2026-10-22"
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/San_Marino",
+        "confidence": "low",
+        "checked": "2026-12-24"
       },
       "enforcement_body": {
         "url": "https://www.wipo.int/wipolex/en/legislation/details/8234",
@@ -65,6 +65,18 @@
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "notes",
+        "from": "Berne, WCT, WPPT in force 2 Sep 2020 (Council Decrees 69-71). WIPO Lex notes no consolidated text; a copyright reform bill was requested in Jan 2025, status unknown. Term from Commons summary; a Generis explainer says 70 years (not relied on).",
+        "to": "Berne, WCT, WPPT in force 2 Sep 2020 (Council Decrees 69-71). WIPO Lex notes no consolidated text; a copyright reform bill was requested in Jan 2025, status unknown. Term from Commons summary; a Generis explainer says 70 years (not relied on). Commons still gives photographs 30 years from production (Art. 84 of 1991) and anonymous works 60 years; Law 43/1998 reportedly rewrote Art. 84 to life + 50 (WIPO Lex text not opened)."
+      },
+      {
+        "date": "2026-12-24",
+        "field": "registration_required",
+        "from": "No (copyright arises from creation)",
+        "to": "No (no registration requirement found; unconfirmed)"
+      },
       {
         "date": "2026-11-25",
         "field": "enforcement_body",

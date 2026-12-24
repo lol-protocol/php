@@ -363,6 +363,11 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - `Validacion` no baja de 100 líneas moviendo solo documentación: con todos los comentarios fuera ya tiene 101. Para partirla hace falta separar
 	responsabilidades (montos, textos, fechas), no mover comentarios.
 
+## Documentación de `HistorialDeTasasRepository` fuera del código (24-dic-2026)
+- 📝 `HistorialDeTasasRepository` (130 → 96): el porqué del historial de tasas (tasas de ejemplo que no se comparan, por qué el resumen mide hasta
+	la última cotización de cada moneda y no hasta hoy, por qué se pagina con `LIMIT`/`OFFSET`) pasa a `docs/HISTORIAL-DE-TASAS.md`, con el texto
+	original completo. En el código queda un resumen donde hace falta; las anotaciones de tipos (`@return`) se quedan. El código no cambia.
+
 ## Datos cruzados y cifras engañosas (24-dic-2026)
 - 🐛 El CSV del resumen de tasas tenía cruzados los títulos «Cotización» y «Cambio en 30 días (%)».
 - 🐛 Lo cobrado y devuelto entero en un período dejaba un resto de la coma flotante: se veía «-$0.00», podía marcar el mes en negativo y,

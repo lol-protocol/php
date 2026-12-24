@@ -5,7 +5,7 @@
     "region": "middle_east_africa",
     "law_name": "Law No. L/2019/0028/AN of 7 June 2019 on Literary and Artistic Property (replaced Law 043/APN/CP/80 of 1980); implementing decree of 20 June 2022",
     "protection_type": "Copyright",
-    "term_of_protection": "Author's life + 70 years, or 80: Art. 39 text reads 'seventy (80)', so the figure is ambiguous",
+    "term_of_protection": "Author's life + 70 years (Art. 39); joint works 70 years after the last surviving author's death (Art. 40); applied art 30 years from creation",
     "author_rights": "Not specified",
     "moral_rights": "Not specified",
     "orphan_works": "Not specified (unconfirmed)",
@@ -13,15 +13,15 @@
     "fair_use_exceptions": "Art. 27 allows reproducing works permanently in public places, unless the image is the main subject and used commercially",
     "registration_required": "Not specified",
     "enforcement_body": "Guinean Copyright Bureau (BGDA)",
-    "treaties_signatory": "TRIPS/WCT/WPPT",
+    "treaties_signatory": "Berne/TRIPS/WCT/WPPT",
     "treaties_not_party": "",
     "linked_resources": "https://www.wipo.int/wipolex/zh/legislation/details/13654",
-    "notes": "WPPT accession 25 Feb 2002, in force 25 May 2002 (WIPO notification WPPT 33); WCT in force 25 May 2002 per WIPO 2002 status list; TRIPS from WTO member list; Berne not verified; OAPI link not verified",
+    "notes": "WPPT accession 25 Feb 2002, in force 25 May 2002 (WIPO notification WPPT 33); WCT in force 25 May 2002 per WIPO 2002 status list; TRIPS from WTO member list; Berne since 20 Nov 1980 per Commons; OAPI link not verified A Commons talk page noted that the text of Art. 39 reads 'seventy (80)'; the Commons page now gives 70.",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "low",
-    "last_checked": "2026-11-25",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
         "url": "https://www.labase-lextenso.fr/l-essentiel-droits-africains-des-affaires/2022-n10/guinee-precision-des-regles-applicables-aux-droits-d-auteurs-et-droits-voisins-DAA201c6",
@@ -34,9 +34,9 @@
         "checked": "2026-10-18"
       },
       "term_of_protection": {
-        "url": "https://c.enwp.org/wiki/Commons_talk:Copyright_rules_by_territory",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Guinea",
         "confidence": "medium",
-        "checked": "2026-11-25"
+        "checked": "2026-12-24"
       },
       "orphan_works": {
         "url": "https://www.labase-lextenso.fr/l-essentiel-droits-africains-des-affaires/2020-n1/guinee-reforme-du-droit-d-auteur-et-des-droits-voisins-DAA112t3",
@@ -49,9 +49,9 @@
         "checked": "2026-10-18"
       },
       "fair_use_exceptions": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Guinea.html",
-        "confidence": "high",
-        "checked": "2026-11-25"
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Guinea",
+        "confidence": "medium",
+        "checked": "2026-12-24"
       },
       "enforcement_body": {
         "url": "https://www.labase-lextenso.fr/l-essentiel-droits-africains-des-affaires/2022-n10/guinee-precision-des-regles-applicables-aux-droits-d-auteurs-et-droits-voisins-DAA201c6",
@@ -59,12 +59,30 @@
         "checked": "2026-10-18"
       },
       "treaties_signatory": {
-        "url": "https://www.wipo.int/wipolex/en/treaties/notifications/details/treaty_wppt_33",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Guinea",
         "confidence": "medium",
-        "checked": "2026-10-18"
+        "checked": "2026-12-24"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "notes",
+        "from": "WPPT accession 25 Feb 2002, in force 25 May 2002 (WIPO notification WPPT 33); WCT in force 25 May 2002 per WIPO 2002 status list; TRIPS from WTO member list; Berne not verified; OAPI link not verified",
+        "to": "WPPT accession 25 Feb 2002, in force 25 May 2002 (WIPO notification WPPT 33); WCT in force 25 May 2002 per WIPO 2002 status list; TRIPS from WTO member list; Berne since 20 Nov 1980 per Commons; OAPI link not verified A Commons talk page noted that the text of Art. 39 reads 'seventy (80)'; the Commons page now gives 70."
+      },
+      {
+        "date": "2026-12-24",
+        "field": "treaties_signatory",
+        "from": "TRIPS/WCT/WPPT",
+        "to": "Berne/TRIPS/WCT/WPPT"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "term_of_protection",
+        "from": "Author's life + 70 years, or 80: Art. 39 text reads 'seventy (80)', so the figure is ambiguous",
+        "to": "Author's life + 70 years (Art. 39); joint works 70 years after the last surviving author's death (Art. 40); applied art 30 years from creation"
+      },
       {
         "date": "2026-11-25",
         "field": "fair_use_exceptions",
