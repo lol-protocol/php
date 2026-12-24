@@ -6,10 +6,11 @@ for (let i = 0; i < 6; i++) {
     container.appendChild(ring);
 }
 
-const dotPoints = Patterns.createRadial(12, 140);
+const dotPoints = Patterns.createRadial(12, 38); // % del mandala: entre el primer anillo y el segundo
 dotPoints.forEach(p => {
     const dot = createDiv('mandala-dot');
-    dot.style.transform = `translate(calc(-50% + ${p.x}px), calc(-50% + ${p.y}px))`;
+    dot.style.left = 50 + p.x + '%';
+    dot.style.top = 50 + p.y + '%';
     container.appendChild(dot);
 });
 

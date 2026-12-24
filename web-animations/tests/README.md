@@ -15,6 +15,8 @@ Cómo correrlas y cómo agregar una: [guía de testing](../docs/testing/test-gui
 | `gallery-modal.mjs` | El modal de la galería |
 | `gallery-controls.mjs` | Filtros, búsqueda, enlaces y código copiado de la galería |
 | `animation-motion.mjs` | Las 36 animaciones se ven moverse y «Pausar» las congela enteras |
+| `scene-geometry.mjs` | El dibujo es el que dice el nombre: J, N, T, X, Y, AA, AB, AD, AE y AI |
+| `scene-behaviour.mjs` | Lo que hacen C, D, E, F, H, S, U, W, AH y AJ, y que las 36 caben en un teléfono |
 | `adapts-to-viewer.mjs` | «Reducir movimiento», pantallas bajas y la misma velocidad a cualquier Hz |
 | `manual-suites.mjs` | Las suites manuales terminan y no dan fallos |
 

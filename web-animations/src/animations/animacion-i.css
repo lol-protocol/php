@@ -1,5 +1,5 @@
 .pendulum-container {
-    width: 400px;
+    width: var(--scene-size);
     height: 400px;
     position: relative;
 }

@@ -18,6 +18,7 @@ const MODULOS = [
     'visuals.js',
     'patterns.js',
     'svg-patterns.js',
+    'gears.js',
 ];
 
 armarComun({

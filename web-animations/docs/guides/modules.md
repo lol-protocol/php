@@ -9,7 +9,7 @@ Variables CSS globales y clases base reutilizables.
 #### Variables Disponibles
 ```css
 /* Gradientes */
---primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+--primary-gradient: linear-gradient(135deg, #4f63d2 0%, #764ba2 100%);
 
 /* Colores */
 --color-1: #ff6b6b;  /* Rojo */
@@ -26,6 +26,7 @@ Variables CSS globales y clases base reutilizables.
 
 /* Otros */
 --radius: 8px;
+--scene-size: min(400px, 90vw);  /* lado de una escena cuadrada: cabe en un teléfono */
 --transition: all 0.3s ease;
 ```
 
@@ -98,6 +99,9 @@ onButtonClick(callback)
 ViewportSize.getWidth()
 ViewportSize.getHeight()
 ViewportSize.getCenter()
+
+// Engranajes SVG que encajan: cada uno mueve al siguiente
+Gears.createTrain(svg, { start, toothSize, secondsPerTooth, gears: [{ teeth: 12 }, { teeth: 8, angle: 0 }] })
 
 // Física
 Physics.applyGravity(velocity)
@@ -188,7 +192,7 @@ for (let i = 0; i < 10; i++) {
 <style>
     * { margin: 0; padding: 0; }
     body {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #4f63d2 0%, #764ba2 100%);
         display: flex;
         flex-direction: column;
         justify-content: center;

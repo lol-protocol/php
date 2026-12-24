@@ -1,9 +1,11 @@
 .grid-container {
     display: grid;
-    grid-template-columns: repeat(10, 30px);
-    gap: 15px;
+    width: min(515px, 90vw);
+    grid-template-columns: repeat(10, 1fr);
+    gap: 35px 0;
+    justify-items: center;
     background: rgba(0, 0, 0, 0.2);
-    padding: 40px;
+    padding: 50px min(20px, 3vw) 40px;
     border-radius: var(--radius);
 }
 

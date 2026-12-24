@@ -23,6 +23,7 @@
     font-weight: bold;
     border-radius: var(--radius);
     box-shadow: var(--shadow-lg);
+    backface-visibility: hidden; /* sin esto, la página 2 tapaba siempre a la 1 y se leía al revés */
 }
 
 .page-front {
