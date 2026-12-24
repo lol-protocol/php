@@ -20,7 +20,7 @@ COLUMNAS_POS = ["codigo", "idioma_principal", "indice_lectura", "indice_pos", "i
 
 COLUMNAS_NIVELES = ["lengua", "codigos", "palabras_anotadas", "treebanks_ud", "paginas_web_pct", "nivel"]
 
-TIPOS = {"estado", "territorio", "entidad disputada"}
+TIPOS = ("estado", "territorio", "entidad disputada")
 
 NUMERICAS_PAISES = ["poblacion_millones", "poblacion_historica_acumulada", "idh",
                     "pib_per_capita_usd", "pib_per_capita_ppa_usd", "alfabetizacion_adultos",

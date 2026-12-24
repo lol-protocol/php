@@ -228,6 +228,24 @@ final class FuncionesDeVistaTest extends TestCase
         );
     }
 
+    public function testTarjetaKpiConDetalleLoEscapaYLoColorea(): void
+    {
+        self::assertStringEndsWith('<span class="delta">a &lt;b&gt;</span></div>', tarjeta_kpi('Saldo', 1, 'a <b>'));
+        self::assertStringEndsWith('<span class="delta critical">vencido</span></div>', tarjeta_kpi('Saldo', 1, 'vencido', alerta: true));
+        self::assertStringEndsWith('<span class="delta good">al día</span></div>', tarjeta_kpi('Saldo', 1, 'al día', alerta: false));
+    }
+
+    public function testFilaVaciaSoloSaleSinResultadosYEscapaElTexto(): void
+    {
+        self::assertSame("<tr><td colspan=\"3\">Sin &lt;b&gt;datos</td></tr>\n", fila_vacia([], 3, 'Sin <b>datos'));
+        self::assertSame('', fila_vacia([['id' => 1]], 3, 'Sin datos'));
+    }
+
+    public function testEnlaceAClienteLlevaASuFichaYEscapaElNombre(): void
+    {
+        self::assertSame('<a href="?page=cliente&id=7">Ana &lt;b&gt;</a>', enlace_a_cliente('7', 'Ana <b>'));
+    }
+
     public function testTarjetaKpiAceptaNumeros(): void
     {
         self::assertStringContainsString('<span class="value">42</span>', tarjeta_kpi('Clientes', 42));

@@ -52,9 +52,7 @@ use App\Nucleo\Config;
                     <?php endforeach; ?>
                 </tr>
             <?php endforeach; ?>
-            <?php if (!$cohortes): ?>
-                <tr><td colspan="6">Sin datos para este período.</td></tr>
-            <?php endif; ?>
+            <?= fila_vacia($cohortes, 6, 'Sin datos para este período.') ?>
             </tbody>
         </table>
     </div>
@@ -77,9 +75,7 @@ use App\Nucleo\Config;
                     <td class="num"><?= Config::dinero((float) $fila['ltv_promedio']) ?></td>
                 </tr>
             <?php endforeach; ?>
-            <?php if (!$ltvPorCohorte): ?>
-                <tr><td colspan="3">Sin datos de clientes.</td></tr>
-            <?php endif; ?>
+            <?= fila_vacia($ltvPorCohorte, 3, 'Sin datos de clientes.') ?>
             </tbody>
         </table>
     </div>

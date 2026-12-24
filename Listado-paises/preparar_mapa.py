@@ -14,19 +14,16 @@ y x, y del centro del anillo más grande (la vista dibuja ahí un punto si el pa
 Los países que Natural Earth no tiene por separado se marcan solo con un punto (PUNTOS).
 Solo biblioteca estándar.
 """
-import argparse
 import json
 from pathlib import Path
 
-from listado.comun import escribir_filas, filas_csv, lista
+from listado.comun import escribir_filas, filas_csv, leer_argumentos, lista
 from listado.mapa.trazados import anillos_por_pais, filas_del_mapa
 from listado.rutas import RUTAS
 
 
 def main(argv=None, rutas=RUTAS):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--natural-earth", required=True)
-    args = ap.parse_args(argv)
+    args = leer_argumentos(__doc__, ["natural-earth"], argv)
 
     nuestros = {fila["codigo"] for fila in filas_csv(rutas.codigos_iso)}
     datos = json.loads(Path(args.natural_earth).read_text(encoding="utf-8"))

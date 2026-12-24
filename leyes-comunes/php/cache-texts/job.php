@@ -58,7 +58,7 @@ function runJob(array $job, string $slug, string $label, string $dir, ?array $ol
         $run['totals']['unchanged']++;
         echo "[same] $label  (304 not modified)\n";
         unset($old['lastError']); // the page answers again: the failure of an earlier run is over
-        return ['checkedAt' => $stamp] + $old;
+        return ['law' => $job['name'], 'checkedAt' => $stamp] + $old;
     }
     if ($page['failure'] !== null || $page['skip'] !== null) {
         return failedEntry($job, $slug, $label, $page, $old, $haveFile, $stamp, $run);

@@ -1,5 +1,5 @@
 """Validar paises_pos.csv contra los niveles de las lenguas."""
-from listado.niveles import lenguas_de, prefijo_ip
+from listado.niveles import ip_del_pais, lenguas_de, lenguas_sin_nivel, prefijo_ip
 from listado.tablas.columnas import ESCALA, ESCALAS_POS
 from listado.tablas.validacion_fila import donde, error_de_columnas, errores_de_fila
 
@@ -15,14 +15,13 @@ def errores_de_pos(pos, niveles):
         aqui, lenguas = donde("paises_pos.csv", linea, f), lenguas_de(f)
         if len(set(lenguas)) != len(lenguas):
             errores.append(f"{aqui}: una lengua está repetida en idioma_principal: {f['idioma_principal']}")
-        sin_nivel = [l for l in lenguas if l not in niveles]
+        sin_nivel = lenguas_sin_nivel(lenguas, niveles)
         if sin_nivel:
             errores.append(f"{aqui}: lenguas sin nivel en niveles_lenguas.csv: {sin_nivel}")
         elif f["indice_pos"] in ESCALA:
-            esperado = max(niveles[l] for l in lenguas)
+            esperado, local = ip_del_pais(lenguas, niveles)
             if int(f["indice_pos"]) != esperado:
                 errores.append(f"{aqui}: IP {f['indice_pos']} debería ser {esperado} (máximo de sus lenguas)")
-            local = niveles[lenguas[0]]
             if f["indice_pos_local"] in ESCALA and int(f["indice_pos_local"]) != local:
                 errores.append(f"{aqui}: IP local "
                                f"{f['indice_pos_local']} debería ser {local} (nivel de «{lenguas[0]}»)")

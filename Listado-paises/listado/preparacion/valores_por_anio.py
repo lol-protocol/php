@@ -10,12 +10,11 @@ def en_anio(serie, anio):
 def poner_dato(fila, columna, dato, formato, fuente, faltan, detalle):
     """Escribe en fila[columna] el dato (año, valor) con `formato` y anota su año y su fuente en detalle.
 
-    Sin dato (None), deja la celda vacía y anota el país en la lista `faltan`. Es lo que hacía a
-    mano, columna por columna, preparar_datos.main.
+    Sin dato (None), deja la celda vacía y anota el país en `faltan` (columna -> códigos).
     """
     if dato is None:
         fila[columna] = ""
-        faltan.append(fila["codigo"])
+        faltan[columna].append(fila["codigo"])
         return
     fila[columna] = formato(dato[1])
     detalle.append((fila["codigo"], columna, dato[0], fuente))

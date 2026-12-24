@@ -54,6 +54,16 @@ export function defineCacheTextsConvert({ fixtures, php, skip }) {
     ]);
     assert.match(php(["--convert"], { input: latin1 }).stdout, /Protección de datos: niño, año/);
 
+    // Charsets mbstring lacks (Arabic, Thai) and the ones browsers read as a larger set (curly quotes in "iso-8859-1").
+    const page = (charset, hex) => Buffer.concat([Buffer.from(`<html><head><meta charset="${charset}"></head><body><main><p>`), Buffer.from(hex, "hex"), Buffer.from("</p></main></body></html>")]);
+    for (const [charset, hex, text] of [
+      ["windows-1256", "c7e1dec7e4e6e4", "القانون"],
+      ["windows-1250", "70f8656470697379", "předpisy"],
+      ["tis-620", "a1aecbc1d2c2", "กฎหมาย"],
+      ["ks_c_5601-1987", "b9fd", "법"],
+      ["iso-8859-1", "936c657994", "“ley”"],
+    ]) assert.equal(php(["--convert"], { input: page(charset, hex) }).stdout.trim(), text, charset);
+
     const broken = php(["--convert"], { input: "<div><p>Unclosed <b>bold<p>second <ul><li>one<li>two</div>" });
     assert.equal(broken.status, 0);
     assert.match(broken.stdout, /Unclosed bold/);

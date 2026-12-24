@@ -26,6 +26,9 @@ if (!function_exists('stripUtf8Bom')) {
         $header[0] = stripUtf8Bom((string) $header[0]);
         $rows = [];
         while (($row = fgetcsv($handle, null, ',', '"', '')) !== false) {
+            if (count($row) > count($header)) {
+                throw new RuntimeException(basename($path) . ': the row "' . implode(',', array_slice($row, 0, 3)) . '…" has more columns than the header');
+            }
             if ($row !== [null]) {
                 $rows[] = array_combine($header, array_pad($row, count($header), ''));
             }

@@ -1,5 +1,5 @@
 // The warnings about sources older or newer than their row.
-import { isRealDate } from "./checks.js";
+import { isRealDate, stripUnconfirmed } from "./checks.js";
 import { findLaw } from "./find-law.js";
 
 /** What `about(law, source)` says, if anything, of each source whose law is known and whose date is a real one. */
@@ -17,10 +17,14 @@ export const newerSourceWarnings = (sources, records) =>
     row && checked > row && `its source was checked on ${checked}, after the row's last_checked (${row}); bring last_checked up to date`
   );
 
+/** Whether a change says something new: adding or removing the "(unconfirmed)" mark, or its punctuation, does not. */
+const wordsOf = (value) => stripUnconfirmed(value).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const saysOtherwise = (change) => wordsOf(change.old_value) !== wordsOf(change.new_value);
+
 export const staleSourceWarnings = (sources, records, changes) =>
   warningsOf(sources, records, (law, { field, checked }) => {
     const later = changes
-      .filter((c) => c.country_code === law.country_code && c.law_name === law.law_name && c.field === field && c.date > checked)
+      .filter((c) => c.country_code === law.country_code && c.law_name === law.law_name && c.field === field && c.date > checked && saysOtherwise(c))
       .map((c) => c.date)
       .sort()
       .pop();

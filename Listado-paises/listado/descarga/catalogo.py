@@ -67,6 +67,18 @@ FIJAS = {
        for lengua in MASAKHAPOS_LENGUAS for parte in ("train", "dev", "test")},
 }
 
+# argumento de preparar_datos.py -> archivo local de FIJAS
+ARCHIVOS_DE_DATOS = {
+    "co2": "owid-co2-data.csv", "maddison": "maddison-2020.csv", "hyde": "hyde-regiones.csv",
+    "clio": "clio-infra.csv", "natalidad-gapminder": "natalidad-gapminder.csv",
+    "fecundidad-gapminder": "fecundidad-gapminder.csv", "idh": "idh-gapminder.csv",
+    "alfabetizacion": "alfabetizacion-gapminder.csv", "internet": "internet-gapminder.csv",
+    "emigrantes": "emigrantes-gapminder.csv", "poblacion-gapminder": "poblacion-gapminder.csv",
+    "poblacion-owid": "poblacion-owid.csv", "libertad": "libertad-gapminder.csv",
+    "democracia": "democracia-gapminder.csv", "corrupcion": "corrupcion-owid.csv", "pib-ppa": "pib-ppa-gapminder.csv",
+    "pib-pc-bm": "pib-pc.csv", "poblacion-bm": "population.csv", "natalidad-bm": "natalidad-bm.json",
+}
+
 
 def fuentes_ud(treebanks):
     """Los stats.xml de los treebanks de UD de la versión UD_VERSION, que salen de su lista de la versión."""

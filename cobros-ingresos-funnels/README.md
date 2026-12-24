@@ -817,13 +817,14 @@ src/
                         la redirección (?creada=ID, ?creado=ID...), testeado
   Vista/View.php, Vista/funciones_de_vista.php   (los helpers que usan las vistas:
                         e(), la única forma de escapar HTML en una vista —EscapadoDeLasVistasTest
-                        falla si vuelve htmlspecialchars()—, tarjeta_kpi() y etiqueta_de_mes();
+                        falla si vuelve htmlspecialchars()—, tarjeta_kpi(), fila_vacia() y etiqueta_de_mes();
                         el resto, por tema en Vista/funciones/: dinero.php, variaciones.php,
                         enlaces.php y graficos.php; composer los carga todos, en `autoload.files`)
   Dominio/EstadoBoleta.php      calculo puro de saldo/estado de una boleta (testeado)
   Dominio/Dinero.php            montos en milésimas enteras, para compararlos sin el ruido de
                         la coma flotante, y el monto de un texto de formulario
-                        (solo digitos y punto decimal) (testeado)
+                        (solo digitos y punto decimal) (testeado); el porqué de cada regla de
+                        montos está en [`docs/DINERO.md`](docs/DINERO.md)
   Dominio/MayoriaDeEdad.php     la regla de que no se admiten clientes que no hayan cumplido
                         la edad de mayoría de su país (años cumplidos, como age()
                         de Postgres) y el tope del campo de fecha de nacimiento del
@@ -924,6 +925,8 @@ views/                  plantillas PHP: una carpeta por sección o entidad (dash
                         una pantalla);
                         el funnel tiene además el suyo, funnel/_tabla_dimension.php
 tests/
+  Apoyo/                lo que comparten las pruebas: Comando (corre uno de bin/ en otro
+                        proceso) y ServidorPhp (un php -S en un puerto libre)
   Unit/                 sin base de datos (calculo de estado, las reglas de pago y de
                         boleta, filtros, el escapado de las vistas, funciones de
                         vista, paginación, CSRF, router, headers de seguridad,
