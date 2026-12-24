@@ -2,9 +2,9 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .env.ejemplo	Modelo de variables de entorno de bin/phonedir.	13	11	Otro			no	no		n/a	📄
 .gitattributes	Saltos de línea LF siempre, también al copiar desde Windows con core.autocrlf:	6	6	Otro			no	no		n/a	📄
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
-00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	54	48	Markdown			no	no		n/a	📄
+00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	56	50	Markdown			no	no		n/a	📄
 00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	204	167	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	213	175	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈⚠	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	60	48	Markdown			no	no	📋🔴🟠🧹🟡✅	n/a	📄🔣
 README.md	Phone Directory Parser for Genealogical Records	614	462	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	97	75	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -163,7 +163,7 @@ src/PhoneDirectory/PrivacyFilters.php	Filtrar lo que quien lee puede ver: una en
 src/PhoneDirectory/RecordLink.php	(auto) define RecordLink	17	12	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/RecordLinker.php	Proposes which entries in different directories are probably the same person.	80	47	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/SchemaBuilding.php	Crear la tabla y sus índices, y completar una tabla vieja con las columnas que le faltan. Lo usa SqlDialect, que	84	55	PHP	PHP >=8.1	75	sí	no		no	💬
-src/PhoneDirectory/SqlDialect.php	The SQL that differs between SQLite, MySQL/MariaDB and PostgreSQL.	64	41	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/SqlDialect.php	The SQL that differs between SQLite, MySQL/MariaDB and PostgreSQL.	87	54	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/SurnameKeys.php	Phonetic keys for finding spelling variants of a surname.	63	42	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/TextFolding.php	(auto) define TextFolding	72	46	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Utf8.php	Checks on the encoding of the text the parsers and the databases read.	29	17	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
@@ -263,6 +263,7 @@ tests/PhoneDirectory/RecordLinkerOrderingTest.php	Blocking by initial, and the o
 tests/PhoneDirectory/RecordLinkerPrivacyTest.php	A visitor gets no link that involves an entry that may be alive.	64	47	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/RegexAlternationTest.php	(auto) define RegexAlternationTest	39	30	PHP	PHP >=8.1	85	no	no		es prueba	🧪
 tests/PhoneDirectory/RowValuesTest.php	(auto) define RowValuesTest	46	37	PHP	PHP >=8.1	85	no	no		es prueba	🧪
+tests/PhoneDirectory/SqlDialectFoundRowsTest.php	(auto) define SqlDialectFoundRowsTest	26	19	PHP	PHP >=8.1	90	no	no		es prueba	🧪📏
 tests/PhoneDirectory/StreetFallbackTest.php	(auto) define StreetFallbackTest	86	73	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/StreetRulesTest.php	(auto) define StreetRulesTest	63	53	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/SurnameKeysTest.php	(auto) define SurnameKeysTest	74	60	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪

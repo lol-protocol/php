@@ -35,8 +35,9 @@ final class SqlDialect
         $options = [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION];
 
         // MySQL otherwise reports only rows whose values changed, so re-saving an unchanged record would look like a failed update.
-        if (str_starts_with($dsn, 'mysql:') && defined('PDO::MYSQL_ATTR_FOUND_ROWS')) {
-            $options[\PDO::MYSQL_ATTR_FOUND_ROWS] = true;
+        $foundRows = str_starts_with($dsn, 'mysql:') ? self::mysqlFoundRowsAttribute() : null;
+        if ($foundRows !== null) {
+            $options[$foundRows] = true;
         }
 
         try {
@@ -44,6 +45,28 @@ final class SqlDialect
         } catch (\PDOException $e) {
             throw new DatabaseException("Database connection failed: {$e->getMessage()}");
         }
+    }
+
+    /**
+     * The PDO option that makes MySQL count the rows a statement matched, not only those it changed; null when
+     * pdo_mysql is not loaded. PHP 8.4 moved it to Pdo\Mysql and PHP 8.5 deprecates the old name on PDO, so the
+     * new one is read first and the old one only where the new does not exist (PHP 8.1 to 8.3).
+     */
+    public static function mysqlFoundRowsAttribute(): ?int
+    {
+        return self::integerConstant('Pdo\\Mysql::ATTR_FOUND_ROWS') ?? self::integerConstant('PDO::MYSQL_ATTR_FOUND_ROWS');
+    }
+
+    /** The integer value of the constant called $name, or null if it does not exist. */
+    private static function integerConstant(string $name): ?int
+    {
+        if (!defined($name)) {
+            return null;
+        }
+
+        $value = filter_var(constant($name), FILTER_VALIDATE_INT);
+
+        return $value === false ? null : $value;
     }
 
     public function getDriver(): string
