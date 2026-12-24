@@ -388,3 +388,9 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - 🔒 Los correos de ejemplo usaban dominios reales (`gmail.com`) y Cobranza los enlaza con `mailto:`: pasan a `.example`.
 - 📝 Auditoría muestra en palabras las anonimizaciones, «$1,000.0K» se ve «$1.0M», «1 boleta abierta», y el plazo para deshacer del
 	aviso sale de `AnonimizacionRepository::PLAZO_DIAS`.
+
+## Documentación de `ListadoDeBoletas` fuera del código (24-dic-2026)
+- 📝 `ListadoDeBoletas` (110 → 87): el porqué del listado (la regla de estado escrita dos veces, en PHP y en SQL, y el test que las compara; por qué
+	se filtra por estado en la base y no en PHP —con 120 mil boletas la pantalla salía en blanco—; por qué el orden lleva desempate por `id`) pasa a
+	`docs/LISTADO-DE-BOLETAS.md`, con el texto original completo. En el código queda un resumen por método; las anotaciones de tipos se quedan.
+	El código no cambia. En el documento, la referencia vieja a `listado()` pasó a `pagina()`, que es como se llama hoy el método.
