@@ -32,6 +32,13 @@ Desde la carpeta `vps-setup`, con tu dominio:
 
 Queda en `/efemerides/`, junto a `/astros-3d/` y a la landing. El detalle está en `vps-setup/README.md`.
 
+Sin `vps-setup` en el servidor, desde `efemerides`: copia `despliegue/.env.ejemplo` a `despliegue/.env`, complétalo y corre:
+
+```
+./despliegue/desplegar-vps.sh             # solo simula
+./despliegue/desplegar-vps.sh --aplicar   # respalda lo publicado y copia
+```
+
 La página es una carpeta de archivos estáticos. El port a PHP (`php/`) es para el lado del servidor y no hace falta para la página.
 
 ## 📚 Más detalle

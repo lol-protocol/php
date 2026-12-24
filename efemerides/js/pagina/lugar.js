@@ -13,7 +13,7 @@
   var DESFASE_CORRIENTE = 3.5;
 
   function leerCoordenada(texto, tope, mensaje) {
-    var numero = Number(texto);
+    var numero = F.numero(texto);
     if (!(numero >= -tope && numero <= tope)) throw new RangeError(mensaje);
     return numero;
   }

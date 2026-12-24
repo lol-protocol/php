@@ -15,6 +15,15 @@ module.exports = async function lugar({ pagina, paso, llenar }) {
   assert.equal(await pagina.textContent('#sol'), 'Ese día el Sol sale a las 6:04 y se pone a las 18:11.');
   assert.equal(pagina.url(), direccion);
 
+  paso('tecleado con coma, como lo pide la ayuda, el número no pierde la coma');
+  for (const [id, escrito] of [['latitud', '4,7'], ['longitud', '−74,1']]) {
+    await pagina.fill('#' + id, '');
+    await pagina.locator('#' + id).pressSequentially(escrito);
+    assert.equal(await pagina.inputValue('#' + id), escrito);
+  }
+  await pagina.click('button[type=submit]');
+  assert.match(await pagina.textContent('#sol'), /sale a las 6:/);
+
   await llenar(pagina, { longitud: '' });
   await pagina.click('button[type=submit]');
   assert.match(await pagina.textContent('#error'), /hacen falta la latitud y la longitud/);

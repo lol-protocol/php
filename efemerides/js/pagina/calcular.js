@@ -14,7 +14,10 @@
 }(typeof self !== 'undefined' ? self : this, function (E, TEXTOS, F, LEER, AVISOS, CIELO, LUGAR) {
   'use strict';
 
-  /** Lo que la página pone en la hora o en la zona cuando hay algo escrito que no es un número: nunca se toma por «vacío». */
+  /**
+   * Lo que la página pone en la hora o en la zona cuando hay algo escrito que no es un número: nunca se toma por «vacío».
+   * @deprecated desde el 24 dic 2026: los campos son de texto y llega lo escrito tal cual; F.numero() lo rechaza.
+   */
   var ILEGIBLE = 'ilegible';
 
   /**
@@ -22,11 +25,11 @@
    * RangeError, con un mensaje para mostrar, si la hora o la zona no son un número o se salen de su rango.
    */
   function leerOpciones(valores, anioDesdeMarzo) {
-    var hora = F.estaVacio(valores.hora) ? undefined : Number(valores.hora);
+    var hora = F.estaVacio(valores.hora) ? undefined : F.numero(valores.hora);
     if (hora !== undefined && !(hora >= 0 && hora < 24)) {
       throw new RangeError('Escribe la hora como un número de 0 a 23,99, con los minutos en decimales (las 14:30 son 14,5), o déjala vacía.');
     }
-    var zona = F.estaVacio(valores.zona) ? 0 : Number(valores.zona);
+    var zona = F.estaVacio(valores.zona) ? 0 : F.numero(valores.zona);
     if (!(zona >= -14 && zona <= 14)) {
       throw new RangeError('Escribe la diferencia con UT como un número de horas entre -14 y 14 (en Colombia, -5).');
     }
