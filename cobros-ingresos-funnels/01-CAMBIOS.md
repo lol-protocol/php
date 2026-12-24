@@ -346,3 +346,10 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - 📝 `Database` (114 → 79): el porqué de la conexión persistente (lo que cuesta abrirla, cuándo se apaga con `DB_PERSISTENT=0`), del reintento cuando la
 	guardada estaba muerta y de fijar la zona horaria de PHP y de Postgres desde el mismo valor pasa a `docs/CONEXION-A-LA-BASE.md`, con el
 	texto original completo. En el código queda un resumen por método. El código no cambia.
+
+## Documentación de `CarteraAbierta` fuera del código (24-dic-2026)
+- 📝 `CarteraAbierta` (129 → 90): el porqué de la cartera (por qué `saldosAbiertosSql()` es la única definición, por qué se suma en SQL —668 ms y
+	58 MB antes—, por qué una boleta que vence hoy está al día) pasa a `docs/CARTERA-ABIERTA.md`, con el texto original completo. En el código queda
+	un resumen por método; las anotaciones de tipos se quedan. El código no cambia.
+- `Validacion` no baja de 100 líneas moviendo solo documentación: con todos los comentarios fuera ya tiene 101. Para partirla hace falta separar
+	responsabilidades (montos, textos, fechas), no mover comentarios.
