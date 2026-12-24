@@ -4,22 +4,14 @@ declare(strict_types=1);
 
 namespace App\Repositories\Funnel;
 
+use App\Repositories\Consultas;
 use App\Repositories\ConsultasEnRango;
 use App\Repositories\Reportes\SegmentacionRepository;
-use App\Nucleo\Database;
-use PDO;
 
 /** Cuanto cobro cada canal de adquisicion del funnel: visitantes, clientes, cobrado, LTV y lo que vale cada visita. */
 final class IngresosPorCanal
 {
-    use ConsultasEnRango;
-
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
+    use Consultas, ConsultasEnRango;
 
     /**
      * Lo que vale hoy la cohorte del periodo, por canal de adquisicion: los usuarios cuya visita cae en el rango

@@ -4,20 +4,12 @@ declare(strict_types=1);
 
 namespace App\Repositories\Funnel;
 
+use App\Repositories\Consultas;
 use App\Repositories\ConsultasEnRango;
-use App\Nucleo\Database;
-use PDO;
 
 final class FunnelRepository
 {
-    use ConsultasEnRango;
-
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
+    use Consultas, ConsultasEnRango;
 
     /** Conteo de usuarios en cada etapa del funnel dentro del rango de fecha_visita. */
     public function resumenEtapas(string $desde, string $hasta): array
@@ -101,9 +93,6 @@ final class FunnelRepository
     /** El recorrido de funnel de un cliente puntual, si entro por ahi (null si es un cliente legacy). */
     public function viajeDeCliente(int $clienteId): ?array
     {
-        $stmt = $this->db->prepare('SELECT * FROM usuarios_funnel WHERE cliente_id = :id');
-        $stmt->execute([':id' => $clienteId]);
-        $fila = $stmt->fetch();
-        return $fila ?: null;
+        return $this->fila('SELECT * FROM usuarios_funnel WHERE cliente_id = :id', [':id' => $clienteId]);
     }
 }
