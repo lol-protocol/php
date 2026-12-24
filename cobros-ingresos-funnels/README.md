@@ -839,7 +839,8 @@ src/
                         monto no pase del saldo, que la fecha cuadre, los campos
                         del formulario...) como funciones puras que comparten el
                         alta y la edición; los controllers solo deciden qué hacer
-                        con el resultado, testeado sin HTTP ni base
+                        con el resultado, testeado sin HTTP ni base; el porqué de cada regla
+                        de pago está en [`docs/REGLAS-DE-PAGO.md`](docs/REGLAS-DE-PAGO.md)
   Dominio/Validacion.php         chequeos repetidos entre formularios: campos
                         obligatorios vacios, largos maximos de los textos,
                         formato de email, fechas que existen y mensaje de

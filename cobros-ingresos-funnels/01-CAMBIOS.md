@@ -322,3 +322,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - 🐛 C3 · `deploy/desplegar-vps.sh` · los pasos que imprime al terminar aclaran lo mismo.
 - 📝 C4 · `README.md` · «Requisitos» nombra `mbstring`, `ctype` y el cliente `pg_dump`.
 
+
+## Vigesimoprimera pasada (24-dic-2026): documentación fuera del código
+- 📝 `ReglasDePago` (138 → 94): el porqué de cada regla (por qué un pago de una boleta anulada queda congelado, por qué el saldo se compara en
+	milésimas, por qué al editar se suma el monto viejo) pasa a `docs/REGLAS-DE-PAGO.md`, con el texto original completo. En el código queda
+	un resumen de una línea por método y la ruta al documento. El código no cambia.
