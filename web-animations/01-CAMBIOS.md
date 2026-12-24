@@ -1,3 +1,38 @@
+# Cambios: revisión visual, contraste y pruebas de cada escena
+
+Entre paréntesis, líneas sumadas y quitadas. Aparte quedan los `common.*` generados.
+
+## 🐛 Animaciones que no hacían lo que decían (+374 −376)
+- **C** · la página 1 no se veía nunca y la 2 salía en espejo.
+- **D y H** · el cubo y la hoja pasaban por encima del título; el cubo, también del botón.
+- **F** · cambiaba de forma de golpe; ahora pasa de una a otra poco a poco.
+- **J** · la bola atravesaba las paredes; ahora recorre los pasillos.
+- **N** · eran círculos; ahora es una espiral.
+- **S** · las fichas giraban en el aire; ahora caen sobre su canto y se apoyan en la siguiente.
+- **T y AB** · ruedas sin dientes que no se tocaban; ahora encajan y cada una mueve a la siguiente.
+- **V** · el oeste decía «W»; ahora «O».
+- **W y AI** · las ondas y los hilos casi no se distinguían del fondo.
+- **X** · no había ramas; ahora cada rayo se divide y crece.
+- **Y** · los hexágonos quedaban desordenados; ahora forman un panal.
+- **AA** · los rayos no tocaban el prisma, y en un teléfono no se veían; ahora entra uno blanco y salen seis colores.
+- **AD** · no había reflejos; ahora hay siete dentro de cada espejo.
+- **AE** · a veces quedaba un nodo suelto, porque las conexiones son al azar; ahora cada uno se une al siguiente.
+- **AJ** · la arena desaparecía en el aire; ahora se acumula abajo, y al vaciarse el reloj se da la vuelta.
+- **En un teléfono** · 16 escenas se cortaban; ahora caben desde 320 px (`--scene-size`).
+
+## 🎨 Contraste (+21 −24)
+- El azul violeta `#667eea` pasa a `#4f63d2` en la galería y en las 36 páginas: el texto blanco sube de 3,66:1 a 5,19:1.
+  Filtros y buscador llevan fondo oscuro, y las insignias de dificultad, tonos más oscuros. Todos los textos de la
+  galería y del modal llegan a 4,5:1.
+
+## 🧩 Compartido (+46 −1)
+- `src/helpers/common/gears.js`: los engranajes de T y AB.
+
+## 🧪 Pruebas (+258 −10)
+- `scene-geometry.mjs` y `scene-behaviour.mjs`, nuevas: fallan con el código anterior en cada caso de arriba que se
+  puede medir.
+- La suite de accesibilidad mide también el modal y la opacidad, y un contraste bajo ya no es un aviso sino un fallo.
+
 # Cambios: se adaptan a quien las mira
 
 ## 🐛 Errores

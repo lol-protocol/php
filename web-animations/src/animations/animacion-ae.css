@@ -1,6 +1,6 @@
 .network-svg {
-    width: 400px;
-    height: 400px;
+    width: var(--scene-size);
+    height: var(--scene-size);
     filter: drop-shadow(var(--shadow-lg));
 }
 

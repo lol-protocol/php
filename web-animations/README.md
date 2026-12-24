@@ -32,7 +32,7 @@ web-animations/
 │       ├── common.js                  GENERADO (bin/build-common.js) — AnimationToggle, AnimationManager, helpers
 │       ├── common/                    Fuente de los dos de arriba, partida por responsabilidad:
 │       │                              toggles.js, dom.js, physics.js, animation-manager.js,
-│       │                              visuals.js, patterns.js, svg-patterns.js (common.js) y
+│       │                              visuals.js, patterns.js, svg-patterns.js, gears.js (common.js) y
 │       │                              tokens.css, accessibility.css, base.css, chrome.css,
 │       │                              gradients.css, animations.css (common.css)
 │       └── animation-templates.js     Plantillas para generar animaciones nuevas
@@ -54,6 +54,10 @@ web-animations/
 │   │                                  accesible con el foco dentro; «Copiar iframe»)
 │   ├── gallery-controls.mjs           Test automático: filtros, búsqueda, enlaces del modal y código copiado
 │   ├── animation-motion.mjs           Test automático: las 36 animaciones se ven moverse y «Pausar» las congela enteras
+│   ├── scene-geometry.mjs             Test automático: el dibujo es el que dice el nombre (engranajes que encajan, laberinto
+│   │                                  sin atravesar paredes, espiral, ramas, panal, prisma…)
+│   ├── scene-behaviour.mjs            Test automático: lo que hace cada escena con lógica propia, y que las 36 caben en un
+│   │                                  teléfono
 │   ├── adapts-to-viewer.mjs           Test automático: quietas con «reducir movimiento», alcanzables en pantallas bajas y
 │   │                                  física a la misma velocidad de 30 a 144 Hz
 │   ├── manual-suites.mjs              Test automático: ejecuta las suites manuales desde sus botones
@@ -123,7 +127,7 @@ npm ci
 npm test
 ```
 
-`npm test` corre doce chequeos y falla si alguno falla. Primero `node
+`npm test` corre estos chequeos y falla si alguno falla. Primero `node
 bin/build-common.js --comprobar` y `node bin/build-common-css.js --comprobar` (sin navegador):
 que `common.js` y `common.css` estén al día con sus módulos en `src/helpers/common/`. Después
 `tests/gallery-metadata.mjs` (sin navegador): cada animación se nombra en tres
@@ -152,7 +156,8 @@ galería: que cada filtro muestre lo suyo y deje marcado solo su botón, que tod
 botón, que la búsqueda no exija tildes, que los enlaces del modal existan y que el código que
 copia 📋 funcione pegado en otra página. `tests/animation-motion.mjs` falla si en
 alguna de las 36 no se ve nada en movimiento, y si al pausarla algo sigue moviéndose, aparece o se
-borra. `tests/adapts-to-viewer.mjs` comprueba que con «reducir movimiento» empiecen quietas, que en
+borra. `tests/scene-geometry.mjs` y `tests/scene-behaviour.mjs` comprueban que cada animación con lógica propia dibuje
+y haga lo que dice su nombre. `tests/adapts-to-viewer.mjs` comprueba que con «reducir movimiento» empiecen quietas, que en
 una pantalla baja se alcancen el título y el botón, y que la física no dependa de los Hz de la
 pantalla. Por último `tests/manual-suites.mjs` ejecuta las suites manuales. Todo corre en CI en cada push.
 
@@ -181,7 +186,7 @@ rendimiento) — ver [`tests/README.md`](tests/README.md).
 |  | P | Tela Ondeando al Viento | Efectos |
 |  | Q | Aurora Boreal | Efectos |
 |  | R | Efecto Matriz (Código Cayendo) | Efectos |
-|  | S | Dominó Cayendo en Secuencia | 3D |
+|  | S | Dominó Cayendo en Secuencia | Física |
 |  | T | Engranajes Rotando | Mecánico |
 |  | U | Reloj Analógico Animado | Mecánico |
 |  | V | Brújula Girando | Mecánico |

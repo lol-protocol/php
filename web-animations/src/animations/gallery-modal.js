@@ -11,9 +11,9 @@ class GalleryModal {
   };
 
   static DIFFICULTY_COLORS = {
-    'Fácil': '#4CAF50',
-    'Medio': '#ff9800',
-    'Alto': '#f44336',
+    'Fácil': '#2e7d32',
+    'Medio': '#b45309',
+    'Alto': '#c62828',
   };
   static FEEDBACK_MS = 2000;
 
