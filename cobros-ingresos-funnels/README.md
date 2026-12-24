@@ -715,7 +715,8 @@ src/
                       y la fila de cada registro; el controlador solo lee los filtros y llama a `Descarga::csv`.
   Repositories/       las consultas a la base, en una carpeta por entidad:
                         Boletas/    BoletaRepository (guardar, leer, anular) y ListadoDeBoletas (el listado de
-                                    Cobros y su CSV)
+                                    Cobros y su CSV; el porqué de sus reglas, en
+                                    [`docs/LISTADO-DE-BOLETAS.md`](docs/LISTADO-DE-BOLETAS.md))
                         Pagos/      PagoRepository y ListadoDePagos (el listado por período y cliente y su CSV)
                         Notas/      NotaCreditoRepository (las devoluciones que se emiten al anular una boleta ya
                                     cobrada; anotar que se devolvió es un UPDATE que solo pasa si seguía
