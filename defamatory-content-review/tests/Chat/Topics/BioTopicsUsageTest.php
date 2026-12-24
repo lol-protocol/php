@@ -7,6 +7,7 @@ use DefamatoryContentReview\Http\TextMarks;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /**
  * Los temas de biografía (`config/bio-topics/`) en uso: que una biografía común no se marque, que sigan
@@ -15,6 +16,8 @@ use Tests\Support\Paths;
  */
 class BioTopicsUsageTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string,string}> */
     public static function cleanBios(): array
     {
@@ -32,7 +35,7 @@ class BioTopicsUsageTest extends TestCase
     #[DataProvider('cleanBios')]
     public function testBioModeDoesNotFlagAnOrdinaryBio(string $language, string $text): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), $language, 'bio-topics')->review($text);
+        $result = self::reviewLine($text, $language, 'bio-topics');
 
         $this->assertSame('approve', $result->getDecision(), $text);
         $this->assertSame([], $result->getMatches(), $text);
@@ -40,9 +43,9 @@ class BioTopicsUsageTest extends TestCase
 
     public function testBioModeKeepsFlaggingPersonalDataAndInsults(): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), 'spa', 'bio-topics')->review('Mi RUT es 12.345.678-5');
+        $result = self::reviewLine('Mi RUT es 12.345.678-5', 'spa', 'bio-topics');
 
-        $this->assertContains('dato personal (RUT)', array_column($result->getMatches(), 'original'));
+        $this->assertMatchFound('dato personal (RUT)', $result);
     }
 
     public function testTextMarksTakesTheTopicsFolder(): void
@@ -68,7 +71,7 @@ class BioTopicsUsageTest extends TestCase
 
     public function testALanguageWithoutBioTopicsFlagsNothingAndDoesNotFail(): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), 'fra', 'bio-topics')->review("J'ai un cancer");
+        $result = self::reviewLine("J'ai un cancer", 'fra', 'bio-topics');
 
         $this->assertSame('approve', $result->getDecision());
     }

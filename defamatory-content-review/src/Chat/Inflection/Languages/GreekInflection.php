@@ -3,6 +3,7 @@
 namespace DefamatoryContentReview\Chat\Inflection\Languages;
 
 use DefamatoryContentReview\Chat\Inflection\SuffixInflection;
+use DefamatoryContentReview\Chat\Inflection\Support\Endings;
 
 /**
  * Declinación regular del griego: sustantivos en -ας, -ης, -ος, -α, -η, -ο, -ι, -μα y adjetivos
@@ -30,7 +31,7 @@ final class GreekInflection extends SuffixInflection
 
         return [
             // el positivo y el comparativo declinado: «κακός» → «κακή», «κακότερος», «κακότερη»
-            '/^(.+)[οό]ς$/u' => [...$endings, ...array_map(static fn(string $ending): string => 'οτερ' . $ending, $endings)],
+            '/^(.+)[οό]ς$/u' => [...$endings, ...Endings::on('οτερ', $endings)],
         ];
     }
 }
