@@ -1,6 +1,6 @@
 # Diseño: formulario, panel de revisión y revisor
 
-**Estado (23 de diciembre de 2026): hecho todo: el repositorio, el revisor, el panel y el formulario (`/q/{id}/`, #1079). Se enlaza desde el pie de toda página de persona (#1300). Falta la pregunta 34.** Es lo que
+**Estado (24 de diciembre de 2026): hecho todo: el repositorio, el revisor, el panel y el formulario (`/q/{id}/`, #1079). Se enlaza desde el pie de toda página de persona (#1300). El correo para responder (#1626) y el bloqueo temporal (#1633) también están hechos.** Es lo que
 falta para que una exclusión se pueda pedir y resolver sin cargar filas a mano (ver «Lo que falta» en
 [`INTEGRACION.md`](INTEGRACION.md)). Va en `url-routing/`. El texto de abajo conserva el diseño del 16 de diciembre,
 con lo ya construido marcado como hecho; lo que se vio al leer `url-routing/` ese día está dicho como tal.
@@ -14,7 +14,7 @@ con lo ya construido marcado como hecho; lo que se vio al leer `url-routing/` es
 
 ## El formulario
 
-**Hecho (#1079), en `/q/{id}/`** (no en `/x/solicitar/`: `/x/` pide credencial y no se mezcla con una ruta pública). Pide solo quién pide y el motivo, no guarda contacto y confirma igual para cualquier id, exista o no, tenga ya una solicitud o no. Topes: `EXCLUSION_MAX_POR_HORA` (3) y `EXCLUSION_MAX_PENDIENTES` (200 en total, no por persona, para que el tope tampoco delate nada: cambió respecto a lo de abajo). El resto es el diseño original.
+**Hecho (#1079), en `/q/{id}/`** (no en `/x/solicitar/`: `/x/` pide credencial y no se mezcla con una ruta pública). Pide quién pide, el motivo y un correo para responder, con una casilla para el bloqueo temporal, y confirma igual para cualquier id, exista o no, tenga ya una solicitud o no. Topes: `EXCLUSION_MAX_POR_HORA` (3) y `EXCLUSION_MAX_PENDIENTES` (200 en total, no por persona, para que el tope tampoco delate nada: cambió respecto a lo de abajo). El resto es el diseño original.
 
 Se parece al pedido de retiro (`/r/{id}/`, `RetiroController`) y reutiliza lo que ese ya resolvió, en lugar de
 inventar otra forma:
@@ -25,24 +25,26 @@ inventar otra forma:
   libre sobre la persona: es lo que el módulo no debe guardar.
 - **La prueba no entra por el formulario.** Es la que vio quien revisa («prueba con la que se verificó a quien pide»),
   y la escribe el revisor al verificar. Subir cédulas o actas por un formulario público sería guardar documentos de
-  identidad: es la pregunta 34 de [`PREGUNTAS-PARA-ABOGADO.md`](../../PREGUNTAS-PARA-ABOGADO.md), y mientras no se
-  conteste, no se hace.
-- **El contacto es el problema abierto.** Sin un modo de responder, nadie puede pedir la prueba. El módulo no guarda
+  identidad, y se decidió que no (2026-12-24, pregunta 34 de
+  [`PREGUNTAS-PARA-ABOGADO.md`](../../PREGUNTAS-PARA-ABOGADO.md)): solo se anota qué se vio.
+- **El contacto era el problema abierto.** Sin un modo de responder, nadie puede pedir la prueba. El módulo no guarda
   correos (a propósito). Si el sitio los guarda, tiene que ser como `pedidos_retiro`: aparte, con un plazo y una
-  depuración (`--depurar`), y solo después de la pregunta 34. **Decisión pendiente.**
+  depuración (`--depurar`). **Decidido y hecho así** (2026-12-24, #1626): `exclusion_contacto`, 12 meses.
 - **Respuesta uniforme.** El mismo mensaje exista o no la persona, y esté o no excluida ya, sin decir por qué: lo que
   responde el formulario no puede confirmar que hay un registro.
-- **Un pendiente no oculta a nadie** (decisión del 2026-12-02): cualquiera puede mandar solicitudes falsas sobre un
+- **Un pendiente no oculta a nadie** (decisión del 2026-12-02; desde el 2026-12-24, salvo que el revisor aplique el
+  bloqueo temporal tras comprobar quién pide): cualquiera puede mandar solicitudes falsas sobre un
   tercero sin efecto, pero llenan la cola. De ahí un tope de pendientes por persona, como `RETIRO_MAX_PENDIENTES`.
 - La ruta concreta (`/r/` es la del retiro) hay que elegirla contra las rutas reservadas del router: **no se miró**.
 
 ## El panel
 
-**Hecho (#1073), con un cambio respecto al diseño:** el panel está en `/x/`, **fuera de `/0/`**, para que el revisor no pise el área de la cuenta. Una cola con tres acciones por solicitud, cada
+**Hecho (#1073), con un cambio respecto al diseño:** el panel está en `/x/`, **fuera de `/0/`**, para que el revisor no pise el área de la cuenta. Una cola con estas acciones por solicitud, cada
 una con su token CSRF y cada una en **una sola transacción** que escribe la solicitud y su evento de auditoría:
 
 | Acción | Desde | Pide | Deja |
 |---|---|---|---|
+| Bloquear (#1633) | pendiente | la prueba que se vio | pendiente, con la persona oculta hasta decidir |
 | Verificar | pendiente | la prueba que se vio (texto, hasta 1000 caracteres) | activa |
 | Rechazar | pendiente | una razón de la lista cerrada (`RazonRechazo`) | rechazada |
 | Revocar | activa | nada | revocada |
@@ -105,10 +107,9 @@ comprueba que tengan las mismas columnas, que las listas cerradas sean los `enum
 
 Los cinco pasos están hechos, y el formulario está enlazado (#1300).
 
-## Decisiones que faltan
+## Decisiones que faltaban
 
-- Cómo se responde a quien pide (hoy no se guarda contacto y no hay respuesta): si el sitio guardara un contacto, por cuánto tiempo y con qué base de licitud
-  (pregunta 34).
+- ~~Cómo se responde a quien pide.~~ Decidido (2026-12-24): a un correo que se borra 12 meses después de decidir.
 - ~~Qué ve el revisor de la persona.~~ Decidido: lo que ve un visitante.
 - ~~Un secreto compartido o uno por revisor.~~ Decidido: uno compartido.
 - ~~La auditoría en SQLite.~~ Decidido: por código y prueba, sin disparador.
