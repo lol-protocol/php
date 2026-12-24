@@ -28,5 +28,5 @@ estructura de carpetas: para reactivar algo, se devuelve a la misma ruta fuera d
 
 - `.env.example`: `ASSET_MINIFY=false` y `ASSET_LAZY_LOAD=true`, que solo leía `AssetOptimizer`, y el bloque `APM_*`, que solo leía `APM`.
 - `phpstan.neon.dist`: la excepción `property.onlyWritten` de `AssetOptimizer.php`.
-- `src/Support/Nucleo/Carpetas.php`: `publica()` se queda, marcada `@deprecated`, porque solo la llamaba `Assets/Versionado.php`.
+- `src/Support/Nucleo/Carpetas.php`: `publica()` (5 LOC) pasó a `_Garbage/src/Support/Nucleo/Carpetas.php`; solo la llamaba `Assets/Versionado.php`.
 - `src/Support/Seguridad/Sesion/Ciclo.php`: `start()` ya no guarda `_session_started`, que solo leía `isValid()`.
