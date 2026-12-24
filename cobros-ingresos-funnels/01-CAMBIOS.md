@@ -341,3 +341,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `Validacion::errorDeCamposYMonto()`: el chequeo de campos vacíos y decimales de la moneda, igual en `ReglasDeBoleta` y `ReglasDePago`.
 - 🧪 `ConsultasTest`: qué devuelve cada forma de leer con filas, sin ninguna, con un cero y con un `NULL`.
 - ✋ No se juntaron los controladores ni las operaciones de boletas y pagos: se parecen, pero cada uno valida cosas distintas bajo candado.
+
+## Documentación de `Database` fuera del código (24-dic-2026)
+- 📝 `Database` (114 → 79): el porqué de la conexión persistente (lo que cuesta abrirla, cuándo se apaga con `DB_PERSISTENT=0`), del reintento cuando la
+	guardada estaba muerta y de fijar la zona horaria de PHP y de Postgres desde el mismo valor pasa a `docs/CONEXION-A-LA-BASE.md`, con el
+	texto original completo. En el código queda un resumen por método. El código no cambia.
