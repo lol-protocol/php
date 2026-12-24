@@ -11,3 +11,8 @@
 - ✅ D3 · `despliegue/.env.ejemplo` y `despliegue/.gitignore` · variables del VPS con `<<COMPLETAR_...>>`; el `.env` no se sube.
 - ✅ D1 · `00-LEEME.md` · pasos cortos de Windows al VPS.
 - ✅ `02-PENDIENTES.md` · agrega probar el despliegue real.
+
+## Tercera vuelta
+- ✅ C1 · `despliegue/.gitattributes` · fuerza fin de línea LF en `*.sh` y `.env.ejemplo` (con CRLF, bash fallaba con `set: pipefail: invalid option name`).
+- ✅ C2 · `despliegue/desplegar-vps.sh` · el `.env` se carga quitando los `\r` (con CRLF, cada valor quedaba con un `\r` pegado).
+- ✅ `00-LEEME.md` · una línea sobre qué hacer si el script falla en Windows.
