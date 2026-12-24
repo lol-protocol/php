@@ -56,7 +56,15 @@ class ExclusionController extends BaseController
 
         // The action and who did it only: never the proof, the reason nor the person.
         log_info('exclusión resuelta', ['accion' => $accion, 'actor' => $actor]);
-        return $this->redirectConAviso(['verificar' => 'Verificada: la persona ya no se muestra.', 'rechazar' => 'Rechazada.', 'revocar' => 'Revocada: la persona se vuelve a mostrar.'][$accion], '/x/');
+        $hecho = [
+            'verificar' => 'Verificada: la persona ya no se muestra.',
+            'rechazar' => 'Rechazada. Dile por qué, y que puede reclamar ante la Agencia de Protección de Datos Personales dentro de 30 días hábiles.',
+            'revocar' => 'Revocada: la persona se vuelve a mostrar.',
+        ][$accion];
+        // A rejected one leaves the queue: this notice is the last place that shows whom to answer.
+        $contacto = $repo->contactoDe($id);
+
+        return $this->redirectConAviso($hecho . ($contacto === null ? '' : " Respóndele a {$contacto}."), '/x/');
     }
 
     /**

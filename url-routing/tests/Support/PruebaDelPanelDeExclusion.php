@@ -34,9 +34,9 @@ abstract class PruebaDelPanelDeExclusion extends TestCase
         return ['OWNER_TOKEN' => self::OWNER, 'REVISOR_TOKEN' => self::REVISOR];
     }
 
-    protected function pedirUna(string $id, int $persona = self::PERSONA): void
+    protected function pedirUna(string $id, int $persona = self::PERSONA, ?string $contacto = null): void
     {
-        $this->repo()->solicitar($id, $persona, 'familiar_fallecido', 'asociacion_con_familiar', 'quien-pide');
+        $this->repo()->solicitar($id, $persona, 'familiar_fallecido', 'asociacion_con_familiar', 'quien-pide', contacto: $contacto);
     }
 
     /** What a visitor reads on the persona's page: the name, or the mask the site puts when it hides her. */

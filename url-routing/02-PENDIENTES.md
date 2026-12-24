@@ -3,13 +3,14 @@
 Lo que queda, por prioridad. Lo que no depende de código está marcado 🧑 (lo decide o lo hace una persona).
 
 ## 🔴 Alta
-- 🧑 Poner los datos del **responsable** en `POLITICA-DE-PRIVACIDAD.md` y `TERMINOS-DE-USO.md` (nombre, domicilio, proveedor, país del servidor). No están en el repositorio y no se inventan.
-- 🧑 Confirmar las marcas ⚖️ de `CUMPLIMIENTO-LEY-21719.md`: los 30 días corridos, si un formulario basta como contacto, la vigencia y la base para las personas fallecidas.
+- 🧑 Poner los datos del **responsable** en `POLITICA-DE-PRIVACIDAD.md` y `TERMINOS-DE-USO.md` (nombre, proveedor del servidor). No están en el repositorio y no se inventan.
+- 🧑 Confirmar la base para tratar los datos de personas fallecidas y si hace falta una evaluación de impacto (`CUMPLIMIENTO-LEY-21719.md`, §7, preguntas 3 y 12).
+- **Bloqueo temporal de una exclusión pendiente** (decidido el 24 de diciembre de 2026): ocultar a la persona mientras se resuelve, si quien pide acreditó quién es y lo pide con razones. Falta en `personas-especiales/` y aquí.
 - 🧑 Instalar los crons del servidor y correr las comprobaciones de `docs/MANTENIMIENTO.md` en el servidor real.
 
 ## 🟡 Media
 - **Tener un servidor y activar el cron y el correo.** Hoy no hay servidor. Sin él no corren el recordatorio diario, el aviso inmediato ni la depuración (`docs/DESPLIEGUE.md`, pasos 8 y 11), ni llega el correo de cron.
-- **Decidir en qué país vive el servidor.** Lo piden los términos de uso y afecta a los datos personales (`docs/DESPLIEGUE.md`, «Antes de contratar nada»).
+- 🧑 **Elegir el proveedor del servidor, en Chile** (país decidido el 24 de diciembre de 2026; `docs/DESPLIEGUE.md`, «Antes de contratar nada»).
 - **Revisión de un hablante nativo del inglés** de `resources/lang/eng.php` (unos 55 textos, escritos por una IA).
 - **Probar la guía en Ubuntu 26.04.** La CI ya corre PHP 8.5 (el de esa versión de Ubuntu) y bloquea como las demás: sus avisos de obsolescencia se corrigieron y el job pasa. Falta probar la guía en un servidor real. Está probada en 24.04 con PHP 8.3; el nombre del servicio y del socket de PHP-FPM cambia con la versión de PHP.
 - **Lo que sigue sin probarse** (`docs/DESPLIEGUE.md`, «Lo que sigue sin probarse»): Apache y su `.htaccess`, un certificado de verdad (certbot), las unidades de systemd, un proxy inverso con `TRUSTED_PROXIES`, y las copias con un cron, un `rsync` y un servidor de correo reales.

@@ -6,6 +6,4 @@ use App\Support\Web\FormularioPublico;
     <p><label for="detalle"><?= esc($preguntaDetalle) ?></label><br>
         <textarea id="detalle" name="detalle" rows="6" cols="60" maxlength="<?= FormularioPublico::MAX_DETALLE ?>" required<?= error_descrito_en($errores, 'detalle') ?>><?= esc($valores['detalle'] ?? '') ?></textarea></p>
     <?= error_de_campo($errores, 'detalle') ?>
-    <p><label for="contacto"><?= esc($preguntaContacto) ?></label><br>
-        <input id="contacto" type="email" name="contacto" maxlength="<?= FormularioPublico::MAX_CONTACTO ?>" required value="<?= esc($valores['contacto'] ?? '') ?>"<?= error_descrito_en($errores, 'contacto') ?>></p>
-    <?= error_de_campo($errores, 'contacto') ?>
+<?php include __DIR__ . '/contacto.php';

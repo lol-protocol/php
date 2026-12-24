@@ -7,9 +7,10 @@ include __DIR__ . '/../_partials/exclusion-etiquetas.php';
 ?>
 <?php ob_start(); ?>
 <h1>Solicitudes de exclusión</h1>
-<p>Quien pide ser excluida, un familiar directo si ya murió, o su apoderado. Solo una solicitud <strong>verificada</strong>
+<p>Pide la propia persona, su apoderado o, si ya murió, un familiar hasta el segundo grado o cualquier heredero. Solo una solicitud <strong>verificada</strong>
 oculta a la persona. De ella ves el número y la página que ve un visitante: no su nombre. La prueba con la que verificas
-la escribes tú, no la ve nadie más aquí, y no entra al historial.</p>
+la escribes tú, no la ve nadie más aquí, y no entra al historial. El correo es solo para responder, en 30 días corridos
+como máximo: no lo copies a otra parte ni pidas que te manden documentos de identidad.</p>
 
 <h2>Esperan una decisión (<?= count($pendientes) ?>)</h2>
 <?php if ($pendientes === []): ?>
@@ -21,7 +22,7 @@ la escribes tú, no la ve nadie más aquí, y no entra al historial.</p>
     <dl class="ficha">
         <dt>Pide</dt><dd><?= esc($solicitantes[$s['solicitante']] ?? $s['solicitante']) ?></dd>
         <dt>Motivo</dt><dd><?= esc($motivos[$s['motivo']] ?? $s['motivo']) ?></dd>
-<?php $eventos = $s['eventos']; include __DIR__ . '/_historial.php'; ?>
+<?php include __DIR__ . '/_historial.php'; ?>
     </dl>
     <?= abrir_formulario('/x/', ['exclusion' => $s['id'], 'accion' => 'verificar']) ?>
         <p><label>Prueba que viste (hasta 1000 caracteres: qué documento y qué comprobaste, no una copia)<br>
@@ -51,7 +52,7 @@ la escribes tú, no la ve nadie más aquí, y no entra al historial.</p>
     <h3>Persona <?= ancla(enlace('persona', $s['persona_id']), $s['persona_id']) ?></h3>
     <dl class="ficha">
         <dt>Pidió</dt><dd><?= esc($solicitantes[$s['solicitante']] ?? $s['solicitante']) ?> · <?= esc($motivos[$s['motivo']] ?? $s['motivo']) ?></dd>
-<?php $eventos = $s['eventos']; include __DIR__ . '/_historial.php'; ?>
+<?php include __DIR__ . '/_historial.php'; ?>
     </dl>
     <?= abrir_formulario('/x/', ['exclusion' => $s['id'], 'accion' => 'revocar']) ?>
         <p><button type="submit">Revocar: la persona se vuelve a mostrar</button></p>

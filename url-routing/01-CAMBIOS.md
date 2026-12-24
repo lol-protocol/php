@@ -313,3 +313,10 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 📦 A pedido de la persona, 8 métodos públicos (39 LOC) que solo llamaban las pruebas pasan a `_Garbage/` como traits: `Config::getArray`, `Consulta::estaVacio`, `Logger::debug` y `critical`, `AccessPolicy::marcaDeSesion`, `sesionValida` y `renovarRevisor`, y `RateLimiter::sweep`.
 - 🧪 Las pruebas que los llamaban usan ahora lo que envolvían: `Recuerdo::marca` y `valido`, `Revisor::renovar`, `Barrido::barrer`, `items() === []`, y el `log()` privado del Logger por reflexión para los niveles sin método. Las dos pruebas de `getArray` se van a `_Garbage/tests/`.
 - 🔙 Para reactivarlos, se devuelve el método a su clase (o se usa el trait en ella).
+
+## 📬 Correo para responder a una solicitud de exclusión
+
+- ✉️ `/q/{id}/` pide un correo (decidido el 24 de diciembre de 2026: la ley pide responder por escrito). Va aparte, en `exclusion_contacto` (migración 019); lo ven solo el revisor y el propietario, y no pasa al historial ni al registro.
+- 🧹 `php bin/solicitudes.php --depurar` lo borra 12 meses después de verificar o rechazar la solicitud: sirve el cron que ya había.
+- 👪 El formulario dice quién puede pedir por una persona fallecida: un familiar hasta el segundo grado o cualquier heredero.
+- ♻️ El campo de correo de los tres formularios públicos sale de una sola vista (`_partials/contacto.php`) y de un solo mensaje de error (`FormularioPublico::errorDeContacto()`).
