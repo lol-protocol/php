@@ -6,7 +6,6 @@ source "$(dirname "$0")/lib.sh"
 DOMAIN=${1:-}
 require_arg "$DOMAIN" "$0 <dominio>   (ej. $0 initech.fun)"
 require_valid domain "$DOMAIN" "El dominio (argumento 1)"
-WWW_DIR=${WWW_DIR:-/var/www}   # reemplazable en los tests (igual que en 10_B)
 # La carpeta de la landing del dominio (la misma de 03 y 05): cada pagina queda en una subcarpeta.
 SITE_PATH="$WWW_DIR/landing-page/$DOMAIN"
 
