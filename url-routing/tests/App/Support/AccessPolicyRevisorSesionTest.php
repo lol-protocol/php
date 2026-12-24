@@ -6,6 +6,7 @@ namespace Tests\App\Support;
 
 use App\Support\Seguridad\AccessPolicy;
 use App\Support\Seguridad\AccessPolicy\Recuerdo;
+use App\Support\Seguridad\AccessPolicy\Revisor;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\PruebaDelRevisor;
 
@@ -75,14 +76,13 @@ final class AccessPolicyRevisorSesionTest extends PruebaDelRevisor
     public function testLasMarcasDeLosDosRolesSonDistintasAunqueElTokenFueraElMismo(): void
     {
         $this->assertNotSame(Recuerdo::marca(self::OWNER), Recuerdo::marca(self::OWNER, Recuerdo::CLAVE_REVISOR));
-        $this->assertSame(AccessPolicy::marcaDeSesion(self::OWNER), Recuerdo::marca(self::OWNER), 'la del propietario no cambió');
-    }
+            }
 
     public function testRenovarSinSesionActivaNoHaceNada(): void
     {
         $this->configurar(self::OWNER, self::REVISOR);
 
-        $this->assertFalse(AccessPolicy::renovarRevisor());
+        $this->assertFalse(Revisor::renovar());
         $this->assertFalse(AccessPolicy::renovar());
     }
 }

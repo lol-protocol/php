@@ -14,14 +14,6 @@ trait Niveles
     /**
      * @param array<string, mixed> $context
      */
-    public function debug(string $message, array $context = []): void
-    {
-        $this->log('DEBUG', $message, $context);
-    }
-
-    /**
-     * @param array<string, mixed> $context
-     */
     public function info(string $message, array $context = []): void
     {
         $this->log('INFO', $message, $context);
@@ -41,13 +33,5 @@ trait Niveles
     public function error(string $message, array $context = []): void
     {
         $this->log('ERROR', $message, $context);
-    }
-
-    /**
-     * @param array<string, mixed> $context
-     */
-    public function critical(string $message, array $context = []): void
-    {
-        $this->log('CRITICAL', $message, $context);
     }
 }

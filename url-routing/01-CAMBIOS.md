@@ -307,3 +307,9 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ✅ C4 · `docs/DESPLIEGUE.md` · el `php.ini` se cita por versión, no fijo en 8.3.
 - 📝 D1, D3 y D4 al día (`00-LEEME.md`, el script y `02-PENDIENTES.md`); D2 no necesitó cambios.
 - 🧪 Probado en una instalación de prueba con PostgreSQL y SQLite, con un usuario que no era dueño del clon: copias restaurables, nada enviado fuera, y con la clave de la base mal el script salió con 1 sin tocar el código. No se probó en un VPS real ni en Ubuntu 26.04.
+
+## 📦 Ocho métodos sin uso en producción a `_Garbage/` (ronda 19)
+
+- 📦 A pedido de la persona, 8 métodos públicos (39 LOC) que solo llamaban las pruebas pasan a `_Garbage/` como traits: `Config::getArray`, `Consulta::estaVacio`, `Logger::debug` y `critical`, `AccessPolicy::marcaDeSesion`, `sesionValida` y `renovarRevisor`, y `RateLimiter::sweep`.
+- 🧪 Las pruebas que los llamaban usan ahora lo que envolvían: `Recuerdo::marca` y `valido`, `Revisor::renovar`, `Barrido::barrer`, `items() === []`, y el `log()` privado del Logger por reflexión para los niveles sin método. Las dos pruebas de `getArray` se van a `_Garbage/tests/`.
+- 🔙 Para reactivarlos, se devuelve el método a su clase (o se usa el trait en ella).
