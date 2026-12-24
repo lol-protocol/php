@@ -10,6 +10,7 @@ declare(strict_types=1);
  *   php citas-pos/bin/segundo-etiquetador.php                 # etiqueta y reescribe el archivo
  *   php citas-pos/bin/segundo-etiquetador.php --comprobar     # sale con 1 si el archivo guardado no es el que sale
  *   … --etiquetador=<carpeta> --python=<ejecutable>           # dónde está el etiquetador (../etiquetador-pos) y con qué Python (python3)
+ *   … --segundos=<n>                                          # cuánto se espera al etiquetador por frase (120, de 1 a 3600)
  *
  * Etiqueta las citas en español que tienen texto y las frases de prueba en español del prototipo, y muestra, de las que
  * tienen etiquetas a mano, cuánto coinciden con las de la máquina. Solo español: es lo único que el etiquetador sabe hoy.
@@ -19,12 +20,12 @@ require_once __DIR__ . '/../src/cargar.php';
 
 /**
  * @param list<string> $argv
- * @return array{comprobar: bool, carpeta: string, python: string}
+ * @return array{comprobar: bool, carpeta: string, python: string, segundos: int}
  * @throws InvalidArgumentException con el mensaje para mostrar si un argumento no se conoce o viene vacío
  */
 function leerArgumentos(array $argv): array
 {
-    $opciones = ['comprobar' => false, 'carpeta' => CARPETA_ETIQUETADOR_POR_DEFECTO, 'python' => 'python3'];
+    $opciones = ['comprobar' => false, 'carpeta' => CARPETA_ETIQUETADOR_POR_DEFECTO, 'python' => 'python3', 'segundos' => SEGUNDOS_MAXIMOS_DEL_ETIQUETADOR];
     foreach (array_slice($argv, 1) as $argumento) {
         if ($argumento === '--comprobar') {
             $opciones['comprobar'] = true;
@@ -32,6 +33,8 @@ function leerArgumentos(array $argv): array
             $opciones['carpeta'] = $valor;
         } elseif (($valor = valorDeOpcion($argumento, 'python')) !== null && $valor !== '') {
             $opciones['python'] = $valor;
+        } elseif (($valor = valorDeOpcion($argumento, 'segundos')) !== null && preg_match('/^[1-9][0-9]{0,3}$/', $valor) === 1 && (int) $valor <= 3600) {
+            $opciones['segundos'] = (int) $valor;
         } else {
             throw argumentoDesconocido($argumento);
         }
@@ -76,7 +79,7 @@ function main(array $argv): int
         $ejemplos = leerJson(DATOS_ESTATICOS . '/ejemplos.json')['ejemplos'] ?? [];
         $herramienta = herramientaDelEtiquetador($opciones['carpeta']);
         $frases = frasesParaElSegundoEtiquetador($citas, $ejemplos);
-        ['etiquetas' => $etiquetas, 'contracciones' => $contracciones] = etiquetarFrases($frases, $opciones['python'], $opciones['carpeta']);
+        ['etiquetas' => $etiquetas, 'contracciones' => $contracciones] = etiquetarFrases($frases, $opciones['python'], $opciones['carpeta'], $opciones['segundos']);
     } catch (RuntimeException | JsonException $error) {
         return salirConError($error);
     }

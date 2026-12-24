@@ -104,7 +104,32 @@ $pruebas['segundo-etiquetador: si el etiquetador falla, devuelve otra cosa o no 
     }
 };
 
+$pruebas['segundo-etiquetador: no se queda esperando si el etiquetador escribe mucho en errores'] = function (): void {
+    // Antes se leía la salida y después los errores: con más de ~64 KB en errores, los dos procesos se esperaban para siempre.
+    $falso = etiquetadorFalso(<<<'PY'
+        sys.stderr.write("x" * 300000)
+        sys.stderr.flush()
+        tokens = [{"texto": m.group(), "inicio": m.start(), "fin": m.end(), "palabras": [{"forma": m.group(), "upos": "NOUN"}]} for m in re.finditer(r"\S+", texto)]
+        print(json.dumps([tokens], ensure_ascii=False))
+        PY);
+    $dir = proyectoParaSegundo([cita('spa-t1', ['texto' => 'Una frase'])]);
+    pasa(correr($dir . '/bin/segundo-etiquetador.php', ['--etiquetador=' . $falso, '--segundos=20']), 'escrito');
+};
+
+$pruebas['segundo-etiquetador: para el etiquetador si tarda más de --segundos, sale con 1 y no escribe'] = function (): void {
+    $falso = etiquetadorFalso("import time\ntime.sleep(30)");
+    $dir = proyectoParaSegundo([cita('spa-t1', ['texto' => 'Una frase'])]);
+    $inicio = microtime(true);
+    $r = correr($dir . '/bin/segundo-etiquetador.php', ['--etiquetador=' . $falso, '--segundos=1']);
+    verdadero($r[0] === 1 && str_contains($r[1], 'no terminó en 1 s'), $r[1]);
+    verdadero(microtime(true) - $inicio < 15, 'tenía que pararlo en cerca de 1 s');
+    verdadero(!is_file($dir . '/datos/dinamicos/segundo-etiquetador.json'), 'no tenía que escribir');
+};
+
 $pruebas['segundo-etiquetador: rechaza argumentos desconocidos o vacíos'] = function (): void {
+    foreach (['--segundos=', '--segundos=0', '--segundos=abc', '--segundos=3601', '--segundos=-5'] as $malo) {
+        rechaza(correr(RAIZ . '/bin/segundo-etiquetador.php', [$malo]), 'inválido');
+    }
     rechaza(correr(RAIZ . '/bin/segundo-etiquetador.php', ['--nada']), 'ERROR  Argumento desconocido');
     rechaza(correr(RAIZ . '/bin/segundo-etiquetador.php', ['--etiquetador=']), 'inválido');
     rechaza(correr(RAIZ . '/bin/segundo-etiquetador.php', ['--python=']), 'inválido');
