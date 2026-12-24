@@ -4,6 +4,8 @@ load ../../helpers
 
 setup() {
     setup_stubs; setup_system_stubs; export SUDO_EXEC=1
+    # El curl de prueba deja un archivo vacio: esta es su suma (la real esta fijada en 02_J).
+    WEBMIN_SETUP_SHA256=$(printf '' | sha256sum | cut -d' ' -f1); export WEBMIN_SETUP_SHA256
 }
 
 # sudo que EJECUTA de verdad solo lo que toca el miniserv.conf de prueba y simula el resto
@@ -21,7 +23,7 @@ exit 0'
 }
 
 @test "02_J no usa una ruta fija en /tmp para el script que ejecuta como root" {
-    ! grep -q '/tmp/setup-repos' "$VPS_DIR/02_J-install-webmin.sh"
+    ! grep -qE '/tmp/(setup-repos|webmin-setup)' "$VPS_DIR/02_J-install-webmin.sh"
     grep -q 'mktemp -d' "$VPS_DIR/02_J-install-webmin.sh"
 }
 
@@ -89,7 +91,33 @@ exit 0'
     make_stub apt-cache 'exit 0'
     run bash "$VPS_DIR/02_J-install-webmin.sh" < /dev/null
     [ "$status" -eq 0 ]
-    grep -qE '^sh .*/setup-repos\.sh --force$' "$SUDO_LOG"
+    grep -qE '^sh .*/webmin-setup-repo\.sh --force$' "$SUDO_LOG"
+}
+
+@test "02_J baja el instalador de Webmin de un commit fijo, no de master" {
+    grep -q 'raw.githubusercontent.com/webmin/webmin/$WEBMIN_SETUP_COMMIT/webmin-setup-repo.sh' "$VPS_DIR/02_J-install-webmin.sh"
+    ! grep -q 'webmin/webmin/master' "$VPS_DIR/02_J-install-webmin.sh"
+    grep -qE '^WEBMIN_SETUP_COMMIT=\$\{WEBMIN_SETUP_COMMIT:-[0-9a-f]{40}\}' "$VPS_DIR/02_J-install-webmin.sh"
+    grep -qE '^WEBMIN_SETUP_SHA256=\$\{WEBMIN_SETUP_SHA256:-[0-9a-f]{64}\}' "$VPS_DIR/02_J-install-webmin.sh"
+}
+
+@test "02_J no ejecuta el instalador de Webmin si su SHA-256 no coincide" {
+    setup_stubs; setup_system_stubs; export SUDO_EXEC=0
+    make_stub apt-cache 'exit 0'
+    CURL_BODY='echo otro script' run bash "$VPS_DIR/02_J-install-webmin.sh" < /dev/null
+    [ "$status" -eq 1 ]
+    [[ "$output" == *"no coincide con el SHA-256"* ]]
+    ! grep -q "webmin-setup-repo.sh" "$SUDO_LOG"
+    ! grep -q "apt-get install" "$SUDO_LOG"
+}
+
+@test "02_J rechaza un commit o una suma de Webmin mal escritos" {
+    setup_stubs; setup_system_stubs; export SUDO_EXEC=0
+    WEBMIN_SETUP_COMMIT='master; rm -rf /' run bash "$VPS_DIR/02_J-install-webmin.sh" < /dev/null
+    [ "$status" -eq 2 ]
+    WEBMIN_SETUP_SHA256=abc run bash "$VPS_DIR/02_J-install-webmin.sh" < /dev/null
+    [ "$status" -eq 2 ]
+    ! grep -q "webmin-setup-repo.sh" "$SUDO_LOG"
 }
 
 @test "02_J falla CLARO si el repo de Webmin no quedo configurado (el instalador sale 0 aunque falle)" {
