@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Repositories\ClienteRepository;
+use App\Repositories\Clientes\ClienteRepository;
 use PHPUnit\Framework\TestCase;
 
 /**

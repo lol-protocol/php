@@ -8,8 +8,8 @@ use App\Vista\Avisos;
 use App\Exportaciones\CsvDeFlujoDeCaja;
 use App\Http\Descarga;
 use App\Consulta\Filtros;
-use App\Repositories\FlujoDeCajaRepository;
-use App\Repositories\MonedaRepository;
+use App\Repositories\Cartera\FlujoDeCajaRepository;
+use App\Repositories\Catalogos\MonedaRepository;
 use App\Vista\View;
 
 /** El flujo de caja esperado: cuanto deberia entrar cada mes de lo que falta cobrar, segun su vencimiento y el atraso habitual de cada cliente. Solo lee. */

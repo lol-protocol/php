@@ -46,10 +46,13 @@ foreach ($danadas as $como => $contenido) {
 file_put_contents($copias[0], $copiaBuena);
 $otrosPasajes = $largoCache->pasajes;
 $otrosPasajes[0]['texto'] .= ' Un cambio.';
-comprobar('otro texto no reutiliza la copia: usa otra clave',
-    $cache->clave(Idioma::cargar('es'), AjustesDeBusqueda::largo(), $largoCache->pasajes) !== $cache->clave(Idioma::cargar('es'), AjustesDeBusqueda::largo(), $otrosPasajes)
-    && $cache->clave(Idioma::cargar('es'), AjustesDeBusqueda::largo(), $largoCache->pasajes) !== $cache->clave(Idioma::cargar('es'), AjustesDeBusqueda::parrafos(), $largoCache->pasajes)
-    && $cache->clave(Idioma::cargar('es'), AjustesDeBusqueda::largo(), $largoCache->pasajes) !== $cache->clave(Idioma::cargar('en'), AjustesDeBusqueda::largo(), $largoCache->pasajes));
+$claveDe = static fn (string $codigo, AjustesDeBusqueda $ajustes, array $pasajes): string => $cache->clave(Idioma::cargar($codigo), $ajustes, $pasajes);
+comprobar('otro texto, otros ajustes u otro idioma no reutilizan la copia: usan otra clave', count(array_unique([
+    $claveDe('es', AjustesDeBusqueda::largo(), $largoCache->pasajes),
+    $claveDe('es', AjustesDeBusqueda::largo(), $otrosPasajes),
+    $claveDe('es', AjustesDeBusqueda::parrafos(), $largoCache->pasajes),
+    $claveDe('en', AjustesDeBusqueda::largo(), $largoCache->pasajes),
+])) === 4);
 new Conversador(Libro::desdeArchivo("$raiz/datos/estaticos/ejemplos/muestra.txt"), null, null, null, null, $cache);
 comprobar('un libro corto no guarda nada (no vale la pena)', count(glob("$cacheCarpeta/*.copia") ?: []) === 1);
 chmod($cacheCarpeta, 0777);

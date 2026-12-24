@@ -31,8 +31,14 @@ php bin/generar.php --comprobar
 php bin/esquema.php --comprobar
 ```
 
-## 🪟 Pasos de Windows al VPS
-⚠️ **FALTANTE.** No consta en el repositorio cómo se copian los cambios desde Windows ni si este proyecto se instala en un VPS. Dime cómo lo haces y lo dejo escrito aquí.
+## 🪟 Usarlo desde Windows
+No necesita servidor: genera archivos y se puede usar en tu propio computador. Los cambios viajan por GitHub, no se copian archivos a mano.
+
+1. 📥 La primera vez, en PowerShell: `git clone https://github.com/lol-protocol/php.git` y `cd php/portadas-svg`.
+2. 🔄 Para traer cambios: `git pull --ff-only`.
+3. ▶️ Genera como arriba, con PHP 8.3 o más instalado en Windows.
+
+🐧 Si algún día lo quieres en un servidor (hoy no hay), son los mismos pasos después de entrar con `ssh tu_usuario@IP_DEL_VPS`.
 
 ## 🔎 Más
 - `00-CONTEXTO_IA.md`: el resumen técnico para otra IA.

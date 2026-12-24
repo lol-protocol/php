@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace Tests\App\Repositories;
 
 use App\Repositories\Genealogy\RetiroRepository;
+use App\Support\Datos\Database;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Support\ConMigracionPendiente;
 use Tests\Support\TestDatabases;
 
 /** Pedidos de retiro: el aviso de los nuevos, los de antes de la migración y el recordatorio de los ocultos sin decidir. */
 final class RetiroAvisosRepositoryTest extends PruebaDeRetiroRepository
 {
+    use ConMigracionPendiente;
 
     #[DataProvider('drivers')]
     public function testAvisarNuevosClaimsEachPendingOrHiddenPedidoOnceAndNoOther(string $driver): void
@@ -37,31 +40,12 @@ final class RetiroAvisosRepositoryTest extends PruebaDeRetiroRepository
 
     public function testThePedidosThatWereThereBeforeTheMigrationAreNotAnnouncedAsNew(): void
     {
-        $sitio = sys_get_temp_dir() . '/migraciones-avisados-' . getmypid();
-        $dir = $sitio . '/migrations';
-        @mkdir($dir, 0777, true);
-        $origen = dirname(__DIR__, 3) . '/database/genealogy/migrations';
-        foreach (glob($origen . '/*.sql') ?: [] as $archivo) {
-            if (!str_contains($archivo, '012_')) {
-                copy($archivo, $dir . '/' . basename($archivo));
-            }
-        }
-        $db = new \App\Support\Datos\Database('sqlite::memory:');
-        $migrar = fn() => (new \App\Support\Datos\Migrator($db, $sitio, 'genealogy'))->migrate();
-        try {
-            $migrar();
+        $db = $this->baseAntesYDespuesDe('012_pedidos_retiro_avisados.sql', static function (Database $db): void {
             $db->execute("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, creado_en) VALUES (1, 'persona', 6128473105, 'otro', 'x', 'a@example.com', '2026-01-02 03:04:05')");
+        });
 
-            copy($origen . '/012_pedidos_retiro_avisados.sql', $dir . '/012_pedidos_retiro_avisados.sql');
-            $migrar();
-
-            $this->assertSame('2026-01-02 03:04:05', (string)$db->fetchValue('SELECT avisado_en FROM pedidos_retiro WHERE id = 1'), 'stamped with its arrival');
-            $this->assertSame([], (new RetiroRepository($db))->avisarNuevos(), 'the daily reminder already covers the old ones');
-        } finally {
-            array_map('unlink', glob($dir . '/*') ?: []);
-            @rmdir($dir);
-            @rmdir($sitio);
-        }
+        $this->assertSame('2026-01-02 03:04:05', (string)$db->fetchValue('SELECT avisado_en FROM pedidos_retiro WHERE id = 1'), 'stamped with its arrival');
+        $this->assertSame([], (new RetiroRepository($db))->avisarNuevos(), 'the daily reminder already covers the old ones');
     }
 
     #[DataProvider('drivers')]

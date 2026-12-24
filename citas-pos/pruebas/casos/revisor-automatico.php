@@ -176,6 +176,25 @@ $pruebas['revisar-auto: un «correcto» que ya no se puede comprobar pasa a «du
     verdadero(isset(elementosAprobados($dir . '/datos/dinamicos/revisiones.csv')['spa|etiquetas|spa-t1']), 'recuperada');
 };
 
+$pruebas['revisar-auto: fuentes en forma de objeto, etiquetas torcidas o un id que no es texto no rompen el script'] = function (): void {
+    $casos = [
+        ['fuentes' => ['a' => ['url' => 'https://a.org/x', 'extracto' => 'fuentes/a.txt']]],
+        ['etiquetas' => [['uno']]],
+        ['etiquetas' => ['a' => [['x', 'NOUN']]]],
+        ['etiquetas' => [[1, 'NOUN']]],
+        ['id' => ['x']],
+        ['idioma' => null],
+    ];
+    foreach ($casos as $cambios) {
+        $dir = proyectoConCitas([citaConExtractos($cambios)], EXTRACTOS_BUENOS);
+        $r = correr($dir . '/bin/revisar-auto.php');
+        verdadero(!preg_match('/Warning|Notice|Deprecated|Fatal|Stack trace/', $r[1]), json_encode($cambios) . ': avisos de PHP: ' . $r[1]);
+        verdadero($r[0] === 0 || $r[0] === 1, json_encode($cambios) . ': salió con ' . $r[0]);
+    }
+    $dir = proyectoConCitas([citaConExtractos(['etiquetas' => [['uno']]])], EXTRACTOS_BUENOS);
+    pasa(correr($dir . '/bin/revisar-auto.php'), 'Las etiquetas no tienen la forma [palabra, categoría]');
+};
+
 $pruebas['revisar-auto: si la cita deja de estar verificada, su «correcto» pasa a «dudoso»'] = function (): void {
     $dir = proyectoConCitas([citaConExtractos()], EXTRACTOS_BUENOS);
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), '1 fila(s)');

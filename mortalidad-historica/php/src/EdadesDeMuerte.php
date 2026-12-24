@@ -46,13 +46,11 @@ final class EdadesDeMuerte
         if ($edad < $desdeEdad) {
             throw new InvalidArgumentException("edad ($edad) menor que desdeEdad ($desdeEdad)");
         }
-        $encontrado = $this->perfiles->perfilDesde($codigo, $anio, $desdeEdad, $sexo);
-        if ($encontrado === null) {
-            return null;
-        }
-        [$perfil, $base] = $encontrado;
 
-        return 1 - Lectura::supervivenciaEn($perfil[0], $edad) / $base;
+        return $this->perfiles->desdeLaEdad(
+            $codigo, $anio, $desdeEdad, $sexo,
+            fn (array $lx, float $base): float => 1 - Lectura::supervivenciaEn($lx, $edad) / $base,
+        );
     }
 
     /** Ver Mortalidad::edadDeMuertePercentil(). */
@@ -61,13 +59,11 @@ final class EdadesDeMuerte
         if (!($p > 0 && $p < 1)) {
             throw new InvalidArgumentException("p fuera de (0, 1): $p");
         }
-        $encontrado = $this->perfiles->perfilDesde($codigo, $anio, $desdeEdad, $sexo);
-        if ($encontrado === null) {
-            return null;
-        }
-        [$perfil, $base] = $encontrado;
 
-        return Lectura::edadDeSupervivencia($perfil[0], $base * (1 - $p));
+        return $this->perfiles->desdeLaEdad(
+            $codigo, $anio, $desdeEdad, $sexo,
+            fn (array $lx, float $base): float => Lectura::edadDeSupervivencia($lx, $base * (1 - $p)),
+        );
     }
 
     /**

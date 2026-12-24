@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy;
 
+use App\Repositories\Genealogy\Fusion\Traspaso;
 use App\Repositories\Genealogy\Fusion\Validacion;
 use App\Repositories\Repository;
 
@@ -17,6 +18,7 @@ use App\Repositories\Repository;
  */
 final class FusionRepository extends Repository
 {
+    use Traspaso;
     use Validacion;
 
     /** Join tables keyed by persona: table => [other key columns, other columns]. */
@@ -33,19 +35,16 @@ final class FusionRepository extends Repository
      */
     public function resumen(int $duplicado): array
     {
-        $contar = fn(string $sql, int $veces = 1): int
-            => (int)$this->db->fetchValue($sql, array_fill(0, $veces, $duplicado));
-
+        $dosVeces = [$duplicado, $duplicado];
         $resumen = [
-            'hijos' => $contar('SELECT COUNT(*) FROM personas WHERE padre_id = ? OR madre_id = ?', 2),
-            'vinculos' => $contar('SELECT COUNT(*) FROM vinculos WHERE persona_a = ? OR persona_b = ?', 2),
+            'hijos' => $this->contar('FROM personas WHERE padre_id = ? OR madre_id = ?', $dosVeces),
+            'vinculos' => $this->contar('FROM vinculos WHERE persona_a = ? OR persona_b = ?', $dosVeces),
         ];
         foreach (array_keys(self::RELACIONES) as $tabla) {
-            $resumen[$tabla] = $contar("SELECT COUNT(*) FROM {$tabla} WHERE persona_id = ?");
+            $resumen[$tabla] = $this->contar("FROM {$tabla} WHERE persona_id = ?", [$duplicado]);
         }
-        $resumen['alias'] = $contar('SELECT COUNT(*) FROM persona_alias WHERE persona_id = ?');
 
-        return $resumen;
+        return $resumen + ['alias' => $this->contar('FROM persona_alias WHERE persona_id = ?', [$duplicado])];
     }
 
     /** @throws \DomainException when the two can't be the same person (see validar()) */
@@ -54,19 +53,9 @@ final class FusionRepository extends Repository
         $this->db->transaction(function () use ($duplicado, $vigente): void {
             $this->validar($duplicado, $vigente);
 
-            // The one that stays keeps what it has and takes what it lacks.
-            $this->db->execute(
-                'UPDATE personas SET
-                        padre_id = COALESCE(padre_id, (SELECT d.padre_id FROM personas d WHERE d.id = ?)),
-                        madre_id = COALESCE(madre_id, (SELECT d.madre_id FROM personas d WHERE d.id = ?)),
-                        grupo_id = COALESCE(grupo_id, (SELECT d.grupo_id FROM personas d WHERE d.id = ?)),
-                        viva = COALESCE(viva, (SELECT d.viva FROM personas d WHERE d.id = ?)),
-                        actualizado_en = CURRENT_TIMESTAMP
-                  WHERE id = ?',
-                [$duplicado, $duplicado, $duplicado, $duplicado, $vigente]
-            );
-            $this->db->execute('UPDATE personas SET padre_id = ?, actualizado_en = CURRENT_TIMESTAMP WHERE padre_id = ?', [$vigente, $duplicado]);
-            $this->db->execute('UPDATE personas SET madre_id = ?, actualizado_en = CURRENT_TIMESTAMP WHERE madre_id = ?', [$vigente, $duplicado]);
+            $this->completar('personas', ['padre_id', 'madre_id', 'grupo_id', 'viva'], $duplicado, $vigente);
+            $this->reapuntar('personas', 'padre_id', $duplicado, $vigente, fechar: true);
+            $this->reapuntar('personas', 'madre_id', $duplicado, $vigente, fechar: true);
 
             // A link both had (spouse of the same person) is kept once; a symmetric
             // one counts in either order, (Juan, Elena) is (Elena, Juan).
@@ -87,11 +76,9 @@ final class FusionRepository extends Repository
                 $this->mover($tabla, $clave, $otras, $duplicado, $vigente);
             }
 
-            $this->db->execute('UPDATE persona_alias SET persona_id = ? WHERE persona_id = ?', [$vigente, $duplicado]);
             // Las exclusiones que ya no aplican (rechazadas y revocadas) siguen siendo su historia: pasan a la que se queda.
-            $this->db->execute('UPDATE exclusion SET persona_id = ? WHERE persona_id = ?', [$vigente, $duplicado]);
-            $this->db->execute('DELETE FROM personas WHERE id = ?', [$duplicado]);
-            $this->db->execute('INSERT INTO persona_alias (id, persona_id) VALUES (?, ?)', [$duplicado, $vigente]);
+            $this->reapuntar('exclusion', 'persona_id', $duplicado, $vigente);
+            $this->dejarComoAlias('personas', 'persona_alias', 'persona_id', $duplicado, $vigente);
         });
     }
 }

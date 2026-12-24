@@ -23,16 +23,11 @@ if ($cerradas >= SolicitudRepository::CERRADAS_VISIBLES): ?>
 <?php endif; ?>
 <?php foreach ($solicitudes as $s): ?>
 <section>
-    <h2>Solicitud n.º <?= esc($s['id']) ?> · <?= esc($estados[$s['estado']] ?? $s['estado']) ?><?php if ($s['estado'] === 'pendiente'): $creadoEn = $s['creado_en']; include __DIR__ . '/../_partials/espera.php'; endif; ?></h2>
+<?php $que = 'Solicitud'; $fila = $s; include __DIR__ . '/_encabezado.php'; ?>
     <dl class="ficha">
         <dt>Persona</dt><dd><?= ancla(enlace('persona', $s['persona_id'])) ?></dd>
         <dt>Pide</dt><dd><?= esc(SolicitudRepository::DERECHOS[$s['derecho']] ?? $s['derecho']) ?></dd>
-<?php if (!empty($s['depurado_en'])): ?>
-        <dt>Datos personales</dt><dd>Borrados el <?= esc(substr((string)$s['depurado_en'], 0, 10)) ?> (el correo, lo que escribió quien pidió y tu nota).</dd>
-<?php else: ?>
-        <dt>Detalle</dt><dd><?= nl2br(esc($s['detalle'])) ?></dd>
-<?php $contacto = $s['contacto']; include __DIR__ . '/_contacto.php'; ?>
-<?php endif; ?>
+<?php $seBorro = 'el correo, lo que escribió quien pidió y tu nota'; include __DIR__ . '/_lo-enviado.php'; ?>
 <?php if ($s['estado'] === 'pendiente'): ?>
         <dt>Para contestar</dt><dd><code>php bin/persona.php resumen <?= esc($s['persona_id']) ?></code> (borrador del resumen) ·
             <code>php bin/persona.php acceso <?= esc($s['persona_id']) ?></code></dd>
@@ -43,10 +38,7 @@ if ($cerradas >= SolicitudRepository::CERRADAS_VISIBLES): ?>
 <?php if ($s['estado'] === 'pendiente'): ?>
     <details>
         <summary>Crear una entrega con clave (después de comprobar quién pide)</summary>
-        <form action="<?= esc(cuenta(4)) ?>" method="post">
-            <?= campo_csrf() ?>
-            <?= campo_oculto('accion', 'entrega') ?>
-            <?= campo_oculto('solicitud', $s['id']) ?>
+        <?= abrir_formulario(cuenta(4), ['accion' => 'entrega', 'solicitud' => $s['id']]) ?>
             <p><label>Vigencia en días (1 a 90)<br><input type="number" name="dias" value="<?= esc(EntregaRepository::VIGENCIA_DIAS) ?>" min="1" max="90" required></label></p>
             <p>El enlace y la clave se muestran <strong>una sola vez</strong>.</p>
             <p><button type="submit">Crear la entrega</button></p>
@@ -54,10 +46,7 @@ if ($cerradas >= SolicitudRepository::CERRADAS_VISIBLES): ?>
     </details>
     <details>
         <summary>Simular una corrección (no cambia nada)</summary>
-        <form action="<?= esc(cuenta(4)) ?>" method="post">
-            <?= campo_csrf() ?>
-            <?= campo_oculto('accion', 'simular') ?>
-            <?= campo_oculto('solicitud', $s['id']) ?>
+        <?= abrir_formulario(cuenta(4), ['accion' => 'simular', 'solicitud' => $s['id']]) ?>
             <p><label>Campo<br><select name="campo">
 <?php foreach (array_keys(RectificacionRepository::CAMPOS) as $campo): ?>
                 <option value="<?= esc($campo) ?>"><?= esc($campo) ?></option>

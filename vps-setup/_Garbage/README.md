@@ -28,3 +28,6 @@ sourcea desde ningun script.
   original (solo el SVG de cubos 2.5D); la persona decidio dejar unicamente el SVG. Se guarda aqui,
   y no en `landing-page/`, porque `vps-setup/` copia toda esa carpeta al servidor web y cualquier
   archivo que se ponga alli queda publico.
+
+- `setup_app_directories.sh` y su prueba `setup_app_directories.bats` (23 dic 2026, a pedido de la persona): dejaba la
+  app a nombre de www-data. `06_A` la deja ahora a nombre de su propio usuario (`create_app_user` y `own_app_dir`).

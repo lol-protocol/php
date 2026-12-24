@@ -50,16 +50,39 @@ trait Variantes
         return $porSku;
     }
 
-    /** @return list<array> variants with their effective price and stock */
+    /** @return list<array> variants with their effective price, their stock and their 'atributos' (color, size...) */
     public function variantes(int $id): array
     {
-        return $this->db->fetchAll(
+        $atributos = $this->atributosDeVariantes($id);
+
+        return array_map(static fn(array $v): array => $v + ['atributos' => $atributos[$v['sku']] ?? []], $this->db->fetchAll(
             'SELECT v.sku, v.nombre, v.stock,
                     COALESCE(v.precio_centavos, p.precio_centavos) AS precio_centavos, p.moneda
                FROM variantes v JOIN productos p ON p.id = v.producto_id
               WHERE v.producto_id = ?
               ORDER BY v.sku',
             [$id]
-        );
+        ));
+    }
+
+    /**
+     * What tells the variants of a product apart, in one query for all of them.
+     *
+     * @return array<string, list<array{id: int, tipo: string, nombre: string, valor: string|null}>> sku => its attributes, by type
+     */
+    private function atributosDeVariantes(int $id): array
+    {
+        $porSku = [];
+        foreach ($this->db->fetchAll(
+            'SELECT va.sku, a.id, a.tipo, a.nombre, a.valor
+               FROM variantes v JOIN variante_atributos va ON va.sku = v.sku JOIN atributos a ON a.id = va.atributo_id
+              WHERE v.producto_id = ?
+              ORDER BY va.sku, a.tipo, a.id',
+            [$id]
+        ) as $fila) {
+            $porSku[$fila['sku']][] = ['id' => (int)$fila['id'], 'tipo' => $fila['tipo'], 'nombre' => $fila['nombre'], 'valor' => $fila['valor']];
+        }
+
+        return $porSku;
     }
 }

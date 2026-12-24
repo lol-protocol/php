@@ -6,8 +6,8 @@ namespace App\Operaciones;
 
 use App\Dominio\FechaDeDevolucion;
 use App\Nucleo\Database;
-use App\Repositories\AuditoriaRepository;
-use App\Repositories\NotaCreditoRepository;
+use App\Repositories\Auditoria\AuditoriaRepository;
+use App\Repositories\Notas\NotaCreditoRepository;
 use InvalidArgumentException;
 
 /**

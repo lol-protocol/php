@@ -6,9 +6,9 @@ namespace App\Operaciones;
 
 use App\Dominio\ReglasDePago;
 use App\Nucleo\Database;
-use App\Repositories\AuditoriaRepository;
-use App\Repositories\BoletaRepository;
-use App\Repositories\PagoRepository;
+use App\Repositories\Auditoria\AuditoriaRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Pagos\PagoRepository;
 
 /**
  * Editar un pago (CorreccionesDePagoController::editar). Relectura bajo candado (pago y despues boleta, el mismo orden que

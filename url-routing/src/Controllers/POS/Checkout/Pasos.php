@@ -27,22 +27,21 @@ trait Pasos
             return $resumen;
         }
 
-        if ($this->esPost()) {
-            if (!$this->validateCsrfToken()) {
-                return $this->handleForbidden();
-            }
-            $direccion = trim((string)preg_replace('/\s+/u', ' ', $this->postString('direccion')));
-            $largo = mb_strlen($direccion);
-            if (!mb_check_encoding($direccion, 'UTF-8') || $largo < self::DIRECCION_MIN || $largo > self::DIRECCION_MAX) {
-                return $this->handleBadRequest('La dirección debe tener entre ' . self::DIRECCION_MIN . ' y ' . self::DIRECCION_MAX . ' caracteres');
-            }
-
-            SessionManager::getInstance()->ensureStarted();
-            $_SESSION['envio'] = $direccion;
-            return $this->redirect('/p/2/');
+        $sinEnviar = $this->paginaSinEnviar(static fn(): string => view('pos/checkout/shipping', ['direccion' => self::direccion() ?? '']));
+        if ($sinEnviar !== null) {
+            return $sinEnviar;
         }
 
-        return view('pos/checkout/shipping', ['direccion' => self::direccion() ?? '']);
+        $direccion = trim((string)preg_replace('/\s+/u', ' ', $this->postString('direccion')));
+        $largo = mb_strlen($direccion);
+        if (!mb_check_encoding($direccion, 'UTF-8') || $largo < self::DIRECCION_MIN || $largo > self::DIRECCION_MAX) {
+            return $this->handleBadRequest('La dirección debe tener entre ' . self::DIRECCION_MIN . ' y ' . self::DIRECCION_MAX . ' caracteres');
+        }
+
+        SessionManager::getInstance()->ensureStarted();
+        $_SESSION['envio'] = $direccion;
+
+        return $this->redirect('/p/2/');
     }
 
     /**

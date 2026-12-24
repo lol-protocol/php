@@ -13,26 +13,10 @@ use PHPUnit\Framework\TestCase;
  */
 abstract class PruebaDelRevisor extends TestCase
 {
+    use ConEntornoDeAcceso;
+
     protected const OWNER = 'token-del-propietario-0123456789';
     protected const REVISOR = 'token-del-revisor-0123456789ab';
-
-    protected function setUp(): void
-    {
-        $this->limpiar();
-    }
-
-    protected function tearDown(): void
-    {
-        $this->limpiar();
-    }
-
-    protected function limpiar(): void
-    {
-        putenv('OWNER_TOKEN');
-        putenv('REVISOR_TOKEN');
-        unset($_SERVER['HTTP_AUTHORIZATION'], $_SERVER['REDIRECT_HTTP_AUTHORIZATION'], $_SERVER['PHP_AUTH_PW'], $_SESSION);
-        http_response_code(200);
-    }
 
     protected function configurar(?string $owner, ?string $revisor): void
     {

@@ -7,7 +7,7 @@ namespace App\Tests\Http;
 use App\Nucleo\Config;
 use App\Nucleo\Database;
 use App\Vista\Etiquetas;
-use App\Repositories\FunnelRepository;
+use App\Repositories\Funnel\FunnelRepository;
 
 /**
  * El panel «Ingresos por canal de adquisicion» de la pantalla del Funnel contra la app levantada. Casi todo se

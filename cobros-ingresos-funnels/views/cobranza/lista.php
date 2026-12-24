@@ -1,8 +1,8 @@
 <?php
 
 use App\Nucleo\Config;
-use App\Repositories\CarteraAbierta;
-use App\Repositories\CobranzaRepository;
+use App\Repositories\Cartera\CarteraAbierta;
+use App\Repositories\Cartera\CobranzaRepository;
 
 /** @var list<array{tipo: string, texto: string}> $avisos */
 /** @var string $alcance */

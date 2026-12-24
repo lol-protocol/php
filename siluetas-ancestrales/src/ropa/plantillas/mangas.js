@@ -5,8 +5,6 @@ import { lerp } from '../../nucleo/numeros.js';
 import { brazoEnU } from '../../figura/cuerpo/cuerpo.js';
 import { parte, linea } from './formas.js';
 
-export const brazoEnY = brazoEnU;
-
 export function finManga(M, tipo) {
   const { y, H } = M;
   const y0 = y.hombro + H * 0.02;
@@ -27,7 +25,7 @@ export function mangaForma(M, s, tipo, d, vuelo = 0) {
   const n = 6, linea = [], anchos = [];
   for (let i = 0; i < n; i++) {
     const t = i / (n - 1);
-    const q = brazoEnY(M, s, lerp(yA, yB, t));
+    const q = brazoEnU(M, s, lerp(yA, yB, t));
     let f = 1, desp = 0;
     if (tipo === 'campana') f = 1 + (1.2 + vuelo * 10) * t ** 1.6;
     else if (tipo === 'ancha') f = 1 + 0.7 * t;

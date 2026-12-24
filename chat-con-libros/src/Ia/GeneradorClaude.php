@@ -28,6 +28,9 @@ final class GeneradorClaude implements Generador
     public const MODELO_POR_DEFECTO = 'claude-opus-5-5';
     public const MAX_TOKENS = 16000;
 
+    /** Lo que se agrega a una respuesta que llegó a MAX_TOKENS, para que no parezca completa. */
+    public const NOTA_CORTADA = "…\n\n(La respuesta quedó cortada: llegó al largo máximo.)";
+
     private ?object $cliente;
 
     /**
@@ -70,6 +73,13 @@ final class GeneradorClaude implements Generador
             throw new GeneradorError('No pude conectar con la API de Anthropic.');
         } catch (\Anthropic\Core\Exceptions\APIException) {
             throw new GeneradorError('La API de Anthropic devolvió un error.');
+        } catch (GeneradorError $e) {
+            throw $e;
+        } catch (\Http\Discovery\Exception) {
+            throw new GeneradorError('Falta un cliente HTTP: corre «composer require guzzlehttp/guzzle» en chat-con-libros/.');
+        } catch (\Throwable $e) {
+            // Solo la clase del error: su mensaje podría traer datos del pedido. Pasa, por ejemplo, si la red devuelve una página web.
+            throw new GeneradorError('La respuesta no se pudo leer (' . $e::class . ').');
         }
 
         if ($mensaje->stopReason === 'refusal') {
@@ -85,7 +95,7 @@ final class GeneradorClaude implements Generador
         if ($texto === '') {
             throw new GeneradorError('El modelo no devolvió texto.');
         }
-        return $texto;
+        return $mensaje->stopReason === 'max_tokens' ? $texto . self::NOTA_CORTADA : $texto;
     }
 
     /**

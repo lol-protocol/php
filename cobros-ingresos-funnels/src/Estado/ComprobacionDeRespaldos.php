@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Estado;
 
 use App\Respaldo\RespaldoDeLaBase;
+use App\Respaldo\TamanoDeRespaldo;
 use DateTimeImmutable;
 
 /**
@@ -28,7 +29,7 @@ final class ComprobacionDeRespaldos
             return ['tema' => 'Respaldos', 'ok' => false, 'detalle' => 'no hay ninguno en la carpeta de respaldos: corra php bin/respaldar.php'];
         }
 
-        $descripcion = sprintf('%s, %s, %s', $ultimo['nombre'], EstadoDelSistema::hace($ultimo['momento'], $ahora), RespaldoDeLaBase::tamanio($ultimo['bytes']));
+        $descripcion = sprintf('%s, %s, %s', $ultimo['nombre'], EstadoDelSistema::hace($ultimo['momento'], $ahora), TamanoDeRespaldo::legible($ultimo['bytes']));
         if ($ultimo['momento'] < $ahora->modify('-' . self::HORAS_MAXIMAS_SIN_RESPALDO . ' hours')) {
             return [
                 'tema' => 'Respaldos',

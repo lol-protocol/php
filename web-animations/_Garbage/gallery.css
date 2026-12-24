@@ -1,0 +1,4 @@
+/* De src/animations/gallery.css: ningún elemento de la galería lleva esta clase. */
+.hidden {
+    display: none;
+}

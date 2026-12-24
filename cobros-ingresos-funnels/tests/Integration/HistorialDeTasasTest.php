@@ -6,7 +6,7 @@ namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
 use App\Vista\Paginacion;
-use App\Repositories\HistorialDeTasasRepository;
+use App\Repositories\Catalogos\HistorialDeTasasRepository;
 use App\Tasas\ActualizadorDeTasas;
 use App\Tasas\RespuestaDeTasas;
 use DateTimeImmutable;

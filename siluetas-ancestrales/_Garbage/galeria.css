@@ -1,0 +1,2 @@
+/* De la hoja de estilo de galeria.html. */
+.acciones { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; justify-content:center; }

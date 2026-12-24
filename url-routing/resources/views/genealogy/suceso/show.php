@@ -3,20 +3,18 @@
 <p class="sub"><?= esc(fecha($suceso['fecha'])) ?>
 <?= $suceso['lugar_ruta'] !== null ? ' · ' . ancla_lugar($suceso['lugar_ruta'], $suceso['lugar_nombre']) : '' ?>
 </p>
-<?php if ($suceso['descripcion'] !== null): ?>
-<p><?= esc($suceso['descripcion']) ?></p>
-<?php endif; ?>
+<?= parrafo($suceso['descripcion']) ?>
 
 <h2>Participantes</h2>
 <?php if ($participantes === []): ?>
 <p class="vacio">Sin participantes registrados.</p>
 <?php else: ?>
-<table>
+<div class="tabla"><table>
 <?php foreach ($participantes as $p): ?>
     <tr><th scope="row"><?= esc($p['rol']) ?></th>
         <td><?= ancla_persona($p) ?></td></tr>
 <?php endforeach; ?>
-</table>
+</table></div>
 <?php endif; ?>
 
 <h2>Documentado en</h2>

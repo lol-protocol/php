@@ -39,15 +39,6 @@ export function crearAzar(semilla = 1) {
       for (const [v, w] of pares) { if ((r -= w) <= 0) return v; }
       return pares[pares.length - 1][0];
     },
-    /**
-     * La lista en otro orden.
-     * @deprecated Sin uso (revisado en 2026-12): ningún generador baraja listas; se conserva como referencia.
-     */
-    mezclar(lista) {
-      const a = lista.slice();
-      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-      return a;
-    },
     /** Otro azar independiente derivado de este y de una etiqueta. */
     hijo: (etiqueta) => crearAzar(`${n}:${etiqueta}`),
   };

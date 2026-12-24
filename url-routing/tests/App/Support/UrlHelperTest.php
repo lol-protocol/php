@@ -28,7 +28,7 @@ class UrlHelperTest extends TestCase
     #[DataProvider('textosParaEscapar')]
     public function testEscape(mixed $texto, string $esperado): void
     {
-        $this->assertSame($esperado, UrlHelper::escape($texto));
+        $this->assertSame($esperado, UrlHelper::escapar($texto));
     }
 
     /** @deprecated esc() de instancia se conserva; tiene que dar lo mismo que escape(). */

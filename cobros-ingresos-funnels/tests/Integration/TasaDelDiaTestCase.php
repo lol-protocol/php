@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Repositories\BoletaRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\PagoRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Pagos\PagoRepository;
 
 /**
  * Lo que comparten las pruebas de la tasa del día: una moneda sin movimientos, un cliente de prueba y los ayudantes para cargar boletas y pagos y leer la tasa grabada.

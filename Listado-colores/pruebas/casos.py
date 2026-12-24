@@ -1,16 +1,10 @@
-"""Casos de prueba y ayudantes de datos: la base de las pruebas de validadores, informes y revisión."""
+"""Casos de prueba y ayudantes de datos: la base de las pruebas de validadores y los informes."""
 from .carga import *  # noqa: F401,F403
 
 
 def primera(filas, **criterios):
     """Índice de la primera fila que cumple todos los criterios."""
     return next(i for i, f in enumerate(filas) if all(f[campo] == valor for campo, valor in criterios.items()))
-
-
-def universo_revisable(**cambios):
-    """Lo que se puede revisar según los CSV reales (o con alguno cambiado)."""
-    datos = {"idiomas": gt.IDIOMAS, "anotada": real("anotada"), "lexico": real("lexico"), "categorias": real("categorias")}
-    return revision.universo({**datos, **cambios})
 
 
 def real_y_fila(nombre, **criterios):
@@ -49,16 +43,9 @@ class PruebaConErrores(unittest.TestCase):
 
 
 def datos_reales():
-    """Lo que generar-tabla.py le pasa a revision.py y a exportes.py, con los CSV reales (construir_datos, el mismo de main())."""
+    """Lo que generar-tabla.py le pasa a exportes.py, con los CSV reales (construir_datos, el mismo de main())."""
     return gt.construir_datos(real("anotada"), REAL["completa"], real("significados"), real("lexico"), real("referencias"),
                               real("evidencia"), real("culturales"), real("categorias"), gt.alias_de(REAL["anotada"]), cercanias=[])
-
-
-def visor_real():
-    """El HTML del visor con los datos reales: ya no se guarda en el repositorio, se construye con --visor."""
-    if "visor" not in REAL:
-        REAL["visor"] = revision.visor_html(datos_reales(), (AQUI / "plantillas" / "visor-plantilla.html").read_text(encoding="utf-8"))
-    return REAL["visor"]
 
 
 def conllu_real():
@@ -66,9 +53,3 @@ def conllu_real():
     if "conllu" not in REAL:
         REAL["conllu"] = exportes.ejemplos_conllu(datos_reales())
     return REAL["conllu"]
-
-
-def huellas_reales():
-    if "huellas" not in REAL:
-        REAL["huellas"] = revision.huellas(datos_reales())
-    return REAL["huellas"]

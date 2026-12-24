@@ -8,11 +8,15 @@ Panel de backoffice para revisar la actividad de un usuario, acción por acción
 3. 🚀 `./ejecutar.sh` (la primera vez siembra la base; después conserva tus notas y filtros).
 4. 🌐 Abre http://localhost:8082 · usuario demo `admin` / `admin123`.
 
-## 🖥️ Actualizar el VPS
-1. 🪟 **FALTANTE:** los pasos desde Windows. No consta cómo copias los cambios al servidor.
-2. 🧪 En el VPS, simula primero: `deploy/desplegar-vps.sh` (no cambia nada).
-3. ✅ Si se ve bien: `deploy/desplegar-vps.sh --aplicar` (respalda el código y la base, `git pull --ff-only`, recompila Java).
-4. 🔁 Reinicia los servicios. **FALTANTE:** el repositorio no trae unidades de systemd; usa `COMANDO_REINICIO`.
+## 🪟➡️🐧 De Windows al VPS
+Todavía no hay servidor. Cuando lo haya, este es el camino recomendado: **los cambios viajan por GitHub, no se copian archivos a mano**.
+
+1. 🔀 El cambio se fusiona en `master`, en GitHub.
+2. 🔑 Abre PowerShell y entra al servidor: `ssh tu_usuario@IP_DEL_VPS`.
+3. 📥 La primera vez, trae el código a `/var/www/php`: `git clone https://github.com/lol-protocol/php.git /var/www/php`. Entra en `/var/www/php/sistema-nuevo`.
+4. 🧪 Simula primero: `deploy/desplegar-vps.sh` (no cambia nada).
+5. ✅ Si se ve bien: `deploy/desplegar-vps.sh --aplicar` (respalda el código y la base, `git pull --ff-only`, recompila Java).
+6. 🔁 Reinicia los servicios. **FALTANTE:** el repositorio no trae unidades de systemd; usa `COMANDO_REINICIO`.
 
 ## ⚠️ Ojo
 - 🗑️ `./ejecutar.sh --regenerar` BORRA notas, filtros y configuración de alertas.

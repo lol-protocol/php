@@ -83,7 +83,7 @@ points.forEach((p, i) => {
     const el = createDiv('${className}');
     el.style.left = (${radius} + p.x) + 'px';
     el.style.top = (${radius} + p.y) + 'px';
-    el.style.animationDelay = generateCascadeDelay(i, ${count});
+    el.style.animationDelay = generateCascadeDelay(i);
     container.appendChild(el);
 });
 const toggle = new AnimationToggle('.${className}');`,

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
-use App\Repositories\FunnelRepository;
+use App\Repositories\Funnel\FunnelRepository;
 
 /** Los CSV de «Ingresos por canal» (Funnel) y de las cohortes de conversion: lo mismo que muestra la pantalla, con el periodo de la URL. */
 final class ExportacionDeIngresosYCohortesTest extends HttpTestCase

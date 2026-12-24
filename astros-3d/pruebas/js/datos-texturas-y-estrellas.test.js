@@ -4,7 +4,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { DATOS, ASTROS, HEX, TIPOS_TEXTURA } = require('./ayudas-datos.js');
+const { ASTROS, HEX, TIPOS_TEXTURA } = require('./ayudas-datos.js');
 
 test('cada astro trae una textura con tipo válido y colores hexadecimales', () => {
   for (const a of ASTROS) {

@@ -18,9 +18,7 @@ final class PosEstadosRepositoriesTest extends PruebaDePosRepositories
     #[DataProvider('drivers')]
     public function testCambiarEstadoRefusesAnUnknownStateAndAMissingOrder(string $driver): void
     {
-        $db = TestDatabases::fresh($driver, 'pos', seed: true);
-        $repo = new OrdenRepository($db);
-        $orden = $repo->crear(['CAM-AZ-M' => 1], 'Calle Prueba 123, Ciudad', 1);
+        [$db, $repo, $orden] = $this->conUnaOrden($driver);
 
         $this->assertFalse($repo->cambiarEstado(999999, 'pagada'));
         $this->assertSame(0, (int)$db->fetchValue('SELECT COUNT(*) FROM orden_eventos WHERE orden_id = 999999'));

@@ -302,3 +302,23 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `ClienteRepository` (153 → 129): la corrección a mano del rango de edad (`corregirRango()`, un UPDATE con el candado de la fila) pasa a
 	`RangoDeEdadDeCliente::corregir()` (43). `ClienteRepository` conserva leer, buscar y el alta, y sigue delegando en
 	`SelectoresDeCliente` para los desplegables. Misma consulta y mismas respuestas; cambian `CorreccionDeRango` y su prueba.
+
+## Repositories agrupado por entidad (23-dic-2026)
+- 🗂️ Las 31 clases sueltas de `src/Repositories/` pasan a nueve carpetas: `Boletas/`, `Pagos/`, `Notas/`, `Clientes/`, `Cartera/`,
+	`Funnel/`, `Reportes/`, `Catalogos/` y `Auditoria/`. En la raíz quedan los traits `Anulable` y `ConsultasEnRango`. Cambian los
+	namespaces y los `use`; ninguna clase cambia de nombre ni de contenido.
+- 🧪 `TextoVisibleTest` y `ReadmeNombraLoQueHayTest` miran también las carpetas nuevas, y otra prueba exige que el README nombre cada clase
+	bajo la suya.
+
+## Referencias que quedaron viejas (23-dic-2026)
+- 🐛 `bin/pagos_futuros.php` era el único comando que ignoraba `--ayuda` y los argumentos mal escritos.
+- 📝 El comando de `02-PENDIENTES.md` no veía `src/Repositories/*/`; `00-CONTEXTO_IA.md` decía que fusionar lo decide la
+  persona y le faltaban operaciones; el árbol del README repetía `Anulable` y `NotaCreditoRepository`.
+
+## La guía del primer despliegue (23-dic-2026)
+- 🐛 C1 · `00-LEEME.md` · faltaban crear la base y su usuario y el `.env`: pasos 6 y 7 nuevos (la comprobación del acceso
+  pasa a ser el paso 9).
+- 🐛 C2 · `00-LEEME.md` · mandaba respaldar antes de migrar, y en una base nueva `respaldar.php` termina con error.
+- 🐛 C3 · `deploy/desplegar-vps.sh` · los pasos que imprime al terminar aclaran lo mismo.
+- 📝 C4 · `README.md` · «Requisitos» nombra `mbstring`, `ctype` y el cliente `pg_dump`.
+

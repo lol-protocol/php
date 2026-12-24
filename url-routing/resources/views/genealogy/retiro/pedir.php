@@ -9,8 +9,7 @@ foreach (array_keys($motivos) as $clave) {
 <h1><?= et('retiro.titulo') ?></h1>
 <p class="sub"><?= et('retiro.pagina') ?> <?= ancla(enlace($tipo, $id)) ?></p>
 <p><?= et('retiro.intro') ?></p>
-<form action="<?= esc('/r/' . $id . '/') ?>" method="post">
-    <?= campo_csrf() ?>
+<?= abrir_formulario('/r/' . $id . '/') ?>
     <?= campo_opciones('motivo', t('retiro.motivo'), $opciones, $valores, $errores) ?>
     <?= campo_trampa(t('retiro.trampa')) ?>
 <?php

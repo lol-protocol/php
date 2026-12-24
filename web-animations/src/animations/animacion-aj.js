@@ -1,9 +1,4 @@
-const container = document.getElementById('sandContainer');
-
-if (!container) {
-    console.error('Sand container not found');
-    throw new Error('Animation setup failed: #sandContainer not found');
-}
+const container = requireElement('#sandContainer');
 
 function createGrain() {
     const grain = createDiv('sand-grain');

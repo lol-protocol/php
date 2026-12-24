@@ -2,7 +2,7 @@
 // las capas listas para dibujar con <use>. Las funciones devueltas dibujan en este orden: `capa` (formas con volumen),
 // `detalles` (trazos) y `figuras` (cabello, barba y tocado, con o sin giro).
 
-import { mezclar } from '../nucleo/color.js';
+import { esHex, mezclar } from '../nucleo/color.js';
 import { deformar } from '../figura/cuerpo/cuerpo.js';
 import { attr, trazoDe } from './elementos-svg.js';
 import { deformarRuta } from '../nucleo/rutas.js';
@@ -61,14 +61,14 @@ export function crearPintor({ M, pref, espalda, nivel, contorno }) {
     let out = plano ? '' : sombraProyectada(ids);
     piezas.forEach((p, i) => {
       const op = p.op !== undefined && p.op !== 1 ? p.op : undefined;
-      const esHex = typeof p.fill === 'string' && p.fill.startsWith('#');
-      const rellena = plano || p.plano || !esHex ? p.fill : grad(p.fill, tipo);
+      const conColor = esHex(p.fill);
+      const rellena = plano || p.plano || !conColor ? p.fill : grad(p.fill, tipo);
       out += `<use${attr({ href: `#${ids[i]}`, fill: rellena, opacity: op })}/>`;
       if (!plano && !p.plano && p.volumen !== false) {
-        if (!esHex) out += `<use href="#${ids[i]}" fill="url(#${pref}-sh)" opacity="0.6"/>`;
+        if (!conColor) out += `<use href="#${ids[i]}" fill="url(#${pref}-sh)" opacity="0.6"/>`;
         if (alto) out += `<use href="#${ids[i]}" fill="url(#${pref}-sv)" opacity="0.5"/>`;
       }
-      if (contorno === 'suave' && esHex) out += `<use${attr({ href: `#${ids[i]}`, fill: 'none', stroke: mezclar(p.fill, '#000000', 0.35), 'stroke-width': 1, opacity: 0.35 })}/>`;
+      if (contorno === 'suave' && conColor) out += `<use${attr({ href: `#${ids[i]}`, fill: 'none', stroke: mezclar(p.fill, '#000000', 0.35), 'stroke-width': 1, opacity: 0.35 })}/>`;
     });
     return out;
   };

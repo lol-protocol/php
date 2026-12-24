@@ -24,7 +24,7 @@ trait MarcaViva
      */
     public function viva(array $params = []): string
     {
-        $denegado = $this->exigirMetodoDeFormulario() ?? $this->exigirPropietario(ocultar: false);
+        $denegado = $this->exigirFormularioDelPropietario();
         if ($denegado !== null) {
             return $denegado;
         }

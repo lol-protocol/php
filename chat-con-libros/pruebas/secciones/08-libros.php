@@ -55,6 +55,11 @@ if (!Epub::disponible()) {
         ($e3->pasajes[0]['capitulo'] ?? '') === 'Capítulo 1: El relojero' && ($e3->pasajes[count($e3->pasajes) - 1]['capitulo'] ?? '') === 'La carta');
     comprobar('EPUB 3: los encabezados no son pasajes; la nav, el apéndice no lineal y el archivo ausente se saltan',
         !in_array('Capítulo 1', $textos3, true) && !str_contains(implode(' ', $textos3), 'apéndice') && !str_contains(implode(' ', $textos3), 'Capítulo 1: El relojero') && count($e3->pasajes) === 2, (string) count($e3->pasajes));
+    $armar("$tmp/partes.epub", [
+        'OEBPS/content.opf' => $opf3, 'OEBPS/cap1.xhtml' => $xhtml('<h2>Parte 1</h2><h3>I</h3><p>Uno.</p><h3>II</h3><p>Dos.</p>'),
+        'OEBPS/texto/cap2.xhtml' => $xhtml('<h2>Parte 2</h2><h3>I</h3><p>Tres.</p>'),
+    ]);
+    comprobar('EPUB: los capítulos con la misma etiqueta en partes distintas no se funden', array_column(Epub::desdeArchivo("$tmp/partes.epub")->pasajes, 'capitulo') === ['I', 'II', 'I · 2']);
     comprobar('EPUB 3: el espacio duro y las entidades de HTML pasan a texto', str_contains($textos3[0] ?? '', 'El relojero Tomás vivía') && str_contains($textos3[0] ?? '', 'árbol y — raya'));
     comprobar('EPUB 3: no se cuela el script ni el estilo', !str_contains(implode(' ', $textos3), 'alert') && !str_contains(implode(' ', $textos3), 'color'));
     comprobar('EPUB 3: los párrafos cortos se unen con el que sigue, dentro de su capítulo', str_contains($textos3[0] ?? '', 'Corto. Otro corto.')

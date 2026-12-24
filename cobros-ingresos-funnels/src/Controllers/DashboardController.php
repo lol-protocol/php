@@ -6,12 +6,12 @@ namespace App\Controllers;
 
 use App\Consulta\FiltroDePeriodo;
 use App\Consulta\RangosDeFechas;
-use App\Repositories\CarteraAbierta;
-use App\Repositories\FunnelRepository;
-use App\Repositories\IngresosYCobrosRepository;
-use App\Repositories\MonedaRepository;
-use App\Repositories\DevolucionesEnReportes;
-use App\Repositories\SegmentacionRepository;
+use App\Repositories\Cartera\CarteraAbierta;
+use App\Repositories\Funnel\FunnelRepository;
+use App\Repositories\Reportes\IngresosYCobrosRepository;
+use App\Repositories\Catalogos\MonedaRepository;
+use App\Repositories\Reportes\DevolucionesEnReportes;
+use App\Repositories\Reportes\SegmentacionRepository;
 use App\Vista\View;
 
 final class DashboardController

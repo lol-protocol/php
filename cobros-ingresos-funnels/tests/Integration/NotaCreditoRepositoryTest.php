@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Repositories\DevolucionesEnReportes;
-use App\Repositories\ListadoDeNotas;
-use App\Repositories\NotaCreditoRepository;
+use App\Repositories\Reportes\DevolucionesEnReportes;
+use App\Repositories\Notas\ListadoDeNotas;
+use App\Repositories\Notas\NotaCreditoRepository;
 use DateTimeImmutable;
 use PDOException;
 
@@ -187,15 +187,6 @@ final class NotaCreditoRepositoryTest extends IntegracionTestCase
         $propia = array_values(array_filter($repo->porCliente($clienteId), static fn (array $n): bool => (int) $n['id'] === $id));
 
         self::assertSame('2026-03-18', $propia[0]['fecha_devolucion']);
-    }
-
-    public function testEstadoPedidoSoloAceptaLosFiltrosQueExisten(): void
-    {
-        self::assertSame('pendientes', NotaCreditoRepository::estadoPedido('pendientes'));
-        self::assertSame('devueltas', NotaCreditoRepository::estadoPedido('devueltas'));
-        self::assertSame('todas', NotaCreditoRepository::estadoPedido('todas'));
-        self::assertSame('', NotaCreditoRepository::estadoPedido(''));
-        self::assertSame('', NotaCreditoRepository::estadoPedido('inventado'));
     }
 
     public function testPendientesSumaLoQueFaltaDevolverYSeVaciaAlDevolver(): void

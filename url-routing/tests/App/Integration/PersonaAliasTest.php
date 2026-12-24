@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Tests\App\Integration;
 
 use App\Support\Datos\Database;
-use App\Support\Datos\Migrator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ConPeticiones;
 
 /**
  * A persona id that was merged into another (persona_alias, bin/fusionar.php) leads to the same page of the
@@ -18,49 +18,26 @@ use PHPUnit\Framework\TestCase;
  */
 class PersonaAliasTest extends TestCase
 {
-    private const HOST = 'tudominio.local';
+    use ConPeticiones;
+
+    private const PREFIJO_DE_LA_BASE = 'url-routing-persona-alias';
     private const TOKEN = 'token-de-prueba-0123456789';
     private const VIEJO = '6128479799';
     private const VIGENTE = '6128473105';
 
-    private static string $dir;
-
-    public static function setUpBeforeClass(): void
+    protected static function sembrar(Database $db): void
     {
-        self::$dir = sys_get_temp_dir() . '/url-routing-persona-alias-' . getmypid();
-        @mkdir(self::$dir, 0777, true);
-        $db = new Database('sqlite:' . self::$dir . '/genealogy.sqlite');
-        $migrator = Migrator::forSite($db, 'genealogy');
-        $migrator->migrate();
-        $migrator->seed();
         $db->execute('INSERT INTO persona_alias (id, persona_id) VALUES (?, ?)', [self::VIEJO, self::VIGENTE]);
     }
 
-    public static function tearDownAfterClass(): void
+    protected function entornoBase(): array
     {
-        exec('rm -rf ' . escapeshellarg(self::$dir));
+        return ['OWNER_TOKEN' => self::TOKEN];
     }
 
     private function estado(string $uri, bool $propietario = false): int
     {
-        $autorizacion = $propietario ? 'Basic ' . base64_encode('propietario:' . self::TOKEN) : '';
-        $cmd = [PHP_BINARY, '-d', 'display_errors=stderr', dirname(__DIR__, 2) . '/Support/request.php',
-            self::HOST, $uri, 'GET', '', '', $autorizacion];
-        $env = [
-            'DB_DSN_GENEALOGY' => 'sqlite:' . self::$dir . '/genealogy.sqlite',
-            'LOG_FILE' => self::$dir . '/app.log',
-            'OWNER_TOKEN' => self::TOKEN,
-            'PATH' => (string)getenv('PATH'),
-        ];
-        $proc = proc_open($cmd, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null, $env);
-        stream_get_contents($pipes[1]);
-        $stderr = (string)stream_get_contents($pipes[2]);
-        proc_close($proc);
-
-        $this->assertMatchesRegularExpression('/STATUS:\d{3}$/', $stderr, "No status for {$uri}; stderr: {$stderr}");
-        $this->assertStringNotContainsString('Warning', $stderr, $stderr);
-
-        return (int)substr($stderr, -3);
+        return $this->pedir($uri, secreto: $propietario ? self::TOKEN : null)[0];
     }
 
     /** @return array<string, array{string}> */

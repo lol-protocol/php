@@ -6,7 +6,22 @@ use App\Support\Web\FormularioPublico;
 
 /* Los campos que repiten los formularios. Escapan lo que reciben. */
 
-/** El campo oculto que lleva la ficha de un formulario POST: `<?= campo_csrf() ?>` dentro de cada <form>. */
+/**
+ * El comienzo de un formulario POST, con su ficha CSRF y sus campos ocultos: así ninguno se olvida de ella. Se cierra con
+ * `</form>`.
+ *
+ * @param string $url la dirección, sin escapar
+ * @param array<string, mixed> $ocultos campo => valor
+ * @param string $atributos más atributos del <form>, ya en HTML
+ */
+function abrir_formulario(string $url, array $ocultos = [], string $atributos = ''): string
+{
+    $campos = array_map(campo_oculto(...), array_keys($ocultos), $ocultos);
+
+    return '<form action="' . esc($url) . '" method="post"' . ($atributos === '' ? '' : ' ' . $atributos) . '>' . campo_csrf() . implode('', $campos);
+}
+
+/** El campo oculto que lleva la ficha de un formulario POST: lo pone abrir_formulario(). */
 function campo_csrf(): string
 {
     return campo_oculto('csrf_token', get_csrf_token());
@@ -16,6 +31,13 @@ function campo_csrf(): string
 function campo_oculto(string $nombre, mixed $valor): string
 {
     return '<input type="hidden" name="' . esc($nombre) . '" value="' . esc($valor) . '">';
+}
+
+/** La cantidad de un producto del carrito: de 1 a las que quedan. $deQue completa «Cantidad de…» para un lector de pantalla. */
+function campo_cantidad(int $valor, int $quedan, string $deQue): string
+{
+    return '<input type="number" name="cantidad" value="' . $valor . '" aria-label="' . esc("Cantidad de {$deQue}")
+        . '" min="1" max="' . $quedan . '" style="width: 4em">';
 }
 
 /**

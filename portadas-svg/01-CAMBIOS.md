@@ -17,3 +17,7 @@ Una línea por ítem. Diagnóstico hecho sobre el repositorio, solo de lectura, 
 - ⚠️ **Secretos reales:** no había ninguno, así que no hizo falta un `.env.ejemplo`.
 - ⚠️ No se renombró nada ni se tocó código de la aplicación: solo rutas en documentación y mensajes, y una dependencia declarada.
 - 🧪 **No se pudo ejecutar** `herramientas/pruebas/visual.py` ni las pruebas de Python (faltaban `fonttools`, `brotli` y las demás versiones fijas); solo se comprobó que el script siga siendo Python válido. Las corre la CI.
+
+## 🪟 Cómo llegan los cambios, con git
+- 📝 `00-LEEME.md` decía FALTANTE en los pasos de Windows al VPS. La persona todavía no tiene servidor y eligió el método con git como recomendado; este proyecto ni siquiera lo necesita, porque solo genera archivos.
+- 🧪 Los pasos no se probaron en un Windows real: queda en `02-PENDIENTES.md`.

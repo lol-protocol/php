@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Exportaciones;
 
-use App\Repositories\HistorialDeTasasRepository;
+use App\Repositories\Catalogos\HistorialDeTasasRepository;
 use App\Vista\CeldaNumerica;
 use Generator;
 

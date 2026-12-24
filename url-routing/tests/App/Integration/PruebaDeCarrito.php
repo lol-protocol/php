@@ -21,4 +21,16 @@ abstract class PruebaDeCarrito extends PruebaDeSitio
             $db->execute($restore);
         }
     }
+
+    /** Agrega $cantidad de $sku al carrito de la sesión. @return int el estado de la respuesta */
+    protected function agregar(string $sku, int $cantidad, string $sid, string $token): int
+    {
+        return $this->post(self::POS, '/c/1/', ['sku' => $sku, 'cantidad' => (string)$cantidad], $sid, $token)[0];
+    }
+
+    /** La página del carrito de la sesión. */
+    protected function verCarrito(string $sid): string
+    {
+        return $this->get(self::POS, '/c/', 'GET', '', $sid)[1];
+    }
 }

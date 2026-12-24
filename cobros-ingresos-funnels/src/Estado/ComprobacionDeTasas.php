@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Estado;
 
 use App\Nucleo\Config;
-use App\Repositories\MonedaRepository;
+use App\Repositories\Catalogos\MonedaRepository;
 use DateTimeImmutable;
 use DateTimeZone;
 

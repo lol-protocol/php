@@ -8,6 +8,7 @@ use App\Repositories\Genealogy\PersonaRepository;
 use App\Support\Datos\Database;
 use App\Support\Privacidad;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Support\CatalogoGrande;
 use Tests\Support\TestDatabases;
 
 /** La búsqueda de personas: da las mismas filas que la consulta de antes y una página no lee todo el catálogo. */
@@ -55,21 +56,11 @@ final class BusquedaDePersonasPaginasTest extends PruebaDeBusquedaDePersonas
     public function testUnaPaginaNoLeeToDoElCatalogo(): void
     {
         $db = TestDatabases::fresh('sqlite', 'genealogy');
-        $pdo = $db->pdo();
-        $pdo->beginTransaction();
-        $persona = $pdo->prepare('INSERT INTO personas (id, nombres, apellidos) VALUES (?, ?, ?)');
-        $suceso = $pdo->prepare("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'nacimiento', '1850-05-05')");
-        $participa = $pdo->prepare("INSERT INTO suceso_participantes (suceso_id, persona_id, rol) VALUES (?, ?, 'principal')");
         $total = 1500;
-        for ($i = 1; $i <= $total; $i++) {
-            $persona->execute([self::idDe($i), 'Nombre' . str_pad((string)$i, 4, '0', STR_PAD_LEFT), 'Apellido' . str_pad((string)($i % 7), 2, '0', STR_PAD_LEFT)]);
-            $suceso->execute([100_000_000 + $i]);
-            $participa->execute([100_000_000 + $i, self::idDe($i)]);
-        }
-        $pdo->commit();
+        CatalogoGrande::poblar($db, $total);
 
         $llamadas = 0;
-        \App\Support\Datos\Database\FuncionesSqlite::registrar($pdo, 'octet_length', static function (?string $texto) use (&$llamadas): ?int {
+        \App\Support\Datos\Database\FuncionesSqlite::registrar($db->pdo(), 'octet_length', static function (?string $texto) use (&$llamadas): ?int {
             $llamadas++;
 
             return Database::bytes($texto);

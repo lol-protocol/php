@@ -11,27 +11,27 @@ final class CarritoOperacionesTest extends PruebaDeCarrito
     public function testActualizarChangesQuantityAndQuitarRemovesTheLine(): void
     {
         [$sid, $token] = $this->primeSession();
-        $this->post(self::POS, '/c/1/', ['sku' => 'CAM-AZ-M', 'cantidad' => '1'], $sid, $token);
+        $this->agregar('CAM-AZ-M', 1, $sid, $token);
 
         [$codigo] = $this->post(self::POS, '/c/2/', ['sku' => 'CAM-AZ-M', 'cantidad' => '4'], $sid, $token);
         $this->assertSame(303, $codigo);
-        [, $body] = $this->get(self::POS, '/c/', 'GET', '', $sid);
+        $body = $this->verCarrito($sid);
         $this->assertStringContainsString('$796.00 MXN', $body); // 4 x $199.00
 
         $this->post(self::POS, '/c/3/', ['sku' => 'CAM-AZ-M'], $sid, $token);
-        [, $body] = $this->get(self::POS, '/c/', 'GET', '', $sid);
+        $body = $this->verCarrito($sid);
         $this->assertStringContainsString('El carrito está vacío.', $body);
     }
 
     public function testVaciarEmptiesTheWholeCart(): void
     {
         [$sid, $token] = $this->primeSession();
-        $this->post(self::POS, '/c/1/', ['sku' => 'CAM-AZ-M', 'cantidad' => '1'], $sid, $token);
-        $this->post(self::POS, '/c/1/', ['sku' => 'GOR-AZ', 'cantidad' => '1'], $sid, $token);
+        $this->agregar('CAM-AZ-M', 1, $sid, $token);
+        $this->agregar('GOR-AZ', 1, $sid, $token);
 
         $this->post(self::POS, '/c/4/', [], $sid, $token);
 
-        [, $body] = $this->get(self::POS, '/c/', 'GET', '', $sid);
+        $body = $this->verCarrito($sid);
         $this->assertStringContainsString('El carrito está vacío.', $body);
     }
 
@@ -77,11 +77,11 @@ final class CarritoOperacionesTest extends PruebaDeCarrito
     public function testActualizarRejectsANonNumericQuantityInsteadOfSilentlyRemovingTheLine(): void
     {
         [$sid, $token] = $this->primeSession();
-        $this->post(self::POS, '/c/1/', ['sku' => 'CAM-AZ-M', 'cantidad' => '1'], $sid, $token);
+        $this->agregar('CAM-AZ-M', 1, $sid, $token);
 
         $this->assertSame(400, $this->post(self::POS, '/c/2/', ['sku' => 'CAM-AZ-M', 'cantidad' => 'abc'], $sid, $token)[0]);
 
-        [, $body] = $this->get(self::POS, '/c/', 'GET', '', $sid);
+        $body = $this->verCarrito($sid);
         $this->assertStringContainsString('CAM-AZ-M', $body); // line was not touched
     }
 }

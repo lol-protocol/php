@@ -11,9 +11,9 @@ use App\Consulta\Filtros;
 use App\Vista\Paginacion;
 use App\Http\Peticion;
 use App\Operaciones\DevolucionDeNota;
-use App\Repositories\DevolucionesEnReportes;
-use App\Repositories\ListadoDeNotas;
-use App\Repositories\NotaCreditoRepository;
+use App\Repositories\Reportes\DevolucionesEnReportes;
+use App\Repositories\Notas\ListadoDeNotas;
+use App\Repositories\Notas\NotaCreditoRepository;
 use App\Vista\View;
 
 /**

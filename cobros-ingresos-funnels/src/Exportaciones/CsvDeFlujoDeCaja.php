@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Exportaciones;
 
-use App\Repositories\FlujoDeCajaRepository;
+use App\Repositories\Cartera\FlujoDeCajaRepository;
 
 /** El flujo de caja como CSV: nombre del archivo, encabezados y cada fila. */
 final class CsvDeFlujoDeCaja

@@ -7,7 +7,7 @@ namespace App\Tests\Integration;
 use App\Dominio\ClienteMenorDeEdad;
 use App\Nucleo\Database;
 use App\Dominio\MayoriaDeEdad;
-use App\Repositories\ClienteRepository;
+use App\Repositories\Clientes\ClienteRepository;
 use App\Dominio\RangoEdad;
 use App\Dominio\Validacion;
 use DateTimeImmutable;

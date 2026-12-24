@@ -4,41 +4,26 @@ declare(strict_types=1);
 
 namespace Tests\App\Integration;
 
-use App\Support\Datos\Database;
-use App\Support\Datos\Migrator;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\ComandoDePrueba;
+use Tests\Support\ComandoConBase;
 
 /** bin/fusionar.php as the owner runs it: a real subprocess, a real SQLite file, and its exit code. */
 class FusionarCliTest extends TestCase
 {
-    use ComandoDePrueba;
-
-    private string $archivo;
-    private Database $db;
+    use ComandoConBase;
 
     protected function setUp(): void
     {
-        $this->archivo = tempnam(sys_get_temp_dir(), 'fusionar_cli_') . '.sqlite';
-        $this->db = new Database('sqlite:' . $this->archivo);
-        (new Migrator($this->db, dirname(__DIR__, 3) . '/database/genealogy', 'genealogy'))->migrate();
+        $this->crearBase('fusionar_cli_');
 
         $this->db->execute("INSERT INTO grupos (id, apellido, origen) VALUES (582317, 'García', 'es'), (582399, 'Garcia', NULL)");
         $this->db->execute("INSERT INTO personas (id, nombres, apellidos, grupo_id) VALUES (6128479701, 'Ana', 'García', 582399), (6128479702, 'Luis', 'García', 582317), (6128479703, 'Ana María', 'García', NULL)");
     }
 
-    protected function tearDown(): void
-    {
-        foreach ([$this->archivo, $this->archivo . '-wal', $this->archivo . '-shm'] as $f) {
-            @unlink($f);
-        }
-        @unlink(substr($this->archivo, 0, -7));
-    }
-
     /** @return array{0: int, 1: string, 2: string} exit code, stdout, stderr */
     private function correr(string ...$args): array
     {
-        return $this->ejecutarComando('fusionar', $args, ['DB_DSN_GENEALOGY' => 'sqlite:' . $this->archivo]);
+        return $this->ejecutarConBase('fusionar', $args);
     }
 
     public function testGrupoWithoutConfirmarOnlyShowsWhatWouldMove(): void

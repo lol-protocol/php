@@ -29,7 +29,7 @@ final class RangoEdad
     public const FECHA_INVALIDA = 'Fecha inválida';
 
     /**
-     * El tramo de quien nacio en $fechaNacimiento (Y-m-d), visto en $hoy: lo mismo que expresionSql(), en PHP. Desde la
+     * El tramo de quien nacio en $fechaNacimiento (Y-m-d), visto en $hoy. Desde la
      * migracion 021 la base ya no guarda la fecha de nacimiento sino solo este tramo, asi que se calcula aca, una vez, al
      * cargar a la persona (ClienteRepository::crear); no se recalcula despues, y por eso es el tramo AL ALTA. Una fecha que
      * no existe o posterior a hoy da FECHA_INVALIDA.
@@ -53,26 +53,5 @@ final class RangoEdad
             $edad < 65 => '55-64',
             default => '65+',
         };
-    }
-
-    /**
-     * @deprecated Desde la migracion 021 (2026-11) no hay columna fecha_nacimiento: la segmentacion y el funnel agrupan por
-     *             la columna rango_de_edad. Se conserva porque RangoEdadTest la compara con deFecha(), y como referencia.
-     *
-     * $columna es siempre una columna fija del codigo (ej. 'c.fecha_nacimiento'), nunca entrada de usuario. */
-    public static function expresionSql(string $columna): string
-    {
-        $edad = "date_part('year', age({$columna}))";
-
-        return "CASE
-                WHEN {$columna} > CURRENT_DATE THEN 'Fecha inválida'
-                WHEN {$edad} < 18 THEN 'Menor de 18'
-                WHEN {$edad} < 25 THEN '18-24'
-                WHEN {$edad} < 35 THEN '25-34'
-                WHEN {$edad} < 45 THEN '35-44'
-                WHEN {$edad} < 55 THEN '45-54'
-                WHEN {$edad} < 65 THEN '55-64'
-                ELSE '65+'
-             END";
     }
 }

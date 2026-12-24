@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Integration;
 
+use Tests\Support\Proceso;
 use Tests\Support\PruebaDeSitio;
 
 /** Lo que se dice a los buscadores y a otros programas: migas, datos de una persona o un producto, búsqueda, GEDCOM y errores de la base. */
@@ -83,16 +84,24 @@ final class PagesMarcasTest extends PruebaDeSitio
         $roto = self::$dir . '/roto.sqlite';
         file_put_contents($roto, 'this is not a database');
 
-        $cmd = [PHP_BINARY, dirname(__DIR__, 2) . '/Support/request.php', self::GENEALOGIA, '/6128473105/'];
-        $env = ['DB_DSN_GENEALOGY' => "sqlite:{$roto}", 'LOG_FILE' => self::$dir . '/app.log', 'PATH' => (string)getenv('PATH')];
-        $proc = proc_open($cmd, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null, $env);
-        $body = (string)stream_get_contents($pipes[1]);
-        $stderr = (string)stream_get_contents($pipes[2]);
-        proc_close($proc);
+        [, $body, $stderr] = Proceso::correr(
+            [PHP_BINARY, dirname(__DIR__, 2) . '/Support/request.php', self::GENEALOGIA, '/6128473105/'],
+            ['DB_DSN_GENEALOGY' => "sqlite:{$roto}", 'LOG_FILE' => self::$dir . '/app.log']
+        );
 
         $this->assertStringEndsWith('STATUS:500', $stderr);
         $this->assertStringContainsString('Error interno del servidor', $body);
         $this->assertStringNotContainsString('SQLSTATE', $body);
         $this->assertStringNotContainsString($roto, $body);
+    }
+
+    public function testEachVariantOfAProductSaysItsColorAndSizeAndLeadsToTheProductsThatHaveThem(): void
+    {
+        foreach (['/81372048/', '/81372048/1/'] as $pagina) {
+            [, $body] = $this->get(self::POS, $pagina);
+
+            $this->assertMatchesRegularExpression('#Rojo / M\s*<div class="meta">Color: <span class="muestra" style="background: \#C62828"></span> <a href="/48215/1/">Rojo</a> · Talla: <a href="/48301/1/">M</a></div>#', $body, $pagina);
+        }
+        $this->assertStringContainsString('<a href="/81372048/">', $this->get(self::POS, '/48301/1/')[1], 'the link leads to a list with this product');
     }
 }

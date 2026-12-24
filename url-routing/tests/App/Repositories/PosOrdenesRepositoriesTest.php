@@ -64,9 +64,7 @@ final class PosOrdenesRepositoriesTest extends PruebaDePosRepositories
     #[DataProvider('drivers')]
     public function testEventsOfTheSameSecondKeepTheOrderTheyWereAdded(string $driver): void
     {
-        $db = TestDatabases::fresh($driver, 'pos', seed: true);
-        $repo = new OrdenRepository($db);
-        $orden = $repo->crear(['CAM-AZ-M' => 1], 'Calle Prueba 123, Ciudad', 1);
+        [$db, $repo, $orden] = $this->conUnaOrden($driver);
 
         $repo->agregarEvento($orden['id'], 'pagada', 'Pago confirmado.', '2026-10-30 12:00:00');
         $repo->agregarEvento($orden['id'], 'enviada', null, '2026-10-30 12:00:00');
@@ -79,9 +77,7 @@ final class PosOrdenesRepositoriesTest extends PruebaDePosRepositories
     #[DataProvider('drivers')]
     public function testCambiarEstadoMovesTheOrderAndAnotaElPaso(string $driver): void
     {
-        $db = TestDatabases::fresh($driver, 'pos', seed: true);
-        $repo = new OrdenRepository($db);
-        $orden = $repo->crear(['CAM-AZ-M' => 1], 'Calle Prueba 123, Ciudad', 1);
+        [$db, $repo, $orden] = $this->conUnaOrden($driver);
 
         $this->assertTrue($repo->cambiarEstado($orden['id'], 'pagada', 'Pago confirmado.'));
         $this->assertTrue($repo->cambiarEstado($orden['id'], 'enviada', null, 'GUIA-123'));

@@ -6,9 +6,9 @@ namespace App\Operaciones;
 
 use App\Dominio\ReglasDePago;
 use App\Nucleo\Database;
-use App\Repositories\AuditoriaRepository;
-use App\Repositories\BoletaRepository;
-use App\Repositories\PagoRepository;
+use App\Repositories\Auditoria\AuditoriaRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Pagos\PagoRepository;
 
 /**
  * Anular un pago (CorreccionesDePagoController::anular). Atomico por la misma razon que AnulacionDeBoleta, y con el chequeo de

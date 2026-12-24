@@ -3,7 +3,7 @@
 # ya llevan su `# noqa: F401,F403`; aquí se excusan solo los patrones a propósito de abajo.
 [flake8]
 select = F
-exclude = __pycache__
+exclude = __pycache__,_Garbage
 per-file-ignores =
     # Las pruebas toman todo de pruebas/apoyo.py con `from .apoyo import *`.
     pruebas/*.py: F405

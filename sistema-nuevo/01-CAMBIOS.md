@@ -33,3 +33,7 @@
 - ✅ D2 · `servidor-php/codigo/Datos/Almacen.php` · `fila()` (la primera fila o null) y `valor()` (la primera columna o null). Seis almacenes repetían `fetch()`/`fetchColumn()` con su `=== false ? null` o `?: null`: `AlmacenAdministradores`, `AlmacenConfiguracion`, `AlmacenDatos`, `AlmacenFiltros`, `AlmacenIntentosLogin` y `AlmacenNotas`; cada uno queda en una línea.
 - ➕ Una sola regla para «no hay fila»: `null`, nunca `false`. El código nuevo ya no tiene que recordar cuál de los dos devuelve PDO.
 - 🧪 211 de integración, 385 de PHP y PHPStan, igual que antes.
+
+## 🪟 Los pasos de Windows al VPS, con git
+- 📝 `00-LEEME.md` decía FALTANTE. La persona todavía no tiene servidor y eligió dejar escrito el método con git: fusionar en GitHub, entrar por `ssh` y correr `deploy/desplegar-vps.sh`.
+- 🧪 No se probó en un servidor real: queda en `02-PENDIENTES.md`. Cómo se reinician los servicios sigue como FALTANTE.

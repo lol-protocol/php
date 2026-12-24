@@ -7,5 +7,6 @@
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: var(--primary-gradient);
-    overflow: hidden;
+    /* Lo que no cabe a lo alto (un teléfono en horizontal) se alcanza desplazando; a lo ancho no se desplaza. */
+    overflow: hidden auto;
 }
