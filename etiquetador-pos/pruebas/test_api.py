@@ -217,11 +217,13 @@ class PeticionesMalas(unittest.TestCase):
         self.assertIn("en el cuerpo", self.error(r, 400))
 
     def test_json_muy_anidado(self):
-        # Antes agotaba la pila de Python y la API respondía 500 «error interno».
+        # Hasta Python 3.13, json agota la pila con miles de niveles y la API respondía 500 «error interno».
+        # Desde 3.14 json los lee sin recursión, y el error es otro: en las dos, tiene que ser un 400.
         api = API()  # con el máximo por omisión: el de esta clase (50 bytes) lo cortaría antes
-        for cuerpo in (b"[" * 50000, b'{"texto": ' + b"[" * 50000):
+        anidado = b"[" * 40000 + b"]" * 40000
+        for cuerpo in (anidado, b'{"texto": ' + anidado + b"}", b"[" * 50000):
             r = pedir(api, "POST", "/etiquetar", cuerpo, "application/json")
-            self.assertIn("anidados", self.error(r, 400))
+            self.assertNotEqual(self.error(r, 400), "error interno")
 
     def test_tipo_de_contenido(self):
         r = pedir(self.api, "POST", "/etiquetar", b"texto=hola", "application/x-www-form-urlencoded")
