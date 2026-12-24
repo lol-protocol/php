@@ -817,7 +817,7 @@ src/
                         la redirección (?creada=ID, ?creado=ID...), testeado
   Vista/View.php, Vista/funciones_de_vista.php   (los helpers que usan las vistas:
                         e(), la única forma de escapar HTML en una vista —EscapadoDeLasVistasTest
-                        falla si vuelve htmlspecialchars()—, tarjeta_kpi() y etiqueta_de_mes();
+                        falla si vuelve htmlspecialchars()—, tarjeta_kpi(), fila_vacia() y etiqueta_de_mes();
                         el resto, por tema en Vista/funciones/: dinero.php, variaciones.php,
                         enlaces.php y graficos.php; composer los carga todos, en `autoload.files`)
   Dominio/EstadoBoleta.php      calculo puro de saldo/estado de una boleta (testeado)

@@ -38,16 +38,13 @@ $claseDelTramo = ['Al día' => 'pagada', '1-30 días' => 'pendiente', '31-60 dí
 <?php include __DIR__ . '/../_avisos.php'; ?>
 
 <div class="grid grid-kpis">
-    <div class="panel stat-tile">
-        <span class="label">Saldo abierto (USD)</span>
-        <span class="value"><?= Config::dinero($resumen['saldo_usd']) ?></span>
-        <span class="delta">La cartera pendiente, a la tasa de hoy</span>
-    </div>
-    <div class="panel stat-tile">
-        <span class="label">Ya vencido (USD)</span>
-        <span class="value"><?= Config::dinero($resumen['vencido_usd']) ?></span>
-        <span class="delta <?= $resumen['vencido_usd'] > 0 ? 'critical' : 'good' ?>"><?= $resumen['vencido_usd'] > 0 ? 'Boletas con el vencimiento ya pasado' : 'Nada vencido' ?></span>
-    </div>
+    <?= tarjeta_kpi('Saldo abierto (USD)', Config::dinero($resumen['saldo_usd']), 'La cartera pendiente, a la tasa de hoy') ?>
+    <?= tarjeta_kpi(
+        'Ya vencido (USD)',
+        Config::dinero($resumen['vencido_usd']),
+        $resumen['vencido_usd'] > 0 ? 'Boletas con el vencimiento ya pasado' : 'Nada vencido',
+        alerta: $resumen['vencido_usd'] > 0
+    ) ?>
     <?= tarjeta_kpi('Clientes con saldo', $resumen['clientes']) ?>
 </div>
 
@@ -66,7 +63,7 @@ $claseDelTramo = ['Al día' => 'pagada', '1-30 días' => 'pendiente', '31-60 dí
                 $tramo = CarteraAbierta::tramoDeAntiguedad($dias);
                 ?>
                 <tr>
-                    <td><a href="?page=cliente&id=<?= (int) $c['cliente_id'] ?>"><?= e($c['nombre']) ?></a></td>
+                    <td><?= enlace_a_cliente($c['cliente_id'], $c['nombre']) ?></td>
                     <td><a href="mailto:<?= e($c['email']) ?>"><?= e($c['email']) ?></a></td>
                     <td><?= e($c['pais']) ?> · <?= e($c['ciudad']) ?></td>
                     <td class="num"><?= (int) $c['boletas'] ?></td>
@@ -80,9 +77,7 @@ $claseDelTramo = ['Al día' => 'pagada', '1-30 días' => 'pendiente', '31-60 dí
                     </td>
                 </tr>
             <?php endforeach; ?>
-            <?php if (!$clientes): ?>
-                <tr><td colspan="8"><?= $alcance === 'vencidos' ? 'Ningún cliente tiene saldo vencido.' : 'Ningún cliente tiene saldo abierto.' ?></td></tr>
-            <?php endif; ?>
+            <?= fila_vacia($clientes, 8, $alcance === 'vencidos' ? 'Ningún cliente tiene saldo vencido.' : 'Ningún cliente tiene saldo abierto.') ?>
             </tbody>
         </table>
     </div>

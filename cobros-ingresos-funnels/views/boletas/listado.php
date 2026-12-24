@@ -77,7 +77,7 @@ use App\Vista\Etiquetas;
             <tbody>
             <?php foreach ($boletas as $b): ?>
                 <tr>
-                    <td><a href="?page=cliente&id=<?= (int) $b['cliente_id'] ?>"><?= e($b['cliente']) ?></a></td>
+                    <td><?= enlace_a_cliente($b['cliente_id'], $b['cliente']) ?></td>
                     <?php include __DIR__ . '/../_celdas_de_boleta.php'; ?>
                     <td class="acciones">
                         <?php if ($b['estado'] !== 'anulada'): ?>
@@ -87,9 +87,7 @@ use App\Vista\Etiquetas;
                     </td>
                 </tr>
             <?php endforeach; ?>
-            <?php if (!$boletas): ?>
-                <tr><td colspan="8">No hay boletas para este filtro.</td></tr>
-            <?php endif; ?>
+            <?= fila_vacia($boletas, 8, 'No hay boletas para este filtro.') ?>
             </tbody>
         </table>
     </div>
