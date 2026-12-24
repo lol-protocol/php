@@ -1,7 +1,8 @@
-// Solo pinta: la lógica (leer, validar, calcular, redactar) está en js/pagina.js, que se prueba en Node.
+// Solo pinta (con js/interfaz/cielo.js): la lógica (leer, validar, calcular, redactar) está en js/pagina.js, que se prueba en Node.
 (function () {
   'use strict';
   var P = window.EfemeridesPagina;
+  var CIELO = window.EfemeridesInterfazCielo;
 
   function $(id) { return document.getElementById(id); }
 
@@ -54,6 +55,10 @@
     a.rel = 'noopener noreferrer';
     a.textContent = f.astro;
     th.appendChild(a);
+    if (f.movimiento) {
+      th.appendChild(document.createTextNode(' '));
+      th.appendChild(celda('span', f.movimiento, 'movimiento'));
+    }
     return th;
   }
 
@@ -81,6 +86,7 @@
       cuerpos.appendChild(fila);
     });
     $('luna').textContent = r.luna;
+    CIELO.pintar(r.cielo);
     $('resultado').hidden = false;
   }
 
@@ -88,6 +94,7 @@
     ev.preventDefault();
     try { mostrar(); } catch (e) {
       $('resultado').hidden = true;
+      CIELO.ocultar();
       $('error').textContent = e.message;
       $('error').hidden = false;
     }

@@ -1,0 +1,1169 @@
+{
+"fuente": "Calculado con longitudes de JPL Horizons (cantidad 31, geocentro, UT); lo hace herramientas/sucesos-horizons.py",
+"cambios_de_sentido": [
+{
+"planeta": "mercurio",
+"jd": 2460311.64,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2460402.43,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2460426.04,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2460527.7,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2460551.38,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2460640.6,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2460660.38,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2460749.78,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2460772.96,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2460874.7,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2460898.81,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2460989.28,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2461009.24,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2461097.78,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "venus",
+"jd": 2460736.52,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "venus",
+"jd": 2460778.55,
+"pasa_a": "directo"
+},
+{
+"planeta": "marte",
+"jd": 2460651.48,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "marte",
+"jd": 2460730.59,
+"pasa_a": "directo"
+},
+{
+"planeta": "jupiter",
+"jd": 2460592.79,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "jupiter",
+"jd": 2460710.9,
+"pasa_a": "directo"
+},
+{
+"planeta": "jupiter",
+"jd": 2460991.2,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "saturno",
+"jd": 2460491.3,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "saturno",
+"jd": 2460630.1,
+"pasa_a": "directo"
+},
+{
+"planeta": "saturno",
+"jd": 2460869.67,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "saturno",
+"jd": 2461007.66,
+"pasa_a": "directo"
+},
+{
+"planeta": "urano",
+"jd": 2460336.82,
+"pasa_a": "directo"
+},
+{
+"planeta": "urano",
+"jd": 2460555.14,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "urano",
+"jd": 2460706.18,
+"pasa_a": "directo"
+},
+{
+"planeta": "urano",
+"jd": 2460924.7,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "urano",
+"jd": 2461075.6,
+"pasa_a": "directo"
+},
+{
+"planeta": "neptuno",
+"jd": 2460493.95,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "neptuno",
+"jd": 2460652.49,
+"pasa_a": "directo"
+},
+{
+"planeta": "neptuno",
+"jd": 2460861.4,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "neptuno",
+"jd": 2461020.02,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2350086.88,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2350110.32,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2350212.11,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2350236.02,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2350325.71,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2350345.53,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2350434.53,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2350457.46,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2350558.95,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2350583.12,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2350674.32,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2350694.43,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2350782.73,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "venus",
+"jd": 2350375.24,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "venus",
+"jd": 2350416.38,
+"pasa_a": "directo"
+},
+{
+"planeta": "marte",
+"jd": 2350687.79,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "marte",
+"jd": 2350764.54,
+"pasa_a": "directo"
+},
+{
+"planeta": "jupiter",
+"jd": 2350088.43,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "jupiter",
+"jd": 2350211.65,
+"pasa_a": "directo"
+},
+{
+"planeta": "jupiter",
+"jd": 2350487.36,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "jupiter",
+"jd": 2350609.45,
+"pasa_a": "directo"
+},
+{
+"planeta": "saturno",
+"jd": 2350093.43,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "saturno",
+"jd": 2350234.72,
+"pasa_a": "directo"
+},
+{
+"planeta": "saturno",
+"jd": 2350470.21,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "saturno",
+"jd": 2350611.67,
+"pasa_a": "directo"
+},
+{
+"planeta": "urano",
+"jd": 2350035.37,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "urano",
+"jd": 2350186.23,
+"pasa_a": "directo"
+},
+{
+"planeta": "urano",
+"jd": 2350405.32,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "urano",
+"jd": 2350556.39,
+"pasa_a": "directo"
+},
+{
+"planeta": "urano",
+"jd": 2350775.16,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "neptuno",
+"jd": 2350038.98,
+"pasa_a": "directo"
+},
+{
+"planeta": "neptuno",
+"jd": 2350249.64,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "neptuno",
+"jd": 2350406.42,
+"pasa_a": "directo"
+},
+{
+"planeta": "neptuno",
+"jd": 2350617.11,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "neptuno",
+"jd": 2350773.88,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2150092.14,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2150114.46,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2150202.52,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2150222.65,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2150315.21,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2150339.0,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2150439.78,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2150462.89,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2150551.41,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2150571.24,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2150661.87,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 2150685.46,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 2150787.13,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "venus",
+"jd": 2150086.06,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "venus",
+"jd": 2150128.41,
+"pasa_a": "directo"
+},
+{
+"planeta": "venus",
+"jd": 2150673.28,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "venus",
+"jd": 2150715.97,
+"pasa_a": "directo"
+},
+{
+"planeta": "marte",
+"jd": 2150219.09,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "marte",
+"jd": 2150300.11,
+"pasa_a": "directo"
+},
+{
+"planeta": "jupiter",
+"jd": 2150250.19,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "jupiter",
+"jd": 2150373.53,
+"pasa_a": "directo"
+},
+{
+"planeta": "jupiter",
+"jd": 2150646.52,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "jupiter",
+"jd": 2150769.93,
+"pasa_a": "directo"
+},
+{
+"planeta": "saturno",
+"jd": 2150081.75,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "saturno",
+"jd": 2150216.73,
+"pasa_a": "directo"
+},
+{
+"planeta": "saturno",
+"jd": 2150461.32,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "saturno",
+"jd": 2150595.69,
+"pasa_a": "directo"
+},
+{
+"planeta": "urano",
+"jd": 2150046.26,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "urano",
+"jd": 2150199.02,
+"pasa_a": "directo"
+},
+{
+"planeta": "urano",
+"jd": 2150415.69,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "urano",
+"jd": 2150568.28,
+"pasa_a": "directo"
+},
+{
+"planeta": "urano",
+"jd": 2150785.04,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "neptuno",
+"jd": 2150126.47,
+"pasa_a": "directo"
+},
+{
+"planeta": "neptuno",
+"jd": 2150333.73,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "neptuno",
+"jd": 2150493.85,
+"pasa_a": "directo"
+},
+{
+"planeta": "neptuno",
+"jd": 2150701.22,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 1550073.68,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 1550093.58,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 1550184.9,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 1550208.64,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 1550310.0,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 1550333.5,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 1550422.51,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 1550442.26,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 1550532.05,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 1550555.45,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 1550657.11,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 1550681.12,
+"pasa_a": "directo"
+},
+{
+"planeta": "mercurio",
+"jd": 1550771.22,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "mercurio",
+"jd": 1550791.07,
+"pasa_a": "directo"
+},
+{
+"planeta": "venus",
+"jd": 1550401.04,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "venus",
+"jd": 1550441.98,
+"pasa_a": "directo"
+},
+{
+"planeta": "marte",
+"jd": 1550451.96,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "marte",
+"jd": 1550532.68,
+"pasa_a": "directo"
+},
+{
+"planeta": "jupiter",
+"jd": 1550053.02,
+"pasa_a": "directo"
+},
+{
+"planeta": "jupiter",
+"jd": 1550336.99,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "jupiter",
+"jd": 1550454.69,
+"pasa_a": "directo"
+},
+{
+"planeta": "jupiter",
+"jd": 1550737.28,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "saturno",
+"jd": 1550060.1,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "saturno",
+"jd": 1550194.76,
+"pasa_a": "directo"
+},
+{
+"planeta": "saturno",
+"jd": 1550438.44,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "saturno",
+"jd": 1550574.03,
+"pasa_a": "directo"
+},
+{
+"planeta": "urano",
+"jd": 1550099.23,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "urano",
+"jd": 1550249.36,
+"pasa_a": "directo"
+},
+{
+"planeta": "urano",
+"jd": 1550469.27,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "urano",
+"jd": 1550619.55,
+"pasa_a": "directo"
+},
+{
+"planeta": "neptuno",
+"jd": 1550019.27,
+"pasa_a": "directo"
+},
+{
+"planeta": "neptuno",
+"jd": 1550226.85,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "neptuno",
+"jd": 1550386.78,
+"pasa_a": "directo"
+},
+{
+"planeta": "neptuno",
+"jd": 1550594.41,
+"pasa_a": "retrogrado"
+},
+{
+"planeta": "neptuno",
+"jd": 1550754.23,
+"pasa_a": "directo"
+}
+],
+"lunas": [
+{
+"id": "nueva",
+"jd": 2460320.9982
+},
+{
+"id": "llena",
+"jd": 2460335.2458
+},
+{
+"id": "nueva",
+"jd": 2460350.4578
+},
+{
+"id": "llena",
+"jd": 2460365.0211
+},
+{
+"id": "nueva",
+"jd": 2460379.8753
+},
+{
+"id": "llena",
+"jd": 2460394.7919
+},
+{
+"id": "nueva",
+"jd": 2460409.2645
+},
+{
+"id": "llena",
+"jd": 2460424.4923
+},
+{
+"id": "nueva",
+"jd": 2460438.6402
+},
+{
+"id": "llena",
+"jd": 2460454.0785
+},
+{
+"id": "nueva",
+"jd": 2460468.0262
+},
+{
+"id": "llena",
+"jd": 2460483.5471
+},
+{
+"id": "nueva",
+"jd": 2460497.4566
+},
+{
+"id": "llena",
+"jd": 2460512.9285
+},
+{
+"id": "nueva",
+"jd": 2460526.9674
+},
+{
+"id": "llena",
+"jd": 2460542.2679
+},
+{
+"id": "nueva",
+"jd": 2460556.5803
+},
+{
+"id": "llena",
+"jd": 2460571.6073
+},
+{
+"id": "nueva",
+"jd": 2460586.2842
+},
+{
+"id": "llena",
+"jd": 2460600.9767
+},
+{
+"id": "nueva",
+"jd": 2460616.0327
+},
+{
+"id": "llena",
+"jd": 2460630.3948
+},
+{
+"id": "nueva",
+"jd": 2460645.7649
+},
+{
+"id": "llena",
+"jd": 2460659.8762
+},
+{
+"id": "nueva",
+"jd": 2460675.4352
+},
+{
+"id": "llena",
+"jd": 2350009.1062
+},
+{
+"id": "nueva",
+"jd": 2350023.9725
+},
+{
+"id": "llena",
+"jd": 2350038.9322
+},
+{
+"id": "nueva",
+"jd": 2350053.4154
+},
+{
+"id": "llena",
+"jd": 2350068.6873
+},
+{
+"id": "nueva",
+"jd": 2350082.8462
+},
+{
+"id": "llena",
+"jd": 2350098.3219
+},
+{
+"id": "nueva",
+"jd": 2350112.287
+},
+{
+"id": "llena",
+"jd": 2350127.832
+},
+{
+"id": "nueva",
+"jd": 2350141.7682
+},
+{
+"id": "llena",
+"jd": 2350157.2403
+},
+{
+"id": "nueva",
+"jd": 2350171.3114
+},
+{
+"id": "llena",
+"jd": 2350186.5784
+},
+{
+"id": "nueva",
+"jd": 2350200.9164
+},
+{
+"id": "llena",
+"jd": 2350215.8793
+},
+{
+"id": "nueva",
+"jd": 2350230.5629
+},
+{
+"id": "llena",
+"jd": 2350245.1795
+},
+{
+"id": "nueva",
+"jd": 2350260.2227
+},
+{
+"id": "llena",
+"jd": 2350274.5202
+},
+{
+"id": "nueva",
+"jd": 2350289.8729
+},
+{
+"id": "llena",
+"jd": 2350303.9447
+},
+{
+"id": "nueva",
+"jd": 2350319.498
+},
+{
+"id": "llena",
+"jd": 2350333.4861
+},
+{
+"id": "nueva",
+"jd": 2350349.0833
+},
+{
+"id": "llena",
+"jd": 2350363.1502
+},
+{
+"id": "nueva",
+"jd": 2150012.8886
+},
+{
+"id": "llena",
+"jd": 2150028.3661
+},
+{
+"id": "nueva",
+"jd": 2150042.4181
+},
+{
+"id": "llena",
+"jd": 2150057.6991
+},
+{
+"id": "nueva",
+"jd": 2150072.0203
+},
+{
+"id": "llena",
+"jd": 2150087.0077
+},
+{
+"id": "nueva",
+"jd": 2150101.6858
+},
+{
+"id": "llena",
+"jd": 2150116.3367
+},
+{
+"id": "nueva",
+"jd": 2150131.3943
+},
+{
+"id": "llena",
+"jd": 2150145.7289
+},
+{
+"id": "nueva",
+"jd": 2150161.1115
+},
+{
+"id": "llena",
+"jd": 2150175.2131
+},
+{
+"id": "nueva",
+"jd": 2150190.7917
+},
+{
+"id": "llena",
+"jd": 2150204.7953
+},
+{
+"id": "nueva",
+"jd": 2150220.3938
+},
+{
+"id": "llena",
+"jd": 2150234.4589
+},
+{
+"id": "nueva",
+"jd": 2150249.9006
+},
+{
+"id": "llena",
+"jd": 2150264.1744
+},
+{
+"id": "nueva",
+"jd": 2150279.3221
+},
+{
+"id": "llena",
+"jd": 2150293.9062
+},
+{
+"id": "nueva",
+"jd": 2150308.686
+},
+{
+"id": "llena",
+"jd": 2150323.6147
+},
+{
+"id": "nueva",
+"jd": 2150338.024
+},
+{
+"id": "llena",
+"jd": 2150353.2592
+},
+{
+"id": "nueva",
+"jd": 1550010.0817
+},
+{
+"id": "llena",
+"jd": 1550025.6694
+},
+{
+"id": "nueva",
+"jd": 1550039.6664
+},
+{
+"id": "llena",
+"jd": 1550055.2013
+},
+{
+"id": "nueva",
+"jd": 1550069.3652
+},
+{
+"id": "llena",
+"jd": 1550084.6854
+},
+{
+"id": "nueva",
+"jd": 1550099.1435
+},
+{
+"id": "llena",
+"jd": 1550114.1319
+},
+{
+"id": "nueva",
+"jd": 1550128.9484
+},
+{
+"id": "llena",
+"jd": 1550143.5567
+},
+{
+"id": "nueva",
+"jd": 1550158.7164
+},
+{
+"id": "llena",
+"jd": 1550172.9746
+},
+{
+"id": "nueva",
+"jd": 1550188.3883
+},
+{
+"id": "llena",
+"jd": 1550202.399
+},
+{
+"id": "nueva",
+"jd": 1550217.931
+},
+{
+"id": "llena",
+"jd": 1550231.8457
+},
+{
+"id": "nueva",
+"jd": 1550247.3502
+},
+{
+"id": "llena",
+"jd": 1550261.3358
+},
+{
+"id": "nueva",
+"jd": 1550276.6826
+},
+{
+"id": "llena",
+"jd": 1550290.8909
+},
+{
+"id": "nueva",
+"jd": 1550305.9791
+},
+{
+"id": "llena",
+"jd": 1550320.5211
+},
+{
+"id": "nueva",
+"jd": 1550335.2891
+},
+{
+"id": "llena",
+"jd": 1550350.2113
+},
+{
+"id": "nueva",
+"jd": 1550364.6503
+}
+],
+"estaciones": [
+{
+"id": "equinoccio_marzo",
+"jd": 2460389.6295
+},
+{
+"id": "solsticio_junio",
+"jd": 2460482.3688
+},
+{
+"id": "equinoccio_septiembre",
+"jd": 2460576.0303
+},
+{
+"id": "solsticio_diciembre",
+"jd": 2460665.8893
+},
+{
+"id": "equinoccio_marzo",
+"jd": 2350086.4354
+},
+{
+"id": "solsticio_junio",
+"jd": 2350179.4014
+},
+{
+"id": "equinoccio_septiembre",
+"jd": 2350272.9348
+},
+{
+"id": "solsticio_diciembre",
+"jd": 2350362.5762
+},
+{
+"id": "solsticio_junio",
+"jd": 2150026.9637
+},
+{
+"id": "equinoccio_septiembre",
+"jd": 2150120.2115
+},
+{
+"id": "solsticio_diciembre",
+"jd": 2150209.4985
+},
+{
+"id": "equinoccio_marzo",
+"jd": 2150298.8702
+},
+{
+"id": "equinoccio_septiembre",
+"jd": 1550026.752
+},
+{
+"id": "solsticio_diciembre",
+"jd": 1550115.2953
+},
+{
+"id": "equinoccio_marzo",
+"jd": 1550205.7946
+},
+{
+"id": "solsticio_junio",
+"jd": 1550299.9201
+}
+]
+}

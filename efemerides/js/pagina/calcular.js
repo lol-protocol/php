@@ -3,14 +3,14 @@
   if (typeof module === 'object' && module.exports) {
     module.exports = fabrica(
       require('../efemerides.js'), require('./textos.js'), require('./formato.js'),
-      require('./leer-fecha.js'), require('./avisos-de-calendario.js')
+      require('./leer-fecha.js'), require('./avisos-de-calendario.js'), require('./cielo.js')
     );
   } else {
     raiz.EfemeridesPaginaModulos = raiz.EfemeridesPaginaModulos || {};
     var m = raiz.EfemeridesPaginaModulos;
-    m.calcular = fabrica(raiz.Efemerides, m.textos, m.formato, m.leerFecha, m.avisosDeCalendario);
+    m.calcular = fabrica(raiz.Efemerides, m.textos, m.formato, m.leerFecha, m.avisosDeCalendario, m.cielo);
   }
-}(typeof self !== 'undefined' ? self : this, function (E, TEXTOS, F, LEER, AVISOS) {
+}(typeof self !== 'undefined' ? self : this, function (E, TEXTOS, F, LEER, AVISOS, CIELO) {
   'use strict';
 
   function estaVacio(valor) { return valor === undefined || valor === null || String(valor).trim() === ''; }
@@ -71,11 +71,13 @@
   function enlaceAlVisor(id) { return '../astros-3d/index.html#' + id; }
 
   function filasDe(resultado) {
+    var movimientos = E.movimientos(resultado.jd);
     return E.CUERPOS.map(function (id) {
       var astro = resultado.cuerpos[id];
       return {
         id: id, astro: TEXTOS.ASTROS[id], enlace: enlaceAlVisor(id), signos: F.nombresDeSignos(resultado.signos[id]),
-        grado: F.gradosHasta(astro.grado, 30), longitud: F.gradosHasta(astro.longitud, 360), aviso: avisoDeCuspide(astro, resultado.signos[id])
+        grado: F.gradosHasta(astro.grado, 30), longitud: F.gradosHasta(astro.longitud, 360), aviso: avisoDeCuspide(astro, resultado.signos[id]),
+        movimiento: TEXTOS.MOVIMIENTOS[movimientos[id].estado]
       };
     });
   }
@@ -97,18 +99,20 @@
     }
   }
 
-  /** Lo que muestra la página: título, equivalencias, una fila por astro (con su aviso de cúspide si toca) y la Luna. */
+  /** Lo que muestra la página: título, equivalencias, una fila por astro (con su aviso de cúspide si toca), la Luna y lo que rodea a la fecha. */
   function calcular(valores) {
     var fecha = LEER.leerFecha(valores);
     var anioDesdeMarzo = !!valores.estiloAntiguo && AVISOS.estiloAntiguoDisponible(valores);
     comprobarQueExiste(fecha, anioDesdeMarzo);
-    var resultado = E.posicionesDeUnaFecha(fecha.anio, fecha.mes, fecha.dia, fecha.calendario, leerOpciones(valores, anioDesdeMarzo));
+    var opciones = leerOpciones(valores, anioDesdeMarzo);
+    var resultado = E.posicionesDeUnaFecha(fecha.anio, fecha.mes, fecha.dia, fecha.calendario, opciones);
     var dobleFecha = AVISOS.enEpocaDeEstiloAntiguo(fecha) ? E.dobleFecha(fecha.anio, fecha.mes, fecha.dia) : null;
     return {
       titulo: tituloDe(fecha, anioDesdeMarzo, resultado, valores),
       equivalente: equivalenteDe(fecha, anioDesdeMarzo, resultado, dobleFecha),
       filas: filasDe(resultado),
       luna: textoDeLaLuna(resultado),
+      cielo: CIELO.cieloDe(resultado, opciones.zona),
       estiloAntiguo: anioDesdeMarzo,
       dobleFecha: dobleFecha,
       resultado: resultado

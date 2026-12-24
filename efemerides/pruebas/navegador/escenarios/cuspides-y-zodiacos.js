@@ -11,7 +11,7 @@ module.exports = async function cuspidesYZodiacos({ pagina, paso, llenar, filas 
   paso('Mercurio el 4 de enero de 1970 sale con sus dos signos');
   await llenar(pagina, { calendario: 'gregoriano', anio: 1970, mes: 1, dia: 4 });
   await pagina.click('button[type=submit]');
-  assert.equal((await filas(pagina)).find((x) => x[0] === 'Mercurio')[1], '♑ Capricornio → ♒ Acuario');
+  assert.equal((await filas(pagina)).find((x) => x[0].startsWith('Mercurio'))[1], '♑ Capricornio → ♒ Acuario');
 
   paso('el aviso de cúspide aparece con texto (no solo color) cuando el Sol está sobre el límite de un signo');
   await llenar(pagina, { calendario: 'gregoriano', anio: 2000, mes: 3, dia: 20, hora: '7.55', zona: 0 });

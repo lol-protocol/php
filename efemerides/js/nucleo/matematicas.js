@@ -17,6 +17,9 @@
     return resto >= 360 ? 0 : resto;
   }
 
+  /** Lo que hay que girar para ir de `desde` a `hasta` por el camino corto, en [-180, 180). */
+  function giroCorto(desde, hasta) { return normalizarGrados(hasta - desde + 180) - 180; }
+
   /** Evalúa un polinomio por Horner; `coeficientes[i]` multiplica a t elevado a i. */
   function evaluarPolinomio(coeficientes, t) {
     var resultado = 0;
@@ -24,5 +27,5 @@
     return resultado;
   }
 
-  return { normalizarGrados: normalizarGrados, evaluarPolinomio: evaluarPolinomio };
+  return { normalizarGrados: normalizarGrados, giroCorto: giroCorto, evaluarPolinomio: evaluarPolinomio };
 }));

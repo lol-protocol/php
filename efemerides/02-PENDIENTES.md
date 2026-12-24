@@ -2,16 +2,16 @@
 
 ## 🔴 Alta
 
-- Decidir cómo se publica la página (hoy no hay despliegue documentado). Ver `00-LEEME.md`.
+- Nada.
 
 ## 🟡 Media
 
-- Integración con `astros-3d/`: dónde se introduce la fecha y cómo se muestran las posiciones sobre los astros.
-- Nombres de los astros en los 30 idiomas de `signos-zodiacales/`: no empezar sin decidir quién los revisa.
+- Salida y puesta del Sol, con las coordenadas que escriba la persona. Se calcula solo en el navegador, sin guardar ni enviar nada (pedido el 24 dic 2026).
+- Nombres de los astros en 30 idiomas, con los de `astros-3d/datos/estatico/nombres.json` (pedido el 24 dic 2026; sin revisión nativa, y se dice).
 
 ## 🟢 Baja
 
-- Posibles ampliaciones, solo si se piden: calendario lunar, marcas de movimiento retrógrado, tabla de la adopción del gregoriano por país, eclipses, otras ayanamsas. Ascendente y casas tocan datos de la persona: preguntar antes.
+- Posibles ampliaciones, solo si se piden: tabla de la adopción del gregoriano por país, eclipses, otras ayanamsas. Ascendente y casas tocan datos de la persona: preguntar antes.
 - Archivos algo sobre 100 líneas: `js/nucleo/calendario.js`, `php/src/Nucleo/Calendario.php`, `php/src/Nucleo/Planetas.php` y la fachada `php/src/Efemerides.php` (casi todo comentarios).
 
 ## ✅ Decidido
