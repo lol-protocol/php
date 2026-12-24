@@ -13,6 +13,16 @@ use App\Support\Datos\Database;
  */
 trait ConExclusiones
 {
+    /** Una pendiente con su bloqueo temporal: aplicado, o solo pedido. */
+    protected function bloquear(Database $db, int $persona, bool $aplicado = true): void
+    {
+        $this->excluir($db, $persona, 'pendiente');
+        $db->execute(
+            "INSERT INTO exclusion_bloqueo (exclusion_id, pedido_en, aplicado_en, prueba, actor) VALUES (?, '2026-01-10 10:00:00', ?, ?, ?)",
+            ["e-{$persona}-pendiente", ...($aplicado ? ['2026-01-11 10:00:00', 'Cédula vista.', 'revisor'] : [null, null, null])]
+        );
+    }
+
     protected function excluir(Database $db, int $persona, string $estado = 'activa'): void
     {
         $prueba = in_array($estado, ['activa', 'revocada'], true) ? 'Cédula vista.' : null;

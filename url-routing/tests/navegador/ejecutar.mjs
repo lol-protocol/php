@@ -269,6 +269,7 @@ const pruebas = {
 
       await p.locator('[name="solicitante"][value="familiar_fallecido"]').check();
       await p.locator('[name="motivo"][value="seguridad"]').check();
+      await p.getByLabel('Pido que no se muestre mientras se resuelve').check();
       await p.getByLabel('Tu correo, para responderte').fill('quien-pide@example.com');
       await enviar.click();
       await p.waitForLoadState();

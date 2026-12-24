@@ -93,8 +93,12 @@ class ExclusionEnTodasLasConsultasTest extends TestCase
         $excluida = TestDatabases::fresh($driver, 'genealogy', seed: true);
         $this->excluir($excluida, self::JOSE);
 
+        $bloqueada = TestDatabases::fresh($driver, 'genealogy', seed: true);
+        $this->bloquear($bloqueada, self::JOSE);
+
         $conMarca = $this->foto($porMarca);
         $conExclusion = self::sinElDisfraz($this->foto($excluida));
+        $this->assertSame($conExclusion, self::sinElDisfraz($this->foto($bloqueada)), 'una bloqueada mientras se resuelve se ve como una excluida');
 
         // El control: la marca sí cambia algo en cada consulta que la nombra, así que la comparación de abajo no es vacía.
         $this->assertNotSame($antes['gedcom'], $conMarca['gedcom']);
@@ -118,5 +122,9 @@ class ExclusionEnTodasLasConsultasTest extends TestCase
 
             $this->assertSame($antes, $this->foto($db), "una exclusión {$estado} no oculta a nadie");
         }
+
+        $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
+        $this->bloquear($db, self::JOSE, aplicado: false);
+        $this->assertSame($antes, $this->foto($db), 'pedir el bloqueo no oculta a nadie: hay que aplicarlo');
     }
 }

@@ -15,7 +15,7 @@ use App\Support\Web\FormularioPublico;
 trait ErroresDelFormulario
 {
     /**
-     * @param array{solicitante: string, motivo: string, contacto: string} $valores
+     * @param array{solicitante: string, motivo: string, contacto: string, bloqueo: string} $valores
      * @return array<string, string> field => message
      */
     private static function errores(array $valores): array
