@@ -6,6 +6,7 @@ use DefamatoryContentReview\Chat\ChatLineReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /**
  * Un RUT, un correo, un teléfono o una dirección de alguien van a revisión
@@ -13,6 +14,8 @@ use Tests\Support\Paths;
  */
 class PersonalDataTest extends TestCase
 {
+    use ReviewsChatLines;
+
     public function testAFullWidthAtSignDoesNotHideAnEmail(): void
     {
         $chat = ChatLineReviewer::create(Paths::config(), 'spa');
@@ -40,10 +43,10 @@ class PersonalDataTest extends TestCase
     #[DataProvider('exposed')]
     public function testPersonalDataGoesToReview(string $language, string $line, string $kind): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), $language)->review($line);
+        $result = self::reviewLine($line, $language);
 
         $this->assertSame('review', $result->getDecision(), $line);
-        $this->assertContains('dato personal (' . $kind . ')', array_column($result->getMatches(), 'original'));
+        $this->assertMatchFound('dato personal (' . $kind . ')', $result);
         $this->assertContains('privado', $result->getContentTypes());
     }
 
@@ -63,12 +66,12 @@ class PersonalDataTest extends TestCase
     #[DataProvider('ordinaryLines')]
     public function testOrdinaryNumbersAreApproved(string $line): void
     {
-        $this->assertSame('approve', ChatLineReviewer::create(Paths::config(), 'spa')->review($line)->getDecision(), $line);
+        $this->assertDecision('approve', $line);
     }
 
     public function testTheDataIsMaskedInTheCensoredLine(): void
     {
-        $censored = ChatLineReviewer::create(Paths::config(), 'spa')->review('escríbele a fulano@gmail.com')->censored();
+        $censored = self::reviewLine('escríbele a fulano@gmail.com')->censored();
 
         $this->assertStringNotContainsString('fulano@gmail.com', $censored);
     }

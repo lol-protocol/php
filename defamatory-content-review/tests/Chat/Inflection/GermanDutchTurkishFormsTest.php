@@ -2,15 +2,16 @@
 
 namespace Tests\Chat\Inflection;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\Chat\Inflection\TopicInflector;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /** Formas regulares del alemán, el neerlandés y el turco (GermanInflection, DutchInflection, TurkishInflection). */
 class GermanDutchTurkishFormsTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string,string,string,array<string,string>}> idioma, lema, tipo, forma => rasgo */
     public static function forms(): array
     {
@@ -55,6 +56,6 @@ class GermanDutchTurkishFormsTest extends TestCase
     #[DataProvider('lines')]
     public function testGeneratedFormsGoToReview(string $language, string $line, string $decision): void
     {
-        $this->assertSame($decision, ChatLineReviewer::create(Paths::config(), $language)->review($line)->getDecision());
+        $this->assertDecision($decision, $line, $language);
     }
 }

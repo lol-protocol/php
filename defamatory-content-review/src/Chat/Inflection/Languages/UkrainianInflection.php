@@ -3,6 +3,7 @@
 namespace DefamatoryContentReview\Chat\Inflection\Languages;
 
 use DefamatoryContentReview\Chat\Inflection\SuffixInflection;
+use DefamatoryContentReview\Chat\Inflection\Support\Endings;
 
 /** Declinación regular del ucraniano: sustantivos, adjetivos en -ий/-ій y verbos en -ати. Ver SuffixInflection. */
 final class UkrainianInflection extends SuffixInflection
@@ -40,6 +41,6 @@ final class UkrainianInflection extends SuffixInflection
             return [$lemma];
         }
 
-        return array_map(fn(string $ending): string => $m[1] . $ending, ['ти', 'ю', 'єш', 'є', 'ємо', 'єте', 'ють', 'в', 'ла', 'ло', 'ли', 'й', 'йте']);
+        return Endings::on($m[1], ['ти', 'ю', 'єш', 'є', 'ємо', 'єте', 'ють', 'в', 'ла', 'ло', 'ли', 'й', 'йте']);
     }
 }

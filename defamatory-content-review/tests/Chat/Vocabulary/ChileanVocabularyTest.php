@@ -2,14 +2,15 @@
 
 namespace Tests\Chat\Vocabulary;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /** Chilenismos: los insultos se marcan; «weón» como trato de confianza, no. */
 class ChileanVocabularyTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string,string}> línea, decisión */
     public static function lines(): array
     {
@@ -28,6 +29,6 @@ class ChileanVocabularyTest extends TestCase
     #[DataProvider('lines')]
     public function testDecision(string $line, string $decision): void
     {
-        $this->assertSame($decision, ChatLineReviewer::create(Paths::config(), 'spa')->review($line)->getDecision(), $line);
+        $this->assertDecision($decision, $line);
     }
 }

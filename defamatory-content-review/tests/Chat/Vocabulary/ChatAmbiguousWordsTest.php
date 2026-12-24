@@ -2,11 +2,11 @@
 
 namespace Tests\Chat\Vocabulary;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /**
  * Una entrada `'ambiguous' => true` de un diccionario de idioma es casi
@@ -15,6 +15,8 @@ use Tests\Support\Paths;
  */
 class ChatAmbiguousWordsTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string,string}> */
     public static function everydayLines(): array
     {
@@ -29,12 +31,12 @@ class ChatAmbiguousWordsTest extends TestCase
     #[DataProvider('everydayLines')]
     public function testEverydayLineIsApproved(string $lang, string $line): void
     {
-        $this->assertSame('approve', ChatLineReviewer::create(Paths::config(), $lang)->review($line)->getDecision());
+        $this->assertDecision('approve', $line, $lang);
     }
 
     public function testRealInsultNextToAnAmbiguousWordStillRejects(): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), 'rus')->review('Купи яйца, мудак');
+        $result = self::reviewLine('Купи яйца, мудак', 'rus');
 
         $this->assertSame('reject', $result->getDecision());
     }

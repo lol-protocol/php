@@ -2,6 +2,7 @@
 
 namespace DefamatoryContentReview\Chat\Inflection\Languages;
 
+use DefamatoryContentReview\Chat\Inflection\Support\Endings;
 use DefamatoryContentReview\Chat\Inflection\TopicInflection;
 
 /**
@@ -46,7 +47,7 @@ final class GermanInflection implements TopicInflection
     {
         $stem = str_ends_with($word, 'e') ? substr($word, 0, -1) : $word;
 
-        return array_values(array_unique([$word, ...array_map(fn(string $ending): string => $stem . $ending, ['e', 'er', 'en', 'es', 'em'])]));
+        return array_values(array_unique([$word, ...Endings::on($stem, ['e', 'er', 'en', 'es', 'em'])]));
     }
 
     /** @return array<int,string> */
@@ -57,7 +58,7 @@ final class GermanInflection implements TopicInflection
         }
         foreach (self::BY_ENDING as $pattern => $endings) {
             if (preg_match($pattern, $word) === 1) {
-                return array_map(static fn(string $ending): string => $word . $ending, $endings);
+                return Endings::on($word, $endings);
             }
         }
 
