@@ -10,7 +10,7 @@ use App\Support\Privacidad;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\PruebaDeExclusionRepository;
 
-/** El bloqueo temporal: pedirlo no oculta, aplicarlo sí, y termina al decidirse la solicitud. */
+/** El bloqueo temporal y el aviso de las solicitudes: pedirlo no oculta, aplicarlo sí, y termina al decidirse la solicitud. */
 final class ExclusionBloqueoTest extends PruebaDeExclusionRepository
 {
     #[DataProvider('drivers')]
@@ -62,5 +62,22 @@ final class ExclusionBloqueoTest extends PruebaDeExclusionRepository
         $repo->bloquear('c', 'Vista.', 'revisor');
 
         $this->assertSame(['d', 'a', 'b', 'c'], array_column((new ExclusionPanel($db))->cola()['pendientes'], 'id'));
+    }
+
+    #[DataProvider('drivers')]
+    public function testElAvisoCuentaCadaUnaUnaVezYLosBloqueosQueEsperan(string $driver): void
+    {
+        $repo = new ExclusionRepository($this->sitio($driver));
+        $nada = ['total' => 0, 'bloqueos' => 0, 'desde' => ''];
+        $this->assertSame($nada, $repo->avisarNuevas());
+        $repo->solicitar('b', 2, 'persona', 'otro', 'x', self::T0 + 86400, pideBloqueo: true);
+        $repo->solicitar('a', 1, 'persona', 'otro', 'x', self::T0);
+        $dos = ['total' => 2, 'bloqueos' => 1, 'desde' => gmdate('Y-m-d', self::T0)];
+
+        $this->assertSame($dos, $repo->avisarNuevas());
+        $this->assertSame($nada, $repo->avisarNuevas(), 'cada una se anuncia una vez');
+        $this->assertSame($dos, $repo->enEspera(), 'y sigue en el recordatorio');
+        $repo->bloquear('b', 'Vista.', 'revisor');
+        $this->assertSame(0, $repo->enEspera()['bloqueos']);
     }
 }

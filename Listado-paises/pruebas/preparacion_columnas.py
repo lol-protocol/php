@@ -37,6 +37,8 @@ class ColumnasPreparadas(unittest.TestCase):
         sin_gapminder = natalidad_pais({}, {1990: 2.0}, bm)
         self.assertEqual((sin_gapminder[1990], sin_gapminder[2000], sin_gapminder[2015]), (14.0, 20.0, 18.0))
         self.assertEqual(sin_gapminder[2008], 20.0 + (18.0 - 20.0) * 8 / 15)  # hueco: interpolación
+        cortada = natalidad_pais({1949: 42.0}, {}, bm)  # Gapminder termina antes: sigue el Banco Mundial
+        self.assertEqual((cortada[1949], cortada[2000], cortada[2015]), (42.0, 20.0, 18.0))
 
     def test_natalidad_sin_tasa_usa_la_fecundidad_y_sin_nada_queda_vacia(self):
         self.assertEqual(natalidad_pais({}, {1900: 6.0}), {1900: FACTOR_NATALIDAD * 6.0})

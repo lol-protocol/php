@@ -26,9 +26,8 @@ es otro: con el que corre PHP (`www-data` en el PHP-FPM que instala Ubuntu).
 	(con `bash` porque Windows no guarda el permiso de ejecución; si dice `\r: command not found`, corré antes
 	`sed -i 's/\r$//' deploy/desplegar-vps.sh`)
 6. ✅ **Aplicá** (respalda lo que había y copia, sin borrar nada). Con `sudo`, porque escribe en `/var/www` y en `/var/backups`:
-	`sudo bash deploy/desplegar-vps.sh --destino=<COMPLETAR_RUTA_EN_EL_VPS> --aplicar`
-	Y **cada vez** que apliques, dejá los archivos a nombre del usuario de la app:
-	`sudo chown -R <COMPLETAR_USUARIO_DE_LA_APP>: <COMPLETAR_RUTA_EN_EL_VPS>`
+	`sudo bash deploy/desplegar-vps.sh --destino=<COMPLETAR_RUTA_EN_EL_VPS> --dueno=<COMPLETAR_USUARIO_DE_LA_APP> --aplicar`
+	`--dueno` va **cada vez** que apliques: deja lo copiado a nombre del usuario de la app, que si no, no puede escribir ahí.
 7. 🗄️ **Solo la primera vez:** creá el usuario y la base, con una clave larga que no sea la de desarrollo:
 	`sudo -u postgres psql -c "CREATE ROLE cobros_app LOGIN PASSWORD '<COMPLETAR_DB_CLAVE>';"`
 	`sudo -u postgres psql -c "CREATE DATABASE cobros_ingresos_funnels OWNER cobros_app;"`
@@ -44,8 +43,8 @@ es otro: con el que corre PHP (`www-data` en el PHP-FPM que instala Ubuntu).
 		entonces `php bin/migrar.php`.
 	- Si es **nueva**: `php bin/migrar.php` y después el respaldo (con la base vacía, `respaldar.php` termina con error).
 	Al final, `php bin/actualizar_tasas.php`.
-10. 🔐 Poné nginx con usuario y clave en **todo** el `server` (ejemplo en «Despliegue en producción» del `README.md`; con el PHP-FPM de
-	Ubuntu va `fastcgi_pass unix:/run/php/php8.3-fpm.sock;` en vez de `127.0.0.1:9000`) y comprobá desde afuera:
+10. 🔐 Poné nginx con usuario y clave en **todo** el `server` (ejemplo en «Despliegue en producción» del `README.md`, con el
+	socket del PHP-FPM de Ubuntu) y comprobá desde afuera:
 	`php bin/comprobar_acceso.php https://<COMPLETAR_DOMINIO>` → tiene que decir `PROTEGIDO`.
 11. ⏰ Instalá los crons (`deploy/cobros.cron`) con `sudo crontab -u <COMPLETAR_USUARIO_DE_LA_APP> -e` y mirá `sudo -u <COMPLETAR_USUARIO_DE_LA_APP> php bin/estado.php`:
 	cinco filas en `OK`.

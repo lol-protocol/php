@@ -3,7 +3,8 @@ const MAPA = /*MAPA*/null;
 const ANIOS = /*ANIOS*/null;
 // Nombre de cada escenario de ranking por modo; el primero es la regla vigente. El puntaje y la
 // exclusión de cada uno vienen calculados en cada país (d.eg, d.ep), desde generar_tabla.py.
-// ESCENARIOS.umbral: los IO e IP local con los que excluye la regla vigente.
+// ESCENARIOS.umbral: los IO e IP local con los que excluye la regla vigente. ESCENARIOS.pos_sin_io: por cada
+// escenario de POS, si excluye sin mirar el IO.
 const ESCENARIOS = /*ESCENARIOS*/null;
 
 const nf = (d) => new Intl.NumberFormat("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -44,7 +45,8 @@ const MODOS = {
   pos: {
     prioridad: (d) => d.ep[escenario][0], excluido: (d) => d.ep[escenario][1], nota: (d) => d.cp,
     indices: { il: "IL" },
-    motivo: (d) => `IP local ${d.ipl} e IO ${d.io}`, formula: (d) => `IL ${d.il} × IP local ${d.ipl}`,
+    motivo: (d) => `IP local ${d.ipl}` + (ESCENARIOS.pos_sin_io[escenario] ? "" : ` e IO ${d.io}`),
+    formula: (d) => `IL ${d.il} × IP local ${d.ipl}`,
     bajada: "Prioridad para un etiquetador gramatical (POS): interés en la lectura (IL) por los recursos de la lengua local (IP local).",
     regla: `Se excluye si la lengua local no tiene corpus anotado (IP local ≤ ${ESCENARIOS.umbral.ipl}) y el país es inviable para operar (IO ≤ ${ESCENARIOS.umbral.io}).`,
     valores: (d) => `IL ${d.il}, IP local ${d.ipl}, IP ${d.ip}`,
@@ -164,7 +166,7 @@ function filtrados() {
   const m = MODOS[modo];
   return DATOS.filter((d) => (!region || d.r === region) && (verExcluidos || !m.excluido(d)) &&
     (!soloDesvios || desvios(d).length > 0) &&
-    (!texto || plano([d.n, d.lenguas, d.cg, d.cp].join(" ")).includes(texto)));
+    (!texto || plano([d.n, d.lenguas, m.nota(d)].join(" ")).includes(texto)));
 }
 
 function celda(d, [clave, , num, dec]) {
@@ -210,6 +212,7 @@ function dibujarTabla() {
   if (enFoco) thead.querySelector(`[data-clave="${enFoco}"]`)?.focus({ preventScroll: true });
   document.querySelector("#tabla tbody").innerHTML = lista.map((d) =>
     `<tr data-codigo="${d.c}">` + m.columnas.map((col) => celda(d, col)).join("") + "</tr>").join("");
+  document.querySelector(".tabla").scrollTop = 0;  // otra lista u otro orden: desde el principio
   porId("sin-resultados").hidden = lista.length > 0;
   porId("cuenta").textContent = `${lista.length} de ${DATOS.length}`;
   cadaForma((f, c) => {
@@ -274,7 +277,8 @@ porId("pie").textContent = "Datos: Our World in Data, Gapminder, Banco Mundial, 
   "Ver el README del proyecto Listado-paises.";
 // Al volver con «atrás», el navegador repone los controles después de dibujar: sin esto quedaba marcado un
 // índice y se veían los datos del otro.
-window.addEventListener("pageshow", () => {
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted) return;  // la página vuelve tal como estaba, controles y tabla incluidos
   const selector = porId("escenario");
   const marcado = document.querySelector('input[name="modo"]:checked').value;
   const elegido = Number(selector.value);

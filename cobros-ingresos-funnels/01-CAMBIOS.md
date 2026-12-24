@@ -356,9 +356,35 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - ✅ **C4** · `docs/DESPLIEGUE.md` · `10_C-deploy-app.sh` ya instala las dependencias en la subcarpeta del proyecto.
 - ✅ **C5** · `docs/DESPLIEGUE.md`, `deploy/cobros.cron` · el `.env` es la forma principal de dar las variables, también a los crons.
 
+## El dueño de lo desplegado, la auditoría de una anulación y el README (24-dic-2026)
+- 🐛 `deploy/desplegar-vps.sh` · opción nueva `--dueno=USUARIO`: lo copiado queda a nombre del usuario de la app, también en cada despliegue
+	posterior; reemplaza al `chown -R` del `00-LEEME.md`. Sin ella hace lo de antes y, si corre con `sudo`, avisa. Dos pruebas en `DespliegueTest`.
+- 🐛 `AnulacionDePago` · relee el pago con el candado. Si alguien lo editaba mientras otra persona lo anulaba, la auditoría anotaba el monto
+	viejo. Prueba nueva: `AnulacionDePagoTest`.
+- 🐛 `README.md` · decía que las migraciones nunca borran datos; la `021` borra las fechas de nacimiento.
+- 📝 `README.md` · el ejemplo de nginx usa el socket de PHP-FPM de Ubuntu 24.04 en vez del puerto 9000, y nueve clases nombradas con el
+	namespace de antes llevan el actual.
+- 📝 `00-CONTEXTO_IA.md` · nombra el trait `Consultas`.
+
 ## Documentación de `CarteraAbierta` fuera del código (24-dic-2026)
 - 📝 `CarteraAbierta` (129 → 90): el porqué de la cartera (por qué `saldosAbiertosSql()` es la única definición, por qué se suma en SQL —668 ms y
 	58 MB antes—, por qué una boleta que vence hoy está al día) pasa a `docs/CARTERA-ABIERTA.md`, con el texto original completo. En el código queda
 	un resumen por método; las anotaciones de tipos se quedan. El código no cambia.
 - `Validacion` no baja de 100 líneas moviendo solo documentación: con todos los comentarios fuera ya tiene 101. Para partirla hace falta separar
 	responsabilidades (montos, textos, fechas), no mover comentarios.
+
+## Documentación de `HistorialDeTasasRepository` fuera del código (24-dic-2026)
+- 📝 `HistorialDeTasasRepository` (130 → 96): el porqué del historial de tasas (tasas de ejemplo que no se comparan, por qué el resumen mide hasta
+	la última cotización de cada moneda y no hasta hoy, por qué se pagina con `LIMIT`/`OFFSET`) pasa a `docs/HISTORIAL-DE-TASAS.md`, con el texto
+	original completo. En el código queda un resumen donde hace falta; las anotaciones de tipos (`@return`) se quedan. El código no cambia.
+
+## Datos cruzados y cifras engañosas (24-dic-2026)
+- 🐛 El CSV del resumen de tasas tenía cruzados los títulos «Cotización» y «Cambio en 30 días (%)».
+- 🐛 Lo cobrado y devuelto entero en un período dejaba un resto de la coma flotante: se veía «-$0.00», podía marcar el mes en negativo y,
+	como base de comparación, daba variaciones de miles de millones por ciento. Ahora da cero.
+- 🐛 El tablero comparaba la tasa de cobranza con períodos sin nada facturado («+84.5 pp»). Dice «Sin datos para comparar», como las demás.
+- 🐛 Cobranza ofrecía escribir y registrar un pago a clientes anonimizados, que no lo admiten.
+- 🐛 El CSV de cobranza traía días negativos si nada había vencido; es `0`.
+- 🔒 Los correos de ejemplo usaban dominios reales (`gmail.com`) y Cobranza los enlaza con `mailto:`: pasan a `.example`.
+- 📝 Auditoría muestra en palabras las anonimizaciones, «$1,000.0K» se ve «$1.0M», «1 boleta abierta», y el plazo para deshacer del
+	aviso sale de `AnonimizacionRepository::PLAZO_DIAS`.

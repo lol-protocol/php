@@ -416,6 +416,8 @@ de Our World in Data, y las demás fuentes solo cubren los años anteriores a su
   ONU (*World Population Prospects*); antes, en las series históricas que compila Gapminder.
 - **2016 a 2024:** la tasa bruta del Banco Mundial (`SP.DYN.CBRT.IN`, basada en la ONU). Si
   falta algún año entre dos tasas, se interpola.
+- **Groenlandia y Taiwán:** Gapminder termina en 1949. Groenlandia sigue con la del Banco Mundial, desde
+  1960; Taiwán, que el Banco Mundial no publica, con la última tasa escalada por la fecundidad, como en 2025.
 - **2025:** la última tasa escalada por la fecundidad de Gapminder:
   `tasa(t) = tasa(u) × fecundidad(t) / fecundidad(u)`, o constante si falta la fecundidad.
 - **Sin tasa de Gapminder** (Andorra, Dominica, Islas Marshall, Liechtenstein, Mónaco, Nauru,
@@ -423,7 +425,7 @@ de Our World in Data, y las demás fuentes solo cubren los años anteriores a su
   aproximación de la tasa bruta, y desde 1960 la del Banco Mundial. Kosovo, Bermudas, Curazao,
   Islas Feroe, Gibraltar e Isla de Man tienen solo la del Banco Mundial, desde 1960: antes, la de
   su época. Guernsey y Jersey no tienen ninguna y usan la de su época. Sin tasa de Gapminder, la del
-  Banco Mundial entra completa; con ella, solo desde 2016.
+  Banco Mundial entra completa; con ella, solo desde 2016 (o desde donde Gapminder termina).
 
 **Natalidad antes de 1800, por épocas** (decidido), como el Population Reference Bureau en *How
 Many People Have Ever Lived on Earth?*: 80 por mil antes del año 1, 60 hasta 1650, 50 hasta 1750 y

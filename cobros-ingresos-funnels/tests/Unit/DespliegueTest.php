@@ -152,6 +152,37 @@ final class DespliegueTest extends TestCase
         self::assertStringEqualsFile($this->destino . '/public/index.php', '<?php // viejo', 'no se copio nada');
     }
 
+    public function testUnDuenoQueNoExisteSeNiegaSinCopiar(): void
+    {
+        $r = $this->desplegar('--aplicar', "--destino={$this->destino}", "--respaldos={$this->respaldos}", '--dueno=no-existe-este-usuario');
+
+        self::assertSame(1, $r['codigo'], $r['salida']);
+        self::assertStringContainsString('No existe el usuario', $r['salida']);
+        self::assertDirectoryDoesNotExist($this->destino);
+    }
+
+    /** Con sudo todo queda a nombre del usuario de la app, tambien en una carpeta que ya existia; sin sudo se niega antes de copiar. */
+    public function testConDuenoLoCopiadoQuedaANombreDeLaApp(): void
+    {
+        $this->destinoConLoQueYaHabia();
+
+        $r = $this->desplegar('--aplicar', "--destino={$this->destino}", "--respaldos={$this->respaldos}", '--dueno=nobody');
+
+        if (fileowner($this->raiz) !== 0) {
+            self::assertSame(1, $r['codigo'], $r['salida']);
+            self::assertStringContainsString('necesita sudo', $r['salida']);
+            self::assertStringEqualsFile($this->destino . '/public/index.php', '<?php // viejo', 'no se copio nada');
+
+            return;
+        }
+        self::assertSame(0, $r['codigo'], $r['salida']);
+        $uid = (int) shell_exec('id -u nobody');
+        foreach (['', '/public', '/public/index.php', '/deploy/desplegar-vps.sh'] as $ruta) {
+            self::assertSame($uid, fileowner($this->destino . $ruta), $ruta);
+        }
+        self::assertSame(0, fileowner($this->destino . '/.env'), 'lo que no se copia no cambia de dueño');
+    }
+
     /** Un nombre que solo empieza igual ("destino-respaldos") no esta dentro de "destino". */
     public function testUnaCarpetaHermanaConNombreParecidoSeAcepta(): void
     {

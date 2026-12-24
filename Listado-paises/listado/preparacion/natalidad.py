@@ -7,13 +7,13 @@ def natalidad_pais(tasas, fecundidad, bm=None):
     """{anio: nacimientos por mil} de un país, hasta ANIO_FIN.
 
     tasas son las de Gapminder; bm, las del Banco Mundial. Con tasas de Gapminder, las del Banco
-    Mundial entran solo después de ANIO_MAXIMO_GAPMINDER; sin ellas, entran todas. Los años sin
-    dato entre dos tasas se interpolan. Antes de la primera tasa, FACTOR_NATALIDAD x fecundidad.
-    Después de la última, la última escalada por la fecundidad (tasa(t) = tasa(u) x TFR(t) /
+    Mundial entran solo después de ANIO_MAXIMO_GAPMINDER, o de la última de Gapminder si termina
+    antes (Groenlandia, en 1949); sin ellas, entran todas. Los años sin dato entre dos tasas se
+    interpolan. Antes de la primera tasa, FACTOR_NATALIDAD x fecundidad. Después de la última, la última escalada por la fecundidad (tasa(t) = tasa(u) x TFR(t) /
     TFR(u)), o constante si falta la fecundidad. Sin ninguna tasa: FACTOR_NATALIDAD x fecundidad;
     sin fecundidad tampoco, vacío.
     """
-    desde = ANIO_MAXIMO_GAPMINDER if tasas else float("-inf")
+    desde = min(ANIO_MAXIMO_GAPMINDER, max(tasas)) if tasas else float("-inf")
     tasas = {**tasas, **{a: v for a, v in (bm or {}).items() if a > desde}}
     if not tasas:
         return {a: FACTOR_NATALIDAD * v for a, v in fecundidad.items() if a <= ANIO_FIN}

@@ -35,7 +35,7 @@ body {
 }
 .pagina { max-width: 1180px; margin: 0 auto; display: grid; gap: 20px; }
 h1 { font: 600 2rem/1.1 var(--f-titulo); letter-spacing: 0.01em; margin: 0; text-wrap: balance; }
-main { display: grid; gap: 20px; min-width: 0; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
 .cabecera { display: grid; gap: 10px; }
 .bajada { color: var(--tinta-2); margin: 0; max-width: 68ch; }
 .selector { display: inline-flex; border: 1px solid var(--borde); border-radius: 8px; padding: 3px; gap: 3px;
@@ -51,9 +51,9 @@ main { display: grid; gap: 20px; min-width: 0; }
   padding: 8px; }
 .mapa svg { display: block; width: 100%; height: auto; }
 .pais { stroke: var(--superficie); stroke-width: 0.4; cursor: pointer; transition: opacity 0.15s; }
-.pais.apagado { opacity: 0.22; }
+.pais.apagado, .marca.apagado { opacity: 0.22; }
 .pais.activo { stroke: var(--resalte); stroke-width: 1.2; }
-.marca { stroke: var(--superficie); stroke-width: 0.8; cursor: pointer; }
+.marca { stroke: var(--superficie); stroke-width: 0.8; cursor: pointer; transition: opacity 0.15s; }
 .marca.activo { stroke: var(--resalte); stroke-width: 1.4; }
 .fuera { fill: var(--fuera); stroke: var(--superficie); stroke-width: 0.4; }
 .leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 10px 6px 2px;
@@ -73,13 +73,16 @@ main { display: grid; gap: 20px; min-width: 0; }
 .filtros input[type="search"], .filtros select { font: inherit; color: var(--tinta); background: var(--superficie);
   border: 1px solid var(--borde); border-radius: 6px; padding: 6px 10px; min-width: 0; }
 .filtros input[type="search"] { flex: 1 1 220px; max-width: 360px; }
+.filtros select { max-width: 100%; }
 .filtros label { display: inline-flex; gap: 6px; align-items: center; color: var(--tinta-2); }
 .filtros .cuenta { margin-left: auto; color: var(--tenue); font-variant-numeric: tabular-nums; }
-.tabla { overflow-x: auto; background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px; }
+/* Con altura máxima: el encabezado fijo se pega al borde de esta caja, no al de la ventana. */
+.tabla { overflow: auto; max-height: 85vh; background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px; }
 table { border-collapse: collapse; width: 100%; min-width: 860px; font-size: 0.9rem; }
 th, td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); }
 th { position: sticky; top: 0; background: var(--superficie); font: 600 0.78rem var(--f-titulo); letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--tenue); white-space: nowrap; }
+  text-transform: uppercase; color: var(--tenue); white-space: nowrap;
+  box-shadow: inset 0 -1px var(--borde); }
 th button { all: unset; cursor: pointer; }
 th button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 th[aria-sort="ascending"] button::after { content: " ▲"; }
@@ -101,4 +104,5 @@ tbody tr:hover { background: var(--bg); }
 #sin-resultados { margin: 0; color: var(--tinta-2); }
 .pie { color: var(--tenue); font-size: 0.82rem; margin: 0; max-width: 90ch; }
 @media (max-width: 560px) { h1 { font-size: 1.6rem; } .filtros .cuenta { margin-left: 0; } }
-@media (prefers-reduced-motion: reduce) { .pais { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pais, .marca { transition: none; } }
+@media print { .tabla { max-height: none; overflow: visible; } }

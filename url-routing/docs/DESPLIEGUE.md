@@ -210,7 +210,7 @@ Cada página de una persona enlaza a `/s/{id}/`, un formulario para pedir **ver,
 # /etc/cron.d/solicitudes-datos
 MAILTO=tu@correo.com
 5 9 * * *     www-data  cd /var/www/php/url-routing && php bin/solicitudes.php
-# opcional: avisa en cuanto llega una solicitud (sin esperar al recordatorio de la mañana)
+# recomendado: avisa en cuanto llega una solicitud (sin esperar al recordatorio de la mañana)
 */10 * * * *  www-data  cd /var/www/php/url-routing && php bin/solicitudes.php --solo-nuevas
 # opcional: borra el correo y el texto de las solicitudes cerradas hace más de 12 meses, y las entregas con clave vencidas hace tanto (SOLICITUD_CONSERVAR_MESES)
 40 3 * * 0    www-data  cd /var/www/php/url-routing && php bin/solicitudes.php --depurar
@@ -218,7 +218,9 @@ MAILTO=tu@correo.com
 
 El listado dice el número, la persona, el derecho pedido y cuánto lleva, **nunca quién pidió ni qué escribió** (el correo de cron viaja sin cifrar). Eso solo lo muestran `php bin/solicitudes.php --ver=N`, en tu terminal, y el panel **`/0/4/`** (solo para el propietario, con el correo enmascarado y el completo a un clic, como `/0/3/`). Desde el panel también se **crea la entrega con clave** de la persona de una solicitud pendiente (el enlace y la clave se muestran **una sola vez**, igual que con `persona.php entrega`) y se **simula una corrección** (no cambia nada). Se cierran con los botones del panel o con `--atender=N` / `--rechazar=N` (con una nota, o `--nota=`, para tus registros, sin los datos). Los topes contra el abuso son `SOLICITUD_MAX_POR_HORA` (3 por visitante) y `SOLICITUD_MAX_PENDIENTES` (5 esperando por persona), en `.env`.
 
-**Aviso de solicitudes nuevas (opcional).** `--solo-nuevas` manda un correo **en cuanto llega una solicitud**, en vez de esperar al recordatorio de la mañana: cada 10 minutos mira si llegó alguna que no haya anunciado y, si la hay, imprime su número, el derecho pedido y la persona (nada de quién pidió ni qué escribió) y la anota en `solicitudes_persona.avisada_en` para no repetirla; si no llegó ninguna, no imprime nada y no manda correo. Va sola (no se combina con otra opción) y sale siempre con 0. Las que ya había cuando se aplicó la migración 015 quedan como avisadas, para que no lleguen de golpe. Es un aviso de mejor esfuerzo, como el de los retiros: se anota **antes** de imprimir, así que si el correo de cron se pierde esa solicitud no se vuelve a anunciar; el recordatorio de la mañana sigue listando todo lo que espera. **No se probó con un cron ni un servidor de correo reales.**
+**Aviso de solicitudes nuevas (recomendado).** `--solo-nuevas` manda un correo **en cuanto llega una solicitud**, en vez de esperar al recordatorio de la mañana: cada 10 minutos mira si llegó alguna que no haya anunciado y, si la hay, imprime su número, el derecho pedido y la persona (nada de quién pidió ni qué escribió) y la anota en `solicitudes_persona.avisada_en` para no repetirla; si no llegó ninguna, no imprime nada y no manda correo. Va sola (no se combina con otra opción) y sale siempre con 0. Las que ya había cuando se aplicó la migración 015 quedan como avisadas, para que no lleguen de golpe. Es un aviso de mejor esfuerzo, como el de los retiros: se anota **antes** de imprimir, así que si el correo de cron se pierde esa solicitud no se vuelve a anunciar; el recordatorio de la mañana sigue listando todo lo que espera. **No se probó con un cron ni un servidor de correo reales.**
+
+**Las solicitudes de exclusión (`/q/{id}/`) van en los mismos dos avisos**, así que no hay otro cron que instalar: cuántas llegaron o esperan y cuántas piden un **bloqueo temporal**, que se responde en **dos días hábiles** (por eso conviene `--solo-nuevas`). No dicen de qué persona son, ni su número: que alguien pida no aparecer ya dice algo de esa persona. Se atienden en `/x/`.
 
 ## 9. Actualizar
 

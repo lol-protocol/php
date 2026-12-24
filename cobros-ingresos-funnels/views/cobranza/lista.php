@@ -64,7 +64,7 @@ $claseDelTramo = ['Al día' => 'pagada', '1-30 días' => 'pendiente', '31-60 dí
                 ?>
                 <tr>
                     <td><?= enlace_a_cliente($c['cliente_id'], $c['nombre']) ?></td>
-                    <td><a href="mailto:<?= e($c['email']) ?>"><?= e($c['email']) ?></a></td>
+                    <td><?php if ($c['anonimizado_en'] === null): ?><a href="mailto:<?= e($c['email']) ?>"><?= e($c['email']) ?></a><?php else: ?>—<?php endif; ?></td>
                     <td><?= e($c['pais']) ?> · <?= e($c['ciudad']) ?></td>
                     <td class="num"><?= (int) $c['boletas'] ?></td>
                     <td class="num"><?= Config::dinero((float) $c['saldo_usd']) ?></td>
@@ -73,7 +73,9 @@ $claseDelTramo = ['Al día' => 'pagada', '1-30 días' => 'pendiente', '31-60 dí
                         <span class="badge <?= $claseDelTramo[$tramo] ?? 'pendiente' ?>"><?= $dias > 0 ? $dias . ' ' . ($dias === 1 ? 'día' : 'días') : 'Al día' ?></span>
                     </td>
                     <td class="acciones">
-                        <a href="?page=pago-nuevo&amp;cliente_id=<?= (int) $c['cliente_id'] ?>">+ Registrar pago</a>
+                        <?php if ($c['anonimizado_en'] === null): ?>
+                            <a href="?page=pago-nuevo&amp;cliente_id=<?= (int) $c['cliente_id'] ?>">+ Registrar pago</a>
+                        <?php endif; ?>
                     </td>
                 </tr>
             <?php endforeach; ?>

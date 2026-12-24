@@ -286,4 +286,19 @@ final class FuncionesDeVistaTest extends TestCase
     {
         self::assertSame([7 => 'Ana (ana@x.com)'], opciones_de_clientes([['id' => '7', 'nombre' => 'Ana', 'email' => 'ana@x.com']]));
     }
+
+    /** Lo que sobra de restar decimales no es una deuda: se veia "-$0.00". */
+    public function testUnRestoDeLaComaFlotanteNoSeMuestraNegativo(): void
+    {
+        self::assertSame('$0.00', \App\Nucleo\Config::dinero(-0.00000001));
+        self::assertSame('-$0.01', \App\Nucleo\Config::dinero(-0.01));
+        self::assertStringStartsNotWith('-', dinero_en_moneda(-0.00000001, 'USD'));
+        self::assertStringStartsWith('-', dinero_en_moneda(-0.01, 'USD'));
+    }
+
+    public function testCompactoNoDiceMilMiles(): void
+    {
+        self::assertSame('$999.9K', dinero_compacto(999_949.0));
+        self::assertSame('$1.0M', dinero_compacto(999_950.0));
+    }
 }

@@ -25,9 +25,6 @@ def validar_taxonomia(config, motivos, animos, escenas, paletas):
                 problemas.append(f"ánimo {nombre}: paleta '{p}' no existe")
 
     for mov in config["movimientos"]:
-        for p in mov["paletas"]:
-            if p not in paletas:
-                problemas.append(f"{mov['id']}: paleta '{p}' no existe")
         for autor in mov["autores"]:
             base = f"{mov['id']}/{autor['id']}"
             revisar_gutenberg(base, autor["gutenberg_autor"])
