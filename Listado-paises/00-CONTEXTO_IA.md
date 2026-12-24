@@ -7,7 +7,7 @@ Generador en Python 3.13 (solo biblioteca estándar) de una tabla de países y t
 - Los archivos que otros proyectos leen se quedan en la raíz: `paises.csv`, `codigos_iso.csv`, `priorizacion.csv` (los usan `siluetas-ancestrales/` y `mortalidad-historica/`).
 - La regla vigente de prioridad y exclusión es `ESCENARIOS_GEN[0]` y `ESCENARIOS_POS[0]` (`listado/tablas/escenarios.py`); `priorizacion.csv` sale de ahí.
 - Genealogía excluye con IO ≤ 1; POS, con IP local ≤ 1 solo si además IO ≤ 1 (`UMBRAL_*` en `listado/tablas/columnas.py`). Los topes de IO por internet y de IL por alfabetización están en `listado/niveles.py`.
-- No se borra código sin uso: se marca `@deprecated` (`preparar_lenguas.escribir`, `listado/preparacion/serie.leer`).
+- No se borra código sin uso: se marca `@deprecated` (`preparar_lenguas.escribir`; `leer`, `empalmar` y `EMPALME_MAXIMO` en `listado/preparacion/`; `FUENTES_RETIRADAS` en `listado/descarga/catalogo.py`).
 - Los datos de personas reales no entran: solo estadística por país.
 
 ## Arquitectura

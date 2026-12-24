@@ -34,4 +34,7 @@ class Sugerencias(unittest.TestCase):
         registros[3]["il"] = 5
         marcas = desvios_por_pais(registros)
         self.assertEqual(marcas, {"P3": {"il": marcas["P3"]["il"]}})
-        self.assertIn("| País 3 | 5 |", sugerencias_md(registros))
+        informe = sugerencias_md(registros)
+        self.assertIn("| País 3 | 5 |", informe)
+        for dato in ("Emigrantes", "IDH", "Internet", "Alfabetización", "Libertad", "CPI", "Democracia"):
+            self.assertIn(f"| {dato}", informe)  # todos los datos de los modelos, a la vista
