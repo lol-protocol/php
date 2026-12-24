@@ -924,6 +924,8 @@ views/                  plantillas PHP: una carpeta por sección o entidad (dash
                         una pantalla);
                         el funnel tiene además el suyo, funnel/_tabla_dimension.php
 tests/
+  Apoyo/                lo que comparten las pruebas: Comando (corre uno de bin/ en otro
+                        proceso) y ServidorPhp (un php -S en un puerto libre)
   Unit/                 sin base de datos (calculo de estado, las reglas de pago y de
                         boleta, filtros, el escapado de las vistas, funciones de
                         vista, paginación, CSRF, router, headers de seguridad,
