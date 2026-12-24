@@ -19,6 +19,5 @@ export function armarPiernas({ w, y, H, suelo, pose }) {
       pie: { x: baseX(y.tobillo) + dxTob + H * 0.004, y0: y.tobillo, y1: suelo, ancho: H * 0.021 + w.tobillo * 0.7, largo: H * 0.045, giro: pose.giro * (libre ? 1.35 : 1) },
     };
   };
-  const piernas = { 1: piernaDe(1), '-1': piernaDe(-1) };
-  return piernas;
+  return { 1: piernaDe(1), '-1': piernaDe(-1) };
 }

@@ -3,6 +3,7 @@
 namespace DefamatoryContentReview\Chat\Inflection\Languages;
 
 use DefamatoryContentReview\Chat\Inflection\SuffixInflection;
+use DefamatoryContentReview\Chat\Inflection\Support\Endings;
 
 /**
  * Formas regulares del hebreo sin vocalización: plural masculino (-ים) y femenino (-ות),
@@ -31,7 +32,7 @@ final class HebrewInflection extends SuffixInflection
     {
         $rules = ['/^(.+)ה$/u' => $feminine, '/^(.+)ת$/u' => ['ות', 'ים', 'ה']];
         foreach (['ם' => 'מ', 'ן' => 'נ', 'ך' => 'כ', 'ף' => 'פ', 'ץ' => 'צ'] as $final => $plain) {
-            $rules["/^(.+){$final}\$/u"] = array_map(fn(string $e): string => $plain . $e, $endings);
+            $rules["/^(.+){$final}\$/u"] = Endings::on($plain, $endings);
         }
 
         return $rules + ['/^(.+)$/u' => $endings];

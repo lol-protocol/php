@@ -60,11 +60,12 @@ final class TextoPlano
      * Quita las marcas de Aozora Bunko, de donde salen casi todos los libros libres en japonés: la lectura de los ideogramas
      * («漢字《かんじ》», «｜山田《やまだ》») y las notas de composición («［＃７字下げ］»), que partirían las palabras. Solo si lo
      * que va entre 《》 es kana y sigue a un ideograma, o si ｜ marca dónde empieza: en chino 《》 encierra títulos.
+     * Los ideogramas van por rango: en las versiones nuevas de PCRE, \p{Han} incluye también signos como «《».
      */
     private static function sinFurigana(string $texto): string
     {
         return (string) preg_replace(
-            ['/［＃[^］\n]*］/u', '/｜([^《》｜\n]+)《[^》\n]+》/u', '/(?<=\p{Han})《[ぁ-ゟァ-ヿ]+》/u'],
+            ['/［＃[^］\n]*］/u', '/｜([^《》｜\n]+)《[^》\n]+》/u', '/(?<=[々〆ヶ\x{3400}-\x{9FFF}\x{F900}-\x{FAFF}\x{20000}-\x{3FFFF}])《[ぁ-ゟァ-ヿ]+》/u'],
             ['', '$1', ''],
             $texto,
         );

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy;
 
+use App\Repositories\Genealogy\Fusion\Traspaso;
 use App\Repositories\Repository;
 
 /**
@@ -14,6 +15,8 @@ use App\Repositories\Repository;
  */
 final class FusionGrupoRepository extends Repository
 {
+    use Traspaso;
+
     /**
      * What a merge would move, without changing anything.
      *
@@ -22,8 +25,8 @@ final class FusionGrupoRepository extends Repository
     public function resumen(int $duplicado): array
     {
         return [
-            'personas' => (int)$this->db->fetchValue('SELECT COUNT(*) FROM personas WHERE grupo_id = ?', [$duplicado]),
-            'alias' => (int)$this->db->fetchValue('SELECT COUNT(*) FROM grupo_alias WHERE grupo_id = ?', [$duplicado]),
+            'personas' => $this->contar('FROM personas WHERE grupo_id = ?', [$duplicado]),
+            'alias' => $this->contar('FROM grupo_alias WHERE grupo_id = ?', [$duplicado]),
         ];
     }
 
@@ -33,18 +36,9 @@ final class FusionGrupoRepository extends Repository
         $this->db->transaction(function () use ($duplicado, $vigente): void {
             $this->validar($duplicado, $vigente);
 
-            $this->db->execute(
-                'UPDATE grupos SET
-                        origen = COALESCE(origen, (SELECT d.origen FROM grupos d WHERE d.id = ?)),
-                        descripcion = COALESCE(descripcion, (SELECT d.descripcion FROM grupos d WHERE d.id = ?)),
-                        actualizado_en = CURRENT_TIMESTAMP
-                  WHERE id = ?',
-                [$duplicado, $duplicado, $vigente]
-            );
-            $this->db->execute('UPDATE personas SET grupo_id = ?, actualizado_en = CURRENT_TIMESTAMP WHERE grupo_id = ?', [$vigente, $duplicado]);
-            $this->db->execute('UPDATE grupo_alias SET grupo_id = ? WHERE grupo_id = ?', [$vigente, $duplicado]);
-            $this->db->execute('DELETE FROM grupos WHERE id = ?', [$duplicado]);
-            $this->db->execute('INSERT INTO grupo_alias (id, grupo_id) VALUES (?, ?)', [$duplicado, $vigente]);
+            $this->completar('grupos', ['origen', 'descripcion'], $duplicado, $vigente);
+            $this->reapuntar('personas', 'grupo_id', $duplicado, $vigente, fechar: true);
+            $this->dejarComoAlias('grupos', 'grupo_alias', 'grupo_id', $duplicado, $vigente);
         });
     }
 
@@ -58,13 +52,13 @@ final class FusionGrupoRepository extends Repository
             throw new \DomainException('Un grupo no se puede fusionar consigo mismo.');
         }
 
-        $existen = (int)$this->db->fetchValue('SELECT COUNT(*) FROM grupos WHERE id IN (?, ?)', [$duplicado, $vigente]);
+        $existen = $this->contar('FROM grupos WHERE id IN (?, ?)', [$duplicado, $vigente]);
         if ($existen !== 2) {
             throw new \DomainException('Los dos grupos tienen que existir.');
         }
 
-        $retirados = (int)$this->db->fetchValue(
-            'SELECT COUNT(*) FROM grupos g WHERE g.id IN (?, ?) AND ' . RetiroRepository::sqlRetirado('grupo', 'g.id'),
+        $retirados = $this->contar(
+            'FROM grupos g WHERE g.id IN (?, ?) AND ' . RetiroRepository::sqlRetirado('grupo', 'g.id'),
             [$duplicado, $vigente]
         );
         if ($retirados > 0) {

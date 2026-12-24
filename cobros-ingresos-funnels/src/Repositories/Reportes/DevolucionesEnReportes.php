@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories\Reportes;
 
+use App\Repositories\Consultas;
 use App\Repositories\ConsultasEnRango;
-use App\Nucleo\Database;
-use PDO;
 
 /**
  * Lo que las notas de credito aportan a los reportes: cuanto falta devolver (el Dashboard y la pantalla de
@@ -15,14 +14,7 @@ use PDO;
  */
 final class DevolucionesEnReportes
 {
-    use ConsultasEnRango;
-
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
+    use Consultas, ConsultasEnRango;
 
     /**
      * Cuanta plata falta devolverle a los clientes: la cantidad de notas

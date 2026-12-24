@@ -24,6 +24,8 @@ y decidir qué base se usa allá (SQLite, MySQL o PostgreSQL).
 Un módulo expone API que nadie llama dentro de él, así que «sin uso» no basta para quitar algo. Cada renglón dice qué es,
 cuántas líneas ocupa, qué lo sostiene y qué se pierde si se quita. Cifras tomadas de `master` el 2026-12-23.
 
+**Decisión de la persona (2026-12-23):** se conservan los 5 métodos sin llamadas, los alias `@deprecated` y `ParserConfig`; no se borra nada de esta lista.
+
 **Código con 0 llamadas (ni `src/`, ni `tests/`, ni `examples/`, ni `bin/`, ni los puertos):**
 - `Config/ParserConfig.php` · 49 líneas · ya `@deprecated` (2026-11). Los límites que describe viven como constantes donde se aplican. Lo cita `docs/PROJECT_COMPLETION_REPORT.md`.
 - `Entity/EntryAddressDelegates::getGeoLocation()` · 5 líneas · el resto del trait delega en `GeoLocation`, esto lo expone entero. API pública.
@@ -40,7 +42,7 @@ cuántas líneas ocupa, qué lo sostiene y qué se pierde si se quita. Cifras to
 **No es código muerto, pero se solapa:**
 - `docs/PROJECT_COMPLETION_REPORT.md` (66 líneas): su sección «Pendientes» repite la de este archivo y su «Qué incluye» repite el `README.md` (615 líneas).
 - `00-LEEME.md` (43 líneas): pasos de Windows a VPS; lo demás está en `README.md` y `00-CONTEXTO_IA.md`.
-- `docs/ESTIMATES_AND_SCALABILITY.md` (104 líneas): sus cifras se midieron el 27 nov con PHP 8.4; el código cambió bastante desde entonces y no las rehace la CI (`bin/benchmark.php` sí corre, pero corto).
+- `docs/ESTIMATES_AND_SCALABILITY.md` (104 líneas): sus cifras se rehicieron el 2026-12-23 con `bin/benchmark.php` (PHP 8.3, 4 núcleos); la CI no las rehace, así que envejecen con el código.
 - Puerto de Python: `database.py` (109) + `manager.py` (54) + `__main__.py` (43) = 206 líneas. Solo guardan personas en SQLite y no tienen claves fonéticas; los usa `ManagerTest`. Quitarlos deja el puerto como parser puro.
 
 ## 🟡 Prioridad baja (fallos conocidos del parser, raros)

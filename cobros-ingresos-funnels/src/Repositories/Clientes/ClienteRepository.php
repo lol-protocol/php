@@ -4,15 +4,14 @@ declare(strict_types=1);
 
 namespace App\Repositories\Clientes;
 
+use App\Repositories\Consultas;
 use App\Repositories\Catalogos\PaisRepository;
 use App\Consulta\Busqueda;
 use App\Dominio\ClienteMenorDeEdad;
-use App\Nucleo\Database;
 use App\Dominio\MayoriaDeEdad;
 use App\Vista\Paginacion;
 use App\Dominio\RangoEdad;
 use DateTimeImmutable;
-use PDO;
 
 /**
  * CRUD de clientes. La segmentacion/LTV vive en SegmentacionRepository y la correccion a mano del rango de edad en RangoDeEdadDeCliente.
@@ -21,6 +20,8 @@ use PDO;
  */
 final class ClienteRepository
 {
+    use Consultas;
+
     /** Cuantos clientes caben en los desplegables de los formularios de alta (ver paraSelector()). */
     public const LIMITE_SELECTOR = SelectoresDeCliente::LIMITE;
 
@@ -28,25 +29,16 @@ final class ClienteRepository
     public const GENEROS = ['Femenino', 'Masculino', 'No especifica'];
     public const SEGMENTOS = ['general', 'starter', 'pro', 'enterprise'];
 
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
-
     public function porId(int $id): ?array
     {
-        $stmt = $this->db->prepare(
+        return $this->fila(
             "SELECT c.*, p.nombre AS pais_nombre, p.moneda_codigo, m.simbolo AS moneda_simbolo
              FROM clientes c
              JOIN paises p ON p.codigo = c.pais_codigo
              JOIN monedas m ON m.codigo = p.moneda_codigo
-             WHERE c.id = :id"
+             WHERE c.id = :id",
+            [':id' => $id]
         );
-        $stmt->execute([':id' => $id]);
-        $row = $stmt->fetch();
-        return $row ?: null;
     }
 
     /**
@@ -108,23 +100,22 @@ final class ClienteRepository
             throw new ClienteMenorDeEdad(MayoriaDeEdad::mensaje($pais['mayoria_de_edad'], $pais['nombre']));
         }
 
-        $stmt = $this->db->prepare(
+        return (int) $this->valor(
             "INSERT INTO clientes (nombre, email, segmento, fecha_alta, pais_codigo, ciudad, idioma, genero, rango_de_edad, rango_de_edad_al)
              VALUES (:nombre, :email, :segmento, :fecha_alta, :pais_codigo, :ciudad, :idioma, :genero, :rango_de_edad, :rango_al)
-             RETURNING id"
+             RETURNING id",
+            [
+                ':nombre' => $datos['nombre'],
+                ':email' => mb_strtolower($datos['email']),   // el unico es sobre lower(email): se guarda ya en minusculas
+                ':segmento' => $datos['segmento'],
+                ':fecha_alta' => $datos['fecha_alta'],
+                ':pais_codigo' => $datos['pais_codigo'],
+                ':ciudad' => $datos['ciudad'],
+                ':idioma' => $datos['idioma'],
+                ':genero' => $datos['genero'],
+                ':rango_de_edad' => RangoEdad::deFecha((string) $datos['fecha_nacimiento'], $hoy),
+                ':rango_al' => $hoy->format('Y-m-d'),   // el tramo es de hoy (migracion 023)
+            ]
         );
-        $stmt->execute([
-            ':nombre' => $datos['nombre'],
-            ':email' => mb_strtolower($datos['email']),   // el unico es sobre lower(email): se guarda ya en minusculas
-            ':segmento' => $datos['segmento'],
-            ':fecha_alta' => $datos['fecha_alta'],
-            ':pais_codigo' => $datos['pais_codigo'],
-            ':ciudad' => $datos['ciudad'],
-            ':idioma' => $datos['idioma'],
-            ':genero' => $datos['genero'],
-            ':rango_de_edad' => RangoEdad::deFecha((string) $datos['fecha_nacimiento'], $hoy),
-            ':rango_al' => $hoy->format('Y-m-d'),   // el tramo es de hoy (migracion 023)
-        ]);
-        return (int) $stmt->fetchColumn();
     }
 }

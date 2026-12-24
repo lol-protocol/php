@@ -10,8 +10,8 @@ use App\Support\Web\ErrorPage;
 interface RetiradoDeAccessPolicy
 {
     /**
-     * @deprecated since 2026-11-12: the 404 has the design of the site (ErrorPage::page()), and a constant cannot draw it.
-     *             Kept as the bare body, which is still what ErrorPage::body(404, ErrorPage::NOT_FOUND) is.
+     * @deprecated since 2026-11-12: the 404 has the design of the site (ErrorPage::pagina()), and a constant cannot draw it.
+     *             Kept as the bare body, which is still what ErrorPage::cuerpo(404, ErrorPage::NO_ENCONTRADA) is.
      */
-    public const CUERPO_404 = '<h1>404 - ' . ErrorPage::NOT_FOUND . '</h1>';
+    public const CUERPO_404 = '<h1>404 - ' . ErrorPage::NO_ENCONTRADA . '</h1>';
 }

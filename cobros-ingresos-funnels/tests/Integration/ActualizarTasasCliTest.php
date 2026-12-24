@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
+use App\Tests\Apoyo\Comando;
 use PDO;
 
 /**
@@ -25,30 +26,6 @@ final class ActualizarTasasCliTest extends IntegracionTestCase
             @unlink($archivo);
         }
         parent::tearDown();
-    }
-
-    /**
-     * @param list<string> $argumentos
-     * @param array<string, string> $entorno variables que se suman a las del proceso actual
-     * @return array{codigo: int, salida: string, errores: string}
-     */
-    private function ejecutar(array $argumentos, array $entorno = []): array
-    {
-        $raiz = dirname(__DIR__, 2);
-        $proceso = proc_open(
-            [PHP_BINARY, $raiz . '/bin/actualizar_tasas.php', ...$argumentos],
-            [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
-            $tuberias,
-            $raiz,
-            array_merge(getenv(), $entorno)
-        );
-        self::assertIsResource($proceso);
-        $salida = (string) stream_get_contents($tuberias[1]);
-        $errores = (string) stream_get_contents($tuberias[2]);
-        fclose($tuberias[1]);
-        fclose($tuberias[2]);
-
-        return ['codigo' => proc_close($proceso), 'salida' => $salida, 'errores' => $errores];
     }
 
     private function archivo(string $nombre, string $contenido): string
@@ -91,7 +68,7 @@ final class ActualizarTasasCliTest extends IntegracionTestCase
 
     public function testAyudaExplicaElUsoYTerminaBien(): void
     {
-        $resultado = $this->ejecutar(['--ayuda']);
+        $resultado = Comando::ejecutar('actualizar_tasas', ['--ayuda']);
 
         self::assertSame(0, $resultado['codigo']);
         self::assertStringContainsString('Uso:', $resultado['salida']);
@@ -102,7 +79,7 @@ final class ActualizarTasasCliTest extends IntegracionTestCase
 
     public function testUnArgumentoDesconocidoTerminaConDosYMuestraElUso(): void
     {
-        $resultado = $this->ejecutar(['--simulat']);
+        $resultado = Comando::ejecutar('actualizar_tasas', ['--simulat']);
 
         self::assertSame(2, $resultado['codigo']);
         self::assertStringContainsString('Argumento desconocido: --simulat', $resultado['errores']);
@@ -111,7 +88,7 @@ final class ActualizarTasasCliTest extends IntegracionTestCase
 
     public function testUnArchivoQueNoExisteTerminaConUnoYLoDice(): void
     {
-        $resultado = $this->ejecutar(['--archivo=/no/existe/tasas.json']);
+        $resultado = Comando::ejecutar('actualizar_tasas', ['--archivo=/no/existe/tasas.json']);
 
         self::assertSame(1, $resultado['codigo']);
         self::assertStringContainsString('No se pudo leer el archivo /no/existe/tasas.json', $resultado['errores']);
@@ -123,7 +100,7 @@ final class ActualizarTasasCliTest extends IntegracionTestCase
         $antes = $this->monedasConFecha();
         $archivo = $this->archivo('tasas-roto-' . uniqid() . '.json', '<html>502 Bad Gateway</html>');
 
-        $resultado = $this->ejecutar(['--archivo=' . $archivo]);
+        $resultado = Comando::ejecutar('actualizar_tasas', ['--archivo=' . $archivo]);
 
         self::assertSame(1, $resultado['codigo']);
         self::assertStringContainsString('no es un JSON válido', $resultado['errores']);
@@ -132,7 +109,7 @@ final class ActualizarTasasCliTest extends IntegracionTestCase
 
     public function testUnaUrlQueNoEsHttpsSeRechazaSinSalirALaRed(): void
     {
-        $resultado = $this->ejecutar([], ['TASAS_URL' => 'http://ejemplo.com/tasas']);
+        $resultado = Comando::ejecutar('actualizar_tasas', [], ['TASAS_URL' => 'http://ejemplo.com/tasas']);
 
         self::assertSame(1, $resultado['codigo']);
         self::assertStringContainsString('tiene que ser https', $resultado['errores']);
@@ -143,7 +120,7 @@ final class ActualizarTasasCliTest extends IntegracionTestCase
         $antes = $this->monedasConFecha();
         $archivo = $this->fuenteCompleta('tasas-ok-' . uniqid() . '.json', ['EUR' => 0.8, 'CLP' => null, 'ARS' => 0]);
 
-        $resultado = $this->ejecutar(['--simular', '--archivo=' . $archivo]);
+        $resultado = Comando::ejecutar('actualizar_tasas', ['--simular', '--archivo=' . $archivo]);
 
         self::assertSame(0, $resultado['codigo']);
         self::assertStringContainsString('SIMULACIÓN: no se guardó nada.', $resultado['salida']);
@@ -158,7 +135,7 @@ final class ActualizarTasasCliTest extends IntegracionTestCase
     {
         $archivo = $this->fuenteCompleta('tasas-nombre-' . uniqid() . '.json');
 
-        $resultado = $this->ejecutar(['--simular', '--archivo=' . $archivo], ['TASAS_FUENTE' => 'Banco Central']);
+        $resultado = Comando::ejecutar('actualizar_tasas', ['--simular', '--archivo=' . $archivo], ['TASAS_FUENTE' => 'Banco Central']);
 
         self::assertStringContainsString('con las tasas de Banco Central', $resultado['salida']);
     }
@@ -167,7 +144,7 @@ final class ActualizarTasasCliTest extends IntegracionTestCase
     {
         $archivo = $this->fuenteCompleta('tasas-limpio-' . uniqid() . '.json');
 
-        $resultado = $this->ejecutar(['--simular', '--archivo=' . $archivo]);
+        $resultado = Comando::ejecutar('actualizar_tasas', ['--simular', '--archivo=' . $archivo]);
 
         self::assertSame(0, $resultado['codigo']);
         self::assertSame('', $resultado['errores'], 'cron no tiene por que mandar un mail si todo salio bien');

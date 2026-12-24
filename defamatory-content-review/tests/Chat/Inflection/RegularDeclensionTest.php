@@ -2,15 +2,15 @@
 
 namespace Tests\Chat\Inflection;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\Chat\Inflection\TopicInflector;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /** Declinación regular de los idiomas con casos (ver SuffixInflection y NordicInflection): formas que deben salir, y que lo generado nunca sobrepasa «revisión». */
 class RegularDeclensionTest extends TestCase
 {
+    use ReviewsChatLines;
     use AssertsInflectedForms;
 
     /** @return array<string,array{string,string,string,list<string>}> idioma, lema, tipo, formas que deben estar */
@@ -87,7 +87,7 @@ class RegularDeclensionTest extends TestCase
     #[DataProvider('lines')]
     public function testGeneratedFormsAreFoundButNeverBlock(string $language, string $line): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), $language)->review($line);
+        $result = self::reviewLine($line, $language);
 
         $this->assertContains($result->getDecision(), ['review', 'reject'], $line);
     }

@@ -21,6 +21,6 @@ class RetiradosTest extends TestCase
 
     public function testTheDeprecatedConstantIsStillTheBareBody(): void
     {
-        $this->assertSame(AccessPolicy::CUERPO_404, ErrorPage::body(404, ErrorPage::NOT_FOUND), 'the deprecated constant is still the bare body');
+        $this->assertSame(AccessPolicy::CUERPO_404, ErrorPage::cuerpo(404, ErrorPage::NO_ENCONTRADA), 'the deprecated constant is still the bare body');
     }
 }

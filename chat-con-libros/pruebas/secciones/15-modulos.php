@@ -7,7 +7,6 @@ declare(strict_types=1);
  */
 
 use ChatLibros\Busqueda\BuscadorDePasajes;
-use ChatLibros\Busqueda\Indice;
 use ChatLibros\Busqueda\PreparadorDeTerminos;
 use ChatLibros\Chat\RespuestasDeReglas;
 use ChatLibros\Estilo\ElectorDeOracion;
@@ -76,7 +75,7 @@ comprobar('XhtmlAPasajes: un título de capítulo de 200 caracteres también abr
 comprobar('XhtmlAPasajes: una línea del índice impreso no es un pasaje; un párrafo con un enlace, sí', $delXhtml('<ul><li><a href="#c1">I. La carta</a></li></ul><p>Ve a <a href="#c1">la carta</a>.</p><p><a href="https://ejemplo.org">ejemplo</a></p>') === ['|Ve a la carta.', '|ejemplo']);
 comprobar('XhtmlAPasajes: sin guiones opcionales ni lo oculto', $delXhtml('<p hidden="hidden">no</p><p>caza&shy;dor</p>') === ['|cazador']);
 comprobar('TextoPlano: sin la furigana ni las notas de Aozora Bunko, y los títulos chinos entre 《》 se quedan',
-    array_column(TextoPlano::leer("漢字《かんじ》を、｜山田《やまだ》さん［＃７字下げ］が。\n\n他读《红楼梦》。")->pasajes, 'texto') === ['漢字を、山田さんが。', '他读《红楼梦》。']);
+    array_column(TextoPlano::leer("漢字《かんじ》を、｜山田《やまだ》さん［＃７字下げ］が。\n\n他读《红楼梦》。\n\n坊《《ぼつ》ちやん")->pasajes, 'texto') === ['漢字を、山田さんが。', '他读《红楼梦》。', '坊《《ぼつ》ちやん']);
 
 // Búsqueda y conversación: PreparadorDeTerminos, BuscadorDePasajes, RespuestasDeReglas
 $libroDePrueba = TextoPlano::leer("Título: Prueba\nAutor: Ana\n\n# Uno\n\nEl relojero abrió la tienda.\n\n# Dos\n\nLa carta llegó por la noche.");

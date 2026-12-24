@@ -1,10 +1,10 @@
 // Plantilla `chaqueta`: prendas abiertas del torso (chaquetas, levitas, abrigos). Lee `largo`, `manga`, `solapa`,
 // `botones`, `cintura`, `holgura`, `vuelo`, `abertura` y los ribetes y bordados.
-import { suavizar, poligono } from '../../nucleo/trazos.js';
+import { poligono, suavizar } from '../../nucleo/trazos.js';
 import { lerp } from '../../nucleo/numeros.js';
-import { oscurecer, aclarar } from '../../nucleo/color.js';
+import { aclarar, oscurecer } from '../../nucleo/color.js';
 import { yLargo } from './medidas.js';
-import { boton, linea, parte, pliegues, relleno } from './formas.js';
+import { boton, cinta, linea, parte, pliegues, relleno } from './formas.js';
 import { perfilVestido } from './torso.js';
 import { mangas } from './mangas.js';
 import { adornosTorso } from './adornos.js';
@@ -15,7 +15,7 @@ function detallesDeFrente(M, p, k, per, gapA, gapB) {
   const prof = per.perfil;
   const det = [];
   if (p.ribete !== false && k.ribete) {
-    for (const s of [1, -1]) det.push(linea(`M${cx + s * gapA} ${y.hombro}L${cx + s * gapB} ${per.yBajo - 1}`, k.ribete, Math.max(2, H * 0.005), 1, { cap: 'butt' }));
+    for (const s of [1, -1]) det.push(cinta(`M${cx + s * gapA} ${y.hombro}L${cx + s * gapB} ${per.yBajo - 1}`, k.ribete, Math.max(2, H * 0.005)));
   }
   if (p.botones) {
     for (let i = 0; i < p.botones; i++) {

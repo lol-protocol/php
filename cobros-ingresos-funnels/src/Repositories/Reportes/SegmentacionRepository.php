@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories\Reportes;
 
-use App\Nucleo\Database;
-use PDO;
+use App\Repositories\Consultas;
 
 /**
  * Segmentacion de clientes por facturacion (pais/ciudad/idioma/genero/edad) y
@@ -14,12 +13,7 @@ use PDO;
  */
 final class SegmentacionRepository
 {
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
+    use Consultas;
 
     /**
      * Las cinco segmentaciones del Dashboard (pais, ciudad, idioma, genero y

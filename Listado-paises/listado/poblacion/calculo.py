@@ -16,13 +16,12 @@ def calcular(filas, puntos, natal, ajustes):
     detalle, sin_datos, incompletas = [], [], []
     for fila in filas:
         codigo = fila["codigo"]
+        fila["poblacion_historica_acumulada"] = ""
         if codigo not in puntos:
             sin_datos.append(codigo)
-            fila["poblacion_historica_acumulada"] = ""
             continue
         if puntos[codigo][-1][0] < ANIO_MINIMO_SERIE:
             incompletas.append(codigo)
-            fila["poblacion_historica_acumulada"] = ""
             continue
         nat = natal.get(codigo, {})
         central = nacimientos(puntos[codigo], nat)

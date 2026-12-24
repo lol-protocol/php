@@ -3,6 +3,7 @@
 namespace DefamatoryContentReview\Chat\Inflection\Languages;
 
 use DefamatoryContentReview\Chat\Inflection\SuffixInflection;
+use DefamatoryContentReview\Chat\Inflection\Support\Endings;
 
 /**
  * Formas regulares del búlgaro: plural y artículo pospuesto («идиот» → «идиоти», «идиотът»,
@@ -27,7 +28,7 @@ final class BulgarianInflection extends SuffixInflection
         $forms = ['а', 'о', 'и', 'ия', 'ият', 'ата', 'ото', 'ите'];
 
         return [
-            '/^(.+)ен$/u' => [...array_map(fn(string $e): string => 'ен' . $e, $forms), ...array_map(fn(string $e): string => 'н' . $e, $forms)], // тъжен → тъжна; ален → алена
+            '/^(.+)ен$/u' => [...Endings::on('ен', $forms), ...Endings::on('н', $forms)], // тъжен → тъжна; ален → алена
             '/^(.+ск)и$/u' => $forms, // американски → американска, американско, американския
             '/^(.+[^аеиоуъяю])$/u' => $forms,
         ];

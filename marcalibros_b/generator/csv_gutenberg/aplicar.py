@@ -4,14 +4,15 @@ import re
 
 import yaml
 
+from nucleo.piezas import id_de_pieza, recorrer, recorrer_autores
+
 from .lista import ESTADOS, TAXONOMIA
 
 
 def validar_filas(todas, config):
     """Errores de las filas rellenadas (las que tienen `estado`), con su número de fila en el CSV."""
-    piezas = {f"{m['id']}-{a['id']}-{v:02d}" for m in config["movimientos"] for a in m["autores"]
-              for v in range(1, len(a.get("obras", [])) + 1)}
-    autores = {f"{m['id']}/{a['id']}" for m in config["movimientos"] for a in m["autores"]}
+    piezas = {id_de_pieza(m["id"], a["id"], v) for m, a, v in recorrer(config)}
+    autores = {f"{m['id']}/{a['id']}" for m, a in recorrer_autores(config)}
     errores = []
     for n, f in enumerate(todas, 2):  # la fila 1 es la cabecera
         if not f["estado"].strip():
@@ -45,7 +46,7 @@ def aplicar_texto(texto, cambios):
         elif re.match(r"^    - id: ", linea):
             v += 1
         sangria = "      " if linea.startswith("    gutenberg_autor:") else "        " if linea.startswith("      gutenberg:") else None
-        clave = f"{mov}/{autor}" if linea.startswith("    gutenberg_autor:") else f"{mov}-{autor}-{v:02d}"
+        clave = f"{mov}/{autor}" if linea.startswith("    gutenberg_autor:") else id_de_pieza(mov, autor, v)
         salida.append(linea)
         if sangria and clave in cambios and linea.rstrip().endswith(":"):
             estado, ident = cambios[clave]

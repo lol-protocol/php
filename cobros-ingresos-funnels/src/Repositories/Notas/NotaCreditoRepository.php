@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories\Notas;
 
+use App\Repositories\Consultas;
 use App\Dominio\Dinero;
-use App\Nucleo\Database;
-use PDO;
 
 /**
  * Notas de credito (devoluciones). Se emiten al anular una boleta que ya
@@ -21,15 +20,10 @@ use PDO;
  */
 final class NotaCreditoRepository
 {
+    use Consultas;
+
     /** Los filtros de la pantalla de notas; el primero es el que se ve si no se pide otro. */
     public const ESTADOS = ['pendientes' => 'Pendientes de devolver', 'devueltas' => 'Ya devueltas', 'todas' => 'Todas'];
-
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
 
     /**
      * Emite una nota de credito. Devuelve el id creado.
@@ -44,51 +38,46 @@ final class NotaCreditoRepository
      */
     public function crear(array $datos): int
     {
-        $stmt = $this->db->prepare(
+        return (int) $this->valor(
             'INSERT INTO notas_credito (boleta_id, cliente_id, monto, moneda_codigo, fecha, motivo, tasa_a_usd)
              VALUES (:boleta_id, :cliente_id, :monto, :moneda_codigo, :fecha, :motivo,
                      (SELECT round(SUM(p.monto * p.tasa_a_usd) / SUM(p.monto), 12)
                       FROM pagos p
                       WHERE p.boleta_id = :boleta_id_pagos AND p.moneda_codigo = :moneda_pagos AND NOT p.anulada))
-             RETURNING id'
+             RETURNING id',
+            [
+                ':boleta_id' => $datos['boleta_id'],
+                ':cliente_id' => $datos['cliente_id'],
+                ':monto' => Dinero::paraLaBase($datos['monto']),
+                ':moneda_codigo' => $datos['moneda_codigo'],
+                ':fecha' => $datos['fecha'],
+                ':motivo' => $datos['motivo'],
+                ':boleta_id_pagos' => $datos['boleta_id'],
+                ':moneda_pagos' => $datos['moneda_codigo'],
+            ]
         );
-        $stmt->execute([
-            ':boleta_id' => $datos['boleta_id'],
-            ':cliente_id' => $datos['cliente_id'],
-            ':monto' => Dinero::paraLaBase($datos['monto']),
-            ':moneda_codigo' => $datos['moneda_codigo'],
-            ':fecha' => $datos['fecha'],
-            ':motivo' => $datos['motivo'],
-            ':boleta_id_pagos' => $datos['boleta_id'],
-            ':moneda_pagos' => $datos['moneda_codigo'],
-        ]);
-        return (int) $stmt->fetchColumn();
     }
 
     /** Todas las notas de credito de un cliente (para su ficha), mas recientes primero. */
     public function porCliente(int $clienteId): array
     {
-        $stmt = $this->db->prepare(
+        return $this->filas(
             'SELECT id, boleta_id, monto, moneda_codigo, fecha, motivo, fecha_devolucion
              FROM notas_credito WHERE cliente_id = :id
-             ORDER BY fecha DESC, id DESC'
+             ORDER BY fecha DESC, id DESC',
+            [':id' => $clienteId]
         );
-        $stmt->execute([':id' => $clienteId]);
-        return $stmt->fetchAll();
     }
 
     public function porId(int $id): ?array
     {
-        $stmt = $this->db->prepare(
+        return $this->fila(
             'SELECT n.id, n.boleta_id, n.cliente_id, c.nombre AS cliente, n.monto, n.moneda_codigo,
                     n.fecha, n.motivo, n.fecha_devolucion
              FROM notas_credito n JOIN clientes c ON c.id = n.cliente_id
-             WHERE n.id = :id'
+             WHERE n.id = :id',
+            [':id' => $id]
         );
-        $stmt->execute([':id' => $id]);
-        $fila = $stmt->fetch();
-
-        return $fila === false ? null : $fila;
     }
 
     /**
@@ -101,13 +90,11 @@ final class NotaCreditoRepository
      */
     public function registrarDevolucionSiEstabaPendiente(int $id, string $fecha): bool
     {
-        $stmt = $this->db->prepare(
+        return $this->valor(
             'UPDATE notas_credito SET fecha_devolucion = :fecha
              WHERE id = :id AND fecha_devolucion IS NULL
-             RETURNING id'
-        );
-        $stmt->execute([':id' => $id, ':fecha' => $fecha]);
-
-        return $stmt->fetchColumn() !== false;
+             RETURNING id',
+            [':id' => $id, ':fecha' => $fecha]
+        ) !== null;
     }
 }

@@ -2,16 +2,18 @@
 
 namespace Tests\Chat\Inflection;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\Chat\Inflection\FormSeverity;
 use DefamatoryContentReview\Chat\Inflection\TopicInflector;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /** El plural y el femenino no ofenden lo mismo que la forma base: `by` le da a cada forma su severidad. */
 class AsymmetricFormsTest extends TestCase
 {
+    use ReviewsChatLines;
+
     private const TAGS = [
         'sg', 'pl', 'm', 'f', 'm.sg', 'm.pl', 'f.sg', 'f.pl', 'verb', 'infl',
         'dim', 'dim.sg', 'dim.pl', 'dim.m', 'dim.f', 'dim.m.sg', 'dim.m.pl', 'dim.f.sg', 'dim.f.pl',
@@ -66,7 +68,7 @@ class AsymmetricFormsTest extends TestCase
     #[DataProvider('spanishLines')]
     public function testSpanishGenderAndNumber(string $line, string $decision): void
     {
-        $this->assertSame($decision, ChatLineReviewer::create(Paths::config(), 'spa')->review($line)->getDecision(), $line);
+        $this->assertDecision($decision, $line);
     }
 
     public function testFormsAndByAreWellFormedInEveryConfigFile(): void

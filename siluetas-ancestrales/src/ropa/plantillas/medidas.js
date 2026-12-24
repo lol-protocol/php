@@ -1,6 +1,6 @@
 // Medidas del cuerpo vestido: a qué altura llega cada largo y qué ancho tiene un perfil a cierta altura.
 
-import { lerp } from '../../nucleo/numeros.js';
+import { interpolar, lerp } from '../../nucleo/numeros.js';
 
 export function yLargo(M, largo) {
   const { y, H } = M;
@@ -21,13 +21,4 @@ export function yLargo(M, largo) {
 }
 
 /** Semiancho de un perfil (lista [x, y] de la mitad derecha) a la altura yy. */
-export function anchoEn(pts, yy) {
-  if (yy <= pts[0][1]) return pts[0][0];
-  for (let i = 1; i < pts.length; i++) {
-    if (yy <= pts[i][1]) {
-      const dy = pts[i][1] - pts[i - 1][1] || 1;
-      return lerp(pts[i - 1][0], pts[i][0], (yy - pts[i - 1][1]) / dy);
-    }
-  }
-  return pts[pts.length - 1][0];
-}
+export const anchoEn = (pts, yy) => interpolar(pts, yy, 1, 0);

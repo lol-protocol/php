@@ -13,8 +13,8 @@ use ChatLibros\Texto\Normalizador;
  * el idioma en que está escrito, o una colección de varios libros (por ejemplo, la obra de un autor)
  * que se consulta como uno solo.
  *
- * Formato que se espera (ver README.md); el archivo puede estar en UTF-8, Windows-1252 o UTF-16
- * (ver Normalizador::aUtf8):
+ * Formato que se espera (ver README.md); el archivo puede estar en UTF-8, UTF-16, Windows-1252 o en las de los libros viejos
+ * en ruso, chino y japonés (ver Normalizador::aUtf8):
  *   - «Título:» y «Autor:» (o «Title:», «Titre:», «Titel:», «标题：»…, en cualquier idioma con perfil) en
  *     cualquier línea; si faltan, se usan valores genéricos en el idioma del libro.
  *   - «Idioma: fr» (opcional) dice el idioma; si falta, se detecta por el texto.

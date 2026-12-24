@@ -309,3 +309,35 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	namespaces y los `use`; ninguna clase cambia de nombre ni de contenido.
 - 🧪 `TextoVisibleTest` y `ReadmeNombraLoQueHayTest` miran también las carpetas nuevas, y otra prueba exige que el README nombre cada clase
 	bajo la suya.
+
+## Referencias que quedaron viejas (23-dic-2026)
+- 🐛 `bin/pagos_futuros.php` era el único comando que ignoraba `--ayuda` y los argumentos mal escritos.
+- 📝 El comando de `02-PENDIENTES.md` no veía `src/Repositories/*/`; `00-CONTEXTO_IA.md` decía que fusionar lo decide la
+  persona y le faltaban operaciones; el árbol del README repetía `Anulable` y `NotaCreditoRepository`.
+
+## La guía del primer despliegue (23-dic-2026)
+- 🐛 C1 · `00-LEEME.md` · faltaban crear la base y su usuario y el `.env`: pasos 6 y 7 nuevos (la comprobación del acceso
+  pasa a ser el paso 9).
+- 🐛 C2 · `00-LEEME.md` · mandaba respaldar antes de migrar, y en una base nueva `respaldar.php` termina con error.
+- 🐛 C3 · `deploy/desplegar-vps.sh` · los pasos que imprime al terminar aclaran lo mismo.
+- 📝 C4 · `README.md` · «Requisitos» nombra `mbstring`, `ctype` y el cliente `pg_dump`.
+
+
+## Vigesimoprimera pasada (24-dic-2026): documentación fuera del código
+- 📝 `ReglasDePago` (138 → 94): el porqué de cada regla (por qué un pago de una boleta anulada queda congelado, por qué el saldo se compara en
+	milésimas, por qué al editar se suma el monto viejo) pasa a `docs/REGLAS-DE-PAGO.md`, con el texto original completo. En el código queda
+	un resumen de una línea por método y la ruta al documento. El código no cambia.
+
+## Documentación de `Dinero` fuera del código (24-dic-2026)
+- 📝 `Dinero` (115 → 77): el porqué de cada regla de montos (el centavo que cuenta como cero, por qué `deTexto()` rechaza la coma y los tres
+	decimales justos, por qué se compara en milésimas, por qué `paraLaBase()` escribe el texto) pasa a `docs/DINERO.md`, con el texto
+	original completo. En el código queda un resumen por método; el `@deprecated` de `centavos()` se queda donde estaba. El código no cambia.
+
+## Repositorios sin código repetido (24-dic-2026)
+- ♻️ Trait nuevo `Consultas` (`src/Repositories/Consultas.php`): la conexión y `ejecutar()`, `filas()`, `fila()` y `valor()`. Lo usan 28
+	repositorios, que abrían la conexión con el mismo constructor y escribían a mano `prepare()` + `execute()` + `fetch*()`. El SQL sigue
+	entero en cada uno. Las consultas que necesitan un parámetro con tipo o repiten la misma sentencia siguen usando `$this->db`.
+- ♻️ `bloquear()` (el `SELECT … FOR UPDATE`) era igual en `BoletaRepository` y `PagoRepository`: pasa a `Anulable`, que ya sabía la tabla.
+- ♻️ `Validacion::errorDeCamposYMonto()`: el chequeo de campos vacíos y decimales de la moneda, igual en `ReglasDeBoleta` y `ReglasDePago`.
+- 🧪 `ConsultasTest`: qué devuelve cada forma de leer con filas, sin ninguna, con un cero y con un `NULL`.
+- ✋ No se juntaron los controladores ni las operaciones de boletas y pagos: se parecen, pero cada uno valida cosas distintas bajo candado.

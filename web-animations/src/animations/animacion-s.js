@@ -1,17 +1,12 @@
-const container = document.getElementById('dominoContainer');
+const container = requireElement('#dominoContainer');
 
-if (!container) {
-    console.error('Domino container not found');
-    throw new Error('Animation setup failed: #dominoContainer not found');
-}
-
-const COUNT = 10;
+const DOMINO_COUNT = 10;
 
 function buildDominoes() {
     container.innerHTML = '';
-    for (let i = 0; i < COUNT; i++) {
+    for (let i = 0; i < DOMINO_COUNT; i++) {
         const domino = createDiv('domino fall');
-        domino.style.animationDelay = generateCascadeDelay(i, COUNT, 0.15);
+        domino.style.animationDelay = generateCascadeDelay(i, 0.15);
         container.appendChild(domino);
     }
 }

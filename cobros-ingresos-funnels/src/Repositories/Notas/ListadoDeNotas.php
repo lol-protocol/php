@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Repositories\Notas;
 
-use App\Nucleo\Database;
+use App\Repositories\Consultas;
 use App\Vista\Paginacion;
 use Generator;
-use PDO;
 
 /**
  * El listado de notas de credito de la pantalla (`?page=notas`) y su descarga CSV (`?page=notas-csv`): los dos salen de
@@ -19,12 +18,7 @@ use PDO;
  */
 final class ListadoDeNotas
 {
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
+    use Consultas;
 
     /**
      * Una pagina de notas segun su estado: 'pendientes' (la devolucion todavia no

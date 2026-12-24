@@ -18,4 +18,11 @@ module.exports = async function calculoCorriente({ pagina, paso, llenar, filas }
   assert.equal(f[0][0], 'Sol');
   assert.equal(f[0][1], '♒ Acuario');
   assert.equal(await pagina.isHidden('#error'), true);
+
+  paso('el nombre de un astro abre su ficha en 3D en otra pestaña, y el cálculo sigue aquí');
+  const [visor] = await Promise.all([pagina.waitForEvent('popup'), pagina.click('#cuerpos a:text-is("Marte")')]);
+  await visor.waitForSelector('#ficha h2:text-is("Marte")');
+  assert.match(visor.url(), /\/astros-3d\/index\.html#marte$/);
+  await visor.close();
+  assert.equal(await pagina.isVisible('#resultado'), true);
 };

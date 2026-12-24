@@ -18,7 +18,7 @@ Trae un **catálogo grande de ropa** organizado por región, época, sexo y clas
 
 ## Uso rápido
 
-Requiere Node 22 o más (el módulo `node:test` con patrones de archivo). No hay nada que instalar.
+Requiere Node 22 o más (el módulo `node:test` con patrones de archivo). Aparte de Node, no hay nada que instalar. Ubuntu 26.04 trae Node 22 (`sudo apt install nodejs`); el `apt` de Ubuntu 24.04 trae Node 18, que genera los SVG pero no corre las pruebas: ahí instala la 22 con [nvm](https://github.com/nvm-sh/nvm) (`nvm install 22`).
 
 ```bash
 cd siluetas-ancestrales
@@ -34,7 +34,7 @@ node bin/exportar.js huaso.svg huaso.png --ancho 1200       # PNG (fondo transpa
 node bin/exportar.js huaso.svg huaso.pdf --fondo '#efe9dd'   # PDF de una página, del tamaño de la figura
 ```
 
-`bin/exportar.js` convierte cualquier SVG de la biblioteca (una persona o un árbol de ascendencia) a PNG o PDF sin dependencias de npm: busca el navegador en la variable `CHROMIUM`, en `/opt/pw-browsers` o en el `PATH` (`chromium`, `google-chrome`). `--ancho` (50 a 8000 px, 900 por defecto) fija el ancho del PNG; el alto sale del `viewBox`.
+`bin/exportar.js` convierte cualquier SVG de la biblioteca (una persona o un árbol de ascendencia) a PNG o PDF sin dependencias de npm: busca el navegador en la variable `CHROMIUM`, en `/opt/pw-browsers` o en el `PATH` (`chromium`, `google-chrome`). `--ancho` (50 a 8000 px, 900 por defecto) fija el ancho del PNG; el alto sale del `viewBox`. Lo intermedio va en una carpeta temporal junto al archivo de salida. En Ubuntu, el paquete `chromium` es un snap que solo ve tu carpeta personal (sin carpetas ocultas): deja ahí la salida, o usa Google Chrome.
 
 La **galería** (`galeria.html`) se abre directo desde el disco: elige región y atuendo, edad, complexión, postura, piel, nivel de detalle y fondo, genera ropa nueva y descarga el SVG o un PNG al doble de tamaño. Usa `dist/siluetas-ancestrales.js`, el mismo código empaquetado en un solo archivo. Tiene enlace para saltar a la figura, etiquetas en todos los campos, tema claro y oscuro con contraste de al menos 4,5 a 1 (una prueba lo comprueba) y anuncia la descripción de cada persona.
 
@@ -106,7 +106,7 @@ Todo sale de `src/index.js` (y, empaquetado, de `window.SiluetasAncestrales` en 
 | `sexo` (`f`/`m`), `edad` (2–100), `corpulencia` (`delgada`, `media`, `robusta`, `corpulenta` o un número), `altura` (cm), `postura` (`firme`, `relajada`, `abierta`) | cuerpo; los niños tienen otras proporciones |
 | `piel`, `cabello` | id del catálogo o `#rrggbb` |
 | `barba`, `peinado`, `tocado`, `calzado` | ids para forzarlos |
-| `paleta` | `{A,B,C,D}`: principal, secundario, ribete y detalle de todo el atuendo |
+| `paleta` | `{A,B,C,D}`: principal, secundario, ribete y detalle de todo el atuendo; las letras que falten salen del atuendo |
 | `variacion` | 0 a 1: cuánto se varían holguras, vuelos y pliegues respecto al catálogo |
 | `detalle` | `minimo` (plano, sin degradados ni sombras), `medio` (degradados y sombras proyectadas), `alto` (más contraste y luz) |
 | `rasgos` | `true` insinúa ojos, cejas, nariz y boca |
@@ -223,6 +223,7 @@ Cada tipo de archivo vive en su carpeta:
 | `bin/` | los programas de línea de comandos | sí |
 | `pruebas/` | las pruebas (`node --test`) | sí |
 | `docs/` | guías y propuestas | sí |
+| `despliegue/` | el script que publica la galería en un VPS (simula por defecto; ver [`00-LEEME.md`](00-LEEME.md)) | sí |
 | `galeria.html`, `prendas.html` | las páginas, que cargan `dist/` desde el disco | sí |
 | `manifiesto.tsv` | el inventario de archivos, que escribe el script común del repo | no: se regenera |
 

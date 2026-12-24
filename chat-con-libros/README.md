@@ -45,8 +45,9 @@ con IA: no gastan una llamada.
 ## Formato del libro
 
 Un archivo de texto. Lo normal es UTF-8, pero también se leen solos los de **Windows-1252** (Latin-1,
-lo común en libros viejos) y **UTF-16** (el «Unicode» del Bloc de notas): se detecta la codificación y
-no hace falta convertir nada. Así:
+lo común en libros viejos), los de **UTF-16** (el «Unicode» del Bloc de notas) y los viejos en ruso (Windows-1251, KOI8-R,
+CP866), chino (GBK/GB18030, Big5) y japonés (Shift_JIS, EUC-JP): se detecta la codificación y no hace falta convertir nada.
+Con menos de unas cien letras puede equivocarse; entonces, guárdalo como UTF-8. Así:
 
 ```text
 Título: Las horas de Tomás
@@ -382,7 +383,8 @@ libro no responde para ver si el chat calla (`php bin/generar-preguntas.php libr
 6. **Libros largos** (`src/Busqueda/AjustesDeBusqueda.php`, `src/Libros/Ventanas.php`): ver «Libros largos».
 7. **Respuesta** (`src/Chat/Conversador.php`, `src/Chat/Dialogo.php`): si el puntaje de un pasaje pasa el
    umbral de 0,10, se cita (hasta dos; con IA, hasta cuatro se le dan al modelo). Si ninguno lo
-   pasa, o si el libro conoce menos del 40 % de las palabras de la pregunta, se dice que el libro no habla de eso.
+   pasa, o si el libro conoce menos del 40 % de las palabras de la pregunta (o la mitad, y solo las dice de paso), se
+   dice que el libro no habla de eso.
 8. **Redacción con IA** (`src/Ia/GeneradorClaude.php`): solo en el modo con IA.
 
 Antes de todo eso, `src/Libros/Biblioteca.php` decide qué libros hay (los `.txt` y `.epub` de `datos/estaticos/ejemplos/`

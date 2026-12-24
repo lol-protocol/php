@@ -1,4 +1,6 @@
 """El almacén de subidas: ids aleatorios, cuotas, propiedad y concurrencia."""
+from concurrent.futures import ThreadPoolExecutor
+
 from modelo import almacen
 import editor
 import pytest
@@ -36,10 +38,7 @@ def test_cuota_de_bytes(tmp_path, monkeypatch):
         a.guardar("u1", bytes_de_imagen(foto_de_prueba(), "JPEG"))
 
 
-def test_subidas_concurrentes_respetan_la_cuota(tmp_path, monkeypatch):
-    from concurrent.futures import ThreadPoolExecutor
-    a = editor.AlmacenSubidas(tmp_path)
-    monkeypatch.setattr(subidas, "CUOTA_IMAGENES", 3)
+def _ocho_subidas_a_la_vez_respetan_la_cuota_de_3(a):
     datos = bytes_de_imagen(foto_de_prueba(), "JPEG")
 
     def subir(_):
@@ -50,22 +49,18 @@ def test_subidas_concurrentes_respetan_la_cuota(tmp_path, monkeypatch):
     with ThreadPoolExecutor(8) as ex:
         ok = [r for r in ex.map(subir, range(8)) if r]
     assert len(ok) == 3 and a.uso("u1")[0] == 3
+
+
+def test_subidas_concurrentes_respetan_la_cuota(tmp_path, monkeypatch):
+    a = editor.AlmacenSubidas(tmp_path)
+    monkeypatch.setattr(subidas, "CUOTA_IMAGENES", 3)
+    _ocho_subidas_a_la_vez_respetan_la_cuota_de_3(a)
 
 
 def test_la_cuota_aguanta_sin_flock_ni_msvcrt(tmp_path, monkeypatch):
     # sistema sin bloqueo de archivos (o import fallido): sigue habiendo exclusión entre hilos
-    from concurrent.futures import ThreadPoolExecutor
     monkeypatch.setattr(almacen, "fcntl", None)
     monkeypatch.setattr(almacen, "msvcrt", None)
     monkeypatch.setattr(subidas, "CUOTA_IMAGENES", 3)
     a = editor.AlmacenSubidas(tmp_path)
-    datos = bytes_de_imagen(foto_de_prueba(), "JPEG")
-
-    def subir(_):
-        try:
-            return a.guardar("u1", datos)
-        except editor.ErrorEditor:
-            return None
-    with ThreadPoolExecutor(8) as ex:
-        ok = [r for r in ex.map(subir, range(8)) if r]
-    assert len(ok) == 3 and a.uso("u1")[0] == 3
+    _ocho_subidas_a_la_vez_respetan_la_cuota_de_3(a)

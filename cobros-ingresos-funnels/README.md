@@ -102,9 +102,9 @@ Pequeño sistema en PHP (sin framework) para analizar:
 
 ## Requisitos
 
-- PHP >= 8.3 con `pdo_pgsql` (la CI corre en 8.3, el mínimo, y en 8.4 y 8.5; PHP 8.2
+- PHP >= 8.3 con `pdo_pgsql`, `mbstring` y `ctype` (la CI corre en 8.3, el mínimo, y en 8.4 y 8.5; PHP 8.2
   deja de recibir parches de seguridad el 31 de diciembre de 2026)
-- PostgreSQL (cualquier versión reciente)
+- PostgreSQL (cualquier versión reciente); para los respaldos, también su cliente (`pg_dump` y `pg_restore`)
 - Composer
 
 ## Instalación
@@ -714,7 +714,9 @@ src/
                         Boletas/    BoletaRepository (guardar, leer, anular) y ListadoDeBoletas (el listado de
                                     Cobros y su CSV)
                         Pagos/      PagoRepository y ListadoDePagos (el listado por período y cliente y su CSV)
-                        Notas/      NotaCreditoRepository y ListadoDeNotas (el listado por estado y su CSV)
+                        Notas/      NotaCreditoRepository (las devoluciones que se emiten al anular una boleta ya
+                                    cobrada; anotar que se devolvió es un UPDATE que solo pasa si seguía
+                                    pendiente) y ListadoDeNotas (el listado por estado y su CSV)
                         Clientes/   ClienteRepository, SelectoresDeCliente (los desplegables de alta),
                                     RangoDeEdadDeCliente (corregirlo a mano), AnonimizacionRepository
                                     (anonimizar y anotarlo), AuditoriaAnonimizada (saca y devuelve el nombre en la
@@ -735,8 +737,11 @@ src/
                         Catalogos/  MonedaRepository, PaisRepository y HistorialDeTasasRepository
                         Auditoria/  AuditoriaRepository (el `auditar()` que usan todos) e HistorialDeAuditoria (la
                                     pantalla, paginada por cursor)
-                      Sueltos quedan los dos traits que comparten varias: Anulable y ConsultasEnRango (prepare +
-                      execute con `:desde`/`:hasta` + fetch de las consultas por período).
+                      Sueltos quedan los tres traits que comparten varias: Consultas (la conexión y `filas()`, `fila()`,
+                      `valor()` y `ejecutar()`: preparar, ejecutar y leer una consulta con parámetros), ConsultasEnRango
+                      (lo mismo para las consultas por período, con `:desde`/`:hasta`) y Anulable (el candado de la fila,
+                      `bloquear()`, y el soft-delete de boletas y pagos: un único UPDATE ... WHERE NOT anulada que devuelve si fue esa llamada la que anuló;
+                      chequear antes en PHP dejaba pasar dos anulaciones simultáneas), testeado
   Respaldo/             RespaldoDeLaBase: el pg_dump con comprobación y rotación
                         (bin/respaldar.php), testeado con pg_dump de verdad; la parte de
                         los programas (ClienteDePostgres: pg_dump y pg_restore --list, con
@@ -761,21 +766,8 @@ src/
                         ReexpresionDeTasas, que vuelve a expresar con la primera tasa real las
                         filas grabadas con la de ejemplo);
                         todo testeado sin salir a la red
-  Repositories/Anulable.php  trait con el soft-delete que comparten
-                        BoletaRepository y PagoRepository: un unico
-                        UPDATE ... SET anulada = TRUE WHERE id = :id AND NOT
-                        anulada, que devuelve si fue esa llamada la que anulo
-                        (chequear antes en PHP dejaba pasar dos anulaciones
-                        simultaneas), testeado
-  Repositories/Notas/NotaCreditoRepository.php  devoluciones emitidas al anular
-                        una boleta ya cobrada (lo que sale de ellas para los reportes, su total por
-                        rango/mes en USD para netear los cobros y lo que falta devolver, está en
-                        DevolucionesEnReportes);
-                        el registro de la
-                        devolución (un UPDATE que solo pasa si seguía pendiente,
-                        como la anulación)
-  Nucleo/Argumentos.php       los argumentos de los comandos de bin/ que borran o cambian datos (migrar,
-                        purgar, recrear, tasas): lo que no se entiende termina con error sin hacer nada
+  Nucleo/Argumentos.php       los argumentos de los comandos de bin/: lo que no se entiende termina con error
+                        sin hacer nada
   Nucleo/Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona
                         horaria para PHP y Postgres) y transaccion(), anidable
   Nucleo/Transaccion.php      correr una operación en una transacción o, si ya hay una abierta, en un
@@ -826,13 +818,14 @@ src/
                         la redirección (?creada=ID, ?creado=ID...), testeado
   Vista/View.php, Vista/funciones_de_vista.php   (los helpers que usan las vistas:
                         e(), la única forma de escapar HTML en una vista —EscapadoDeLasVistasTest
-                        falla si vuelve htmlspecialchars()—, tarjeta_kpi() y etiqueta_de_mes();
+                        falla si vuelve htmlspecialchars()—, tarjeta_kpi(), fila_vacia() y etiqueta_de_mes();
                         el resto, por tema en Vista/funciones/: dinero.php, variaciones.php,
                         enlaces.php y graficos.php; composer los carga todos, en `autoload.files`)
   Dominio/EstadoBoleta.php      calculo puro de saldo/estado de una boleta (testeado)
   Dominio/Dinero.php            montos en milésimas enteras, para compararlos sin el ruido de
                         la coma flotante, y el monto de un texto de formulario
-                        (solo digitos y punto decimal) (testeado)
+                        (solo digitos y punto decimal) (testeado); el porqué de cada regla de
+                        montos está en [`docs/DINERO.md`](docs/DINERO.md)
   Dominio/MayoriaDeEdad.php     la regla de que no se admiten clientes que no hayan cumplido
                         la edad de mayoría de su país (años cumplidos, como age()
                         de Postgres) y el tope del campo de fecha de nacimiento del
@@ -848,7 +841,8 @@ src/
                         monto no pase del saldo, que la fecha cuadre, los campos
                         del formulario...) como funciones puras que comparten el
                         alta y la edición; los controllers solo deciden qué hacer
-                        con el resultado, testeado sin HTTP ni base
+                        con el resultado, testeado sin HTTP ni base; el porqué de cada regla
+                        de pago está en [`docs/REGLAS-DE-PAGO.md`](docs/REGLAS-DE-PAGO.md)
   Dominio/Validacion.php         chequeos repetidos entre formularios: campos
                         obligatorios vacios, largos maximos de los textos,
                         formato de email, fechas que existen y mensaje de
@@ -913,7 +907,7 @@ views/                  plantillas PHP: una carpeta por sección o entidad (dash
                         boletas, cobranza, flujo, pagos, notas, clientes, funnel, cohortes, tasas, auditoria) y en
                         ella una por pantalla, con el mismo nombre para lo mismo:
                         listado, alta, edicion y anulacion (boletas y pagos; los
-                        clientes tienen listado, alta y ficha; las notas, listado
+                        clientes tienen listado, alta, ficha, anonimizar y rango; las notas, listado
                         y devolucion). Con partials
                         compartidos: _filtro_fechas.php (el período y el rango
                         Desde/Hasta de las cinco pantallas con filtro),
@@ -932,6 +926,8 @@ views/                  plantillas PHP: una carpeta por sección o entidad (dash
                         una pantalla);
                         el funnel tiene además el suyo, funnel/_tabla_dimension.php
 tests/
+  Apoyo/                lo que comparten las pruebas: Comando (corre uno de bin/ en otro
+                        proceso) y ServidorPhp (un php -S en un puerto libre)
   Unit/                 sin base de datos (calculo de estado, las reglas de pago y de
                         boleta, filtros, el escapado de las vistas, funciones de
                         vista, paginación, CSRF, router, headers de seguridad,

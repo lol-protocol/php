@@ -57,7 +57,8 @@ class AbrirTest(unittest.TestCase):
         contenido = b"RDX3\ncontenido"
         for nombre, comprimir in (("a.gz", gzip.compress), ("a.bz2", bz2.compress), ("a.xz", lzma.compress),
                                   ("a.rda", lambda b: b)):
-            with self.subTest(nombre), tempfile.TemporaryDirectory() as tmp:
-                ruta = Path(tmp) / nombre
+            with self.subTest(nombre):
+                tmp = carpeta_temporal(self)
+                ruta = tmp / nombre
                 ruta.write_bytes(comprimir(contenido))
                 self.assertEqual(leer_rda.abrir(ruta), contenido)

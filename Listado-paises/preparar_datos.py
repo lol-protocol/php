@@ -65,10 +65,10 @@ Emigrantes: los de ANIO_EMIGRANTES (ONU, vía Gapminder), en porcentaje de la po
 
 Solo biblioteca estándar.
 """
-import argparse
 from collections import defaultdict
 
-from listado.comun import filas_csv, leer_csv
+from listado.comun import filas_csv, leer_argumentos, leer_csv
+from listado.descarga.catalogo import ARCHIVOS_DE_DATOS
 from listado.preparacion.fuentes import leer_fuentes
 from listado.preparacion.fila import completar_fila, natalidad_del_pais
 from listado.preparacion.pais import serie_del_pais
@@ -76,20 +76,11 @@ from listado.preparacion.salida import escribir_resultados, imprimir_resumen
 from listado.preparacion.serie import ajustar_america
 from listado.rutas import RUTAS
 
-FUENTES = ("co2", "maddison", "hyde", "clio", "natalidad-gapminder", "fecundidad-gapminder", "idh", "alfabetizacion",
-           "internet", "emigrantes", "poblacion-gapminder", "poblacion-owid", "libertad", "democracia", "corrupcion",
-           "pib-ppa", "pib-pc-bm", "poblacion-bm", "natalidad-bm")
-
-
-def leer_argumentos(argv):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    for nombre in FUENTES:
-        ap.add_argument(f"--{nombre}", required=True)
-    return ap.parse_args(argv)
+FUENTES = tuple(ARCHIVOS_DE_DATOS)
 
 
 def main(argv=None, rutas=RUTAS):
-    args = leer_argumentos(argv)
+    args = leer_argumentos(__doc__, FUENTES, argv)
     columnas, paises = leer_csv(rutas.paises)
     owid = {f["codigo"]: f["codigo_owid"] for f in filas_csv(rutas.codigos_iso)}
     fuentes = leer_fuentes(args, owid.values())

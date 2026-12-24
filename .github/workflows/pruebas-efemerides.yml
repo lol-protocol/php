@@ -3,7 +3,8 @@ name: Pruebas efemerides
 # Misma convencion que los demas proyectos del repo: solo cuando cambia este proyecto
 # (o este archivo), en los pull requests y en master. Tambien corre si cambia
 # signos-zodiacales/datos/signos.json, porque una prueba comprueba que el orden de los
-# signos sea el mismo.
+# signos sea el mismo, y si cambian los astros o los enlaces de astros-3d/, porque cada
+# fila de la tabla enlaza a la ficha de su astro.
 
 on:
   push:
@@ -11,12 +12,16 @@ on:
     paths:
       - "efemerides/**"
       - "signos-zodiacales/datos/signos.json"
+      - "astros-3d/datos/estatico/astros.json"
+      - "astros-3d/js/visor/enlaces.js"
       - ".github/workflows/pruebas-efemerides.yml"
       - ".github/actions/instalar-chromium/**"
   pull_request:
     paths:
       - "efemerides/**"
       - "signos-zodiacales/datos/signos.json"
+      - "astros-3d/datos/estatico/astros.json"
+      - "astros-3d/js/visor/enlaces.js"
       - ".github/workflows/pruebas-efemerides.yml"
       - ".github/actions/instalar-chromium/**"
   workflow_dispatch:

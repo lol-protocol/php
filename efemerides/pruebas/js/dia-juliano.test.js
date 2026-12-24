@@ -4,7 +4,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { E, diferencia } = require('./ayudas.js');
+const { E } = require('./ayudas.js');
 
 test('día juliano: ejemplos de Meeus («Astronomical Algorithms», cap. 7)', () => {
   assert.equal(E.diaJuliano(2000, 1, 1.5, 'gregoriano'), 2451545.0);

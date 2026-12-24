@@ -4,7 +4,7 @@
 
   M.vistaSeries = function (ctx) {
     var m = ctx.m, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, miles = ctx.miles, coma = ctx.coma, vacio = ctx.vacio,
-        entero = ctx.entero, grafico = ctx.grafico;
+        entero = ctx.entero, grafico = ctx.grafico, activar = ctx.activar;
 
     // Los años que cubren las dos series (consultas_londres.py): desde, hasta.
     var LONDRES = [1629, 1902], INGLATERRA = [1541, 2015];
@@ -18,8 +18,7 @@
         if (!dato) { salida.appendChild(vacio(textoVacio)); return; }
         salida.appendChild(pintar(dato, anio));
       }
-      $(prefijo + '-anio').addEventListener('input', consultar);
-      consultar();
+      activar([prefijo + '-anio'], 'input', consultar);
     }
 
     function seccionLondres() {
@@ -48,8 +47,7 @@
         if (!r.length) { salida.appendChild(vacio('Ningún punto llega a ese exceso.')); return; }
         salida.appendChild(h('p', {}, 'Puntos con mortalidad anormal: ' + r.map(function (e) { return e.anio + ' (' + coma(e.exceso, 2) + ' ×)'; }).join(', ') + '.'));
       }
-      $('ing-umbral').addEventListener('input', inglaterraAnormales);
-      inglaterraAnormales();
+      activar(['ing-umbral'], 'input', inglaterraAnormales);
     }
 
     seccionLondres();

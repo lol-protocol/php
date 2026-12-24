@@ -22,6 +22,17 @@ trait Sql
         return $this->privacidad->ocultaVivas() ? ' AND NOT ' . RetiroRepository::sqlRetirado($tipo, $columna) : '';
     }
 
+    /**
+     * How many rows $desde ("FROM … WHERE …") has. It is written whole, table included, so that the check on who reads
+     * the real tables (PrivacidadSinAtajosTest) sees it.
+     *
+     * @param list<mixed> $valores
+     */
+    protected function contar(string $desde, array $valores = []): int
+    {
+        return (int)$this->db->fetchValue("SELECT COUNT(*) {$desde}", $valores);
+    }
+
     /** The «?, ?, ?» of an `IN (…)` with $cuantos values. */
     protected static function interrogantes(int $cuantos): string
     {

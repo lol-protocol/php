@@ -3,8 +3,8 @@
 | Prioridad | Qué | Qué falta |
 |---|---|---|
 | 🔴 Alta | Probar el modo con IA contra la API real | Tu clave: `export ANTHROPIC_API_KEY=...` y `php bin/probar-ia.php` |
-| 🟢 Baja | Callar aún mejor cuando el libro no responde | Ya calla si el libro conoce menos del 40 % de las palabras (ver `docs/medicion.md`); una pregunta fuera de tema con la mitad de sus palabras en el libro («capital», «system») sigue sin callar. Haría falta otra señal |
-| 🟡 Media | Probar en Ubuntu 24.04 y 26.04 (la CI no corre PHP 8.5, que traerá la 26.04) | Una máquina o contenedor con esas versiones |
+| 🟢 Baja | Callar aún mejor cuando el libro no responde | Ya calla si el libro conoce menos del 40 % de las palabras, o la mitad y solo de paso (ver `docs/medicion.md`). Falta la pregunta fuera de tema con todas sus palabras en el libro («¿Por qué el cielo es azul?»): contando palabras no se distingue. Falta comprobar si el modo con IA lo resuelve |
+| 🟢 Baja | Sumar PHP 8.5 a la CI | Las pruebas ya pasan en Ubuntu 24.04 (PHP 8.3, Java 21) y 26.04 (PHP 8.5, Java 25), probadas a mano en diciembre de 2026; la CI corre 8.1, 8.3 y 8.4 |
 | 🟡 Media | Llenar `.env` y correr `despliegue/desplegar-vps.sh` | Usuario, host, puerto y ruta del VPS |
 | 🟡 Media | Leer PDF y DOCX | Hoy solo `.txt`, `.epub` y Project Gutenberg |
 | 🟢 Baja | Preparar a mano *紅樓夢* | Su edición de Gutenberg parte encabezados a mitad de oración |

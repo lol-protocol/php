@@ -2,11 +2,10 @@
 
 namespace Tests\Chat\Topics;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\Http\TextMarks;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /**
  * Los temas de biografía (`config/bio-topics/`): lo que alguien dice de SÍ MISMO. Son opcionales y no
@@ -15,6 +14,8 @@ use Tests\Support\Paths;
  */
 class BioTopicsTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string,string,string}> idioma, texto, etiqueta */
     public static function selfDisclosure(): array
     {
@@ -48,17 +49,17 @@ class BioTopicsTest extends TestCase
     #[DataProvider('selfDisclosure')]
     public function testBioModeFlagsWhatSomeoneSaysAboutThemselves(string $language, string $text, string $label): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), $language, 'bio-topics')->review($text);
+        $result = self::reviewLine($text, $language, 'bio-topics');
 
         $this->assertSame('review', $result->getDecision(), $text);
-        $this->assertContains($label, array_column($result->getMatches(), 'original'), $text);
+        $this->assertMatchFound($label, $result, $text);
     }
 
     /** El modo normal no cambia: lo dicho de uno mismo sigue aprobándose en un chat o en una nota. */
     #[DataProvider('selfDisclosure')]
     public function testNormalModeStillApprovesWhatSomeoneSaysAboutThemselves(string $language, string $text): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), $language)->review($text);
+        $result = self::reviewLine($text, $language);
 
         $this->assertSame('approve', $result->getDecision(), $text);
     }
@@ -66,7 +67,7 @@ class BioTopicsTest extends TestCase
     public function testBioModeNeverBlocksItOnlySendsToReview(): void
     {
         foreach (self::selfDisclosure() as [$language, $text]) {
-            $result = ChatLineReviewer::create(Paths::config(), $language, 'bio-topics')->review($text);
+            $result = self::reviewLine($text, $language, 'bio-topics');
 
             $this->assertNotSame('reject', $result->getDecision(), $text);
             $this->assertNotContains('high', array_column($result->getMatches(), 'severity'), $text);
@@ -92,7 +93,7 @@ class BioTopicsTest extends TestCase
     #[DataProvider('namesNotReligion')]
     public function testBioModeDoesNotTakeAFirstNameForAReligion(string $language, string $text): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), $language, 'bio-topics')->review($text);
+        $result = self::reviewLine($text, $language, 'bio-topics');
 
         $this->assertSame('approve', $result->getDecision(), $text);
     }

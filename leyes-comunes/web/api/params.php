@@ -11,9 +11,16 @@ function fail(int $status, string $message): never
     exit;
 }
 
+/** A parameter of the query as text; one sent as a list (`tld[]=us`) counts as missing. */
+function queryParam(string $name): string
+{
+    $value = $_GET[$name] ?? '';
+    return is_string($value) ? $value : '';
+}
+
 function tldParam(): string
 {
-    $tld = strtolower((string) ($_GET['tld'] ?? ''));
+    $tld = strtolower(queryParam('tld'));
     if (!preg_match('/\A[a-z]{2}\z/', $tld)) {
         fail(400, 'tld must be a 2-letter ' . UNIT . ' code, e.g. tld=us');
     }
@@ -22,7 +29,7 @@ function tldParam(): string
 
 function slugParam(): string
 {
-    $slug = (string) ($_GET['slug'] ?? '');
+    $slug = queryParam('slug');
     if (!preg_match('/\A[a-z0-9][a-z0-9-]{0,99}\z/', $slug)) {
         fail(400, 'slug must be lowercase letters, digits and hyphens');
     }

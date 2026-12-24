@@ -25,22 +25,22 @@ final class Borrado extends Repository
     public function resumen(int $id): array
     {
         $exclusivos = $this->sucesosExclusivos($id);
-        $participaciones = (int)$this->db->fetchValue('SELECT COUNT(*) FROM suceso_participantes WHERE persona_id = ?', [$id]);
+        $participaciones = $this->contar('FROM suceso_participantes WHERE persona_id = ?', [$id]);
 
         $enlacesARegistros = 0;
         foreach ($exclusivos as $suceso) {
-            $enlacesARegistros += (int)$this->db->fetchValue('SELECT COUNT(*) FROM registro_sucesos WHERE suceso_id = ?', [$suceso]);
+            $enlacesARegistros += $this->contar('FROM registro_sucesos WHERE suceso_id = ?', [$suceso]);
         }
 
         $resumen = [
             'sucesos_que_se_borran' => count($exclusivos),
             'sucesos_compartidos_que_se_conservan' => $participaciones - count($exclusivos),
             'enlaces_a_registros_que_se_quitan' => $enlacesARegistros,
-            'vinculos' => (int)$this->db->fetchValue('SELECT COUNT(*) FROM vinculos WHERE persona_a = ? OR persona_b = ?', [$id, $id]),
-            'hijos_que_pierden_el_enlace' => (int)$this->db->fetchValue('SELECT COUNT(*) FROM personas WHERE padre_id = ? OR madre_id = ?', [$id, $id]),
+            'vinculos' => $this->contar('FROM vinculos WHERE persona_a = ? OR persona_b = ?', [$id, $id]),
+            'hijos_que_pierden_el_enlace' => $this->contar('FROM personas WHERE padre_id = ? OR madre_id = ?', [$id, $id]),
         ];
         foreach (self::RELACIONES as $tabla) {
-            $resumen[$tabla] = (int)$this->db->fetchValue("SELECT COUNT(*) FROM {$tabla} WHERE persona_id = ?", [$id]);
+            $resumen[$tabla] = $this->contar("FROM {$tabla} WHERE persona_id = ?", [$id]);
         }
 
         return $resumen;

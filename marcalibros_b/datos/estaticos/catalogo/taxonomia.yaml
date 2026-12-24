@@ -2,8 +2,8 @@
 #
 # - Cada variante de un autor es una obra o tema suyo (`obras`): la variante N usa
 #   la obra N. Un autor sin `obras` aún no se genera (pendiente de rellenar).
-# - `animo` (catalog/animos.yaml) decide la paleta; `escena` (opcional) fija la composición.
-# - `motivo` sale de la biblioteca catalog/motivos.yaml (solo los `implementado: true`).
+# - `animo` (animos.yaml) decide la paleta; `escena` (opcional) fija la composición.
+# - `motivo` sale de la biblioteca motivos.yaml (solo los `implementado: true`).
 # - Gutenberg: `gutenberg.estado` es sin_verificar | verificado. Solo se marca
 #   `verificado` con id real, comprobado con generator/bin/verificar_gutenberg.py.
 # - Los 6 autores de Romanticismo tras Poe/Byron y las obras de todos salvo Bécquer son borrador (de memoria, sin verificar).
