@@ -10,6 +10,19 @@ class AnimationToggle {
         this.elements = selector ? document.querySelectorAll(selector) : [];
         this.isAnimating = animationState;
         this.button = document.querySelector('button');
+        if (AnimationToggle.prefersReducedMotion()) this._startStill();
+    }
+
+    static prefersReducedMotion() {
+        return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    // Con «reducir movimiento» la página empieza quieta y se mueve solo si se pulsa «Reanudar». accessibility.css
+    // detiene el CSS; esto, lo que mueve el JS (secuencias, emisores y AnimationManager), que antes seguía igual.
+    // No usa pause(): congelaría las entradas en su primer cuadro, y las que empiezan invisibles no se verían.
+    _startStill() {
+        this.isAnimating = false;
+        if (this.button) this.button.textContent = 'Reanudar';
     }
 
     toggle() {
@@ -35,6 +48,7 @@ class AnimationToggle {
             el.style.animationPlayState = 'running';
         });
         document.body.classList.remove('animations-paused');
+        document.documentElement.classList.add('motion-requested');
         this.isAnimating = true;
         if (this.button) this.button.textContent = 'Pausar/Reanudar';
     }
@@ -106,6 +120,7 @@ class ParticleEmitterToggle extends AnimationToggle {
 
     startEmitting() {
         this._stopEmitting();
+        if (!this.isAnimating) return;
         this.emitterIntervalId = setInterval(() => {
             if (this.isAnimating) this.emitFn();
         }, this.emitInterval);
@@ -117,6 +132,10 @@ class ManagerToggle extends AnimationToggle {
     constructor(manager) {
         super();
         this.manager = manager;
+        if (!this.isAnimating) {
+            manager.pause();
+            manager.objects.forEach(obj => obj.render?.());  // quietos, pero cada uno en su sitio
+        }
     }
 
     pause() {
@@ -132,6 +151,13 @@ class ManagerToggle extends AnimationToggle {
 
 // Helpers genéricos de DOM y de ventana: crear elementos (simples o SVG), poblar un contenedor con varios
 // de una vez, el delay de una cascada, el click del botón único de cada página, y el tamaño de la ventana.
+
+// El elemento que la animación necesita sí o sí: sin él, la página se detiene con un error claro
+function requireElement(selector) {
+    const element = document.querySelector(selector);
+    if (!element) throw new Error(`Animation setup failed: ${selector} not found`);
+    return element;
+}
 
 // Crear elementos simples
 function createDiv(className, innerHTML = '') {
@@ -167,8 +193,8 @@ function createAnimatedElements(count, className, parentSelector, position = 'ab
 }
 
 // Generador de delays para cascadas
-function generateCascadeDelay(index, maxIndex, baseDelay = 0.1) {
-    return (index * baseDelay) + 's';
+function generateCascadeDelay(index, step = 0.1) {
+    return (index * step) + 's';
 }
 
 // Gestión de eventos
@@ -282,11 +308,18 @@ class PhysicsObject {
 
 // Animation manager for objects with animation loop
 class AnimationManager {
+    // La física avanza en pasos de 1/60 s, sea cual sea la pantalla: con un paso por cuadro, a 120 Hz iba al doble.
+    static STEP_MS = 1000 / 60;
+    static STEP_TOLERANCE_MS = 1;   // los cuadros de 60 Hz no llegan exactos: sin esto, algunos no avanzarían
+    static MAX_STEPS = 5;           // al volver de una pestaña oculta no se recupera de golpe todo lo perdido
+
     constructor(objects = []) {
         this.objects = objects;
         this.isRunning = true;
         this.animationId = null;
         this.isStarted = false;
+        this.lastTime = null;
+        this.pendingMs = 0;
     }
 
     start() {
@@ -300,18 +333,30 @@ class AnimationManager {
 
     // Un cuadro y el pedido del siguiente. En pausa no se pide ninguno: antes el ciclo seguía corriendo
     // (y despertando a la página 60 veces por segundo) solo para no actualizar nada.
-    _loop = () => {
+    _loop = (time = null) => {
         if (!this.isRunning) {
             this.animationId = null;
             return;
         }
-        this.objects.forEach(obj => obj.update());
+        for (let steps = this._stepsUntil(time); steps > 0; steps--) this.objects.forEach(obj => obj.update());
         this.animationId = requestAnimationFrame(this._loop);
     };
+
+    // Cuántos pasos tocan en este cuadro. Al arrancar o reanudar (sin hora anterior) es uno.
+    _stepsUntil(time) {
+        const elapsed = time === null || this.lastTime === null ? AnimationManager.STEP_MS : time - this.lastTime;
+        this.lastTime = time;
+        this.pendingMs += elapsed;
+        const steps = Math.max(0, Math.floor((this.pendingMs + AnimationManager.STEP_TOLERANCE_MS) / AnimationManager.STEP_MS));
+        this.pendingMs = steps > AnimationManager.MAX_STEPS ? 0 : this.pendingMs - steps * AnimationManager.STEP_MS;
+        return Math.min(steps, AnimationManager.MAX_STEPS);
+    }
 
     _cancelFrame() {
         if (this.animationId) cancelAnimationFrame(this.animationId);
         this.animationId = null;
+        this.lastTime = null;
+        this.pendingMs = 0;
     }
 
     stop() {
@@ -481,5 +526,49 @@ const SVGPatterns = {
             container.appendChild(circle);
         });
         return points;
+    }
+};
+
+// Engranajes SVG que encajan (T y AB): el dibujo de una rueda dentada y un tren de ruedas en el que cada una mueve
+// a la siguiente, en sentido contrario y más rápido cuantos menos dientes tiene.
+
+const Gears = {
+    // Contorno de una rueda centrada en 0,0. toothSize es el módulo: radio = dientes × toothSize / 2.
+    createPath: (teeth, toothSize) => {
+        const radius = teeth * toothSize / 2;
+        const toothAngle = 2 * Math.PI / teeth;
+        const corners = [[-0.3, -1.1], [-0.11, 0.8], [0.11, 0.8], [0.3, -1.1]]; // [ángulo, altura] de un diente
+        const points = Array.from({ length: teeth }, (_, tooth) => corners.map(([angle, height]) => {
+            const { x, y } = Effects.polarToCartesian(radius + height * toothSize, (tooth + angle) * toothAngle);
+            return `${x.toFixed(2)},${y.toFixed(2)}`;
+        })).flat();
+        const hole = radius * 0.3;
+        return `M${points.join('L')}Z M${hole},0 A${hole},${hole} 0 1 0 ${-hole},0 A${hole},${hole} 0 1 0 ${hole},0Z`;
+    },
+
+    // gears: [{ teeth, angle }]. La primera se centra en start; angle dice hacia dónde queda cada una de la anterior.
+    createTrain: (svg, { start, toothSize, secondsPerTooth, gears }) => {
+        let previous = null;
+        return gears.map(({ teeth, angle = 0 }, i) => {
+            const direction = angle * Math.PI / 180;
+            const gear = { teeth, ...start, phase: 0 };
+            if (previous) {
+                const offset = Effects.polarToCartesian((previous.teeth + teeth) * toothSize / 2, direction);
+                gear.x = previous.x + offset.x;
+                gear.y = previous.y + offset.y;
+                // Donde se tocan, a un diente de la anterior le toca un hueco de esta (medio diente de diferencia).
+                const turn = 2 * Math.PI;
+                const previousTooth = previous.teeth * (direction - previous.phase) / turn;
+                gear.phase = direction + Math.PI - turn * (0.5 - previousTooth) / teeth;
+            }
+            const place = createSVGElement('g', { transform: `translate(${gear.x} ${gear.y}) rotate(${gear.phase * 180 / Math.PI})` });
+            const wheel = createSVGElement('path', { class: 'gear', d: Gears.createPath(teeth, toothSize) });
+            wheel.style.animationDuration = `${teeth * secondsPerTooth}s`;
+            wheel.style.animationDirection = i % 2 ? 'reverse' : 'normal';
+            place.appendChild(wheel);
+            svg.appendChild(place);
+            previous = gear;
+            return wheel;
+        });
     }
 };

@@ -1,6 +1,5 @@
 """Pruebas de natalidad y columnas que arma preparar_datos (listado/preparacion/)."""
 import json
-import shutil
 import unittest
 
 import historia_poblacion
@@ -38,6 +37,8 @@ class ColumnasPreparadas(unittest.TestCase):
         sin_gapminder = natalidad_pais({}, {1990: 2.0}, bm)
         self.assertEqual((sin_gapminder[1990], sin_gapminder[2000], sin_gapminder[2015]), (14.0, 20.0, 18.0))
         self.assertEqual(sin_gapminder[2008], 20.0 + (18.0 - 20.0) * 8 / 15)  # hueco: interpolación
+        cortada = natalidad_pais({1949: 42.0}, {}, bm)  # Gapminder termina antes: sigue el Banco Mundial
+        self.assertEqual((cortada[1949], cortada[2000], cortada[2015]), (42.0, 20.0, 18.0))
 
     def test_natalidad_sin_tasa_usa_la_fecundidad_y_sin_nada_queda_vacia(self):
         self.assertEqual(natalidad_pais({}, {1900: 6.0}), {1900: FACTOR_NATALIDAD * 6.0})
@@ -60,11 +61,8 @@ class ColumnasPreparadas(unittest.TestCase):
         self.assertIsNone(pib_nominal({ANIO_PIB_NOMINAL_MINIMO - 1: 100.0}))
 
     def test_la_columna_de_nacidos_coincide_con_el_calculo_sobre_los_archivos_de_entrada(self):
-        rutas = rutas_temporales(self)
-        for origen, destino in ((RUTAS.paises, rutas.paises), (RUTAS.poblacion_larga, rutas.poblacion_larga),
-                                (RUTAS.natalidad, rutas.natalidad)):
-            shutil.copy(origen, destino)
+        rutas = rutas_temporales(self, "paises", "poblacion_larga", "natalidad")
         historia_poblacion.main(rutas)
-        guardado = {f["codigo"]: f["poblacion_historica_acumulada"] for f in filas_csv(RUTAS.paises)}
-        calculado = {f["codigo"]: f["poblacion_historica_acumulada"] for f in filas_csv(rutas.paises)}
+        guardado, calculado = ([(f["codigo"], f["poblacion_historica_acumulada"]) for f in filas_csv(r.paises)]
+                               for r in (RUTAS, rutas))
         self.assertEqual(guardado, calculado)

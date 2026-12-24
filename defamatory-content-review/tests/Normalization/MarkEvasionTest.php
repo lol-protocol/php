@@ -2,12 +2,12 @@
 
 namespace Tests\Normalization;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use DefamatoryContentReview\Normalization\AccentFolding;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /**
  * Letras tachadas, subrayadas, encerradas o con marcas apiladas (zalgo), letras con
@@ -16,6 +16,8 @@ use Tests\Support\Paths;
  */
 class MarkEvasionTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string}> */
     public static function disguised(): array
     {
@@ -39,10 +41,10 @@ class MarkEvasionTest extends TestCase
     #[DataProvider('disguised')]
     public function testChatSeesTheInsult(string $line): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), 'spa')->review($line);
+        $result = self::reviewLine($line);
 
         $this->assertSame('reject', $result->getDecision(), bin2hex($line));
-        $this->assertContains('puta', array_column($result->getMatches(), 'original'));
+        $this->assertMatchFound('puta', $result);
     }
 
     public function testNamesWithAnInvalidByteAreNotValid(): void
@@ -58,6 +60,6 @@ class MarkEvasionTest extends TestCase
     {
         $this->assertSame('cancion', AccentFolding::fold('canción', 'spa'));
         $this->assertSame('ạ', AccentFolding::fold('ạ', 'vie'), 'en vietnamita el punto es parte de la letra');
-        $this->assertSame('approve', ChatLineReviewer::create(Paths::config(), 'spa')->review('el pingüino y la canción')->getDecision());
+        $this->assertDecision('approve', 'el pingüino y la canción');
     }
 }

@@ -12,6 +12,7 @@ use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Libros\CarpetaDeLibros;
 use ChatLibros\Libros\Gutenberg;
 use ChatLibros\Libros\Libro;
+use ChatLibros\Texto\DetectorDeIdioma;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
@@ -70,6 +71,8 @@ comprobar('Gutenberg: en español («CAPÍTULO PRIMERO») y con «Language: Span
 $gutDe = "Title: Eine Geschichte\nAuthor: Hans Müller\nLanguage: German\n\n*** START OF THE PROJECT GUTENBERG EBOOK EINE GESCHICHTE ***\n\nKapitel 1\n\nDer alte Uhrmacher öffnete seinen Laden jeden Morgen.\n\nKapitel 2\n\nEin Brief kam aus dem Hafen.\n\nKapitel 3\n\nEr nahm den Zug.\n\n*** END OF THE PROJECT GUTENBERG EBOOK EINE GESCHICHTE ***\n";
 comprobar('Gutenberg: en alemán («Kapitel 1»)', Gutenberg::convertir($gutDe)['capitulos'] === 3);
 comprobar('Gutenberg: un archivo en Windows-1252 se lee bien', str_contains(Gutenberg::convertir(mb_convert_encoding($gutEs, 'Windows-1252', 'UTF-8'))['texto'], 'Ana Pérez'));
+$titulado = Gutenberg::convertir("Title: The Life\n       of Robinson\n\nAuthor: Daniel\n    Release date: 1999\nLanguage: English, Spanish\n\n*** START OF THE PROJECT GUTENBERG EBOOK X ***\n\nHi.\n\n*** END OF THE PROJECT GUTENBERG EBOOK X ***\n")['texto'];
+comprobar('Gutenberg: un título de varias líneas queda entero, y de varios idiomas vale el primero', str_starts_with($titulado, "Title: The Life of Robinson\nAuthor: Daniel\nLanguage: en\n"), $titulado);
 $sinMarcas = Gutenberg::convertir("Una línea suelta.\n\nOtra línea.\n");
 comprobar('Gutenberg: sin las marcas de Gutenberg avisa y deja el texto; sin capítulos, avisa', count($sinMarcas['avisos']) >= 1 && $sinMarcas['capitulos'] === 0 && str_contains($sinMarcas['texto'], 'Otra línea.'));
 comprobar('Gutenberg: una línea del cuerpo que parece un encabezado se avisa', count(Gutenberg::convertir("Title: T\n\n*** START OF THE PROJECT GUTENBERG EBOOK T ***\n\nCapítulo 1\n\nHola.\n\n# esto parece un título\n\nAdiós.\n\n*** END OF THE PROJECT GUTENBERG EBOOK T ***\n")['avisos']) >= 1);
@@ -84,3 +87,14 @@ foreach (['vectores.php --mal', 'manifiesto.php --mal', 'medir.php no-existe.txt
     exec(escapeshellarg(PHP_BINARY) . " $raiz/bin/$orden 2>&1", $salidaDeOrden, $codigosDeSalida[$orden]);
 }
 comprobar('los scripts salen con 2 si un argumento está mal y con 1 si el libro no se puede leer', array_values($codigosDeSalida) === [2, 2, 1, 1], json_encode($codigosDeSalida) ?: '');
+$codigosDe = static fn (array $idiomas): array => array_map(static fn (Idioma $i): string => $i->codigo, $idiomas);
+$cjk = $codigosDe(array_values(array_filter(Idioma::todos(), static fn (Idioma $i): bool => $i->esCjk())));
+sort($cjk);
+comprobar('Idioma::esCjk: solo el chino y el japonés', $cjk === ['ja', 'zh']);
+comprobar('DetectorDeIdioma: unos ideogramas solos son chino, o el del libro si es japonés, y se traducen desde el otro',
+    DetectorDeIdioma::detectar('山田太郎')->codigo === 'zh' && DetectorDeIdioma::detectar('山田太郎', Idioma::cargar('ja'))->codigo === 'ja'
+    && $codigosDe(DetectorDeIdioma::candidatas('山田太郎', Idioma::cargar('es'))) === ['zh', 'ja'] && $codigosDe(DetectorDeIdioma::candidatas('山田太郎', Idioma::cargar('ja'))) === ['zh']);
+$vistos = [];
+comprobar('Libro::numerarRepetido: el primero va igual y los que se repiten llevan su número', array_map(static function (string $c) use (&$vistos): string {
+    return Libro::numerarRepetido($c, $vistos);
+}, ['I', 'II', 'I', 'I']) === ['I', 'II', 'I · 2', 'I · 3']);

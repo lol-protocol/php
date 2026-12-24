@@ -187,7 +187,7 @@ function toggle() { /* ... */ }
 <script>
 const elements = createAnimatedElements(10, 'element', '#container');
 elements.forEach((el, i) => {
-    el.style.animationDelay = generateCascadeDelay(i, 10);
+    el.style.animationDelay = generateCascadeDelay(i);
 });
 const toggle = new AnimationToggle('.element');
 </script>

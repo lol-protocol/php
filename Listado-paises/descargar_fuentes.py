@@ -15,10 +15,10 @@ fuentes.sha256 con lo bajado; úsalo solo al cambiar de versión una fuente.
 
 Solo biblioteca estándar.
 """
-import argparse
 import json
 from pathlib import Path
 
+from listado.comun import analizador
 from listado.descarga import manifiesto
 from listado.descarga.catalogo import FIJAS, UD_VERSION, fuentes_ud
 from listado.descarga.pasos import rehacer
@@ -26,7 +26,7 @@ from listado.descarga.red import bajar_todas
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = analizador(__doc__)
     ap.add_argument("--destino", required=True, help="carpeta donde se bajan las fuentes")
     ap.add_argument("--rehacer", action="store_true", help="rehace los datos del proyecto con lo bajado")
     ap.add_argument("--escribir-manifiesto", action="store_true", help="reescribe fuentes.sha256")

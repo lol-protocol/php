@@ -10,7 +10,6 @@ use App\Controllers\Genealogy\ExclusionSolicitud\Confirmacion;
 use App\Controllers\Genealogy\ExclusionSolicitud\Cupo;
 use App\Controllers\Genealogy\ExclusionSolicitud\ErroresDelFormulario;
 use App\Repositories\Genealogy\ExclusionRepository;
-use App\Support\Nucleo\ServiceLocator;
 
 /**
  * /q/{id}/ — anyone can ask for a persona not to be shown: the person, a direct relative if they died, or a proxy.
@@ -22,9 +21,10 @@ use App\Support\Nucleo\ServiceLocator;
  * protects. The only answers that differ are the ones that do not depend on the persona: a bad form (422), a wrong
  * CSRF token (403), or too many requests (429).
  *
- * It asks for nothing but two closed lists (who is asking, and why): no name, no contact, no free text, no proof.
- * The proof is not sent through here (question 34 of PREGUNTAS-PARA-ABOGADO.md is still open), and with no contact
- * there is nobody to answer: the confirmation says so.
+ * It asks for two closed lists (who is asking, and why), whether to hide her while it is decided (which hides nothing
+ * until the reviewer applies it) and an e-mail to answer to, which is kept apart from the request
+ * and erased 12 months after the decision (ExclusionRepository::depurarContactos()). No name, no free text and no proof:
+ * the proof is what the reviewer saw, never a document sent through here (question 34 of PREGUNTAS-PARA-ABOGADO.md).
  */
 class ExclusionSolicitudController extends BaseController
 {
@@ -51,12 +51,12 @@ class ExclusionSolicitudController extends BaseController
         }
 
         // The shape of the id, never whether it exists.
-        $id = (string)($params['ruta'][0] ?? '');
-        if (ServiceLocator::getInstance()->getRouter()->typeForId($id) !== 'persona' || $id[0] === '0') {
+        $id = self::primerSegmento($params);
+        if (self::tipoDeId($id) !== 'persona' || $id[0] === '0') {
             return $this->handleNotFound();
         }
 
-        $valores = ['solicitante' => $this->postString('solicitante'), 'motivo' => $this->postString('motivo')];
+        $valores = ['solicitante' => $this->postString('solicitante'), 'motivo' => $this->postString('motivo'), 'contacto' => trim($this->postString('contacto')), 'bloqueo' => $this->postString('bloqueo')];
 
         return $this->responderFormulario(
             'genealogy/exclusion/pedir',
@@ -68,7 +68,7 @@ class ExclusionSolicitudController extends BaseController
         );
     }
 
-    /** @param array{solicitante: string, motivo: string} $valores */
+    /** @param array{solicitante: string, motivo: string, contacto: string, bloqueo: string} $valores */
     private function recibir(string $id, array $valores): string
     {
         $repo = new ExclusionRepository($this->db());
@@ -80,7 +80,7 @@ class ExclusionSolicitudController extends BaseController
         $persona = (int)$id;
         // Whether she already has a request open is decided by the unique index, not by a read first: two sends at once
         // cannot both get in. Either way the answer is the same.
-        if ($repo->personaExiste($persona) && $repo->solicitarSiLibre(bin2hex(random_bytes(16)), $persona, $valores['solicitante'], $valores['motivo'], self::ACTOR)) {
+        if ($repo->personaExiste($persona) && $repo->solicitarSiLibre(bin2hex(random_bytes(16)), $persona, $valores['solicitante'], $valores['motivo'], self::ACTOR, contacto: $valores['contacto'], pideBloqueo: $valores['bloqueo'] === '1')) {
             // That a request arrived, and nothing of it: not the persona, who asked nor why.
             log_info('exclusión solicitada');
         }

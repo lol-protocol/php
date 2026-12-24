@@ -81,7 +81,6 @@ mensaje.web.coleccion	Sammlung mit {n} Büchern
 mensaje.web.ilegible	konnte nicht gelesen werden: {motivo}
 mensaje.web.sin-libros	Keine Bücher: Lege eine .txt oder .epub in datos/estaticos/ejemplos/ oder datos/dinamicos/mis-libros/ (oder einen Ordner mit mehreren Büchern).
 mensaje.web.error	Etwas ist schiefgelaufen.
-mensaje.web.error-carga	Die Bücher konnten nicht geladen werden.
 mensaje.web.etiqueta.reglas	Antwort nach Regeln
 mensaje.web.etiqueta.busqueda	Stellen aus dem Buch, ohne KI
 mensaje.web.etiqueta.ia	Mit KI aus Stellen des Buchs formuliert

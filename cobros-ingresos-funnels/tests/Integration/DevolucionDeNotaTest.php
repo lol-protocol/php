@@ -6,8 +6,8 @@ namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
 use App\Operaciones\DevolucionDeNota;
-use App\Repositories\AnonimizacionRepository;
-use App\Repositories\NotaCreditoRepository;
+use App\Repositories\Clientes\AnonimizacionRepository;
+use App\Repositories\Notas\NotaCreditoRepository;
 
 /** Registrar la devolucion de una nota, sin pasar por la pantalla (el flujo por HTTP esta en DevolucionDeNotasTest). */
 final class DevolucionDeNotaTest extends IntegracionTestCase

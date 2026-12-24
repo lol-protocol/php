@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Http;
 
 use App\Nucleo\Database;
-use App\Repositories\ClienteRepository;
+use App\Repositories\Clientes\ClienteRepository;
 
 /** La pantalla de corregir el rango de edad: formulario, valor invalido, guardado con su auditoria, y un anonimizado no se edita. */
 final class CorregirRangoDeEdadPantallaTest extends HttpTestCase

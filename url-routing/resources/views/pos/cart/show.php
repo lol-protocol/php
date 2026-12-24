@@ -3,7 +3,7 @@
 <?php if ($lineas === []): ?>
 <p class="vacio">El carrito está vacío.</p>
 <?php else: ?>
-<table>
+<div class="tabla"><table>
     <thead><tr><th>Producto</th><th class="num">Precio</th><th class="num">Cantidad</th><th class="num">Subtotal</th><th><span class="solo-lector">Acciones</span></th></tr></thead>
     <tbody>
 <?php foreach ($lineas as $l): ?>
@@ -12,18 +12,14 @@
                 <br><span class="meta"><?= esc($l['variante_nombre']) ?> · <?= esc($l['sku']) ?></span></td>
             <td class="num"><?= esc(dinero($l['precio_centavos'], $l['moneda'])) ?></td>
             <td class="num">
-                <form action="/c/2/" method="post">
-                    <?= campo_csrf() ?>
-                    <?= campo_oculto('sku', $l['sku']) ?>
-                    <input type="number" name="cantidad" value="<?= (int)$l['cantidad'] ?>" aria-label="Cantidad de <?= esc($l['producto_nombre']) ?> (<?= esc($l['variante_nombre']) ?>)" min="1" max="<?= (int)$l['stock'] ?>" style="width: 4em">
+                <?= abrir_formulario('/c/2/', ['sku' => $l['sku']]) ?>
+                    <?= campo_cantidad((int)$l['cantidad'], (int)$l['stock'], "{$l['producto_nombre']} ({$l['variante_nombre']})") ?>
                     <button type="submit">Actualizar</button>
                 </form>
             </td>
             <td class="num"><?= esc(dinero($l['subtotal_centavos'], $l['moneda'])) ?></td>
             <td>
-                <form action="/c/3/" method="post">
-                    <?= campo_csrf() ?>
-                    <?= campo_oculto('sku', $l['sku']) ?>
+                <?= abrir_formulario('/c/3/', ['sku' => $l['sku']]) ?>
                     <button type="submit">Quitar</button>
                 </form>
             </td>
@@ -35,12 +31,11 @@
         <tr><td colspan="3"><strong>Total<?= count($totales) > 1 ? ' ' . esc($moneda) : '' ?></strong></td><td class="num"><strong><?= esc(dinero($centavos, $moneda)) ?></strong></td><td></td></tr>
 <?php endforeach; ?>
     </tfoot>
-</table>
+</table></div>
 <p class="acciones">
     <a href="/">Seguir comprando</a>
     <a href="/p/">Continuar a pagar</a>
-    <form action="/c/4/" method="post" style="display: inline">
-        <?= campo_csrf() ?>
+    <?= abrir_formulario('/c/4/', atributos: 'style="display: inline"') ?>
         <button type="submit">Vaciar carrito</button>
     </form>
 </p>

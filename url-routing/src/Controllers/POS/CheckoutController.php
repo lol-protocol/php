@@ -51,6 +51,26 @@ class CheckoutController extends BaseController
         return [$lineas, (string)array_key_first($totales), (int)reset($totales)];
     }
 
+    /**
+     * The summary plus the shipping address, or the redirect that sends the buyer back
+     * to the step they skipped (the cart, or the address form).
+     *
+     * @return array{list<array>, string, int, string}|string [lineas, moneda, total, direccion] or a response
+     */
+    private function resumenConDireccion(): array|string
+    {
+        $resumen = $this->resumen();
+        if (is_string($resumen)) {
+            return $resumen;
+        }
+        $direccion = self::direccion();
+        if ($direccion === null) {
+            return $this->redirectConAviso('Primero indica a dónde enviamos tu compra.', '/p/1/');
+        }
+
+        return [...$resumen, $direccion];
+    }
+
     private static function direccion(): ?string
     {
         $direccion = $_SESSION['envio'] ?? null;

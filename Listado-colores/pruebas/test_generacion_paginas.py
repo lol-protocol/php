@@ -8,12 +8,12 @@ def setUpModule():
 
 class ArchivosGeneradosPaginas(unittest.TestCase):
     def test_salvo_nombres_completos_salen_identicos_a_los_del_repositorio(self):
-        repositorio = [AQUI / "README.md", *(AQUI / "generado" / n for n in ("colores-por-idioma.md", "referencias.md", "ambiguedad.md", "categorias.md", "cobertura.md", "revisiones.md")),
+        repositorio = [AQUI / "README.md", *(AQUI / "generado" / n for n in ("colores-por-idioma.md", "referencias.md", "ambiguedad.md", "categorias.md", "cobertura.md")),
                        *sorted((AQUI / "generado" / "por-idioma").glob("*")),
                        # El manifiesto de la carpeta reducida es otro (otro nombres-completos.csv): se prueba aparte.
                        *sorted(p for p in (AQUI / "exportes").rglob("*") if p.is_file() and p.name != "manifiesto.json")]
-        self.assertEqual(len(repositorio), 7 + 30 + (3 + 30),
-                         "siete archivos sueltos, 30 páginas por idioma, 3 exportes y 30 patrones de spaCy")
+        self.assertEqual(len(repositorio), 6 + 30 + (3 + 30),
+                         "seis archivos sueltos, 30 páginas por idioma, 3 exportes y 30 patrones de spaCy")
         for ruta in repositorio:
             relativa = ruta.relative_to(AQUI)
             generado = BASE["carpeta"] / relativa

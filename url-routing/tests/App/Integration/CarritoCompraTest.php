@@ -15,15 +15,15 @@ final class CarritoCompraTest extends PruebaDeCarrito
         [$codigo] = $this->get(self::POS, '/p/', 'GET', '', $sid);
         $this->assertSame(303, $codigo);
 
-        [, $body] = $this->get(self::POS, '/c/', 'GET', '', $sid);
+        $body = $this->verCarrito($sid);
         $this->assertStringContainsString('Tu carrito está vacío.', $body);
     }
 
     public function testCheckoutRedirectsWithAFlashWhenTheCartMixesCurrencies(): void
     {
         [$sid, $token] = $this->primeSession();
-        $this->post(self::POS, '/c/1/', ['sku' => 'CAM-AZ-M', 'cantidad' => '1'], $sid, $token);
-        $this->post(self::POS, '/c/1/', ['sku' => 'GOR-AZ', 'cantidad' => '1'], $sid, $token);
+        $this->agregar('CAM-AZ-M', 1, $sid, $token);
+        $this->agregar('GOR-AZ', 1, $sid, $token);
 
         $this->conCambioEnPos(
             "UPDATE productos SET moneda = 'USD' WHERE id = 81372049",
@@ -32,7 +32,7 @@ final class CarritoCompraTest extends PruebaDeCarrito
                 [$codigo] = $this->get(self::POS, '/p/', 'GET', '', $sid);
                 $this->assertSame(303, $codigo);
 
-                [, $body] = $this->get(self::POS, '/c/', 'GET', '', $sid);
+                $body = $this->verCarrito($sid);
                 $this->assertStringContainsString('distintas monedas', $body);
             }
         );
@@ -41,7 +41,7 @@ final class CarritoCompraTest extends PruebaDeCarrito
     public function testCheckoutRendersWhenTheCartHasItemsInOneCurrency(): void
     {
         [$sid, $token] = $this->primeSession();
-        $this->post(self::POS, '/c/1/', ['sku' => 'CAM-AZ-M', 'cantidad' => '1'], $sid, $token);
+        $this->agregar('CAM-AZ-M', 1, $sid, $token);
 
         [$codigo] = $this->get(self::POS, '/p/', 'GET', '', $sid);
         $this->assertSame(200, $codigo);
@@ -52,19 +52,19 @@ final class CarritoCompraTest extends PruebaDeCarrito
         [$sid, $token] = $this->primeSession();
 
         // CAM-AZ-M has 30 in stock (see seed data); asking for more clamps and flashes.
-        $this->post(self::POS, '/c/1/', ['sku' => 'CAM-AZ-M', 'cantidad' => '999'], $sid, $token);
+        $this->agregar('CAM-AZ-M', 999, $sid, $token);
 
-        [, $body] = $this->get(self::POS, '/c/', 'GET', '', $sid);
+        $body = $this->verCarrito($sid);
         $this->assertStringContainsString('no hay suficiente stock', $body);
     }
 
     public function testActualizarSaysWhenTheQuantityIsClampedToStock(): void
     {
         [$sid, $token] = $this->primeSession();
-        $this->post(self::POS, '/c/1/', ['sku' => 'CAM-AZ-M', 'cantidad' => '1'], $sid, $token);
+        $this->agregar('CAM-AZ-M', 1, $sid, $token);
         $this->post(self::POS, '/c/2/', ['sku' => 'CAM-AZ-M', 'cantidad' => '999'], $sid, $token);
 
-        [, $body] = $this->get(self::POS, '/c/', 'GET', '', $sid);
+        $body = $this->verCarrito($sid);
         $this->assertStringContainsString('no hay suficiente stock', $body);
     }
 
@@ -75,9 +75,9 @@ final class CarritoCompraTest extends PruebaDeCarrito
             "UPDATE variantes SET stock = 500 WHERE sku = 'CAM-AZ-M'",
             "UPDATE variantes SET stock = 30 WHERE sku = 'CAM-AZ-M'",
             function () use ($sid, $token): void {
-                $this->post(self::POS, '/c/1/', ['sku' => 'CAM-AZ-M', 'cantidad' => '150'], $sid, $token);
+                $this->agregar('CAM-AZ-M', 150, $sid, $token);
 
-                [, $body] = $this->get(self::POS, '/c/', 'GET', '', $sid);
+                $body = $this->verCarrito($sid);
                 $this->assertStringContainsString('el máximo por producto es 99', $body);
             }
         );

@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 // Casos de POS: el perfil de contenido y la ventana mensual, con datos inventados.
 
-use LolProtocol\NewsletterPlugin\Docs\Patron;
-use LolProtocol\NewsletterPlugin\Docs\Rutas;
 use LolProtocol\NewsletterPlugin\Perfil\PerfilPos;
 use LolProtocol\NewsletterPlugin\Ventana\VentanaPos;
 
@@ -32,7 +30,6 @@ igual('POS: id del mes', '2027-01', VentanaPos::id(new DateTimeImmutable('2027-0
 igual('POS: el mes es el de Santiago', '2027-01', VentanaPos::id(new DateTimeImmutable('2027-02-01T01:00:00Z')));
 
 // El documento manda: los números del código son los de docs/01.
-$politicas = reales()->texto(Rutas::D01);
-igual('docs/01: M', [PerfilPos::MINIMO_DE_TITULOS], Patron::numeros('/Valor inicial: M = (\d+)/', $politicas));
-igual('docs/01: día de envío', [VentanaPos::DIA_DE_ENVIO], Patron::numeros('/^\| Modo de programación \| Fecha fija: día (\d+) de cada mes \|/m', $politicas));
-igual('docs/01: hora de envío', [VentanaPos::HORA_DE_ENVIO], Patron::numeros('/^- POS: envío el día 15 a las (\d+):00, hora de Santiago/m', $politicas));
+igual('docs/01: M', [PerfilPos::MINIMO_DE_TITULOS], enPoliticas('/Valor inicial: M = (\d+)/'));
+igual('docs/01: día de envío', [VentanaPos::DIA_DE_ENVIO], enPoliticas('/^\| Modo de programación \| Fecha fija: día (\d+) de cada mes \|/m'));
+igual('docs/01: hora de envío', [VentanaPos::HORA_DE_ENVIO], enPoliticas('/^- POS: envío el día 15 a las (\d+):00, hora de Santiago/m'));

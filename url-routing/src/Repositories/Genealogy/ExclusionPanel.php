@@ -8,7 +8,7 @@ use App\Repositories\Repository;
 
 /**
  * What the review queue (/x/, ExclusionController) lists: the requests waiting for a decision and the ones in force,
- * each with its history. Read only: the changes are ExclusionRepository's.
+ * each with its history and the e-mail to answer to and its temporary block. Read only: the changes are ExclusionRepository's.
  *
  * It never reads the proof nor the reason (what was seen to verify, why it was rejected): whoever reviews wrote them
  * and does not need them on a list, and a list is what gets looked at over a shoulder. Of the person it holds only the
@@ -25,10 +25,14 @@ final class ExclusionPanel extends Repository
     public function cola(): array
     {
         $repo = new ExclusionRepository($this->db);
+        $pendientes = $this->conDetalle($repo, $repo->pendientes());
+        // The ones that wait for an answer to their block go first (two working days); the rest keep their order.
+        $esperaBloqueo = static fn(array $s): bool => is_array($s['bloqueo']) && $s['bloqueo']['aplicado_en'] === null;
+        usort($pendientes, static fn(array $a, array $b): int => $esperaBloqueo($b) <=> $esperaBloqueo($a));
 
         return [
-            'pendientes' => $this->conHistorial($repo, $repo->pendientes()),
-            'activas' => $this->conHistorial($repo, $this->db->fetchAll(
+            'pendientes' => $pendientes,
+            'activas' => $this->conDetalle($repo, $this->db->fetchAll(
                 "SELECT id, persona_id, solicitante, motivo, creada_en FROM exclusion WHERE estado = 'activa'
                   ORDER BY cambiada_en DESC, id LIMIT " . self::ACTIVAS_VISIBLES
             )),
@@ -39,10 +43,12 @@ final class ExclusionPanel extends Repository
      * @param list<array<string, mixed>> $filas
      * @return list<array<string, mixed>>
      */
-    private function conHistorial(ExclusionRepository $repo, array $filas): array
+    private function conDetalle(ExclusionRepository $repo, array $filas): array
     {
         foreach ($filas as &$fila) {
             $fila['eventos'] = $repo->eventos((string)$fila['id']);
+            $fila['contacto'] = $repo->contactoDe((string)$fila['id']);
+            $fila['bloqueo'] = $repo->bloqueoDe((string)$fila['id']);
         }
 
         return $filas;

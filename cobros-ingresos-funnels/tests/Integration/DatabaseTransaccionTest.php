@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Repositories\AuditoriaRepository;
+use App\Repositories\Auditoria\AuditoriaRepository;
 use LogicException;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;

@@ -65,14 +65,4 @@ class ServiceLocator
     {
         return $this->locale;
     }
-
-    public function setLocale(string $locale): void
-    {
-        $this->locale = $locale;
-    }
-
-    public function getContainer(): Container
-    {
-        return $this->container;
-    }
 }

@@ -70,8 +70,8 @@ function planearRevisionAutomatica(array $filas, array $citas, ?array $segundo, 
     $vigentes = []; // los elementos que el revisor automático sabe comprobar hoy (o que una persona dejó abiertos)
 
     foreach ($citas as $cita) {
-        if (($cita['estado'] ?? null) !== 'verificada' || !esTextoNoVacio($cita['texto'] ?? null)) {
-            continue;
+        if (($cita['estado'] ?? null) !== 'verificada' || !esTextoNoVacio($cita['texto'] ?? null) || !is_string($cita['id'] ?? null) || !is_string($cita['idioma'] ?? null)) {
+            continue; // sin id o idioma que sean texto no hay clave de fila: bin/comprobar-citas.php lo señala
         }
         foreach (decisionesDeUnaCita($cita, $segundo, $minimo) as $alcance => $decision) {
             $clave = claveDeElemento($cita['idioma'], $alcance, $cita['id']);

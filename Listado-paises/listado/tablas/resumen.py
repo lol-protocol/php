@@ -5,7 +5,8 @@ from collections import Counter
 
 from listado.niveles import reparto_por_nivel
 from listado.rutas import RUTAS
-from listado.tablas.columnas import UMBRAL_GENEALOGIA, UMBRAL_POS
+from listado.tablas.columnas import UMBRAL_GENEALOGIA
+from listado.tablas.escenarios import inviable, sin_corpus
 from listado.tablas.formato import clave_nombre
 
 INICIO_RESUMEN = "<!-- resumen: lo escribe generar_tabla.py; no editar a mano -->"
@@ -25,13 +26,13 @@ def resumen_md(registros, niveles):
         cpi = [d["cpi"] for d in registros if d["io"] == nivel_io and d["cpi"] is not None]
         if cpi:
             medianas.append(f"IO {nivel_io}: {statistics.median(cpi):g}")
-    sin_corpus_dentro = sum(1 for d in registros if d["ipl"] <= UMBRAL_POS and not d["xp"])
+    sin_corpus_dentro = sum(sin_corpus(d) and not d["xp"] for d in registros)
     lineas = [
         f"- **Filas:** {len(registros)} ({tipos['estado']} estados, {tipos['territorio']} territorios y "
         f"{tipos['entidad disputada']} entidades disputadas).",
         f"- **Excluidos de genealogía** (IO ≤ {UMBRAL_GENEALOGIA}): {sum(d['xg'] for d in registros)}: "
         f"{nombres(lambda d: d['xg'])}. Con IO ≤ {UMBRAL_GENEALOGIA + 1} serían "
-        f"{sum(1 for d in registros if d['io'] <= UMBRAL_GENEALOGIA + 1)}.",
+        f"{sum(inviable(d, 1) for d in registros)}.",
         f"- **Excluidos del etiquetador POS:** {sum(d['xp'] for d in registros)}: "
         f"{nombres(lambda d: d['xp'])}. Otros {sin_corpus_dentro} no tienen corpus anotado en su lengua "
         "local y siguen dentro, con prioridad baja.",

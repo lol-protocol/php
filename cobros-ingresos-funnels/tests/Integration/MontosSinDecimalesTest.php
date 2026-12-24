@@ -6,7 +6,7 @@ namespace App\Tests\Integration;
 
 use App\Dominio\ReglasDeBoleta;
 use App\Dominio\ReglasDePago;
-use App\Repositories\MonedaRepository;
+use App\Repositories\Catalogos\MonedaRepository;
 
 /**
  * Los decimales de cada moneda (monedas.decimales, migracion 014): el yen, el won y el peso chileno no

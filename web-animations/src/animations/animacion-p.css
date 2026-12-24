@@ -1,9 +1,6 @@
-
-
-
 .fabric-container {
-    width: 400px;
-    height: 200px;
+    width: var(--scene-size);
+    aspect-ratio: 2;
     background: rgba(0, 0, 0, 0.2);
     border-radius: var(--radius);
     overflow: hidden;
@@ -25,4 +22,3 @@
     50% { d: path('M0,100 Q100,30 200,100 T400,100 L400,200 L0,200'); }
     75% { d: path('M0,100 Q100,120 200,100 T400,100 L400,200 L0,200'); }
 }
-

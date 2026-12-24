@@ -155,8 +155,7 @@ Están identificados y hay que resolverlos antes de abrir la plataforma al públ
    servidor no pueda descifrarlas.
 5. **Términos de uso** que prohíban imputar hechos a terceros y publicar sus datos
    sensibles, y que digan qué pasa con quien lo haga. Hay un borrador en
-   [`TERMINOS-DE-USO.md`](TERMINOS-DE-USO.md), con lo que falta decidir marcado
-   para revisarlo con un abogado.
+   [`TERMINOS-DE-USO.md`](TERMINOS-DE-USO.md), con lo que falta decidir marcado.
 6. **Acusaciones en otros idiomas.** Español e inglés tienen los patrones
    completos; portugués, francés, italiano y alemán, los básicos (delito,
    condena, salud, vida privada, orientación sexual), sin revisión de un
@@ -167,8 +166,8 @@ El mapa completo de lo que cubre el filtro y lo que no está en
 
 ## Marco legal chileno (orientativo)
 
-No es asesoría legal: antes de abrir la plataforma conviene revisarlo con un abogado (el propietario decidió, el 26 de octubre de 2026, no consultar a uno).
-Las preguntas para esa reunión, reunidas y ordenadas, están en
+No es asesoría legal: el propietario decidió no consultar a un abogado (26 de octubre de 2026, confirmado el 24 de diciembre).
+Las preguntas, con las que ya tienen respuesta, están en
 [`PREGUNTAS-PARA-ABOGADO.md`](PREGUNTAS-PARA-ABOGADO.md).
 
 - **Constitución, art. 19 N° 4**: asegura el respeto y la protección de la vida
@@ -179,15 +178,15 @@ Las preguntas para esa reunión, reunidas y ordenadas, están en
     escrito y con publicidad, como las de un sitio web, tienen penas mayores.
   - La **injuria** es toda expresión que deshonre, desacredite o menosprecie.
   - La calumnia o injuria contra un difunto puede perseguirla su familia.
-  - Hay que confirmar con un abogado el alcance exacto de estos artículos y de la
-    prueba de la verdad.
+  - Sigue sin confirmar el alcance exacto de estos artículos y de la prueba de la
+    verdad.
 - **Ley 19.628**, sobre protección de la vida privada: regula los datos personales
   y define como **sensibles** los de salud, vida sexual, origen racial, creencias
   y opiniones políticas, entre otros.
-- **Ley 21.719**: reemplaza el régimen de la 19.628 con más obligaciones y una
-  agencia fiscalizadora. Rige desde el 1 de diciembre de 2026 según las fuentes
-  reunidas en `privacy-laws/countries/built/cl/`; hay que confirmar con el abogado lo
-  que exige a una plataforma con fichas de personas vivas.
+- **Ley 21.719**: modifica la 19.628 desde el 1 de diciembre de 2026, con más
+  obligaciones y una agencia fiscalizadora. Los herederos de una persona fallecida
+  pueden ejercer sus derechos. Lo que exige, artículo por artículo, está en §7 de
+  [`CUMPLIMIENTO-LEY-21719.md`](CUMPLIMIENTO-LEY-21719.md).
 
 ## En una frase
 

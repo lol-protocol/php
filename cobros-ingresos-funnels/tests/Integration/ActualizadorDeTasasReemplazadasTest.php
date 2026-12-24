@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Repositories\MonedaRepository;
+use App\Repositories\Catalogos\MonedaRepository;
 use App\Tasas\ActualizadorDeTasas;
 use App\Tasas\RespuestaDeTasas;
 use App\Tasas\TasasInvalidas;

@@ -56,8 +56,8 @@ final class Degradado
 
     private function gradiente(Rectangulo $lienzo, string $paradas): string
     {
-        $cx = $lienzo->x + $lienzo->ancho / 2;
-        $cy = $lienzo->y + $lienzo->alto / 2;
+        $cx = $lienzo->centroX();
+        $cy = $lienzo->centroY();
 
         if ($this->tipo === 'radial') {
             // El radio llega a la esquina: el último color queda justo en los vértices.

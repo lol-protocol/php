@@ -40,9 +40,29 @@ final class ExclusionPanelAccionesTest extends PruebaDelPanelDeExclusion
         );
     }
 
+    public function testBlockingHidesThePersonOnlyWhileTheRequestWaits(): void
+    {
+        $this->pedirUna('s-bloqueo');
+        [$sid, $token] = $this->formulario(self::PANEL, self::REVISOR);
+        $hacer = fn(string $accion, array $mas): int => $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'accion' => $accion, 'exclusion' => 's-bloqueo'] + $mas, $sid, secreto: self::REVISOR)[0];
+
+        $this->assertSame(400, $hacer('bloquear', ['prueba' => ' ']), 'not without checking who asks');
+        $this->assertStringContainsString('Rosa', $this->paginaDeLaPersona());
+        $this->assertSame(303, $hacer('bloquear', ['prueba' => 'Cédula 1234 vista.']));
+        $this->assertStringNotContainsString('Rosa', $this->paginaDeLaPersona());
+        $panel = $this->pedir(self::PANEL, secreto: self::REVISOR)[1];
+        $this->assertStringNotContainsString('1234', $panel, 'the panel never shows what was seen');
+        $this->assertStringNotContainsString('value="bloquear"', $panel, 'it is blocked already');
+        $this->assertSame(404, $hacer('bloquear', ['prueba' => 'Otra vez.']));
+
+        $this->assertSame(303, $hacer('rechazar', ['razon' => 'no_corresponde']));
+        $this->assertStringContainsString('Rosa', $this->paginaDeLaPersona(), 'decided: the block ends by itself');
+    }
+
     public function testRejectingKeepsTheReasonOfTheListAndHidesNobody(): void
     {
-        $this->pedirUna('s-rechazo');
+        $this->pedirUna('s-rechazo', contacto: 'quien-pide@example.com');
+        $this->assertStringContainsString('quien-pide@example.com', $this->pedir(self::PANEL, secreto: self::REVISOR)[1], 'the reviewer sees whom to answer');
         [$sid, $token] = $this->formulario(self::PANEL, self::REVISOR);
 
         $r = $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'accion' => 'rechazar', 'exclusion' => 's-rechazo', 'razon' => 'sin_prueba_suficiente'], $sid, secreto: self::REVISOR);
@@ -50,6 +70,10 @@ final class ExclusionPanelAccionesTest extends PruebaDelPanelDeExclusion
         $this->assertSame(303, $r[0]);
         $fila = $this->repo()->find('s-rechazo');
         $this->assertSame(['rechazada', 'sin_prueba_suficiente'], [$fila['estado'], $fila['razon']]);
+        $aviso = $this->pedir(self::PANEL, sid: $sid, secreto: self::REVISOR)[1];
+        $this->assertStringContainsString('30 días hábiles', $aviso);
+        $this->assertStringContainsString('Respóndele a quien-pide@example.com.', $aviso, 'it left the queue: the notice says whom to answer');
+        $this->assertStringNotContainsString('quien-pide@example.com', $this->registro());
     }
 
     public function testWhatIsNotValidOrNotInTheRightStateChangesNothing(): void

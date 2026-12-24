@@ -8,6 +8,8 @@ use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
 /** Only the owner records a death, with evidence and a year that fits. */
 class PrivacyDatabaseEvidenceTest extends PrivacyDatabaseCase
 {
+    use ExpectedExceptions;
+
     #[DataProviderExternal(CrossDatabaseCase::class, 'databases')]
     public function testOnlyTheOwnerCanRecordOrTakeBackADeath(string $dsn, ?string $user, ?string $password): void
     {
@@ -19,12 +21,8 @@ class PrivacyDatabaseEvidenceTest extends PrivacyDatabaseCase
             fn() => $visitor->clearDeceased($ids['old']),
             fn() => $visitor->getDeceasedEvidence($ids['old']),
         ] as $i => $call) {
-            try {
-                $call();
-                $this->fail("call {$i}: a database opened for visitors must refuse");
-            } catch (\LogicException $e) {
-                $this->assertStringContainsString('opened for visitors', $e->getMessage());
-            }
+            $refusal = $this->assertThrows(\LogicException::class, $call, "call {$i}: a database opened for visitors must refuse");
+            $this->assertStringContainsString('opened for visitors', $refusal->getMessage());
         }
 
         $this->assertNull($visitor->findById($ids['recent']), 'the refused mark left nothing behind');
@@ -50,12 +48,8 @@ class PrivacyDatabaseEvidenceTest extends PrivacyDatabaseCase
             'an id of 0' => [0, 1988, 'Esquela', ''],
         ];
         foreach ($refused as $name => [$id, $year, $evidence, $message]) {
-            try {
-                $owner->markDeceased($id, $year, $evidence);
-                $this->fail("{$name}: should have been refused");
-            } catch (\InvalidArgumentException $e) {
-                $this->assertStringContainsString($message, $e->getMessage(), $name);
-            }
+            $refusal = $this->assertThrows(\InvalidArgumentException::class, fn() => $owner->markDeceased($id, $year, $evidence), $name);
+            $this->assertStringContainsString($message, $refusal->getMessage(), $name);
         }
         $this->assertNull($visitor->findById($ids['recent']), 'no refused mark published anything');
 

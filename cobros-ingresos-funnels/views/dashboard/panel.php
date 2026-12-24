@@ -26,6 +26,11 @@ $etapasFunnel = [
 $maxEtapa = max(1, ...array_values($etapasFunnel));
 $rampaFunnel = ['var(--seq-250)', 'var(--seq-350)', 'var(--seq-450)', 'var(--seq-600)'];
 
+// En puntos porcentuales. Un periodo sin nada facturado no tiene tasa de cobranza: no hay con que comparar.
+$variacionDeLaTasa = static fn (array $antes): ?float => $kpis['facturado'] > 0 && $antes['facturado'] > 0
+    ? ($kpis['tasa_cobranza'] - $antes['tasa_cobranza']) * 100
+    : null;
+
 $coloresSegmento = [
     'País' => 'var(--accent-pais)',
     'Ciudad' => 'var(--accent-ciudad)',
@@ -63,8 +68,8 @@ $coloresSegmento = [
     <div class="panel stat-tile">
         <span class="label">Tasa de cobranza</span>
         <span class="value"><?= porcentaje($kpis['tasa_cobranza'] * 100) ?></span>
-        <?= insignia_de_variacion(($kpis['tasa_cobranza'] - $kpisAnterior['tasa_cobranza']) * 100, unidad: ' pp') ?>
-        <?= insignia_de_variacion(($kpis['tasa_cobranza'] - $kpisAnioAnterior['tasa_cobranza']) * 100, etiqueta: 'vs. año anterior', unidad: ' pp') ?>
+        <?= insignia_de_variacion($variacionDeLaTasa($kpisAnterior), unidad: ' pp') ?>
+        <?= insignia_de_variacion($variacionDeLaTasa($kpisAnioAnterior), etiqueta: 'vs. año anterior', unidad: ' pp') ?>
     </div>
     <div class="panel stat-tile">
         <span class="label">Cartera pendiente</span>

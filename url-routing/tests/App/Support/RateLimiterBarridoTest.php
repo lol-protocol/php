@@ -5,10 +5,17 @@ declare(strict_types=1);
 namespace Tests\App\Support;
 
 use App\Support\Seguridad\RateLimiter;
+use App\Support\Seguridad\RateLimiter\Barrido;
 
 /** RateLimiter: una ventana más larga que la que recuerda se rechaza, y el barrido borra solo los archivos vencidos. */
 final class RateLimiterBarridoTest extends PruebaDeRateLimiter
 {
+    /** What the limiter's own sweep does, which is the only way left to ask for it. */
+    private function barrer(int $masViejosQue = RateLimiter::VENTANA_MAXIMA): int
+    {
+        return (new Barrido(sys_get_temp_dir() . '/rate_limit_', sys_get_temp_dir() . '/rate_limit-sweep'))->barrer($masViejosQue);
+    }
+
 
     public function testAWindowLongerThanTheOneItRemembersIsRefused(): void
     {
@@ -42,13 +49,13 @@ final class RateLimiterBarridoTest extends PruebaDeRateLimiter
         // Their only request was made almost one window ago: still counted, so the file must survive the sweep
         file_put_contents($file, json_encode([time() - (RateLimiter::VENTANA_MAXIMA - 30)]));
         touch($file, time() - (RateLimiter::VENTANA_MAXIMA - 30));
-        $limiter->sweep();
+        $this->barrer();
         $this->assertFileExists($file);
         $this->assertFalse($limiter->isAllowed($ip, 1, RateLimiter::VENTANA_MAXIMA), 'and they are still limited');
 
         // Once the request is older than the window, the file may go and nothing is lost
         touch($file, time() - (RateLimiter::VENTANA_MAXIMA + 30));
-        $limiter->sweep();
+        $this->barrer();
         $this->assertFileDoesNotExist($file);
         $this->assertTrue($limiter->isAllowed($ip, 1, RateLimiter::VENTANA_MAXIMA));
     }
@@ -69,7 +76,7 @@ final class RateLimiterBarridoTest extends PruebaDeRateLimiter
         touch($foreign, time() - 7200);
         touch($other, time() - 7200);
 
-        $deleted = RateLimiter::getInstance()->sweep();
+        $deleted = $this->barrer();
 
         $this->assertGreaterThanOrEqual(1, $deleted);
         $this->assertFileDoesNotExist($stale);
@@ -85,10 +92,10 @@ final class RateLimiterBarridoTest extends PruebaDeRateLimiter
         file_put_contents($file, '[]');
         touch($file, time() - 120);
 
-        RateLimiter::getInstance()->sweep(3600);
+        $this->barrer(3600);
         $this->assertFileExists($file, 'two minutes is not stale for an hour');
 
-        RateLimiter::getInstance()->sweep(60);
+        $this->barrer(60);
         $this->assertFileDoesNotExist($file);
     }
 }

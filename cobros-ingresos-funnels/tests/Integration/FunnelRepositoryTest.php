@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Repositories\ConversionPorDimension;
-use App\Repositories\FunnelRepository;
+use App\Repositories\Funnel\ConversionPorDimension;
+use App\Repositories\Funnel\FunnelRepository;
 
 /**
  * Corre contra la base configurada por las env vars DB_*. Requiere haber

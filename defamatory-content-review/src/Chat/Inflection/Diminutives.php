@@ -2,6 +2,8 @@
 
 namespace DefamatoryContentReview\Chat\Inflection;
 
+use DefamatoryContentReview\Chat\Inflection\Support\Endings;
+
 /**
  * Diminutivos regulares, con sus rasgos (`dim.sg`, `dim.f.pl`…). Cambian el tono
  * en cualquier dirección: «putita» degrada más que «puta»; «cerdita» suele ser
@@ -27,7 +29,7 @@ final class Diminutives
         $nasal = $language === 'por' && preg_match('/(ão|ao)$/u', $lemma); // ladrão → ladrãozinho (las listas escriben «invasao»)
         if ($nasal || ($last !== 'a' && $last !== 'o')) {
             // sin vocal final no se sabe el género («mujer» → «mujercita», «ladrón» → «ladroncito»): las dos
-            return $nasal || preg_match('/[enr]$/u', $lemma) ? self::numbers(array_fill_keys(array_map(fn(string $x): string => $lemma . $x, $suffixes['consonant']), 'dim')) : [];
+            return $nasal || preg_match('/[enr]$/u', $lemma) ? self::numbers(array_fill_keys(Endings::on($lemma, $suffixes['consonant']), 'dim')) : [];
         }
         $stem = (string) preg_replace(['/c$/', '/g$/'], ['qu', 'gu'], mb_substr($lemma, 0, -1));
         $forms = $kind === 'adj'

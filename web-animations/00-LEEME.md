@@ -15,10 +15,8 @@ de datos: son archivos estáticos. Lo que ves en el navegador es todo lo que hay
 Como es estática, basta con servir la carpeta con cualquier servidor web. El script
 `despliegue/desplegar-vps.sh` copia la carpeta a un destino que tú le indiques.
 
-⚠️ No encontré en el proyecto ni un paso de despliegue ya definido ni una URL pública para esta
-galería (a diferencia de otros proyectos del repo, no tiene su propia entrada en `vps-setup/`): el
-script de abajo es genérico y sirve para cualquier destino, pero la ruta real en tu servidor la
-tienes que decidir tú.
+⚠️ Esta galería todavía no tiene entrada en `vps-setup/` (está pendiente): el script de abajo es
+genérico y sirve para cualquier destino, pero la ruta real en tu servidor la tienes que decidir tú.
 
 Datos que **no tengo** y debes poner tú:
 
@@ -34,17 +32,25 @@ Pasos (desde PowerShell con OpenSSH, o desde WSL / Git Bash):
 
 (`/var/www/animaciones` es solo un ejemplo: usa tu carpeta real.)
 
-El script hace un respaldo del destino antes de copiar y nunca borra archivos que ya estén ahí.
+5. Abre en el navegador la dirección de esa carpeta: te lleva sola a la galería (`src/animations/`).
+
+📦 Antes de copiar, el script guarda un respaldo en `~/respaldos-web-animations` (cámbialo con
+`RESPALDOS=/otra/carpeta`). Nunca borra archivos del destino, no copia pruebas, notas internas ni
+`_Garbage/`, y sin argumentos solo simula.
+
+⚠️ Si ya lo habías desplegado con la versión anterior, borra del servidor los `*.respaldo-*.tar.gz` que
+quedaron junto a la carpeta de destino: podrían descargarse desde la web.
 
 ## 🧪 Pruebas
 
-Desde la carpeta `web-animations`: `npm ci && npm test` (necesita el Chromium de Playwright; en
+Desde la carpeta `web-animations`, con Node 22 o más (el de `apt` en Ubuntu 24.04 es el 18):
+`npm ci && npm test` (necesita el Chromium de Playwright; en
 contenedores en la nube, `CHROMIUM=/ruta/al/chromium npm test`). El detalle está en `README.md` y en
 `00-CONTEXTO_IA.md`.
 
 ## 📚 Más
 
 - `README.md`: estructura, cómo agregar una animación nueva y el detalle de cada chequeo.
-- `docs/guides/dry-guide.md` y `docs/guides/modulos.md`: la arquitectura compartida.
-- `docs/testing/`: guías de pruebas de accesibilidad y performance (manuales, no corren en CI).
+- `docs/guides/dry-guide.md` y `docs/guides/modules.md`: la arquitectura compartida.
+- `docs/testing/`: guías de las suites manuales, de accesibilidad y de rendimiento.
 - `02-PENDIENTES.md`: lo que queda por hacer.

@@ -80,7 +80,6 @@ mensaje.web.coleccion	raccolta di {n} libri
 mensaje.web.ilegible	impossibile leggere: {motivo}
 mensaje.web.sin-libros	Non ci sono libri: metti un .txt o un .epub in datos/estaticos/ejemplos/ o in datos/dinamicos/mis-libros/ (o una cartella con più libri).
 mensaje.web.error	Qualcosa è andato storto.
-mensaje.web.error-carga	Non sono riuscito a caricare i libri.
 mensaje.web.etiqueta.reglas	Risposta per regole
 mensaje.web.etiqueta.busqueda	Passi del libro, senza IA
 mensaje.web.etiqueta.ia	Scritta con l’IA a partire da passi del libro

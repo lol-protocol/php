@@ -13,15 +13,15 @@
     "fair_use_exceptions": "Not specified",
     "registration_required": "Not specified",
     "enforcement_body": "Companies and Intellectual Property Office (CIPO)",
-    "treaties_signatory": "Berne",
+    "treaties_signatory": "Berne/TRIPS",
     "treaties_not_party": "",
     "linked_resources": "https://www.wipo.int/wipolex/en/legislation/details/1189",
-    "notes": "Act in force 15 Nov 2003 (Commencement Order SRO 47 of 2003); Berne in force 7 Aug 1999; life+70 from Commons summary only, verify; TRIPS/WCT/WPPT not confirmed",
+    "notes": "Act in force 15 Nov 2003 (Commencement Order SRO 47 of 2003); Berne in force 7 Aug 1999; WTO member since 1 Jan 1995 (Commons); life+70 from Commons summary only, verify; WCT/WPPT not confirmed",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-10-25",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
         "url": "https://www.wipo.int/wipolex/en/legislation/details/1189",
@@ -34,9 +34,9 @@
         "checked": "2026-10-25"
       },
       "term_of_protection": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Dominica.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Dominica",
         "confidence": "medium",
-        "checked": "2026-10-25"
+        "checked": "2026-12-24"
       },
       "enforcement_body": {
         "url": "https://www.cipo.gov.dm/intellectual-property/copyright",
@@ -44,12 +44,24 @@
         "checked": "2026-10-25"
       },
       "treaties_signatory": {
-        "url": "https://www.wipo.int/wipolex/en/treaties/parties/remarks/DM/15",
-        "confidence": "high",
-        "checked": "2026-10-25"
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Dominica",
+        "confidence": "medium",
+        "checked": "2026-12-24"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "notes",
+        "from": "Act in force 15 Nov 2003 (Commencement Order SRO 47 of 2003); Berne in force 7 Aug 1999; life+70 from Commons summary only, verify; TRIPS/WCT/WPPT not confirmed",
+        "to": "Act in force 15 Nov 2003 (Commencement Order SRO 47 of 2003); Berne in force 7 Aug 1999; WTO member since 1 Jan 1995 (Commons); life+70 from Commons summary only, verify; WCT/WPPT not confirmed"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "treaties_signatory",
+        "from": "Berne",
+        "to": "Berne/TRIPS"
+      },
       {
         "date": "2026-10-25",
         "field": "row",

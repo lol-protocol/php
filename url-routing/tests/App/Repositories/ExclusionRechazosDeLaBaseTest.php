@@ -43,11 +43,16 @@ final class ExclusionRechazosDeLaBaseTest extends PruebaDeExclusionPrivacidad
         }
     }
 
-    public function testLaExpresionDeExcluidaSoloMiraElEstadoActivaYRechazaAliasInvalidos(): void
+    public function testLaExpresionDeExcluidaSoloMiraElEstadoYElBloqueoYRechazaAliasInvalidos(): void
     {
         $sql = Privacidad::sqlExcluida('x');
 
-        $this->assertSame("EXISTS (SELECT 1 FROM exclusion x_ex WHERE x_ex.persona_id = x.id AND x_ex.estado = 'activa')", $sql);
+        $this->assertSame(
+            "EXISTS (SELECT 1 FROM exclusion x_ex WHERE x_ex.persona_id = x.id AND x_ex.estado IN ('pendiente', 'activa')"
+            . " AND (x_ex.estado = 'activa' OR EXISTS (SELECT 1 FROM exclusion_bloqueo x_bl"
+            . ' WHERE x_bl.exclusion_id = x_ex.id AND x_bl.aplicado_en IS NOT NULL)))',
+            preg_replace('/\s+/', ' ', $sql)
+        );
         $this->assertStringNotContainsString('motivo', $sql);
         $this->assertStringNotContainsString('prueba', $sql);
         $this->expectException(\InvalidArgumentException::class);

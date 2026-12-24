@@ -45,7 +45,7 @@ legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
 .fila { display: flex; flex-wrap: wrap; gap: 12px; }
 label { display: flex; flex-direction: column; gap: 2px; font-size: .9rem; color: var(--texto-suave); }
 input, select, button { font: inherit; color: var(--texto); background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: 6px 10px; min-height: 40px; }
-input[type="number"] { width: 6.5rem; }
+input[type="number"], input.decimal { width: 6.5rem; }
 button { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); cursor: pointer; padding: 6px 18px; }
 :is(input, select, button):focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
 .ayuda { color: var(--texto-suave); font-size: .9rem; margin: 4px 0 0; }
@@ -56,13 +56,19 @@ button { background: var(--acento); border-color: var(--acento); color: var(--ac
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--borde); }
 th { color: var(--texto-suave); font-weight: 600; font-size: .9rem; }
+th a { color: var(--acento); }
 td.num { font-variant-numeric: tabular-nums; }
 .tabla { overflow-x: auto; }
 @media (max-width: 480px) {
   form, .resultado { padding: 12px; }
   th, td { padding: 6px 4px; font-size: .85rem; }
 }
-.luna { margin: 12px 0 0; }
+.luna, .sol { margin: 12px 0 0; }
+th bdi { font-weight: 400; }
+.movimiento { display: inline-block; padding: 0 6px; border: 1px solid var(--borde); border-radius: 6px; font-weight: 400; font-size: .8rem; }
+.resultado h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.resultado h2:not(:first-child) { margin-top: 20px; }
+.resultado ul { margin: 0; padding-left: 20px; }
 .casilla { flex-direction: row; align-items: center; gap: 8px; margin-top: 8px; }
 .casilla input { min-height: 0; width: 1.2rem; height: 1.2rem; }
 .cuspide { color: var(--aviso); font-size: .85rem; }

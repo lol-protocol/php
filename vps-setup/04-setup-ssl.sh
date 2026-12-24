@@ -77,9 +77,9 @@ sudo certbot run --nginx "${CERTBOT_EXTRA[@]}" \
     --agree-tos \
     --no-eff-email \
     --non-interactive \
-    --email $EMAIL \
-    -d $DOMAIN \
-    -d www.$DOMAIN
+    --email "$EMAIL" \
+    -d "$DOMAIN" \
+    -d "www.$DOMAIN"
 
 # certbot.timer revisa automaticamente (2 veces al dia) si algun certificado
 # esta por vencer y lo renueva solo -- los certificados de Let's Encrypt duran
@@ -102,6 +102,6 @@ echo "✓ SSL configurado exitosamente"
 # "|| true": esto es solo informativo -- si fallara, el certificado ya fue
 # emitido e instalado arriba, no queremos que el script termine en error
 # por un problema al solo LISTAR el resultado.
-sudo certbot certificates -d $DOMAIN || true
+sudo certbot certificates -d "$DOMAIN" || true
 echo ""
 echo "Accede a: https://$DOMAIN"

@@ -61,9 +61,7 @@ class MultiLanguagePhoneDirectoryParser {
     private static Pattern wordsPattern(List<String> words, List<String> suffixes) {
         List<String> parts = new ArrayList<>();
         if (!words.isEmpty()) {
-            List<String> quoted = new ArrayList<>();
-            words.forEach(w -> quoted.add(Pattern.quote(w)));
-            parts.add("\\b(?:" + String.join("|", quoted) + ")\\b");
+            parts.add("\\b(?:" + StreetRules.alternation(words) + ")\\b");
         }
         suffixes.forEach(s -> parts.add(Pattern.quote(s) + "\\b"));
         return parts.isEmpty()
@@ -129,10 +127,7 @@ class MultiLanguagePhoneDirectoryParser {
             String line = lines[i].trim();
 
             if (line.isEmpty() || SEPARATOR.matcher(line).matches()) {
-                if (!buffer.isEmpty()) {
-                    processBuffer(new ArrayList<>(buffer), bufferStart, lang, phoneRegex);
-                    buffer.clear();
-                }
+                processBuffer(buffer, bufferStart, lang, phoneRegex);
                 continue;
             }
 
@@ -141,10 +136,7 @@ class MultiLanguagePhoneDirectoryParser {
             SingleLineEntrySplitter.Split single = SingleLineEntrySplitter.split(
                 line, street -> StreetRules.hasStreetWord(street, lang), surnameCount, lang, streetStart);
             if (single != null) {
-                if (!buffer.isEmpty()) {
-                    processBuffer(new ArrayList<>(buffer), bufferStart, lang, phoneRegex);
-                    buffer.clear();
-                }
+                processBuffer(buffer, bufferStart, lang, phoneRegex);
                 finalizeEntry(single.name(), single.phone(), single.street(),
                     businessTypeOfName(single.name(), lang), i + 1, lang);
                 continue;
@@ -156,14 +148,16 @@ class MultiLanguagePhoneDirectoryParser {
             buffer.add(line);
         }
 
-        if (!buffer.isEmpty()) {
-            processBuffer(buffer, bufferStart, lang, phoneRegex);
-        }
+        processBuffer(buffer, bufferStart, lang, phoneRegex);
 
         return entries;
     }
 
+    /** The records of the lines read since the last blank line or one-line record, if there are any; empties the buffer. */
     private void processBuffer(List<String> lines, int startLine, String language, Pattern phoneRegex) {
+        if (lines.isEmpty()) {
+            return;
+        }
         for (BlockReader.Record record : BlockReader.read(lines, l -> LineFacts.of(l, language, phoneRegex))) {
             // Only the name and the notes can say it is a business: "12 Bank Street" says where someone lives.
             String business = record.name != null ? businessTypeOfName(record.name, language) : null;
@@ -174,20 +168,13 @@ class MultiLanguagePhoneDirectoryParser {
             }
             finalizeEntry(record.name, record.phone, record.street, business, startLine + record.offset, language);
         }
+        lines.clear();
     }
 
     private void finalizeEntry(String name, String phone, String street, String type, int startLine, String language) {
         // A name needs a letter (as in the PHP parser).
         if (name == null || name.isEmpty() || !PhonePattern.LETTER.matcher(name).find() || street == null || street.isEmpty()) {
-            Map<String, Object> error = new HashMap<>();
-            error.put("line", startLine);
-            error.put("reason", "Missing name or street");
-            Map<String, Object> data = new HashMap<>();
-            data.put("name", name);
-            data.put("phone", phone);
-            data.put("street", street);
-            error.put("data", data);
-            errors.add(error);
+            reject(name, phone, street, startLine, "Missing name or street");
             return;
         }
 
@@ -209,11 +196,20 @@ class MultiLanguagePhoneDirectoryParser {
             entry.put("language", language);
             entries.add(entry);
         } catch (Exception e) {
-            Map<String, Object> error = new HashMap<>();
-            error.put("line", startLine);
-            error.put("reason", e.getMessage());
-            errors.add(error);
+            reject(name, phone, street, startLine, e.getMessage());
         }
+    }
+
+    private void reject(String name, String phone, String street, int line, String reason) {
+        Map<String, Object> data = new HashMap<>();
+        data.put("name", name);
+        data.put("phone", phone);
+        data.put("street", street);
+        Map<String, Object> error = new HashMap<>();
+        error.put("line", line);
+        error.put("reason", reason);
+        error.put("data", data);
+        errors.add(error);
     }
 
     private static final Pattern DOTTED_INITIAL = Pattern.compile("\\b(\\p{L})\\.(?=\\p{L}\\b)", Pattern.UNICODE_CHARACTER_CLASS);
@@ -223,12 +219,8 @@ class MultiLanguagePhoneDirectoryParser {
         if (markers.isEmpty()) {
             return null;
         }
-        Pattern pattern = ENTITY_PATTERNS.computeIfAbsent(language, l -> {
-            List<String> quoted = new ArrayList<>();
-            markers.forEach(m -> quoted.add(Pattern.quote(m)));
-            return Pattern.compile("\\b(" + String.join("|", quoted) + ")\\b",
-                Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.UNICODE_CHARACTER_CLASS);
-        });
+        Pattern pattern = ENTITY_PATTERNS.computeIfAbsent(language, l -> Pattern.compile("\\b(" + StreetRules.alternation(markers) + ")\\b",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.UNICODE_CHARACTER_CLASS));
         // "S.L." and "G.m.b.H." are written with their dots: read them as "SL" and "GmbH", the words of the lists.
         line = DOTTED_INITIAL.matcher(line).replaceAll("$1");
         Matcher match = pattern.matcher(line);

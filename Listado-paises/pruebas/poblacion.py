@@ -1,12 +1,11 @@
 """Pruebas del cálculo de nacidos (listado/poblacion/ e historia_poblacion.py)."""
-import shutil
 import unittest
 
 import historia_poblacion
 from listado.comun import filas_csv
 from listado.poblacion.entradas import cargar_puntos
 from listado.poblacion.nacimientos import nacimientos, natalidad_por_epoca, poblacion_en
-from pruebas.ayudas import RUTAS, escribir_serie, rutas_temporales
+from pruebas.ayudas import escribir_serie, por_clave, rutas_temporales
 
 
 class InterpolacionYNacimientos(unittest.TestCase):
@@ -39,7 +38,7 @@ class InterpolacionYNacimientos(unittest.TestCase):
 
 class CargaYCalculo(unittest.TestCase):
     def setUp(self):
-        self.rutas = rutas_temporales(self)
+        self.rutas = rutas_temporales(self, "paises")
         self.carpeta = self.rutas.raiz
 
     def test_un_anio_repetido_detiene_el_calculo(self):
@@ -52,24 +51,21 @@ class CargaYCalculo(unittest.TestCase):
         self.assertEqual(cargar_puntos(self.carpeta / "s.csv")["AA"], [(1000, 100.0), (2000, 300.0)])
 
     def test_sin_serie_larga_no_cambia_paises_csv(self):
-        shutil.copy(RUTAS.paises, self.rutas.paises)
         antes = self.rutas.paises.read_bytes()
         historia_poblacion.main(self.rutas)
         self.assertEqual(self.rutas.paises.read_bytes(), antes)
 
     def test_serie_que_termina_antes_de_2000_se_salta_y_otra_se_calcula(self):
-        shutil.copy(RUTAS.paises, self.rutas.paises)
         escribir_serie(self.rutas.poblacion_larga, [
             ("BB", 1000, 100), ("BB", 1800, 100),  # Barbados: termina en 1800, se salta
             ("CU", 1000, 100), ("CU", 2023, 100),  # Cuba: completa
         ])
         historia_poblacion.main(self.rutas)
-        filas = {f["codigo"]: f for f in filas_csv(self.rutas.paises)}
+        filas = por_clave(self.rutas.paises)
         self.assertEqual(filas["BB"]["poblacion_historica_acumulada"], "")
         self.assertNotEqual(filas["CU"]["poblacion_historica_acumulada"], "")
 
     def test_banda_va_del_menor_al_mayor_escenario_y_deshace_el_ajuste_de_america(self):
-        shutil.copy(RUTAS.paises, self.rutas.paises)
         escribir_serie(self.rutas.poblacion_larga, [
             ("MX", 1000, 2e6), ("MX", 1500, 2e6), ("MX", 2023, 2e6),
             ("CU", 1900, 1e6), ("CU", 2023, 1e6)])

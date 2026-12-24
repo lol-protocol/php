@@ -52,10 +52,16 @@ final class Markdown
         return substr_count(substr($texto, 0, $posicion), "\n") + 1;
     }
 
+    /** Lo que hay justo antes de una posición, hasta `$margen` bytes. */
+    public static function antes(string $texto, int $posicion, int $margen): string
+    {
+        $desde = max(0, $posicion - $margen);
+        return substr($texto, $desde, $posicion - $desde);
+    }
+
     /** ¿El texto cercano (hasta $margen bytes antes) nombra este fragmento? Distingue a qué documento apunta una referencia. */
     public static function antesMenciona(string $texto, int $posicion, string $fragmento, int $margen = 80): bool
     {
-        $desde = max(0, $posicion - $margen);
-        return str_contains(substr($texto, $desde, $posicion - $desde), $fragmento);
+        return str_contains(self::antes($texto, $posicion, $margen), $fragmento);
     }
 }

@@ -7,7 +7,7 @@ import java.util.Map;
  */
 public class PhoneDirectoryParserTest {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws java.io.IOException {
         assertEquals("García, Juan José", new PersonName("GARCÍA, Juan José").getFormatted());
         assertEquals("Smith, John Michael", new PersonName("John Michael Smith").getFormatted());
         assertEquals(List.of("Valdez", "Ruiz"), new PersonName("Juan Valdez Ruiz", "es").getLastNames());
@@ -118,23 +118,15 @@ public class PhoneDirectoryParserTest {
         assertEquals("Calle Mayor 5", location(entries.get(0)).get("street"));
 
         // The PHP parser's evaluation set, with this port's known failures (see EvaluationSetCheck).
-        try {
-            assertEquals(List.of(), EvaluationSetCheck.wrongCases(
-                java.nio.file.Path.of("..", "..", "tests", "fixtures", "parser-evaluation.json"),
-                java.nio.file.Path.of("..", "fallas-conocidas.txt")
-            ));
-        } catch (java.io.IOException e) {
-            throw new java.io.UncheckedIOException(e);
-        }
+        assertEquals(List.of(), EvaluationSetCheck.wrongCases(
+            java.nio.file.Path.of("..", "..", "tests", "fixtures", "parser-evaluation.json"),
+            java.nio.file.Path.of("..", "fallas-conocidas.txt")
+        ));
 
         // The parity corpus (ParityCorpus.php): what the PHP parser gives on every input of the corpus, with no exceptions.
-        try {
-            assertEquals(List.of(), EvaluationSetCheck.wrongCases(
-                java.nio.file.Path.of("..", "..", "tests", "fixtures", "parser-paridad.json")
-            ));
-        } catch (java.io.IOException e) {
-            throw new java.io.UncheckedIOException(e);
-        }
+        assertEquals(List.of(), EvaluationSetCheck.wrongCases(
+            java.nio.file.Path.of("..", "..", "tests", "fixtures", "parser-paridad.json")
+        ));
 
         System.out.println("All Java port checks passed");
     }

@@ -2,10 +2,9 @@
 
 namespace Tests\Chat\Vocabulary;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /**
  * Siglas y consignas de odio en los 33 idiomas, también camufladas («N.A.Z.I»,
@@ -15,6 +14,8 @@ use Tests\Support\Paths;
  */
 class HateTermsTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string,string,string}> idioma, línea, decisión */
     public static function lines(): array
     {
@@ -59,6 +60,6 @@ class HateTermsTest extends TestCase
     #[DataProvider('lines')]
     public function testDecision(string $language, string $line, string $decision): void
     {
-        $this->assertSame($decision, ChatLineReviewer::create(Paths::config(), $language)->review($line)->getDecision(), $line);
+        $this->assertDecision($decision, $line, $language);
     }
 }

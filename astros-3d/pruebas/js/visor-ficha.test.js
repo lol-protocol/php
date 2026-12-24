@@ -45,8 +45,8 @@ test('los ajustes se guardan y se leen de vuelta', () => {
   const almacen = almacenFalso();
   const g = AG.crearAjustesGuardados(() => almacen);
   assert.equal(g.leer(), null);
-  g.guardar({ girando: true, velocidad: 0.3, otro: 1 });
-  assert.deepEqual(g.leer(), { girando: true, velocidad: 0.3 });
+  g.guardar({ girando: true, velocidad: 0.3, idioma: 'ja', otro: 1 });
+  assert.deepEqual(g.leer(), { girando: true, velocidad: 0.3, idioma: 'ja' });
 });
 
 test('sin almacenamiento (lanza al pedirlo) o con JSON roto, no falla', () => {

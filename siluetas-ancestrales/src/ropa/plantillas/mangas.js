@@ -3,9 +3,7 @@
 import { suavizar, tubo } from '../../nucleo/trazos.js';
 import { lerp } from '../../nucleo/numeros.js';
 import { brazoEnU } from '../../figura/cuerpo/cuerpo.js';
-import { parte, linea } from './formas.js';
-
-export const brazoEnY = brazoEnU;
+import { cinta, parte, recta } from './formas.js';
 
 export function finManga(M, tipo) {
   const { y, H } = M;
@@ -27,7 +25,7 @@ export function mangaForma(M, s, tipo, d, vuelo = 0) {
   const n = 6, linea = [], anchos = [];
   for (let i = 0; i < n; i++) {
     const t = i / (n - 1);
-    const q = brazoEnY(M, s, lerp(yA, yB, t));
+    const q = brazoEnU(M, s, lerp(yA, yB, t));
     let f = 1, desp = 0;
     if (tipo === 'campana') f = 1 + (1.2 + vuelo * 10) * t ** 1.6;
     else if (tipo === 'ancha') f = 1 + 0.7 * t;
@@ -55,7 +53,7 @@ export function mangas(M, tipo, d, k, F, vuelo, puño) {
     fins.push({ s, ...m.fin });
     if (puño) {
       const { x, y, w } = m.fin;
-      detalles.push(linea(`M${x - w * 0.97} ${y - 1.5}L${x + w * 0.97} ${y - 1.5}`, k.ribete, Math.max(3, M.H * 0.011), 1, { cap: 'butt' }));
+      detalles.push(cinta(recta(x, w * 0.97, y - 1.5), k.ribete, Math.max(3, M.H * 0.011)));
     }
   }
   return { partes, detalles, fins };

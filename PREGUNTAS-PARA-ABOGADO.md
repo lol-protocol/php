@@ -24,6 +24,30 @@
 > diciembre de 2026) y que las fuentes del repositorio son resúmenes de terceros,
 > no el texto de la ley.
 
+> **Actualización del 24 de diciembre de 2026.** La persona a cargo confirmó que no habrá abogado. Se leyó
+> el texto de la Ley 21.719 en una copia no oficial y varias preguntas ya tienen respuesta: están abajo, en
+> «Lo que ya se respondió», y con más detalle en §7 de [`CUMPLIMIENTO-LEY-21719.md`](CUMPLIMIENTO-LEY-21719.md).
+> Es una lectura del equipo, no asesoría legal. Las preguntas se conservan con su número, porque otros
+> documentos las citan.
+
+## Lo que ya se respondió (24 de diciembre de 2026)
+
+| Pregunta | Respuesta | Artículo | ¿Cerrada? |
+|---|---|---|---|
+| 1. Vigencia | 1 de diciembre de 2026. Modifica la Ley 19.628 | 1° transitorio | Sí |
+| 2 y 25. Personas fallecidas | En datos personales, los derechos los ejercen sus herederos. De calumnia e injuria no se leyó nada | 4 | Solo en datos personales |
+| 3. Base de licitud | Se propone el interés legítimo, atendiendo toda oposición. Que la fuente sea pública no basta | 2 (i), 8 y 13 | Falta confirmarla |
+| 6. Plazo de respuesta | 30 días corridos, prorrogables una vez; 2 días hábiles para un bloqueo temporal | 11 | Sí. Cómo se acredita la identidad lo fijará la Agencia |
+| 7. Registro y delegado | El delegado es voluntario. No se encontró obligación de inscribirse | 49 y 50 | Sí |
+| 8. Brechas | A la Agencia, sin dilaciones indebidas; a los afectados, en tres casos | 14 sexies | Sí |
+| 9. País del servidor | **Decidido: Chile** | 27 y 28 | Sí |
+| 10. Conservación | Solo el tiempo necesario para el fin; no hay un número | 3 (c) | Falta fijar los plazos que no lo tienen |
+| 16. Parientes que piden un retiro | El formulario de retiro no exige parentesco. Los derechos de la ley sobre los datos son de los herederos | 4 | Sí |
+| 31 y 35. ¿Basta ocultar? | Para un bloqueo, sí. Para una supresión que procede, no: hay que borrar | 7, 8 y 8 ter | Sí |
+| 33. Quién pide una exclusión | **Decidido:** hasta el segundo grado **o cualquier heredero** | 4 | Sí |
+| 34. Datos de la solicitud | **Decidido:** un correo para responder, aparte y por 12 meses; ningún documento de identidad | 11 | Sí |
+| 36. ¿Basta el disfraz? | La ley cuenta como dato personal lo que identifica **indirectamente**, y no da una regla para este caso | 2 (f) | No |
+
 ## Qué llevar a la reunión
 
 1. Este documento.
@@ -212,6 +236,9 @@ lista cerrada y no un texto libre) y la
 fecha de cada cambio. Además lleva un historial que solo se agrega, con quién actuó (un
 identificador, no un nombre), qué hizo y cuándo, sin copiar la razón ni la prueba.
 
+Las respuestas de esta sección son del 24 de diciembre de 2026 (ver «Lo que ya se respondió»). Lo
+decidido ya está programado en `url-routing/`: el correo y los herederos (#1626) y el bloqueo temporal (#1633).
+
 33. **Quién puede pedir una exclusión y qué prueba basta.** Hay tres figuras: la persona
     viva, un familiar directo de una persona fallecida y un apoderado con prueba de
     representación. **Las tres están decididas** (la persona a cargo las confirmó el 9 de
@@ -222,16 +249,26 @@ identificador, no un nombre), qué hizo y cuándo, sin copiar la razón ni la pr
     según la ley que rige, o debe ser más estrecho o más amplio? ¿Qué documento prueba cada
     figura (cédula, acta de defunción, poder notarial)? Se parece a la 16 (quiénes pueden pedir el retiro por un difunto), y
     conviene que las dos respuestas coincidan.
+    **Respuesta:** hasta el segundo grado **o cualquier heredero**, porque el art. 4 da los derechos a los
+    herederos, y uno puede ser, por ejemplo, un sobrino. La ley no nombra documentos: la Agencia fijará cómo se
+    acredita la identidad (art. 11, letra a). Mientras tanto, decide quien revisa.
 34. **Los datos de la propia solicitud.** La solicitud y su prueba son datos personales de
     quien pide, y la prueba puede ser un documento de identidad. ¿Cuál es la base de
     licitud para guardarlos? ¿Por cuánto tiempo, y se borra la prueba una vez verificada
     la solicitud, o hay que conservarla para poder responder a un reclamo? El módulo
     guarda además un historial que solo se agrega (quién actuó y cuándo, sin la razón ni
     la prueba): ¿es compatible con un pedido de supresión de quien solicitó?
+    **Respuesta:** la solicitud tiene que traer dónde responder, y hay que conservar el respaldo de la
+    respuesta (art. 11): esa obligación es la base para guardar el correo (art. 13, letra b). Se guarda aparte y
+    se borra 12 meses después del cierre. No se guardan documentos de identidad, solo qué se vio. El historial
+    no nombra a quien pidió. La ley no fija los 12 meses: son una decisión, la misma que ya vale para los
+    pedidos de retiro.
 35. **El efecto de una exclusión.** Excluir a una persona la saca de las conexiones, de las
     listas y de las exportaciones, pero **no borra sus datos**: es la misma pregunta que
     la 31, ahora para quien lo pide por su propia cuenta. ¿Basta para atender un derecho
     de oposición o de supresión?
+    **Respuesta:** ocultar atiende un bloqueo (art. 8 ter), que no toca lo almacenado. Si la persona pide
+    borrar y procede, hay que borrar (art. 7), con `php bin/persona.php suprimir` en `url-routing/`.
 36. **Los parientes.** La persona a cargo decidió (2 de diciembre de 2026, y reemplaza lo
     del 20 de noviembre) que, en la ficha de un pariente, la persona excluida se muestre
     como ya muestra el sitio a cualquier persona oculta, sin nombre ni datos: «Persona
@@ -246,9 +283,10 @@ identificador, no un nombre), qué hizo y cuándo, sin copiar la razón ni la pr
 
 Sin esto el abogado no puede cerrar los textos:
 
-- Quién es el responsable (persona o sociedad), su domicilio, el correo de contacto
-  y la ciudad de los tribunales.
-- En qué país está el servidor y quién más tiene acceso a los respaldos.
+- El nombre del responsable (será una persona natural) y la ciudad de los tribunales. El domicilio no
+  hace falta publicarlo si hay un formulario de contacto (art. 14 ter, letra c).
+- ~~En qué país está el servidor.~~ **Decidido el 24 de diciembre de 2026:** Chile. Falta el proveedor y
+  quién más tiene acceso a los respaldos.
 - ~~Si se va a activar el ocultamiento automático de los pedidos de retiro
   (`--ocultar`) y con qué plazo.~~ **Decidido el 26 de octubre de 2026:** se
   activa, con el plazo de 24 horas.
@@ -258,8 +296,7 @@ Sin esto el abogado no puede cerrar los textos:
   de solo lectura. Los términos de uso cambian mucho según la respuesta.
 - ~~Quién puede pedir una exclusión.~~ **Decidido el 9 de diciembre de 2026:** la persona
   viva, un familiar directo de una persona fallecida o un apoderado, con prueba escrita.
-  Se trabaja con parentesco hasta el segundo grado; sigue abierto (pregunta 33) si es el
-  correcto y qué documento prueba cada figura.
+  Desde el 24 de diciembre: hasta el segundo grado **o cualquier heredero** (pregunta 33).
 - ~~Qué se muestra en la ficha de los parientes de una persona excluida.~~ **Decidido el
   2 de diciembre de 2026** (reemplaza lo del 20 de noviembre, que era «Persona viva» para
   toda excluida): el marcador que el sitio ya usa para una persona oculta, «Persona viva»
@@ -269,8 +306,8 @@ Sin esto el abogado no puede cerrar los textos:
   2026:** una lista cerrada de cuatro, sin texto libre.
 - ~~Qué pasa mientras una solicitud de exclusión espera su verificación.~~ **Decidido el 2 de
   diciembre de 2026:** la persona sigue visible; solo oculta lo verificado, para que nadie pueda
-  ocultar a un tercero con una solicitud falsa. El costo, aceptado: quien pide protección queda
-  expuesto hasta que se la verifica.
+  ocultar a un tercero con una solicitud falsa. **Ajustado el 24 de diciembre:** si quien pide acredita
+  quién es y pide un bloqueo temporal fundado, se la oculta hasta resolver (art. 11).
 
 ## Qué hacer con las respuestas
 

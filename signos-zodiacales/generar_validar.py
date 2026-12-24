@@ -5,16 +5,17 @@ from generar_constantes import ELEMENTOS_CHINOS, ELEMENTOS_OCCIDENTALES, ESTADOS
 from generar_validar_base import _errores_de_traducciones, _fecha_iso_valida, _fecha_valida
 
 
-def validar(datos):
-    """Devuelve la lista de problemas de datos/signos.json (vacía si está bien)."""
-    errores = []
-    esperados_idiomas = set(IDIOMAS)
+_CODIGOS = set(IDIOMAS)
 
+
+def _errores_de_version_y_revision(datos):
+    """Problemas de `version` y de `revision` (el estado de revisión de cada idioma)."""
+    errores = []
     if not re.fullmatch(r"\d+\.\d+\.\d+", str(datos.get("version", ""))):
         errores.append("version: tiene que ser X.Y.Z (versionado semántico)")
 
     revision = datos.get("revision", {})
-    if set(revision) != esperados_idiomas:
+    if set(revision) != _CODIGOS:
         errores.append(f"revision: no tiene exactamente los {len(IDIOMAS)} idiomas")
     for codigo, estado in revision.items():
         if estado.get("estado") not in ESTADOS_DE_REVISION:
@@ -24,7 +25,12 @@ def validar(datos):
                 errores.append(f"revision/{codigo}: un idioma revisado necesita «por» (quién) y «fecha» (AAAA-MM-DD)")
         elif set(estado) != {"estado"}:
             errores.append(f"revision/{codigo}: sin_revisar no lleva más campos")
+    return errores
 
+
+def _errores_de_terminos_y_ciclo(datos):
+    """Problemas de los términos traducidos y de las reglas de `nombres_del_ciclo`."""
+    errores = []
     terminos = datos.get("terminos", {})
     necesarios = (ELEMENTOS_OCCIDENTALES | ELEMENTOS_CHINOS | MODALIDADES | POLARIDADES
                   | TERMINOS_DE_INTERFAZ | set(zodiaco.ORDEN_CALDEO))
@@ -32,7 +38,7 @@ def validar(datos):
         errores += _errores_de_traducciones(f"terminos/{t}", terminos.get(t, {}))
 
     ciclo = datos.get("nombres_del_ciclo", {})
-    if set(ciclo) != esperados_idiomas:
+    if set(ciclo) != _CODIGOS:
         errores.append(f"nombres_del_ciclo: no tiene exactamente los {len(IDIOMAS)} idiomas")
     for codigo, regla in ciclo.items():
         plantilla = regla.get("plantilla", "")
@@ -42,57 +48,73 @@ def validar(datos):
             errores.append(f"nombres_del_ciclo/{codigo}: idiomatica tiene que ser true o false")
         if not set(regla.get("elementos", {})) <= ELEMENTOS_CHINOS:
             errores.append(f"nombres_del_ciclo/{codigo}: elementos solo puede cambiar elementos chinos")
+    return errores
 
+
+def _errores_de_troncos(datos):
+    """Problemas de los 10 troncos celestes."""
+    errores = []
     troncos = datos.get("troncos", [])
     if len(troncos) != 10:
         errores.append("troncos: tienen que ser los 10 troncos celestes")
-    else:
-        for i, t in enumerate(troncos):
-            if t.get("elemento") not in ELEMENTOS_CHINOS or not t.get("hanzi") or not t.get("pinyin"):
-                errores.append(f"troncos/{i}: falta hanzi o pinyin, o el elemento no es válido")
-            if t.get("polaridad") != ("yang" if i % 2 == 0 else "yin"):
-                errores.append(f"troncos/{i}: la polaridad tiene que alternar yang y yin")
-            if i % 2 == 1 and t.get("elemento") != troncos[i - 1].get("elemento"):
-                errores.append(f"troncos/{i}: cada elemento ocupa dos troncos seguidos")
+        return errores
+    for i, t in enumerate(troncos):
+        if t.get("elemento") not in ELEMENTOS_CHINOS or not t.get("hanzi") or not t.get("pinyin"):
+            errores.append(f"troncos/{i}: falta hanzi o pinyin, o el elemento no es válido")
+        if t.get("polaridad") != ("yang" if i % 2 == 0 else "yin"):
+            errores.append(f"troncos/{i}: la polaridad tiene que alternar yang y yin")
+        if i % 2 == 1 and t.get("elemento") != troncos[i - 1].get("elemento"):
+            errores.append(f"troncos/{i}: cada elemento ocupa dos troncos seguidos")
+    return errores
 
+
+def _errores_de_signo(s):
+    """Problemas de un signo: sus textos, su tipo (occidental o chino), su figura y sus variantes."""
+    errores = []
+    sid = s["id"]
+    for campo in ("nombres", "descripciones", "descripciones_largas"):
+        if set(s.get(campo, {})) != _CODIGOS:
+            errores.append(f"{sid}: {campo} no tiene exactamente los {len(IDIOMAS)} idiomas")
+        elif any(not texto.strip() for texto in s[campo].values()):
+            errores.append(f"{sid}: {campo} tiene un texto vacío")
+    if s["tipo"] == "occidental":
+        if s.get("elemento") not in ELEMENTOS_OCCIDENTALES:
+            errores.append(f"{sid}: elemento occidental no válido")
+        if s.get("modalidad") not in MODALIDADES:
+            errores.append(f"{sid}: modalidad no válida")
+        if len(s.get("simbolo", "")) != 1:
+            errores.append(f"{sid}: simbolo tiene que ser un solo carácter")
+        for sistema in zodiaco.SISTEMAS:
+            rango = s.get(sistema, {})
+            if not (_fecha_valida(rango.get("desde")) and _fecha_valida(rango.get("hasta"))):
+                errores.append(f"{sid}: {sistema} necesita desde y hasta como [mes, día] válidos")
+    elif s["tipo"] == "chino":
+        if s.get("elemento") not in ELEMENTOS_CHINOS:
+            errores.append(f"{sid}: elemento chino no válido")
+        if s.get("polaridad") not in POLARIDADES:
+            errores.append(f"{sid}: polaridad no válida")
+        rama = s.get("rama", {})
+        if not isinstance(rama, dict) or len(rama.get("hanzi", "")) != 1 or not rama.get("pinyin"):
+            errores.append(f"{sid}: rama necesita hanzi (un carácter) y pinyin")
+    else:
+        errores.append(f"{sid}: tipo desconocido {s['tipo']!r}")
+    if "constelacion" in s:
+        errores += _errores_de_figura(sid, s)
+    for codigo, variante in s.get("variantes", {}).items():
+        if codigo not in IDIOMAS:
+            errores.append(f"{sid}: variante para un idioma desconocido: {codigo!r}")
+        errores += _errores_de_figura(f"{sid}/variantes/{codigo}", variante)
+    return errores
+
+
+def validar(datos):
+    """Devuelve la lista de problemas de datos/signos.json (vacía si está bien)."""
+    errores = _errores_de_version_y_revision(datos) + _errores_de_terminos_y_ciclo(datos) + _errores_de_troncos(datos)
     ids = [s["id"] for s in datos["signos"]]
     if len(ids) != len(set(ids)):
         errores.append("hay ids de signo repetidos")
-
     for s in datos["signos"]:
-        sid = s["id"]
-        for campo in ("nombres", "descripciones", "descripciones_largas"):
-            if set(s.get(campo, {})) != esperados_idiomas:
-                errores.append(f"{sid}: {campo} no tiene exactamente los {len(IDIOMAS)} idiomas")
-            elif any(not texto.strip() for texto in s[campo].values()):
-                errores.append(f"{sid}: {campo} tiene un texto vacío")
-        if s["tipo"] == "occidental":
-            if s.get("elemento") not in ELEMENTOS_OCCIDENTALES:
-                errores.append(f"{sid}: elemento occidental no válido")
-            if s.get("modalidad") not in MODALIDADES:
-                errores.append(f"{sid}: modalidad no válida")
-            if len(s.get("simbolo", "")) != 1:
-                errores.append(f"{sid}: simbolo tiene que ser un solo carácter")
-            for sistema in zodiaco.SISTEMAS:
-                rango = s.get(sistema, {})
-                if not (_fecha_valida(rango.get("desde")) and _fecha_valida(rango.get("hasta"))):
-                    errores.append(f"{sid}: {sistema} necesita desde y hasta como [mes, día] válidos")
-        elif s["tipo"] == "chino":
-            if s.get("elemento") not in ELEMENTOS_CHINOS:
-                errores.append(f"{sid}: elemento chino no válido")
-            if s.get("polaridad") not in POLARIDADES:
-                errores.append(f"{sid}: polaridad no válida")
-            rama = s.get("rama", {})
-            if not isinstance(rama, dict) or len(rama.get("hanzi", "")) != 1 or not rama.get("pinyin"):
-                errores.append(f"{sid}: rama necesita hanzi (un carácter) y pinyin")
-        else:
-            errores.append(f"{sid}: tipo desconocido {s['tipo']!r}")
-        if "constelacion" in s:
-            errores += _errores_de_figura(sid, s)
-        for codigo, variante in s.get("variantes", {}).items():
-            if codigo not in IDIOMAS:
-                errores.append(f"{sid}: variante para un idioma desconocido: {codigo!r}")
-            errores += _errores_de_figura(f"{sid}/variantes/{codigo}", variante)
+        errores += _errores_de_signo(s)
     return errores
 
 

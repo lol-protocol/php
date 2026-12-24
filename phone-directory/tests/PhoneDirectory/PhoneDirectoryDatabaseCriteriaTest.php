@@ -7,6 +7,8 @@ use PhoneDirectory\Entity\PhoneDirectoryEntry;
 /** Search by criteria: unknown criteria, empty values, literal wildcards. */
 class PhoneDirectoryDatabaseCriteriaTest extends PhoneDirectoryDatabaseCase
 {
+    use ExpectedExceptions;
+
     public function testSearchByCriteria(): void
     {
         $entry1 = new PhoneDirectoryEntry('HARRIS, Christine', 'US', '456 Laurel Avenue', '555-890-1234');
@@ -34,13 +36,9 @@ class PhoneDirectoryDatabaseCriteriaTest extends PhoneDirectoryDatabaseCase
         // A typo, or the key of the juridical database, used to be ignored: nothing was filtered and
         // search() returned every row.
         foreach (['nmae', 'businessName'] as $key) {
-            try {
-                $this->database->search([$key => 'Harris']);
-                $this->fail("search() accepted the unknown criterion '{$key}'");
-            } catch (\InvalidArgumentException $e) {
-                $this->assertStringContainsString($key, $e->getMessage());
-                $this->assertStringContainsString('name, street, phone', $e->getMessage());
-            }
+            $refusal = $this->assertThrows(\InvalidArgumentException::class, fn() => $this->database->search([$key => 'Harris']), $key);
+            $this->assertStringContainsString($key, $refusal->getMessage());
+            $this->assertStringContainsString('name, street, phone', $refusal->getMessage());
         }
     }
 

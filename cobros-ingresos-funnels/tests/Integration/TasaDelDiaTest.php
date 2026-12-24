@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Repositories\BoletaRepository;
-use App\Repositories\NotaCreditoRepository;
-use App\Repositories\PagoRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Notas\NotaCreditoRepository;
+use App\Repositories\Pagos\PagoRepository;
 use PDOException;
 
 /**

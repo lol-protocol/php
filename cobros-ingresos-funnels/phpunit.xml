@@ -5,7 +5,7 @@
          colors="true">
     <php>
         <!-- Los tests siempre son desarrollo: habilita los valores por defecto
-             de las DB_* (ver Config::variableObligatoria). No pisa un APP_ENV
+             de las DB_* (ver Config::variablesObligatorias). No pisa un APP_ENV
              que ya venga del entorno. -->
         <env name="APP_ENV" value="dev"/>
     </php>

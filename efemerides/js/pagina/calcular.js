@@ -3,19 +3,21 @@
   if (typeof module === 'object' && module.exports) {
     module.exports = fabrica(
       require('../efemerides.js'), require('./textos.js'), require('./formato.js'),
-      require('./leer-fecha.js'), require('./avisos-de-calendario.js')
+      require('./leer-fecha.js'), require('./avisos-de-calendario.js'), require('./cielo.js'),
+      require('./lugar.js')
     );
   } else {
     raiz.EfemeridesPaginaModulos = raiz.EfemeridesPaginaModulos || {};
     var m = raiz.EfemeridesPaginaModulos;
-    m.calcular = fabrica(raiz.Efemerides, m.textos, m.formato, m.leerFecha, m.avisosDeCalendario);
+    m.calcular = fabrica(raiz.Efemerides, m.textos, m.formato, m.leerFecha, m.avisosDeCalendario, m.cielo, m.lugar);
   }
-}(typeof self !== 'undefined' ? self : this, function (E, TEXTOS, F, LEER, AVISOS) {
+}(typeof self !== 'undefined' ? self : this, function (E, TEXTOS, F, LEER, AVISOS, CIELO, LUGAR) {
   'use strict';
 
-  function estaVacio(valor) { return valor === undefined || valor === null || String(valor).trim() === ''; }
-
-  /** Lo que la página pone en la hora o en la zona cuando hay algo escrito que no es un número: nunca se toma por «vacío». */
+  /**
+   * Lo que la página pone en la hora o en la zona cuando hay algo escrito que no es un número: nunca se toma por «vacío».
+   * @deprecated desde el 24 dic 2026: los campos son de texto y llega lo escrito tal cual; F.numero() lo rechaza.
+   */
   var ILEGIBLE = 'ilegible';
 
   /**
@@ -23,11 +25,11 @@
    * RangeError, con un mensaje para mostrar, si la hora o la zona no son un número o se salen de su rango.
    */
   function leerOpciones(valores, anioDesdeMarzo) {
-    var hora = estaVacio(valores.hora) ? undefined : Number(valores.hora);
+    var hora = F.estaVacio(valores.hora) ? undefined : F.numero(valores.hora);
     if (hora !== undefined && !(hora >= 0 && hora < 24)) {
       throw new RangeError('Escribe la hora como un número de 0 a 23,99, con los minutos en decimales (las 14:30 son 14,5), o déjala vacía.');
     }
-    var zona = estaVacio(valores.zona) ? 0 : Number(valores.zona);
+    var zona = F.estaVacio(valores.zona) ? 0 : F.numero(valores.zona);
     if (!(zona >= -14 && zona <= 14)) {
       throw new RangeError('Escribe la diferencia con UT como un número de horas entre -14 y 14 (en Colombia, -5).');
     }
@@ -67,12 +69,17 @@
       F.grados(astro.incertidumbre_grados) + '): podría ser ' + vecino + '.';
   }
 
+  /** La ficha del astro en el visor de astros-3d/. No lleva la fecha: la dirección acaba en el historial y en los registros. */
+  function enlaceAlVisor(id) { return '../astros-3d/index.html#' + id; }
+
   function filasDe(resultado) {
+    var movimientos = E.movimientos(resultado.jd);
     return E.CUERPOS.map(function (id) {
       var astro = resultado.cuerpos[id];
       return {
-        id: id, astro: TEXTOS.ASTROS[id], signos: F.nombresDeSignos(resultado.signos[id]),
-        grado: F.gradosHasta(astro.grado, 30), longitud: F.gradosHasta(astro.longitud, 360), aviso: avisoDeCuspide(astro, resultado.signos[id])
+        id: id, astro: TEXTOS.ASTROS[id], enlace: enlaceAlVisor(id), signos: F.nombresDeSignos(resultado.signos[id]),
+        grado: F.gradosHasta(astro.grado, 30), longitud: F.gradosHasta(astro.longitud, 360), aviso: avisoDeCuspide(astro, resultado.signos[id]),
+        movimiento: TEXTOS.MOVIMIENTOS[movimientos[id].estado]
       };
     });
   }
@@ -94,18 +101,22 @@
     }
   }
 
-  /** Lo que muestra la página: título, equivalencias, una fila por astro (con su aviso de cúspide si toca) y la Luna. */
+  /** Lo que muestra la página: título, equivalencias, una fila por astro (con su aviso de cúspide si toca), la Luna y lo que rodea a la fecha. */
   function calcular(valores) {
     var fecha = LEER.leerFecha(valores);
     var anioDesdeMarzo = !!valores.estiloAntiguo && AVISOS.estiloAntiguoDisponible(valores);
     comprobarQueExiste(fecha, anioDesdeMarzo);
-    var resultado = E.posicionesDeUnaFecha(fecha.anio, fecha.mes, fecha.dia, fecha.calendario, leerOpciones(valores, anioDesdeMarzo));
+    var opciones = leerOpciones(valores, anioDesdeMarzo);
+    var lugar = LUGAR.leerLugar(valores);
+    var resultado = E.posicionesDeUnaFecha(fecha.anio, fecha.mes, fecha.dia, fecha.calendario, opciones);
     var dobleFecha = AVISOS.enEpocaDeEstiloAntiguo(fecha) ? E.dobleFecha(fecha.anio, fecha.mes, fecha.dia) : null;
     return {
       titulo: tituloDe(fecha, anioDesdeMarzo, resultado, valores),
       equivalente: equivalenteDe(fecha, anioDesdeMarzo, resultado, dobleFecha),
       filas: filasDe(resultado),
       luna: textoDeLaLuna(resultado),
+      sol: LUGAR.textoDelSol(lugar, resultado.fecha_calculada, opciones.zona),
+      cielo: CIELO.cieloDe(resultado, opciones.zona),
       estiloAntiguo: anioDesdeMarzo,
       dobleFecha: dobleFecha,
       resultado: resultado

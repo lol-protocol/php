@@ -22,6 +22,7 @@ final class TextoPlano
             $texto = substr($texto, 3);
         }
 
+        $texto = self::sinFurigana($texto);
         $etiquetas = self::etiquetasDeTodosLosIdiomas();
         $titulo = '';
         $autor = '';
@@ -45,12 +46,7 @@ final class TextoPlano
                 };
             } elseif (str_starts_with($l, '#') || self::abreCapitulo($l, $etiquetas)) {
                 self::cerrarParrafo($parrafo, $pasajes, $capitulo);
-                $capitulo = Lineas::recortar(ltrim($l, '# '));
-                // Si cada parte reinicia «Capítulo I», las etiquetas repetidas se numeran para no fundir capítulos.
-                $vistos[$capitulo] = ($vistos[$capitulo] ?? 0) + 1;
-                if ($vistos[$capitulo] > 1) {
-                    $capitulo .= ' · ' . $vistos[$capitulo];
-                }
+                $capitulo = Libro::numerarRepetido(Lineas::recortar(ltrim($l, '# ')), $vistos);
             } else {
                 $parrafo[] = $l;
             }
@@ -58,6 +54,21 @@ final class TextoPlano
         self::cerrarParrafo($parrafo, $pasajes, $capitulo);
 
         return Libro::armar($titulo, $autor, $pasajes, $codigo);
+    }
+
+    /**
+     * Quita las marcas de Aozora Bunko, de donde salen casi todos los libros libres en japonés: la lectura de los ideogramas
+     * («漢字《かんじ》», «｜山田《やまだ》») y las notas de composición («［＃７字下げ］»), que partirían las palabras. Solo si lo
+     * que va entre 《》 es kana y sigue a un ideograma, o si ｜ marca dónde empieza: en chino 《》 encierra títulos.
+     * Los ideogramas van por rango: en las versiones nuevas de PCRE, \p{Han} incluye también signos como «《».
+     */
+    private static function sinFurigana(string $texto): string
+    {
+        return (string) preg_replace(
+            ['/［＃[^］\n]*］/u', '/｜([^《》｜\n]+)《[^》\n]+》/u', '/(?<=[々〆ヶ\x{3400}-\x{9FFF}\x{F900}-\x{FAFF}\x{20000}-\x{3FFFF}])《[ぁ-ゟァ-ヿ]+》/u'],
+            ['', '$1', ''],
+            $texto,
+        );
     }
 
     /**

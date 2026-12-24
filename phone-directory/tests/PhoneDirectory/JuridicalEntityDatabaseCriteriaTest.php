@@ -7,6 +7,8 @@ use PhoneDirectory\Entity\JuridicalEntity;
 /** Search by criteria. */
 class JuridicalEntityDatabaseCriteriaTest extends JuridicalEntityDatabaseCase
 {
+    use ExpectedExceptions;
+
     public function testSearchByCriteria(): void
     {
         $this->database->insert(new JuridicalEntity(businessName: 'Farmacia Central', street: '456 Laurel Avenue', phoneNumber: '555-890-1234', businessType: 'pharmacy'));
@@ -33,13 +35,9 @@ class JuridicalEntityDatabaseCriteriaTest extends JuridicalEntityDatabaseCase
 
         // 'name' is the person database's key; here it is 'businessName'. It used to be ignored and
         // search() returned every row.
-        try {
-            $this->database->search(['name' => 'Farmacia']);
-            $this->fail("search() accepted the unknown criterion 'name'");
-        } catch (\InvalidArgumentException $e) {
-            $this->assertStringContainsString('name', $e->getMessage());
-            $this->assertStringContainsString('businessName, street, phone, businessType', $e->getMessage());
-        }
+        $refusal = $this->assertThrows(\InvalidArgumentException::class, fn() => $this->database->search(['name' => 'Farmacia']));
+        $this->assertStringContainsString('name', $refusal->getMessage());
+        $this->assertStringContainsString('businessName, street, phone, businessType', $refusal->getMessage());
     }
 
     public function testSearchTreatsEmptyValuesAsNoCriterionButZeroAsAValue(): void

@@ -36,6 +36,21 @@ final class PosRepositoriesTest extends PruebaDePosRepositories
     }
 
     #[DataProvider('drivers')]
+    public function testEachVariantBringsItsOwnColorAndSize(string $driver): void
+    {
+        $db = $this->db($driver);
+        $db->execute("INSERT INTO variantes (sku, producto_id, nombre, stock) VALUES ('SUD-ZZ', ?, 'Sin datos', 1)", [self::SUDADERA]);
+        $variantes = array_column((new ProductoRepository($db))->variantes(self::SUDADERA), 'atributos', 'sku');
+
+        $this->assertSame([
+            ['id' => 48213, 'tipo' => 'color', 'nombre' => 'Azul marino', 'valor' => '#1F2A44'],
+            ['id' => 48302, 'tipo' => 'talla', 'nombre' => 'L', 'valor' => null],
+        ], $variantes['SUD-AZ-L']);
+        $this->assertSame(['Rojo', 'M'], array_column($variantes['SUD-RO-M'], 'nombre'));
+        $this->assertSame([], $variantes['SUD-ZZ'], 'a variant with no attributes is still listed');
+    }
+
+    #[DataProvider('drivers')]
     public function testAtributosAndEtiquetas(string $driver): void
     {
         $repo = new ProductoRepository($this->db($driver));

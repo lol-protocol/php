@@ -7,10 +7,12 @@ use PhoneDirectory\Parser\PhoneDirectoryParser;
 /** Parsing files, in one go and in batches. */
 class PhoneDirectoryParserFilesTest extends PhoneDirectoryParserCase
 {
+    use TemporaryFiles;
+    use ExpectedExceptions;
+
     public function testParseFile(): void
     {
-        $tempFile = tempnam(sys_get_temp_dir(), 'phone_');
-        $content = <<<TXT
+        $tempFile = $this->temporaryFile(<<<TXT
         MILLER, Betty
         246 Spruce Lane
         555-012-3456
@@ -18,33 +20,25 @@ class PhoneDirectoryParserFilesTest extends PhoneDirectoryParserCase
         WILSON, Charles
         913 Oak Street
         555-123-4567
-        TXT;
-
-        file_put_contents($tempFile, $content);
+        TXT);
 
         $entries = $this->parser->parseFile($tempFile);
 
         $this->assertCount(2, $entries);
-        unlink($tempFile);
     }
 
     public function testParseFileInBatchesGivesTheSameEntriesAsParseFile(): void
     {
-        $tempFile = tempnam(sys_get_temp_dir(), 'phone_batches_');
         $records = [];
         for ($i = 1; $i <= 7; $i++) {
             $records[] = "PERSON{$i}, John\n{$i} Main Street\n555-123-" . sprintf('%04d', $i);
         }
-        file_put_contents($tempFile, implode("\n\n", $records));
+        $tempFile = $this->temporaryFile(implode("\n\n", $records));
 
-        try {
-            $whole = (new PhoneDirectoryParser())->parseFile($tempFile);
+        $whole = (new PhoneDirectoryParser())->parseFile($tempFile);
 
-            $parser = new PhoneDirectoryParser();
-            $batches = iterator_to_array($parser->parseFileInBatches($tempFile, 3), false);
-        } finally {
-            unlink($tempFile);
-        }
+        $parser = new PhoneDirectoryParser();
+        $batches = iterator_to_array($parser->parseFileInBatches($tempFile, 3), false);
 
         $this->assertSame([3, 3, 1], array_map('count', $batches));
         $this->assertEquals(
@@ -60,12 +54,7 @@ class PhoneDirectoryParserFilesTest extends PhoneDirectoryParserCase
             [fn() => $this->parser->parseFileInBatches('/nonexistent/file.txt'), \RuntimeException::class],
             [fn() => $this->parser->parseFileInBatches(__FILE__, 0), \InvalidArgumentException::class],
         ] as [$call, $exception]) {
-            try {
-                $call();
-                $this->fail("{$exception} expected before the first batch is read");
-            } catch (\Throwable $e) {
-                $this->assertInstanceOf($exception, $e);
-            }
+            $this->assertThrows($exception, $call, 'before the first batch is read');
         }
     }
 

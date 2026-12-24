@@ -2,7 +2,7 @@
 
 import re
 from typing import Dict, Optional
-from .patterns import _L, _M, _NOT_ALNUM_AFTER, _NOT_ALNUM_BEFORE, _WORD
+from .patterns import _L, _M, _WORD, alternation, whole_words
 from .phone_pattern import PhonePattern
 
 
@@ -17,21 +17,23 @@ class StreetFallback:
 
     @classmethod
     def number_first(cls, line: str) -> Optional[str]:
-        trimmed = line.strip()
-        return trimmed if cls._NUMBER_FIRST.fullmatch(trimmed) else None
+        return cls._matching(cls._NUMBER_FIRST, line)
 
     @classmethod
     def number_last(cls, line: str) -> Optional[str]:
         """"Los Aromos 123", "Travessa do Carmo 5": only words, then the house number. Also the shape of
         "Restaurante Siglo 21", so callers only ask once the record's name has been read."""
-        trimmed = line.strip()
-        return trimmed if cls._NUMBER_LAST.fullmatch(trimmed) else None
+        return cls._matching(cls._NUMBER_LAST, line)
 
     @classmethod
     def dwelling(cls, line: str) -> Optional[str]:
         """"Apt 4 Building 7", "Unit 3", "Flat 2B Rose Court": an English address that opens with the dwelling."""
+        return cls._matching(cls._DWELLING, line)
+
+    @staticmethod
+    def _matching(shape: 're.Pattern', line: str) -> Optional[str]:
         trimmed = line.strip()
-        return trimmed if cls._DWELLING.fullmatch(trimmed) else None
+        return trimmed if shape.fullmatch(trimmed) else None
 
 
 class StreetRules:
@@ -74,11 +76,10 @@ class StreetRules:
                 raise ValueError(f"Unsupported language for street pattern: {language}. "
                                  f"Supported languages: {', '.join(cls.SUPPORTED_LANGUAGES)}")
             markers = [m for m in cls.MARKERS[language] if m not in cls.NAME_ABBREVIATIONS.get(language, [])]
-            # Not \b: "c/" ends in a slash, and \b only sees a word edge after a letter or digit.
-            body = _NOT_ALNUM_BEFORE + '(?:' + '|'.join(re.escape(m) for m in markers) + ')' + _NOT_ALNUM_AFTER
-            suffixes = [re.escape(s) for s in cls.SUFFIXES.get(language, [])]
+            body = whole_words(markers)
+            suffixes = cls.SUFFIXES.get(language, [])
             if suffixes:
-                body += '|(?:' + '|'.join(suffixes) + r')\b'
+                body += rf'|(?:{alternation(suffixes)})\b'
             cls._patterns[language] = re.compile(body, re.IGNORECASE)
         return cls._patterns[language]
 
@@ -86,9 +87,7 @@ class StreetRules:
     def _abbreviation_pattern(cls, language: str) -> Optional['re.Pattern']:
         if language not in cls._abbreviations:
             words = cls.NAME_ABBREVIATIONS.get(language, [])
-            cls._abbreviations[language] = re.compile(
-                _NOT_ALNUM_BEFORE + '(?:' + '|'.join(re.escape(w) for w in words) + ')' + _NOT_ALNUM_AFTER,
-                re.IGNORECASE) if words else None
+            cls._abbreviations[language] = re.compile(whole_words(words), re.IGNORECASE) if words else None
         return cls._abbreviations[language]
 
     @classmethod

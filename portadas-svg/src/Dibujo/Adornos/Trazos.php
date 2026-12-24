@@ -41,6 +41,21 @@ abstract class Trazos
         return self::linea([[$zona->x, $y], [$zona->x + $zona->ancho, $y]], $color, $grosor);
     }
 
+    /**
+     * Lo que `$dibujo` pinta en cada una de las `$cuantos` direcciones repartidas por igual alrededor de un centro.
+     *
+     * @param callable(float): string $dibujo recibe los grados de su dirección (0° a la derecha, y crecen hacia abajo)
+     */
+    protected static function alrededor(int $cuantos, callable $dibujo): string
+    {
+        $svg = '';
+        for ($i = 0; $i < $cuantos; $i++) {
+            $svg .= $dibujo(360 * $i / $cuantos);
+        }
+
+        return $svg;
+    }
+
     protected static function circulo(float $cx, float $cy, float $radio, string $color, float $grosor, bool $relleno = false): string
     {
         return Svg::elemento('circle', ['cx' => $cx, 'cy' => $cy, 'r' => $radio, 'fill' => $relleno ? $color : 'none'] + ($relleno ? [] : ['stroke' => $color, 'stroke-width' => $grosor]));

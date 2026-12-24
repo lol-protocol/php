@@ -61,7 +61,7 @@ const animationsData = {
       },
       {
         id: 'g',
-        title: 'Lluvia Partículas',
+        title: 'Lluvia de Partículas',
         category: 'Física',
         difficulty: 'Medio',
         techniques: ['Partículas', 'Gravedad', 'Colisiones'],
@@ -127,8 +127,8 @@ const animationsData = {
         title: 'Espiral Hipnótica Rotando',
         category: 'Patrones',
         difficulty: 'Fácil',
-        techniques: ['Anillos', 'Rotación', 'Keyframes CSS'],
-        description: 'Una espiral de anillos que rota hipnóticamente.',
+        techniques: ['SVG', 'Espiral', 'Rotación'],
+        description: 'Una espiral que rota hipnóticamente.',
         color: 'from-lime-400 to-green-500'
       },
       {
@@ -170,9 +170,9 @@ const animationsData = {
       {
         id: 's',
         title: 'Dominó Cayendo en Secuencia',
-        category: '3D',
+        category: 'Física',
         difficulty: 'Medio',
-        techniques: ['CSS 3D', 'Perspectiva', 'Delay secuencial'],
+        techniques: ['Rotación', 'Punto de giro', 'Delay secuencial'],
         description: 'Fichas de dominó caen en cascada ordenadamente.',
         color: 'from-blue-300 to-cyan-400'
       },
@@ -206,7 +206,7 @@ const animationsData = {
     ]
   },
   extended: {
-    title: "🚀 Extended (W-Z)",
+    title: "🚀 Extendidas (W-Z)",
     description: "Extensiones y variaciones - 4 animaciones avanzadas",
     color: "from-emerald-500 to-teal-600",
     animations: [
@@ -216,7 +216,7 @@ const animationsData = {
         category: 'Efectos',
         difficulty: 'Medio',
         techniques: ['Ondas', 'Expansión', 'Emisor de partículas'],
-        description: 'Ondas que se propagan desde el centro como ripples en un estanque.',
+        description: 'Ondas que se propagan desde el centro como en un estanque.',
         color: 'from-red-600 to-yellow-500'
       },
       {
@@ -249,7 +249,7 @@ const animationsData = {
     ]
   },
   complex: {
-    title: "⚡ Complex (AA-AJ)",
+    title: "⚡ Complejas (AA-AJ)",
     description: "Animaciones complejas y avanzadas - 10 animaciones sofisticadas",
     color: "from-fuchsia-500 to-rose-600",
     animations: [
@@ -258,7 +258,7 @@ const animationsData = {
         title: 'Prisma de Luz',
         category: 'Efectos',
         difficulty: 'Medio',
-        techniques: ['clip-path', 'Refracción', 'Gradientes'],
+        techniques: ['SVG', 'Refracción', 'Trazos animados'],
         description: 'Rayos de luz refractándose a través de un prisma.',
         color: 'from-indigo-600 to-purple-700'
       },
@@ -267,7 +267,7 @@ const animationsData = {
         title: 'Engranajes Giratorios',
         category: 'Mecánico',
         difficulty: 'Fácil',
-        techniques: ['Rotación', 'Sincronía', 'Keyframes CSS'],
+        techniques: ['SVG', 'Rotación', 'Sincronía'],
         description: 'Ruedas dentadas que rotan en perfecta sincronía.',
         color: 'from-rose-500 to-pink-600'
       },
@@ -285,7 +285,7 @@ const animationsData = {
         title: 'Espejos Recursivos',
         category: '3D',
         difficulty: 'Medio',
-        techniques: ['Perspectiva', 'Rotación', 'Gradientes'],
+        techniques: ['Perspectiva', 'Rotación', 'Recursión'],
         description: 'Espejos reflejándose infinitamente entre sí.',
         color: 'from-teal-500 to-cyan-600'
       },
@@ -336,10 +336,10 @@ const animationsData = {
       },
       {
         id: 'aj',
-        title: 'Arena Cayendo',
+        title: 'Reloj de Arena',
         category: 'Física',
         difficulty: 'Medio',
-        techniques: ['Partículas', 'Gravedad', 'Física de arena'],
+        techniques: ['SVG', 'Partículas', 'Ciclo sincronizado'],
         description: 'Arena fluyendo y cayendo con comportamiento realista de particulado',
         color: 'from-yellow-600 to-amber-700'
       }

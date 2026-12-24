@@ -10,18 +10,16 @@ use PhoneDirectory\Privacy;
 /** Evidence, only the owner sets the mark, edits leave it alone and old databases are upgraded. */
 class PublishableMarkOwnerTest extends PublishableMarkCase
 {
+    use ExpectedExceptions;
+
     #[DataProviderExternal(CrossDatabaseCase::class, 'databases')]
     public function testTheMarkAsksForEvidenceAndOnlyTheOwnerCanSetIt(string $dsn, ?string $user, ?string $password): void
     {
         [$visitor, $owner, $id] = $this->loaded($dsn, $user, $password);
 
         foreach (['', '   ', str_repeat('x', 1001)] as $evidence) {
-            try {
-                $owner->markPublishable($id, $evidence);
-                $this->fail('the evidence should be refused');
-            } catch (\InvalidArgumentException $e) {
-                $this->assertNotSame('', $e->getMessage());
-            }
+            $refusal = $this->assertThrows(\InvalidArgumentException::class, fn() => $owner->markPublishable($id, $evidence));
+            $this->assertNotSame('', $refusal->getMessage());
         }
         $this->assertNull($visitor->findById($id), 'a refused mark leaves nothing');
 
@@ -31,12 +29,8 @@ class PublishableMarkOwnerTest extends PublishableMarkCase
             fn() => $visitor->getPublishableEvidence($id),
             fn() => (new JuridicalEntityPDODatabase($dsn, $user, $password))->markPublishable($id, 'Registro'),
         ] as $attempt) {
-            try {
-                $attempt();
-                $this->fail('a database opened for visitors must refuse');
-            } catch (\LogicException $e) {
-                $this->assertStringContainsString('Privacy::forOwner()', $e->getMessage());
-            }
+            $refusal = $this->assertThrows(\LogicException::class, $attempt, 'a database opened for visitors must refuse');
+            $this->assertStringContainsString('Privacy::forOwner()', $refusal->getMessage());
         }
 
         $this->assertFalse($owner->markPublishable(987654, 'Registro'), 'no such business');

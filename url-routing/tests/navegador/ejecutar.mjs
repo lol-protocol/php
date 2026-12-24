@@ -1,4 +1,4 @@
-// Los formularios de «pedir el retiro» (/r/{id}/) y de pedir los datos de una persona (/s/{id}/), y la cola del propietario (/0/3/) en un navegador real, con una
+// Los formularios de «pedir el retiro» (/r/{id}/) de pedir los datos de una persona (/s/{id}/) y de pedir no ser mostrada (/q/{id}/), y la cola del propietario (/0/3/) en un navegador real, con una
 // auditoría de accesibilidad de axe-core. Las pruebas de PHP (../App) no abren un navegador y no pueden probar esto.
 //
 //   cd url-routing/tests/navegador && npm ci && npx playwright install chromium && npm test
@@ -189,6 +189,19 @@ const pruebas = {
     });
   },
 
+  // Una página más ancha que la pantalla obliga a moverla de lado para leerla: pasaba en todas por el buscador.
+  async 'en un teléfono nada se sale de la pantalla'() {
+    return con({ viewport: { width: 360, height: 700 } }, async (p) => {
+      for (const url of [`${base}/`, `${base}/6128473105/4/`, `${base}/r/6128473105/`, `${basePos}/81372048/`, `${basePos}/b/8/`]) {
+        await p.goto(url);
+        // Cada teléfono tiene su letra: con más espacio entre letras se comprueba que no cabe solo por casualidad.
+        await p.addStyleTag({ content: 'body { letter-spacing: .06em; }' });
+        const sobra = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        verdadero(sobra <= 0, `${url}: se sale ${sobra}px`);
+      }
+    });
+  },
+
   async 'un 404, en inglés'() {
     return con({ esperados: [404] }, async (p) => {
       const respuesta = await p.goto(`${baseEng}/999999999/`);
@@ -241,6 +254,31 @@ const pruebas = {
     });
   },
 
+  async 'el formulario de pedir no ser mostrada: con errores y enviado'() {
+    return con({}, async (p) => {
+      igual(200, (await p.goto(`${base}/q/6128473105/`)).status(), 'el formulario responde');
+      await auditar(p, '/q/{id}/');
+      const formulario = p.locator('form:has([name="solicitante"])');
+      const enviar = formulario.locator('button[type="submit"]').first();
+      await p.getByLabel('Tu correo, para responderte').fill('no-es-un-correo');
+      await formulario.evaluate((f) => { f.noValidate = true; });
+      await enviar.click();
+      await p.waitForLoadState();
+      verdadero((await p.locator('body').innerText()).includes('Escribe un correo donde podamos responderte'), 'muestra el error del correo');
+      await auditar(p, '/q/{id}/ con errores');
+
+      await p.locator('[name="solicitante"][value="familiar_fallecido"]').check();
+      await p.locator('[name="motivo"][value="seguridad"]').check();
+      await p.getByLabel('Pido que no se muestre mientras se resuelve').check();
+      await p.getByLabel('Tu correo, para responderte').fill('quien-pide@example.com');
+      await enviar.click();
+      await p.waitForLoadState();
+      const texto = await p.locator('body').innerText();
+      verdadero(texto.includes('Recibimos la solicitud'), 'confirma el envío');
+      verdadero(!texto.includes('quien-pide@example.com'), 'sin repetir el correo');
+    });
+  },
+
   async 'la entrega con clave: pedir la clave'() {
     return con({}, async (p) => {
       igual(200, (await p.goto(`${base}/e/${entrega.token}/`)).status(), 'el enlace responde');
@@ -287,7 +325,7 @@ const pruebas = {
     });
   },
 
-  // Los errores son páginas del sitio (ErrorPage::page): cada sitio tiene su vista, y una sin etiqueta o sin contraste
+  // Los errores son páginas del sitio (ErrorPage::pagina): cada sitio tiene su vista, y una sin etiqueta o sin contraste
   // no la vería nadie hasta que alguien tropezara con ella.
   async 'un 404 de genealogía'() {
     return con({ esperados: [404] }, async (p) => {

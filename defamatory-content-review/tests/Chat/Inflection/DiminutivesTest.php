@@ -2,16 +2,17 @@
 
 namespace Tests\Chat\Inflection;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\Chat\Inflection\Diminutives;
 use DefamatoryContentReview\Chat\Inflection\FormSeverity;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /** Diminutivos («putita» degrada más, «cerdita» es cariñoso) y plurales de los insultos sexualizados en por/ita/fra. */
 class DiminutivesTest extends TestCase
 {
+    use ReviewsChatLines;
+
     public function testRegularDiminutives(): void
     {
         $this->assertSame(['putita' => 'dim.sg', 'putitas' => 'dim.pl'], Diminutives::tagged('spa', 'puta', 'noun'));
@@ -49,6 +50,6 @@ class DiminutivesTest extends TestCase
     #[DataProvider('lines')]
     public function testInTheChat(string $language, string $line, string $decision): void
     {
-        $this->assertSame($decision, ChatLineReviewer::create(Paths::config(), $language)->review($line)->getDecision(), $line);
+        $this->assertDecision($decision, $line, $language);
     }
 }

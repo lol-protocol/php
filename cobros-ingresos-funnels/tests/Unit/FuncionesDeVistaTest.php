@@ -228,6 +228,24 @@ final class FuncionesDeVistaTest extends TestCase
         );
     }
 
+    public function testTarjetaKpiConDetalleLoEscapaYLoColorea(): void
+    {
+        self::assertStringEndsWith('<span class="delta">a &lt;b&gt;</span></div>', tarjeta_kpi('Saldo', 1, 'a <b>'));
+        self::assertStringEndsWith('<span class="delta critical">vencido</span></div>', tarjeta_kpi('Saldo', 1, 'vencido', alerta: true));
+        self::assertStringEndsWith('<span class="delta good">al día</span></div>', tarjeta_kpi('Saldo', 1, 'al día', alerta: false));
+    }
+
+    public function testFilaVaciaSoloSaleSinResultadosYEscapaElTexto(): void
+    {
+        self::assertSame("<tr><td colspan=\"3\">Sin &lt;b&gt;datos</td></tr>\n", fila_vacia([], 3, 'Sin <b>datos'));
+        self::assertSame('', fila_vacia([['id' => 1]], 3, 'Sin datos'));
+    }
+
+    public function testEnlaceAClienteLlevaASuFichaYEscapaElNombre(): void
+    {
+        self::assertSame('<a href="?page=cliente&id=7">Ana &lt;b&gt;</a>', enlace_a_cliente('7', 'Ana <b>'));
+    }
+
     public function testTarjetaKpiAceptaNumeros(): void
     {
         self::assertStringContainsString('<span class="value">42</span>', tarjeta_kpi('Clientes', 42));
@@ -267,5 +285,20 @@ final class FuncionesDeVistaTest extends TestCase
     public function testLasOpcionesDeClientesLlevanNombreYEmail(): void
     {
         self::assertSame([7 => 'Ana (ana@x.com)'], opciones_de_clientes([['id' => '7', 'nombre' => 'Ana', 'email' => 'ana@x.com']]));
+    }
+
+    /** Lo que sobra de restar decimales no es una deuda: se veia "-$0.00". */
+    public function testUnRestoDeLaComaFlotanteNoSeMuestraNegativo(): void
+    {
+        self::assertSame('$0.00', \App\Nucleo\Config::dinero(-0.00000001));
+        self::assertSame('-$0.01', \App\Nucleo\Config::dinero(-0.01));
+        self::assertStringStartsNotWith('-', dinero_en_moneda(-0.00000001, 'USD'));
+        self::assertStringStartsWith('-', dinero_en_moneda(-0.01, 'USD'));
+    }
+
+    public function testCompactoNoDiceMilMiles(): void
+    {
+        self::assertSame('$999.9K', dinero_compacto(999_949.0));
+        self::assertSame('$1.0M', dinero_compacto(999_950.0));
     }
 }

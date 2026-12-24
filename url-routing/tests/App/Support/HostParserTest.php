@@ -41,11 +41,11 @@ class HostParserTest extends PruebaDeHostParser
     {
         putenv('IDIOMAS_ACTIVOS=spa,fra');
 
-        $this->assertSame('fra', HostParser::getLocale('fra.tudominio.com'));
-        $this->assertSame('spa', HostParser::getLocale('eng.tudominio.com'), 'eng is known but not served here');
-        $this->assertSame('spa', HostParser::getLocale('deu.tudominio.com'), 'known, not served');
-        $this->assertSame('spa', HostParser::getLocale('api.tudominio.com'), 'not a language');
-        $this->assertSame('spa', HostParser::getLocale('fra.com'), 'the bare domain is not a subdomain');
+        $this->assertSame('fra', HostParser::idiomaDe('fra.tudominio.com'));
+        $this->assertSame('spa', HostParser::idiomaDe('eng.tudominio.com'), 'eng is known but not served here');
+        $this->assertSame('spa', HostParser::idiomaDe('deu.tudominio.com'), 'known, not served');
+        $this->assertSame('spa', HostParser::idiomaDe('api.tudominio.com'), 'not a language');
+        $this->assertSame('spa', HostParser::idiomaDe('fra.com'), 'the bare domain is not a subdomain');
     }
 
     public function testHreflangAnunciaSoloLosIdiomasActivos(): void
@@ -98,7 +98,7 @@ class HostParserTest extends PruebaDeHostParser
     {
         putenv('IDIOMAS_ACTIVOS=fra');
 
-        $this->assertSame(HostParser::IDIOMA_BASE, HostParser::getLocale('tudominio.com'));
+        $this->assertSame(HostParser::IDIOMA_BASE, HostParser::idiomaDe('tudominio.com'));
         $this->assertSame(HostParser::IDIOMA_BASE, array_key_first(HostParser::idiomas()));
         $this->assertArrayHasKey(HostParser::IDIOMA_BASE, HostParser::IDIOMAS_CONOCIDOS);
     }

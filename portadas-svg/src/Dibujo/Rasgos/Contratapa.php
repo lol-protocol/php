@@ -80,13 +80,13 @@ trait Contratapa
         $svg = '';
         $centro = $panel->y + $panel->alto * self::CONTRATAPA_MARCA_Y;
         if ($libro->tradicion !== null && $centro - self::CONTRATAPA_MARCA_RADIO > $fin + self::CONTRATAPA_TEXTO_SEPARACION) {
-            $svg .= Svg::elemento('g', ['opacity' => self::CONTRATAPA_MARCA_OPACIDAD], $this->adorno($libro)->emblema($panel->x + $panel->ancho / 2, $centro, self::CONTRATAPA_MARCA_RADIO, $libro->colores['acento'], self::CONTRATAPA_MARCA_TRAZO));
+            $svg .= Svg::elemento('g', ['opacity' => self::CONTRATAPA_MARCA_OPACIDAD], $this->adorno($libro)->emblema($panel->centroX(), $centro, self::CONTRATAPA_MARCA_RADIO, $libro->colores['acento'], self::CONTRATAPA_MARCA_TRAZO));
         }
         if ($libro->categoria !== null) {
-            $svg .= Motivo::dibujar($libro->categoria, $x + self::CONTRATAPA_MOTIVO_RADIO, $panel->y + $panel->alto - self::CONTRATAPA_MOTIVO_Y, self::CONTRATAPA_MOTIVO_RADIO, $libro->colores['acento']);
+            $svg .= Motivo::dibujar($libro->categoria, $x + self::CONTRATAPA_MOTIVO_RADIO, $panel->abajo() - self::CONTRATAPA_MOTIVO_Y, self::CONTRATAPA_MOTIVO_RADIO, $libro->colores['acento']);
         }
         if ($libro->logo !== null) {
-            $svg .= $this->imagen($libro->logo, new Rectangulo($panel->x + $panel->ancho - self::MARGEN - self::LOGO_ANCHO, $panel->y + self::LOGO_Y, self::LOGO_ANCHO, self::LOGO_ALTO), 'xMaxYMid meet');
+            $svg .= $this->imagen($libro->logo, new Rectangulo($panel->derecha() - self::MARGEN - self::LOGO_ANCHO, $panel->y + self::LOGO_Y, self::LOGO_ANCHO, self::LOGO_ALTO), 'xMaxYMid meet');
         }
 
         return $svg;

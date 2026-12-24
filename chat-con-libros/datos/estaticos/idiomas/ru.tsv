@@ -81,7 +81,6 @@ mensaje.web.coleccion	сборник из {n} книг
 mensaje.web.ilegible	не удалось прочитать: {motivo}
 mensaje.web.sin-libros	Книг нет: положите .txt или .epub в datos/estaticos/ejemplos/ или datos/dinamicos/mis-libros/ (или папку с несколькими книгами).
 mensaje.web.error	Что-то пошло не так.
-mensaje.web.error-carga	Не удалось загрузить книги.
 mensaje.web.etiqueta.reglas	Ответ по правилам
 mensaje.web.etiqueta.busqueda	Отрывки из книги, без ИИ
 mensaje.web.etiqueta.ia	Составлен ИИ по отрывкам из книги

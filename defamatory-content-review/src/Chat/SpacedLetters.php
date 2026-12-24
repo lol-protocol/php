@@ -77,7 +77,7 @@ final class SpacedLetters
                 $tail = implode('', array_splice($parts, -2)) . $tail;
             }
             $core = implode('', $parts);
-            $word = preg_replace(self::SPLIT, '', $core);
+            $word = preg_replace(self::SPLIT, '', $core) ?? $core;
             $joined[$word] ??= $core;
 
             return $lead . $word . $tail;

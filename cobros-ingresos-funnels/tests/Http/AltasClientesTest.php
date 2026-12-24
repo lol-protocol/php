@@ -6,7 +6,7 @@ namespace App\Tests\Http;
 
 use App\Http\EnvioUnico;
 use App\Nucleo\Database;
-use App\Repositories\ClienteRepository;
+use App\Repositories\Clientes\ClienteRepository;
 
 /**
  * El alta de clientes: género, edad, confirmaciones, país, correo e idioma; ver AltasTestCase.

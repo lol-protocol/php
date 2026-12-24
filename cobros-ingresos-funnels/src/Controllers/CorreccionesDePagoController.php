@@ -8,9 +8,9 @@ use App\Dominio\ReglasDePago;
 use App\Http\Peticion;
 use App\Operaciones\AnulacionDePago;
 use App\Operaciones\EdicionDePago;
-use App\Repositories\BoletaRepository;
-use App\Repositories\MonedaRepository;
-use App\Repositories\PagoRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Catalogos\MonedaRepository;
+use App\Repositories\Pagos\PagoRepository;
 use App\Vista\View;
 
 /** Las correcciones sobre un pago que ya existe: editarlo y anularlo. */
@@ -76,7 +76,7 @@ final class CorreccionesDePagoController
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $congelado = AnulacionDePago::anular($id, $pago);
+            $congelado = AnulacionDePago::anular($id);
             if (Peticion::abortarSiConflicto($congelado, self::NO_SE_ANULA_UN_PAGO_DE_BOLETA_ANULADA)) {
                 return;
             }

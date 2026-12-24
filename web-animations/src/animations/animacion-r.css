@@ -11,10 +11,14 @@
 
 .matrix-char {
     position: absolute;
+    top: 0;
     color: #00ff00;
     font-weight: bold;
     text-shadow: 0 0 10px #00ff00;
-    font-size: 1var(--radius);
+    font-size: 18px;
+    line-height: 1.2;
+    white-space: pre;
+    text-align: center;
 }
 
 .matrix-char.fall {
@@ -22,7 +26,7 @@
 }
 
 @keyframes fall {
-    0% { transform: translateY(-100vh); }
+    0% { transform: translateY(-100%); }
     100% { transform: translateY(100vh); }
 }
 

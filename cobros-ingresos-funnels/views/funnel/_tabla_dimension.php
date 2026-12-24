@@ -20,9 +20,7 @@
                     <td class="num"><?= porcentaje($tasa) ?></td>
                 </tr>
             <?php endforeach; ?>
-            <?php if (!$filas): ?>
-                <tr><td colspan="6">Sin datos para este período.</td></tr>
-            <?php endif; ?>
+            <?= fila_vacia($filas, 6, 'Sin datos para este período.') ?>
             </tbody>
         </table>
     </div>

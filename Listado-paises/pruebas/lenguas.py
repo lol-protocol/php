@@ -37,6 +37,5 @@ class PonerIp(unittest.TestCase):
         self.assertEqual(paises[0]["comentarios_pos"], "IP por Otra (mejor recurso listado). Nota propia.")
 
     def test_una_lengua_que_no_esta_en_la_tabla_detiene_el_script(self):
-        with self.assertRaises(SystemExit) as error:
+        with self.assertRaisesRegex(SystemExit, "XX"):
             poner_ip([self._pais("Desconocida")], {"Local": 2})
-        self.assertIn("XX", str(error.exception))

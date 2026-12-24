@@ -1,0 +1,23 @@
+# Cambios del pulido
+
+## Primera vuelta
+- ✅ C1 · `README.md` · sección «Requisitos»: PHP 8.3 y extensiones `mbstring`, `dom`, `libxml` (obligatorias), `bz2` e `intl` (opcionales), con el `apt install` de Ubuntu 24.04.
+- ✅ C1 · `src/cargar.php` · si falta una extensión obligatoria, avisa cuál y sale con código 2 (probado con `php -n`).
+- ✅ D2 · `00-CONTEXTO_IA.md` · contexto para otra IA: stack, arquitectura, decisiones y comandos.
+- ✅ D4 · `02-PENDIENTES.md` · lo que queda, con prioridad.
+
+## Segunda vuelta (respuestas: VPS Ubuntu desde Windows; se copian Parsing-fb-in-mas y defamatory-content-review)
+- ✅ D3 · `despliegue/desplegar-vps.sh` · sin argumentos simula; `--aplicar` respalda lo que hay en el VPS y copia con `tar` sobre `ssh`. Nunca borra. Probado en simulación y con el `.env.ejemplo` sin completar; **la copia real por ssh no se pudo probar aquí** (no hay `ssh` en este entorno).
+- ✅ D3 · `despliegue/.env.ejemplo` y `despliegue/.gitignore` · variables del VPS con `<<COMPLETAR_...>>`; el `.env` no se sube.
+- ✅ D1 · `00-LEEME.md` · pasos cortos de Windows al VPS.
+- ✅ `02-PENDIENTES.md` · agrega probar el despliegue real.
+
+## Tercera vuelta
+- ✅ C1 · `despliegue/.gitattributes` · fuerza fin de línea LF en `*.sh` y `.env.ejemplo` (con CRLF, bash fallaba con `set: pipefail: invalid option name`).
+- ✅ C2 · `despliegue/desplegar-vps.sh` · el `.env` se carga quitando los `\r` (con CRLF, cada valor quedaba con un `\r` pegado).
+- ✅ `00-LEEME.md` · una línea sobre qué hacer si el script falla en Windows.
+
+## Cuarta vuelta
+- ✅ C1 · `despliegue/desplegar-vps.sh` · `VPS_RUTA` debe ser absoluta (empezar por `/`); con `~` el shell lo expandía en el equipo de la persona y entre comillas se creaba una carpeta llamada `~`. Si la ruta empieza por la carpeta personal local, avisa.
+- ✅ C2 · `despliegue/desplegar-vps.sh` · `VPS_PUERTO` debe ser un número (antes el fallo aparecía recién en `--aplicar`).
+- ✅ `despliegue/.env.ejemplo` y `00-LEEME.md` · aclaran que la ruta del VPS es absoluta y sin `~`.

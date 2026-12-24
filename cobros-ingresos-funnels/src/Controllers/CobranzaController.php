@@ -9,8 +9,8 @@ use App\Exportaciones\CsvDeCobranza;
 use App\Http\Descarga;
 use App\Consulta\Filtros;
 use App\Vista\Paginacion;
-use App\Repositories\CobranzaRepository;
-use App\Repositories\MonedaRepository;
+use App\Repositories\Cartera\CobranzaRepository;
+use App\Repositories\Catalogos\MonedaRepository;
 use App\Vista\View;
 
 /** La lista de cobranza: a quien hay que reclamarle, cuanto y desde cuando. Solo lee. */

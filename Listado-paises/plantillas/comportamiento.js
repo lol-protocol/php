@@ -3,7 +3,8 @@ const MAPA = /*MAPA*/null;
 const ANIOS = /*ANIOS*/null;
 // Nombre de cada escenario de ranking por modo; el primero es la regla vigente. El puntaje y la
 // exclusión de cada uno vienen calculados en cada país (d.eg, d.ep), desde generar_tabla.py.
-// ESCENARIOS.umbral: los IO e IP local con los que excluye la regla vigente.
+// ESCENARIOS.umbral: los IO e IP local con los que excluye la regla vigente. ESCENARIOS.pos_sin_io: por cada
+// escenario de POS, si excluye sin mirar el IO.
 const ESCENARIOS = /*ESCENARIOS*/null;
 
 const nf = (d) => new Intl.NumberFormat("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -44,7 +45,8 @@ const MODOS = {
   pos: {
     prioridad: (d) => d.ep[escenario][0], excluido: (d) => d.ep[escenario][1], nota: (d) => d.cp,
     indices: { il: "IL" },
-    motivo: (d) => `IP local ${d.ipl} e IO ${d.io}`, formula: (d) => `IL ${d.il} × IP local ${d.ipl}`,
+    motivo: (d) => `IP local ${d.ipl}` + (ESCENARIOS.pos_sin_io[escenario] ? "" : ` e IO ${d.io}`),
+    formula: (d) => `IL ${d.il} × IP local ${d.ipl}`,
     bajada: "Prioridad para un etiquetador gramatical (POS): interés en la lectura (IL) por los recursos de la lengua local (IP local).",
     regla: `Se excluye si la lengua local no tiene corpus anotado (IP local ≤ ${ESCENARIOS.umbral.ipl}) y el país es inviable para operar (IO ≤ ${ESCENARIOS.umbral.io}).`,
     valores: (d) => `IL ${d.il}, IP local ${d.ipl}, IP ${d.ip}`,
@@ -70,10 +72,12 @@ let maximo = 25;  // puntaje más alto del escenario elegido, para la escala de 
 const desvios = (d) => Object.entries(MODOS[modo].indices).filter(([k]) => d.sg[k] !== undefined)
   .map(([k, nombre]) => `${nombre} ${d[k]}, los datos sugieren ${fmt(d.sg[k], 1)}`);
 const porCodigo = Object.fromEntries(DATOS.map((d) => [d.c, d]));
-const svg = document.getElementById("svg");
-const tip = document.getElementById("tip");
+const porId = (id) => document.getElementById(id);
+const svg = porId("svg");
+const tip = porId("tip");
 const NS = "http://www.w3.org/2000/svg";
-const formas = {};
+const formas = {};  // código -> sus formas en el mapa: el trazado, el punto o los dos
+const cadaForma = (hacer) => { for (const [c, fs] of Object.entries(formas)) for (const f of fs) hacer(f, c); };
 
 function valor(d, clave) {
   const m = MODOS[modo];
@@ -91,8 +95,8 @@ function relleno(d) {
 }
 
 function dibujarMapa() {
-  const capa = document.getElementById("capa-paises");
-  const marcas = document.getElementById("capa-marcas");
+  const capa = porId("capa-paises");
+  const marcas = porId("capa-marcas");
   for (const [codigo, trazado, x, y] of MAPA) {
     let forma = null;
     if (trazado) {
@@ -121,8 +125,8 @@ function dibujarMapa() {
       f.addEventListener("click", (e) => { e.stopPropagation(); fijo = fijo === codigo ? null : codigo; mostrarTip(codigo, e); });
     }
   }
-  document.addEventListener("click", () => { fijo = null; ocultarTip(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { fijo = null; ocultarTip(); } });
+  document.addEventListener("click", soltar);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { soltar(); } });
 }
 
 function mostrarTip(codigo, e) {
@@ -144,22 +148,25 @@ function mostrarTip(codigo, e) {
 
 function ocultarTip() { tip.hidden = true; resaltar(null); }
 
+// Suelta el país fijado con un clic y esconde su tooltip.
+function soltar() { fijo = null; ocultarTip(); }
+
 function resaltar(codigo) {
-  for (const [c, fs] of Object.entries(formas)) for (const f of fs) f.classList.toggle("activo", c === codigo);
+  cadaForma((f, c) => f.classList.toggle("activo", c === codigo));
 }
 
 // Minúsculas y sin acentos: «peru» encuentra Perú.
 const plano = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 function filtrados() {
-  const texto = plano(document.getElementById("buscar").value.trim());
-  const region = document.getElementById("region").value;
-  const verExcluidos = document.getElementById("ver-excluidos").checked;
-  const soloDesvios = document.getElementById("solo-desvios").checked;
+  const texto = plano(porId("buscar").value.trim());
+  const region = porId("region").value;
+  const verExcluidos = porId("ver-excluidos").checked;
+  const soloDesvios = porId("solo-desvios").checked;
   const m = MODOS[modo];
   return DATOS.filter((d) => (!region || d.r === region) && (verExcluidos || !m.excluido(d)) &&
     (!soloDesvios || desvios(d).length > 0) &&
-    (!texto || plano([d.n, d.lenguas, d.cg, d.cp].join(" ")).includes(texto)));
+    (!texto || plano([d.n, d.lenguas, m.nota(d)].join(" ")).includes(texto)));
 }
 
 function celda(d, [clave, , num, dec]) {
@@ -205,23 +212,24 @@ function dibujarTabla() {
   if (enFoco) thead.querySelector(`[data-clave="${enFoco}"]`)?.focus({ preventScroll: true });
   document.querySelector("#tabla tbody").innerHTML = lista.map((d) =>
     `<tr data-codigo="${d.c}">` + m.columnas.map((col) => celda(d, col)).join("") + "</tr>").join("");
-  document.getElementById("sin-resultados").hidden = lista.length > 0;
-  document.getElementById("cuenta").textContent = `${lista.length} de ${DATOS.length}`;
-  for (const [c, fs] of Object.entries(formas)) for (const f of fs) {
+  document.querySelector(".tabla").scrollTop = 0;  // otra lista u otro orden: desde el principio
+  porId("sin-resultados").hidden = lista.length > 0;
+  porId("cuenta").textContent = `${lista.length} de ${DATOS.length}`;
+  cadaForma((f, c) => {
     f.style.fill = relleno(porCodigo[c]);
     f.classList.toggle("apagado", !visibles.has(c));
-  }
+  });
 }
 
 function dibujarResumen() {
   const m = MODOS[modo];
   const excluidos = DATOS.filter(m.excluido).length;
   const maximos = DATOS.filter((d) => !m.excluido(d) && m.prioridad(d) === maximo).length;
-  document.getElementById("bajada").textContent = `${m.bajada} ${escenario ? `Escenario elegido: ${ESCENARIOS[modo][escenario]}.` : m.regla}`;
-  document.getElementById("resumen").innerHTML =
+  porId("bajada").textContent = `${m.bajada} ${escenario ? `Escenario elegido: ${ESCENARIOS[modo][escenario]}.` : m.regla}`;
+  porId("resumen").innerHTML =
     `<span><b>${DATOS.length}</b> países y territorios</span><span><b>${DATOS.length - excluidos}</b> incluidos</span>` +
     `<span><b>${excluidos}</b> excluidos</span><span><b>${maximos}</b> con prioridad máxima (${maximo})</span>`;
-  document.getElementById("leyenda").innerHTML = `<span class="titulo">Prioridad</span>` +
+  porId("leyenda").innerHTML = `<span class="titulo">Prioridad</span>` +
     TRAMOS.map(([, v, t]) => `<span class="muestra"><i style="background:var(${v})"></i>${t}</span>`).join("") +
     `<span class="muestra"><i class="rayado"></i>Excluido</span>` +
     (escenario ? `<span class="muestra">(escala relativa al máximo, ${maximo})</span>` : "") +
@@ -235,23 +243,23 @@ function todo() {
 }
 
 function llenarEscenarios() {
-  document.getElementById("escenario").innerHTML =
+  porId("escenario").innerHTML =
     ESCENARIOS[modo].map((n, i) => `<option value="${i}">${esc(n)}</option>`).join("");
   escenario = 0;
 }
 
 for (const r of [...new Set(DATOS.map((d) => d.r))].sort((a, b) => a.localeCompare(b, "es"))) {
-  document.getElementById("region").insertAdjacentHTML("beforeend", `<option>${esc(r)}</option>`);
+  porId("region").insertAdjacentHTML("beforeend", `<option>${esc(r)}</option>`);
 }
 document.querySelectorAll('input[name="modo"]').forEach((el) => el.addEventListener("change", () => {
-  modo = el.value; orden = { clave: "prio", desc: true }; fijo = null; ocultarTip(); llenarEscenarios(); todo();
+  modo = el.value; orden = { clave: "prio", desc: true }; soltar(); llenarEscenarios(); todo();
 }));
 // Al filtrar se suelta el país fijado: podría haber quedado fuera de la selección.
-document.getElementById("escenario").addEventListener("change", (e) => {
-  escenario = Number(e.target.value); fijo = null; ocultarTip(); todo();
+porId("escenario").addEventListener("change", (e) => {
+  escenario = Number(e.target.value); soltar(); todo();
 });
-["buscar", "region", "ver-excluidos", "solo-desvios"].forEach((id) => document.getElementById(id).addEventListener("input", () => {
-  fijo = null; ocultarTip(); dibujarTabla();
+["buscar", "region", "ver-excluidos", "solo-desvios"].forEach((id) => porId(id).addEventListener("input", () => {
+  soltar(); dibujarTabla();
 }));
 document.querySelector("#tabla thead").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-clave]");
@@ -263,14 +271,15 @@ document.querySelector("#tabla thead").addEventListener("click", (e) => {
 const cuerpo = document.querySelector("#tabla tbody");
 cuerpo.addEventListener("pointerover", (e) => { const tr = e.target.closest("tr"); if (tr && !fijo) resaltar(tr.dataset.codigo); });
 cuerpo.addEventListener("pointerleave", () => { if (!fijo) resaltar(null); });
-document.getElementById("pie").textContent = "Datos: Our World in Data, Gapminder, Banco Mundial, PNUD, UNESCO, ONU, " +
+porId("pie").textContent = "Datos: Our World in Data, Gapminder, Banco Mundial, PNUD, UNESCO, ONU, " +
   "Freedom House, EIU, Transparencia Internacional, " +
   "Universal Dependencies, MasakhaPOS, Common Crawl y Natural Earth (mapa). IG, IO e IL son juicio propio. " +
   "Ver el README del proyecto Listado-paises.";
 // Al volver con «atrás», el navegador repone los controles después de dibujar: sin esto quedaba marcado un
 // índice y se veían los datos del otro.
-window.addEventListener("pageshow", () => {
-  const selector = document.getElementById("escenario");
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted) return;  // la página vuelve tal como estaba, controles y tabla incluidos
+  const selector = porId("escenario");
   const marcado = document.querySelector('input[name="modo"]:checked').value;
   const elegido = Number(selector.value);
   if (marcado !== modo) { modo = marcado; llenarEscenarios(); }

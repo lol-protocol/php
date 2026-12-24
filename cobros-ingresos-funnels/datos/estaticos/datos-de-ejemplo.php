@@ -16,7 +16,8 @@ return [
     'apellidos' => ['Garcia', 'Rodriguez', 'Martinez', 'Fernandez', 'Lopez', 'Gonzalez', 'Perez',
         'Sanchez', 'Ramirez', 'Torres', 'Flores', 'Diaz', 'Vargas', 'Castro', 'Ortiz',
         'Silva', 'Rojas', 'Medina', 'Herrera', 'Nunez'],
-    'dominios' => ['acme.com', 'globalcorp.com', 'nimbus.io', 'vertice.mx', 'delta-soft.com', 'gmail.com'],
+    // Bajo .example, reservado (RFC 2606): Cobranza enlaza cada email con mailto:, y uno de gmail.com podia ser de una persona real.
+    'dominios' => ['acme.example', 'globalcorp.example', 'nimbus.example', 'vertice.example', 'delta-soft.example', 'correo.example'],
     'segmentos' => ['starter', 'pro', 'enterprise'],
     'conceptos' => ['Suscripcion mensual', 'Licencia anual', 'Implementacion', 'Soporte premium', 'Consultoria'],
     'canalPesos' => ['organico' => 35, 'ads' => 25, 'referido' => 20, 'redes_sociales' => 15, 'email' => 5],

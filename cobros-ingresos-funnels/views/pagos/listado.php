@@ -42,18 +42,12 @@ $cobradoNeto = $cobradoBruto - $devoluciones;
 <?php include __DIR__ . '/../_avisos.php'; ?>
 
 <div class="grid grid-kpis">
-    <div class="panel stat-tile">
-        <span class="label">Cobrado neto (período, USD)</span>
-        <span class="value"><?= Config::dinero($cobradoNeto) ?></span>
-        <?php if (!Dinero::cuentaComoCero($devoluciones)): ?>
-            <span class="delta"><?= Config::dinero($cobradoBruto) ?> cobrados &minus; <?= Config::dinero($devoluciones) ?> devueltos</span>
-        <?php endif; ?>
-    </div>
-    <div class="panel stat-tile">
-        <span class="label">Devoluciones (período, USD)</span>
-        <span class="value"><?= Config::dinero($devoluciones) ?></span>
-        <span class="delta">Notas de crédito por boletas anuladas que ya estaban cobradas</span>
-    </div>
+    <?= tarjeta_kpi(
+        'Cobrado neto (período, USD)',
+        Config::dinero($cobradoNeto),
+        Dinero::cuentaComoCero($devoluciones) ? '' : Config::dinero($cobradoBruto) . ' cobrados − ' . Config::dinero($devoluciones) . ' devueltos'
+    ) ?>
+    <?= tarjeta_kpi('Devoluciones (período, USD)', Config::dinero($devoluciones), 'Notas de crédito por boletas anuladas que ya estaban cobradas') ?>
     <?= tarjeta_kpi('Pagos registrados', $pagosVigentes) ?>
 </div>
 
@@ -102,7 +96,7 @@ $cobradoNeto = $cobradoBruto - $devoluciones;
             <tbody>
             <?php foreach ($pagos as $p): ?>
                 <tr>
-                    <td><a href="?page=cliente&id=<?= (int) $p['cliente_id'] ?>"><?= e($p['cliente']) ?></a></td>
+                    <td><?= enlace_a_cliente($p['cliente_id'], $p['cliente']) ?></td>
                     <?php include __DIR__ . '/../_celdas_de_pago.php'; ?>
                     <td class="acciones">
                         <?php if ($p['anulada']): ?>
@@ -114,9 +108,7 @@ $cobradoNeto = $cobradoBruto - $devoluciones;
                     </td>
                 </tr>
             <?php endforeach; ?>
-            <?php if (!$pagos): ?>
-                <tr><td colspan="6">No hay pagos para este filtro.</td></tr>
-            <?php endif; ?>
+            <?= fila_vacia($pagos, 6, 'No hay pagos para este filtro.') ?>
             </tbody>
         </table>
     </div>

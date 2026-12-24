@@ -42,6 +42,13 @@ final class Planetas
         return $elementos;
     }
 
+    /** ¿Cae `$t` en el tramo de la Tabla 1 del JPL (1800 a 2050)? Fuera de él se usa la Tabla 2. */
+    public static function usaTabla1En(float $t): bool
+    {
+        $tabla1 = Modelo::datos()['tabla1'];
+        return $t >= $tabla1['desde_T'] && $t <= $tabla1['hasta_T'];
+    }
+
     /**
      * Posición heliocéntrica (x, y, z) de un cuerpo en la eclíptica media de J2000, en ua.
      *
@@ -51,7 +58,7 @@ final class Planetas
     {
         $modelo = Modelo::datos();
         $radianes = Constantes::RADIANES_POR_GRADO;
-        $usaTabla1 = $t >= $modelo['tabla1']['desde_T'] && $t <= $modelo['tabla1']['hasta_T'];
+        $usaTabla1 = self::usaTabla1En($t);
         $el = self::elementosEn($nombre, $t, $usaTabla1);
         $argumentoDelPerihelio = $el['varpi'] - $el['Omega'];
         $anomaliaMedia = $el['L'] - $el['varpi'];

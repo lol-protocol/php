@@ -31,15 +31,6 @@ final class GeneradorDeVectores
         ];
     }
 
-    /**
-     * @deprecated desde 2026-12: es Lineas::delArchivo con otro nombre, y ya nadie la llama.
-     * @return list<string> las líneas de un archivo de pruebas, sin las vacías ni los comentarios
-     */
-    public static function lineas(string $ruta): array
-    {
-        return Lineas::delArchivo($ruta);
-    }
-
     /** @param list<string> $filas el encabezado y las filas de un archivo de vectores */
     public static function tsv(array $filas): string
     {

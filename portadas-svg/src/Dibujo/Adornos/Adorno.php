@@ -83,14 +83,20 @@ abstract class Adorno extends Trazos
      * estirados a lo ancho lo justo para llenarla sin sobras.
      *
      * @param callable(float, float): string $modulo recibe la x donde empieza y el ancho que tiene
+     * @param (callable(float): string)|null $union lo que va entre un módulo y el siguiente, nunca en los bordes de la
+     *                                              zona: recibe la x donde se tocan
      */
-    protected static function repetir(Rectangulo $zona, float $ancho, callable $modulo): string
+    protected static function repetir(Rectangulo $zona, float $ancho, callable $modulo, ?callable $union = null): string
     {
         $cuantos = max(1, (int) Numeros::redondear($zona->ancho / $ancho, 0));
         $paso = $zona->ancho / $cuantos;
         $svg = '';
         for ($i = 0; $i < $cuantos; $i++) {
-            $svg .= $modulo($zona->x + $i * $paso, $paso);
+            $x = $zona->x + $i * $paso;
+            $svg .= $modulo($x, $paso);
+            if ($union !== null && $i < $cuantos - 1) {
+                $svg .= $union($x + $paso);
+            }
         }
 
         return $svg;

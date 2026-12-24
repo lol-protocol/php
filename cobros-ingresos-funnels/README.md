@@ -102,9 +102,9 @@ Pequeño sistema en PHP (sin framework) para analizar:
 
 ## Requisitos
 
-- PHP >= 8.3 con `pdo_pgsql` (la CI corre en 8.3, el mínimo, y en 8.4 y 8.5; PHP 8.2
+- PHP >= 8.3 con `pdo_pgsql`, `mbstring` y `ctype` (la CI corre en 8.3, el mínimo, y en 8.4 y 8.5; PHP 8.2
   deja de recibir parches de seguridad el 31 de diciembre de 2026)
-- PostgreSQL (cualquier versión reciente)
+- PostgreSQL (cualquier versión reciente); para los respaldos, también su cliente (`pg_dump` y `pg_restore`)
 - Composer
 
 ## Instalación
@@ -159,7 +159,7 @@ Apache) delante.
 > ejemplo de abajo), una lista de IPs permitidas o una VPN. Por qué no tiene login y
 > cómo reactivarlo: `_Garbage/README.md`.
 
-Ejemplo mínimo con nginx (asumiendo php-fpm escuchando en `127.0.0.1:9000`):
+Ejemplo mínimo con nginx (con el socket de PHP-FPM que trae Ubuntu 24.04; si el tuyo escucha en un puerto, `fastcgi_pass 127.0.0.1:9000;`):
 
 ```nginx
 server {
@@ -181,7 +181,7 @@ server {
     }
 
     location ~ \.php$ {
-        fastcgi_pass 127.0.0.1:9000;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;   # el valor de `listen` en el pool (www.conf)
         fastcgi_index index.php;
         include fastcgi_params;
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
@@ -220,7 +220,7 @@ configuración del servidor web. No necesita la base de datos.
 Con TLS terminado en nginx, la app detecta HTTPS solo si nginx manda
 `X-Forwarded-Proto: https` en el `fastcgi_param` (agregalo si no está ya en tu
 `fastcgi_params`) — de eso depende que la cookie de sesión salga con `Secure`
-y que se mande `Strict-Transport-Security` (ver `App\ConexionSegura::esHttps()`).
+y que se mande `Strict-Transport-Security` (ver `App\Nucleo\ConexionSegura::esHttps()`).
 
 ### Configuración
 
@@ -268,7 +268,8 @@ php bin/actualizar_tasas.php --simular   # dice qué cambiaría, sin guardar nad
 
 **Primera puesta en marcha, en el servidor:**
 
-1. `php bin/migrar.php` (las migraciones no borran datos).
+1. `php bin/migrar.php`. Si la base ya tiene clientes, hacé antes un respaldo: la migración `021` borra las
+   fechas de nacimiento (ver «Esquema de la base»).
 2. `php bin/actualizar_tasas.php --simular`. Lee lo que traería la fuente y no guarda
    nada: dice cuántas monedas actualizaría, las que la fuente no trae, las que rechaza y,
    en la primera carga, cuántas boletas, pagos y notas de crédito pasarían de la tasa de
@@ -435,8 +436,10 @@ de quien restaura.
 
 En cada despliegue: `php bin/migrar.php` (o `composer migrar`). Aplica en orden
 las migraciones de `datos/estaticos/migraciones/` que la base todavía no tenga (quedan
-anotadas en `migraciones_aplicadas`) y no hace nada si ya está al día. Nunca borra
-datos. `recrear_con_datos_de_ejemplo.php`, en cambio, es solo para desarrollo: borra todo, y sin
+anotadas en `migraciones_aplicadas`) y no hace nada si ya está al día. **Una sí borra
+datos: la `021`** elimina las fechas de nacimiento de clientes y visitantes y deja solo el rango de
+edad, así que en una base con datos hay que correr `php bin/respaldar.php` antes de migrar; las demás no
+borran datos. `recrear_con_datos_de_ejemplo.php`, en cambio, es solo para desarrollo: borra todo, y sin
 `APP_ENV=dev` se niega a correr.
 
 Si la base se creó antes de que existieran las migraciones (con el viejo
@@ -639,7 +642,7 @@ correrlo de vez en cuando y antes de un despliegue; Dependabot ya propone las ac
 Dos cosas que la app ya resuelve por su cuenta pero vale saber:
 
 - **Errores**: `public/index.php` fuerza `display_errors=0` y registra un
-  manejador global (`App\ManejadorDeErrores`) que manda el detalle de cualquier
+  manejador global (`App\Nucleo\ManejadorDeErrores`) que manda el detalle de cualquier
   excepción no capturada a `error_log()` — nunca a la respuesta. Dónde
   termina ese log depende de tu `php.ini`/pool de FPM (`error_log` de PHP);
   configuralo a un archivo real en producción en vez del default.
@@ -710,38 +713,40 @@ src/
   Exportaciones/      cada CSV que se descarga (`CsvDePagos`, `CsvDeBoletas`, `CsvDeCobranza`,
                       `CsvDeCohortes`, `CsvDeFlujoDeCaja`, `CsvDeNotasDeCredito`, `CsvDeTasas`): el nombre del archivo, los encabezados
                       y la fila de cada registro; el controlador solo lee los filtros y llama a `Descarga::csv`.
-  Repositories/       un repo de CRUD por entidad (Boleta/Pago/Cliente/...; el listado de Cobros y su
-                      exportación los arma ListadoDeBoletas, que BoletaRepository expone) más
-                      IngresosYCobrosRepository (kpis, ingresos y cobros por mes, por método de pago),
-                      CarteraAbierta (la antigüedad de la cartera; su
-                      `saldosAbiertosSql()` es la única definición de cartera),
-                      ListadoDeNotas (el listado de notas de crédito por estado y su CSV, de la misma consulta),
-                      ListadoDePagos (el listado de pagos por período y cliente y su CSV, de la misma consulta),
-                      SelectoresDeCliente (los clientes e idiomas de los desplegables de alta, que ClienteRepository expone),
-                      CobranzaRepository (esa cartera por cliente, con los totales y los alcances y órdenes que se piden),
-                      ListadoDeCobranza (el listado de esa cartera por cliente y su CSV, de la misma consulta),
-                      FlujoDeCajaRepository (esa cartera por mes de vencimiento; el atraso
-                      habitual de cada cliente sale de AtrasoHabitual y las cubetas las completa
-                      ArmadoDeCubetas),
-                      HistorialDeTasasRepository (el historial de las tasas de cambio) y
-                      AnonimizacionRepository (anonimizar a un cliente y anotarlo; la auditoría de lo
-                      que se le cargó la saca y la devuelve AuditoriaAnonimizada),
-                      RestauracionDeCliente (deshacerlo dentro del plazo) y PurgaDeAnonimizados
-                      (borrar los originales vencidos y contarlos),
-                      FunnelRepository (resumen por etapa, serie mensual y recorrido de un
-                      cliente; sus ingresos por canal y sus cohortes los calculan
-                      IngresosPorCanal y CohortesDeConversion, que él expone),
-                      ConversionPorDimension (esa conversión por canal, país, género y edad) y
-                      SegmentacionRepository (top país/ciudad/idioma/género/edad,
-                      LTV por cohorte; su `cobradoNetoPorClienteSql()` es la única definición
-                      de «cobrado» de un cliente, que usan el LTV y los ingresos por canal)
-                      para el reporting, que no es CRUD y crecía
-                      por separado. AuditoriaRepository concentra el
-                      `auditar()` que usan todos los controllers
-                      en vez de repetirlo cada uno, y HistorialDeAuditoria lee la pantalla
-                      de Auditoria (paginada por cursor). El trait `ConsultasEnRango`
-                      es el prepare + execute con `:desde`/`:hasta` + fetch que
-                      comparten las consultas de reporting por periodo.
+  Repositories/       las consultas a la base, en una carpeta por entidad:
+                        Boletas/    BoletaRepository (guardar, leer, anular) y ListadoDeBoletas (el listado de
+                                    Cobros y su CSV)
+                        Pagos/      PagoRepository y ListadoDePagos (el listado por período y cliente y su CSV)
+                        Notas/      NotaCreditoRepository (las devoluciones que se emiten al anular una boleta ya
+                                    cobrada; anotar que se devolvió es un UPDATE que solo pasa si seguía
+                                    pendiente) y ListadoDeNotas (el listado por estado y su CSV)
+                        Clientes/   ClienteRepository, SelectoresDeCliente (los desplegables de alta),
+                                    RangoDeEdadDeCliente (corregirlo a mano), AnonimizacionRepository
+                                    (anonimizar y anotarlo), AuditoriaAnonimizada (saca y devuelve el nombre en la
+                                    auditoría), RestauracionDeCliente (deshacerlo dentro del plazo) y
+                                    PurgaDeAnonimizados (borrar los originales vencidos y contarlos)
+                        Cartera/    lo que falta cobrar: CarteraAbierta (la antigüedad; su `saldosAbiertosSql()` es
+                                    la única definición de cartera), CobranzaRepository (por cliente, con los
+                                    totales, los alcances y los órdenes), ListadoDeCobranza (ese listado y su CSV),
+                                    FlujoDeCajaRepository (por mes de vencimiento), AtrasoHabitual (el de cada
+                                    cliente) y ArmadoDeCubetas (completa los meses). El porqué de la cartera
+                                    está en [`docs/CARTERA-ABIERTA.md`](docs/CARTERA-ABIERTA.md)
+                        Funnel/     FunnelRepository (resumen por etapa, serie mensual, recorrido de un cliente),
+                                    ConversionPorDimension (por canal, país, género y edad), CohortesDeConversion e
+                                    IngresosPorCanal
+                        Reportes/   IngresosYCobrosRepository (kpis, por mes, por método de pago),
+                                    DevolucionesEnReportes (lo que se resta por notas de crédito) y
+                                    SegmentacionRepository (top país/ciudad/idioma/género/edad, LTV por cohorte; su
+                                    `cobradoNetoPorClienteSql()` es la única definición de «cobrado» de un cliente)
+                        Catalogos/  MonedaRepository, PaisRepository y HistorialDeTasasRepository (el porqué
+                                    de sus reglas, en [`docs/HISTORIAL-DE-TASAS.md`](docs/HISTORIAL-DE-TASAS.md))
+                        Auditoria/  AuditoriaRepository (el `auditar()` que usan todos) e HistorialDeAuditoria (la
+                                    pantalla, paginada por cursor)
+                      Sueltos quedan los tres traits que comparten varias: Consultas (la conexión y `filas()`, `fila()`,
+                      `valor()` y `ejecutar()`: preparar, ejecutar y leer una consulta con parámetros), ConsultasEnRango
+                      (lo mismo para las consultas por período, con `:desde`/`:hasta`) y Anulable (el candado de la fila,
+                      `bloquear()`, y el soft-delete de boletas y pagos: un único UPDATE ... WHERE NOT anulada que devuelve si fue esa llamada la que anuló;
+                      chequear antes en PHP dejaba pasar dos anulaciones simultáneas), testeado
   Respaldo/             RespaldoDeLaBase: el pg_dump con comprobación y rotación
                         (bin/respaldar.php), testeado con pg_dump de verdad; la parte de
                         los programas (ClienteDePostgres: pg_dump y pg_restore --list, con
@@ -766,23 +771,12 @@ src/
                         ReexpresionDeTasas, que vuelve a expresar con la primera tasa real las
                         filas grabadas con la de ejemplo);
                         todo testeado sin salir a la red
-  Repositories/Anulable.php  trait con el soft-delete que comparten
-                        BoletaRepository y PagoRepository: un unico
-                        UPDATE ... SET anulada = TRUE WHERE id = :id AND NOT
-                        anulada, que devuelve si fue esa llamada la que anulo
-                        (chequear antes en PHP dejaba pasar dos anulaciones
-                        simultaneas), testeado
-  Repositories/NotaCreditoRepository.php  devoluciones emitidas al anular
-                        una boleta ya cobrada (lo que sale de ellas para los reportes, su total por
-                        rango/mes en USD para netear los cobros y lo que falta devolver, está en
-                        DevolucionesEnReportes);
-                        el registro de la
-                        devolución (un UPDATE que solo pasa si seguía pendiente,
-                        como la anulación)
-  Nucleo/Argumentos.php       los argumentos de los comandos de bin/ que borran o cambian datos (migrar,
-                        purgar, recrear, tasas): lo que no se entiende termina con error sin hacer nada
+  Nucleo/Argumentos.php       los argumentos de los comandos de bin/: lo que no se entiende termina con error
+                        sin hacer nada
   Nucleo/Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona
-                        horaria para PHP y Postgres) y transaccion(), anidable
+                        horaria para PHP y Postgres) y transaccion(), anidable; el porqué de la
+                        conexión persistente, el reintento y la zona horaria está en
+                        [`docs/CONEXION-A-LA-BASE.md`](docs/CONEXION-A-LA-BASE.md)
   Nucleo/Transaccion.php      correr una operación en una transacción o, si ya hay una abierta, en un
                         SAVEPOINT: lo que transaccion() de Database hace por dentro
   Nucleo/Config.php           variables de entorno: obligatorias fuera de desarrollo,
@@ -831,13 +825,14 @@ src/
                         la redirección (?creada=ID, ?creado=ID...), testeado
   Vista/View.php, Vista/funciones_de_vista.php   (los helpers que usan las vistas:
                         e(), la única forma de escapar HTML en una vista —EscapadoDeLasVistasTest
-                        falla si vuelve htmlspecialchars()—, tarjeta_kpi() y etiqueta_de_mes();
+                        falla si vuelve htmlspecialchars()—, tarjeta_kpi(), fila_vacia() y etiqueta_de_mes();
                         el resto, por tema en Vista/funciones/: dinero.php, variaciones.php,
                         enlaces.php y graficos.php; composer los carga todos, en `autoload.files`)
   Dominio/EstadoBoleta.php      calculo puro de saldo/estado de una boleta (testeado)
   Dominio/Dinero.php            montos en milésimas enteras, para compararlos sin el ruido de
                         la coma flotante, y el monto de un texto de formulario
-                        (solo digitos y punto decimal) (testeado)
+                        (solo digitos y punto decimal) (testeado); el porqué de cada regla de
+                        montos está en [`docs/DINERO.md`](docs/DINERO.md)
   Dominio/MayoriaDeEdad.php     la regla de que no se admiten clientes que no hayan cumplido
                         la edad de mayoría de su país (años cumplidos, como age()
                         de Postgres) y el tope del campo de fecha de nacimiento del
@@ -853,7 +848,8 @@ src/
                         monto no pase del saldo, que la fecha cuadre, los campos
                         del formulario...) como funciones puras que comparten el
                         alta y la edición; los controllers solo deciden qué hacer
-                        con el resultado, testeado sin HTTP ni base
+                        con el resultado, testeado sin HTTP ni base; el porqué de cada regla
+                        de pago está en [`docs/REGLAS-DE-PAGO.md`](docs/REGLAS-DE-PAGO.md)
   Dominio/Validacion.php         chequeos repetidos entre formularios: campos
                         obligatorios vacios, largos maximos de los textos,
                         formato de email, fechas que existen y mensaje de
@@ -918,7 +914,7 @@ views/                  plantillas PHP: una carpeta por sección o entidad (dash
                         boletas, cobranza, flujo, pagos, notas, clientes, funnel, cohortes, tasas, auditoria) y en
                         ella una por pantalla, con el mismo nombre para lo mismo:
                         listado, alta, edicion y anulacion (boletas y pagos; los
-                        clientes tienen listado, alta y ficha; las notas, listado
+                        clientes tienen listado, alta, ficha, anonimizar y rango; las notas, listado
                         y devolucion). Con partials
                         compartidos: _filtro_fechas.php (el período y el rango
                         Desde/Hasta de las cinco pantallas con filtro),
@@ -937,6 +933,8 @@ views/                  plantillas PHP: una carpeta por sección o entidad (dash
                         una pantalla);
                         el funnel tiene además el suyo, funnel/_tabla_dimension.php
 tests/
+  Apoyo/                lo que comparten las pruebas: Comando (corre uno de bin/ en otro
+                        proceso) y ServidorPhp (un php -S en un puerto libre)
   Unit/                 sin base de datos (calculo de estado, las reglas de pago y de
                         boleta, filtros, el escapado de las vistas, funciones de
                         vista, paginación, CSRF, router, headers de seguridad,
@@ -1037,7 +1035,7 @@ phpstan.neon            configuracion del analisis estatico
   en esta base.
 
 El estado de cada boleta (pagada / parcial / pendiente / vencida / **anulada**) se
-calcula dinámicamente (`App\EstadoBoleta`) a partir de sus pagos, la fecha de
+calcula dinámicamente (`App\Dominio\EstadoBoleta`) a partir de sus pagos, la fecha de
 vencimiento y si fue anulada — no se guarda en la base, así nunca queda
 desincronizado. Una boleta o pago anulado es un **soft-delete**: la fila queda
 (con su badge "Anulada" en los listados, para trazabilidad) pero se excluye de
@@ -1053,7 +1051,7 @@ como `float`, que arrastra ruido (`0.1 + 0.2` da `0.30000000000000004`), así qu
 validaciones que comparan montos de una boleta o de un pago
 (`ReglasDeBoleta::montoCubreLoYaCobrado` y `ReglasDePago::montoNoSuperaElSaldo`,
 con su versión al editar un pago) los pasan a milésimas enteras con
-`App\Dinero::milesimas()` (`centavos()` quedó `@deprecated`: pierde el tercer decimal) y
+`App\Dominio\Dinero::milesimas()` (`centavos()` quedó `@deprecated`: pierde el tercer decimal) y
 comparan ahí, sin margen: un pago no puede pasarse del saldo ni por la unidad menor de su
 moneda, y el monto de una boleta no puede quedar por debajo de lo ya cobrado.
 
@@ -1137,7 +1135,7 @@ servidor lo vuelve a validar con la moneda ya conocida.
   la de cualquier profundidad tarda lo mismo que la primera (índice de la migración
   `008`). A cambio no hay «página 7 de 40» ni un total: se va hacia las más
   recientes o hacia las más antiguas. El estado (pagada/parcial/pendiente/vencida/anulada)
-  no se guarda en la base: el que muestra cada fila lo calcula `App\EstadoBoleta`
+  no se guarda en la base: el que muestra cada fila lo calcula `App\Dominio\EstadoBoleta`
   a partir de los pagos aplicados, y para filtrar y paginar en la base la misma
   regla está escrita en SQL (`BoletaRepository::ESTADO_SQL`). Son dos copias de
   una regla, y `EstadoBoletaSqlTest` las compara con todos los bordes: cambiar una
@@ -1162,21 +1160,21 @@ servidor lo vuelve a validar con la moneda ya conocida.
   por el que ordenan el listado y el selector de los formularios. Con 30 mil
   clientes y 150 mil visitantes del funnel bajan la ficha de 24 a 0,08 ms y el
   listado de 32 a 0,2 ms (la página 600, de 37 a 9 ms); con los datos del seed no
-  se nota. El buscador de texto (`ILIKE '%…%'`, con el `%` y el `_` que escriba la persona escapados: `App\Busqueda`) queda sin índice a propósito:
+  se nota. El buscador de texto (`ILIKE '%…%'`, con el `%` y el `_` que escriba la persona escapados: `App\Consulta\Busqueda`) queda sin índice a propósito:
   necesitaría `pg_trgm`, una extensión que pide permisos que la base de producción
   puede no darle a la app, y tarda unos 40 ms con 30 mil clientes. `IndicesTest`
   vigila que esas consultas sigan pudiendo usar su índice.
-- Protección CSRF: `App\Csrf` guarda un token fijo por sesión que cada
+- Protección CSRF: `App\Http\Csrf` guarda un token fijo por sesión que cada
   `<form method="post">` incluye oculto, y el `Router` lo valida antes de
   despachar cualquier POST — si falta o no coincide, corta con 403 antes de
   que el controller toque nada.
 - Cookie de sesión endurecida: `HttpOnly` (JS no puede leerla — igual no hay
   JS en la app) + `SameSite=Lax` (capa extra contra CSRF, sumada al token) +
-  `Secure` cuando el request llega por HTTPS (`App\ConexionSegura::esHttps()`, que
+  `Secure` cuando el request llega por HTTPS (`App\Nucleo\ConexionSegura::esHttps()`, que
   tambien mira `X-Forwarded-Proto` si hay un proxy adelante). En HTTP plano
   (dev local) `Secure` queda apagado a proposito, sino el browser descarta
   la cookie y se pierde el token CSRF.
-- Headers de seguridad en cada respuesta (`App\CabecerasDeSeguridad`):
+- Headers de seguridad en cada respuesta (`App\Http\CabecerasDeSeguridad`):
   `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` y una
   `Content-Security-Policy` que bloquea JavaScript por completo
   (`script-src 'none'` — la app no usa JS en ningun lado) y permite estilos

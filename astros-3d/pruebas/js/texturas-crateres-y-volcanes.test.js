@@ -4,7 +4,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { T, ASTROS, ANCHO, ALTO, mediaCanal } = require('./ayudas-texturas.js');
+const { T, ASTROS } = require('./ayudas-texturas.js');
 
 // ---------- Cráteres planos, sin escalones ni hoyitos ----------
 

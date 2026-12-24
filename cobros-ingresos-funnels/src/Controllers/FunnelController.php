@@ -7,9 +7,9 @@ namespace App\Controllers;
 use App\Http\Descarga;
 use App\Vista\Etiquetas;
 use App\Consulta\FiltroDePeriodo;
-use App\Repositories\ConversionPorDimension;
-use App\Repositories\FunnelRepository;
-use App\Repositories\MonedaRepository;
+use App\Repositories\Funnel\ConversionPorDimension;
+use App\Repositories\Funnel\FunnelRepository;
+use App\Repositories\Catalogos\MonedaRepository;
 use App\Vista\View;
 
 final class FunnelController

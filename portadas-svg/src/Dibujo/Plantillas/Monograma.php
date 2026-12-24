@@ -56,7 +56,7 @@ final class Monograma extends Plantilla
         $colores = $libro->colores;
         $x = $panel->x + self::MARGEN;
         $ancho = $panel->ancho - 2 * self::MARGEN;
-        $centro = $panel->x + $panel->ancho / 2;
+        $centro = $panel->centroX();
         $svg = '';
 
         // La inicial, detrás de todo lo demás.
@@ -69,7 +69,7 @@ final class Monograma extends Plantilla
         $filete = static fn (float $y): Rectangulo => new Rectangulo($centro - $ancho * self::FILETE_ANCHO / 2, $y, $ancho * self::FILETE_ANCHO, self::FILETE_GROSOR);
         $arriba = $panel->y + self::MARGEN + self::FILETE_Y;
         $svg .= $this->frisoOAlternativa($libro, new Rectangulo($centro - self::FRISO_ANCHO / 2, $arriba - self::FRISO_ALTO / 2, self::FRISO_ANCHO, self::FRISO_ALTO), $this->rectangulo($filete($arriba), ['fill' => $colores['acento']]));
-        $autorY = $panel->y + $panel->alto - self::MARGEN - self::AUTOR_ARRIBA_DEL_MARGEN;
+        $autorY = $panel->abajo() - self::MARGEN - self::AUTOR_ARRIBA_DEL_MARGEN;
         $svg .= $this->rectangulo($filete($autorY - 11.0), ['fill' => $colores['acento']]);
 
         $svg .= $this->tituloYSubtitulo(

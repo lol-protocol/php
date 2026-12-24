@@ -6,10 +6,10 @@ namespace App\Tests\Http;
 
 use App\Nucleo\Database;
 use App\Http\EnvioUnico;
-use App\Repositories\BoletaRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\NotaCreditoRepository;
-use App\Repositories\PagoRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Notas\NotaCreditoRepository;
+use App\Repositories\Pagos\PagoRepository;
 
 /**
  * Plata que se mueve a la vez, con peticiones HTTP de verdad contra procesos distintos del servidor y personas

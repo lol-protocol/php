@@ -60,6 +60,15 @@ final class PruebasNucleo {
                 Sinonimos.desdeArchivos(Path.of("/no/existe.tsv")).expandir(List.of("a1")).equals(List.of("a1")));
     }
 
+    /** Un libro donde el barco sale siempre y la capital una sola vez. */
+    private static Conversador delBarco(int cuantos) {
+        List<Pasaje> pasajes = new java.util.ArrayList<>();
+        for (int i = 1; i <= cuantos; i++) {
+            pasajes.add(new Pasaje("Capítulo I", i == 7 ? "Llegaron a la capital de noche." : "El barco siguió la costa hasta el faro " + i + "."));
+        }
+        return new Conversador(new Libro("El barco", "N. N.", pasajes, "es"));
+    }
+
     static void indice() throws Exception {
         Indice indice = new Indice(List.of(List.of("gato", "perro"), List.of("perro", "perro", "casa"), List.of("mar", "sal")));
         comprobar("el pasaje con más repeticiones gana", indice.buscar(List.of("perro"), 3).get(0).pasaje() == 1);
@@ -73,6 +82,17 @@ final class PruebasNucleo {
         comprobar("fraccionConocida: una palabra cuenta si el libro tiene algún sinónimo suyo",
                 indice.fraccionConocida(List.of(List.of("zeta", "mar"), List.of("eta"))) == 0.5);
         comprobar("fraccionConocida: sin palabras es 1", indice.fraccionConocida(List.of()) == 1.0);
+        comprobar("presenciaMaxima: manda la palabra que está en más pasajes",
+                Math.abs(indice.presenciaMaxima(List.of(List.of("gato"), List.of("perro"), List.of("zeta"))) - 2.0 / 3.0) < 1e-9);
+        comprobar("presenciaMaxima: una palabra y su sinónimo suman sus pasajes, sin contar dos veces el mismo",
+                indice.presenciaMaxima(List.of(List.of("gato", "perro", "mar"))) == 1.0);
+        comprobar("presenciaMaxima: sin palabras conocidas es 0", indice.presenciaMaxima(List.of(List.of("zeta"))) == 0.0);
+        Conversador barco = delBarco(600);
+        comprobar("calla si conoce la mitad de las palabras y la que conoce sale una vez en 600 pasajes",
+                barco.pasajesPara("¿Cuál es la capital de Francia?", 2).isEmpty());
+        comprobar("cita si la palabra conocida es tema del libro, aunque no conozca la otra", !barco.pasajesPara("¿Naufragó el barco?", 2).isEmpty());
+        comprobar("cita si conoce todas las palabras, aunque salgan una sola vez", !barco.pasajesPara("¿Llegaron a la capital de noche?", 2).isEmpty());
+        comprobar("en un libro corto una sola aparición basta para citar", !delBarco(400).pasajesPara("¿Cuál es la capital de Francia?", 2).isEmpty());
         Indice bm = new Indice(List.of(
                 List.of("alfa", "alfa", "alfa", "alfa", "alfa", "x", "y"), List.of("alfa", "beta", "x", "y"), List.of("otro", "distinto"),
                 List.of("alfa", "beta", "x", "y", "z", "w", "u", "v", "q", "r", "s", "t")));
@@ -85,10 +105,10 @@ final class PruebasNucleo {
             unidadesPar.add(new Pasaje("C" + i, String.join(" ", parr.get(i))));
         }
         Indice indicePar = new Indice(parr);
-        List<Conversador.Cita> porBm = new BuscadorDePasajes(indicePar, null, unidadesPar, 0.1, 5, 0.0, true, BuscadorDePasajes.PESO_COBERTURA).buscar(List.of(List.of("alfa"), List.of("beta")), 2);
-        comprobar("por párrafos, con BM25 gana el pasaje que trae las dos palabras y se cita su coseno",
+        List<Conversador.Cita> porBm = new BuscadorDePasajes(indicePar, null, unidadesPar, 0.1, 5, 0.0, BuscadorDePasajes.PESO_COBERTURA).buscar(List.of(List.of("alfa"), List.of("beta")), 2);
+        comprobar("por párrafos gana el pasaje que trae las dos palabras y se cita su coseno",
                 porBm.size() == 2 && porBm.get(0).capitulo().equals("C1") && porBm.get(1).capitulo().equals("C0")
-                        && new BuscadorDePasajes(indicePar, null, unidadesPar, 0.5, 5, 0.0, true, BuscadorDePasajes.PESO_COBERTURA).buscar(List.of(List.of("alfa"), List.of("beta")), 2).size() == 1);
+                        && new BuscadorDePasajes(indicePar, null, unidadesPar, 0.5, 5, 0.0, BuscadorDePasajes.PESO_COBERTURA).buscar(List.of(List.of("alfa"), List.of("beta")), 2).size() == 1);
         Indice sin = new Indice(List.of(List.of("boda", "enlace", "x", "y"), List.of("boda", "carta", "x", "y"), List.of("carta", "x", "y", "z"), List.of("otro", "x", "y", "z")));
         List<List<String>> ideas = List.of(List.of("boda", "enlace"), List.of("carta"));
         List<Indice.Resultado> cubiertos = sin.reordenarPorCobertura(sin.buscarBm25(ideas, 4), ideas, 4.0);

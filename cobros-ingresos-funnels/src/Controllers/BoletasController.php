@@ -14,11 +14,11 @@ use App\Consulta\Filtros;
 use App\Vista\Paginacion;
 use App\Http\Peticion;
 use App\Operaciones\AltaDeBoleta;
-use App\Repositories\CarteraAbierta;
-use App\Repositories\BoletaRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\IngresosYCobrosRepository;
-use App\Repositories\MonedaRepository;
+use App\Repositories\Cartera\CarteraAbierta;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Reportes\IngresosYCobrosRepository;
+use App\Repositories\Catalogos\MonedaRepository;
 use App\Vista\View;
 
 /** Las boletas: la lista, su CSV y el alta. Editar y anular una que ya existe estan en CorreccionesDeBoletaController. */

@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Repositories\CarteraAbierta;
-use App\Repositories\IngresosYCobrosRepository;
-use App\Repositories\NotaCreditoRepository;
-use App\Repositories\SegmentacionRepository;
+use App\Repositories\Cartera\CarteraAbierta;
+use App\Repositories\Reportes\IngresosYCobrosRepository;
+use App\Repositories\Notas\NotaCreditoRepository;
+use App\Repositories\Reportes\SegmentacionRepository;
 
 /**
  * Los ingresos, los cobros, la cartera, el LTV y la facturación por cliente frente a la tasa de cada fila; ver TasaDelDiaTest.

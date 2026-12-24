@@ -11,15 +11,16 @@ Visor WebGL de 52 astros: 12 planetas (8 planetas y 4 planetas enanos: Plutón, 
 | `index.html` | El visor (solo el marcado y los `<script>`). Abre el archivo en el navegador: no hace falta servidor. |
 | `css/visor.css` | Los estilos: tema claro y oscuro, la rejilla (lista, visor y ficha) y los controles. |
 | `js/visor.js` | El punto de entrada del visor: arma las piezas de `js/visor/`, lleva el estado y el bucle (solo dibuja cuando algo cambió). |
-| `js/visor/` | Las piezas del visor, cada una en su archivo: `matrices.js`, `geometria.js` (vértices de la esfera y del anillo), `formato-ficha.js` (el texto de la ficha) y `ajustes-guardados.js` (puras, probadas en Node); `shaders/` (los GLSL), `gpu.js` (compilar, subir mallas y texturas), `recursos.js` (programas y esfera), `astros-en-gpu.js` (texturas por astro, con la caché), `dibujo/` (los pasos: cuerpo, nubes, anillos y halo), `entrada.js` (gestos y teclado) y `ficha.js` (DOM de la ficha y de la lista). WebGL2 a mano, sin dependencias. |
+| `js/visor/` | Las piezas del visor, cada una en su archivo: `matrices.js`, `geometria.js` (vértices de la esfera y del anillo), `formato-ficha.js` (el texto de la ficha), `enlaces.js` (el astro que pide la dirección y el enlace a `efemerides/`) y `ajustes-guardados.js` (puras, probadas en Node); `shaders/` (los GLSL), `gpu.js` (compilar, subir mallas y texturas), `recursos.js` (programas y esfera), `astros-en-gpu.js` (texturas por astro, con la caché), `dibujo/` (los pasos: cuerpo, nubes, anillos y halo), `entrada.js` (gestos y teclado) y `ficha.js` (DOM de la ficha y de la lista). WebGL2 a mano, sin dependencias. |
 | `js/texturas.js` | La fachada de las texturas procedurales (con `js/texturas/`, que `index.html` carga antes): `ruido.js` (ruido con semilla y color), `formas.js` (cráteres, volcanes y dónde hay nubes), `relieve.js` (alturas, mapa de normales, capa de nubes y anillos), `tipos.js` (el color de cada tipo de astro) y `generar.js` (recorre la textura). Funciones puras: corren en el navegador y en Node. |
 | `js/nucleo/` | La lógica sin DOM ni WebGL, probada en Node: `camara.js` (vista inicial, límites y cómo cada gesto la mueve), `cache.js` (caché con tope y expulsión del menos usado: como mucho 8 astros en la GPU), `ajustes.js` (el astro empieza quieto, velocidad limitada a un rango lento), `formato.js` (cómo se escriben los números, en la ficha y en las tablas), `sombras.js` (geometría de las sombras de los anillos: es la versión de referencia de lo que hace el shader) y `orientacion.js` (sentido de giro: Venus, Urano y Plutón ya traen la inclinación mayor de 90°, así que no se invierte otra vez). |
 | `datos/estatico/astros.json` | La fuente de verdad: nombre, tipo, radio, masa, rotación, órbita, temperatura, atmósfera, anillos y la textura de cada astro. |
-| `datos/generado/` | Lo que sale del JSON, **generado**, no se edita a mano: `astros.js` (el catálogo con los valores derivados, para el visor) y `caracteristicas.md` (la tabla de características, por categoría). |
+| `datos/estatico/nombres.json` | Los nombres de los astros en 30 idiomas (ver «Los nombres en 30 idiomas»). |
+| `datos/generado/` | Lo que sale del JSON, **generado**, no se edita a mano: `astros.js` (el catálogo con los valores derivados, para el visor), `nombres.js` (los nombres en 30 idiomas) y `caracteristicas.md` (la tabla de características, por categoría). |
 | `herramientas/generar.js` | Lee `datos/estatico/astros.json` y genera `datos/generado/`. Solo usa Node. Sus piezas están en `herramientas/generar/`: `derivados.js`, `filas-de-tabla.js`, `markdown.js` y `modulo-js.js`; los números los escribe `js/nucleo/formato.js`, el mismo que usa la ficha. |
 | `00-LEEME.md`, `00-CONTEXTO_IA.md` y `02-PENDIENTES.md` | La guía rápida, el contexto para otra IA y lo que queda por hacer. |
-| `pruebas/navegador/` | `visor.js` abre `index.html` en Chromium (Playwright y axe-core, con WebGL por software) y corre los escenarios de `escenarios/`: carga y recorrido de los 52 astros, gestos y teclado, pérdida del contexto WebGL y accesibilidad (claro y oscuro, a 1200 y 320 px). No compara píxeles exactos: mide que el lienzo tenga un astro y que cada acción cambie la imagen. `ayudas.js` abre la página y mide la imagen. |
-| `pruebas/js/` | `datos-estructura`, `datos-fisica` y `datos-texturas-y-estrellas` (coherencia del catálogo, incluida la tercera ley de Kepler para cada planeta y cada luna, y la luminosidad de cada estrella con su masa), `texturas-*` (colores, generación, capas, normales, cráteres y volcanes), `visor-geometria` y `visor-ficha` (lo puro de `js/visor/`), `visor-entrada` (los gestos, con un lienzo falso), `ajustes`, `camara`, `cache`, `formato`, `orientacion` y `sombras` (los de `js/nucleo/`), `contraste` (contraste WCAG de los colores de `css/visor.css`, en los dos temas) y `generar` (valores derivados, que lo generado esté al día y la línea de comandos). Las ayudas compartidas son `ayudas-datos.js` y `ayudas-texturas.js`. |
+| `pruebas/navegador/` | `visor.js` abre `index.html` en Chromium (Playwright y axe-core, con WebGL por software) y corre los escenarios de `escenarios/`: carga y recorrido de los 52 astros, gestos y teclado, pérdida del contexto WebGL, enlaces, idioma de los nombres y accesibilidad (claro y oscuro, a 1200 y 320 px). No compara píxeles exactos: mide que el lienzo tenga un astro y que cada acción cambie la imagen. `ayudas.js` abre la página y mide la imagen. |
+| `pruebas/js/` | `datos-estructura`, `datos-fisica` y `datos-texturas-y-estrellas` (coherencia del catálogo, incluida la tercera ley de Kepler para cada planeta y cada luna, y la luminosidad de cada estrella con su masa), `texturas-*` (colores, generación, capas, normales, cráteres y volcanes), `visor-geometria`, `visor-ficha` y `visor-enlaces` (lo puro de `js/visor/`), `visor-entrada` (los gestos, con un lienzo falso), `ajustes`, `camara`, `cache`, `formato`, `nombres`, `orientacion` y `sombras` (los de `js/nucleo/`), `contraste` (contraste WCAG de los colores de `css/visor.css`, en los dos temas) y `generar` (valores derivados, que lo generado esté al día y la línea de comandos). Las ayudas compartidas son `ayudas-datos.js` y `ayudas-texturas.js`. |
 
 ## Uso
 
@@ -29,13 +30,31 @@ Abre `index.html` en el navegador. Elige un astro en la lista (por categoría) y
 - acerca y aleja con la rueda o pellizcando con dos dedos;
 - con el teclado, enfoca la imagen (Tab) y usa las flechas para girar, `+` y `-` para acercar y alejar, e Inicio para restablecer;
 - el astro empieza **quieto**: «Girar» lo pone en movimiento, y el deslizador «Velocidad de giro» elige entre una vuelta cada 2 minutos y una cada 10 segundos (por defecto, una cada 52 s). El visor recuerda tu elección en ese navegador;
-- «Restablecer vista» vuelve al ángulo inicial.
+- «Restablecer vista» vuelve al ángulo inicial;
+- la dirección nombra el astro que se ve: `index.html#marte` abre Marte (los ids son los de `astros.json`);
+- la ficha del Sol, la Luna y los planetas que calcula [`efemerides/`](../efemerides/README.md) enlaza a esa página. El enlace es relativo: las dos carpetas van una al lado de la otra, en el disco y en el servidor.
+
+«Nombres en» cambia el idioma de los nombres de los astros, en la lista y en la ficha; el resto de la página sigue en español. También se recuerda.
 
 Si el navegador no tiene WebGL2, la página lo dice y la ficha de cada astro sigue disponible.
 
 Para cambiar un valor, edita `datos/estatico/astros.json` y corre:
 
 ```
+node herramientas/generar.js
+```
+
+## Los nombres en 30 idiomas
+
+Están en `datos/estatico/nombres.json`, con el identificador de Wikidata de cada astro. Son las etiquetas de [Wikidata](https://www.wikidata.org) (licencia CC0) pasadas por `herramientas/nombres/limpiar.js`, que quita añadidos como «planeta», deja el chino en simplificado y corrige unos pocos nombres, cada uno con su motivo. **Ninguna persona nativa los ha revisado.**
+
+- El español no está ahí: es el `nombre` de `astros.json`.
+- En los idiomas de alfabeto latino, el nombre que falta es el internacional (el inglés). En los demás no se inventa: el visor muestra el inglés y lo marca como inglés para los lectores de pantalla.
+
+Para volver a bajarlos hace falta red, así que lo corre una persona y no la CI:
+
+```
+node herramientas/nombres-wikidata.js   # detrás de un proxy: NODE_USE_ENV_PROXY=1 node …
 node herramientas/generar.js
 ```
 
@@ -46,7 +65,7 @@ node --test 'pruebas/js/*.test.js'
 node herramientas/generar.js --comprobar
 ```
 
-La CI corre las dos. `--comprobar` falla si `datos/generado/astros.js` o `datos/generado/caracteristicas.md` no coinciden con el JSON. Cualquier otro argumento (por ejemplo, un `--comprobr` mal escrito) falla con código 2 en vez de escribir los archivos sin avisar.
+La CI corre las dos. `--comprobar` falla si `datos/generado/astros.js`, `datos/generado/nombres.js` o `datos/generado/caracteristicas.md` no coinciden con el JSON. Cualquier otro argumento (por ejemplo, un `--comprobr` mal escrito) falla con código 2 en vez de escribir los archivos sin avisar.
 
 La prueba del navegador (que el visor compile y pinte los 52 astros, los gestos, la pérdida de contexto y la accesibilidad) necesita Playwright y axe-core, que no son dependencias del proyecto:
 

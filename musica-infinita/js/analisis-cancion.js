@@ -99,6 +99,7 @@
       nombre: nombre || 'Sin nombre',
       tonica: ton.tonica,
       modo: ton.modo,
+      // @deprecated Nadie lo lee (visto en diciembre de 2026); se conserva como referencia.
       confianzaTonalidad: redondear(ton.correlacion),
       bpm: bpm,
       compas: [compas.num, compas.den],
@@ -109,6 +110,7 @@
       melodia: melodia,
       frases: frases,
       acordes: acordes,
+      // @deprecated Nadie lo lee (visto en diciembre de 2026); se conserva como referencia.
       duracionPulsos: redondear(Math.max.apply(null, tonales.map(function (n) { return n.inicioPulso + n.durPulsos; }))),
     };
   }

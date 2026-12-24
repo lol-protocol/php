@@ -7,9 +7,9 @@ namespace App\Tests\Integration;
 use App\Operaciones\RegistroDePago;
 use App\Dominio\Validacion;
 use App\Nucleo\Database;
-use App\Repositories\BoletaRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\PagoRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Pagos\PagoRepository;
 
 /**
  * Corre contra la base configurada por las env vars DB_*. Requiere haber

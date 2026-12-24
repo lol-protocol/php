@@ -16,17 +16,17 @@
     "treaties_signatory": "Berne/TRIPS/WCT/WPPT",
     "treaties_not_party": "",
     "linked_resources": "https://www.wipo.int/wipolex/en/text/125059",
-    "notes": "WPPT in force 13 December 2019 (WIPO notification, deposit 13 Sept 2019); WCT same period per Commons; Berne since 1983 and WTO since 1995 per Commons. WIPO Lex text seen is the 1982 Act; the 1998 Act text was not read.",
-    "pending_change": "",
+    "notes": "WPPT in force 13 December 2019 (WIPO notification, deposit 13 Sept 2019); WCT same period per Commons; Berne since 1983 and WTO since 1995 per Commons. WIPO Lex text seen is the 1982 Act; the 1998 Act text was not read. The 2025 bill was passed by the Senate on 15 Oct 2025 and the House on 21 Oct 2025 (barbadosparliament.com/bills/details/860; text read: ss. 15-17 set 70 years, s. 184 repeals Cap. 300, s. 185 leaves commencement to proclamation). Commons now describes only the 2025 Act, so the term in force cites its earlier revision.",
+    "pending_change": "Copyright Act 2025 (life + 70 years; repeals Cap. 300) passed by both chambers in Oct 2025; takes effect on a date fixed by proclamation, not found",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-11-25",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Barbados.html",
+        "url": "https://commons.wikimedia.org/w/index.php?title=Commons:Copyright_rules_by_territory/Barbados&oldid=915695410",
         "confidence": "medium",
-        "checked": "2026-10-22"
+        "checked": "2026-12-24"
       },
       "protection_type": {
         "url": "https://caipo.gov.bb/?p=4857",
@@ -34,9 +34,9 @@
         "checked": "2026-10-22"
       },
       "term_of_protection": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Barbados.html",
+        "url": "https://commons.wikimedia.org/w/index.php?title=Commons:Copyright_rules_by_territory/Barbados&oldid=915695410",
         "confidence": "medium",
-        "checked": "2026-10-22"
+        "checked": "2026-12-24"
       },
       "author_rights": {
         "url": "https://www.wipo.int/wipolex/en/text/125059",
@@ -80,6 +80,18 @@
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "pending_change",
+        "from": "",
+        "to": "Copyright Act 2025 (life + 70 years; repeals Cap. 300) passed by both chambers in Oct 2025; takes effect on a date fixed by proclamation, not found"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "notes",
+        "from": "WPPT in force 13 December 2019 (WIPO notification, deposit 13 Sept 2019); WCT same period per Commons; Berne since 1983 and WTO since 1995 per Commons. WIPO Lex text seen is the 1982 Act; the 1998 Act text was not read.",
+        "to": "WPPT in force 13 December 2019 (WIPO notification, deposit 13 Sept 2019); WCT same period per Commons; Berne since 1983 and WTO since 1995 per Commons. WIPO Lex text seen is the 1982 Act; the 1998 Act text was not read. The 2025 bill was passed by the Senate on 15 Oct 2025 and the House on 21 Oct 2025 (barbadosparliament.com/bills/details/860; text read: ss. 15-17 set 70 years, s. 184 repeals Cap. 300, s. 185 leaves commencement to proclamation). Commons now describes only the 2025 Act, so the term in force cites its earlier revision."
+      },
       {
         "date": "2026-11-25",
         "field": "fair_use_exceptions",

@@ -52,7 +52,7 @@ Which guide to open:
 spreadsheet opens it). It replaces the per-file tables this README used to carry. By folder:
 
 - `countries/`: the formats of each country or region, plus `countries_200_complete.csv` (primary format,
-  measurement system, region, language and currency of 197 countries and territories) and
+  measurement system, region, language and currency of 226 countries and territories) and
   `country_compatibility_guide.csv`.
 - `formats/`: formats by kind of document (books and their margins, legal documents, stationery, labels,
   photo prints, specialty papers) and `all_formats_master.csv`, a representative sample with `format_id` and `type`.

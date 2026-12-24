@@ -12,9 +12,7 @@ set -e
 MAX_UPLOAD=${MAX_UPLOAD:-6M}   # la app acepta fotos de hasta 5 MB; Nginx necesita un poco mas
 source "$(dirname "$0")/lib.sh"
 
-WWW_DIR=${WWW_DIR:-/var/www}
 DATA_DIR=${DATA_DIR:-/var/lib}
-CRON_DIR=${CRON_DIR:-/etc/cron.d}
 
 DOMAIN="" PNG=${MARCALIBROS_PNG:-0} REPO=""
 while [ $# -gt 0 ]; do

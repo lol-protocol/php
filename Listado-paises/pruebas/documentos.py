@@ -5,13 +5,17 @@ import unittest
 
 from listado.comun import filas_csv
 from listado.niveles import tope_il
-from pruebas.ayudas import RUTAS
+from pruebas.ayudas import RUTAS, por_clave
 
 RAIZ = RUTAS.paises.parent
-# «`UMBRALES_NIVEL` de `listado/niveles.py`»: una constante y el archivo que la define.
 # Cómo se llama cada tramo de alfabetización, por el IL máximo que permite (tabla del README).
 ALFABETIZACION = {5: "casi universal", 4: "alta", 3: "media", 2: "baja", 1: "muy baja"}
+# «`UMBRALES_NIVEL` de `listado/niveles.py`»: una constante y el archivo que la define.
 CONSTANTE_CITADA = re.compile(r"`([A-Z][A-Z_]+)`\s+(?:de|en)\s+`([\w/]+\.py)`")
+
+
+def _de_la_plantilla(nombre):
+    return (RUTAS.plantilla_vista.parent / nombre).read_text(encoding="utf-8")
 
 
 def _luminancia(color):
@@ -34,13 +38,13 @@ class Documentos(unittest.TestCase):
             self.assertRegex((RAIZ / archivo).read_text(encoding="utf-8"), rf"(?m)^{constante} = ", archivo)
 
     def test_las_dos_paletas_oscuras_son_iguales(self):
-        css = (RUTAS.plantilla_vista.parent / "estilos.css").read_text(encoding="utf-8")
+        css = _de_la_plantilla("estilos.css")
         segun_sistema, elegida = (re.search(re.escape(selector) + r" \{(.*?)\}", css, re.S).group(1).split()
                                   for selector in (':root:not([data-theme="light"])', ':root[data-theme="dark"]'))
         self.assertEqual(segun_sistema, elegida)
 
     def test_el_texto_de_la_vista_tiene_contraste_suficiente(self):
-        css = (RUTAS.plantilla_vista.parent / "estilos.css").read_text(encoding="utf-8")
+        css = _de_la_plantilla("estilos.css")
         paletas = [dict(re.findall(r"--([\w-]+): (#\w{6});", bloque)) for bloque in re.findall(r"\{([^{}]*--bg:[^{}]*)\}", css)]
         self.assertEqual(len(paletas), 3)
         for paleta in paletas:
@@ -49,7 +53,7 @@ class Documentos(unittest.TestCase):
                     self.assertGreaterEqual(contraste(paleta[texto], paleta[fondo]), 4.5, (texto, fondo, paleta["bg"]))
 
     def test_las_cifras_de_los_comentarios_son_las_de_las_columnas(self):
-        paises = {f["codigo"]: f for f in filas_csv(RUTAS.paises)}
+        paises = por_clave(RUTAS.paises)
         reglas = [  # patrón, columna, si el número citado corresponde al dato
             (r"CPI (\d+)", "corrupcion_cpi", lambda citado, dato: citado == dato),
             (r"Transparencia Internacional por debajo de (\d+)", "corrupcion_cpi", lambda citado, dato: dato < citado),
@@ -62,7 +66,7 @@ class Documentos(unittest.TestCase):
                 self.assertTrue(corresponde(citado, float(f[columna])), (f["pais"], patron, citado, f[columna]))
 
     def test_la_alfabetizacion_de_los_comentarios_es_la_de_su_columna(self):
-        paises = {f["codigo"]: f for f in filas_csv(RUTAS.paises)}
+        paises = por_clave(RUTAS.paises)
         nombres = "|".join(sorted(ALFABETIZACION.values(), key=len, reverse=True))
         citas = 0
         for f in filas_csv(RUTAS.paises_pos):
@@ -75,7 +79,7 @@ class Documentos(unittest.TestCase):
         self.assertGreater(citas, 0)
 
     def test_la_vista_no_carga_datos_que_su_script_no_lee(self):
-        script = (RUTAS.plantilla_vista.parent / "comportamiento.js").read_text(encoding="utf-8")
+        script = _de_la_plantilla("comportamiento.js")
         datos = re.search(r"const DATOS = (\[.*\]);\n", RUTAS.vista.read_text(encoding="utf-8")).group(1)
         for clave in json.loads(datos)[0]:
             self.assertRegex(script, rf'\bd\.{clave}\b|\["{clave}",', clave)

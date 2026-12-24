@@ -10,7 +10,7 @@ function dinero_compacto(float $valor): string
     $moneda = \App\Nucleo\Config::MONEDA;
     $signo = $valor < 0 ? '-' : '';
     $abs = abs($valor);
-    if ($abs >= 1_000_000) {
+    if ($abs >= 999_950) {   // desde aca los miles, redondeados, ya dirian "1,000.0K"
         return $signo . $moneda . number_format($abs / 1_000_000, 1) . 'M';
     }
     if ($abs >= 1_000) {
@@ -26,8 +26,10 @@ function dinero_compacto(float $valor): string
  */
 function dinero_en_moneda(float $monto, string $codigoMoneda): string
 {
-    $simbolo = \App\Repositories\MonedaRepository::simbolo($codigoMoneda);
-    $decimales = \App\Repositories\MonedaRepository::decimalesParaMostrar($monto, $codigoMoneda);
+    $simbolo = \App\Repositories\Catalogos\MonedaRepository::simbolo($codigoMoneda);
+    $decimales = \App\Repositories\Catalogos\MonedaRepository::decimalesParaMostrar($monto, $codigoMoneda);
+    $monto = round($monto, $decimales);   // sin esto, el resto de una resta de decimales se veia como "-0.00"
+
     return ($monto < 0 ? '-' : '') . $simbolo . number_format(abs($monto), $decimales) . ' ' . $codigoMoneda;
 }
 
@@ -45,7 +47,7 @@ function dinero_en_moneda(float $monto, string $codigoMoneda): string
  */
 function campo_monto(string|int|float|null $valor = null, ?string $codigoMoneda = null, float $mayorQue = 0.0): string
 {
-    $decimales = $codigoMoneda !== null ? \App\Repositories\MonedaRepository::decimales($codigoMoneda) : 3;
+    $decimales = $codigoMoneda !== null ? \App\Repositories\Catalogos\MonedaRepository::decimales($codigoMoneda) : 3;
     $sinDecimales = $decimales === 0;
     // El paso es la unidad menor de la moneda: 1 (yen), 0.01 o 0.001 (dinar kuwaiti).
     $paso = $sinDecimales ? '1' : number_format(1 / (10 ** $decimales), $decimales, '.', '');

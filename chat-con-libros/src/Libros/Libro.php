@@ -13,8 +13,8 @@ use ChatLibros\Texto\Normalizador;
  * el idioma en que está escrito, o una colección de varios libros (por ejemplo, la obra de un autor)
  * que se consulta como uno solo.
  *
- * Formato que se espera (ver README.md); el archivo puede estar en UTF-8, Windows-1252 o UTF-16
- * (ver Normalizador::aUtf8):
+ * Formato que se espera (ver README.md); el archivo puede estar en UTF-8, UTF-16, Windows-1252 o en las de los libros viejos
+ * en ruso, chino y japonés (ver Normalizador::aUtf8):
  *   - «Título:» y «Autor:» (o «Title:», «Titre:», «Titel:», «标题：»…, en cualquier idioma con perfil) en
  *     cualquier línea; si faltan, se usan valores genéricos en el idioma del libro.
  *   - «Idioma: fr» (opcional) dice el idioma; si falta, se detecta por el texto.
@@ -26,9 +26,6 @@ use ChatLibros\Texto\Normalizador;
  */
 final class Libro
 {
-    /** @deprecated desde 2026-11: el valor por defecto sale de mensaje.sin-titulo del perfil del idioma del libro. */
-    public const TITULO_POR_DEFECTO = 'Libro sin título';
-
     /** @deprecated desde 2026-11: el valor por defecto sale de mensaje.sin-autor del perfil del idioma del libro. */
     public const AUTOR_POR_DEFECTO = 'autor desconocido';
 
@@ -119,6 +116,17 @@ final class Libro
             default => $perfil->mensaje('varios-autores'),
         };
         return new self($titulo, $autor, $pasajes, $obras, $codigo);
+    }
+
+    /**
+     * El nombre de un capítulo; si ya salió («Capítulo I» en cada parte), con su número de vez, para no fundir capítulos.
+     *
+     * @param array<string,int> $vistos cuántas veces salió cada nombre
+     */
+    public static function numerarRepetido(string $capitulo, array &$vistos): string
+    {
+        $vistos[$capitulo] = ($vistos[$capitulo] ?? 0) + 1;
+        return $vistos[$capitulo] > 1 ? "$capitulo · $vistos[$capitulo]" : $capitulo;
     }
 
     /** «obra-de_elena» → «Obra de elena»: guiones y guiones bajos a espacios y mayúscula inicial. */

@@ -52,4 +52,20 @@ trait ConFormulario
     {
         return $this->exigirMetodo('POST') ?? ($this->validateCsrfToken() ? null : $this->handleForbidden());
     }
+
+    /**
+     * Runs $accion only for a POST with a valid CSRF token; otherwise the answer is the 405 or the 403 of exigirPost().
+     *
+     * @param callable(): string $accion
+     */
+    protected function conPost(callable $accion): string
+    {
+        return $this->exigirPost() ?? $accion();
+    }
+
+    /** Null when the owner asks for the URL of a form of theirs; otherwise the 405 of another method or the 401 asking for the token. */
+    protected function exigirFormularioDelPropietario(): ?string
+    {
+        return $this->exigirMetodoDeFormulario() ?? $this->exigirPropietario(ocultar: false);
+    }
 }

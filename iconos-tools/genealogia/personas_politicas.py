@@ -20,8 +20,6 @@ for suffix, gender in by_gender('stepbrother stepsister stepsibling'):
         s.couple('p1', 'p2').desc('p1', 'me').desc('p2', 'rel')
 
 # adopcion, acogida, padrinos, tutela
-# @deprecated Sin uso: cada marca lleva su escala en MARK_SIZE (comprobado 2026-11-05). Se deja como referencia.
-MARK = 1.5
 MARK_SIZE = {'dot': 1.5, 'square': 1.5, 'ring': 1.5, 'arrow': 1.8}  # escala de cada marca sobre el enlace
 for stem, gender, up, style, mark in (
     ('person_adoptive_father', 'm', True, 'dashed', 'dot'), ('person_adoptive_mother', 'f', True, 'dashed', 'dot'),

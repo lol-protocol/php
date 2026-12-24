@@ -25,9 +25,7 @@ Salidas: paises.csv (columna poblacion_historica_acumulada, en millones) y datos
 poblacion_historica_detalle.csv (central, cada escenario y la banda).
 Si falta poblacion_larga.csv, no hace nada.
 """
-import argparse
-
-from listado.comun import escribir_dicts, escribir_filas, leer_csv, lista
+from listado.comun import analizador, escribir_dicts, escribir_filas, leer_csv, lista
 from listado.poblacion.calculo import ANIO_MINIMO_SERIE, COLUMNAS_BANDA, calcular
 from listado.poblacion.entradas import cargar_ajuste, cargar_natalidad, cargar_puntos
 from listado.rutas import RUTAS
@@ -49,5 +47,5 @@ def main(rutas=RUTAS):
 
 
 if __name__ == "__main__":
-    argparse.ArgumentParser(description=__doc__.split("\n")[0]).parse_args()  # sin argumentos: falla si se pasa alguno
+    analizador(__doc__).parse_args()  # sin argumentos: falla si se pasa alguno
     main()

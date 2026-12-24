@@ -17,11 +17,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/lib.sh"
 
 NGINX_DIR=${NGINX_DIR:-/etc/nginx}
-WWW_DIR=${WWW_DIR:-/var/www}
-NGINX_LOG_DIR=${NGINX_LOG_DIR:-/var/log/nginx}
-SYSTEMD_DIR=${SYSTEMD_DIR:-/etc/systemd/system}
 REMOVED_DIR=${REMOVED_DIR:-/var/backups/vps-setup/removed}
-CRON_DIR=${CRON_DIR:-/etc/cron.d}
 
 DOMAIN="" APP="" YES=0 DRY_RUN=0 PURGE=0
 while [ $# -gt 0 ]; do

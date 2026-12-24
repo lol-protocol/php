@@ -1,7 +1,7 @@
 <?php
 
 use App\Nucleo\Config;
-use App\Repositories\NotaCreditoRepository;
+use App\Repositories\Notas\NotaCreditoRepository;
 
 /** @var list<array{tipo: string, texto: string}> $avisos */
 /** @var string $estado */
@@ -26,16 +26,13 @@ use App\Repositories\NotaCreditoRepository;
 <?php include __DIR__ . '/../_avisos.php'; ?>
 
 <div class="grid grid-kpis">
-    <div class="panel stat-tile">
-        <span class="label">Pendientes de devolver</span>
-        <span class="value"><?= $resumen['cantidad'] ?></span>
-        <span class="delta <?= $resumen['cantidad'] > 0 ? 'critical' : 'good' ?>"><?= $resumen['cantidad'] > 0 ? 'Plata de clientes que todavía no volvió' : 'No se debe ninguna devolución' ?></span>
-    </div>
-    <div class="panel stat-tile">
-        <span class="label">Total pendiente (USD)</span>
-        <span class="value"><?= Config::dinero($resumen['total_usd']) ?></span>
-        <span class="delta">A la tasa de hoy, como la cartera pendiente</span>
-    </div>
+    <?= tarjeta_kpi(
+        'Pendientes de devolver',
+        $resumen['cantidad'],
+        $resumen['cantidad'] > 0 ? 'Plata de clientes que todavía no volvió' : 'No se debe ninguna devolución',
+        alerta: $resumen['cantidad'] > 0
+    ) ?>
+    <?= tarjeta_kpi('Total pendiente (USD)', Config::dinero($resumen['total_usd']), 'A la tasa de hoy, como la cartera pendiente') ?>
 </div>
 
 <div class="panel">
@@ -50,7 +47,7 @@ use App\Repositories\NotaCreditoRepository;
             <?php foreach ($notas as $n): ?>
                 <tr>
                     <td><?= e($n['fecha']) ?></td>
-                    <td><a href="?page=cliente&id=<?= (int) $n['cliente_id'] ?>"><?= e($n['cliente']) ?></a></td>
+                    <td><?= enlace_a_cliente($n['cliente_id'], $n['cliente']) ?></td>
                     <td>Boleta #<?= (int) $n['boleta_id'] ?></td>
                     <td><?= e($n['motivo']) ?></td>
                     <td class="num"><?= dinero_en_moneda((float) $n['monto'], $n['moneda_codigo']) ?></td>
@@ -68,9 +65,7 @@ use App\Repositories\NotaCreditoRepository;
                     </td>
                 </tr>
             <?php endforeach; ?>
-            <?php if (!$notas): ?>
-                <tr><td colspan="7"><?= $estado === 'pendientes' ? 'No hay devoluciones pendientes.' : 'No hay notas para este filtro.' ?></td></tr>
-            <?php endif; ?>
+            <?= fila_vacia($notas, 7, $estado === 'pendientes' ? 'No hay devoluciones pendientes.' : 'No hay notas para este filtro.') ?>
             </tbody>
         </table>
     </div>

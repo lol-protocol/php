@@ -1,12 +1,11 @@
-
-
-
 .grid-container {
     display: grid;
-    grid-template-columns: repeat(10, 30px);
-    gap: 15px;
+    width: min(515px, 90vw);
+    grid-template-columns: repeat(10, 1fr);
+    gap: 35px 0;
+    justify-items: center;
     background: rgba(0, 0, 0, 0.2);
-    padding: 40px;
+    padding: 50px min(20px, 3vw) 40px;
     border-radius: var(--radius);
 }
 
@@ -15,13 +14,7 @@
     height: 10px;
     background: radial-gradient(circle at 35% 35%, var(--color-7), var(--color-8));
     border-radius: 50%;
-    box-shadow: 0 2px var(--radius) rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
-.dot:nth-child(n) { animation: waveDot 2s ease-in-out infinite; }
-
-@keyframes waveDot {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
-}
-
+.dot:nth-child(n) { animation: bounce 2s ease-in-out infinite; }

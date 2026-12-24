@@ -16,4 +16,8 @@ reactivar algo se devuelve a ese archivo.
 | `LEGACY_MASTER_CSVS` y `showMaster()` | `js/record-changes/record.js` | Leían el CSV maestro en su ruta anterior a #1014 (17 dic 2026). Sin esto, `npm run changes -- --since=` no acepta una revisión anterior a esa fecha. |
 | `$run['problems']` | `php/cache-texts/job-result.php` | Se escribía y nadie lo leía: el motivo ya se imprime. |
 | `filters-synthetic.js` | `tests/helpers/filters-synthetic.js` | Era igual en los dos módulos (aquí hay una copia) y ninguna prueba lo usaba. |
+| Tablas `law_requirements`, `exemptions` y `treaties` | `privacy-laws/database_schema.sql` | El importador no las llenaba: siempre 0 filas. Los marcos internacionales están en la columna `frameworks`. |
+| Tablas `material_protections`, `treaty_memberships` y `author_rights` | `copyright-laws/database_schema.sql` | Igual: siempre 0 filas. Los tratados están en la columna `treaties_signatory`. |
+| Vistas `v_material_protections_summary` y `v_treaty_overview`, columna `material_types` de `v_protection_terms`, un índice y 2 consultas de ejemplo | `copyright-laws/database_schema.sql` | Leían esas tablas: salían vacías o en 0. |
+| Índices `idx_code`, `idx_name` e `idx_country` / `idx_jurisdiction` | `database_schema.sql` de los dos módulos | Otro índice ya los cubre. |
 | 6 `.gitkeep` | `privacy-laws/` y `copyright-laws/`, en `docs/`, `specs/` y `src/` | `docs/` ya tiene archivos; `specs/` y `src/` estaban vacías y dejan de existir en git. |

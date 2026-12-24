@@ -23,11 +23,7 @@ class CliOptionsTest extends CliCase
     #[\PHPUnit\Framework\Attributes\DataProvider('badOptions')]
     public function testABadOptionFailsWithAMessage(array $args, string $message): void
     {
-        [$exitCode, $stdout, $stderr] = $this->runCliArgs([...$args, "--dsn=sqlite:{$this->dbFile}"]);
-
-        $this->assertSame(1, $exitCode);
-        $this->assertStringContainsString($message, $stderr);
-        $this->assertSame('', $stdout);
+        $this->assertCliRejects($args, $message);
     }
 
     public function testCatalogListCombinesCountryAndYears(): void
@@ -42,8 +38,8 @@ class CliOptionsTest extends CliCase
 
     public function testMarkingInANewDatabaseSaysThereIsNoSuchEntry(): void
     {
-        [, , $deceased] = $this->runCli("deceased 1 --clear --dsn=sqlite:{$this->dbFile}");
-        [, , $publishable] = $this->runCli("publishable 1 --clear --dsn=sqlite:{$this->dbFile}");
+        [, , $deceased] = $this->runOnDatabase('deceased 1 --clear');
+        [, , $publishable] = $this->runOnDatabase('publishable 1 --clear');
 
         $this->assertStringContainsString('no hay ninguna entrada con id 1', $deceased);
         $this->assertStringContainsString('no hay ninguna empresa con id 1', $publishable);
@@ -52,12 +48,12 @@ class CliOptionsTest extends CliCase
     public function testARepeatedSourceDoesNotRepeatTheLinks(): void
     {
         $this->importOldAndRecent();
-        $same = $this->writeSampleFile("GARCÍA LÓPEZ, José\nCalle Mayor 12\n555-123-4567");
-        $this->runCli("import {$same} --catalog=es_1975_national --dsn=sqlite:{$this->dbFile}");
+        $same = $this->temporaryFile("GARCÍA LÓPEZ, José\nCalle Mayor 12\n555-123-4567");
+        $this->runOnDatabase("import {$same} --catalog=es_1975_national");
 
         $ids = 'es_1930_madrid,es_1975_national';
-        [, $once] = $this->runCli("link --sources={$ids} --dsn=sqlite:{$this->dbFile}");
-        [, $twice] = $this->runCli("link --sources={$ids},es_1930_madrid --dsn=sqlite:{$this->dbFile}");
+        [, $once] = $this->runOnDatabase("link --sources={$ids}");
+        [, $twice] = $this->runOnDatabase("link --sources={$ids},es_1930_madrid");
 
         $this->assertStringContainsString('López', $once);
         $this->assertSame($once, $twice);

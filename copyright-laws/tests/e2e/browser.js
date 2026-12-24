@@ -3,5 +3,5 @@ import { fileURLToPath } from "node:url";
 import { createBrowserEnv } from "../../../leyes-comunes/tests/helpers/browser.js";
 
 export const { root, openApp, axeViolations } = createBrowserEnv(fileURLToPath(new URL("../..", import.meta.url)));
-export { newPage } from "../../../leyes-comunes/tests/helpers/browser.js";
+export { pageTest } from "../../../leyes-comunes/tests/helpers/browser.js";
 export * from "../../../leyes-comunes/tests/helpers/page-helpers.js";

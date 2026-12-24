@@ -70,7 +70,7 @@ final class Sobria extends Plantilla
         $svg = $this->frisoOAlternativa($libro, new Rectangulo($x, $panel->y + self::BARRA_Y, self::FRISO_ANCHO, self::FRISO_ALTO), $this->rectangulo(new Rectangulo($x, $panel->y + self::BARRA_Y, self::BARRA_ANCHO, self::BARRA_ALTO), ['fill' => $colores['acento']]));
 
         if ($libro->categoria !== null) {
-            $svg .= Motivo::dibujar($libro->categoria, $panel->x + $panel->ancho - self::MARGEN - self::MOTIVO_RADIO, $panel->y + self::MOTIVO_Y, self::MOTIVO_RADIO, $colores['acento']);
+            $svg .= Motivo::dibujar($libro->categoria, $panel->derecha() - self::MARGEN - self::MOTIVO_RADIO, $panel->y + self::MOTIVO_Y, self::MOTIVO_RADIO, $colores['acento']);
         }
 
         $svg .= $this->tituloYSubtitulo(
@@ -80,7 +80,7 @@ final class Sobria extends Plantilla
         );
 
         // Abajo: una regla de acento, el autor en mayúsculas espaciadas, el traductor y la editorial.
-        $autorY = $panel->y + $panel->alto - self::MARGEN - self::AUTOR_ARRIBA_DEL_MARGEN;
+        $autorY = $panel->abajo() - self::MARGEN - self::AUTOR_ARRIBA_DEL_MARGEN;
         $svg .= $this->rectangulo(new Rectangulo($x, $autorY - self::REGLA_SEPARACION, self::REGLA_ANCHO, self::REGLA_ALTO), ['fill' => $colores['acento']]);
         $svg .= $this->autorYTraductor($libro, $x, $autorY, $ancho, 'start', self::TRADUCTOR_SEPARACION, new EstiloDelAutor(max: self::AUTOR_TAMANO_MAX, min: self::AUTOR_TAMANO_MIN, espaciado: self::AUTOR_ESPACIADO, color: $colores['texto']));
         $svg .= $this->pieDeLaPortada($libro, $panel, $x, 'start', $ancho);

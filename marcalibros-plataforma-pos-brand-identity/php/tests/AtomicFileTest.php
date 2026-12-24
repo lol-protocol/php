@@ -7,20 +7,13 @@ use PHPUnit\Framework\TestCase;
 
 final class AtomicFileTest extends TestCase
 {
+    use CarpetaTemporal;
+
     private string $dir;
 
     protected function setUp(): void
     {
-        $this->dir = sys_get_temp_dir() . '/atomic-' . bin2hex(random_bytes(4));
-        mkdir($this->dir);
-    }
-
-    protected function tearDown(): void
-    {
-        foreach (glob($this->dir . '/{,.}*', GLOB_BRACE) ?: [] as $file) {
-            is_file($file) && unlink($file);
-        }
-        rmdir($this->dir);
+        $this->dir = $this->carpetaTemporal('atomic');
     }
 
     public function testWritesTheBytesWithTheGivenMode(): void

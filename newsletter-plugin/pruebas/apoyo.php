@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 use LolProtocol\NewsletterPlugin\Docs\Comprobacion;
 use LolProtocol\NewsletterPlugin\Docs\Documentos;
+use LolProtocol\NewsletterPlugin\Docs\Patron;
 use LolProtocol\NewsletterPlugin\Docs\Rutas;
 
 /** Cuántas pruebas corrieron y cuántas fallaron. */
@@ -71,6 +72,15 @@ function igual(string $nombre, mixed $esperado, mixed $real): void
 function reales(): Documentos
 {
     return Documentos::desdeCarpeta(dirname(__DIR__));
+}
+
+/**
+ * Los números que un patrón encuentra en docs/01, para comprobar que el código usa los mismos.
+ * @return list<int>
+ */
+function enPoliticas(string $patron): array
+{
+    return Patron::numeros($patron, reales()->texto(Rutas::D01));
 }
 
 /**

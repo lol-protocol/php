@@ -1,5 +1,4 @@
 """Pruebas de la validación de los CSV, el orden y el texto de las tablas (listado/tablas/)."""
-import shutil
 import unittest
 from unittest import mock
 
@@ -39,11 +38,15 @@ class ValidacionDeFilas(unittest.TestCase):
             errores = self.errores(self.fila_de_ejemplo(**{campo: valor}))
             self.assertTrue(any(campo in e and texto in e for e in errores), (campo, valor, errores))
 
+    def test_un_numero_que_solo_entiende_python_es_un_error(self):
+        for valor in ("4_2.6", " 42.6", "42.6 ", "٤٢", "1e3", "+5", "42,6"):
+            errores = self.errores(self.fila_de_ejemplo(poblacion_millones=valor))
+            self.assertEqual(errores, [f"x línea 2 (AF): poblacion_millones no es numérico: '{valor}'"])
+
     def test_los_emigrantes_no_pasan_del_100_por_ciento(self):
         self.assertIn("emigrantes_pct", RANGOS)
-        with self.assertRaises(SystemExit) as error:
+        with self.assertRaisesRegex(SystemExit, "emigrantes_pct fuera de 0–100: 250"):
             generar_tabla.main(comprobar=True, rutas=self.proyecto_con(emigrantes_pct="250"))
-        self.assertIn("emigrantes_pct fuera de 0–100: 250", str(error.exception))
 
     def test_el_tope_de_io_por_internet_sale_de_la_constante(self):
         # Con el tope en 2, un IO 3 con poco internet es un error; antes solo se miraban IO 4 y 5 a mano.
@@ -72,6 +75,16 @@ class ReglasEntreArchivos(unittest.TestCase):
         casos = [
             ("niveles_lenguas", "chichewa", {"nivel": "4"}, "(chichewa): nivel 4 debería ser 3"),
             ("niveles_lenguas", "chichewa", {"palabras_anotadas": "muchas"}, "columnas numéricas no válidas"),
+            ("niveles_lenguas", "chichewa", {"palabras_anotadas": "-5", "nivel": "1"}, "columnas numéricas no válidas"),
+            ("niveles_lenguas", "chichewa", {"treebanks_ud": "-1"}, "columnas numéricas no válidas"),
+            ("niveles_lenguas", "chichewa", {"paginas_web_pct": "nan"}, "columnas numéricas no válidas"),
+            ("niveles_lenguas", "chichewa", {"paginas_web_pct": "-3"}, "columnas numéricas no válidas"),
+            ("niveles_lenguas", "chichewa", {"paginas_web_pct": "250"}, "paginas_web_pct fuera de 0–100: 250"),
+            ("niveles_lenguas", "chichewa", {"codigos": "NY"}, "(chichewa): codigos 'NY' debe ser uno o más ISO 639-3"),
+            ("niveles_lenguas", "chichewa", {"codigos": ""}, "(chichewa): codigos '' debe ser uno o más ISO 639-3"),
+            ("paises", "MW", {"pais": ""}, "pais '' está vacío o tiene espacios de más"),
+            ("paises", "MW", {"pais": " Malaui"}, "pais ' Malaui' está vacío o tiene espacios de más"),
+            ("paises", "MW", {"pib_per_capita_usd": "417.9"}, "pib_per_capita_usd debe ser un entero: 417.9"),
             ("paises_pos", "MW", {"indice_pos": "4"}, "IP 4 debería ser 5"),
             ("paises_pos", "MW", {"indice_pos_local": "2"}, "IP local 2 debería ser 3 (nivel de «chichewa»)"),
             ("paises_pos", "MW", {"idioma_principal": "chichewa; inventada"}, "lenguas sin nivel en niveles_lenguas.csv: ['inventada']"),
@@ -86,9 +99,8 @@ class ReglasEntreArchivos(unittest.TestCase):
                 self.assertIn(mensaje, self.error_al_cambiar(archivo, clave, **cambios))
 
     def test_un_encabezado_distinto_se_rechaza(self):
-        with self.assertRaises(SystemExit) as error:
+        with self.assertRaisesRegex(SystemExit, "Encabezado inesperado en paises.csv"):
             leer(RUTAS.paises, COLUMNAS_PAISES[::-1])
-        self.assertIn("Encabezado inesperado en paises.csv", str(error.exception))
 
     def test_comprobar_nombra_lo_que_no_esta_al_dia_y_no_lo_escribe(self):
         carpeta = rutas_temporales(self).raiz
@@ -148,11 +160,10 @@ class OrdenYTextos(unittest.TestCase):
         self.assertIn("| uno \\| dos | tres cuatro |", tabla)
 
     def test_una_plantilla_sin_marcas_falla_con_un_mensaje_en_vez_de_dejar_la_vista_sin_datos(self):
-        rutas = rutas_temporales(self)
+        rutas = rutas_temporales(self, "mapa")
         plantilla = rutas.plantilla_vista
         plantilla.write_text('<script>const D = /*DATOS*/null; const M = /*MAPA*/null;</script>\n<div class="pagina"></div>',
                              encoding="utf-8")
-        shutil.copy(RUTAS.mapa, rutas.mapa)
         with self.assertRaises(SystemExit) as error:
             vista.vista_html([], {}, rutas=rutas)
         mensaje = str(error.exception)

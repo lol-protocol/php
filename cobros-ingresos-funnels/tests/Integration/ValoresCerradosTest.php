@@ -6,7 +6,7 @@ namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
 use App\Vista\Etiquetas;
-use App\Repositories\ClienteRepository;
+use App\Repositories\Clientes\ClienteRepository;
 use PDOException;
 
 /**

@@ -8,27 +8,9 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/cargar.php';
 
-use ChatLibros\Busqueda\AjustesDeBusqueda;
-use ChatLibros\Busqueda\CacheDeTerminos;
-use ChatLibros\Busqueda\Indice;
 use ChatLibros\Chat\Conversador;
-use ChatLibros\Chat\Dialogo;
-use ChatLibros\Estilo\Modernizador;
-use ChatLibros\Estilo\Parafraseador;
-use ChatLibros\Ia\Generador;
-use ChatLibros\Ia\GeneradorClaude;
-use ChatLibros\Ia\GeneradorError;
-use ChatLibros\Libros\Biblioteca;
-use ChatLibros\Libros\Epub;
-use ChatLibros\Libros\Gutenberg;
 use ChatLibros\Libros\Libro;
-use ChatLibros\Libros\Ventanas;
-use ChatLibros\Texto\Equivalencias;
-use ChatLibros\Texto\Idioma;
-use ChatLibros\Texto\Lineas;
-use ChatLibros\Texto\Normalizador;
 use ChatLibros\Texto\Sinonimos;
-use ChatLibros\Web\Api;
 
 $raiz = dirname(__DIR__);
 $fallos = 0;
@@ -46,19 +28,17 @@ function comprobar(string $nombre, bool $ok, string $detalle = ''): void
     echo "  FALLA $nombre" . ($detalle !== '' ? " — $detalle" : '') . "\n";
 }
 
-/**
- * @deprecated desde 2026-12: usar Lineas::delArchivo (o Lineas::filasDelArchivo para los TSV), que es lo mismo y lo comparten el código y los scripts.
- * @return list<string> las líneas de un archivo de pruebas, sin las vacías ni los comentarios
- */
-function lineas_de(string $ruta): array
-{
-    return Lineas::delArchivo($ruta);
-}
-
 /** El archivo del cuento de muestra en un idioma. */
 function cuento_de(string $codigo): string
 {
     return $codigo === 'es' ? 'muestra.txt' : "muestra-$codigo.txt";
+}
+
+/** Lo que escribe un script de bin/ (salida y errores juntos), con «codigo=N» al final. */
+function correr_script(string $script, string ...$argumentos): string
+{
+    $orden = implode(' ', array_map('escapeshellarg', [PHP_BINARY, __DIR__ . "/../bin/$script", ...$argumentos]));
+    return (string) shell_exec("$orden 2>&1; echo \"codigo=\$?\"");
 }
 
 /** @var list<string> las carpetas temporales de estas pruebas, que se borran solas al terminar */

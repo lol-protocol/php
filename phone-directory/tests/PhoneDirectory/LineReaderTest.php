@@ -8,6 +8,9 @@ use PHPUnit\Framework\TestCase;
 
 class LineReaderTest extends TestCase
 {
+    use TemporaryFiles;
+    use ExpectedExceptions;
+
     public function testAMissingFileIsRefusedWhenAskedFor(): void
     {
         $this->expectException(\RuntimeException::class);
@@ -18,38 +21,27 @@ class LineReaderTest extends TestCase
 
     public function testAReadableFileIsReadLineByLine(): void
     {
-        $file = tempnam(sys_get_temp_dir(), 'phonedir_lr_');
-        file_put_contents($file, "a\nb\n");
+        $file = $this->temporaryFile("a\nb\n");
         LineReader::assertReadable($file);
 
         $this->assertSame(["a\n", "b\n"], iterator_to_array(LineReader::read($file), false));
-        unlink($file);
     }
 
     /** El Bloc de notas guarda «UTF-8 con BOM»: la marca quedaba pegada al primer apellido y no se encontraba al buscarlo. */
     public function testTheByteOrderMarkIsNotPartOfTheFirstLine(): void
     {
-        $file = tempnam(sys_get_temp_dir(), 'phonedir_lr_');
-        file_put_contents($file, "\xEF\xBB\xBFSMITH, John\n\xEF\xBB\xBFb\n");
+        $file = $this->temporaryFile("\xEF\xBB\xBFSMITH, John\n\xEF\xBB\xBFb\n");
 
         $this->assertSame(["SMITH, John\n", "\xEF\xBB\xBFb\n"], iterator_to_array(LineReader::read($file), false), 'only at the start of the file');
-        unlink($file);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('utf16Marks')]
     public function testAUtf16FileIsRefusedInsteadOfImportedAsGarbage(string $mark, string $encoding): void
     {
-        $file = tempnam(sys_get_temp_dir(), 'phonedir_lr_');
-        file_put_contents($file, $mark . mb_convert_encoding("SMITH, John\n", $encoding, 'UTF-8'));
+        $file = $this->temporaryFile($mark . mb_convert_encoding("SMITH, John\n", $encoding, 'UTF-8'));
 
-        try {
-            LineReader::assertReadable($file);
-            $this->fail('A UTF-16 file must be refused');
-        } catch (InvalidEncodingException $e) {
-            $this->assertStringContainsString('UTF-16', $e->getMessage());
-        } finally {
-            unlink($file);
-        }
+        $refusal = $this->assertThrows(InvalidEncodingException::class, fn() => LineReader::assertReadable($file));
+        $this->assertStringContainsString('UTF-16', $refusal->getMessage());
     }
 
     /** @return array<string, array{string, string}> */

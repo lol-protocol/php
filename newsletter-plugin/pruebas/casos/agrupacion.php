@@ -9,10 +9,7 @@ use LolProtocol\NewsletterPlugin\Cola\ItemPendiente;
 
 $item = static fn (int $id, string $ref, string $creado): ItemPendiente => new ItemPendiente($id, $ref, new DateTimeImmutable($creado));
 $todoVale = static fn (string $ref): bool => true;
-$ids = static fn (Agrupacion $a): array => [
-    array_map(static fn (ItemPendiente $i): int => $i->id, $a->enviar),
-    array_map(static fn (ItemPendiente $i): int => $i->id, $a->retirar),
-];
+$ids = static fn (Agrupacion $a): array => [array_column($a->enviar, 'id'), array_column($a->retirar, 'id')];
 
 $vacia = Agrupacion::de([], $todoVale);
 igual('agrupación vacía', [[], []], $ids($vacia));

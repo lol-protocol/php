@@ -10,7 +10,7 @@ final class CopiasCifradoCliTest extends PruebaDeCopiasCli
 
     public function testCifrarParaEncryptsEveryCopyAndSaysNothing(): void
     {
-        $publica = $this->clavePublicaAge();
+        [$publica] = $this->clavesAge();
 
         [$codigo, $salida, $error] = $this->correr('--destino=' . $this->dir . '/copias', '--cifrar-para=' . $publica);
 
@@ -21,7 +21,7 @@ final class CopiasCifradoCliTest extends PruebaDeCopiasCli
 
     public function testTheKeysCanComeFromTheEnvironmentToo(): void
     {
-        $publica = $this->clavePublicaAge();
+        [$publica] = $this->clavesAge();
 
         $r = $this->ejecutarComando('copias', ['--destino=' . $this->dir . '/copias', '--sitios=genealogy'], [
             'DB_DSN_GENEALOGY' => 'sqlite:' . $this->dir . '/origen/g.sqlite',

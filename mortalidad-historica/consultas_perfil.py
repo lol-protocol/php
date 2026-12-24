@@ -2,7 +2,7 @@
 import functools
 import modelo_ajuste
 import modelo_lectura
-from comun import comprobar_sexo, exportados
+from comun import exportados
 from consultas_esperanza import _periodo_que_cubre, _periodos_de_esperanza
 
 
@@ -13,8 +13,7 @@ def banda_esperanza(codigo, anio, edad=0, sexo="T"):
     proyecto**, no una medición: está para que ninguna cifra parezca más firme de lo que es. Mismas reglas y límites
     que `esperanza_restante`.
     """
-    encontrado = _periodo_que_cubre(codigo, anio, edad, sexo)
-    return None if encontrado is None else encontrado[2]
+    return _periodo_que_cubre(codigo, anio, edad, sexo).banda
 
 
 PARAMETROS_PERMITIDOS = frozenset({"codigo", "anio", "sexo", "edad", "desde_edad", "p", "nacidos"})
@@ -22,29 +21,25 @@ PARAMETROS_PERMITIDOS = frozenset({"codigo", "anio", "sexo", "edad", "desde_edad
 
 @functools.cache
 def _perfil_de_periodo(codigo, desde, sexo):
-    e0 = _periodos_de_esperanza().get((codigo, sexo, 0), ())
-    e0 = next((fila[2] for fila in e0 if fila[0] == desde), None)
-    l5 = next((fila[3] for fila in _periodos_de_esperanza().get((codigo, "T", 5), ()) if fila[0] == desde), None)
+    e0 = next((p.esperanza for p in _periodos_de_esperanza().get((codigo, sexo, 0), ()) if p.desde == desde), None)
+    l5 = next((p.supervivencia for p in _periodos_de_esperanza().get((codigo, "T", 5), ()) if p.desde == desde), None)
     if e0 is None or l5 is None:
         return None
     return modelo_ajuste.perfil((1 - l5) * 1000, e0, sexo)
 
 
 def _perfil(codigo, anio, sexo):
-    comprobar_sexo(sexo)
-    for desde, hasta, *_ in _periodos_de_esperanza().get((codigo, sexo, 0), ()):
-        if desde <= anio <= hasta:
-            return _perfil_de_periodo(codigo, desde, sexo)
-    return None
+    desde = _periodo_que_cubre(codigo, anio, 0, sexo).desde
+    return None if desde is None else _perfil_de_periodo(codigo, desde, sexo)
 
 
-def _supervivencia_desde(codigo, anio, desde_edad, sexo):
-    """(perfil, base): el perfil de esa década y la supervivencia a `desde_edad`; None si no hay datos o nadie llegaba a esa edad."""
+def _desde_la_edad(codigo, anio, desde_edad, sexo, calcular):
+    """`calcular(lx, base)`, con la tabla de vida de esa década y la supervivencia a `desde_edad`; None si no hay datos o nadie llegaba a esa edad."""
     perfil = _perfil(codigo, anio, sexo)
     if perfil is None:
         return None
     base = modelo_lectura.supervivencia_en(perfil[0], desde_edad)
-    return (perfil, base) if base > 0 else None
+    return calcular(perfil[0], base) if base > 0 else None
 
 
 def probabilidad_de_llegar_a(codigo, anio, edad, sexo="T"):
@@ -69,11 +64,7 @@ def fraccion_de_muertes_antes_de(codigo, anio, edad, desde_edad=0, sexo="T"):
     Con `desde_edad=0`, la fracción de todos los nacidos. Pide `edad >= desde_edad`."""
     if edad < desde_edad:
         raise ValueError(f"edad ({edad}) menor que desde_edad ({desde_edad})")
-    encontrado = _supervivencia_desde(codigo, anio, desde_edad, sexo)
-    if encontrado is None:
-        return None
-    perfil, base = encontrado
-    return 1 - modelo_lectura.supervivencia_en(perfil[0], edad) / base
+    return _desde_la_edad(codigo, anio, desde_edad, sexo, lambda lx, base: 1 - modelo_lectura.supervivencia_en(lx, edad) / base)
 
 
 def edad_de_muerte_percentil(codigo, anio, p, desde_edad=0, sexo="T"):
@@ -81,11 +72,7 @@ def edad_de_muerte_percentil(codigo, anio, p, desde_edad=0, sexo="T"):
     p = 0,5, la mediana de la edad de muerte. Devuelve como mucho 110. None si no hay datos."""
     if not 0 < p < 1:
         raise ValueError(f"p fuera de (0, 1): {p}")
-    encontrado = _supervivencia_desde(codigo, anio, desde_edad, sexo)
-    if encontrado is None:
-        return None
-    perfil, base = encontrado
-    return modelo_lectura.edad_de_supervivencia(perfil[0], base * (1 - p))
+    return _desde_la_edad(codigo, anio, desde_edad, sexo, lambda lx, base: modelo_lectura.edad_de_supervivencia(lx, base * (1 - p)))
 
 
 def edades_de_muerte_comunes(codigo, anio, desde_edad=0, sexo="T"):

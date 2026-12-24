@@ -12,7 +12,7 @@ final class China extends Adorno
 {
     protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $abajo = $zona->y + $zona->alto;
+        $abajo = $zona->abajo();
         $r = $zona->alto;
 
         // Cada nube son tres arcos concéntricos sobre la línea de base: una cabeza de nube con su cola.

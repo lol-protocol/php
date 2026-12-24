@@ -80,21 +80,10 @@ final class SingleLineEntrySplitter {
             }
         }
 
-        int streetIndex = -1;
-        for (int i = 0; i < fields.size(); i++) {
-            if (!fields.get(i).equals(phone) && looksLikeStreet.test(fields.get(i))) {
-                streetIndex = i;
-                break;
-            }
-        }
+        int streetIndex = firstField(fields, phone, looksLikeStreet);
         // No field alone reads as a street by its marker word: the first that at least starts with a digit.
         if (streetIndex < 0) {
-            for (int i = 0; i < fields.size(); i++) {
-                if (!fields.get(i).equals(phone) && STARTS_WITH_DIGIT.matcher(fields.get(i)).find()) {
-                    streetIndex = i;
-                    break;
-                }
-            }
+            streetIndex = firstField(fields, phone, field -> STARTS_WITH_DIGIT.matcher(field).find());
         }
 
         // A street field is only meaningful with a name field before it in the same record.
@@ -145,6 +134,16 @@ final class SingleLineEntrySplitter {
             }
         }
         return new Split(name, street, phone);
+    }
+
+    /** The position of the first field, other than the phone, that meets the condition; -1 if none does. */
+    private static int firstField(List<String> fields, String phone, Predicate<String> condition) {
+        for (int i = 0; i < fields.size(); i++) {
+            if (!fields.get(i).equals(phone) && condition.test(fields.get(i))) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     private static Split splitByDigitBoundary(String line, Predicate<String> looksLikeStreet, String language,

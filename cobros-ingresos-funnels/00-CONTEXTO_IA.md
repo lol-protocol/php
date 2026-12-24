@@ -10,13 +10,15 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 ## Arquitectura
 - `public/index.php`: front controller; `src/Http/Router.php` despacha `?page=...` a `src/Controllers/`.
 - `src/Exportaciones/`: el formato de cada CSV (nombre, encabezados y filas); el controlador solo lee los filtros.
-- `src/Operaciones/`: lo que un controlador hace bajo candado y en transacción (registrar/editar/anular pago, editar/anular boleta).
+- `src/Operaciones/`: lo que un controlador hace bajo candado y en transacción (alta, edición y anulación de boletas y pagos,
+	alta de cliente, corrección de rango y devolución de notas).
 - `src/` por tema: `Nucleo/` (Config, Database, Migrador, errores), `Http/` (Router, Peticion, Csrf, EnvioUnico, Descarga, CSV),
 	`Vista/` (View, `funciones_de_vista.php` y `funciones/`, etiquetas, paginación), `Dominio/` (Dinero, reglas de boleta, pago y cliente,
 	mayoría de edad) y `Consulta/` (filtros y períodos). `Respaldo/`, `Tasas/`, `Estado/` y `Acceso/` son de un solo tema;
 	`Desarrollo/` es solo para `bin/recrear_con_datos_de_ejemplo.php`. Los namespaces siguen las carpetas (`App\Nucleo\Config`).
 - `datos/estaticos/` (migraciones y `datos-de-ejemplo.php`) va con el código; `datos/dinamicos/` (respaldos) lo genera la app y git lo ignora.
-- `src/Repositories/`: acceso a datos (un repo por entidad más los de reporting). SQL con parámetros; lo que se
+- `src/Repositories/`: acceso a datos, una carpeta por entidad (`Boletas/`, `Pagos/`, `Clientes/`, `Cartera/`…; el árbol está en el
+	README). Leen con el trait `Consultas` (`filas()`, `fila()`, `valor()`, `ejecutar()`). SQL con parámetros; lo que se
 	interpola sale de constantes del código.
 - `views/`: plantillas PHP; toda salida pasa por `e()` (lo exige una prueba).
 - `datos/estaticos/migraciones/NNN_*.sql`: cambios numerados (hoy hasta la 024); `src/Nucleo/Migrador.php` los aplica en una
@@ -27,7 +29,8 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 ## Decisiones que no se cambian sin preguntar
 - Montos `NUMERIC(15, 3)` (migración 019); las reglas comparan en milésimas con `Dinero::milesimas()`.
 	`Dinero::centavos()` está `@deprecated`. Cada moneda tiene sus decimales (0, 2 o 3, de ISO 4217).
-- Un centavo o menos de saldo cuenta como cero (`Dinero::UN_CENTAVO`, también en SQL).
+- Un centavo o menos de saldo cuenta como cero (`Dinero::UN_CENTAVO`, también en SQL), así que una boleta tiene que ser
+	mayor que 0,01.
 - Catálogo de países y monedas cotejado con ISO el 15-nov-2026 (ver README). Las tasas de ejemplo son falsas.
 - No se guarda la fecha de nacimiento (migración 021): solo el rango de edad. Anonimizar un cliente se puede
 	deshacer durante 7 días.
@@ -46,6 +49,7 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 
 ## Trampas conocidas
 - Ubuntu 24.04 con PHP 8.3 es el entorno de siempre; PHP 8.4 y 8.5 también pasan las pruebas y la CI las corre. Ubuntu 26.04 **no se probó**. `$http_response_header` está deprecada en 8.5: se usa `fopen` + `stream_get_meta_data()`.
-- `README.md` debe nombrar cada archivo de `src/`, cada comando de `bin/` y cada migración: lo comprueba
+- `README.md` debe nombrar cada archivo de `src/Nucleo/`, `Http/`, `Vista/`, `Dominio/` y `Consulta/`, cada carpeta de
+	`src/`, cada comando de `bin/` y cada migración: lo comprueba
 	`tests/Unit/ReadmeNombraLoQueHayTest.php`.
-- Un PR por carpeta de proyecto, en borrador; fusionar lo decide la persona.
+- Un PR por carpeta de proyecto, en borrador; el autor lo fusiona cuando está en verde (ver `../CLAUDE.md`).

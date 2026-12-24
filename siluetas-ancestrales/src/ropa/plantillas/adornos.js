@@ -1,10 +1,10 @@
 // Adornos comunes de las prendas de torso: pieles, capucha, bolsillos, cinturón, cordones, tirantes y flecos.
 
-import { suavizar, espejo, poligono, tubo } from '../../nucleo/trazos.js';
+import { espejo, poligono, suavizar, tubo } from '../../nucleo/trazos.js';
 import { lerp } from '../../nucleo/numeros.js';
-import { oscurecer, aclarar } from '../../nucleo/color.js';
+import { aclarar } from '../../nucleo/color.js';
 import { anchoEn } from './medidas.js';
-import { bordeDeEscote, franja, linea, parte, sombraDe } from './formas.js';
+import { bordeDeEscote, esquinas, franja, linea, parte, pieza, recta, relieve, sombraDe } from './formas.js';
 
 /** Franja de piel (puntitos mullidos) a lo largo de una ruta. */
 export const pielRuta = (d, color, ancho = 7) => linea(d, color, ancho, 0.95, { dash: '0.1 5.2', cap: 'round' });
@@ -35,21 +35,21 @@ function adornoBolsillos({ M, p, per, prof, sombra, luz }, detalles) {
   if (bol === 'pecho' || bol === 'ambos') {
     for (const sg of [-1, 1]) {
       const x0 = cx + sg * w.pecho * 0.55 - H * 0.019, y0 = y.pecho + H * 0.018;
-      detalles.push(linea(`M${x0} ${y0}L${x0 + H * 0.038} ${y0}L${x0 + H * 0.036} ${y0 + H * 0.034}L${x0 + H * 0.002} ${y0 + H * 0.034}Z`, sombra, 1.3, 0.5, { suave: true }));
-      detalles.push(linea(`M${x0 + 1} ${y0 + 1.5}L${x0 + H * 0.037} ${y0 + 1.5}`, luz, 1.2, 0.5, { suave: true }));
+      detalles.push(relieve(`M${x0} ${y0}L${x0 + H * 0.038} ${y0}L${x0 + H * 0.036} ${y0 + H * 0.034}L${x0 + H * 0.002} ${y0 + H * 0.034}Z`, sombra, 1.3, 0.5));
+      detalles.push(relieve(`M${x0 + 1} ${y0 + 1.5}L${x0 + H * 0.037} ${y0 + 1.5}`, luz, 1.2, 0.5));
     }
   }
   if (bol === 'cadera' || bol === 'ambos') {
     for (const sg of [-1, 1]) {
       const xa = cx + sg * anchoEn(prof, y.cadera - H * 0.03) * 0.78, ya = y.cintura + H * 0.045;
-      detalles.push(linea(`M${xa} ${ya}L${xa - sg * H * 0.035} ${ya + H * 0.04}`, sombra, 1.6, 0.55, { suave: true }));
-      detalles.push(linea(`M${xa + sg * 2} ${ya + 1}L${xa - sg * H * 0.033} ${ya + H * 0.041}`, luz, 1.2, 0.5, { suave: true }));
+      detalles.push(relieve(`M${xa} ${ya}L${xa - sg * H * 0.035} ${ya + H * 0.04}`, sombra, 1.6, 0.55));
+      detalles.push(relieve(`M${xa + sg * 2} ${ya + 1}L${xa - sg * H * 0.033} ${ya + H * 0.041}`, luz, 1.2, 0.5));
     }
   }
   if (bol === 'canguro') {
     const ya = y.cintura + H * 0.01, yb = Math.min(per.yBajo - H * 0.02, y.cadera + H * 0.035), xa = anchoEn(prof, ya) * 0.62;
-    detalles.push(linea(`M${cx - xa} ${ya}L${cx + xa} ${ya}L${cx + xa * 0.8} ${yb}L${cx - xa * 0.8} ${yb}Z`, sombra, 1.6, 0.5, { suave: true }));
-    detalles.push(linea(`M${cx - xa + 2} ${ya + 2}L${cx + xa - 2} ${ya + 2}`, luz, 1.3, 0.5, { suave: true }));
+    detalles.push(relieve(`M${cx - xa} ${ya}L${cx + xa} ${ya}L${cx + xa * 0.8} ${yb}L${cx - xa * 0.8} ${yb}Z`, sombra, 1.6, 0.5));
+    detalles.push(relieve(recta(cx, xa - 2, ya + 2), luz, 1.3, 0.5));
   }
 }
 
@@ -60,8 +60,8 @@ function adornoPieles({ M, p, per, fins, piel }, detalles) {
     if (todo || p.pieles === 'cuello') {
       detalles.push(pielRuta(bordeDeEscote(per.escote, cx), piel, 9));
     }
-    if (todo || p.pieles === 'puños') for (const f of fins) detalles.push(pielRuta(`M${f.x - f.w} ${f.y - 2}L${f.x + f.w} ${f.y - 2}`, piel, 8));
-    if (todo || p.pieles === 'bajo') detalles.push(pielRuta(`M${cx - per.xBajo} ${per.yBajo - 3}L${cx + per.xBajo} ${per.yBajo - 3}`, piel, 8));
+    if (todo || p.pieles === 'puños') for (const f of fins) detalles.push(pielRuta(recta(f.x, f.w, f.y - 2), piel, 8));
+    if (todo || p.pieles === 'bajo') detalles.push(pielRuta(recta(cx, per.xBajo, per.yBajo - 3), piel, 8));
   }
 }
 
@@ -70,8 +70,7 @@ function adornoCinturon({ M, p, k, prof, sombra }, partes, detalles) {
   if (p.cinturon) {
     const yc = y.cintura, xa = anchoEn(prof, yc) + 1;
     partes.push({ d: franja(cx, xa, yc - H * 0.008, xa, yc + H * 0.008), fill: k.secundario ?? sombra, plano: false, volumen: false, op: 0.95 });
-    detalles.push({ d: suavizar([[cx - 5, yc - 5], [cx + 5, yc - 5], [cx + 5, yc + 5], [cx - 5, yc + 5]], true, 0.2), fill: k.detalle,
-      stroke: oscurecer(k.detalle, 0.4), sw: 0.8 });
+    detalles.push(pieza(suavizar(esquinas(cx, 5, yc - 5, 5, yc + 5), true, 0.2), k.detalle, 0.8));
   }
 }
 
@@ -117,12 +116,13 @@ export function tirantesDe(M, escote, p, F, k, ladoUno = 1) {
   return out;
 }
 
-export function flecos(M, yH, xH, color) {
+/** Flecos de un bajo de semiancho `xH`. `yDe(dx)`: altura del borde a `dx` del centro, si el bajo no es recto (por defecto, `yH`). */
+export function flecos(M, yH, xH, color, yDe = () => yH) {
   const out = [];
   const n = Math.max(6, Math.round((xH * 2) / 7));
   for (let i = 0; i < n; i++) {
-    const x = M.cx - xH + (i / (n - 1)) * xH * 2;
-    out.push(linea(`M${x} ${yH - 1}L${x + (i % 2 ? 1.5 : -1.5)} ${yH + M.H * 0.022}`, color, 1.6, 0.95));
+    const x = M.cx - xH + (i / (n - 1)) * xH * 2, y0 = yDe(Math.abs(x - M.cx));
+    out.push(linea(`M${x} ${y0 - 1}L${x + (i % 2 ? 1.5 : -1.5)} ${y0 + M.H * 0.022}`, color, 1.6, 0.95));
   }
   return out;
 }

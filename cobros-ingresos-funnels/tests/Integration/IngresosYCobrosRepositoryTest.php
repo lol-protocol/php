@@ -4,14 +4,16 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
+use App\Repositories\Pagos\PagoRepository;
+use App\Operaciones\AnulacionDeBoleta;
 use App\Nucleo\Database;
 use App\Dominio\EstadoBoleta;
-use App\Repositories\CarteraAbierta;
-use App\Repositories\BoletaRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\IngresosYCobrosRepository;
-use App\Repositories\DevolucionesEnReportes;
-use App\Repositories\NotaCreditoRepository;
+use App\Repositories\Cartera\CarteraAbierta;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Reportes\IngresosYCobrosRepository;
+use App\Repositories\Reportes\DevolucionesEnReportes;
+use App\Repositories\Notas\NotaCreditoRepository;
 
 /**
  * Corre contra la base configurada por las env vars DB_*. Requiere haber
@@ -204,5 +206,32 @@ final class IngresosYCobrosRepositoryTest extends IntegracionTestCase
 
         self::assertEqualsWithDelta($kpis['cobrado_bruto'] - $kpis['devoluciones'], $kpis['cobrado'], 0.0001);
         self::assertGreaterThanOrEqual(0.0, $kpis['devoluciones']);
+    }
+
+    /** Cobrado y devuelto entero en el periodo: el resto de la coma flotante no puede quedar como un cobro (ni como un mes en negativo). */
+    public function testLoCobradoYDevueltoEnteroDaCeroJusto(): void
+    {
+        $db = Database::connection();
+        $db->exec('DELETE FROM notas_credito');
+        $db->exec('UPDATE pagos SET anulada = TRUE');
+        $cliente = (int) $db->query('SELECT id FROM clientes ORDER BY id LIMIT 1')->fetchColumn();
+        $hoy = date('Y-m-d');
+
+        foreach ([[10.1, 20.2], [7.0, 11.0], [33.33, 66.67]] as $montos) {
+            $boleta = (new BoletaRepository())->crear([
+                'cliente_id' => $cliente, 'concepto' => 'Se anula', 'monto' => array_sum($montos), 'moneda_codigo' => 'JPY',
+                'fecha_emision' => $hoy, 'fecha_vencimiento' => $hoy,
+            ]);
+            foreach ($montos as $monto) {
+                (new PagoRepository())->crear([
+                    'boleta_id' => $boleta, 'cliente_id' => $cliente, 'monto' => $monto, 'moneda_codigo' => 'JPY', 'fecha_pago' => $hoy, 'metodo' => 'tarjeta',
+                ]);
+                $db->exec("UPDATE monedas SET tasa_a_usd = tasa_a_usd * 1.013 WHERE codigo = 'JPY'");
+            }
+            AnulacionDeBoleta::anular($boleta);
+
+            self::assertEquals(0, (new IngresosYCobrosRepository())->kpis($hoy, $hoy)['cobrado']);
+            self::assertEquals([0], array_column((new IngresosYCobrosRepository())->cobrosPorMes($hoy, $hoy), 'total'));
+        }
     }
 }

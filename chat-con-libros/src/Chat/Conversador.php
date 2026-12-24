@@ -40,6 +40,13 @@ final class Conversador
      */
     public const MIN_CONOCIDOS = 0.4;
 
+    /**
+     * Si el libro conoce la mitad de las palabras o menos, al menos una de ellas tiene que estar en esta parte de sus pasajes
+     * (ver Indice::presenciaMaxima); si no, se calla: «¿Cuál es la capital de Francia?» a una novela que dice «capital» tres
+     * veces. En un libro de 500 pasajes o menos no cambia nada. Ver «Palabras dichas de paso» en docs/medicion.md.
+     */
+    public const MIN_PRESENCIA = 0.002;
+
     /** Cuántos pasajes se citan como mucho en una respuesta. */
     public const MAX_CITAS = 2;
 
@@ -98,7 +105,6 @@ final class Conversador
             self::UMBRAL,
             self::PASAJES_PARA_CAPITULO,
             $ajustes->proximidad ? BuscadorDePasajes::PESO_PROXIMIDAD : 0.0,
-            $ajustes->bm25,
             $this->idioma->esCjk() ? BuscadorDePasajes::PESO_COBERTURA_CJK : BuscadorDePasajes::PESO_COBERTURA,
         );
         // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
@@ -216,7 +222,8 @@ final class Conversador
     }
 
     /**
-     * Si el libro no conoce casi ninguna de las palabras de la pregunta, que parece estar en su idioma. Se miran solo las
+     * Si el libro no conoce casi ninguna de las palabras de la pregunta, que parece estar en su idioma, o conoce la mitad y
+     * solo las dice de paso. Se miran solo las
      * palabras propias de la pregunta: cada una cuenta como conocida si el libro tiene ella o algún sinónimo suyo, y una
      * pregunta en otro idioma no se juzga por las palabras que el libro no puede tener.
      */
@@ -229,7 +236,9 @@ final class Conversador
         foreach (array_unique($this->idioma->terminos($pregunta)) as $t) {
             $palabras[] = $this->sinonimos->expandir([$t]);
         }
-        return $this->indice->fraccionConocida($palabras) < self::MIN_CONOCIDOS;
+        $conocidas = $this->indice->fraccionConocida($palabras);
+        return $conocidas < self::MIN_CONOCIDOS
+            || ($conocidas <= 0.5 && $this->indice->presenciaMaxima($palabras) < self::MIN_PRESENCIA);
     }
 
     /**

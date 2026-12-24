@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Animación AA - Prisma</title>
+    <title>Animación AA - Prisma de Luz</title>
     <link rel="stylesheet" href="../helpers/common.css">
     <link rel="stylesheet" href="animacion-aa.css">
 </head>
@@ -13,12 +13,10 @@
         <p>Rayos de luz refractándose a través de un prisma.</p>
     </div>
 
-    <div class="prism-container">
-        <div class="prism"></div>
-        <div class="light-ray ray-1"></div>
-        <div class="light-ray ray-2"></div>
-        <div class="light-ray ray-3"></div>
-    </div>
+    <svg class="prism-svg" viewBox="0 0 400 250">
+        <path class="prism" d="M200,45 L275,195 L125,195 Z"/>
+        <path class="light-ray" pathLength="1" d="M0,170 L160,125"/>
+    </svg>
 
     <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
     <script src="../helpers/common.js"></script>

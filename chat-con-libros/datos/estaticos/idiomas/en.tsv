@@ -81,7 +81,6 @@ mensaje.web.coleccion	collection of {n} books
 mensaje.web.ilegible	could not be read: {motivo}
 mensaje.web.sin-libros	There are no books: put a .txt or an .epub in datos/estaticos/ejemplos/ or in datos/dinamicos/mis-libros/ (or a folder with several books).
 mensaje.web.error	Something went wrong.
-mensaje.web.error-carga	I could not load the books.
 mensaje.web.etiqueta.reglas	Answer by rules
 mensaje.web.etiqueta.busqueda	Passages from the book, no AI
 mensaje.web.etiqueta.ia	Written with AI from passages of the book

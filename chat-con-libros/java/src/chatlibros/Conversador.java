@@ -12,6 +12,8 @@ public final class Conversador {
     public static final double UMBRAL = 0.10;
     /** Con menos de esta parte de las palabras de la pregunta en el vocabulario del libro, se calla. */
     public static final double MIN_CONOCIDOS = 0.4;
+    /** Si conoce la mitad o menos, en qué parte de los pasajes tiene que estar alguna de ellas para no callar (ver Conversador.php). */
+    public static final double MIN_PRESENCIA = 0.002;
     /** Cuántos pasajes se citan como mucho. */
     public static final int MAX_CITAS = 2;
     /** En la búsqueda en dos pasos: cuántos pasajes de los mejores votan por su capítulo. */
@@ -51,7 +53,7 @@ public final class Conversador {
         this.indice = new Indice(preparado.indice());
         Indice indiceTexto = a.dosPasos() ? new Indice(preparado.texto()) : null;
         this.buscador = new BuscadorDePasajes(indice, indiceTexto, unidades, UMBRAL, PASAJES_PARA_CAPITULO,
-            a.proximidad() ? BuscadorDePasajes.PESO_PROXIMIDAD : 0.0, a.bm25(),
+            a.proximidad() ? BuscadorDePasajes.PESO_PROXIMIDAD : 0.0,
                 idioma.esCjk() ? BuscadorDePasajes.PESO_COBERTURA_CJK : BuscadorDePasajes.PESO_COBERTURA);
     }
 
@@ -84,7 +86,8 @@ public final class Conversador {
     }
 
     /**
-     * Si el libro no conoce casi ninguna de las palabras de la pregunta, que parece estar en su idioma. Cada palabra cuenta
+     * Si el libro no conoce casi ninguna de las palabras de la pregunta, que parece estar en su idioma, o conoce la
+     * mitad y solo las dice de paso. Cada palabra cuenta
      * como conocida si el libro tiene ella o algún sinónimo suyo.
      */
     private boolean ignoraLoQueSePregunta(String pregunta) {
@@ -95,7 +98,8 @@ public final class Conversador {
         for (String t : new java.util.LinkedHashSet<>(idioma.terminos(pregunta))) {
             palabras.add(sinonimos.expandir(List.of(t)));
         }
-        return indice.fraccionConocida(palabras) < MIN_CONOCIDOS;
+        double conocidas = indice.fraccionConocida(palabras);
+        return conocidas < MIN_CONOCIDOS || (conocidas <= 0.5 && indice.presenciaMaxima(palabras) < MIN_PRESENCIA);
     }
 
     /**
@@ -160,10 +164,6 @@ public final class Conversador {
     }
 
     /** El mensaje de «no encuentro eso», en el idioma de la pregunta (o del libro, si no se dice la pregunta). */
-    public String noEncuentro() {
-        return noEncuentro("");
-    }
-
     public String noEncuentro(String pregunta) {
         Idioma i = pregunta.isEmpty() ? idioma : reglas.idiomaDeLaPregunta(pregunta);
         return i.mensaje("no-encuentro", "titulo", libro.titulo());

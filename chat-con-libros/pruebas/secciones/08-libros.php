@@ -12,6 +12,7 @@ use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Libros\Epub;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Libros\XhtmlAPasajes;
+use ChatLibros\Texto\Codificacion;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Normalizador;
 use ChatLibros\Texto\Sinonimos;
@@ -55,6 +56,11 @@ if (!Epub::disponible()) {
         ($e3->pasajes[0]['capitulo'] ?? '') === 'Capítulo 1: El relojero' && ($e3->pasajes[count($e3->pasajes) - 1]['capitulo'] ?? '') === 'La carta');
     comprobar('EPUB 3: los encabezados no son pasajes; la nav, el apéndice no lineal y el archivo ausente se saltan',
         !in_array('Capítulo 1', $textos3, true) && !str_contains(implode(' ', $textos3), 'apéndice') && !str_contains(implode(' ', $textos3), 'Capítulo 1: El relojero') && count($e3->pasajes) === 2, (string) count($e3->pasajes));
+    $armar("$tmp/partes.epub", [
+        'OEBPS/content.opf' => $opf3, 'OEBPS/cap1.xhtml' => $xhtml('<h2>Parte 1</h2><h3>I</h3><p>Uno.</p><h3>II</h3><p>Dos.</p>'),
+        'OEBPS/texto/cap2.xhtml' => $xhtml('<h2>Parte 2</h2><h3>I</h3><p>Tres.</p>'),
+    ]);
+    comprobar('EPUB: los capítulos con la misma etiqueta en partes distintas no se funden', array_column(Epub::desdeArchivo("$tmp/partes.epub")->pasajes, 'capitulo') === ['I', 'II', 'I · 2']);
     comprobar('EPUB 3: el espacio duro y las entidades de HTML pasan a texto', str_contains($textos3[0] ?? '', 'El relojero Tomás vivía') && str_contains($textos3[0] ?? '', 'árbol y — raya'));
     comprobar('EPUB 3: no se cuela el script ni el estilo', !str_contains(implode(' ', $textos3), 'alert') && !str_contains(implode(' ', $textos3), 'color'));
     comprobar('EPUB 3: los párrafos cortos se unen con el que sigue, dentro de su capítulo', str_contains($textos3[0] ?? '', 'Corto. Otro corto.')
@@ -245,6 +251,17 @@ foreach ($codificaciones as $nombre => $bytes) {
     comprobar("un .txt en $nombre se lee bien (título, autor y texto con ñ y acentos)", $leido->titulo === 'El año del señor' && $leido->autor === 'José Ñandú'
         && count($leido->pasajes) === 1 && str_contains($leido->pasajes[0]['texto'], 'La señora cantó una canción en la montaña'), $leido->titulo . ' | ' . $leido->autor);
 }
+$chinoTradicional = '他們在這個城裏住了十年，從來沒有見過那樣的大雪。她說：「我們的鐘不走了。」';
+foreach (['Windows-1251' => 'ru', 'KOI8-R' => 'ru', 'CP866' => 'ru', 'GB18030' => 'zh', 'CP950' => '', 'SJIS-win' => 'ja', 'EUC-JP' => 'ja'] as $codificacion => $codigo) {
+    $texto = $codigo === '' ? $chinoTradicional : (string) file_get_contents("$raiz/datos/estaticos/ejemplos/muestra-$codigo.txt");
+    $viejo = mb_convert_encoding($texto, $codificacion, 'UTF-8');
+    comprobar("un .txt viejo en $codificacion se reconoce por sus letras", Codificacion::detectar($viejo) === $codificacion && Normalizador::aUtf8($viejo) === mb_convert_encoding($viejo, 'UTF-8', $codificacion), Codificacion::detectar($viejo));
+}
+foreach (['es' => '', 'fr' => '-fr', 'pt' => '-pt', 'it' => '-it', 'de' => '-de', 'en' => '-en'] as $codigo => $sufijo) {
+    $viejo = mb_convert_encoding((string) file_get_contents("$raiz/datos/estaticos/ejemplos/muestra$sufijo.txt"), 'Windows-1252', 'UTF-8');
+    comprobar("un .txt en Windows-1252 ($codigo) no se confunde con uno ruso, chino o japonés", Codificacion::detectar($viejo) === 'Windows-1252');
+}
+comprobar('unos pocos signos seguidos no son otra escritura', Codificacion::detectar("\x97\xBFQu\xE9 \xAB\x85\xBB, \xC9l?") === 'Windows-1252' && Codificacion::detectar('') === 'Windows-1252');
 comprobar('Normalizador::aUtf8 no convierte dos veces un UTF-8 válido', Normalizador::aUtf8('año señor') === 'año señor' && Normalizador::aUtf8('') === '');
 file_put_contents("$tmp3/sin.tsv", mb_convert_encoding("épocas, tiempos\n", 'Windows-1252', 'UTF-8'));
 comprobar('un archivo de sinónimos en Windows-1252 también se lee', Sinonimos::desdeArchivos("$tmp3/sin.tsv")->expandir(['epoca']) === ['epoca', 'tiempo']);

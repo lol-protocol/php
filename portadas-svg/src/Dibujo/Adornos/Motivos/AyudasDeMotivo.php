@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Adornos\Motivos;
 
 /**
- * Las ayudas con que se dibuja un motivo: líneas, círculos, arcos, elipses y hojas en el cuadrado de -1 a 1, escalado al radio.
+ * Las ayudas con que se dibuja un motivo: líneas, cajas, círculos, arcos, rayos, elipses y hojas en el cuadrado de -1 a 1, escalado al radio.
  *
  * Es parte de `Motivo` (se usa desde ella) y usa las ayudas de `Trazos`, su clase madre.
  */
@@ -19,6 +19,34 @@ trait AyudasDeMotivo
     private function lineaPor(array $puntos, bool $cerrada = false): string
     {
         return self::linea(array_map(fn (array $p): array => [$this->cx + $p[0] * $this->r, $this->cy + $p[1] * $this->r], $puntos), $this->color, $this->grosor, $cerrada);
+    }
+
+    /** Línea recta de (x1, y1) a (x2, y2). */
+    private function segmentoEn(float $x1, float $y1, float $x2, float $y2): string
+    {
+        return $this->lineaPor([[$x1, $y1], [$x2, $y2]]);
+    }
+
+    /** Rectángulo de esquinas opuestas (x1, y1) y (x2, y2). */
+    private function cajaEn(float $x1, float $y1, float $x2, float $y2): string
+    {
+        return $this->lineaPor([[$x1, $y1], [$x2, $y1], [$x2, $y2], [$x1, $y2]], true);
+    }
+
+    /** Raya que apunta al centro (x, y), entre dos distancias de él, en la dirección `$grados`. */
+    private function rayoEn(float $x, float $y, float $desde, float $hasta, float $grados): string
+    {
+        return $this->lineaPor([self::puntoEn($x, $y, $desde, $grados), self::puntoEn($x, $y, $hasta, $grados)]);
+    }
+
+    /**
+     * Un dibujo y su reflejo: lo que `$dibujo` pinta a la izquierda y a la derecha del eje.
+     *
+     * @param callable(int): string $dibujo recibe el lado: -1 a la izquierda y 1 a la derecha
+     */
+    private function aLosDosLados(callable $dibujo): string
+    {
+        return $dibujo(-1) . $dibujo(1);
     }
 
     private function circuloEn(float $x, float $y, float $radio, bool $lleno = false): string

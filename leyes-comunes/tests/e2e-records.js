@@ -1,7 +1,6 @@
 // What a visitor does with the records in both modules: compare, read a card, follow chips, export, use a small screen.
-import { test } from "node:test";
 import assert from "node:assert/strict";
-import { newPage } from "./helpers/browser.js";
+import { pageTest } from "./helpers/browser.js";
 import { cardField, downloadExport, focused, readComparison, readNews, settle, visibleColumns } from "./helpers/page-helpers.js";
 
 /** The open comparison of two laws: which criteria it shows, "only the differences", and where focus goes on closing it. */
@@ -25,10 +24,7 @@ export async function checkComparison(page, criteria) {
  * compare, two countries with sources; exportRegion, the region they are in; exportedSource, a source as the export writes it.
  */
 export function defineRecords({ app, url, twoChips, columns, complete, compare, exportRegion, exportedSource }) {
-  const { skip } = app;
-
-  test("chips: focus moves to the next chip, then to the search box", { skip }, async () => {
-    const { page } = await newPage(app.browser);
+  pageTest(app, "chips: focus moves to the next chip, then to the search box", async ({ page }) => {
     const badge = () => page.locator("#filterCount").evaluate((el) => getComputedStyle(el).display);
     await settle(page, url(twoChips));
     assert.notEqual(await badge(), "none");
@@ -43,20 +39,16 @@ export function defineRecords({ app, url, twoChips, columns, complete, compare, 
     await page.locator("#chips [data-clear-filters]").focus();
     await page.keyboard.press("Enter");
     assert.equal(await focused(page), "INPUT#q");
-    await page.context().close();
   });
 
-  test("on small screens secondary columns give way and header/body stay aligned", { skip }, async () => {
-    const { page } = await newPage(app.browser, { viewport: { width: 600, height: 900 } });
+  pageTest(app, "on small screens secondary columns give way and header/body stay aligned", async ({ page }) => {
     await settle(page, url());
     const { headers, cells } = await visibleColumns(page);
     assert.ok(!headers.includes(columns.hidden) && headers.includes(columns.kept), headers.join(" | "));
     assert.equal(cells, headers.length);
-    await page.context().close();
-  });
+  }, { viewport: { width: 600, height: 900 } });
 
-  test("the card shows how complete a record is; the list of recent changes opens a country", { skip }, async () => {
-    const { page, summary } = await newPage(app.browser);
+  pageTest(app, "the card shows how complete a record is; the list of recent changes opens a country", async ({ page, summary }) => {
     await settle(page, url(`country=${complete}`));
     assert.match(await cardField(page, "Completeness"), /^\d+ of \d+ fields filled \(\d+%\) · \d+ with a source$/);
 
@@ -69,11 +61,9 @@ export function defineRecords({ app, url, twoChips, columns, complete, compare, 
     await first.click();
     assert.match(await page.locator("#countryCard h2").textContent(), new RegExp(name));
     assert.match(await summary(), /^[1-9]\d* of/);
-    await page.context().close();
   });
 
-  test("the comparison links each value to its source, and the export can include sources and history", { skip }, async () => {
-    const { page } = await newPage(app.browser);
+  pageTest(app, "the comparison links each value to its source, and the export can include sources and history", async ({ page }) => {
     await settle(page, url());
     for (const country of compare) await page.locator(`#lawsTableBody input[aria-label^="Select: ${country}"]`).check();
     await page.click("#compareBtn");
@@ -85,6 +75,5 @@ export function defineRecords({ app, url, twoChips, columns, complete, compare, 
     const { text } = await downloadExport(page);
     assert.match(text.split("\n")[0], /,field_sources,change_history$/);
     assert.match(text, exportedSource);
-    await page.context().close();
   });
 }

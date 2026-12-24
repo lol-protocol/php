@@ -381,7 +381,7 @@ INSERT INTO format_types (type_name, description) VALUES
 INSERT INTO countries (country_name, country_code, measurement_system) VALUES
 ('United States', 'US', 'Imperial'),
 ('Mexico', 'MX', 'Metric'),
-('Canada', 'CA', 'Imperial'),
+('Canada', 'CA', 'Metric'),
 ('Brazil', 'BR', 'Metric'),
 ('United Kingdom', 'GB', 'Metric'),
 ('Germany', 'DE', 'Metric'),

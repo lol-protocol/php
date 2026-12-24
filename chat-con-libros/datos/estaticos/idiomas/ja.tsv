@@ -80,7 +80,6 @@ mensaje.web.coleccion	{n} 冊のコレクション
 mensaje.web.ilegible	読み込めませんでした：{motivo}
 mensaje.web.sin-libros	本がありません。.txt か .epub を datos/estaticos/ejemplos/ または datos/dinamicos/mis-libros/ に置いてください（複数の本を入れたフォルダも可）。
 mensaje.web.error	問題が起きました。
-mensaje.web.error-carga	本を読み込めませんでした。
 mensaje.web.etiqueta.reglas	ルールによる回答
 mensaje.web.etiqueta.busqueda	本の一節（AI なし）
 mensaje.web.etiqueta.ia	本の一節をもとに AI が作成
