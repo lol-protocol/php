@@ -21,7 +21,7 @@
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-10-18",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
         "url": "https://fsuproceedings.usim.edu.my/index.php/inpac/article/download/126/95/350",
@@ -34,14 +34,14 @@
         "checked": "2026-10-18"
       },
       "term_of_protection": {
-        "url": "https://commons.wikipedia.com/wiki/Commons:CRT/State_of_Palestine",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/State_of_Palestine",
         "confidence": "medium",
-        "checked": "2026-10-18"
+        "checked": "2026-12-24"
       },
       "orphan_works": {
-        "url": "https://commons.wikipedia.com/wiki/Commons:CRT/State_of_Palestine",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/State_of_Palestine",
         "confidence": "low",
-        "checked": "2026-10-18"
+        "checked": "2026-12-24"
       },
       "digital_protection": {
         "url": "https://fsuproceedings.usim.edu.my/index.php/inpac/article/download/126/95/350",

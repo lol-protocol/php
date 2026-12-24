@@ -13,15 +13,15 @@
     "fair_use_exceptions": "Private family-circle and free educational performances (Art. 13); strictly personal and private reproduction, translation, adaptation of published works, excluding buildings, whole books, scores, databases (Art. 14); works in public places (Art. 18)",
     "registration_required": "Not specified",
     "enforcement_body": "Beninese Copyright Office (BUBEDRA)",
-    "treaties_signatory": "TRIPS/WCT",
+    "treaties_signatory": "Berne/TRIPS/WCT",
     "treaties_not_party": "",
     "linked_resources": "https://www.wipo.int/wipolex/en/text/490620",
-    "notes": "Promulgation date varies (5 vs 10 April 2006); WCT accession 16 Jan 2006, in force 16 Apr 2006 (WIPO Lex); TRIPS from WTO membership lists; Berne/WPPT not verified; moral rights, digital protection not found",
+    "notes": "Promulgation date varies (5 vs 10 April 2006); WCT accession 16 Jan 2006, in force 16 Apr 2006 (WIPO Lex); TRIPS from WTO membership lists; Berne since 31 Jul 1960 per Commons; WPPT not verified; moral rights, digital protection not found",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-10-17",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
         "url": "https://www.wipo.int/wipolex/en/text/490620",
@@ -34,9 +34,9 @@
         "checked": "2026-10-16"
       },
       "term_of_protection": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Benin.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Benin",
         "confidence": "medium",
-        "checked": "2026-10-16"
+        "checked": "2026-12-24"
       },
       "fair_use_exceptions": {
         "url": "https://ictpolicyafrica.org/en/document/2h0nt7ece2t?page=9",
@@ -49,12 +49,24 @@
         "checked": "2026-10-16"
       },
       "treaties_signatory": {
-        "url": "https://wipo.int/wipolex/en/treaties/ShowResults?code=BJ",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Benin",
         "confidence": "medium",
-        "checked": "2026-10-16"
+        "checked": "2026-12-24"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "notes",
+        "from": "Promulgation date varies (5 vs 10 April 2006); WCT accession 16 Jan 2006, in force 16 Apr 2006 (WIPO Lex); TRIPS from WTO membership lists; Berne/WPPT not verified; moral rights, digital protection not found",
+        "to": "Promulgation date varies (5 vs 10 April 2006); WCT accession 16 Jan 2006, in force 16 Apr 2006 (WIPO Lex); TRIPS from WTO membership lists; Berne since 31 Jul 1960 per Commons; WPPT not verified; moral rights, digital protection not found"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "treaties_signatory",
+        "from": "TRIPS/WCT",
+        "to": "Berne/TRIPS/WCT"
+      },
       {
         "date": "2026-10-17",
         "field": "fair_use_exceptions",

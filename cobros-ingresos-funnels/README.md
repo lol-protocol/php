@@ -729,7 +729,8 @@ src/
                                     la única definición de cartera), CobranzaRepository (por cliente, con los
                                     totales, los alcances y los órdenes), ListadoDeCobranza (ese listado y su CSV),
                                     FlujoDeCajaRepository (por mes de vencimiento), AtrasoHabitual (el de cada
-                                    cliente) y ArmadoDeCubetas (completa los meses)
+                                    cliente) y ArmadoDeCubetas (completa los meses). El porqué de la cartera
+                                    está en [`docs/CARTERA-ABIERTA.md`](docs/CARTERA-ABIERTA.md)
                         Funnel/     FunnelRepository (resumen por etapa, serie mensual, recorrido de un cliente),
                                     ConversionPorDimension (por canal, país, género y edad), CohortesDeConversion e
                                     IngresosPorCanal
