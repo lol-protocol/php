@@ -6,11 +6,13 @@ notes, supplementary test data, and mathematical observations", Color Research &
 Application 30(1), 21-30. VECTORES_SHARMA son pares de su tabla de datos de prueba;
 autoprueba() los comprueba y generar-tabla.py la corre antes de calcular nada.
 """
-import math
+from math import atan2, cos, exp, hypot, pi, radians, sin, sqrt
+
 from colorimetria_vectores import VECTORES_SHARMA
 
 # Blanco de referencia D65 (2°) para pasar de XYZ a CIELAB.
 _BLANCO = (0.95047, 1.0, 1.08883)
+
 
 def hex_a_lab(color):
     """'#RRGGBB' (sRGB) a CIELAB (L, a, b) con iluminante D65."""
@@ -31,49 +33,43 @@ def hex_a_lab(color):
     return 116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)
 
 
+# Las constantes de CIEDE2000, que las notas dan en grados, ya en radianes: la fórmula se calcula más de medio millón de veces.
+_VUELTA = 2 * pi
+_G6, _G25, _G30, _G63, _G275 = (radians(grados) for grados in (6, 25, 30, 63, 275))
+_25_A_LA_7 = 25.0 ** 7
+
+
 def ciede2000(lab1, lab2):
-    """Diferencia de color CIEDE2000 (ΔE00) entre dos colores CIELAB."""
+    """Diferencia de color CIEDE2000 (ΔE00) entre dos colores CIELAB. Los ángulos van en radianes."""
     l1, a1, b1 = lab1
     l2, a2, b2 = lab2
-    c1, c2 = math.hypot(a1, b1), math.hypot(a2, b2)
-    cm7 = ((c1 + c2) / 2) ** 7
-    g = 0.5 * (1 - math.sqrt(cm7 / (cm7 + 25 ** 7)))
+    cm7 = ((hypot(a1, b1) + hypot(a2, b2)) / 2) ** 7
+    g = 0.5 * (1 - sqrt(cm7 / (cm7 + _25_A_LA_7)))
     a1p, a2p = (1 + g) * a1, (1 + g) * a2
-    c1p, c2p = math.hypot(a1p, b1), math.hypot(a2p, b2)
-    h1p = math.degrees(math.atan2(b1, a1p)) % 360 if c1p else 0.0
-    h2p = math.degrees(math.atan2(b2, a2p)) % 360 if c2p else 0.0
+    c1p, c2p = hypot(a1p, b1), hypot(a2p, b2)
+    h1p, h2p = atan2(b1, a1p) % _VUELTA, atan2(b2, a2p) % _VUELTA  # un gris exacto da atan2(0, 0) = 0
 
     dl, dc = l2 - l1, c2p - c1p
-    if c1p * c2p == 0:
-        dh = 0.0
-    else:
-        dh = h2p - h1p
-        if dh > 180:
-            dh -= 360
-        elif dh < -180:
-            dh += 360
-    dh_grande = 2 * math.sqrt(c1p * c2p) * math.sin(math.radians(dh / 2))
-
     lpm, cpm = (l1 + l2) / 2, (c1p + c2p) / 2
     if c1p * c2p == 0:
-        hpm = h1p + h2p
-    elif abs(h1p - h2p) <= 180:
-        hpm = (h1p + h2p) / 2
-    elif h1p + h2p < 360:
-        hpm = (h1p + h2p + 360) / 2
+        dh, hpm = 0.0, h1p + h2p
     else:
-        hpm = (h1p + h2p - 360) / 2
+        dh, hpm = h2p - h1p, (h1p + h2p) / 2
+        if abs(dh) > pi:  # el arco corto pasa por 0°
+            dh += -_VUELTA if dh > 0 else _VUELTA
+            hpm += pi if hpm < pi else -pi
+    dh_grande = 2 * sqrt(c1p * c2p) * sin(dh / 2)
 
-    t = (1 - 0.17 * math.cos(math.radians(hpm - 30)) + 0.24 * math.cos(math.radians(2 * hpm))
-         + 0.32 * math.cos(math.radians(3 * hpm + 6)) - 0.20 * math.cos(math.radians(4 * hpm - 63)))
-    dtheta = 30 * math.exp(-(((hpm - 275) / 25) ** 2))
-    rc = 2 * math.sqrt(cpm ** 7 / (cpm ** 7 + 25 ** 7))
-    sl = 1 + 0.015 * (lpm - 50) ** 2 / math.sqrt(20 + (lpm - 50) ** 2)
+    t = 1 - 0.17 * cos(hpm - _G30) + 0.24 * cos(2 * hpm) + 0.32 * cos(3 * hpm + _G6) - 0.20 * cos(4 * hpm - _G63)
+    dtheta = _G30 * exp(-(((hpm - _G275) / _G25) ** 2))
+    cpm7 = cpm ** 7
+    lpm50 = (lpm - 50) ** 2
+    sl = 1 + 0.015 * lpm50 / sqrt(20 + lpm50)
     sc = 1 + 0.045 * cpm
     sh = 1 + 0.015 * cpm * t
-    rt = -math.sin(math.radians(2 * dtheta)) * rc
+    rt = -sin(2 * dtheta) * 2 * sqrt(cpm7 / (cpm7 + _25_A_LA_7))
     x, y = dc / sc, dh_grande / sh
-    return math.sqrt((dl / sl) ** 2 + x ** 2 + y ** 2 + rt * x * y)
+    return sqrt((dl / sl) ** 2 + x ** 2 + y ** 2 + rt * x * y)
 
 
 def autoprueba():
