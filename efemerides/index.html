@@ -47,6 +47,9 @@
           <label for="sistema">Zodiaco
             <select id="sistema"><option value="tropical">Tropical (el de las estaciones)</option><option value="sideral">Sideral (Lahiri)</option></select>
           </label>
+          <label id="idioma-campo" for="idioma" hidden>Nombres en
+            <select id="idioma"></select>
+          </label>
         </div>
         <p class="ayuda">Sin hora, el Sol y los planetas casi no cambian en un día, pero la Luna recorre unos 13° y puede cambiar de signo: se muestran los dos signos posibles. Colombia es UT −5.</p>
       </fieldset>
@@ -118,7 +121,10 @@
   <script src="js/pagina/lugar.js"></script>
   <script src="js/pagina/calcular.js"></script>
   <script src="js/pagina.js"></script>
+  <script src="../astros-3d/datos/generado/nombres.js"></script>
+  <script src="../astros-3d/js/nucleo/nombres.js"></script>
   <script src="js/interfaz/cielo.js"></script>
+  <script src="js/interfaz/nombres.js"></script>
   <script src="js/interfaz.js"></script>
 </body>
 </html>

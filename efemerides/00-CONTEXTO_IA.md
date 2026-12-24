@@ -19,6 +19,7 @@ Posiciones del Sol, la Luna y los planetas (Mercurio a Neptuno) en una fecha, co
 - `datos/generado/`: `modelo.js` y `vectores.json`, generados con `herramientas/generar.js`. No se editan a mano.
 - `js/nucleo/`: el cálculo (calendarios, tiempo, planetas, Luna, zodiaco, estilo antiguo, movimiento, lunas cercanas, estaciones, ángulos, salida y puesta del Sol). `js/efemerides.js` es la fachada.
 - `js/pagina/`, `js/pagina.js`, `js/interfaz.js`, `js/interfaz/`, `css/pagina.css`: la página.
+- Los nombres en 30 idiomas se cargan de `../astros-3d/` (`datos/generado/nombres.js` y `js/nucleo/nombres.js`); no se copian aquí.
 - JS es la fuente de verdad: genera `vectores.json` y PHP se prueba contra esos vectores y contra Horizons.
 
 ## Decisiones que no se cambian sin preguntar
