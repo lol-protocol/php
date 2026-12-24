@@ -73,21 +73,16 @@ class PhoneDirectoryDatabase:
 
     def find_by_last_name(self, last_name: str) -> List[Dict]:
         """Find entries by last name."""
-        self.cursor.execute('''
-            SELECT * FROM phone_directory
-            WHERE last_names LIKE ?
-            ORDER BY last_names, first_names
-        ''', (f'%{last_name}%',))
-
-        return [self._row_to_dict(row) for row in self.cursor.fetchall()]
+        return self._find('last_names LIKE ?', f'%{last_name}%')
 
     def find_by_country(self, country_code: str) -> List[Dict]:
         """Find entries by country."""
-        self.cursor.execute('''
-            SELECT * FROM phone_directory
-            WHERE country_code = ?
-            ORDER BY last_names, first_names
-        ''', (country_code.upper(),))
+        return self._find('country_code = ?', country_code.upper())
+
+    def _find(self, condition: str, value: str) -> List[Dict]:
+        """The entries that meet the condition (a fixed text of this class, never the user's), by name."""
+        self.cursor.execute(
+            f'SELECT * FROM phone_directory WHERE {condition} ORDER BY last_names, first_names', (value,))
 
         return [self._row_to_dict(row) for row in self.cursor.fetchall()]
 
