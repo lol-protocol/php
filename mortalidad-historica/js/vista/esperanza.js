@@ -4,7 +4,7 @@
 
   M.vistaEsperanza = function (ctx) {
     var m = ctx.m, T = ctx.T, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, llenar = ctx.llenar,
-        escuchar = ctx.escuchar, vacio = ctx.vacio, tablaDe = ctx.tablaDe, llenarPaises = ctx.llenarPaises, grafico = ctx.grafico,
+        activar = ctx.activar, vacio = ctx.vacio, tablaDe = ctx.tablaDe, llenarPaises = ctx.llenarPaises, grafico = ctx.grafico,
         leyenda = ctx.leyenda;
     function seccionEsperanza() {
       llenarPaises('esp-pais', '(elige un país)');
@@ -58,8 +58,7 @@
         tabla.appendChild(tablaDe(['Década', ['Al nacer', 'num'], ['Restante a los 5', 'num'], ['a los 15', 'num'], ['a los 30', 'num'], ['a los 45', 'num'], ['a los 60', 'num'], ['Llega a los 5', 'num'], 'Calidad'],
           cuerpo, {}, 'Esperanza de vida restante por década y edad'));
       }
-      escuchar(['esp-pais', 'esp-sexo', 'esp-bandas'], 'change', esperanza);
-      esperanza();
+      activar(['esp-pais', 'esp-sexo', 'esp-bandas'], 'change', esperanza);
     }
 
     seccionEsperanza();

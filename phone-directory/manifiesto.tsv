@@ -4,7 +4,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	54	48	Markdown			no	no		n/a	📄
 00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	190	155	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	197	161	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	60	48	Markdown			no	no	📋🔴🟠🧹🟡✅	n/a	📄🔣
 README.md	Phone Directory Parser for Genealogical Records	614	462	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	97	75	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -54,6 +54,7 @@ ports/python/phone_directory_parser/phone_pattern.py	"PhonePattern: finds the ph
 ports/python/phone_directory_parser/street_rules.py	"StreetFallback and StreetRules: street words by language (the word lists are generated from data/palabras.json)."""""""	136	110	Python		80	sí	no		sí	💬🧪📏
 ports/python/test_evaluation_set.py	Runs the PHP parser's evaluation set (../../tests/fixtures/parser-evaluation.json) through this port.	68	48	Python		85	no	no		es prueba	🧪
 ports/python/test_phone_directory_parser.py	(auto) define PersonNameTest, test_comma_format_puts_surname_before_the_comma, test_last_word_is_the_surname_by_default, test_spanish_takes_two_surnames y más	223	153	Python		80	sí	no		es prueba	💬🧪📏
+src/PhoneDirectory/CatalogSummary.php	Lo que el catálogo cuenta de sí mismo: sus estadísticas y las listas de países y años. Lo usa PhoneDirectoryCatalog,	62	36	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/Application.php	El despachador de `phonedir`: elige el comando y convierte sus errores en «Error: …» con código 1.	46	34	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/CatalogCommand.php	phonedir catalog list|show: el catálogo de guías históricas.	53	40	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/CliError.php	Un error que el usuario del CLI puede corregir: se muestra como «Error: …» y sale con código 1.	8	4	PHP	PHP >=8.1	65	sí	no		no	💬📏
@@ -138,7 +139,8 @@ src/PhoneDirectory/Parser/ParseResults.php	Lo que los dos parsers guardan de lo 
 src/PhoneDirectory/Parser/ParserEvaluation.php	Runs MultiLanguagePhoneDirectoryParser over a fixed set of hand-checked cases	125	81	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/ParserSource.php	Lo que comparten los dos parsers: el país y el directorio de origen, la fábrica desde el catálogo y	41	27	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Parser/PhoneDirectoryParser.php	(auto) define PhoneDirectoryParser	30	18	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
-src/PhoneDirectory/Parser/PhonePattern.php	Phone formats recognized across both parsers: standard digit groups (555-123-4567, 5551234567) and the	147	83	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/PhoneDirectory/Parser/PhoneFormats.php	Los formatos de teléfono propios de cada idioma, que PhonePattern::regexFor() suma a los formatos base. Solo datos:	26	14	PHP	PHP >=8.1	65	sí	no		no	💬📏
+src/PhoneDirectory/Parser/PhonePattern.php	Phone formats recognized across both parsers: standard digit groups (555-123-4567, 5551234567) and the	131	73	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/PhpWordLists.php	The text of the generated word-list regions in the PHP parser, from the lists of data/palabras.json	56	37	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/PythonWordLists.php	The text of the generated word-list regions in the Python parser, from the lists of data/palabras.json	55	36	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/RecordFinalizer.php	Turns one raw record (name, phone, street, type) into a natural person or a business, or into the	116	68	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -149,7 +151,7 @@ src/PhoneDirectory/Parser/SingleLineEntrySplitter.php	"Splits a single ""NAME ..
 src/PhoneDirectory/Parser/StreetFallback.php	"Recognizes a street that has no street-type word (""9 Wexford Close"", ""8 Clos Saint-Éloi""): the whole line"	57	25	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/PhoneDirectory/Parser/StreetRules.php	What counts as a street, per language, for both parsers (PhoneDirectoryParser reads English).	157	94	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/WordListSync.php	Keeps the word lists of the three parsers (PHP, Python, Java) equal by writing them all from one file,	107	59	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/PhoneDirectory/PhoneDirectoryCatalog.php	title: string,	155	86	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/PhoneDirectory/PhoneDirectoryCatalog.php	title: string,	107	55	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/PhoneDirectoryDatabaseInterface.php	The database of natural persons. The calls every directory database has (connect, insertBatch,	53	11	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/PhoneDirectoryPDODatabase.php	Este nombre sigue funcionando como alias para no romper a quien lo use; usa el nuevo.	13	3	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/PhoneDirectory/Privacy.php	What a reader may see of the people in a directory who may still be alive.	135	60	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
@@ -157,7 +159,8 @@ src/PhoneDirectory/PrivacyCatalog.php	Lo que Privacy sabe de las guías del cat�
 src/PhoneDirectory/PrivacyFilters.php	Filtrar lo que quien lee puede ver: una entrada, una lista de entradas o una lista de empresas, para Privacy.	57	28	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/RecordLink.php	(auto) define RecordLink	17	12	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/RecordLinker.php	Proposes which entries in different directories are probably the same person.	134	90	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/PhoneDirectory/SqlDialect.php	The SQL that differs between SQLite, MySQL/MariaDB and PostgreSQL.	132	90	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/SchemaBuilding.php	Crear la tabla y sus índices, y completar una tabla vieja con las columnas que le faltan. Lo usa SqlDialect, que	84	55	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/SqlDialect.php	The SQL that differs between SQLite, MySQL/MariaDB and PostgreSQL.	64	41	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/SurnameKeys.php	Phonetic keys for finding spelling variants of a surname.	63	42	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/TextFolding.php	(auto) define TextFolding	72	46	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Utf8.php	Checks on the encoding of the text the parsers and the databases read.	29	17	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
