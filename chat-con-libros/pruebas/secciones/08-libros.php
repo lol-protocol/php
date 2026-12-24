@@ -262,6 +262,13 @@ foreach (['es' => '', 'fr' => '-fr', 'pt' => '-pt', 'it' => '-it', 'de' => '-de'
     comprobar("un .txt en Windows-1252 ($codigo) no se confunde con uno ruso, chino o japonés", Codificacion::detectar($viejo) === 'Windows-1252');
 }
 comprobar('unos pocos signos seguidos no son otra escritura', Codificacion::detectar("\x97\xBFQu\xE9 \xAB\x85\xBB, \xC9l?") === 'Windows-1252' && Codificacion::detectar('') === 'Windows-1252');
+$sano = str_repeat('El niño soñó. ', 10);
+comprobar('un byte dañado no estropea un .txt en UTF-8, ni que esté cortado al final', Normalizador::aUtf8($sano . "a\xE9\xE9 b\xC3") === $sano . "a\u{FFFD} b\u{FFFD}");
+comprobar('un .txt en UTF-16 sin marca se lee igual, y un nulo suelto no lo confunde', Normalizador::aUtf8(mb_convert_encoding('Привет, мир. El año', 'UTF-16LE', 'UTF-8')) === 'Привет, мир. El año'
+    && Normalizador::aUtf8(mb_convert_encoding($original, 'UTF-16BE', 'UTF-8')) === $original && Normalizador::aUtf8($original . "\0") === $original . "\0");
+if (trim((string) shell_exec(escapeshellarg(PHP_BINARY) . ' -n -r "echo (int) extension_loaded(\'mbstring\');"')) === '0') {
+    comprobar('sin mbstring, el chat dice qué instalar en vez de fallar', str_starts_with((string) shell_exec(escapeshellarg(PHP_BINARY) . ' -n ' . escapeshellarg("$raiz/bin/chat.php") . ' 2>&1'), 'Falta la extensión mbstring'));
+}
 comprobar('Normalizador::aUtf8 no convierte dos veces un UTF-8 válido', Normalizador::aUtf8('año señor') === 'año señor' && Normalizador::aUtf8('') === '');
 file_put_contents("$tmp3/sin.tsv", mb_convert_encoding("épocas, tiempos\n", 'Windows-1252', 'UTF-8'));
 comprobar('un archivo de sinónimos en Windows-1252 también se lee', Sinonimos::desdeArchivos("$tmp3/sin.tsv")->expandir(['epoca']) === ['epoca', 'tiempo']);

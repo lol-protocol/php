@@ -35,6 +35,16 @@ final class TextoPlano
         foreach (Lineas::de($texto) as $linea) {
             $l = Lineas::recortar($linea);
 
+            $marca = self::marcaDeGutenberg($l);
+            if ($marca === 'END') {
+                break; // lo que sigue es la licencia
+            }
+            if ($marca === 'START') {
+                // Lo de antes es el encabezado: de él solo valen el título, el autor y el idioma, ya leídos.
+                [$pasajes, $capitulo, $parrafo, $vistos] = [[], '', [], []];
+                continue;
+            }
+
             if ($l === '') {
                 self::cerrarParrafo($parrafo, $pasajes, $capitulo);
             } elseif (($meta = self::metadato($l, $etiquetas)) !== null) {
@@ -54,6 +64,12 @@ final class TextoPlano
         self::cerrarParrafo($parrafo, $pasajes, $capitulo);
 
         return Libro::armar($titulo, $autor, $pasajes, $codigo);
+    }
+
+    /** «START» o «END» si la línea es una de las que encierran el texto en un .txt de Project Gutenberg; null si no. */
+    private static function marcaDeGutenberg(string $linea): ?string
+    {
+        return preg_match('/^\*{3}\s*(START|END) OF (?:THE|THIS) PROJECT GUTENBERG EBOOK/i', $linea, $m) === 1 ? strtoupper($m[1]) : null;
     }
 
     /**

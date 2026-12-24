@@ -15,6 +15,9 @@ final class TextoPlano {
     private static final Pattern METADATO = Pattern.compile("^([^:：]{1,30}?)\\s*[:：]\\s*(.*)\\z", Pattern.UNICODE_CHARACTER_CLASS | Pattern.DOTALL);
     private static final Pattern CARACTER_DESPUES_DE_CAPITULO = Pattern.compile("^[\\s\\d:：]$", Pattern.UNICODE_CHARACTER_CLASS);
 
+    /** Las líneas que encierran el texto en un .txt de Project Gutenberg. */
+    private static final Pattern MARCA_DE_GUTENBERG = Pattern.compile("^\\*{3}\\s*(START|END) OF (?:THE|THIS) PROJECT GUTENBERG EBOOK", Pattern.CASE_INSENSITIVE);
+
     /** Las marcas de Aozora Bunko (ver TextoPlano::sinFurigana). */
     private static final Pattern NOTA_DE_AOZORA = Pattern.compile("［＃[^］\\n]*］");
     private static final Pattern FURIGANA_MARCADA = Pattern.compile("｜([^《》｜\\n]+)《[^》\\n]+》");
@@ -68,6 +71,19 @@ final class TextoPlano {
 
         for (String linea : Lineas.de(texto)) {
             String l = Lineas.recortar(linea);
+
+            Matcher marca = MARCA_DE_GUTENBERG.matcher(l);
+            if (marca.find()) {
+                if (marca.group(1).equalsIgnoreCase("END")) {
+                    break; // lo que sigue es la licencia
+                }
+                // Lo de antes es el encabezado: de él solo valen el título, el autor y el idioma, ya leídos.
+                pasajes.clear();
+                capitulo = "";
+                parrafo.clear();
+                vistos.clear();
+                continue;
+            }
 
             if (l.isEmpty()) {
                 cerrarParrafo(parrafo, pasajes, capitulo);

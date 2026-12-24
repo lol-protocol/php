@@ -154,3 +154,13 @@ Nueve EPUB de Project Gutenberg (en, es, fr, de, zh, ja), que no se guardan en e
 ## Libros viejos que no están en UTF-8
 - ✅ `src/Texto/Codificacion.php` y su port · un `.txt` en Windows-1251, KOI8-R, CP866 (ruso), GB18030, Big5 (chino), Shift_JIS o EUC-JP (japonés) se reconoce por las letras que más se repiten; antes se leía como Windows-1252 y salía basura. Probado con nueve libros reales en cada una de sus codificaciones; los de lenguas latinas siguen igual.
 - ✅ `TextoPlano` (PHP y Java) · los ideogramas de la furigana van por rango: `\p{Han}` incluye signos como «《» en las versiones nuevas de PCRE y en Java no.
+
+## Revisión con entradas dañadas y raras
+- ✅ C1 · `src/Texto/Codificacion.php`, `Normalizador.php` y sus ports · unos pocos bytes dañados, o un archivo cortado, ya no estropean un `.txt` en UTF-8.
+- ✅ C2 · `src/cargar.php`, `00-LEEME.md`, `README.md` · sin `mbstring` se dice qué instalar; pasos para activarla en Windows.
+- ✅ C3 · `src/Libros/XhtmlAPasajes.php` · los capítulos de un EPUB en UTF-16, Windows-1251 u otra codificación declarada se leen bien, y un `<meta charset>` equivocado no los estropea.
+- ✅ C4 · `despliegue/desplegar-vps.sh` · `VPS_RUTA` no admite `..` ni `$`.
+- ✅ C5 · `src/Libros/TextoPlano.php` y su port · un `.txt` de Project Gutenberg sin preparar se lee sin encabezado ni licencia.
+- ✅ C6 · `src/Texto/Codificacion.php` y su port · un `.txt` en UTF-16 sin marca inicial se reconoce.
+- ✅ C7 · `README.md` · el port pide Java 16, no 17.
+- ✅ D1 a D4 · `00-LEEME.md`, `00-CONTEXTO_IA.md` y `02-PENDIENTES.md` al día; `desplegar-vps.sh`, con C4.
