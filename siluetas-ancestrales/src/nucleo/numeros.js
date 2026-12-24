@@ -3,6 +3,19 @@
 export const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 
+/**
+ * Valor de una tabla de puntos a la altura `v`, interpolando entre los dos vecinos; fuera de la tabla, el del extremo.
+ * `de` y `a`: en qué posición del punto está lo que se busca y lo que se devuelve.
+ */
+export function interpolar(puntos, v, de = 0, a = 1) {
+  if (v <= puntos[0][de]) return puntos[0][a];
+  for (let i = 1; i < puntos.length; i++) {
+    const p = puntos[i - 1], q = puntos[i];
+    if (v <= q[de]) return lerp(p[a], q[a], (v - p[de]) / (q[de] - p[de]));
+  }
+  return puntos[puntos.length - 1][a];
+}
+
 /** Redondea a `d` decimales, sin dejar -0. */
 export const redondear = (v, d = 1) => Math.round(v * 10 ** d) / 10 ** d + 0;
 
