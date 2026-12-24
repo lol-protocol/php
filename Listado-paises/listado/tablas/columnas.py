@@ -22,9 +22,11 @@ COLUMNAS_NIVELES = ["lengua", "codigos", "palabras_anotadas", "treebanks_ud", "p
 
 TIPOS = ("estado", "territorio", "entidad disputada")
 
-NUMERICAS_PAISES = ["poblacion_millones", "poblacion_historica_acumulada", "idh",
-                    "pib_per_capita_usd", "pib_per_capita_ppa_usd", "alfabetizacion_adultos",
-                    "usuarios_internet", "emigrantes_pct", "democracia_eiu", "corrupcion_cpi"]
+# Columnas numéricas de paises.csv, con la clave corta que usa el JavaScript de la vista.
+NUMERICAS_PAISES = {
+    "poblacion_millones": "pob", "poblacion_historica_acumulada": "nac", "idh": "idh", "pib_per_capita_usd": "pib",
+    "pib_per_capita_ppa_usd": "ppa", "alfabetizacion_adultos": "alf", "usuarios_internet": "net",
+    "emigrantes_pct": "emi", "democracia_eiu": "eiu", "corrupcion_cpi": "cpi"}
 
 ESCALA = {"1", "2", "3", "4", "5"}  # los valores de los índices IG, IO, IL, IP e IP local
 

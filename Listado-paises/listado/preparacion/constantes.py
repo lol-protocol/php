@@ -19,6 +19,7 @@ POBLACION_POBLAMIENTO = 100_000  # ver empieza_poblado
 # Deshabitados hasta poco antes del primer año de OWID, aunque la serie empiece en 1800 (Seychelles, 1770).
 SIN_GENTE_ANTES = {"SC"}
 
+# @deprecated desde diciembre de 2026, con empalmar (listado/preparacion/serie.py).
 EMPALME_MAXIMO = 1.5  # Clio-Infra se descarta si difiere más que esto (o su inversa) en el empalme
 
 REGION_HYDE = {"África": "Africa", "Asia": "Asia", "Europa": "Europe", "Oceanía": "Oceania"}

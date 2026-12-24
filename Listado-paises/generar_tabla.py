@@ -13,10 +13,9 @@ Etiquetador POS (paises_pos.csv): prioridad = IL x IP local;  excluido si IP loc
 Topes por datos: IL no puede superar el de su alfabetización (TOPES_IL), ni IO el de sus usuarios
 de internet (TOPE_IO_INTERNET).
 """
-import argparse
 import sys
 
-from listado.comun import texto_csv
+from listado.comun import analizador, texto_csv
 from listado.rutas import RUTAS
 from listado.sugerencias.desvios import desvios_por_pais
 from listado.sugerencias.informe import sugerencias_md
@@ -89,6 +88,6 @@ def main(comprobar=False, rutas=RUTAS):
 
 if __name__ == "__main__":
     # argparse y no «in sys.argv»: con un argumento mal escrito (--comprobr) se reescribía todo sin avisar.
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = analizador(__doc__)
     ap.add_argument("--comprobar", action="store_true", help="falla si las salidas no están al día; no escribe")
     main(comprobar=ap.parse_args().comprobar)

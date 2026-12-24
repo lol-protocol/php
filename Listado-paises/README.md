@@ -406,9 +406,6 @@ de Our World in Data, y las demás fuentes solo cubren los años anteriores a su
 - **Los demás que empiezan tarde** (17 micro-estados y territorios desde 1800, Irlanda y Curazao
   desde 1950, y Sudán del Sur, con 859 000 personas en 1600) se completan hacia atrás:
   - **Maddison 2020:** sus puntos anteriores (años 1, 1000, 1500, 1600, 1700, 1820…), si los hay.
-  - **Clio-Infra (2016):** puntos cada 50 años desde 1500, empalmados: se escalan para coincidir
-    con la fuente de arriba en su primer año, y se descartan si difieren más de un 50 %. Con la
-    serie de Our World in Data ya no aporta en ningún país.
   - **Antes del primer año conocido:** la población de la región del país según HYDE (seis
     regiones), multiplicada por la cuota del país en esa región en su primer año conocido. Supone
     que esa cuota fue constante hacia atrás.
@@ -520,21 +517,23 @@ Banco Mundial. `ourworldindata.org`, `www.prb.org` y `api.worldbank.org` se habi
 - [`owid/co2-data`](https://github.com/owid/co2-data), commit `382ee6c` (2 de junio de 2026),
   archivo `owid-co2-data.csv`: población por país hasta 2024.
 - [`owid/owid-datasets`](https://github.com/owid/owid-datasets), commit `6155d4c` (14 de abril de
-  2025): *Maddison Project Database 2020*, *Global Population by Region (HYDE 2016 & UN 2017)* y
-  *Population (Clio-infra (2016)), with Island of Ireland (Rep. + Northern)*.
+  2025): *Maddison Project Database 2020* y *Global Population by Region (HYDE 2016 & UN 2017)*.
 - [`open-numbers/ddf--gapminder--systema_globalis`](https://github.com/open-numbers/ddf--gapminder--systema_globalis),
   commit `ee19060` (7 de mayo de 2026): tasa bruta de natalidad por país de 1800 a 2015
   (`crude_birth_rate_births_per_1000_population`) e IDH del PNUD de 1990 a 2023
   (`hdi_human_development_index`), alfabetización de adultos de la UNESCO
   (`literacy_rate_adult_total_percent_of_people_ages_15_and_above`), usuarios de internet del
-  Banco Mundial (`internet_users`) y población histórica (`total_population_with_projections`, solo
-  para la serie larga de Jersey y Reunión).
+  Banco Mundial (`internet_users`).
 - [`open-numbers/ddf--gapminder--fasttrack`](https://github.com/open-numbers/ddf--gapminder--fasttrack),
   commit `dee8978` (15 de octubre de 2026): fecundidad por país de 1800 a 2100
   (`children_per_woman_total_fertility`), PIB per cápita PPA en dólares internacionales de 2021
   (`gdp_pcap`, versión 32, basado en el Banco Mundial), emigrantes por país de origen
   (`emigrant_n`, de la ONU), estatus de libertad de Freedom House (`freedstatus_fh`), índice de
   democracia de la EIU (`demox_eiu`).
+- **Retiradas en diciembre de 2026:** la población de Clio-Infra (2016, de `owid/owid-datasets`) y la de Gapminder
+  (`total_population_with_projections`). Con la serie histórica de Our World in Data ya no cambiaban ningún dato, así
+  que no se bajan. `preparar_datos.py` las acepta todavía como argumentos opcionales; sus URL están en
+  `FUENTES_RETIRADAS` de `listado/descarga/catalogo.py`.
 - [`datasets/world-development-indicators`](https://github.com/datasets/world-development-indicators),
   commit `4ebec5a` (1 de julio de 2026), archivo `indicators/ny.gdp.pcap.cd/data.csv`: PIB per
   cápita en dólares corrientes del Banco Mundial (`NY.GDP.PCAP.CD`), hasta 2025.
@@ -562,7 +561,7 @@ Para los recursos de las lenguas y el mapa:
   Natural Earth (dominio público), escala 1:50 millones.
 
 **Para reproducir todo de una vez:** `python3 descargar_fuentes.py --destino /tmp/fuentes --rehacer`
-baja las 436 fuentes (unos 35 MB) desde sus commits fijos, compara cada una (salvo la de la API del Banco Mundial) con su SHA-256 en
+baja las 434 fuentes (unos 35 MB) desde sus commits fijos, compara cada una (salvo la de la API del Banco Mundial) con su SHA-256 en
 `fuentes.sha256` y corre todos los scripts. Si las fuentes no cambiaron, el proyecto queda
 idéntico. El job `reproducir` de `pruebas-listado-paises.yml` lo hace en la CI cuando se lanza a
 mano (*Run workflow*) y el día 3 de cada mes, y falla si algún archivo cambia; la corrida mensual, si falla, abre un issue (uno solo mientras siga abierto) con el enlace y los pasos para rehacer el manifiesto. Como el grapher de

@@ -3,9 +3,9 @@ import unicodedata
 
 from listado.comun import filas_csv
 from listado.niveles import lenguas_de
-from listado.rutas import RUTAS
 from listado.sugerencias.desvios import desvios_por_pais
 from listado.tablas.escenarios import ESCENARIOS_GEN, ESCENARIOS_POS
+from pruebas.ayudas import RUTAS, por_clave
 
 
 def plano(texto):
@@ -14,9 +14,9 @@ def plano(texto):
 
 def esperados():
     """Lo que la página debería mostrar, calculado desde los CSV."""
-    paises = {f["codigo"]: f for f in filas_csv(RUTAS.paises)}
-    pos = {f["codigo"]: f for f in filas_csv(RUTAS.paises_pos)}
-    niveles = {f["lengua"]: f for f in filas_csv(RUTAS.niveles_lenguas)}
+    paises = por_clave(RUTAS.paises)
+    pos = por_clave(RUTAS.paises_pos)
+    niveles = por_clave(RUTAS.niveles_lenguas, "lengua")
     registros = []
     for c, f in paises.items():
         p = pos[c]

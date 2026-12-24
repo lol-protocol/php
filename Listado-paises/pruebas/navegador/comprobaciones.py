@@ -6,7 +6,7 @@ from pruebas.navegador.esperados import plano
 def comprobar_carga(pagina, v, e, exigir):
     """La tabla completa, el mapa dibujado, el resumen y las regiones."""
     exigir(pagina.locator("main #tabla").count() == 1, "la tabla no está dentro de <main>")
-    titulos = pagina.locator("#tabla thead button").all_text_contents()
+    titulos = v.titulos()
     exigir("Democracia (EIU)" in titulos, f"la democracia solo se ve en el mapa: {titulos}")
     total = e["total"]
     exigir(v.filas() == total, f"la tabla tiene {v.filas()} filas, se esperaban {total}")
@@ -21,7 +21,7 @@ def comprobar_carga(pagina, v, e, exigir):
 
 def comprobar_cifras(pagina, v, e, exigir):
     """La población con los mismos decimales que paises.csv, y ningún país con 0 nacidos."""
-    titulos = pagina.locator("#tabla thead button").all_text_contents()
+    titulos = v.titulos()
     columna = {t.split(" ")[0]: i for i, t in enumerate(titulos)}
     codigos = v.codigos()
     vista = {c: t.replace(".", "").replace(",", ".") for c, t in zip(codigos, v.columna(columna["Población"]))}
@@ -49,7 +49,7 @@ def comprobar_orden(pagina, v, e, exigir):
     exigir(foco == "idh", f"tras ordenar con el teclado, el foco queda en {foco}")
     # Libertad: por su escala, no por el alfabeto; los países sin dato, al final.
     pagina.click('#tabla thead button[data-clave="fh"]')
-    columna = pagina.locator("#tabla thead button").all_text_contents().index("Libertad (FH)")
+    columna = v.titulos().index("Libertad (FH)")
     estatus = list(dict.fromkeys(v.columna(columna)))
     escala = sorted(PUNTAJE_LIBERTAD, key=PUNTAJE_LIBERTAD.get, reverse=True)
     exigir(estatus == [*escala, "—"], f"orden por libertad: {estatus}")
@@ -103,7 +103,7 @@ def comprobar_escenarios(pagina, v, e, exigir):
         exigir(avisos == desvios, f"[{modo}] hay {avisos} marcas «≠ datos», se esperaban {desvios}")
         v.marcar("#solo-desvios", False)
     v.modo("pos")
-    titulos = pagina.eval_on_selector_all("#tabla thead button", "bs => bs.map(b => b.textContent)")
+    titulos = v.titulos()
     exigir("Lengua local" in titulos, f"el modo POS no muestra la lengua local: {titulos}")
 
 
