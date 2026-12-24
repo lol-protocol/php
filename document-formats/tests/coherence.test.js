@@ -231,6 +231,24 @@ test('country_compatibility_guide.csv: the primary format of every country is a 
     });
 });
 
+test('country_compatibility_guide.csv and countries_200_complete.csv agree on the paper and the measurement system', () => {
+    const ALIASES = { USA: 'US', UK: 'GB', UAE: 'AE' }; // as in tools/import_database.php
+    const countries = rows('countries/countries_200_complete.csv');
+    for (const guide of rows('countries/country_compatibility_guide.csv')) {
+        const country = countries.find(c => c.country_code === ALIASES[guide.country] || c.country_name === guide.country);
+        assert.ok(country, `${guide.country} is not in countries_200_complete.csv`);
+        const paper = guide.primary_format.split('/')[0].replace(/ \(.*\)$/, '');
+        assert.deepEqual([paper, guide.measurement_system], [country.primary_format, country.measurement_system], guide.country);
+    }
+});
+
+test('countries_200_complete.csv: the countries where Unicode CLDR says US Letter do not say A4', () => {
+    // paperSize of CLDR 49. The Philippines is left out: its government moved to A4, and the row says it mixes both.
+    const LETTER = ['BZ', 'CA', 'CL', 'CO', 'CR', 'GT', 'MX', 'NI', 'PA', 'PR', 'SV', 'US', 'VE'];
+    const paper = Object.fromEntries(rows('countries/countries_200_complete.csv').map(c => [c.country_code, c.primary_format]));
+    for (const code of LETTER) assert.match(paper[code], /^(Letter|Carta)$/, code);
+});
+
 test('the tagline of every language gives the country count the data has', () => {
     const countries = rows('countries/countries_200_complete.csv').length;
     for (const file of fs.readdirSync(path.join(ROOT, 'app/translations'))) {

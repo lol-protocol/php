@@ -1,10 +1,10 @@
 country_code,country_name,primary_format,measurement_system,region,primary_language,iso_3166_alpha3,currency,notes
 US,United States,Letter,Imperial,Americas,English,USA,USD,Uses Letter and Legal standards
 MX,Mexico,Carta,Metric,Americas,Spanish,MEX,MXN,Mixed metric and imperial
-CA,Canada,Letter,Imperial,Americas,English,CAN,CAD,Follows USA standards primarily
-BR,Brazil,Carta,Metric,Americas,Portuguese,BRA,BRL,Adopting ISO increasingly
+CA,Canada,Letter,Metric,Americas,English,CAN,CAD,USA paper sizes and metric units
+BR,Brazil,A4,Metric,Americas,Portuguese,BRA,BRL,ISO 216 standard; Carta still in use
 AR,Argentina,A4,Metric,Americas,Spanish,ARG,ARS,ISO 216 standard
-CL,Chile,A4,Metric,Americas,Spanish,CHL,CLP,ISO 216 standard
+CL,Chile,Carta,Metric,Americas,Spanish,CHL,CLP,Mixed standards
 CO,Colombia,Carta,Metric,Americas,Spanish,COL,COP,Mixed standards
 PE,Peru,A4,Metric,Americas,Spanish,PER,PEN,ISO 216 standard
 VE,Venezuela,Carta,Metric,Americas,Spanish,VEN,VES,Mixed standards
@@ -42,7 +42,7 @@ CN,China,16K,Metric,Asia-Pacific,Chinese,CHN,CNY,Traditional and ISO mixed
 IN,India,A4,Metric,Asia-Pacific,Hindi,IND,INR,ISO 216 standard
 TH,Thailand,A4,Metric,Asia-Pacific,Thai,THA,THB,ISO 216 standard
 VN,Vietnam,A4,Metric,Asia-Pacific,Vietnamese,VNM,VND,ISO 216 standard
-PH,Philippines,A4,Mixed,Asia-Pacific,English,PHL,PHP,Mixed USA and ISO
+PH,Philippines,A4,Metric,Asia-Pacific,English,PHL,PHP,Mixed USA and ISO
 SG,Singapore,A4,Metric,Asia-Pacific,English,SGP,SGD,ISO 216 standard
 HK,Hong Kong,A4,Metric,Asia-Pacific,Chinese,HKG,HKD,ISO 216 standard
 MY,Malaysia,A4,Metric,Asia-Pacific,Malay,MYS,MYR,ISO 216 standard
@@ -85,7 +85,7 @@ ZM,Zambia,A4,Metric,Africa,English,ZMB,ZMW,ISO 216 standard
 ZW,Zimbabwe,A4,Metric,Africa,English,ZWE,ZWG,ISO 216 standard
 BW,Botswana,A4,Metric,Africa,English,BWA,BWP,ISO 216 standard
 NA,Namibia,A4,Metric,Africa,English,NAM,NAD,ISO 216 standard
-AU,Australia,A4,Metric,Oceania,English,AUS,AUD,Uses both metric and imperial
+AU,Australia,A4,Metric,Oceania,English,AUS,AUD,ISO 216 standard
 NZ,New Zealand,A4,Metric,Oceania,English,NZL,NZD,ISO 216 standard
 FJ,Fiji,A4,Metric,Oceania,English,FJI,FJD,ISO 216 standard
 PG,Papua New Guinea,A4,Metric,Oceania,English,PNG,PGK,ISO 216 standard
@@ -108,12 +108,12 @@ TT,Trinidad and Tobago,A4,Metric,Americas,English,TTO,TTD,ISO 216 standard
 CU,Cuba,A4,Metric,Americas,Spanish,CUB,CUP,ISO 216 standard
 DO,Dominican Republic,A4,Metric,Americas,Spanish,DOM,DOP,ISO 216 standard
 HT,Haiti,A4,Metric,Americas,French,HTI,HTG,ISO 216 standard
-PA,Panama,A4,Metric,Americas,Spanish,PAN,PAB,ISO 216 standard
-CR,Costa Rica,A4,Metric,Americas,Spanish,CRI,CRC,ISO 216 standard
-NI,Nicaragua,A4,Metric,Americas,Spanish,NIC,NIO,ISO 216 standard
+PA,Panama,Carta,Metric,Americas,Spanish,PAN,PAB,Mixed standards
+CR,Costa Rica,Carta,Metric,Americas,Spanish,CRI,CRC,Mixed standards
+NI,Nicaragua,Carta,Metric,Americas,Spanish,NIC,NIO,Mixed standards
 HN,Honduras,A4,Metric,Americas,Spanish,HND,HNL,ISO 216 standard
-SV,El Salvador,A4,Metric,Americas,Spanish,SLV,USD,ISO 216 standard
-GT,Guatemala,A4,Metric,Americas,Spanish,GTM,GTQ,ISO 216 standard
+SV,El Salvador,Carta,Metric,Americas,Spanish,SLV,USD,Mixed standards
+GT,Guatemala,Carta,Metric,Americas,Spanish,GTM,GTQ,Mixed standards
 BZ,Belize,Letter,Imperial,Americas,English,BLZ,BZD,Uses USA standards
 GP,Guadeloupe,A4,Metric,Americas,French,GLP,EUR,ISO 216 standard
 MQ,Martinique,A4,Metric,Americas,French,MTQ,EUR,ISO 216 standard
@@ -195,7 +195,7 @@ FK,Falkland Islands,A4,Metric,Americas,English,FLK,FKP,ISO 216 standard
 JE,Jersey,A4,Metric,Europe,English,JEY,GBP,ISO 216 standard
 GG,Guernsey,A4,Metric,Europe,English,GGY,GBP,ISO 216 standard
 IM,Isle of Man,A4,Metric,Europe,English,IMN,GBP,ISO 216 standard
-BV,Bouvet Island,A4,Metric,Oceania,Norwegian,BVT,NOK,ISO 216 standard
+BV,Bouvet Island,A4,Metric,Americas,Norwegian,BVT,NOK,ISO 216 standard
 AL,Albania,A4,Metric,Europe,Albanian,ALB,ALL,ISO 216 standard
 BB,Barbados,A4,Metric,Americas,English,BRB,BBD,ISO 216 standard
 BA,Bosnia and Herzegovina,A4,Metric,Europe,Bosnian,BIH,BAM,ISO 216 standard
