@@ -7,15 +7,8 @@ namespace ParsingFbInMas;
 /** Memorial de Find a Grave. Lee los microdatos de schema.org: ver «Fuentes de personas fallecidas» en el README. */
 final class FindAGrave extends Analizador
 {
-    public function red(): string
-    {
-        return 'findagrave';
-    }
-
-    public function dominios(): array
-    {
-        return ['findagrave.com'];
-    }
+    public const string RED = 'findagrave';
+    public const array DOMINIOS = ['findagrave.com'];
 
     protected function extraer(array $d, ?string $url): array
     {

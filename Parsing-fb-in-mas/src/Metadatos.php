@@ -16,11 +16,13 @@ use DOMXPath;
  *
  * Del JSON-LD devuelve una lista blanca de campos. El correo y el teléfono, aunque
  * vengan, no salen de aquí.
+ *
+ * @phpstan-type Pagina array{meta: array<string, string>, canonica: ?string, titulo: ?string, persona: ?array<string, string>}
  */
 final class Metadatos
 {
     /**
-     * @return array{meta: array<string, string>, canonica: ?string, titulo: ?string, persona: ?array<string, string>}
+     * @return Pagina
      */
     public static function leer(string $html): array
     {

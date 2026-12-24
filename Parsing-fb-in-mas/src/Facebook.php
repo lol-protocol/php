@@ -6,25 +6,10 @@ namespace ParsingFbInMas;
 
 final class Facebook extends Analizador
 {
-    public function red(): string
-    {
-        return 'facebook';
-    }
-
-    public function dominios(): array
-    {
-        return ['facebook.com', 'fb.com'];
-    }
-
-    protected function reservados(): array
-    {
-        return ['people', 'pages', 'p', 'groups', 'events', 'watch', 'marketplace', 'photo', 'photos', 'reel', 'reels', 'share', 'sharer', 'login', 'hashtag', 'story.php', 'permalink.php', 'stories', 'gaming', 'public'];
-    }
-
-    protected function patronesDePublicacion(): array
-    {
-        return ['^/[^/]+/(posts|videos|photos)/[^/]+', '^/groups/[^/]+/(posts|permalink)/', '^/(reel|reels|watch|permalink|story)(/|$)', '/(permalink|photo|story)\\.php$'];
-    }
+    public const string RED = 'facebook';
+    public const array DOMINIOS = ['facebook.com', 'fb.com'];
+    protected const array RESERVADOS = ['people', 'pages', 'p', 'groups', 'events', 'watch', 'marketplace', 'photo', 'photos', 'reel', 'reels', 'share', 'sharer', 'login', 'hashtag', 'story.php', 'permalink.php', 'stories', 'gaming', 'public'];
+    protected const array PUBLICACIONES = ['^/[^/]+/(posts|videos|photos)/[^/]+', '^/groups/[^/]+/(posts|permalink)/', '^/(reel|reels|watch|permalink|story)(/|$)', '/(permalink|photo|story)\\.php$'];
 
     protected function extraer(array $d, ?string $url): array
     {
