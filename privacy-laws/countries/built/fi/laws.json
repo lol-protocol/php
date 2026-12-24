@@ -17,7 +17,7 @@
     "exemptions": "Legal obligations",
     "deceased_data": "",
     "research_exemption": "Legal basis for scientific/historical research and statistics (s. 4(1)(3)); derogations from data subject rights with safeguards, DPIA or code of conduct for special data (s. 31)",
-    "genetic_data": "GDPR art. 9 special category; special-category data may be processed for scientific research (s. 6(1)(7)); genomic data under separate Genome Center legislation",
+    "genetic_data": "GDPR art. 9 special category; special-category data may be processed for scientific research (s. 6(1)(7)); genomic data under separate Genome Center legislation (unconfirmed)",
     "website_url": "https://tietosuoja.fi/",
     "language": "Finnish",
     "frameworks": "GDPR/CoE-108",
@@ -56,6 +56,12 @@
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "genetic_data",
+        "from": "GDPR art. 9 special category; special-category data may be processed for scientific research (s. 6(1)(7)); genomic data under separate Genome Center legislation",
+        "to": "GDPR art. 9 special category; special-category data may be processed for scientific research (s. 6(1)(7)); genomic data under separate Genome Center legislation (unconfirmed)"
+      },
       {
         "date": "2026-10-18",
         "field": "genetic_data",

@@ -1,10 +1,10 @@
 // Checks of field_sources.csv against the master CSV. The columns and the unit's name ("country" | "jurisdiction")
 // are the module's own and are passed in.
 import { CONFIDENCE_LEVELS, SOURCES_FILE, SOURCE_COLUMNS, isContentField } from "./names.js";
-import { headerProblem, isPublicUrl, isRealDate, isUnconfirmed, todayIso } from "./checks.js";
+import { headerProblem, isNotSpecified, isPublicUrl, isRealDate, isUnconfirmed, todayIso } from "./checks.js";
 import { findLaw } from "./find-law.js";
 
-export function createValidateSources({ columns: COLUMNS, metaFields: META_FIELDS, unit }) {
+export function createValidateSources({ columns: COLUMNS, metaFields: META_FIELDS, translatedFields, unit }) {
   return function validateSources(sources, records, header = SOURCE_COLUMNS) {
     const errors = [];
     const problem = headerProblem(header, SOURCE_COLUMNS, SOURCES_FILE);
@@ -22,6 +22,9 @@ export function createValidateSources({ columns: COLUMNS, metaFields: META_FIELD
       // The "(unconfirmed)" mark in the text and the source's confidence say the same thing: they cannot disagree.
       if (law && COLUMNS.includes(s.field) && isUnconfirmed(law[s.field]) && (s.confidence === "medium" || s.confidence === "high")) {
         fail(`${s.country_code} ${s.field} ends in "(unconfirmed)" but its source says confidence ${s.confidence}: fix the text or the confidence`);
+      }
+      if (law && s.confidence === "low" && translatedFields.includes(s.field) && law[s.field] && !isNotSpecified(law[s.field]) && !isUnconfirmed(law[s.field])) {
+        fail(`${s.country_code} ${s.field} has a source of confidence low but does not end in "(unconfirmed)": add the mark or fix the confidence`);
       }
       const key = `${s.country_code}|${law?.law_name ?? s.law_name}|${s.field}`;
       if (seen.has(key)) fail(`second source for ${s.country_code} ${s.field}`);
