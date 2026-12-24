@@ -219,3 +219,10 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - ♻️ Puerto de Python: `alternation()` y `whole_words()` (`patterns.py`), `StreetFallback._matching()`, `PhoneDirectoryDatabase._find()`, `_reject()` y los campos comunes de personas y empresas en un solo sitio.
 - ♻️ Puerto de Java: `StreetRules.alternation()` y `wholeWords()`, `StreetFallback.matching()`, `SingleLineEntrySplitter.firstField()` y `reject()`. Un registro que falla al construirse ahora trae también sus datos (`data`) en el error, como en PHP y Python.
 - 🧪 Sin pruebas nuevas ni cambios en `src/`: las 863 existentes, el corpus de paridad y la evaluación (103 de 103) dan lo mismo.
+
+## 🧬 Lo que personas y empresas hacen igual (ronda 30)
+- ♻️ `SharedFinders` (trait de `EntityPDODatabase`): `findByStreet()` y `getAll()`, que copiaban `EntryFinders` y `BusinessFinders`; cada base solo dice su `nameColumn()`.
+- ♻️ `EvidenceMarks::clearMark()` y `evidenceOf()`: quitar una marca y leer su comprobante, iguales en `DeathMarks` y `PublishableMarks`.
+- 🧪 `CommonDatabaseTests` (trait de pruebas): conectar, insertar por lotes, listar, borrar, contar y vaciar se prueban con el mismo código en las dos bases. Los dos `…ChangesTest` se integran en los `…CrudTest`, y la base de personas gana tres pruebas que solo tenía la de empresas.
+- ♻️ Pruebas: `onlyEntry()` (leer un texto y exigir un solo registro, 27 veces), `RecordLinkerCase::linked()` y `TestDatabases::peopleDatabase()`.
+- 🧪 phpunit 863 → 866 OK con SQLite, PHPStan nivel 9 limpio.

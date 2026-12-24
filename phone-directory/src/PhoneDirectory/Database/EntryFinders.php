@@ -6,8 +6,8 @@ use PhoneDirectory\Entity\PhoneDirectoryEntry;
 use PhoneDirectory\SurnameKeys;
 
 /**
- * Las búsquedas de personas en PhoneDirectoryPDODatabase: por nombre, calle, teléfono, sonido del apellido, directorio
- * de origen, todas y por criterios. Todas devuelven solo lo que quien lee puede ver (queryShown).
+ * Las búsquedas de personas en PhoneDirectoryPDODatabase: por nombre, sonido del apellido, directorio de origen y
+ * criterios (por calle y todas: SharedFinders). Todas devuelven solo lo que quien lee puede ver (queryShown).
  */
 trait EntryFinders
 {
@@ -15,12 +15,6 @@ trait EntryFinders
     public function findByName(string $name, ?int $limit = null, int $offset = 0): array
     {
         return $this->queryContaining('full_name_folded', $name, 'full_name', $limit, $offset);
-    }
-
-    /** @return list<PhoneDirectoryEntry> */
-    public function findByStreet(string $street, ?int $limit = null, int $offset = 0): array
-    {
-        return $this->queryContaining('street_folded', $street, 'street, full_name', $limit, $offset);
     }
 
     /** @return list<PhoneDirectoryEntry> */
@@ -52,12 +46,6 @@ trait EntryFinders
     public function findBySourceDirectory(string $sourceDirectoryId, ?int $limit = null, int $offset = 0): array
     {
         return $this->queryShown('source_directory_id = :source', [':source' => $sourceDirectoryId], 'source_line', $limit, $offset);
-    }
-
-    /** @return list<PhoneDirectoryEntry> */
-    public function getAll(?int $limit = null, int $offset = 0): array
-    {
-        return $this->queryShown('1 = 1', [], 'full_name', $limit, $offset);
     }
 
     /**

@@ -3,8 +3,6 @@
 namespace Tests\PhoneDirectory;
 
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
-use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
-use PhoneDirectory\Privacy;
 
 /** Search by the sound of the surname, and the keys it relies on. */
 class PhoneDirectoryDatabaseSurnameSoundTest extends PhoneDirectoryDatabaseCase
@@ -58,8 +56,7 @@ class PhoneDirectoryDatabaseSurnameSoundTest extends PhoneDirectoryDatabaseCase
         $file = $this->temporaryFile();
         self::createLegacyDatabase($file, 'John Smyth');
 
-        $database = new PhoneDirectoryPDODatabase("sqlite:{$file}", privacy: Privacy::forOwner());
-        $database->createTable();
+        $database = self::peopleDatabase("sqlite:{$file}");
 
         $this->assertEquals(['Smyth, John'], $this->surnames($database->findBySurnameSound('Smith')));
         $database->disconnect();

@@ -14,7 +14,7 @@ class RecordLinkerMatchingTest extends RecordLinkerCase
         $later = $this->entry('SMITH, John', '40 Elm Road', 'us_1950_comprehensive');
         $earlier = $this->entry('SMITH, John', '12 Oak Street', 'us_1915_national');
 
-        $links = (new RecordLinker(privacy: Privacy::forOwner()))->link([$later, $earlier]);
+        $links = self::linked([$later, $earlier]);
 
         $this->assertCount(1, $links);
         $this->assertSame($earlier, $links[0]->earlier);
@@ -25,7 +25,7 @@ class RecordLinkerMatchingTest extends RecordLinkerCase
 
     public function testInitialAndAbbreviatedSameAddress(): void
     {
-        $links = (new RecordLinker(privacy: Privacy::forOwner()))->link([
+        $links = self::linked([
             $this->entry('SMITH, J.', '12 Oak St.', 'us_1915_national'),
             $this->entry('SMITH, John', '12 Oak Street', 'us_1950_comprehensive'),
         ]);
@@ -37,7 +37,7 @@ class RecordLinkerMatchingTest extends RecordLinkerCase
 
     public function testSimilarSurnameWithSamePhone(): void
     {
-        $links = (new RecordLinker(privacy: Privacy::forOwner()))->link([
+        $links = self::linked([
             $this->entry('SMYTH, John', '12 Oak Street', 'us_1915_national', '555-123-4567'),
             $this->entry('SMITH, John', '8 Pine Road', 'us_1950_comprehensive', '(555) 123 4567'),
         ]);
@@ -49,7 +49,7 @@ class RecordLinkerMatchingTest extends RecordLinkerCase
 
     public function testDifferentGivenNamesAreNotLinked(): void
     {
-        $links = (new RecordLinker(privacy: Privacy::forOwner()))->link([
+        $links = self::linked([
             $this->entry('SMITH, John', '12 Oak Street', 'us_1915_national'),
             $this->entry('SMITH, Robert', '12 Oak Street', 'us_1950_comprehensive'),
         ]);
@@ -59,7 +59,7 @@ class RecordLinkerMatchingTest extends RecordLinkerCase
 
     public function testSameDirectoryOrCountryMismatchIsNotLinked(): void
     {
-        $links = (new RecordLinker(privacy: Privacy::forOwner()))->link([
+        $links = self::linked([
             $this->entry('SMITH, John', '12 Oak Street', 'us_1915_national'),
             $this->entry('SMITH, John', '40 Elm Road', 'us_1915_national'),
             $this->entry('SMITH, John', '12 Oak Street', 'uk_1930_comprehensive', null, 'GB'),
@@ -75,13 +75,13 @@ class RecordLinkerMatchingTest extends RecordLinkerCase
             $this->entry('SMITH, John', '8 Pine Road', 'us_1950_comprehensive'),
         ];
 
-        $this->assertSame([], (new RecordLinker(privacy: Privacy::forOwner()))->link($entries));
+        $this->assertSame([], self::linked($entries));
         $this->assertCount(1, (new RecordLinker(null, 0.3, Privacy::forOwner()))->link($entries));
     }
 
     public function testLinksAreSortedByScore(): void
     {
-        $links = (new RecordLinker(privacy: Privacy::forOwner()))->link([
+        $links = self::linked([
             $this->entry('SMITH, John', '12 Oak Street', 'us_1878_ny'),
             $this->entry('SMITH, John', '40 Elm Road', 'us_1915_national'),
             $this->entry('SMITH, John', '12 Oak Street', 'us_1950_comprehensive'),
@@ -105,7 +105,7 @@ class RecordLinkerMatchingTest extends RecordLinkerCase
             $database->findBySourceDirectory('es_1930_madrid'),
             $database->findBySourceDirectory('es_1975_national')
         );
-        $links = (new RecordLinker(privacy: Privacy::forOwner()))->link($entries);
+        $links = self::linked($entries);
 
         $this->assertCount(1, $links);
         $this->assertSame(0.85, $links[0]->score);

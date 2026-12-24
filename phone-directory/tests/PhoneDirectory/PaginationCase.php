@@ -22,9 +22,7 @@ abstract class PaginationCase extends TestCase
     /** @return array{PhoneDirectoryPDODatabase, PhoneDirectoryPDODatabase} [visitor, owner]: 40 people, 10 per directory */
     protected function people(string $dsn, ?string $user, ?string $password): array
     {
-        self::emptyDatabase($dsn, $user, $password);
-        $owner = new PhoneDirectoryPDODatabase($dsn, $user, $password, Privacy::forOwner());
-        $owner->createTable();
+        $owner = self::freshPeopleDatabase($dsn, $user, $password);
 
         for ($i = 1; $i <= 40; $i++) {
             $owner->insert(new PhoneDirectoryEntry(

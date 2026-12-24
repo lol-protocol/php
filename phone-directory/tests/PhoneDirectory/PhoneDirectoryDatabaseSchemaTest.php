@@ -3,9 +3,7 @@
 namespace Tests\PhoneDirectory;
 
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
-use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
 use PhoneDirectory\Database\JuridicalEntityPDODatabase;
-use PhoneDirectory\Privacy;
 
 /** Upgrading an old table and sharing a database with the juridical table. */
 class PhoneDirectoryDatabaseSchemaTest extends PhoneDirectoryDatabaseCase
@@ -18,8 +16,7 @@ class PhoneDirectoryDatabaseSchemaTest extends PhoneDirectoryDatabaseCase
         $file = $this->temporaryFile();
         self::createLegacyDatabase($file, 'John Smith');
 
-        $database = new PhoneDirectoryPDODatabase("sqlite:{$file}", privacy: Privacy::forOwner());
-        $database->createTable();
+        $database = self::peopleDatabase("sqlite:{$file}");
         $database->createTable();
 
         $old = $database->findById(1);
@@ -44,8 +41,7 @@ class PhoneDirectoryDatabaseSchemaTest extends PhoneDirectoryDatabaseCase
     public function testIndexesDoNotCollideWithJuridicalTableInSharedDatabase(): void
     {
         $file = $this->temporaryFile();
-        $natural = new PhoneDirectoryPDODatabase("sqlite:{$file}", privacy: Privacy::forOwner());
-        $natural->createTable();
+        $natural = self::peopleDatabase("sqlite:{$file}");
         $juridical = new JuridicalEntityPDODatabase("sqlite:{$file}");
         $juridical->createTable();
         $natural->disconnect();

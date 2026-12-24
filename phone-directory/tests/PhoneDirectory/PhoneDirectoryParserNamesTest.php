@@ -33,18 +33,12 @@ class PhoneDirectoryParserNamesTest extends PhoneDirectoryParserCase
 
     public function testAbbreviatedStreetTypeIsDetected(): void
     {
-        $entries = $this->parser->parseContent("MOORE, Paul\nOak St.\n555-111-2222");
-
-        $this->assertCount(1, $entries);
-        $this->assertEquals('Oak St.', $entries[0]->getStreet());
+        $this->assertEquals('Oak St.', $this->onlyEntry("MOORE, Paul\nOak St.\n555-111-2222")->getStreet());
     }
 
     public function testAccentedUppercaseNameIsNormalized(): void
     {
-        $entries = $this->parser->parseContent("GARCÍA, JOSÉ\n789 Maple Road\n555-345-6789");
-
-        $this->assertCount(1, $entries);
-        $this->assertEquals('García, José', $entries[0]->getFormattedName());
+        $this->assertEquals('García, José', $this->onlyEntry("GARCÍA, JOSÉ\n789 Maple Road\n555-345-6789")->getFormattedName());
     }
 
     public function testSeparatorLinesOfMixedCharacters(): void
@@ -56,10 +50,7 @@ class PhoneDirectoryParserNamesTest extends PhoneDirectoryParserCase
 
     public function testLineEndingWithEqualsIsNotSeparator(): void
     {
-        $entries = $this->parser->parseContent("RIVERA, Ana\n45 Pine Street ==\n555-000-1111");
-
-        $this->assertCount(1, $entries);
-        $this->assertStringContainsString('Pine Street', $entries[0]->getStreet());
+        $this->assertStringContainsString('Pine Street', $this->onlyEntry("RIVERA, Ana\n45 Pine Street ==\n555-000-1111")->getStreet());
     }
 
     public function testRawNameIsPreserved(): void
@@ -72,10 +63,9 @@ class PhoneDirectoryParserNamesTest extends PhoneDirectoryParserCase
 
     public function testWidowTitleIsNotReadAsGivenName(): void
     {
-        $entries = $this->parser->parseContent("SMITH, Mrs. John, 12 Oak Street, 555-111-2222");
+        $entry = $this->onlyEntry("SMITH, Mrs. John, 12 Oak Street, 555-111-2222");
 
-        $this->assertCount(1, $entries);
-        $this->assertEquals('Smith, John', $entries[0]->getFormattedName());
-        $this->assertEquals('Mrs.', $entries[0]->getTitle());
+        $this->assertEquals('Smith, John', $entry->getFormattedName());
+        $this->assertEquals('Mrs.', $entry->getTitle());
     }
 }

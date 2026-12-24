@@ -4,19 +4,18 @@ namespace Tests\PhoneDirectory;
 
 use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
-use PhoneDirectory\Privacy;
 use PHPUnit\Framework\TestCase;
 
 /** Vaciar full_name_folded y llamar a createTable() recalcula las claves de una base ya creada (ver el README). */
 class PhoneDirectoryDatabaseRecalculatedKeysTest extends TestCase
 {
+    use TestDatabases;
     use TemporaryFiles;
 
     private function recalculatedWith(PhoneDirectoryEntry $entry): PhoneDirectoryPDODatabase
     {
         $file = $this->temporaryFile();
-        $database = new PhoneDirectoryPDODatabase("sqlite:{$file}", privacy: Privacy::forOwner());
-        $database->createTable();
+        $database = self::peopleDatabase("sqlite:{$file}");
         $database->insert($entry);
         (new \PDO("sqlite:{$file}"))->exec("UPDATE phone_directory SET surname_soundex = 'X000', full_name_folded = NULL");
         $database->createTable();
