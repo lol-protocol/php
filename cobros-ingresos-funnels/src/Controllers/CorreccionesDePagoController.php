@@ -76,7 +76,7 @@ final class CorreccionesDePagoController
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $congelado = AnulacionDePago::anular($id, $pago);
+            $congelado = AnulacionDePago::anular($id);
             if (Peticion::abortarSiConflicto($congelado, self::NO_SE_ANULA_UN_PAGO_DE_BOLETA_ANULADA)) {
                 return;
             }

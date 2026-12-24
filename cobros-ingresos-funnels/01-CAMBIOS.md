@@ -356,6 +356,16 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - ✅ **C4** · `docs/DESPLIEGUE.md` · `10_C-deploy-app.sh` ya instala las dependencias en la subcarpeta del proyecto.
 - ✅ **C5** · `docs/DESPLIEGUE.md`, `deploy/cobros.cron` · el `.env` es la forma principal de dar las variables, también a los crons.
 
+## El dueño de lo desplegado, la auditoría de una anulación y el README (24-dic-2026)
+- 🐛 `deploy/desplegar-vps.sh` · opción nueva `--dueno=USUARIO`: lo copiado queda a nombre del usuario de la app, también en cada despliegue
+	posterior; reemplaza al `chown -R` del `00-LEEME.md`. Sin ella hace lo de antes y, si corre con `sudo`, avisa. Dos pruebas en `DespliegueTest`.
+- 🐛 `AnulacionDePago` · relee el pago con el candado. Si alguien lo editaba mientras otra persona lo anulaba, la auditoría anotaba el monto
+	viejo. Prueba nueva: `AnulacionDePagoTest`.
+- 🐛 `README.md` · decía que las migraciones nunca borran datos; la `021` borra las fechas de nacimiento.
+- 📝 `README.md` · el ejemplo de nginx usa el socket de PHP-FPM de Ubuntu 24.04 en vez del puerto 9000, y nueve clases nombradas con el
+	namespace de antes llevan el actual.
+- 📝 `00-CONTEXTO_IA.md` · nombra el trait `Consultas`.
+
 ## Documentación de `CarteraAbierta` fuera del código (24-dic-2026)
 - 📝 `CarteraAbierta` (129 → 90): el porqué de la cartera (por qué `saldosAbiertosSql()` es la única definición, por qué se suma en SQL —668 ms y
 	58 MB antes—, por qué una boleta que vence hoy está al día) pasa a `docs/CARTERA-ABIERTA.md`, con el texto original completo. En el código queda
