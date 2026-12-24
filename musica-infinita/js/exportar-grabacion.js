@@ -9,6 +9,23 @@
   const F = raiz.Flac;
   const P = raiz.Planificador;
 
+  const CODIGO_GRABADOR = [
+    'class Grabador extends AudioWorkletProcessor {',
+    '  constructor() { super(); this.buf = [new Float32Array(8192), new Float32Array(8192)]; this.n = 0; this.activo = true;',
+    '    this.port.onmessage = (e) => { if (e.data === "fin") { this.vaciar(); this.port.postMessage("fin"); this.activo = false; } }; }',
+    '  vaciar() { if (this.n) { this.port.postMessage([this.buf[0].slice(0, this.n), this.buf[1].slice(0, this.n)]); this.n = 0; } }',
+    '  process(inputs) {',
+    '    const e = inputs[0];',
+    '    if (this.activo && e && e.length) {',
+    '      const l = e[0], r = e[1] || e[0];',
+    '      for (let i = 0; i < l.length; i++) { this.buf[0][this.n] = l[i]; this.buf[1][this.n] = r[i]; this.n++; if (this.n === 8192) this.vaciar(); }',
+    '    }',
+    '    return this.activo;',
+    '  }',
+    '}',
+    'registerProcessor("grabador-musica-infinita", Grabador);',
+  ].join('\n');
+
   function crear(app) {
     const estado = app.estado;
     const $ = app.$;
@@ -17,22 +34,47 @@
     const iniciarAudio = app.iniciarAudio;
     const descargar = app.descargar;
 
-    const CODIGO_GRABADOR = [
-      'class Grabador extends AudioWorkletProcessor {',
-      '  constructor() { super(); this.buf = [new Float32Array(8192), new Float32Array(8192)]; this.n = 0; this.activo = true;',
-      '    this.port.onmessage = (e) => { if (e.data === "fin") { this.vaciar(); this.port.postMessage("fin"); this.activo = false; } }; }',
-      '  vaciar() { if (this.n) { this.port.postMessage([this.buf[0].slice(0, this.n), this.buf[1].slice(0, this.n)]); this.n = 0; } }',
-      '  process(inputs) {',
-      '    const e = inputs[0];',
-      '    if (this.activo && e && e.length) {',
-      '      const l = e[0], r = e[1] || e[0];',
-      '      for (let i = 0; i < l.length; i++) { this.buf[0][this.n] = l[i]; this.buf[1][this.n] = r[i]; this.n++; if (this.n === 8192) this.vaciar(); }',
-      '    }',
-      '    return this.activo;',
-      '  }',
-      '}',
-      'registerProcessor("grabador-musica-infinita", Grabador);',
-    ].join('\n');
+    /** Carga el código del grabador en el AudioWorklet (una vez por contexto de audio). */
+    async function cargarWorklet(ctx) {
+      const url = URL.createObjectURL(new Blob([CODIGO_GRABADOR], { type: 'application/javascript' }));
+      await ctx.audioWorklet.addModule(url);
+      estado.workletListo = true;
+    }
+
+    /** Conecta lo que suena a un AudioWorklet que se lo pasa al codificador; devuelve el nodo. */
+    function conectarWorklet(ctx, g, silencio) {
+      const nodo = new AudioWorkletNode(ctx, 'grabador-musica-infinita', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 2, channelCountMode: 'explicit' });
+      nodo.port.onmessage = function (e) {
+        if (e.data === 'fin') {
+          if (g.alTerminar) g.alTerminar();
+          return;
+        }
+        g.enc.agregar(e.data);
+      };
+      estado.motor.salida.connect(nodo);
+      nodo.connect(silencio);
+      return nodo;
+    }
+
+    /** Lo mismo con un ScriptProcessor, que está obsoleto pero funciona donde no hay AudioWorklet. */
+    function conectarScriptProcessor(ctx, g, silencio) {
+      const sp = ctx.createScriptProcessor(4096, 2, 2);
+      sp.onaudioprocess = function (ev) {
+        const b = ev.inputBuffer;
+        g.enc.agregar([b.getChannelData(0).slice(0), b.getChannelData(b.numberOfChannels > 1 ? 1 : 0).slice(0)]);
+      };
+      estado.motor.salida.connect(sp);
+      sp.connect(silencio);
+      return sp;
+    }
+
+    /** El reloj de «minutos:segundos» junto al botón de grabar. */
+    function iniciarReloj(g) {
+      return setInterval(function () {
+        const s = Math.floor((performance.now() - g.inicio) / 1000);
+        $('tiempo-grabacion').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+      }, 500);
+    }
 
     async function alternarGrabacion() {
       if (estado.grabacion) return terminarGrabacion();
@@ -46,41 +88,18 @@
       silencio.gain.value = 0;
       silencio.connect(ctx.destination);
       try {
-        if (!estado.workletListo) {
-          const url = URL.createObjectURL(new Blob([CODIGO_GRABADOR], { type: 'application/javascript' }));
-          await ctx.audioWorklet.addModule(url);
-          estado.workletListo = true;
-        }
-        const nodo = new AudioWorkletNode(ctx, 'grabador-musica-infinita', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 2, channelCountMode: 'explicit' });
-        nodo.port.onmessage = function (e) {
-          if (e.data === 'fin') {
-            if (g.alTerminar) g.alTerminar();
-            return;
-          }
-          enc.agregar(e.data);
-        };
-        estado.motor.salida.connect(nodo);
-        nodo.connect(silencio);
-        g.nodo = nodo;
+        // sin el await cuando ya está cargado: no hay hueco entre crear la grabación y guardarla
+        if (!estado.workletListo) await cargarWorklet(ctx);
+        g.nodo = conectarWorklet(ctx, g, silencio);
       } catch (e) {
-        // sin AudioWorklet (o bloqueado en file://): ScriptProcessor, que está obsoleto pero funciona
-        const sp = ctx.createScriptProcessor(4096, 2, 2);
-        sp.onaudioprocess = function (ev) {
-          const b = ev.inputBuffer;
-          enc.agregar([b.getChannelData(0).slice(0), b.getChannelData(b.numberOfChannels > 1 ? 1 : 0).slice(0)]);
-        };
-        estado.motor.salida.connect(sp);
-        sp.connect(silencio);
-        g.nodo = sp;
+        // sin AudioWorklet (o bloqueado en file://): ScriptProcessor
+        g.nodo = conectarScriptProcessor(ctx, g, silencio);
       }
       g.silencio = silencio;
       estado.grabacion = g;
       $('grabar').classList.add('grabando');
       $('grabar').textContent = '■ Detener';
-      g.timer = setInterval(function () {
-        const s = Math.floor((performance.now() - g.inicio) / 1000);
-        $('tiempo-grabacion').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-      }, 500);
+      g.timer = iniciarReloj(g);
     }
 
     async function terminarGrabacion() {
