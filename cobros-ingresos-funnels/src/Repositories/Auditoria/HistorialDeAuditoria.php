@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories\Auditoria;
 
-use App\Nucleo\Database;
+use App\Repositories\Consultas;
 use App\Vista\Paginacion;
 use DateTimeImmutable;
 use DateTimeZone;
@@ -13,12 +13,7 @@ use PDO;
 /** La pantalla de Auditoria: el historial paginado por cursor (lo que AuditoriaRepository escribe, esto lo lee). */
 final class HistorialDeAuditoria
 {
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
+    use Consultas;
 
     /**
      * Una pagina del historial, de la mas reciente a la mas antigua, pedida por

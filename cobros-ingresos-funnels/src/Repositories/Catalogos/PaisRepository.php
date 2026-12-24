@@ -4,18 +4,12 @@ declare(strict_types=1);
 
 namespace App\Repositories\Catalogos;
 
-use App\Nucleo\Database;
+use App\Repositories\Consultas;
 use App\Dominio\MayoriaDeEdad;
-use PDO;
 
 final class PaisRepository
 {
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
+    use Consultas;
 
     /** Para poblar selects: codigo, nombre y la moneda que le corresponde. */
     public function listado(): array
@@ -35,10 +29,8 @@ final class PaisRepository
      */
     public function mayoriaDeEdad(string $codigo): ?array
     {
-        $stmt = $this->db->prepare('SELECT nombre, mayoria_de_edad FROM paises WHERE codigo = :codigo');
-        $stmt->execute([':codigo' => $codigo]);
-        $fila = $stmt->fetch();
-        if ($fila === false) {
+        $fila = $this->fila('SELECT nombre, mayoria_de_edad FROM paises WHERE codigo = :codigo', [':codigo' => $codigo]);
+        if ($fila === null) {
             return null;
         }
 
@@ -48,10 +40,7 @@ final class PaisRepository
     /** La edad de mayoria mas baja de todos los paises: el tope del selector de fecha, que no sabe todavia el pais. */
     public function menorMayoriaDeEdad(): int
     {
-        $stmt = $this->db->prepare('SELECT COALESCE(MIN(mayoria_de_edad), :general) FROM paises');
-        $stmt->execute([':general' => MayoriaDeEdad::POR_DEFECTO]);
-
-        return (int) $stmt->fetchColumn();
+        return (int) $this->valor('SELECT COALESCE(MIN(mayoria_de_edad), :general) FROM paises', [':general' => MayoriaDeEdad::POR_DEFECTO]);
     }
 
     /**
@@ -62,11 +51,10 @@ final class PaisRepository
      */
     public function conMayoriaDeEdadDistinta(): array
     {
-        $stmt = $this->db->prepare(
-            'SELECT mayoria_de_edad, nombre FROM paises WHERE mayoria_de_edad <> :general ORDER BY mayoria_de_edad, nombre'
+        $filas = $this->filas(
+            'SELECT mayoria_de_edad, nombre FROM paises WHERE mayoria_de_edad <> :general ORDER BY mayoria_de_edad, nombre',
+            [':general' => MayoriaDeEdad::POR_DEFECTO]
         );
-        $stmt->execute([':general' => MayoriaDeEdad::POR_DEFECTO]);
-        $filas = $stmt->fetchAll();
 
         $porEdad = [];
         foreach ($filas as $fila) {

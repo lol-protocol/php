@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories\Funnel;
 
+use App\Repositories\Consultas;
 use App\Repositories\ConsultasEnRango;
-use App\Nucleo\Database;
-use PDO;
 
 /**
  * La conversion del funnel repartida por una dimension (canal, pais, genero y rango de edad), una fila por valor con sus etapas
@@ -15,7 +14,7 @@ use PDO;
  */
 final class ConversionPorDimension
 {
-    use ConsultasEnRango;
+    use Consultas, ConsultasEnRango;
 
     /**
      * Las columnas de cada etapa del funnel, para una consulta sobre usuarios_funnel: cuantos llegaron
@@ -30,13 +29,6 @@ final class ConversionPorDimension
 
     /** Cuantos paises nombra la tabla «Conversion por pais» antes de juntar el resto en una fila «Otros». */
     public const PAISES_EN_LA_TABLA = 10;
-
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
 
     /** Conversion por canal de adquisicion. */
     public function porCanal(string $desde, string $hasta): array

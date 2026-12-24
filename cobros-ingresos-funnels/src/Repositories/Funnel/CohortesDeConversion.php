@@ -4,21 +4,13 @@ declare(strict_types=1);
 
 namespace App\Repositories\Funnel;
 
+use App\Repositories\Consultas;
 use App\Repositories\ConsultasEnRango;
-use App\Nucleo\Database;
-use PDO;
 
 /** Las cohortes de conversion del funnel: cuantos visitantes de cada mes terminaron siendo clientes en 0, 1, 2 y 3 meses. */
 final class CohortesDeConversion
 {
-    use ConsultasEnRango;
-
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
+    use Consultas, ConsultasEnRango;
 
     /**
      * Cohortes por mes de primera visita: cuantos de cada cohorte convirtieron
