@@ -5,7 +5,6 @@ Lo que queda, por prioridad. Lo que no depende de código está marcado 🧑 (lo
 ## 🔴 Alta
 - 🧑 Poner los datos del **responsable** en `POLITICA-DE-PRIVACIDAD.md` y `TERMINOS-DE-USO.md` (nombre, proveedor del servidor). No están en el repositorio y no se inventan.
 - 🧑 Confirmar la base para tratar los datos de personas fallecidas y si hace falta una evaluación de impacto (`CUMPLIMIENTO-LEY-21719.md`, §7, preguntas 3 y 12).
-- **Aviso de una solicitud de exclusión nueva.** Hoy nadie se entera si no abre `/x/`, y un bloqueo temporal se responde en dos días hábiles. Podría salir del mismo cron que ya avisa de las solicitudes de datos (`bin/solicitudes.php --solo-nuevas`).
 - 🧑 Instalar los crons del servidor y correr las comprobaciones de `docs/MANTENIMIENTO.md` en el servidor real.
 
 ## 🟡 Media

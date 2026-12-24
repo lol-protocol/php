@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy;
 
+use App\Repositories\Genealogy\Exclusion\Avisos;
 use App\Repositories\Genealogy\Exclusion\Bloqueo;
 use App\Repositories\Genealogy\Exclusion\Consultas;
 use App\Repositories\Genealogy\Exclusion\Contacto;
@@ -34,6 +35,7 @@ use App\Support\Web\FormularioPublico;
  */
 final class ExclusionRepository extends Repository
 {
+    use Avisos;
     use Bloqueo;
     use Consultas;
     use Contacto;
@@ -58,6 +60,10 @@ final class ExclusionRepository extends Repository
 
     /** Longest proof the table keeps. */
     public const PRUEBA_MAX = 1000;
+
+    /** Las que esperan una decisión, y si su bloqueo temporal espera respuesta (ver Exclusion\Avisos). */
+    private const EN_ESPERA = "SELECT e.id, e.creada_en, (SELECT COUNT(*) FROM exclusion_bloqueo b WHERE b.exclusion_id = e.id AND b.aplicado_en IS NULL) AS bloqueo_pedido
+                                 FROM exclusion e WHERE e.estado = 'pendiente'";
 
     /**
      * Stores a new request ('pendiente', with its 'solicitada' event). $id is whatever identifies it (a random token,

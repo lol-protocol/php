@@ -21,6 +21,9 @@ declare(strict_types=1);
  * with a key (persona.php entrega) hold only hashes and dates; the ones that expired that long ago are deleted outright,
  * and so is the e-mail of an exclusion (/q/{id}/) that was verified or rejected that long ago; the exclusion itself stays.
  *
+ * Both notices also count the exclusion requests of /q/{id}/ (and how many ask for a temporary block, due in two working
+ * days), without the persona's number: that someone asked not to appear already says something. They are answered in /x/.
+ *
  * --solo-nuevas is for a job that runs every few minutes: it prints (number, persona and right, never who asked nor what they
  * wrote) only when a solicitud arrived that it has not announced before, and is silent otherwise. Each one is announced once
  * (solicitudes_persona.avisada_en): it is the notice that something just came in, where the listing is the reminder of what
@@ -51,9 +54,9 @@ try {
     exit(match ($argumentos->accion) {
         'ver' => Consultar::ver($repo, $argumentos),
         'atender', 'rechazar' => Cambiar::cerrar($repo, $argumentos),
-        'nuevas' => Consultar::nuevas($repo),
+        'nuevas' => Consultar::nuevas($db, $repo),
         'depurar' => Cambiar::depurar($db, $repo, $argumentos),
-        default => Consultar::pendientes($repo),
+        default => Consultar::pendientes($db, $repo),
     });
 } catch (\PDOException) {
     Consola::baseNoLista('las solicitudes');
