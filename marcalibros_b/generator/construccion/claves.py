@@ -13,6 +13,7 @@ from .asignacion import combinacion
 # catálogo: tocarlos no debe invalidar la caché de las 2000 piezas. tests/catalogo/test_hash_cache.py comprueba
 # que esta lista cubre todo lo que bin/construir.py importa.
 MODULOS_DE_RENDER = ("bin/construir", "construccion", "nucleo", "plantillas", "qa", "texto")
+CATALOGOS_DE_RENDER = ("animos.yaml", "motivos.yaml", "frases.yaml", "escrituras.yaml", "regiones.yaml")
 
 
 def archivos_de_modulo(modulo):
@@ -28,8 +29,7 @@ def hash_generador():
     h = hashlib.sha256()
     for ruta in ([f for m in MODULOS_DE_RENDER for f in archivos_de_modulo(m)]
                  + sorted(ajustes.FUENTES.glob("*.[to]tf"))
-                 + [ajustes.CATALOGO / "animos.yaml", ajustes.CATALOGO / "motivos.yaml", ajustes.CATALOGO / "frases.yaml",
-                    ajustes.CATALOGO / "escrituras.yaml", ajustes.CATALOGO / "regiones.yaml"]):
+                 + [ajustes.CATALOGO / nombre for nombre in CATALOGOS_DE_RENDER]):
         h.update(ruta.relative_to(ajustes.RAIZ).as_posix().encode() + b"\0" + ruta.read_bytes() + b"\0")
     return h.hexdigest()
 

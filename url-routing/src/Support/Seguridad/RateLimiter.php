@@ -87,14 +87,4 @@ class RateLimiter
         }
         return true;
     }
-
-    /**
-     * Deletes the files of clients that have not asked for an hour (ver Barrido).
-     *
-     * @return int how many files it deleted
-     */
-    public function sweep(int $olderThanSeconds = self::STALE_AFTER): int
-    {
-        return $this->barrido->barrer($olderThanSeconds);
-    }
 }

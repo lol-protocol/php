@@ -18,10 +18,10 @@ trait Decisiones
      *
      * @throws \InvalidArgumentException before writing anything, when an argument is not valid
      */
-    public function solicitarSiLibre(string $id, int $persona, string $solicitante, string $motivo, string $actor, ?int $ahora = null): bool
+    public function solicitarSiLibre(string $id, int $persona, string $solicitante, string $motivo, string $actor, ?int $ahora = null, ?string $contacto = null): bool
     {
         try {
-            $this->solicitar($id, $persona, $solicitante, $motivo, $actor, $ahora);
+            $this->solicitar($id, $persona, $solicitante, $motivo, $actor, $ahora, $contacto);
 
             return true;
         } catch (\PDOException $e) {

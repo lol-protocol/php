@@ -1,6 +1,6 @@
 .fabric-container {
-    width: 400px;
-    height: 200px;
+    width: var(--scene-size);
+    aspect-ratio: 2;
     background: rgba(0, 0, 0, 0.2);
     border-radius: var(--radius);
     overflow: hidden;

@@ -5,16 +5,17 @@ declare(strict_types=1);
 namespace App\Controllers\Genealogy\ExclusionSolicitud;
 
 use App\Repositories\Genealogy\ExclusionRepository;
+use App\Support\Web\FormularioPublico;
 
 /**
- * The errors of the form: both answers are one of a closed list.
+ * The errors of the form: both answers are one of a closed list, and the contact is an e-mail.
  *
  * Part of App\Controllers\Genealogy\ExclusionSolicitudController (its constants and state): it only holds the method.
  */
 trait ErroresDelFormulario
 {
     /**
-     * @param array<string, string> $valores
+     * @param array{solicitante: string, motivo: string, contacto: string} $valores
      * @return array<string, string> field => message
      */
     private static function errores(array $valores): array
@@ -26,6 +27,6 @@ trait ErroresDelFormulario
             }
         }
 
-        return $errores;
+        return $errores + FormularioPublico::errorDeContacto($valores['contacto'], 'Escribe un correo donde podamos responderte.');
     }
 }

@@ -10,6 +10,8 @@ use PhoneDirectory\Privacy;
 /** Pages of businesses, one by one, and invalid limits and offsets. */
 class PaginationBusinessesTest extends PaginationCase
 {
+    use ExpectedExceptions;
+
     /** @return array{JuridicalEntityPDODatabase, JuridicalEntityPDODatabase} [visitor, owner]: 40 businesses, 20 with a given name */
     private function businesses(string $dsn, ?string $user, ?string $password): array
     {
@@ -70,12 +72,8 @@ class PaginationBusinessesTest extends PaginationCase
         [$visitor, $owner] = $this->people($dsn, $user, $password);
 
         foreach ([[0, 0], [-1, 0], [5, -1]] as [$limit, $offset]) {
-            try {
-                $visitor->getAll($limit, $offset);
-                $this->fail("limit {$limit}, offset {$offset} should be refused");
-            } catch (\InvalidArgumentException $e) {
-                $this->assertStringContainsString('must', $e->getMessage());
-            }
+            $refusal = $this->assertThrows(\InvalidArgumentException::class, fn() => $visitor->getAll($limit, $offset), "limit {$limit}, offset {$offset}");
+            $this->assertStringContainsString('must', $refusal->getMessage());
         }
 
         $visitor->disconnect();

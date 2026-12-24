@@ -100,16 +100,25 @@ final class Calendario
     }
 
     /**
-     * Lanza si el día juliano no es finito o cae fuera del rango que cubren las tablas. Los límites cubren el primer día
-     * de ANIO_MINIMO y el último de ANIO_MAXIMO en los dos calendarios (que ahí se llevan decenas de días), y dos o tres
-     * días más para la hora y el huso (hasta 14 h).
+     * El primer día juliano del cálculo: cubre el primer día de ANIO_MINIMO en los dos calendarios (que ahí se llevan decenas de
+     * días) y dos días más para la hora y el huso (hasta 14 h).
      */
+    public static function jdMinimo(): float
+    {
+        return min(self::diaJuliano(Constantes::ANIO_MINIMO, 1, 1.0, 'juliano'), self::diaJuliano(Constantes::ANIO_MINIMO, 1, 1.0, 'gregoriano')) - 2;
+    }
+
+    /** El último día juliano del cálculo: el último día de ANIO_MAXIMO en los dos calendarios, y tres días más. */
+    public static function jdMaximo(): float
+    {
+        return max(self::diaJuliano(Constantes::ANIO_MAXIMO, 12, 31.0, 'juliano'), self::diaJuliano(Constantes::ANIO_MAXIMO, 12, 31.0, 'gregoriano')) + 3;
+    }
+
+    /** Lanza si el día juliano no es finito o cae fuera del rango que cubren las tablas. */
     public static function comprobarDiaJulianoEnRango(float $jd): void
     {
         Validacion::comprobarFinito($jd, 'jd');
-        $minimo = min(self::diaJuliano(Constantes::ANIO_MINIMO, 1, 1.0, 'juliano'), self::diaJuliano(Constantes::ANIO_MINIMO, 1, 1.0, 'gregoriano')) - 2;
-        $maximo = max(self::diaJuliano(Constantes::ANIO_MAXIMO, 12, 31.0, 'juliano'), self::diaJuliano(Constantes::ANIO_MAXIMO, 12, 31.0, 'gregoriano')) + 3;
-        if ($jd < $minimo || $jd > $maximo) {
+        if ($jd < self::jdMinimo() || $jd > self::jdMaximo()) {
             throw new InvalidArgumentException('la fecha debe estar entre los años ' . Constantes::ANIO_MINIMO . ' y ' . Constantes::ANIO_MAXIMO);
         }
     }

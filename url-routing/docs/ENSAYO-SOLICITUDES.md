@@ -122,7 +122,7 @@ en la base».
 ## 7. La respuesta
 
 Redacta, con las plantillas de «Qué responder» de [`SOLICITUDES.md`](SOLICITUDES.md), la respuesta a tu persona de
-prueba para acceso, rectificación y supresión. **Mira** que no prometa un plazo distinto del decidido (30 días corridos, provisional ⚖️), que no incluya
+prueba para acceso, rectificación y supresión. **Mira** que no prometa un plazo distinto del decidido (30 días corridos), que no incluya
 el JSON y que salga de un correo tuyo: el sitio no tiene uno propio.
 
 ## Al terminar

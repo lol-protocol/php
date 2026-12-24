@@ -43,6 +43,14 @@ def tabla_md(titulo, nota, encabezados, filas):
     return "\n".join([f"# {titulo}", "", f"> {nota}", "", *lineas_de_tabla(encabezados, filas)]) + "\n"
 
 
+def al_dia(ruta, texto):
+    """True si el archivo existe y contiene exactamente ese texto."""
+    if not ruta.exists():
+        return False
+    with ruta.open(encoding="utf-8", newline="") as f:
+        return f.read() == texto
+
+
 def comprobar_o_escribir(archivos, comprobar):
     """Compara contra el disco o escribe los archivos generados (ruta, contenido) de este script.
 
@@ -51,15 +59,7 @@ def comprobar_o_escribir(archivos, comprobar):
     que faltan (vacía si todo está al día). Con comprobar=False escribe cada archivo y devuelve [].
     """
     if comprobar:
-        desactualizadas = []
-        for ruta, texto in archivos:
-            if not ruta.exists():
-                desactualizadas.append(ruta.name)
-                continue
-            with ruta.open(encoding="utf-8", newline="") as f:
-                if f.read() != texto:
-                    desactualizadas.append(ruta.name)
-        return desactualizadas
+        return [ruta.name for ruta, texto in archivos if not al_dia(ruta, texto)]
     for ruta, texto in archivos:
         ruta.parent.mkdir(parents=True, exist_ok=True)
         escribir_texto(ruta, texto)

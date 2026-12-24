@@ -27,12 +27,6 @@ final class Carpetas
         return self::raiz() . '/resources/views';
     }
 
-    /** @deprecated desde el 23 dic 2026: solo la llamaba Assets/Versionado.php, que está en _Garbage/. */
-    public static function publica(): string
-    {
-        return self::raiz() . '/public';
-    }
-
     public static function idiomas(): string
     {
         return self::raiz() . '/resources/lang';

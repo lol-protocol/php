@@ -41,7 +41,7 @@ verify_dns_resolution() {
         fi
         # Con un CNAME, dig +short lista el alias y luego la(s) IP: basta que este la esperada.
         if ! echo "$ips" | grep -qx "$expected_ip"; then
-            echo "WARNING: $name resolves to [$(echo $ips)], expected $expected_ip"
+            echo "WARNING: $name resolves to [${ips//$'\n'/ }], expected $expected_ip"
             return 1
         fi
     done

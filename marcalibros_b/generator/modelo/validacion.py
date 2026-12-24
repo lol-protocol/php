@@ -2,6 +2,7 @@
 from functools import cache
 
 from jsonschema import Draft202012Validator, FormatChecker
+from nucleo.escena import es_uno_a_siete
 from nucleo.rutas import ESQUEMAS, cargar_json
 
 
@@ -31,7 +32,7 @@ def validar_diseno(doc, piezas=None):
             refs.append(fondo["pieza"])
         errores += [f"pieza inexistente: {r}" for r in refs if r not in piezas]
     rec = doc.get("receta", {}).get("fondo", {}).get("recorte")
-    if rec and abs(rec["alto"] - 7 * rec["ancho"]) > 1:
+    if rec and not es_uno_a_siete(rec["ancho"], rec["alto"]):
         errores.append(f"el recorte no es 1:7 ({rec['ancho']}×{rec['alto']})")
     return errores
 

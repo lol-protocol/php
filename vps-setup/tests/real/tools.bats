@@ -160,7 +160,7 @@ exec "$@"'
     # en CI el guard de "# skip" lo convierte igualmente en rojo
     certbot --version > /dev/null 2>&1 || skip "certbot instalado pero no arranca en este entorno"
     # extrae el comando "certbot run ..." de 04 y lo ejecuta con --help (solo analiza los argumentos)
-    cmd=$(awk '/sudo certbot run/{f=1} f{print} f&&/-d www\.\$DOMAIN/{exit}' "$VPS_DIR/04-setup-ssl.sh" \
+    cmd=$(awk '/sudo certbot run/{f=1} f{print} f&&/-d "www\.\$DOMAIN"/{exit}' "$VPS_DIR/04-setup-ssl.sh" \
           | sed -e 's/sudo //' -e 's/\\$//' | tr '\n' ' ' | sed -e 's/\$EMAIL/a@ejemplo.com/' -e 's/\$DOMAIN/ejemplo.com/g')
     [[ "$cmd" == "certbot run --nginx"* ]]
     run bash -c "$cmd --help"

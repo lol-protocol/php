@@ -1,6 +1,7 @@
 'use strict';
 
-// El catálogo con los valores derivados, para el visor (datos/generado/astros.js; abre sin servidor).
+// Lo que carga el visor sin servidor: el catálogo con los valores derivados (datos/generado/astros.js) y los nombres en
+// 30 idiomas (datos/generado/nombres.js).
 
 const { ajustarDerivados } = require('./derivados.js');
 
@@ -11,4 +12,9 @@ function generarJs(datos) {
     'window.ASTROS_DATOS = ' + cuerpo + ';\n';
 }
 
-module.exports = { generarJs };
+function generarNombresJs(datos) {
+  return '// Generado por herramientas/generar.js desde datos/estatico/nombres.json: no lo edites a mano.\n' +
+    'window.ASTROS_NOMBRES = ' + JSON.stringify({ idiomas: datos.idiomas, nombres: datos.nombres }, null, 2) + ';\n';
+}
+
+module.exports = { generarJs, generarNombresJs };

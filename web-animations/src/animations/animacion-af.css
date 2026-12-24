@@ -1,6 +1,6 @@
 .mandala-container {
-    width: 350px;
-    height: 350px;
+    width: calc(var(--scene-size) * 0.875);
+    height: calc(var(--scene-size) * 0.875);
     position: relative;
     animation: rotate 10s linear infinite;
 }
@@ -17,6 +17,5 @@
     height: 12px;
     background: var(--color-3);
     border-radius: 50%;
-    top: 50%;
-    left: 50%;
+    translate: -50% -50%;
 }

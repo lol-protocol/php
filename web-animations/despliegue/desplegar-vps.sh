@@ -7,6 +7,8 @@
 #	desplegar-vps.sh <carpeta-destino> --aplicar   respalda y copia
 #
 # Respalda el destino antes de copiar y nunca borra archivos del destino (solo agrega y sobrescribe).
+# El respaldo va a ~/respaldos-web-animations (o a la carpeta que diga RESPALDOS), nunca junto al destino:
+# ahí podría quedar dentro de la web y cualquiera podría descargarlo.
 set -euo pipefail
 
 # Qué no se copia: lo que solo sirve para desarrollar, probar o construir, y las notas internas. README.md y
@@ -17,7 +19,7 @@ _EXCLUIR=(--exclude=node_modules --exclude=tests --exclude=bin --exclude=desplie
 _DESTINO_DE_EJEMPLO=/var/www/animaciones
 
 _uso() {
-	sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'
+	sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
 	exit "${1:-1}"
 }
 
@@ -49,9 +51,15 @@ main() {
 	fi
 
 	if [[ -d "$destino" && -n "$(ls -A "$destino")" ]]; then
-		local respaldo
-		respaldo="${destino%/}.respaldo-$(date +%Y%m%d-%H%M%S).tar.gz"
-		tar -czf "$respaldo" -C "$destino" .
+		local carpeta respaldo
+		carpeta="${RESPALDOS:-$HOME/respaldos-web-animations}"
+		if [[ "$(realpath -m "$carpeta")/" == "$(realpath -m "$destino")/"* ]]; then
+			echo "La carpeta de respaldos ($carpeta) está dentro del destino: elige otra con RESPALDOS." >&2
+			exit 1
+		fi
+		(umask 077 && mkdir -p "$carpeta")
+		respaldo="$carpeta/$(basename "$destino")-$(date +%Y%m%d-%H%M%S).tar.gz"
+		(umask 077 && tar -czf "$respaldo" -C "$destino" .)
 		echo "Respaldo: $respaldo"
 	fi
 	mkdir -p "$destino"

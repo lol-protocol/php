@@ -31,8 +31,11 @@ def en_orden(series):
 
 
 def leer_series_por_nombre(args, nombre_a_codigo):
-    """Maddison (código -> {año: población}), Clio-Infra (código -> [(año, población)]) y HYDE regional."""
+    """Maddison (código -> {año: población}), Clio-Infra (código -> [(año, población)]) y HYDE regional.
+    Clio-Infra está retirada (ver FUENTES_RETIRADAS en listado/descarga/catalogo.py): sin su archivo, vacía."""
     maddison = serie_por_nombre(args.maddison, "Population", nombre_a_codigo.get)
-    columna_clio = next(c for c in leer_csv(args.clio)[0] if c.startswith("Population"))
-    clio = serie_por_nombre(args.clio, columna_clio, nombre_a_codigo.get)
+    clio = {}
+    if args.clio:
+        columna_clio = next(c for c in leer_csv(args.clio)[0] if c.startswith("Population"))
+        clio = serie_por_nombre(args.clio, columna_clio, nombre_a_codigo.get)
     return maddison, en_orden(clio), en_orden(serie_por_nombre(args.hyde, COLUMNA_HYDE))

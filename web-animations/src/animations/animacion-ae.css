@@ -1,6 +1,6 @@
 .network-svg {
-    width: 400px;
-    height: 400px;
+    width: var(--scene-size);
+    height: var(--scene-size);
     filter: drop-shadow(var(--shadow-lg));
 }
 
@@ -15,6 +15,7 @@
     animation: pulseNode 2s ease-in-out infinite;
 }
 
+/* @deprecated desde 2026-12-24: ningún nodo lleva esta clase; la transferencia se ve en .data-packet */
 .network-node.active {
     animation: pulseNode 1s ease-in-out infinite;
 }
@@ -28,4 +29,15 @@
         r: 10px;
         opacity: 0.6;
     }
+}
+
+.data-packet {
+    fill: var(--color-5);
+    animation: sendData 2s linear infinite;
+}
+
+/* --dx y --dy (los pone animacion-ae.js) son lo que hay del nodo de partida al de llegada */
+@keyframes sendData {
+    from { transform: translate(0, 0); }
+    to { transform: translate(var(--dx), var(--dy)); }
 }

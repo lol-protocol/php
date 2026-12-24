@@ -9,17 +9,8 @@
     filter: drop-shadow(var(--shadow-md));
 }
 
-#gear1 {
-    animation: rotate 2s linear infinite;
-    transform-origin: 100px 150px;
-}
-
-#gear2 {
-    animation: spinGear2 2s linear infinite;
-    transform-origin: 200px 150px;
-}
-
-@keyframes spinGear2 {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(-360deg); }
+.gear {
+    fill: url(#gearGrad);
+    transform-origin: 0 0; /* cada rueda se dibuja centrada en el 0,0 de su grupo */
+    animation: rotate linear infinite; /* la duración y el sentido los pone Gears.createTrain */
 }

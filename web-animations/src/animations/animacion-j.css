@@ -1,6 +1,6 @@
 .maze-container {
-    width: 400px;
-    height: 400px;
+    width: var(--scene-size);
+    height: var(--scene-size);
     position: relative;
     background: rgba(0, 0, 0, 0.2);
     border-radius: var(--radius);
@@ -13,18 +13,22 @@
 
 .ball {
     position: absolute;
-    width: 30px;
-    height: 30px;
+    width: 7.5%;
+    height: 7.5%;
     background: radial-gradient(circle at 35% 35%, var(--color-7), var(--color-8));
     border-radius: 50%;
-    animation: rollMaze 5s ease-in-out infinite;
+    animation: rollMaze 8s linear infinite alternate;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 
+/* En % del laberinto. Las paredes están en 25, 50 y 75: la bola pasa por debajo, por encima y por debajo. */
 @keyframes rollMaze {
-    0% { left: 30px; top: 30px; }
-    25% { left: 150px; top: 30px; }
-    50% { left: 330px; top: 150px; }
-    75% { left: 150px; top: 330px; }
-    100% { left: 30px; top: 30px; }
+    0% { left: 10%; top: 9%; }
+    20% { left: 10%; top: 81%; }
+    27% { left: 34%; top: 81%; }
+    46% { left: 34%; top: 12%; }
+    54% { left: 59%; top: 12%; }
+    73% { left: 59%; top: 81%; }
+    80% { left: 82%; top: 81%; }
+    100% { left: 82%; top: 9%; }
 }

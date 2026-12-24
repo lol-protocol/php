@@ -24,6 +24,7 @@ const ayudas = require('./ayudas.js');
 const cargaYRecorrido = require('./escenarios/carga-y-recorrido.js');
 const gestosYTeclado = require('./escenarios/gestos-y-teclado.js');
 const enlaces = require('./escenarios/enlaces.js');
+const nombres = require('./escenarios/nombres.js');
 const contextoPerdido = require('./escenarios/contexto-perdido.js');
 const accesibilidad = require('./escenarios/accesibilidad.js');
 
@@ -42,6 +43,7 @@ async function principal() {
   await gestosYTeclado(c);
   await contextoPerdido(c);
   await enlaces({ ...c, contexto });
+  await nombres({ ...c, contexto });
   await contexto.close();
 
   await accesibilidad({ ...ayudas, navegador, ARGUMENTOS_CONTEXTO, axe });

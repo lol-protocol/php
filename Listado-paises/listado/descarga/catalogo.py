@@ -38,45 +38,47 @@ def gapminder(base, indicador, por):
 # y no tiene versión fija. Si su cambio altera los datos, lo avisa el git diff de `--rehacer`.
 SIN_HASH = {"natalidad-bm.json"}
 
-# archivo local -> URL
+# argumento de preparar_datos.py -> (archivo local, URL)
+FUENTES_DE_DATOS = {
+    "co2": ("owid-co2-data.csv", f"{CO2}/owid-co2-data.csv"),
+    "poblacion-owid": ("poblacion-owid.csv", POBLACION_OWID),
+    "maddison": ("maddison-2020.csv", owid("Maddison Project Database 2020 (Bolt and van Zanden (2020))")),
+    "hyde": ("hyde-regiones.csv", owid("Global Population by Region with projections - HYDE (2016) & UN (2017)")),
+    "natalidad-gapminder": ("natalidad-gapminder.csv",
+                            gapminder(SYSTEMA_GLOBALIS, "crude_birth_rate_births_per_1000_population", "geo")),
+    "idh": ("idh-gapminder.csv", gapminder(SYSTEMA_GLOBALIS, "hdi_human_development_index", "geo")),
+    "alfabetizacion": ("alfabetizacion-gapminder.csv",
+                       gapminder(SYSTEMA_GLOBALIS, "literacy_rate_adult_total_percent_of_people_ages_15_and_above", "geo")),
+    "internet": ("internet-gapminder.csv", gapminder(SYSTEMA_GLOBALIS, "internet_users", "geo")),
+    "fecundidad-gapminder": ("fecundidad-gapminder.csv",
+                             gapminder(FASTTRACK, "children_per_woman_total_fertility", "country")),
+    "pib-ppa": ("pib-ppa-gapminder.csv", gapminder(FASTTRACK, "gdp_pcap", "country")),
+    "emigrantes": ("emigrantes-gapminder.csv", gapminder(FASTTRACK, "emigrant_n", "country")),
+    "libertad": ("libertad-gapminder.csv", gapminder(FASTTRACK, "freedstatus_fh", "country")),
+    "democracia": ("democracia-gapminder.csv", gapminder(FASTTRACK, "demox_eiu", "country")),
+    "corrupcion": ("corrupcion-owid.csv", CORRUPCION_OWID),
+    "pib-pc-bm": ("pib-pc.csv", f"{WDI}/indicators/ny.gdp.pcap.cd/data.csv"),
+    "poblacion-bm": ("population.csv", POBLACION_BM),
+    "natalidad-bm": ("natalidad-bm.json", NATALIDAD_BM),
+}
+# @deprecated desde diciembre de 2026: no se bajan, porque con la serie histórica de Our World in Data ya no
+# cambian ningún dato. preparar_datos.py las acepta todavía como argumentos opcionales. Para volver a usar una,
+# pásala a FUENTES_DE_DATOS y rehaz el manifiesto (--escribir-manifiesto).
+FUENTES_RETIRADAS = {
+    "clio": ("clio-infra.csv", owid("Population (Clio-infra (2016)), with Island of Ireland (Rep. + Northern)")),
+    "poblacion-gapminder": ("poblacion-gapminder.csv",
+                            gapminder(SYSTEMA_GLOBALIS, "total_population_with_projections", "geo")),
+}
+
+# archivo local -> URL de todo lo que se baja, menos los treebanks (fuentes_ud)
 FIJAS = {
-    "owid-co2-data.csv": f"{CO2}/owid-co2-data.csv",
-    "poblacion-owid.csv": POBLACION_OWID,
-    "maddison-2020.csv": owid("Maddison Project Database 2020 (Bolt and van Zanden (2020))"),
-    "hyde-regiones.csv": owid("Global Population by Region with projections - HYDE (2016) & UN (2017)"),
-    "clio-infra.csv": owid("Population (Clio-infra (2016)), with Island of Ireland (Rep. + Northern)"),
-    "natalidad-gapminder.csv": gapminder(SYSTEMA_GLOBALIS, "crude_birth_rate_births_per_1000_population", "geo"),
-    "idh-gapminder.csv": gapminder(SYSTEMA_GLOBALIS, "hdi_human_development_index", "geo"),
-    "alfabetizacion-gapminder.csv": gapminder(SYSTEMA_GLOBALIS, "literacy_rate_adult_total_percent_of_people_ages_15_and_above", "geo"),
-    "internet-gapminder.csv": gapminder(SYSTEMA_GLOBALIS, "internet_users", "geo"),
-    "poblacion-gapminder.csv": gapminder(SYSTEMA_GLOBALIS, "total_population_with_projections", "geo"),
-    "fecundidad-gapminder.csv": gapminder(FASTTRACK, "children_per_woman_total_fertility", "country"),
-    "pib-ppa-gapminder.csv": gapminder(FASTTRACK, "gdp_pcap", "country"),
-    "emigrantes-gapminder.csv": gapminder(FASTTRACK, "emigrant_n", "country"),
-    "libertad-gapminder.csv": gapminder(FASTTRACK, "freedstatus_fh", "country"),
-    "democracia-gapminder.csv": gapminder(FASTTRACK, "demox_eiu", "country"),
-    "corrupcion-owid.csv": CORRUPCION_OWID,
-    "pib-pc.csv": f"{WDI}/indicators/ny.gdp.pcap.cd/data.csv",
-    "population.csv": POBLACION_BM,
-    "natalidad-bm.json": NATALIDAD_BM,
+    **dict(FUENTES_DE_DATOS.values()),
     "codes_and_flags.yaml": f"{UD_AUTOMATIZACION}/codes_and_flags.yaml",
     "releases.json": f"{UD_AUTOMATIZACION}/valdan/releases.json",
     "languages.csv": COMMON_CRAWL,
     "ne_50m_admin_0_countries.geojson": NATURAL_EARTH,
     **{f"masakhane-pos/{lengua}/{parte}.txt": f"{MASAKHAPOS}/{lengua}/{parte}.txt"
        for lengua in MASAKHAPOS_LENGUAS for parte in ("train", "dev", "test")},
-}
-
-# argumento de preparar_datos.py -> archivo local de FIJAS
-ARCHIVOS_DE_DATOS = {
-    "co2": "owid-co2-data.csv", "maddison": "maddison-2020.csv", "hyde": "hyde-regiones.csv",
-    "clio": "clio-infra.csv", "natalidad-gapminder": "natalidad-gapminder.csv",
-    "fecundidad-gapminder": "fecundidad-gapminder.csv", "idh": "idh-gapminder.csv",
-    "alfabetizacion": "alfabetizacion-gapminder.csv", "internet": "internet-gapminder.csv",
-    "emigrantes": "emigrantes-gapminder.csv", "poblacion-gapminder": "poblacion-gapminder.csv",
-    "poblacion-owid": "poblacion-owid.csv", "libertad": "libertad-gapminder.csv",
-    "democracia": "democracia-gapminder.csv", "corrupcion": "corrupcion-owid.csv", "pib-ppa": "pib-ppa-gapminder.csv",
-    "pib-pc-bm": "pib-pc.csv", "poblacion-bm": "population.csv", "natalidad-bm": "natalidad-bm.json",
 }
 
 

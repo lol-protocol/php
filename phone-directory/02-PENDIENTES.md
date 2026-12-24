@@ -9,15 +9,15 @@ Solo lo que quedó anotado en la conversación o salió de este pulido. Nada inv
 ## 🟠 Prioridad media
 - Probar el parser con fragmentos **reales** (aunque estén anonimizados) de guías escaneadas: los 95 casos de
 `tests/fixtures/parser-evaluation.json` están inventados y no miden los fallos reales.
-- Verificar Ubuntu 26.04 y PHP 8.5: hoy solo se probó Ubuntu 24.04 con PHP 8.3 (la CI llega a PHP 8.4).
+- Verificar Ubuntu 26.04 y PHP 8.5: hoy solo se probó Ubuntu 24.04 con PHP 8.3 (la CI llega a PHP 8.4). Ya se evitó la constante de MySQL que PHP 8.5 declara obsoleta (`SqlDialect::mysqlFoundRowsAttribute()`), pero nadie ha corrido la suite en 8.5: hay que hacerlo en un Ubuntu 26.04 (`composer install && ./vendor/bin/phpunit`).
 - Completar los datos del VPS (`<<COMPLETAR_VPS_HOST>>`, `<<COMPLETAR_VPS_USUARIO>>`, `<<COMPLETAR_VPS_RUTA>>`)
 y decidir qué base se usa allá (SQLite, MySQL o PostgreSQL).
-- Regenerar `../manifiesto.tsv` tras fusionar esto: `python3 .github/scripts/manifiesto-repositorio.py`
-(desde la raíz del repositorio; no está en la CI de los PR, así que se queda viejo con cada cambio).
+- Regenerar `manifiesto.tsv` de esta carpeta (`python3 .github/scripts/manifiesto.py phone-directory`, desde la raíz) con cada cambio de archivos, y el de la raíz (`python3 .github/scripts/manifiesto-repositorio.py`) tras fusionar; el de la raíz no está en la CI de los PR, así que se queda viejo.
 - Borrar la rama sobrante `claude/revision-errores-manifiesto` (sin PR; no se puede borrar desde la sesión de la nube: hay que hacerlo a mano en GitHub).
 
 - Quitar los alias `PhoneDirectory\PhoneDirectoryPDODatabase` y `PhoneDirectory\JuridicalEntityPDODatabase` (`@deprecated` desde 2026-12; las clases están en `PhoneDirectory\Database\`) cuando nadie los use: hoy se conservan para no romper a quien los llame.
 - Los puertos de Python y Java ya están partidos por clase; siguen sobre 100 líneas `ports/java/MultiLanguagePhoneDirectoryParser.java` (267), `SingleLineEntrySplitter.java` (189), `EvaluationSetCheck.java` (187) y `StreetRules.java` (161), que agrupan una clase cada uno. Las tres versiones deben seguir iguales (`bin/generar-corpus-paridad.php --comprobar`).
+- En PHP siguen sobre 100 líneas `Parser/StreetRules` (157; sus palabras las genera `bin/generar-palabras.php`, así que partirla pide tocar `WordListSync`), `Privacy` (135, casi la mitad es documentación), `Parser/PhonePattern` (131), `Entity/PhoneDirectoryEntry` (128), `Parser/ParserEvaluation` (125), `Parser/MultiLanguageStreaming` (125), `Entity/JuridicalEntity` (124) y unos pocos más.
 - `Manager/PhoneDirectoryManagerV2` (120 líneas) delega en `NaturalPeopleOperations`, `JuridicalEntitiesOperations` y `FileImport` (traits de entre 75 y 93 líneas con métodos de una o dos líneas que delegan): se deja así a propósito.
 
 ## 🧹 Candidatos a prescindibles (solo informe: nada se borra sin decisión de la persona)

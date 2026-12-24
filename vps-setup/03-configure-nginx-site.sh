@@ -9,7 +9,7 @@ require_valid domain "$DOMAIN" "El dominio (argumento 1)"
 # Subcarpeta POR DOMINIO -- sin el "/$DOMAIN" al final, dos dominios distintos
 # (ej. conce.com e initech.fun) terminarian compartiendo la misma carpeta y
 # sirviendo el mismo contenido, porque ambos usarian literalmente el mismo path.
-APP_PATH="/var/www/landing-page/$DOMAIN"
+APP_PATH="$WWW_DIR/landing-page/$DOMAIN"
 
 print_header "03" "Configuracion de Nginx para $DOMAIN"
 
@@ -17,7 +17,7 @@ claim_nginx_vhost "$DOMAIN" "03-landing"
 
 # Carpeta donde vivira el sitio y carpeta de logs propia para ese dominio
 # (separar los logs por dominio hace mucho mas facil depurar cuando hay varios sitios)
-sudo mkdir -p $APP_PATH
+sudo mkdir -p "$APP_PATH"
 setup_nginx_domain_logs "$DOMAIN"
 
 # Copiamos la landing page del repo (carpeta ../landing-page/) al destino real que servira Nginx

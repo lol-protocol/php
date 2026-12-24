@@ -49,7 +49,7 @@ final class ExclusionPanelTest extends PruebaDelPanelDeExclusion
         $this->assertStringContainsString('href="/' . self::PERSONA . '/"', $body, 'the persona only as an id and the visitor\'s page');
         $this->assertStringNotContainsString('Rosa', $body);
         $this->assertStringNotContainsString('Excluible', $body);
-        $this->assertStringContainsString('Un familiar directo', $body);
+        $this->assertStringContainsString('Un familiar o heredero', $body);
         $this->assertStringContainsString('quien-pide', $body, 'the history says who did what');
         $this->assertSame(1, preg_match_all('/name="accion" value="verificar"/', $body) ? 1 : 0);
     }

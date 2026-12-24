@@ -1,14 +1,13 @@
 """Los sprites de las plantillas (miniaturas y escenas en vectores) que carga el editor."""
 import json
 
-from PIL import Image
-
 import editor
+from nucleo.rejilla import guardar_sprites
 from nucleo.render_raster import a_imagen
-from nucleo.rutas import RAIZ
+from nucleo.rutas import RAIZ, entradas_del_manifest
 from nucleo.escena import CELDA_REVISION, ESCALA_REVISION
 
-from .contenido import COLUMNAS, manifiesto_del_editor
+from .contenido import COLUMNAS
 
 
 SPRITES = RAIZ / "editor" / "plantillas"
@@ -38,7 +37,7 @@ def escena_compacta(esc):
 def sprites(movimientos=None):
     """Escribe un sprite por movimiento con el fondo de cada plantilla, tal como lo dibuja la receta (sin texto)."""
     SPRITES.mkdir(parents=True, exist_ok=True)
-    manifiesto = {"entradas": manifiesto_del_editor()}
+    manifiesto = {"entradas": entradas_del_manifest()}
     por_mov = {}
     for e in manifiesto["entradas"]:
         por_mov.setdefault(e["movimiento"], []).append(e["id"])
@@ -46,15 +45,8 @@ def sprites(movimientos=None):
     for mov, ids in por_mov.items():
         if movimientos and mov not in movimientos:
             continue
-        ancho, alto = CELDA_REVISION
-        escenas = []
-        hoja = Image.new("RGB", (COLUMNAS * ancho, ((len(ids) + COLUMNAS - 1) // COLUMNAS) * alto), (0, 0, 0))
-        for k, ident in enumerate(ids):
-            esc = editor.fondo_de_pieza(ident, manifiesto)
-            escenas.append(escena_compacta(esc))
-            img = a_imagen(esc, ESCALA_REVISION)
-            hoja.paste(img, ((k % COLUMNAS) * ancho, (k // COLUMNAS) * alto))
-        hoja.save(SPRITES / f"{mov}.jpg", "JPEG", quality=78, optimize=True, progressive=True)
-        (SPRITES / f"{mov}.json").write_text(json.dumps(escenas, separators=(",", ":")), encoding="utf-8")
+        escenas = [editor.fondo_de_pieza(ident, manifiesto) for ident in ids]
+        guardar_sprites(SPRITES / f"{mov}.jpg", [a_imagen(esc, ESCALA_REVISION) for esc in escenas], CELDA_REVISION, COLUMNAS)
+        (SPRITES / f"{mov}.json").write_text(json.dumps([escena_compacta(esc) for esc in escenas], separators=(",", ":")), encoding="utf-8")
         hechos.append(mov)
     return hechos

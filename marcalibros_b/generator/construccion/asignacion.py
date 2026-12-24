@@ -2,7 +2,6 @@
 import hashlib
 import random
 
-
 from plantillas import NOMBRES_ARQUETIPOS
 from nucleo.rutas import del_catalogo
 
@@ -18,15 +17,6 @@ def semilla(movimiento, autor, variante, intento=0):
 
 def cargar_animos():
     return del_catalogo("animos.yaml", ajustes.CATALOGO)["animos"]
-
-
-def recorrer(config, movimiento=None):
-    for mov in config["movimientos"]:
-        if movimiento and mov["id"] != movimiento:
-            continue
-        for autor in mov["autores"]:
-            for v in range(1, len(autor.get("obras", [])) + 1):
-                yield mov, autor, v
 
 
 def asignar_combinaciones(mov, animos):

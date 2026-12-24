@@ -25,7 +25,7 @@ class CartRevisarTest extends PruebaDeCart
 
         $this->assertSame([], $lineas);
         $this->assertSame([], $totales);
-        $this->assertTrue($carrito->estaVacio());
+        $this->assertTrue($carrito->items() === []);
     }
 
     public function testRevisarCutsANumericSkuDownToTheStockLeft(): void
@@ -50,6 +50,6 @@ class CartRevisarTest extends PruebaDeCart
         [$lineas] = $carrito->revisar(['12345' => self::variante(3, activo: false), '67890' => self::variante(0)]);
 
         $this->assertSame([], $lineas);
-        $this->assertTrue($carrito->estaVacio());
+        $this->assertTrue($carrito->items() === []);
     }
 }

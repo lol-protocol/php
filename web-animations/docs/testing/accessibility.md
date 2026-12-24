@@ -81,13 +81,12 @@ Este proyecto sigue las directrices:
 
 | Combinación | Foreground | Background | Ratio | Status |
 |------------|-----------|-----------|-------|--------|
-| Blanco sobre el inicio del degradado | #ffffff | #667eea | 3.66:1 | ⚠️ solo texto grande |
+| Blanco sobre el inicio del degradado | #ffffff | #4f63d2 | 5.19:1 | ✅ |
 | Blanco sobre el final del degradado | #ffffff | #764ba2 | 6.37:1 | ✅ |
-| Acento sobre tarjeta | #667eea | #ffffff | 3.66:1 | ⚠️ solo texto grande |
+| Acento sobre tarjeta | #4f63d2 | #ffffff | 5.19:1 | ✅ |
 | Panel y botón de las 36 páginas | #ffffff | degradado oscurecido un 30 % | ≥ 4.5:1 | ✅ |
 
-`AccessibilityTestSuite` los mide sobre las páginas abiertas. Lo que falta en la galería está en
-[`02-PENDIENTES.md`](../../02-PENDIENTES.md).
+`AccessibilityTestSuite` mide todos los textos de las 36 páginas, la galería y su modal.
 
 **Cómo testar**:
 - Herramientas: WebAIM Contrast Checker, Chrome DevTools
@@ -251,7 +250,7 @@ document.getElementById('pauseBtn').onclick =
 
 - [x] Language attribute en `<html>`
 - [x] Viewport meta tag
-- [ ] Contraste ≥ 4.5:1 (WCAG AA): cumplen las 36 páginas; falta la galería
+- [x] Contraste ≥ 4.5:1 (WCAG AA)
 - [x] Descripciones de imágenes (alt text)
 - [x] Navegación por teclado (TAB)
 - [x] Focus visible
@@ -336,7 +335,7 @@ VO + Space (activar)
   position: absolute;
   top: -40px;
   left: 0;
-  background: #667eea;
+  background: #4f63d2;
   color: white;
   padding: 8px;
   z-index: 100;

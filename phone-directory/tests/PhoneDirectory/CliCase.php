@@ -7,6 +7,8 @@ use PHPUnit\Framework\TestCase;
 /** Runs bin/phonedir as a subprocess against a temporary database. */
 abstract class CliCase extends TestCase
 {
+    use TemporaryFiles;
+
     protected string $binary;
 
     protected string $dbFile;
@@ -14,14 +16,7 @@ abstract class CliCase extends TestCase
     protected function setUp(): void
     {
         $this->binary = dirname(__DIR__, 2) . '/bin/phonedir';
-        $base = tempnam(sys_get_temp_dir(), 'phonedir_cli_');
-        unlink($base); // tempnam() creates the file; we only want a unique, currently-free path
-        $this->dbFile = $base . '.sqlite';
-    }
-
-    protected function tearDown(): void
-    {
-        @unlink($this->dbFile);
+        $this->dbFile = $this->freePath('.sqlite');
     }
 
     protected function runCli(string $command): array
@@ -46,36 +41,36 @@ abstract class CliCase extends TestCase
     }
 
     /**
-     * The command fails with exit code 1, says why on stderr and prints nothing on stdout.
+     * Runs the command against the temporary database.
      *
-     * @param list<string> $args
+     * @param string|list<string> $command a list when an argument contains spaces
      */
-    protected function assertCliRejects(array $args, string $message): void
+    protected function runOnDatabase(string|array $command): array
     {
-        [$exitCode, $stdout, $stderr] = $this->runCliArgs([...$args, "--dsn=sqlite:{$this->dbFile}"]);
-
-        $this->assertSame(1, $exitCode);
-        $this->assertStringContainsString($message, $stderr);
-        $this->assertSame('', $stdout);
+        return $this->runCliArgs([...(is_array($command) ? $command : explode(' ', $command)), "--dsn=sqlite:{$this->dbFile}"]);
     }
 
-    protected function writeSampleFile(string $content): string
+    /**
+     * The command fails with exit code 1, says why on stderr and prints nothing on stdout.
+     *
+     * @param string|list<string> $command a list when an argument contains spaces
+     */
+    protected function assertCliRejects(string|array $command, string $message, string $case = ''): void
     {
-        $path = tempnam(sys_get_temp_dir(), 'phonedir_sample_') . '.txt';
-        file_put_contents($path, $content);
+        [$exitCode, $stdout, $stderr] = $this->runOnDatabase($command);
 
-        return $path;
+        $this->assertSame(1, $exitCode, $case);
+        $this->assertStringContainsString($message, $stderr, $case);
+        $this->assertSame('', $stdout, $case);
     }
 
     // --- the visitor's view (--publico) -------------------------------------------------------------
 
-    protected function importOldAndRecent(): array
+    protected function importOldAndRecent(): void
     {
-        $old = $this->writeSampleFile("GARCÍA LÓPEZ, José\nCalle Mayor 12\n555-123-4567");
-        $recent = $this->writeSampleFile("GARCÍA RUIZ, José\nAvenida Nueva 5\n555-999-8888");
-        $this->runCli("import {$old} --catalog=es_1930_madrid --dsn=sqlite:{$this->dbFile}");
-        $this->runCli("import {$recent} --catalog=es_1975_national --dsn=sqlite:{$this->dbFile}");
-
-        return [$old, $recent];
+        $old = $this->temporaryFile("GARCÍA LÓPEZ, José\nCalle Mayor 12\n555-123-4567");
+        $recent = $this->temporaryFile("GARCÍA RUIZ, José\nAvenida Nueva 5\n555-999-8888");
+        $this->runOnDatabase("import {$old} --catalog=es_1930_madrid");
+        $this->runOnDatabase("import {$recent} --catalog=es_1975_national");
     }
 }

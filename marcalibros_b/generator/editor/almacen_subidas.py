@@ -1,10 +1,10 @@
 """El almacén de las imágenes que sube cada persona, con sus cuotas."""
-import os
 from pathlib import Path
 
 from PIL import Image
 
 import secrets
+from nucleo.archivos import escribir_atomico
 from modelo.almacen import Documentos
 
 from . import subidas
@@ -34,10 +34,7 @@ class AlmacenSubidas:
             if sum(v["bytes"] for v in mias) + len(jpeg) > subidas.CUOTA_BYTES:
                 raise ErrorEditor("has agotado tu espacio de imágenes")
             ident = secrets.token_hex(16)
-            ruta = self.dir / f"{ident}.jpg"
-            tmp = ruta.with_suffix(".tmp")
-            tmp.write_bytes(jpeg)
-            os.replace(tmp, ruta)
+            escribir_atomico(self.dir / f"{ident}.jpg", jpeg)
             indice[ident] = {"usuario": usuario, "bytes": len(jpeg)}
         return ident
 

@@ -29,11 +29,13 @@ class AccessibilityTestSuite extends SuiteBase {
       await this.check('Galería', 'Todos los botones tienen nombre', () => [...doc.querySelectorAll('button')]
         .filter(b => !b.getAttribute('aria-label') && !/[\p{L}\p{N}]/u.test(b.textContent)).map(b => b.className));
       await this.check('Galería', 'Usa etiquetas semánticas', () => ['header', 'main', 'section', 'footer'].filter(tag => !doc.querySelector(tag)));
-      await this.check('Galería', `Los textos llegan a ${AccessibilityTestSuite.MIN_CONTRAST}:1`, () => {
-        const texts = [...doc.querySelectorAll('body :not(script)')].filter(el => [...el.childNodes].some(n => n.nodeType === Node.TEXT_NODE && n.data.trim()));
+      await this.check('Galería', `Los textos, también los del modal, llegan a ${AccessibilityTestSuite.MIN_CONTRAST}:1`, async () => {
+        doc.querySelector('.view-details-btn').click();
+        await new Promise(resolve => setTimeout(resolve, 500)); // el modal aparece poco a poco
+        const texts = [...doc.querySelectorAll('body :not(script, .card-letter)')].filter(el => [...el.childNodes].some(n => n.nodeType === Node.TEXT_NODE && n.data.trim()));
         const low = texts.filter(el => AccessibilityTestSuite.contrastOf(el) < AccessibilityTestSuite.MIN_CONTRAST);
         return [...new Set(low.map(el => el.className || el.tagName.toLowerCase()))];
-      }, 'WARN'); // depende de los colores de la marca: ver 02-PENDIENTES.md
+      });
     });
 
     this.printResults();
@@ -60,12 +62,14 @@ class AccessibilityTestSuite extends SuiteBase {
         if (colors.length) backgrounds = backgrounds.flatMap(base => colors.map(color => over(color, base)));
       }
     }
+    const opacity = layers.slice(1).reduce((total, style) => total * style.opacity, 1);
     const luminance = (rgb) => {
       const [r, g, b] = rgb.map(v => v / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
       return 0.2126 * r + 0.7152 * g + 0.0722 * b;
     };
     return Math.min(...backgrounds.map(background => {
-      const text = over(colorsIn(layers.at(-1).color)[0], background);
+      const [r, g, b, alpha = 1] = colorsIn(layers.at(-1).color)[0];
+      const text = over([r, g, b, alpha * opacity], background);
       const [light, dark] = [luminance(text), luminance(background)].sort((a, b) => b - a);
       return (light + 0.05) / (dark + 0.05);
     }));

@@ -1,57 +1,58 @@
-.hourglass-container {
-    width: 300px;
+/* Las cuatro animaciones del ciclo duran lo mismo: la arena pasa, el reloj gira y todo queda como al principio. */
+.hourglass {
+    --cycle: 12s;
     height: 400px;
-    position: relative;
+    animation: turnOver var(--cycle) ease-in-out infinite;
 }
 
-.hourglass-top,
-.hourglass-bottom {
-    position: absolute;
-    width: 120px;
-    height: 100px;
-    background: rgba(200, 150, 100, 0.2);
-    border: 3px solid var(--color-1);
-    border-radius: 8px;
+.glass,
+.frame {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.85);
+    stroke-width: 2.5px;
 }
 
-.hourglass-top {
-    top: 0;
-    left: 90px;
-    border-bottom: none;
+.frame {
+    stroke: var(--color-1);
+    stroke-width: 8px;
+    stroke-linecap: round;
 }
 
-.hourglass-bottom {
-    bottom: 0;
-    left: 90px;
-    border-top: none;
+.sand { fill: var(--color-5); }
+.sand-top { animation: drain var(--cycle) linear infinite; }
+
+.sand-bottom {
+    transform: translateY(95px);
+    animation: fill var(--cycle) linear infinite;
 }
 
-.hourglass-neck {
-    position: absolute;
-    width: 20px;
-    height: 40px;
-    background: var(--color-1);
-    top: 100px;
-    left: 140px;
-}
+.grains { animation: stopFlow var(--cycle) linear infinite; }
 
 .sand-grain {
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    background: var(--color-5);
-    border-radius: 50%;
-    left: 145px;
-    animation: fallSand 3s ease-in;
+    fill: var(--color-5);
+    animation: fallSand 0.8s ease-in forwards;
+}
+
+@keyframes drain {
+    0% { transform: translateY(0); }
+    85%, 100% { transform: translateY(95px); }
+}
+
+@keyframes fill {
+    0% { transform: translateY(95px); }
+    85%, 100% { transform: translateY(0); }
+}
+
+@keyframes stopFlow {
+    0%, 84% { opacity: 1; }
+    85%, 100% { opacity: 0; }
+}
+
+@keyframes turnOver {
+    0%, 87% { transform: rotate(0deg); }
+    100% { transform: rotate(180deg); }
 }
 
 @keyframes fallSand {
-    0% {
-        top: 90px;
-        opacity: 1;
-    }
-    100% {
-        top: 260px;
-        opacity: 0.3;
-    }
+    to { transform: translateY(95px); }
 }

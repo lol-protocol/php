@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 import preparar_datos
-from listado.descarga.catalogo import FIJAS, UD_VERSION, fuentes_ud, gapminder, owid
+from listado.descarga.catalogo import FIJAS, FUENTES_RETIRADAS, UD_VERSION, fuentes_ud, gapminder, owid
 from listado.descarga.pasos import pasos
 
 
@@ -30,3 +30,7 @@ class Catalogo(unittest.TestCase):
         self.assertLessEqual({Path(a).name for a in argumentos[1::2]}, set(FIJAS))
         for fuente in preparar_datos.FUENTES:  # y la cabecera, que es la ayuda, las nombra todas
             self.assertIn(f"--{fuente} ", preparar_datos.__doc__)
+
+    def test_las_fuentes_retiradas_no_se_bajan(self):
+        self.assertFalse(set(FUENTES_RETIRADAS) & set(preparar_datos.FUENTES))
+        self.assertFalse({archivo for archivo, _ in FUENTES_RETIRADAS.values()} & set(FIJAS))

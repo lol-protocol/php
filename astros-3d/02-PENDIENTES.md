@@ -2,12 +2,12 @@
 
 ## 🔴 Alta
 
-- Decidir cómo se publica el visor (hoy no hay despliegue documentado). Ver `00-LEEME.md`.
+- Nada.
 
 ## 🟡 Media
 
-- Nombres de los astros en 30 idiomas: no empezar sin decidir quién los revisa (no hay revisión de hablante nativo).
-- Integración con `efemerides/`: dónde se introduce la fecha y cómo se muestran las posiciones sobre los astros.
+- Los nombres en 30 idiomas no tienen revisión de hablante nativo.
+- Mostrar sobre el visor las posiciones que calcula `efemerides/` para una fecha (hoy las dos páginas solo se enlazan).
 
 ## 🟢 Baja
 

@@ -1,25 +1,31 @@
+/* --u es 1 px, o menos si la fila no cabe en la pantalla: todas las medidas se achican a la vez. */
 .domino-container {
+    --u: min(1px, 0.16vw);
     display: flex;
-    gap: 15px;
+    gap: calc(31 * var(--u));
     background: rgba(0, 0, 0, 0.2);
-    padding: 40px;
+    padding: calc(40 * var(--u)) calc(95 * var(--u)) calc(30 * var(--u)) calc(40 * var(--u));
     border-radius: var(--radius);
-    perspective: 1000px;
 }
 
 .domino {
-    width: 30px;
-    height: 80px;
+    width: calc(14 * var(--u));
+    height: calc(90 * var(--u));
     background: linear-gradient(90deg, #fff9c4, #ffeb3b);
     border: 1px solid #f57f17;
-    border-radius: 4px;
+    border-radius: calc(3 * var(--u));
     box-shadow: var(--shadow-sm);
-    transform-style: preserve-3d;
-}
-
-@keyframes fallDomino {
-    0% { transform: rotateZ(0deg); }
-    100% { transform: rotateZ(90deg); }
+    transform-origin: bottom right; /* cae sobre su canto, no gira en el aire */
 }
 
 .domino.fall { animation: fallDomino 0.5s ease-in forwards; }
+.domino.fall:last-child { animation-name: fallLastDomino; }
+
+/* Cada ficha queda apoyada en la siguiente; la última no tiene en qué apoyarse. */
+@keyframes fallDomino {
+    to { transform: rotate(71deg); }
+}
+
+@keyframes fallLastDomino {
+    to { transform: rotate(90deg); }
+}
