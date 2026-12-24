@@ -4,10 +4,10 @@ import json
 import editor
 from nucleo.rejilla import guardar_sprites
 from nucleo.render_raster import a_imagen
-from nucleo.rutas import RAIZ
+from nucleo.rutas import RAIZ, entradas_del_manifest
 from nucleo.escena import CELDA_REVISION, ESCALA_REVISION
 
-from .contenido import COLUMNAS, manifiesto_del_editor
+from .contenido import COLUMNAS
 
 
 SPRITES = RAIZ / "editor" / "plantillas"
@@ -37,7 +37,7 @@ def escena_compacta(esc):
 def sprites(movimientos=None):
     """Escribe un sprite por movimiento con el fondo de cada plantilla, tal como lo dibuja la receta (sin texto)."""
     SPRITES.mkdir(parents=True, exist_ok=True)
-    manifiesto = {"entradas": manifiesto_del_editor()}
+    manifiesto = {"entradas": entradas_del_manifest()}
     por_mov = {}
     for e in manifiesto["entradas"]:
         por_mov.setdefault(e["movimiento"], []).append(e["id"])

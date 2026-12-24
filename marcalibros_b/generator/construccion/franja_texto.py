@@ -4,8 +4,7 @@ import numpy as np
 from qa import MIN_CONTRASTE_TEXTO, OPACIDADES_VELO, TONOS_TEXTO, color_contrario, contraste_texto, mejor_texto
 from nucleo.color import a_hex, rgb
 from nucleo.escena import ALTO
-
-from .navegador import recorte_franja
+from nucleo.muestreo import franja_colores
 
 
 TRANSICION_CALMA = 80  # px que tarda el cielo en volver a su color fuera de la franja
@@ -40,7 +39,7 @@ def reservar_texto(esc):
     calma el cielo en la franja (lo oscurece o aclara con transiciones suaves); solo si eso
     no basta, hornea un velo translúcido dentro de la franja.
     Devuelve (tono, contraste, opacidad_del_velo, calma)."""
-    tono, ratio = mejor_texto(recorte_franja(esc))
+    tono, ratio = mejor_texto(franja_colores(esc))
     if ratio >= MIN_CONTRASTE_TEXTO:
         return tono, ratio, 0.0, 0.0
     prim = next(q for q in esc.primitivas if q["tipo"] == "degradado")
@@ -48,7 +47,7 @@ def reservar_texto(esc):
         pruebas = []
         for t in TONOS_TEXTO:
             calmar_cielo(esc, k, t)
-            pruebas.append((contraste_texto(recorte_franja(esc), t), t))
+            pruebas.append((contraste_texto(franja_colores(esc), t), t))
         r, t = max(pruebas)
         if r >= MIN_CONTRASTE_TEXTO:
             calmar_cielo(esc, k, t)
@@ -59,7 +58,7 @@ def reservar_texto(esc):
         pruebas = []
         for t in TONOS_TEXTO:
             esc.velo(x0, y0, x1, y1, color_contrario(t), op)
-            pruebas.append((contraste_texto(recorte_franja(esc), t), t))
+            pruebas.append((contraste_texto(franja_colores(esc), t), t))
             esc.primitivas.pop()
         r, t = max(pruebas)
         if r >= MIN_CONTRASTE_TEXTO or op == OPACIDADES_VELO[-1]:  # el último se acepta aunque no llegue

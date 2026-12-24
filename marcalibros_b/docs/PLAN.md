@@ -431,4 +431,4 @@ La salida no cambia: las piezas de referencia, `marca/` y `editor-datos.js` sale
 - **`nucleo/rejilla.py`:** `guardar_sprites` la comparten el editor y la página de revisión.
 - **`nucleo/color.py`:** `a_hex` y `degradado`, que `muestreo` y `render_raster` calculaban cada uno por su lado. `nucleo/escena.py`: `es_uno_a_siete`.
 - **`qa.color_contrario`**, **`identidad.rect_svg`**, **`editor.subidas.a_jpeg`** y **`csv_gutenberg.escribir_csv`**: un solo sitio cada una. La moderación arma los campos de estado en `_estado`.
-- `qa.huella_visual` y `qa.revisar_duplicados`, que no llamaba nadie, están en `_Garbage/`.
+- `qa.huella_visual` y `qa.revisar_duplicados`, que no llamaba nadie, están en `_Garbage/`. También `recorte_franja` y `manifiesto_del_editor`, que solo llamaban a otra función.
