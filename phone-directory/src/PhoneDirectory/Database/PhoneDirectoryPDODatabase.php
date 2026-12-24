@@ -25,6 +25,11 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
         return PhoneDirectoryTable::NAME;
     }
 
+    protected function nameColumn(): string
+    {
+        return 'full_name';
+    }
+
     protected function tableColumns(): array
     {
         return [PhoneDirectoryTable::BASE_COLUMNS, PhoneDirectoryTable::ADDED_COLUMNS, PhoneDirectoryTable::INDEXED_COLUMNS];

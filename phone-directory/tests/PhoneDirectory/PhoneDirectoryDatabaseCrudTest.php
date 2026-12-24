@@ -2,16 +2,28 @@
 
 namespace Tests\PhoneDirectory;
 
+use PhoneDirectory\Entity\JuridicalEntity;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
 use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
 use PhoneDirectory\Privacy;
 
-/** Connecting, creating the table, inserting and reading entries. */
+/** What each entity keeps when it is inserted, read and updated; the rest is CommonDatabaseTests. */
 class PhoneDirectoryDatabaseCrudTest extends PhoneDirectoryDatabaseCase
 {
-    public function testDatabaseConnection(): void
+    use CommonDatabaseTests;
+
+    protected static function threeEntities(): array
     {
-        $this->assertTrue($this->database->isConnected());
+        return [
+            new PhoneDirectoryEntry('TAYLOR, George', 'US', '654 Walnut Road'),
+            new PhoneDirectoryEntry('DAVIS, Jennifer', 'US', '987 Chestnut Avenue'),
+            new PhoneDirectoryEntry('THOMPSON, Edward', 'US', '246 Hickory Street'),
+        ];
+    }
+
+    protected static function foreignEntity(): object
+    {
+        return new JuridicalEntity(businessName: 'Alpha Corp', street: '1 A St');
     }
 
     public function testCreateTable(): void
@@ -55,32 +67,24 @@ class PhoneDirectoryDatabaseCrudTest extends PhoneDirectoryDatabaseCase
         $this->assertEquals('456 Oak Avenue', $found->getStreet());
     }
 
-    public function testGetAll(): void
+    public function testUpdateEntry(): void
     {
-        $entry1 = new PhoneDirectoryEntry('MILLER, Betty', 'US', '246 Elm Lane');
-        $entry2 = new PhoneDirectoryEntry('WILSON, Charles', 'US', '913 Birch Street');
-        $entry3 = new PhoneDirectoryEntry('MOORE, Dorothy', 'US', '467 Spruce Avenue');
+        $entry = new PhoneDirectoryEntry('JACKSON, Susan', 'US', '890 Poplar Lane');
+        $id = $this->database->insert($entry);
 
-        $this->database->insert($entry1);
-        $this->database->insert($entry2);
-        $this->database->insert($entry3);
+        $entry->setId($id);
+        $updated = new PhoneDirectoryEntry(
+            fullName: 'JACKSON, Susan K.',
+            countryCode: 'US',
+            street: '890 Poplar Lane, Unit B',
+            phoneNumber: '555-678-9012',
+            id: $id
+        );
 
-        $all = $this->database->getAll();
+        $result = $this->database->update($updated);
 
-        $this->assertCount(3, $all);
-    }
-
-    public function testInsertBatch(): void
-    {
-        $entries = [
-            new PhoneDirectoryEntry('TAYLOR, George', 'US', '654 Walnut Road'),
-            new PhoneDirectoryEntry('DAVIS, Jennifer', 'US', '987 Chestnut Avenue'),
-            new PhoneDirectoryEntry('THOMPSON, Edward', 'US', '246 Hickory Street'),
-        ];
-
-        $count = $this->database->insertBatch($entries);
-
-        $this->assertEquals(3, $count);
-        $this->assertEquals(3, $this->database->count());
+        $this->assertTrue($result);
+        $found = $this->database->findById($id);
+        $this->assertEquals('Jackson, Susan K.', $found->getFormattedName());
     }
 }

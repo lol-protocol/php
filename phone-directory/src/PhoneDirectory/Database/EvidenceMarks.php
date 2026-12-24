@@ -35,6 +35,34 @@ trait EvidenceMarks
     }
 
     /**
+     * Takes a mark back: empties its columns.
+     *
+     * @param list<string> $columns
+     * @return bool false when there is no such row
+     * @throws \LogicException If this database was opened for visitors
+     */
+    protected function clearMark(int $id, string $action, array $columns): bool
+    {
+        $this->requireOwner($action);
+        $this->validateEntityId($id);
+
+        return $this->updateColumns($id, array_fill_keys($columns, null));
+    }
+
+    /**
+     * The evidence stored in $column, or null when the row is not marked or does not exist.
+     *
+     * @throws \LogicException If this database was opened for visitors
+     */
+    protected function evidenceOf(int $id, string $action, string $column): ?string
+    {
+        $this->requireOwner($action);
+        $row = $this->findOneById($id);
+
+        return $row === null ? null : RowValues::nullableString($row, $column);
+    }
+
+    /**
      * Sets columns of one row, and updated_at. $set maps column => parameter value (null writes NULL).
      *
      * @param array<string, string|int|null> $set
