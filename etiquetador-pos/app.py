@@ -44,6 +44,8 @@ if str(CARPETA) not in sys.path:
 from etiquetador.configuracion import Configuracion  # noqa: E402,F401
 from etiquetador.etiquetador import Etiquetador, a_conllu, a_json  # noqa: E402
 from etiquetador.idiomas import IDIOMAS, PREDETERMINADO  # noqa: E402
+# CAMPOS y FORMATOS: @deprecated desde el 24 dic 2026, este archivo ya no los usa; se siguen
+# importando para no romper a quien los tome de app (MAX_BYTES sí lo usan las pruebas).
 from etiquetador.peticion import (  # noqa: E402,F401
     CAMPOS, FORMATOS, MAX_BYTES, ErrorPeticion, leer_cuerpo, leer_peticion,
 )
@@ -62,15 +64,16 @@ class API:
     # --- modelos ---
 
     def etiquetador(self, idioma, lexico=True):
-        clave = (idioma, lexico)
-        et = self._modelos.get(clave)
+        # Un solo modelo por idioma: la variante sin léxico comparte el modelo y el tokenizador
+        # (antes se cargaba otra copia entera, y un proceso con los cinco idiomas pasaba de ~280 a ~490 MB).
+        et = self._modelos.get(idioma)
         if et is None:
             with self._candado:
-                et = self._modelos.get(clave)
+                et = self._modelos.get(idioma)
                 if et is None:
-                    et = Etiquetador.cargar(idioma=idioma, usar_lexico=lexico)
-                    self._modelos[clave] = et
-        return et
+                    et = Etiquetador.cargar(idioma=idioma, usar_lexico=True)
+                    self._modelos[idioma] = et
+        return et if lexico else et.sin_lexico()
 
     def descripcion_idioma(self, codigo):
         i = IDIOMAS[codigo]
@@ -197,6 +200,7 @@ class API:
     # --- lectura de la petición ---
 
     def leer_cuerpo(self, entorno):
+        """@deprecated desde el 24 dic 2026: nada lo llama; leer_peticion() ya lee el cuerpo con el límite."""
         return leer_cuerpo(entorno, self.config.max_bytes)
 
     def leer_peticion(self, entorno):

@@ -66,6 +66,13 @@ class Etiquetador:
             lexico = lexico_colores.cargar(ruta_lexico, reglas.lexico)
         return cls(Perceptron.de_dict(datos["perceptron"]), tokenizador, lexico, datos.get("metadatos"))
 
+    def sin_lexico(self):
+        """El mismo etiquetador sin el léxico de colores. Comparte el modelo y el tokenizador (no los copia):
+        así la API no carga dos veces el mismo modelo cuando le piden «lexico»: false."""
+        if not self.lexico:
+            return self
+        return type(self)(self.modelo, self.tokenizador, {}, self.metadatos)
+
     def etiquetar_palabras(self, palabras):
         """Etiquetas (upos, origen) de una oración ya partida en palabras sintácticas."""
         restricciones = {i: self.lexico[p] for i, p in enumerate(palabras) if p in self.lexico}
