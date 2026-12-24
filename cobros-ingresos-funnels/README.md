@@ -768,7 +768,9 @@ src/
   Nucleo/Argumentos.php       los argumentos de los comandos de bin/: lo que no se entiende termina con error
                         sin hacer nada
   Nucleo/Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona
-                        horaria para PHP y Postgres) y transaccion(), anidable
+                        horaria para PHP y Postgres) y transaccion(), anidable; el porqué de la
+                        conexión persistente, el reintento y la zona horaria está en
+                        [`docs/CONEXION-A-LA-BASE.md`](docs/CONEXION-A-LA-BASE.md)
   Nucleo/Transaccion.php      correr una operación en una transacción o, si ya hay una abierta, en un
                         SAVEPOINT: lo que transaccion() de Database hace por dentro
   Nucleo/Config.php           variables de entorno: obligatorias fuera de desarrollo,

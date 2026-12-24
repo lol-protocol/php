@@ -332,3 +332,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - 📝 `Dinero` (115 → 77): el porqué de cada regla de montos (el centavo que cuenta como cero, por qué `deTexto()` rechaza la coma y los tres
 	decimales justos, por qué se compara en milésimas, por qué `paraLaBase()` escribe el texto) pasa a `docs/DINERO.md`, con el texto
 	original completo. En el código queda un resumen por método; el `@deprecated` de `centavos()` se queda donde estaba. El código no cambia.
+
+## Documentación de `Database` fuera del código (24-dic-2026)
+- 📝 `Database` (114 → 79): el porqué de la conexión persistente (lo que cuesta abrirla, cuándo se apaga con `DB_PERSISTENT=0`), del reintento cuando la
+	guardada estaba muerta y de fijar la zona horaria de PHP y de Postgres desde el mismo valor pasa a `docs/CONEXION-A-LA-BASE.md`, con el
+	texto original completo. En el código queda un resumen por método. El código no cambia.
