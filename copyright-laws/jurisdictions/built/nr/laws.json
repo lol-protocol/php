@@ -13,15 +13,15 @@
     "fair_use_exceptions": "Not specified",
     "registration_required": "Not specified",
     "enforcement_body": "Not specified",
-    "treaties_signatory": "Berne",
+    "treaties_signatory": "Berne/WCT",
     "treaties_not_party": "",
     "linked_resources": "https://www.wipo.int/wipolex/en/legislation/details/21701",
-    "notes": "In effect 12 Jul 2019. Berne member from 11 May 2020 (Commons). Term figure is from the Commons summary, not the s. 18 text.",
+    "notes": "In effect 12 Jul 2019. Berne member from 11 May 2020 and WCT from 11 Aug 2020 (Commons). Term figure is from the Commons summary, not the s. 18 text.",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-11-25",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
         "url": "https://www.wipo.int/wipolex/en/legislation/details/21701",
@@ -34,9 +34,9 @@
         "checked": "2026-10-25"
       },
       "term_of_protection": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Nauru.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Nauru",
         "confidence": "medium",
-        "checked": "2026-10-25"
+        "checked": "2026-12-24"
       },
       "author_rights": {
         "url": "https://www.wipo.int/wipolex/en/legislation/details/21701",
@@ -59,12 +59,24 @@
         "checked": "2026-10-25"
       },
       "treaties_signatory": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Nauru.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Nauru",
         "confidence": "medium",
-        "checked": "2026-10-25"
+        "checked": "2026-12-24"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "notes",
+        "from": "In effect 12 Jul 2019. Berne member from 11 May 2020 (Commons). Term figure is from the Commons summary, not the s. 18 text.",
+        "to": "In effect 12 Jul 2019. Berne member from 11 May 2020 and WCT from 11 Aug 2020 (Commons). Term figure is from the Commons summary, not the s. 18 text."
+      },
+      {
+        "date": "2026-12-24",
+        "field": "treaties_signatory",
+        "from": "Berne",
+        "to": "Berne/WCT"
+      },
       {
         "date": "2026-11-25",
         "field": "orphan_works",

@@ -21,12 +21,12 @@
     "pending_date": "",
     "data_status": "researched",
     "confidence": "low",
-    "last_checked": "2026-11-25",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Kosovo.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Kosovo",
         "confidence": "medium",
-        "checked": "2026-10-22"
+        "checked": "2026-12-24"
       },
       "protection_type": {
         "url": "https://www.aippi.org/news/new-law-on-copyright-entered-into-force-in-kosovo/",
@@ -34,9 +34,9 @@
         "checked": "2026-10-22"
       },
       "term_of_protection": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Kosovo.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Kosovo",
         "confidence": "medium",
-        "checked": "2026-10-22"
+        "checked": "2026-12-24"
       },
       "author_rights": {
         "url": "https://gpg-pdf.chambers.com/Doing-Business-In-2026/551/",

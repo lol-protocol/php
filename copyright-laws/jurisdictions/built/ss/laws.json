@@ -14,27 +14,50 @@
     "registration_required": "Not specified",
     "enforcement_body": "Not specified",
     "treaties_signatory": "",
-    "treaties_not_party": "",
-    "linked_resources": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/South_Sudan.html",
-    "notes": "Copyright Bill being fast-tracked by Ministry of Culture (late 2025); no new act found; an undated KEI note lists South Sudan as outside WIPO and Berne; no WIPO Lex or treaty record found for South Sudan",
+    "treaties_not_party": "Berne",
+    "linked_resources": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/South_Sudan",
+    "notes": "Copyright Bill being fast-tracked by Ministry of Culture (late 2025); no new act found; an undated KEI note lists South Sudan as outside WIPO and Berne; Commons says WIPO Lex listed the 1996 Act as its main law (2018) and, quoting U.S. Circular 38a, that it is outside Berne",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "low",
-    "last_checked": "2026-11-26",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/South_Sudan.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/South_Sudan",
         "confidence": "low",
-        "checked": "2026-10-18"
+        "checked": "2026-12-24"
       },
       "term_of_protection": {
-        "url": "https://c.enwp.org/wiki/Commons:FOP_South_Sudan",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/South_Sudan",
         "confidence": "medium",
-        "checked": "2026-11-26"
+        "checked": "2026-12-24"
+      },
+      "treaties_not_party": {
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/South_Sudan",
+        "confidence": "medium",
+        "checked": "2026-12-24"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "notes",
+        "from": "Copyright Bill being fast-tracked by Ministry of Culture (late 2025); no new act found; an undated KEI note lists South Sudan as outside WIPO and Berne; no WIPO Lex or treaty record found for South Sudan",
+        "to": "Copyright Bill being fast-tracked by Ministry of Culture (late 2025); no new act found; an undated KEI note lists South Sudan as outside WIPO and Berne; Commons says WIPO Lex listed the 1996 Act as its main law (2018) and, quoting U.S. Circular 38a, that it is outside Berne"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "linked_resources",
+        "from": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/South_Sudan.html",
+        "to": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/South_Sudan"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "treaties_not_party",
+        "from": "",
+        "to": "Berne"
+      },
       {
         "date": "2026-11-26",
         "field": "term_of_protection",

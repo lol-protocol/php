@@ -13,7 +13,7 @@
     "fair_use_exceptions": "Fair use or fair dealing exceptions mentioned in general terms; specific provisions not stated",
     "registration_required": "No (voluntary registration under 2015 Regulations made under ss. 28(2) and 37)",
     "enforcement_body": "Not specified",
-    "treaties_signatory": "",
+    "treaties_signatory": "TRIPS",
     "treaties_not_party": "",
     "linked_resources": "https://www.wipo.int/wipolex/en/details.jsp?id=15300",
     "notes": "WTO membership 26 April 2015 per Commons only. No Berne/WCT/WPPT accession found; a 2019 WIPO workshop said Berne ratification was under consideration. Term is conflicting between sources (an old UNESCO page shows 25 years for the repealed 1984 Act).",
@@ -21,7 +21,7 @@
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-11-25",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
         "url": "https://www.wipo.int/wipolex/en/details.jsp?id=15300",
@@ -34,9 +34,9 @@
         "checked": "2026-10-22"
       },
       "term_of_protection": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Seychelles.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Seychelles",
         "confidence": "medium",
-        "checked": "2026-10-22"
+        "checked": "2026-12-24"
       },
       "author_rights": {
         "url": "https://generisonline.com/an-overview-of-copyright-protection-laws-in-seychelles/",
@@ -57,9 +57,20 @@
         "url": "https://www.wipo.int/wipolex/en/details.jsp?id=15300",
         "confidence": "medium",
         "checked": "2026-10-22"
+      },
+      "treaties_signatory": {
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Seychelles",
+        "confidence": "medium",
+        "checked": "2026-12-24"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "treaties_signatory",
+        "from": "",
+        "to": "TRIPS"
+      },
       {
         "date": "2026-11-25",
         "field": "linked_resources",
