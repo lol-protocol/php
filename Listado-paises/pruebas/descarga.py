@@ -25,9 +25,8 @@ class Descarga(unittest.TestCase):
 
     def test_una_descarga_que_falla_explica_cual_y_no_crea_el_archivo(self):
         destino = self.carpeta / "nada.txt"
-        with self.assertRaises(SystemExit) as error:
+        with self.assertRaisesRegex(SystemExit, "no-existe.txt"):
             bajar((self.carpeta / "no-existe.txt").as_uri(), destino, intentos=1)
-        self.assertIn("no-existe.txt", str(error.exception))
         self.assertFalse(destino.exists())
 
     def test_sumas_de_usa_rutas_relativas_y_el_manifiesto_las_compara(self):
@@ -48,9 +47,8 @@ class Descarga(unittest.TestCase):
 
     def test_un_archivo_que_quedo_de_otra_version_detiene_tambien_al_escribir_el_manifiesto(self):
         manifiesto.sin_sobrantes({"uno.txt": "x"}, {"uno.txt": "url", "natalidad-bm.json": "url"})
-        with self.assertRaises(SystemExit) as error:
+        with self.assertRaisesRegex(SystemExit, "viejo.xml"):
             manifiesto.sin_sobrantes({"uno.txt": "x", "ud-stats/viejo.xml": "x"}, {"uno.txt": "url"})
-        self.assertIn("viejo.xml", str(error.exception))
 
     def test_los_archivos_sin_hash_no_entran_en_las_sumas(self):
         self.assertEqual(SIN_HASH, {"natalidad-bm.json"})

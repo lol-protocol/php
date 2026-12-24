@@ -27,6 +27,5 @@ def anios_tipicos(ruta=RUTAS.datos_detalle):
 
 def leer_banda(ruta):
     """codigo -> (mínimo, máximo) de nacidos en millones, de la banda de poblacion_historica_detalle.csv."""
-    if not ruta.exists():
-        return {}
-    return {f["codigo"]: (numero(f["minimo_millones"]), numero(f["maximo_millones"])) for f in filas_csv(ruta)}
+    return {f["codigo"]: (numero(f["minimo_millones"]), numero(f["maximo_millones"]))
+            for f in filas_csv(ruta, opcional=True)}

@@ -5,6 +5,9 @@ class Pagina:
     def __init__(self, pagina):
         self.p = pagina
 
+    def titulos(self):
+        return self.p.locator("#tabla thead button").all_text_contents()
+
     def filas(self):
         return self.p.locator("#tabla tbody tr").count()
 

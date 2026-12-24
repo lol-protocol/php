@@ -57,9 +57,9 @@ def errores_de_lenguas(lenguas):
         if not RE_CODIGOS.fullmatch(f["codigos"]):
             errores.append(f"{aqui}: codigos '{f['codigos']}' debe ser uno o más ISO 639-3 separados por un espacio")
         palabras = int(f["palabras_anotadas"])
-        if f["nivel"] != str(nivel_por_palabras(palabras)):
-            errores.append(f"{aqui}: nivel {f['nivel']} debería ser "
-                           f"{nivel_por_palabras(palabras)} ({palabras} palabras anotadas)")
+        nivel = nivel_por_palabras(palabras)
+        if f["nivel"] != str(nivel):
+            errores.append(f"{aqui}: nivel {f['nivel']} debería ser {nivel} ({palabras} palabras anotadas)")
     return errores
 
 

@@ -1,5 +1,5 @@
 """Series largas de población: poblamiento, América, retroproyección y empalme."""
-from listado.comun import (ANIO_POBLACION, filas_csv)
+from listado.comun import ANIO_POBLACION, filas_csv
 from listado.poblacion.nacimientos import poblacion_en
 from listado.preparacion.constantes import ANIO_CONTACTO, DENEVAN, EMPALME_MAXIMO, POBLACION_POBLAMIENTO, REGION_HYDE, SUDAMERICA
 
@@ -67,7 +67,7 @@ def retroproyectar(conocidos, region):
 def extender(conocidos, region, hasta=ANIO_POBLACION):
     """Puntos posteriores al último año conocido, hasta `hasta`: región x cuota del país en ese año.
 
-    Así una serie que termina antes (Jersey en 2008, Reunión en 2013) sigue la evolución de su
+    Así una serie que termina antes (Guernsey, Jersey y Reunión, en 2023) sigue la evolución de su
     región en vez de quedar congelada en su último valor.
     """
     anio1, pob1 = conocidos[-1]
@@ -75,7 +75,9 @@ def extender(conocidos, region, hasta=ANIO_POBLACION):
 
 
 def empalmar(viejos, conocidos):
-    """Puntos de viejos anteriores al primer año conocido, escalados para coincidir en ese año.
+    """@deprecated desde diciembre de 2026: solo la usa Clio-Infra, que ya no se baja (ver FUENTES_RETIRADAS).
+
+    Puntos de viejos anteriores al primer año conocido, escalados para coincidir en ese año.
 
     El factor es población conocida / la de viejos interpolada en ese año. Si no está entre
     1 / EMPALME_MAXIMO y EMPALME_MAXIMO, las dos fuentes no cuentan lo mismo: devuelve [].
