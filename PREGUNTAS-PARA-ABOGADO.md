@@ -236,8 +236,8 @@ lista cerrada y no un texto libre) y la
 fecha de cada cambio. Además lleva un historial que solo se agrega, con quién actuó (un
 identificador, no un nombre), qué hizo y cuándo, sin copiar la razón ni la prueba.
 
-Las respuestas de esta sección son del 24 de diciembre de 2026 (ver «Lo que ya se respondió»). **Lo
-decidido todavía no está programado:** el formulario sigue sin pedir correo y no hay bloqueo temporal.
+Las respuestas de esta sección son del 24 de diciembre de 2026 (ver «Lo que ya se respondió»). Lo
+decidido ya está programado en `url-routing/`: el correo y los herederos (#1626) y el bloqueo temporal (#1633).
 
 33. **Quién puede pedir una exclusión y qué prueba basta.** Hay tres figuras: la persona
     viva, un familiar directo de una persona fallecida y un apoderado con prueba de
