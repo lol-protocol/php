@@ -23,7 +23,7 @@ use App\Support\Seguridad\AccessPolicy;
  * A persona with no birth date and no death date is NOT presumed alive: nothing says so, and hiding every undated
  * ancestor would hollow out the catalog (mark the rare living one with personas.viva instead).
  *
- * A persona is excluded when she has an exclusion in estado 'activa' (see Ocultas::sqlExcluida()): it hides her
+ * A persona is excluded when she has an exclusion in estado 'activa', or a pending one blocked while it is decided (see Ocultas::sqlExcluida()): it hides her
  * like the other causes, with the same mask.
  *
  * A persona is private when she is in at least one colección and in none that is public (colecciones.publica):

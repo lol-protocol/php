@@ -37,4 +37,10 @@ final class HtmlToText
     /** A form with at least this much text, or one that wraps <main>/<article>, is the page itself (ASP.NET style). */
     private const FORM_CONTENT_CHARS = 1000;
     private const MIN_USEFUL_CHARS = 200;
+    /** What browsers read when a page declares these (WHATWG): the larger set, whose extra characters the pages do use. */
+    private const BROWSER_CHARSETS = [
+        'iso-8859-1' => 'windows-1252', 'latin1' => 'windows-1252', 'us-ascii' => 'windows-1252',
+        'iso-8859-9' => 'windows-1254', 'iso-8859-11' => 'windows-874', 'tis-620' => 'windows-874',
+        'gb2312' => 'gb18030', 'gbk' => 'gb18030', 'euc-kr' => 'uhc', 'ks_c_5601-1987' => 'uhc',
+    ];
 }

@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories\Reportes;
 
+use App\Repositories\Consultas;
 use App\Repositories\ConsultasEnRango;
-use App\Nucleo\Database;
-use PDO;
 
 /**
  * Reporting de ingresos y cobros (boletas + pagos), consolidado a USD.
@@ -20,14 +19,7 @@ use PDO;
  */
 final class IngresosYCobrosRepository
 {
-    use ConsultasEnRango;
-
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
+    use Consultas, ConsultasEnRango;
 
     /**
      * KPIs del periodo (consolidados a USD a la tasa de cada dia, sin

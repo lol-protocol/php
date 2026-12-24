@@ -13,7 +13,7 @@ def puntos_modernos(clave, fuentes):
 
 
 def puntos_conocidos(clave, fuentes, modernos, poblado):
-    """Los puntos de la serie sin retroproyectar: Maddison, Clio-Infra (empalmada) y los modernos.
+    """Los puntos de la serie sin retroproyectar: Maddison, Clio-Infra (empalmada; retirada) y los modernos.
 
     Devuelve (puntos, qué hizo Clio-Infra: "usada", "descartada" o None).
     """

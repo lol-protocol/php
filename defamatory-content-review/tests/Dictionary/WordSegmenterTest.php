@@ -2,17 +2,18 @@
 
 namespace Tests\Dictionary;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\Dictionary\WordSegmenter;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /** Japonés, cantonés y tailandés no separan palabras con espacios: WordSegmenter las parte con ICU. */
 #[RequiresPhpExtension('intl')]
 class WordSegmenterTest extends TestCase
 {
+    use ReviewsChatLines;
+
     public function testSplitsUnspacedTextIntoWordsWithTheirByteOffsets(): void
     {
         $this->assertSame([['お前', 10], ['は', 16], ['バカ', 19], ['だ', 25]], WordSegmenter::split(['お前はバカだ', 10]));
@@ -42,7 +43,7 @@ class WordSegmenterTest extends TestCase
     #[DataProvider('sentences')]
     public function testFindsWordsInsideSentencesAndCensorsOnlyThem(string $language, string $line, string $decision, string $censored): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), $language)->review($line);
+        $result = self::reviewLine($line, $language);
 
         $this->assertSame($decision, $result->getDecision(), $line);
         $this->assertSame($censored, $result->censored(), $line);

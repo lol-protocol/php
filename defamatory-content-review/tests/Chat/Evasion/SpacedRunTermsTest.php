@@ -2,14 +2,15 @@
 
 namespace Tests\Chat\Evasion;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /** Términos dentro de una racha de letras sueltas que junta varias palabras (ver SpacedRunTerms). */
 class SpacedRunTermsTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string,string,string,string}> idioma, línea, decisión, línea censurada */
     public static function lines(): array
     {
@@ -33,7 +34,7 @@ class SpacedRunTermsTest extends TestCase
     #[DataProvider('lines')]
     public function testFindsTermsInsideLongerRunsButOnlySendsThemToReview(string $language, string $line, string $decision, string $censored): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), $language)->review($line);
+        $result = self::reviewLine($line, $language);
 
         $this->assertSame($decision, $result->getDecision(), $line);
         $this->assertSame($censored, $result->censored(), $line);
@@ -41,7 +42,7 @@ class SpacedRunTermsTest extends TestCase
 
     public function testMarksWhereTheMatchCameFrom(): void
     {
-        $matches = ChatLineReviewer::create(Paths::config(), 'spa')->review('h o l a p u t a')->getMatches();
+        $matches = self::reviewLine('h o l a p u t a')->getMatches();
 
         $this->assertSame(['inside'], array_column($matches, 'spaced'));
         $this->assertSame('medium', $matches[0]['severity']);

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
+use App\Tests\Apoyo\Comando;
+
 /**
  * El comando bin/respaldar.php corrido en otro proceso; ver RespaldoDeLaBaseTest.
  */
@@ -11,33 +13,9 @@ final class RespaldoComandoTest extends RespaldoTestCase
 {
     // ---- el comando ----
 
-    /**
-     * @param list<string> $argumentos
-     * @param array<string, string> $entorno variables que se suman a las del proceso actual
-     * @return array{codigo: int, salida: string, errores: string}
-     */
-    private function ejecutar(array $argumentos, array $entorno = []): array
-    {
-        $raiz = dirname(__DIR__, 2);
-        $proceso = proc_open(
-            [PHP_BINARY, $raiz . '/bin/respaldar.php', ...$argumentos],
-            [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
-            $tuberias,
-            $raiz,
-            array_merge(getenv(), $entorno)
-        );
-        self::assertIsResource($proceso);
-        $salida = (string) stream_get_contents($tuberias[1]);
-        $errores = (string) stream_get_contents($tuberias[2]);
-        fclose($tuberias[1]);
-        fclose($tuberias[2]);
-
-        return ['codigo' => proc_close($proceso), 'salida' => $salida, 'errores' => $errores];
-    }
-
     public function testElComandoRespaldaYLoCuenta(): void
     {
-        $resultado = $this->ejecutar(["--carpeta={$this->carpeta}", '--dias=30']);
+        $resultado = Comando::ejecutar('respaldar', ["--carpeta={$this->carpeta}", '--dias=30']);
 
         self::assertSame(0, $resultado['codigo'], $resultado['errores']);
         self::assertStringContainsString('Respaldo hecho: ' . $this->carpeta . '/', $resultado['salida']);
@@ -47,7 +25,7 @@ final class RespaldoComandoTest extends RespaldoTestCase
 
     public function testElComandoUsaLaCarpetaDeLaVariableDeEntorno(): void
     {
-        $resultado = $this->ejecutar([], ['RESPALDOS_CARPETA' => $this->carpeta]);
+        $resultado = Comando::ejecutar('respaldar', [], ['RESPALDOS_CARPETA' => $this->carpeta]);
 
         self::assertSame(0, $resultado['codigo'], $resultado['errores']);
         self::assertCount(1, $this->archivos());
@@ -96,7 +74,7 @@ final class RespaldoComandoTest extends RespaldoTestCase
         ftruncate($f, 500_000_000);
         fclose($f);
 
-        $resultado = $this->ejecutar(["--carpeta={$this->carpeta}"]);
+        $resultado = Comando::ejecutar('respaldar', ["--carpeta={$this->carpeta}"]);
 
         self::assertSame(0, $resultado['codigo'], 'el respaldo salio bien: avisa pero no falla');
         self::assertStringContainsString('Pide atención', $resultado['errores']);
@@ -104,7 +82,7 @@ final class RespaldoComandoTest extends RespaldoTestCase
 
     public function testElComandoTerminaConUnoSiFallaYNoMuestraLaClave(): void
     {
-        $resultado = $this->ejecutar(["--carpeta={$this->carpeta}"], ['DB_PASSWORD' => 'una-clave-incorrecta-98765']);
+        $resultado = Comando::ejecutar('respaldar', ["--carpeta={$this->carpeta}"], ['DB_PASSWORD' => 'una-clave-incorrecta-98765']);
 
         self::assertSame(1, $resultado['codigo']);
         self::assertStringContainsString('Error: pg_dump terminó con el código', $resultado['errores']);
@@ -116,13 +94,13 @@ final class RespaldoComandoTest extends RespaldoTestCase
     public function testElComandoRechazaArgumentosMalos(): void
     {
         foreach ([['--dias=0'], ['--dias=abc'], ['--dias=-5'], ['--rapido'], ['--carpeta=']] as $argumentos) {
-            $resultado = $this->ejecutar($argumentos);
+            $resultado = Comando::ejecutar('respaldar', $argumentos);
 
             self::assertSame(2, $resultado['codigo'], implode(' ', $argumentos));
             self::assertStringContainsString('Uso:', $resultado['errores'], implode(' ', $argumentos));
         }
 
-        $ayuda = $this->ejecutar(['--ayuda']);
+        $ayuda = Comando::ejecutar('respaldar', ['--ayuda']);
         self::assertSame(0, $ayuda['codigo']);
         self::assertStringContainsString('--carpeta', $ayuda['salida']);
     }

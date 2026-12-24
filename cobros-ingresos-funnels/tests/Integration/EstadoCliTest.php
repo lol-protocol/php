@@ -6,6 +6,7 @@ namespace App\Tests\Integration;
 
 use App\Nucleo\Config;
 use App\Respaldo\RespaldoDeLaBase;
+use App\Tests\Apoyo\Comando;
 use DateTimeImmutable;
 use DateTimeZone;
 use PHPUnit\Framework\TestCase;
@@ -35,34 +36,10 @@ final class EstadoCliTest extends TestCase
         parent::tearDown();
     }
 
-    /**
-     * @param list<string> $argumentos
-     * @param array<string, string> $entorno variables que se suman a las del proceso actual
-     * @return array{codigo: int, salida: string, errores: string}
-     */
-    private function ejecutar(array $argumentos, array $entorno = []): array
-    {
-        $raiz = dirname(__DIR__, 2);
-        $proceso = proc_open(
-            [PHP_BINARY, $raiz . '/bin/estado.php', ...$argumentos],
-            [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
-            $tuberias,
-            $raiz,
-            array_merge(getenv(), $entorno)
-        );
-        self::assertIsResource($proceso);
-        $salida = (string) stream_get_contents($tuberias[1]);
-        $errores = (string) stream_get_contents($tuberias[2]);
-        fclose($tuberias[1]);
-        fclose($tuberias[2]);
-
-        return ['codigo' => proc_close($proceso), 'salida' => $salida, 'errores' => $errores];
-    }
-
     public function testMuestraCadaTemaEnSuFilaYTerminaConUnoSiHayAlgoQueAtender(): void
     {
         // Sin carpeta de respaldos: siempre hay algo que atender, sean cuales sean las tasas de la base.
-        $resultado = $this->ejecutar(["--carpeta={$this->carpeta}"]);
+        $resultado = Comando::ejecutar('estado', ["--carpeta={$this->carpeta}"]);
 
         self::assertSame(1, $resultado['codigo']);
         self::assertSame('', $resultado['errores']);
@@ -94,7 +71,7 @@ final class EstadoCliTest extends TestCase
         );
         file_put_contents($this->carpeta . '/' . $nombre, str_repeat('x', 3000));
 
-        $resultado = $this->ejecutar(["--carpeta={$this->carpeta}"]);
+        $resultado = Comando::ejecutar('estado', ["--carpeta={$this->carpeta}"]);
 
         self::assertMatchesRegularExpression('/^OK +Respaldos +el último: ' . preg_quote($nombre, '/') . ', hace 2 h, 2\.9 KB$/m', $resultado['salida']);
     }
@@ -105,14 +82,14 @@ final class EstadoCliTest extends TestCase
         $nombre = RespaldoDeLaBase::nombreDelArchivo(Config::variable('DB_NAME', 'cobros_ingresos_funnels'), new DateTimeImmutable('-1 hour', new DateTimeZone('UTC')));
         file_put_contents($this->carpeta . '/' . $nombre, 'x');
 
-        $resultado = $this->ejecutar([], ['RESPALDOS_CARPETA' => $this->carpeta]);
+        $resultado = Comando::ejecutar('estado', [], ['RESPALDOS_CARPETA' => $this->carpeta]);
 
         self::assertStringContainsString($nombre, $resultado['salida']);
     }
 
     public function testSiLaBaseNoRespondeDiceSoloEsoYTerminaConUno(): void
     {
-        $resultado = $this->ejecutar(["--carpeta={$this->carpeta}"], ['DB_PASSWORD' => 'clave-incorrecta-98765']);
+        $resultado = Comando::ejecutar('estado', ["--carpeta={$this->carpeta}"], ['DB_PASSWORD' => 'clave-incorrecta-98765']);
 
         self::assertSame(1, $resultado['codigo']);
         self::assertMatchesRegularExpression('/^ATENCIÓN +Base de datos +no responde: /m', $resultado['salida']);
@@ -124,14 +101,14 @@ final class EstadoCliTest extends TestCase
     public function testRechazaArgumentosMalosYTieneAyuda(): void
     {
         foreach ([['--rapido'], ['--carpeta='], ['--carpeta=a', '--carpeta=b'], ['extra']] as $argumentos) {
-            $resultado = $this->ejecutar($argumentos);
+            $resultado = Comando::ejecutar('estado', $argumentos);
 
             self::assertSame(2, $resultado['codigo'], implode(' ', $argumentos));
             self::assertStringContainsString('Uso:', $resultado['errores'], implode(' ', $argumentos));
             self::assertSame('', $resultado['salida'], implode(' ', $argumentos));
         }
 
-        $ayuda = $this->ejecutar(['--ayuda']);
+        $ayuda = Comando::ejecutar('estado', ['--ayuda']);
         self::assertSame(0, $ayuda['codigo']);
         self::assertStringContainsString('--carpeta', $ayuda['salida']);
     }

@@ -11,14 +11,15 @@ declare(strict_types=1);
  *   php bin/solicitudes.php --ver=N             # one in full, with the e-mail and the text of whoever asked
  *   php bin/solicitudes.php --atender=N [--nota=TEXTO]    # closes it as answered
  *   php bin/solicitudes.php --rechazar=N [--nota=TEXTO]   # closes it as refused (who asks could not be checked, ...)
- *   php bin/solicitudes.php --depurar [--meses=12]        # erases the e-mail and the text of the ones closed long ago, and the deliveries with a key that expired long ago
+ *   php bin/solicitudes.php --depurar [--meses=12]        # erases the e-mail and the text of the ones closed long ago, the deliveries with a key that expired long ago, and the e-mails of the exclusions decided long ago
  *   php bin/solicitudes.php --solo-nuevas       # tell about the solicitudes that arrived since the last run, and nothing else
  *
  * The listing is for cron (it mails whatever a job prints, and it prints nothing when nothing waits) and, like
  * bin/pedidos-retiro.php, never says who asked nor what they wrote: cron mail travels in the clear. Only --ver does,
  * on the terminal of the owner. The note of a closing is for the owner's records: say what was done, not the data.
  * --depurar prints only a count of each. The retention is --meses, else SOLICITUD_CONSERVAR_MESES, else 12. The deliveries
- * with a key (persona.php entrega) hold only hashes and dates; the ones that expired that long ago are deleted outright.
+ * with a key (persona.php entrega) hold only hashes and dates; the ones that expired that long ago are deleted outright,
+ * and so is the e-mail of an exclusion (/q/{id}/) that was verified or rejected that long ago; the exclusion itself stays.
  *
  * --solo-nuevas is for a job that runs every few minutes: it prints (number, persona and right, never who asked nor what they
  * wrote) only when a solicitud arrived that it has not announced before, and is silent otherwise. Each one is announced once

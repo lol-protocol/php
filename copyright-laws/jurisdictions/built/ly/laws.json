@@ -11,7 +11,7 @@
     "orphan_works": "No orphan-works provision in the law text",
     "digital_protection": "Not specified",
     "fair_use_exceptions": "Not specified",
-    "registration_required": "Yes (deposit of the work with the Copyright Protection Office within one month of publication (secondary source; unconfirmed)",
+    "registration_required": "Yes (deposit of the work with the Copyright Protection Office within one month of publication; secondary source; unconfirmed)",
     "enforcement_body": "Copyright Protection Office at the Ministry of Culture and Information, where works must be deposited",
     "treaties_signatory": "Berne",
     "treaties_not_party": "",
@@ -21,7 +21,7 @@
     "pending_date": "",
     "data_status": "researched",
     "confidence": "low",
-    "last_checked": "2026-11-25",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
         "url": "https://www.wipo.int/wipolex/en/legislation/details/10149",
@@ -59,12 +59,18 @@
         "checked": "2026-11-25"
       },
       "treaties_signatory": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Libya.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Libya",
         "confidence": "medium",
-        "checked": "2026-10-16"
+        "checked": "2026-12-24"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "registration_required",
+        "from": "Yes (deposit of the work with the Copyright Protection Office within one month of publication (secondary source; unconfirmed)",
+        "to": "Yes (deposit of the work with the Copyright Protection Office within one month of publication; secondary source; unconfirmed)"
+      },
       {
         "date": "2026-11-25",
         "field": "enforcement_body",

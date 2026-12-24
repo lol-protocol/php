@@ -20,6 +20,7 @@ abstract class PruebaDelFormularioDeExclusion extends TestCase
     protected const PERSONA = 1_000_000_001;
     protected const OTRA = 1_000_000_002;
     protected const NO_EXISTE = 1_999_999_999;
+    protected const CORREO = 'quien-pide@example.com';
 
     protected static function sembrar(Database $db): void
     {
@@ -36,7 +37,7 @@ abstract class PruebaDelFormularioDeExclusion extends TestCase
     /** @return array<string, string> */
     protected function valido(string $token): array
     {
-        return ['csrf_token' => $token, 'solicitante' => 'familiar_fallecido', 'motivo' => 'privacidad_personal'];
+        return ['csrf_token' => $token, 'solicitante' => 'familiar_fallecido', 'motivo' => 'privacidad_personal', 'contacto' => self::CORREO];
     }
 
     /** @return int how many requests there are */

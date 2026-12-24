@@ -1,5 +1,5 @@
 """Leer las fuentes de la serie larga de población: co2-data, Maddison, Clio-Infra y HYDE."""
-from listado.comun import filas_csv, serie_por_clave
+from listado.comun import filas_csv, leer_csv, serie_por_clave
 from listado.preparacion.constantes import ALIAS, REGION_HYDE
 
 COLUMNA_HYDE = "Global Population by Region (HYDE (2016) and UN (2017))"
@@ -21,20 +21,21 @@ def leer_co2(ruta):
     return poblacion, regiones, nombre_a_codigo
 
 
+def serie_por_nombre(ruta, columna, codigo=lambda nombre: nombre):
+    """Archivo de owid-datasets (Entity, Year, columna) -> código (o nombre) -> {año: población}."""
+    return serie_por_clave(filas_csv(ruta), lambda f: codigo(f["Entity"]), lambda f: f["Year"], lambda f: f[columna])
+
+
+def en_orden(series):
+    return {clave: sorted(serie.items()) for clave, serie in series.items()}
+
+
 def leer_series_por_nombre(args, nombre_a_codigo):
-    """Maddison (código -> {año: población}), Clio-Infra (código -> [(año, población)]) y HYDE regional."""
-    maddison = serie_por_clave(filas_csv(args.maddison), lambda f: nombre_a_codigo.get(f["Entity"]),
-                               lambda f: f["Year"], lambda f: f["Population"])
+    """Maddison (código -> {año: población}), Clio-Infra (código -> [(año, población)]) y HYDE regional.
+    Clio-Infra está retirada (ver FUENTES_RETIRADAS en listado/descarga/catalogo.py): sin su archivo, vacía."""
+    maddison = serie_por_nombre(args.maddison, "Population", nombre_a_codigo.get)
     clio = {}
-    for f in filas_csv(args.clio):
-        clave = nombre_a_codigo.get(f["Entity"])
-        valor = next(v for k, v in f.items() if k.startswith("Population"))
-        if clave and valor:
-            clio.setdefault(clave, []).append((int(f["Year"]), float(valor)))
-    hyde = {}
-    for f in filas_csv(args.hyde):
-        if f[COLUMNA_HYDE]:
-            hyde.setdefault(f["Entity"], []).append((int(f["Year"]), float(f[COLUMNA_HYDE])))
-    for serie in hyde.values():
-        serie.sort()
-    return maddison, clio, hyde
+    if args.clio:
+        columna_clio = next(c for c in leer_csv(args.clio)[0] if c.startswith("Population"))
+        clio = serie_por_nombre(args.clio, columna_clio, nombre_a_codigo.get)
+    return maddison, en_orden(clio), en_orden(serie_por_nombre(args.hyde, COLUMNA_HYDE))

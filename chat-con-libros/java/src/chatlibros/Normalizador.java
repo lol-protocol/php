@@ -3,11 +3,11 @@ package chatlibros;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
-import java.nio.charset.Charset;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -21,7 +21,7 @@ public final class Normalizador {
     /**
      * Port de Normalizador::aUtf8: el contenido de un archivo de texto como String, sea UTF-16 (con su
      * marca de orden de bytes), UTF-8 con o sin marca o, si los bytes no son UTF-8 válido,
-     * Windows-1252. Sin esto, un .txt que no era UTF-8 hacía fallar a Java con MalformedInputException.
+     * la que diga Codificacion. Sin esto, un .txt que no era UTF-8 hacía fallar a Java con MalformedInputException.
      */
     public static String aUtf8(byte[] bytes) {
         if (bytes.length >= 2 && (bytes[0] & 0xFF) == 0xFF && (bytes[1] & 0xFF) == 0xFE) {
@@ -38,7 +38,7 @@ public final class Normalizador {
                     .decode(ByteBuffer.wrap(bytes, desde, bytes.length - desde))
                     .toString();
         } catch (CharacterCodingException e) {
-            return new String(bytes, desde, bytes.length - desde, Charset.forName("windows-1252"));
+            return Codificacion.leer(Arrays.copyOfRange(bytes, desde, bytes.length));
         }
     }
 

@@ -1,10 +1,10 @@
 // Plantilla `tunica`: túnicas, camisas y vestidos de torso. Es la que más parámetros lee: `forma`, `escote`, `manga`,
 // `largo`, `cintura`, `holgura`, `vuelo`, `pliegues`, `bandas`, `botones`, `cruzada`, `flecos` y los ribetes y
 // bordados.
-import { suavizar, espejo } from '../../nucleo/trazos.js';
+import { espejo, suavizar } from '../../nucleo/trazos.js';
 import { lerp } from '../../nucleo/numeros.js';
 import { yLargo, anchoEn } from './medidas.js';
-import { bandaDelBajo, bordeDeEscote, boton, franja, linea, parte, pliegues, relleno, sombraDe, volantes } from './formas.js';
+import { bandaDelBajo, bordeDeEscote, boton, cinta, franja, linea, parte, pliegues, relleno, sombraDe, volantes } from './formas.js';
 import { ESCOTES_SIN_HOMBRO, perfilVestido } from './torso.js';
 import { mangas } from './mangas.js';
 import { adornosTorso, tirantesDe, flecos } from './adornos.js';
@@ -12,7 +12,7 @@ import { adornosTorso, tirantesDe, flecos } from './adornos.js';
 /** Ribete del escote. */
 function ribeteEscote(M, p, k, per) {
   if (p.ribete === false || !k.ribete) return [];
-  return [linea(bordeDeEscote(per.escote, M.cx), k.ribete, Math.max(3, M.H * 0.008), 1, { cap: 'butt' })];
+  return [cinta(bordeDeEscote(per.escote, M.cx), k.ribete, Math.max(3, M.H * 0.008))];
 }
 
 /** Bandas verticales (clavus, rayas de túnica). */
@@ -24,7 +24,7 @@ function bandasVerticales(M, p, k, per) {
     const bw = H * (p.bandasAncho ?? 0.012);
     for (const f of p.bandas === 'central' ? [0] : [-0.32, 0.32]) {
       const xs = (yy) => f * anchoEn(prof, yy) * (p.bandas === 'central' ? 1 : 1.35);
-      det.push(linea(`M${cx + xs(y.hombro + H * 0.02)} ${y.hombro + H * 0.02}L${cx + xs(per.yBajo)} ${per.yBajo - 1}`, k.ribete, bw, 1, { cap: 'butt' }));
+      det.push(cinta(`M${cx + xs(y.hombro + H * 0.02)} ${y.hombro + H * 0.02}L${cx + xs(per.yBajo)} ${per.yBajo - 1}`, k.ribete, bw));
     }
   }
   return det;
@@ -39,7 +39,7 @@ function cruzada(M, p, k, per) {
     const sg = p.cruzada === 'izq' ? -1 : 1;
     const a = [cx - sg * M.w.cuello * 1.1, y.hombro - H * 0.012], b = [cx + sg * anchoEn(prof, y.cintura) * 0.55,
       y.cintura + H * 0.05], c2 = [cx + sg * anchoEn(prof, y.cadera) * 0.85, per.yBajo - 1];
-    det.push(linea(`M${a[0]} ${a[1]}Q${lerp(a[0], b[0], 0.4)} ${lerp(a[1], b[1], 0.7)} ${b[0]} ${b[1]}L${c2[0]} ${c2[1]}`, k.ribete, Math.max(3, H * 0.008), 1, { cap: 'butt' }));
+    det.push(cinta(`M${a[0]} ${a[1]}Q${lerp(a[0], b[0], 0.4)} ${lerp(a[1], b[1], 0.7)} ${b[0]} ${b[1]}L${c2[0]} ${c2[1]}`, k.ribete, Math.max(3, H * 0.008)));
     det.push(linea(`M${a[0]} ${a[1]}Q${lerp(a[0], b[0], 0.3) - sg * 5} ${lerp(a[1], b[1], 0.8)} ${b[0] - sg * 4} ${b[1]}L${c2[0] - sg * 4} ${c2[1]}`, sombraDe(k.principal), 1.4, 0.55));
   }
   return det;

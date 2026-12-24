@@ -1,10 +1,10 @@
 // Plantilla `falda`: faldas de toda forma (`forma`: campana, sirena, globo, lápiz…). Lee `largo`, `cintura`,
 // `holgura`, `vuelo`, `pliegues`, `volantes`, `abertura`, `flecos` y el ribete del bajo.
-import { suavizar, espejo } from '../../nucleo/trazos.js';
+import { espejo, suavizar } from '../../nucleo/trazos.js';
 import { lerp, limitar } from '../../nucleo/numeros.js';
 import { aclarar } from '../../nucleo/color.js';
 import { yLargo, anchoEn } from './medidas.js';
-import { bandaDelBajo, linea, parte, pliegues, relleno, sombraDe, volantes } from './formas.js';
+import { bandaDelBajo, cinta, parte, pliegues, recta, relieve, relleno, sombraDe, volantes } from './formas.js';
 import { puntosBajo, vueloSegunForma } from './torso.js';
 import { flecos } from './adornos.js';
 
@@ -22,15 +22,15 @@ export function falda(M, p, k, ctx) {
   const ult = pts[pts.length - 1];
   const half = pts.slice(0, -1).concat(puntosBajo(p.bajo ?? 'curvo', ult[0], ult[1], H));
   const partes = [parte(suavizar(espejo(half, cx)), F, k)];
-  const detalles = [linea(`M${cx - wA - d} ${alto + 2}L${cx + wA + d} ${alto + 2}`, k.ribete ?? sombraDe(k.principal), Math.max(3, H * 0.009), 1, { cap: 'butt' })];
+  const detalles = [cinta(recta(cx, wA + d, alto + 2), k.ribete ?? sombraDe(k.principal), Math.max(3, H * 0.009))];
   detalles.push(...pliegues(M, pts, y.cadera - H * 0.01, yHem, p.pliegues ?? 5, k.principal, 0.008));
   detalles.push(...volantes(M, p, k, { perfil: pts, yBajo: yHem, caida: 0.018 }));
   detalles.push(...bandaDelBajo(M, p, k, ctx, { perfil: pts, xBajo: ult[0], yBajo: yHem, alto: 0.03 }));
   if (p.flecos) detalles.push(...flecos(M, ult[1], ult[0], k.ribete ?? k.detalle));
   if (p.abertura) {
     const largoAb = (yHem - y.cadera) * 0.38, xAb = p.abertura === 'lado' ? anchoEn(pts, yHem - largoAb) * 0.55 : 0;
-    detalles.push(linea(`M${cx + xAb} ${yHem - 1}L${cx + xAb + (p.abertura === 'lado' ? 2 : 0)} ${yHem - largoAb}`, sombraDe(k.principal), 2.6, 0.55, { suave: true }));
-    detalles.push(linea(`M${cx + xAb + 3} ${yHem - 1}L${cx + xAb + 4} ${yHem - largoAb + 4}`, aclarar(k.principal, 0.3), 1.6, 0.4, { suave: true }));
+    detalles.push(relieve(`M${cx + xAb} ${yHem - 1}L${cx + xAb + (p.abertura === 'lado' ? 2 : 0)} ${yHem - largoAb}`, sombraDe(k.principal), 2.6, 0.55));
+    detalles.push(relieve(`M${cx + xAb + 3} ${yHem - 1}L${cx + xAb + 4} ${yHem - largoAb + 4}`, aclarar(k.principal, 0.3), 1.6, 0.4));
   }
   return { atras: [], partes, detalles };
 }

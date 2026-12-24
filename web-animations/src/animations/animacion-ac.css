@@ -1,6 +1,6 @@
 .nebula-container {
-    width: 400px;
-    height: 400px;
+    width: var(--scene-size);
+    height: var(--scene-size);
     background: radial-gradient(ellipse at center, rgba(100, 50, 150, 0.1) 0%, rgba(20, 10, 40, 0.8) 100%);
     border-radius: 50%;
     position: relative;

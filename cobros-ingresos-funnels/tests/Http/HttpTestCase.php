@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
+use App\Tests\Apoyo\ServidorPhp;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
@@ -22,11 +23,8 @@ use RuntimeException;
  */
 abstract class HttpTestCase extends TestCase
 {
-    /** @var list<resource> */
+    /** @var list<ServidorPhp> */
     private static array $servidores = [];
-
-    /** @var list<string> la direccion de cada servidor, en el mismo orden */
-    private static array $urls = [];
     private static string $log = '';
 
     private ?string $cookieDeSesion = null;
@@ -49,50 +47,16 @@ abstract class HttpTestCase extends TestCase
     {
         self::$log = (string) tempnam(sys_get_temp_dir(), 'servidor-http-');
         for ($i = 0; $i < static::servidores(); $i++) {
-            self::levantarUnServidor();
+            self::$servidores[] = ServidorPhp::sobreCarpeta(dirname(__DIR__, 2) . '/public', self::$log);
         }
-    }
-
-    private static function levantarUnServidor(): void
-    {
-        // Un puerto libre: se le pide uno al sistema y se lo suelta enseguida.
-        $socket = stream_socket_server('tcp://127.0.0.1:0');
-        if ($socket === false) {
-            throw new RuntimeException('No se pudo reservar un puerto para el servidor de prueba.');
-        }
-        $puerto = (int) substr((string) strrchr((string) stream_socket_get_name($socket, false), ':'), 1);
-        fclose($socket);
-
-        $servidor = proc_open(
-            [PHP_BINARY, '-S', "127.0.0.1:{$puerto}", '-t', dirname(__DIR__, 2) . '/public'],
-            [0 => ['file', '/dev/null', 'r'], 1 => ['file', self::$log, 'a'], 2 => ['file', self::$log, 'a']],
-            $tuberias
-        );
-        if ($servidor === false) {
-            throw new RuntimeException('No se pudo lanzar php -S.');
-        }
-        self::$servidores[] = $servidor;
-        self::$urls[] = "http://127.0.0.1:{$puerto}/index.php";
-
-        for ($intento = 0; $intento < 100; $intento++) {
-            $conexion = @fsockopen('127.0.0.1', $puerto);
-            if ($conexion !== false) {
-                fclose($conexion);
-                return;
-            }
-            usleep(50_000);
-        }
-        throw new RuntimeException('El servidor de prueba no arranco: ' . file_get_contents(self::$log));
     }
 
     public static function tearDownAfterClass(): void
     {
         foreach (self::$servidores as $servidor) {
-            proc_terminate($servidor);
-            proc_close($servidor);
+            $servidor->detener();
         }
         self::$servidores = [];
-        self::$urls = [];
         @unlink(self::$log);
     }
 
@@ -233,8 +197,8 @@ abstract class HttpTestCase extends TestCase
      */
     protected function enParalelo(array $peticiones): array
     {
-        if (count($peticiones) > count(self::$urls)) {
-            self::fail(sprintf('Se pidieron %d peticiones en paralelo y la clase levanta %d servidores (servidores()).', count($peticiones), count(self::$urls)));
+        if (count($peticiones) > count(self::$servidores)) {
+            self::fail(sprintf('Se pidieron %d peticiones en paralelo y la clase levanta %d servidores (servidores()).', count($peticiones), count(self::$servidores)));
         }
         $multi = curl_multi_init();
         $manijas = [];
@@ -277,7 +241,7 @@ abstract class HttpTestCase extends TestCase
     /** @param array<string, scalar>|null $datos null = GET */
     private static function manija(string $query, ?array $datos, ?string $cookie, int $servidor = 0): \CurlHandle
     {
-        $curl = curl_init(self::$urls[$servidor] . '?' . $query);
+        $curl = curl_init(self::$servidores[$servidor]->base . '/index.php?' . $query);
         curl_setopt_array($curl, [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_HEADER => true,

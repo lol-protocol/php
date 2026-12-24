@@ -8,7 +8,7 @@ Cómo poner `url-routing` en un servidor y comprobar que quedó bien. Cubre los 
 
 Para quien instala por primera vez. Cada punto lleva a donde se explica; marca los que ya tengas resueltos.
 
-- [ ] **Dónde vive el servidor (el país).** Es un dato que piden los [términos de uso](../../TERMINOS-DE-USO.md) y que importa para los datos personales que guarda el sitio. Decídelo antes de contratar, porque mudarlo después es trabajo.
+- [ ] **Dónde vive el servidor: en Chile** (decidido el 24 de diciembre de 2026; con el servidor aquí no hay transferencia internacional de datos). Falta elegir el proveedor, y comprobar que las copias tampoco salgan del país.
 - [ ] **Un VPS con Ubuntu 24.04.** (Ubuntu 26.04 no se ha probado: esta guía y la CI son de 24.04 con PHP 8.3, y nombres como `php8.3-fpm` cambian con la versión de PHP.) Es lo que usan los scripts de [`vps-setup/`](../../vps-setup/README.md), y [`vps-setup/docs/DEPLOYMENT.md`](../../vps-setup/docs/DEPLOYMENT.md) los recorre de punta a punta (VPS nuevo, DNS, nginx, PHP-FPM, PostgreSQL y certificado). Esta guía empieza donde esa termina.
 - [ ] **Los dominios**: uno para genealogía y otro para el POS (`POS_DOMAINS`, paso 3). Su DNS tiene que apuntar al servidor **antes** de pedir el certificado: sin eso, la autoridad no puede comprobar que el dominio es tuyo.
 - [ ] **HTTPS** (paso 5 y [`04-setup-ssl.sh`](../../vps-setup/04-setup-ssl.sh)). El token del propietario viaja en una cabecera: sin HTTPS lo ve cualquiera en la red.
@@ -128,7 +128,7 @@ Después activa HTTPS (con certbot: `sudo certbot --nginx -d tudominio.com`). **
 
 **Apache** (no probado aquí): `DocumentRoot` en `public/`, `AllowOverride All`, y los módulos `rewrite` y `headers`; el `.htaccess` incluido asume que la app vive en la raíz del dominio (`RewriteBase /`). El `.htaccess` de `public/` trae la regla que entrega `Authorization` a PHP; si el paso 6 da 401 con la clave correcta, empieza por ahí.
 
-**La hora de la sesión del propietario** (ver [`ACCESO.md`](./ACCESO.md)): en Debian y Ubuntu un cron borra las sesiones inactivas según el `php.ini`, que trae 24 minutos. Sube `session.gc_maxlifetime = 3600` en `/etc/php/8.3/fpm/php.ini`; sin eso la sesión se pierde antes de la hora que dice el paso 7.
+**La hora de la sesión del propietario** (ver [`ACCESO.md`](./ACCESO.md)): en Debian y Ubuntu un cron borra las sesiones inactivas según el `php.ini`, que trae 24 minutos. Sube `session.gc_maxlifetime = 3600` en `/etc/php/<versión>/fpm/php.ini` (`8.3` en Ubuntu 24.04; `ls /etc/php/` dice la tuya); sin eso la sesión se pierde antes de la hora que dice el paso 7.
 
 Después de cambiar la configuración, recarga el servicio (`sudo nginx -t && sudo systemctl reload nginx`) y PHP-FPM (`sudo systemctl reload php8.3-fpm`; con otra versión de PHP, el nombre del servicio cambia).
 
@@ -222,7 +222,7 @@ El listado dice el número, la persona, el derecho pedido y cuánto lleva, **nun
 
 ## 9. Actualizar
 
-O con `./deploy/desplegar-vps.sh` (sin argumentos solo simula; con `--aplicar` respalda, trae el código, instala, migra y recarga PHP-FPM con el nombre de servicio que encuentre). A mano:
+O con `./deploy/desplegar-vps.sh` (sin argumentos solo simula; con `--aplicar` respalda el código y **las dos bases** (con `bin/copias.php`, en `/var/backups/url-routing/despliegues/bases-*`, sin mandarlas fuera), trae el código, instala, migra y recarga PHP-FPM con el nombre de servicio que encuentre). Si una copia falla no sigue. Borra las copias de bases de más de 30 días (`DIAS_COPIAS`), pero solo cuando se despliega; los `.tar.gz` del código no se borran solos. `git` y `composer` corren como el dueño del clon, así que puede lanzarlo `root` u otro usuario con `sudo`. A mano (sin copia de las bases: antes, `bin/copias.php`):
 
 ```bash
 cd /var/www/php && git pull
@@ -246,7 +246,7 @@ Los dos comandos se probaron: la copia de SQLite abre y pasa `integrity_check`, 
 
 ### Política de copias (aprobada)
 
-La **aprobó la persona a cargo el 22 de noviembre de 2026** (30 días, sin cifrar por ahora); no es un plazo legal (⚖️: si la ley pide otro plazo, manda ese). De ella sale el plazo que dice la respuesta de una supresión (`SOLICITUDES.md`): una persona suprimida **sigue en las copias hasta que la última que la trae se borra**.
+La **aprobó la persona a cargo el 22 de noviembre de 2026** (30 días, sin cifrar por ahora); no es un plazo legal: la ley pide guardar solo lo necesario, sin dar un número. De ella sale el plazo que dice la respuesta de una supresión (`SOLICITUDES.md`): una persona suprimida **sigue en las copias hasta que la última que la trae se borra**.
 
 - **Cada cuánto:** una copia al día, de la base de genealogía (`pg_dump -Fc`) y de la del POS (SQLite): lo hace `bin/copias.php` (abajo).
 - **Cuánto se guardan:** **30 días**; las más viejas se borran, por la fecha que lleva el nombre del archivo. Con eso, quien se suprime desaparece también de las copias a más tardar 30 días después.

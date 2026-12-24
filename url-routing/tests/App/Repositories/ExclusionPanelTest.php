@@ -63,7 +63,7 @@ class ExclusionPanelTest extends TestCase
         foreach ([...$cola['pendientes'], ...$cola['activas']] as $fila) {
             $this->assertArrayNotHasKey('prueba', $fila);
             $this->assertArrayNotHasKey('razon', $fila);
-            $this->assertSame(['id', 'persona_id', 'solicitante', 'motivo', 'creada_en', 'eventos'], array_keys($fila));
+            $this->assertSame(['id', 'persona_id', 'solicitante', 'motivo', 'creada_en', 'eventos', 'contacto', 'bloqueo'], array_keys($fila));
         }
     }
 

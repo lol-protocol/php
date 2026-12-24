@@ -1,7 +1,8 @@
 .cube-container {
     perspective: 1500px;
-    width: 300px;
-    height: 300px;
+    width: 180px;
+    height: 180px;
+    margin: 50px; /* girado, el cubo sobresale de su cara */
 }
 
 .cube {
@@ -14,24 +15,24 @@
 
 .cube-face {
     position: absolute;
-    width: 300px;
-    height: 300px;
+    width: 180px;
+    height: 180px;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 48px;
+    font-size: 36px;
     font-weight: bold;
     color: white;
     border: 2px solid rgba(255, 255, 255, 0.3);
     opacity: 0.9;
 }
 
-.front { background: var(--color-1); transform: rotateY(0deg) translateZ(150px); }
-.back { background: var(--color-3); transform: rotateY(180deg) translateZ(150px); }
-.right { background: var(--color-5); color: #333; transform: rotateY(90deg) translateZ(150px); }
-.left { background: var(--color-6); transform: rotateY(-90deg) translateZ(150px); }
-.top { background: #c44569; transform: rotateX(90deg) translateZ(150px); }
-.bottom { background: #f8b500; color: #333; transform: rotateX(-90deg) translateZ(150px); }
+.front { background: var(--color-1); transform: rotateY(0deg) translateZ(90px); }
+.back { background: var(--color-3); transform: rotateY(180deg) translateZ(90px); }
+.right { background: var(--color-5); color: #333; transform: rotateY(90deg) translateZ(90px); }
+.left { background: var(--color-6); transform: rotateY(-90deg) translateZ(90px); }
+.top { background: #c44569; transform: rotateX(90deg) translateZ(90px); }
+.bottom { background: #f8b500; color: #333; transform: rotateX(-90deg) translateZ(90px); }
 
 @keyframes rotateCube {
     0% { transform: rotateX(0deg) rotateY(0deg); }

@@ -51,6 +51,20 @@ final class SolicitudesDepurarCliTest extends PruebaDeSolicitudesCli
         $this->assertSame([0, '', ''], $this->correr('--depurar'), 'nothing left to erase: nothing said');
     }
 
+    public function testDepurarAlsoErasesTheEmailsOfTheExclusionsDecidedLongAgoAndPrintsOnlyACount(): void
+    {
+        $exclusiones = new \App\Repositories\Genealogy\ExclusionRepository($this->db);
+        $exclusiones->solicitar('s-vieja', 6128479601, 'persona', 'seguridad', 'formulario', time() - 800 * 86400, 'vieja@example.com');
+        $exclusiones->rechazar('s-vieja', 'no_corresponde', 'revisor', time() - 500 * 86400);
+        $exclusiones->solicitar('s-espera', 6128479601, 'persona', 'seguridad', 'formulario', time() - 800 * 86400, 'espera@example.com');
+
+        $this->assertSame([0, "Se borró el correo de 1 solicitud de exclusión decidida hace más de 12 meses.\n", ''], $this->correr('--depurar'));
+        $this->assertNull($exclusiones->contactoDe('s-vieja'));
+        $this->assertSame('rechazada', $exclusiones->find('s-vieja')['estado'], 'the request stays');
+        $this->assertSame('espera@example.com', $exclusiones->contactoDe('s-espera'), 'one that waits is never erased');
+        $this->assertSame([0, '', ''], $this->correr('--depurar'));
+    }
+
     public function testSoloNuevasIsSilentWhenNothingArrivedAndAnnouncesEachOnceWithoutWhoAsked(): void
     {
         $this->assertSame([0, '', ''], $this->correr('--solo-nuevas'), 'cron mails whatever is printed');

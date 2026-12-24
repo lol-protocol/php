@@ -3,7 +3,7 @@
 import { pathToFileURL } from "node:url";
 
 export function runMain(metaUrl, main) {
-  if (metaUrl !== pathToFileURL(process.argv[1]).href) return;
+  if (!process.argv[1] || metaUrl !== pathToFileURL(process.argv[1]).href) return;
   const fail = (error) => {
     console.error(`Error: ${error?.message ?? error}`);
     process.exit(2);

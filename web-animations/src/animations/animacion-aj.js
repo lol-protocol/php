@@ -1,12 +1,10 @@
 const container = requireElement('#sandContainer');
 
 function createGrain() {
-    const grain = createDiv('sand-grain');
-    grain.style.left = (145 + Math.random() * 10 - 5) + 'px';
-    grain.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    const grain = createSVGElement('circle', { class: 'sand-grain', r: 1.3, cx: Math.random() * 4 - 2, cy: 0 });
     grain.addEventListener('animationend', () => grain.remove());
     container.appendChild(grain);
 }
 
-const toggle = new ParticleEmitterToggle(createGrain, 150);
+const toggle = new ParticleEmitterToggle(createGrain, 60);
 toggle.startEmitting();

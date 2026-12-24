@@ -726,7 +726,8 @@ src/
                                     la única definición de cartera), CobranzaRepository (por cliente, con los
                                     totales, los alcances y los órdenes), ListadoDeCobranza (ese listado y su CSV),
                                     FlujoDeCajaRepository (por mes de vencimiento), AtrasoHabitual (el de cada
-                                    cliente) y ArmadoDeCubetas (completa los meses)
+                                    cliente) y ArmadoDeCubetas (completa los meses). El porqué de la cartera
+                                    está en [`docs/CARTERA-ABIERTA.md`](docs/CARTERA-ABIERTA.md)
                         Funnel/     FunnelRepository (resumen por etapa, serie mensual, recorrido de un cliente),
                                     ConversionPorDimension (por canal, país, género y edad), CohortesDeConversion e
                                     IngresosPorCanal
@@ -737,9 +738,10 @@ src/
                         Catalogos/  MonedaRepository, PaisRepository y HistorialDeTasasRepository
                         Auditoria/  AuditoriaRepository (el `auditar()` que usan todos) e HistorialDeAuditoria (la
                                     pantalla, paginada por cursor)
-                      Sueltos quedan los dos traits que comparten varias: ConsultasEnRango (prepare + execute con
-                      `:desde`/`:hasta` + fetch de las consultas por período) y Anulable (el soft-delete de boletas y
-                      pagos: un único UPDATE ... WHERE NOT anulada que devuelve si fue esa llamada la que anuló;
+                      Sueltos quedan los tres traits que comparten varias: Consultas (la conexión y `filas()`, `fila()`,
+                      `valor()` y `ejecutar()`: preparar, ejecutar y leer una consulta con parámetros), ConsultasEnRango
+                      (lo mismo para las consultas por período, con `:desde`/`:hasta`) y Anulable (el candado de la fila,
+                      `bloquear()`, y el soft-delete de boletas y pagos: un único UPDATE ... WHERE NOT anulada que devuelve si fue esa llamada la que anuló;
                       chequear antes en PHP dejaba pasar dos anulaciones simultáneas), testeado
   Respaldo/             RespaldoDeLaBase: el pg_dump con comprobación y rotación
                         (bin/respaldar.php), testeado con pg_dump de verdad; la parte de
@@ -768,7 +770,9 @@ src/
   Nucleo/Argumentos.php       los argumentos de los comandos de bin/: lo que no se entiende termina con error
                         sin hacer nada
   Nucleo/Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona
-                        horaria para PHP y Postgres) y transaccion(), anidable
+                        horaria para PHP y Postgres) y transaccion(), anidable; el porqué de la
+                        conexión persistente, el reintento y la zona horaria está en
+                        [`docs/CONEXION-A-LA-BASE.md`](docs/CONEXION-A-LA-BASE.md)
   Nucleo/Transaccion.php      correr una operación en una transacción o, si ya hay una abierta, en un
                         SAVEPOINT: lo que transaccion() de Database hace por dentro
   Nucleo/Config.php           variables de entorno: obligatorias fuera de desarrollo,
@@ -817,13 +821,14 @@ src/
                         la redirección (?creada=ID, ?creado=ID...), testeado
   Vista/View.php, Vista/funciones_de_vista.php   (los helpers que usan las vistas:
                         e(), la única forma de escapar HTML en una vista —EscapadoDeLasVistasTest
-                        falla si vuelve htmlspecialchars()—, tarjeta_kpi() y etiqueta_de_mes();
+                        falla si vuelve htmlspecialchars()—, tarjeta_kpi(), fila_vacia() y etiqueta_de_mes();
                         el resto, por tema en Vista/funciones/: dinero.php, variaciones.php,
                         enlaces.php y graficos.php; composer los carga todos, en `autoload.files`)
   Dominio/EstadoBoleta.php      calculo puro de saldo/estado de una boleta (testeado)
   Dominio/Dinero.php            montos en milésimas enteras, para compararlos sin el ruido de
                         la coma flotante, y el monto de un texto de formulario
-                        (solo digitos y punto decimal) (testeado)
+                        (solo digitos y punto decimal) (testeado); el porqué de cada regla de
+                        montos está en [`docs/DINERO.md`](docs/DINERO.md)
   Dominio/MayoriaDeEdad.php     la regla de que no se admiten clientes que no hayan cumplido
                         la edad de mayoría de su país (años cumplidos, como age()
                         de Postgres) y el tope del campo de fecha de nacimiento del
@@ -839,7 +844,8 @@ src/
                         monto no pase del saldo, que la fecha cuadre, los campos
                         del formulario...) como funciones puras que comparten el
                         alta y la edición; los controllers solo deciden qué hacer
-                        con el resultado, testeado sin HTTP ni base
+                        con el resultado, testeado sin HTTP ni base; el porqué de cada regla
+                        de pago está en [`docs/REGLAS-DE-PAGO.md`](docs/REGLAS-DE-PAGO.md)
   Dominio/Validacion.php         chequeos repetidos entre formularios: campos
                         obligatorios vacios, largos maximos de los textos,
                         formato de email, fechas que existen y mensaje de
@@ -923,6 +929,8 @@ views/                  plantillas PHP: una carpeta por sección o entidad (dash
                         una pantalla);
                         el funnel tiene además el suyo, funnel/_tabla_dimension.php
 tests/
+  Apoyo/                lo que comparten las pruebas: Comando (corre uno de bin/ en otro
+                        proceso) y ServidorPhp (un php -S en un puerto libre)
   Unit/                 sin base de datos (calculo de estado, las reglas de pago y de
                         boleta, filtros, el escapado de las vistas, funciones de
                         vista, paginación, CSRF, router, headers de seguridad,

@@ -34,6 +34,15 @@ setup() {
     [[ "$output" == *"- vps-setup landing-page |"* ]]
 }
 
+@test "remote-run sube astros-3d y efemerides solo para 05_B" {
+    export VPS_HOST=203.0.113.5 VPS_ENV=/no/existe
+    run bash "$VPS_DIR/remote-run.sh" --dry-run 05_B-deploy-paginas-astros.sh ejemplo.com
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"- vps-setup landing-page astros-3d efemerides |"* ]]
+    run bash "$VPS_DIR/remote-run.sh" --dry-run 05-deploy-landing-page.sh ejemplo.com
+    [[ "$output" == *"- vps-setup landing-page |"* ]]
+}
+
 @test "remote-run sin VPS_HOST falla con un mensaje claro" {
     VPS_ENV=/no/existe run bash "$VPS_DIR/remote-run.sh" --dry-run install-all.sh
     [ "$status" -eq 1 ]

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Repositories\Clientes;
 
+use App\Repositories\Consultas;
 use App\Repositories\Auditoria\AuditoriaRepository;
 use App\Nucleo\Database;
-use PDO;
 use PDOException;
 
 /**
@@ -18,6 +18,8 @@ use PDOException;
  */
 final class AnonimizacionRepository
 {
+    use Consultas;
+
     /** Cuantos dias se puede deshacer. */
     public const PLAZO_DIAS = 7;
 
@@ -34,13 +36,6 @@ final class AnonimizacionRepository
 
     public const CIUDAD_ANONIMA = '(anonimizada)';
 
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
-
     /**
      * Anonimiza al cliente. false si no existe o ya estaba anonimizado (anonimizar dos veces no pisa los originales guardados).
      * El estado lo decide la propia sentencia con la fila bloqueada, no una lectura de antes: dos pedidos a la vez anonimizan una sola vez.
@@ -48,49 +43,50 @@ final class AnonimizacionRepository
     public function anonimizar(int $id): bool
     {
         return Database::transaccion(function () use ($id): bool {
-            $fila = $this->db->prepare('SELECT nombre, email, ciudad FROM clientes WHERE id = :id AND anonimizado_en IS NULL FOR UPDATE');
-            $fila->execute([':id' => $id]);
-            $original = $fila->fetch();
-            if ($original === false) {
+            $original = $this->fila('SELECT nombre, email, ciudad FROM clientes WHERE id = :id AND anonimizado_en IS NULL FOR UPDATE', [':id' => $id]);
+            if ($original === null) {
                 return false;
             }
 
-            $auditoria = $this->db->prepare(
-                "SELECT id, detalle FROM auditoria WHERE entidad = 'cliente' AND entidad_id = :id AND accion = 'crear' ORDER BY id LIMIT 1"
+            $alta = $this->fila(
+                "SELECT id, detalle FROM auditoria WHERE entidad = 'cliente' AND entidad_id = :id AND accion = 'crear' ORDER BY id LIMIT 1",
+                [':id' => $id]
             );
-            $auditoria->execute([':id' => $id]);
-            $alta = $auditoria->fetch();
 
-            $this->db->prepare(
+            $this->ejecutar(
                 "INSERT INTO datos_anonimizados (cliente_id, nombre, email, ciudad, auditoria_id, auditoria_detalle, vence_en)
-                 VALUES (:id, :nombre, :email, :ciudad, :aud_id, :aud_detalle, now() + make_interval(days => :dias))"
-            )->execute([
-                ':id' => $id, ':nombre' => $original['nombre'], ':email' => $original['email'], ':ciudad' => $original['ciudad'],
-                ':aud_id' => $alta === false ? null : $alta['id'], ':aud_detalle' => $alta === false ? null : $alta['detalle'],
-                ':dias' => self::PLAZO_DIAS,
-            ]);
+                 VALUES (:id, :nombre, :email, :ciudad, :aud_id, :aud_detalle, now() + make_interval(days => :dias))",
+                [
+                    ':id' => $id, ':nombre' => $original['nombre'], ':email' => $original['email'], ':ciudad' => $original['ciudad'],
+                    ':aud_id' => $alta['id'] ?? null, ':aud_detalle' => $alta['detalle'] ?? null,
+                    ':dias' => self::PLAZO_DIAS,
+                ]
+            );
 
-            $this->db->prepare(
+            $this->ejecutar(
                 'INSERT INTO datos_anonimizados_funnel (usuario_id, cliente_id, nombre, email)
-                 SELECT id, cliente_id, nombre, email FROM usuarios_funnel WHERE cliente_id = :id'
-            )->execute([':id' => $id]);
-            $this->db->prepare(
+                 SELECT id, cliente_id, nombre, email FROM usuarios_funnel WHERE cliente_id = :id',
+                [':id' => $id]
+            );
+            $this->ejecutar(
                 "UPDATE usuarios_funnel SET nombre = 'Usuario anonimizado #' || id,
                                             email = 'anonimizado-funnel-' || id || '@anonimizado.invalid', anonimizado_en = now()
-                 WHERE cliente_id = :id"
-            )->execute([':id' => $id]);
+                 WHERE cliente_id = :id",
+                [':id' => $id]
+            );
 
-            if ($alta !== false) {
-                $this->db->prepare('UPDATE auditoria SET detalle = :detalle WHERE id = :aud')->execute([
+            if ($alta !== null) {
+                $this->ejecutar('UPDATE auditoria SET detalle = :detalle WHERE id = :aud', [
                     ':detalle' => "Cliente #{$id} (datos personales anonimizados)", ':aud' => $alta['id'],
                 ]);
             }
 
             (new AuditoriaAnonimizada())->ocultarNombre($id, (string) $original['nombre']);
 
-            $this->db->prepare(
-                'UPDATE clientes SET nombre = :nombre, email = :email, ciudad = :ciudad, anonimizado_en = now() WHERE id = :id'
-            )->execute([':nombre' => self::nombreAnonimo($id), ':email' => self::emailAnonimo($id), ':ciudad' => self::CIUDAD_ANONIMA, ':id' => $id]);
+            $this->ejecutar(
+                'UPDATE clientes SET nombre = :nombre, email = :email, ciudad = :ciudad, anonimizado_en = now() WHERE id = :id',
+                [':nombre' => self::nombreAnonimo($id), ':email' => self::emailAnonimo($id), ':ciudad' => self::CIUDAD_ANONIMA, ':id' => $id]
+            );
 
             return true;
         });

@@ -2,10 +2,9 @@
 
 namespace Tests\Chat\Patterns;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /**
  * Orientación sexual, filiación, suicidio, violencia en la familia e
@@ -14,6 +13,8 @@ use Tests\Support\Paths;
  */
 class SensitiveDataPatternsTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string,string,string}> idioma, línea, etiqueta */
     public static function sensitive(): array
     {
@@ -52,10 +53,10 @@ class SensitiveDataPatternsTest extends TestCase
     #[DataProvider('sensitive')]
     public function testSensitiveDataGoesToReview(string $language, string $line, string $label): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), $language)->review($line);
+        $result = self::reviewLine($line, $language);
 
         $this->assertSame('review', $result->getDecision(), $line);
-        $this->assertContains($label, array_column($result->getMatches(), 'original'), $line);
+        $this->assertMatchFound($label, $result, $line);
     }
 
     /** @return array<string,array{string,string}> */
@@ -82,6 +83,6 @@ class SensitiveDataPatternsTest extends TestCase
     #[DataProvider('ordinaryLines')]
     public function testOrdinaryLinesAreApproved(string $language, string $line): void
     {
-        $this->assertSame('approve', ChatLineReviewer::create(Paths::config(), $language)->review($line)->getDecision(), $line);
+        $this->assertDecision('approve', $line, $language);
     }
 }

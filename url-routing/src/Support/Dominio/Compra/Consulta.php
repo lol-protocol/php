@@ -27,11 +27,6 @@ trait Consulta
         return array_map('strval', array_keys($this->items()));
     }
 
-    public function estaVacio(): bool
-    {
-        return $this->items() === [];
-    }
-
     public function totalArticulos(): int
     {
         return array_sum($this->items());

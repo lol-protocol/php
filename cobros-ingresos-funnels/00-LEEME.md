@@ -1,12 +1,13 @@
 # 🧾 Cobros, ingresos y funnel · LÉEME
 
 Un panel en PHP + PostgreSQL para ver cobros, pagos, cartera y funnel. 🔓 **No tiene login a propósito**:
-hasta que el servidor lo proteja (paso 9), no cargues datos reales.
+hasta que el servidor lo proteja (paso 10), no cargues datos reales.
 
 ## 🚀 De Windows al VPS, paso a paso
 
 Hace falta Windows 10 u 11 (ya traen `ssh` y `scp` en PowerShell) y un VPS con **Ubuntu 24.04** (los scripts de `vps-setup/` no corren en otra versión: se niegan en la 26.04).
-Lo que está entre `<COMPLETAR_...>` lo ponés vos.
+Lo que está entre `<COMPLETAR_...>` lo ponés vos. En el servidor entrás con un usuario que pueda usar `sudo`; `<COMPLETAR_USUARIO_DE_LA_APP>`
+es otro: con el que corre PHP (`www-data` en el PHP-FPM que instala Ubuntu).
 
 1. 🖥️ Abrí **PowerShell** en la carpeta que contiene `cobros-ingresos-funnels`.
 2. 📦 Empaquetá el proyecto **sin** `vendor/`, `.env`, `.git` ni volcados de respaldo, y subilo:
@@ -16,26 +17,38 @@ Lo que está entre `<COMPLETAR_...>` lo ponés vos.
 3. 🔌 Entrá al servidor y desempaquetá:
 	`ssh <COMPLETAR_USUARIO>@<COMPLETAR_IP_DEL_VPS>`
 	`mkdir -p /tmp/cobros-nuevo && tar -xzf /tmp/cobros-nuevo.tar.gz -C /tmp/cobros-nuevo --strip-components=1`
-4. 🔎 **Simulá** (no escribe nada):
+4. 🧰 **Solo la primera vez:** instalá lo que hace falta (PHP 8.3 con sus extensiones, PostgreSQL, nginx, Composer y `rsync`):
+	`sudo apt update`
+	`sudo apt install php8.3-fpm php8.3-cli php8.3-pgsql php8.3-mbstring postgresql nginx apache2-utils composer rsync`
+	(`apache2-utils` trae `htpasswd`, para la clave del paso 10)
+5. 🔎 **Simulá** (no escribe nada):
 	`cd /tmp/cobros-nuevo && bash deploy/desplegar-vps.sh --destino=<COMPLETAR_RUTA_EN_EL_VPS>`
 	(con `bash` porque Windows no guarda el permiso de ejecución; si dice `\r: command not found`, corré antes
 	`sed -i 's/\r$//' deploy/desplegar-vps.sh`)
-5. ✅ **Aplicá** (respalda lo que había y copia, sin borrar nada):
-	`bash deploy/desplegar-vps.sh --destino=<COMPLETAR_RUTA_EN_EL_VPS> --aplicar`
-6. 🗄️ **Solo la primera vez:** creá el usuario y la base, con una clave larga que no sea la de desarrollo:
+6. ✅ **Aplicá** (respalda lo que había y copia, sin borrar nada). Con `sudo`, porque escribe en `/var/www` y en `/var/backups`:
+	`sudo bash deploy/desplegar-vps.sh --destino=<COMPLETAR_RUTA_EN_EL_VPS> --aplicar`
+	Y **cada vez** que apliques, dejá los archivos a nombre del usuario de la app:
+	`sudo chown -R <COMPLETAR_USUARIO_DE_LA_APP>: <COMPLETAR_RUTA_EN_EL_VPS>`
+7. 🗄️ **Solo la primera vez:** creá el usuario y la base, con una clave larga que no sea la de desarrollo:
 	`sudo -u postgres psql -c "CREATE ROLE cobros_app LOGIN PASSWORD '<COMPLETAR_DB_CLAVE>';"`
 	`sudo -u postgres psql -c "CREATE DATABASE cobros_ingresos_funnels OWNER cobros_app;"`
-7. 🔑 **Solo la primera vez:** en la carpeta del proyecto, `cp .env.ejemplo .env` y `chmod 600 .env`; en ese `.env`,
-	poné `DB_NAME=cobros_ingresos_funnels`, `DB_USER=cobros_app` y en `DB_PASSWORD` la clave del paso 6. El dueño del
-	archivo tiene que ser el usuario de la app.
-8. 🧱 En esa carpeta, como el usuario de la app: `composer install --no-dev --optimize-autoloader`. Después:
-	- Si la base **ya tenía datos**: `php bin/respaldar.php --carpeta=<COMPLETAR_CARPETA_DE_RESPALDOS>` y recién
+8. 🔑 **Solo la primera vez:** en la carpeta del proyecto (`cd <COMPLETAR_RUTA_EN_EL_VPS>`), creá el `.env` a nombre del usuario de la app:
+	`sudo install -o <COMPLETAR_USUARIO_DE_LA_APP> -m 600 .env.ejemplo .env`
+	Editalo con `sudo nano .env`: `DB_NAME=cobros_ingresos_funnels`, `DB_USER=cobros_app` y en `DB_PASSWORD` la clave del paso 7;
+	quitale el `# ` a `RESPALDOS_CARPETA` y poné `/var/backups/cobros`.
+	Y creá la carpeta de los respaldos de la base, que ese usuario no puede crear solo:
+	`sudo install -d -o <COMPLETAR_USUARIO_DE_LA_APP> -m 700 /var/backups/cobros`
+9. 🧱 En esa carpeta, como el usuario de la app (anteponé `sudo -u <COMPLETAR_USUARIO_DE_LA_APP>` a cada comando):
+	`composer install --no-dev --optimize-autoloader`. Después:
+	- Si la base **ya tenía datos**: `php bin/respaldar.php --carpeta=/var/backups/cobros` y recién
 		entonces `php bin/migrar.php`.
 	- Si es **nueva**: `php bin/migrar.php` y después el respaldo (con la base vacía, `respaldar.php` termina con error).
 	Al final, `php bin/actualizar_tasas.php`.
-9. 🔐 Poné nginx con usuario y clave en **todo** el `server` y comprobá desde afuera:
+10. 🔐 Poné nginx con usuario y clave en **todo** el `server` (ejemplo en «Despliegue en producción» del `README.md`; con el PHP-FPM de
+	Ubuntu va `fastcgi_pass unix:/run/php/php8.3-fpm.sock;` en vez de `127.0.0.1:9000`) y comprobá desde afuera:
 	`php bin/comprobar_acceso.php https://<COMPLETAR_DOMINIO>` → tiene que decir `PROTEGIDO`.
-10. ⏰ Instalá los crons (`deploy/cobros.cron`) y mirá `php bin/estado.php`: cinco filas en `OK`.
+11. ⏰ Instalá los crons (`deploy/cobros.cron`) con `sudo crontab -u <COMPLETAR_USUARIO_DE_LA_APP> -e` y mirá `sudo -u <COMPLETAR_USUARIO_DE_LA_APP> php bin/estado.php`:
+	cinco filas en `OK`.
 
 La clave de la base (`DB_PASSWORD`) **no va en git ni en el paquete que subís**: va en el pool de PHP-FPM o en un
 `.env` del servidor, con permisos `600` (la app lo lee de `<proyecto>/.env`, de la carpeta de arriba o de la ruta de

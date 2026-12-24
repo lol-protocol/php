@@ -47,20 +47,25 @@ def errores_de_lenguas(lenguas):
         if mal_formada:
             errores.append(mal_formada)
             continue
-        web = f["paginas_web_pct"] or "0"
+        aqui, web = f"niveles_lenguas.csv ({lengua})", f["paginas_web_pct"] or "0"
         if not (RE_CANTIDAD.fullmatch(f["palabras_anotadas"]) and RE_CANTIDAD.fullmatch(f["treebanks_ud"])
                 and RE_NUMERO.fullmatch(web) and float(web) >= 0):
-            errores.append(f"niveles_lenguas.csv ({lengua}): columnas numéricas no válidas")
+            errores.append(f"{aqui}: columnas numéricas no válidas")
             continue
         if float(web) > 100:
-            errores.append(f"niveles_lenguas.csv ({lengua}): paginas_web_pct fuera de 0–100: {web}")
+            errores.append(f"{aqui}: paginas_web_pct fuera de 0–100: {web}")
         if not RE_CODIGOS.fullmatch(f["codigos"]):
-            errores.append(f"niveles_lenguas.csv ({lengua}): codigos '{f['codigos']}' debe ser uno o más ISO 639-3 separados por un espacio")
+            errores.append(f"{aqui}: codigos '{f['codigos']}' debe ser uno o más ISO 639-3 separados por un espacio")
         palabras = int(f["palabras_anotadas"])
-        if f["nivel"] != str(nivel_por_palabras(palabras)):
-            errores.append(f"niveles_lenguas.csv ({lengua}): nivel {f['nivel']} debería ser "
-                           f"{nivel_por_palabras(palabras)} ({palabras} palabras anotadas)")
+        nivel = nivel_por_palabras(palabras)
+        if f["nivel"] != str(nivel):
+            errores.append(f"{aqui}: nivel {f['nivel']} debería ser {nivel} ({palabras} palabras anotadas)")
     return errores
+
+
+def supera(indice, tope):
+    """True si el índice es válido y pasa del tope; uno no válido ya lo informa errores_de_fila."""
+    return indice in ESCALA and int(indice) > tope
 
 
 def errores_entre_archivos(paises, pos):
@@ -74,14 +79,13 @@ def errores_entre_archivos(paises, pos):
     alfabetizacion = {f["codigo"]: numero(f.get("alfabetizacion_adultos")) for _, f in paises}
     for linea, f in pos:
         dato = alfabetizacion.get(f["codigo"])
-        if dato is not None and f["indice_lectura"] in ESCALA and int(f["indice_lectura"]) > tope_il(dato):
+        if dato is not None and supera(f["indice_lectura"], tope_il(dato)):
             errores.append(f"{donde('paises_pos.csv', linea, f)}: IL {f['indice_lectura']} supera "
                            f"el tope {tope_il(dato)} de una alfabetización del {dato} %")
     minimo_internet, tope_io = TOPE_IO_INTERNET
     for linea, f in paises:
         internet = numero(f.get("usuarios_internet"))
-        if internet is not None and internet < minimo_internet and f["indice_operabilidad"] in ESCALA \
-                and int(f["indice_operabilidad"]) > tope_io:
+        if internet is not None and internet < minimo_internet and supera(f["indice_operabilidad"], tope_io):
             errores.append(f"{donde('paises.csv', linea, f)}: IO {f['indice_operabilidad']} supera "
                            f"el tope {tope_io} de un {internet} % de usuarios de internet")
     faltan = set(codigos_paises) ^ set(codigos_pos)

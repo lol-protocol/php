@@ -12,6 +12,8 @@
   const AJUSTES = window.AstrosAjustes;
   const CAMARA = window.AstrosCamara;
   const V = window.AstrosVisor;
+  const NOMBRES = window.AstrosNombres;
+  const DATOS_NOMBRES = window.ASTROS_NOMBRES;
 
   const canvas = document.getElementById('escena');
   const aviso = document.getElementById('aviso');
@@ -20,6 +22,7 @@
   const botonGirar = document.getElementById('girar');
   const botonReiniciar = document.getElementById('reiniciar');
   const deslizadorVelocidad = document.getElementById('velocidad');
+  const selectorIdioma = document.getElementById('idioma');
   const textoVelocidad = document.getElementById('velocidad-texto');
 
   function avisar(texto) {
@@ -51,7 +54,8 @@
 
   const reducirMovimiento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const guardado = V.ajustesGuardados.crearAjustesGuardados(() => window.localStorage);
-  const inicial = AJUSTES.ajustesIniciales(guardado.leer(), reducirMovimiento);
+  const recordado = guardado.leer();
+  const inicial = AJUSTES.ajustesIniciales(recordado, reducirMovimiento);
 
   const estado = {
     actual: null,
@@ -61,6 +65,7 @@
     giro: 0,
     girando: inicial.girando,
     velocidad: inicial.velocidad,
+    idioma: NOMBRES.idiomaValido(recordado && recordado.idioma, DATOS_NOMBRES),   // el de los nombres de los astros
     esperaPintar: false,   // hay un astro nuevo elegido y falta que el navegador pinte su ficha antes de generarlo
     sucio: true    // algo cambió y hay que dibujar; con el astro quieto no se dibuja nada más
   };
@@ -122,12 +127,15 @@
 
   // ---------- Ficha, lista y controles ----------
 
+  const nombreDe = id => NOMBRES.nombreEn(DATOS.astros.find(x => x.id === id), estado.idioma, DATOS_NOMBRES);
+  const mostrarFicha = () => V.ficha.mostrarFicha(ficha, canvas, estado.actual, DATOS.astros, nombreDe(estado.actual.id));
+
   function seleccionar(id) {
     const a = DATOS.astros.find(x => x.id === id);
     if (!a) return;
     estado.actual = a;
     V.ficha.marcarElegido(lista, id);
-    V.ficha.mostrarFicha(ficha, canvas, a, DATOS.astros);
+    mostrarFicha();
     // Con el contexto perdido no se genera nada: al recuperarlo se prepara el astro elegido.
     if (!contexto.gl || contexto.perdido) return;
     // Las texturas se generan la primera vez, en el bucle. Mientras tanto se ve la ficha y el lienzo, con el astro anterior,
@@ -156,6 +164,12 @@
     actualizarControlesGiro();
     guardado.guardar(estado);
   });
+  selectorIdioma.addEventListener('change', function () {
+    estado.idioma = NOMBRES.idiomaValido(selectorIdioma.value, DATOS_NOMBRES);
+    V.ficha.nombrarLista(lista, nombreDe);
+    mostrarFicha();
+    guardado.guardar(estado);
+  });
   botonReiniciar.addEventListener('click', function () {
     V.entrada.aplicarVista(estado, CAMARA.aplicarAccion(estado, { reiniciar: true }));
     pedirDibujo();
@@ -172,6 +186,9 @@
     window.history.replaceState(null, '', '#' + id);
     seleccionar(id);
   });
+  V.ficha.nombrarLista(lista, nombreDe);
+  V.ficha.llenarIdiomas(selectorIdioma, DATOS_NOMBRES.idiomas);
+  selectorIdioma.value = estado.idioma;
   deslizadorVelocidad.min = String(AJUSTES.VELOCIDAD_MINIMA);
   deslizadorVelocidad.max = String(AJUSTES.VELOCIDAD_MAXIMA);
   actualizarControlesGiro();

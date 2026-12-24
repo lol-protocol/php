@@ -1,4 +1,4 @@
-// Los formularios de «pedir el retiro» (/r/{id}/) y de pedir los datos de una persona (/s/{id}/), y la cola del propietario (/0/3/) en un navegador real, con una
+// Los formularios de «pedir el retiro» (/r/{id}/) de pedir los datos de una persona (/s/{id}/) y de pedir no ser mostrada (/q/{id}/), y la cola del propietario (/0/3/) en un navegador real, con una
 // auditoría de accesibilidad de axe-core. Las pruebas de PHP (../App) no abren un navegador y no pueden probar esto.
 //
 //   cd url-routing/tests/navegador && npm ci && npx playwright install chromium && npm test
@@ -251,6 +251,31 @@ const pruebas = {
       await p.waitForLoadState();
       verdadero((await p.locator('body').innerText()).includes('Elige qué quieres pedir'), 'muestra el error del derecho');
       await auditar(p, '/s/{id}/ con errores');
+    });
+  },
+
+  async 'el formulario de pedir no ser mostrada: con errores y enviado'() {
+    return con({}, async (p) => {
+      igual(200, (await p.goto(`${base}/q/6128473105/`)).status(), 'el formulario responde');
+      await auditar(p, '/q/{id}/');
+      const formulario = p.locator('form:has([name="solicitante"])');
+      const enviar = formulario.locator('button[type="submit"]').first();
+      await p.getByLabel('Tu correo, para responderte').fill('no-es-un-correo');
+      await formulario.evaluate((f) => { f.noValidate = true; });
+      await enviar.click();
+      await p.waitForLoadState();
+      verdadero((await p.locator('body').innerText()).includes('Escribe un correo donde podamos responderte'), 'muestra el error del correo');
+      await auditar(p, '/q/{id}/ con errores');
+
+      await p.locator('[name="solicitante"][value="familiar_fallecido"]').check();
+      await p.locator('[name="motivo"][value="seguridad"]').check();
+      await p.getByLabel('Pido que no se muestre mientras se resuelve').check();
+      await p.getByLabel('Tu correo, para responderte').fill('quien-pide@example.com');
+      await enviar.click();
+      await p.waitForLoadState();
+      const texto = await p.locator('body').innerText();
+      verdadero(texto.includes('Recibimos la solicitud'), 'confirma el envío');
+      verdadero(!texto.includes('quien-pide@example.com'), 'sin repetir el correo');
     });
   },
 

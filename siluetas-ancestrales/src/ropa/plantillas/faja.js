@@ -1,9 +1,8 @@
 // Plantilla `faja`: fajas y cinturones (`y` dice a qué altura), con `ancho`, `doble` vuelta, `hebilla` y la parte que
 // `cuelga`.
-import { oscurecer } from '../../nucleo/color.js';
 import { perfilTorso } from '../../figura/cuerpo/cuerpo.js';
 import { anchoEn } from './medidas.js';
-import { franja, linea, parte, relleno } from './formas.js';
+import { franja, linea, parte, pieza, relleno } from './formas.js';
 import { flecos } from './adornos.js';
 
 export function faja(M, p, k, ctx) {
@@ -15,11 +14,10 @@ export function faja(M, p, k, ctx) {
   const F = relleno(p, k, ctx);
   const partes = [parte(franja(cx, xa, yy - bh / 2, xb, yy + bh / 2), F, k, { volumen: false })];
   const detalles = [];
-  if (p.hebilla) detalles.push({ d: franja(cx, bh * 0.6, yy - bh * 0.5, bh * 0.6, yy + bh * 0.5), fill: k.detalle, stroke: oscurecer(k.detalle, 0.45), sw: 1.2 });
+  if (p.hebilla) detalles.push(pieza(franja(cx, bh * 0.6, yy - bh * 0.5, bh * 0.6, yy + bh * 0.5), k.detalle, 1.2, 0.45));
   if (p.cuelga) {
     const lx = cx + (p.cuelga === 'izq' ? -1 : 1) * (p.hebilla ? bh * 1.1 : xa * 0.3);
-    detalles.push({ d: franja(lx, 4, yy, 3, yy + H * 0.14), fill: k.ribete ?? k.principal,
-      stroke: oscurecer(k.ribete ?? k.principal, 0.4), sw: 1 });
+    detalles.push(pieza(franja(lx, 4, yy, 3, yy + H * 0.14), k.ribete ?? k.principal, 1));
     detalles.push(...flecos({ ...M, cx: lx }, yy + H * 0.14, 3.5, k.detalle).slice(0, 4));
   }
   if (p.doble) detalles.push(linea(`M${cx - xa} ${yy + bh * 0.2}L${cx + xb} ${yy + bh * 0.2}`, k.ribete ?? k.detalle, 1.5, 0.9));

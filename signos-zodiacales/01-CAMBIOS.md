@@ -1,6 +1,6 @@
 # 🧾 Cambios del pulido · signos-zodiacales
 
-Dos rondas de pulido sobre `master`. Cambio mínimo: solo lo aprobado («APLICAR TODO»).
+Tres rondas de pulido sobre `master`. Cambio mínimo: solo lo aprobado («APLICAR TODO»).
 
 ## 1ª ronda (#905)
 - ✅ **C1** · `README.md`, `php/src/Zodiaco.php`, `php/pruebas/ejecutar.php` y `manifiesto.tsv` · el port a PHP necesita la extensión `mbstring` (la usan `nombreDelAnio` y `mayusculaInicial`) y los cuatro decían «sin dependencias». Ahora lo dicen: `mbstring` obligatoria e `intl` opcional. Solo cambió texto y comentarios.
@@ -26,3 +26,9 @@ Diagnóstico: **ningún hallazgo nuevo** (pruebas, doctest, PHP, enlaces, manifi
 - **`--aplicar` contra un servidor real:** no hay servidor en la conversación.
 - `shellcheck` (no está instalado aquí), Ubuntu 26.04 y la prueba del navegador en este contenedor.
 - Qué archivos quieres publicar: el script copia todo salvo `.git`, cachés de Python y los `.env`; es un supuesto mío.
+
+## 3ª ronda
+Diagnóstico: **ningún hallazgo**. La carpeta cambió mucho por otras sesiones (`zodiaco_nucleo/`, `php/src/Nucleo/`, el paquete `pruebas/`, `_Garbage/`) y la documentación ya estaba al día con eso; pruebas, doctest, PHP, enlaces, manifiesto y CI en verde, sin secretos.
+- ✅ **D4** · `02-PENDIENTES.md` · pendiente nuevo: los validadores se caen con una excepción cuando a los datos les falta una clave o llevan un tipo inesperado (lo vi al comprobar el refactor de #1607 y no estaba anotado).
+- ✅ `01-CAMBIOS.md` · esta sección.
+- ✅ `manifiesto.tsv` · regenerado con el script común.

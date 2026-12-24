@@ -4,18 +4,13 @@ declare(strict_types=1);
 
 namespace App\Repositories\Auditoria;
 
+use App\Repositories\Consultas;
 use App\Nucleo\Database;
 use LogicException;
-use PDO;
 
 final class AuditoriaRepository
 {
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
+    use Consultas;
 
     /**
      * Registra la accion. Punto unico usado por los controllers para no
@@ -48,16 +43,16 @@ final class AuditoriaRepository
 
     public function registrar(?int $usuarioId, string $accion, string $entidad, int $entidadId, string $detalle): void
     {
-        $stmt = $this->db->prepare(
+        $this->ejecutar(
             'INSERT INTO auditoria (usuario_id, accion, entidad, entidad_id, detalle)
-             VALUES (:usuario_id, :accion, :entidad, :entidad_id, :detalle)'
+             VALUES (:usuario_id, :accion, :entidad, :entidad_id, :detalle)',
+            [
+                ':usuario_id' => $usuarioId,
+                ':accion' => $accion,
+                ':entidad' => $entidad,
+                ':entidad_id' => $entidadId,
+                ':detalle' => $detalle,
+            ]
         );
-        $stmt->execute([
-            ':usuario_id' => $usuarioId,
-            ':accion' => $accion,
-            ':entidad' => $entidad,
-            ':entidad_id' => $entidadId,
-            ':detalle' => $detalle,
-        ]);
     }
 }

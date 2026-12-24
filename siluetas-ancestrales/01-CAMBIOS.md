@@ -16,3 +16,12 @@
 - ✅ D4 · `02-PENDIENTES.md` · lo que queda, con prioridad.
 - 🧪 `pruebas/entradas-raras.test.js` · pruebas nuevas de C1 y de C3 a C9.
 - 🔁 Regenerados: `dist/siluetas-ancestrales.js` y `manifiesto.tsv`. Los ejemplos salen iguales.
+
+## ♻️ Menos código repetido (2026-12-24)
+
+- ✏️ `src/ropa/plantillas/formas.js` · `recta`, `arco`, `esquinas` y `rombo` (rutas), y `cinta`, `relieve` y `pieza` (ribetes, sombras y hebillas): las prendas ya no escriben a mano esas rutas ni esos bordes.
+- 📐 `src/nucleo/numeros.js` · `interpolar()` sustituye a las dos copias de la interpolación por tabla (`porTabla` y la de `anchoEn`).
+- 💪 `src/figura/cuerpo/miembros.js` · brazos y piernas comparten el punto a cierta altura y el contorno.
+- ✋ `src/figura/cuerpo/manos.js` · la mano cerrada y la que cuelga salen de `palma()`; los dedos, de `dedo()`.
+- 🙋 `src/figura/cuerpo/gestos-brazo.js` · `codoEn()` coloca el codo de diez gestos.
+- 🧪 Ningún dibujo cambia. Una prueba nueva, la de `interpolar()`.

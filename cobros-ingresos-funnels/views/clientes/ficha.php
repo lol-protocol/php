@@ -75,16 +75,12 @@ $totalCobrado = array_sum(array_column($pagosVigentes, 'monto')) - $totalDevuelt
 <?php endif; ?>
 
 <div class="grid grid-kpis">
-    <div class="panel stat-tile">
-        <span class="label">Boletas emitidas</span>
-        <span class="value"><?= count($boletasVigentes) ?></span>
-        <span class="delta"><?= dinero_en_moneda($totalFacturado, $cliente['moneda_codigo']) ?> en total</span>
-    </div>
-    <div class="panel stat-tile">
-        <span class="label">Pagos recibidos</span>
-        <span class="value"><?= count($pagosVigentes) ?></span>
-        <span class="delta"><?= dinero_en_moneda($totalCobrado, $cliente['moneda_codigo']) ?> neto<?= !Dinero::cuentaComoCero($totalDevuelto) ? ' (ya descontada la devolución)' : '' ?></span>
-    </div>
+    <?= tarjeta_kpi('Boletas emitidas', count($boletasVigentes), dinero_en_moneda($totalFacturado, $cliente['moneda_codigo']) . ' en total') ?>
+    <?= tarjeta_kpi(
+        'Pagos recibidos',
+        count($pagosVigentes),
+        dinero_en_moneda($totalCobrado, $cliente['moneda_codigo']) . ' neto' . (Dinero::cuentaComoCero($totalDevuelto) ? '' : ' (ya descontada la devolución)')
+    ) ?>
 </div>
 
 <div class="panel">
@@ -100,9 +96,7 @@ $totalCobrado = array_sum(array_column($pagosVigentes, 'monto')) - $totalDevuelt
                     <?php include __DIR__ . '/../_celdas_de_boleta.php'; ?>
                 </tr>
             <?php endforeach; ?>
-            <?php if (!$boletas): ?>
-                <tr><td colspan="6">Todavía no tiene boletas.</td></tr>
-            <?php endif; ?>
+            <?= fila_vacia($boletas, 6, 'Todavía no tiene boletas.') ?>
             </tbody>
         </table>
     </div>
@@ -128,9 +122,7 @@ $totalCobrado = array_sum(array_column($pagosVigentes, 'monto')) - $totalDevuelt
                     </td>
                 </tr>
             <?php endforeach; ?>
-            <?php if (!$pagos): ?>
-                <tr><td colspan="5">Todavía no tiene pagos.</td></tr>
-            <?php endif; ?>
+            <?= fila_vacia($pagos, 5, 'Todavía no tiene pagos.') ?>
             </tbody>
         </table>
     </div>

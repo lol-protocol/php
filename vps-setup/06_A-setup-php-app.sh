@@ -28,7 +28,6 @@ require_valid domain "$DOMAIN" "El dominio (argumento 2)"
 require_valid size "$MAX_UPLOAD" "MAX_UPLOAD"
 require_valid appuser "$APP_NAME" "El nombre de la app (argumento 1)"
 APP_USER=$(app_user_name "$APP_NAME")
-WWW_DIR=${WWW_DIR:-/var/www}   # reemplazable en los tests (igual que en 10_B)
 APP_PATH="$WWW_DIR/$APP_NAME"
 
 print_header "06_A" "Configurando Aplicacion PHP: $APP_NAME (Dominio: $DOMAIN)"

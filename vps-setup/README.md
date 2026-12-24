@@ -109,6 +109,7 @@ curl http://initech.fun                     # Prueba SIN SSL primero
 
 # --- 05: (re)despliegue de la landing page ---
 ./05-deploy-landing-page.sh initech.fun
+./05_B-deploy-paginas-astros.sh initech.fun   # opcional: /astros-3d/ y /efemerides/
 
 # --- 07: endurecimiento y operación (independientes entre sí) ---
 ./07_A-install-fail2ban-autoupdates.sh
@@ -178,6 +179,7 @@ Todo lo que hagas ahí se refleja en los mismos archivos que tocan estos scripts
 | 03 | `03-configure-nginx-site.sh <dominio>` | Crea el virtual host de Nginx (estático, sin PHP) y copia la landing page |
 | 04 | `04-setup-ssl.sh <dominio> [email] [--force] [--staging]` | Obtiene certificado SSL. Verifica antes que el DNS apunte al VPS; sin terminal y con el DNS mal, **aborta** para no gastar un intento de Let's Encrypt (`--force` lo salta). `--staging` pide un certificado de prueba sin límite semanal |
 | 05 | `05-deploy-landing-page.sh` | (Re)copia los archivos de la landing page |
+| 05_B | `05_B-deploy-paginas-astros.sh <dominio>` | *(Opcional)* Publica `astros-3d/` y `efemerides/` en `/astros-3d/` y `/efemerides/` del dominio de la landing. Copia solo lo que las páginas cargan. Requiere `03`; para actualizarlas, se corre otra vez |
 | 07_A | `07_A-install-fail2ban-autoupdates.sh` | Instala fail2ban y actualizaciones automáticas de seguridad (sin reinicio automático). Jails: SSH, Nginx (bots que barren rutas como `wp-login.php`, fuerza bruta a `auth_basic` y peticiones malformadas, en los logs de **todos** los dominios) y `recidive` (una semana fuera a quien reincide) |
 | 07_B | `07_B-nginx-security-headers.sh` | Agrega HSTS, X-Frame-Options, X-Content-Type-Options y Referrer-Policy a todos los dominios, oculta la versión de Nginx (`server_tokens off`) y define un vhost por defecto que corta el tráfico por IP o con un Host ajeno (archivos en `conf.d/`) |
 | 07_C | `07_C-harden-ssh.sh` | *(Opcional, requiere tu llave pública)* Autoriza tu llave y desactiva login por contraseña y de root. Exige confirmar que ya probaste la llave; `--revert` lo deshace |

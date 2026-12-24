@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Unit;
 
 use App\Acceso\ComprobadorDeAcceso;
+use App\Tests\Apoyo\ServidorPhp;
 
 /**
  * El comprobador contra un panel de verdad (php -S local); ver ComprobadorDeAccesoTest.
@@ -49,10 +50,7 @@ final class ComprobadorDeAccesoPorHttpTest extends PanelDePruebaTestCase
 
     public function testPorHttpUnServidorCaidoQuedaInconcluso(): void
     {
-        $socket = stream_socket_server('tcp://127.0.0.1:0');
-        self::assertNotFalse($socket);
-        $puerto = (int) substr((string) strrchr((string) stream_socket_get_name($socket, false), ':'), 1);
-        fclose($socket);   // nadie escucha en ese puerto
+        $puerto = ServidorPhp::puertoLibre();
 
         $informe = (new ComprobadorDeAcceso())->comprobar("http://127.0.0.1:{$puerto}");
 

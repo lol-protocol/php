@@ -1,5 +1,6 @@
 import java.util.*;
 import java.util.regex.*;
+import java.util.stream.Collectors;
 
 /**
  * What counts as a street, per language (same rules as the PHP StreetRules): strong (a street word, or a house
@@ -40,10 +41,14 @@ final class StreetRules {
     private static final Map<String, Pattern> PATTERNS = new HashMap<>();
     private static final Map<String, Optional<Pattern>> ABBREVIATIONS = new HashMap<>();
 
-    private static String alternation(List<String> words) {
-        List<String> quoted = new ArrayList<>();
-        words.forEach(w -> quoted.add(Pattern.quote(w)));
-        return String.join("|", quoted);
+    /** Any of the words, as they are written. */
+    static String alternation(List<String> words) {
+        return words.stream().map(Pattern::quote).collect(Collectors.joining("|"));
+    }
+
+    /** Any of the words, whole. Not \b: "c/" ends in a slash, and \b only sees a word edge after a letter or digit. */
+    private static String wholeWords(List<String> words) {
+        return BEFORE + "(?:" + alternation(words) + ")" + AFTER;
     }
 
     /** The street words of {@code language} as a regex; the NAME_ABBREVIATIONS are not in it. */
@@ -61,8 +66,7 @@ final class StreetRules {
                     markers.add(m);
                 }
             });
-            // Not \b: "c/" ends in a slash, and \b only sees a word edge after a letter or digit.
-            StringBuilder body = new StringBuilder(BEFORE + "(?:" + alternation(markers) + ")" + AFTER);
+            StringBuilder body = new StringBuilder(wholeWords(markers));
             List<String> suffixes = SUFFIXES.getOrDefault(language, List.of());
             if (!suffixes.isEmpty()) {
                 body.append("|(?:").append(alternation(suffixes)).append(")\\b");
@@ -78,7 +82,7 @@ final class StreetRules {
             List<String> words = NAME_ABBREVIATIONS.getOrDefault(l, List.of());
             return words.isEmpty()
                 ? Optional.<Pattern>empty()
-                : Optional.of(Pattern.compile(BEFORE + "(?:" + alternation(words) + ")" + AFTER, FLAGS));
+                : Optional.of(Pattern.compile(wholeWords(words), FLAGS));
         }).orElse(null);
     }
 

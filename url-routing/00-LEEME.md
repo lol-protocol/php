@@ -21,7 +21,7 @@ Dos sitios en una sola aplicación PHP: **genealogía** y **POS** (Contrastocolo
 1. 🔑 Abre PowerShell y entra al servidor: `ssh tu_usuario@IP_DEL_VPS`.
 2. 📥 En el servidor, trae el código: `git clone` (la primera vez) o el script de abajo.
 3. 🧪 Simula primero: `bash url-routing/deploy/desplegar-vps.sh` (sin argumentos **no cambia nada**).
-4. 🚀 Si se ve bien: `bash url-routing/deploy/desplegar-vps.sh --aplicar`. Respalda antes de tocar.
+4. 🚀 Si se ve bien: `bash url-routing/deploy/desplegar-vps.sh --aplicar`. Antes de tocar, respalda el código y las bases.
 5. ✅ Comprueba que quedó bien: paso 6 de [`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md).
 
 La primera instalación (bases, `.env`, nginx, crons) está en [`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md), paso a paso.

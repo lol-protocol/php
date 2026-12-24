@@ -33,6 +33,15 @@ export class Informe {
         if (a !== b) this.falla(`${cosa}: ${a} en vez de ${b}`);
     }
 
+    // Un error dentro de una prueba es un fallo suyo: las demás siguen.
+    async probar(nombre, prueba) {
+        try {
+            await prueba();
+        } catch (error) {
+            this.falla(`${nombre}: ${error.message.split('\n')[0]}`);
+        }
+    }
+
     vigilar(page) {
         page.on('pageerror', err => this.falla(`JS: ${err.message}`));
         page.on('console', msg => { if (msg.type() === 'error') this.falla(`console: ${msg.text()}`); });
@@ -46,3 +55,13 @@ export class Informe {
         process.exit(bien ? 0 : 1);
     }
 }
+
+// Abre una animación y la deja quieta; congelarEn(page, ms) la lleva a un instante de su ciclo CSS.
+export async function abrirAnimacion(browser, id, viewport = { width: 1000, height: 800 }) {
+    const page = await browser.newPage({ viewport });
+    await page.goto(urlDe(ANIMACIONES, `animacion-${id}.html`), { waitUntil: 'load' });
+    return page;
+}
+
+export const congelarEn = (page, ms) => page.evaluate(ahora => document.getAnimations()
+    .forEach(a => { a.pause(); a.currentTime = ahora; }), ms);

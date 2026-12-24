@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories\Catalogos;
 
-use App\Nucleo\Database;
+use App\Repositories\Consultas;
 use App\Vista\Paginacion;
 use Generator;
 use PDO;
@@ -22,15 +22,10 @@ use PDO;
  */
 final class HistorialDeTasasRepository
 {
+    use Consultas;
+
     /** Con cuantos dias de diferencia se compara la tasa actual en el resumen. */
     public const DIAS_DEL_RESUMEN = 30;
-
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
 
     /**
      * Las monedas de las que se puede pedir el historial, por codigo: «CLP - Peso chileno». El dolar no esta: es la

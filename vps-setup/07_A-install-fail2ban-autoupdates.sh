@@ -7,7 +7,6 @@ print_header "07_A" "fail2ban + actualizaciones automaticas de seguridad"
 
 # Rutas reemplazables por variables de entorno (se usan en los tests).
 FAIL2BAN_JAIL=${FAIL2BAN_JAIL:-/etc/fail2ban/jail.local}
-NGINX_LOG_DIR=${NGINX_LOG_DIR:-/var/log/nginx}
 APT_AUTO_CONF=${APT_AUTO_CONF:-/etc/apt/apt.conf.d/20auto-upgrades}
 
 # fail2ban: lee los logs de intentos fallidos y banea (via iptables/UFW) a las IP que

@@ -1,6 +1,6 @@
 .star-rain-container {
-    width: 400px;
-    height: 400px;
+    width: var(--scene-size);
+    height: var(--scene-size);
     background: radial-gradient(circle, rgba(20, 20, 40, 0.9), rgba(10, 10, 20, 1));
     position: relative;
     overflow: hidden;
@@ -21,6 +21,6 @@
     }
     100% {
         opacity: 0;
-        transform: translateY(400px) rotate(360deg);
+        transform: translateY(var(--scene-size)) rotate(360deg);
     }
 }

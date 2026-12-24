@@ -1,7 +1,6 @@
 """El informe informes/sugerencias_indices.md."""
-from listado.sugerencias.desvios import DESVIO_MINIMO, desvios
-from listado.sugerencias.modelos import FALTANTES_MAXIMOS, MODELOS, alcanzan, con_datos
-from listado.sugerencias.regresion import ajustar
+from listado.sugerencias.desvios import DESVIO_MINIMO, ajuste_del_modelo
+from listado.sugerencias.modelos import FALTANTES_MAXIMOS, MODELOS
 from listado.tablas.formato import celda, lineas_de_tabla
 
 
@@ -19,12 +18,11 @@ def sugerencias_md(registros):
               "faltante cuenta como la media de los demás países; los países a los que les falta más "
               f"de {FALTANTES_MAXIMOS} dato del modelo quedan fuera.", ""]
     for nombre, clave, variables in MODELOS:
-        usados = con_datos(registros, variables)
-        if not alcanzan(usados, variables):
+        ajuste = ajuste_del_modelo(registros, clave, variables)
+        if not ajuste:
             partes += [f"## {nombre}", "", "No hay países con datos suficientes para ajustar el modelo.", ""]
             continue
-        coef, r2, pred, _ = ajustar(usados, clave, variables)
-        marcados = desvios(usados, clave, pred)
+        usados, coef, r2, marcados = ajuste
         partes += [f"## {nombre}", "",
                    f"{len(usados)} países ({len(registros) - len(usados)} sin datos suficientes). "
                    f"R² = {r2:.2f}. Modelo: {nombre} ≈ {coef[0]:.2f} "

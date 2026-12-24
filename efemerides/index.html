@@ -11,7 +11,7 @@
   <header>
     <h1>Efemérides</h1>
     <p class="intro">Dónde estaban el Sol, la Luna y los planetas en una fecha, y en qué signo del zodiaco, con el calendario que elijas.</p>
-    <p class="privacidad"><strong>Tu fecha no sale de este navegador.</strong> Todo se calcula aquí, sin enviar nada a ningún servidor y sin guardarlo. Sirve también para personas vivas.</p>
+    <p class="privacidad"><strong>Ni tu fecha ni tu lugar salen de este navegador.</strong> Todo se calcula aquí, sin enviar nada a ningún servidor y sin guardar nada. Sirve también para personas vivas.</p>
     <noscript><p class="sin-js">Esta página necesita JavaScript para calcular las posiciones.</p></noscript>
   </header>
 
@@ -42,32 +42,56 @@
       <fieldset>
         <legend>Hora (opcional)</legend>
         <div class="fila">
-          <label for="hora">Hora local (0 a 23,99)<input id="hora" type="number" inputmode="decimal" min="0" max="23.99" step="any" placeholder="sin hora"></label>
-          <label for="zona">Diferencia con UT, en horas<input id="zona" type="number" inputmode="decimal" min="-14" max="14" step="any" value="0"></label>
+          <label for="hora">Hora local (0 a 23,99)<input id="hora" class="decimal" type="text" inputmode="decimal" autocomplete="off" placeholder="sin hora"></label>
+          <label for="zona">Diferencia con UT, en horas<input id="zona" class="decimal" type="text" inputmode="text" autocomplete="off" value="0"></label>
           <label for="sistema">Zodiaco
             <select id="sistema"><option value="tropical">Tropical (el de las estaciones)</option><option value="sideral">Sideral (Lahiri)</option></select>
           </label>
+          <label id="idioma-campo" for="idioma" hidden>Nombres en
+            <select id="idioma"></select>
+          </label>
         </div>
         <p class="ayuda">Sin hora, el Sol y los planetas casi no cambian en un día, pero la Luna recorre unos 13° y puede cambiar de signo: se muestran los dos signos posibles. Colombia es UT −5.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Lugar (opcional)</legend>
+        <div class="fila">
+          <label for="latitud">Latitud<input id="latitud" class="decimal" type="text" inputmode="text" autocomplete="off" placeholder="norte +"></label>
+          <label for="longitud">Longitud<input id="longitud" class="decimal" type="text" inputmode="text" autocomplete="off" placeholder="este +"></label>
+        </div>
+        <p class="ayuda">Solo para la salida y la puesta del Sol. En grados con decimales: el sur y el oeste llevan signo menos (Bogotá es 4,7 y −74,1). Escribe también la diferencia con UT de ese lugar.</p>
       </fieldset>
       <button type="submit">Calcular</button>
       <p class="error" id="error" role="alert" hidden></p>
     </form>
 
     <section class="resultado" id="resultado" aria-live="polite" hidden>
-      <h2 id="titulo" style="margin:0 0 8px;font-size:1.2rem"></h2>
+      <h2 id="titulo"></h2>
       <p class="ayuda" id="equivalente"></p>
       <div class="tabla"><table>
         <thead><tr><th scope="col">Astro</th><th scope="col">Signo</th><th scope="col">Grado</th><th scope="col">Longitud</th></tr></thead>
         <tbody id="cuerpos"></tbody>
       </table></div>
       <p class="luna" id="luna"></p>
-      <p class="ayuda">El nombre de cada astro abre su ficha en 3D en otra pestaña.</p>
+      <p class="sol" id="sol" hidden></p>
+      <p class="ayuda">El nombre de cada astro abre su ficha en 3D en otra pestaña. «Retrógrado»: visto desde la Tierra, parece retroceder. «Casi detenido»: cambia de sentido en un día o menos.</p>
+    </section>
+
+    <section class="resultado" id="cielo" hidden>
+      <h2>Lunas nuevas y llenas cercanas</h2>
+      <ul id="lunas"></ul>
+      <h2 id="titulo-estaciones"></h2>
+      <ul id="estaciones"></ul>
+      <p class="ayuda">Llevan el nombre del mes en que caen hoy; en el calendario juliano y en fechas antiguas pueden caer en otro. Las horas usan la diferencia con UT que escribiste.</p>
+      <h2>Ángulos entre astros</h2>
+      <ul id="angulos"></ul>
+      <p class="ayuda">Las parejas que están a 5° o menos de 0°, 60°, 90°, 120° o 180°, medidos sobre la eclíptica. Es solo geometría.</p>
+      <p class="ayuda" id="nota-angulos"></p>
     </section>
   </main>
 
   <footer>
-    <p>Posiciones astronómicas aproximadas: el error es de menos de 1° entre 3000 a. C. y 3000 d. C. (casi siempre de centésimas de grado). Planetas: elementos keplerianos aproximados del JPL de la NASA; Luna: serie de Meeus. No es una lectura astrológica: la astrología no tiene respaldo científico y no dice nada del carácter de nadie.</p>
+    <p>Posiciones astronómicas aproximadas: el error es de menos de 1° entre 3000 a. C. y 3000 d. C. (casi siempre de centésimas de grado). Planetas: elementos keplerianos aproximados del JPL de la NASA; Luna: serie de Meeus. La salida y la puesta del Sol son para un horizonte llano: las montañas y la altura del lugar las cambian. No es una lectura astrológica: la astrología no tiene respaldo científico y no dice nada del carácter de nadie.</p>
   </footer>
 
   <script src="datos/generado/modelo.js"></script>
@@ -82,13 +106,25 @@
   <script src="js/nucleo/estilo-antiguo.js"></script>
   <script src="js/nucleo/posiciones.js"></script>
   <script src="js/nucleo/posiciones-de-una-fecha.js"></script>
+  <script src="js/nucleo/movimiento.js"></script>
+  <script src="js/nucleo/busqueda.js"></script>
+  <script src="js/nucleo/lunas-cercanas.js"></script>
+  <script src="js/nucleo/estaciones.js"></script>
+  <script src="js/nucleo/angulos.js"></script>
+  <script src="js/nucleo/salida-puesta.js"></script>
   <script src="js/efemerides.js"></script>
   <script src="js/pagina/textos.js"></script>
   <script src="js/pagina/formato.js"></script>
   <script src="js/pagina/leer-fecha.js"></script>
   <script src="js/pagina/avisos-de-calendario.js"></script>
+  <script src="js/pagina/cielo.js"></script>
+  <script src="js/pagina/lugar.js"></script>
   <script src="js/pagina/calcular.js"></script>
   <script src="js/pagina.js"></script>
+  <script src="../astros-3d/datos/generado/nombres.js"></script>
+  <script src="../astros-3d/js/nucleo/nombres.js"></script>
+  <script src="js/interfaz/cielo.js"></script>
+  <script src="js/interfaz/nombres.js"></script>
   <script src="js/interfaz.js"></script>
 </body>
 </html>

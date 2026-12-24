@@ -322,3 +322,43 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - 🐛 C3 · `deploy/desplegar-vps.sh` · los pasos que imprime al terminar aclaran lo mismo.
 - 📝 C4 · `README.md` · «Requisitos» nombra `mbstring`, `ctype` y el cliente `pg_dump`.
 
+
+## Vigesimoprimera pasada (24-dic-2026): documentación fuera del código
+- 📝 `ReglasDePago` (138 → 94): el porqué de cada regla (por qué un pago de una boleta anulada queda congelado, por qué el saldo se compara en
+	milésimas, por qué al editar se suma el monto viejo) pasa a `docs/REGLAS-DE-PAGO.md`, con el texto original completo. En el código queda
+	un resumen de una línea por método y la ruta al documento. El código no cambia.
+
+## Documentación de `Dinero` fuera del código (24-dic-2026)
+- 📝 `Dinero` (115 → 77): el porqué de cada regla de montos (el centavo que cuenta como cero, por qué `deTexto()` rechaza la coma y los tres
+	decimales justos, por qué se compara en milésimas, por qué `paraLaBase()` escribe el texto) pasa a `docs/DINERO.md`, con el texto
+	original completo. En el código queda un resumen por método; el `@deprecated` de `centavos()` se queda donde estaba. El código no cambia.
+
+## Repositorios sin código repetido (24-dic-2026)
+- ♻️ Trait nuevo `Consultas` (`src/Repositories/Consultas.php`): la conexión y `ejecutar()`, `filas()`, `fila()` y `valor()`. Lo usan 28
+	repositorios, que abrían la conexión con el mismo constructor y escribían a mano `prepare()` + `execute()` + `fetch*()`. El SQL sigue
+	entero en cada uno. Las consultas que necesitan un parámetro con tipo o repiten la misma sentencia siguen usando `$this->db`.
+- ♻️ `bloquear()` (el `SELECT … FOR UPDATE`) era igual en `BoletaRepository` y `PagoRepository`: pasa a `Anulable`, que ya sabía la tabla.
+- ♻️ `Validacion::errorDeCamposYMonto()`: el chequeo de campos vacíos y decimales de la moneda, igual en `ReglasDeBoleta` y `ReglasDePago`.
+- 🧪 `ConsultasTest`: qué devuelve cada forma de leer con filas, sin ninguna, con un cero y con un `NULL`.
+- ✋ No se juntaron los controladores ni las operaciones de boletas y pagos: se parecen, pero cada uno valida cosas distintas bajo candado.
+
+## Documentación de `Database` fuera del código (24-dic-2026)
+- 📝 `Database` (114 → 79): el porqué de la conexión persistente (lo que cuesta abrirla, cuándo se apaga con `DB_PERSISTENT=0`), del reintento cuando la
+	guardada estaba muerta y de fijar la zona horaria de PHP y de Postgres desde el mismo valor pasa a `docs/CONEXION-A-LA-BASE.md`, con el
+	texto original completo. En el código queda un resumen por método. El código no cambia.
+
+## Pulido: el primer despliegue sin root (24-dic-2026)
+Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con un usuario sin privilegios para la app.
+- ✅ **C1** · `docs/DESPLIEGUE.md`, `deploy/cobros.cron` · `/var/backups/cobros` se crea antes, a nombre del usuario de la app: sin eso el respaldo de
+	cada noche fallaba.
+- ✅ **C2** · `00-LEEME.md` · el despliegue va con `sudo` y después se asigna el dueño de los archivos: sin eso daba «Permission denied».
+- ✅ **C3** · `00-LEEME.md` · paso nuevo con lo que hay que instalar en Ubuntu 24.04, y el socket de PHP-FPM que usa ese paquete.
+- ✅ **C4** · `docs/DESPLIEGUE.md` · `10_C-deploy-app.sh` ya instala las dependencias en la subcarpeta del proyecto.
+- ✅ **C5** · `docs/DESPLIEGUE.md`, `deploy/cobros.cron` · el `.env` es la forma principal de dar las variables, también a los crons.
+
+## Documentación de `CarteraAbierta` fuera del código (24-dic-2026)
+- 📝 `CarteraAbierta` (129 → 90): el porqué de la cartera (por qué `saldosAbiertosSql()` es la única definición, por qué se suma en SQL —668 ms y
+	58 MB antes—, por qué una boleta que vence hoy está al día) pasa a `docs/CARTERA-ABIERTA.md`, con el texto original completo. En el código queda
+	un resumen por método; las anotaciones de tipos se quedan. El código no cambia.
+- `Validacion` no baja de 100 líneas moviendo solo documentación: con todos los comentarios fuera ya tiene 101. Para partirla hace falta separar
+	responsabilidades (montos, textos, fechas), no mover comentarios.

@@ -6,6 +6,7 @@ namespace App\Cli\Solicitudes;
 
 use App\Cli\Consola;
 use App\Repositories\Genealogy\EntregaRepository;
+use App\Repositories\Genealogy\ExclusionRepository;
 use App\Repositories\Genealogy\SolicitudRepository;
 use App\Support\Datos\Database;
 
@@ -36,6 +37,12 @@ final class Cambiar
             echo $entregas === 1
                 ? "Se borró 1 entrega con clave vencida hace más de {$meses} meses.\n"
                 : "Se borraron {$entregas} entregas con clave vencidas hace más de {$meses} meses.\n";
+        }
+        $correos = (new ExclusionRepository($db))->depurarContactos($meses);
+        if ($correos > 0) {
+            echo $correos === 1
+                ? "Se borró el correo de 1 solicitud de exclusión decidida hace más de {$meses} meses.\n"
+                : "Se borraron los correos de {$correos} solicitudes de exclusión decididas hace más de {$meses} meses.\n";
         }
 
         return 0;

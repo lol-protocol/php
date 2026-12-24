@@ -5,12 +5,11 @@ declare(strict_types=1);
 namespace App\Repositories\Boletas;
 
 use App\Repositories\Anulable;
+use App\Repositories\Consultas;
 use App\Dominio\Dinero;
-use App\Nucleo\Database;
 use App\Dominio\EstadoBoleta;
 use App\Vista\Paginacion;
 use Generator;
-use PDO;
 
 /**
  * CRUD de boletas. El reporting de ingresos vive en IngresosYCobrosRepository.
@@ -19,48 +18,29 @@ use PDO;
  */
 final class BoletaRepository
 {
-    use Anulable;
+    use Anulable, Consultas;
 
     /** El filtro de estado de Cobros en SQL: lo define ListadoDeBoletas, que es quien lo usa. */
     public const ESTADO_SQL = ListadoDeBoletas::ESTADO_SQL;
 
-    private PDO $db;
     private string $tablaAnulable = 'boletas';
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
 
     /** Alta manual de una boleta. Devuelve el id creado. */
     public function crear(array $datos): int
     {
-        $stmt = $this->db->prepare(
+        return (int) $this->valor(
             'INSERT INTO boletas (cliente_id, concepto, monto, moneda_codigo, fecha_emision, fecha_vencimiento)
              VALUES (:cliente_id, :concepto, :monto, :moneda_codigo, :fecha_emision, :fecha_vencimiento)
-             RETURNING id'
+             RETURNING id',
+            [
+                ':cliente_id' => $datos['cliente_id'],
+                ':concepto' => $datos['concepto'],
+                ':monto' => Dinero::paraLaBase($datos['monto']),
+                ':moneda_codigo' => $datos['moneda_codigo'],
+                ':fecha_emision' => $datos['fecha_emision'],
+                ':fecha_vencimiento' => $datos['fecha_vencimiento'],
+            ]
         );
-        $stmt->execute([
-            ':cliente_id' => $datos['cliente_id'],
-            ':concepto' => $datos['concepto'],
-            ':monto' => Dinero::paraLaBase($datos['monto']),
-            ':moneda_codigo' => $datos['moneda_codigo'],
-            ':fecha_emision' => $datos['fecha_emision'],
-            ':fecha_vencimiento' => $datos['fecha_vencimiento'],
-        ]);
-        return (int) $stmt->fetchColumn();
-    }
-
-    /**
-     * Toma el candado de la fila hasta el fin de la transaccion en curso.
-     * Serializa las operaciones que validan contra el saldo de una boleta y
-     * despues escriben (pagar, editar, anular): sin esto dos pagos
-     * simultaneos pasaban la validacion de saldo y sobrecobraban, y un pago
-     * cargado mientras se anulaba la boleta quedaba fuera de la nota de credito.
-     */
-    public function bloquear(int $id): void
-    {
-        $this->db->prepare('SELECT id FROM boletas WHERE id = :id FOR UPDATE')->execute([':id' => $id]);
     }
 
     /**
@@ -72,14 +52,13 @@ final class BoletaRepository
      */
     public function porId(int $id): ?array
     {
-        $stmt = $this->db->prepare(
+        $fila = $this->fila(
             "SELECT b.*, c.nombre AS cliente
              FROM boletas_con_saldo b JOIN clientes c ON c.id = b.cliente_id
-             WHERE b.id = :id"
+             WHERE b.id = :id",
+            [':id' => $id]
         );
-        $stmt->execute([':id' => $id]);
-        $fila = $stmt->fetch();
-        if ($fila === false) {
+        if ($fila === null) {
             return null;
         }
         $fila['saldo'] = round((float) $fila['saldo'], 3);
@@ -89,18 +68,18 @@ final class BoletaRepository
     /** Edita concepto/monto/fechas. No se puede reasignar el cliente ni la moneda. */
     public function actualizar(int $id, array $datos): void
     {
-        $stmt = $this->db->prepare(
+        $this->ejecutar(
             'UPDATE boletas SET concepto = :concepto, monto = :monto,
                 fecha_emision = :fecha_emision, fecha_vencimiento = :fecha_vencimiento
-             WHERE id = :id'
+             WHERE id = :id',
+            [
+                ':id' => $id,
+                ':concepto' => $datos['concepto'],
+                ':monto' => Dinero::paraLaBase($datos['monto']),
+                ':fecha_emision' => $datos['fecha_emision'],
+                ':fecha_vencimiento' => $datos['fecha_vencimiento'],
+            ]
         );
-        $stmt->execute([
-            ':id' => $id,
-            ':concepto' => $datos['concepto'],
-            ':monto' => Dinero::paraLaBase($datos['monto']),
-            ':fecha_emision' => $datos['fecha_emision'],
-            ':fecha_vencimiento' => $datos['fecha_vencimiento'],
-        ]);
     }
 
     /**
@@ -111,15 +90,13 @@ final class BoletaRepository
      */
     public function porCliente(int $clienteId): array
     {
-        $stmt = $this->db->prepare(
+        return EstadoBoleta::enFilas($this->filas(
             "SELECT b.id, b.concepto, b.monto, b.moneda_codigo, b.fecha_emision, b.fecha_vencimiento, b.anulada, b.pagado
              FROM boletas_con_saldo b
              WHERE b.cliente_id = :id
-             ORDER BY b.fecha_emision DESC, b.id DESC"
-        );
-        $stmt->execute([':id' => $clienteId]);
-
-        return EstadoBoleta::enFilas($stmt->fetchAll());
+             ORDER BY b.fecha_emision DESC, b.id DESC",
+            [':id' => $clienteId]
+        ));
     }
 
     /**

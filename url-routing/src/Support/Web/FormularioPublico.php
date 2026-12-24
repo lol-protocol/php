@@ -38,6 +38,12 @@ final class FormularioPublico
     public static function errores(array $valores, string $siElDetalle, string $siElContacto): array
     {
         return (self::detalleInvalido($valores['detalle']) ? ['detalle' => $siElDetalle] : [])
-            + (self::contactoInvalido($valores['contacto']) ? ['contacto' => $siElContacto] : []);
+            + self::errorDeContacto($valores['contacto'], $siElContacto);
+    }
+
+    /** @return array<string, string> `contacto` => $frase si no es un correo; [] si vale */
+    public static function errorDeContacto(string $contacto, string $frase): array
+    {
+        return self::contactoInvalido($contacto) ? ['contacto' => $frase] : [];
     }
 }

@@ -2,8 +2,9 @@
 import unittest
 
 import preparar_datos
-from listado.comun import ANIO_PIB_NOMINAL, filas_csv
-from pruebas.ayudas import rutas_temporales
+from listado.comun import ANIO_PIB_NOMINAL, filas_csv, serie_por_clave
+from listado.descarga.catalogo import FUENTES_RETIRADAS
+from pruebas.ayudas import por_clave, rutas_temporales
 from pruebas.fuentes_sinteticas import escribir_fuentes
 
 
@@ -17,11 +18,25 @@ class PrepararDatosDePuntaAPunta(unittest.TestCase):
         self.rutas = rutas_temporales(self)
         self.d = self.rutas.raiz
 
-    def test_prepara_las_columnas_la_serie_larga_y_la_natalidad(self):
-        a = escribir_fuentes(self.d)
-        preparar_datos.main([x for par in a.items() for x in par], self.rutas)
+    def preparar(self, sin=()):
+        """Corre preparar_datos con las fuentes sintéticas, menos los argumentos de `sin`."""
+        fuentes = escribir_fuentes(self.d)
+        preparar_datos.main([x for par in fuentes.items() if par[0] not in sin for x in par], self.rutas)
 
-        paises = {f["codigo"]: f for f in filas_csv(self.d / "paises.csv")}
+    def serie_larga(self):
+        """código -> {año: población} de poblacion_larga.csv."""
+        return serie_por_clave(filas_csv(self.rutas.poblacion_larga), lambda f: f["codigo"], lambda f: f["anio"],
+                               lambda f: f["poblacion"], int)
+
+    def test_las_fuentes_retiradas_son_opcionales(self):
+        self.preparar(sin=[f"--{fuente}" for fuente in FUENTES_RETIRADAS])
+        larga = self.serie_larga()
+        self.assertEqual(larga["AA"][1500], 800_000)  # sin Clio-Infra: HYDE con la cuota de 1700
+        self.assertNotIn("CC", larga)  # solo estaba en la población de Gapminder
+
+    def test_prepara_las_columnas_la_serie_larga_y_la_natalidad(self):
+        self.preparar()
+        paises = por_clave(self.rutas.paises)
         aa, bb, cc = paises["AA"], paises["BB"], paises["CC"]
         self.assertEqual(aa["poblacion_millones"], "4.00")
         self.assertEqual(aa["idh"], "0.800")
@@ -48,9 +63,7 @@ class PrepararDatosDePuntaAPunta(unittest.TestCase):
         self.assertNotIn(("CC", "poblacion_millones"), detalle)
         self.assertEqual(detalle[("DD", "poblacion_millones")], ("2023", "Our World in Data (serie histórica)"))
 
-        larga = {}
-        for f in filas_csv(self.rutas.poblacion_larga):
-            larga.setdefault(f["codigo"], {})[int(f["anio"])] = int(f["poblacion"])
+        larga = self.serie_larga()
         # AA: Clio 1500 empalmado con Maddison 1700 (factor 800 000 / 640 000 = 1,25), y antes HYDE
         # con la cuota de 1500.
         self.assertEqual(larga["AA"][1500], 375_000)

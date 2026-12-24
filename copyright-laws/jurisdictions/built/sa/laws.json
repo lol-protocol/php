@@ -21,7 +21,7 @@
     "pending_date": "",
     "data_status": "researched",
     "confidence": "low",
-    "last_checked": "2026-10-17",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
         "url": "https://www.bakermckenzie.com/en/insight/publications/2026/07/saudi-arabia-new-copyright-law-modernises-ksa-ip-framework",
@@ -29,9 +29,9 @@
         "checked": "2026-10-14"
       },
       "term_of_protection": {
-        "url": "https://commons.wikipedia.com/wiki/Commons:CRT/Saudi_Arabia",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Saudi_Arabia",
         "confidence": "medium",
-        "checked": "2026-10-17"
+        "checked": "2026-12-24"
       },
       "digital_protection": {
         "url": "https://amlak.net.sa/en/101083/",

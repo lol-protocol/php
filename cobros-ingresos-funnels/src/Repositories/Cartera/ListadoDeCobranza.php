@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Repositories\Cartera;
 
-use App\Nucleo\Database;
+use App\Repositories\Consultas;
 use App\Vista\Paginacion;
 use Generator;
-use PDO;
 
 /**
  * El listado de la pantalla de Cobranza y su descarga CSV: los dos salen de la misma consulta, armada una sola vez, para que lo
@@ -19,12 +18,7 @@ use PDO;
  */
 final class ListadoDeCobranza
 {
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
+    use Consultas;
 
     /**
      * Una pagina de clientes con saldo abierto. Cada fila: el cliente (con su email

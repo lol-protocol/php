@@ -8,10 +8,11 @@ use PhoneDirectory\Entity\PhoneDirectoryEntry;
 /** Importing files, in batches too. */
 class PhoneDirectoryManagerV2FilesTest extends PhoneDirectoryManagerV2Case
 {
+    use TemporaryFiles;
+
     public function testProcessFile(): void
     {
-        $tempFile = tempnam(sys_get_temp_dir(), 'phone_');
-        $content = <<<TXT
+        $tempFile = $this->temporaryFile(<<<TXT
         ANDERSON, John
         123 Main Street
         555-123-4567
@@ -22,15 +23,9 @@ class PhoneDirectoryManagerV2FilesTest extends PhoneDirectoryManagerV2Case
 
         GARCIA, María
         789 Maple Road
-        TXT;
+        TXT);
 
-        file_put_contents($tempFile, $content);
-
-        try {
-            $result = $this->owner->processFile($tempFile);
-        } finally {
-            unlink($tempFile);
-        }
+        $result = $this->owner->processFile($tempFile);
 
         $this->assertSame(3, $result['totalParsed']);
         $this->assertGreaterThan(0, $result['totalInserted']);
@@ -46,14 +41,9 @@ class PhoneDirectoryManagerV2FilesTest extends PhoneDirectoryManagerV2Case
                 ? "Central Pharmacy {$i}\n{$i} Main Street\n555-123-" . sprintf('%04d', $i)
                 : "PERSON{$i}, John\n{$i} Main Street\n555-123-" . sprintf('%04d', $i);
         }
-        $tempFile = tempnam(sys_get_temp_dir(), 'phone_batches_');
-        file_put_contents($tempFile, implode("\n\n", $records));
+        $tempFile = $this->temporaryFile(implode("\n\n", $records));
 
-        try {
-            $result = $this->owner->processFile($tempFile, 'en', false, 4);
-        } finally {
-            unlink($tempFile);
-        }
+        $result = $this->owner->processFile($tempFile, 'en', false, 4);
 
         $this->assertSame(25, $result['totalParsed']);
         $this->assertSame(20, $result['naturalPeople']);
@@ -83,13 +73,9 @@ class PhoneDirectoryManagerV2FilesTest extends PhoneDirectoryManagerV2Case
 
     public function testProcessFileOfAnEmptyFileStoresNothing(): void
     {
-        $tempFile = tempnam(sys_get_temp_dir(), 'phone_batches_');
+        $tempFile = $this->temporaryFile();
 
-        try {
-            $result = $this->owner->processFile($tempFile, 'es');
-        } finally {
-            unlink($tempFile);
-        }
+        $result = $this->owner->processFile($tempFile, 'es');
 
         $this->assertSame(0, $result['totalParsed']);
         $this->assertSame(0, $result['totalInserted']);

@@ -13,7 +13,7 @@ Se instala una vez, en los pasos 8 (pedidos de retiro y solicitudes de datos) y 
 | Semana (opcional) | `php bin/pedidos-retiro.php --depurar` | Borra el correo y el texto de los pedidos resueltos hace más de `RETIRO_CONSERVAR_MESES` (12 por omisión). |
 | Día | `php bin/solicitudes.php` | Recordatorio de las solicitudes de datos que siguen esperando (número, persona, derecho pedido y cuánto llevan). No imprime nada si no hay. |
 | 10 minutos (opcional) | `php bin/solicitudes.php --solo-nuevas` | Avisa **una sola vez** de cada solicitud en cuanto llega, sin esperar al recordatorio de la mañana. |
-| Semana (opcional) | `php bin/solicitudes.php --depurar` | Borra el correo y el texto de las solicitudes cerradas hace más de `SOLICITUD_CONSERVAR_MESES` (12 por omisión) y las entregas con clave vencidas hace tanto. |
+| Semana (opcional) | `php bin/solicitudes.php --depurar` | Borra el correo y el texto de las solicitudes cerradas hace más de `SOLICITUD_CONSERVAR_MESES` (12 por omisión), las entregas con clave vencidas hace tanto y el correo de las solicitudes de exclusión decididas hace tanto. |
 | Día | `php bin/copias.php --destino=… [--enviar=…]` | La copia de las dos bases, con rotación a 30 días. **No corre sola hasta que programes su cron.** |
 | Día, en **otro equipo** | `php bin/copias.php --destino=… --vigilar` | Avisa si algún sitio no tiene copia reciente (más de 2 días) o la tiene vacía. Un servidor muerto no puede avisar de que dejó de copiar. |
 

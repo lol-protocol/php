@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace Efemerides;
 
+use Efemerides\Nucleo\Angulos;
 use Efemerides\Nucleo\Calendario;
 use Efemerides\Nucleo\Constantes;
+use Efemerides\Nucleo\Estaciones;
 use Efemerides\Nucleo\EstiloAntiguo;
 use Efemerides\Nucleo\Luna;
+use Efemerides\Nucleo\LunasCercanas;
 use Efemerides\Nucleo\Modelo;
+use Efemerides\Nucleo\Movimiento;
 use Efemerides\Nucleo\Posiciones;
 use Efemerides\Nucleo\PosicionesDeUnaFecha;
 use Efemerides\Nucleo\Tiempo;
@@ -26,13 +30,18 @@ require_once __DIR__ . '/Nucleo/Zodiaco.php';
 require_once __DIR__ . '/Nucleo/EstiloAntiguo.php';
 require_once __DIR__ . '/Nucleo/Posiciones.php';
 require_once __DIR__ . '/Nucleo/PosicionesDeUnaFecha.php';
+require_once __DIR__ . '/Nucleo/Movimiento.php';
+require_once __DIR__ . '/Nucleo/Busqueda.php';
+require_once __DIR__ . '/Nucleo/LunasCercanas.php';
+require_once __DIR__ . '/Nucleo/Estaciones.php';
+require_once __DIR__ . '/Nucleo/Angulos.php';
 
 /**
  * Port a PHP de js/efemerides.js: dónde estaban el Sol, la Luna y los planetas en una fecha, con un error de una
  * fracción de grado (menos de 1° entre 3000 a. C. y 3000 d. C.; ver el README). Lee datos/estatico/modelo.json, el mismo que usa JS.
  *
  * Esta clase es solo la fachada: cada función delega en la clase de Nucleo/ que la calcula (Calendario, Tiempo, Planetas, Luna,
- * Zodiaco, EstiloAntiguo, Posiciones y PosicionesDeUnaFecha), igual que js/efemerides.js lo hace con js/nucleo/.
+ * Zodiaco, EstiloAntiguo, Posiciones, PosicionesDeUnaFecha, Movimiento, LunasCercanas, Estaciones y Angulos), igual que js/efemerides.js lo hace con js/nucleo/.
  *
  * Las respuestas coinciden con las de JS: lo comprueba pruebas/ejecutar.php con datos/generado/vectores.json. Ante una entrada
  * no válida lanza InvalidArgumentException (y TypeError si el tipo es otro, con strict_types).
@@ -203,5 +212,46 @@ final class Efemerides
     public static function posicionesDeUnaFecha(int $anio, int $mes, int $dia, string $calendario, array $opciones = []): array
     {
         return PosicionesDeUnaFecha::posicionesDeUnaFecha($anio, $mes, $dia, $calendario, $opciones);
+    }
+
+    /**
+     * Hacia dónde se mueve cada cuerpo: «directo», «retrogrado» o «estacionario» (cambia de sentido en un día o menos).
+     *
+     * @return array<string, array{velocidad: float, estado: string}>
+     */
+    public static function movimientos(float $jdUT): array
+    {
+        return Movimiento::movimientos($jdUT);
+    }
+
+    /**
+     * La luna nueva y la luna llena anteriores y siguientes a un instante (null la que cae fuera del rango).
+     *
+     * @return array<string, array{anterior: array{jd: float, margen_horas: float}|null, siguiente: array{jd: float, margen_horas: float}|null}>
+     */
+    public static function lunasCercanas(float $jdUT): array
+    {
+        return LunasCercanas::lunasCercanas($jdUT);
+    }
+
+    /**
+     * Los solsticios y equinoccios de un año (astronómico) de un calendario, en orden.
+     *
+     * @return list<array{id: string, jd: float, margen_horas: float}>
+     */
+    public static function estacionesDelAnio(int $anio, string $calendario, float $zona = 0.0): array
+    {
+        return Estaciones::estacionesDelAnio($anio, $calendario, $zona);
+    }
+
+    /**
+     * Las parejas de cuerpos cerca de 0°, 60°, 90°, 120° o 180° de separación (solo geometría).
+     *
+     * @param array<string, float> $longitudes lo que devuelve longitudes()
+     * @return list<array{astros: array{string, string}, angulo: string, separacion: float, diferencia: float}>
+     */
+    public static function angulosEntreAstros(array $longitudes, float $tolerancia = 5.0): array
+    {
+        return Angulos::angulosEntreAstros($longitudes, $tolerancia);
     }
 }

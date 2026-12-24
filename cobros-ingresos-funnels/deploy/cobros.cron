@@ -3,11 +3,12 @@
 #
 # Antes de instalarlo, cambiar:
 #   /ruta/al/proyecto            donde esta el proyecto (la carpeta con composer.json)
-#   /var/backups/cobros          donde guardar los respaldos (fuera del proyecto, de preferencia en otro disco)
+#   /var/backups/cobros          donde guardar los respaldos (fuera del proyecto, de preferencia en otro disco). Hay que crearla antes,
+#                                a nombre del usuario de la app: sudo install -d -o www-data -m 700 /var/backups/cobros
 #   quien-mire-el-correo@...     quien recibe los errores
 #
-# Las variables DB_* tienen que estar disponibles para estos comandos (exportadas arriba o en el entorno del cron): son las mismas que usa
-# la app. No definir APP_ENV. Las horas son las del servidor.
+# Corren como el usuario de la app (sudo crontab -u www-data -e): leen las DB_* del .env del proyecto, el mismo que usa el panel. Sin .env,
+# definirlas arriba. No definir APP_ENV. Las horas son las del servidor.
 
 MAILTO=quien-mire-el-correo@ejemplo.com
 
