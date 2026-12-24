@@ -2,10 +2,10 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .env.ejemplo	Variables de entorno del backoffice. Copia este archivo a `.env`, completa los valores y cárgalo antes de	18	15	Otro			no	no		n/a	📄
 .gitignore	.class	1	1	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto para otra IA: sistema-nuevo	36	30	Markdown			no	no		n/a	📄
-00-LEEME.md	🧭 sistema-nuevo · guía corta	20	16	Markdown			no	no	🧭🐘☕🖥️📦🔑🚀🌐🪟🧪✅🔁⚠🗑🔐📚	n/a	📄🔣
-01-CAMBIOS.md	🧾 Cambios del pulido	35	30	Markdown			no	no	🧾⚠️🐞🧹✅➕🧪	n/a	📄🔣
-02-PENDIENTES.md	📝 Pendientes de sistema-nuevo	15	11	Markdown			no	no	📝🧑🔴🟡🪟🟢🔎	n/a	📄🔣
-README.md	Backoffice de actividad de usuarios	828	724	Markdown			no	no	✓⚠👁⚙	n/a	📄🔣
+00-LEEME.md	🧭 sistema-nuevo · guía corta	24	19	Markdown			no	no	🧭🐘☕🖥️📦🔑🚀🌐🪟➡🐧🔀📥🧪✅🔁⚠🗑🔐📚	n/a	📄🔣
+01-CAMBIOS.md	🧾 Cambios del pulido	39	33	Markdown			no	no	🧾⚠️🐞🧹✅➕🧪🪟📝	n/a	📄🔣
+02-PENDIENTES.md	📝 Pendientes de sistema-nuevo	15	11	Markdown			no	no	📝🧑🔴🟡🟢🔎	n/a	📄🔣
+README.md	Backoffice de actividad de usuarios	830	726	Markdown			no	no	✓⚠👁⚙	n/a	📄🔣
 datos/catalogos/grupos-de-paises.json		254	254	JSON			no	no		n/a	📄
 datos/catalogos/monedas.json		149	149	JSON			no	no		n/a	📄
 datos/ejemplos/muestra-antes-despues.json	Muestra de lo que hace el saneador: registros crudos y cómo quedan ya canónicos	181	181	JSON			no	no		n/a	📄
@@ -150,8 +150,10 @@ pruebas/php/api-delta-pct-test.php	Prueba de api_delta_pct(): cuánto se aparta 
 pruebas/php/api-error-test.php	Prueba de la respuesta de error de la API	45	33	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php/api-helpers-test.php	Prueba de los ayudantes de la API	106	86	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php/api-scope-label-test.php	Prueba de la etiqueta del universo de comparación (países o grupo) que arma la API	32	23	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/php/cliente-estadisticas-reintento-test.php	Qué vuelve a pedir ClienteEstadisticas cuando unos tipos responden y otros no.	36	26	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php/ejecutar-sh-test.php	"ejecutar.sh levanta 3 servidores y se queda esperándolos, así que no se puede correr ""de"	68	49	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php/estadisticas-falsas-router.php	"Router de ""php -S"" que hace de servicio de estadísticas con respuestas fijas: lo levanta"	36	27	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/php/estadisticas-inestables-router.php	Servicio de estadísticas que falla a propósito, para cliente-estadisticas-reintento-test.php:	25	14	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php/filtro-notas-test.php	Prueba de FiltroNotas, que pasa las notas por el filtro de defamatory-content-review	33	24	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php/filtros-validacion-test.php	Prueba de la validación de los filtros guardados	30	24	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php/interruptores-extremo-test.php		79	64	PHP		100	sí	no		es prueba	💬🧪
@@ -210,8 +212,8 @@ servidor-php/codigo/Datos/AlmacenKpis.php	Métricas agregadas para el dashboard 
 servidor-php/codigo/Datos/AlmacenNotas.php	(auto) define AlmacenNotas	34	26	PHP		90	no	no		sí	🧪📏
 servidor-php/codigo/Datos/AlmacenRegistroNotas.php	Registro de cada guardado de una nota: quién, cuándo, sobre qué acción y qué decidió el	44	25	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Datos/ConexionBd.php	Conexión PDO a PostgreSQL, compartida por el backend en vivo (AlmacenDatos)	39	24	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/Estadisticas/ClienteEstadisticas.php	Cliente HTTP hacia el microservicio de estadísticas en Java (servicio-estadisticas-java).	85	44	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/Estadisticas/PedidoParalelo.php	Varios GET en paralelo con curl_multi, para que un servicio colgado cueste un solo timeout (~3 s) y no uno por pedido.	63	46	PHP		75	sí	no		no	💬
+servidor-php/codigo/Estadisticas/ClienteEstadisticas.php	Cliente HTTP hacia el microservicio de estadísticas en Java (servicio-estadisticas-java).	87	44	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Estadisticas/PedidoParalelo.php	Varios GET en paralelo con curl_multi, para que un servicio colgado cueste un solo timeout (~3 s) y no uno por pedido.	66	45	PHP		75	sí	no		no	💬
 servidor-php/codigo/Estadisticas/Universo.php	El universo de comparación: contra quién se compara una acción. Los países, el rango de edad y el género de los	41	24	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Notas/FiltroNotas.php	Revisa el texto de una nota con el filtro de ../defamatory-content-review (o la carpeta de	48	27	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Saneador/Accion.php	Orquesta el saneamiento de un registro de acción completo, combinando las	81	49	PHP		100	sí	no		sí	💬🧪
