@@ -19,6 +19,8 @@ final class Config
      */
     public static function dinero(float $monto): string
     {
+        $monto = round($monto, 2);   // el resto de una resta de decimales (-0.00000001) no es "-$0.00"
+
         return ($monto < 0 ? '-' : '') . self::MONEDA . number_format(abs($monto), 2);
     }
 

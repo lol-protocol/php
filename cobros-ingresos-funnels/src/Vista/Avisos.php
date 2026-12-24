@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Vista;
 
+use App\Repositories\Clientes\AnonimizacionRepository;
 use App\Consulta\Filtros;
 use App\Dominio\Validacion;
 
@@ -31,7 +32,8 @@ final class Avisos
         'pagos' => ['creado' => 'Pago #%d registrado.', 'editado' => 'Pago #%d actualizado.', 'anulado' => 'Pago #%d anulado.'],
         'cliente' => [
             'creado' => 'Cliente creado.',
-            'anonimizado' => 'Cliente #%d anonimizado: ya no tiene nombre, email ni ciudad. Se puede deshacer durante 7 días.',
+            'anonimizado' => 'Cliente #%d anonimizado: ya no tiene nombre, email ni ciudad. Se puede deshacer durante '
+                . AnonimizacionRepository::PLAZO_DIAS . ' días.',
             'restaurado' => 'Cliente #%d restaurado: volvieron su nombre, email y ciudad.',
             'rango' => 'Rango de edad del cliente #%d actualizado.',
         ],
