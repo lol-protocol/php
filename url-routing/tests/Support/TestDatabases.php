@@ -43,6 +43,17 @@ final class TestDatabases
             default => throw new \InvalidArgumentException($driver),
         };
 
+        return self::preparar($db, $site, $seed);
+    }
+
+    /** The site's database in a SQLite file, migrated and seeded: for the tests that open it from another process. */
+    public static function enArchivo(string $archivo, string $site): Database
+    {
+        return self::preparar(new Database("sqlite:{$archivo}"), $site, seed: true);
+    }
+
+    private static function preparar(Database $db, string $site, bool $seed): Database
+    {
         $migrator = Migrator::forSite($db, $site);
         $migrator->migrate();
         if ($seed) {

@@ -6,20 +6,16 @@ namespace Tests\App\Support;
 
 use App\Support\Nucleo\Vista;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ConCarpetaTemporal;
 
 class VistaTest extends TestCase
 {
-    private string $dir;
+    use ConCarpetaTemporal;
 
     protected function setUp(): void
     {
-        $this->dir = sys_get_temp_dir() . '/vista-' . getmypid() . '-' . bin2hex(random_bytes(4));
+        $this->elegirCarpeta('vista');
         mkdir($this->dir);
-    }
-
-    protected function tearDown(): void
-    {
-        exec('rm -rf ' . escapeshellarg($this->dir));
     }
 
     private function vista(string $contenido): string

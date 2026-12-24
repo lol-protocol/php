@@ -8,6 +8,7 @@ use App\Repositories\Genealogy\RetiroRepository;
 use App\Support\Datos\Database;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\EnCadaMotor;
 use Tests\Support\TestDatabases;
 
 /**
@@ -18,15 +19,12 @@ use Tests\Support\TestDatabases;
  */
 class RetiroRespaldoTest extends TestCase
 {
+    use EnCadaMotor;
+
     private const TABLAS = [
         'pedidos_retiro' => 'id',
         'pedido_retiro_eventos' => 'pedido_id, orden',
     ];
-
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
 
     #[DataProvider('drivers')]
     public function testARestoredCopyIsTheSameRecordAndKeepsWorking(string $driver): void

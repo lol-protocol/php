@@ -7,11 +7,14 @@ namespace Tests\App\Repositories;
 use App\Repositories\POS\CatalogoRepository;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\EnCadaMotor;
 use Tests\Support\TestDatabases;
 
 /** The category narrowed by an atributo and/or an etiqueta (/1001/48213/). The demo: Ropa (1001) holds Camisetas and Sudaderas. */
 class CatalogoFiltrosTest extends TestCase
 {
+    use EnCadaMotor;
+
     private const ROPA = 1001;
     private const CAMISETA = 81372047;   // azul marino, blanco, tallas S-M-L, algodón; orgánico, nuevo
     private const SUDADERA = 81372048;   // azul marino, rojo, tallas M-L;               nuevo
@@ -21,11 +24,6 @@ class CatalogoFiltrosTest extends TestCase
     private const ALGODON = 48400;
     private const NUEVO = 520002;
     private const OFERTA = 520003;       // only the Gorra, which is an Accesorio, not Ropa
-
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
 
     /** @return list<int> */
     private function ids(string $driver, array $filtros): array
