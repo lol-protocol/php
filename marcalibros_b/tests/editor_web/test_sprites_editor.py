@@ -9,6 +9,7 @@ import editor
 from datos_editor import miniaturas
 from nucleo import muestreo
 from nucleo.escena import ALTO, ANCHO, CELDA_REVISION
+from nucleo.rutas import entradas_del_manifest
 
 from apoyo_editor_datos import escena_desde_compacta
 
@@ -23,7 +24,7 @@ def test_los_sprites_de_un_movimiento_tienen_el_tamano_de_la_rejilla(tmp_path, m
 
 
 def test_las_escenas_compactas_dibujan_lo_mismo_que_la_receta():
-    manifiesto = {"entradas": datos_editor.manifiesto_del_editor()}
+    manifiesto = {"entradas": entradas_del_manifest()}
     x, y = np.meshgrid(np.arange(0, ANCHO, 4) + 0.5, np.arange(0, ALTO, 4) + 0.5)
     vistos = set()
     for e in manifiesto["entradas"]:

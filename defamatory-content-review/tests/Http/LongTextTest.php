@@ -2,11 +2,11 @@
 
 namespace Tests\Http;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\Http\LongText;
 use DefamatoryContentReview\Http\ModerationEndpoint;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /**
  * Una biografía de más de 2.000 caracteres se revisa por párrafos: lo que hay en
@@ -14,6 +14,8 @@ use Tests\Support\Paths;
  */
 class LongTextTest extends TestCase
 {
+    use ReviewsChatLines;
+
     private const PARAGRAPH = 'Juan nació en Concepción en 1923, hijo de agricultores. Trabajó treinta años en el ferrocarril. ';
 
     public function testShortTextIsOnePiece(): void
@@ -59,9 +61,9 @@ class LongTextTest extends TestCase
 
     public function testTooMuchSpelledOutTextGoesToReviewWithoutSearchingInside(): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), 'spa')->review(str_repeat('q w e r t y ', 30));
+        $result = self::reviewLine(str_repeat('q w e r t y ', 30));
 
         $this->assertSame('review', $result->getDecision());
-        $this->assertContains('texto deletreado', array_column($result->getMatches(), 'original'));
+        $this->assertMatchFound('texto deletreado', $result);
     }
 }

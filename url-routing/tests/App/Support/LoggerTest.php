@@ -67,13 +67,19 @@ class LoggerTest extends TestCase
         return $m[1];
     }
 
+    /** Writes at a level there is no public method for: the level filter still has to know it. */
+    private function registrar(Logger $logger, string $nivel, string $mensaje): void
+    {
+        (new \ReflectionMethod($logger, 'log'))->invoke($logger, $nivel, $mensaje);
+    }
+
     private function escribirTodo(Logger $logger): void
     {
-        $logger->debug('d');
+        $this->registrar($logger, 'DEBUG', 'd');
         $logger->info('i');
         $logger->warning('w');
         $logger->error('e');
-        $logger->critical('c');
+        $this->registrar($logger, 'CRITICAL', 'c');
     }
 
     /** @return array<string, array{?string, list<string>}> */

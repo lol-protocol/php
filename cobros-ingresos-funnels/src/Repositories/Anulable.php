@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Repositories;
 
 /**
- * El soft-delete (UPDATE ... SET anulada = TRUE WHERE id = :id) es identico
- * en todos los repos que lo usan; solo cambia la tabla. La clase que use
- * este trait debe tener $this->db (PDO) y $this->tablaAnulable.
+ * El soft-delete (UPDATE ... SET anulada = TRUE WHERE id = :id) y el candado de la fila
+ * son identicos en boletas y pagos; solo cambia la tabla. La clase que use este trait
+ * debe usar tambien Consultas y tener $this->tablaAnulable.
  */
 trait Anulable
 {
@@ -27,11 +27,22 @@ trait Anulable
      */
     public function anularSiEstabaActiva(int $id): bool
     {
-        $stmt = $this->db->prepare(
-            "UPDATE {$this->tablaAnulable} SET anulada = TRUE WHERE id = :id AND NOT anulada RETURNING id"
-        );
-        $stmt->execute([':id' => $id]);
+        return $this->valor(
+            "UPDATE {$this->tablaAnulable} SET anulada = TRUE WHERE id = :id AND NOT anulada RETURNING id",
+            [':id' => $id]
+        ) !== null;
+    }
 
-        return $stmt->fetchColumn() !== false;
+    /**
+     * Toma el candado de la fila hasta el fin de la transaccion en curso. Quien valida contra un pago o contra
+     * el saldo de una boleta y despues escribe (pagar, editar, anular) lo relee ya con el candado, y asi ve lo que
+     * hizo el que llego antes: sin esto dos pagos simultaneos pasaban la validacion de saldo y sobrecobraban, y un
+     * pago cargado mientras se anulaba la boleta quedaba fuera de la nota de credito. El candado del pago se toma
+     * siempre antes que el de su boleta: el mismo orden en todos los flujos evita que dos operaciones se esperen
+     * entre si.
+     */
+    public function bloquear(int $id): void
+    {
+        $this->ejecutar("SELECT id FROM {$this->tablaAnulable} WHERE id = :id FOR UPDATE", [':id' => $id]);
     }
 }

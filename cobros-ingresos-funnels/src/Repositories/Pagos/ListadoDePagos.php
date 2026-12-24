@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace App\Repositories\Pagos;
 
+use App\Repositories\Consultas;
 use App\Consulta\Busqueda;
-use App\Nucleo\Database;
 use App\Vista\Paginacion;
 use Generator;
-use PDO;
 
 /**
  * El listado de la pantalla de Pagos y su descarga CSV: los dos salen de la misma consulta, armada una sola vez, para que
@@ -19,12 +18,7 @@ use PDO;
  */
 final class ListadoDePagos
 {
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
+    use Consultas;
 
     /**
      * Una pagina del listado de la pantalla de Pagos. Incluye los anulados

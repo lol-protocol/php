@@ -737,9 +737,10 @@ src/
                         Catalogos/  MonedaRepository, PaisRepository y HistorialDeTasasRepository
                         Auditoria/  AuditoriaRepository (el `auditar()` que usan todos) e HistorialDeAuditoria (la
                                     pantalla, paginada por cursor)
-                      Sueltos quedan los dos traits que comparten varias: ConsultasEnRango (prepare + execute con
-                      `:desde`/`:hasta` + fetch de las consultas por período) y Anulable (el soft-delete de boletas y
-                      pagos: un único UPDATE ... WHERE NOT anulada que devuelve si fue esa llamada la que anuló;
+                      Sueltos quedan los tres traits que comparten varias: Consultas (la conexión y `filas()`, `fila()`,
+                      `valor()` y `ejecutar()`: preparar, ejecutar y leer una consulta con parámetros), ConsultasEnRango
+                      (lo mismo para las consultas por período, con `:desde`/`:hasta`) y Anulable (el candado de la fila,
+                      `bloquear()`, y el soft-delete de boletas y pagos: un único UPDATE ... WHERE NOT anulada que devuelve si fue esa llamada la que anuló;
                       chequear antes en PHP dejaba pasar dos anulaciones simultáneas), testeado
   Respaldo/             RespaldoDeLaBase: el pg_dump con comprobación y rotación
                         (bin/respaldar.php), testeado con pg_dump de verdad; la parte de

@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace App\Repositories\Pagos;
 
 use App\Repositories\Anulable;
+use App\Repositories\Consultas;
 use App\Dominio\Dinero;
-use App\Nucleo\Database;
 use App\Vista\Paginacion;
 use Generator;
-use PDO;
 
 /**
  * CRUD de pagos. El reporting de cobros vive en IngresosYCobrosRepository.
@@ -18,72 +17,50 @@ use PDO;
  */
 final class PagoRepository
 {
-    use Anulable;
+    use Anulable, Consultas;
 
-    private PDO $db;
     private string $tablaAnulable = 'pagos';
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
 
     /** Alta manual de un pago. Devuelve el id creado. */
     public function crear(array $datos): int
     {
-        $stmt = $this->db->prepare(
+        return (int) $this->valor(
             'INSERT INTO pagos (boleta_id, cliente_id, monto, moneda_codigo, fecha_pago, metodo)
              VALUES (:boleta_id, :cliente_id, :monto, :moneda_codigo, :fecha_pago, :metodo)
-             RETURNING id'
+             RETURNING id',
+            [
+                ':boleta_id' => $datos['boleta_id'] ?: null,
+                ':cliente_id' => $datos['cliente_id'],
+                ':monto' => Dinero::paraLaBase($datos['monto']),
+                ':moneda_codigo' => $datos['moneda_codigo'],
+                ':fecha_pago' => $datos['fecha_pago'],
+                ':metodo' => $datos['metodo'],
+            ]
         );
-        $stmt->execute([
-            ':boleta_id' => $datos['boleta_id'] ?: null,
-            ':cliente_id' => $datos['cliente_id'],
-            ':monto' => Dinero::paraLaBase($datos['monto']),
-            ':moneda_codigo' => $datos['moneda_codigo'],
-            ':fecha_pago' => $datos['fecha_pago'],
-            ':metodo' => $datos['metodo'],
-        ]);
-        return (int) $stmt->fetchColumn();
-    }
-
-    /**
-     * Toma el candado de la fila hasta el fin de la transaccion en curso.
-     * Serializa dos operaciones sobre el mismo pago (editar, anular): cada una
-     * lo relee ya con el candado, asi la segunda ve lo que hizo la primera en
-     * vez de decidir con una lectura vieja. Siempre se toma antes que el de su
-     * boleta (BoletaRepository::bloquear()): el mismo orden en todos los flujos
-     * evita que dos operaciones se esperen entre si.
-     */
-    public function bloquear(int $id): void
-    {
-        $this->db->prepare('SELECT id FROM pagos WHERE id = :id FOR UPDATE')->execute([':id' => $id]);
     }
 
     public function porId(int $id): ?array
     {
-        $stmt = $this->db->prepare(
+        return $this->fila(
             'SELECT p.*, c.nombre AS cliente
              FROM pagos p JOIN clientes c ON c.id = p.cliente_id
-             WHERE p.id = :id'
+             WHERE p.id = :id',
+            [':id' => $id]
         );
-        $stmt->execute([':id' => $id]);
-        $fila = $stmt->fetch();
-        return $fila ?: null;
     }
 
     /** Edita monto/fecha/metodo. No se puede reasignar el cliente, la boleta ni la moneda. */
     public function actualizar(int $id, array $datos): void
     {
-        $stmt = $this->db->prepare(
-            'UPDATE pagos SET monto = :monto, fecha_pago = :fecha_pago, metodo = :metodo WHERE id = :id'
+        $this->ejecutar(
+            'UPDATE pagos SET monto = :monto, fecha_pago = :fecha_pago, metodo = :metodo WHERE id = :id',
+            [
+                ':id' => $id,
+                ':monto' => Dinero::paraLaBase($datos['monto']),
+                ':fecha_pago' => $datos['fecha_pago'],
+                ':metodo' => $datos['metodo'],
+            ]
         );
-        $stmt->execute([
-            ':id' => $id,
-            ':monto' => Dinero::paraLaBase($datos['monto']),
-            ':fecha_pago' => $datos['fecha_pago'],
-            ':metodo' => $datos['metodo'],
-        ]);
     }
 
     /**
@@ -113,11 +90,10 @@ final class PagoRepository
      */
     public function porCliente(int $clienteId): array
     {
-        $stmt = $this->db->prepare(
+        return $this->filas(
             'SELECT id, monto, moneda_codigo, fecha_pago, metodo, boleta_id, anulada
-             FROM pagos WHERE cliente_id = :id ORDER BY fecha_pago DESC, id DESC'
+             FROM pagos WHERE cliente_id = :id ORDER BY fecha_pago DESC, id DESC',
+            [':id' => $clienteId]
         );
-        $stmt->execute([':id' => $clienteId]);
-        return $stmt->fetchAll();
     }
 }

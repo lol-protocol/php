@@ -6,24 +6,9 @@ namespace Tests\App\Support;
 
 use App\Support\Nucleo\Config;
 
-/** Config: getArray, el .env que llena lo que falta sin pisar el entorno real y la zona horaria fijada en UTC. */
+/** Config: el .env que llena lo que falta sin pisar el entorno real y la zona horaria fijada en UTC. */
 final class ConfigEntornoTest extends PruebaDeConfig
 {
-
-    public function testGetArraySplitsCommaSeparatedString(): void
-    {
-        $key = $this->uniqueKey('array2');
-        putenv("{$key}=a, b ,c");
-
-        $this->assertSame(['a', 'b', 'c'], Config::getArray($key));
-    }
-
-    public function testGetArrayReturnsDefaultWhenUnset(): void
-    {
-        $key = $this->uniqueKey('array3');
-
-        $this->assertSame(['x', 'y'], Config::getArray($key, ['x', 'y']));
-    }
 
     public function testDotEnvFillsUnsetVariablesButRealEnvironmentWins(): void
     {

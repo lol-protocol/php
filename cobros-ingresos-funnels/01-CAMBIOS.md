@@ -333,6 +333,15 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	decimales justos, por qué se compara en milésimas, por qué `paraLaBase()` escribe el texto) pasa a `docs/DINERO.md`, con el texto
 	original completo. En el código queda un resumen por método; el `@deprecated` de `centavos()` se queda donde estaba. El código no cambia.
 
+## Repositorios sin código repetido (24-dic-2026)
+- ♻️ Trait nuevo `Consultas` (`src/Repositories/Consultas.php`): la conexión y `ejecutar()`, `filas()`, `fila()` y `valor()`. Lo usan 28
+	repositorios, que abrían la conexión con el mismo constructor y escribían a mano `prepare()` + `execute()` + `fetch*()`. El SQL sigue
+	entero en cada uno. Las consultas que necesitan un parámetro con tipo o repiten la misma sentencia siguen usando `$this->db`.
+- ♻️ `bloquear()` (el `SELECT … FOR UPDATE`) era igual en `BoletaRepository` y `PagoRepository`: pasa a `Anulable`, que ya sabía la tabla.
+- ♻️ `Validacion::errorDeCamposYMonto()`: el chequeo de campos vacíos y decimales de la moneda, igual en `ReglasDeBoleta` y `ReglasDePago`.
+- 🧪 `ConsultasTest`: qué devuelve cada forma de leer con filas, sin ninguna, con un cero y con un `NULL`.
+- ✋ No se juntaron los controladores ni las operaciones de boletas y pagos: se parecen, pero cada uno valida cosas distintas bajo candado.
+
 ## Documentación de `Database` fuera del código (24-dic-2026)
 - 📝 `Database` (114 → 79): el porqué de la conexión persistente (lo que cuesta abrirla, cuándo se apaga con `DB_PERSISTENT=0`), del reintento cuando la
 	guardada estaba muerta y de fijar la zona horaria de PHP y de Postgres desde el mismo valor pasa a `docs/CONEXION-A-LA-BASE.md`, con el

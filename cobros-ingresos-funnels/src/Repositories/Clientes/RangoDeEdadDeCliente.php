@@ -4,19 +4,13 @@ declare(strict_types=1);
 
 namespace App\Repositories\Clientes;
 
+use App\Repositories\Consultas;
 use App\Dominio\RangoEdad;
-use App\Nucleo\Database;
-use PDO;
 
 /** El rango de edad de un cliente que ya existe: corregirlo a mano (el alta lo fija ClienteRepository::crear()). */
 final class RangoDeEdadDeCliente
 {
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
+    use Consultas;
 
     /**
      * Corrige a mano el rango de edad de un cliente (el tramo no envejece solo: migraciones 021 y 023) y anota que es de hoy. Solo un tramo
@@ -29,15 +23,14 @@ final class RangoDeEdadDeCliente
             return null;
         }
 
-        $stmt = $this->db->prepare(
+        $antes = $this->valor(
             'UPDATE clientes c SET rango_de_edad = :rango, rango_de_edad_al = CURRENT_DATE
              FROM (SELECT id, rango_de_edad FROM clientes WHERE id = :id AND anonimizado_en IS NULL FOR UPDATE) antes
              WHERE c.id = antes.id
-             RETURNING antes.rango_de_edad'
+             RETURNING antes.rango_de_edad',
+            [':rango' => $rango, ':id' => $id]
         );
-        $stmt->execute([':rango' => $rango, ':id' => $id]);
-        $antes = $stmt->fetchColumn();
 
-        return $antes === false ? null : (string) $antes;
+        return $antes === null ? null : (string) $antes;
     }
 }

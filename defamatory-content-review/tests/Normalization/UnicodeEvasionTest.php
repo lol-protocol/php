@@ -2,16 +2,18 @@
 
 namespace Tests\Normalization;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use DefamatoryContentReview\Normalization\EvasionCleaner;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /** Trucos de Unicode que no cambian cómo se ve un insulto (EvasionCleaner). */
 class UnicodeEvasionTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string}> */
     public static function disguisedInsults(): array
     {
@@ -32,7 +34,7 @@ class UnicodeEvasionTest extends TestCase
     #[DataProvider('disguisedInsults')]
     public function testChatSeesThroughTheDisguise(string $line): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), 'spa')->review("eres una {$line}");
+        $result = self::reviewLine("eres una {$line}");
 
         $this->assertNotSame('approve', $result->getDecision(), $line);
         $this->assertStringNotContainsString($line, $result->censored(), 'se censura lo que se escribió');
@@ -65,6 +67,6 @@ class UnicodeEvasionTest extends TestCase
 
     public function testRussianInsultsStillWork(): void
     {
-        $this->assertNotSame('approve', ChatLineReviewer::create(Paths::config(), 'rus')->review('ты свинья')->getDecision());
+        $this->assertNotSame('approve', self::reviewLine('ты свинья', 'rus')->getDecision());
     }
 }

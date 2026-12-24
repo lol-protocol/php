@@ -9,13 +9,14 @@ Lo que queda, de más a menos importante. Nada de esto rompe hoy: las pruebas y 
 
 ## 🟡 Prioridad baja
 4. 🗂️ **Columna `version` de `manifiesto.tsv` vacía:** el proyecto no declara versión de Python ni de PHP y el script común la lee de lo que declara el proyecto.
-5. 🧪 **Prueba del navegador (`pruebas_navegador.py`)**: solo la corre la CI; en el contenedor de trabajo no está instalado `playwright` para Python.
-6. 🐧 **Ubuntu 26.04 y versiones nuevas de Python o PHP:** sin verificar. Lo probado es Python 3.11, 3.12 y 3.13, y PHP 8.3 (más 8.1 y 8.4 en la CI).
-7. 🏷️ **Alias de nombres** de los ángeles y demonios: son los 28 y 12 que difieren en la tabla de Reuchlin de Wikipedia, no una lista completa de grafías.
-8. 📌 **Sugerencias sin hacer:** fijar versiones del workflow (la 6 de la lista) y publicar el paquete como librería (la 9).
+5. 🛡️ **Los validadores se caen con datos mal formados:** `validar()` y `validar_arboles()` (`generar_validar.py` y `generar_validar_arboles.py`) lanzan una excepción (`KeyError`, `TypeError`…) en lugar de reportar el problema cuando a los datos les falta una clave o llevan un tipo inesperado: pasó con 336 de 600 copias de los datos estropeadas al azar. Ya era así. Arreglarlo cambia el comportamiento.
+6. 🧪 **Prueba del navegador (`pruebas_navegador.py`)**: solo la corre la CI; en el contenedor de trabajo no está instalado `playwright` para Python.
+7. 🐧 **Ubuntu 26.04 y versiones nuevas de Python o PHP:** sin verificar. Lo probado es Python 3.11, 3.12 y 3.13, y PHP 8.3 (más 8.1 y 8.4 en la CI).
+8. 🏷️ **Alias de nombres** de los ángeles y demonios: son los 28 y 12 que difieren en la tabla de Reuchlin de Wikipedia, no una lista completa de grafías.
+9. 📌 **Sugerencias sin hacer:** fijar versiones del workflow (la 6 de la lista) y publicar el paquete como librería (la 9).
 
 ## ⚪ Faltante (no hay datos en la conversación)
-9. 🖥️ **Despliegue a un VPS:** `despliegue/desplegar-vps.sh` existe, pero **no se probó contra un servidor real** (solo la simulación y el orden de las órdenes con un `ssh` de mentira) y copia todo el proyecto salvo `.git`, cachés y `.env`. Falta decidir qué archivos se publican y qué servidor web los sirve, y completar `despliegue/.env`.
+10. 🖥️ **Despliegue a un VPS:** `despliegue/desplegar-vps.sh` existe, pero **no se probó contra un servidor real** (solo la simulación y el orden de las órdenes con un `ssh` de mentira) y copia todo el proyecto salvo `.git`, cachés y `.env`. Falta decidir qué archivos se publican y qué servidor web los sirve, y completar `despliegue/.env`.
 
 ## 🧹 Fuera de la carpeta
-10. 🌿 **Ramas sobrantes del remoto** `ccr-8804f7dd-pba2rj-readme-raiz` y, si sigue, `ccr-8804f7dd-pba2rj-revision`: el proxy no deja borrarlas desde la sesión; hay que quitarlas a mano en GitHub.
+11. 🌿 **Ramas sobrantes del remoto** `ccr-8804f7dd-pba2rj-readme-raiz` y, si sigue, `ccr-8804f7dd-pba2rj-revision`: el proxy no deja borrarlas desde la sesión; hay que quitarlas a mano en GitHub.

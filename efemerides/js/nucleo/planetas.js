@@ -37,9 +37,12 @@
     return elementos;
   }
 
+  /** ¿Cae `t` en el tramo de la Tabla 1 del JPL (1800 a 2050)? Fuera de él se usa la Tabla 2. */
+  function usaTabla1En(t) { return t >= MODELO.tabla1.desde_T && t <= MODELO.tabla1.hasta_T; }
+
   /** Posición heliocéntrica (x, y, z) de un cuerpo en la eclíptica media de J2000, en ua. */
   function vectorHeliocentrico(nombre, t) {
-    var usaTabla1 = t >= MODELO.tabla1.desde_T && t <= MODELO.tabla1.hasta_T;
+    var usaTabla1 = usaTabla1En(t);
     var el = elementosEn(nombre, t, usaTabla1);
     var argumentoDelPerihelio = el.varpi - el.Omega;
     var anomaliaMedia = el.L - el.varpi;
@@ -86,5 +89,8 @@
     return longitudes;
   }
 
-  return { anomaliaExcentrica: anomaliaExcentrica, vectorHeliocentrico: vectorHeliocentrico, precesion: precesion, longitudesDeSolYPlanetas: longitudesDeSolYPlanetas };
+  return {
+    anomaliaExcentrica: anomaliaExcentrica, usaTabla1En: usaTabla1En, vectorHeliocentrico: vectorHeliocentrico,
+    precesion: precesion, longitudesDeSolYPlanetas: longitudesDeSolYPlanetas
+  };
 }));

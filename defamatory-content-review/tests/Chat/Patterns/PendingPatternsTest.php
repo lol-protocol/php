@@ -2,12 +2,12 @@
 
 namespace Tests\Chat\Patterns;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\Chat\ChatPatternMatcher;
 use DefamatoryContentReview\Chat\ChatTopics;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /**
  * Patrones escritos y a la espera de revisión nativa (`'enabled' => false`): se listan en la planilla, no se aplican,
@@ -15,6 +15,8 @@ use Tests\Support\Paths;
  */
 class PendingPatternsTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,mixed> */
     private static function topics(string $code): array
     {
@@ -70,7 +72,7 @@ class PendingPatternsTest extends TestCase
     #[DataProvider('lines')]
     public function testWhileTheyAreOffTheChatSaysNothingAboutThem(string $code, string $line): void
     {
-        $matches = ChatLineReviewer::create(Paths::config(), $code)->review($line)->getMatches();
+        $matches = self::reviewLine($line, $code)->getMatches();
 
         $this->assertSame([], array_filter($matches, static fn(array $m): bool => ($m['category'] ?? '') === 'patterns' && ($m['riskType'] ?? '') === 'difamatorio'));
     }

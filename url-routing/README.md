@@ -49,7 +49,7 @@ La suite corre siempre contra SQLite en memoria y, si defines `TEST_PG_DSN`, de 
 | `src/Support/Dominio/` | Reglas del sitio: carrito, etiquetas, formatos, exportación GEDCOM, dígito verificador y retiros. |
 | `src/Support/Operacion/` | Lo que usa quien administra: copias y `HealthCheck`. |
 | `src/Support/Privacidad.php` | Se queda en la raíz de `src/Support/`: `tests/App/Support/PrivacidadSinAtajosTest.php` lo nombra por ruta. |
-| `config/`, `lang/`, `database/` | Datos estáticos: rutas, textos por idioma y migraciones. |
+| `config/`, `resources/lang/`, `database/` | Datos estáticos: rutas, textos por idioma y migraciones. |
 | `var/` | Datos dinámicos (bases SQLite, estado, registros). No se versiona. |
 | `_Garbage/` | Código que nadie usaba, guardado como referencia. La aplicación no lo carga; ver su [`README.md`](_Garbage/README.md). |
 | `deploy/`, `docs/` | Artefactos: configuración de nginx, prueba de humo, `desplegar-vps.sh` (simula por omisión) y documentación. |

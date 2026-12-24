@@ -2,15 +2,16 @@
 
 namespace Tests\Chat\Vocabulary;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\Chat\CliticPrefixes;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /** Artículo y preposiciones pegados en hebreo y árabe: se encuentra la palabra, pero nunca bloquea sola. */
 class CliticPrefixesTest extends TestCase
 {
+    use ReviewsChatLines;
+
     public function testSearcherStripsUpToThreePrefixesAndMarksTheEntry(): void
     {
         $search = fn(string $w): ?array => $w === 'טיפש' ? ['original' => 'טיפש'] : null;
@@ -56,6 +57,6 @@ class CliticPrefixesTest extends TestCase
     #[DataProvider('lines')]
     public function testDecision(string $language, string $line, string $decision): void
     {
-        $this->assertSame($decision, ChatLineReviewer::create(Paths::config(), $language)->review($line)->getDecision(), $line);
+        $this->assertDecision($decision, $line, $language);
     }
 }

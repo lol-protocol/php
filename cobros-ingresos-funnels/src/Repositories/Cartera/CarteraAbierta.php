@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories\Cartera;
 
+use App\Repositories\Consultas;
 use App\Dominio\Dinero;
-use App\Nucleo\Database;
 use PDO;
 
 /**
@@ -15,12 +15,7 @@ use PDO;
  */
 final class CarteraAbierta
 {
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
+    use Consultas;
 
     /**
      * Los tramos de antiguedad de la cartera: etiqueta => ultimo dia de vencida

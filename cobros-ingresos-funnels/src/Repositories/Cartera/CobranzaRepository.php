@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Repositories\Cartera;
 
-use App\Nucleo\Database;
+use App\Repositories\Consultas;
 use App\Vista\Paginacion;
 use Generator;
-use PDO;
 
 /**
  * La lista de cobranza: quien debe, cuanto y desde cuando. Es la cartera pendiente
@@ -23,6 +22,8 @@ use PDO;
  */
 final class CobranzaRepository
 {
+    use Consultas;
+
     /** Que clientes se listan; el primero es el que se ve si no se pide otro. */
     public const ALCANCES = ['vencidos' => 'Con saldo vencido', 'todos' => 'Todo el saldo abierto'];
 
@@ -33,13 +34,6 @@ final class CobranzaRepository
         'saldo' => 'Mayor saldo total',
         'cliente' => 'Nombre del cliente',
     ];
-
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
 
     /**
      * Una pagina de clientes con saldo abierto (cualquier alcance u orden desconocido cuenta como el primero de su lista): ver

@@ -8,6 +8,12 @@ def numero_svg(v):
     return f"{v:.1f}".rstrip("0").rstrip(".")
 
 
+def rect_svg(x, y, w, h, redondeo=None, atributos=""):
+    rx = "" if redondeo is None else f' rx="{numero_svg(redondeo)}"'
+    return (f'<rect x="{numero_svg(x)}" y="{numero_svg(y)}" width="{numero_svg(w)}" height="{numero_svg(h)}"{rx}'
+            + (f" {atributos}" if atributos else "") + "/>")
+
+
 def documento_svg(w, h, cuerpo, titulo, vb=None):
     vb = vb or f"0 0 {w} {h}"
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="{vb}" role="img">'
@@ -15,7 +21,7 @@ def documento_svg(w, h, cuerpo, titulo, vb=None):
 
 
 def texto_svg(txt, x, y, tam, color, ancla="start"):
-    ancho = sum(tx.avance(c) for c in txt) * tam / tx.UNIDADES
+    ancho = tx.ancho_de_linea(txt, tam)
     x0 = x - (ancho if ancla == "end" else ancho / 2 if ancla == "middle" else 0)
     k, cur, partes = tam / tx.UNIDADES, 0, []
     for c in txt:

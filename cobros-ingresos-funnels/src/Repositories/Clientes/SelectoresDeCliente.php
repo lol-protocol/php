@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories\Clientes;
 
-use App\Nucleo\Database;
+use App\Repositories\Consultas;
 use PDO;
 
 /**
@@ -14,15 +14,10 @@ use PDO;
  */
 final class SelectoresDeCliente
 {
+    use Consultas;
+
     /** Cuantos clientes caben en los desplegables de los formularios de alta (ver clientes()). */
     public const LIMITE = 500;
-
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
 
     /**
      * Lista plana (sin paginar) para poblar el <select> de los formularios de

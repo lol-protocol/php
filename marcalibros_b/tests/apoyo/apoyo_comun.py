@@ -3,12 +3,11 @@ la raíz temporal con la que se prueba el build sin tocar los datos reales."""
 import shutil
 
 from construccion import ajustes
+from construccion.claves import CATALOGOS_DE_RENDER
 from nucleo.rutas import CATALOGO, FUENTES, del_manifest
 
 MANIFIESTO = del_manifest()
 PIEZAS = {e["id"] for e in MANIFIESTO["entradas"]}
-
-YAML_DEL_RENDER = ("animos.yaml", "motivos.yaml", "frases.yaml", "escrituras.yaml", "regiones.yaml")
 
 
 def raiz_temporal(monkeypatch, tmp_path):
@@ -16,7 +15,7 @@ def raiz_temporal(monkeypatch, tmp_path):
     carpetas de datos generados y de salida) y `construccion.ajustes` apuntando a ella. El generador va aparte."""
     estaticos = tmp_path / "datos" / "estaticos"
     (estaticos / "catalogo").mkdir(parents=True)
-    for nombre in YAML_DEL_RENDER:
+    for nombre in CATALOGOS_DE_RENDER:
         shutil.copy(CATALOGO / nombre, estaticos / "catalogo" / nombre)
     (estaticos / "fuentes").symlink_to(FUENTES, target_is_directory=True)
     rutas = {"RAIZ": tmp_path, "CATALOGO": estaticos / "catalogo", "FUENTES": estaticos / "fuentes",

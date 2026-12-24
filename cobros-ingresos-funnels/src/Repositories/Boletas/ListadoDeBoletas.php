@@ -4,13 +4,12 @@ declare(strict_types=1);
 
 namespace App\Repositories\Boletas;
 
+use App\Repositories\Consultas;
 use App\Consulta\Busqueda;
 use App\Dominio\Dinero;
 use App\Dominio\EstadoBoleta;
-use App\Nucleo\Database;
 use App\Vista\Paginacion;
 use Generator;
-use PDO;
 
 /**
  * El listado de la pantalla de Cobros (y su exportacion a CSV): las boletas de un rango de emision, con sus filtros de estado y de cliente.
@@ -19,6 +18,8 @@ use PDO;
  */
 final class ListadoDeBoletas
 {
+    use Consultas;
+
     /**
      * La regla de EstadoBoleta::calcular() escrita en SQL, para filtrar y
      * paginar por estado en la base (ver listado()). Es la misma regla dos
@@ -31,13 +32,6 @@ final class ListadoDeBoletas
                                     WHEN b.fecha_vencimiento < CURRENT_DATE THEN 'vencida'
                                     WHEN b.pagado > 0 THEN 'parcial'
                                     ELSE 'pendiente' END";
-
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
 
     /**
      * Listado paginado para la pantalla de Cobros. Incluye anuladas (con su

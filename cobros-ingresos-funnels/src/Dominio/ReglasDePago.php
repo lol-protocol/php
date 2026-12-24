@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Dominio;
 
-use App\Repositories\Catalogos\MonedaRepository;
 use App\Vista\Etiquetas;
 
 /** Las reglas de negocio de un pago, como funciones puras que comparten el alta y la edicion. El porque de cada una: docs/REGLAS-DE-PAGO.md. */
@@ -51,11 +50,8 @@ final class ReglasDePago
     /** El primer error de los campos sueltos (fecha, metodo, monto), o null: lo comparten el alta y la edicion. */
     public static function errorDeLosCampos(string $fechaPago, string $metodo, float $monto, ?string $moneda = null, ?string $hoy = null): ?string
     {
-        if (Validacion::faltanCampos([$fechaPago, $metodo], $monto, $moneda !== null ? MonedaRepository::decimales($moneda) : 2)) {
-            return 'Completá todos los campos con un monto válido.';
-        }
-        if ($moneda !== null && !Validacion::montoCabeEnLosDecimales($monto, MonedaRepository::decimales($moneda))) {
-            return sprintf('En %s los montos van sin decimales.', $moneda);
+        if (($error = Validacion::errorDeCamposYMonto([$fechaPago, $metodo], $monto, $moneda)) !== null) {
+            return $error;
         }
         if (!self::metodoEsValido($metodo)) {
             return 'Elegí un método de pago válido.';

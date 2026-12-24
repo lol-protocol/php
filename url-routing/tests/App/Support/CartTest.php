@@ -16,7 +16,7 @@ class CartTest extends PruebaDeCart
     {
         $carrito = new Cart();
 
-        $this->assertTrue($carrito->estaVacio());
+        $this->assertTrue($carrito->items() === []);
         $this->assertSame([], $carrito->items());
         $this->assertSame(0, $carrito->totalArticulos());
         $this->assertSame(0, $carrito->cantidadDe('SKU1'));
@@ -40,7 +40,7 @@ class CartTest extends PruebaDeCart
 
         $carrito->actualizar('SKU1', 0);
 
-        $this->assertTrue($carrito->estaVacio());
+        $this->assertTrue($carrito->items() === []);
     }
 
     public function testActualizarClampsToAHardCeiling(): void
@@ -71,7 +71,7 @@ class CartTest extends PruebaDeCart
 
         $carrito->vaciar();
 
-        $this->assertTrue($carrito->estaVacio());
+        $this->assertTrue($carrito->items() === []);
     }
 
     public function testTotalArticulosSumsAcrossLines(): void

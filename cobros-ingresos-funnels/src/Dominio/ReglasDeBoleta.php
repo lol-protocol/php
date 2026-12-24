@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Dominio;
 
-use App\Repositories\Catalogos\MonedaRepository;
-
 /**
  * Las reglas de negocio de una boleta, separadas de BoletasController: los campos del formulario,
  * que el vencimiento no sea anterior a la emision y, al editar, que el monto cubra lo ya cobrado y la
@@ -57,11 +55,8 @@ final class ReglasDeBoleta
      */
     public static function errorDeLosCampos(string $concepto, float $monto, string $fechaEmision, string $fechaVencimiento, ?string $moneda = null): ?string
     {
-        if (Validacion::faltanCampos([$concepto, $fechaEmision, $fechaVencimiento], $monto, $moneda !== null ? MonedaRepository::decimales($moneda) : 2)) {
-            return 'Completá todos los campos con un monto válido.';
-        }
-        if ($moneda !== null && !Validacion::montoCabeEnLosDecimales($monto, MonedaRepository::decimales($moneda))) {
-            return sprintf('En %s los montos van sin decimales.', $moneda);
+        if (($error = Validacion::errorDeCamposYMonto([$concepto, $fechaEmision, $fechaVencimiento], $monto, $moneda)) !== null) {
+            return $error;
         }
         // Un centavo o menos cuenta como cero (Dinero): una boleta asi naceria «pagada» sin ningun pago.
         if (Dinero::cuentaComoCero($monto)) {

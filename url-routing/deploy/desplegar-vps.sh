@@ -1,66 +1,37 @@
 #!/usr/bin/env bash
-# Actualiza url-routing en el VPS como lo describe docs/DESPLIEGUE.md (paso 9): respalda, trae el código,
-# instala dependencias, migra y recarga PHP-FPM.
+# Actualiza url-routing en el VPS como lo describe docs/DESPLIEGUE.md (paso 9): respalda el código y las bases, trae el
+# código, instala dependencias, migra y recarga PHP-FPM. Las funciones de apoyo están en ayudas-despliegue.sh.
 #
 # Sin argumentos SOLO SIMULA: imprime lo que haría y no cambia nada. Con --aplicar lo ejecuta.
-# Se corre EN EL VPS (con un usuario que pueda usar sudo; el respaldo lo pide solo si no eres root). No copia archivos ni usa rsync: el código llega
-# con `git pull --ff-only`, así que nunca borra nada que no sea suyo.
+# Se corre EN EL VPS, como root o con un usuario que pueda usar sudo. No copia archivos ni usa rsync: el código llega
+# con `git pull --ff-only`. git y composer corren como el dueño del clon, sea quien sea quien lance el script.
+# Lo único que borra son sus propias copias de las bases (bases-*) de más de DIAS_COPIAS días.
 #
 # Variables opcionales (con su valor por omisión):
 #	REPO=/var/www/php                         el clon del repositorio
 #	CARPETA=url-routing                       la carpeta del proyecto dentro del clon
 #	RESPALDOS=/var/backups/url-routing/despliegues
-#	USUARIO_WEB=www-data                      quien ejecuta las migraciones
+#	DIAS_COPIAS=30                            días que se guardan las copias de las bases hechas al desplegar
+#	USUARIO_WEB=www-data                      quien copia las bases y ejecuta las migraciones
 #	URL_LISTO=                                p. ej. https://tudominio.com/ready: se comprueba al final
 set -euo pipefail
 
 REPO="${REPO:-/var/www/php}"
 CARPETA="${CARPETA:-url-routing}"
 RESPALDOS="${RESPALDOS:-/var/backups/url-routing/despliegues}"
+DIAS_COPIAS="${DIAS_COPIAS:-30}"
 USUARIO_WEB="${USUARIO_WEB:-www-data}"
 URL_LISTO="${URL_LISTO:-}"
 APLICAR=0
+DUENO=""
+SELLO="$(date +%Y%m%d-%H%M%S)"
 
-_decir() { printf '%s\n' "$*"; }
-_fallar() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
-
-# Ejecuta el comando (con --aplicar) o solo lo muestra (simulación).
-_ejecutar() {
-	if [ "$APLICAR" -eq 1 ]; then
-		_decir "+ $*"
-		"$@"
-	else
-		_decir "[simulación] $*"
-	fi
-}
-
-# Como el usuario de la web: directo si ya lo somos, con sudo si no.
-_como_web() {
-	if [ "$(id -un)" = "$USUARIO_WEB" ]; then
-		"$@"
-	else
-		sudo -u "$USUARIO_WEB" "$@"
-	fi
-}
-
-# Como root: directo si ya lo somos, con sudo si no. El respaldo escribe en /var/backups y lee el .env (root:www-data).
-_como_root() {
-	if [ "$(id -u)" -eq 0 ]; then
-		"$@"
-	else
-		sudo "$@"
-	fi
-}
-
-# El servicio de PHP-FPM lleva la versión en el nombre (php8.3-fpm en Ubuntu 24.04): se busca el que hay.
-_servicio_php() {
-	systemctl list-unit-files --no-legend 'php*-fpm.service' 2>/dev/null | awk 'NR==1 {print $1}' | sed 's/\.service$//'
-}
+# shellcheck source=ayudas-despliegue.sh
+. "$(dirname "${BASH_SOURCE[0]}")/ayudas-despliegue.sh"
 
 _respaldar() {
-	local archivo
-	archivo="$RESPALDOS/url-routing-$(date +%Y%m%d-%H%M%S).tar.gz"
-	_decir "Respaldo previo (sin vendor/, con .env y var/): $archivo"
+	local archivo="$RESPALDOS/url-routing-$SELLO.tar.gz"
+	_decir "Respaldo previo del código (sin vendor/, con .env y var/): $archivo"
 	_ejecutar _como_root mkdir -p "$RESPALDOS"
 	# umask 077: el respaldo trae .env y las bases, que no debe leer cualquiera.
 	if [ "$APLICAR" -eq 1 ]; then
@@ -70,22 +41,36 @@ _respaldar() {
 	fi
 }
 
+# Las bases de los dos sitios, estén donde digan los DB_DSN_* (PostgreSQL o un SQLite fuera de la carpeta), antes de
+# migrar. Cada despliegue en su carpeta, para que el segundo del día no pise la copia del primero. Si falla, no se
+# sigue. COPIAS_ENVIAR vacío: esta copia no sale del servidor, donde pisaría la copia diaria del mismo nombre.
+_respaldar_bases() {
+	local bases="$RESPALDOS/bases-$SELLO"
+	_decir "Copia previa de las bases: $bases"
+	_ejecutar _como_root install -d -o "$USUARIO_WEB" -m 700 "$bases"
+	( cd "$REPO/$CARPETA" && _ejecutar _como_web env COPIAS_ENVIAR= php bin/copias.php --destino="$bases" )
+	_ejecutar _como_root find "$RESPALDOS" -mindepth 1 -maxdepth 1 -type d -name 'bases-*' -mtime "+$((DIAS_COPIAS - 1))" -exec rm -rf {} +
+}
+
 _main() {
 	[ "${1:-}" = "--aplicar" ] && APLICAR=1
 	[ -d "$REPO/.git" ] || _fallar "$REPO no es un clon de git (REPO=...)."
 	[ -d "$REPO/$CARPETA" ] || _fallar "no existe $REPO/$CARPETA (CARPETA=...)."
+	DUENO="$(stat -c %U "$REPO")"
 	[ "$APLICAR" -eq 1 ] && _decir "== APLICANDO ==" || _decir "== SIMULACIÓN (usa --aplicar para ejecutar) =="
+	_decir "El clon es de «$DUENO»: git y composer corren con ese usuario."
 
 	_respaldar
-	_ejecutar git -C "$REPO" pull --ff-only
-	( cd "$REPO/$CARPETA" && _ejecutar composer install --no-dev --optimize-autoloader )
+	_respaldar_bases
+	_ejecutar _como_dueno git -C "$REPO" pull --ff-only
+	( cd "$REPO/$CARPETA" && _ejecutar _como_dueno composer install --no-dev --optimize-autoloader )
 	for sitio in genealogy pos; do
 		( cd "$REPO/$CARPETA" && _ejecutar _como_web php bin/migrate.php "$sitio" )
 	done
 	local servicio
 	servicio="$(_servicio_php || true)"
 	if [ -n "$servicio" ]; then
-		_ejecutar sudo systemctl reload "$servicio"
+		_ejecutar _como_root systemctl reload "$servicio"
 	elif [ "$APLICAR" -eq 1 ]; then
 		_fallar "no encuentro un servicio php*-fpm (systemctl list-unit-files 'php*-fpm*')."
 	else

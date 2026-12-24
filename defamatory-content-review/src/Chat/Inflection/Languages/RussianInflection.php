@@ -3,6 +3,7 @@
 namespace DefamatoryContentReview\Chat\Inflection\Languages;
 
 use DefamatoryContentReview\Chat\Inflection\SuffixInflection;
+use DefamatoryContentReview\Chat\Inflection\Support\Endings;
 
 /**
  * Declinación regular del ruso: los casos del singular y del plural de los
@@ -47,12 +48,12 @@ final class RussianInflection extends SuffixInflection
         if (preg_match('/^(.+)ова(ть)$/u', $lemma, $m) === 1) { // насиловать → насилую, насиловал
             $base = $m[1];
 
-            return array_merge([$lemma], array_map(fn(string $e): string => $base . $e, ['ую', 'уешь', 'ует', 'уем', 'уете', 'уют', 'овал', 'овала', 'овало', 'овали', 'уй']));
+            return array_merge([$lemma], Endings::on($base, ['ую', 'уешь', 'ует', 'уем', 'уете', 'уют', 'овал', 'овала', 'овало', 'овали', 'уй']));
         }
         if (preg_match('/^(.+[ая])ть$/u', $lemma, $m) !== 1) {
             return [$lemma];
         }
 
-        return array_map(fn(string $ending): string => $m[1] . $ending, ['ть', 'ю', 'ешь', 'ет', 'ем', 'ете', 'ют', 'л', 'ла', 'ло', 'ли', 'й', 'йте']);
+        return Endings::on($m[1], ['ть', 'ю', 'ешь', 'ет', 'ем', 'ете', 'ют', 'л', 'ла', 'ло', 'ли', 'й', 'йте']);
     }
 }

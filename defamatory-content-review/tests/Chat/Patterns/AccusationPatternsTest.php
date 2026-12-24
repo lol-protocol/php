@@ -2,10 +2,9 @@
 
 namespace Tests\Chat\Patterns;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /**
  * Difamar no es sólo insultar: es imputar hechos. «Fulano estafó a mi familia»
@@ -15,6 +14,8 @@ use Tests\Support\Paths;
  */
 class AccusationPatternsTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string,string,string}> idioma, línea, etiqueta */
     public static function accusations(): array
     {
@@ -38,11 +39,11 @@ class AccusationPatternsTest extends TestCase
     #[DataProvider('accusations')]
     public function testAccusationGoesToHumanReview(string $language, string $line, string $label): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), $language)->review($line);
+        $result = self::reviewLine($line, $language);
 
         $this->assertSame('review', $result->getDecision(), $line);
         $this->assertContains('difamatorio', $result->getContentTypes());
-        $this->assertContains($label, array_column($result->getMatches(), 'original'));
+        $this->assertMatchFound($label, $result);
     }
 
     /** @return array<string,array{string,string}> */
@@ -63,6 +64,6 @@ class AccusationPatternsTest extends TestCase
     #[DataProvider('neutralLines')]
     public function testOrdinaryLinesPass(string $language, string $line): void
     {
-        $this->assertSame('approve', ChatLineReviewer::create(Paths::config(), $language)->review($line)->getDecision(), $line);
+        $this->assertDecision('approve', $line, $language);
     }
 }

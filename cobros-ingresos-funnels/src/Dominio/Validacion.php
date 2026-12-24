@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Dominio;
 
 use App\Nucleo\Database;
+use App\Repositories\Catalogos\MonedaRepository;
 use PDOException;
 
 /** Chequeos repetidos entre los distintos formularios de alta/edicion. */
@@ -61,6 +62,22 @@ final class Validacion
      */
     /** El mayor valor de una columna INTEGER de PostgreSQL, el tipo de todos los ids. */
     public const ID_MAXIMO = 2147483647;
+
+    /**
+     * Lo que se chequea primero en el alta y la edicion de una boleta y de un pago: que no falte ningun campo y que
+     * el monto entre en los decimales de su $moneda. El mensaje para el formulario, o null. Sin moneda solo se mira el rango.
+     *
+     * @param list<string> $campos
+     */
+    public static function errorDeCamposYMonto(array $campos, float $monto, ?string $moneda): ?string
+    {
+        $decimales = $moneda === null ? 2 : MonedaRepository::decimales($moneda);
+        if (self::faltanCampos($campos, $monto, $decimales)) {
+            return 'Completá todos los campos con un monto válido.';
+        }
+
+        return $moneda === null || self::montoCabeEnLosDecimales($monto, $decimales) ? null : sprintf('En %s los montos van sin decimales.', $moneda);
+    }
 
     /** El id que dice $texto (un entero de 1 a ID_MAXIMO, con espacios alrededor o no), o null si no es un id. */
     public static function idDesdeTexto(string $texto): ?int

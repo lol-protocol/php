@@ -7,10 +7,10 @@ operación puede tomar el de dos almacenes distintos sin riesgo de interbloqueo 
 """
 import contextlib
 import json
-import os
 import threading
 from pathlib import Path
 
+from nucleo.archivos import escribir_atomico
 from nucleo.rutas import cargar_json
 
 try:  # exclusión entre procesos
@@ -60,9 +60,7 @@ class Documentos:
         return cargar_json(self.ruta) if self.ruta.exists() else {}
 
     def escribir(self, datos):
-        tmp = self.ruta.with_suffix(".tmp")
-        tmp.write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
-        os.replace(tmp, self.ruta)  # atómico: nunca queda un JSON a medias
+        escribir_atomico(self.ruta, json.dumps(datos, ensure_ascii=False))
 
     @contextlib.contextmanager
     def editar(self):
