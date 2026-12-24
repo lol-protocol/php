@@ -195,3 +195,10 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - ✂️ `PhonePattern` (147 → 131) cede la tabla de formatos por idioma a `PhoneFormats` (26, solo datos). El puerto Java mantiene su propia copia, como antes.
 - 🧪 Sin pruebas nuevas: movimientos puros, cubiertos por las 855 existentes, el corpus de paridad (al día) y la evaluación del parser (103 de 103). PHPStan nivel 9 limpio.
 - ⏳ Siguen sobre 100 líneas, por orden: `StreetRules` (157), `FieldSplitter` (137), `Privacy` (135, casi la mitad es documentación), `RecordLinker` (134), `PhoneDirectoryEntry` (128), `Cli/Options` (126), `ParserEvaluation` (125), `MultiLanguageStreaming` (125) y `JuridicalEntity` (124). `StreetRules` guarda sus palabras en una región que genera `bin/generar-palabras.php` (y la repiten los puertos), así que partirla pide cambiar también `WordListSync`.
+
+## ✂️ Más archivos largos partidos (ronda 27)
+- ✂️ `Cli/Options` (126 → 70) cede las lecturas (`get`, `integer`, `connection`, `privacy`) al trait `Cli/OptionReaders` (69). Options queda con el análisis de la línea.
+- ✂️ `Parser/FieldSplitter` (137 → 94) cede los tres arreglos de comas mal puestas al trait `FieldRepairs` (55).
+- ✂️ `RecordLinker` (134 → 80) cede la comparación de dos entradas al trait `LinkScoring` (69). Los pesos `WEIGHT_*` se quedan en `RecordLinker`: una constante dentro de un trait pide PHP 8.2 y el módulo llega a PHP 8.1 (la CI lo prueba en 8.1 a 8.4).
+- 🧪 Sin pruebas nuevas: movimientos puros, cubiertos por las 858 existentes, el corpus de paridad (al día) y la evaluación del parser (103 de 103). PHPStan nivel 9 limpio.
+- ⏳ Siguen sobre 100 líneas: `StreetRules` (157, pide tocar `WordListSync`), `PhonePattern` (131), `Privacy` (135, casi la mitad es documentación), `PhoneDirectoryEntry` (128), `ParserEvaluation` (125), `MultiLanguageStreaming` (125), `JuridicalEntity` (124) y unos pocos más.
