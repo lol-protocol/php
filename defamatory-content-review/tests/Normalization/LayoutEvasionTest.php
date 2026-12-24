@@ -2,11 +2,11 @@
 
 namespace Tests\Normalization;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /**
  * Evasión con la forma del texto, no con las letras: frases pegadas, sílabas
@@ -15,6 +15,8 @@ use Tests\Support\Paths;
  */
 class LayoutEvasionTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string,string,string}> idioma, línea, término */
     public static function disguised(): array
     {
@@ -46,10 +48,10 @@ class LayoutEvasionTest extends TestCase
     #[DataProvider('disguised')]
     public function testDisguisedInsultIsFound(string $language, string $line, string $term): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), $language)->review($line);
+        $result = self::reviewLine($line, $language);
 
         $this->assertNotSame('approve', $result->getDecision(), $line);
-        $this->assertContains($term, array_column($result->getMatches(), 'original'), $line);
+        $this->assertMatchFound($term, $result, $line);
     }
 
     public function testNamesSeeThroughTheLayoutToo(): void
@@ -80,11 +82,11 @@ class LayoutEvasionTest extends TestCase
     #[DataProvider('ordinaryLines')]
     public function testOrdinaryLinesAreApproved(string $language, string $line): void
     {
-        $this->assertSame('approve', ChatLineReviewer::create(Paths::config(), $language)->review($line)->getDecision(), $line);
+        $this->assertDecision('approve', $line, $language);
     }
 
     public function testTheMaskedLineKeepsWhatWasWritten(): void
     {
-        $this->assertSame('eres una ****', ChatLineReviewer::create(Paths::config(), 'spa')->review('eres una puta')->censored());
+        $this->assertSame('eres una ****', self::reviewLine('eres una puta')->censored());
     }
 }

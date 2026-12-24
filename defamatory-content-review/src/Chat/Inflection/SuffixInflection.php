@@ -2,6 +2,8 @@
 
 namespace DefamatoryContentReview\Chat\Inflection;
 
+use DefamatoryContentReview\Chat\Inflection\Support\Endings;
+
 /**
  * Base de los idiomas que declinan por terminación (ruso, polaco, checo, rumano…):
  * cada idioma da una tabla `patrón => terminaciones`; gana la primera que encaja con
@@ -25,7 +27,7 @@ abstract class SuffixInflection implements TopicInflection
         }
         foreach ($kind === 'adj' ? $this->adjectives() : $this->nouns() as $pattern => $endings) {
             if (preg_match($pattern, $lemma, $m) === 1) {
-                return array_values(array_unique([$lemma, ...array_map(fn(string $ending): string => $m[1] . $ending, $endings)]));
+                return array_values(array_unique([$lemma, ...Endings::on($m[1], $endings)]));
             }
         }
 

@@ -2,14 +2,15 @@
 
 namespace Tests\Chat\Vocabulary;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /** Palabras de un país hispanohablante, fusionadas en el español base (ver README, «Palabras de cada país»). */
 class RegionalWordsTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string,string}> línea, decisión */
     public static function lines(): array
     {
@@ -30,6 +31,6 @@ class RegionalWordsTest extends TestCase
     #[DataProvider('lines')]
     public function testDecision(string $line, string $decision): void
     {
-        $this->assertSame($decision, ChatLineReviewer::create(Paths::config(), 'spa')->review($line)->getDecision(), $line);
+        $this->assertDecision($decision, $line);
     }
 }

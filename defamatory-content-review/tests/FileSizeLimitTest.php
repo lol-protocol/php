@@ -32,7 +32,7 @@ class FileSizeLimitTest extends TestCase
     #[DataProvider('logicFiles')]
     public function testFileStaysWithinLineLimit(string $file): void
     {
-        $lines = count(array_filter(file($file) ?: [], static fn(string $l): bool => trim($l) !== '' && preg_match('~^\s*(//|#(?!\[)|/?\*)~', $l) !== 1));
+        $lines = self::codeLines(file($file) ?: []);
 
         $this->assertLessThanOrEqual(
             self::MAX_LINES,

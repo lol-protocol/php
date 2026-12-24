@@ -2,15 +2,16 @@
 
 namespace Tests\Chat\Inflection;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\Chat\Inflection\TopicInflector;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /** Portugués, italiano y francés: las formas que generan sus TopicInflection y su efecto en el chat. */
 class RomanceInflectionTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string,string,string,array<int,string>}> */
     public static function regularForms(): array
     {
@@ -69,6 +70,6 @@ class RomanceInflectionTest extends TestCase
     #[DataProvider('inflectedLines')]
     public function testTheChatSeesTheInflectedForm(string $language, string $line): void
     {
-        $this->assertSame('reject', ChatLineReviewer::create(Paths::config(), $language)->review($line)->getDecision(), $line);
+        $this->assertDecision('reject', $line, $language);
     }
 }
