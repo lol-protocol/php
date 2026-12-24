@@ -73,6 +73,14 @@ comprobar('XhtmlAPasajes: un h5 «I» abre capítulo (y no es parte de «PRIMERA
     && $delXhtml('<h5>I</h5><p>Uno.</p>', 'PRIMERA PARTE') === ['I|Uno.']);
 comprobar('XhtmlAPasajes: un título de capítulo de 200 caracteres también abre capítulo', $delXhtml('<h2>' . str_repeat('Título ', 28) . '</h2><p>Uno.</p>') === [trim(str_repeat('Título ', 28)) . '|Uno.']);
 comprobar('XhtmlAPasajes: una línea del índice impreso no es un pasaje; un párrafo con un enlace, sí', $delXhtml('<ul><li><a href="#c1">I. La carta</a></li></ul><p>Ve a <a href="#c1">la carta</a>.</p><p><a href="https://ejemplo.org">ejemplo</a></p>') === ['|Ve a la carta.', '|ejemplo']);
+$ruso = '<html><head><meta charset="windows-1251"/></head><body><p>Привет, мир.</p></body></html>';
+comprobar('XhtmlAPasajes: un capítulo en UTF-16, o en la codificación que dice su primera línea, se lee bien', array_column(array_merge(
+    XhtmlAPasajes::pasajes("\xFF\xFE" . mb_convert_encoding('<?xml version="1.0" encoding="UTF-16"?>' . $ruso, 'UTF-16LE', 'UTF-8'), null),
+    XhtmlAPasajes::pasajes(mb_convert_encoding('<?xml version="1.0" encoding="windows-1251"?>' . $ruso, 'Windows-1251', 'UTF-8'), null),
+    XhtmlAPasajes::pasajes(mb_convert_encoding('<?xml version="1.0" encoding="no-existe"?>' . $ruso, 'Windows-1251', 'UTF-8'), null),
+), 'texto') === ['Привет, мир.', 'Привет, мир.', 'Привет, мир.']);
+$crudo = TextoPlano::leer("The Project Gutenberg eBook of X\n\nTitle: X\n\nAuthor: Ana\n\n*** START OF THE PROJECT GUTENBERG EBOOK X ***\n\nChapter 1\n\nThe clock stopped.\n\n*** END OF THE PROJECT GUTENBERG EBOOK X ***\n\nLicense.");
+comprobar('TextoPlano: un .txt de Gutenberg sin preparar se lee sin su encabezado ni su licencia', $crudo->titulo === 'X' && $crudo->autor === 'Ana' && $crudo->pasajes === [['capitulo' => 'Chapter 1', 'texto' => 'The clock stopped.']]);
 comprobar('XhtmlAPasajes: sin guiones opcionales ni lo oculto', $delXhtml('<p hidden="hidden">no</p><p>caza&shy;dor</p>') === ['|cazador']);
 comprobar('TextoPlano: sin la furigana ni las notas de Aozora Bunko, y los títulos chinos entre 《》 se quedan',
     array_column(TextoPlano::leer("漢字《かんじ》を、｜山田《やまだ》さん［＃７字下げ］が。\n\n他读《红楼梦》。\n\n坊《《ぼつ》ちやん")->pasajes, 'texto') === ['漢字を、山田さんが。', '他读《红楼梦》。', '坊《《ぼつ》ちやん']);

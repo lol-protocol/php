@@ -29,6 +29,9 @@ final class PruebasModulos {
         comprobar("TextoPlano lee título, autor, capítulo y pasaje", libro.titulo().equals("Prueba") && libro.autor().equals("Ana")
                 && libro.pasajes().size() == 1 && libro.pasajes().get(0).capitulo().equals("Uno"));
 
+        Libro crudo = TextoPlano.leer("The Project Gutenberg eBook of X\n\nTitle: X\n\nAuthor: Ana\n\n*** START OF THE PROJECT GUTENBERG EBOOK X ***\n\nChapter 1\n\nThe clock stopped.\n\n*** END OF THE PROJECT GUTENBERG EBOOK X ***\n\nLicense.");
+        comprobar("TextoPlano lee un .txt de Gutenberg sin preparar sin su encabezado ni su licencia", crudo.titulo().equals("X") && crudo.autor().equals("Ana")
+                && crudo.pasajes().equals(List.of(new Pasaje("Chapter 1", "The clock stopped."))));
         List<Pasaje> aozora = TextoPlano.leer("漢字《かんじ》を、｜山田《やまだ》さん［＃７字下げ］が。\n\n他读《红楼梦》。\n\n坊《《ぼつ》ちやん").pasajes();
         comprobar("TextoPlano quita la furigana y las notas de Aozora Bunko, y deja los títulos chinos entre 《》",
                 aozora.get(0).texto().equals("漢字を、山田さんが。") && aozora.get(1).texto().equals("他读《红楼梦》。") && aozora.get(2).texto().equals("坊《《ぼつ》ちやん"));
