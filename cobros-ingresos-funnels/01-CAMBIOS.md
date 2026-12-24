@@ -355,3 +355,14 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - ✅ **C3** · `00-LEEME.md` · paso nuevo con lo que hay que instalar en Ubuntu 24.04, y el socket de PHP-FPM que usa ese paquete.
 - ✅ **C4** · `docs/DESPLIEGUE.md` · `10_C-deploy-app.sh` ya instala las dependencias en la subcarpeta del proyecto.
 - ✅ **C5** · `docs/DESPLIEGUE.md`, `deploy/cobros.cron` · el `.env` es la forma principal de dar las variables, también a los crons.
+
+## Datos cruzados y cifras engañosas (24-dic-2026)
+- 🐛 El CSV del resumen de tasas tenía cruzados los títulos «Cotización» y «Cambio en 30 días (%)».
+- 🐛 Lo cobrado y devuelto entero en un período dejaba un resto de la coma flotante: se veía «-$0.00», podía marcar el mes en negativo y,
+	como base de comparación, daba variaciones de miles de millones por ciento. Ahora da cero.
+- 🐛 El tablero comparaba la tasa de cobranza con períodos sin nada facturado («+84.5 pp»). Dice «Sin datos para comparar», como las demás.
+- 🐛 Cobranza ofrecía escribir y registrar un pago a clientes anonimizados, que no lo admiten.
+- 🐛 El CSV de cobranza traía días negativos si nada había vencido; es `0`.
+- 🔒 Los correos de ejemplo usaban dominios reales (`gmail.com`) y Cobranza los enlaza con `mailto:`: pasan a `.example`.
+- 📝 Auditoría muestra en palabras las anonimizaciones, «$1,000.0K» se ve «$1.0M», «1 boleta abierta», y el plazo para deshacer del
+	aviso sale de `AnonimizacionRepository::PLAZO_DIAS`.

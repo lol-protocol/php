@@ -98,12 +98,28 @@ final class TasasDeCambioHistorialTest extends HttpTestCase
         self::assertMatchesRegularExpression('/^Cache-Control: no-store\r?$/mi', $respuesta['cabeceras']);
 
         $filas = self::leer($respuesta['cuerpo']);
-        self::assertSame(['Moneda', 'Nombre', 'Valor en USD', '1 USD =', 'Cotización', 'Cambio en 30 días (%)'], $filas[0]);
+        self::assertSame(['Moneda', 'Nombre', 'Valor en USD', '1 USD =', 'Cambio en 30 días (%)', 'Cotización'], $filas[0]);
         $monedas = (int) Database::connection()->query("SELECT COUNT(*) FROM monedas WHERE codigo <> 'USD'")->fetchColumn();
         self::assertCount($monedas, array_slice($filas, 1));
         $codigos = array_column(array_slice($filas, 1), 0);
         self::assertNotContains('USD', $codigos);
         self::assertContains('CLP', $codigos);
+    }
+
+    /** La cabecera decia «Cotización, Cambio» y las filas traian el cambio primero: cada dato tiene que caer bajo su titulo. */
+    public function testCadaDatoDelCsvDelResumenCaeBajoSuTitulo(): void
+    {
+        $this->restaurarAlTerminar('CLP');
+        $db = Database::connection();
+        $db->exec("UPDATE monedas SET tasa_a_usd = 0.001, tasa_actualizada_en = '2026-08-01 12:00:00+00', tasa_fuente = 'fuente-de-prueba' WHERE codigo = 'CLP'");
+        $db->exec("UPDATE monedas SET tasa_a_usd = 0.0011, tasa_actualizada_en = '2026-10-02 12:00:00+00' WHERE codigo = 'CLP'");
+
+        $filas = self::leer($this->get('page=tasas-csv')['cuerpo']);
+        $clp = array_values(array_filter($filas, static fn (array $f): bool => $f[0] === 'CLP'))[0] ?? [];
+        $porTitulo = array_combine(array_map('strval', $filas[0]), array_map('strval', $clp));
+
+        self::assertSame('10.00', $porTitulo['Cambio en 30 días (%)']);
+        self::assertMatchesRegularExpression('/^2026-10-02 \d\d:00$/', $porTitulo['Cotización']);
     }
 
     public function testElCsvDelHistorialTraeTodasLasFilasDeLaMonedaConSuCambio(): void

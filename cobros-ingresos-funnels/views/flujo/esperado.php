@@ -44,7 +44,7 @@ $conAtraso = $supuesto === FlujoDeCajaRepository::SUPUESTO_ATRASO;
 <?php include __DIR__ . '/../_avisos.php'; ?>
 
 <div class="grid grid-kpis">
-    <?= tarjeta_kpi('Por cobrar (USD)', Config::dinero($totales['total_usd']), "{$totales['boletas']} boletas abiertas") ?>
+    <?= tarjeta_kpi('Por cobrar (USD)', Config::dinero($totales['total_usd']), $totales['boletas'] === 1 ? '1 boleta abierta' : "{$totales['boletas']} boletas abiertas") ?>
     <?= tarjeta_kpi(
         'Ya vencido (USD)',
         Config::dinero($totales['vencido_usd']),

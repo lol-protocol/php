@@ -45,7 +45,9 @@ final class IngresosYCobrosRepository
         );
 
         $devoluciones = (new DevolucionesEnReportes())->totalEnRangoUsd($desde, $hasta);
-        $cobrado = $cobradoBruto - $devoluciones;
+        // Lo que se cobro y se devolvio entero da cero, y no el resto de la coma flotante: con 0.00000001 de base, la
+        // variacion contra ese periodo salia de miles de millones por ciento.
+        $cobrado = round($cobradoBruto - $devoluciones, 6);
 
         return [
             'facturado' => $facturado,
@@ -89,7 +91,7 @@ final class IngresosYCobrosRepository
             $hasta
         );
         foreach ((new DevolucionesEnReportes())->porMesUsd($desde, $hasta) as $mes => $devuelto) {
-            $porMes[$mes] = ($porMes[$mes] ?? 0.0) - $devuelto;
+            $porMes[$mes] = round(($porMes[$mes] ?? 0.0) - $devuelto, 6);   // un mes en cero no es un mes "en negativo"
         }
         ksort($porMes);
 
