@@ -6,20 +6,9 @@ namespace ParsingFbInMas;
 
 final class LinkedIn extends Analizador
 {
-    public function red(): string
-    {
-        return 'linkedin';
-    }
-
-    public function dominios(): array
-    {
-        return ['linkedin.com'];
-    }
-
-    protected function patronesDePublicacion(): array
-    {
-        return ['^/(posts|feed/update|pulse)/'];
-    }
+    public const string RED = 'linkedin';
+    public const array DOMINIOS = ['linkedin.com'];
+    protected const array PUBLICACIONES = ['^/(posts|feed/update|pulse)/'];
 
     protected function extraer(array $d, ?string $url): array
     {
@@ -44,13 +33,8 @@ final class LinkedIn extends Analizador
             $lugar = trim($m[1]);
         }
 
-        $usuario = null;
-        if ($url !== null && preg_match('#/in/([^/?\#]+)#i', $url, $m) === 1) {
-            $usuario = rawurldecode($m[1]);
-        }
-
         return [
-            'usuario' => $usuario,
+            'usuario' => self::deLaDireccion($url, '#/in/([^/?\#]+)#i'),
             'nombre' => $nombre,
             'titular' => $titular,
             'lugar' => $lugar,

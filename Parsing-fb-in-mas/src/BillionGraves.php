@@ -10,15 +10,8 @@ namespace ParsingFbInMas;
  */
 final class BillionGraves extends Analizador
 {
-    public function red(): string
-    {
-        return 'billiongraves';
-    }
-
-    public function dominios(): array
-    {
-        return ['billiongraves.com'];
-    }
+    public const string RED = 'billiongraves';
+    public const array DOMINIOS = ['billiongraves.com'];
 
     protected function extraer(array $d, ?string $url): array
     {
