@@ -151,6 +151,22 @@ final class Indice
     }
 
     /**
+     * En qué parte de los pasajes está la palabra de la consulta que más aparece en el libro (contando sus sinónimos). Si es
+     * mínima, ninguna es tema del libro: las que conoce, las dice de paso.
+     *
+     * @param list<list<string>> $palabras cada una, con los términos que la representan (ella misma y sus sinónimos)
+     * @return float entre 0 y 1; 0 si no conoce ninguna
+     */
+    public function presenciaMaxima(array $palabras): float
+    {
+        $max = 0;
+        foreach ($palabras as $terminos) {
+            $max = max($max, count($this->posteoDeIdea($terminos)));
+        }
+        return $max / max(1, count($this->largos));
+    }
+
+    /**
      * Pasajes más parecidos a la consulta, del más parecido al menos parecido.
      *
      * @param list<string> $terminos términos ya normalizados (Idioma::terminos)

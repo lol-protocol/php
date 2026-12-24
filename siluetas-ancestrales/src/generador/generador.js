@@ -100,6 +100,8 @@ export function generarPersonaConRopaNueva(opc = {}) {
   base.titulo = ropa.nombre;
   base.descripcion = `${quienEs(sexo, base.edad)} con ${ropa.nombre.toLowerCase()}.`;
   base.atuendo = null;
+  const sinUso = ['vestir', 'calzado', 'prendas'].filter((k) => opc[k] !== undefined && opc[k] !== null);
+  if (sinUso.length) base.avisos.push(`Con ropa nueva no se usa: ${enumerar(sinUso)}.`);
   return base;
 }
 

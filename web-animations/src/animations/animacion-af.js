@@ -1,17 +1,8 @@
-const container = document.getElementById('mandalaContainer');
-
-if (!container) {
-    console.error('Mandala container not found');
-    throw new Error('Animation setup failed: #mandalaContainer not found');
-}
+const container = requireElement('#mandalaContainer');
 
 for (let i = 0; i < 6; i++) {
     const ring = createDiv('mandala-ring');
-    const size = (50 - i * 8) * 2;
-    ring.style.width = size + 'px';
-    ring.style.height = size + 'px';
-    ring.style.top = (i * 8) + 'px';
-    ring.style.left = (i * 8) + 'px';
+    ring.style.inset = (i * 8) + '%';
     container.appendChild(ring);
 }
 

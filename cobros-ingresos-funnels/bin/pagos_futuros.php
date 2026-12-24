@@ -12,14 +12,22 @@ declare(strict_types=1);
  *
  * Uso:
  *   php bin/pagos_futuros.php
+ *   php bin/pagos_futuros.php --ayuda
  *
- * Termina con 0 si no hay ninguno y con 1 si hay alguno o no se pudo leer la base.
+ * Termina con 0 si no hay ninguno, con 1 si hay alguno o no se pudo leer la base, y con 2 si los argumentos estan mal.
  * Usa las mismas variables DB_* que la app y no escribe nada.
  */
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use App\Nucleo\Argumentos;
 use App\Nucleo\Database;
+
+Argumentos::oSalir(<<<'TEXTO'
+Uso:
+  php bin/pagos_futuros.php           lista los pagos con fecha posterior a hoy (no cambia nada)
+  php bin/pagos_futuros.php --ayuda
+TEXTO);
 
 try {
     // conectar() fija la zona horaria del negocio: "hoy" es el mismo que ve la app.

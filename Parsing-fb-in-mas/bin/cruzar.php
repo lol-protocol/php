@@ -33,7 +33,7 @@ use ParsingFbInMas\OpcionesCruce;
  */
 function leerPerfiles(string $ruta, Exclusiones $exclusiones, array &$cuenta): Generator
 {
-    $f = is_file($ruta) ? @fopen($ruta, 'rb') : false;
+    $f = Lote::abrir($ruta);
     if ($f === false) {
         throw new RuntimeException("$ruta: no se pudo leer");
     }

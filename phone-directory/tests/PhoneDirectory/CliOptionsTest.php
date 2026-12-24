@@ -23,11 +23,7 @@ class CliOptionsTest extends CliCase
     #[\PHPUnit\Framework\Attributes\DataProvider('badOptions')]
     public function testABadOptionFailsWithAMessage(array $args, string $message): void
     {
-        [$exitCode, $stdout, $stderr] = $this->runCliArgs([...$args, "--dsn=sqlite:{$this->dbFile}"]);
-
-        $this->assertSame(1, $exitCode);
-        $this->assertStringContainsString($message, $stderr);
-        $this->assertSame('', $stdout);
+        $this->assertCliRejects($args, $message);
     }
 
     public function testCatalogListCombinesCountryAndYears(): void

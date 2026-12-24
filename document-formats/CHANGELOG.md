@@ -5,6 +5,13 @@ carries the details. Dates are those of the merge.
 
 ## Unreleased
 
+- Added: 29 countries and territories that `countries_200_complete.csv` lacked, among them Serbia, Estonia, Latvia,
+  Lithuania, Mongolia and Sierra Leone; it has 226 now. Their paper size, measurement system, currency and language
+  come from Unicode CLDR 49. The file keeps its name, since the library, the importer and the docs cite it.
+- Fix: in `countries_200_complete.csv`, Qatar had the code of Antarctica (`AQ`) and Sri Lanka the one of Sierra Leone
+  (`SL`); they are `QA` and `LK`. Six currencies no longer in use are up to date: Bulgaria and Croatia (`EUR`), El Salvador
+  (`USD`), Curaçao and Sint Maarten (`XCG`) and Zimbabwe (`ZWG`). Importing again corrects the codes of a database
+  that was already filled.
 - Refactor: `app/demo.js` (791 lines) keeps the start of the page (102), and each tab or concern has its own file in
   `app/demo/`. The comparison table and the converter are classes of their own, no longer part of the Browser tab, and
   the rows of the format and paper cards are drawn by one function. The page looks and works the same.

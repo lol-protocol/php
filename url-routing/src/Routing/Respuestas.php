@@ -18,7 +18,7 @@ final class Respuestas
     public static function noEncontrada(array $segments, array $config): string
     {
 
-        return ErrorPage::page(404, Textos::t('error.404'), Pista::de($segments, $config) ?? '');
+        return ErrorPage::pagina(404, Textos::t('error.404'), Pista::de($segments, $config) ?? '');
     }
 
     /**
@@ -30,6 +30,6 @@ final class Respuestas
         Logger::getInstance()->error('Request failed', ['detail' => $detail]);
 
         $debug = defined('DEBUG_MODE') && DEBUG_MODE;
-        return ErrorPage::page(500, $debug ? $detail : Textos::t('error.500'));
+        return ErrorPage::pagina(500, $debug ? $detail : Textos::t('error.500'));
     }
 }

@@ -4,7 +4,7 @@
 
   M.vistaEpidemias = function (ctx) {
     var m = ctx.m, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, miles = ctx.miles, llenar = ctx.llenar, entero = ctx.entero,
-        escuchar = ctx.escuchar, vacio = ctx.vacio, tablaDe = ctx.tablaDe, llenarPaises = ctx.llenarPaises;
+        activar = ctx.activar, vacio = ctx.vacio, tablaDe = ctx.tablaDe, llenarPaises = ctx.llenarPaises;
     function seccionEpidemias() {
       llenarPaises('epi-pais', '(todos)');
       llenar('epi-region', [['', '(todas)']].concat(Mortalidad.REGIONES.map(function (r) { return [r, r]; })));
@@ -23,8 +23,7 @@
         });
         salida.appendChild(tablaDe(['Años', 'Epidemia', 'Dónde', 'Muertes', 'Confianza · estado'], cuerpo));
       }
-      escuchar(['epi-anio', 'epi-pais', 'epi-region'], 'input', epidemias);
-      epidemias();
+      activar(['epi-anio', 'epi-pais', 'epi-region'], 'input', epidemias);
     }
 
     seccionEpidemias();

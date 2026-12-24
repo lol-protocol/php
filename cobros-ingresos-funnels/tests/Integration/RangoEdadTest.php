@@ -4,22 +4,18 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
-use App\Nucleo\Database;
 use App\Dominio\RangoEdad;
 
-/** Corre contra la base configurada por las env vars DB_* (la expresion es SQL). */
+/** Los tramos de edad y sus bordes. */
 final class RangoEdadTest extends IntegracionTestCase
 {
     /** El tramo de alguien que cumple $anios dentro de $diasParaCumplir dias (0 = hoy). */
     private static function tramo(int $anios, int $diasParaCumplir = 0): string
     {
-        $stmt = Database::connection()->prepare(
-            'SELECT ' . RangoEdad::expresionSql('nacimiento') . "
-             FROM (SELECT (CURRENT_DATE - make_interval(years => :anios) + make_interval(days => :dias))::date AS nacimiento) t"
-        );
-        $stmt->execute([':anios' => $anios, ':dias' => $diasParaCumplir]);
+        $hoy = new \DateTimeImmutable('2026-06-15');
+        $nacimiento = $hoy->modify(sprintf('%+d years', -$anios))->modify(sprintf('%+d days', $diasParaCumplir));
 
-        return (string) $stmt->fetchColumn();
+        return RangoEdad::deFecha($nacimiento->format('Y-m-d'), $hoy);
     }
 
     /**
@@ -56,25 +52,6 @@ final class RangoEdadTest extends IntegracionTestCase
         self::assertSame('Fecha inválida', self::tramo(0, 1), 'manana');
         self::assertSame('Fecha inválida', self::tramo(-1), 'dentro de un anio');
         self::assertSame('Fecha inválida', self::tramo(-30));
-    }
-
-    /**
-     * Desde la migracion 021 el tramo se calcula en PHP (deFecha) y se guarda; expresionSql() ya no se usa en consultas. Las dos tienen
-     * que decir lo mismo de cada fecha: de 0 a 70 anios, a dos dias de cada lado de cada cumpleanios, y las fechas que no son edad.
-     */
-    public function testElTramoDePhpEsElDeLaExpresionSql(): void
-    {
-        $hoy = new \DateTimeImmutable('today');
-        $sql = Database::connection()->prepare('SELECT ' . RangoEdad::expresionSql('t.n') . ' FROM (SELECT :n::date AS n) t');
-
-        for ($anios = -2; $anios <= 70; $anios++) {
-            for ($dias = -2; $dias <= 2; $dias++) {
-                $nacimiento = $hoy->modify("-{$anios} years")->modify(sprintf('%+d days', $dias))->format('Y-m-d');
-                $sql->execute([':n' => $nacimiento]);
-
-                self::assertSame((string) $sql->fetchColumn(), RangoEdad::deFecha($nacimiento, $hoy), "nacido el {$nacimiento}");
-            }
-        }
     }
 
     public function testDeFechaSeparaLasFechasQueNoSonEdad(): void

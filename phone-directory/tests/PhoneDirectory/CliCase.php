@@ -45,6 +45,20 @@ abstract class CliCase extends TestCase
         return [$exitCode, $stdout, $stderr];
     }
 
+    /**
+     * The command fails with exit code 1, says why on stderr and prints nothing on stdout.
+     *
+     * @param list<string> $args
+     */
+    protected function assertCliRejects(array $args, string $message): void
+    {
+        [$exitCode, $stdout, $stderr] = $this->runCliArgs([...$args, "--dsn=sqlite:{$this->dbFile}"]);
+
+        $this->assertSame(1, $exitCode);
+        $this->assertStringContainsString($message, $stderr);
+        $this->assertSame('', $stdout);
+    }
+
     protected function writeSampleFile(string $content): string
     {
         $path = tempnam(sys_get_temp_dir(), 'phonedir_sample_') . '.txt';

@@ -43,18 +43,17 @@ trait Idiomas
     }
 
     /**
-     * @param list<string>|null $supportedLocales
+     * @param list<string>|null $admitidos
      */
-    public static function getLocale(string $host, ?array $supportedLocales = null): string
+    public static function idiomaDe(string $host, ?array $admitidos = null): string
     {
-        $supportedLocales ??= array_keys(self::idiomas());
-        $parsed = self::parse($host);
-        $parts = $parsed['parts'];
-        $sub = strtolower($parts[0] ?? '');
+        $admitidos ??= array_keys(self::idiomas());
+        $partes = self::analizar($host)['partes'];
+        $subdominio = strtolower($partes[0] ?? '');
 
         // Only treat as locale if there are multiple parts (not just the domain itself)
-        if (count($parts) > 2 && in_array($sub, $supportedLocales, true)) {
-            return $sub;
+        if (count($partes) > 2 && in_array($subdominio, $admitidos, true)) {
+            return $subdominio;
         }
 
         return self::IDIOMA_BASE;

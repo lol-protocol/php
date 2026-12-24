@@ -25,9 +25,7 @@ pide (<code>docs/SOLICITUDES.md</code>). Si se mandan al medio equivocado: <code
 <?php else: ?>
 <p>Se corregiría <code><?= esc($campo) ?></code> de la persona <?= esc($persona) ?>.</p>
 <p><?= esc($frase) ?></p>
-<?php if ($simulacion['aviso_grupo'] !== null): ?>
-<p><?= esc($simulacion['aviso_grupo']) ?></p>
-<?php endif; ?>
+<?= parrafo($simulacion['aviso_grupo']) ?>
 <p><strong>Nada cambió.</strong> Para hacerlo: <code>php bin/persona.php rectificar <?= esc($persona) ?> <?= esc($campo) ?>=… --confirmar</code>
 (con <code>--suceso=N</code> si es de un suceso y <code>--pedido=N</code> con el número del pedido, si lo hay).</p>
 <?= $volver ?>

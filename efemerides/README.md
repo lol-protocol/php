@@ -7,6 +7,7 @@ Dónde estaban el Sol, la Luna y los siete planetas (de Mercurio a Neptuno) en u
 - **Aproximado, con error de menos de 1°** entre 3000 a. C. y 3000 d. C. (la tabla de abajo da el error real, medido).
 - **El calendario lo elige quien la usa, en cada fecha:** juliano o gregoriano, con conversión entre los dos, y con la opción de «el año empezaba el 25 de marzo» (estilo antiguo) para los documentos ingleses de antes de 1752.
 - **Avisa cuando un signo es dudoso:** si un astro está más cerca del límite de su signo que la incertidumbre del cálculo, lo marca (`dudoso`) y dice qué signo hay al otro lado.
+- **Enlaza con [`astros-3d/`](../astros-3d/README.md).** El nombre de cada astro abre su ficha en 3D en otra pestaña. El enlace no lleva la fecha, y es relativo: las dos carpetas van una al lado de la otra, en el disco y en el servidor.
 - **La fecha no sale del navegador.** El cálculo en JavaScript corre en la máquina de quien lo abre, sin red y sin guardar nada, así que sirve también para personas vivas.
 - JS y PHP, con **las mismas respuestas**: JS es la fuente de verdad, genera `datos/generado/vectores.json` y el port a PHP lo repite.
 

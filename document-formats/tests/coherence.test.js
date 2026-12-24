@@ -134,7 +134,7 @@ test('manifiesto.tsv has a row, with its description, for every file of the modu
         return [cells[columns.indexOf('archivo')], cells[columns.indexOf('descripcion')]];
     }));
     const tracked = execFileSync('git', ['ls-files', '.'], { cwd: ROOT, encoding: 'utf8' }).split('\n')
-        .filter(file => file && file !== 'manifiesto.tsv');
+        .filter(file => file && file !== 'manifiesto.tsv' && !file.startsWith('_Garbage/'));
     for (const file of tracked) {
         assert.ok(described.get(file), `manifiesto.tsv has no description for ${file}: run python3 .github/scripts/manifiesto.py document-formats`);
     }

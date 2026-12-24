@@ -7,7 +7,6 @@ import auditoria
 import categorias
 import cobertura
 import manifiesto
-import revision
 from cercania import texto_completa
 from construccion_exportes import entradas_del_manifiesto, exportes_de_maquina
 from constantes import CONCEPTOS, IDIOMAS
@@ -20,7 +19,7 @@ FIN = "<!-- tabla:fin -->"
 
 
 def construir_datos(anotada, completa, traducidos, lexico, referencias, evidencia_filas, culturales, gramaticales, alias, cercanias):
-    """El diccionario `d` que reciben exportes.py, revision.py y los informes, a partir de los CSV ya leídos y validados.
+    """El diccionario `d` que reciben exportes.py y los informes, a partir de los CSV ya leídos y validados.
 
     Un solo lugar: pruebas/ lo usa también, para no armar una copia que se desfase de la de main().
     """
@@ -35,15 +34,6 @@ def construir_datos(anotada, completa, traducidos, lexico, referencias, evidenci
     }
 
 
-def _exportes_de(datos):
-    """Los exportes de máquina (colores.jsonl, gazetteer, patrones de spaCy y léxico UD) por separado, ya calculados.
-
-    @deprecated desde el 20 dic 2026: nadie la llama; la reemplazó `exportes_de_maquina` de
-    `construccion_exportes.py`. Llamaba a `exportes` sin importarlo (NameError); ahora delega en esa.
-    """
-    return exportes_de_maquina(datos)
-
-
 def patron_del_readme(texto):
     """La expresión que encuentra la tabla del README entre sus marcadores. Sale con error si faltan.
 
@@ -55,7 +45,7 @@ def patron_del_readme(texto):
     return patron
 
 
-def archivos_generados(rutas, leidos, datos, revisable, huellas_actuales, version, texto_readme):
+def archivos_generados(rutas, leidos, datos, version, texto_readme):
     """Todos los archivos que genera el programa: {ruta: contenido}. `rutas` es el diccionario de rutas de generar-tabla.py."""
     anotada, completa, lexico, gramaticales = leidos["anotada"], leidos["completa"], leidos["lexico"], leidos["gramaticales"]
     cercanias = datos["cercanias"]
@@ -71,7 +61,6 @@ def archivos_generados(rutas, leidos, datos, revisable, huellas_actuales, versio
         rutas["AUDITORIA"]: auditoria.informe(completa),
         rutas["CATEGORIAS_MD"]: categorias.informe(gramaticales, IDIOMAS),
         rutas["COBERTURA"]: cobertura.informe(IDIOMAS, anotada, lexico, gramaticales, CONCEPTOS, datos["hex_concepto"]),
-        rutas["REVISIONES_MD"]: revision.informe(leidos["revisiones"], revisable, IDIOMAS, huellas_actuales),
         rutas["COMPLETA"]: completa_texto,
         carpeta_exportes / "colores.jsonl": maquina["jsonl"],
         carpeta_exportes / "gazetteer.tsv": maquina["tsv"],

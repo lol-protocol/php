@@ -118,6 +118,17 @@ final class Libro
         return new self($titulo, $autor, $pasajes, $obras, $codigo);
     }
 
+    /**
+     * El nombre de un capítulo; si ya salió («Capítulo I» en cada parte), con su número de vez, para no fundir capítulos.
+     *
+     * @param array<string,int> $vistos cuántas veces salió cada nombre
+     */
+    public static function numerarRepetido(string $capitulo, array &$vistos): string
+    {
+        $vistos[$capitulo] = ($vistos[$capitulo] ?? 0) + 1;
+        return $vistos[$capitulo] > 1 ? "$capitulo · $vistos[$capitulo]" : $capitulo;
+    }
+
     /** «obra-de_elena» → «Obra de elena»: guiones y guiones bajos a espacios y mayúscula inicial. */
     public static function nombreLegible(string $nombre, string $porDefecto): string
     {

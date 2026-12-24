@@ -50,12 +50,6 @@ final class AccessPolicy
     /** ...and in any case this long after it started. */
     public const DURACION_MAXIMA = 43200;
 
-    /**
-     * @deprecated since 2026-11-12: the 404 has the design of the site (ErrorPage::page()), and a constant cannot draw it.
-     *             Kept as the bare body, which is still what ErrorPage::body(404, ErrorPage::NOT_FOUND) is.
-     */
-    public const CUERPO_404 = '<h1>404 - ' . ErrorPage::NOT_FOUND . '</h1>';
-
     /** Whether $token is a usable OWNER_TOKEN. */
     public static function tokenValido(?string $token): bool
     {

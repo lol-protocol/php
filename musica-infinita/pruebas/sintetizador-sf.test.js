@@ -9,7 +9,6 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const crypto = require('node:crypto');
 const audio = require('./ayudas/audio-falso.js');
 const minima = require('./ayudas/sf2-minimo.js');
 
@@ -48,12 +47,10 @@ function trazar() {
   return { registro: registro, voces: m.voces };
 }
 
-const hash = (registro) => crypto.createHash('sha256').update(registro.join('\n')).digest('hex').slice(0, 16);
-
 test('el grafo de audio de una SoundFont no cambia (hash de referencia)', () => {
   const a = trazar();
-  assert.equal(hash(trazar().registro), hash(a.registro), 'dos pasadas iguales dan el mismo grafo');
-  assert.equal(hash(a.registro), '17c5af82d4133796');
+  assert.equal(audio.hash(trazar().registro), audio.hash(a.registro), 'dos pasadas iguales dan el mismo grafo');
+  assert.equal(audio.hash(a.registro), '17c5af82d4133796');
 });
 
 test('cada nota deja voces, el bombo repetido corta al anterior y lo que falta lo cubre el interno', () => {

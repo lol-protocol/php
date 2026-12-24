@@ -80,6 +80,10 @@ final class Exclusiones
         return $this->claves === [];
     }
 
+    /**
+     * @deprecated desde 2026-12-23: ningún programa de `bin/` ni de `src/` lo llama; solo lo usan sus pruebas. Se
+     *             conserva como parte de la API de la lista («cuántas entradas tiene»).
+     */
     public function cantidad(): int
     {
         return count($this->claves);
@@ -98,23 +102,5 @@ final class Exclusiones
         $usuario = $perfil['usuario'] ?? null;
         return is_string($red) && is_string($usuario)
             && isset($this->claves['cuenta:' . strtolower($red) . ':' . strtolower(ltrim($usuario, '@'))]);
-    }
-
-    /**
-     * @deprecated desde 2026-11-15: los programas de `bin/` filtran de a uno con {@see contiene()}, en streaming; este
-     *             método carga toda la lista en memoria. Se conserva como referencia y por sus pruebas.
-     *
-     * @param list<array<string, mixed>> $perfiles
-     * @return array{perfiles: list<array<string, mixed>>, excluidos: int}
-     */
-    public function filtrar(array $perfiles): array
-    {
-        $quedan = [];
-        foreach ($perfiles as $p) {
-            if (!$this->contiene($p)) {
-                $quedan[] = $p;
-            }
-        }
-        return ['perfiles' => $quedan, 'excluidos' => count($perfiles) - count($quedan)];
     }
 }

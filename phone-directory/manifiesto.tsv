@@ -4,8 +4,8 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	54	48	Markdown			no	no		n/a	📄
 00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	180	147	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄	n/a	📄🔣
-02-PENDIENTES.md	📋 Pendientes de phone-directory	35	28	Markdown			no	no	📋🔴🟠🟡✅	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	197	161	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈	n/a	📄🔣
+02-PENDIENTES.md	📋 Pendientes de phone-directory	60	48	Markdown			no	no	📋🔴🟠🧹🟡✅	n/a	📄🔣
 README.md	Phone Directory Parser for Genealogical Records	614	462	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	97	75	PHP	PHP >=8.1	75	sí	no		no	💬
 bin/evaluate-parser.php	Measures MultiLanguagePhoneDirectoryParser against the hand-checked cases in	76	54	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
@@ -54,6 +54,7 @@ ports/python/phone_directory_parser/phone_pattern.py	"PhonePattern: finds the ph
 ports/python/phone_directory_parser/street_rules.py	"StreetFallback and StreetRules: street words by language (the word lists are generated from data/palabras.json)."""""""	136	110	Python		80	sí	no		sí	💬🧪📏
 ports/python/test_evaluation_set.py	Runs the PHP parser's evaluation set (../../tests/fixtures/parser-evaluation.json) through this port.	68	48	Python		85	no	no		es prueba	🧪
 ports/python/test_phone_directory_parser.py	(auto) define PersonNameTest, test_comma_format_puts_surname_before_the_comma, test_last_word_is_the_surname_by_default, test_spanish_takes_two_surnames y más	223	153	Python		80	sí	no		es prueba	💬🧪📏
+src/PhoneDirectory/CatalogSummary.php	Lo que el catálogo cuenta de sí mismo: sus estadísticas y las listas de países y años. Lo usa PhoneDirectoryCatalog,	62	36	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/Application.php	El despachador de `phonedir`: elige el comando y convierte sus errores en «Error: …» con código 1.	46	34	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/CatalogCommand.php	phonedir catalog list|show: el catálogo de guías históricas.	53	40	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/CliError.php	Un error que el usuario del CLI puede corregir: se muestra como «Error: …» y sale con código 1.	8	4	PHP	PHP >=8.1	65	sí	no		no	💬📏
@@ -69,7 +70,6 @@ src/PhoneDirectory/Cli/PublishableCommand.php	phonedir publishable: anota, o qui
 src/PhoneDirectory/Cli/SearchCommand.php	phonedir search: busca personas y empresas por nombre, calle, teléfono o apellido por sonido.	59	49	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/StatsCommand.php	phonedir stats: cuántas personas y empresas hay.	19	13	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/ColumnTypes.php	Los tipos lógicos de columna (id, string, text, int, country, datetime) y su SQL en cada motor.	43	33	PHP	PHP >=8.1	75	sí	no		no	💬
-src/PhoneDirectory/Config/ParserConfig.php	describe viven como constantes donde se aplican (por ejemplo `SurnameKeys::MAX_SURNAME_LENGTH`).	49	35	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/AbstractPDODatabase.php	(auto) define AbstractPDODatabase	68	49	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/BatchInserts.php	Insertar varias filas en una transacción, y comprobar el id que devuelve la base, para EntityPDODatabase.	60	34	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/BusinessFinders.php	Las búsquedas de empresas en JuridicalEntityPDODatabase: por nombre, calle, teléfono, tipo, todas y por criterios.	50	30	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -84,7 +84,7 @@ src/PhoneDirectory/Database/JuridicalEntityPDODatabase.php	(auto) define Juridic
 src/PhoneDirectory/Database/PagedQueries.php	One page of a query, for EntityPDODatabase: paging that never leaves a page short because of rows a reader may not see.	72	37	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/PhoneDirectoryPDODatabase.php	(auto) define PhoneDirectoryPDODatabase	88	60	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Database/PublishableMarks.php	Marking a business publishable and taking the mark back (owner only), for JuridicalEntityPDODatabase.	60	23	PHP	PHP >=8.1	65	sí	no		no	💬📏
-src/PhoneDirectory/Database/RowQueries.php	Las consultas de una fila o de todas, para EntityPDODatabase: buscar por id o teléfono, listar, borrar, contar y vaciar.	116	63	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/Database/RowQueries.php	Las consultas de una fila o de todas, para EntityPDODatabase: buscar por id o teléfono, listar, borrar, contar y vaciar.	86	50	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/RowValues.php	Typed reads of the values of a database row, which PDO hands over as mixed.	68	37	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Database/SearchCriteria.php	The WHERE clause of a search by criteria, and the search by one column's text, for EntityPDODatabase.	98	51	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/Tables/JuridicalEntitiesTable.php	La tabla de empresas (juridical_entities): su nombre, sus columnas y el SQL que no cambia. Sin lógica.	54	42	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -92,7 +92,7 @@ src/PhoneDirectory/Database/Tables/PhoneDirectoryTable.php	La tabla de personas 
 src/PhoneDirectory/Database/Tables/TimestampColumns.php	Las tres columnas de fecha que llevan las dos tablas (personas y empresas), con el mismo valor por omisión. Sin lógica.	13	9	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Database/Transactions.php	Running work in one transaction: commit when it ends, roll back and say why when it throws.	37	20	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Database/VisibleEntries.php	Reading entries as the reader may see them (Privacy), for PhoneDirectoryPDODatabase.	103	49	PHP	PHP >=8.1	75	sí	no		no	💬
-src/PhoneDirectory/DatabaseConstants.php	(auto) define DatabaseConstants	25	18	PHP	PHP >=8.1	65	sí	no		no	💬📏
+src/PhoneDirectory/DatabaseConstants.php	(auto) define DatabaseConstants	22	16	PHP	PHP >=8.1	65	no	no		no	📏
 src/PhoneDirectory/DirectoryDatabaseInterface.php	What the database of natural persons (PhoneDirectoryDatabaseInterface) and the one of businesses	61	16	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/PhoneDirectory/Entity/DirectoryRecord.php	Lo que tiene toda fila del directorio, sea de una persona o de una empresa: su id, el teléfono, la fecha del	55	39	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Entity/EntryAddressDelegates.php	Lo que PhoneDirectoryEntry le pregunta a su GeoLocation: país, zona, ciudad, calle y la dirección completa.	39	28	PHP	PHP >=8.1	65	sí	no		no	💬📏
@@ -138,8 +138,9 @@ src/PhoneDirectory/Parser/ParityCorpus.php	The inputs on which the PHP parser an
 src/PhoneDirectory/Parser/ParseResults.php	Lo que los dos parsers guardan de lo que leyeron: las entradas, los errores y cómo se piden y se borran.	46	27	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Parser/ParserEvaluation.php	Runs MultiLanguagePhoneDirectoryParser over a fixed set of hand-checked cases	125	81	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/ParserSource.php	Lo que comparten los dos parsers: el país y el directorio de origen, la fábrica desde el catálogo y	41	27	PHP	PHP >=8.1	65	sí	no		no	💬📏
-src/PhoneDirectory/Parser/PhoneDirectoryParser.php	(auto) define PhoneDirectoryParser	42	22	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
-src/PhoneDirectory/Parser/PhonePattern.php	Phone formats recognized across both parsers: standard digit groups (555-123-4567, 5551234567) and the	147	83	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/PhoneDirectory/Parser/PhoneDirectoryParser.php	(auto) define PhoneDirectoryParser	30	18	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
+src/PhoneDirectory/Parser/PhoneFormats.php	Los formatos de teléfono propios de cada idioma, que PhonePattern::regexFor() suma a los formatos base. Solo datos:	26	14	PHP	PHP >=8.1	65	sí	no		no	💬📏
+src/PhoneDirectory/Parser/PhonePattern.php	Phone formats recognized across both parsers: standard digit groups (555-123-4567, 5551234567) and the	131	73	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/PhpWordLists.php	The text of the generated word-list regions in the PHP parser, from the lists of data/palabras.json	56	37	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/PythonWordLists.php	The text of the generated word-list regions in the Python parser, from the lists of data/palabras.json	55	36	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/RecordFinalizer.php	Turns one raw record (name, phone, street, type) into a natural person or a business, or into the	116	68	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -150,7 +151,7 @@ src/PhoneDirectory/Parser/SingleLineEntrySplitter.php	"Splits a single ""NAME ..
 src/PhoneDirectory/Parser/StreetFallback.php	"Recognizes a street that has no street-type word (""9 Wexford Close"", ""8 Clos Saint-Éloi""): the whole line"	57	25	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/PhoneDirectory/Parser/StreetRules.php	What counts as a street, per language, for both parsers (PhoneDirectoryParser reads English).	157	94	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/WordListSync.php	Keeps the word lists of the three parsers (PHP, Python, Java) equal by writing them all from one file,	107	59	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/PhoneDirectory/PhoneDirectoryCatalog.php	title: string,	155	86	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/PhoneDirectory/PhoneDirectoryCatalog.php	title: string,	107	55	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/PhoneDirectoryDatabaseInterface.php	The database of natural persons. The calls every directory database has (connect, insertBatch,	53	11	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/PhoneDirectoryPDODatabase.php	Este nombre sigue funcionando como alias para no romper a quien lo use; usa el nuevo.	13	3	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/PhoneDirectory/Privacy.php	What a reader may see of the people in a directory who may still be alive.	135	60	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
@@ -158,7 +159,8 @@ src/PhoneDirectory/PrivacyCatalog.php	Lo que Privacy sabe de las guías del cat�
 src/PhoneDirectory/PrivacyFilters.php	Filtrar lo que quien lee puede ver: una entrada, una lista de entradas o una lista de empresas, para Privacy.	57	28	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/RecordLink.php	(auto) define RecordLink	17	12	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/RecordLinker.php	Proposes which entries in different directories are probably the same person.	134	90	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/PhoneDirectory/SqlDialect.php	The SQL that differs between SQLite, MySQL/MariaDB and PostgreSQL.	132	90	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/SchemaBuilding.php	Crear la tabla y sus índices, y completar una tabla vieja con las columnas que le faltan. Lo usa SqlDialect, que	84	55	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/SqlDialect.php	The SQL that differs between SQLite, MySQL/MariaDB and PostgreSQL.	64	41	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/SurnameKeys.php	Phonetic keys for finding spelling variants of a surname.	63	42	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/TextFolding.php	(auto) define TextFolding	72	46	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Utf8.php	Checks on the encoding of the text the parsers and the databases read.	29	17	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
@@ -166,19 +168,19 @@ src/PhoneDirectory/Validation/InputValidator.php	(auto) define InputValidator	33
 src/PhoneDirectory/Words.php	Splitting a text into words and writing a word in Title Case, as the names and the surname keys need.	23	12	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 tests/PhoneDirectory/BlockReaderTest.php	(auto) define BlockReaderTest	103	84	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/BusinessPrivacyTest.php	Businesses named after a person are hidden from a visitor like a person who may be alive (issue #233).	96	73	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/CliArgumentsTest.php	Numeric options that are not numbers.	39	26	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
-tests/PhoneDirectory/CliCase.php	Runs bin/phonedir as a subprocess against a temporary database.	67	48	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/CliArgumentsTest.php	Numeric options that are not numbers.	35	23	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
+tests/PhoneDirectory/CliCase.php	Runs bin/phonedir as a subprocess against a temporary database.	81	55	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliDeceasedTest.php	Recording and taking back a death from the command line.	85	64	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliEntornoTest.php	La conexión de bin/phonedir puede venir del entorno (PHONEDIR_DSN, PHONEDIR_USER y PHONEDIR_PASSWORD),	100	65	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliImportTest.php	Help and importing, in batches or from the catalog.	116	84	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliLinkingTest.php	Linking directories and clearing the data before an import.	56	39	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/CliOptionsTest.php	Opciones mal escritas: fallan con un aviso en vez de ignorarse y cambiar el resultado sin decirlo.	65	48	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/CliOptionsTest.php	Opciones mal escritas: fallan con un aviso en vez de ignorarse y cambiar el resultado sin decirlo.	61	45	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliPublicViewTest.php	What the owner and the public view see, and the reference date.	79	56	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliSearchTest.php	Searching, paging, the catalog and the juridical entities.	107	82	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CrossDatabaseCase.php	Every engine the tests run on (SQLite, and PostgreSQL, MySQL and MariaDB when the CI provides them), and what the tests of CrossDatabase share.	28	19	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/CrossDatabaseEntriesTest.php	Entries and juridical entities survive a round trip, historical dates included.	86	74	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CrossDatabaseMigrationTest.php	A legacy table is migrated on every engine.	47	38	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/CrossDatabaseSearchTest.php	The searches give the same answer on every engine.	106	87	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/CrossDatabaseSearchTest.php	The searches give the same answer on every engine.	91	72	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/DirectoryDatabaseInterfaceTest.php	The calls the two databases have in common (DirectoryDatabaseInterface) behave the same on both, so	82	61	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/ExamplesRunTest.php	The examples are runnable documentation: if the API moves and one breaks, fail here.	31	23	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/FileSizeLimitTest.php	Regla del proyecto: ningún archivo de PHP de src/, tests/, bin/ ni examples/ supera 100 líneas de código,	41	28	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
@@ -261,7 +263,7 @@ tests/PhoneDirectory/RowValuesTest.php	(auto) define RowValuesTest	46	37	PHP	PHP
 tests/PhoneDirectory/StreetFallbackTest.php	(auto) define StreetFallbackTest	86	73	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/StreetRulesTest.php	(auto) define StreetRulesTest	63	53	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/SurnameKeysTest.php	(auto) define SurnameKeysTest	74	60	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/TestDatabases.php	The databases several tests start from: one with no tables, on any engine, and one of the first version of the module.	33	25	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
+tests/PhoneDirectory/TestDatabases.php	The databases several tests start from: one with no tables, on any engine, and one of the first version of the module.	57	42	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/TextFoldingTest.php	(auto) define TextFoldingTest	23	16	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/Utf8Test.php	(auto) define Utf8Test	26	20	PHP	PHP >=8.1	90	no	no		es prueba	🧪📏
 tests/PhoneDirectory/WordListSyncTest.php	The word lists of the three parsers come from data/palabras.json: none can drift from it unnoticed.	127	99	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪

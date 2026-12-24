@@ -18,9 +18,6 @@
       progNubes: null,
       esfera: null,
       texVaciaRgba: null,
-      // geoHalo: @deprecated desde que el halo se dibuja con la misma esfera que el cuerpo; no se usa. Se conserva
-      // por la regla del repo (no se borra código sin uso).
-      geoHalo: null,
       inicializar: function () {
         recursos.progCuerpo = gpu.programa(VS_CUERPO, FS_CUERPO);
         recursos.progHalo = gpu.programa(VS_HALO, FS_HALO);

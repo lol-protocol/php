@@ -4,7 +4,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { T, ASTROS, ANCHO, ALTO, mediaCanal } = require('./ayudas-texturas.js');
+const { T, ASTROS, ANCHO, ALTO } = require('./ayudas-texturas.js');
 const { transicion, hexARgb } = require('../../js/texturas/ruido.js');
 
 test('hexARgb convierte #rrggbb a tres canales', () => {

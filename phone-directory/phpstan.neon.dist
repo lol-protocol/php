@@ -1,6 +1,6 @@
 # Analisis estatico: phpstan analyse. Lo corre la CI en PHP 8.1 a 8.4.
 #
-# Nivel 9 (uno más que defamatory-content-review: aquí las filas de PDO se leen con RowValues, sin mixed suelto): tipos de parametros, retornos y propiedades, que los
+# Nivel 9 (el mismo que defamatory-content-review desde que esa carpeta lo subió; aquí las filas de PDO se leen con RowValues, sin mixed suelto): tipos de parametros, retornos y propiedades, que los
 # arrays digan de que son (PHPDoc array<...>, list<...>, array{...}) y que nada que pueda ser null o
 # false (una conexion sin abrir, un preg_* que falla) se use sin comprobarlo. Entran el modulo (src), el
 # CLI y los ejemplos; bin/phonedir no termina en .php, por eso va nombrado. Los tests no entran:

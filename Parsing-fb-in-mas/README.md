@@ -5,6 +5,10 @@ un punto de partida al buscar a una persona en un proyecto de genealogía. PHP 8
 dependencias propias (el cruce usa el plegado fonético de `../defamatory-content-review/`,
 como `phone-directory/`).
 
+**Requisitos.** PHP 8.3 con las extensiones `mbstring`, `dom` y `libxml` (en Ubuntu 24.04:
+`apt install php8.3-cli php8.3-mbstring php8.3-xml`; `src/cargar.php` avisa cuál falta y sale con código 2).
+Opcionales: `bz2` (volcados de Wikidata `.json.bz2`) e `intl` (normalización Unicode del filtro de difamación; sin ella ese paso se omite).
+
 | Qué lee | Archivo | Personas |
 |---|---|---|
 | Facebook, LinkedIn, Twitter/X, Instagram, TikTok, YouTube (canales), GitHub, Pinterest, Bluesky, Threads, Mastodon (cualquier instancia) | una página HTML guardada | casi siempre vivas |
@@ -24,7 +28,8 @@ como `phone-directory/`).
   descripción (hasta 500 caracteres) y fecha de captura. Sin correo, teléfono, contactos,
   publicaciones ni contadores de seguidores. **Fechas de nacimiento y de muerte, lugares de
   vida y parientes se guardan solo si la fuente da una fecha de muerte**; si una página trae
-  `birthDate` de alguien sin `deathDate`, esa fecha se descarta (hay pruebas).
+  `birthDate` de alguien sin `deathDate`, esa fecha se descarta (hay pruebas). Una fecha de muerte de relleno (`0000`,
+  `0000-00-00`) o imposible (`1850-13-45`) no cuenta como muerte, en schema.org igual que en WikiTree (`Fechas::normalizar`).
 - **El texto que escribió la persona (titular y descripción) se marca, no se borra.** Tres revisiones que se
   complementan (`src/Revision.php`), y las etiquetas salen en `marcas` con un aviso «leer el texto con cuidado»:
   1. El filtro de `../defamatory-content-review/` en su modo normal: datos personales como el RUT o un teléfono,
