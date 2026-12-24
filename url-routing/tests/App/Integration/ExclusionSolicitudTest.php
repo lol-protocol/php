@@ -51,6 +51,7 @@ final class ExclusionSolicitudTest extends PruebaDelFormularioDeExclusion
         $this->assertSame([self::PERSONA, 'familiar_fallecido', 'privacidad_personal', 'pendiente', null],
             [(int)$fila['persona_id'], $fila['solicitante'], $fila['motivo'], $fila['estado'], $fila['prueba']]);
         $this->assertSame(self::CORREO, $this->repo()->contactoDe($fila['id']));
+        $this->assertNull($this->repo()->bloqueoDe($fila['id']), 'the box was not ticked');
         $this->assertStringNotContainsString(self::CORREO, serialize([$fila, $this->repo()->eventos($fila['id'])]), 'the e-mail is apart: not in the request nor in its history');
         $this->assertSame([['solicitada', 'formulario']], array_map(
             static fn(array $e): array => [$e['tipo'], $e['actor']],
@@ -60,6 +61,19 @@ final class ExclusionSolicitudTest extends PruebaDelFormularioDeExclusion
         $this->assertStringContainsString('Rosa', $this->pedir('/' . self::PERSONA . '/')[1], 'receiving it hides nothing by itself');
         $this->assertStringNotContainsString(self::PERSONA . '', $this->registro(), 'the log never names the persona');
         $this->assertStringNotContainsString(self::CORREO, $this->registro(), 'nor who asked');
+    }
+
+    public function testTickingTheBlockTellsTheReviewerAndHidesNothingYet(): void
+    {
+        $uri = '/q/' . self::PERSONA . '/';
+        [$sid, $token] = $this->formulario($uri);
+        $this->assertStringContainsString('name="bloqueo" value="1" checked', $this->pedir($uri, 'POST', ['motivo' => '', 'bloqueo' => '1'] + $this->valido($token), $sid)[1], 'a form with errors keeps it');
+        $this->assertSame(303, $this->pedir($uri, 'POST', ['bloqueo' => '1'] + $this->valido($token), $sid)[0]);
+
+        $bloqueo = $this->repo()->bloqueoDe($this->db()->fetchValue('SELECT id FROM exclusion'));
+        $this->assertNotNull($bloqueo);
+        $this->assertNull($bloqueo['aplicado_en']);
+        $this->assertStringContainsString('Rosa', $this->pedir('/' . self::PERSONA . '/')[1], 'anyone could tick it');
     }
 
     public function testItAnswersTheSameWhateverTheIdIs(): void

@@ -13,33 +13,50 @@
     "fair_use_exceptions": "Not specified",
     "registration_required": "Not specified",
     "enforcement_body": "Not specified",
-    "treaties_signatory": "",
+    "treaties_signatory": "Berne/TRIPS",
     "treaties_not_party": "",
     "linked_resources": "https://lesotholii.org/akn/ls/act/ln/2015/139",
-    "notes": "No 2023 Copyright and Neighbouring Rights Act found; a Jan/Mar 2025 report says the 1989 Order is outdated and new legislation is needed. Treaties and term not found.",
+    "notes": "No 2023 Copyright and Neighbouring Rights Act found; a Jan/Mar 2025 report says the 1989 Order is outdated and new legislation is needed. Berne since 28 Sep 1989 and WTO since 31 May 1995 per Commons; WCT/WPPT not checked.",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-10-18",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Lesotho.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Lesotho",
         "confidence": "medium",
-        "checked": "2026-10-18"
+        "checked": "2026-12-24"
       },
       "protection_type": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Lesotho.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Lesotho",
         "confidence": "low",
-        "checked": "2026-10-18"
+        "checked": "2026-12-24"
       },
       "term_of_protection": {
-        "url": "https://c.enwp.org/wiki/Commons:FOP_Lesotho",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Lesotho",
         "confidence": "medium",
-        "checked": "2026-10-18"
+        "checked": "2026-12-24"
+      },
+      "treaties_signatory": {
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Lesotho",
+        "confidence": "medium",
+        "checked": "2026-12-24"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "notes",
+        "from": "No 2023 Copyright and Neighbouring Rights Act found; a Jan/Mar 2025 report says the 1989 Order is outdated and new legislation is needed. Treaties and term not found.",
+        "to": "No 2023 Copyright and Neighbouring Rights Act found; a Jan/Mar 2025 report says the 1989 Order is outdated and new legislation is needed. Berne since 28 Sep 1989 and WTO since 31 May 1995 per Commons; WCT/WPPT not checked."
+      },
+      {
+        "date": "2026-12-24",
+        "field": "treaties_signatory",
+        "from": "",
+        "to": "Berne/TRIPS"
+      },
       {
         "date": "2026-10-18",
         "field": "row",

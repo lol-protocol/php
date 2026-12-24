@@ -13,15 +13,15 @@
     "fair_use_exceptions": "Not specified",
     "registration_required": "Not specified",
     "enforcement_body": "Not specified",
-    "treaties_signatory": "",
+    "treaties_signatory": "Berne/TRIPS",
     "treaties_not_party": "",
     "linked_resources": "https://www.wipo.int/wipolex/en/details.jsp?id=7736",
-    "notes": "WIPO Lex ML015; repeals three earlier texts. Mali's copyright office name not confirmed (OMDA search returned Madagascar).",
+    "notes": "WIPO Lex ML015; repeals three earlier texts. Mali's copyright office name not confirmed (OMDA search returned Madagascar). Berne since 19 Mar 1962 and WTO since 31 May 1995 per Commons, which also lists a WIPO treaty on 24 Apr 2002 without naming WCT or WPPT.",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-11-26",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
         "url": "https://www.wipo.int/wipolex/en/details.jsp?id=7736",
@@ -34,9 +34,9 @@
         "checked": "2026-10-16"
       },
       "term_of_protection": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Mali.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Mali",
         "confidence": "medium",
-        "checked": "2026-10-16"
+        "checked": "2026-12-24"
       },
       "author_rights": {
         "url": "https://www.wipo.int/wipolex/en/details.jsp?id=7736",
@@ -47,9 +47,26 @@
         "url": "https://www.wipo.int/wipolex/en/details.jsp?id=7736",
         "confidence": "medium",
         "checked": "2026-11-26"
+      },
+      "treaties_signatory": {
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Mali",
+        "confidence": "medium",
+        "checked": "2026-12-24"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "notes",
+        "from": "WIPO Lex ML015; repeals three earlier texts. Mali's copyright office name not confirmed (OMDA search returned Madagascar).",
+        "to": "WIPO Lex ML015; repeals three earlier texts. Mali's copyright office name not confirmed (OMDA search returned Madagascar). Berne since 19 Mar 1962 and WTO since 31 May 1995 per Commons, which also lists a WIPO treaty on 24 Apr 2002 without naming WCT or WPPT."
+      },
+      {
+        "date": "2026-12-24",
+        "field": "treaties_signatory",
+        "from": "",
+        "to": "Berne/TRIPS"
+      },
       {
         "date": "2026-11-26",
         "field": "orphan_works",

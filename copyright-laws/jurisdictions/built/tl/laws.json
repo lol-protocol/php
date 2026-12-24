@@ -3,48 +3,139 @@
     "country_code": "TL",
     "country_name": "Timor-Leste",
     "region": "asia_pacific",
-    "law_name": "Code of Copyright and Related Rights (approved by National Parliament 29 Nov 2022; in force about 28 May 2023)",
+    "law_name": "Law No. 14/2022, Code of Copyright and Related Rights (approved 29 Nov 2022, promulgated 20 Dec 2022; in force June 2023)",
     "protection_type": "Copyright",
-    "term_of_protection": "Author's life + 50 years for works before 28 May 2023 (Indonesian Law 6/1982 Arts. 26-27 per Commons; photographs 25 years from first publication); Code text not checked",
-    "author_rights": "Not specified",
-    "moral_rights": "Not specified",
-    "orphan_works": "Not specified (unconfirmed)",
-    "digital_protection": "Not specified",
-    "fair_use_exceptions": "Not specified",
-    "registration_required": "Not specified",
+    "term_of_protection": "Author's life + 50 years (Art. 119); joint and audiovisual works 50 years after the last co-author's death (Arts. 120, 122); anonymous and collective works 50 years from publication (Arts. 120-121)",
+    "author_rights": "Economic and moral rights (Art. 4); exclusive right to exploit the work and to authorise its use, in whole or in part (Arts. 4, 40)",
+    "moral_rights": "Attribution and integrity; inalienable, unwaivable and imprescriptible, continuing after death (Art. 32); exercised by the successors until the work enters the public domain (Art. 33)",
+    "orphan_works": "Not specified",
+    "digital_protection": "Circumventing effective technological measures is an offence (Arts. 168-170), but they must not hinder the free uses (Art. 171); rights-management information is protected (Art. 172)",
+    "fair_use_exceptions": "Free uses (Art. 129): private copying, press review and news reporting, libraries, archives and museums, teaching, quotation, persons with disabilities, religious acts and promotion of art sales",
+    "registration_required": "No (protection independent of registration, deposit or any other formality; Art. 2)",
     "enforcement_body": "Not specified",
-    "treaties_signatory": "",
+    "treaties_signatory": "TRIPS",
     "treaties_not_party": "",
-    "linked_resources": "https://mondaq.com/copyright/1266316/approved-the-first-code-of-copyright-and-related-rights",
-    "notes": "No official text or law number found; Indonesian Law No. 6/1982 applied until 27 May 2023; enforcement body and treaties not confirmed",
+    "linked_resources": "https://www.wto.org/english/thewto_e/acc_e/tls_e/wtacctls27_leg_3.pdf",
+    "notes": "Read in the unofficial English translation published by the WTO; in force 180 days after publication (Art. 176), in Jornal da República, Série I, No. 51 A, 31 Dec 2022. The Code names a State entity that protects copyright without identifying it. For earlier works Commons points to Indonesian Law No. 6/1982. WTO member since 30 Aug 2024 (Commons); Berne/WCT/WPPT not confirmed.",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
-    "confidence": "low",
-    "last_checked": "2026-11-25",
+    "confidence": "medium",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
-        "url": "https://mondaq.com/copyright/1266316/approved-the-first-code-of-copyright-and-related-rights",
+        "url": "https://www.wto.org/english/thewto_e/acc_e/tls_e/wtacctls27_leg_3.pdf",
         "confidence": "medium",
-        "checked": "2026-10-25"
+        "checked": "2026-12-24"
       },
       "protection_type": {
-        "url": "https://mondaq.com/copyright/1266316/approved-the-first-code-of-copyright-and-related-rights",
+        "url": "https://www.wto.org/english/thewto_e/acc_e/tls_e/wtacctls27_leg_3.pdf",
         "confidence": "medium",
-        "checked": "2026-10-25"
+        "checked": "2026-12-24"
       },
       "term_of_protection": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/East_Timor.html",
+        "url": "https://www.wto.org/english/thewto_e/acc_e/tls_e/wtacctls27_leg_3.pdf",
         "confidence": "medium",
-        "checked": "2026-11-25"
+        "checked": "2026-12-24"
       },
-      "orphan_works": {
-        "url": "https://en.tatoli.tl/2023/04/13/tls-copyright-law-to-come-into-force-in-june/16/",
-        "confidence": "low",
-        "checked": "2026-10-25"
+      "treaties_signatory": {
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Timor-Leste",
+        "confidence": "medium",
+        "checked": "2026-12-24"
+      },
+      "author_rights": {
+        "url": "https://www.wto.org/english/thewto_e/acc_e/tls_e/wtacctls27_leg_3.pdf",
+        "confidence": "medium",
+        "checked": "2026-12-24"
+      },
+      "moral_rights": {
+        "url": "https://www.wto.org/english/thewto_e/acc_e/tls_e/wtacctls27_leg_3.pdf",
+        "confidence": "medium",
+        "checked": "2026-12-24"
+      },
+      "digital_protection": {
+        "url": "https://www.wto.org/english/thewto_e/acc_e/tls_e/wtacctls27_leg_3.pdf",
+        "confidence": "medium",
+        "checked": "2026-12-24"
+      },
+      "fair_use_exceptions": {
+        "url": "https://www.wto.org/english/thewto_e/acc_e/tls_e/wtacctls27_leg_3.pdf",
+        "confidence": "medium",
+        "checked": "2026-12-24"
+      },
+      "registration_required": {
+        "url": "https://www.wto.org/english/thewto_e/acc_e/tls_e/wtacctls27_leg_3.pdf",
+        "confidence": "medium",
+        "checked": "2026-12-24"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "notes",
+        "from": "No official text or law number found; Indonesian Law No. 6/1982 applied until 27 May 2023; enforcement body and treaties not confirmed",
+        "to": "Read in the unofficial English translation published by the WTO; in force 180 days after publication (Art. 176), in Jornal da República, Série I, No. 51 A, 31 Dec 2022. The Code names a State entity that protects copyright without identifying it. For earlier works Commons points to Indonesian Law No. 6/1982. WTO member since 30 Aug 2024 (Commons); Berne/WCT/WPPT not confirmed."
+      },
+      {
+        "date": "2026-12-24",
+        "field": "linked_resources",
+        "from": "https://mondaq.com/copyright/1266316/approved-the-first-code-of-copyright-and-related-rights",
+        "to": "https://www.wto.org/english/thewto_e/acc_e/tls_e/wtacctls27_leg_3.pdf"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "treaties_signatory",
+        "from": "",
+        "to": "TRIPS"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "registration_required",
+        "from": "Not specified",
+        "to": "No (protection independent of registration, deposit or any other formality; Art. 2)"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "fair_use_exceptions",
+        "from": "Not specified",
+        "to": "Free uses (Art. 129): private copying, press review and news reporting, libraries, archives and museums, teaching, quotation, persons with disabilities, religious acts and promotion of art sales"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "digital_protection",
+        "from": "Not specified",
+        "to": "Circumventing effective technological measures is an offence (Arts. 168-170), but they must not hinder the free uses (Art. 171); rights-management information is protected (Art. 172)"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "orphan_works",
+        "from": "Not specified (unconfirmed)",
+        "to": "Not specified"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "moral_rights",
+        "from": "Not specified",
+        "to": "Attribution and integrity; inalienable, unwaivable and imprescriptible, continuing after death (Art. 32); exercised by the successors until the work enters the public domain (Art. 33)"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "author_rights",
+        "from": "Not specified",
+        "to": "Economic and moral rights (Art. 4); exclusive right to exploit the work and to authorise its use, in whole or in part (Arts. 4, 40)"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "term_of_protection",
+        "from": "Author's life + 50 years for works before 28 May 2023 (Indonesian Law 6/1982 Arts. 26-27 per Commons; photographs 25 years from first publication); Code text not checked",
+        "to": "Author's life + 50 years (Art. 119); joint and audiovisual works 50 years after the last co-author's death (Arts. 120, 122); anonymous and collective works 50 years from publication (Arts. 120-121)"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "law_name",
+        "from": "Code of Copyright and Related Rights (approved by National Parliament 29 Nov 2022; in force about 28 May 2023)",
+        "to": "Law No. 14/2022, Code of Copyright and Related Rights (approved 29 Nov 2022, promulgated 20 Dec 2022; in force June 2023)"
+      },
       {
         "date": "2026-11-25",
         "field": "term_of_protection",

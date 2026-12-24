@@ -21,7 +21,7 @@
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-10-14",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
         "url": "https://law.co.il/en/articles/2007/12/25/the_new_israeli_copyright_law_of_2007",
@@ -29,9 +29,9 @@
         "checked": "2026-10-14"
       },
       "term_of_protection": {
-        "url": "https://c.enwp.org/wiki/Commons:CRT/Israel",
-        "confidence": "high",
-        "checked": "2026-10-14"
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Israel",
+        "confidence": "medium",
+        "checked": "2026-12-24"
       },
       "digital_protection": {
         "url": "https://www.law.co.il/en/news/2013/09/05/IL-Supreme-court-permits-access-control-circumvention/",
