@@ -4,6 +4,9 @@
 
 ### Añadido
 
+- **`despliegue/desplegar-vps.sh`**: copia la librería a su carpeta en el VPS; sin `--aplicar` solo simula, y con él respalda antes y
+  no borra nada. **`00-CONTEXTO_IA.md`** y **`01-CAMBIOS.md`**: el contexto para otra IA y lo que cambió en el último pulido.
+- **PHP 8.5 en la CI**, además de 8.1 a 8.4.
 - **`00-LEEME.md` y `02-PENDIENTES.md`**: la guía corta con emojis (probar, usar el endpoint, camino de Windows al VPS por
   `vps-setup/`) y la lista de lo que queda, por prioridad. Sólo recogen lo que ya dicen el README, el CHANGELOG y `vps-setup/`.
 - **`topicsOnly` en `ChatLineReviewer::create()` y `TextMarks::of()`:** con `true` solo se aplican las listas de la
@@ -26,6 +29,8 @@
   `LanguageMeta` y `FamiliesConfig` en `LanguageRegistry`, `PhoneticMatch` en `PhoneticFusionDetector`, `TermInput` en
   `FlaggedTermCollection`). Eran 70 avisos de `mixed`, sin `@phpstan-ignore` ni casts para callarlos: con las formas a la vista se quitaron
   unos 15 `(string)` y `?? …` que ya no hacían nada. El comportamiento no cambia (2504 pruebas y las de los consumidores igual que antes).
+- **Menos código repetido en el chat**: `Chat/Inflection/Support/Endings.php` une la raíz con cada terminación (la misma línea estaba
+  12 veces en 9 clases) y, en las pruebas, `ReviewsChatLines` revisa una línea y comprueba la decisión. Mismas formas y mismas pruebas.
 - **Menos código repetido**: los plurales del español, francés, italiano y portugués compartían el esqueleto (la palabra,
   sus plurales por regla, sin repetir) y ahora lo hace `Chat/Inflection/Support/PluralForms.php`, que sólo deja la regla de
   cada idioma. En las pruebas, `WithSpanishReviewer` (el revisor y el registro armados en `setUp`, en tres clases) y
