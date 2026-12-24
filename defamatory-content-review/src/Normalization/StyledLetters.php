@@ -30,7 +30,7 @@ final class StyledLetters
     public static function plain(string $text): string
     {
         $text = preg_replace_callback_array([
-            self::REGIONAL => fn(array $m): string => ' ' . implode('', array_map(fn(string $c): string => chr(mb_ord($c) - 0x1F1A5), mb_str_split($m[0]))) . ' ',
+            self::REGIONAL => fn(array $m): string => ' ' . implode('', array_map(fn(string $c): string => chr(0x41 + (mb_ord($c) - 0x1F1E6) % 26), mb_str_split($m[0]))) . ' ',
             self::STYLED => fn(array $m): string => self::unstyle(mb_ord($m[0])),
         ], $text) ?? $text;
 
@@ -42,7 +42,7 @@ final class StyledLetters
     {
         return match (true) {
             $code >= 0x1F130 => chr(0x41 + ($code - 0x1F130) % 0x20),
-            $code <= 0xFF5E => chr($code - 0xFF01 + 0x21),
+            $code <= 0xFF5E => chr(0x7E + ($code - 0xFF5E) % 94),
             $code >= 0x1D7CE => (string) (($code - 0x1D7CE) % 10),
             default => chr((($code - 0x1D400) % 52) < 26 ? 0x41 + ($code - 0x1D400) % 52 : 0x61 + ($code - 0x1D400) % 52 - 26),
         };

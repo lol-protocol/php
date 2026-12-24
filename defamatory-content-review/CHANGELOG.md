@@ -6,7 +6,7 @@
 
 - **`despliegue/desplegar-vps.sh`**: copia la librería a su carpeta en el VPS; sin `--aplicar` solo simula, y con él respalda antes y
   no borra nada. **`00-CONTEXTO_IA.md`** y **`01-CAMBIOS.md`**: el contexto para otra IA y lo que cambió en el último pulido.
-- **PHP 8.5 en la CI**, además de 8.1 a 8.4.
+- **PHP 8.5 en la CI**, además de 8.1 a 8.4. PHPStan pedía ahí tres garantías más (`SpacedLetters` y `StyledLetters`); mismas salidas.
 - **`00-LEEME.md` y `02-PENDIENTES.md`**: la guía corta con emojis (probar, usar el endpoint, camino de Windows al VPS por
   `vps-setup/`) y la lista de lo que queda, por prioridad. Sólo recogen lo que ya dicen el README, el CHANGELOG y `vps-setup/`.
 - **`topicsOnly` en `ChatLineReviewer::create()` y `TextMarks::of()`:** con `true` solo se aplican las listas de la

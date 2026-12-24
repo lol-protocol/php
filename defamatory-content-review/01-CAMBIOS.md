@@ -8,6 +8,8 @@ Pasada del 24-dic-2026. La historia completa de la librería está en [`CHANGELO
 - ✅ **C2** · `manifiesto.tsv` · regenerado: le faltaban tres archivos y tenía viejas las líneas de otros.
 - ✅ **C3** · `02-PENDIENTES.md` · el punto de PHPStan en `phone-directory/` pasa a resuelto: las dos carpetas están en nivel 9.
 - ✅ **C4** · `00-LEEME.md` · aclara la ruta del endpoint: `/moderar` en la demo y `/moderar.php` publicado.
+- ✅ **C6** · `src/Chat/SpacedLetters.php` y `src/Normalization/StyledLetters.php` · PHPStan daba tres avisos solo en PHP 8.5 (una
+	clave que podía ser `null` y dos `chr()` sin límite a la vista). Tres líneas; el resultado es el mismo.
 
 ## Archivos nuevos
 - ✅ **D2** · `00-CONTEXTO_IA.md` · stack, arquitectura, decisiones, dependencias y comandos, para otra IA.
