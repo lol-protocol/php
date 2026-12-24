@@ -1,3 +1,23 @@
+# Cambios: despliegue, rectángulo áureo, red de nodos y documentación
+
+## 🐛 Errores
+- **C1 · Despliegue** · el respaldo quedaba junto al destino, y se podía descargar desde la web. Ahora va a
+  `~/respaldos-web-animations` (o `RESPALDOS`), solo para su dueño.
+- **C2 · Despliegue** · la raíz de la carpeta copiada no tenía página. Un `index.html` nuevo lleva a la galería.
+- **C3 · B** · el rectángulo «áureo» medía hasta 4,89:1. Ahora mide 1,618:1 en cualquier pantalla.
+- **C4 · AE** · decía «transferir datos» y no se veía nada viajar. Ahora un dato recorre cada conexión.
+- **C7 · Galería** · se quitó la cifra «60-70% Código Reducido», sin origen conocido.
+
+## 📝 Documentación
+- **C5, D4** · `02-PENDIENTES.md` al día.
+- **C6** · `README.md` y `00-LEEME.md` avisan que las pruebas piden Node 22.
+- **D1** · `00-LEEME.md`: dirección tras desplegar y dónde quedan los respaldos.
+- **D2** · `00-CONTEXTO_IA.md`: `gears.js`, el `index.html` de la raíz y la decisión del color.
+
+## 🧪 Pruebas
+- `scene-behaviour.mjs` comprueba la proporción de B en tres pantallas, y `scene-geometry.mjs`, que los datos de AE
+  viajen. Las dos fallan con el código anterior.
+
 # Cambios: revisión visual, contraste y pruebas de cada escena
 
 Entre paréntesis, líneas sumadas y quitadas. Aparte quedan los `common.*` generados.

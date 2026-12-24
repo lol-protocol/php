@@ -10,6 +10,14 @@ const rotacion = (page, selector) => page.$eval(selector, e => {
 });
 
 const escenas = {
+    // B: el rectángulo conserva la proporción áurea en cualquier pantalla.
+    async b(page) {
+        for (const [width, height] of [[390, 844], [1280, 720], [844, 390]]) {
+            await page.setViewportSize({ width, height });
+            const proporcion = await page.$eval('.golden-rectangle', e => e.offsetWidth / e.offsetHeight);
+            if (Math.abs(proporcion - 1.618) > 0.02) informe.falla(`B a ${width}×${height}: el rectángulo mide ${proporcion.toFixed(2)}:1`);
+        }
+    },
     // C: cada cara se lee del derecho y se ve cuando le toca (la 2 tapaba siempre a la 1).
     async c(page) {
         for (const [ms, texto] of [[0, 'Página 1'], [2000, 'Página 2']]) {

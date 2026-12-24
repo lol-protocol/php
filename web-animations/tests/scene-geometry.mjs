@@ -81,6 +81,15 @@ async function red(page) {
         return [...document.querySelectorAll('.network-node')].filter(n => !extremos.includes(`${n.getAttribute('cx')},${n.getAttribute('cy')}`)).length;
     });
     informe.igual('AE: nodos sin conectar', sueltos, 0);
+
+    const posiciones = async (ms) => {
+        await congelarEn(page, ms);
+        return page.$$eval('.data-packet', datos => datos.map(d => { const c = d.getBoundingClientRect(); return `${Math.round(c.x)},${Math.round(c.y)}`; }));
+    };
+    const antes = await posiciones(0);
+    const despues = await posiciones(700);
+    informe.igual('AE: datos en viaje, uno por conexión', antes.length, await page.locator('.network-line').count());
+    informe.igual('AE: datos quietos', antes.filter((p, i) => p === despues[i]).length, 0);
 }
 
 async function prisma(page) {

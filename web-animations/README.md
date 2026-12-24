@@ -17,6 +17,7 @@ Cada animación también se puede abrir sola, por ejemplo
 
 ```
 web-animations/
+├── index.html                         Lleva a la galería a quien abre la raíz de la carpeta
 ├── data/
 │   └── catalog.js                     Metadatos de las 36 animaciones (data estática, sin lógica propia
 │                                      más allá de 2 getters)
@@ -121,6 +122,8 @@ que la pausa también los congele. Después, agregar la entrada en `data/catalog
 aparezca en la galería.
 
 ## Tests
+
+Piden Node 22 o más (el `nodejs` de `apt` en Ubuntu 24.04 es el 18: instala el 22 con `nvm` o NodeSource).
 
 ```bash
 npm ci
