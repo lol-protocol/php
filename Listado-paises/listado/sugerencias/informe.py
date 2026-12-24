@@ -32,9 +32,10 @@ def sugerencias_md(registros):
             partes += ["Ningún país se aparta tanto.", ""]
             continue
         encabezados = ["País", f"{nombre} actual", "Sugerido", "Emigrantes (%)", "IDH", "Internet (%)",
-                       "Alfabetización (%)", "Libertad", "CPI", "Comentario"]
+                       "Alfabetización (%)", "Libertad", "CPI", "Democracia (EIU)", "Comentario"]
         filas = [[d["n"], str(d[clave]), f"{sugerido:.1f}", _dato(d["emi"], 1), _dato(d["idh"], 3), _dato(d["net"], 0),
-                  _dato(d["alf"], 0), celda(d["fh"]), _dato(d["cpi"], 0), d["cg"] if clave in ("ig", "io") else d["cp"]]
+                  _dato(d["alf"], 0), celda(d["fh"]), _dato(d["cpi"], 0), _dato(d["eiu"], 1),
+                  d["cg"] if clave in ("ig", "io") else d["cp"]]
                  for d, sugerido in marcados]
         partes += [*lineas_de_tabla(encabezados, filas), ""]
     return "\n".join(partes)

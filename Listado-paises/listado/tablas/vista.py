@@ -6,7 +6,7 @@ import sys
 from listado.comun import filas_csv
 from listado.rutas import RUTAS
 from listado.tablas.columnas import UMBRAL_GENEALOGIA, UMBRAL_POS
-from listado.tablas.escenarios import ESCENARIOS_GEN, ESCENARIOS_POS
+from listado.tablas.escenarios import ESCENARIOS_GEN, ESCENARIOS_POS, sin_corpus
 
 # Donde empieza el cuerpo de la página en la plantilla.
 MARCA_PAGINA = '\n<div class="pagina">'
@@ -35,6 +35,7 @@ def vista_html(registros, anios, documento=True, rutas=RUTAS):
     datos = {  # marca de la plantilla -> lo que va en su lugar
         "/*DATOS*/null": registros, "/*MAPA*/null": mapa, "/*ANIOS*/null": anios,
         "/*ESCENARIOS*/null": {"gen": [n for n, _, _ in ESCENARIOS_GEN], "pos": [n for n, _, _ in ESCENARIOS_POS],
+                               "pos_sin_io": [excluido is sin_corpus for _, _, excluido in ESCENARIOS_POS],
                                "umbral": {"io": UMBRAL_GENEALOGIA, "ipl": UMBRAL_POS}}}
     texto = leer_plantilla(rutas.plantilla_vista)
     # Una marca que falta no daría error al reemplazar: la vista saldría con «null» donde van los datos.
