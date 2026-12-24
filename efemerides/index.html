@@ -42,8 +42,8 @@
       <fieldset>
         <legend>Hora (opcional)</legend>
         <div class="fila">
-          <label for="hora">Hora local (0 a 23,99)<input id="hora" type="number" inputmode="decimal" min="0" max="23.99" step="any" placeholder="sin hora"></label>
-          <label for="zona">Diferencia con UT, en horas<input id="zona" type="number" inputmode="decimal" min="-14" max="14" step="any" value="0"></label>
+          <label for="hora">Hora local (0 a 23,99)<input id="hora" class="decimal" type="text" inputmode="decimal" autocomplete="off" placeholder="sin hora"></label>
+          <label for="zona">Diferencia con UT, en horas<input id="zona" class="decimal" type="text" inputmode="text" autocomplete="off" value="0"></label>
           <label for="sistema">Zodiaco
             <select id="sistema"><option value="tropical">Tropical (el de las estaciones)</option><option value="sideral">Sideral (Lahiri)</option></select>
           </label>
@@ -56,8 +56,8 @@
       <fieldset>
         <legend>Lugar (opcional)</legend>
         <div class="fila">
-          <label for="latitud">Latitud<input id="latitud" type="number" inputmode="text" min="-90" max="90" step="any" placeholder="norte +"></label>
-          <label for="longitud">Longitud<input id="longitud" type="number" inputmode="text" min="-180" max="180" step="any" placeholder="este +"></label>
+          <label for="latitud">Latitud<input id="latitud" class="decimal" type="text" inputmode="text" autocomplete="off" placeholder="norte +"></label>
+          <label for="longitud">Longitud<input id="longitud" class="decimal" type="text" inputmode="text" autocomplete="off" placeholder="este +"></label>
         </div>
         <p class="ayuda">Solo para la salida y la puesta del Sol. En grados con decimales: el sur y el oeste llevan signo menos (Bogotá es 4,7 y −74,1). Escribe también la diferencia con UT de ese lugar.</p>
       </fieldset>

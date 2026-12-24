@@ -18,6 +18,15 @@
   /** ¿Es un campo sin escribir? */
   function estaVacio(valor) { return valor === undefined || valor === null || String(valor).trim() === ''; }
 
+  /**
+   * El número que escribió la persona, con coma o punto decimal y con «-» o «−» (el signo que se copia de un texto); NaN si no es
+   * un número. Los campos son de texto: uno de tipo number, con el navegador en es-CO o en-US, tira la coma y «4,7» queda en 47.
+   */
+  function numero(texto) {
+    var limpio = String(texto).trim().replace('\u2212', '-').replace(',', '.');
+    return /^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(limpio) ? Number(limpio) : NaN;
+  }
+
   /** Un número de horas con su signo y coma decimal: «−5», «+5,5», «0». */
   function conSigno(horas) { return (horas > 0 ? '+' : horas < 0 ? '−' : '') + String(Math.abs(horas)).replace('.', ','); }
 
@@ -38,7 +47,7 @@
   }
 
   return {
-    estaVacio: estaVacio, conSigno: conSigno, nombresDeSignos: nombresDeSignos, nombreSinSimbolo: nombreSinSimbolo,
+    estaVacio: estaVacio, numero: numero, conSigno: conSigno, nombresDeSignos: nombresDeSignos, nombreSinSimbolo: nombreSinSimbolo,
     grados: grados, gradosHasta: gradosHasta, fechaTexto: fechaTexto
   };
 }));

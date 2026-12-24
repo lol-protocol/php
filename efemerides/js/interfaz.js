@@ -18,6 +18,7 @@
   /**
    * Lo escrito en un campo opcional. Si el navegador no lo entiende como número («14:30» en Firefox, «14e» en Chromium), su
    * `value` llega vacío, igual que si no se hubiera escrito nada: se devuelve ILEGIBLE para que calcular() avise.
+   * @deprecated desde el 24 dic 2026: esos campos ya son de texto y `value` trae siempre lo escrito.
    */
   function escritoEn(id) {
     var campo = $(id);

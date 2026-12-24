@@ -35,6 +35,7 @@ efemerides/
 │   └── interfaz.js, interfaz/   lo único que toca el DOM
 ├── php/src/                     el port a PHP: Efemerides.php (fachada) y Nucleo/ (una clase por módulo de js/nucleo/)
 ├── php/pruebas/                 las pruebas del port: ejecutar.php, ayudas.php y casos/
+├── despliegue/                  desplegar-vps.sh: publica esta página y astros-3d/ por SSH (simula sin --aplicar)
 ├── herramientas/                generar.js (con generar/), horizontes.py, sucesos-horizons.py,
 │                                salidas-horizons.py y tablas-jpl.py
 └── pruebas/                     js/ (node --test), navegador/ (Chromium) y herramientas/ (Python)
