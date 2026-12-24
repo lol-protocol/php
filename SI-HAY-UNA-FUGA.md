@@ -6,10 +6,9 @@
 > encontró, ver [`SECURITY.md`](SECURITY.md); esto es para cuando **ya pasó** (o se sospecha).
 >
 > - Lo entre corchetes (`[CONTACTO]`…) falta.
-> - Lo marcado con **⚖️** (a quién avisar, en qué plazo y en qué casos) **no está comprobado**
->   contra el texto de la Ley 21.719: es la pregunta 8 de §7 de
->   [`CUMPLIMIENTO-LEY-21719.md`](CUMPLIMIENTO-LEY-21719.md). Hasta comprobarlo, la regla segura es
->   **avisar rápido, no tarde**.
+> - A quién avisar y en qué casos sale del art. 14 sexies, leído el 24 de diciembre de 2026 en una copia no
+>   oficial de la ley (pregunta 8 de §7 de [`CUMPLIMIENTO-LEY-21719.md`](CUMPLIMIENTO-LEY-21719.md)). No da un
+>   número de horas: la regla segura es **avisar rápido, no tarde**.
 > - Todavía **no se ha ensayado**. Léela en voz alta una vez con el servidor delante.
 
 ## Qué cuenta como fuga
@@ -58,10 +57,13 @@ reinicies el servidor ni restaures nada antes de copiar lo que sirva de evidenci
   propósito: tampoco te lo va a decir aquí.
 - ¿Se puede **probar** qué se llevaron y qué no, o hay que suponer lo peor?
 
-**4. Avisar.** **⚖️** Sin comprobar contra la ley.
+**4. Avisar.**
 
-- **A la Agencia de Protección de Datos Personales:** [CÓMO Y EN QUÉ PLAZO ⚖️].
-- **A las personas afectadas:** [EN QUÉ CASOS Y EN QUÉ PLAZO ⚖️]. Díselo claro: qué pasó, qué datos,
+- **A la Agencia de Protección de Datos Personales:** si hay un riesgo razonable para las personas, por el medio
+  más rápido y «sin dilaciones indebidas». [CANAL DE LA AGENCIA].
+- **A las personas afectadas:** es obligatorio si se expusieron datos **sensibles** (salud, religión, origen
+  étnico…), de **menores de 14 años** o **económicos**, a cada una; si no se puede, con un aviso en un medio de
+  alcance nacional. En los demás casos, avisar igual es lo prudente. Díselo claro: qué pasó, qué datos,
   qué hacer, a quién escribir y qué estás haciendo. **No incluyas en el aviso los datos expuestos.**
   Si son quienes escribieron un pedido, tienes su correo en la solicitud (`php bin/solicitudes.php --ver=N`,
   solo en tu terminal); usa un correo que no copie lo que ellos escribieron.
@@ -84,12 +86,12 @@ borró. Verifica la copia antes: `php bin/copias.php --verificar=…`
 Un registro por incidente, **fuera del repositorio** (aquí no van datos de personas): fecha y hora de
 detección, quién lo detectó, qué datos y de cuántas personas, cuándo empezó y cuándo terminó, qué se
 contuvo y cuándo, a quién se avisó y cuándo (con el texto del aviso), la causa y qué se arregló. Si alguien
-te pregunta mañana qué hiciste, ese registro es la respuesta.
+te pregunta mañana qué hiciste, ese registro es la respuesta. La ley lo exige para lo que se avisa a la Agencia:
+naturaleza de la fuga, efectos, tipos de datos, número aproximado de personas y medidas tomadas.
 
 ## Antes de que pase (una tarde)
 
-1. Completar los huecos y comprobar los ⚖️ con el texto oficial (pregunta 8 de §7 de
-   `CUMPLIMIENTO-LEY-21719.md`).
+1. Completar los huecos.
 2. Tener a mano los contactos: proveedor del servidor, la Agencia, quien te ayuda con el servidor.
 3. Que las copias lleguen fuera del servidor y se pueda restaurar una: `bin/copias.php` con su cron,
    `--vigilar` y `--verificar` ([`MANTENIMIENTO.md`](url-routing/docs/MANTENIMIENTO.md)). **Una fuga
