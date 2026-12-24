@@ -6,7 +6,7 @@
 
 ## 🟡 Media
 
-- Nombres de los astros en 30 idiomas, con los de `astros-3d/datos/estatico/nombres.json` (pedido el 24 dic 2026; sin revisión nativa, y se dice).
+- Nada.
 
 ## 🟢 Baja
 

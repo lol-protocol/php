@@ -64,6 +64,7 @@ td.num { font-variant-numeric: tabular-nums; }
   th, td { padding: 6px 4px; font-size: .85rem; }
 }
 .luna, .sol { margin: 12px 0 0; }
+th bdi { font-weight: 400; }
 .movimiento { display: inline-block; padding: 0 6px; border: 1px solid var(--borde); border-radius: 6px; font-weight: 400; font-size: .8rem; }
 .resultado h2 { margin: 0 0 8px; font-size: 1.2rem; }
 .resultado h2:not(:first-child) { margin-top: 20px; }
