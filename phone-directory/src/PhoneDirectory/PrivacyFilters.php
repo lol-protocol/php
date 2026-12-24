@@ -12,7 +12,7 @@ trait PrivacyFilters
 {
     public function allows(PhoneDirectoryEntry $entry): bool
     {
-        return !$this->mayBeAlive($entry);
+        return !$this->mayBeAlive($entry) && !$this->diedRecently($entry);
     }
 
     /**

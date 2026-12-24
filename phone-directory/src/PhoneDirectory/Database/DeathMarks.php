@@ -11,7 +11,7 @@ trait DeathMarks
 {
     /**
      * Records that the person in this entry died in $year, so a visitor may see it whatever year the directory
-     * came out (see Privacy). A wrong mark publishes a living person's address and phone number, so it asks for
+     * came out, once Privacy::YEARS_SINCE_DEATH years have passed (see Privacy). A wrong mark publishes a living person's address and phone number, so it asks for
      * what a second person needs to check it: where the death is documented ($evidence: an obituary, a death
      * certificate, a family book) and a year that fits the directory it comes from.
      *

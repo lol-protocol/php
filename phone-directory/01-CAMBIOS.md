@@ -219,3 +219,8 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - ♻️ Puerto de Python: `alternation()` y `whole_words()` (`patterns.py`), `StreetFallback._matching()`, `PhoneDirectoryDatabase._find()`, `_reject()` y los campos comunes de personas y empresas en un solo sitio.
 - ♻️ Puerto de Java: `StreetRules.alternation()` y `wholeWords()`, `StreetFallback.matching()`, `SingleLineEntrySplitter.firstField()` y `reject()`. Un registro que falla al construirse ahora trae también sus datos (`data`) en el error, como en PHP y Python.
 - 🧪 Sin pruebas nuevas ni cambios en `src/`: las 863 existentes, el corpus de paridad y la evaluación (103 de 103) dan lo mismo.
+
+## 🕯️ Quien murió hace menos de 50 años no se muestra
+- 🕯️ `Privacy::YEARS_SINCE_DEATH`, el mismo plazo que `url-routing/`: marcar una defunción ya no basta para que un visitante vea la entrada. Se cuentan años completos, porque solo se guarda el año.
+- 🕯️ También oculta la entrada de una guía antigua si consta que la persona murió hace poco.
+- 💬 `phonedir deceased` dice si la entrada ya se ve o todavía no.
