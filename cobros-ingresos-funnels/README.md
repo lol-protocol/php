@@ -735,7 +735,8 @@ src/
                                     DevolucionesEnReportes (lo que se resta por notas de crédito) y
                                     SegmentacionRepository (top país/ciudad/idioma/género/edad, LTV por cohorte; su
                                     `cobradoNetoPorClienteSql()` es la única definición de «cobrado» de un cliente)
-                        Catalogos/  MonedaRepository, PaisRepository y HistorialDeTasasRepository
+                        Catalogos/  MonedaRepository, PaisRepository y HistorialDeTasasRepository (el porqué
+                                    de sus reglas, en [`docs/HISTORIAL-DE-TASAS.md`](docs/HISTORIAL-DE-TASAS.md))
                         Auditoria/  AuditoriaRepository (el `auditar()` que usan todos) e HistorialDeAuditoria (la
                                     pantalla, paginada por cursor)
                       Sueltos quedan los tres traits que comparten varias: Consultas (la conexión y `filas()`, `fila()`,
