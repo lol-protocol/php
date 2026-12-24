@@ -38,12 +38,16 @@ def ordenadas(filas):
     return [fila for *_, fila in sorted(filas, key=lambda x: (x[0], x[1], x[2]))]
 
 
+def por_escenario(d, escenarios):
+    """[puntaje, si está excluido] del país en cada escenario."""
+    return [[puntaje(d), excluido(d)] for _, puntaje, excluido in escenarios]
+
+
 def registros_de_la_vista(registros):
     """Los registros con el puntaje y la exclusión de cada escenario, y los índices que se apartan de los datos."""
     marcas = desvios_por_pais(registros)
     return [{**{k: v for k, v in d.items() if k not in CLAVES_SIN_USO_EN_LA_VISTA},
-             "eg": [[puntaje(d), excluido(d)] for _, puntaje, excluido in ESCENARIOS_GEN],
-             "ep": [[puntaje(d), excluido(d)] for _, puntaje, excluido in ESCENARIOS_POS],
+             "eg": por_escenario(d, ESCENARIOS_GEN), "ep": por_escenario(d, ESCENARIOS_POS),
              "sg": marcas.get(d["c"], {})} for d in registros]
 
 

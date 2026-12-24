@@ -26,18 +26,26 @@ def reparto_por_nivel(niveles):
     return ", ".join(f"{n}: {niveles.count(n)}" for n in range(5, 0, -1))
 
 
+def _por_tramos(valor, tramos):
+    """El resultado del primer tramo (mínimo, resultado) al que llega el valor; 1 si no llega a ninguno."""
+    return next((resultado for minimo, resultado in tramos if valor >= minimo), 1)
+
+
 def nivel_por_palabras(palabras):
-    for minimo, nivel in UMBRALES_NIVEL:
-        if palabras >= minimo:
-            return nivel
-    return 1
+    return _por_tramos(palabras, UMBRALES_NIVEL)
 
 
 def tope_il(alfabetizacion):
-    for minimo, tope in TOPES_IL:
-        if alfabetizacion >= minimo:
-            return tope
-    return 1
+    return _por_tramos(alfabetizacion, TOPES_IL)
+
+
+def lenguas_sin_nivel(lenguas, niveles):
+    return [l for l in lenguas if l not in niveles]
+
+
+def ip_del_pais(lenguas, niveles):
+    """(IP, IP local): el nivel más alto de sus lenguas y el de la primera."""
+    return max(niveles[l] for l in lenguas), niveles[lenguas[0]]
 
 
 def prefijo_ip(lenguas, niveles):
