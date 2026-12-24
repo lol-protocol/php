@@ -72,6 +72,9 @@ def leer_peticion(entorno, max_bytes, idiomas, predeterminado):
             datos = json.loads(leer_cuerpo(entorno, max_bytes))
         except json.JSONDecodeError as e:
             raise ErrorPeticion(400, f"el JSON no es válido: {e.msg} (línea {e.lineno}, columna {e.colno})") from None
+        except RecursionError:
+            # [[[[… con miles de niveles agota la pila de Python: es un error de la petición, no un 500
+            raise ErrorPeticion(400, "el JSON tiene demasiados niveles anidados") from None
         if not isinstance(datos, dict):
             raise ErrorPeticion(400, "el JSON tiene que ser un objeto, como {\"texto\": \"…\"}")
         sobran = sorted(set(datos) - CAMPOS)

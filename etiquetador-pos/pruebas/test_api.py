@@ -174,7 +174,18 @@ class Etiquetar(unittest.TestCase):
         api = API()
         pedir_json(api, {"texto": "Uno."})
         pedir_json(api, {"texto": "Dos."})
-        self.assertEqual(list(api._modelos), [("spa", True)])
+        self.assertEqual(list(api._modelos), ["spa"])
+
+    def test_sin_lexico_no_carga_otro_modelo(self):
+        api = API()
+        pedir_json(api, {"texto": "La falda naranja."})
+        pedir_json(api, {"texto": "La falda naranja.", "lexico": False})
+        self.assertEqual(list(api._modelos), ["spa"])
+        con, sin = api.etiquetador("spa"), api.etiquetador("spa", lexico=False)
+        self.assertIs(con.modelo, sin.modelo)
+        self.assertIs(con.tokenizador, sin.tokenizador)
+        self.assertTrue(con.lexico)
+        self.assertFalse(sin.lexico)
 
 
 class PeticionesMalas(unittest.TestCase):
@@ -204,6 +215,13 @@ class PeticionesMalas(unittest.TestCase):
         self.assertIn("UTF-8", self.error(r, 400))
         r = pedir(self.api, "POST", "/etiquetar", b"{}", "application/json", consulta="idioma=spa")
         self.assertIn("en el cuerpo", self.error(r, 400))
+
+    def test_json_muy_anidado(self):
+        # Antes agotaba la pila de Python y la API respondía 500 «error interno».
+        api = API()  # con el máximo por omisión: el de esta clase (50 bytes) lo cortaría antes
+        for cuerpo in (b"[" * 50000, b'{"texto": ' + b"[" * 50000):
+            r = pedir(api, "POST", "/etiquetar", cuerpo, "application/json")
+            self.assertIn("anidados", self.error(r, 400))
 
     def test_tipo_de_contenido(self):
         r = pedir(self.api, "POST", "/etiquetar", b"texto=hola", "application/x-www-form-urlencoded")
