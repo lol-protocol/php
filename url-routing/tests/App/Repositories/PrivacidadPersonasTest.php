@@ -40,7 +40,7 @@ class PrivacidadPersonasTest extends PruebaDePrivacidad
         $this->assertSame('García Fernández', $antonio['apellidos']);
         $this->assertSame('M', $antonio['sexo']);
         $this->assertSame('1898-01-20', $antonio['nacimiento']);
-        $this->assertSame('1977-01-18', $antonio['defuncion']);
+        $this->assertSame('1971-01-18', $antonio['defuncion']);
         $this->assertSame('es/ast/ovi', $antonio['lugar_nacimiento']);
         $this->assertSame('García', $antonio['grupo_apellido']);
     }
