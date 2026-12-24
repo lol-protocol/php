@@ -391,7 +391,7 @@ Sudamérica, que tuvieron poblaciones muy pequeñas durante casi toda la histori
   El total mundial va de 60 000 a 99 700 millones (central, 88 600). La banda es ancha a
   propósito: muestra cuánto dependen las cifras de supuestos que no se pueden verificar. Por
   ejemplo, México va de 1 700 a 3 930 millones y Brasil de 1 030 a 3 100, mientras que India
-  (16 000 a 26 500) y China (11 400 a 17 700) mantienen su lugar en cualquier escenario.
+  (16 000 a 26 500) y China (11 300 a 17 600) mantienen su lugar en cualquier escenario.
 
 **Serie larga de cada país** (`preparar_datos.py`, decidido). La base es la población por país
 de Our World in Data, y las demás fuentes solo cubren los años anteriores a su primer dato:
@@ -412,20 +412,22 @@ de Our World in Data, y las demás fuentes solo cubren los años anteriores a su
 
 **Natalidad desde 1800** (`natalidad.csv`):
 
-- **1800 a 2015:** la tasa bruta de natalidad de Gapminder, año por año. Desde 1950 se basa en la
+- **1800 a 1959:** la tasa bruta de natalidad de Gapminder, año por año. Desde 1950 se basa en la
   ONU (*World Population Prospects*); antes, en las series históricas que compila Gapminder.
-- **2016 a 2024:** la tasa bruta del Banco Mundial (`SP.DYN.CBRT.IN`, basada en la ONU). Si
-  falta algún año entre dos tasas, se interpola.
-- **Groenlandia y Taiwán:** Gapminder termina en 1949. Groenlandia sigue con la del Banco Mundial, desde
-  1960; Taiwán, que el Banco Mundial no publica, con la última tasa escalada por la fecundidad, como en 2025.
+- **1960 a 2024:** la tasa bruta del Banco Mundial (`SP.DYN.CBRT.IN`, basada en la ONU). Si
+  falta algún año entre dos tasas, se interpola. Hasta diciembre de 2026 entraba solo desde 2016, y en
+  15 países las dos fuentes diferían más de un 20 % en el empalme; en 1960 son dos: China, donde el Banco
+  Mundial recoge la gran hambruna (20,9 por mil contra 37,7), y Uzbekistán.
+- **Palestina:** el Banco Mundial empieza en 1990; hasta 1989, la de Gapminder.
+- **Groenlandia y Taiwán:** Gapminder termina en 1949. En Groenlandia se interpola hasta 1960; Taiwán, que
+  el Banco Mundial no publica, sigue con la última tasa escalada por la fecundidad, como en 2025.
 - **2025:** la última tasa escalada por la fecundidad de Gapminder:
   `tasa(t) = tasa(u) × fecundidad(t) / fecundidad(u)`, o constante si falta la fecundidad.
 - **Sin tasa de Gapminder** (Andorra, Dominica, Islas Marshall, Liechtenstein, Mónaco, Nauru,
   Palaos, San Cristóbal y Nieves, San Marino y Tuvalu): 7 × su fecundidad hasta 1959, una
   aproximación de la tasa bruta, y desde 1960 la del Banco Mundial. Kosovo, Bermudas, Curazao,
   Islas Feroe, Gibraltar e Isla de Man tienen solo la del Banco Mundial, desde 1960: antes, la de
-  su época. Guernsey y Jersey no tienen ninguna y usan la de su época. Sin tasa de Gapminder, la del
-  Banco Mundial entra completa; con ella, solo desde 2016 (o desde donde Gapminder termina).
+  su época. Guernsey y Jersey no tienen ninguna y usan la de su época.
 
 **Natalidad antes de 1800, por épocas** (decidido), como el Population Reference Bureau en *How
 Many People Have Ever Lived on Earth?*: 80 por mil antes del año 1, 60 hasta 1650, 50 hasta 1750 y
@@ -441,8 +443,8 @@ coinciden.
   última población hasta 2025, ni se conserva un valor de un cálculo anterior.
 
 **Resultados y comprobación de cordura.** El total mundial da unos **88 590 millones** de
-personas nacidas desde el 10 000 a. C. Los mayores son India (24 100 millones) y China (16 100
-millones). Irán (1 330), Egipto (1 170) y Japón (1 100) suman muchas veces su población actual, y
+personas nacidas desde el 10 000 a. C. Los mayores son India (24 100 millones) y China (16 000
+millones). Irán (1 330), Egipto (1 180) y Japón (1 100) suman muchas veces su población actual, y
 Australia (315) casi toda en su población aborigen. El Population Reference Bureau estima unos
 117 000 millones desde la aparición del ser humano moderno (190 000 a. C.), y unos 108 000
 millones desde el 8000 a. C., con las mismas natalidades por época; la diferencia viene sobre
