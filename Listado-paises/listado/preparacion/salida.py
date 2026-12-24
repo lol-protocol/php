@@ -34,17 +34,17 @@ def imprimir_resumen(filas_larga, filas_natalidad, factores_america, avisos, fal
           + ", ".join(f"{r} x{f:.2f}" for r, f in factores_america.items()))
     print(f"natalidad.csv: {len(filas_natalidad)} filas; sin tasa de Gapminder (qué usan): "
           f"{lista(faltan['natalidad'])}")
-    print(f"paises.csv: población {ANIO_POBLACION} sin dato (vacía): {lista(faltan['poblacion'])}")
+    print(f"paises.csv: población {ANIO_POBLACION} sin dato (vacía): {lista(faltan['poblacion_millones'])}")
     print(f"población del Banco Mundial (sin dato en OWID): {lista(fuentes.con_poblacion_bm)}; "
           f"de Gapminder, solo para la serie larga: {lista(fuentes.con_poblacion_gapminder)}")
-    print(f"paises.csv: emigrantes {ANIO_EMIGRANTES} sin dato (vacío): {lista(faltan['emigrantes'])}")
+    print(f"paises.csv: emigrantes {ANIO_EMIGRANTES} sin dato (vacío): {lista(faltan['emigrantes_pct'])}")
     print("paises.csv: sin dato desde " + str(ANIO_MINIMO_GOBERNANZA) + " (vacío): "
           + "; ".join(f"{columna} {len(faltan[columna])}" for columna, _ in fuentes.gobernanza))
-    print(f"paises.csv: PIB PPA {ANIO_PIB_PPA} sin dato (vacío): {lista(faltan['pib_ppa'])}")
+    print(f"paises.csv: PIB PPA {ANIO_PIB_PPA} sin dato (vacío): {lista(faltan['pib_per_capita_ppa_usd'])}")
     print(f"paises.csv: PIB nominal sin dato desde {ANIO_PIB_NOMINAL_MINIMO} (vacío): "
-          f"{lista(faltan['pib_nominal'])}; de un año anterior a {ANIO_PIB_NOMINAL}: "
+          f"{lista(faltan['pib_per_capita_usd'])}; de un año anterior a {ANIO_PIB_NOMINAL}: "
           f"{lista(faltan['nominal_anterior'])}")
     print(f"paises.csv: IDH sin dato (vacío): {lista(faltan['idh'])}")
     print(f"paises.csv: alfabetización sin dato desde {ANIO_MINIMO_ALFABETIZACION} (vacío): "
-          f"{len(faltan['alfabetizacion'])} países; internet sin dato desde {ANIO_MINIMO_INTERNET}: "
-          f"{lista(faltan['internet'])}")
+          f"{len(faltan['alfabetizacion_adultos'])} países; internet sin dato desde {ANIO_MINIMO_INTERNET}: "
+          f"{lista(faltan['usuarios_internet'])}")

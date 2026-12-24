@@ -11,12 +11,17 @@ transacción, así que se puede cargar de nuevo sin dejar filas viejas. Solo bib
 import json
 
 from listado.niveles import lenguas_de
-from listado.tablas.columnas import NUMERICAS_PAISES
+from listado.tablas.columnas import TIPOS
+
+
+def _indice(columna):
+    return columna, f"SMALLINT NOT NULL CHECK ({columna} BETWEEN 1 AND 5)"
+
 
 # (columna, tipo SQL), en el orden de las columnas del exporte.
 COLUMNAS = [
     ("codigo", "CHAR(2) PRIMARY KEY"), ("pais", "TEXT NOT NULL"),
-    ("tipo", "TEXT NOT NULL CHECK (tipo IN ('estado', 'territorio', 'entidad disputada'))"),
+    ("tipo", f"TEXT NOT NULL CHECK (tipo IN {TIPOS})"),
     ("region", "TEXT NOT NULL"), ("poblacion_millones", "NUMERIC"),
     ("poblacion_historica_acumulada", "NUMERIC"), ("nacidos_minimo_millones", "NUMERIC"),
     ("nacidos_maximo_millones", "NUMERIC"), ("idh", "NUMERIC CHECK (idh BETWEEN 0 AND 1)"),
@@ -24,23 +29,28 @@ COLUMNAS = [
     ("alfabetizacion_adultos", "NUMERIC"), ("usuarios_internet", "NUMERIC"),
     ("emigrantes_pct", "NUMERIC"), ("libertad_fh", "TEXT"), ("democracia_eiu", "NUMERIC"),
     ("corrupcion_cpi", "INTEGER"),
-    ("indice_genealogia", "SMALLINT NOT NULL CHECK (indice_genealogia BETWEEN 1 AND 5)"),
-    ("indice_operabilidad", "SMALLINT NOT NULL CHECK (indice_operabilidad BETWEEN 1 AND 5)"),
+    _indice("indice_genealogia"),
+    _indice("indice_operabilidad"),
     ("prioridad_genealogia", "SMALLINT NOT NULL"), ("excluido_genealogia", "BOOLEAN NOT NULL"),
     ("comentarios", "TEXT NOT NULL"), ("idiomas", "TEXT[] NOT NULL"),
-    ("indice_lectura", "SMALLINT NOT NULL CHECK (indice_lectura BETWEEN 1 AND 5)"),
-    ("indice_pos", "SMALLINT NOT NULL CHECK (indice_pos BETWEEN 1 AND 5)"),
-    ("indice_pos_local", "SMALLINT NOT NULL CHECK (indice_pos_local BETWEEN 1 AND 5)"),
+    _indice("indice_lectura"),
+    _indice("indice_pos"),
+    _indice("indice_pos_local"),
     ("prioridad_pos", "SMALLINT NOT NULL"), ("excluido_pos", "BOOLEAN NOT NULL"),
     ("comentarios_pos", "TEXT NOT NULL"),
 ]
 ENTEROS = {nombre for nombre, tipo in COLUMNAS if tipo.startswith(("INTEGER", "SMALLINT"))}
 
 
-def _numero(texto, entero):
-    if texto == "" or texto is None:
-        return None
-    return int(float(texto)) if entero else float(texto)
+def _valor(dato, tipo):
+    """El dato de un CSV con el tipo de su columna del exporte."""
+    if tipo.startswith("BOOLEAN"):
+        return dato == "si"
+    if tipo.startswith(("INTEGER", "SMALLINT", "NUMERIC")):
+        if dato in ("", None):
+            return None
+        return float(dato) if tipo.startswith("NUMERIC") else int(float(dato))
+    return dato
 
 
 def filas(paises, pos, final, banda):
@@ -48,22 +58,10 @@ def filas(paises, pos, final, banda):
     salida = []
     for f in paises:
         c = f["codigo"]
-        p, v = pos[c], final[c]
         minimo, maximo = banda.get(c, (None, None))
-        fila = {
-            "codigo": c, "pais": f["pais"], "tipo": f["tipo"], "region": f["region"],
-            **{k: _numero(f[k], k in ENTEROS) for k in NUMERICAS_PAISES},
-            "nacidos_minimo_millones": minimo, "nacidos_maximo_millones": maximo,
-            "libertad_fh": f["libertad_fh"] or None,
-            "indice_genealogia": int(f["indice_genealogia"]), "indice_operabilidad": int(f["indice_operabilidad"]),
-            "prioridad_genealogia": int(v["prioridad_genealogia"]),
-            "excluido_genealogia": v["excluido_genealogia"] == "si", "comentarios": f["comentarios"],
-            "idiomas": lenguas_de(p),
-            "indice_lectura": int(p["indice_lectura"]), "indice_pos": int(p["indice_pos"]),
-            "indice_pos_local": int(p["indice_pos_local"]), "prioridad_pos": int(v["prioridad_pos"]),
-            "excluido_pos": v["excluido_pos"] == "si", "comentarios_pos": p["comentarios_pos"],
-        }
-        salida.append({k: fila[k] for k, _ in COLUMNAS})
+        datos = {**f, **pos[c], **final[c], "nacidos_minimo_millones": minimo, "nacidos_maximo_millones": maximo,
+                 "libertad_fh": f["libertad_fh"] or None, "idiomas": lenguas_de(pos[c])}
+        salida.append({columna: _valor(datos[columna], tipo) for columna, tipo in COLUMNAS})
     return salida
 
 

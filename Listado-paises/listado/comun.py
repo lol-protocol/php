@@ -3,6 +3,7 @@
 Todos los CSV del proyecto se escriben con el módulo csv (fines de línea \\r\\n) y se leen con
 newline="" para conservarlos tal cual. Solo biblioteca estándar.
 """
+import argparse
 import csv
 import io
 from pathlib import Path
@@ -15,6 +16,15 @@ ANIO_PIB_PPA = 2023
 ANIO_PIB_NOMINAL = 2024  # si falta, el último año con dato desde ANIO_PIB_NOMINAL_MINIMO
 ANIO_PIB_NOMINAL_MINIMO = 2021
 ANIO_EMIGRANTES = 2024
+
+
+def leer_argumentos(documentacion, obligatorios, argv):
+    """Los argumentos de un script que pide una ruta por cada nombre de `obligatorios`. La ayuda es la primera
+    línea de su cabecera."""
+    ap = argparse.ArgumentParser(description=documentacion.split("\n")[0])
+    for nombre in obligatorios:
+        ap.add_argument(f"--{nombre}", required=True)
+    return ap.parse_args(argv)
 
 
 def leer_csv(ruta):
