@@ -29,9 +29,7 @@ $entidadLabel = ['boleta' => 'Boleta', 'pago' => 'Pago', 'cliente' => 'Cliente',
                     <td><?= e($r['detalle']) ?></td>
                 </tr>
             <?php endforeach; ?>
-            <?php if (!$registros): ?>
-                <tr><td colspan="4">Todavía no hay movimientos registrados.</td></tr>
-            <?php endif; ?>
+            <?= fila_vacia($registros, 4, 'Todavía no hay movimientos registrados.') ?>
             </tbody>
         </table>
     </div>

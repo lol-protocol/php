@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Los helpers de las vistas para armar enlaces que conservan los filtros de la URL.
+// Los helpers de las vistas para armar enlaces: los que conservan los filtros de la URL y el de la ficha de un cliente.
 
 /** URL actual (?page=...&filtro=...) con un parametro reemplazado, para los links de paginacion. */
 function url_con_parametro(string $clave, string|int $valor): string
@@ -35,4 +35,10 @@ function enlace_csv(string $pagina, string $detalle): string
 {
     return '<p class="subtitulo"><a href="' . e(url_con_parametros(['page' => $pagina, 'pagina' => null])) . '">Exportar CSV</a> · '
         . e($detalle) . '</p>';
+}
+
+/** El nombre de un cliente como enlace a su ficha. */
+function enlace_a_cliente(int|string $id, string $nombre): string
+{
+    return '<a href="?page=cliente&id=' . (int) $id . '">' . e($nombre) . '</a>';
 }
