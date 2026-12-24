@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Cli\Solicitudes;
 
 use App\Cli\Consola;
+use App\Repositories\Genealogy\ExclusionRepository;
 use App\Repositories\Genealogy\SolicitudRepository;
+use App\Support\Datos\Database;
 use App\Support\Nucleo\Tiempo;
 
 /** Lo que solo lee: una solicitud (`--ver`), las que llegaron (`--solo-nuevas`) y las que esperan (sin opciones). */
@@ -30,7 +32,7 @@ final class Consultar
         return 0;
     }
 
-    public static function nuevas(SolicitudRepository $repo): int
+    public static function nuevas(Database $db, SolicitudRepository $repo): int
     {
         $nuevas = $repo->avisarNuevas();
         if ($nuevas !== []) {
@@ -40,12 +42,14 @@ final class Consultar
             }
             echo "\nLéela con: php bin/solicitudes.php --ver=N (y recuerda comprobar quién pide: docs/SOLICITUDES.md).\n";
         }
+        Exclusiones::nuevas((new ExclusionRepository($db))->avisarNuevas());
 
         return 0;
     }
 
-    public static function pendientes(SolicitudRepository $repo): int
+    public static function pendientes(Database $db, SolicitudRepository $repo): int
     {
+        Exclusiones::pendientes((new ExclusionRepository($db))->enEspera());
         $pendientes = $repo->pendientes();
         if ($pendientes === []) {
             return 0;
