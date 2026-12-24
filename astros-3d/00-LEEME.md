@@ -21,9 +21,15 @@ Si cambias `datos/estatico/astros.json`, corre `node herramientas/generar.js` y 
 
 ## 🌐 Subirlo al VPS
 
-⚠️ **Faltante:** `vps-setup/` no tiene un paso para este proyecto (sus scripts son para la landing page y las apps PHP y Python). Dime el dominio y cómo quieres publicarlo, y lo documento.
+Se publica junto a `efemerides/`, en `/astros-3d/` de tu dominio. Desde `vps-setup`:
 
-Lo único que se sabe: es una carpeta de archivos estáticos, así que basta que un servidor web la sirva tal cual.
+```
+./remote-run.sh 05_B-deploy-paginas-astros.sh tudominio.com
+```
+
+Sin `vps-setup` en el servidor, usa `efemerides/despliegue/desplegar-vps.sh`, que sube las dos (ver `efemerides/00-LEEME.md`).
+
+Es una carpeta de archivos estáticos: basta que un servidor web la sirva tal cual.
 
 ## 📚 Más detalle
 
