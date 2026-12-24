@@ -150,3 +150,7 @@ Nueve EPUB de Project Gutenberg (en, es, fr, de, zh, ja), que no se guardan en e
 - ✅ D2 · `00-CONTEXTO_IA.md` · la regla para callar, qué pasa si falla la IA y las versiones probadas.
 - ✅ Pruebas · `pruebas/secciones/02-ia.php` (C1 y C2) y `17-sangrias-y-citas.php` (C3).
 - ➖ D1 y D3 · ya existían y estaban al día (D3 solo cambia por C3).
+
+## Libros viejos que no están en UTF-8
+- ✅ `src/Texto/Codificacion.php` y su port · un `.txt` en Windows-1251, KOI8-R, CP866 (ruso), GB18030, Big5 (chino), Shift_JIS o EUC-JP (japonés) se reconoce por las letras que más se repiten; antes se leía como Windows-1252 y salía basura. Probado con nueve libros reales en cada una de sus codificaciones; los de lenguas latinas siguen igual.
+- ✅ `TextoPlano` (PHP y Java) · los ideogramas de la furigana van por rango: `\p{Han}` incluye signos como «《» en las versiones nuevas de PCRE y en Java no.

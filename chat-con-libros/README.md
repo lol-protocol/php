@@ -45,8 +45,9 @@ con IA: no gastan una llamada.
 ## Formato del libro
 
 Un archivo de texto. Lo normal es UTF-8, pero también se leen solos los de **Windows-1252** (Latin-1,
-lo común en libros viejos) y **UTF-16** (el «Unicode» del Bloc de notas): se detecta la codificación y
-no hace falta convertir nada. Así:
+lo común en libros viejos), los de **UTF-16** (el «Unicode» del Bloc de notas) y los viejos en ruso (Windows-1251, KOI8-R,
+CP866), chino (GBK/GB18030, Big5) y japonés (Shift_JIS, EUC-JP): se detecta la codificación y no hace falta convertir nada.
+Con menos de unas cien letras puede equivocarse; entonces, guárdalo como UTF-8. Así:
 
 ```text
 Título: Las horas de Tomás

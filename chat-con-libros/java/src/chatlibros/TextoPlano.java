@@ -18,7 +18,7 @@ final class TextoPlano {
     /** Las marcas de Aozora Bunko (ver TextoPlano::sinFurigana). */
     private static final Pattern NOTA_DE_AOZORA = Pattern.compile("［＃[^］\\n]*］");
     private static final Pattern FURIGANA_MARCADA = Pattern.compile("｜([^《》｜\\n]+)《[^》\\n]+》");
-    private static final Pattern FURIGANA = Pattern.compile("(?<=\\p{IsHan})《[ぁ-ゟァ-ヿ]+》");
+    private static final Pattern FURIGANA = Pattern.compile("(?<=[々〆ヶ\\x{3400}-\\x{9FFF}\\x{F900}-\\x{FAFF}\\x{20000}-\\x{3FFFF}])《[ぁ-ゟァ-ヿ]+》");
 
     private TextoPlano() {
     }
