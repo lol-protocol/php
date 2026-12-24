@@ -356,6 +356,13 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - ✅ **C4** · `docs/DESPLIEGUE.md` · `10_C-deploy-app.sh` ya instala las dependencias en la subcarpeta del proyecto.
 - ✅ **C5** · `docs/DESPLIEGUE.md`, `deploy/cobros.cron` · el `.env` es la forma principal de dar las variables, también a los crons.
 
+## Documentación de `CarteraAbierta` fuera del código (24-dic-2026)
+- 📝 `CarteraAbierta` (129 → 90): el porqué de la cartera (por qué `saldosAbiertosSql()` es la única definición, por qué se suma en SQL —668 ms y
+	58 MB antes—, por qué una boleta que vence hoy está al día) pasa a `docs/CARTERA-ABIERTA.md`, con el texto original completo. En el código queda
+	un resumen por método; las anotaciones de tipos se quedan. El código no cambia.
+- `Validacion` no baja de 100 líneas moviendo solo documentación: con todos los comentarios fuera ya tiene 101. Para partirla hace falta separar
+	responsabilidades (montos, textos, fechas), no mover comentarios.
+
 ## Datos cruzados y cifras engañosas (24-dic-2026)
 - 🐛 El CSV del resumen de tasas tenía cruzados los títulos «Cotización» y «Cambio en 30 días (%)».
 - 🐛 Lo cobrado y devuelto entero en un período dejaba un resto de la coma flotante: se veía «-$0.00», podía marcar el mes en negativo y,
