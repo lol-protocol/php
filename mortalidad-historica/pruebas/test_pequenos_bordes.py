@@ -31,10 +31,10 @@ class BordesTest(unittest.TestCase):
 
     def test_gapminder_traduce_alfa3_a_alfa2_y_se_detiene_ante_un_codigo_nuevo(self):
         codigos = [{"codigo": "CL", "codigo_owid": "CHL", "nombre_iso": "Chile"}]
-        with tempfile.TemporaryDirectory() as tmp:
-            ruta = escribir_csv(Path(tmp) / "g.csv", ["geo", "time", "valor"], [["chl", 1900, 33.5], ["chl", 1910, ""]])
-            self.assertEqual(preparar_lectores.leer_gapminder(ruta, "geo", "valor", codigos), {"CL": {1900: 33.5}})
-            ruta = escribir_csv(Path(tmp) / "h.csv", ["geo", "time", "valor"], [["zzz", 1900, 1]])
-            with self.assertRaises(SystemExit) as error:
-                preparar_lectores.leer_gapminder(ruta, "geo", "valor", codigos)
+        tmp = carpeta_temporal(self)
+        ruta = escribir_csv(tmp / "g.csv", ["geo", "time", "valor"], [["chl", 1900, 33.5], ["chl", 1910, ""]])
+        self.assertEqual(preparar_lectores.leer_gapminder(ruta, "geo", "valor", codigos), {"CL": {1900: 33.5}})
+        ruta = escribir_csv(tmp / "h.csv", ["geo", "time", "valor"], [["zzz", 1900, 1]])
+        with self.assertRaises(SystemExit) as error:
+            preparar_lectores.leer_gapminder(ruta, "geo", "valor", codigos)
         self.assertIn("Códigos de Gapminder sin país ni omisión", str(error.exception))

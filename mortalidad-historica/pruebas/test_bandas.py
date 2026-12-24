@@ -37,15 +37,15 @@ class BandasYRileyTest(unittest.TestCase):
         cabecera = ["Entity", "Year", "Life expectancy"]
         codigos = [{"codigo": "GB", "codigo_owid": "GBR", "nombre_iso": "United Kingdom"},
                    {"codigo": "FO", "codigo_owid": "FRO", "nombre_iso": "Faroe Islands"}]
-        with tempfile.TemporaryDirectory() as tmp:
-            ruta = Path(tmp) / "r.csv"
-            for entidades, falla in ((["United Kingdom", "Faeroe Islands", "Niue", "World"], False), (["Atlantis"], True)):
-                escribir_csv(ruta, cabecera, [[entidad, 1750, 36.5] for entidad in entidades])
-                if falla:
-                    with self.assertRaises(SystemExit):
-                        preparar_lectores.leer_riley(ruta, codigos)
-                else:
-                    self.assertEqual(sorted(preparar_lectores.leer_riley(ruta, codigos)), ["FO", "GB"])
+        tmp = carpeta_temporal(self)
+        ruta = tmp / "r.csv"
+        for entidades, falla in ((["United Kingdom", "Faeroe Islands", "Niue", "World"], False), (["Atlantis"], True)):
+            escribir_csv(ruta, cabecera, [[entidad, 1750, 36.5] for entidad in entidades])
+            if falla:
+                with self.assertRaises(SystemExit):
+                    preparar_lectores.leer_riley(ruta, codigos)
+            else:
+                self.assertEqual(sorted(preparar_lectores.leer_riley(ruta, codigos)), ["FO", "GB"])
 
     def test_construir_agrega_las_decadas_anteriores_a_1800_solo_para_la_edad_0(self):
         filas = preparar_construir.construir({}, {}, {}, {}, riley={"GB": {1541: 30.0, 1546: 40.0, 1795: 38.0, 1850: 99.0}})
@@ -56,10 +56,10 @@ class BandasYRileyTest(unittest.TestCase):
 
     def test_regiones_antes_de_1800_con_el_valor_previo_a_la_transicion(self):
         cabecera = ["Entity", "Year", "Life expectancy"]
-        with tempfile.TemporaryDirectory() as tmp:
-            ruta = Path(tmp) / "r.csv"
-            escribir_csv(ruta, cabecera, [["Europe", 1770, 34.3], ["Europe", 1800, 33.3], ["Americas", 1770, 34.8], ["World", 1770, 28.7], ["Chile", 1770, 1]])
-            regiones = preparar_lectores.leer_riley_regiones(ruta)
+        tmp = carpeta_temporal(self)
+        ruta = tmp / "r.csv"
+        escribir_csv(ruta, cabecera, [["Europe", 1770, 34.3], ["Europe", 1800, 33.3], ["Americas", 1770, 34.8], ["World", 1770, 28.7], ["Chile", 1770, 1]])
+        regiones = preparar_lectores.leer_riley_regiones(ruta)
         self.assertEqual(regiones, {"R:Europa": {1770: 34.3}, "R:América": {1770: 34.8}})   # solo antes de 1800, sin «World» ni países
         filas = preparar_construir.construir({}, {}, {}, {}, riley_regiones=regiones)
         self.assertEqual([(f[0], f[1], f[4], f[5], f[9]) for f in filas], [("R:América", 1770, 0, "34.8", "C"), ("R:Europa", 1770, 0, "34.3", "C")])
