@@ -299,3 +299,9 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 
 - ♻️ `CheckoutController::resumenConDireccion()` reúne el resumen del carrito y la dirección de envío, que `Confirmacion::confirm()` y `Pasos::payment()` repetían (6 LOC cada una). Mismo orden de comprobación y mismos avisos.
 - 📦 `Carpetas::publica()` (5 LOC, `@deprecated`) pasa a `_Garbage/src/Support/Nucleo/Carpetas.php`, como los métodos retirados de `ServiceLocator`; ya nada la llama fuera de `_Garbage/`.
+
+## 📦 Ocho métodos sin uso en producción a `_Garbage/` (ronda 19)
+
+- 📦 A pedido de la persona, 8 métodos públicos (39 LOC) que solo llamaban las pruebas pasan a `_Garbage/` como traits: `Config::getArray`, `Consulta::estaVacio`, `Logger::debug` y `critical`, `AccessPolicy::marcaDeSesion`, `sesionValida` y `renovarRevisor`, y `RateLimiter::sweep`.
+- 🧪 Las pruebas que los llamaban usan ahora lo que envolvían: `Recuerdo::marca` y `valido`, `Revisor::renovar`, `Barrido::barrer`, `items() === []`, y el `log()` privado del Logger por reflexión para los niveles sin método. Las dos pruebas de `getArray` se van a `_Garbage/tests/`.
+- 🔙 Para reactivarlos, se devuelve el método a su clase (o se usa el trait en ella).

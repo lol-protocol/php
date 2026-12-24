@@ -16,6 +16,8 @@ estructura de carpetas: para reactivar algo, se devuelve a la misma ruta fuera d
 | Su prueba | `tests/App/Support/QueryCacheTest.php` | 109 | Solo probaba `QueryCache`. |
 | `APM` | `src/Support/Operacion/APM.php` y `Apm/` | 270 | Monitoreo de transacciones, errores y métricas, con envío a un colector. Ya estaba `@deprecated`: nadie la llamaba. |
 | Su prueba | `tests/App/Support/APMTest.php` | 91 | Solo probaba `APM`. |
+| Ocho métodos sueltos | `src/Support/Nucleo/ConfigRetirado.php`, `Dominio/Compra/ConsultaRetirada.php`, `Nucleo/Registro/NivelesRetirados.php`, `Seguridad/AccessPolicy/Retirados.php` y `Seguridad/RateLimiterRetirado.php` | 39 | `Config::getArray()`, `Consulta::estaVacio()`, `Logger::debug()` y `critical()`, `AccessPolicy::marcaDeSesion()`, `sesionValida()` y `renovarRevisor()`, `RateLimiter::sweep()`. Solo las pruebas los llamaban; cada uno es un trait con su método tal como estaba. |
+| Sus pruebas | `tests/App/Support/ConfigGetArrayTest.php` | 22 | Las dos pruebas de `getArray()`. Las demás pruebas llaman ahora a lo que esos métodos envolvían (`Recuerdo`, `Revisor`, `Barrido`, `items()`). |
 | Su prueba | `tests/App/Support/RequestValidatorTest.php` | 103 | Solo probaba `RequestValidator`. |
 | Ajustes del registro | `src/Support/Nucleo/Registro/Ajustes.php` | 28 | `setBatchSize()`, `setFlushInterval()` y `getLogFile()` de `Logger`: nadie los llamaba. |
 | `setLocale()` y `getContainer()` | `src/Support/Nucleo/ServiceLocator.php` | 9 | Igual. |

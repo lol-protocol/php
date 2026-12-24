@@ -26,12 +26,6 @@ trait ComoRevisor
         return Revisor::configurado();
     }
 
-    /** Like renovar(), for the reviewer's session. */
-    public static function renovarRevisor(): bool
-    {
-        return Revisor::renovar();
-    }
-
     /** Like recordar(), for a reviewer who just proved who they are (call it when esRevisor() was true by their token). */
     public static function recordarRevisor(): void
     {
