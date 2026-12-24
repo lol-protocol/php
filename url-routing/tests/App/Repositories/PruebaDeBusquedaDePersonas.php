@@ -26,9 +26,10 @@ abstract class PruebaDeBusquedaDePersonas extends TestCase
      * What is true of persona $i by construction (1..60), written out here and not asked of the code:
      *  - i % 4 == 0: born in 1850, no death: visible;
      *  - i % 4 == 1: born in 1950, no death: presumed alive, hidden;
-     *  - i % 4 == 2: born in 1950, with her own death: visible;
+     *  - i % 4 == 2: born in 1950, dead in 1971: visible;
      *  - i % 4 == 3: born in 1850, only in a private collection: hidden;
-     * and the marks that override the deduction: persona 5 (alive by her birth) is marked dead, persona 8
+     * and the marks that override the deduction: persona 5 (alive by her birth) is marked dead, which does not
+     * say when, so she stays hidden; persona 8
      * (visible) is marked alive, and persona 7 (private) is also in a public collection, so visible.
      *
      * @return array{nombres: string, apellidos: string, visible: bool}
@@ -36,7 +37,6 @@ abstract class PruebaDeBusquedaDePersonas extends TestCase
     protected static function persona(int $i): array
     {
         $viva = match (true) {
-            $i === 5 => false,
             $i === 8 => true,
             default => $i % 4 === 1,
         };
@@ -68,7 +68,7 @@ abstract class PruebaDeBusquedaDePersonas extends TestCase
             $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'nacimiento', ?)", [100_000_000 + $i, $nacimiento]);
             Siembra::participa($db, 100_000_000 + $i, self::idDe($i));
             if ($i % 4 === 2) {
-                $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'defuncion', '2001-01-01')", [300_000_000 + $i]);
+                $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'defuncion', '1971-01-01')", [300_000_000 + $i]);
                 Siembra::participa($db, 300_000_000 + $i, self::idDe($i));
             }
             if ($i % 4 === 3) {

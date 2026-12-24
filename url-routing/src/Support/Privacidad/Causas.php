@@ -7,10 +7,10 @@ namespace App\Support\Privacidad;
 use App\Support\Datos\Identificador;
 
 /**
- * Why a persona is hidden from a visitor, as SQL booleans: she may be alive or is only private (Ocultas adds the rest).
+ * Why a persona is hidden from a visitor, as SQL booleans: she may be alive, died recently or is only private (Ocultas adds the rest).
  *
  * Part of App\Support\Privacidad (see its docblock for the rules): it only holds the methods, and reads the
- * same $ocultaVivas, $umbral and $porFila of the class that uses it.
+ * same $ocultaVivas, $umbral, $umbralDefuncion and $porFila of the class that uses it.
  */
 trait Causas
 {
@@ -34,9 +34,29 @@ trait Causas
                 extra: "{$q}_dp.rol = '" . self::ROL_PRINCIPAL . "' AND {$q}_ds.tipo = 'defuncion'",
                 negado: true,
             )
-            . " AND (SELECT MIN({$q}_ns.fecha) FROM suceso_participantes {$q}_np JOIN sucesos {$q}_ns ON {$q}_ns.id = {$q}_np.suceso_id"
-            . " WHERE {$q}_np.persona_id = {$q}.id AND {$q}_ns.tipo = 'nacimiento') > '{$this->umbral}'"
-            . ') IS TRUE))';
+            . ' AND ' . $this->sqlNacioHacePoco($q) . ') IS TRUE))';
+    }
+
+    /**
+     * SQL boolean: the persona aliased $q died less than ANIOS_DEFUNCION years ago, by the latest of her own deaths with
+     * a date (two that disagree hide her until the later one is old enough). With no such date it is not known when, so
+     * she counts as recent if she was born recently enough. It says nothing of whether she is dead: a persona who may be
+     * alive is hidden by sqlViva() anyway. Same alias rule as sqlViva().
+     */
+    public function sqlReciente(string $q): string
+    {
+        Identificador::alias($q);
+
+        return "COALESCE((SELECT MAX({$q}_rs.fecha) FROM suceso_participantes {$q}_rp JOIN sucesos {$q}_rs ON {$q}_rs.id = {$q}_rp.suceso_id"
+            . " WHERE {$q}_rp.persona_id = {$q}.id AND {$q}_rp.rol = '" . self::ROL_PRINCIPAL . "' AND {$q}_rs.tipo = 'defuncion')"
+            . " > '{$this->umbralDefuncion}', " . $this->sqlNacioHacePoco($q) . ', FALSE)';
+    }
+
+    /** SQL boolean, or NULL with no date: the earliest birth the persona aliased $q is in is less than ANIOS_VIVA years old. */
+    private function sqlNacioHacePoco(string $q): string
+    {
+        return "(SELECT MIN({$q}_ns.fecha) FROM suceso_participantes {$q}_np JOIN sucesos {$q}_ns ON {$q}_ns.id = {$q}_np.suceso_id"
+            . " WHERE {$q}_np.persona_id = {$q}.id AND {$q}_ns.tipo = 'nacimiento') > '{$this->umbral}'";
     }
 
     /**
