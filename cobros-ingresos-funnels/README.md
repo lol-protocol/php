@@ -823,7 +823,8 @@ src/
   Dominio/EstadoBoleta.php      calculo puro de saldo/estado de una boleta (testeado)
   Dominio/Dinero.php            montos en milésimas enteras, para compararlos sin el ruido de
                         la coma flotante, y el monto de un texto de formulario
-                        (solo digitos y punto decimal) (testeado)
+                        (solo digitos y punto decimal) (testeado); el porqué de cada regla de
+                        montos está en [`docs/DINERO.md`](docs/DINERO.md)
   Dominio/MayoriaDeEdad.php     la regla de que no se admiten clientes que no hayan cumplido
                         la edad de mayoría de su país (años cumplidos, como age()
                         de Postgres) y el tope del campo de fecha de nacimiento del

@@ -327,3 +327,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - 📝 `ReglasDePago` (138 → 94): el porqué de cada regla (por qué un pago de una boleta anulada queda congelado, por qué el saldo se compara en
 	milésimas, por qué al editar se suma el monto viejo) pasa a `docs/REGLAS-DE-PAGO.md`, con el texto original completo. En el código queda
 	un resumen de una línea por método y la ruta al documento. El código no cambia.
+
+## Documentación de `Dinero` fuera del código (24-dic-2026)
+- 📝 `Dinero` (115 → 77): el porqué de cada regla de montos (el centavo que cuenta como cero, por qué `deTexto()` rechaza la coma y los tres
+	decimales justos, por qué se compara en milésimas, por qué `paraLaBase()` escribe el texto) pasa a `docs/DINERO.md`, con el texto
+	original completo. En el código queda un resumen por método; el `@deprecated` de `centavos()` se queda donde estaba. El código no cambia.
