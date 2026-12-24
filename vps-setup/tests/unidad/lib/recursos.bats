@@ -50,3 +50,9 @@ meminfo() { printf 'MemTotal:       %s kB\nMemFree: 1 kB\n' "$(( $1 * 1024 ))" >
     run bash install-all.sh ejemplo.com a@ejemplo.com --dry-run
     [[ "$output" != *"menos de 2 GB"* ]]
 }
+
+@test "app_memory_max: APP_MEMORY_MAX si esta; si no, el 75 % de la RAM; sin RAM conocida, infinity" {
+    meminfo 2000; run_lib 'app_memory_max'; [ "$output" = 1500M ]
+    meminfo 2000; APP_MEMORY_MAX=1G run_lib 'app_memory_max'; [ "$output" = 1G ]
+    export MEMINFO_FILE="$BATS_TEST_TMPDIR/no-existe"; run_lib 'app_memory_max'; [ "$output" = infinity ]
+}

@@ -21,3 +21,13 @@ gunicorn_workers() {
     mem=$(mem_total_mb); cap=$((mem / 512)); [ "$cap" -ge 2 ] || cap=2
     [ "$by_cpu" -le "$cap" ] && echo "$by_cpu" || echo "$cap"
 }
+
+# app_memory_max: MemoryMax de la unidad systemd de una app (06_B). APP_MEMORY_MAX si esta definido;
+# si no, el 75 % de la RAM, para que una app que crece sin control (o a la que le mandan trabajo pesado)
+# la mate el kernel dentro de su propio grupo en vez de dejar sin memoria a SSH, Nginx y las demas apps.
+app_memory_max() {
+    local mem
+    if [ -n "${APP_MEMORY_MAX:-}" ]; then echo "$APP_MEMORY_MAX"; return 0; fi
+    mem=$(mem_total_mb)
+    if [ "${mem:-0}" -gt 0 ] 2> /dev/null; then echo "$((mem * 3 / 4))M"; else echo infinity; fi
+}

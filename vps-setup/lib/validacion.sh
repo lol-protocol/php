@@ -70,6 +70,21 @@ validate_size() {
     [[ "$1" =~ ^[1-9][0-9]{0,3}[KMG]$ ]]
 }
 
+# Ritmo de peticiones para limit_req de Nginx: numero + r/s o r/m (ej. 10r/s, 60r/m), o 0 para no limitar.
+validate_rate() {
+    [ "$1" = 0 ] || [[ "$1" =~ ^[1-9][0-9]{0,3}r/[sm]$ ]]
+}
+
+# Rafaga de limit_req: cuantas peticiones de mas se aceptan antes del 429 (0 a 9999).
+validate_burst() {
+    [[ "$1" =~ ^(0|[1-9][0-9]{0,3})$ ]]
+}
+
+# Memoria maxima de un servicio systemd (MemoryMax): numero + K, M o G, o infinity (sin limite).
+validate_memory() {
+    [ "$1" = infinity ] || [[ "$1" =~ ^[1-9][0-9]{0,5}[KMG]$ ]]
+}
+
 # Tiempo para Nginx: numero + s o m (ej. 120s, 5m).
 validate_duration() {
     [[ "$1" =~ ^[1-9][0-9]{0,3}[sm]$ ]]
@@ -115,6 +130,9 @@ require_valid() {
         repo_url)     hint="https://host/dueno/repo.git, git@host:dueno/repo.git o ssh://git@host/dueno/repo.git (sin usuario:clave en la URL)" ;;
         docroot)      hint="una subcarpeta de la app como public o web/public (letras, digitos, '.', '_' y '-'; sin '..')" ;;
         duration)     hint="un numero seguido de s o m (ej. 120s)" ;;
+        rate)         hint="un numero seguido de r/s o r/m (ej. 10r/s), o 0 para no limitar" ;;
+        burst)        hint="un entero entre 0 y 9999 (ej. 20)" ;;
+        memory)       hint="un numero seguido de K, M o G (ej. 1G), o infinity" ;;
         name)         hint="minusculas, digitos, '_' y '-' (max. 63), debe empezar con letra o digito" ;;
         context_path) hint="letras, digitos, '.', '_' y '-' (sin '/' ni '..'); vacio = raiz" ;;
         webhook_url)  hint="una URL http(s) sin comillas, espacios, '\$' ni '\`'" ;;
