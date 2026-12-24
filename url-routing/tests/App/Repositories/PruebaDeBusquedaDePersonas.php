@@ -6,17 +6,16 @@ namespace Tests\App\Repositories;
 
 use App\Support\Datos\Database;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\EnCadaMotor;
+use Tests\Support\Siembra;
 use Tests\Support\TestDatabases;
 
 /** Lo común de las pruebas de la búsqueda de personas: un catálogo de 60 personas con vivas, privadas y retiradas, en cada motor, y lo que un visitante debe ver de él. */
 abstract class PruebaDeBusquedaDePersonas extends TestCase
 {
-    protected const PERSONAS = 60;
+    use EnCadaMotor;
 
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
+    protected const PERSONAS = 60;
 
     protected static function hoy(): \DateTimeImmutable
     {
@@ -67,10 +66,10 @@ abstract class PruebaDeBusquedaDePersonas extends TestCase
             $db->execute('INSERT INTO personas (id, nombres, apellidos) VALUES (?, ?, ?)', [self::idDe($i), $p['nombres'], $p['apellidos']]);
             $nacimiento = $i % 4 === 0 || $i % 4 === 3 ? '1850-05-05' : '1950-05-05';
             $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'nacimiento', ?)", [100_000_000 + $i, $nacimiento]);
-            $db->execute("INSERT INTO suceso_participantes (suceso_id, persona_id, rol) VALUES (?, ?, 'principal')", [100_000_000 + $i, self::idDe($i)]);
+            Siembra::participa($db, 100_000_000 + $i, self::idDe($i));
             if ($i % 4 === 2) {
                 $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'defuncion', '2001-01-01')", [300_000_000 + $i]);
-                $db->execute("INSERT INTO suceso_participantes (suceso_id, persona_id, rol) VALUES (?, ?, 'principal')", [300_000_000 + $i, self::idDe($i)]);
+                Siembra::participa($db, 300_000_000 + $i, self::idDe($i));
             }
             if ($i % 4 === 3) {
                 $db->execute('INSERT INTO coleccion_personas (coleccion_id, persona_id) VALUES (1000001, ?)', [self::idDe($i)]);

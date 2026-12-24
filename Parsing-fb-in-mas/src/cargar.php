@@ -11,7 +11,7 @@ if ($faltan !== []) {
 }
 
 foreach ([
-    'Json', 'Fechas', 'Sensibles', 'Revision', 'Perfil', 'Metadatos', 'Analizador',
+    'Json', 'Fechas', 'Sensibles', 'Revision', 'Perfil', 'Metadatos', 'Analizador/Campos', 'Analizador/Direccion', 'Analizador',
     'Facebook', 'LinkedIn', 'Twitter', 'Instagram', 'TikTok', 'YouTube', 'GitHub', 'Pinterest', 'Bluesky', 'Threads',
     'WikiTree', 'FindAGrave', 'BillionGraves', 'Mastodon', 'Generico', 'Detector', 'Diagnostico', 'WikiTreeApi', 'Lote', 'Exclusiones', 'Cli', 'Purga', 'Wikidata', 'OpcionesCruce', 'IndiceCruce', 'Cruce',
 ] as $clase) {

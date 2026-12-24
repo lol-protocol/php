@@ -18,6 +18,7 @@ use App\Support\Privacidad;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\ConExclusiones;
+use Tests\Support\EnCadaMotor;
 use Tests\Support\TestDatabases;
 
 /**
@@ -31,14 +32,10 @@ use Tests\Support\TestDatabases;
  */
 class ExclusionEnTodasLasConsultasTest extends TestCase
 {
+    use EnCadaMotor;
     use ConExclusiones;
 
     private const JOSE = 6128473101;
-
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
 
     private static function publica(): Privacidad
     {

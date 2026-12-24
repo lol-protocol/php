@@ -7,20 +7,18 @@ namespace Tests\App\Repositories;
 use App\Repositories\POS\OrdenRepository;
 use App\Support\Datos\Database;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\EnCadaMotor;
 use Tests\Support\TestDatabases;
 
 /** Lo común de las pruebas de los repositorios del POS: los productos de la demo, los dos motores y cómo se lee una lista de ids. */
 abstract class PruebaDePosRepositories extends TestCase
 {
+    use EnCadaMotor;
+
     protected const CAMISETA = 81372047;
     protected const SUDADERA = 81372048;
     protected const GORRA = 81372049;
     protected const DESCONTINUADA = 81372050;
-
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
 
     protected function db(string $driver): Database
     {

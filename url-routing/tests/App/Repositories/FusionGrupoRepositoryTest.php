@@ -11,21 +11,19 @@ use App\Support\Datos\Database;
 use App\Support\Privacidad;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\EnCadaMotor;
 use Tests\Support\TestDatabases;
 
 /** Merges write, so each test gets its own seeded database. */
 class FusionGrupoRepositoryTest extends TestCase
 {
+    use EnCadaMotor;
+
     private const GARCIA = 582317;
     private const HERNANDEZ = 582318;
     private const DUPLICADO = 582399;
     private const ALIAS_VIEJO = 582398;
     private const PERSONA_DEL_DUPLICADO = 6128473191;
-
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
 
     /** The demo plus a second «Garcia» (no accent) that has a person, an origin and an older alias. */
     private function conDuplicado(string $driver): Database

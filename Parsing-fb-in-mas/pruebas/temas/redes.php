@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use ParsingFbInMas\Analizador;
 use ParsingFbInMas\Detector;
 
 /** Cada red social: qué se lee de una página guardada de ejemplo. */
@@ -92,6 +93,13 @@ return [
         igual('youtube: una ruta sin @ no da usuario', null, Detector::analizar('<link rel="canonical" href="https://www.youtube.com/channel/UC123"><meta property="og:title" content="Canal">')->usuario);
         igual('pinterest: sin paréntesis cae al usuario de la ruta', 'anaejemplo', Detector::analizar('<link rel="canonical" href="https://www.pinterest.com/anaejemplo/"><meta property="og:title" content="Ana Ejemplo | Pinterest">')->usuario);
         igual('genérico: el titular también sale', 'Paleógrafa', Detector::analizar(muestra('generico'))->titular);
+    },
+
+    'cada analizador dice su red y sus dominios' => static function (): void {
+        $redes = array_map(static fn (Analizador $a): string => $a::RED, Detector::analizadores());
+        igual('analizadores: todos ponen RED, y ninguna se repite', $redes, array_values(array_unique(array_filter($redes))));
+        $sinDominio = array_filter(Detector::analizadores(), static fn (Analizador $a): bool => $a::DOMINIOS === []);
+        igual('analizadores: solo Mastodon y el genérico van sin dominio', ['mastodon', 'generico'], array_values(array_map(static fn (Analizador $a): string => $a::RED, $sinDominio)));
     },
 
     'rutas que no son perfiles' => static function (): void {

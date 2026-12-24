@@ -326,3 +326,12 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ⏸️ Quien pide puede marcar que no se la muestre mientras se resuelve (art. 11 de la ley: dos días hábiles para responder). Marcarlo no oculta nada: el revisor lo aplica en `/x/` cuando comprobó quién es, y termina solo al verificar o rechazar.
 - 🗃️ Tabla `exclusion_bloqueo` (migración 020). `Privacidad::sqlExcluida()` la cuenta, así que vale en todas las consultas, el GEDCOM y el sitemap.
 - 🔔 `bin/solicitudes.php` y su `--solo-nuevas` avisan de las solicitudes de exclusión (migración 021): cuántas y cuántas piden bloqueo, nunca de quién.
+
+## ♻️ Lo que las pruebas repetían
+
+Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobaciones.
+
+- ♻️ `tests/Support/EnCadaMotor.php`: el proveedor `drivers()`, que estaba copiado en 25 clases.
+- ♻️ `tests/Support/Siembra.php`: `participa()`, la fila de `suceso_participantes` que se escribía a mano 18 veces.
+- ♻️ `tests/Support/ConCarpetaTemporal.php`: la carpeta de trabajo que cuatro clases creaban y borraban cada una.
+- ♻️ `TestDatabases::enArchivo()`: la base SQLite migrada y con datos de ejemplo que armaban por separado `ConPeticiones`, `PruebaDeSitio` y `ServidorDePrueba`.

@@ -541,14 +541,15 @@ SL,"Copyright Act, 2011 (Act No. 8 of 2011)",orphan_works,61b26c4fc4,low,2026-10
 SL,"Copyright Act, 2011 (Act No. 8 of 2011)",fair_use_exceptions,8519817913,medium,2026-10-16
 SL,"Copyright Act, 2011 (Act No. 8 of 2011)",enforcement_body,01c4916953,medium,2026-10-16
 SL,"Copyright Act, 2011 (Act No. 8 of 2011)",treaties_signatory,e9579fe38b,medium,2026-10-16
-SM,Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 63/1997 and 43/1998),law_name,006b228d71,high,2026-10-22
-SM,Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 63/1997 and 43/1998),protection_type,006b228d71,medium,2026-10-22
-SM,Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 63/1997 and 43/1998),term_of_protection,65913b25cc,medium,2026-12-24
-SM,Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 63/1997 and 43/1998),author_rights,006b228d71,medium,2026-11-25
-SM,Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 63/1997 and 43/1998),orphan_works,006b228d71,low,2026-10-22
-SM,Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 63/1997 and 43/1998),registration_required,65913b25cc,low,2026-12-24
-SM,Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 63/1997 and 43/1998),enforcement_body,006b228d71,high,2026-11-25
-SM,Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 63/1997 and 43/1998),treaties_signatory,df3f1053a8,high,2026-10-22
+SM,"Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 5/1996, 63/1997, 43/1998 and 43/2006)",law_name,65e807f005,high,2026-12-24
+SM,"Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 5/1996, 63/1997, 43/1998 and 43/2006)",protection_type,006b228d71,medium,2026-10-22
+SM,"Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 5/1996, 63/1997, 43/1998 and 43/2006)",term_of_protection,1765a1724f,high,2026-12-24
+SM,"Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 5/1996, 63/1997, 43/1998 and 43/2006)",author_rights,65e807f005,high,2026-12-24
+SM,"Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 5/1996, 63/1997, 43/1998 and 43/2006)",registration_required,1765a1724f,high,2026-12-24
+SM,"Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 5/1996, 63/1997, 43/1998 and 43/2006)",enforcement_body,006b228d71,high,2026-11-25
+SM,"Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 5/1996, 63/1997, 43/1998 and 43/2006)",treaties_signatory,df3f1053a8,high,2026-10-22
+SM,"Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 5/1996, 63/1997, 43/1998 and 43/2006)",moral_rights,65e807f005,high,2026-12-24
+SM,"Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 5/1996, 63/1997, 43/1998 and 43/2006)",fair_use_exceptions,1765a1724f,high,2026-12-24
 SN,,moral_rights,6a592f0cd2,medium,2026-10-14
 SN,,orphan_works,6270b4c27d,medium,2026-10-17
 SN,,digital_protection,976ef2460b,high,2026-10-14

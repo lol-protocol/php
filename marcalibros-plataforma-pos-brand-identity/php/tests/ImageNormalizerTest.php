@@ -31,10 +31,8 @@ final class ImageNormalizerTest extends ImageTestCase
         $out = $this->render($this->encode($this->solid(2000, 1200, '336699'), $format));
 
         $this->assertSame(['1x', '2x'], array_keys($out));
-        $small = getimagesizefromstring($out['1x']);
-        $large = getimagesizefromstring($out['2x']);
-        $this->assertSame([1400, 200, IMAGETYPE_JPEG], [$small[0], $small[1], $small[2]]);
-        $this->assertSame([2800, 400, IMAGETYPE_JPEG], [$large[0], $large[1], $large[2]]);
+        $this->assertJpegSize(1400, 200, getimagesizefromstring($out['1x']));
+        $this->assertJpegSize(2800, 400, getimagesizefromstring($out['2x']));
     }
 
     public function testOutputKeepsNoMetadataNorDataAfterTheImage(): void

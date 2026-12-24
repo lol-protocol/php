@@ -3,30 +3,30 @@
     "country_code": "SM",
     "country_name": "San Marino",
     "region": "europe",
-    "law_name": "Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 63/1997 and 43/1998)",
+    "law_name": "Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 5/1996, 63/1997, 43/1998 and 43/2006)",
     "protection_type": "Copyright",
-    "term_of_protection": "Author's life + 50 years (Art. 36; photographs life + 50 years; computer programs 50 years from first disclosure; terms run to end of calendar year)",
-    "author_rights": "Economic rights",
-    "moral_rights": "Not specified",
-    "orphan_works": "Not specified (unconfirmed)",
+    "term_of_protection": "Author's life + 50 years (Art. 36); photographs life + 50 years (Art. 84 as amended in 1998); anonymous, pseudonymous and posthumous works 60 years from first disclosure (Arts. 38-39); audiovisual works and computer programs 50 years from first disclosure (Arts. 40, 42)",
+    "author_rights": "Exclusive right to exploit the work in any form, including reproduction, adaptation, translation, distribution, public communication, online access, exhibition and licensing (Art. 32 as amended in 1998)",
+    "moral_rights": "Disclosure, attribution, integrity, objection to uses harming honour or reputation, not to be named in certain cases, and withdrawal of the work (Art. 28 as amended in 1998)",
+    "orphan_works": "Not specified",
     "digital_protection": "Not specified",
-    "fair_use_exceptions": "Not specified",
-    "registration_required": "No (no registration requirement found; unconfirmed)",
+    "fair_use_exceptions": "Free uses of disclosed works (Art. 98): private family performance, private copying, analysis and short quotation, news reporting of public speeches, parody and caricature, official acts; also court proceedings (Art. 99) and news with source credit (Art. 100)",
+    "registration_required": "No (copyright arises from creation; Arts. 1-2)",
     "enforcement_body": "Commissario della Legge (Law Commissioner) imposes administrative fines per copy and orders confiscation of pirated goods (Law 63/1997, Art. 3)",
     "treaties_signatory": "Berne/WCT/WPPT",
     "treaties_not_party": "",
-    "linked_resources": "https://www.wipo.int/wipolex/en/legislation/details/8234",
-    "notes": "Berne, WCT, WPPT in force 2 Sep 2020 (Council Decrees 69-71). WIPO Lex notes no consolidated text; a copyright reform bill was requested in Jan 2025, status unknown. Term from Commons summary; a Generis explainer says 70 years (not relied on). Commons still gives photographs 30 years from production (Art. 84 of 1991) and anonymous works 60 years; Law 43/1998 reportedly rewrote Art. 84 to life + 50 (WIPO Lex text not opened).",
+    "linked_resources": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17021120.html",
+    "notes": "Read in the online archive of the Great and General Council, which says its texts are not authentic copies: Law 8/1991, and Law 43/1998 (https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17022091.html), whose Art. 5 replaced the 30-year term for photographs in the original Art. 84, still given by Wikimedia Commons; its Art. 3 raised computer programs from 10 to 50 years. Law 63/1997 covers performers and fines; Law 43/2006 lets the fine be reduced. Berne, WCT, WPPT in force 2 Sep 2020 (Council Decrees 69-71). No consolidated text found; a copyright reform bill was requested in Jan 2025, status unknown.",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
-    "confidence": "low",
+    "confidence": "medium",
     "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
-        "url": "https://www.wipo.int/wipolex/en/legislation/details/8234",
+        "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17022091.html",
         "confidence": "high",
-        "checked": "2026-10-22"
+        "checked": "2026-12-24"
       },
       "protection_type": {
         "url": "https://www.wipo.int/wipolex/en/legislation/details/8234",
@@ -34,23 +34,18 @@
         "checked": "2026-10-22"
       },
       "term_of_protection": {
-        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/San_Marino",
-        "confidence": "medium",
+        "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17021120.html",
+        "confidence": "high",
         "checked": "2026-12-24"
       },
       "author_rights": {
-        "url": "https://www.wipo.int/wipolex/en/legislation/details/8234",
-        "confidence": "medium",
-        "checked": "2026-11-25"
-      },
-      "orphan_works": {
-        "url": "https://www.wipo.int/wipolex/en/legislation/details/8234",
-        "confidence": "low",
-        "checked": "2026-10-22"
+        "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17022091.html",
+        "confidence": "high",
+        "checked": "2026-12-24"
       },
       "registration_required": {
-        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/San_Marino",
-        "confidence": "low",
+        "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17021120.html",
+        "confidence": "high",
         "checked": "2026-12-24"
       },
       "enforcement_body": {
@@ -62,9 +57,73 @@
         "url": "https://www.wipo.int/wipolex/en/legislation/details/20020",
         "confidence": "high",
         "checked": "2026-10-22"
+      },
+      "moral_rights": {
+        "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17022091.html",
+        "confidence": "high",
+        "checked": "2026-12-24"
+      },
+      "fair_use_exceptions": {
+        "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17021120.html",
+        "confidence": "high",
+        "checked": "2026-12-24"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "notes",
+        "from": "Berne, WCT, WPPT in force 2 Sep 2020 (Council Decrees 69-71). WIPO Lex notes no consolidated text; a copyright reform bill was requested in Jan 2025, status unknown. Term from Commons summary; a Generis explainer says 70 years (not relied on). Commons still gives photographs 30 years from production (Art. 84 of 1991) and anonymous works 60 years; Law 43/1998 reportedly rewrote Art. 84 to life + 50 (WIPO Lex text not opened).",
+        "to": "Read in the online archive of the Great and General Council, which says its texts are not authentic copies: Law 8/1991, and Law 43/1998 (https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17022091.html), whose Art. 5 replaced the 30-year term for photographs in the original Art. 84, still given by Wikimedia Commons; its Art. 3 raised computer programs from 10 to 50 years. Law 63/1997 covers performers and fines; Law 43/2006 lets the fine be reduced. Berne, WCT, WPPT in force 2 Sep 2020 (Council Decrees 69-71). No consolidated text found; a copyright reform bill was requested in Jan 2025, status unknown."
+      },
+      {
+        "date": "2026-12-24",
+        "field": "linked_resources",
+        "from": "https://www.wipo.int/wipolex/en/legislation/details/8234",
+        "to": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17021120.html"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "registration_required",
+        "from": "No (no registration requirement found; unconfirmed)",
+        "to": "No (copyright arises from creation; Arts. 1-2)"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "fair_use_exceptions",
+        "from": "Not specified",
+        "to": "Free uses of disclosed works (Art. 98): private family performance, private copying, analysis and short quotation, news reporting of public speeches, parody and caricature, official acts; also court proceedings (Art. 99) and news with source credit (Art. 100)"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "orphan_works",
+        "from": "Not specified (unconfirmed)",
+        "to": "Not specified"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "moral_rights",
+        "from": "Not specified",
+        "to": "Disclosure, attribution, integrity, objection to uses harming honour or reputation, not to be named in certain cases, and withdrawal of the work (Art. 28 as amended in 1998)"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "author_rights",
+        "from": "Economic rights",
+        "to": "Exclusive right to exploit the work in any form, including reproduction, adaptation, translation, distribution, public communication, online access, exhibition and licensing (Art. 32 as amended in 1998)"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "term_of_protection",
+        "from": "Author's life + 50 years (Art. 36; photographs life + 50 years; computer programs 50 years from first disclosure; terms run to end of calendar year)",
+        "to": "Author's life + 50 years (Art. 36); photographs life + 50 years (Art. 84 as amended in 1998); anonymous, pseudonymous and posthumous works 60 years from first disclosure (Arts. 38-39); audiovisual works and computer programs 50 years from first disclosure (Arts. 40, 42)"
+      },
+      {
+        "date": "2026-12-24",
+        "field": "law_name",
+        "from": "Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 63/1997 and 43/1998)",
+        "to": "Law No. 8 of 25 January 1991 on copyright (amended by Laws No. 5/1996, 63/1997, 43/1998 and 43/2006)"
+      },
       {
         "date": "2026-12-24",
         "field": "notes",

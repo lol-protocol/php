@@ -16,20 +16,17 @@ use PHPUnit\Framework\TestCase;
  */
 abstract class PruebaDeExclusionRepository extends TestCase
 {
+    use EnCadaMotor;
+
     protected const PERSONA = 1_000_000_001;
     protected const T0 = 1_768_000_000; // 2026-01-09
-
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
 
     protected function sitio(string $driver): Database
     {
         $db = TestDatabases::fresh($driver, 'genealogy');
         $db->execute('INSERT INTO personas (id, nombres, apellidos) VALUES (?, ?, ?)', [self::PERSONA, 'Rosa', 'Excluible']);
         $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'nacimiento', '1850-05-05')", [self::PERSONA - 900_000_000]);
-        $db->execute("INSERT INTO suceso_participantes (suceso_id, persona_id, rol) VALUES (?, ?, 'principal')", [self::PERSONA - 900_000_000, self::PERSONA]);
+        Siembra::participa($db, self::PERSONA - 900_000_000, self::PERSONA);
 
         return $db;
     }

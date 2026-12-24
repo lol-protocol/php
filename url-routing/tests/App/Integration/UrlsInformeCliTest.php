@@ -7,22 +7,17 @@ namespace Tests\App\Integration;
 use App\Support\Rutas\RegistroDeUrls;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\ComandoDePrueba;
+use Tests\Support\ConCarpetaTemporal;
 
 /** bin/urls-informe.php as the owner runs it: a subprocess reading the day files of a folder. */
 class UrlsInformeCliTest extends TestCase
 {
+    use ConCarpetaTemporal;
     use ComandoDePrueba;
-
-    private string $dir;
 
     protected function setUp(): void
     {
-        $this->dir = sys_get_temp_dir() . '/urls-informe-' . getmypid() . '-' . bin2hex(random_bytes(4));
-    }
-
-    protected function tearDown(): void
-    {
-        exec('rm -rf ' . escapeshellarg($this->dir));
+        $this->elegirCarpeta('urls-informe');
     }
 
     /** @return array{0: int, 1: string, 2: string} exit code, stdout, stderr */

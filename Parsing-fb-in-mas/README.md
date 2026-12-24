@@ -183,13 +183,14 @@ perfil de red social no se empareja con registros de fallecidos ni con nada.
 
 ## Cómo agregar una red
 
-Una clase en `src/` que extienda `Analizador` (`red()`, `dominios()` y `extraer()`),
+Una clase en `src/` que extienda `Analizador` (las constantes `RED` y `DOMINIOS`, y `extraer()`),
 registrada en `Detector::analizadores()` y en `src/cargar.php`, con su muestra en
 `pruebas/muestras/` y sus comprobaciones en `pruebas/temas/redes.php`. Cualquier otra que
 ponga Open Graph (Pleroma, Misskey…) se hace igual que `Twitter.php`; Mastodon, que no tiene un dominio fijo,
 se reconoce por la forma del título (`Mastodon::reconoce()`).
 
-Tres ganchos opcionales, que por defecto no hacen nada: `reservados()` (primeros tramos de la ruta que no son un
-usuario, como `home` o `p`), `patronesDePublicacion()` (expresiones contra la ruta que dicen que la página es una
-publicación: su texto no se guarda) y `dominiosDePublicacion()` (dominios donde toda página lo es, como `youtu.be`).
-`nombreYUsuario()` y `usuarioConArroba()` de `Analizador` resuelven los títulos «Nombre (@usuario)».
+Tres constantes opcionales, vacías por defecto: `RESERVADOS` (primeros tramos de la ruta que no son un
+usuario, como `home` o `p`), `PUBLICACIONES` (expresiones contra la ruta que dicen que la página es una
+publicación: su texto no se guarda) y `DOMINIOS_DE_PUBLICACION` (dominios donde toda página lo es, como `youtu.be`).
+`nombreYUsuario()` (en `src/Analizador/Campos.php`) resuelve los títulos «Nombre (@usuario)», y `usuarioConArroba()` y
+`deLaDireccion()` (en `src/Analizador/Direccion.php`) sacan el usuario de la dirección.
