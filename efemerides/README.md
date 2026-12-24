@@ -8,9 +8,10 @@ Dónde estaban el Sol, la Luna y los siete planetas (de Mercurio a Neptuno) en u
 - **El calendario lo elige quien la usa, en cada fecha:** juliano o gregoriano, con conversión entre los dos, y con la opción de «el año empezaba el 25 de marzo» (estilo antiguo) para los documentos ingleses de antes de 1752.
 - **Avisa cuando un signo es dudoso:** si un astro está más cerca del límite de su signo que la incertidumbre del cálculo, lo marca (`dudoso`) y dice qué signo hay al otro lado.
 - **Dice qué hay alrededor de la fecha:** qué planetas retroceden (retrógrados), las lunas nuevas y llenas más cercanas, los solsticios y equinoccios del año y los ángulos entre astros, solo como geometría.
+- **Salida y puesta del Sol**, si se escriben las coordenadas del lugar. Solo en JavaScript: el lugar tampoco sale del navegador.
 - **Enlaza con [`astros-3d/`](../astros-3d/README.md).** El nombre de cada astro abre su ficha en 3D en otra pestaña. El enlace no lleva la fecha, y es relativo: las dos carpetas van una al lado de la otra, en el disco y en el servidor.
 - **La fecha no sale del navegador.** El cálculo en JavaScript corre en la máquina de quien lo abre, sin red y sin guardar nada, así que sirve también para personas vivas.
-- JS y PHP, con **las mismas respuestas**: JS es la fuente de verdad, genera `datos/generado/vectores.json` y el port a PHP lo repite.
+- JS y PHP, con **las mismas respuestas** (menos `salidaYPuesta`, que solo está en JS): JS es la fuente de verdad, genera `datos/generado/vectores.json` y el port a PHP lo repite.
 
 ## Manifiesto: qué es cada archivo
 
@@ -22,18 +23,20 @@ Por dónde empezar (cada carpeta tiene una sola clase de cosas: datos fijos, dat
 efemerides/
 ├── index.html, css/pagina.css   la página de demostración (solo marcado y estilos)
 ├── datos/
-│   ├── estatico/                lo que se edita o se captura: modelo.json (la fuente de verdad), referencia-horizons.json y referencia-sucesos.json
+│   ├── estatico/                lo que se edita o se captura: modelo.json (la fuente de verdad), referencia-horizons.json, referencia-sucesos.json y
+│   │                            referencia-salidas.json
 │   └── generado/                lo que escribe herramientas/generar.js: modelo.js (la copia del modelo para el navegador) y vectores.json
 ├── js/
 │   ├── efemerides.js            la fachada del cálculo (el objeto Efemerides)
 │   ├── nucleo/                  el cálculo, un módulo por tema: constantes, calendario, tiempo, planetas, luna, zodiaco,
 │   │                            estilo-antiguo, posiciones, posiciones-de-una-fecha, movimiento, lunas-cercanas, estaciones,
-│   │                            busqueda y angulos
+│   │                            busqueda, angulos y salida-puesta
 │   ├── pagina.js, pagina/       la lógica de la página sin DOM (leer, validar, calcular, redactar)
 │   └── interfaz.js, interfaz/   lo único que toca el DOM
 ├── php/src/                     el port a PHP: Efemerides.php (fachada) y Nucleo/ (una clase por módulo de js/nucleo/)
 ├── php/pruebas/                 las pruebas del port: ejecutar.php, ayudas.php y casos/
-├── herramientas/                generar.js (con generar/), horizontes.py, sucesos-horizons.py y tablas-jpl.py
+├── herramientas/                generar.js (con generar/), horizontes.py, sucesos-horizons.py,
+│                                salidas-horizons.py y tablas-jpl.py
 └── pruebas/                     js/ (node --test), navegador/ (Chromium) y herramientas/ (Python)
 ```
 
@@ -81,6 +84,9 @@ E.movimientos(jd).mercurio;                                     // { velocidad: 
 E.lunasCercanas(jd).llena.siguiente;                            // { jd: 2460542.2…, margen_horas: 0.13… }
 E.estacionesDelAnio(2024, 'gregoriano')[0];                     // { id: 'equinoccio_marzo', jd: 2460389.6…, margen_horas: 0.75… }
 E.angulosEntreAstros(E.longitudes(jd), 5)[0];                   // { astros: ['sol', 'luna'], angulo: 'trigono', separacion: 123.6…, diferencia: 3.6… }
+
+// Salida y puesta del Sol en el día que empieza en ese día juliano (UT): latitud norte y longitud este, positivas. Solo en JS.
+E.salidaYPuesta(E.diaJuliano(2024, 3, 20, 'gregoriano') + 5 / 24, 0, -75);   // { salida: 2460389.96…, puesta: 2460390.46…, estado: 'normal' }
 ```
 
 Otras funciones: `validarFecha`, `diaJuliano`, `fechaDeDiaJuliano`, `longitudes(jdUT)`, `posiciones(jdUT, sistema)`, `signoDeLongitud(longitud, sistema, jdUT)`, `faseLunar`, `deltaT`, `ayanamsa`, `incertidumbre(cuerpo, jd)`, `margenDeSigno(longitud)`, `anioDeEstiloAntiguo(anio, mes, dia)` y `dobleFecha(anio, mes, dia)`. Las fechas que no existen en su calendario (el 29 de febrero de 1900 no existe en el gregoriano, sí en el juliano) y las que caen fuera del rango lanzan `RangeError`. **Con el zodiaco sideral, `signoDeLongitud` exige `jdUT`** (la ayanamsa crece unos 50″ al año: sin la fecha daría un signo equivocado sin avisar) y lanza `TypeError` si falta; en PHP, `InvalidArgumentException`. `anioDesdeMarzo` solo vale con el calendario juliano. Las funciones de bajo nivel (`diaJuliano`, `fechaDeDiaJuliano`, `deltaT`, `ayanamsa`, `faseLunar`, `margenDeSigno`, `incertidumbre`) lanzan `TypeError` ante algo que no es un número finito (o un entero, en el año y el mes) en vez de devolver `NaN`.
@@ -141,6 +147,7 @@ Los sucesos se midieron aparte, contra las fechas que salen de las longitudes de
 | Cambio de sentido de un planeta | 140 | 0,43 días (Urano) |
 | Luna nueva o llena | 99 | 0,02 h en 2024; 0,21 h en 469 a. C. |
 | Solsticio o equinoccio | 16 | 0,31 h |
+| Salida o puesta del Sol (7 lugares y 6 días, de 45 a. C. a 2024; `referencia-salidas.json`) | 68 | 0,1 minutos |
 
 Por eso un planeta que cambia de sentido en un día o menos sale como `estacionario` («casi detenido»), y cada luna y cada estación traen `margen_horas`, que sale de la incertidumbre declarada. Una prueba exige que los sucesos de Horizons caigan dentro.
 
@@ -156,6 +163,7 @@ Por eso un planeta que cambia de sentido en un día o menos sale como `estaciona
 - **Saltos entre las tablas del JPL** (1800 y 2050): hasta 0,6° en los planetas lentos al cruzar el límite. Es el costo de usar la tabla mejor para cada tramo; una prueba lo acota.
 - **No hay aberración, nutación ni tiempo de luz** (menos de 0,01° juntos, para los signos no cuenta).
 - **Un año juliano puede tener tres o cinco solsticios y equinoccios.** Ese calendario se atrasa respecto al Sol y, muy de vez en cuando, un solsticio pasa de diciembre a enero (53 años de los 6001). `estacionesDelAnio` devuelve los que haya.
+- **La salida y la puesta del Sol son para un horizonte llano a nivel del mar**, con una refracción media (el centro del Sol a −0,833°). Las montañas, la altura y el tiempo que haga las mueven unos minutos, y más cerca de los polos. Cerca de ellos puede no haber salida o puesta: `estado` dice si es día o noche polar. La hora sale con la diferencia con UT que se escribe; si no cuadra con la longitud, la página avisa.
 - **Los ángulos se miden sobre la eclíptica** (la diferencia de longitudes), no por el cielo: no cuentan la latitud, que en la Luna llega a 5°. Una pareja sale si está a 5° o menos de 0°, 60°, 90°, 120° o 180°; el segundo argumento cambia esa tolerancia.
 - **Fuera de 3000 a. C. a 3000 d. C. no hay datos:** las funciones lanzan en vez de devolver un número sin garantía. El primer año admitido es el 3001 a. C. (año astronómico −3000) y el último, el 3000 d. C., enteros y en los dos calendarios, con cualquier hora y huso.
 
@@ -180,6 +188,7 @@ La CI corre todo: JS en Node 22, el script de las tablas, la página en Chromium
 
 - `python3 -I herramientas/horizontes.py` rehace la referencia de Horizons (`datos/estatico/referencia-horizons.json`): las mismas 157 fechas (salen de una semilla fija), leídas como TT y como UT.
 - `python3 -I herramientas/sucesos-horizons.py` rehace `datos/estatico/referencia-sucesos.json` (cambios de sentido, lunas y estaciones).
+- `python3 -I herramientas/salidas-horizons.py` rehace `datos/estatico/referencia-salidas.json` (la salida y la puesta del Sol en lugares de coordenadas redondas).
 - `python3 -I herramientas/tablas-jpl.py [--comprobar]` saca las Tablas 1, 2a y 2b de la página del JPL y reescribe `tabla1` y `tabla2` de `datos/estatico/modelo.json` sin tocar lo demás; con `--comprobar` solo dice si coinciden (sale con 1 si no). Después, `node herramientas/generar.js`. La CI lo prueba sin red, con una página armada desde el propio modelo (`pruebas/herramientas/test_tablas_jpl.py`).
 
 La página (`index.html`) se prueba en Chromium con Playwright y axe-core (`pruebas/navegador/pagina.js`, con un escenario por archivo en `escenarios/`): que calcule, que aparezca la casilla del estilo antiguo solo cuando toca, los avisos de cúspide, los mensajes de error, que no haga ninguna petición ni guarde nada (ni `localStorage`, ni cookies), que la consola quede limpia, y cero violaciones de axe-core en claro y oscuro, a 1200 y a 320 px, sin desborde.

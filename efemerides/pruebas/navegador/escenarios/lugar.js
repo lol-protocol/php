@@ -1,0 +1,25 @@
+'use strict';
+
+// El lugar opcional: la salida y la puesta del Sol, y que las coordenadas no acaben en la dirección ni guardadas.
+
+const assert = require('node:assert/strict');
+
+/**
+ * @param {{ pagina: object, paso: Function, llenar: Function }} c
+ */
+module.exports = async function lugar({ pagina, paso, llenar }) {
+  paso('con latitud y longitud, sale la hora del Sol; sin ellas, la línea se esconde');
+  const direccion = pagina.url();
+  await llenar(pagina, { dia: 20, mes: 3, anio: 2024, era: 'dC', calendario: 'gregoriano', hora: '', zona: -5, latitud: 0, longitud: -75 });
+  await pagina.click('button[type=submit]');
+  assert.equal(await pagina.textContent('#sol'), 'Ese día el Sol sale a las 6:04 y se pone a las 18:11.');
+  assert.equal(pagina.url(), direccion);
+
+  await llenar(pagina, { longitud: '' });
+  await pagina.click('button[type=submit]');
+  assert.match(await pagina.textContent('#error'), /hacen falta la latitud y la longitud/);
+
+  await llenar(pagina, { latitud: '', zona: 0 });
+  await pagina.click('button[type=submit]');
+  assert.equal(await pagina.isHidden('#sol'), true);
+};

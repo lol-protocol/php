@@ -25,6 +25,7 @@ const calculoCorriente = require('./escenarios/calculo-corriente.js');
 const estiloAntiguo = require('./escenarios/estilo-antiguo.js');
 const cuspidesYZodiacos = require('./escenarios/cuspides-y-zodiacos.js');
 const cielo = require('./escenarios/cielo.js');
+const lugar = require('./escenarios/lugar.js');
 const erroresYPrivacidad = require('./escenarios/errores-y-privacidad.js');
 const accesibilidad = require('./escenarios/accesibilidad.js');
 
@@ -40,6 +41,7 @@ async function principal() {
   await estiloAntiguo(ayudas);
   await cuspidesYZodiacos(ayudas);
   await cielo(ayudas);
+  await lugar(ayudas);
   await erroresYPrivacidad({ ...ayudas, peticiones, errores });
   await contexto.close();
 

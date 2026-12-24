@@ -3,17 +3,16 @@
   if (typeof module === 'object' && module.exports) {
     module.exports = fabrica(
       require('../efemerides.js'), require('./textos.js'), require('./formato.js'),
-      require('./leer-fecha.js'), require('./avisos-de-calendario.js'), require('./cielo.js')
+      require('./leer-fecha.js'), require('./avisos-de-calendario.js'), require('./cielo.js'),
+      require('./lugar.js')
     );
   } else {
     raiz.EfemeridesPaginaModulos = raiz.EfemeridesPaginaModulos || {};
     var m = raiz.EfemeridesPaginaModulos;
-    m.calcular = fabrica(raiz.Efemerides, m.textos, m.formato, m.leerFecha, m.avisosDeCalendario, m.cielo);
+    m.calcular = fabrica(raiz.Efemerides, m.textos, m.formato, m.leerFecha, m.avisosDeCalendario, m.cielo, m.lugar);
   }
-}(typeof self !== 'undefined' ? self : this, function (E, TEXTOS, F, LEER, AVISOS, CIELO) {
+}(typeof self !== 'undefined' ? self : this, function (E, TEXTOS, F, LEER, AVISOS, CIELO, LUGAR) {
   'use strict';
-
-  function estaVacio(valor) { return valor === undefined || valor === null || String(valor).trim() === ''; }
 
   /** Lo que la página pone en la hora o en la zona cuando hay algo escrito que no es un número: nunca se toma por «vacío». */
   var ILEGIBLE = 'ilegible';
@@ -23,11 +22,11 @@
    * RangeError, con un mensaje para mostrar, si la hora o la zona no son un número o se salen de su rango.
    */
   function leerOpciones(valores, anioDesdeMarzo) {
-    var hora = estaVacio(valores.hora) ? undefined : Number(valores.hora);
+    var hora = F.estaVacio(valores.hora) ? undefined : Number(valores.hora);
     if (hora !== undefined && !(hora >= 0 && hora < 24)) {
       throw new RangeError('Escribe la hora como un número de 0 a 23,99, con los minutos en decimales (las 14:30 son 14,5), o déjala vacía.');
     }
-    var zona = estaVacio(valores.zona) ? 0 : Number(valores.zona);
+    var zona = F.estaVacio(valores.zona) ? 0 : Number(valores.zona);
     if (!(zona >= -14 && zona <= 14)) {
       throw new RangeError('Escribe la diferencia con UT como un número de horas entre -14 y 14 (en Colombia, -5).');
     }
@@ -105,6 +104,7 @@
     var anioDesdeMarzo = !!valores.estiloAntiguo && AVISOS.estiloAntiguoDisponible(valores);
     comprobarQueExiste(fecha, anioDesdeMarzo);
     var opciones = leerOpciones(valores, anioDesdeMarzo);
+    var lugar = LUGAR.leerLugar(valores);
     var resultado = E.posicionesDeUnaFecha(fecha.anio, fecha.mes, fecha.dia, fecha.calendario, opciones);
     var dobleFecha = AVISOS.enEpocaDeEstiloAntiguo(fecha) ? E.dobleFecha(fecha.anio, fecha.mes, fecha.dia) : null;
     return {
@@ -112,6 +112,7 @@
       equivalente: equivalenteDe(fecha, anioDesdeMarzo, resultado, dobleFecha),
       filas: filasDe(resultado),
       luna: textoDeLaLuna(resultado),
+      sol: LUGAR.textoDelSol(lugar, resultado.fecha_calculada, opciones.zona),
       cielo: CIELO.cieloDe(resultado, opciones.zona),
       estiloAntiguo: anioDesdeMarzo,
       dobleFecha: dobleFecha,

@@ -15,6 +15,12 @@
   /** El nombre de un signo sin su símbolo. */
   function nombreSinSimbolo(id) { return TEXTOS.SIGNOS[id].replace(/^\S+ /, ''); }
 
+  /** ¿Es un campo sin escribir? */
+  function estaVacio(valor) { return valor === undefined || valor === null || String(valor).trim() === ''; }
+
+  /** Un número de horas con su signo y coma decimal: «−5», «+5,5», «0». */
+  function conSigno(horas) { return (horas > 0 ? '+' : horas < 0 ? '−' : '') + String(Math.abs(horas)).replace('.', ','); }
+
   function grados(x) { return x.toFixed(2).replace('.', ',') + '°'; }
 
   /**
@@ -31,5 +37,8 @@
     return fecha.dia + ' de ' + TEXTOS.MESES[fecha.mes - 1] + ' de ' + (fecha.anio > 0 ? fecha.anio + ' d. C.' : (1 - fecha.anio) + ' a. C.');
   }
 
-  return { nombresDeSignos: nombresDeSignos, nombreSinSimbolo: nombreSinSimbolo, grados: grados, gradosHasta: gradosHasta, fechaTexto: fechaTexto };
+  return {
+    estaVacio: estaVacio, conSigno: conSigno, nombresDeSignos: nombresDeSignos, nombreSinSimbolo: nombreSinSimbolo,
+    grados: grados, gradosHasta: gradosHasta, fechaTexto: fechaTexto
+  };
 }));

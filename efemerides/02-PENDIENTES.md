@@ -6,7 +6,6 @@
 
 ## 🟡 Media
 
-- Salida y puesta del Sol, con las coordenadas que escriba la persona. Se calcula solo en el navegador, sin guardar ni enviar nada (pedido el 24 dic 2026).
 - Nombres de los astros en 30 idiomas, con los de `astros-3d/datos/estatico/nombres.json` (pedido el 24 dic 2026; sin revisión nativa, y se dice).
 
 ## 🟢 Baja

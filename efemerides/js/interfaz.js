@@ -26,7 +26,8 @@
   function valores() {
     return {
       anio: $('anio').value, mes: $('mes').value, dia: $('dia').value, era: $('era').value, calendario: $('calendario').value,
-      hora: escritoEn('hora'), zona: escritoEn('zona'), sistema: $('sistema').value, estiloAntiguo: $('estilo-antiguo').checked
+      hora: escritoEn('hora'), zona: escritoEn('zona'), sistema: $('sistema').value,
+      latitud: escritoEn('latitud'), longitud: escritoEn('longitud'), estiloAntiguo: $('estilo-antiguo').checked
     };
   }
 
@@ -86,6 +87,8 @@
       cuerpos.appendChild(fila);
     });
     $('luna').textContent = r.luna;
+    $('sol').textContent = r.sol;
+    $('sol').hidden = !r.sol;
     CIELO.pintar(r.cielo);
     $('resultado').hidden = false;
   }

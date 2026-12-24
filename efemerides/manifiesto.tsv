@@ -1,11 +1,12 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 00-CONTEXTO_IA.md	Contexto para otra IA: stack, arquitectura, decisiones que no se cambian y comandos.	40	29	Markdown			no	no		n/a	📄
-00-LEEME.md	Guía rápida con emojis: abrir la página en Windows, probar que todo funciona y el paso (faltante) de subirla al VPS.	41	26	Markdown			no	no	☀️🌙📂🖱📅🔒🧪🌐📚	n/a	📄🔣
-02-PENDIENTES.md	Lo que queda por hacer, por prioridad: despliegue, integración con astros-3d y ampliaciones.	19	11	Markdown			no	no	🔴🟡🟢✅	n/a	📄🔣
-README.md	Qué es el módulo, cómo se usa en JS y en PHP, privacidad (viva o fallecida), cómo se calcula, la exactitud medida contra Horizons y la incertidumbre declarada, los límites y las decisiones.	194	145	Markdown			no	no	⚠	n/a	📄🔣
+00-LEEME.md	Guía rápida con emojis: abrir la página en Windows, probar que todo funciona y publicarla en el VPS.	41	26	Markdown			no	no	☀️🌙📂🖱📅🔒🧪🌐📚	n/a	📄🔣
+02-PENDIENTES.md	Lo que queda por hacer, por prioridad: despliegue, integración con astros-3d y ampliaciones.	18	10	Markdown			no	no	🔴🟡🟢✅	n/a	📄🔣
+README.md	Qué es el módulo, cómo se usa en JS y en PHP, privacidad (viva o fallecida), cómo se calcula, la exactitud medida contra Horizons y la incertidumbre declarada, los límites y las decisiones.	203	153	Markdown			no	no	⚠	n/a	📄🔣
 css/pagina.css	Los estilos de index.html, con sus colores como variables y el modo oscuro.	75	74	CSS		100	sí	no		sí	💬🧪
 datos/estatico/modelo.json	Fuente de verdad del cálculo: las tablas 1, 2a y 2b del JPL, los 32 términos de la Luna, sus constantes, la ayanamsa, la precesión y la incertidumbre declarada por cuerpo y tramo.	847	847	JSON			no	no		n/a	📄
 datos/estatico/referencia-horizons.json	Longitudes de JPL Horizons en 157 fechas y 9 cuerpos, leídas como TT y como UT: la referencia independiente con la que se mide la exactitud (la baja herramientas/horizontes.py).	3029	3029	JSON			no	no		n/a	📄
+datos/estatico/referencia-salidas.json	Salida y puesta del Sol en siete lugares y seis días, sacadas de JPL Horizons; la usa pruebas/js/salida-puesta.test.js.	299	299	JSON			no	no		n/a	📄
 datos/estatico/referencia-sucesos.json	Fechas de cambios de sentido, lunas y estaciones sacadas de JPL Horizons, en cuatro épocas; la usa pruebas/js/cielo.test.js.	1169	1169	JSON			no	no		n/a	📄
 datos/generado/modelo.js	Copia de modelo.json para el navegador, que abre index.html sin servidor y no puede leer el JSON con fetch (la escribe herramientas/generar.js).	7	6	JavaScript		90	sí	no		sí	💬🧪📏
 datos/generado/vectores.json	Respuestas de JS (fechas, conversiones, posiciones con su margen de cúspide, días con y sin hora, estilo antiguo e incertidumbres) que el port a PHP tiene que repetir (las escribe herramientas/generar.js).	6985	6985	JSON			no	no		n/a	📄
@@ -20,11 +21,12 @@ herramientas/generar/vectores/incertidumbres.js	Incertidumbre declarada por cuer
 herramientas/generar/vectores/index.js	Junta los vectores de cada tema en el orden con que se escribe datos/generado/vectores.json.	32	25	JavaScript		90	sí	no		sí	💬🧪📏
 herramientas/generar/vectores/posiciones.js	Los vectores de posiciones en 18 instantes y los dos zodiacos, con los números redondeados.	43	37	JavaScript		100	sí	no		sí	💬🧪
 herramientas/horizontes.py	Baja de JPL Horizons la referencia de exactitud, en TT y en UT; las fechas salen de una semilla fija.	77	60	Python		75	sí	no		no	💬
+herramientas/salidas-horizons.py	Baja de JPL Horizons la salida y la puesta del Sol en varios lugares: la referencia de js/nucleo/salida-puesta.js.	53	43	Python		75	sí	no		no	💬
 herramientas/sucesos-horizons.py	Baja de JPL Horizons las fechas de referencia de lo que js/nucleo/ busca: cambios de sentido, lunas y estaciones.	72	55	Python		75	sí	no		no	💬
 herramientas/tablas-jpl.py	Saca las Tablas 1, 2a y 2b de la página del JPL y reescribe tabla1 y tabla2 de datos/estatico/modelo.json (o con --comprobar, dice si coinciden).	123	99	Python		100	sí	no		sí	💬🧪
-index.html	Página de demostración: fecha, calendario, estilo antiguo, hora y zodiaco; muestra signo, grado, aviso de cúspide y fase de cada astro, todo en el navegador y sin red. Solo pinta: la lógica está en js/pagina.js.	113	108	HTML		65	no	no		sí	🧪📏
-js/efemerides.js	La fachada del cálculo: junta en el objeto Efemerides lo que calculan los módulos de js/nucleo/.	84	56	JavaScript		100	sí	no		sí	💬🧪
-js/interfaz.js	Lo único que toca el DOM de index.html: llena el formulario, pinta lo que devuelve js/pagina.js y muestra los errores.	104	89	JavaScript		65	sí	no	⚠	no	💬🔣
+index.html	Página de demostración: fecha, calendario, estilo antiguo, hora y zodiaco; muestra signo, grado, aviso de cúspide y fase de cada astro, todo en el navegador y sin red. Solo pinta: la lógica está en js/pagina.js.	124	119	HTML		65	no	no		sí	🧪📏
+js/efemerides.js	La fachada del cálculo: junta en el objeto Efemerides lo que calculan los módulos de js/nucleo/.	87	58	JavaScript		100	sí	no		sí	💬🧪
+js/interfaz.js	Lo único que toca el DOM de index.html: llena el formulario, pinta lo que devuelve js/pagina.js y muestra los errores.	107	92	JavaScript		65	sí	no	⚠	no	💬🔣
 js/interfaz/cielo.js	Pinta las listas de lunas, solsticios y equinoccios, y ángulos. Los textos ya vienen redactados de js/pagina/cielo.js.	26	22	JavaScript		90	sí	no		sí	💬🧪📏
 js/nucleo/angulos.js	Los ángulos entre dos cuerpos vistos desde la Tierra, medidos sobre la eclíptica (la diferencia de longitudes). Es geometría: no	49	35	JavaScript		100	sí	no		sí	💬🧪
 js/nucleo/busqueda.js	Busca el instante en que un ángulo que siempre crece llega a un valor: la usan las lunas (elongación) y las estaciones (Sol).	33	24	JavaScript		65	sí	no		no	💬📏
@@ -39,15 +41,17 @@ js/nucleo/movimiento.js	El movimiento de cada cuerpo en longitud: su velocidad y
 js/nucleo/planetas.js	El Sol y los siete planetas: elementos keplerianos aproximados del JPL (Standish y Williams), la Tabla 1 entre 1800 y 2050 y la	96	73	JavaScript		100	sí	no		sí	💬🧪
 js/nucleo/posiciones-de-una-fecha.js	Las posiciones de una fecha de calendario (no de un día juliano): valida la fecha y las opciones, la pasa a día juliano y	76	52	JavaScript		75	sí	no		no	💬
 js/nucleo/posiciones.js	Las posiciones de los cuerpos en un instante: las longitudes de todos, su signo y grado, el margen al límite del signo, la fase	76	53	JavaScript		100	sí	no		sí	💬🧪
+js/nucleo/salida-puesta.js	La salida y la puesta del Sol en un lugar. Solo está en JS, sin port a PHP: el lugar de una persona se queda en su navegador.	78	57	JavaScript		75	sí	no		no	💬
 js/nucleo/tiempo.js	Escalas de tiempo: el año con decimales de un día juliano y ΔT (la diferencia entre el tiempo terrestre y el universal).	33	22	JavaScript		90	sí	no		sí	💬🧪📏
 js/nucleo/validacion.js	Las comprobaciones de entrada del núcleo. Todas lanzan TypeError si el tipo no es el esperado y RangeError si el valor	68	52	JavaScript		75	sí	no		no	💬
 js/nucleo/zodiaco.js	El zodiaco: el signo de una longitud (tropical, o sideral con la ayanamsa de Lahiri), qué tan cerca está del límite de su signo	83	57	JavaScript		100	sí	no		sí	💬🧪
 js/pagina.js	La lógica de index.html sin DOM: lee y valida lo que escribió la persona, calcula y redacta títulos, avisos de cúspide y de calendario, y la casilla del estilo antiguo; se prueba en Node.	37	27	JavaScript		90	sí	no		sí	💬🧪📏
 js/pagina/avisos-de-calendario.js	Lo que la página avisa sobre el calendario elegido: la nota de la reforma de 1582 y cuándo ofrecer el estilo antiguo.	59	43	JavaScript		75	sí	no		no	💬
-js/pagina/calcular.js	Calcula las posiciones para lo que escribió la persona y redacta el resultado: título, equivalencias, una fila por astro y la Luna.	123	97	JavaScript		100	sí	no		sí	💬🧪
+js/pagina/calcular.js	Calcula las posiciones para lo que escribió la persona y redacta el resultado: título, equivalencias, una fila por astro y la Luna.	124	99	JavaScript		100	sí	no		sí	💬🧪
 js/pagina/cielo.js	Redacta lo que rodea a la fecha: las lunas nuevas y llenas cercanas, los solsticios y equinoccios del año y los ángulos.	62	50	JavaScript		100	sí	no		sí	💬🧪
-js/pagina/formato.js	Cómo se escriben los grados, los signos y las fechas en la página.	35	21	JavaScript		55	sí	no	♑♒	no	💬📏🔣
+js/pagina/formato.js	Cómo se escriben los grados, las horas, los signos y las fechas en la página.	44	26	JavaScript		55	sí	no	♑♒	no	💬📏🔣
 js/pagina/leer-fecha.js	Lee la fecha como la entrega el formulario (texto) y la valida. Los mensajes de error están escritos para mostrarse a la	41	30	JavaScript		75	sí	no		no	💬
+js/pagina/lugar.js	El lugar que escribe la persona (opcional) y la salida y la puesta del Sol allí. El lugar no se guarda ni se envía.	61	48	JavaScript		100	sí	no		sí	💬🧪
 js/pagina/textos.js	Los nombres que muestra la página: meses, signos (con su símbolo), astros, fases de la Luna, movimientos, estaciones y ángulos.	35	33	JavaScript		65	sí	no	♈♉♊♋♌♍♎♏♐♑♒♓	no	💬🔣
 php/phpstan.neon.dist	Configuración de PHPStan para el port a PHP: nivel 8 sobre src y pruebas.	7	7	Otro			no	no		n/a	📄
 php/pruebas/ayudas.php	Lo que comparten las pruebas del port: contar comprobaciones, anotar fallos y leer JSON.	82	60	PHP		100	sí	no		es prueba	💬🧪
@@ -91,6 +95,7 @@ pruebas/js/pagina-calcular.test.js	La lógica de index.html (js/pagina.js) sin n
 pruebas/js/pagina-cielo.test.js	Lo que la página redacta alrededor de la fecha (js/pagina/cielo.js): lunas, estaciones, ángulos y el movimiento de cada fila.	57	45	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/js/pagina-fecha.test.js	La lógica de index.html (js/pagina.js) sin navegador, la entrada: leer y validar la fecha, la nota del calendario, la casilla del estilo antiguo y cómo se escri	82	70	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/js/posiciones-de-una-fecha.test.js	Posiciones de una fecha de calendario: con y sin hora, zona horaria, signos del día y entradas inválidas.	77	66	JavaScript		100	sí	no		es prueba	💬🧪
+pruebas/js/salida-puesta.test.js	La salida y la puesta del Sol: el cálculo contra JPL Horizons (datos/estatico/referencia-salidas.json) y lo que la página dice.	51	43	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/js/validacion.test.js	Validación de entradas: lo que no es un número finito, el 360 exacto y los argumentos de bajo nivel.	42	37	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/js/zodiaco.test.js	El zodiaco: signo de una longitud (tropical y sideral), fases de la Luna y margen al límite del signo.	88	77	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/navegador/ayudas.js	Lo que comparten los escenarios de la página en Chromium: abrirla vigilando errores y peticiones, llenar campos y leer la tabla.	37	25	JavaScript		90	sí	no		es prueba	💬🧪📏
@@ -100,4 +105,5 @@ pruebas/navegador/escenarios/cielo.js	Lo que rodea a la fecha: planetas retrógr
 pruebas/navegador/escenarios/cuspides-y-zodiacos.js	Mercurio con dos signos en un día, el aviso de cúspide (con texto, no solo color) y el zodiaco sideral.	28	19	JavaScript		80	sí	no	♑♒⚠♓	es prueba	💬🧪📏🔣
 pruebas/navegador/escenarios/errores-y-privacidad.js	Los errores (con role=alert, que esconden el resultado) y que nada salga de la máquina: sin peticiones, sin consola con errores y sin guardar nada.	41	32	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/navegador/escenarios/estilo-antiguo.js	La casilla del estilo antiguo: cuándo aparece, la doble fecha, el año calculado y la casilla marcada que ya no corresponde.	43	33	JavaScript		100	sí	no		es prueba	💬🧪
-pruebas/navegador/pagina.js	Corre en Chromium, con Playwright y axe-core, los escenarios de pruebas/navegador/escenarios/ sobre index.html.	55	38	JavaScript		100	sí	no		es prueba	💬🧪
+pruebas/navegador/escenarios/lugar.js	El lugar opcional: la salida y la puesta del Sol, y que las coordenadas no acaben en la dirección ni guardadas.	25	16	JavaScript		90	sí	no		es prueba	💬🧪📏
+pruebas/navegador/pagina.js	Corre en Chromium, con Playwright y axe-core, los escenarios de pruebas/navegador/escenarios/ sobre index.html.	57	40	JavaScript		100	sí	no		es prueba	💬🧪
