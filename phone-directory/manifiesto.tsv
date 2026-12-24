@@ -4,7 +4,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	54	48	Markdown			no	no		n/a	📄
 00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	197	161	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	204	167	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	60	48	Markdown			no	no	📋🔴🟠🧹🟡✅	n/a	📄🔣
 README.md	Phone Directory Parser for Genealogical Records	614	462	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	97	75	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -65,7 +65,8 @@ src/PhoneDirectory/Cli/Formatter.php	Cómo se imprime lo que encuentra el CLI.	4
 src/PhoneDirectory/Cli/Help.php	El texto de `phonedir help`.	78	66	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Cli/ImportCommand.php	phonedir import <archivo>: lee una guía de texto y la guarda.	56	42	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/LinkCommand.php	phonedir link: propone qué entradas de distintas ediciones son la misma persona.	58	44	PHP	PHP >=8.1	75	sí	no		no	💬
-src/PhoneDirectory/Cli/Options.php	Lo que el usuario escribió después del comando: argumentos sueltos y opciones (--clave=valor o --bandera).	126	85	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/Cli/OptionReaders.php	Lo que se lee de las opciones ya separadas: un texto, un entero, la conexión y la vista de privacidad. Lo usa	69	45	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/Cli/Options.php	Lo que el usuario escribió después del comando: argumentos sueltos y opciones (--clave=valor o --bandera).	69	45	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/PublishableCommand.php	phonedir publishable: anota, o quita, que una empresa con un nombre de pila en su nombre no es el nombre de una	41	26	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Cli/SearchCommand.php	phonedir search: busca personas y empresas por nombre, calle, teléfono o apellido por sonido.	59	49	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/StatsCommand.php	phonedir stats: cuántas personas y empresas hay.	19	13	PHP	PHP >=8.1	65	sí	no		no	💬📏
@@ -113,6 +114,7 @@ src/PhoneDirectory/GivenNameLists.php	Las listas de GivenNames: nombres de pila 
 src/PhoneDirectory/GivenNames.php	Common given names in the six languages the parser reads, to tell a business named after a person	67	32	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/JuridicalEntityDatabaseInterface.php	The database of businesses. The calls every directory database has (connect, insertBatch,	43	10	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/JuridicalEntityPDODatabase.php	Este nombre sigue funcionando como alias para no romper a quien lo use; usa el nuevo.	13	3	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
+src/PhoneDirectory/LinkScoring.php	Cómo RecordLinker puntúa a dos entradas de directorios distintos: la comparación que suma los pesos de cada	69	49	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/LinkText.php	El texto como lo compara RecordLinker: sin tildes, mayúsculas ni signos, y la calle con sus abreviaturas.	30	21	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Manager/FileImport.php	Importar un archivo de directorio: se lee y se guarda por lotes, así la memoria no crece con el tamaño.	79	45	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Manager/JuridicalEntitiesOperations.php	Lo que el gestor hace con las empresas (jurídicas): lo mismo que NaturalPeopleOperations, para la otra tabla.	93	49	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -124,7 +126,8 @@ src/PhoneDirectory/Parser/BatchedEntries.php	Lo que comparten los dos parsers pa
 src/PhoneDirectory/Parser/BlockReader.php	Reads a block of lines (the lines between two blank lines) into records, for both parsers, looking at	100	57	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/BusinessTypeDetector.php	"Tells whether a name or a note names a business (""Smith & Sons"", ""Hotel Reina"", ""Hnos. García"") by the words"	74	43	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/DigitBoundarySplitter.php	The second strategy of SingleLineEntrySplitter: no delimiters between the fields, so the first digit left	57	34	PHP	PHP >=8.1	75	sí	no		no	💬
-src/PhoneDirectory/Parser/FieldSplitter.php	The first strategy of SingleLineEntrySplitter: the line has strong delimiters, so its fields are the name	137	75	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/Parser/FieldRepairs.php	Los arreglos que FieldSplitter hace cuando la línea trae comas pero no donde debía: el teléfono pegado a la calle y	55	24	PHP	PHP >=8.1	65	sí	no		no	💬📏
+src/PhoneDirectory/Parser/FieldSplitter.php	The first strategy of SingleLineEntrySplitter: the line has strong delimiters, so its fields are the name	94	56	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/JavaWordLists.php	The text of the generated word-list regions in the Java parser, from the lists of data/palabras.json	59	39	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/LanguageDetector.php	Guesses the language of a directory from its street words: the one whose markers (and the street suffixes	89	56	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/LineBlocks.php	Parte las líneas de un directorio en bloques y registros de una sola línea. Los dos parsers (el de un idioma y el	67	37	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
@@ -158,7 +161,7 @@ src/PhoneDirectory/Privacy.php	What a reader may see of the people in a director
 src/PhoneDirectory/PrivacyCatalog.php	Lo que Privacy sabe de las guías del catálogo: cuáles son demasiado recientes para mostrar y cuáles bastante antiguas,	65	31	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/PrivacyFilters.php	Filtrar lo que quien lee puede ver: una entrada, una lista de entradas o una lista de empresas, para Privacy.	57	28	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/RecordLink.php	(auto) define RecordLink	17	12	PHP	PHP >=8.1	65	sí	no		no	💬📏
-src/PhoneDirectory/RecordLinker.php	Proposes which entries in different directories are probably the same person.	134	90	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/PhoneDirectory/RecordLinker.php	Proposes which entries in different directories are probably the same person.	80	47	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/SchemaBuilding.php	Crear la tabla y sus índices, y completar una tabla vieja con las columnas que le faltan. Lo usa SqlDialect, que	84	55	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/SqlDialect.php	The SQL that differs between SQLite, MySQL/MariaDB and PostgreSQL.	64	41	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/SurnameKeys.php	Phonetic keys for finding spelling variants of a surname.	63	42	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
