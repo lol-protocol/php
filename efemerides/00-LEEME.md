@@ -6,9 +6,9 @@ Dice dónde estaban el Sol, la Luna y los planetas (de Mercurio a Neptuno) en un
 
 1. 📂 Abre la carpeta `efemerides`.
 2. 🖱️ Doble clic en `index.html`: se abre en el navegador.
-3. 📅 Escribe la fecha, elige el calendario (juliano o gregoriano) y pulsa calcular.
+3. 📅 Escribe la fecha, elige el calendario (juliano o gregoriano) y pulsa calcular. Con la latitud y la longitud, dice también a qué hora salió y se puso el Sol.
 
-🔒 La fecha no sale de tu navegador: no se envía ni se guarda en ningún lado.
+🔒 Ni la fecha ni el lugar salen de tu navegador: no se envían ni se guardan en ningún lado.
 
 ## 🧪 Probar que todo funciona
 
@@ -31,6 +31,13 @@ Desde la carpeta `vps-setup`, con tu dominio:
 ```
 
 Queda en `/efemerides/`, junto a `/astros-3d/` y a la landing. El detalle está en `vps-setup/README.md`.
+
+Sin `vps-setup` en el servidor, desde `efemerides`: copia `despliegue/.env.ejemplo` a `despliegue/.env`, complétalo y corre:
+
+```
+./despliegue/desplegar-vps.sh             # solo simula
+./despliegue/desplegar-vps.sh --aplicar   # respalda lo publicado y copia
+```
 
 La página es una carpeta de archivos estáticos. El port a PHP (`php/`) es para el lado del servidor y no hace falta para la página.
 

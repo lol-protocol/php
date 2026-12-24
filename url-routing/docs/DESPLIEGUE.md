@@ -128,7 +128,7 @@ Después activa HTTPS (con certbot: `sudo certbot --nginx -d tudominio.com`). **
 
 **Apache** (no probado aquí): `DocumentRoot` en `public/`, `AllowOverride All`, y los módulos `rewrite` y `headers`; el `.htaccess` incluido asume que la app vive en la raíz del dominio (`RewriteBase /`). El `.htaccess` de `public/` trae la regla que entrega `Authorization` a PHP; si el paso 6 da 401 con la clave correcta, empieza por ahí.
 
-**La hora de la sesión del propietario** (ver [`ACCESO.md`](./ACCESO.md)): en Debian y Ubuntu un cron borra las sesiones inactivas según el `php.ini`, que trae 24 minutos. Sube `session.gc_maxlifetime = 3600` en `/etc/php/8.3/fpm/php.ini`; sin eso la sesión se pierde antes de la hora que dice el paso 7.
+**La hora de la sesión del propietario** (ver [`ACCESO.md`](./ACCESO.md)): en Debian y Ubuntu un cron borra las sesiones inactivas según el `php.ini`, que trae 24 minutos. Sube `session.gc_maxlifetime = 3600` en `/etc/php/<versión>/fpm/php.ini` (`8.3` en Ubuntu 24.04; `ls /etc/php/` dice la tuya); sin eso la sesión se pierde antes de la hora que dice el paso 7.
 
 Después de cambiar la configuración, recarga el servicio (`sudo nginx -t && sudo systemctl reload nginx`) y PHP-FPM (`sudo systemctl reload php8.3-fpm`; con otra versión de PHP, el nombre del servicio cambia).
 
@@ -222,7 +222,7 @@ El listado dice el número, la persona, el derecho pedido y cuánto lleva, **nun
 
 ## 9. Actualizar
 
-O con `./deploy/desplegar-vps.sh` (sin argumentos solo simula; con `--aplicar` respalda, trae el código, instala, migra y recarga PHP-FPM con el nombre de servicio que encuentre). A mano:
+O con `./deploy/desplegar-vps.sh` (sin argumentos solo simula; con `--aplicar` respalda el código y **las dos bases** (con `bin/copias.php`, en `/var/backups/url-routing/despliegues/bases-*`, sin mandarlas fuera), trae el código, instala, migra y recarga PHP-FPM con el nombre de servicio que encuentre). Si una copia falla no sigue. Borra las copias de bases de más de 30 días (`DIAS_COPIAS`), pero solo cuando se despliega; los `.tar.gz` del código no se borran solos. `git` y `composer` corren como el dueño del clon, así que puede lanzarlo `root` u otro usuario con `sudo`. A mano (sin copia de las bases: antes, `bin/copias.php`):
 
 ```bash
 cd /var/www/php && git pull

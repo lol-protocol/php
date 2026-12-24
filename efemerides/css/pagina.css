@@ -45,7 +45,7 @@ legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
 .fila { display: flex; flex-wrap: wrap; gap: 12px; }
 label { display: flex; flex-direction: column; gap: 2px; font-size: .9rem; color: var(--texto-suave); }
 input, select, button { font: inherit; color: var(--texto); background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: 6px 10px; min-height: 40px; }
-input[type="number"] { width: 6.5rem; }
+input[type="number"], input.decimal { width: 6.5rem; }
 button { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); cursor: pointer; padding: 6px 18px; }
 :is(input, select, button):focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
 .ayuda { color: var(--texto-suave); font-size: .9rem; margin: 4px 0 0; }
@@ -63,7 +63,8 @@ td.num { font-variant-numeric: tabular-nums; }
   form, .resultado { padding: 12px; }
   th, td { padding: 6px 4px; font-size: .85rem; }
 }
-.luna { margin: 12px 0 0; }
+.luna, .sol { margin: 12px 0 0; }
+th bdi { font-weight: 400; }
 .movimiento { display: inline-block; padding: 0 6px; border: 1px solid var(--borde); border-radius: 6px; font-weight: 400; font-size: .8rem; }
 .resultado h2 { margin: 0 0 8px; font-size: 1.2rem; }
 .resultado h2:not(:first-child) { margin-top: 20px; }

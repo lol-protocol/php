@@ -29,7 +29,7 @@ Visor WebGL2 de 52 astros: 12 planetas (con 4 enanos), 21 lunas y 19 soles. Cada
 - El relieve de cráteres es plano a propósito (tripofobia): ver el README.
 - El astro empieza quieto; la velocidad se limita a un rango lento.
 - No se borra código sin uso: se marca `@deprecated`.
-- Un PR por carpeta; los PR van en borrador y los fusiona la persona.
+- Un PR por carpeta; los PR van en borrador y cada sesión fusiona los suyos en verde (ver el `CLAUDE.md` raíz).
 
 ## Comandos
 
