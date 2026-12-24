@@ -38,10 +38,8 @@ final class BookmarkMakerTest extends ImageTestCase
         $this->assertSame([1400, 200], [$bookmark->width, $bookmark->height]);
         $this->assertSame(["$bookmark->id.jpg", "$bookmark->id@2x.jpg"], array_values($bookmark->files));
 
-        $small = getimagesize("$this->storage/{$bookmark->files['1x']}");
-        $large = getimagesize("$this->storage/{$bookmark->files['2x']}");
-        $this->assertSame([1400, 200, IMAGETYPE_JPEG], [$small[0], $small[1], $small[2]]);
-        $this->assertSame([2800, 400, IMAGETYPE_JPEG], [$large[0], $large[1], $large[2]]);
+        $this->assertJpegSize(1400, 200, getimagesize("$this->storage/{$bookmark->files['1x']}"));
+        $this->assertJpegSize(2800, 400, getimagesize("$this->storage/{$bookmark->files['2x']}"));
     }
 
     public function testLeavesNoTemporaryFilesBehind(): void

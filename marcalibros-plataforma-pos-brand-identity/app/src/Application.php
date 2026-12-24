@@ -78,8 +78,15 @@ final class Application
         $this->own = new OwnBookmarkPages($store, $this->responder, $view, $config->retentionDays);
     }
 
-    public static function create(Config $config, string $appDirectory, ?FuncionesApagables $funciones = null): self
-    {
+    /** La aplicación armada con su configuración. El reloj, la comprobación de subidas y el tope del servidor solo los cambian las pruebas. */
+    public static function create(
+        Config $config,
+        string $appDirectory,
+        ?FuncionesApagables $funciones = null,
+        ?\Closure $clock = null,
+        ?\Closure $isUploadedFile = null,
+        ?int $serverUploadLimit = null,
+    ): self {
         $limits = new Limits();
         $bookmarks = $config->storageDirectory . '/marcalibros';
         $library = new LandscapeLibrary($config->projectRoot . '/images');
@@ -93,9 +100,9 @@ final class Application
             new RateLimiter($config->storageDirectory . '/intentos'),
             new View($appDirectory . '/templates', ['retentionDays' => $config->retentionDays, 'publicUrl' => $config->publicUrl]),
             $limits,
-            static fn (): int => time(),
-            static fn (string $path): bool => is_uploaded_file($path),
-            UploadedImage::serverLimitFromIni(),
+            $clock ?? static fn (): int => time(),
+            $isUploadedFile ?? static fn (string $path): bool => is_uploaded_file($path),
+            $serverUploadLimit ?? UploadedImage::serverLimitFromIni(),
             funciones: $funciones,
         );
     }

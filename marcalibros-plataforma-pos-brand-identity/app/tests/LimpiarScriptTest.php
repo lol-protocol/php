@@ -3,29 +3,19 @@
 namespace MarcalibrosApp\Tests;
 
 use PHPUnit\Framework\TestCase;
+use Tests\CarpetaTemporal;
 
 /** bin/limpiar.php, que corre el cron todos los días: sin plazo de conservación no borra marcalibros, pero sí los restos. */
 final class LimpiarScriptTest extends TestCase
 {
+    use CarpetaTemporal;
+
     private string $storage;
 
     protected function setUp(): void
     {
-        $this->storage = sys_get_temp_dir() . '/marcalibros-limpiar-' . bin2hex(random_bytes(6));
+        $this->storage = $this->carpetaTemporal('limpiar');
         mkdir("$this->storage/marcalibros", 0755, true);
-    }
-
-    protected function tearDown(): void
-    {
-        foreach (glob("$this->storage/marcalibros/{,.}*", GLOB_BRACE) ?: [] as $file) {
-            is_file($file) && unlink($file);
-        }
-        @rmdir("$this->storage/marcalibros");
-        foreach (glob("$this->storage/{,.}*", GLOB_BRACE) ?: [] as $file) {
-            is_file($file) && unlink($file);
-        }
-        @rmdir("$this->storage/intentos");
-        @rmdir($this->storage);
     }
 
     /** @return array{int, string} */

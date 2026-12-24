@@ -8,31 +8,6 @@ use MarcalibrosApp\FuncionesApagables;
 /** Lo que se puede apagar con los interruptores del repositorio (opcional, ver FuncionesApagables). */
 final class FuncionesApagablesTest extends AppTestCase
 {
-    /** @var list<string> */
-    private array $carpetas = [];
-
-    protected function tearDown(): void
-    {
-        foreach ($this->carpetas as $carpeta) {
-            $this->borrar($carpeta);
-        }
-        parent::tearDown();
-    }
-
-    private function borrar(string $ruta): void
-    {
-        if (is_file($ruta) || is_link($ruta)) {
-            unlink($ruta);
-            return;
-        }
-        foreach (scandir($ruta) ?: [] as $e) {
-            if ($e !== '.' && $e !== '..') {
-                $this->borrar("$ruta/$e");
-            }
-        }
-        rmdir($ruta);
-    }
-
     private function interruptoresReales(): string
     {
         return dirname(__DIR__, 3) . '/interruptores';
@@ -45,10 +20,9 @@ final class FuncionesApagablesTest extends AppTestCase
      */
     private function interruptores(array $estado, ?callable $catalogo = null): FuncionesApagables
     {
-        $dir = sys_get_temp_dir() . '/marcalibros-interruptores-' . bin2hex(random_bytes(4));
+        $dir = $this->carpetaTemporal('interruptores');
         mkdir($dir . '/src', 0775, true);
         mkdir($dir . '/var', 0775, true);
-        $this->carpetas[] = $dir;
         $crudo = (string) file_get_contents($this->interruptoresReales() . '/catalogo.json');
         if ($catalogo !== null) {
             $crudo = json_encode($catalogo(json_decode($crudo, true)), JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
