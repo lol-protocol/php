@@ -18,7 +18,7 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 	`Desarrollo/` es solo para `bin/recrear_con_datos_de_ejemplo.php`. Los namespaces siguen las carpetas (`App\Nucleo\Config`).
 - `datos/estaticos/` (migraciones y `datos-de-ejemplo.php`) va con el código; `datos/dinamicos/` (respaldos) lo genera la app y git lo ignora.
 - `src/Repositories/`: acceso a datos, una carpeta por entidad (`Boletas/`, `Pagos/`, `Clientes/`, `Cartera/`…; el árbol está en el
-	README). SQL con parámetros; lo que se
+	README). Leen con el trait `Consultas` (`filas()`, `fila()`, `valor()`, `ejecutar()`). SQL con parámetros; lo que se
 	interpola sale de constantes del código.
 - `views/`: plantillas PHP; toda salida pasa por `e()` (lo exige una prueba).
 - `datos/estaticos/migraciones/NNN_*.sql`: cambios numerados (hoy hasta la 024); `src/Nucleo/Migrador.php` los aplica en una

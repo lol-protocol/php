@@ -346,3 +346,16 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - 📝 `Database` (114 → 79): el porqué de la conexión persistente (lo que cuesta abrirla, cuándo se apaga con `DB_PERSISTENT=0`), del reintento cuando la
 	guardada estaba muerta y de fijar la zona horaria de PHP y de Postgres desde el mismo valor pasa a `docs/CONEXION-A-LA-BASE.md`, con el
 	texto original completo. En el código queda un resumen por método. El código no cambia.
+
+## La guía del despliegue, ensayada con usuarios distintos (24-dic-2026)
+- 🐛 C1 · `00-LEEME.md`, `docs/DESPLIEGUE.md` · los pasos fallaban por permisos: ahora dicen dónde va `sudo`, cuál es el usuario de la app y
+	que los comandos corren con él.
+- 🐛 C2 · `deploy/desplegar-vps.sh` · opción nueva `--dueno=USUARIO`: lo copiado queda a nombre del usuario de la app, también en cada
+	despliegue posterior. Sin ella hace lo de antes y, si corre con `sudo`, avisa. Dos pruebas en `DespliegueTest`.
+- 🐛 C3 · `README.md` · decía que las migraciones nunca borran datos; la `021` borra las fechas de nacimiento.
+- 🐛 C4 · `00-LEEME.md`, `docs/DESPLIEGUE.md` · la carpeta de `/var/backups` hay que crearla antes: la app no puede.
+- 🐛 C5 · `AnulacionDePago` · relee el pago con el candado. Si alguien lo editaba mientras otra persona lo anulaba, la auditoría anotaba el monto
+	viejo. Prueba nueva: `AnulacionDePagoTest`.
+- 📝 C6 · `README.md` · el ejemplo de nginx usa el socket de PHP-FPM de Ubuntu 24.04 en vez del puerto 9000.
+- 📝 C7 · `README.md` · nueve clases nombradas con el namespace de antes de agruparlas en carpetas.
+- 📝 `00-CONTEXTO_IA.md` · nombra el trait `Consultas`.

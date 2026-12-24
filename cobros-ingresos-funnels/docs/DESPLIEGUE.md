@@ -41,6 +41,9 @@ dos diferencias que importan. **Esta ruta no la probé en un servidor real**: ca
 
 ### 1. El código y las dependencias
 
+La carpeta del proyecto tiene que ser del **usuario de la app**, el mismo con el que corre PHP-FPM (en Ubuntu, `www-data` salvo que haya un pool
+propio): `deploy/desplegar-vps.sh` la deja así con `--dueno=<usuario>`. Los comandos de `composer` y de `bin/` van con `sudo -u <usuario>` delante.
+
 ```bash
 cd /ruta/al/proyecto
 composer install --no-dev --optimize-autoloader
@@ -106,7 +109,11 @@ archivo con `--archivo=tasas.json` (mismo formato que describe el README).
 
 ### 7. El primer respaldo, y probar que se restaura
 
+En `/var/backups` solo root puede crear carpetas: hay que crearla antes, a nombre del usuario de la app, o el comando (y el cron) falla con «No se pudo
+crear la carpeta».
+
 ```bash
+sudo install -d -o <usuario> -m 700 /var/backups/cobros
 php bin/respaldar.php --carpeta=/var/backups/cobros
 ```
 
