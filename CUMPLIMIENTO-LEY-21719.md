@@ -71,8 +71,8 @@
    de quién pide está decidida (11 de noviembre) y no se ha usado todavía. «Retirar» solo oculta.
 4. Hay un **borrador** de qué hacer si hay una fuga de datos ([`SI-HAY-UNA-FUGA.md`](SI-HAY-UNA-FUGA.md)), sin ensayar y
    con lo que la ley pide (art. 14 sexies) ya anotado.
-5. Nadie ha decidido en qué país vive el servidor ni quién es el responsable ante
-   la ley.
+5. Falta poner el nombre del responsable ante la ley y elegir el proveedor del servidor (en Chile, decidido el
+   24 de diciembre).
 
 **Lo que se supo al leer la ley** (§7): los herederos de una persona fallecida pueden ejercer sus
 derechos; la regla para fines históricos deja guardar los datos, pero pide anonimizar lo que se
@@ -87,10 +87,10 @@ Sin abogado y con el texto de la ley leído en una copia (§7), la persona a car
 
 | Qué | Decisión | Qué falta |
 |---|---|---|
-| **Contacto en la solicitud de exclusión** (`/q/{id}/`) | Se pide un correo para responder, se guarda aparte y se borra 12 meses después de cerrarla. El art. 11 exige que la solicitud traiga dónde responder y que se conserve el respaldo de la respuesta | Programarlo en `url-routing/` |
+| **Contacto en la solicitud de exclusión** (`/q/{id}/`) | Se pide un correo para responder, se guarda aparte y se borra 12 meses después de cerrarla. El art. 11 exige que la solicitud traiga dónde responder y que se conserve el respaldo de la respuesta | Hecho (#1626). Instalar en el servidor el cron que lo borra (`solicitudes.php --depurar`) |
 | **Prueba de quien pide** | No se guardan documentos: solo se anota qué se vio | Nada en el formulario, que no la recibe; decirlo en las guías |
-| **Solicitud pendiente** | La persona sigue visible, pero se oculta si quien pide acredita quién es y pide un bloqueo temporal fundado, hasta que se resuelva (art. 11: 2 días hábiles para responder al bloqueo) | Programar el bloqueo en `personas-especiales/` y `url-routing/` |
-| **Quién pide por una persona fallecida** | Un familiar hasta el segundo grado **o cualquier heredero** (art. 4) | Decirlo en el formulario y en las guías |
+| **Solicitud pendiente** | La persona sigue visible, pero se oculta si quien pide acredita quién es y pide un bloqueo temporal fundado, hasta que se resuelva (art. 11: 2 días hábiles para responder al bloqueo) | Hecho en el sitio (#1633): se pide con una casilla de `/q/{id}/` y lo aplica quien revisa, en `/x/`. Si se niega, hay que decir por qué y comunicarlo a la Agencia, a mano |
+| **Quién pide por una persona fallecida** | Un familiar hasta el segundo grado **o cualquier heredero** (art. 4) | Hecho (#1626) |
 | **País del servidor** | **Chile**, para no hacer una transferencia internacional (arts. 27 y 28) | Elegir el proveedor. Comprobar también dónde quedan las copias |
 
 ---
@@ -186,7 +186,7 @@ solo el apellido y se oculta de más la que tiene una palabra que también es no
 | 5 | **Supresión** | «Retirar» **oculta**. Borrar de verdad: `php bin/persona.php suprimir <id> [--pedido=N] --confirmar`, en una transacción, con un registro sin el nombre y `reaplicar` si se restaura una copia vieja. Lista los textos libres que nombran a la persona **para leerlos a mano** (no los toca) | ◐ | Ensayarla con datos reales (sobre una copia restaurada, no sobre producción). Leer esos textos. Confirmar tres decisiones que tomé yo: se **borra** (no se anonimiza), los **registros** se conservan, los **sucesos compartidos** se conservan con ella fuera |
 | 6 | **Oposición** | El formulario `/r/{id}/` con el motivo «habla de mí» o «de un familiar fallecido» | ✅ | Solo atender dentro del plazo |
 | 7 | **Portabilidad** | Exporta a GEDCOM una colección (`/{id}/3/`) | ◐ | Nada para las fichas: solo aplica a datos que la propia persona entregó y que se tratan con su consentimiento (art. 9) |
-| 8 | **Bloqueo temporal** mientras se revisa | El estado «oculto» hace justo eso. A las 24 horas se aplica solo, **cuando el cron del servidor lleve `--ocultar`** (decidido; falta instalarlo) | ✅ | La ley lo llama bloqueo (arts. 8 ter y 11): hay 2 días hábiles para responder si es fundado, y mientras tanto no se usan los datos. Falta instalar el cron, y atender a mano el que llegue por `/s/{id}/` |
+| 8 | **Bloqueo temporal** mientras se revisa | El estado «oculto» hace justo eso. A las 24 horas se aplica solo, **cuando el cron del servidor lleve `--ocultar`** (decidido; falta instalarlo) | ✅ | La ley lo llama bloqueo (arts. 8 ter y 11): hay 2 días hábiles para responder si es fundado, y mientras tanto no se usan los datos. Falta instalar el cron, y atender a mano el que llegue por `/s/{id}/`. En `/q/{id}/` se pide con una casilla (#1633) |
 | 9 | **Plazo de respuesta** | Los términos prometen [30] días corridos para responder a una solicitud de datos (plazo interno **provisional**, fijado el 30 de noviembre de 2026) y [10] días hábiles para un pedido de retiro | ◐ | Los 30 días coinciden con el art. 11, que además pide **acusar recibo**, responder por escrito, guardar el respaldo y, si se niega, dar la razón y decir que hay 30 días hábiles para reclamar ante la Agencia |
 | 10 | **Decisiones automatizadas** sobre personas | Ninguna. El filtro de difamación solo marca para quien revisa; decide una persona | ✅ | — |
 | 11 | **Seguridad** | HTTPS obligatorio, un solo secreto que se rota, cabeceras, limitador, sin contraseñas de visitantes, sin pagos. **Sin cifrado de la base en reposo** (depende del servidor); las copias sí pueden cifrarse con age. Las entregas con clave guardan solo hashes y limitan intentos, aperturas y vigencia | ◐ | La política de copias está aprobada (paso 11 de [`DESPLIEGUE.md`](url-routing/docs/DESPLIEGUE.md): 30 días, fuera del servidor, sin cifrar por ahora); falta programar `bin/copias.php` y `--vigilar` en el cron. Si algún día se cifran, decidir dónde vive la clave privada |

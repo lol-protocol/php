@@ -33,6 +33,9 @@ dirección y teléfono de personas, de guías de hasta 1975.
   escribiste y tu correo de contacto.
 - *Una solicitud de datos* (ver, corregir o borrar los datos de una persona): el derecho que
   pides, lo que escribiste y tu correo de contacto.
+- *Una solicitud de exclusión* (pedir que no se muestre a una persona): si eres la persona, un familiar o
+  heredero, o un apoderado, el motivo (de una lista), si pides el bloqueo temporal y tu correo de contacto. Quien
+  la revisa anota qué vio para comprobar quién eres; no guarda copias de documentos.
 - *Quien aportó un árbol:* su nombre y su correo.
 
 **De quien compra en la tienda:** la dirección de envío que escribas, que puede traer un nombre y
@@ -47,7 +50,7 @@ El servidor web, aparte, anota la IP, el navegador y la dirección pedida (ver e
 | Datos | Para qué | Base ⚖️ |
 |---|---|---|
 | La ficha, los sucesos y los documentos de las personas | Publicar una genealogía | [POR CONFIRMAR: interés legítimo en conservar y compartir la historia de las familias (art. 13, letra d). **⚖️** Riesgo abierto: pregunta 3 de §7 de `CUMPLIMIENTO-LEY-21719.md`] |
-| Pedidos de retiro y solicitudes de datos | Atender lo que pides y dejar constancia de que se atendió | [POR CONFIRMAR: cumplir una obligación legal (art. 13, letra b, y art. 11)] |
+| Pedidos de retiro, solicitudes de datos y solicitudes de exclusión | Atender lo que pides y dejar constancia de que se atendió | [POR CONFIRMAR: cumplir una obligación legal (art. 13, letra b, y art. 11)] |
 | Dirección de envío | Entregar un pedido; la boleta, la garantía y las devoluciones tienen que mostrar adónde se mandó | [POR CONFIRMAR: ejecutar el contrato de compra (art. 13, letra c)] |
 | Huella de IP y registros del servidor | Mantener el sitio y frenar el abuso | [POR CONFIRMAR: interés legítimo en la seguridad del sitio (art. 13, letra d)] |
 
@@ -65,7 +68,8 @@ para quien revisa; decide una persona.
   marcó como fallecido con su comprobante. Los negocios que llevan un nombre de pila o un apellido
   común se ocultan igual que una persona.
 - **Los pedidos de retiro, las solicitudes de datos y el correo de quien aportó** los ve solo el
-  propietario del sitio.
+  propietario del sitio. **Las solicitudes de exclusión**, con su correo, las ven el propietario y quien
+  las revisa por encargo suyo.
 
 ## 5. Cuánto tiempo los guardamos
 
@@ -75,6 +79,7 @@ para quien revisa; decide una persona.
 | Pedido de retiro: correo, texto y marcas del filtro | 12 meses después de resolverse; el número, la página, el motivo, el estado y la historia quedan [CONFIRMAR que el sitio tiene programado el borrado] |
 | Solicitud de datos: correo y texto | 12 meses después de cerrarla; el número, la persona, el derecho pedido y las fechas quedan [CONFIRMAR que el sitio tiene programado el borrado] |
 | Registro de supresiones y de correcciones | Sin plazo. Guarda el id, la fecha y el campo; **nunca el nombre ni los valores** |
+| Solicitud de exclusión: correo de quien pide | 12 meses después de verificarse o rechazarse [CONFIRMAR que el sitio tiene programado el borrado]. La solicitud, lo que se vio para comprobar quién pide y su historia quedan |
 | Enlace y clave para leer lo que se guarda de una persona | 7 días por omisión (hasta 90). Solo se guardan sus huellas, y se borran 12 meses después de vencer |
 | Cookie de sesión | Caduca a la hora sin actividad, o a las 12 horas |
 | Huella de IP del limitador | 1 hora |
@@ -104,9 +109,13 @@ resuelve lo que pediste. La **portabilidad** vale para lo que tú entregaste con
 falleció, estos derechos los ejercen sus herederos. Pedirlos es gratis.
 
 - **Cómo:** por el formulario que enlaza el pie de la página de cada persona (`/s/{id}/`); el sitio no tiene
-  correo de contacto. Para pedir que se oculte una página, el formulario `/r/{id}/`. Recibir el pedido no
+  correo de contacto. Para pedir que se oculte una página, el formulario `/r/{id}/`. Recibir ese pedido no
   oculta nada por sí solo: la página se oculta mientras se revisa si el propietario lo decide, o sola
   si pasa el plazo sin respuesta [CONFIRMAR el plazo: 24 horas hoy, y que el sitio lo tiene activado].
+- **Para que no se muestre a una persona**, el formulario `/q/{id}/`, también al pie de su página. Lo puede usar la
+  persona, un apoderado o, si falleció, un familiar hasta el segundo grado o cualquier heredero. Hay una casilla para
+  pedir el bloqueo temporal: la persona se oculta mientras se resuelve, una vez comprobado quién pide. Si la persona
+  no está en el sitio, o ya hay una solicitud abierta sobre ella, no se guarda nada y no respondemos.
 - **Recibir tu solicitud no entrega, cambia ni borra nada.** Una persona la lee, **comprueba que
   quien pide es quien dice** [CÓMO SE COMPRUEBA: ver `url-routing/docs/SOLICITUDES.md`] y recién
   entonces responde.
@@ -157,5 +166,4 @@ Si cambia, se publica aquí con su fecha. Última revisión: [FECHA].
    [`url-routing/docs/MANTENIMIENTO.md`](url-routing/docs/MANTENIMIENTO.md), «Comprobar en el servidor real lo que afirma la política de privacidad»): que los borrados programados corren, que
    el registro del servidor dura 14 días y que no hay scripts de terceros.
 5. Que los términos enlacen a esta política.
-6. Agregar la solicitud de exclusión (`/q/{id}/`) a los puntos 2 y 5 cuando el formulario pida correo: hoy no lo pide.
-7. Que alguien la lea como la leería quien aparece en el árbol.
+6. Que alguien la lea como la leería quien aparece en el árbol.
