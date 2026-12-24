@@ -21,7 +21,7 @@
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-10-14",
+    "last_checked": "2026-12-24",
     "sources": {
       "moral_rights": {
         "url": "https://en.wikipedia.org/wiki/Copyright_law_of_Oman",
@@ -34,9 +34,9 @@
         "checked": "2026-10-14"
       },
       "fair_use_exceptions": {
-        "url": "https://c.enwp.org/wiki/Commons:CRT/Oman",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Oman",
         "confidence": "medium",
-        "checked": "2026-10-14"
+        "checked": "2026-12-24"
       }
     },
     "changes": [

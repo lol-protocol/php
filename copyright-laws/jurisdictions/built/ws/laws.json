@@ -12,16 +12,16 @@
     "digital_protection": "Not specified",
     "fair_use_exceptions": "Specific exceptions: private reproduction (s. 8), research/private study (s. 8A), parliamentary/judicial proceedings (s. 8B), incidental inclusion (s. 8C), demonstration (s. 8D), quotation (s. 9), teaching (s. 10), libraries and archives (s. 11)",
     "registration_required": "No (no registration provision seen; unconfirmed)",
-    "enforcement_body": "Ministry of Commerce, Industry and Labour (MCIL)",
+    "enforcement_body": "Ministry of Commerce, Industry and Labour (MCIL) (unconfirmed)",
     "treaties_signatory": "Berne/TRIPS",
     "treaties_not_party": "",
     "linked_resources": "https://www.wipo.int/wipolex/en/text/498229",
-    "notes": "Berne since 21 Jul 2006, WTO since 10 May 2012 (Commons). WCT/WPPT status not found. Term of 75 years is from a secondary summary of the 1998-2011 text; later amendments unchecked; 2023 consolidation exists on PacLII.",
+    "notes": "Berne since 21 Jul 2006, WTO since 10 May 2012 (Commons). WCT/WPPT status not found. Term of 75 years is from a secondary summary of the 1998-2011 text; later amendments unchecked; 2023 consolidation exists on PacLII. The source formerly cited for the enforcement body does not name it.",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-11-26",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
         "url": "https://www.wipo.int/wipolex/en/legislation/details/5760",
@@ -34,14 +34,14 @@
         "checked": "2026-10-25"
       },
       "term_of_protection": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Samoa.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Samoa",
         "confidence": "medium",
-        "checked": "2026-10-25"
+        "checked": "2026-12-24"
       },
       "author_rights": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Samoa.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Samoa",
         "confidence": "medium",
-        "checked": "2026-10-25"
+        "checked": "2026-12-24"
       },
       "moral_rights": {
         "url": "https://www.wipo.int/wipolex/en/text/498229",
@@ -63,18 +63,25 @@
         "confidence": "low",
         "checked": "2026-10-25"
       },
-      "enforcement_body": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Samoa.html",
-        "confidence": "medium",
-        "checked": "2026-10-25"
-      },
       "treaties_signatory": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Samoa.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Samoa",
         "confidence": "medium",
-        "checked": "2026-10-25"
+        "checked": "2026-12-24"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "notes",
+        "from": "Berne since 21 Jul 2006, WTO since 10 May 2012 (Commons). WCT/WPPT status not found. Term of 75 years is from a secondary summary of the 1998-2011 text; later amendments unchecked; 2023 consolidation exists on PacLII.",
+        "to": "Berne since 21 Jul 2006, WTO since 10 May 2012 (Commons). WCT/WPPT status not found. Term of 75 years is from a secondary summary of the 1998-2011 text; later amendments unchecked; 2023 consolidation exists on PacLII. The source formerly cited for the enforcement body does not name it."
+      },
+      {
+        "date": "2026-12-24",
+        "field": "enforcement_body",
+        "from": "Ministry of Commerce, Industry and Labour (MCIL)",
+        "to": "Ministry of Commerce, Industry and Labour (MCIL) (unconfirmed)"
+      },
       {
         "date": "2026-11-26",
         "field": "orphan_works",
