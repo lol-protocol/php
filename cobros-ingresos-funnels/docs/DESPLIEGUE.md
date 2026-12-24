@@ -28,8 +28,8 @@ dos diferencias que importan. **Esta ruta no la probé en un servidor real**: ca
 2. **La base llega por `DATABASE_URL`, no por `DB_*`**: cobros la lee de ese `.env` (en la carpeta del proyecto o en la de arriba), así que **no hace falta**
    tocar el pool de PHP-FPM ni crear el rol a mano (paso 2) ni definir variables (paso 3). Sí hay que poner `APP_TIMEZONE`, que no la da el script:
    agregarla al mismo `.env` (`APP_TIMEZONE=America/Argentina/Buenos_Aires`).
-3. **`10_C-deploy-app.sh` instala dependencias solo en la raíz del repositorio**, no en la subcarpeta de cobros: hay que correr `composer install --no-dev
-   --optimize-autoloader` **dentro de la carpeta del proyecto, como el usuario de la app** (`sudo -u <usuario> …`), porque es quien lee el `.env`.
+3. **`10_C-deploy-app.sh` instala las dependencias en la carpeta del proyecto** (la que contiene el docroot, aunque sea una subcarpeta del repositorio), como el
+   usuario de la app. Si Composer no está instalado, solo avisa: en ese caso, correr ahí `sudo -u <usuario> composer install --no-dev --optimize-autoloader`.
 4. **Los comandos de `bin/` y los crons corren como el usuario de la app**, no como root ni `www-data`: el `.env` es modo 600 y solo ese usuario lo lee
    (`sudo -u <usuario> crontab -e`). Las migraciones (paso 4) también: `sudo -u <usuario> php bin/migrar.php`.
 5. **Contraseña de nginx:** `07_A` ya trae una regla de fail2ban para las páginas con usuario y clave (`auth_basic`). Hay que agregar `auth_basic` y el
@@ -40,9 +40,6 @@ dos diferencias que importan. **Esta ruta no la probé en un servidor real**: ca
 ## Los pasos
 
 ### 1. El código y las dependencias
-
-La carpeta del proyecto tiene que ser del **usuario de la app**, el mismo con el que corre PHP-FPM (en Ubuntu, `www-data` salvo que haya un pool
-propio): `deploy/desplegar-vps.sh` la deja así con `--dueno=<usuario>`. Los comandos de `composer` y de `bin/` van con `sudo -u <usuario>` delante.
 
 ```bash
 cd /ruta/al/proyecto
@@ -64,9 +61,15 @@ Comprobar: `psql -h 127.0.0.1 -U cobros_app cobros_ingresos_funnels -c 'select 1
 
 ### 3. Las variables de entorno
 
-`DB_NAME`, `DB_USER` y `DB_PASSWORD` son obligatorias (sin ellas la app no arranca y el log dice cuáles faltan). Para el panel van en el pool de
-PHP-FPM (`env[DB_PASSWORD] = ...`); para los comandos de `bin/`, exportadas en la shell o en el cron. **No** definir `APP_ENV`: en producción
-no existe. Poner también `APP_TIMEZONE` con la zona del negocio (por ejemplo `America/Argentina/Buenos_Aires`): define qué día es «hoy» para
+`DB_NAME`, `DB_USER` y `DB_PASSWORD` son obligatorias (sin ellas la app no arranca y el log dice cuáles faltan). Lo más simple es un `.env` en la
+carpeta del proyecto, a nombre del usuario de la app: lo leen el panel, los comandos de `bin/` y los crons.
+
+```bash
+sudo install -o <usuario> -m 600 .env.ejemplo .env    # y completar los <<COMPLETAR_...>>
+```
+
+La alternativa es definirlas en el entorno, que gana al `.env`: en el pool de PHP-FPM (`env[DB_PASSWORD] = ...`) para el panel, y exportadas en la
+shell o en el cron para los comandos. **No** definir `APP_ENV`: en producción no existe. Poner también `APP_TIMEZONE` con la zona del negocio (por ejemplo `America/Argentina/Buenos_Aires`): define qué día es «hoy» para
 vencimientos y rangos. Tabla completa: «Configuración» en el README.
 
 Comprobar: más adelante, con `php bin/estado.php` (paso 7).
@@ -109,12 +112,11 @@ archivo con `--archivo=tasas.json` (mismo formato que describe el README).
 
 ### 7. El primer respaldo, y probar que se restaura
 
-En `/var/backups` solo root puede crear carpetas: hay que crearla antes, a nombre del usuario de la app, o el comando (y el cron) falla con «No se pudo
-crear la carpeta».
+La carpeta se crea antes, una sola vez: el usuario de la app no puede crear nada en `/var/backups`, y sin ella el respaldo de cada noche fallaría.
 
 ```bash
 sudo install -d -o <usuario> -m 700 /var/backups/cobros
-php bin/respaldar.php --carpeta=/var/backups/cobros
+sudo -u <usuario> php bin/respaldar.php --carpeta=/var/backups/cobros
 ```
 
 Comprobar: crea `base-AAAAMMDD-HHMMSS.dump`. **Restaurarlo una vez en una base de prueba** (receta en «Respaldos» del README): un respaldo que nunca
@@ -124,8 +126,9 @@ se restauró no se sabe si sirve. Y copiarlo a **otra máquina o disco**: un res
 
 Las cuatro líneas están juntas en [`deploy/cobros.cron`](../deploy/cobros.cron), con una prueba que comprueba que cada comando existe, que no se pisan las
 horas y que el respaldo y la alarma miran la misma carpeta. Copiarlo, **cambiar la ruta del proyecto, la carpeta de respaldos y el correo** (están
-marcados arriba del archivo) e instalarlo con `crontab -e` (o en `/etc/cron.d/`, que además lleva el usuario antes del comando). Las variables `DB_*`
-tienen que estar disponibles para el cron, igual que para PHP-FPM.
+marcados arriba del archivo) e instalarlo con `crontab -e` (o en `/etc/cron.d/`, que además lleva el usuario antes del comando). Tienen que
+correr como el usuario de la app (`sudo crontab -u <usuario> -e`), que es quien lee el `.env` y escribe en la carpeta de respaldos. Sin `.env`, las
+variables `DB_*` tienen que estar en el entorno del cron.
 
 Las tres primeras callan salvo que fallen; la cuarta es la alarma que avisa si alguna de las otras dejó de correr, y por eso no usa `>/dev/null`
 (imprime solo si termina con `1`). Explicación de cada una en el README.

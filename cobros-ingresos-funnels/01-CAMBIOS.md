@@ -347,15 +347,21 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	guardada estaba muerta y de fijar la zona horaria de PHP y de Postgres desde el mismo valor pasa a `docs/CONEXION-A-LA-BASE.md`, con el
 	texto original completo. En el código queda un resumen por método. El código no cambia.
 
-## La guía del despliegue, ensayada con usuarios distintos (24-dic-2026)
-- 🐛 C1 · `00-LEEME.md`, `docs/DESPLIEGUE.md` · los pasos fallaban por permisos: ahora dicen dónde va `sudo`, cuál es el usuario de la app y
-	que los comandos corren con él.
-- 🐛 C2 · `deploy/desplegar-vps.sh` · opción nueva `--dueno=USUARIO`: lo copiado queda a nombre del usuario de la app, también en cada
-	despliegue posterior. Sin ella hace lo de antes y, si corre con `sudo`, avisa. Dos pruebas en `DespliegueTest`.
-- 🐛 C3 · `README.md` · decía que las migraciones nunca borran datos; la `021` borra las fechas de nacimiento.
-- 🐛 C4 · `00-LEEME.md`, `docs/DESPLIEGUE.md` · la carpeta de `/var/backups` hay que crearla antes: la app no puede.
-- 🐛 C5 · `AnulacionDePago` · relee el pago con el candado. Si alguien lo editaba mientras otra persona lo anulaba, la auditoría anotaba el monto
+## Pulido: el primer despliegue sin root (24-dic-2026)
+Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con un usuario sin privilegios para la app.
+- ✅ **C1** · `docs/DESPLIEGUE.md`, `deploy/cobros.cron` · `/var/backups/cobros` se crea antes, a nombre del usuario de la app: sin eso el respaldo de
+	cada noche fallaba.
+- ✅ **C2** · `00-LEEME.md` · el despliegue va con `sudo` y después se asigna el dueño de los archivos: sin eso daba «Permission denied».
+- ✅ **C3** · `00-LEEME.md` · paso nuevo con lo que hay que instalar en Ubuntu 24.04, y el socket de PHP-FPM que usa ese paquete.
+- ✅ **C4** · `docs/DESPLIEGUE.md` · `10_C-deploy-app.sh` ya instala las dependencias en la subcarpeta del proyecto.
+- ✅ **C5** · `docs/DESPLIEGUE.md`, `deploy/cobros.cron` · el `.env` es la forma principal de dar las variables, también a los crons.
+
+## El dueño de lo desplegado, la auditoría de una anulación y el README (24-dic-2026)
+- 🐛 `deploy/desplegar-vps.sh` · opción nueva `--dueno=USUARIO`: lo copiado queda a nombre del usuario de la app, también en cada despliegue
+	posterior; reemplaza al `chown -R` del `00-LEEME.md`. Sin ella hace lo de antes y, si corre con `sudo`, avisa. Dos pruebas en `DespliegueTest`.
+- 🐛 `AnulacionDePago` · relee el pago con el candado. Si alguien lo editaba mientras otra persona lo anulaba, la auditoría anotaba el monto
 	viejo. Prueba nueva: `AnulacionDePagoTest`.
-- 📝 C6 · `README.md` · el ejemplo de nginx usa el socket de PHP-FPM de Ubuntu 24.04 en vez del puerto 9000.
-- 📝 C7 · `README.md` · nueve clases nombradas con el namespace de antes de agruparlas en carpetas.
+- 🐛 `README.md` · decía que las migraciones nunca borran datos; la `021` borra las fechas de nacimiento.
+- 📝 `README.md` · el ejemplo de nginx usa el socket de PHP-FPM de Ubuntu 24.04 en vez del puerto 9000, y nueve clases nombradas con el
+	namespace de antes llevan el actual.
 - 📝 `00-CONTEXTO_IA.md` · nombra el trait `Consultas`.

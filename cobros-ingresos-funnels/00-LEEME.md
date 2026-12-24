@@ -1,13 +1,13 @@
 # 🧾 Cobros, ingresos y funnel · LÉEME
 
 Un panel en PHP + PostgreSQL para ver cobros, pagos, cartera y funnel. 🔓 **No tiene login a propósito**:
-hasta que el servidor lo proteja (paso 9), no cargues datos reales.
+hasta que el servidor lo proteja (paso 10), no cargues datos reales.
 
 ## 🚀 De Windows al VPS, paso a paso
 
 Hace falta Windows 10 u 11 (ya traen `ssh` y `scp` en PowerShell) y un VPS con **Ubuntu 24.04** (los scripts de `vps-setup/` no corren en otra versión: se niegan en la 26.04).
-Lo que está entre `<COMPLETAR_...>` lo ponés vos. `<COMPLETAR_USUARIO>` es el tuyo, con `sudo`, para entrar al servidor.
-`<COMPLETAR_USUARIO_APP>` es el usuario con el que corre PHP-FPM: en Ubuntu, `www-data`, salvo que hayas armado un pool propio.
+Lo que está entre `<COMPLETAR_...>` lo ponés vos. En el servidor entrás con un usuario que pueda usar `sudo`; `<COMPLETAR_USUARIO_DE_LA_APP>`
+es otro: con el que corre PHP (`www-data` en el PHP-FPM que instala Ubuntu).
 
 1. 🖥️ Abrí **PowerShell** en la carpeta que contiene `cobros-ingresos-funnels`.
 2. 📦 Empaquetá el proyecto **sin** `vendor/`, `.env`, `.git` ni volcados de respaldo, y subilo:
@@ -17,32 +17,37 @@ Lo que está entre `<COMPLETAR_...>` lo ponés vos. `<COMPLETAR_USUARIO>` es el 
 3. 🔌 Entrá al servidor y desempaquetá:
 	`ssh <COMPLETAR_USUARIO>@<COMPLETAR_IP_DEL_VPS>`
 	`mkdir -p /tmp/cobros-nuevo && tar -xzf /tmp/cobros-nuevo.tar.gz -C /tmp/cobros-nuevo --strip-components=1`
-4. 🔎 **Simulá** (no escribe nada):
+4. 🧰 **Solo la primera vez:** instalá lo que hace falta (PHP 8.3 con sus extensiones, PostgreSQL, nginx, Composer y `rsync`):
+	`sudo apt update`
+	`sudo apt install php8.3-fpm php8.3-cli php8.3-pgsql php8.3-mbstring postgresql nginx apache2-utils composer rsync`
+	(`apache2-utils` trae `htpasswd`, para la clave del paso 10)
+5. 🔎 **Simulá** (no escribe nada):
 	`cd /tmp/cobros-nuevo && bash deploy/desplegar-vps.sh --destino=<COMPLETAR_RUTA_EN_EL_VPS>`
 	(con `bash` porque Windows no guarda el permiso de ejecución; si dice `\r: command not found`, corré antes
 	`sed -i 's/\r$//' deploy/desplegar-vps.sh`)
-5. ✅ **Aplicá** (respalda lo que había y copia, sin borrar nada; con `sudo`, y siempre con `--dueno`, también en los
-	despliegues que siguen: sin eso la app no puede escribir en su carpeta):
-	`sudo bash deploy/desplegar-vps.sh --destino=<COMPLETAR_RUTA_EN_EL_VPS> --dueno=<COMPLETAR_USUARIO_APP> --aplicar`
-6. 🗄️ **Solo la primera vez:** creá el usuario y la base, con una clave larga que no sea la de desarrollo:
+6. ✅ **Aplicá** (respalda lo que había y copia, sin borrar nada). Con `sudo`, porque escribe en `/var/www` y en `/var/backups`:
+	`sudo bash deploy/desplegar-vps.sh --destino=<COMPLETAR_RUTA_EN_EL_VPS> --dueno=<COMPLETAR_USUARIO_DE_LA_APP> --aplicar`
+	`--dueno` va **cada vez** que apliques: deja lo copiado a nombre del usuario de la app, que si no, no puede escribir ahí.
+7. 🗄️ **Solo la primera vez:** creá el usuario y la base, con una clave larga que no sea la de desarrollo:
 	`sudo -u postgres psql -c "CREATE ROLE cobros_app LOGIN PASSWORD '<COMPLETAR_DB_CLAVE>';"`
 	`sudo -u postgres psql -c "CREATE DATABASE cobros_ingresos_funnels OWNER cobros_app;"`
-7. 🔑 **Solo la primera vez:** creá el `.env` y la carpeta de respaldos, los dos a nombre del usuario de la app:
-	`cd <COMPLETAR_RUTA_EN_EL_VPS>`
-	`sudo -u <COMPLETAR_USUARIO_APP> cp .env.ejemplo .env && sudo chmod 600 .env`
-	`sudo install -d -o <COMPLETAR_USUARIO_APP> -m 700 <COMPLETAR_CARPETA_DE_RESPALDOS>`
-	Después, `sudo nano .env`: poné `DB_NAME=cobros_ingresos_funnels`, `DB_USER=cobros_app` y en `DB_PASSWORD` la clave del
-	paso 6. (La carpeta de respaldos puede ser `/var/backups/cobros`: ahí solo root puede crear carpetas, por eso va antes.)
-8. 🧱 En la carpeta del proyecto (`cd <COMPLETAR_RUTA_EN_EL_VPS>`) y con `sudo -u <COMPLETAR_USUARIO_APP>` delante de
-	cada comando de este paso y de los que siguen: `composer install --no-dev --optimize-autoloader`. Después:
-	- Si la base **ya tenía datos**: `php bin/respaldar.php --carpeta=<COMPLETAR_CARPETA_DE_RESPALDOS>` y recién
+8. 🔑 **Solo la primera vez:** en la carpeta del proyecto (`cd <COMPLETAR_RUTA_EN_EL_VPS>`), creá el `.env` a nombre del usuario de la app:
+	`sudo install -o <COMPLETAR_USUARIO_DE_LA_APP> -m 600 .env.ejemplo .env`
+	Editalo con `sudo nano .env`: `DB_NAME=cobros_ingresos_funnels`, `DB_USER=cobros_app` y en `DB_PASSWORD` la clave del paso 7;
+	quitale el `# ` a `RESPALDOS_CARPETA` y poné `/var/backups/cobros`.
+	Y creá la carpeta de los respaldos de la base, que ese usuario no puede crear solo:
+	`sudo install -d -o <COMPLETAR_USUARIO_DE_LA_APP> -m 700 /var/backups/cobros`
+9. 🧱 En esa carpeta, como el usuario de la app (anteponé `sudo -u <COMPLETAR_USUARIO_DE_LA_APP>` a cada comando):
+	`composer install --no-dev --optimize-autoloader`. Después:
+	- Si la base **ya tenía datos**: `php bin/respaldar.php --carpeta=/var/backups/cobros` y recién
 		entonces `php bin/migrar.php`.
 	- Si es **nueva**: `php bin/migrar.php` y después el respaldo (con la base vacía, `respaldar.php` termina con error).
 	Al final, `php bin/actualizar_tasas.php`.
-9. 🔐 Poné nginx con usuario y clave en **todo** el `server` y comprobá desde afuera:
+10. 🔐 Poné nginx con usuario y clave en **todo** el `server` (ejemplo en «Despliegue en producción» del `README.md`, con el
+	socket del PHP-FPM de Ubuntu) y comprobá desde afuera:
 	`php bin/comprobar_acceso.php https://<COMPLETAR_DOMINIO>` → tiene que decir `PROTEGIDO`.
-10. ⏰ Instalá los crons (`deploy/cobros.cron`) con `sudo crontab -u <COMPLETAR_USUARIO_APP> -e` y mirá `php bin/estado.php`: cinco filas en `OK`
-	(si usaste otra carpeta de respaldos, agregá `--carpeta=<COMPLETAR_CARPETA_DE_RESPALDOS>`).
+11. ⏰ Instalá los crons (`deploy/cobros.cron`) con `sudo crontab -u <COMPLETAR_USUARIO_DE_LA_APP> -e` y mirá `sudo -u <COMPLETAR_USUARIO_DE_LA_APP> php bin/estado.php`:
+	cinco filas en `OK`.
 
 La clave de la base (`DB_PASSWORD`) **no va en git ni en el paquete que subís**: va en el pool de PHP-FPM o en un
 `.env` del servidor, con permisos `600` (la app lo lee de `<proyecto>/.env`, de la carpeta de arriba o de la ruta de
