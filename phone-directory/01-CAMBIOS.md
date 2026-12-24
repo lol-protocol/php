@@ -188,3 +188,10 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 ## 📈 Cifras de rendimiento rehechas (ronda 25)
 - 📝 `docs/ESTIMATES_AND_SCALABILITY.md`: la tabla de la sección 1 se midió de nuevo con `php bin/benchmark.php 100000` y `300000` (PHP 8.3.6, 4 núcleos). Parseo: ~30 500 y ~25 100 entradas/s (antes ~39 000 y ~29 000, medidas con PHP 8.4); inserción por lotes: ~38 200 y ~36 400 filas/s; memoria pico y tamaño por fila casi iguales (182 y 544 MB; 337 y 339 bytes). La velocidad de extremo a extremo de la sección 3 pasa de ~16 000 a ~17 000 entradas/s, y los tiempos de los escenarios siguen redondeando igual.
 - 📋 `02-PENDIENTES.md`: anota la decisión de conservar los métodos sin llamadas, los alias y `ParserConfig`.
+
+## ✂️ Archivos largos partidos (ronda 26)
+- ✂️ `PhoneDirectoryCatalog` (155 → 107 líneas) cede sus estadísticas y las listas de países y años al trait `CatalogSummary` (62). La API pública no cambia.
+- ✂️ `SqlDialect` (132 → 64) cede la creación de la tabla y de los índices al trait `SchemaBuilding` (84). Quedan en la clase la conexión y las condiciones de búsqueda.
+- ✂️ `PhonePattern` (147 → 131) cede la tabla de formatos por idioma a `PhoneFormats` (26, solo datos). El puerto Java mantiene su propia copia, como antes.
+- 🧪 Sin pruebas nuevas: movimientos puros, cubiertos por las 855 existentes, el corpus de paridad (al día) y la evaluación del parser (103 de 103). PHPStan nivel 9 limpio.
+- ⏳ Siguen sobre 100 líneas, por orden: `StreetRules` (157), `FieldSplitter` (137), `Privacy` (135, casi la mitad es documentación), `RecordLinker` (134), `PhoneDirectoryEntry` (128), `Cli/Options` (126), `ParserEvaluation` (125), `MultiLanguageStreaming` (125) y `JuridicalEntity` (124). `StreetRules` guarda sus palabras en una región que genera `bin/generar-palabras.php` (y la repiten los puertos), así que partirla pide cambiar también `WordListSync`.
