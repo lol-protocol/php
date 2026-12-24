@@ -39,6 +39,17 @@ trait Input
         return ['title' => $title, 'markdown' => $text];
     }
 
+    /** Null when neither mbstring nor iconv knows the charset (mbstring lacks the Arabic, Hebrew, Thai and Central European ones). */
+    private static function decode(string $html, string $charset): ?string
+    {
+        try {
+            return mb_convert_encoding($html, 'UTF-8', $charset);
+        } catch (ValueError) {
+            $text = function_exists('iconv') ? @iconv($charset, 'UTF-8//IGNORE', $html) : false;
+            return $text === false || $text === '' ? null : $text;
+        }
+    }
+
     /** Converts to UTF-8 using the HTTP charset, a <meta> declaration, or a sensible guess. */
     public static function toUtf8(string $html, ?string $httpCharset = null): string
     {
@@ -49,11 +60,11 @@ trait Input
                 $charset = $m[1];
             }
         }
-        if ($charset !== null && $charset !== '' && strcasecmp($charset, 'utf-8') !== 0 && strcasecmp($charset, 'utf8') !== 0) {
-            try {
-                return mb_convert_encoding($html, 'UTF-8', $charset);
-            } catch (ValueError) {
-                // unknown charset name: fall back to detection below
+        $declared = strtolower(trim((string) $charset));
+        if (!in_array($declared, ['', 'utf-8', 'utf8'], true)) {
+            $text = self::decode($html, self::BROWSER_CHARSETS[$declared] ?? $declared);
+            if ($text !== null) {
+                return $text;
             }
         }
         if (mb_check_encoding($html, 'UTF-8')) {

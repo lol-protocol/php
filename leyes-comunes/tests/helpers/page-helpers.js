@@ -5,10 +5,10 @@ import { readFileSync } from "node:fs";
 /** Opens `target` and waits until the app has finished loading its data. */
 export const settle = (page, target) => page.goto(target, { waitUntil: "networkidle" });
 
-/** Types in the search box and waits for the results. */
+/** Types in the search box and waits for the results: the address, which the page writes last, carries the query. */
 export async function search(page, text) {
   await page.fill("#q", text);
-  await page.waitForTimeout(300);
+  await page.waitForFunction((q) => (new URLSearchParams(location.search).get("q") ?? "") === q, text.trim());
 }
 
 /** Opens the advanced filters, unless they already are. */

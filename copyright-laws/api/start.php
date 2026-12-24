@@ -25,4 +25,4 @@ require __DIR__ . '/listing.php';
 require __DIR__ . '/routes.php';
 
 checkMethod();
-route((string) ($_GET['action'] ?? ''));
+route(queryParam('action'));
