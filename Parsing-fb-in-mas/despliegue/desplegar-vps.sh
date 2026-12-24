@@ -26,6 +26,10 @@ for _v in VPS_USUARIO VPS_HOST VPS_PUERTO VPS_RUTA; do
 	_valor="${!_v:-}"
 	case "$_valor" in ""|*"<<COMPLETAR"*) _error "completa $_v en despliegue/.env" ;; esac
 done
+# La ruta del VPS tiene que ser absoluta: un "~" se expande en TU equipo al cargar el .env, y entre comillas crea una carpeta llamada "~".
+case "$VPS_RUTA" in /*) ;; *) _error "VPS_RUTA debe ser una ruta absoluta del VPS (empieza por /), sin ~: p. ej. /home/$VPS_USUARIO/genealogia" ;; esac
+case "$VPS_RUTA/" in "$HOME"/*) echo "AVISO: VPS_RUTA empieza por tu carpeta personal local ($HOME). Si escribiste ~, se expandió en tu equipo: usa la ruta absoluta del VPS." >&2 ;; esac
+case "$VPS_PUERTO" in ""|*[!0-9]*) _error "VPS_PUERTO debe ser un número (el puerto ssh, normalmente 22)" ;; esac
 for _c in "${_carpetas[@]}"; do [ -d "$_raiz/$_c" ] || _error "no existe $_raiz/$_c"; done
 
 # Todo viaja en un solo tar: no se necesita rsync y lo que ya existe en el VPS solo se sobrescribe, no se borra.
