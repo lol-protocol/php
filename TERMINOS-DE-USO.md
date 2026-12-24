@@ -7,7 +7,7 @@
 > Lo que hay que confirmar o decidir está marcado con **⚖️**: son decisiones que
 > toma el propietario, bajo su responsabilidad, y las preguntas, reunidas y
 > ordenadas, están en [`PREGUNTAS-PARA-ABOGADO.md`](PREGUNTAS-PARA-ABOGADO.md).
-> Los datos entre corchetes (`[NOMBRE]`, `[DOMICILIO]`…) faltan. El sitio **no tiene un correo de contacto**
+> Los datos entre corchetes (`[NOMBRE]`, `[CIUDAD]`…) faltan. El sitio **no tiene un correo de contacto**
 > (decidido el 30 de noviembre de 2026): se escribe por sus formularios.
 >
 > Cada compromiso lleva, cuando hace falta, una línea **«Hoy:»** que dice qué
@@ -18,7 +18,7 @@
 ## 1. Quiénes somos y qué es este sitio
 
 [NOMBRE DE LA PLATAFORMA] es un sitio de genealogía administrado por [NOMBRE
-DEL RESPONSABLE], con domicilio en [DOMICILIO], Chile. Contacto: el sitio no tiene un correo; se escribe por los
+DEL RESPONSABLE], en Chile. Contacto: el sitio no tiene un correo; se escribe por los
 formularios que hay al pie de sus páginas: «Pedir el retiro de esta página» (`/r/{id}/`) y, en la página de una
 persona, «Pedir ver, corregir o borrar mis datos» (`/s/{id}/`).
 
@@ -116,8 +116,8 @@ Por eso está prohibido:
   **⚖️** Plazo y procedimiento. **Hoy:** el sitio no escribe solo a quien pidió:
   quien administra responde por correo.
 - La familia de una persona fallecida puede pedir el retiro de lo que afecte
-  su honra. **⚖️** Quiénes pueden pedirlo (grado de parentesco) y cómo se
-  acredita sin pedir más datos personales (pregunta 16).
+  su honra, sin acreditar parentesco. Ver, corregir o borrar sus datos (punto 7) lo
+  piden sus herederos, que son quienes tienen ese derecho según la ley (pregunta 16).
 
 ## 6. Qué registramos
 
@@ -144,14 +144,12 @@ judicial o a la autoridad competente. **⚖️** Plazo de conservación y base l
 
 ## 7. Tus datos personales
 
-- Tratamos tus datos según la **Ley 19.628** y, desde su entrada en vigencia
-  (el 1 de diciembre de 2026, según las fuentes del repositorio), la **Ley 21.719**, que crea la
-  Agencia de Protección de Datos Personales. **⚖️** Confirmar fechas y
-  obligaciones (ver `privacy-laws/countries/built/cl/`).
+- Tratamos tus datos según la **Ley 19.628**, modificada desde el 1 de diciembre de 2026 por la
+  **Ley 21.719**, que crea la Agencia de Protección de Datos Personales.
 - Puedes pedir acceso, rectificación, supresión u oposición respecto de tus
   datos con el formulario «Pedir ver, corregir o borrar mis datos» (`/s/{id}/`), que enlaza el pie de la página
-  de cada persona. Te respondemos en [30] días corridos. **⚖️** Es un plazo interno provisional (fijado el
-  30 de noviembre de 2026): confirmar con el texto de la ley.
+  de cada persona. Te respondemos en 30 días corridos, que se pueden prorrogar una vez por hasta otros 30
+  (art. 11 de la ley).
 - **Hoy**, el formulario solo **recibe** la solicitud: una persona la atiende a mano, después de comprobar quién
   pide. Recibirla no entrega, cambia ni borra nada por sí sola.
 - **Tienda.** La dirección de envío de un pedido se copia al pedido y se
@@ -160,7 +158,7 @@ judicial o a la autoridad competente. **⚖️** Plazo de conservación y base l
   del cliente dura lo que él quiera. **⚖️** Si la tienda tiene sus propios
   términos, esto va allí; y confirmar con la Ley 21.719 que conservarla así es
   lícito y qué debe decir la política de privacidad.
-- Los detalles van en la Política de privacidad. **⚖️** Falta redactarla.
+- Los detalles van en la [Política de privacidad](POLITICA-DE-PRIVACIDAD.md) (borrador).
 
 ## 8. Qué pasa si no se respetan estos términos
 
@@ -189,9 +187,9 @@ los tribunales de [CIUDAD]. **⚖️**
 
 | Falta | Dónde se resuelve |
 |---|---|
-| Datos del responsable, correo, domicilio, ciudad | Decisión de la persona a cargo |
-| Plazos (retiro, respuesta, conservación del registro, aviso de cambios) | Abogado |
-| Política de privacidad | Abogado, a partir de la sección 7 |
+| Nombre del responsable y ciudad de los tribunales | Decisión de la persona a cargo |
+| Plazos (retiro, conservación del registro, aviso de cambios) | Decisión de la persona a cargo |
+| Política de privacidad | Hay un borrador: [`POLITICA-DE-PRIVACIDAD.md`](POLITICA-DE-PRIVACIDAD.md) |
 | El botón «Pedir retiro», su cola y el registro | Hecho en `url-routing/` (`/r/{id}/` y `/0/3/`, ver su `docs/ACCESO.md`). Para cumplir el plazo de la sección 5, `bin/pedidos-retiro.php` (cron) avisa de los pedidos que esperan y, con `--ocultar`, oculta los vencidos; el propietario decidió activarlo (26 de octubre de 2026); falta instalarlo en el servidor (⚖️ queda por decidir si se promete: pregunta 15 de [`PREGUNTAS-PARA-ABOGADO.md`](PREGUNTAS-PARA-ABOGADO.md)) |
 | Que el propietario reciba un aviso de cada pedido nuevo | Poner `bin/pedidos-retiro.php` en cron con `MAILTO` (ver `url-routing/docs/DESPLIEGUE.md`) |
 | Que todo texto libre pase por el filtro | Hecho para las notas del panel (`sistema-nuevo/`, con su registro). Falta para el sitio de genealogía y lo que se importe, que hoy no tienen dónde escribir: cabo suelto 1 de `PRIVACIDAD-Y-HONRA.md` |

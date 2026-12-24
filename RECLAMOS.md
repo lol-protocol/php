@@ -1,10 +1,9 @@
 # Qué pasa cuando alguien reclama
 
-Una página de recorrido, para quien recibe un reclamo y para el abogado que lo
-asesora. Cuenta **lo que hace hoy el sitio**, paso a paso, y qué tiene que hacer
+Una página de recorrido, para quien recibe un reclamo. Cuenta **lo que hace hoy el sitio**, paso a paso, y qué tiene que hacer
 una persona en cada uno. El porqué está en [`PRIVACIDAD-Y-HONRA.md`](PRIVACIDAD-Y-HONRA.md);
 lo que se promete al público, en [`TERMINOS-DE-USO.md`](TERMINOS-DE-USO.md) (§5 y §6);
-las preguntas abiertas para el abogado, en [`PREGUNTAS-PARA-ABOGADO.md`](PREGUNTAS-PARA-ABOGADO.md).
+las preguntas legales y sus respuestas, en [`PREGUNTAS-PARA-ABOGADO.md`](PREGUNTAS-PARA-ABOGADO.md).
 Lo que está marcado con **⚖️** no está decidido.
 
 ## El recorrido
@@ -17,7 +16,7 @@ Lo que está marcado con **⚖️** no está decidido.
 | 4 | **Qué cambia a la vista.** La página oculta o retirada responde «Página retirada» a los visitantes, con todas sus acciones, y sale de la búsqueda y del mapa del sitio. Si es una persona, se llama «Persona privada» en las demás páginas (familia, árboles, listados, GEDCOM) y los sucesos y registros en los que participa dejan de verse. El propietario lo sigue viendo todo. Rechazar el pedido la vuelve a mostrar. | Automático | todo el sitio |
 | 5 | **Se responde** a quien pidió, por correo, con la decisión y las razones. El sitio **no escribe solo**: lo hace una persona, desde el correo que se dejó, con [textos tipo en 16 idiomas](url-routing/docs/respuestas-tipo/README.md) (borrador sin revisión nativa). Plazo prometido: **[10] días hábiles ⚖️**. | Quien administra el sitio | correo |
 | 6 | **Queda el registro.** Cada pedido guarda la página, el motivo, lo escrito, el correo y cada paso con fecha y nota (recibido, oculto, retirado, rechazado); solo se agregan filas, nunca se cambian. El log del sitio anota el número de pedido y la página, no quién pidió. Plazo de conservación: **[PLAZO] ⚖️**. | Automático | base de datos |
-| 7 | **Después**, si corresponde, se corrigen o se borran los datos. **Retirar no es borrar**: la página queda oculta y los datos, guardados. Corregir o borrar se hace a mano en la base de datos. **⚖️** ¿Basta retirar para una solicitud de supresión? (pregunta 31). | Quien administra el sitio | base de datos |
+| 7 | **Después**, si corresponde, se corrigen o se borran los datos. **Retirar no es borrar**: la página queda oculta y los datos, guardados. Corregir o borrar se hace con `php bin/persona.php` en `url-routing/`. Si alguien pide **borrar** y procede, retirar no basta (art. 7 de la ley; pregunta 31). | Quien administra el sitio | base de datos |
 
 ## Si el reclamo es por algo que se escribió en el panel
 
@@ -31,7 +30,7 @@ huella). Esas notas no las ve ningún visitante. Ver [`sistema-nuevo/README.md`]
 
 - **No avisa a quien pidió** que su pedido llegó, ni cuando se resolvió (solo se muestra un mensaje al enviarlo).
 - **No borra datos** al retirar una página, ni borra los pedidos viejos con el correo de quien los hizo.
-- **No verifica quién pide**: no sabe si quien dice ser el familiar de un fallecido lo es. **⚖️** Grado de parentesco y cómo acreditarlo (pregunta 16).
+- **No verifica quién pide**: no sabe si quien dice ser el familiar de un fallecido lo es. Para ocultar una página no hace falta acreditarlo; para ver, corregir o borrar datos de una persona fallecida, quien tiene el derecho es un heredero (art. 4 de la ley; pregunta 16).
 - **El sitio de genealogía no tiene dónde escribir**: no hay texto de usuarios que filtrar fuera de las notas del panel.
 
 ## Dónde está cada cosa
