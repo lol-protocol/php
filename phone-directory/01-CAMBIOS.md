@@ -202,3 +202,12 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - ✂️ `RecordLinker` (134 → 80) cede la comparación de dos entradas al trait `LinkScoring` (69). Los pesos `WEIGHT_*` se quedan en `RecordLinker`: una constante dentro de un trait pide PHP 8.2 y el módulo llega a PHP 8.1 (la CI lo prueba en 8.1 a 8.4).
 - 🧪 Sin pruebas nuevas: movimientos puros, cubiertos por las 858 existentes, el corpus de paridad (al día) y la evaluación del parser (103 de 103). PHPStan nivel 9 limpio.
 - ⏳ Siguen sobre 100 líneas: `StreetRules` (157, pide tocar `WordListSync`), `PhonePattern` (131), `Privacy` (135, casi la mitad es documentación), `PhoneDirectoryEntry` (128), `ParserEvaluation` (125), `MultiLanguageStreaming` (125), `JuridicalEntity` (124) y unos pocos más.
+
+## 🧽 Pulido de cierre (ronda 28)
+- ✅ C1 · `src/PhoneDirectory/SqlDialect.php` · `connect()` ya no lee `\PDO::MYSQL_ATTR_FOUND_ROWS` a ciegas: `mysqlFoundRowsAttribute()` usa `Pdo\Mysql::ATTR_FOUND_ROWS` cuando existe (PHP 8.4 o más) y la constante vieja solo donde la nueva no existe (8.1 a 8.3), para no tocar la que PHP 8.5 declara obsoleta (Ubuntu 26.04). Sin MySQL cargado devuelve null y no se pide la opción.
+- ✅ C1 · `tests/PhoneDirectory/SqlDialectFoundRowsTest.php` (nuevo) · 2 pruebas: la opción se encuentra cuando `pdo_mysql` está cargado, y conectar a SQLite no la pide.
+- ⚠️ C2 · `02-PENDIENTES.md` · sigue siendo un hueco de verificación, no un fallo conocido: nadie ha corrido la suite en PHP 8.5 / Ubuntu 26.04. Queda anotado con lo que ya se evitó.
+- ✅ D2 · `00-CONTEXTO_IA.md` · suma los traits nuevos (`ParseResults`, `FieldRepairs`, `CatalogSummary`, `SchemaBuilding`, `LinkScoring`, `OptionReaders`), la regla de «sin constantes en un trait» (piso PHP 8.1), los ayudantes (`RowValues`, `RegexAlternation`, `PhoneFormats`, `TimestampColumns`), el conteo de pruebas y cómo se fusiona ahora.
+- ✅ D4 · `02-PENDIENTES.md` · cómo regenerar los dos manifiestos y qué archivos de PHP siguen sobre 100 líneas.
+- ➖ D1 · `00-LEEME.md` y D3 · `despliegue/desplegar-vps.sh` · sin cambios: ya cumplían.
+- 🧪 phpunit 858 → 861 OK, PHPStan nivel 9 limpio.
