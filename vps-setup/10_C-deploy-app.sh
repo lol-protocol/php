@@ -15,8 +15,6 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/lib.sh"
 
-WWW_DIR=${WWW_DIR:-/var/www}
-SYSTEMD_DIR=${SYSTEMD_DIR:-/etc/systemd/system}
 BACKUP_DIR=${BACKUP_DIR:-/var/backups/vps-setup/deploy}
 
 APP="" REPO="" BRANCH="" KEY="" DRY_RUN=0

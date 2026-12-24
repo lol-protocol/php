@@ -17,8 +17,6 @@ require_valid duration "$PROXY_TIMEOUT" "PROXY_TIMEOUT"
 [ -z "${GUNICORN_WORKERS:-}" ] || require_valid workers "$GUNICORN_WORKERS" "GUNICORN_WORKERS"
 require_valid appuser "$APP_NAME" "El nombre de la app (argumento 1)"
 APP_USER=$(app_user_name "$APP_NAME")
-SYSTEMD_DIR=${SYSTEMD_DIR:-/etc/systemd/system}
-WWW_DIR=${WWW_DIR:-/var/www}   # reemplazable en los tests (igual que en 10_B)
 APP_PATH="$WWW_DIR/$APP_NAME"
 VENV_PATH="$APP_PATH/venv"
 
@@ -101,7 +99,7 @@ enable_nginx_site "$DOMAIN"
 
 echo ""
 echo "✓ Aplicación Python configurada"
-echo "Status: $(sudo systemctl is-active $APP_NAME)"
+echo "Status: $(sudo systemctl is-active "$APP_NAME")"
 echo ""
 echo "Accede a http://$DOMAIN"
 echo ""

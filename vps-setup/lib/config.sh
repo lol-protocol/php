@@ -6,6 +6,15 @@
 # Carpeta de las plantillas de configuracion (ver lib/plantillas.sh). Esta junto a lib/ y lib.sh.
 TEMPLATES_DIR=${TEMPLATES_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/plantillas}
 
+# Raiz de los sitios web (cada app en <WWW_DIR>/<app>, cada landing en <WWW_DIR>/landing-page/<dominio>).
+# Reemplazable en los tests. Es el UNICO lugar donde se fija (antes lo repetian 8 scripts, y 03 y 05 lo tenian fijo).
+WWW_DIR=${WWW_DIR:-/var/www}
+
+# Carpetas del sistema que los tests reemplazan (unico lugar donde se fijan sus valores por defecto).
+SYSTEMD_DIR=${SYSTEMD_DIR:-/etc/systemd/system}
+NGINX_LOG_DIR=${NGINX_LOG_DIR:-/var/log/nginx}
+CRON_DIR=${CRON_DIR:-/etc/cron.d}
+
 # Raiz de la configuracion de Nginx (reemplazable en los tests).
 NGINX_DIR=${NGINX_DIR:-/etc/nginx}
 

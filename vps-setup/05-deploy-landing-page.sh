@@ -9,7 +9,7 @@ require_valid domain "$DOMAIN" "El dominio (argumento 1)"
 # Debe coincidir con el APP_PATH de 03-configure-nginx-site.sh (una carpeta
 # por dominio) -- si no, esto reescribiria la carpeta equivocada o una que
 # Nginx ni siquiera esta sirviendo.
-APP_PATH="/var/www/landing-page/$DOMAIN"
+APP_PATH="$WWW_DIR/landing-page/$DOMAIN"
 
 print_header "05" "Deploy de Landing Page para $DOMAIN"
 
@@ -30,4 +30,4 @@ sudo systemctl reload nginx
 
 echo ""
 echo "✓ Landing page desplegada en $APP_PATH"
-ls -la $APP_PATH
+ls -la "$APP_PATH"

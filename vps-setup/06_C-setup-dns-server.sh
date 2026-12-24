@@ -73,11 +73,11 @@ if [ -n "$VPS_IP6" ]; then
 www     IN      AAAA    $VPS_IP6"
 fi
 
-render_template bind/zona.db DOMAIN="$DOMAIN" SERIAL="$SERIAL" OVH_SECONDARY="$OVH_SECONDARY" VPS_IP="$VPS_IP" AAAA_RECORDS="$AAAA_RECORDS" | sudo tee /etc/bind/zones/db.$DOMAIN > /dev/null
+render_template bind/zona.db DOMAIN="$DOMAIN" SERIAL="$SERIAL" OVH_SECONDARY="$OVH_SECONDARY" VPS_IP="$VPS_IP" AAAA_RECORDS="$AAAA_RECORDS" | sudo tee "/etc/bind/zones/db.$DOMAIN" > /dev/null
 
 # La zona se valida ANTES de registrarla: si el archivo tuviera un error, abortamos sin haber tocado
 # named.conf.local (una zona registrada con un archivo invalido haria fallar a BIND al reiniciar).
-sudo named-checkzone $DOMAIN /etc/bind/zones/db.$DOMAIN
+sudo named-checkzone "$DOMAIN" "/etc/bind/zones/db.$DOMAIN"
 
 # Registra la zona en la configuracion principal de BIND. 'type master' indica
 # que ESTE servidor es la fuente de verdad; allow-transfer/also-notify le dan
@@ -123,7 +123,7 @@ echo ""
 echo "✓ Servidor DNS configurado exitosamente"
 echo ""
 echo "Verificación local:"
-dig @127.0.0.1 $DOMAIN
+dig @127.0.0.1 "$DOMAIN"
 echo ""
 echo "Proximos pasos:"
 echo "1. En el panel de tu registrador de dominios, busca la opcion de"
