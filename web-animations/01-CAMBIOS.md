@@ -2,7 +2,7 @@
 
 Entre paréntesis, líneas sumadas y quitadas. Aparte quedan los `common.*` generados.
 
-## 🐛 Animaciones que no hacían lo que decían (+374 −376)
+## 🐛 Animaciones que no hacían lo que decían (+376 −377)
 - **C** · la página 1 no se veía nunca y la 2 salía en espejo.
 - **D y H** · el cubo y la hoja pasaban por encima del título; el cubo, también del botón.
 - **F** · cambiaba de forma de golpe; ahora pasa de una a otra poco a poco.
@@ -28,7 +28,7 @@ Entre paréntesis, líneas sumadas y quitadas. Aparte quedan los `common.*` gene
 ## 🧩 Compartido (+46 −1)
 - `src/helpers/common/gears.js`: los engranajes de T y AB.
 
-## 🧪 Pruebas (+258 −10)
+## 🧪 Pruebas (+257 −10)
 - `scene-geometry.mjs` y `scene-behaviour.mjs`, nuevas: fallan con el código anterior en cada caso de arriba que se
   puede medir.
 - La suite de accesibilidad mide también el modal y la opacidad, y un contraste bajo ya no es un aviso sino un fallo.
