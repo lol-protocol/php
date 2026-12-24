@@ -2,7 +2,9 @@ archivo	emoji	que_es	lenguaje	version_probada	version_minima_detectada	lineas	lo
 .gitignore	⚙️	El catálogo completo es salida del generador y se publica como artefacto de CI	Texto	—	—	10	4	389	—	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 CLAUDE.md	📖	Marcalibros	Markdown	—	—	18	16	3676	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
 README.md	📖	Marcalibros — Identidad de marca para Plataforma POS	Markdown	—	—	45	34	4800	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
-_Garbage/README.md	📖	_Garbage	Markdown	—	—	16	13	1506	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
+_Garbage/README.md	📖	_Garbage	Markdown	—	—	18	15	1937	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
+_Garbage/datos/estaticos/catalogo/taxonomia.yaml	🧾	De datos/estaticos/catalogo/taxonomia.yaml: la lista `paletas` de cada movimiento.	YAML	—	—	144	142	1945	—	2	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
+_Garbage/datos/estaticos/revision/REVISION-GUTENBERG.csv	🗂️	La lista anterior sin rellenar; gutenberg_manual.py lista la escribe de nuevo.	CSV	—	—	2201	2201	314356	—	—	—	sí	no	no	sí	🟢 alta	sin problemas según la regla
 _Garbage/generator/construccion/navegador.py	🐍	De construccion/navegador.py: una función.	Python	3.13	3.8	9	3	374	1	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 _Garbage/generator/datos_editor/contenido.py	🐍	De datos_editor/contenido.py: una función.	Python	3.13	3.8	7	3	308	1	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 _Garbage/generator/identidad/svg.py	🐍	De identidad/svg.py: dos funciones, con los parámetros que nadie usaba.	Python	3.13	3.8	24	16	1212	2	3	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
@@ -15,7 +17,7 @@ datos/estaticos/catalogo/generos.yaml	🧾	Géneros como eje del catálogo. Cada
 datos/estaticos/catalogo/moderacion.yaml	🧾	Reglas de la moderación automática de los diseños de usuario (generator/moderacion/).	YAML	—	—	13	7	946	—	8	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
 datos/estaticos/catalogo/motivos.yaml	🧾	Biblioteca de motivos: qué dibuja cada uno y en qué movimientos aparece.	YAML	—	—	360	360	6642	—	0	no	sí	no	no	sí	🟢 alta	sin problemas según la regla
 datos/estaticos/catalogo/regiones.yaml	🧾	Región y lengua como eje del catálogo. Cada autor tiene una `region` (país o ámbito, en taxonomia.yaml); aquí se	YAML	—	—	89	84	2185	—	5	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
-datos/estaticos/catalogo/taxonomia.yaml	🧾	Taxonomía de marcalibros v0.7. Fuente de verdad para generator/bin/construir.py.	YAML	—	—	18219	18206	419894	—	12	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
+datos/estaticos/catalogo/taxonomia.yaml	🧾	Taxonomía de marcalibros v0.7. Fuente de verdad para generator/bin/construir.py.	YAML	—	—	18093	18080	418435	—	12	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
 datos/estaticos/catalogo/titulos-originales.yaml	🧾	Títulos en el idioma original de las obras del catálogo, para que el lector reconozca el libro que se abre	YAML	—	—	82	78	3229	—	4	sí	sí	sí	no	sí	🟢 alta	sin problemas según la regla
 datos/estaticos/ejemplos/diseno-catalogo.json	🧾	Ejemplo de diseño o marca que valida el esquema JSON.	JSON	—	—	1	1	110	—	—	—	sí	no	no	sí	🟢 alta	sin problemas según la regla
 datos/estaticos/ejemplos/diseno-usuario.json	🧾	Ejemplo de diseño o marca que valida el esquema JSON.	JSON	—	—	8	8	403	—	—	—	sí	no	no	sí	🟢 alta	sin problemas según la regla
@@ -29,7 +31,6 @@ datos/estaticos/fuentes/NotoNaskhArabic-subset.ttf	🔤	Fuente tipográfica que 
 datos/estaticos/fuentes/NotoSerifDevanagari-subset.ttf	🔤	Fuente tipográfica que se hornea en las piezas.	Fuente	—	—	—	—	38904	—	—	—	—	no	no	sí	—	Binario o generado: no se evalúa como código
 datos/estaticos/fuentes/NotoSerifJP-subset.otf	🔤	Fuente tipográfica que se hornea en las piezas.	Fuente	—	—	—	—	15672	—	—	—	—	no	no	sí	—	Binario o generado: no se evalúa como código
 datos/estaticos/fuentes/NotoSerifSC-subset.otf	🔤	Fuente tipográfica que se hornea en las piezas.	Fuente	—	—	—	—	16204	—	—	—	—	no	no	sí	—	Binario o generado: no se evalúa como código
-datos/estaticos/revision/REVISION-GUTENBERG.csv	🗂️	Lista de autores y obras para verificar a mano su id de Project Gutenberg.	CSV	—	—	2201	2201	314356	—	—	—	sí	no	no	sí	🟢 alta	sin problemas según la regla
 datos/generados/editor-datos.js	📜	Los datos del generador que usa el editor (franja, tonos, paletas, límites y catálogo), generados por editor_datos.py.	JavaScript	—	—	20094	20092	357133	—	2	sí	sí	no	sí	no	—	Generado: no se evalúa como código
 datos/generados/hashes_referencia.json	🧾	Hash de cada una de las 2000 piezas; detecta cualquier cambio de render (--actualizar).	JSON	—	—	2002	2002	191133	—	—	—	sí	no	sí	no	—	Generado: no se evalúa como código
 datos/generados/manifest.json	🧾	Índice generado de todas las piezas del catálogo (id, archivo, paleta, región, lengua…).	JSON	—	—	84591	84591	2347538	—	—	—	sí	no	sí	no	—	Generado: no se evalúa como código
@@ -78,7 +79,7 @@ datos/generados/muestras/surrealismo/surrealismo-aragon-03.svg	🎨	Pieza de mue
 datos/generados/muestras/vanguardias/vanguardias-huidobro-01.jpg	🖼️	Pieza de muestra del catálogo (versionada).	JPG	—	—	—	—	46354	—	—	—	—	no	sí	no	—	Binario o generado: no se evalúa como código
 datos/generados/muestras/vanguardias/vanguardias-huidobro-02.svg	🎨	Pieza de muestra del catálogo (versionada).	SVG	—	—	51	51	3550	—	0	no	sí	no	sí	no	—	Generado: no se evalúa como código
 datos/generados/muestras/vanguardias/vanguardias-huidobro-03.svg	🎨	Pieza de muestra del catálogo (versionada).	SVG	—	—	23	23	8901	—	0	no	sí	no	sí	no	—	Generado: no se evalúa como código
-docs/PLAN.md	📖	Marcalibros — plan, decisiones y estado	Markdown	—	—	434	346	68757	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
+docs/PLAN.md	📖	Marcalibros — plan, decisiones y estado	Markdown	—	—	434	346	69025	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
 docs/REVISION-DUDAS.md	📖	Lo dudoso: revisar solo esto	Markdown	—	—	83	68	7866	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
 editor/editor.css	⚙️	Estilo del editor web (tokens de la marca de Plataforma POS).	CSS	—	—	84	82	6971	—	2	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
 editor/index.html	🌐	El editor web de marcalibros: el HTML de una página estática que carga editor.css, los módulos de editor/js/ y datos/generados/editor-datos.js.	HTML	—	—	104	95	7113	—	0	no	no	no	no	sí	🟢 alta	sin problemas según la regla
@@ -139,7 +140,7 @@ generator/identidad/pantallas.py	🐍	Estados vacíos, cabeceras y previews soci
 generator/identidad/svg.py	🐍	Ayudas de dibujo SVG: números, texto vectorial, colinas y cipreses.	Python	3.13	3.8	51	35	2119	7	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/inventario/__init__.py	🐍	El manifiesto de marcalibros_b: una fila por archivo con qué es, sus medidas, banderas y calidad.	Python	3.13	3.8	5	3	285	0	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/inventario/calidad.py	🐍	La calidad de un archivo: una regla automática de tres niveles, no una revisión de código.	Python	3.13	3.8	19	14	927	1	3	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
-generator/inventario/descripcion.py	🐍	Qué es cada archivo: su docstring o cabecera si la tiene, y si no, lo que dice su carpeta.	Python	3.13	3.8	73	59	3850	4	3	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
+generator/inventario/descripcion.py	🐍	Qué es cada archivo: su docstring o cabecera si la tiene, y si no, lo que dice su carpeta.	Python	3.13	3.8	74	60	3996	4	3	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
 generator/inventario/filas.py	🐍	Una fila del manifiesto por archivo que git rastrea en marcalibros_b/.	Python	3.13	3.8	84	74	4838	3	2	sí	sí	sí	no	sí	🟢 alta	sin problemas según la regla
 generator/inventario/medidas.py	🐍	Lo que se mide de un archivo de texto: líneas, líneas de código, comentarios, datos en duro y emoji.	Python	3.13	3.8	68	48	3439	6	11	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
 generator/inventario/tsv.py	🐍	El manifiesto como TSV: se arma desde los archivos y se compara con el guardado.	Python	3.13	3.8	22	13	624	3	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
@@ -203,7 +204,7 @@ generator/plantillas/paletas/realismo_a_simbolismo.py	🐍	Paletas de Realismo, 
 generator/plantillas/paletas/renacimiento_a_oriente.py	🐍	Paletas de Renacimiento, Ilustración, Expresionismo, Surrealismo y Literaturas de Oriente.	Python	3.13	3.8	42	34	2801	0	6	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
 generator/qa/__init__.py	🐍	Validaciones automáticas, detección de duplicados y hojas de contacto.	Python	3.13	3.8	8	6	1035	0	1	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
 generator/qa/archivos.py	🐍	Comprobaciones de los archivos generados: peso, formato y SVG bien formados.	Python	3.13	3.8	54	37	1786	2	3	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-generator/qa/datos.py	🐍	Comprobaciones de los datos: la taxonomía (motivos, ánimos, escenas, Gutenberg) y las frases.	Python	3.13	3.8	76	59	4261	3	8	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+generator/qa/datos.py	🐍	Comprobaciones de los datos: la taxonomía (motivos, ánimos, escenas, Gutenberg) y las frases.	Python	3.13	3.8	73	56	4122	3	8	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/qa/duplicados.py	🐍	Duplicados visuales: la huella de una pieza y su parecido con las de su movimiento.	Python	3.13	3.8	21	11	857	2	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/qa/hojas.py	🐍	Hojas de revisión: de miniaturas (por movimiento) y de contacto (por autor).	Python	3.13	3.8	62	45	2852	4	7	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/qa/legibilidad.py	🐍	Legibilidad: que el motivo se vea en miniatura y que el texto de la franja tenga contraste.	Python	3.13	3.8	43	17	1583	3	12	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
