@@ -14,6 +14,8 @@ use Tests\Support\TestDatabases;
  */
 abstract class PruebaDePrivacidad extends TestCase
 {
+    use EnCadaMotor;
+
     protected const JOSE = 6128473101;
 
     protected const MARIA = 6128473102;
@@ -35,11 +37,6 @@ abstract class PruebaDePrivacidad extends TestCase
     protected const VIVAS = [self::JUAN, self::ROSA, self::ELENA, self::CARLOS, self::LUCIA];
 
     protected const FALLECIDAS = [self::JOSE, self::MARIA, self::ANTONIO, self::CARMEN];
-
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
 
     protected static function hoy(): \DateTimeImmutable
     {
@@ -66,7 +63,7 @@ abstract class PruebaDePrivacidad extends TestCase
 
     protected function participa(Database $db, int $suceso, int $persona, string $rol): void
     {
-        $db->execute('INSERT INTO suceso_participantes (suceso_id, persona_id, rol) VALUES (?, ?, ?)', [$suceso, $persona, $rol]);
+        Siembra::participa($db, $suceso, $persona, $rol);
     }
 
     protected function nacida(Database $db, int $id, string $fecha): void
@@ -80,7 +77,7 @@ abstract class PruebaDePrivacidad extends TestCase
     {
         $db->execute('INSERT INTO sucesos (id, tipo, fecha) VALUES (?, ?, ?)', [$id, $tipo, $fecha]);
         foreach ($participantes as $persona) {
-            $db->execute("INSERT INTO suceso_participantes (suceso_id, persona_id, rol) VALUES (?, ?, 'principal')", [$id, $persona]);
+            Siembra::participa($db, $id, $persona);
         }
     }
 }

@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Support;
 
-use App\Support\Datos\Database;
-use App\Support\Datos\Migrator;
 
 /**
  * A real HTTP server for a test class: both sites on seeded SQLite files, served by PHP's built-in server, so
@@ -37,9 +35,7 @@ trait ServidorDePrueba
         @mkdir(self::$dir . '/sesiones', 0777, true);
 
         foreach (['genealogy', 'pos'] as $site) {
-            $migrator = Migrator::forSite(new Database('sqlite:' . self::$dir . "/{$site}.sqlite"), $site);
-            $migrator->migrate();
-            $migrator->seed();
+            TestDatabases::enArchivo(self::$dir . "/{$site}.sqlite", $site);
         }
         if ($preparar !== null) {
             $preparar(self::$dir);

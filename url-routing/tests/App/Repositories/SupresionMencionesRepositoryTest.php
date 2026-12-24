@@ -6,6 +6,7 @@ namespace Tests\App\Repositories;
 
 use App\Repositories\Genealogy\SupresionRepository;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Support\Siembra;
 
 /** Lo que se guarda de una persona y dónde se la menciona: el acceso, el texto libre y suprimirla otra vez tras restaurar una copia. */
 final class SupresionMencionesRepositoryTest extends PruebaDeSupresionRepository
@@ -77,7 +78,7 @@ final class SupresionMencionesRepositoryTest extends PruebaDeSupresionRepository
 
         // The backup brings her back, with an event and a membership.
         $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Rosa Elena', 'Quintana Soto')", [self::ELLA]);
-        $db->execute("INSERT INTO suceso_participantes (suceso_id, persona_id, rol) VALUES (?, ?, 'principal')", [self::MATRIMONIO, self::ELLA]);
+        Siembra::participa($db, self::MATRIMONIO, self::ELLA);
         $db->execute('INSERT INTO coleccion_personas (coleccion_id, persona_id) VALUES (1000999, ?)', [self::ELLA]);
         $this->assertSame([self::ELLA], $repo->volvieron());
 

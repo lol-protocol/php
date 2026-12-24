@@ -13,10 +13,7 @@ use Tests\Support\TestDatabases;
  */
 abstract class PruebaDeOrdenReintentos extends TestCase
 {
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
+    use EnCadaMotor;
 
     /** A SQLite catalog whose INSERTs of an order are counted, and fail on the attempts $fallan with $mensaje. */
     protected function catalogoQueFalla(?string $mensaje, int $fallan, int &$intentos): Database

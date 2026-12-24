@@ -6,6 +6,7 @@ namespace Tests\App\Repositories;
 
 use App\Repositories\Genealogy\SupresionRepository;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Support\Siembra;
 use Tests\Support\TestDatabases;
 
 /** El borrador de la respuesta: nombra a una persona visible, cuenta el resto y no delata lo que el sitio oculta. */
@@ -50,7 +51,7 @@ final class SupresionBorradorRepositoryTest extends PruebaDeSupresionRepository
         $db->execute("INSERT INTO personas (id, nombres, apellidos, madre_id) VALUES (6128479651, 'Hija', 'Reservada', ?)", [$viva]);
         $nacio = date('Y-m-d', strtotime('-20 years'));
         $db->execute("INSERT INTO sucesos (id, tipo, fecha, lugar_ruta, descripcion) VALUES (412979650, 'nacimiento', ?, 'mx', 'Nació en la clínica Santa Rita')", [$nacio]);
-        $db->execute("INSERT INTO suceso_participantes (suceso_id, persona_id, rol) VALUES (412979650, ?, 'principal')", [$viva]);
+        Siembra::participa($db, 412979650, $viva);
         $db->execute("INSERT INTO registros (id, titulo, tipo, fecha, fuente) VALUES (97960150, 'Acta de nacimiento de Marina Secretísima', 'acta', ?, 'Registro Civil de Tlajomulco')", [$nacio]);
         $db->execute('INSERT INTO registro_sucesos (registro_id, suceso_id) VALUES (97960150, 412979650)');
         $repo = new SupresionRepository($db);

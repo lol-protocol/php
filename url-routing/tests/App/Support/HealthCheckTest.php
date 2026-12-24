@@ -10,13 +10,11 @@ use App\Support\Datos\Migrator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\TestDatabases;
+use Tests\Support\EnCadaMotor;
 
 class HealthCheckTest extends TestCase
 {
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
+    use EnCadaMotor;
 
     public function testMatchesHealthPath(): void
     {
