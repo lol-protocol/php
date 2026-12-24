@@ -1,10 +1,9 @@
 // Plantilla `capa`: capas y mantos que caen desde los hombros. Lee `largo`, `ancho`, `bajo`, `cierre` y los ribetes
 // (`ribete`, `ribeteBajo`).
-import { suavizar, espejo } from '../../nucleo/trazos.js';
+import { espejo, suavizar } from '../../nucleo/trazos.js';
 import { lerp } from '../../nucleo/numeros.js';
-import { oscurecer } from '../../nucleo/color.js';
 import { yLargo, anchoEn } from './medidas.js';
-import { franja, linea, parte, pliegues, relleno } from './formas.js';
+import { cinta, franja, parte, pieza, pliegues, relleno, rombo } from './formas.js';
 import { puntosBajo } from './torso.js';
 
 export function capa(M, p, k, ctx) {
@@ -34,11 +33,10 @@ export function capa(M, p, k, ctx) {
     partes.push(sh(1), sh(-1));
   }
   if (p.cierre === 'broche' || p.cierre === 'fibula' || p.cierre === undefined) {
-    detalles.push({ d: suavizar([[cx - 5, y.hombro + H * 0.035], [cx, y.hombro + H * 0.035 + 6], [cx + 5, y.hombro + H * 0.035], [cx,
-      y.hombro + H * 0.035 - 6]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4), sw: 1 });
+    detalles.push(pieza(rombo(cx, y.hombro + H * 0.035, 5, 6), k.detalle, 1));
   }
   if (p.ribete !== false && k.ribete) {
-    for (const s of [1, -1]) detalles.push(linea(`M${cx + s * w.cuello * 1.1} ${y.hombro - H * 0.014}L${cx + s * w.cuello * 0.9} ${y.hombro + H * 0.04}`, k.ribete, Math.max(3, H * 0.008), 1, { cap: 'butt' }));
+    for (const s of [1, -1]) detalles.push(cinta(`M${cx + s * w.cuello * 1.1} ${y.hombro - H * 0.014}L${cx + s * w.cuello * 0.9} ${y.hombro + H * 0.04}`, k.ribete, Math.max(3, H * 0.008)));
   }
   const det2 = pliegues(M, prof, y.axila + H * 0.04, yH, 4, k.principal, 0.012);
   if (p.ribeteBajo) {

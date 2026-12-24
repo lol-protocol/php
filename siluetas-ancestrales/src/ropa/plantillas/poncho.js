@@ -1,9 +1,9 @@
 // Plantilla `poncho`: ponchos y mantas de una pieza sobre los hombros; lee `largo`, `ancho`, `punta`, `listas` y
 // `flecos` (que siguen el borde y solo salen si se piden).
-import { suavizar, espejo } from '../../nucleo/trazos.js';
-import { lerp } from '../../nucleo/numeros.js';
+import { espejo, suavizar } from '../../nucleo/trazos.js';
+import { interpolar, lerp } from '../../nucleo/numeros.js';
 import { yLargo, anchoEn } from './medidas.js';
-import { relleno, parte, linea, sombraDe } from './formas.js';
+import { arco, cinta, parte, recta, relleno, sombraDe } from './formas.js';
 import { flecos } from './adornos.js';
 
 /**
@@ -15,9 +15,9 @@ function alturaDelBajo([a, b, c]) {
   const tramos = [[c, c, [b[0] + vx, b[1] + vy], b], [b, [b[0] - vx, b[1] - vy], a, a]]; // de la punta hacia afuera
   const borde = tramos.flatMap((q) => Array.from({ length: 9 }, (_, i) => {
     const t = i / 8, s = 1 - t, en = (e) => s ** 3 * q[0][e] + 3 * s * s * t * q[1][e] + 3 * s * t * t * q[2][e] + t ** 3 * q[3][e];
-    return [en(1), en(0)];
+    return [en(0), en(1)];
   }));
-  return (dx) => anchoEn(borde, dx); // la misma interpolación que el ancho, con los ejes cambiados
+  return (dx) => interpolar(borde, dx);
 }
 
 export function poncho(M, p, k, ctx) {
@@ -39,10 +39,10 @@ export function poncho(M, p, k, ctx) {
     for (let i = 1; i <= p.listas; i++) {
       const yy = lerp(y.hombro + H * 0.08, yH, i / (p.listas + 1));
       const xx = anchoEn(prof, yy);
-      detalles.push(linea(`M${cx - xx} ${yy}L${cx + xx} ${yy + H * 0.012}`, i % 2 ? k.secundario : k.ribete, Math.max(3, H * 0.007), 1, { cap: 'butt' }));
+      detalles.push(cinta(recta(cx, xx, yy, H * 0.012), i % 2 ? k.secundario : k.ribete, Math.max(3, H * 0.007)));
     }
   }
-  detalles.push(linea(`M${cx - w.cuello * 1.3} ${y.hombro - H * 0.014}Q${cx} ${y.hombro + H * 0.052} ${cx + w.cuello * 1.3} ${y.hombro - H * 0.014}`, k.ribete ?? sombraDe(k.principal), Math.max(3, H * 0.008), 1, { cap: 'butt' }));
+  detalles.push(cinta(arco(cx, w.cuello * 1.3, y.hombro - H * 0.014, y.hombro + H * 0.052), k.ribete ?? sombraDe(k.principal), Math.max(3, H * 0.008)));
   if (p.flecos) detalles.push(...flecos(M, yH, xe * 0.97, k.ribete ?? k.detalle, alturaDelBajo(half.slice(-3))));
   return { atras: [], partes, detalles };
 }

@@ -3,7 +3,7 @@
 import { suavizar } from '../../nucleo/trazos.js';
 import { lerp } from '../../nucleo/numeros.js';
 import { yLargo } from './medidas.js';
-import { relleno, parte, linea, sombraDe } from './formas.js';
+import { cinta, linea, parte, relleno, sombraDe } from './formas.js';
 
 /** Manto diagonal: toga, sari, plaid, arisaid, tilma cruzada. */
 export function drapeado(M, p, k, ctx) {
@@ -27,7 +27,7 @@ export function drapeado(M, p, k, ctx) {
   const detalles = [];
   // Orla a lo largo del borde diagonal.
   if (k.ribete && p.orla !== false) {
-    detalles.push(linea(`M${pts[0][0]} ${pts[0][1]}Q${X(w.pecho * 0.1)} ${y.pecho - H * 0.02} ${pts[7][0]} ${pts[7][1]}L${pts[6][0]} ${pts[6][1]}L${pts[5][0]} ${pts[5][1]}`, k.ribete, Math.max(3, H * 0.009), 1, { cap: 'butt' }));
+    detalles.push(cinta(`M${pts[0][0]} ${pts[0][1]}Q${X(w.pecho * 0.1)} ${y.pecho - H * 0.02} ${pts[7][0]} ${pts[7][1]}L${pts[6][0]} ${pts[6][1]}L${pts[5][0]} ${pts[5][1]}`, k.ribete, Math.max(3, H * 0.009)));
   }
   // Pliegues que caen desde el hombro.
   for (let i = 0; i < (p.pliegues ?? 5); i++) {
