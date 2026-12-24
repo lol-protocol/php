@@ -98,3 +98,19 @@ nginx_deny_hidden() {
 nginx_deny_app_internals() {
     render_template nginx/_internos.conf
 }
+
+# nginx_rate_limit <app>: con RATE_LIMIT distinto de 0, deja en conf.d/ la zona "app_<app>" de limit_req
+# (va en el bloque http{}, por eso no puede ir en el vhost) y escribe las lineas que usan esa zona,
+# para insertarlas en el server{} del vhost. Con RATE_LIMIT=0 quita la zona y no escribe nada.
+nginx_rate_limit() {
+    local app=$1 zone_file
+    zone_file="$NGINX_DIR/conf.d/limite-$app.conf"
+    if [ "$RATE_LIMIT" = 0 ]; then
+        sudo rm -f "$zone_file"
+        echo "    # sin limite de peticiones (RATE_LIMIT=0)"
+        return 0
+    fi
+    sudo mkdir -p "$NGINX_DIR/conf.d"
+    render_template nginx/limite-zona.conf APP_NAME="$app" RATE_LIMIT="$RATE_LIMIT" | sudo tee "$zone_file" > /dev/null
+    render_template nginx/_limite.conf APP_NAME="$app" RATE_BURST="$RATE_BURST"
+}

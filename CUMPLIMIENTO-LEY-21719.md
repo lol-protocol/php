@@ -279,7 +279,8 @@ con <https://www.bcn.cl/leychile/navegar?idLey=21719>. Cada respuesta cambia una
     (art. 14 ter, letra c). Lo que sí hay que publicar es quién es el responsable (letra b). (Fila 1.)
 12. **Evaluación de impacto.** Es obligatoria, antes de empezar, si el tratamiento es masivo o a gran escala
     (art. 15 ter), y no hacerla es una infracción gravísima (art. 34 quáter, letra k). **Abierto:** la copia no
-    dice desde cuántas personas; la Agencia debe publicar una lista orientativa.
+    dice desde cuántas personas; la Agencia debe publicar una lista orientativa. Hay un **borrador** con las decisiones por tomar:
+    [`EVALUACION-DE-IMPACTO.md`](EVALUACION-DE-IMPACTO.md).
 
 ---
 

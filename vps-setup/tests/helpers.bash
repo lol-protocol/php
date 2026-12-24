@@ -45,6 +45,8 @@ make_stub() {
 # Stubs de red/sistema que usan healthcheck, monitor e install-all.
 setup_system_stubs() {
     make_stub curl '
+# "-o <archivo>" (que no sea /dev/null): deja ahi CURL_BODY (vacio por omision), como una descarga.
+prev=; for a in "$@"; do [ "$prev" = -o ] && [ "$a" != /dev/null ] && printf "%s" "${CURL_BODY-}" > "$a"; prev=$a; done
 if [[ "$*" == *ifconfig.me* ]]; then echo "x" >> "$BATS_TEST_TMPDIR/ifconfig.calls"; echo "${PUBLIC_IP:-203.0.113.9}"
 elif [[ "$*" == *-sI* ]]; then printf "HTTP/2 200\r\n${HDRS-Strict-Transport-Security: x\r\nX-Frame-Options: y\r\nX-Content-Type-Options: z\r\nReferrer-Policy: w\r\n}"
 elif [[ "$*" == *http://* ]]; then echo "${REDIR:-301}"

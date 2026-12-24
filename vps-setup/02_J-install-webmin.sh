@@ -33,21 +33,36 @@ echo "funcionando exactamente igual porque solo edito archivos estandar."
 echo ""
 
 echo "[1/3] Agregando el repositorio oficial de Webmin..."
+# El instalador del repositorio se baja de un COMMIT fijo y se compara con su SHA-256 antes de
+# correrlo como root. Antes se bajaba setup-repos.sh de la rama master, que a su vez baja
+# webmin-setup-repo.sh de master: cualquier cambio ahi (o una cuenta comprometida) corria como
+# root sin que nadie lo revisara. Para subir de version: revisa el script nuevo y cambia los dos
+# valores (o pasalos por el entorno, WEBMIN_SETUP_COMMIT y WEBMIN_SETUP_SHA256).
+WEBMIN_SETUP_COMMIT=${WEBMIN_SETUP_COMMIT:-6639768aa4113b02ba6b2fb63f68372e55a615c5}   # 17 abr 2026
+WEBMIN_SETUP_SHA256=${WEBMIN_SETUP_SHA256:-c752127dcd345494432979eb13140f358243b95b249e9fb7744034393dbccab9}
+if ! [[ "$WEBMIN_SETUP_COMMIT" =~ ^[0-9a-f]{40}$ ]] || ! [[ "$WEBMIN_SETUP_SHA256" =~ ^[0-9a-f]{64}$ ]]; then
+    echo "ERROR: WEBMIN_SETUP_COMMIT debe ser un commit de 40 caracteres hex y WEBMIN_SETUP_SHA256 una suma de 64." >&2
+    exit 2
+fi
 # -f: si la URL devuelve error HTTP (ej. 404), curl falla claramente en vez
-#     de guardar la pagina de error como si fuera el script y luego intentar
-#     "ejecutarla" con bash (que fallaria despues, de forma mucho mas confusa).
+#     de guardar la pagina de error como si fuera el script.
 # -sS: sin barra de progreso, pero SI muestra el error si -f lo dispara.
-# mktemp -d (0700, nombre aleatorio) en vez de /tmp/setup-repos.sh: una ruta fija en /tmp
+# mktemp -d (0700, nombre aleatorio) en vez de una ruta fija en /tmp: una ruta fija
 # permite a otro usuario local dejar ahi un archivo o symlink y que root lo ejecute.
 TMP_DIR=$(mktemp -d)
 trap 'rm -rf "$TMP_DIR"' EXIT
-curl -fsS -o "$TMP_DIR/setup-repos.sh" https://raw.githubusercontent.com/webmin/webmin/master/setup-repos.sh
+SETUP_SCRIPT="$TMP_DIR/webmin-setup-repo.sh"
+curl -fsS -o "$SETUP_SCRIPT" "https://raw.githubusercontent.com/webmin/webmin/$WEBMIN_SETUP_COMMIT/webmin-setup-repo.sh"
+if ! printf '%s  %s\n' "$WEBMIN_SETUP_SHA256" "$SETUP_SCRIPT" | sha256sum -c --status; then
+    echo "ERROR: el instalador de Webmin no coincide con el SHA-256 fijado: no se ejecuta." >&2
+    echo "Revisa https://github.com/webmin/webmin/blob/$WEBMIN_SETUP_COMMIT/webmin-setup-repo.sh antes de cambiar la suma." >&2
+    exit 1
+fi
 # --force: el instalador PREGUNTA "Setup Webmin stable repository? (y/N)". Sin terminal
 # toma la "N" (y no agrega nada); por ssh -t (remote-run.sh) se queda esperando una tecla.
-# OJO: setup-repos.sh es un envoltorio que descarga webmin-setup-repo.sh y sale SIEMPRE con 0,
-# aunque falle (verificado: con la descarga de la llave bloqueada devolvio 0). Por eso se
-# comprueba a continuacion que el paquete quedo disponible, en vez de confiar en su codigo.
-sudo sh "$TMP_DIR/setup-repos.sh" --force < /dev/null
+# OJO: el instalador puede salir con 0 aunque falle (con la descarga de la llave bloqueada
+# devolvio 0). Por eso se comprueba a continuacion que el paquete quedo disponible.
+sudo sh "$SETUP_SCRIPT" --force < /dev/null
 if ! apt-cache show webmin > /dev/null 2>&1; then
     echo "ERROR: el repositorio de Webmin no quedo configurado (el paquete 'webmin' no aparece en apt)." >&2
     echo "Revisa la salida de arriba (descarga de la llave en download.webmin.com, conexion)." >&2

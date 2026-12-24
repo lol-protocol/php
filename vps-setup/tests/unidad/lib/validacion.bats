@@ -51,6 +51,17 @@ rechaza() {  # <script> <args...>  -> exit 2, mensaje de error y NINGUNA llamada
     done
 }
 
+@test "validate_rate, validate_burst y validate_memory (limites de 06_B)" {
+    for r in 0 10r/s 1r/m 9999r/s; do run v rate "$r"; [ "$status" -eq 0 ] || { echo "deberia aceptar: [$r]"; return 1; }; done
+    for r in "" 10 10r 10r/h 01r/s "10r/s;" "10r/s burst=99"; do
+        run v rate "$r"; [ "$status" -ne 0 ] || { echo "deberia rechazar: [$r]"; return 1; }
+    done
+    for b in 0 20 9999; do run v burst "$b"; [ "$status" -eq 0 ]; done
+    for b in "" -1 07 10000 "20 nodelay"; do run v burst "$b"; [ "$status" -ne 0 ] || { echo "deberia rechazar: [$b]"; return 1; }; done
+    for m in infinity 512M 1G 123456K; do run v memory "$m"; [ "$status" -eq 0 ]; done
+    for m in "" 0 1 1T 1g "1G;" "1G extra"; do run v memory "$m"; [ "$status" -ne 0 ] || { echo "deberia rechazar: [$m]"; return 1; }; done
+}
+
 @test "validate_context_path: vacio vale; '/', '..' y espacios no" {
     for c in "" miapp app-1 v1.2 ROOT; do run v context_path "$c"; [ "$status" -eq 0 ]; done
     for c in "/app" "a/b" ".." "a..b" "." "a b" 'a;b' 'a$(id)'; do
