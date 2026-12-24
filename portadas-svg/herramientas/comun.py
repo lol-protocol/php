@@ -9,7 +9,6 @@ from fontTools.pens.transformPen import TransformPen
 
 RAIZ = Path(__file__).resolve().parent.parent
 # Dónde está cada cosa (ver `src/Apoyo/Rutas.php`, que lleva la misma distribución).
-CATALOGOS = RAIZ / "datos" / "catalogos"
 TABLAS = RAIZ / "datos" / "tablas"
 FUENTES_WOFF2 = RAIZ / "fuentes" / "woff2"
 FUENTES_CONTORNOS = RAIZ / "fuentes" / "contornos"
