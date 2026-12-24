@@ -3,29 +3,38 @@ from listado.tablas.columnas import UMBRAL_GENEALOGIA, UMBRAL_POS
 from listado.tablas.formato import clave_nombre, lineas_de_tabla
 
 
-def _inviable(d):
-    return d["io"] <= UMBRAL_GENEALOGIA
+def inviable(d, margen=0):
+    """True si el IO no pasa del umbral de exclusión, subido en `margen` puntos."""
+    return d["io"] <= UMBRAL_GENEALOGIA + margen
 
 
-def _sin_corpus(d):
+def sin_corpus(d):
     return d["ipl"] <= UMBRAL_POS
 
 
 def _sin_corpus_e_inviable(d):
-    return _sin_corpus(d) and _inviable(d)
+    return sin_corpus(d) and inviable(d)
+
+
+def _ig_por_io(d):
+    return d["ig"] * d["io"]
+
+
+def _il_por_ipl(d):
+    return d["il"] * d["ipl"]
 
 
 # Escenarios de ranking: (nombre, puntaje, excluido). El primero de cada grupo es la regla vigente.
 ESCENARIOS_GEN = [
-    (f"Vigente: IG × IO, excluye IO ≤ {UMBRAL_GENEALOGIA}", lambda d: d["ig"] * d["io"], _inviable),
-    (f"Excluye IO ≤ {UMBRAL_GENEALOGIA + 1}", lambda d: d["ig"] * d["io"], lambda d: d["io"] <= UMBRAL_GENEALOGIA + 1),
-    ("Más peso al interés: IG² × IO", lambda d: d["ig"] ** 2 * d["io"], _inviable),
-    ("Más peso a operar: IG × IO²", lambda d: d["ig"] * d["io"] ** 2, _inviable),
+    (f"Vigente: IG × IO, excluye IO ≤ {UMBRAL_GENEALOGIA}", _ig_por_io, inviable),
+    (f"Excluye IO ≤ {UMBRAL_GENEALOGIA + 1}", _ig_por_io, lambda d: inviable(d, 1)),
+    ("Más peso al interés: IG² × IO", lambda d: d["ig"] ** 2 * d["io"], inviable),
+    ("Más peso a operar: IG × IO²", lambda d: d["ig"] * d["io"] ** 2, inviable),
 ]
 ESCENARIOS_POS = [
     (f"Vigente: IL × IP local, excluye IP local ≤ {UMBRAL_POS} con IO ≤ {UMBRAL_GENEALOGIA}",
-     lambda d: d["il"] * d["ipl"], _sin_corpus_e_inviable),
-    (f"Excluye IP local ≤ {UMBRAL_POS} (la regla anterior)", lambda d: d["il"] * d["ipl"], _sin_corpus),
+     _il_por_ipl, _sin_corpus_e_inviable),
+    (f"Excluye IP local ≤ {UMBRAL_POS} (la regla anterior)", _il_por_ipl, sin_corpus),
     ("IL × IP de la mejor lengua", lambda d: d["il"] * d["ip"], _sin_corpus_e_inviable),
     ("Más peso a la lectura: IL² × IP local", lambda d: d["il"] ** 2 * d["ipl"], _sin_corpus_e_inviable),
 ]

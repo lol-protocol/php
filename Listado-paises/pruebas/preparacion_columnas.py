@@ -1,6 +1,5 @@
 """Pruebas de natalidad y columnas que arma preparar_datos (listado/preparacion/)."""
 import json
-import shutil
 import unittest
 
 import historia_poblacion
@@ -60,11 +59,8 @@ class ColumnasPreparadas(unittest.TestCase):
         self.assertIsNone(pib_nominal({ANIO_PIB_NOMINAL_MINIMO - 1: 100.0}))
 
     def test_la_columna_de_nacidos_coincide_con_el_calculo_sobre_los_archivos_de_entrada(self):
-        rutas = rutas_temporales(self)
-        for origen, destino in ((RUTAS.paises, rutas.paises), (RUTAS.poblacion_larga, rutas.poblacion_larga),
-                                (RUTAS.natalidad, rutas.natalidad)):
-            shutil.copy(origen, destino)
+        rutas = rutas_temporales(self, "paises", "poblacion_larga", "natalidad")
         historia_poblacion.main(rutas)
-        guardado = {f["codigo"]: f["poblacion_historica_acumulada"] for f in filas_csv(RUTAS.paises)}
-        calculado = {f["codigo"]: f["poblacion_historica_acumulada"] for f in filas_csv(rutas.paises)}
+        guardado, calculado = ([(f["codigo"], f["poblacion_historica_acumulada"]) for f in filas_csv(r.paises)]
+                               for r in (RUTAS, rutas))
         self.assertEqual(guardado, calculado)

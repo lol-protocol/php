@@ -17,15 +17,13 @@ def _escala(clave, divisor=1.0):
     return lambda d: d[clave] / divisor if d[clave] is not None else None
 
 
+INTERNET, IDH = ("internet / 100", _escala("net", 100)), ("IDH", _escala("idh"))  # las usan varios modelos
 # índice -> (nombre, clave del puntaje en los registros, [(variable, función)])
 MODELOS = [
-    ("IG", "ig", [("ln(1 + emigrantes %)", _log_emigrantes), ("IDH", _escala("idh")),
-                  ("internet / 100", _escala("net", 100))]),
+    ("IG", "ig", [("ln(1 + emigrantes %)", _log_emigrantes), IDH, INTERNET]),
     ("IO", "io", [("libertad (0–2)", _libertad), ("CPI / 100", _escala("cpi", 100)),
-                  ("EIU / 100", _escala("eiu", 100)), ("internet / 100", _escala("net", 100)),
-                  ("IDH", _escala("idh"))]),
-    ("IL", "il", [("alfabetización / 100", _escala("alf", 100)), ("internet / 100", _escala("net", 100)),
-                  ("IDH", _escala("idh"))]),
+                  ("EIU / 100", _escala("eiu", 100)), INTERNET, IDH]),
+    ("IL", "il", [("alfabetización / 100", _escala("alf", 100)), INTERNET, IDH]),
 ]
 
 

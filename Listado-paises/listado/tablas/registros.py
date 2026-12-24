@@ -1,14 +1,9 @@
 """De los CSV a las filas de cada tabla: genealogía, POS, priorizacion.csv y los registros de la vista."""
 from listado.niveles import lenguas_de
-from listado.tablas.columnas import UMBRAL_GENEALOGIA, UMBRAL_POS
+from listado.tablas.columnas import NUMERICAS_PAISES, UMBRAL_GENEALOGIA, UMBRAL_POS
 from listado.tablas.escenarios import ESCENARIOS_GEN, ESCENARIOS_POS
 from listado.tablas.formato import celda, clave_nombre, numero, si_no
 
-# Columnas numéricas de paises.csv que van a la vista, con la clave corta que usa su JavaScript.
-CLAVES_DE_LA_VISTA = (
-    ("pob", "poblacion_millones"), ("nac", "poblacion_historica_acumulada"), ("idh", "idh"),
-    ("pib", "pib_per_capita_usd"), ("ppa", "pib_per_capita_ppa_usd"), ("alf", "alfabetizacion_adultos"),
-    ("net", "usuarios_internet"), ("emi", "emigrantes_pct"), ("eiu", "democracia_eiu"), ("cpi", "corrupcion_cpi"))
 # Claves de los registros que la página no lee: no se incrustan en vista.html. La prioridad y la exclusión
 # (pg, xg, pp, xp) le llegan por escenario, en eg y ep.
 CLAVES_SIN_USO_EN_LA_VISTA = {"pib", "ppa", "pg", "xg", "pp", "xp"}
@@ -58,7 +53,7 @@ def registro_de_la_vista(c, banda):
     minimo, maximo = banda.get(f["codigo"], (None, None))
     return {
         "c": f["codigo"], "n": f["pais"], "t": f["tipo"], "r": f["region"],
-        **{clave: numero(f[columna]) for clave, columna in CLAVES_DE_LA_VISTA},
+        **{clave: numero(f[columna]) for columna, clave in NUMERICAS_PAISES.items()},
         "fh": f["libertad_fh"], "nmin": minimo, "nmax": maximo,
         "ig": c.ig, "io": c.io, "pg": c.prioridad_gen, "xg": c.excluido_gen, "cg": f["comentarios"],
         "lenguas": p["idioma_principal"], "local": local["lengua"], "il": c.il, "ip": c.ip, "ipl": c.ipl,

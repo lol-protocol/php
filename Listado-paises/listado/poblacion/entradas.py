@@ -1,7 +1,7 @@
 """Lectura de los archivos de entrada del cálculo: serie larga, natalidad y ajuste de América."""
 from collections import Counter
 
-from listado.comun import filas_csv
+from listado.comun import filas_csv, serie_por_clave
 
 
 def cargar_puntos(ruta):
@@ -18,17 +18,11 @@ def cargar_puntos(ruta):
 
 
 def cargar_natalidad(ruta):
-    """codigo -> {anio: nacimientos por persona}."""
-    tasas = {}
-    if not ruta.exists():
-        return tasas
-    for fila in filas_csv(ruta):
-        tasas.setdefault(fila["codigo"], {})[int(fila["anio"])] = float(fila["tasa_por_mil"]) / 1000
-    return tasas
+    """codigo -> {anio: nacimientos por persona}; vacío si no existe."""
+    return serie_por_clave(filas_csv(ruta, opcional=True), lambda f: f["codigo"], lambda f: f["anio"],
+                           lambda f: f["tasa_por_mil"], lambda tasa: float(tasa) / 1000)
 
 
 def cargar_ajuste(ruta):
     """codigo -> (hasta, factor) de ajuste_america.csv; vacío si no existe."""
-    if not ruta.exists():
-        return {}
-    return {f["codigo"]: (int(f["hasta"]), float(f["factor"])) for f in filas_csv(ruta)}
+    return {f["codigo"]: (int(f["hasta"]), float(f["factor"])) for f in filas_csv(ruta, opcional=True)}

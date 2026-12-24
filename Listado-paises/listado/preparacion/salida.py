@@ -27,16 +27,17 @@ def escribir_resultados(rutas, columnas, paises, series, factores_america, filas
 def imprimir_resumen(filas_larga, filas_natalidad, factores_america, avisos, faltan, fuentes):
     """Los avisos de siempre: qué países quedaron sin serie, sin dato o con una fuente de reemplazo."""
     print(f"poblacion_larga.csv: {len(filas_larga)} filas; sin serie: {lista(avisos['sin_serie'])}; "
-          f"con puntos de Clio-Infra: {len(avisos['con_clio'])}; Clio-Infra descartada en el empalme: "
-          f"{lista(avisos['clio_descartada'])}; extendidas con su región hasta {ANIO_POBLACION}: "
+          f"extendidas con su región hasta {ANIO_POBLACION}: "
           f"{lista(avisos['extendidas'], 'ninguna')}; desde su poblamiento, sin nada antes: "
           f"{lista(avisos['poblados'])}; América hasta {ANIO_CONTACTO} ajustada a Denevan: "
           + ", ".join(f"{r} x{f:.2f}" for r, f in factores_america.items()))
     print(f"natalidad.csv: {len(filas_natalidad)} filas; sin tasa de Gapminder (qué usan): "
           f"{lista(faltan['natalidad'])}")
     print(f"paises.csv: población {ANIO_POBLACION} sin dato (vacía): {lista(faltan['poblacion_millones'])}")
-    print(f"población del Banco Mundial (sin dato en OWID): {lista(fuentes.con_poblacion_bm)}; "
-          f"de Gapminder, solo para la serie larga: {lista(fuentes.con_poblacion_gapminder)}")
+    print(f"población del Banco Mundial (sin dato en OWID): {lista(fuentes.con_poblacion_bm)}")
+    if fuentes.clio or fuentes.con_poblacion_gapminder:
+        print(f"fuentes retiradas: Clio-Infra en {lista(avisos['con_clio'])}, descartada en "
+              f"{lista(avisos['clio_descartada'])}; población de Gapminder en {lista(fuentes.con_poblacion_gapminder)}")
     print(f"paises.csv: emigrantes {ANIO_EMIGRANTES} sin dato (vacío): {lista(faltan['emigrantes_pct'])}")
     print("paises.csv: sin dato desde " + str(ANIO_MINIMO_GOBERNANZA) + " (vacío): "
           + "; ".join(f"{columna} {len(faltan[columna])}" for columna, _ in fuentes.gobernanza))
