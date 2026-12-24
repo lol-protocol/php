@@ -6,25 +6,10 @@ namespace ParsingFbInMas;
 
 final class Instagram extends Analizador
 {
-    public function red(): string
-    {
-        return 'instagram';
-    }
-
-    public function dominios(): array
-    {
-        return ['instagram.com', 'instagr.am'];
-    }
-
-    protected function reservados(): array
-    {
-        return ['p', 'reel', 'reels', 'tv', 'explore', 'stories', 'accounts', 'direct', 'about', 'web'];
-    }
-
-    protected function patronesDePublicacion(): array
-    {
-        return ['^(/[^/]+)?/(p|reel|reels|tv)/[^/]+', '^/stories/'];
-    }
+    public const string RED = 'instagram';
+    public const array DOMINIOS = ['instagram.com', 'instagr.am'];
+    protected const array RESERVADOS = ['p', 'reel', 'reels', 'tv', 'explore', 'stories', 'accounts', 'direct', 'about', 'web'];
+    protected const array PUBLICACIONES = ['^(/[^/]+)?/(p|reel|reels|tv)/[^/]+', '^/stories/'];
 
     protected function extraer(array $d, ?string $url): array
     {

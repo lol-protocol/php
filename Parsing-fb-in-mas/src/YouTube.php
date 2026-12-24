@@ -7,25 +7,10 @@ namespace ParsingFbInMas;
 /** Canal de YouTube (no videos). */
 final class YouTube extends Analizador
 {
-    public function red(): string
-    {
-        return 'youtube';
-    }
-
-    public function dominios(): array
-    {
-        return ['youtube.com', 'youtu.be'];
-    }
-
-    protected function patronesDePublicacion(): array
-    {
-        return ['^/(watch|shorts|live|embed|clip|playlist)(/|$)'];
-    }
-
-    protected function dominiosDePublicacion(): array
-    {
-        return ['youtu.be'];
-    }
+    public const string RED = 'youtube';
+    public const array DOMINIOS = ['youtube.com', 'youtu.be'];
+    protected const array PUBLICACIONES = ['^/(watch|shorts|live|embed|clip|playlist)(/|$)'];
+    protected const array DOMINIOS_DE_PUBLICACION = ['youtu.be'];
 
     protected function extraer(array $d, ?string $url): array
     {

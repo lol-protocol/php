@@ -6,25 +6,10 @@ namespace ParsingFbInMas;
 
 final class Pinterest extends Analizador
 {
-    public function red(): string
-    {
-        return 'pinterest';
-    }
-
-    public function dominios(): array
-    {
-        return ['pinterest.com', 'pin.it'];
-    }
-
-    protected function reservados(): array
-    {
-        return ['pin', 'search', 'ideas', 'today', 'business', 'login', 'explore'];
-    }
-
-    protected function patronesDePublicacion(): array
-    {
-        return ['^/pin/'];
-    }
+    public const string RED = 'pinterest';
+    public const array DOMINIOS = ['pinterest.com', 'pin.it'];
+    protected const array RESERVADOS = ['pin', 'search', 'ideas', 'today', 'business', 'login', 'explore'];
+    protected const array PUBLICACIONES = ['^/pin/'];
 
     protected function extraer(array $d, ?string $url): array
     {
