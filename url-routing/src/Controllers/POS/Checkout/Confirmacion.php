@@ -25,15 +25,11 @@ trait Confirmacion
         if ($denegado !== null) {
             return $denegado;
         }
-        $resumen = $this->resumen();
+        $resumen = $this->resumenConDireccion();
         if (is_string($resumen)) {
             return $resumen;
         }
-        $direccion = self::direccion();
-        if ($direccion === null) {
-            return $this->redirectConAviso('Primero indica a dónde enviamos tu compra.', '/p/1/');
-        }
-        [$lineas, $moneda, $total] = $resumen;
+        [$lineas, $moneda, $total, $direccion] = $resumen;
 
         $sinEnviar = $this->paginaSinEnviar(static fn(): string => view(
             'pos/checkout/confirm',

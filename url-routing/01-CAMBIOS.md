@@ -294,3 +294,8 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 📦 A pedido de la persona, lo que estaba `@deprecated` pasa a `_Garbage/` con la misma estructura de carpetas: `QueryCache` (`Datos/QueryCache.php` y `Cache/`, 227 LOC) y `APM` (`Operacion/APM.php` y `Apm/`, 270 LOC), con sus pruebas (109 y 91 LOC). Total 697 LOC en 11 archivos.
 - 🧹 Se quita el bloque `APM_*` de `.env.example` (nada lo lee) y se corrigen `README.md`, `00-CONTEXTO_IA.md` y `02-PENDIENTES.md`.
 - 🔙 Para reactivarlos, se devuelven a la misma ruta fuera de `_Garbage/`.
+
+## ♻️ Checkout sin bloque repetido y `Carpetas::publica()` a `_Garbage/` (ronda 18)
+
+- ♻️ `CheckoutController::resumenConDireccion()` reúne el resumen del carrito y la dirección de envío, que `Confirmacion::confirm()` y `Pasos::payment()` repetían (6 LOC cada una). Mismo orden de comprobación y mismos avisos.
+- 📦 `Carpetas::publica()` (5 LOC, `@deprecated`) pasa a `_Garbage/src/Support/Nucleo/Carpetas.php`, como los métodos retirados de `ServiceLocator`; ya nada la llama fuera de `_Garbage/`.
