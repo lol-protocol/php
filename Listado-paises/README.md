@@ -405,7 +405,10 @@ de Our World in Data, y las demás fuentes solo cubren los años anteriores a su
   A esos no se les agrega nada antes: la cuota de su región inventaría gente donde no la había.
 - **Los demás que empiezan tarde** (17 micro-estados y territorios desde 1800, Irlanda y Curazao
   desde 1950, y Sudán del Sur, con 859 000 personas en 1600) se completan hacia atrás:
-  - **Maddison 2020:** sus puntos anteriores (años 1, 1000, 1500, 1600, 1700, 1820…), si los hay.
+  - **Maddison 2020:** sus puntos anteriores (años 1, 1000, 1500, 1600, 1700, 1820…), si los hay. Los de
+    **Irlanda** hasta 1920 son de toda la isla, y desde 1921 no cuentan Irlanda del Norte: lo anterior se
+    multiplica por la razón entre los dos años (0,71), que supone constante el reparto entre norte y sur
+    (`al_territorio_actual`).
   - **Antes del primer año conocido:** la población de la región del país según HYDE (seis
     regiones), multiplicada por la cuota del país en esa región en su primer año conocido. Supone
     que esa cuota fue constante hacia atrás.
@@ -442,14 +445,14 @@ coinciden.
 - Si una serie termina antes del año 2000, el país se salta y queda vacío. No se extiende la
   última población hasta 2025, ni se conserva un valor de un cálculo anterior.
 
-**Resultados y comprobación de cordura.** El total mundial da unos **88 590 millones** de
+**Resultados y comprobación de cordura.** El total mundial da unos **88 550 millones** de
 personas nacidas desde el 10 000 a. C. Los mayores son India (24 100 millones) y China (16 000
 millones). Irán (1 330), Egipto (1 180) y Japón (1 100) suman muchas veces su población actual, y
 Australia (315) casi toda en su población aborigen. El Population Reference Bureau estima unos
 117 000 millones desde la aparición del ser humano moderno (190 000 a. C.), y unos 108 000
 millones desde el 8000 a. C., con las mismas natalidades por época; la diferencia viene sobre
 todo de sus propias estimaciones de la población mundial antigua, más altas que las de HYDE. Con
-una natalidad fija de 40 por mil, el total daría 60 800 millones. **Las cifras sirven para
+una natalidad fija de 40 por mil, el total daría 60 700 millones. **Las cifras sirven para
 comparar países entre sí, no como conteo exacto.**
 
 **Limitaciones que hay que conocer:**
@@ -465,6 +468,12 @@ comparar países entre sí, no como conteo exacto.**
   Catar, Gambia, Mauricio y Samoa. En otros trece, entre dos y tres veces. Se dejó como viene, porque no se puede saber cuál de los
   dos lados es el correcto. Pesa poco: en esos nueve países, esos diez años suman unos 3 millones de nacidos de los
   88 600 millones del total.
+- **Arabia Saudita, entre 1949 y 1950,** tiene otro salto de la misma fuente: baja de 3,05 a 1,70 millones. Es
+  el único país con uno así en ese año. Se dejó como viene, por la misma razón.
+- **El Reino Unido cuenta también a toda Irlanda** en parte de la serie: sube de 12,3 millones en 1810 a 20,7 en
+  1820, y desde ahí coincide con Maddison, que hasta 1920 incluye la isla. Son unos 14 millones de nacidos
+  contados dos veces, de los 516 del Reino Unido. No se restan, porque la fuente no baja en 1921 y no se sabe
+  hasta cuándo los incluye.
 - Antes de 1500, casi todo viene de las estimaciones de HYDE por país, que son gruesas.
 - **América precolombina, ajustada a Denevan** (`ajustar_america`). HYDE da unos 60 millones para
   América en 1500, parecido a los 54 de Denevan (*The Native Population of the Americas in 1492*,

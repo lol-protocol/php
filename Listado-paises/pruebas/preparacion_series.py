@@ -2,7 +2,10 @@
 import unittest
 
 from listado.preparacion.constantes import EMPALME_MAXIMO
-from listado.preparacion.serie import ajustar_america, empalmar, empieza_poblado, extender, retroproyectar
+from listado.poblacion.entradas import cargar_puntos
+from listado.preparacion.serie import (ajustar_america, al_territorio_actual, empalmar, empieza_poblado, extender,
+                                       retroproyectar)
+from pruebas.ayudas import RUTAS
 
 
 class SeriesDePoblacion(unittest.TestCase):
@@ -18,6 +21,18 @@ class SeriesDePoblacion(unittest.TestCase):
         self.assertFalse(empieza_poblado([(1800, 5000.0)]))  # micro-estado sin dato anterior
         self.assertFalse(empieza_poblado([(-10000, 10.0)]))
         self.assertFalse(empieza_poblado([]))
+
+    def test_lo_anterior_a_un_cambio_de_territorio_se_lleva_al_actual(self):
+        serie = [(1500, 100.0), (1920, 400.0), (1921, 300.0), (1922, 310.0)]
+        self.assertEqual(al_territorio_actual(serie, 1921), [(1500, 75.0), (1920, 300.0), (1921, 300.0), (1922, 310.0)])
+        self.assertEqual(al_territorio_actual(serie[2:], 1921), serie[2:])
+        with self.assertRaises(SystemExit):
+            al_territorio_actual(serie[:2], 1921)
+
+    def test_irlanda_no_cuenta_irlanda_del_norte_antes_de_1921(self):
+        irlanda = dict(cargar_puntos(RUTAS.poblacion_larga)["IE"])
+        self.assertAlmostEqual(irlanda[1920], irlanda[1921], delta=1)
+        self.assertLess(irlanda[1821], 7_200_000 * 0.8)  # los 7,2 millones de Maddison son de toda la isla
 
     def test_america_se_escala_a_denevan_hasta_1500_y_queda_igual_despues(self):
         series = {"MX": [(1000, 10e6), (1500, 34.348e6), (1600, 1e6)], "FR": [(1500, 15e6)]}

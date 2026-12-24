@@ -28,7 +28,8 @@ Escribe:
 Serie larga de cada país. Cada fuente solo cubre los años anteriores al primero de las de arriba:
     OWID histórica    población por país de Our World in Data (HYDE 2023, Gapminder y ONU), desde
                       el 10 000 a. C. en la mayoría, hasta 2023; la completa co2-data (2024).
-    Maddison 2020     puntos anteriores (años 1, 1000, 1500...), si los hay.
+    Maddison 2020     puntos anteriores (años 1, 1000, 1500...), si los hay. Los de Irlanda hasta 1920 son
+                      de toda la isla: se llevan al territorio actual (TERRITORIO_ACTUAL_DESDE).
     HYDE              la serie regional multiplicada por la cuota del país en su región en el
                       primer año conocido. Supone que esa cuota fue constante hacia atrás.
 Con la serie de OWID, Maddison y HYDE solo entran en los países cuya serie empieza
@@ -43,9 +44,9 @@ Un país que co2-data (la población actual) no tiene usa la población del Banc
 actual es la del último año de la serie histórica de OWID, el anterior a ANIO_POBLACION
 (103 680 en Jersey, 64 043 en Guernsey y 874 883 en Reunión en 2023).
 
-Natalidad (ver natalidad_pais): la tasa bruta de Gapminder (1800-2015), la del Banco Mundial
-después (SP.DYN.CBRT.IN, hasta 2024) y, hasta ANIO_FIN, la última tasa escalada por la fecundidad
-de Gapminder. Un país sin tasa usa FACTOR_NATALIDAD x
+Natalidad (ver natalidad_pais): la tasa bruta de Gapminder desde 1800, la del Banco Mundial en los
+años que tiene (SP.DYN.CBRT.IN, de 1960 a 2024) y, hasta ANIO_FIN, la última tasa escalada por la
+fecundidad de Gapminder. Un país sin tasa usa FACTOR_NATALIDAD x
 fecundidad; uno sin ninguna de las dos no entra en natalidad.csv (historia_poblacion usa la de
 su época).
 
