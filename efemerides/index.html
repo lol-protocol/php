@@ -55,14 +55,26 @@
     </form>
 
     <section class="resultado" id="resultado" aria-live="polite" hidden>
-      <h2 id="titulo" style="margin:0 0 8px;font-size:1.2rem"></h2>
+      <h2 id="titulo"></h2>
       <p class="ayuda" id="equivalente"></p>
       <div class="tabla"><table>
         <thead><tr><th scope="col">Astro</th><th scope="col">Signo</th><th scope="col">Grado</th><th scope="col">Longitud</th></tr></thead>
         <tbody id="cuerpos"></tbody>
       </table></div>
       <p class="luna" id="luna"></p>
-      <p class="ayuda">El nombre de cada astro abre su ficha en 3D en otra pestaña.</p>
+      <p class="ayuda">El nombre de cada astro abre su ficha en 3D en otra pestaña. «Retrógrado»: visto desde la Tierra, parece retroceder. «Casi detenido»: cambia de sentido en un día o menos.</p>
+    </section>
+
+    <section class="resultado" id="cielo" hidden>
+      <h2>Lunas nuevas y llenas cercanas</h2>
+      <ul id="lunas"></ul>
+      <h2 id="titulo-estaciones"></h2>
+      <ul id="estaciones"></ul>
+      <p class="ayuda">Llevan el nombre del mes en que caen hoy; en el calendario juliano y en fechas antiguas pueden caer en otro. Las horas usan la diferencia con UT que escribiste.</p>
+      <h2>Ángulos entre astros</h2>
+      <ul id="angulos"></ul>
+      <p class="ayuda">Las parejas que están a 5° o menos de 0°, 60°, 90°, 120° o 180°, medidos sobre la eclíptica. Es solo geometría.</p>
+      <p class="ayuda" id="nota-angulos"></p>
     </section>
   </main>
 
@@ -82,13 +94,20 @@
   <script src="js/nucleo/estilo-antiguo.js"></script>
   <script src="js/nucleo/posiciones.js"></script>
   <script src="js/nucleo/posiciones-de-una-fecha.js"></script>
+  <script src="js/nucleo/movimiento.js"></script>
+  <script src="js/nucleo/busqueda.js"></script>
+  <script src="js/nucleo/lunas-cercanas.js"></script>
+  <script src="js/nucleo/estaciones.js"></script>
+  <script src="js/nucleo/angulos.js"></script>
   <script src="js/efemerides.js"></script>
   <script src="js/pagina/textos.js"></script>
   <script src="js/pagina/formato.js"></script>
   <script src="js/pagina/leer-fecha.js"></script>
   <script src="js/pagina/avisos-de-calendario.js"></script>
+  <script src="js/pagina/cielo.js"></script>
   <script src="js/pagina/calcular.js"></script>
   <script src="js/pagina.js"></script>
+  <script src="js/interfaz/cielo.js"></script>
   <script src="js/interfaz.js"></script>
 </body>
 </html>

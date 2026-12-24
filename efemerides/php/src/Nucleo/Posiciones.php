@@ -19,7 +19,7 @@ final class Posiciones
     public static function longitudes(float $jdUT): array
     {
         Calendario::comprobarDiaJulianoEnRango($jdUT);
-        $t = ($jdUT + Tiempo::deltaT($jdUT) / 86400 - Constantes::J2000) / Constantes::DIAS_POR_SIGLO;
+        $t = Tiempo::siglosDesdeJ2000($jdUT);
         $delSolYPlanetas = Planetas::longitudesDeSolYPlanetas($t);
         $resultado = ['sol' => $delSolYPlanetas['sol'], 'luna' => Luna::longitudLuna($t)];
         foreach (Constantes::PLANETAS as $planeta) {

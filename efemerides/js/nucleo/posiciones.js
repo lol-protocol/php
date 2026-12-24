@@ -22,7 +22,7 @@
    */
   function longitudes(jdUT) {
     Cal.comprobarDiaJulianoEnRango(jdUT);
-    var t = (jdUT + T.deltaT(jdUT) / 86400 - C.J2000) / C.DIAS_POR_SIGLO;
+    var t = T.siglosDesdeJ2000(jdUT);
     var delSolYPlanetas = Planetas.longitudesDeSolYPlanetas(t);
     var resultado = { sol: delSolYPlanetas.sol, luna: Luna.longitudLuna(t) };
     C.PLANETAS.forEach(function (planeta) { resultado[planeta] = delSolYPlanetas[planeta]; });

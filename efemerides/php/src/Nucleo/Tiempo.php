@@ -20,4 +20,10 @@ final class Tiempo
         $siglosDesde1820 = (self::anioDecimal($jd) - 1820) / 100;
         return -20 + 32 * $siglosDesde1820 * $siglosDesde1820;
     }
+
+    /** Los siglos TT desde J2000 de un día juliano en UT: el tiempo con que se evalúan los planetas y la Luna. */
+    public static function siglosDesdeJ2000(float $jdUT): float
+    {
+        return ($jdUT + self::deltaT($jdUT) / 86400 - Constantes::J2000) / Constantes::DIAS_POR_SIGLO;
+    }
 }

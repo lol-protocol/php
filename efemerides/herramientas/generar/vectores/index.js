@@ -9,6 +9,7 @@ var vectoresDePosiciones = require('./posiciones.js');
 var vectoresDeDias = require('./dias.js');
 var vectoresDeEstiloAntiguo = require('./estilo-antiguo.js');
 var vectoresDeIncertidumbres = require('./incertidumbres.js');
+var vectoresDelCielo = require('./cielo.js');
 
 function vectoresDe(E) {
   var fechas = vectoresDeFechas(E);
@@ -23,7 +24,8 @@ function vectoresDe(E) {
     dias: vectoresDeDias(E),
     estilo_antiguo: estiloAntiguo.estilo_antiguo,
     estilo_antiguo_invalidos: estiloAntiguo.estilo_antiguo_invalidos,
-    incertidumbres: vectoresDeIncertidumbres(E)
+    incertidumbres: vectoresDeIncertidumbres(E),
+    cielo: vectoresDelCielo(E)
   };
 }
 

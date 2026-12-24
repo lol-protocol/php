@@ -11,6 +11,8 @@
  *   zodiaco                               signo tropical y sideral, margen al límite e incertidumbre
  *   estilo-antiguo                        el año que empezaba el 25 de marzo y la doble fecha
  *   posiciones, posiciones-de-una-fecha   todo junto, para un instante y para una fecha de calendario
+ *   movimiento, angulos                   qué planetas retroceden y qué ángulos forman los cuerpos entre sí
+ *   lunas-cercanas, estaciones            lunas nuevas y llenas, y solsticios y equinoccios (con busqueda)
  *
  * Los planetas usan los elementos keplerianos aproximados del JPL (Standish y Williams): la Tabla 1 entre
  * 1800 y 2050 y la Tabla 2 (con sus términos extra) fuera de ese tramo, de 3000 a. C. a 3000 d. C. La Luna usa
@@ -32,7 +34,11 @@
       luna: require('./nucleo/luna.js'),
       estiloAntiguo: require('./nucleo/estilo-antiguo.js'),
       posiciones: require('./nucleo/posiciones.js'),
-      posicionesDeUnaFecha: require('./nucleo/posiciones-de-una-fecha.js')
+      posicionesDeUnaFecha: require('./nucleo/posiciones-de-una-fecha.js'),
+      movimiento: require('./nucleo/movimiento.js'),
+      lunasCercanas: require('./nucleo/lunas-cercanas.js'),
+      estaciones: require('./nucleo/estaciones.js'),
+      angulos: require('./nucleo/angulos.js')
     });
   } else {
     raiz.Efemerides = fabrica(raiz.EfemeridesNucleo);
@@ -69,6 +75,10 @@
     dobleFecha: nucleo.estiloAntiguo.dobleFecha,
     faseLunar: nucleo.luna.faseLunar,
     posiciones: nucleo.posiciones.posiciones,
-    posicionesDeUnaFecha: nucleo.posicionesDeUnaFecha.posicionesDeUnaFecha
+    posicionesDeUnaFecha: nucleo.posicionesDeUnaFecha.posicionesDeUnaFecha,
+    movimientos: nucleo.movimiento.movimientos,
+    lunasCercanas: nucleo.lunasCercanas.lunasCercanas,
+    estacionesDelAnio: nucleo.estaciones.estacionesDelAnio,
+    angulosEntreAstros: nucleo.angulos.angulosEntreAstros
   };
 }));

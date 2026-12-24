@@ -1,6 +1,6 @@
 # ☀️🌙 Efemérides · guía rápida
 
-Dice dónde estaban el Sol, la Luna y los planetas (de Mercurio a Neptuno) en una fecha, en qué signo y en qué fase iba la Luna. Es astronomía: no hace lecturas astrológicas.
+Dice dónde estaban el Sol, la Luna y los planetas (de Mercurio a Neptuno) en una fecha, en qué signo y en qué fase iba la Luna. También qué planetas parecen retroceder, las lunas nuevas y llenas cercanas, los solsticios y equinoccios del año y los ángulos entre astros. Es astronomía: no hace lecturas astrológicas.
 
 ## ▶️ Usarlo en tu computador (Windows)
 
@@ -24,9 +24,15 @@ Si cambias `datos/estatico/modelo.json` o el cálculo de `js/nucleo/`, corre `no
 
 ## 🌐 Subirlo al VPS
 
-⚠️ **Faltante:** `vps-setup/` no tiene un paso para este proyecto (sus scripts son para la landing page y las apps PHP y Python). Dime el dominio y cómo quieres publicarlo, y lo documento.
+Desde la carpeta `vps-setup`, con tu dominio:
 
-Lo único que se sabe: la página es una carpeta de archivos estáticos. El port a PHP (`php/`) es para el lado del servidor y no hace falta para la página.
+```
+./remote-run.sh 05_B-deploy-paginas-astros.sh tudominio.com
+```
+
+Queda en `/efemerides/`, junto a `/astros-3d/` y a la landing. El detalle está en `vps-setup/README.md`.
+
+La página es una carpeta de archivos estáticos. El port a PHP (`php/`) es para el lado del servidor y no hace falta para la página.
 
 ## 📚 Más detalle
 
