@@ -100,9 +100,9 @@ al monorepo. No sustituye al `composer install` de cada carpeta (Composer no ins
 
 ## Carpetas `_Garbage/`
 
-Diecisiete proyectos (`Listado-colores/`, `Parsing-fb-in-mas/`, `astros-3d/`, `chat-con-libros/`, `cobros-ingresos-funnels/`,
-`defamatory-content-review/`, `etiquetador-pos/`, `iconos-tools/`, `leyes-comunes/`, `marcalibros_b/`, `newsletter-plugin/`,
-`phone-directory/`, `signos-zodiacales/`, `siluetas-ancestrales/`, `url-routing/`, `vps-setup/` y `web-animations/`) tienen una carpeta `_Garbage/` con material obsoleto: código que se sacó de uso,
+Diecinueve proyectos (`Listado-colores/`, `Parsing-fb-in-mas/`, `astros-3d/`, `chat-con-libros/`, `cobros-ingresos-funnels/`,
+`defamatory-content-review/`, `document-formats/`, `etiquetador-pos/`, `iconos-tools/`, `leyes-comunes/`, `marcalibros_b/`, `newsletter-plugin/`,
+`phone-directory/`, `portadas-svg/`, `signos-zodiacales/`, `siluetas-ancestrales/`, `url-routing/`, `vps-setup/` y `web-animations/`) tienen una carpeta `_Garbage/` con material obsoleto: código que se sacó de uso,
 versiones viejas y restos de iteraciones tempranas. **Se conserva a propósito**: la decisión del
 repositorio es guardar lo obsoleto como referencia en vez de borrarlo (la de
 `defamatory-content-review/` se restauró en #23 después de que #14 la borrara como "peso muerto").
