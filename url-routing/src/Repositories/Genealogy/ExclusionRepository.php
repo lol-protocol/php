@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy;
 
+use App\Repositories\Genealogy\Exclusion\Bloqueo;
 use App\Repositories\Genealogy\Exclusion\Consultas;
 use App\Repositories\Genealogy\Exclusion\Contacto;
 use App\Repositories\Genealogy\Exclusion\Decisiones;
@@ -15,8 +16,8 @@ use App\Support\Web\FormularioPublico;
 
 /**
  * The exclusions (table `exclusion`, migration 016) and their history (`exclusion_evento`, migration 017): a person
- * who asked, or whose relative or proxy asked, not to be shown. Only an 'activa' exclusion hides anyone
- * (Privacidad::sqlExcluida()); this repository is how an exclusion is asked for, verified, rejected and revoked.
+ * who asked, or whose relative or proxy asked, not to be shown. Only an 'activa' exclusion hides anyone,
+ * or a pending one while its temporary block lasts (Privacidad::sqlExcluida()); this repository is how an exclusion is asked for, verified, rejected and revoked.
  *
  * The states are pendiente -> activa | rechazada, and activa -> revocada. Each change is an UPDATE guarded by the
  * state it comes from (`WHERE estado = ?`), so two people deciding the same request at once cannot both win: the
@@ -33,6 +34,7 @@ use App\Support\Web\FormularioPublico;
  */
 final class ExclusionRepository extends Repository
 {
+    use Bloqueo;
     use Consultas;
     use Contacto;
     use Decisiones;
@@ -60,13 +62,13 @@ final class ExclusionRepository extends Repository
     /**
      * Stores a new request ('pendiente', with its 'solicitada' event). $id is whatever identifies it (a random token,
      * not a counter), $actor who is asking, as an opaque identifier, $contacto the e-mail to answer to (kept apart: see
-     * Contacto). A repeated $id breaks the primary key
+     * Contacto), $pideBloqueo whether they ask to hide her meanwhile (see Bloqueo: asking hides nothing). A repeated $id breaks the primary key
      * (\PDOException) and writes nothing.
      *
      * @throws \InvalidArgumentException before writing anything, when an argument is not valid
      * @throws \PDOException when the base refuses it: a repeated id, or the persona already has a request open (018)
      */
-    public function solicitar(string $id, int $persona, string $solicitante, string $motivo, string $actor, ?int $ahora = null, ?string $contacto = null): void
+    public function solicitar(string $id, int $persona, string $solicitante, string $motivo, string $actor, ?int $ahora = null, ?string $contacto = null, bool $pideBloqueo = false): void
     {
         $id = self::limpio($id, 'id', self::ID_MAX);
         $actor = self::limpio($actor, 'actor', self::ACTOR_MAX);
@@ -80,7 +82,7 @@ final class ExclusionRepository extends Repository
         }
         $cuando = Tiempo::marca($ahora);
 
-        $this->db->transaction(function () use ($id, $persona, $solicitante, $motivo, $actor, $cuando, $contacto): void {
+        $this->db->transaction(function () use ($id, $persona, $solicitante, $motivo, $actor, $cuando, $contacto, $pideBloqueo): void {
             $this->db->execute(
                 "INSERT INTO exclusion (id, persona_id, solicitante, motivo, estado, creada_en, cambiada_en) VALUES (?, ?, ?, ?, 'pendiente', ?, ?)",
                 [$id, $persona, $solicitante, $motivo, $cuando, $cuando]
@@ -88,6 +90,9 @@ final class ExclusionRepository extends Repository
             $this->evento($id, 'solicitada', $actor, $cuando);
             if ($contacto !== null) {
                 $this->db->execute('INSERT INTO exclusion_contacto (exclusion_id, correo) VALUES (?, ?)', [$id, $contacto]);
+            }
+            if ($pideBloqueo) {
+                $this->db->execute('INSERT INTO exclusion_bloqueo (exclusion_id, pedido_en) VALUES (?, ?)', [$id, $cuando]);
             }
         });
     }

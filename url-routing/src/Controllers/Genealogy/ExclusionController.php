@@ -10,7 +10,7 @@ use App\Repositories\Genealogy\ExclusionRepository;
 use App\Support\Seguridad\AccessPolicy;
 
 /**
- * /x/ — the queue where an exclusion is verified, rejected or revoked. For the reviewer (REVISOR_TOKEN) and for the
+ * /x/ — the queue where an exclusion is verified, rejected or revoked, or its person hidden while it is decided. For the reviewer (REVISOR_TOKEN) and for the
  * owner, who may act as one; nobody else: without credentials it is a 401 (a 404 when no secret is set at all). The
  * reviewer is not the owner: this page is outside /0/, shows a person only as the id and the visitor's page, and the
  * actor of each event is «revisor» or «propietario». The forms post to this same URL, with the CSRF token.
@@ -18,7 +18,7 @@ use App\Support\Seguridad\AccessPolicy;
 class ExclusionController extends BaseController
 {
     /** The actions the forms send, and nothing else. */
-    private const ACCIONES = ['verificar', 'rechazar', 'revocar'];
+    private const ACCIONES = ['bloquear', 'verificar', 'rechazar', 'revocar'];
 
     /**
      * @param array<string, mixed> $params
@@ -42,6 +42,7 @@ class ExclusionController extends BaseController
         $actor = AccessPolicy::esPropietario() ? 'propietario' : 'revisor';
         try {
             $cambio = match ($accion) {
+                'bloquear' => $repo->bloquear($id, $this->postString('prueba'), $actor),
                 'verificar' => $repo->verificar($id, $this->postString('prueba'), $actor),
                 'rechazar' => $repo->rechazar($id, $this->postString('razon'), $actor),
                 default => $repo->revocar($id, $actor),
@@ -57,6 +58,7 @@ class ExclusionController extends BaseController
         // The action and who did it only: never the proof, the reason nor the person.
         log_info('exclusión resuelta', ['accion' => $accion, 'actor' => $actor]);
         $hecho = [
+            'bloquear' => 'Bloqueada: la persona no se muestra mientras la solicitud se resuelve.',
             'verificar' => 'Verificada: la persona ya no se muestra.',
             'rechazar' => 'Rechazada. Dile por qué, y que puede reclamar ante la Agencia de Protección de Datos Personales dentro de 30 días hábiles.',
             'revocar' => 'Revocada: la persona se vuelve a mostrar.',
