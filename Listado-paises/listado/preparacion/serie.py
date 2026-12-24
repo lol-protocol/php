@@ -36,6 +36,18 @@ def empieza_poblado(historica):
     return -10000 < anio0 < 1800 and pob0 < POBLACION_POBLAMIENTO
 
 
+def al_territorio_actual(puntos, desde):
+    """Los puntos anteriores a `desde`, que cuentan un territorio mayor, llevados al actual: por la razón entre
+    la población de `desde` y la del punto anterior. Supone que ese reparto fue constante hacia atrás."""
+    antes = [p for a, p in puntos if a < desde]
+    if not antes:
+        return puntos
+    if desde not in dict(puntos):
+        raise SystemExit(f"La serie no tiene {desde}: no se puede llevar lo anterior al territorio actual")
+    factor = dict(puntos)[desde] / antes[-1]
+    return [(a, p * factor if a < desde else p) for a, p in puntos]
+
+
 def ajustar_america(series):
     """Escala los puntos de América hasta ANIO_CONTACTO para que cada región sume lo de DENEVAN.
 
