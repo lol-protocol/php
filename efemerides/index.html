@@ -11,7 +11,7 @@
   <header>
     <h1>Efemérides</h1>
     <p class="intro">Dónde estaban el Sol, la Luna y los planetas en una fecha, y en qué signo del zodiaco, con el calendario que elijas.</p>
-    <p class="privacidad"><strong>Tu fecha no sale de este navegador.</strong> Todo se calcula aquí, sin enviar nada a ningún servidor y sin guardarlo. Sirve también para personas vivas.</p>
+    <p class="privacidad"><strong>Ni tu fecha ni tu lugar salen de este navegador.</strong> Todo se calcula aquí, sin enviar nada a ningún servidor y sin guardar nada. Sirve también para personas vivas.</p>
     <noscript><p class="sin-js">Esta página necesita JavaScript para calcular las posiciones.</p></noscript>
   </header>
 
@@ -50,6 +50,14 @@
         </div>
         <p class="ayuda">Sin hora, el Sol y los planetas casi no cambian en un día, pero la Luna recorre unos 13° y puede cambiar de signo: se muestran los dos signos posibles. Colombia es UT −5.</p>
       </fieldset>
+      <fieldset>
+        <legend>Lugar (opcional)</legend>
+        <div class="fila">
+          <label for="latitud">Latitud<input id="latitud" type="number" inputmode="text" min="-90" max="90" step="any" placeholder="norte +"></label>
+          <label for="longitud">Longitud<input id="longitud" type="number" inputmode="text" min="-180" max="180" step="any" placeholder="este +"></label>
+        </div>
+        <p class="ayuda">Solo para la salida y la puesta del Sol. En grados con decimales: el sur y el oeste llevan signo menos (Bogotá es 4,7 y −74,1). Escribe también la diferencia con UT de ese lugar.</p>
+      </fieldset>
       <button type="submit">Calcular</button>
       <p class="error" id="error" role="alert" hidden></p>
     </form>
@@ -62,6 +70,7 @@
         <tbody id="cuerpos"></tbody>
       </table></div>
       <p class="luna" id="luna"></p>
+      <p class="sol" id="sol" hidden></p>
       <p class="ayuda">El nombre de cada astro abre su ficha en 3D en otra pestaña. «Retrógrado»: visto desde la Tierra, parece retroceder. «Casi detenido»: cambia de sentido en un día o menos.</p>
     </section>
 
@@ -79,7 +88,7 @@
   </main>
 
   <footer>
-    <p>Posiciones astronómicas aproximadas: el error es de menos de 1° entre 3000 a. C. y 3000 d. C. (casi siempre de centésimas de grado). Planetas: elementos keplerianos aproximados del JPL de la NASA; Luna: serie de Meeus. No es una lectura astrológica: la astrología no tiene respaldo científico y no dice nada del carácter de nadie.</p>
+    <p>Posiciones astronómicas aproximadas: el error es de menos de 1° entre 3000 a. C. y 3000 d. C. (casi siempre de centésimas de grado). Planetas: elementos keplerianos aproximados del JPL de la NASA; Luna: serie de Meeus. La salida y la puesta del Sol son para un horizonte llano: las montañas y la altura del lugar las cambian. No es una lectura astrológica: la astrología no tiene respaldo científico y no dice nada del carácter de nadie.</p>
   </footer>
 
   <script src="datos/generado/modelo.js"></script>
@@ -99,12 +108,14 @@
   <script src="js/nucleo/lunas-cercanas.js"></script>
   <script src="js/nucleo/estaciones.js"></script>
   <script src="js/nucleo/angulos.js"></script>
+  <script src="js/nucleo/salida-puesta.js"></script>
   <script src="js/efemerides.js"></script>
   <script src="js/pagina/textos.js"></script>
   <script src="js/pagina/formato.js"></script>
   <script src="js/pagina/leer-fecha.js"></script>
   <script src="js/pagina/avisos-de-calendario.js"></script>
   <script src="js/pagina/cielo.js"></script>
+  <script src="js/pagina/lugar.js"></script>
   <script src="js/pagina/calcular.js"></script>
   <script src="js/pagina.js"></script>
   <script src="js/interfaz/cielo.js"></script>

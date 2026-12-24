@@ -1,0 +1,299 @@
+{
+"fuente": "Calculado con la altura del Sol de JPL Horizons (cantidad 4, sin refracci\u00f3n, UT); lo hace herramientas/salidas-horizons.py",
+"salidas": [
+{
+"jd": 2460389.5,
+"latitud": 0,
+"longitud": 0,
+"salida": 2460389.75282,
+"puesta": 2460390.25733
+},
+{
+"jd": 2460389.5,
+"latitud": 5,
+"longitud": -75,
+"salida": 2460389.96107,
+"puesta": 2460390.46571
+},
+{
+"jd": 2460389.5,
+"latitud": 40,
+"longitud": 0,
+"salida": 2460389.752,
+"puesta": 2460390.25861
+},
+{
+"jd": 2460389.5,
+"latitud": -35,
+"longitud": 150,
+"salida": 2460390.33607,
+"puesta": 2460389.8411
+},
+{
+"jd": 2460389.5,
+"latitud": 60,
+"longitud": 25,
+"salida": 2460389.68098,
+"puesta": 2460390.19128
+},
+{
+"jd": 2460389.5,
+"latitud": 70,
+"longitud": 25,
+"salida": 2460389.6788,
+"puesta": 2460390.19404
+},
+{
+"jd": 2460389.5,
+"latitud": -80,
+"longitud": 0,
+"salida": 2460389.74254,
+"puesta": 2460390.26436
+},
+{
+"jd": 2460482.5,
+"latitud": 0,
+"longitud": 0,
+"salida": 2460482.74878,
+"puesta": 2460483.25389
+},
+{
+"jd": 2460482.5,
+"latitud": 5,
+"longitud": -75,
+"salida": 2460482.9511,
+"puesta": 2460483.4683
+},
+{
+"jd": 2460482.5,
+"latitud": 40,
+"longitud": 0,
+"salida": 2460482.68849,
+"puesta": 2460483.31417
+},
+{
+"jd": 2460482.5,
+"latitud": -35,
+"longitud": 150,
+"salida": 2460483.3806,
+"puesta": 2460482.78876
+},
+{
+"jd": 2460482.5,
+"latitud": 60,
+"longitud": 25,
+"salida": 2460482.53879,
+"puesta": 2460483.32495
+},
+{
+"jd": 2460482.5,
+"latitud": 70,
+"longitud": 25,
+"salida": null,
+"puesta": null
+},
+{
+"jd": 2460482.5,
+"latitud": -80,
+"longitud": 0,
+"salida": null,
+"puesta": null
+},
+{
+"jd": 2460665.5,
+"latitud": 0,
+"longitud": 0,
+"salida": 2460665.74621,
+"puesta": 2460666.25141
+},
+{
+"jd": 2460665.5,
+"latitud": 5,
+"longitud": -75,
+"salida": 2460665.96065,
+"puesta": 2460666.45379
+},
+{
+"jd": 2460665.5,
+"latitud": 40,
+"longitud": 0,
+"salida": 2460665.8045,
+"puesta": 2460666.19313
+},
+{
+"jd": 2460665.5,
+"latitud": -35,
+"longitud": 150,
+"salida": 2460666.27992,
+"puesta": 2460665.88443
+},
+{
+"jd": 2460665.5,
+"latitud": 60,
+"longitud": 25,
+"salida": 2460665.80708,
+"puesta": 2460666.05161
+},
+{
+"jd": 2460665.5,
+"latitud": 70,
+"longitud": 25,
+"salida": null,
+"puesta": null
+},
+{
+"jd": 2460665.5,
+"latitud": -80,
+"longitud": 0,
+"salida": null,
+"puesta": null
+},
+{
+"jd": 2360000.5,
+"latitud": 0,
+"longitud": 0,
+"salida": 2360000.74478,
+"puesta": 2360001.24963
+},
+{
+"jd": 2360000.5,
+"latitud": 5,
+"longitud": -75,
+"salida": 2360000.94851,
+"puesta": 2360001.46259
+},
+{
+"jd": 2360000.5,
+"latitud": 40,
+"longitud": 0,
+"salida": 2360000.69951,
+"puesta": 2360001.29529
+},
+{
+"jd": 2360000.5,
+"latitud": -35,
+"longitud": 150,
+"salida": 2360001.36474,
+"puesta": 2360000.79663
+},
+{
+"jd": 2360000.5,
+"latitud": 60,
+"longitud": 25,
+"salida": 2360000.57581,
+"puesta": 2360001.28089
+},
+{
+"jd": 2360000.5,
+"latitud": 70,
+"longitud": 25,
+"salida": 2360001.47498,
+"puesta": 2360001.37985
+},
+{
+"jd": 2360000.5,
+"latitud": -80,
+"longitud": 0,
+"salida": null,
+"puesta": null
+},
+{
+"jd": 2110000.5,
+"latitud": 0,
+"longitud": 0,
+"salida": 2110000.73854,
+"puesta": 2110001.24353
+},
+{
+"jd": 2110000.5,
+"latitud": 5,
+"longitud": -75,
+"salida": 2110000.95189,
+"puesta": 2110001.44689
+},
+{
+"jd": 2110000.5,
+"latitud": 40,
+"longitud": 0,
+"salida": 2110000.78616,
+"puesta": 2110001.19565
+},
+{
+"jd": 2110000.5,
+"latitud": -35,
+"longitud": 150,
+"salida": 2110001.28078,
+"puesta": 2110000.86776
+},
+{
+"jd": 2110000.5,
+"latitud": 60,
+"longitud": 25,
+"salida": 2110000.77169,
+"puesta": 2110001.07099
+},
+{
+"jd": 2110000.5,
+"latitud": 70,
+"longitud": 25,
+"salida": 2110000.86546,
+"puesta": 2110000.97703
+},
+{
+"jd": 2110000.5,
+"latitud": -80,
+"longitud": 0,
+"salida": null,
+"puesta": null
+},
+{
+"jd": 1705000.5,
+"latitud": 0,
+"longitud": 0,
+"salida": 1705000.75682,
+"puesta": 1705001.26191
+},
+{
+"jd": 1705000.5,
+"latitud": 5,
+"longitud": -75,
+"salida": 1705000.97074,
+"puesta": 1705001.46477
+},
+{
+"jd": 1705000.5,
+"latitud": 40,
+"longitud": 0,
+"salida": 1705000.81022,
+"puesta": 1705001.2087
+},
+{
+"jd": 1705000.5,
+"latitud": -35,
+"longitud": 150,
+"salida": 1705001.29473,
+"puesta": 1705000.89087
+},
+{
+"jd": 1705000.5,
+"latitud": 60,
+"longitud": 25,
+"salida": 1705000.80457,
+"puesta": 1705001.07558
+},
+{
+"jd": 1705000.5,
+"latitud": 70,
+"longitud": 25,
+"salida": null,
+"puesta": null
+},
+{
+"jd": 1705000.5,
+"latitud": -80,
+"longitud": 0,
+"salida": null,
+"puesta": null
+}
+]
+}

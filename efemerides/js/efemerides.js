@@ -13,6 +13,7 @@
  *   posiciones, posiciones-de-una-fecha   todo junto, para un instante y para una fecha de calendario
  *   movimiento, angulos                   qué planetas retroceden y qué ángulos forman los cuerpos entre sí
  *   lunas-cercanas, estaciones            lunas nuevas y llenas, y solsticios y equinoccios (con busqueda)
+ *   salida-puesta                         salida y puesta del Sol en un lugar (solo en JS, sin port a PHP)
  *
  * Los planetas usan los elementos keplerianos aproximados del JPL (Standish y Williams): la Tabla 1 entre
  * 1800 y 2050 y la Tabla 2 (con sus términos extra) fuera de ese tramo, de 3000 a. C. a 3000 d. C. La Luna usa
@@ -38,7 +39,8 @@
       movimiento: require('./nucleo/movimiento.js'),
       lunasCercanas: require('./nucleo/lunas-cercanas.js'),
       estaciones: require('./nucleo/estaciones.js'),
-      angulos: require('./nucleo/angulos.js')
+      angulos: require('./nucleo/angulos.js'),
+      salidaPuesta: require('./nucleo/salida-puesta.js')
     });
   } else {
     raiz.Efemerides = fabrica(raiz.EfemeridesNucleo);
@@ -79,6 +81,7 @@
     movimientos: nucleo.movimiento.movimientos,
     lunasCercanas: nucleo.lunasCercanas.lunasCercanas,
     estacionesDelAnio: nucleo.estaciones.estacionesDelAnio,
-    angulosEntreAstros: nucleo.angulos.angulosEntreAstros
+    angulosEntreAstros: nucleo.angulos.angulosEntreAstros,
+    salidaYPuesta: nucleo.salidaPuesta.salidaYPuesta
   };
 }));
