@@ -10,6 +10,7 @@ use PhoneDirectory\Privacy;
 class PhoneDirectoryDatabaseFindersTest extends PhoneDirectoryDatabaseCase
 {
     use TestDatabases;
+    use TemporaryFiles;
 
     public function testFindByName(): void
     {
@@ -53,17 +54,13 @@ class PhoneDirectoryDatabaseFindersTest extends PhoneDirectoryDatabaseCase
 
     public function testAccentInsensitiveSearchIsBackfilledForExistingRows(): void
     {
-        $file = tempnam(sys_get_temp_dir(), 'phonedir_');
-        try {
-            self::createLegacyDatabase($file, 'José García');
+        $file = $this->temporaryFile();
+        self::createLegacyDatabase($file, 'José García');
 
-            $database = new PhoneDirectoryPDODatabase("sqlite:{$file}", privacy: Privacy::forOwner());
-            $database->createTable();
+        $database = new PhoneDirectoryPDODatabase("sqlite:{$file}", privacy: Privacy::forOwner());
+        $database->createTable();
 
-            $this->assertCount(1, $database->findByName('garcia'));
-            $database->disconnect();
-        } finally {
-            unlink($file);
-        }
+        $this->assertCount(1, $database->findByName('garcia'));
+        $database->disconnect();
     }
 }

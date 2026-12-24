@@ -211,3 +211,11 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - ✅ D4 · `02-PENDIENTES.md` · cómo regenerar los dos manifiestos y qué archivos de PHP siguen sobre 100 líneas.
 - ➖ D1 · `00-LEEME.md` y D3 · `despliegue/desplegar-vps.sh` · sin cambios: ya cumplían.
 - 🧪 phpunit 858 → 861 OK, PHPStan nivel 9 limpio.
+
+## 🧬 Repeticiones en las pruebas y en los puertos (ronda 29)
+- ♻️ `TemporaryFiles` (trait de pruebas): `temporaryFile()` y `freePath()` crean el archivo o la ruta y los borran al terminar, también si la prueba falla. Reemplazan las copias de «crear, escribir, `try`/`finally`, borrar» de 17 archivos. De paso, las pruebas de la CLI ya no dejan un archivo vacío en la carpeta temporal por cada muestra.
+- 🐞 `ExpectedExceptions::assertThrows()` reemplaza diez bloques `try` / `fail()` / `catch`. Dos de ellos atrapaban `\Throwable`, y el fallo de PHPUnit es una `\RuntimeException`: el caso «el archivo no existe» de `parseFileInBatches()` pasaba aunque no se lanzara nada. Ahora se comprueba de verdad (y se cumple).
+- ♻️ `CliCase::runOnDatabase()` pone el `--dsn` de la base temporal, que se escribía en cada comando, y `assertCliRejects()` cubre siete pruebas más.
+- ♻️ Puerto de Python: `alternation()` y `whole_words()` (`patterns.py`), `StreetFallback._matching()`, `PhoneDirectoryDatabase._find()`, `_reject()` y los campos comunes de personas y empresas en un solo sitio.
+- ♻️ Puerto de Java: `StreetRules.alternation()` y `wholeWords()`, `StreetFallback.matching()`, `SingleLineEntrySplitter.firstField()` y `reject()`. Un registro que falla al construirse ahora trae también sus datos (`data`) en el error, como en PHP y Python.
+- 🧪 Sin pruebas nuevas ni cambios en `src/`: las 863 existentes, el corpus de paridad y la evaluación (103 de 103) dan lo mismo.

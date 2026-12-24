@@ -5,7 +5,7 @@ from datetime import datetime
 from typing import List, Dict, Optional
 from .entities import GeoLocation, PersonName
 from .line_reading import BlockReader, LineFacts, SingleLineEntrySplitter
-from .patterns import _L
+from .patterns import _L, alternation
 from .phone_pattern import PhonePattern
 from .street_rules import StreetRules
 
@@ -54,7 +54,7 @@ class MultiLanguagePhoneDirectoryParser:
     def _words_pattern(words: List[str], suffixes: List[str]) -> Optional['re.Pattern']:
         parts = []
         if words:
-            parts.append(r'\b(?:' + '|'.join(re.escape(w) for w in words) + r')\b')
+            parts.append(rf'\b(?:{alternation(words)})\b')
         parts.extend(re.escape(s) + r'\b' for s in suffixes)
         return re.compile('|'.join(parts), re.IGNORECASE) if parts else None
 
@@ -106,9 +106,8 @@ class MultiLanguagePhoneDirectoryParser:
             trimmed = line.strip()
 
             if trimmed == '' or self.SEPARATOR_PATTERN.match(trimmed):
-                if buffer:
-                    self._process_buffer(buffer, buffer_start, language, phone_regex)
-                    buffer = []
+                self._process_buffer(buffer, buffer_start, language, phone_regex)
+                buffer = []
                 continue
 
             # Most historical directories print one full record per line: try that shape first. Only a street
@@ -117,9 +116,8 @@ class MultiLanguagePhoneDirectoryParser:
                 trimmed, lambda street: StreetRules.has_street_word(street, language),
                 surname_count, language, street_start)
             if single is not None:
-                if buffer:
-                    self._process_buffer(buffer, buffer_start, language, phone_regex)
-                    buffer = []
+                self._process_buffer(buffer, buffer_start, language, phone_regex)
+                buffer = []
                 self._finalize_entry({'name': single['name'], 'phone': single['phone'], 'street': single['street'],
                                       'type': self._business_type_of_name(single['name'], language)},
                                      line_number, language)
@@ -129,12 +127,14 @@ class MultiLanguagePhoneDirectoryParser:
                 buffer_start = line_number
             buffer.append(trimmed)
 
-        if buffer:
-            self._process_buffer(buffer, buffer_start, language, phone_regex)
+        self._process_buffer(buffer, buffer_start, language, phone_regex)
 
         return self.entries
 
     def _process_buffer(self, lines: List[str], start_line: int, language: str, phone_regex):
+        """The records of the lines read since the last blank line or one-line record, if there are any."""
+        if not lines:
+            return
         records = BlockReader.read(lines, lambda line: LineFacts.of(line, language, phone_regex))
         for record in records:
             # Only the name and the notes can say it is a business: "12 Bank Street" says where someone lives.
@@ -148,33 +148,27 @@ class MultiLanguagePhoneDirectoryParser:
     def _finalize_entry(self, data: Dict, start_line: int, language: str):
         # A name needs a letter (as in the PHP parser).
         if not data['name'] or not re.search(_L, data['name']) or not data['street']:
-            self.errors.append({'line': start_line, 'reason': 'Missing name or street', 'data': data})
+            self._reject(data, start_line, 'Missing name or street')
             return
 
         try:
             location = GeoLocation(self.country_code, data['street']).to_dict()
             if self._is_juridical(data, language):
-                entry = {
-                    'type': 'juridical',
-                    'business_name': data['name'],
-                    'business_type': data['type'],
-                    'location': location,
-                    'phone': data['phone'],
-                    'record_date': datetime.now().isoformat(),
-                    'language': language,
-                }
+                named = {'type': 'juridical', 'business_name': data['name'], 'business_type': data['type']}
             else:
-                entry = {
-                    'type': 'natural',
-                    'person_name': PersonName(data['name'], language).to_dict(),
-                    'location': location,
-                    'phone': data['phone'],
-                    'record_date': datetime.now().isoformat(),
-                    'language': language,
-                }
-            self.entries.append(entry)
+                named = {'type': 'natural', 'person_name': PersonName(data['name'], language).to_dict()}
+            self.entries.append({
+                **named,
+                'location': location,
+                'phone': data['phone'],
+                'record_date': datetime.now().isoformat(),
+                'language': language,
+            })
         except Exception as e:
-            self.errors.append({'line': start_line, 'reason': str(e), 'data': data})
+            self._reject(data, start_line, str(e))
+
+    def _reject(self, data: Dict, line: int, reason: str):
+        self.errors.append({'line': line, 'reason': reason, 'data': data})
 
     _entity_patterns: Dict[str, Optional['re.Pattern']] = {}
 
@@ -183,8 +177,7 @@ class MultiLanguagePhoneDirectoryParser:
         if not markers:
             return None
         if language not in self._entity_patterns:
-            self._entity_patterns[language] = re.compile(
-                r'\b(' + '|'.join(re.escape(m) for m in markers) + r')\b', re.IGNORECASE)
+            self._entity_patterns[language] = re.compile(rf'\b({alternation(markers)})\b', re.IGNORECASE)
         # "S.L." and "G.m.b.H." are written with their dots: read them as "SL" and "GmbH", the words of the lists.
         line = re.sub(r'\b(' + _L + r')\.(?=' + _L + r'\b)', r'\1', line)
         match = self._entity_patterns[language].search(line)

@@ -10,29 +10,7 @@ use PHPUnit\Framework\TestCase;
  */
 class CliEntornoTest extends TestCase
 {
-	/** @var list<string> Archivos que crea la prueba, para borrarlos al terminar */
-	private array $_archivos = [];
-
-	protected function tearDown(): void
-	{
-		foreach ($this->_archivos as $ruta) {
-			if (is_dir($ruta)) {
-				array_map('unlink', glob($ruta . '/*') ?: []);
-				rmdir($ruta);
-			} else {
-				@unlink($ruta);
-			}
-		}
-	}
-
-	/** Una ruta libre en la carpeta temporal (tempnam() crea el archivo y aquí solo se quiere el nombre). */
-	private function _rutaLibre(string $sufijo): string
-	{
-		$base = tempnam(sys_get_temp_dir(), 'phonedir_env_');
-		unlink($base);
-
-		return $this->_archivos[] = $base . $sufijo;
-	}
+	use TemporaryFiles;
 
 	/**
 	 * Corre `php bin/phonedir …` con ese entorno (sin ninguna PHONEDIR_* heredada) y devuelve [código, salida].
@@ -57,7 +35,7 @@ class CliEntornoTest extends TestCase
 
 	public function testElDsnPuedeVenirDelEntorno(): void
 	{
-		$ruta = $this->_rutaLibre('.sqlite');
+		$ruta = $this->freePath('.sqlite');
 
 		[$codigo, $salida] = $this->_ejecutar(['stats'], ['PHONEDIR_DSN' => 'sqlite:' . $ruta]);
 
@@ -67,8 +45,8 @@ class CliEntornoTest extends TestCase
 
 	public function testLaOpcionMandaSobreElEntorno(): void
 	{
-		$delEntorno = $this->_rutaLibre('.sqlite');
-		$delArgumento = $this->_rutaLibre('.sqlite');
+		$delEntorno = $this->freePath('.sqlite');
+		$delArgumento = $this->freePath('.sqlite');
 
 		[$codigo, $salida] = $this->_ejecutar(['stats', '--dsn=sqlite:' . $delArgumento], ['PHONEDIR_DSN' => 'sqlite:' . $delEntorno]);
 
@@ -79,7 +57,7 @@ class CliEntornoTest extends TestCase
 
 	public function testUnaOpcionDeConexionSinValorSeTomaPorAusenteYUsaElEntorno(): void
 	{
-		$delEntorno = $this->_rutaLibre('.sqlite');
+		$delEntorno = $this->freePath('.sqlite');
 
 		[$codigo, $salida] = $this->_ejecutar(['stats', '--dsn'], ['PHONEDIR_DSN' => 'sqlite:' . $delEntorno]);
 
@@ -89,7 +67,7 @@ class CliEntornoTest extends TestCase
 
 	public function testSinEntornoNiOpcionUsaElArchivoPorOmisionEnLaCarpetaActual(): void
 	{
-		$carpeta = $this->_rutaLibre('_cwd');
+		$carpeta = $this->freePath('_cwd');
 		mkdir($carpeta);
 
 		[$codigo, $salida] = $this->_ejecutar(['stats'], [], $carpeta);

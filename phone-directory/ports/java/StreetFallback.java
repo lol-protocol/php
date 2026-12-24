@@ -17,19 +17,21 @@ final class StreetFallback {
             + "(?:\\s+[\\p{L}\\d#][\\p{L}\\p{M}\\d'’.\\-#]*)*", FLAGS);
 
     static String numberFirst(String line) {
-        String trimmed = line.trim();
-        return NUMBER_FIRST.matcher(trimmed).matches() ? trimmed : null;
+        return matching(NUMBER_FIRST, line);
     }
 
     /** "Los Aromos 123", "Travessa do Carmo 5": only words, then the house number. */
     static String numberLast(String line) {
-        String trimmed = line.trim();
-        return NUMBER_LAST.matcher(trimmed).matches() ? trimmed : null;
+        return matching(NUMBER_LAST, line);
     }
 
     /** "Apt 4 Building 7", "Unit 3", "Flat 2B Rose Court": an English address that opens with the dwelling. */
     static String dwelling(String line) {
+        return matching(DWELLING, line);
+    }
+
+    private static String matching(Pattern shape, String line) {
         String trimmed = line.trim();
-        return DWELLING.matcher(trimmed).matches() ? trimmed : null;
+        return shape.matcher(trimmed).matches() ? trimmed : null;
     }
 }

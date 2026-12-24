@@ -13,25 +13,15 @@ use PhoneDirectory\Privacy;
  */
 class BusinessPrivacyTest extends TestCase
 {
+    use TemporaryFiles;
+
     private const OLD = 'es_1930_madrid';
     private const RECENT = 'es_1975_national';
-
-    private ?string $file = null;
-
-    protected function tearDown(): void
-    {
-        if ($this->file !== null && file_exists($this->file)) {
-            unlink($this->file);
-        }
-    }
 
     /** @return array{JuridicalEntityPDODatabase, JuridicalEntityPDODatabase} [visitor, owner] */
     private function loaded(): array
     {
-        $file = tempnam(sys_get_temp_dir(), 'juridical');
-        $this->assertNotFalse($file);
-        $this->file = $file;
-        $dsn = "sqlite:{$file}";
+        $dsn = 'sqlite:' . $this->temporaryFile();
 
         $owner = new JuridicalEntityPDODatabase($dsn, privacy: Privacy::forOwner());
         $owner->createTable();
