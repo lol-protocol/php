@@ -33,7 +33,7 @@ preparar() {   # preparar <proyecto> <ruta>...
     (cd "$REPO_DIR/$proyecto" && cp -r --parents "$@" "$STAGING/$proyecto/")
 }
 preparar astros-3d index.html css js datos/generado   # todo lo generado lo usa la pagina
-preparar efemerides index.html css js datos/generado/modelo.js   # vectores.json es de las pruebas
+preparar efemerides index.html css js datos/generado/modelo.js datos/generado/adopcion.js   # vectores.json es de las pruebas
 preparar web-animations index.html src data README.md docs/guides   # el pie de la galeria enlaza estos dos
 
 for proyecto in astros-3d efemerides web-animations; do
