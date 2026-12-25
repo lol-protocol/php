@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Adornos\Tradiciones;
 
 use PortadasSvg\Dibujo\Adornos\Adorno;
+use PortadasSvg\Dibujo\Adornos\Pluma;
 use PortadasSvg\Dibujo\Rectangulo;
 
 /** Tradición japonesa: círculos enlazados (shippo) en el friso, y un crisantemo sencillo en el emblema. */
 final class Japonesa extends Adorno
 {
-    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
+    protected function trazarFriso(Rectangulo $zona, Pluma $pluma): string
     {
         $r = min($zona->alto / 2, $zona->ancho / 2);
         $cy = $zona->centroY();
@@ -20,17 +21,17 @@ final class Japonesa extends Adorno
 
         $svg = '';
         for ($i = 0; $i < $cuantos; $i++) {
-            $svg .= self::circulo($cuantos > 1 ? $zona->x + $r + $i * $paso : $zona->centroX(), $cy, $r - $grosor / 2, $color, $grosor);
+            $svg .= $pluma->circulo($cuantos > 1 ? $zona->x + $r + $i * $paso : $zona->centroX(), $cy, $r - $pluma->grosor / 2);
         }
 
         return $svg;
     }
 
-    public function emblema(float $cx, float $cy, float $radio, string $color, ?float $trazo = null): string
+    protected function trazarEmblema(float $cx, float $cy, float $radio, Pluma $pluma): string
     {
-        [$grosor, $r] = self::trazoYRadio($radio, $trazo);
+        $r = $pluma->dentro($radio);
 
-        return self::circulo($cx, $cy, $r, $color, $grosor) . self::circulo($cx, $cy, $r * 0.28, $color, $grosor)
-            . self::alrededor(16, static fn (float $grados): string => self::linea([self::puntoEn($cx, $cy, $r * 0.42, $grados), self::puntoEn($cx, $cy, $r * 0.88, $grados)], $color, $grosor));
+        return $pluma->circulo($cx, $cy, $r) . $pluma->circulo($cx, $cy, $r * 0.28)
+            . self::alrededor(16, static fn (float $grados): string => $pluma->linea([self::puntoEn($cx, $cy, $r * 0.42, $grados), self::puntoEn($cx, $cy, $r * 0.88, $grados)]));
     }
 }
