@@ -1,7 +1,7 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 00-CONTEXTO_IA.md	🤖 Contexto para otra IA: `interruptores/`	42	35	Markdown			no	no	🤖	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido	76	63	Markdown			no	no	🧽✅➖🧪🔍🧹➕🧩🖥️🔎📈🔤🪞	n/a	📄🔣
-02-PENDIENTES.md	📌 Pendientes de `interruptores/`	15	12	Markdown			no	no	📌🔴🟡🟢	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido	80	65	Markdown			no	no	🧽✅➖🧪🔍🧹➕🧩🖥️🔎📈🔤🪞	n/a	📄🔣
+02-PENDIENTES.md	📌 Pendientes de `interruptores/`	14	11	Markdown			no	no	📌🔴🟡🟢	n/a	📄🔣
 CONTRATO.md	Contrato para quien consume los interruptores	45	32	Markdown			no	no		n/a	📄
 FUNCIONES.md	Listado de funciones por plataforma	951	699	Markdown			no	no		n/a	📄
 README.md	Interruptores	179	133	Markdown			no	no		n/a	📄
