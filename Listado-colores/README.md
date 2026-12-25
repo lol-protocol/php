@@ -298,7 +298,7 @@ Requiere Python 3.10 o posterior y no usa dependencias externas. Se probó con P
 
 ```bash
 cd Listado-colores
-python3 generar-tabla.py                # tras editar un CSV: valida y regenera todo lo generado (tarda entre 13 y 20 s)
+python3 generar-tabla.py                # tras editar un CSV: valida y regenera todo lo generado (tarda unos 3 a 5 s)
 python3 generar-tabla.py --comprobar    # solo comprueba: datos válidos, archivos generados al día y base SQLite coherente
 python3 generar-tabla.py --sqlite ruta.db  # construye una base SQLite con los datos
 ```

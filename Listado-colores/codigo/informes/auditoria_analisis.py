@@ -23,15 +23,18 @@ def _clave(nombre):
     return (nombre.casefold(), nombre)
 
 
-def _alguno(nombre, categoria, salvo=""):
-    return any(unicodedata.category(c) == categoria and c != salvo for c in nombre)
+def _alguno(nombre, categoria):
+    """¿Hay algún carácter de la categoría Unicode `categoria` (Cc, Cf o Zs), sin contar el espacio normal?"""
+    if nombre.isprintable():  # ninguno de esas categorías, salvo el espacio normal: así son casi todos los nombres
+        return False
+    return any(unicodedata.category(c) == categoria and c != " " for c in nombre)
 
 
 # (clave, título, predicado). Los primeros DEFECTOS buscan defectos: lo normal es que no haya ninguno. Los demás describen la lista.
 COMPROBACIONES = [
     ("control", "caracteres de control", lambda n: _alguno(n, "Cc")),
     ("formato", "caracteres invisibles o de formato", lambda n: _alguno(n, "Cf")),
-    ("espacios", "espacios que no son el espacio normal", lambda n: _alguno(n, "Zs", salvo=" ")),
+    ("espacios", "espacios que no son el espacio normal", lambda n: _alguno(n, "Zs")),
     ("espacios_dobles", "espacios dobles o en los extremos", lambda n: "  " in n or n != n.strip()),
     ("no_nfc", "forma Unicode distinta de NFC", lambda n: unicodedata.normalize("NFC", n) != n),
     ("mojibake", "posible mojibake (UTF-8 leído como otra codificación)", lambda n: RE_MOJIBAKE.search(n) is not None),
@@ -40,7 +43,7 @@ COMPROBACIONES = [
     ("todo_mayusculas", "todo en mayúsculas", lambda n: n.isupper()),
     ("inicia_digito", "empiezan por un dígito", lambda n: n[:1].isdigit()),
     ("frase", "cuatro palabras o más", lambda n: len(n.split()) >= 4),
-    ("letras_no_ascii", "con letras que no son ASCII (acentos, macrones…)", lambda n: any(c.isalpha() and not c.isascii() for c in n)),
+    ("letras_no_ascii", "con letras que no son ASCII (acentos, macrones…)", lambda n: not n.isascii() and any(c.isalpha() and not c.isascii() for c in n)),
     ("apostrofo_tipografico", "con apóstrofo tipográfico (U+2019)", lambda n: APOSTROFO_TIPOGRAFICO in n),
     ("guion", "con guion (U+002D)", lambda n: "-" in n),
 ]
