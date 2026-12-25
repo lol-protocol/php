@@ -28,3 +28,7 @@ Solo se agregaron archivos nuevos; no se tocó ningún archivo existente.
 - 🐞 T · `pruebas/navegador.js` · la prueba del panel de la MilkDrop fallaba a ratos: con `vis.fijo = false` el visualizador cambiaba solo de ajuste entre elegir y borrar. Ahora lo fija durante el bloque.
 - 🧩 D · `js/comun.js` · `limpiarTexto()` (quitar control y `<` `>`, recortar, nombre por omisión) estaba escrita dos veces (sesiones y ajustes de la MilkDrop); queda una sola, con su prueba (#1556). También: el hash del grafo de audio de las pruebas pasa a `pruebas/ayudas/audio-falso.js`.
 - 🗃️ `@deprecated` (sin borrar) · `acordeEn()`, `mezclar()` y los campos `confianzaTonalidad` y `duracionPulsos` del análisis: la aplicación no los usa (#1556).
+- 🧩 D · `js/sf2-regiones.js`, `js/visualizador.js` y `js/visual-*.js`, `js/app-sonido.js` · `regiones()` (102 líneas) en seis funciones con nombre y una tabla `LIMITES`; `lienzo()` en vez de tres líneas repetidas en 10 funciones de dibujo; `dejarModoMidi()` (#1676).
+- 🧩 D · `js/sesiones-archivo.js` y `js/analisis-cancion.js` · `importarSesion` y `analizarCon` en piezas (`abrirSesion`, `validosUnicos`, `leerCanciones`, `elegirMelodia`, `melodiaCuantizada`) (#1680).
+- 🧩 D · `js/generador-secciones.js` y `js/sintetizador.js` · `nuevaSeccion` y el constructor del `Motor` en piezas (`elegirTonalidad`, `armarSalida`, `armarReverb`, `armarEco`…), con la misma salida: huella idéntica sobre 390 generaciones y sobre el grafo de audio completo (#1714).
+
