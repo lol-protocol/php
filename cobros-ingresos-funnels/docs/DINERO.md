@@ -12,7 +12,7 @@ ahí la suma y la resta de montos de hasta tres decimales es exacta.
 ## `UN_CENTAVO`
 
 Un centavo: la regla deliberada de que **un centavo o menos cuenta como cero** (el monto mínimo de cada moneda es su unidad menor, ver
-`Validacion::montoEnRango()`): un residuo de redondeo no deja una boleta pendiente para siempre. Una sola constante para el PHP
+`ValidacionDeMontos::montoEnRango()`): un residuo de redondeo no deja una boleta pendiente para siempre. Una sola constante para el PHP
 (`cuentaComoCero()`), el SQL (`BoletaRepository::ESTADO_SQL` y la cartera por antigüedad) y los campos de monto de los formularios.
 
 ## `cuentaComoCero()`

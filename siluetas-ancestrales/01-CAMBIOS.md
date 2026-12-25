@@ -54,3 +54,4 @@
 ## 👗 Segundos trajes (2026-12-25)
 
 - 👗 Atuendos: ocho más para irlandeses, neerlandeses, escandinavos y griegos, y otros ocho para polacos, ingleses, luxemburgueses y centroamericanos (`datos/catalogo/atuendos/segundos-trajes.js`): pesca, fiesta, domingo e islas. Confianza baja y sin fuente.
+- 👗 Ocho más para franceses, fineses, bálticos y ucranianos (domingo y fiesta).

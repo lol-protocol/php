@@ -4,7 +4,6 @@
 Solo biblioteca estándar. Los CSV se leen con newline="" para conservarlos tal cual.
 """
 import csv
-import re
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
@@ -58,15 +57,7 @@ CAUSAS_DELICADAS = ("suicidio", "locura", "sifilis", "lepra", "muerte_de_parto",
 SEXOS = ("M", "F", "T")
 CALIDADES = ("A", "B", "C")  # A: registro civil completo; B: reconstrucción parcial; C: estimación
 
-RE_ID = re.compile(r"^[a-z0-9_]+$")
-RE_CIE10 = re.compile(r"^[A-Z][0-9]{2}(\.[0-9])?$")
-RE_PAIS = re.compile(r"^[A-Z]{2}$")
-RE_MONDO = re.compile(r"^MONDO:[0-9]{7}$")
-RE_OMIM = re.compile(r"^[0-9]{6}$")
-
-
 RESULTADOS_REVISION = ("correcto", "corregir", "dudoso", "corregido")
-RE_FECHA = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 
 
 def leer_csv(ruta):

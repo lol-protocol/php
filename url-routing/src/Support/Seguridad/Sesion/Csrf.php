@@ -11,23 +11,23 @@ namespace App\Support\Seguridad\Sesion;
  */
 trait Csrf
 {
-    public function setCsrfToken(): string
+    public function crearTokenCsrf(): string
     {
-        $this->ensureStarted();
+        $this->asegurarIniciada();
         if (!isset($_SESSION['csrf_token'])) {
             $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
         }
         return $_SESSION['csrf_token'];
     }
 
-    public function getCsrfToken(): string|null
+    public function tokenCsrf(): string|null
     {
         return $_SESSION['csrf_token'] ?? null;
     }
 
-    public function validateCsrfToken(string $token): bool
+    public function validarTokenCsrf(string $token): bool
     {
-        $sessionToken = $this->getCsrfToken();
+        $sessionToken = $this->tokenCsrf();
         if ($sessionToken === null) {
             return false;
         }

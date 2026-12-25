@@ -1,7 +1,7 @@
 """La calidad de un archivo: una regla automática de tres niveles, no una revisión de código."""
 
 MAX_LOC = 100  # la regla de la carpeta: archivos de unas 30 a 100 líneas (CLAUDE.md)
-NIVELES = (("🟢 alta", 0), ("🟡 media", 1), ("🔴 baja", 2))
+NIVELES = ("🟢 alta", "🟡 media", "🔴 baja")
 
 
 def evaluar(es_python, loc, tiene_descripcion, tiene_comentarios, pendientes):
@@ -15,5 +15,5 @@ def evaluar(es_python, loc, tiene_descripcion, tiene_comentarios, pendientes):
         problemas.append("sin comentarios ni docstrings")
     if pendientes:
         problemas.append("tiene TODO/FIXME")
-    nivel = NIVELES[min(len(problemas), 2)][0]
+    nivel = NIVELES[min(len(problemas), 2)]
     return nivel, "; ".join(problemas) if problemas else "sin problemas según la regla"

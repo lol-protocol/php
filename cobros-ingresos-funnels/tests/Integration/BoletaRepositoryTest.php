@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Operaciones\RegistroDePago;
-use App\Dominio\Validacion;
+use App\Dominio\ValidacionDeMontos;
 use App\Nucleo\Database;
 use App\Repositories\Boletas\BoletaRepository;
 use App\Repositories\Clientes\ClienteRepository;
@@ -165,7 +165,7 @@ final class BoletaRepositoryTest extends BoletaRepositoryTestCase
         $clienteId = (int) Database::connection()->query('SELECT MIN(id) FROM clientes WHERE anonimizado_en IS NULL')->fetchColumn();
 
         $id = $repo->crear([
-            'cliente_id' => $clienteId, 'concepto' => 'Grande', 'monto' => Validacion::MONTO_MAXIMO, 'moneda_codigo' => 'KWD',
+            'cliente_id' => $clienteId, 'concepto' => 'Grande', 'monto' => ValidacionDeMontos::MONTO_MAXIMO, 'moneda_codigo' => 'KWD',
             'fecha_emision' => date('Y-m-d'), 'fecha_vencimiento' => date('Y-m-d'),
         ]);
 

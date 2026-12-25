@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy;
 
+use App\Repositories\Genealogy\Coleccion\Composicion;
 use App\Repositories\Genealogy\Coleccion\Miembros;
 use App\Repositories\Repository;
 
 final class ColeccionRepository extends Repository
 {
+    use Composicion;
     use Miembros;
 
     /**

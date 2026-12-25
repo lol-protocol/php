@@ -4,9 +4,12 @@ import re
 
 import yaml
 
+from nucleo.archivos import escribir_atomico
 from nucleo.piezas import id_de_pieza, recorrer, recorrer_autores
 
 from .lista import ESTADOS, TAXONOMIA
+
+COLUMNAS_QUE_SE_LEEN = ("pieza", "autor", "estado", "id")
 
 
 def validar_filas(todas, config):
@@ -60,17 +63,31 @@ def aplicar_texto(texto, cambios):
     return "\n".join(salida)
 
 
-def aplicar(ruta_csv, taxonomia=TAXONOMIA, escribir=True):
-    config = yaml.safe_load(taxonomia.read_text(encoding="utf-8"))
+def leer_filas(ruta_csv):
+    """Las filas del CSV, con «» en las celdas que falten. ValueError si no tiene las columnas que hacen falta."""
     with open(ruta_csv, newline="", encoding="utf-8-sig") as f:  # Excel guarda el CSV con BOM
-        todas = list(csv.DictReader(f))
-    rellenas = [r for r in todas if r["estado"].strip()]
-    errores = validar_filas(todas, config)
+        cabecera = f.readline()
+        f.seek(0)
+        lector = csv.DictReader(f, delimiter=";" if ";" in cabecera else ",", restval="")  # con «;» en Excel en español
+        faltan = [c for c in COLUMNAS_QUE_SE_LEEN if c not in (lector.fieldnames or [])]
+        if faltan:
+            raise ValueError(f"al CSV le faltan las columnas {', '.join(faltan)}")
+        return list(lector)
+
+
+def aplicar(ruta_csv, taxonomia=TAXONOMIA, escribir=True):
+    """Vuelca las filas rellenadas en la taxonomía. Devuelve los errores; si hay alguno, no escribe nada."""
+    try:
+        todas = leer_filas(ruta_csv)
+    except ValueError as e:  # también un archivo que no es UTF-8
+        return [str(e)]
+    texto = taxonomia.read_text(encoding="utf-8")
+    errores = validar_filas(todas, yaml.safe_load(texto))
     if errores:
         return errores
-    cambios = {(r["pieza"] or r["autor"]): (r["estado"].strip(), r["id"].strip()) for r in rellenas}
-    nuevo = aplicar_texto(taxonomia.read_text(encoding="utf-8"), cambios)
+    cambios = {(r["pieza"] or r["autor"]): (r["estado"].strip(), r["id"].strip()) for r in todas if r["estado"].strip()}
+    nuevo = aplicar_texto(texto, cambios)
     yaml.safe_load(nuevo)  # sigue siendo YAML válido
     if escribir:
-        taxonomia.write_text(nuevo, encoding="utf-8")
+        escribir_atomico(taxonomia, nuevo)
     return []

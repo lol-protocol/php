@@ -17,20 +17,20 @@ require_once __DIR__ . '/../../servidor-php/codigo/cargador.php';
 
 // Resolución: cada ruta cae en su función; las de id llevan el id como entero.
 assert_igual(
-    ['handler' => UsuariosEndpoint::class . '::usuarios', 'args' => [], 'sesion' => false],
+    ['handler' => UsuariosEndpoint::class . '::usuarios', 'args' => [], 'sesion' => false, 'lectura' => true],
     Rutas::resolver('/api/users'),
     'rutas: /api/users -> UsuariosEndpoint::usuarios(), sin argumentos y exigiendo sesión'
 );
 assert_igual(AlertasConfigEndpoint::class . '::atender', Rutas::resolver('/api/alerts-config')['handler'] ?? null, 'rutas: /api/alerts-config (con guion) -> AlertasConfigEndpoint::atender()');
 assert_igual(FiltrosEndpoint::class . '::atender', Rutas::resolver('/api/filtros')['handler'] ?? null, 'rutas: /api/filtros (sin id) -> FiltrosEndpoint::atender()');
 assert_igual(
-    ['handler' => FiltrosEndpoint::class . '::eliminar', 'args' => [42], 'sesion' => false],
+    ['handler' => FiltrosEndpoint::class . '::eliminar', 'args' => [42], 'sesion' => false, 'lectura' => false],
     Rutas::resolver('/api/filtros/42'),
     'rutas: /api/filtros/42 -> FiltrosEndpoint::eliminar(42), con el id como entero y exigiendo sesión'
 );
 foreach (['/api/login' => SesionEndpoint::class . '::login', '/api/logout' => SesionEndpoint::class . '::logout', '/api/session' => SesionEndpoint::class . '::estado'] as $path => $handler) {
     assert_igual(
-        ['handler' => $handler, 'args' => [], 'sesion' => true],
+        ['handler' => $handler, 'args' => [], 'sesion' => true, 'lectura' => $path === '/api/session'],
         Rutas::resolver($path),
         "rutas: $path -> $handler(), maneja la sesión por su cuenta"
     );
@@ -74,6 +74,16 @@ assert_igual(
     $manejanSesion,
     'rutas: solo login, logout y session manejan la sesión por su cuenta; toda otra ruta exige sesión'
 );
+
+// Las que cambian algo no son de lectura, y toda otra ruta sí: una de lectura sin la marca aceptaría POST como si fuera GET.
+assert_igual(
+    ['/api/login', '/api/logout', '/api/alerts-config', '/api/filtros', '/api/filtros/{id}', '/api/notes'],
+    array_keys(array_filter(Rutas::RUTAS, fn (array $entrada) => !in_array('lectura', $entrada, true))),
+    'rutas: solo las que cambian algo van sin la marca «lectura»'
+);
+foreach (Rutas::RUTAS as $patron => $entrada) {
+    assert_igual([], array_diff(array_slice($entrada, 1), ['sesion', 'lectura']), "rutas: $patron no lleva marcas desconocidas");
+}
 
 // Que nadie vuelva a listar rutas por su cuenta: el front controller y los endpoints no escriben ninguna. Se miran los
 // textos entre comillas (no los comentarios, que sí nombran rutas) menos los require de api/<archivo>.php.

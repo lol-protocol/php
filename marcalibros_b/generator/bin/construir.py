@@ -71,7 +71,7 @@ def main(argv=None):
     # Caché: se conservan los demás movimientos (los que haya ahora en disco) y se sustituyen los regenerados.
     guardar_cache_mezclando(lote.nueva_cache, rehechos)
     retirar_huerfanos(lote.generados, rehechos, ids_movimientos)
-    errores = validar_archivos(lote) + lote.fallos
+    errores = validar_archivos(lote) + len(lote.fallidas)
     hojas = hacer_hojas(lote, rehechos)
     copiar_muestras(lote.generados, lote.rutas)
     imprimir_resumen(lote, hojas, errores, len(entradas))

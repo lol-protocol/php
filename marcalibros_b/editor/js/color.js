@@ -10,3 +10,13 @@ function contrasteTono(datos, tono) { // percentil 10 del contraste, como qa/leg
 }
 function mezclar(datos, color, op) { var c = hex(color), out = new Uint8ClampedArray(datos.length);
   for (var i = 0; i < datos.length; i += 4) { for (var k = 0; k < 3; k++) out[i + k] = datos[i + k] * (1 - op) + c[k] * op; out[i + 3] = 255; } return out; }
+// {t: tono, r: contraste, v: velo} que se lee sobre los píxeles de `caja`, o null: el mismo orden que tono_legible() del servidor.
+function tonoLegible(caja, pedido) {
+  var orden = pedido === "auto" ? ["claro", "oscuro"] : [pedido, contrario(pedido)], pruebas = [0].concat(VELOS);
+  if (pedido === "auto") orden.sort(function (a, b) { return contrasteTono(caja, b) - contrasteTono(caja, a); });
+  for (var i = 0; i < orden.length; i++) for (var k = 0; k < pruebas.length; k++) {
+    var t = orden[i], v = pruebas[k], r = contrasteTono(v ? mezclar(caja, TONOS[contrario(t)], v) : caja, t);
+    if (r >= MIN_CONTRASTE) return { t: t, r: r, v: v };
+  }
+  return null;
+}

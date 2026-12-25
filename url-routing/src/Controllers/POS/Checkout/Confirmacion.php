@@ -47,7 +47,7 @@ trait Confirmacion
         }
 
         $carrito->vaciar();
-        SessionManager::getInstance()->ensureStarted();
+        SessionManager::getInstance()->asegurarIniciada();
         unset($_SESSION['envio']);
         $_SESSION[self::SESION_ORDENES][] = $orden['codigo'];
         return $this->redirectConAviso('¡Gracias! Recibimos tu orden. Guarda este enlace para seguirla.', enlace('orden', $orden['codigo']));

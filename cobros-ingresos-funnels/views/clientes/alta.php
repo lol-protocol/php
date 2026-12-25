@@ -4,7 +4,7 @@ use App\Dominio\ReglasDeCliente;
 use App\Http\Csrf;
 use App\Http\EnvioUnico;
 use App\Dominio\MayoriaDeEdad;
-use App\Dominio\Validacion;
+use App\Dominio\ValidacionDeTextos;
 
 /** @var array $paises */
 /** @var list<string> $idiomas */
@@ -25,10 +25,10 @@ use App\Dominio\Validacion;
         <?php include __DIR__ . '/../_error.php'; ?>
 
         <label for="nombre">Nombre</label>
-        <input type="text" name="nombre" id="nombre" required maxlength="<?= Validacion::MAX_NOMBRE ?>" value="<?= e($_POST['nombre'] ?? '') ?>">
+        <input type="text" name="nombre" id="nombre" required maxlength="<?= ValidacionDeTextos::MAX_NOMBRE ?>" value="<?= e($_POST['nombre'] ?? '') ?>">
 
         <label for="email">Email</label>
-        <input type="email" name="email" id="email" required maxlength="<?= Validacion::MAX_EMAIL ?>" value="<?= e($_POST['email'] ?? '') ?>">
+        <input type="email" name="email" id="email" required maxlength="<?= ValidacionDeTextos::MAX_EMAIL ?>" value="<?= e($_POST['email'] ?? '') ?>">
 
         <label for="pais_codigo">País</label>
         <select name="pais_codigo" id="pais_codigo" required>
@@ -41,10 +41,10 @@ use App\Dominio\Validacion;
         </select>
 
         <label for="ciudad">Ciudad</label>
-        <input type="text" name="ciudad" id="ciudad" required maxlength="<?= Validacion::MAX_CIUDAD ?>" value="<?= e($_POST['ciudad'] ?? '') ?>">
+        <input type="text" name="ciudad" id="ciudad" required maxlength="<?= ValidacionDeTextos::MAX_CIUDAD ?>" value="<?= e($_POST['ciudad'] ?? '') ?>">
 
         <label for="idioma">Idioma</label>
-        <input type="text" name="idioma" id="idioma" list="idiomas" maxlength="<?= Validacion::MAX_IDIOMA ?>" value="<?= e($_POST['idioma'] ?? 'Espanol') ?>">
+        <input type="text" name="idioma" id="idioma" list="idiomas" maxlength="<?= ValidacionDeTextos::MAX_IDIOMA ?>" value="<?= e($_POST['idioma'] ?? 'Espanol') ?>">
         <datalist id="idiomas">
             <?php foreach ($idiomas as $idioma): ?>
                 <option value="<?= e($idioma) ?>">

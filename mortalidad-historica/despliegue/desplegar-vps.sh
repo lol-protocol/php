@@ -29,6 +29,7 @@ _leer_configuracion() {
 	for _v in DESTINO_SSH DESTINO_RUTA; do
 		case "${!_v:-}" in
 			""|*"<<COMPLETAR"*) _fallar "completa $_v en despliegue/.env" ;;
+			*"'"*) _fallar "$_v no puede llevar comillas simples (se usan en las órdenes remotas)" ;;
 		esac
 	done
 }
@@ -60,7 +61,13 @@ _copiar() {
 	local _opciones=(-a --itemize-changes)
 	[ "$_aplicar" -eq 1 ] || _opciones+=(--dry-run)
 	_ejecutar ssh "$DESTINO_SSH" "mkdir -p '$DESTINO_RUTA'"
-	(cd "$_raiz" && rsync "${_opciones[@]}" --relative "${_origenes[@]}" "$DESTINO_SSH:$DESTINO_RUTA/")
+	if [ "$_aplicar" -eq 1 ]; then
+		(cd "$_raiz" && rsync "${_opciones[@]}" --relative "${_origenes[@]}" "$DESTINO_SSH:$DESTINO_RUTA/")
+	else
+		# En la simulación el destino puede no existir todavía (el mkdir solo se mostró): que no la corte.
+		(cd "$_raiz" && rsync "${_opciones[@]}" --relative "${_origenes[@]}" "$DESTINO_SSH:$DESTINO_RUTA/") ||
+			_avisar "AVISO: rsync no pudo simular (¿el destino aún no existe?). Con --aplicar se crea antes de copiar."
+	fi
 }
 
 _leer_argumentos "$@"

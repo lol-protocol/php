@@ -56,11 +56,11 @@ final class ReglasDePago
         if (!self::metodoEsValido($metodo)) {
             return 'Elegí un método de pago válido.';
         }
-        if (!Validacion::fechaEsValida($fechaPago)) {
+        if (!ValidacionDeFechas::fechaEsValida($fechaPago)) {
             return 'La fecha de pago no es válida.';
         }
         // Un pago ya ocurrió: con fecha futura entraría en los ingresos de un mes que no termina.
-        if (!Validacion::fechaNoEsFutura($fechaPago, $hoy)) {
+        if (!ValidacionDeFechas::fechaNoEsFutura($fechaPago, $hoy)) {
             return 'La fecha de pago no puede ser futura.';
         }
 

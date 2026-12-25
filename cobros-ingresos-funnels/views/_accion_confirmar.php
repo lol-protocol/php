@@ -17,7 +17,7 @@ use App\Http\Csrf;
 <?php else: ?>
     <form method="post">
         <?= Csrf::campo() ?>
-        <button type="submit" style="background:var(--critical);border-color:var(--critical);color:#fff;padding:9px 16px;border-radius:6px;cursor:pointer;">
+        <button type="submit" class="boton-peligro">
             <?= $botonTexto ?>
         </button>
         <a href="<?= $volverHref ?>" style="margin-left:12px;">Cancelar</a>

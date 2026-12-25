@@ -28,6 +28,7 @@ class PrivacidadSinAtajosTest extends TestCase
         'src/Repositories/Genealogy/Rectificacion/Cambios.php' => [2, 'the owner\'s tool to correct one field of a persona by id (bin/persona.php rectificar): it reads her real row to change it and to say whether the change hides her, and never serves a page'],
         'src/Repositories/Genealogy/GrupoRepository.php' => [1, 'delGrupo() only picks which ids to look at; every row the queries return is read from personas() (masked), and each keeps asking the masked grupo_id too, which leaves the hidden ones out'],
         'src/Repositories/Genealogy/Coleccion/Miembros.php' => [1, 'cuantasSinArbol() only counts, for the owner\'s account page'],
+        'src/Repositories/Genealogy/Coleccion/Composicion.php' => [1, 'agregar() only inserts the ids the owner ticked that exist; it returns how many'],
         'src/Repositories/Genealogy/SitemapRepository.php' => [1, 'asks NOT sqlOculta() of the real table'],
         'src/Repositories/Genealogy/Supresion/AccesoPersona.php' => [5, 'the owner\'s tool to answer one persona by id (bin/persona.php acceso): it needs her real rows, and it never serves a page'],
         'src/Repositories/Genealogy/Supresion/Borrado.php' => [3, 'the owner\'s tool to erase one persona by id (bin/persona.php suprimir): it counts and deletes the real rows, and it never serves a page'],

@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 // Opciones (la carga pruebas/ejecutar.php: comparte sus variables y funciones).
 
-use LolProtocol\Interruptores\DependenciaRota;
-
-
 $i = $nuevo();
 $i->cambiar('gen.mascotas', false);
 comprobar('una opción no se ve si su función está apagada', $i->activo('gen.mascotas:perritos') === false);
@@ -20,14 +17,11 @@ $i = $nuevo();
 $i->cambiar('gen.pagos:transferencia', false);
 $i->cambiar('gen.pagos:tarjeta', false);
 comprobar('se puede dejar una sola forma de pago', $i->activo('gen.pagos:efectivo') === true);
-comprobar('no se puede apagar la última forma de pago',
-    lanza(fn () => $i->cambiar('gen.pagos:efectivo', false), DependenciaRota::class));
+comprobar('no se puede apagar la última forma de pago', seNiega($i, 'gen.pagos:efectivo', false));
 $i->cambiar('gen.pagos', false);
-comprobar('con la función apagada, el mínimo deja de aplicar',
-    lanza(fn () => $i->cambiar('gen.pagos:efectivo', false), DependenciaRota::class) === false);
+comprobar('con la función apagada, el mínimo deja de aplicar', seNiega($i, 'gen.pagos:efectivo', false) === false);
 $i->cambiar('gen.pagos:efectivo', false);
-comprobar('no se puede encender la función sin ninguna opción encendida',
-    lanza(fn () => $i->cambiar('gen.pagos', true), DependenciaRota::class));
+comprobar('no se puede encender la función sin ninguna opción encendida', seNiega($i, 'gen.pagos', true));
 $i->cambiar('gen.pagos:tarjeta', true);
 $i->cambiar('gen.pagos', true);
 comprobar('con una opción encendida, la función vuelve a encenderse', $i->activo('gen.pagos') === true);

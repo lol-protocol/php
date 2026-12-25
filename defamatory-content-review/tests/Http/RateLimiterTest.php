@@ -44,6 +44,29 @@ class RateLimiterTest extends TestCase
         }
     }
 
+    public function testFilesOfClientsThatDoNotComeBackAreDeletedOncePerHour(): void
+    {
+        $limiter = new RateLimiter($this->dir);
+        $now = time();
+        $limiter->attempt('203.0.113.7', 5, 60, $now);
+        $limiter->attempt('198.51.100.9', 5, 60, $now);
+        file_put_contents($this->dir . '/ajeno.json', '[]');
+        [$old, $recent] = glob($this->dir . '/' . str_repeat('[0-9a-f]', 40) . '.json') ?: [];
+        touch($old, $now - 7200);
+        touch($this->dir . '/ajeno.json', $now - 7200);
+
+        $limiter->attempt('192.0.2.1', 5, 60, $now + 10);
+        $this->assertFileExists($old, 'aún no pasó una hora desde la limpieza anterior');
+
+        touch($this->dir . '/.limpieza', $now - 3600);
+        clearstatcache();
+        $limiter->attempt('192.0.2.1', 5, 60, $now + 10);
+        $this->assertFileDoesNotExist($old);
+        $this->assertFileExists($recent);
+        $this->assertFileExists($this->dir . '/ajeno.json', 'solo borra los archivos que escribe el límite');
+        $this->assertFileExists($this->dir . '/.clave');
+    }
+
     public function testTheEndpointAnswers429WithRetryAfter(): void
     {
         $probe = stream_socket_server('tcp://127.0.0.1:0');

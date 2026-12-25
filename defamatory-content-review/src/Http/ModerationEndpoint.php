@@ -16,8 +16,8 @@ use DefamatoryContentReview\Report\Messages;
  * otro origen no puede mandarlo como formulario simple: el navegador exige
  * permiso CORS, que no se da), cuerpo de hasta MAX_BODY_BYTES, `text` de hasta
  * MAX_TEXT_CHARS caracteres (más de 2.000 se revisa por párrafos, ver LongText)
- * y `language` (opcional) un código soportado, de
- * tres letras o su alias de dos («es»). Además del pedido, el texto se revisa
+ * y `language` (opcional) un código soportado, siempre
+ * de tres letras («es» responde 400). Además del pedido, el texto se revisa
  * siempre en `$alwaysLanguages` (los de la plataforma): el idioma lo elige quien
  * escribe, y no debe servir para colar nada. Errores: `{"error": {"code", "message"}}`.
  */

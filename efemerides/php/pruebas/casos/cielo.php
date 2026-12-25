@@ -25,7 +25,7 @@ function compararCampos(array $esperado, array $obtenido, string $donde): void
 }
 
 /**
- * Movimientos, lunas, estaciones y ángulos: lo que JS responde en `cielo` de datos/generado/vectores.json.
+ * Movimientos, lunas, eclipses, estaciones y ángulos: lo que JS responde en `cielo` de datos/generado/vectores.json.
  *
  * @param array<string, mixed> $cielo
  */
@@ -44,6 +44,16 @@ function comprobarCielo(array $cielo): void
                 Comprobador::igual($esperada === null, $luna === null, "luna $fase $lado en jd $jd: si existe");
                 if ($esperada !== null && $luna !== null) {
                     compararCampos($esperada, $luna, "luna $fase $lado en jd $jd");
+                }
+            }
+        }
+        $eclipses = Efemerides::eclipsesCercanos($jd);
+        foreach ($i['eclipses'] as $astro => $lados) {
+            foreach ($lados as $lado => $esperado) {
+                $eclipse = $eclipses[$astro][$lado];
+                Comprobador::igual($esperado === null, $eclipse === null, "eclipse de $astro $lado en jd $jd: si existe");
+                if ($esperado !== null && $eclipse !== null) {
+                    compararCampos($esperado, $eclipse, "eclipse de $astro $lado en jd $jd");
                 }
             }
         }
@@ -66,6 +76,7 @@ function comprobarCielo(array $cielo): void
     $longitudes = Efemerides::longitudes(2451545.0);
     Comprobador::lanza(fn () => Efemerides::movimientos(NAN), 'movimientos con jd NaN');
     Comprobador::lanza(fn () => Efemerides::lunasCercanas(0.0), 'lunas fuera del rango');
+    Comprobador::lanza(fn () => Efemerides::eclipsesCercanos(0.0), 'eclipses fuera del rango');
     Comprobador::lanza(fn () => Efemerides::estacionesDelAnio(3001, 'gregoriano'), 'estaciones de 3001');
     Comprobador::lanza(fn () => Efemerides::estacionesDelAnio(2024, 'gregoriano', 15), 'estaciones con zona 15');
     Comprobador::lanza(fn () => Efemerides::angulosEntreAstros($longitudes, 15), 'ángulos con tolerancia 15');

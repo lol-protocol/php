@@ -456,6 +456,24 @@ const pruebas = {
     });
   },
 
+  async 'agregar una persona a un árbol y quitarla'() {
+    return con(comoPropietario, async (p) => {
+      await p.goto(`${base}/0/`);
+      await p.goto(`${base}/1048294/2/`);
+      await p.getByLabel('Nombre o apellido').fill('garcia');
+      await p.getByRole('button', { name: 'Buscar a quién agregar' }).click();
+      await auditar(p, '/{colección}/2/?persona=');
+
+      await p.getByRole('checkbox', { name: 'José García Álvarez' }).check();
+      await p.getByRole('button', { name: 'Agregar las marcadas' }).click();
+      verdadero((await p.locator('body').innerText()).includes('Personas agregadas: 1.'), 'dice cuántas agregó');
+
+      await p.getByRole('checkbox', { name: 'José García Álvarez' }).check();
+      await p.getByRole('button', { name: 'Quitar las marcadas' }).click();
+      verdadero((await p.locator('body').innerText()).includes('Personas quitadas: 1.'), 'y cuántas quitó');
+    });
+  },
+
   async 'la cola de pedidos del propietario'() {
     return con(comoPropietario, async (p) => {
       const respuesta = await p.goto(`${base}/0/3/`);

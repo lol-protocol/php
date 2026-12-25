@@ -15,6 +15,13 @@ function lunaRedondeada(luna) {
   return luna && { jd: ayudas.redondear(luna.jd), margen_horas: ayudas.redondear(luna.margen_horas) };
 }
 
+function eclipseRedondeado(e) {
+  return e && {
+    astro: e.astro, clase: e.clase, jd: ayudas.redondear(e.jd), jd_tt: ayudas.redondear(e.jd_tt), gamma: ayudas.redondear(e.gamma),
+    magnitud: e.magnitud === null ? null : ayudas.redondear(e.magnitud), margen_horas: ayudas.redondear(e.margen_horas)
+  };
+}
+
 function vectorDeInstante(E, jd) {
   var movimientos = E.movimientos(jd);
   var lunas = E.lunasCercanas(jd);
@@ -25,7 +32,11 @@ function vectorDeInstante(E, jd) {
   var angulos = E.angulosEntreAstros(E.longitudes(jd)).map(function (a) {
     return { astros: a.astros, angulo: a.angulo, separacion: ayudas.redondear(a.separacion), diferencia: ayudas.redondear(a.diferencia) };
   });
-  return { jd: jd, movimientos: movimientos, lunas: lunas, angulos: angulos };
+  var eclipses = E.eclipsesCercanos(jd);
+  Object.keys(eclipses).forEach(function (astro) {
+    eclipses[astro] = { anterior: eclipseRedondeado(eclipses[astro].anterior), siguiente: eclipseRedondeado(eclipses[astro].siguiente) };
+  });
+  return { jd: jd, movimientos: movimientos, lunas: lunas, angulos: angulos, eclipses: eclipses };
 }
 
 /** Movimientos, lunas y ángulos de cada instante, y las estaciones de varios años (con el primero, el último y uno de tres). */

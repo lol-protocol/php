@@ -103,8 +103,12 @@ def comprobar(archivos):
 
 
 def main():
+    argumentos = sys.argv[1:]
+    # Sin esto, una errata en --comprobar escribiría los archivos en vez de comprobarlos.
+    if argumentos not in ([], ["--comprobar"]):
+        sys.exit("Uso: python3 generar.py [--comprobar]")
     archivos = esperados(cargar())
-    if "--comprobar" in sys.argv:
+    if argumentos:
         return comprobar(archivos)
     for carpeta in CARPETAS:
         carpeta.mkdir(exist_ok=True)

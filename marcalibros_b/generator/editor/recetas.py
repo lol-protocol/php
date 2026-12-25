@@ -1,13 +1,13 @@
 """Renderizar una receta (fondo, texto y su legibilidad) con el mismo motor que el catálogo."""
 from PIL import Image
 
-import texto as tx
-from qa import MIN_CONTRASTE_TEXTO, OPACIDADES_VELO, TONOS_TEXTO, color_contrario, contraste_texto, mejor_texto
+from qa import TONOS_TEXTO
 from nucleo.render_raster import ESCALA, pintar_texto, a_imagen
 from nucleo.escena import ALTO, ANCHO, FRANJA_CENTRAL
 
 from .fondos import fondo_de_pieza, fondo_generado, recorte_imagen
 from .subidas import ErrorEditor
+from .texto_receta import componer_texto, con_velo, tono_legible
 
 
 FRANJA = FRANJA_CENTRAL              # misma franja de texto que el catálogo (168×420)
@@ -31,34 +31,14 @@ def renderizar_receta(receta, manifiesto, *, usuario, almacen=None, densidad=1):
     info = {}
     t = receta.get("texto")
     if t:
-        franja = (esc.franja if esc is not None and esc.franja else None) or FRANJA
-        x0, y0, x1, y1 = franja
-        caja = base.crop((x0 * densidad, y0 * densidad, x1 * densidad, y1 * densidad))
-        autor = t.get("autor", "")
-        bloques, alto = tx.componer(t["frase"], autor, franja)
-        if alto > y1 - y0:
-            raise ErrorEditor("la frase es demasiado larga para el marcalibros")
+        franja = (esc.franja if esc is not None else None) or FRANJA
+        bloques = componer_texto(t, franja)
+        x0, y0, x1, y1 = (v * densidad for v in franja)
+        caja = base.crop((x0, y0, x1, y1))
         tono, ratio, velo = tono_legible(caja, t.get("tono"))
         if velo:
-            base.paste(Image.blend(caja, Image.new("RGB", caja.size, color_contrario(tono)), velo), (x0 * densidad, y0 * densidad))
+            base.paste(con_velo(caja, tono, velo), (x0, y0))
         lienzo = pintar_texto(base.convert("RGBA"), {"bloques": bloques, "color": TONOS_TEXTO[tono]}, densidad / ESCALA)
         base = lienzo.convert("RGB")
         info = {"tono": tono, "contraste": round(ratio, 2), "velo": velo}
     return base, info
-
-
-def tono_legible(caja, pedido):
-    """(tono, contraste, velo) que llega a 4,5:1 sobre `caja`. Prueba primero el tono pedido (o el mejor),
-    sin velo y luego con velo del color contrario; después el otro tono. Si nada llega, error:
-    nunca se pinta un texto ilegible."""
-    orden = [pedido] if pedido else []
-    orden += [t for t in (mejor_texto(caja)[0], "claro", "oscuro") if t not in orden]
-    for tono in orden:
-        r = contraste_texto(caja, tono)
-        if r >= MIN_CONTRASTE_TEXTO:
-            return tono, r, 0.0
-        for op in OPACIDADES_VELO:
-            r = contraste_texto(Image.blend(caja, Image.new("RGB", caja.size, color_contrario(tono)), op), tono)
-            if r >= MIN_CONTRASTE_TEXTO:
-                return tono, r, op
-    raise ErrorEditor("el texto no se puede leer sobre esta imagen; prueba con otra o sin texto")

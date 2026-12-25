@@ -19,11 +19,15 @@ def _color_en(prim, y):
     return a + (z - a) * (y / ALTO)
 
 
+def _cielo(esc):
+    return next(q for q in esc.primitivas if q["tipo"] == "degradado")
+
+
 def calmar_cielo(esc, k, tono):
     """Lleva el cielo de la franja hacia el negro (texto claro) o el blanco (texto oscuro)
     en una proporción k, con transiciones suaves arriba y abajo: el cielo «se calma» en la
     zona de lectura en vez de taparse con un recuadro."""
-    prim = next(q for q in esc.primitivas if q["tipo"] == "degradado")
+    prim = _cielo(esc)
     _, y0, _, y1 = esc.franja
     extremo = np.zeros(3) if tono == "claro" else np.full(3, 255.0)
     paradas = []
@@ -34,6 +38,16 @@ def calmar_cielo(esc, k, tono):
     prim["paradas"] = paradas
 
 
+def _mejor_tono(esc, preparar, deshacer=lambda: None):
+    """(contraste, tono) del texto que mejor se lee tras `preparar(tono)` la franja; `deshacer` la deja como estaba."""
+    pruebas = []
+    for t in TONOS_TEXTO:
+        preparar(t)
+        pruebas.append((contraste_texto(franja_colores(esc), t), t))
+        deshacer()
+    return max(pruebas)
+
+
 def reservar_texto(esc):
     """Elige el tono de texto de la franja. Si ninguno llega al contraste mínimo, primero
     calma el cielo en la franja (lo oscurece o aclara con transiciones suaves); solo si eso
@@ -42,25 +56,18 @@ def reservar_texto(esc):
     tono, ratio = mejor_texto(franja_colores(esc))
     if ratio >= MIN_CONTRASTE_TEXTO:
         return tono, ratio, 0.0, 0.0
-    prim = next(q for q in esc.primitivas if q["tipo"] == "degradado")
+    prim = _cielo(esc)
     for k in INTENSIDADES_CALMA:
-        pruebas = []
-        for t in TONOS_TEXTO:
-            calmar_cielo(esc, k, t)
-            pruebas.append((contraste_texto(franja_colores(esc), t), t))
-        r, t = max(pruebas)
+        r, t = _mejor_tono(esc, lambda t, k=k: calmar_cielo(esc, k, t))
         if r >= MIN_CONTRASTE_TEXTO:
             calmar_cielo(esc, k, t)
             return t, r, 0.0, k
     prim.pop("paradas", None)  # el problema no es el cielo (hay elementos en la franja): velo
-    x0, y0, x1, y1 = esc.franja
+    def velar(tono, op):
+        esc.velo(*esc.franja, color_contrario(tono), op)
+
     for op in OPACIDADES_VELO:
-        pruebas = []
-        for t in TONOS_TEXTO:
-            esc.velo(x0, y0, x1, y1, color_contrario(t), op)
-            pruebas.append((contraste_texto(franja_colores(esc), t), t))
-            esc.primitivas.pop()
-        r, t = max(pruebas)
+        r, t = _mejor_tono(esc, lambda t, op=op: velar(t, op), esc.primitivas.pop)
         if r >= MIN_CONTRASTE_TEXTO or op == OPACIDADES_VELO[-1]:  # el último se acepta aunque no llegue
-            esc.velo(x0, y0, x1, y1, color_contrario(t), op)
+            velar(t, op)
             return t, r, op, 0.0

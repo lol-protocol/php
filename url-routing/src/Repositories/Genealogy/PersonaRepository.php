@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Repositories\Genealogy;
 
 use App\Repositories\Genealogy\Persona\Busquedas;
+use App\Repositories\Genealogy\Persona\Candidatas;
 use App\Repositories\Genealogy\Persona\Parentesco;
 use App\Repositories\Genealogy\Persona\Resumen;
 use App\Repositories\Repository;
@@ -20,6 +21,7 @@ final class PersonaRepository extends Repository
     use Resumen;
     use Parentesco;
     use Busquedas;
+    use Candidatas;
 
     /** Generations walked by ascendencia/descendencia; also a cycle guard. */
     public const MAX_GENERACIONES = 8;
