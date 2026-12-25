@@ -12,6 +12,8 @@ namespace App\Routing;
  */
 class ArchivoMatchStrategy implements MatchStrategy
 {
+    use ResolvesActions;
+
     private const MAX_SEGMENTOS = 3;
 
     /**
@@ -38,10 +40,6 @@ class ArchivoMatchStrategy implements MatchStrategy
             return null;
         }
 
-        return [
-            'controller' => $entry['controller'],
-            'method' => $entry['method'],
-            'params' => ['ruta' => $resto],
-        ];
+        return $this->acierto($entry, null, $entry['method'], ['ruta' => $resto]);
     }
 }
