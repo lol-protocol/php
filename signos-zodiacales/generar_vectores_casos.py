@@ -62,11 +62,12 @@ FECHAS_NUMEROLOGICAS = tuple(
 ) + ("1980-01-03", "1980-01-19", "1980-04-29", "1999-12-31", "2000-01-01", "2024-02-29")
 
 
-# Instantes para nakshatra_de_instante: uno cada 243 días y 7 horas a partir de 1900, de 1900 a 2099.
+# Instantes para nakshatra_de_instante: uno cada 243 días y 7 horas a partir de 1900, de 1900 a 2099, y uno que cambia de
+# nakshatra dentro de su segundo (en el 36,27): un port que descarte las fracciones da el anterior.
 INSTANTES_LUNARES = tuple(
     (datetime.datetime(1900, 1, 1, tzinfo=datetime.timezone.utc) + datetime.timedelta(days=243 * k, hours=7 * k)).isoformat()
     for k in range(300)
-)
+) + ("2026-01-01T17:18:36.900000+00:00",)
 
 
 # Entradas de cualidades_de que se prueban en los 30 idiomas (en español se prueban las 144).

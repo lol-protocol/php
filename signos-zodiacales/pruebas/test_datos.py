@@ -249,6 +249,12 @@ class PruebasDeValidacion(unittest.TestCase):
         self.assertIn("Revisada por Ana (2026-10-26)", generar.indice_de(self.datos))
         self.assertIn("Traducción revisada por Ana el 2026-10-26.", generar.ficha_de(self.datos, "es"))
 
+    def test_un_idioma_revisado_no_rompe_el_indice_ni_lleva_mas_campos(self):
+        self.datos["revision"]["es"] = {"estado": "revisado", "por": "Ana | Luz", "fecha": "2026-10-26"}
+        self.assertIn("Revisada por Ana \\| Luz (2026-10-26)", generar.indice_de(self.datos))
+        self.datos["revision"]["es"]["nota"] = "x"
+        self.assertTrue(any("['nota']" in e for e in generar.validar(self.datos)))
+
     def test_sin_revisar_no_lleva_mas_campos(self):
         self.datos["revision"]["es"] = {"estado": "sin_revisar", "por": "Ana"}
         self.assertTrue(self.errores_con("revision/es"))
