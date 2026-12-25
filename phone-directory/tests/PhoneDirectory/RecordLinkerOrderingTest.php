@@ -2,6 +2,8 @@
 
 namespace Tests\PhoneDirectory;
 
+use PhoneDirectory\Entity\PhoneDirectoryEntry;
+
 /** Blocking by initial, and the order of directories by catalog year or year in the id. */
 class RecordLinkerOrderingTest extends RecordLinkerCase
 {
@@ -50,5 +52,17 @@ class RecordLinkerOrderingTest extends RecordLinkerCase
         $this->assertCount(1, $links);
         $this->assertEquals('my_directory_a', $links[0]->earlier->getSourceDirectoryId());
         $this->assertEquals('my_directory_b', $links[0]->later->getSourceDirectoryId());
+    }
+
+    /** With no directory nothing says that they are two editions, and with no surname there is nothing to compare. */
+    public function testAnEntryWithNoDirectoryOrNoSurnameIsNotLinked(): void
+    {
+        $noDirectory = new PhoneDirectoryEntry('SMITH, John', 'US', '12 Oak Street', '555-123-4567');
+
+        $this->assertSame([], self::linked([$noDirectory, $this->entry('SMITH, John', '12 Oak Street', 'us_1950_comprehensive', '555-123-4567')]));
+        $this->assertSame([], self::linked([
+            $this->entry('123, John', '12 Oak Street', 'us_1915_national', '555-123-4567'),
+            $this->entry('123, John', '12 Oak Street', 'us_1950_comprehensive', '555-123-4567'),
+        ]));
     }
 }

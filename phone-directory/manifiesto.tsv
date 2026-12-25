@@ -4,7 +4,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	57	51	Markdown			no	no		n/a	📄
 00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	238	196	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈⚠🕯💬⚡	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	244	201	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈⚠🕯💬⚡	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	60	48	Markdown			no	no	📋🔴🟠🧹🟡✅	n/a	📄🔣
 README.md	Phone Directory Parser for Genealogical Records	616	464	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	97	75	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -174,13 +174,14 @@ src/PhoneDirectory/Validation/InputValidator.php	(auto) define InputValidator	33
 src/PhoneDirectory/Words.php	Splitting a text into words and writing a word in Title Case, as the names and the surname keys need.	23	12	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 tests/PhoneDirectory/BlockReaderTest.php	(auto) define BlockReaderTest	103	84	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/BusinessPrivacyTest.php	Businesses named after a person are hidden from a visitor like a person who may be alive (issue #233).	86	64	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/CliArgumentsTest.php	Numeric options that are not numbers.	35	23	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
+tests/PhoneDirectory/CliArgumentsTest.php	Numeric options that are not numbers.	57	42	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliCase.php	Runs bin/phonedir as a subprocess against a temporary database.	76	47	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliDeceasedTest.php	Recording and taking back a death from the command line.	83	64	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliEntornoTest.php	La conexión de bin/phonedir puede venir del entorno (PHONEDIR_DSN, PHONEDIR_USER y PHONEDIR_PASSWORD),	78	48	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliImportTest.php	Help and importing, in batches or from the catalog.	97	72	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliLinkingTest.php	Linking directories and clearing the data before an import.	48	34	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliOptionsTest.php	Opciones mal escritas: fallan con un aviso en vez de ignorarse y cambiar el resultado sin decirlo.	61	45	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/CliOutputTest.php	What the commands print: the list of errors cut at ten, the empty phone and the type asked for.	45	33	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliPublicViewTest.php	What the owner and the public view see, and the reference date.	64	46	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliSearchTest.php	Searching, paging, the catalog and the juridical entities.	97	74	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CommonDatabaseTests.php	What the database of people and the one of businesses do the same: connecting, inserting, reading, deleting and counting.	83	60	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
@@ -204,7 +205,7 @@ tests/PhoneDirectory/LineReaderTest.php	(auto) define LineReaderTest	52	37	PHP	P
 tests/PhoneDirectory/LinkCandidateTest.php	(auto) define LinkCandidateTest	47	37	PHP	PHP >=8.1	85	no	no		es prueba	🧪
 tests/PhoneDirectory/MovedDatabaseNamesTest.php	The two databases moved to PhoneDirectory\Database: the old names still work, as deprecated aliases.	29	21	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/MultiLanguagePhoneDirectoryParserBatchesTest.php	Parsing files in batches: same entries, no empty batch, flat memory.	83	62	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/MultiLanguagePhoneDirectoryParserBusinessTest.php	Businesses: type, country, source and the languages that have them.	86	64	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/MultiLanguagePhoneDirectoryParserBusinessTest.php	Businesses: type, country, source and the languages that have them.	107	80	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/MultiLanguagePhoneDirectoryParserCase.php	Fixture of the MultiLanguagePhoneDirectoryParser tests.	56	35	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/MultiLanguagePhoneDirectoryParserFilesTest.php	Parsing a file gives what parsing its content gives; invalid UTF-8.	39	29	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/MultiLanguagePhoneDirectoryParserLanguageTest.php	Detecting the language of a directory, and reading names with it.	59	41	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
@@ -214,15 +215,15 @@ tests/PhoneDirectory/PaginationBusinessesTest.php	Pages of businesses, one by on
 tests/PhoneDirectory/PaginationCase.php	Builds the directories and people the pagination tests page through, limit and offset on every finder, on every engine CrossDatabaseCase runs on.	70	48	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PaginationPeopleTest.php	Pages of people, for a visitor and for the owner.	48	36	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/ParityCorpusTest.php	The corpus the Python and Java ports are compared against (see ParityCorpus) must be what the PHP parser gives	60	48	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/ParserEvaluationTest.php	Keeps the parser's results on tests/fixtures/parser-evaluation.json from changing silently: every case	66	46	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/ParserEvaluationTest.php	Keeps the parser's results on tests/fixtures/parser-evaluation.json from changing silently: every case	95	70	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PersonNameErrorsTest.php	Names that cannot be parsed.	22	16	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/PersonNameNormalizationTest.php	Case, spaces, zero and the array form.	87	65	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PersonNameParsingTest.php	Parsing names with and without particles and middle names.	80	60	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PersonNameSurnamesTest.php	Surnames per language: Spanish, Portuguese and German particles and connectors.	65	47	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/PersonNameTitlesTest.php	Titles and widow phrases.	75	54	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/PersonNameTitlesTest.php	Titles and widow phrases.	84	61	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PhoneDirectoryCatalogCase.php	Fixture of the PhoneDirectoryCatalog tests.	17	11	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/PhoneDirectoryCatalogMetadataTest.php	Directory metadata and the year of a directory.	77	60	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/PhoneDirectoryCatalogQueriesTest.php	Listing directories by country and year.	67	52	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/PhoneDirectoryCatalogQueriesTest.php	Listing directories by country and year.	68	53	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PhoneDirectoryCatalogStatisticsTest.php	Statistics and the lists of countries and years.	83	63	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PhoneDirectoryDatabaseCase.php	Fixture of the PhoneDirectoryPDODatabase tests: an in-memory database as the owner.	25	18	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/PhoneDirectoryDatabaseCriteriaTest.php	Search by criteria: unknown criteria, empty values, literal wildcards.	70	50	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
@@ -257,13 +258,13 @@ tests/PhoneDirectory/PrivacyDatabaseOwnerTest.php	What the owner sees, and direc
 tests/PhoneDirectory/PrivacyDatabaseUpgradeTest.php	Updates leave the mark alone, the linker uses it and an old database is upgraded.	73	57	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PrivacyDatabaseVisitorTest.php	What a visitor gets from each finder, by id and by a reused phone number.	52	41	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PrivacyFilterTest.php	The owner, filtering a list, and recorded deaths.	92	75	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/PrivacyLimitTest.php	The year limit and which directories it hides.	68	51	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/PrivacyLimitTest.php	The year limit and which directories it hides.	87	66	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PublishableMarkCase.php	Loads the recent businesses the publishable-mark tests mark.	33	24	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
-tests/PhoneDirectory/PublishableMarkOwnerTest.php	Evidence, only the owner sets the mark, edits leave it alone and old databases are upgraded.	91	71	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/PublishableMarkOwnerTest.php	Evidence, only the owner sets the mark, edits leave it alone and old databases are upgraded.	94	74	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PublishableMarkVisibilityTest.php	A marked business is visible to a visitor, until the mark is taken back.	48	37	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/RecordLinkerCase.php	Builds the entries the RecordLinker tests link.	35	23	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/RecordLinkerMatchingTest.php	Who is linked to whom, the minimum score and the order by score.	114	92	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/RecordLinkerOrderingTest.php	Blocking by initial, and the order of directories by catalog year or year in the id.	54	42	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/RecordLinkerOrderingTest.php	Blocking by initial, and the order of directories by catalog year or year in the id.	68	52	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/RecordLinkerPrivacyTest.php	A visitor gets no link that involves an entry that may be alive.	64	47	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/RegexAlternationTest.php	(auto) define RegexAlternationTest	39	30	PHP	PHP >=8.1	85	no	no		es prueba	🧪
 tests/PhoneDirectory/RowValuesTest.php	(auto) define RowValuesTest	46	37	PHP	PHP >=8.1	85	no	no		es prueba	🧪
