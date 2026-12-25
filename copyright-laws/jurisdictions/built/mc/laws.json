@@ -5,28 +5,28 @@
     "region": "europe",
     "law_name": "Law No. 491 of 24 November 1948 on the protection of literary and artistic works (as amended to Law No. 1.526 of 1 July 2022)",
     "protection_type": "Copyright",
-    "term_of_protection": "Author's life + 50 years (Art. 12; posthumous and collaborative works 50 years from publication or last author's death)",
-    "author_rights": "Economic rights: sole right to publish, reproduce and authorise translation or adaptation (arts. 3-4)",
-    "moral_rights": "Not specified",
+    "term_of_protection": "Author's life + 50 years (Art. 12; joint works from the last surviving author's death; posthumous works 50 years from publication); resale right 70 years after death (Art. 12-1)",
+    "author_rights": "Exclusive rights to publish, reproduce and disclose the work (Art. 3), to translate and adapt it (Art. 4) and to perform or exhibit it in public (Art. 6); resale right of up to EUR 12,000 (Art. 11-1)",
+    "moral_rights": "Attribution and objection to distortion, mutilation or other changes harming honour or reputation (Art. 19); perpetual and inalienable (Art. 20)",
     "orphan_works": "Not specified (unconfirmed)",
     "digital_protection": "Not specified",
-    "fair_use_exceptions": "Not specified",
+    "fair_use_exceptions": "Listed exceptions: press reuse of current-affairs articles and short quotations (Art. 15), credited extracts for scientific or school use (Art. 16), some charity, civil or religious events (Art. 17), restoration copies of legal-deposit works (Art. 18)",
     "registration_required": "No (protection requires no formality; art. 1)",
     "enforcement_body": "Intellectual Property Division, Directorate of Economic Development (Division de la propriete intellectuelle, Direction du Developpement Economique)",
     "treaties_signatory": "Berne",
     "treaties_not_party": "",
-    "linked_resources": "https://www.wipo.int/wipolex/en/legislation/details/9056",
-    "notes": "Preparatory documents of Law 1.526 of 2022 also state 50 years post mortem; bill No. 1045 as filed in 2021 sets 70 years post mortem (legimonaco.mc/projet/1.045); the text adopted on 3 Dec 2026 was not seen. Two explainer sites claim 70 years (low reliability). WCT/WPPT/TRIPS status not confirmed.",
-    "pending_change": "Bill No. 1045 on the ownership of works of the mind, replacing Law No. 491, passed by the National Council on 3 Dec 2026; promulgation not found",
-    "pending_date": "",
+    "linked_resources": "https://legimonaco.mc/tnc/loi/1948/11-24-491/",
+    "notes": "Law 491 read in force on Legimonaco; Law 1.604 read there too (https://legimonaco.mc/tnc/loi/2026/12-11-1.604@2028.01.01/; Arts. 103-104 set the start date and the repeal). WCT/WPPT/TRIPS status not confirmed.",
+    "pending_change": "Law No. 1.604 of 11 December 2026 (published 18 December 2026) replaces Law No. 491 from 1 January 2028: life + 70 years (Art. 27); collective, anonymous and pseudonymous works 70 years from publication",
+    "pending_date": "2028-01-01",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-12-24",
+    "last_checked": "2026-12-25",
     "sources": {
       "law_name": {
-        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Monaco",
-        "confidence": "medium",
-        "checked": "2026-12-24"
+        "url": "https://legimonaco.mc/tnc/loi/1948/11-24-491/",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "protection_type": {
         "url": "https://www.wipo.int/wipolex/en/legislation/details/9056",
@@ -34,14 +34,14 @@
         "checked": "2026-10-22"
       },
       "term_of_protection": {
-        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Monaco",
-        "confidence": "medium",
-        "checked": "2026-12-24"
+        "url": "https://legimonaco.mc/tnc/loi/1948/11-24-491/",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "author_rights": {
-        "url": "https://www.wipo.int/wipolex/en/legislation/details/9056",
+        "url": "https://legimonaco.mc/tnc/loi/1948/11-24-491/",
         "confidence": "high",
-        "checked": "2026-11-25"
+        "checked": "2026-12-25"
       },
       "orphan_works": {
         "url": "https://www.wipo.int/wipolex/en/legislation/details/9056",
@@ -49,9 +49,9 @@
         "checked": "2026-10-22"
       },
       "registration_required": {
-        "url": "https://www.wipo.int/wipolex/en/legislation/details/9056",
+        "url": "https://legimonaco.mc/tnc/loi/1948/11-24-491/",
         "confidence": "high",
-        "checked": "2026-11-25"
+        "checked": "2026-12-25"
       },
       "enforcement_body": {
         "url": "https://www.wipo.int/fr/web/country-profiles/mc",
@@ -62,9 +62,67 @@
         "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Monaco",
         "confidence": "medium",
         "checked": "2026-12-24"
+      },
+      "moral_rights": {
+        "url": "https://legimonaco.mc/tnc/loi/1948/11-24-491/",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "fair_use_exceptions": {
+        "url": "https://legimonaco.mc/tnc/loi/1948/11-24-491/",
+        "confidence": "high",
+        "checked": "2026-12-25"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-25",
+        "field": "pending_date",
+        "from": "",
+        "to": "2028-01-01"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "pending_change",
+        "from": "Bill No. 1045 on the ownership of works of the mind, replacing Law No. 491, passed by the National Council on 3 Dec 2026; promulgation not found",
+        "to": "Law No. 1.604 of 11 December 2026 (published 18 December 2026) replaces Law No. 491 from 1 January 2028: life + 70 years (Art. 27); collective, anonymous and pseudonymous works 70 years from publication"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "notes",
+        "from": "Preparatory documents of Law 1.526 of 2022 also state 50 years post mortem; bill No. 1045 as filed in 2021 sets 70 years post mortem (legimonaco.mc/projet/1.045); the text adopted on 3 Dec 2026 was not seen. Two explainer sites claim 70 years (low reliability). WCT/WPPT/TRIPS status not confirmed.",
+        "to": "Law 491 read in force on Legimonaco; Law 1.604 read there too (https://legimonaco.mc/tnc/loi/2026/12-11-1.604@2028.01.01/; Arts. 103-104 set the start date and the repeal). WCT/WPPT/TRIPS status not confirmed."
+      },
+      {
+        "date": "2026-12-25",
+        "field": "linked_resources",
+        "from": "https://www.wipo.int/wipolex/en/legislation/details/9056",
+        "to": "https://legimonaco.mc/tnc/loi/1948/11-24-491/"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "fair_use_exceptions",
+        "from": "Not specified",
+        "to": "Listed exceptions: press reuse of current-affairs articles and short quotations (Art. 15), credited extracts for scientific or school use (Art. 16), some charity, civil or religious events (Art. 17), restoration copies of legal-deposit works (Art. 18)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "moral_rights",
+        "from": "Not specified",
+        "to": "Attribution and objection to distortion, mutilation or other changes harming honour or reputation (Art. 19); perpetual and inalienable (Art. 20)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "author_rights",
+        "from": "Economic rights: sole right to publish, reproduce and authorise translation or adaptation (arts. 3-4)",
+        "to": "Exclusive rights to publish, reproduce and disclose the work (Art. 3), to translate and adapt it (Art. 4) and to perform or exhibit it in public (Art. 6); resale right of up to EUR 12,000 (Art. 11-1)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "term_of_protection",
+        "from": "Author's life + 50 years (Art. 12; posthumous and collaborative works 50 years from publication or last author's death)",
+        "to": "Author's life + 50 years (Art. 12; joint works from the last surviving author's death; posthumous works 50 years from publication); resale right 70 years after death (Art. 12-1)"
+      },
       {
         "date": "2026-12-24",
         "field": "pending_change",

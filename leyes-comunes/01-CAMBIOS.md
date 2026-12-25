@@ -27,3 +27,10 @@
 
 - ✅ `leyes-comunes/web/app/styles/` · 4 hojas (una de 645 líneas) pasan a 16; los colores de cada tema se deciden solo en `tokens.css` (y los del gráfico, en `chart/frame.css`).
 - ✅ `leyes-comunes/php/html-to-text/Blocks.php` · los dos recorridos de un nodo comparten `parts()`.
+
+## Pendientes retomados (2026-12-25)
+
+- ✅ San Marino (privacy-laws) · la fila sale del texto consolidado oficial de la Ley 171/2018; el enlace anterior era solo un decreto que la modifica.
+- ✅ Mónaco (copyright-laws) · la fila sale de la Ley 491 en Legimonaco y anuncia la Ley 1.604, en vigor desde el 2028-01-01.
+- ✅ Kuwait y Malawi (copyright-laws) · se quita la multa de 100.000 KD (era de la ley de 2016, derogada) y lo que ninguna fuente abierta respaldaba.
+- ✅ 4 `.gitkeep` más, a `_Garbage/`.
