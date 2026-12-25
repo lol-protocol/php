@@ -86,8 +86,7 @@ Cli::sinUrls($archivos);
 try {
     $opciones = new OpcionesCruce($umbral, $anios, $palabras);
 } catch (InvalidArgumentException $e) {
-    fwrite(STDERR, $e->getMessage() . "\n");
-    exit(2);
+    Cli::fallar($e->getMessage());
 }
 
 $cuentaA = ['quitados' => 0, 'ilegibles' => 0];
@@ -97,8 +96,7 @@ try {
     $omitidosA = 0;
     $candidatos = Cruce::cruzar(leerPerfiles($archivos[0], $exclusiones, $cuentaA), $indice, $idioma, $opciones, $omitidosA);
 } catch (RuntimeException $e) {
-    fwrite(STDERR, $e->getMessage() . "\n");
-    exit(1);
+    Cli::fallar($e->getMessage(), 1);
 }
 
 foreach ($candidatos as $c) {
