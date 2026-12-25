@@ -74,11 +74,8 @@
     }
   };
 
-  CodificadorFlac.prototype.vaciar = function () {
-    const n = this.lleno;
-    if (!n) return;
-    const bps = this.bits;
-    // MD5 de las muestras intercaladas, en little-endian con signo
+  /** Las muestras del bloque intercaladas, en little-endian con signo: lo que se resume en el MD5 del archivo. */
+  CodificadorFlac.prototype.muestrasCrudas = function (n) {
     const bm = this.bytesMuestra;
     const crudo = new Uint8Array(n * this.canales * bm);
     let k = 0;
@@ -90,52 +87,65 @@
         if (bm === 3) crudo[k++] = (v >> 16) & 0xff;
       }
     }
-    this.md5.actualizar(crudo);
+    return crudo;
+  };
 
-    const w = new Bits(n * this.canales * bm + 64);
+  /**
+   * Elige cómo guardar los canales del bloque. En estéreo prueba izquierda/derecha, izquierda/lado,
+   * lado/derecha y medio/lado, y se queda con la que menos estima que ocupa. Devuelve el código de
+   * asignación de canales de la cabecera y las subtramas [muestras, bits] que lo siguen.
+   */
+  CodificadorFlac.prototype.elegirAsignacion = function (n) {
+    const bps = this.bits;
+    if (this.canales !== 2) return { asignacion: this.canales - 1, subtramas: this.bloque.map(function (x) { return [x, bps]; }) };
+    const L = this.bloque[0];
+    const R = this.bloque[1];
+    const M = this.derivados[0];
+    const S = this.derivados[1];
+    for (let i = 0; i < n; i++) {
+      M[i] = (L[i] + R[i]) >> 1;
+      S[i] = L[i] - R[i];
+    }
+    const eL = mejorOrden(L, n, this.tmp).estimacion;
+    const eR = mejorOrden(R, n, this.tmp).estimacion;
+    const eM = mejorOrden(M, n, this.tmp).estimacion;
+    const eS = mejorOrden(S, n, this.tmp).estimacion;
+    const opciones = [
+      { a: 1, costo: eL + eR, s: [[L, bps], [R, bps]] },
+      { a: 8, costo: eL + eS, s: [[L, bps], [S, bps + 1]] },
+      { a: 9, costo: eS + eR, s: [[S, bps + 1], [R, bps]] },
+      { a: 10, costo: eM + eS, s: [[M, bps], [S, bps + 1]] },
+    ];
+    opciones.sort(function (x, y) { return x.costo - y.costo; });
+    return { asignacion: opciones[0].a, subtramas: opciones[0].s };
+  };
+
+  /** Escribe la cabecera de una trama (sincronía, tamaño de bloque, frecuencia, canales, bits y número) con su CRC-8. */
+  CodificadorFlac.prototype.escribirCabeceraTrama = function (w, n, asignacion) {
     w.escribir(0x3ffe, 14); // sincronía
     w.escribir(0, 1);
     w.escribir(0, 1); // bloques de tamaño fijo
     const codBloque = n === TAM_BLOQUE ? 12 : n <= 256 ? 6 : 7;
     w.escribir(codBloque, 4);
     w.escribir(CODIGO_FRECUENCIA[this.frecuencia] || 0, 4);
-
-    // elección de la decorrelación estéreo
-    let asignacion = this.canales - 1;
-    let subtramas;
-    if (this.canales === 2) {
-      const L = this.bloque[0];
-      const R = this.bloque[1];
-      const M = this.derivados[0];
-      const S = this.derivados[1];
-      for (let i = 0; i < n; i++) {
-        M[i] = (L[i] + R[i]) >> 1;
-        S[i] = L[i] - R[i];
-      }
-      const eL = mejorOrden(L, n, this.tmp).estimacion;
-      const eR = mejorOrden(R, n, this.tmp).estimacion;
-      const eM = mejorOrden(M, n, this.tmp).estimacion;
-      const eS = mejorOrden(S, n, this.tmp).estimacion;
-      const opciones = [
-        { a: 1, costo: eL + eR, s: [[L, bps], [R, bps]] },
-        { a: 8, costo: eL + eS, s: [[L, bps], [S, bps + 1]] },
-        { a: 9, costo: eS + eR, s: [[S, bps + 1], [R, bps]] },
-        { a: 10, costo: eM + eS, s: [[M, bps], [S, bps + 1]] },
-      ];
-      opciones.sort(function (x, y) { return x.costo - y.costo; });
-      asignacion = opciones[0].a;
-      subtramas = opciones[0].s;
-    } else {
-      subtramas = this.bloque.map(function (x) { return [x, bps]; });
-    }
     w.escribir(asignacion, 4);
-    w.escribir(CODIGO_BITS[bps] || 0, 3);
+    w.escribir(CODIGO_BITS[this.bits] || 0, 3);
     w.escribir(0, 1);
     utf8Numero(w, this.numTrama);
     if (codBloque === 6) w.escribir(n - 1, 8);
     else if (codBloque === 7) w.escribir(n - 1, 16);
-    // CRC-8 de la cabecera
     w.escribir(crc8(w.buf, 0, w.pos), 8);
+  };
+
+  /** Codifica el bloque lleno como una trama y lo guarda; no hace nada si está vacío. */
+  CodificadorFlac.prototype.vaciar = function () {
+    const n = this.lleno;
+    if (!n) return;
+    this.md5.actualizar(this.muestrasCrudas(n));
+
+    const w = new Bits(n * this.canales * this.bytesMuestra + 64);
+    const { asignacion, subtramas } = this.elegirAsignacion(n);
+    this.escribirCabeceraTrama(w, n, asignacion);
     for (const st of subtramas) escribirSubtrama(w, st[0], n, st[1], this.tmp, this.u);
     w.alinear();
     const c16 = crc16(w.buf, 0, w.pos);
