@@ -375,6 +375,17 @@ footer {
     align-self: flex-start;
 }
 
+/* El boton de lo que no tiene vuelta facil (anular, anonimizar); va despues de .form-alta button para ganarle. */
+button.boton-peligro, .form-alta button.boton-peligro {
+    background: var(--critical);
+    border: 1px solid var(--critical);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.form-alta a.cancelar { align-self: flex-start; margin-top: 8px; }
+
 .form-alta label.casilla { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; }
 .form-alta label.casilla input { margin-top: 2px; padding: 0; }
 
