@@ -25,7 +25,7 @@ final class CsvDeCobranza
             yield [
                 (int) $c['cliente_id'],
                 $c['nombre'],
-                $c['email'],
+                $c['anonimizado_en'] === null ? $c['email'] : '',   // como la pantalla: el de un anonimizado no existe
                 $c['pais'],
                 $c['ciudad'],
                 (int) $c['boletas'],
