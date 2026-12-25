@@ -58,6 +58,12 @@ final class RetiroRepository extends Repository
     /** The states that withhold the page from visitors. */
     private const QUE_OCULTAN = "('oculto', 'retirado')";
 
+    /**
+     * SQL: the pedidos that stop two pages from being merged (see Fusion\Traspaso): one hiding either of them, or one still
+     * waiting on the page that disappears. Its parameters: the duplicate, the one that stays, the duplicate.
+     */
+    public const FRENA_UNA_FUSION = '((recurso_id IN (?, ?) AND estado IN ' . self::QUE_OCULTAN . ") OR (recurso_id = ? AND estado = 'pendiente'))";
+
     /** SQL: true when the $tipo row whose id is $columna is withheld (for WHERE clauses; $tipo is a TABLAS key). */
     public static function sqlRetirado(string $tipo, string $columna): string
     {

@@ -6,7 +6,6 @@ namespace App\Cli\Solicitudes;
 
 use App\Cli\Opciones;
 use App\Repositories\Genealogy\SolicitudRepository;
-use App\Support\Nucleo\Config;
 
 /**
  * Lo que dice la línea de comandos de bin/solicitudes.php, ya leído y comprobado. Si no vale no hay objeto:
@@ -32,7 +31,7 @@ final class Argumentos
     public static function leer(array $argv): self|string
     {
         $accion = $numero = $nota = null;
-        $meses = Config::getInt('SOLICITUD_CONSERVAR_MESES', SolicitudRepository::CONSERVAR_MESES);
+        $meses = SolicitudRepository::mesesDeConservacion();
         foreach (array_slice($argv, 1) as $argumento) {
             if (preg_match('/^--(ver|atender|rechazar)=(\d+)$/', $argumento, $m) === 1 && $accion === null) {
                 [$accion, $numero] = [$m[1], (int)$m[2]];
