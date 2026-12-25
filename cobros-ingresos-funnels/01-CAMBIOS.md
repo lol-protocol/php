@@ -400,3 +400,8 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - ♻️ El LTV (`cobradoNetoPorClienteSql()` y `ltvPorCohorte()`) pasa de `SegmentacionRepository` a `Reportes/LtvRepository`.
 - ♻️ `views/_filtro_de_periodo.php` reemplaza tres copias del formulario, y `comparaciones()` tres pares de insignias.
 
+## Fechas límite y zonas horarias (25-dic-2026)
+- 🐛 La ficha del cliente avisaba «de hace más de un año» el mismo día del aniversario: comparaba con la hora actual.
+- 🧪 La suite fallaba con `APP_TIMEZONE` distinto de UTC (daba las horas por UTC) y un 29 de febrero (restaba años con
+  `modify()`, que se pasa a marzo). La app estaba bien en los dos casos.
+

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
+use DateTimeImmutable;
+use DateTimeZone;
+use App\Nucleo\Config;
 use App\Nucleo\Database;
 use App\Vista\Paginacion;
 
@@ -29,6 +32,12 @@ final class TasasDeCambioHistorialTest extends HttpTestCase
                 ->execute([':t' => $antes['tasa_a_usd'], ':q' => $antes['tasa_actualizada_en'], ':f' => $antes['tasa_fuente'], ':c' => $codigo]);
             $db->prepare('DELETE FROM historial_de_tasas WHERE id > :ultimo')->execute([':ultimo' => $ultimo]);
         });
+    }
+
+    /** Una hora UTC como la muestra la app: en la zona del negocio (APP_TIMEZONE), no necesariamente UTC. */
+    private static function enLaZona(string $utc): string
+    {
+        return (new DateTimeImmutable($utc . ' UTC'))->setTimezone(new DateTimeZone(Config::zonaHoraria()))->format('Y-m-d H:i');
     }
 
     public function testElResumenListaLasMonedasConUnLinkASuHistorial(): void
@@ -64,9 +73,9 @@ final class TasasDeCambioHistorialTest extends HttpTestCase
         self::assertStringContainsString('Peso chileno', $cuerpo, 'dice de que moneda es el historial');
         self::assertStringContainsString('+10.00%', $cuerpo, 'de 0.001 a 0.0011 la moneda subio 10 %');
         self::assertStringContainsString('fuente-de-prueba', $cuerpo);
-        self::assertStringContainsString('2026-10-02 12:00', $cuerpo);
+        self::assertStringContainsString(self::enLaZona('2026-10-02 12:00'), $cuerpo);
         self::assertStringContainsString('<option value="CLP" selected>', $cuerpo, 'el selector queda en la moneda que se mira');
-        self::assertLessThan(strpos($cuerpo, '2026-10-01 12:00'), strpos($cuerpo, '2026-10-02 12:00'), 'la mas reciente primero');
+        self::assertLessThan(strpos($cuerpo, self::enLaZona('2026-10-01 12:00')), strpos($cuerpo, self::enLaZona('2026-10-02 12:00')), 'la mas reciente primero');
     }
 
     public function testUnaMonedaQueNoExisteAvisaYMuestraElResumen(): void
@@ -119,7 +128,7 @@ final class TasasDeCambioHistorialTest extends HttpTestCase
         $porTitulo = array_combine(array_map('strval', $filas[0]), array_map('strval', $clp));
 
         self::assertSame('10.00', $porTitulo['Cambio en 30 días (%)']);
-        self::assertMatchesRegularExpression('/^2026-10-02 \d\d:00$/', $porTitulo['Cotización']);
+        self::assertSame(self::enLaZona('2026-10-02 12:00'), $porTitulo['Cotización']);
     }
 
     public function testElCsvDelHistorialTraeTodasLasFilasDeLaMonedaConSuCambio(): void
@@ -147,10 +156,11 @@ final class TasasDeCambioHistorialTest extends HttpTestCase
         foreach (array_slice($filas, 1) as $fila) {
             $porFecha[$fila[0]] = $fila;
         }
-        self::assertSame(['2026-10-02 12:00', '0.00110000', '909.090909', '10.00', 'fuente-de-prueba'], array_slice($porFecha['2026-10-02 12:00'], 0, 5));
-        self::assertSame('2026-10-01 12:00', $porFecha['2026-10-01 12:00'][0]);
-        self::assertSame('0.00100000', $porFecha['2026-10-01 12:00'][1]);
-        self::assertSame('1000.000000', $porFecha['2026-10-01 12:00'][2]);
+        [$primero, $segundo] = [self::enLaZona('2026-10-01 12:00'), self::enLaZona('2026-10-02 12:00')];
+        self::assertSame([$segundo, '0.00110000', '909.090909', '10.00', 'fuente-de-prueba'], array_slice($porFecha[$segundo], 0, 5));
+        self::assertSame($primero, $porFecha[$primero][0]);
+        self::assertSame('0.00100000', $porFecha[$primero][1]);
+        self::assertSame('1000.000000', $porFecha[$primero][2]);
         self::assertContains('de ejemplo', array_column(array_slice($filas, 1), 0), 'la fila de ejemplo de la migracion, escrita como en la pantalla');
     }
 
