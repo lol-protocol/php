@@ -34,8 +34,8 @@ const MINIMO_DESCRIPCION = 2; // palabras en común entre la descripción de la 
 for (const a of entradas.filter(a => paginas.includes(a.id))) {
     const html = readFileSync(join(ANIMACIONES, `animacion-${a.id}.html`), 'utf8');
     const titulo = html.match(/<title>(.*?)<\/title>/s)?.[1].trim() ?? '';
-    const panel = html.match(/<div class="info-panel">\s*<h2>(.*?)<\/h2>\s*<p>(.*?)<\/p>/s);
-    if (!panel) { informe.falla(`animacion-${a.id}.html: no tiene el panel de información (h2 + p)`); continue; }
+    const panel = html.match(/<div class="info-panel">\s*<h1>(.*?)<\/h1>\s*<p>(.*?)<\/p>/s);
+    if (!panel) { informe.falla(`animacion-${a.id}.html: no tiene el panel de información (h1 + p)`); continue; }
     const [, encabezado, descripcion] = panel;
     const ID = a.id.toUpperCase();
     informe.igual(`animacion-${a.id}.html: encabezado`, encabezado, `${ID}) ${a.title}`);
