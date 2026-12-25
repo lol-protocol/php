@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use PortadasSvg\Dibujo\Adornos\Adorno;
 use PortadasSvg\Dibujo\Adornos\Generico;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\Registro;
 use PortadasSvg\Dibujo\Disposicion;
 use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Dibujo\Rectangulo;
@@ -62,6 +63,15 @@ return [
             }
         }
         sinHallazgos($fuera, 'adornos fuera de su zona');
+    },
+
+    'Cada tradición del catálogo tiene su adorno, y cada adorno su tradición' => function (): void {
+        $catalogo = array_column(Catalogo::tradiciones(), 'slug');
+        igual([], array_values(array_diff($catalogo, array_keys(Registro::CLASES))));
+        igual([], array_values(array_diff(array_keys(Registro::CLASES), $catalogo)));
+        foreach (Registro::CLASES as $tradicion => $clase) {
+            igual($clase, Adorno::de($tradicion)::class);
+        }
     },
 
     'Sin adorno propio, la plantilla conserva su rombo y su raya' => function (): void {

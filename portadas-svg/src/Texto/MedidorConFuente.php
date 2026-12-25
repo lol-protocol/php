@@ -31,12 +31,7 @@ final class MedidorConFuente implements MedidorDeTexto
         private readonly int $unidades,
         private readonly array $extras = [],
         private readonly array $formas = [],
-        /** @var array<string, string> letra que va antes en un par => la letra base con la que se ajusta igual («á» => «a») */
-        private readonly array $primero = [],
-        /** @var array<string, string> lo mismo, para la letra que va después */
-        private readonly array $segundo = [],
-        /** @var array<string, int> ajuste de cada par de letras («AV»), en milésimas de em */
-        private readonly array $pares = [],
+        private readonly ParesDeKerning $kerning = new ParesDeKerning(),
     ) {
     }
 
@@ -56,9 +51,9 @@ final class MedidorConFuente implements MedidorDeTexto
     }
 
     /**
-     * Lo que mide un texto sin palabras compuestas. El kerning solo ajusta letras de una misma palabra (ningún par lleva
-     * espacio), así que es la suma de sus palabras más sus espacios. Al envolver un texto se mide la misma palabra
-     * cientos de veces: cada una se suma letra por letra una sola vez.
+     * Lo que mide un texto sin palabras compuestas: la suma de sus palabras más sus espacios, porque el kerning solo
+     * ajusta letras de una misma palabra. Al envolver un texto se mide la misma palabra cientos de veces: cada una se
+     * suma letra por letra una sola vez.
      */
     private function sumar(string $texto): int
     {
@@ -103,6 +98,6 @@ final class MedidorConFuente implements MedidorDeTexto
     /** Lo que se acerca (negativo) o se separa la letra `$b` de la `$a` que la precede, en milésimas de em. */
     public function ajuste(string $a, string $b): int
     {
-        return $a === '' || $this->pares === [] ? 0 : $this->pares[($this->primero[$a] ?? $a) . ($this->segundo[$b] ?? $b)] ?? 0;
+        return $this->kerning->ajuste($a, $b);
     }
 }
