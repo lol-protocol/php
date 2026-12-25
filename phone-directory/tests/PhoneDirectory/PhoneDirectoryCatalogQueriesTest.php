@@ -59,6 +59,7 @@ class PhoneDirectoryCatalogQueriesTest extends PhoneDirectoryCatalogCase
         $range = $this->catalog->getByYearRange(1900, 1950);
 
         $this->assertNotEmpty($range);
+        $this->assertArrayHasKey('es_1930_madrid', $this->catalog->getByYearRange(1930, 1930), 'both ends count');
         foreach ($range as $dir) {
             $this->assertGreaterThanOrEqual(1900, $dir['year']);
             $this->assertLessThanOrEqual(1950, $dir['year']);

@@ -464,7 +464,7 @@
 
 | # | נאקשטרה | עץ | שם מדעי | תכונות |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | מהירות, יוזמה, ריפוי |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | מהירות, יוזמה, ריפוי |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | עמידות, תשוקה עזה, שינוי צורה |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | חדות, אש, טוהר |
 | 4 | Rohini | Jamun | *Syzygium cumini* | יופי, פוריות, שפע |
@@ -476,7 +476,7 @@
 | 10 | Magha | Baniano | *Ficus benghalensis* | שושלת, סמכות, אצילות |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | הנאה, יצירתיות, מנוחה |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | ידידות, נדיבות, תמיכה |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | מיומנות, שנינות, ריפוי |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | מיומנות, שנינות, ריפוי |
 | 14 | Chitra | Bel | *Aegle marmelos* | יופי, יצירה, זוהר |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | עצמאות, גמישות, מסחר |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | נחישות, שאפתנות, התמדה |

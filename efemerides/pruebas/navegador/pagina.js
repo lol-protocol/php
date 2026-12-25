@@ -27,6 +27,7 @@ const cuspidesYZodiacos = require('./escenarios/cuspides-y-zodiacos.js');
 const cielo = require('./escenarios/cielo.js');
 const lugar = require('./escenarios/lugar.js');
 const nombres = require('./escenarios/nombres.js');
+const adopcion = require('./escenarios/adopcion.js');
 const erroresYPrivacidad = require('./escenarios/errores-y-privacidad.js');
 const accesibilidad = require('./escenarios/accesibilidad.js');
 
@@ -43,6 +44,7 @@ async function principal() {
   await cuspidesYZodiacos(ayudas);
   await cielo(ayudas);
   await lugar(ayudas);
+  await adopcion(ayudas);
   await erroresYPrivacidad({ ...ayudas, peticiones, errores });
   await contexto.close();
 

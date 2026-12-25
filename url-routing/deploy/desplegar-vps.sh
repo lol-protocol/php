@@ -5,13 +5,13 @@
 # Sin argumentos SOLO SIMULA: imprime lo que haría y no cambia nada. Con --aplicar lo ejecuta.
 # Se corre EN EL VPS, como root o con un usuario que pueda usar sudo. No copia archivos ni usa rsync: el código llega
 # con `git pull --ff-only`. git y composer corren como el dueño del clon, sea quien sea quien lance el script.
-# Lo único que borra son sus propias copias de las bases (bases-*) de más de DIAS_COPIAS días.
+# Lo único que borra son sus propias copias (bases-* y url-routing-*.tar.gz) de más de DIAS_COPIAS días.
 #
 # Variables opcionales (con su valor por omisión):
 #	REPO=/var/www/php                         el clon del repositorio
 #	CARPETA=url-routing                       la carpeta del proyecto dentro del clon
 #	RESPALDOS=/var/backups/url-routing/despliegues
-#	DIAS_COPIAS=30                            días que se guardan las copias de las bases hechas al desplegar
+#	DIAS_COPIAS=30                            días que se guardan las copias hechas al desplegar
 #	USUARIO_WEB=www-data                      quien copia las bases y ejecuta las migraciones
 #	URL_LISTO=                                p. ej. https://tudominio.com/ready: se comprueba al final
 set -euo pipefail
@@ -30,8 +30,11 @@ SELLO="$(date +%Y%m%d-%H%M%S)"
 . "$(dirname "${BASH_SOURCE[0]}")/ayudas-despliegue.sh"
 
 _respaldar() {
-	local archivo="$RESPALDOS/url-routing-$SELLO.tar.gz"
+	local archivo="$RESPALDOS/url-routing-$SELLO.tar.gz" padre
+	padre="$(dirname "$RESPALDOS")"
 	_decir "Respaldo previo del código (sin vendor/, con .env y var/): $archivo"
+	# Ahí mismo escribe el cron de copias, como www-data: si la carpeta falta, nace suya y no de root.
+	[ -d "$padre" ] || _ejecutar _como_root install -d -o "$USUARIO_WEB" -m 700 "$padre"
 	_ejecutar _como_root mkdir -p "$RESPALDOS"
 	# umask 077: el respaldo trae .env y las bases, que no debe leer cualquiera.
 	if [ "$APLICAR" -eq 1 ]; then
@@ -49,7 +52,14 @@ _respaldar_bases() {
 	_decir "Copia previa de las bases: $bases"
 	_ejecutar _como_root install -d -o "$USUARIO_WEB" -m 700 "$bases"
 	( cd "$REPO/$CARPETA" && _ejecutar _como_web env COPIAS_ENVIAR= php bin/copias.php --destino="$bases" )
-	_ejecutar _como_root find "$RESPALDOS" -mindepth 1 -maxdepth 1 -type d -name 'bases-*' -mtime "+$((DIAS_COPIAS - 1))" -exec rm -rf {} +
+}
+
+# Las copias propias de más de DIAS_COPIAS días, las dos clases: el .tar.gz también lleva .env y var/. Va después de
+# hacer las nuevas, para no quedarse sin ninguna si una falla.
+_borrar_viejas() {
+	local dias="+$((DIAS_COPIAS - 1))"
+	_ejecutar _como_root find "$RESPALDOS" -mindepth 1 -maxdepth 1 -type d -name 'bases-*' -mtime "$dias" -exec rm -rf {} +
+	_ejecutar _como_root find "$RESPALDOS" -mindepth 1 -maxdepth 1 -type f -name 'url-routing-*.tar.gz' -mtime "$dias" -delete
 }
 
 _main() {
@@ -62,6 +72,7 @@ _main() {
 
 	_respaldar
 	_respaldar_bases
+	_borrar_viejas
 	_ejecutar _como_dueno git -C "$REPO" pull --ff-only
 	( cd "$REPO/$CARPETA" && _ejecutar _como_dueno composer install --no-dev --optimize-autoloader )
 	for sitio in genealogy pos; do

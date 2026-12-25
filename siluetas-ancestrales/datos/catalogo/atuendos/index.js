@@ -12,6 +12,7 @@ import { ATUENDOS_INFANTILES } from './infantiles.js';
 import { ATUENDOS_MAYORES } from './mayores.js';
 import { ATUENDOS_EPOCAS } from './epocas.js';
 import { ATUENDOS_COBERTURA } from './cobertura.js';
+import { ATUENDOS_SEGUNDOS } from './segundos-trajes.js';
 
 export { REGIONES } from './regiones.js';
 
@@ -26,6 +27,7 @@ export const ATUENDOS = [
   ...ATUENDOS_MAYORES,
   ...ATUENDOS_EPOCAS,
   ...ATUENDOS_COBERTURA,
+  ...ATUENDOS_SEGUNDOS,
 ];
 
 export const ATUENDOS_POR_ID = Object.fromEntries(ATUENDOS.map((a) => [a.id, a]));

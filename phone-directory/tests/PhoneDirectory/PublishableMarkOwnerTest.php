@@ -22,6 +22,8 @@ class PublishableMarkOwnerTest extends PublishableMarkCase
             $this->assertNotSame('', $refusal->getMessage());
         }
         $this->assertNull($visitor->findById($id), 'a refused mark leaves nothing');
+        $this->assertThrows(\InvalidArgumentException::class, fn() => $owner->markPublishable(0, 'Registro'), 'an id of 0');
+        $this->assertThrows(\InvalidArgumentException::class, fn() => $owner->clearPublishable(0), 'an id of 0');
 
         foreach ([
             fn() => $visitor->markPublishable($id, 'Registro'),
@@ -35,6 +37,7 @@ class PublishableMarkOwnerTest extends PublishableMarkCase
 
         $this->assertFalse($owner->markPublishable(987654, 'Registro'), 'no such business');
         $this->assertFalse($owner->clearPublishable(987654));
+        $this->assertTrue($owner->markPublishable($id, str_repeat('x', 1000)), 'the longest evidence that fits');
         $visitor->disconnect();
         $owner->disconnect();
     }

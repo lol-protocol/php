@@ -462,7 +462,7 @@ Na astrologia védica, cada uma das 27 mansões lunares (nakshatras) tem a sua �
 
 | # | Nakshatra | Árvore | Nome científico | Traços |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | Rapidez, iniciativa, cura |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | Rapidez, iniciativa, cura |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | Resistência, paixão, transformação |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | Perspicácia, fogo, pureza |
 | 4 | Rohini | Jamun | *Syzygium cumini* | Beleza, fecundidade, abundância |
@@ -474,7 +474,7 @@ Na astrologia védica, cada uma das 27 mansões lunares (nakshatras) tem a sua �
 | 10 | Magha | Baniano | *Ficus benghalensis* | Linhagem, autoridade, nobreza |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Prazer, criatividade, descanso |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Amizade, generosidade, apoio |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | Habilidade, engenho, cura |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Habilidade, engenho, cura |
 | 14 | Chitra | Bel | *Aegle marmelos* | Beleza, criação, brilho |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Independência, flexibilidade, comércio |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Determinação, ambição, perseverança |

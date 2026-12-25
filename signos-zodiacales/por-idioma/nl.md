@@ -462,7 +462,7 @@ In de Vedische astrologie heeft elk van de 27 maanhuizen (nakshatra's) een eigen
 
 | # | Nakshatra | Boom | Wetenschappelijke naam | Eigenschappen |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | Snelheid, initiatief, genezing |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | Snelheid, initiatief, genezing |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | Uithoudingsvermogen, passie, gedaanteverandering |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | Scherpzinnigheid, vuur, zuiverheid |
 | 4 | Rohini | Jamun | *Syzygium cumini* | Schoonheid, vruchtbaarheid, overvloed |
@@ -474,7 +474,7 @@ In de Vedische astrologie heeft elk van de 27 maanhuizen (nakshatra's) een eigen
 | 10 | Magha | Baniano | *Ficus benghalensis* | Afstamming, gezag, adel |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Genot, creativiteit, rust |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Vriendschap, vrijgevigheid, steun |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | Vaardigheid, vernuft, genezing |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Vaardigheid, vernuft, genezing |
 | 14 | Chitra | Bel | *Aegle marmelos* | Schoonheid, schepping, schittering |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Onafhankelijkheid, flexibiliteit, handel |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Vastberadenheid, ambitie, doorzettingsvermogen |

@@ -464,7 +464,7 @@
 
 | # | نکشتر | درخت | سائنسی نام | خصوصیات |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | تیزی رفتار، پہل، شفا |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | تیزی رفتار، پہل، شفا |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | برداشت، جنون و لگن، تبدیلی |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | تیزی، آگ، پاکیزگی |
 | 4 | Rohini | Jamun | *Syzygium cumini* | خوبصورتی، زرخیزی، فراوانی |
@@ -476,7 +476,7 @@
 | 10 | Magha | Baniano | *Ficus benghalensis* | نسل، اختیار، شرافت |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | لطف، تخلیقی صلاحیت، آرام |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | دوستی، سخاوت، حمایت |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | ہنرمندی، ذہانت، شفا |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | ہنرمندی، ذہانت، شفا |
 | 14 | Chitra | Bel | *Aegle marmelos* | خوبصورتی، تخلیق، چمک |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | خود مختاری، لچک، تجارت |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | عزم، عزائم، استقامت |

@@ -24,13 +24,21 @@ concurrency:
 
 jobs:
   signos-zodiacales:
-    name: "signos-zodiacales: datos válidos y archivos generados al día"
+    name: "signos-zodiacales: datos válidos y archivos generados al día (Python ${{ matrix.python-version }})"
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.14"]
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
 
       # Valida datos/signos.json (los 30 idiomas en nombres, descripciones y terminos; elemento,
       # modalidad y ciclo chino; lineas y estrellas de cada constelacion) y falla si algun SVG de
@@ -89,7 +97,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ["8.1", "8.4"]
+        php-version: ["8.1", "8.4", "8.5"]
 
     steps:
       - name: Checkout

@@ -23,9 +23,9 @@ Por dónde empezar (cada carpeta tiene una sola clase de cosas: datos fijos, dat
 efemerides/
 ├── index.html, css/pagina.css   la página de demostración (solo marcado y estilos)
 ├── datos/
-│   ├── estatico/                lo que se edita o se captura: modelo.json (la fuente de verdad), referencia-horizons.json, referencia-sucesos.json y
-│   │                            referencia-salidas.json
-│   └── generado/                lo que escribe herramientas/generar.js: modelo.js (la copia del modelo para el navegador) y vectores.json
+│   ├── estatico/                lo que se edita o se captura: modelo.json (la fuente de verdad), adopcion-gregoriano.json, referencia-horizons.json,
+│   │                            referencia-sucesos.json y referencia-salidas.json
+│   └── generado/                lo que escribe herramientas/generar.js: modelo.js y adopcion.js (las copias para el navegador) y vectores.json
 ├── js/
 │   ├── efemerides.js            la fachada del cálculo (el objeto Efemerides)
 │   ├── nucleo/                  el cálculo, un módulo por tema: constantes, calendario, tiempo, planetas, luna, zodiaco,
@@ -44,6 +44,7 @@ efemerides/
 - `js/efemerides.js` junta lo que calcula cada módulo de `js/nucleo/`; `php/src/Efemerides.php` es su port, con una clase de `php/src/Nucleo/` por cada módulo.
 - `js/pagina.js` junta `js/pagina/`: la lógica de la página (leer, validar, calcular, redactar), sin tocar el DOM; `index.html` y `js/interfaz.js` solo pintan lo que sale de ahí. Se carga con una etiqueta `<script>` por archivo porque la página se abre desde el disco, sin servidor ni empaquetador.
 - `datos/estatico/modelo.json`: las tablas, constantes e incertidumbres que usa (la fuente de verdad); `datos/generado/modelo.js` y `datos/generado/vectores.json` se **generan** de él.
+- `datos/estatico/adopcion-gregoriano.json`: desde cuándo rige el gregoriano en cada lugar, para la tabla de la página (`js/pagina/adopcion.js` la ordena y redacta). Las fechas salen de dos artículos de Wikipedia (CC BY-SA 4.0), en las revisiones que cita el archivo. No están Suiza ni Alaska, porque no se pudo leer su texto, ni los países de América Latina uno por uno. Una prueba comprueba que entre el último día juliano y el primero gregoriano no se pierda ni se repita ningún día.
 - `herramientas/`: `horizontes.py` rehace la referencia de JPL Horizons y `tablas-jpl.py` saca las tablas del JPL (ver «Pruebas»); lo que comparten los tres programas que consultan Horizons está en `consulta_horizons.py`; como se corren con `python3 -I`, cada uno añade su carpeta a `sys.path` para importarlo.
 
 ## Uso

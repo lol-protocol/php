@@ -51,3 +51,11 @@
 - 🐞 `src/Analizador.php`: un perfil de Facebook `/people/Nombre/número` sale con usuario `id:número` y, a la vez, con el aviso «la dirección parece una publicación u otra página, no un perfil: sin usuario» (la ruta `people` está reservada). El aviso era falso y contradecía al campo. Ahora solo se da si el perfil de verdad quedó sin usuario.
 - ♻️ `Campos::descripcionOPersona()` reemplaza la misma expresión copiada en `Facebook` y `LinkedIn`; `Mastodon::reconoce()` usa `titulo()` en vez de repetir su lógica. Sin cambios de comportamiento.
 - ✅ 3 comprobaciones nuevas (524 en total).
+
+## Novena vuelta
+- ✅ `src/YouTube.php`: una dirección de canal `/channel/UC…`, `/c/Nombre` o `/user/nombre` da su identificador como usuario (antes salía sin usuario y sin aviso; solo `/@nombre` contaba). Decisión de la persona. La prueba «una ruta sin @ no da usuario» pasó a decir lo contrario para `/channel/`, y se agregaron `/c/`, `/user/`, `/@`, la página de inicio y una ruta sin canal. 529 comprobaciones.
+
+## Décima vuelta
+- 🔒 `src/Lote.php` (`claveUrl`): una página guardada desde un subdominio de idioma con pestaña (`es-la.facebook.com/ana/about`) o con el nombre del memorial (`es.findagrave.com/memorial/123/ana`) NO coincidía con la exclusión `facebook.com/ana` ni `findagrave.com/memorial/123`: el subdominio se quitaba después de las reglas que quitan la pestaña y el nombre, que miran el dominio ya limpio. Una persona excluida podía salir al reprocesar. Ahora el subdominio se quita primero.
+- 🔒 `src/Lote.php`: `github.com/Ana.Ej/?tab=repositories` (con barra antes de `?`) no coincidía con `github.com/ana.ej`; sin la barra sí. Ahora ambas dan la misma clave.
+- ✅ Una prueba de propiedad (la clave de una clave es la misma, 162 direcciones × 2 modos) y 7 casos puntuales: 537 comprobaciones. Las pruebas nuevas fallan con el código anterior.

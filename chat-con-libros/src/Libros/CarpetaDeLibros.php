@@ -6,12 +6,12 @@ namespace ChatLibros\Libros;
 use ChatLibros\Texto\Normalizador;
 
 /**
- * Lo que se sabe de una carpeta de libros sin abrir ninguno: cuáles son (.txt y .epub, en orden alfabético de verdad,
+ * Lo que se sabe de una carpeta de libros sin abrir ninguno: cuáles son (.txt, .epub y .docx, en orden alfabético de verdad,
  * sin ocultos) y dónde van los archivos de datos de un libro o de una colección.
  */
 final class CarpetaDeLibros
 {
-    public const EXTENSIONES = ['txt', 'epub'];
+    public const EXTENSIONES = ['txt', 'epub', 'docx'];
 
     /**
      * Donde se guarda un archivo de datos de un libro o de una colección: «<libro>.<nombre>» junto al libro (sin su
@@ -24,7 +24,7 @@ final class CarpetaDeLibros
             : self::sinExtension($ruta) . '.' . $nombre;
     }
 
-    /** La ruta o el nombre de un libro sin su .txt o .epub; cualquier otra extensión se queda. */
+    /** La ruta o el nombre de un libro sin su .txt, .epub o .docx; cualquier otra extensión se queda. */
     public static function sinExtension(string $ruta): string
     {
         return (string) preg_replace('/\.(' . implode('|', self::EXTENSIONES) . ')$/i', '', $ruta);
@@ -43,7 +43,7 @@ final class CarpetaDeLibros
     }
 
     /**
-     * Los nombres de una carpeta sin los ocultos, en orden alfabético; vacío si la carpeta no existe (p. ej.
+     * Los nombres de una carpeta sin los ocultos ni los «~$libro.docx» que Word deja mientras un documento está abierto, en orden alfabético; vacío si la carpeta no existe (p. ej.
      * datos/dinamicos/mis-libros/, que no existe hasta que pones algo ahí).
      *
      * @return list<string>
@@ -55,7 +55,7 @@ final class CarpetaDeLibros
         }
         return array_values(array_filter(
             self::ordenar(scandir($carpeta) ?: []),
-            static fn (string $nombre): bool => $nombre !== '' && $nombre[0] !== '.',
+            static fn (string $nombre): bool => $nombre !== '' && $nombre[0] !== '.' && !str_starts_with($nombre, '~$'),
         ));
     }
 

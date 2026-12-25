@@ -68,7 +68,7 @@ class PruebasDeArboles(unittest.TestCase):
         naks = self.arb["nakshatras"]
         self.assertEqual([n["numero"] for n in naks], list(range(1, 28)))
         self.assertEqual((naks[0]["nombre"], naks[-1]["nombre"]), ("Ashwini", "Revati"))
-        self.assertEqual(sum(n["variable"] for n in naks), 11)
+        self.assertEqual(sum(n["variable"] for n in naks), 12)
         self.assertFalse(naks[7]["variable"])  # Pushya: el peepal, que no se discute
         self.assertEqual((naks[7]["arbol"], naks[7]["cientifico"]), ("Peepal", "Ficus religiosa"))
 
@@ -167,7 +167,7 @@ class PruebasDeArboles(unittest.TestCase):
             for clave in ("celta_nota", "horoscopo_nota", "nakshatra_nota", "dia_nota"):
                 self.assertIn(t[clave][codigo], ficha, (codigo, clave))
             self.assertEqual(ficha.count("*Betula pendula*"), 2, codigo)  # el abedul, en el calendario y en el horóscopo
-            self.assertEqual(ficha.count("\\*"), 11 + 1, codigo)           # 11 nakshatras marcados y su nota
+            self.assertEqual(ficha.count("\\*"), 12 + 1, codigo)           # 12 nakshatras marcados y su nota
 
     def test_la_ficha_en_espanol_trae_una_fila_de_cada_tabla(self):
         ficha = generar.ficha_de(cargar_datos(), "es")

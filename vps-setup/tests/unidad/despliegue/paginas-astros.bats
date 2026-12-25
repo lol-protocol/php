@@ -1,5 +1,5 @@
 #!/usr/bin/env bats
-# 05_B: astros-3d/ y efemerides/ en subcarpetas de la landing.
+# 05_B: astros-3d/, efemerides/ y web-animations/ en subcarpetas de la landing.
 load ../../helpers
 
 setup() {
@@ -32,7 +32,21 @@ setup() {
     antes=$(cd "$SITIO" && find . -type f | sort)
     bash "$VPS_DIR/05_B-deploy-paginas-astros.sh" ejemplo.com > /dev/null
     [ "$antes" = "$(cd "$SITIO" && find . -type f | sort)" ]
-    ! echo "$antes" | grep -vE '^\./(astros-3d|efemerides)/(index\.html|css/.+\.css|js/.+\.js|datos/generado/[a-z-]+\.(js|md))$'
+    ! echo "$antes" | grep -vE '^\./(astros-3d|efemerides)/(index\.html|css/.+\.css|js/.+\.js|datos/generado/[a-z-]+\.(js|md))$|^\./web-animations/(index\.html|README\.md|data/.+\.js|docs/guides/.+\.md|src/.+\.(html|css|js))$'
+}
+
+@test "05_B publica la galeria de animaciones con todo lo que cargan sus paginas" {
+    mkdir -p "$SITIO"
+    bash "$VPS_DIR/05_B-deploy-paginas-astros.sh" ejemplo.com > /dev/null
+    [ -f "$SITIO/web-animations/index.html" ]
+    n=0
+    for pagina in "$SITIO"/web-animations/src/animations/*.html; do
+        while read -r ruta; do
+            [ -f "$(dirname "$pagina")/$ruta" ] || { echo "$(basename "$pagina"): falta $ruta"; return 1; }
+            n=$((n + 1))
+        done < <(grep -oE '(src|href)="[^"#:$]+"' "$pagina" | cut -d'"' -f2)
+    done
+    [ "$n" -gt 100 ]
 }
 
 @test "05_B sin el sitio creado, o sin las carpetas del repo, falla sin copiar nada" {
