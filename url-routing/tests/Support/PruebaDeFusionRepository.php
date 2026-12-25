@@ -6,8 +6,6 @@ namespace Tests\Support;
 
 use App\Support\Datos\Database;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\ConExclusiones;
-use Tests\Support\TestDatabases;
 
 /**
  * Lo común de las pruebas de FusionRepository: las constantes y los ayudantes que comparten.
@@ -15,8 +13,6 @@ use Tests\Support\TestDatabases;
 abstract class PruebaDeFusionRepository extends TestCase
 {
     use EnCadaMotor;
-    use ConExclusiones;
-
     use ConExclusiones;
 
     protected const JUAN = 6128473105;

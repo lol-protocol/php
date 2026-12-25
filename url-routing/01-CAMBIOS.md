@@ -349,3 +349,13 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 - 🧩 `ExclusionRepository` (105 → 67 líneas, el único archivo de `src/` que pasaba de 100): `solicitar()` pasa al trait `Exclusion/Solicitud.php` (55 líneas), como las demás operaciones de esa clase. La API no cambia.
 - ♻️ `ArchivoMatchStrategy` y `ReservedMatchStrategy` armaban a mano el mismo acierto `controller/method/params` que ya hace `ResolvesActions::acierto()`; ahora lo llaman (−8 LOC).
 - 🧪 Mismas pruebas antes y después; PHPStan sin errores.
+
+## 🔒 Fusiones, exclusiones y plazos (ronda 21)
+
+- 🐞 Fusionar una persona con un pedido de retiro que la ocultaba **la volvía a mostrar**: su id pasaba a redirigir y sus datos salían en la que quedaba. Ahora las dos fusiones (personas y apellidos) se niegan, y también si hay un pedido sin decidir sobre la que desaparece (antes quedaba apuntando a nada). El control es uno solo, en `Fusion/Traspaso::sinPedidosDeRetiro()`.
+- 🐞 La fusión dejaba las solicitudes de datos, las correcciones y los pedidos rechazados en el id borrado: no salían en el acceso de la persona que quedaba. Ahora pasan con ella, y el resumen previo los cuenta.
+- 🐞 `/q/{id}/` con un id ya fusionado contestaba «Recibimos la solicitud» y la descartaba. Ahora se guarda sobre la persona que quedó.
+- 🐞 El formulario de exclusión prometía borrar el correo a los 12 meses aunque `SOLICITUD_CONSERVAR_MESES` dijera otra cosa: ahora muestra el plazo que se aplica.
+- ♻️ `bin/solicitudes.php --depurar` usa `Consola::cuantos()` para sus tres plurales (mismos textos). Las pruebas de retiros al fusionar apellidos van a su archivo, con `PruebaDeFusionGrupoRepository`.
+- 📝 Faltaba anotar #1666: las tres rutas `lang/` que quedaban en `docs/URL_STRUCTURES.md`.
+- 🧪 1.702 pruebas (1 omitida) en SQLite y PostgreSQL, y PHPStan sin errores.
