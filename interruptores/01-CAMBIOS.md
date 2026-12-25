@@ -85,3 +85,6 @@ Todo es de la carpeta `interruptores/`.
 - `pruebas/panel/ayudas.php`: `entrar()`, `verPanel()`, `actuar()` (enviar y ver el panel después) y `guardado()` (el valor en `estado.json`).
 - `seNiega()` en `pruebas/ejecutar.php`: un cambio que se rechaza por una dependencia.
 - Son las mismas 244 comprobaciones, en el mismo orden.
+
+## 📚 Guía rápida
+- ✅ D1 · `00-LEEME.md` · guía corta para la persona. El despliegue del panel queda como FALTANTE.
