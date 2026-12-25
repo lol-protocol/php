@@ -39,8 +39,10 @@ final class DescargaDeTasas
             self::MAXIMO_DE_BYTES + 1
         );
         if ($respuesta['error'] !== null) {
-            // El aviso de PHP trae la URL entera ("fopen(https://...?app_id=CLAVE): Failed to open stream").
-            throw new TasasInvalidas("No se pudo descargar {$visible}: " . str_replace($url, $visible, $respuesta['error']));
+            // El aviso de PHP trae la URL ("fopen(https://...?app_id=CLAVE): Failed to open stream"), y no siempre tal cual: si lleva
+            // usuario, PHP le cambia la clave por «...». Por eso se reemplaza todo lo que va entre los parentesis, sin compararlo.
+            $motivo = preg_replace('/fopen\(.+\): /s', "fopen({$visible}): ", $respuesta['error']) ?? 'sin detalle';
+            throw new TasasInvalidas("No se pudo descargar {$visible}: {$motivo}");
         }
         if ($respuesta['estado'] !== 200) {
             throw new TasasInvalidas("{$visible} respondió HTTP " . ($respuesta['estado'] ?? '?') . '.');
