@@ -6,22 +6,59 @@ namespace ChatLibros\Texto;
 /** Qué se le está diciendo al libro, según las frases del perfil del idioma: un saludo, pedir ayuda, preguntar el autor… */
 final class Intenciones
 {
+    /** Sin signo de pregunta, desde cuántos términos lo que sigue a un saludo es una consulta (en chino y japonés, caracteres y pares). */
+    private const TERMINOS = 3;
+    private const TERMINOS_CJK = 9;
+
     /**
      * Qué se está preguntando, si es de las preguntas que se contestan con reglas: «saludo»,
      * «ayuda», «autor», «titulo» o «resumen»; null si hay que buscar en el libro.
      */
     public static function de(Idioma $idioma, string $pregunta): ?string
     {
+        $resto = self::sinSaludo($idioma, $pregunta);
+        if ($resto !== $pregunta) {
+            if (self::esSoloSaludo($idioma, $resto)) {
+                return 'saludo';
+            }
+            $pregunta = $resto; // «Hola, ¿quién es el autor?» pregunta por el autor
+        }
         $texto = self::comparable($idioma, self::soloPalabras($idioma, $pregunta));
         $coincide = static fn (string $clave, bool $alInicio): bool => self::coincide($idioma, $clave, $texto, $alInicio);
         return match (true) {
-            $coincide('intencion.saludo.inicio', true) => 'saludo',
             $coincide('intencion.ayuda.contiene', false) => 'ayuda',
             $coincide('intencion.autor.contiene', false) => 'autor',
             $coincide('intencion.titulo.contiene', false) => 'titulo',
             $coincide('intencion.resumen.inicio', true), $coincide('intencion.resumen.contiene', false) => 'resumen',
             default => null,
         };
+    }
+
+    /** La pregunta sin el saludo con que empieza («Hola, buenos días: ¿quién es Ana?» → «quién es Ana?»); igual si no saluda. */
+    public static function sinSaludo(Idioma $idioma, string $pregunta): string
+    {
+        $frases = $idioma->frases('intencion.saludo.inicio');
+        // La más larga primero: «buenas noches» antes que «buenas», para no dejar «noches» en la pregunta.
+        usort($frases, static fn (string $a, string $b): int => mb_strlen($b) <=> mb_strlen($a));
+        foreach ($frases as $frase) {
+            // Tantas palabras del principio como tiene la frase; en chino y japonés, tantos caracteres.
+            $patron = $idioma->esCjk()
+                ? '/^[^\p{L}\p{N}]*(?:[\p{L}\p{N}]\p{M}*){' . mb_strlen($frase) . '}/u'
+                : '/^[^\p{L}\p{N}]*(?:[\p{L}\p{M}\p{N}]+(?:[^\p{L}\p{M}\p{N}]+|$)){' . (substr_count($frase, ' ') + 1) . '}/Du';
+            if (preg_match($patron, $pregunta, $m) === 1
+                && self::comparable($idioma, self::soloPalabras($idioma, $m[0])) === self::comparable($idioma, $frase)) {
+                return self::sinSaludo($idioma, substr($pregunta, strlen($m[0])));
+            }
+        }
+        return $pregunta;
+    }
+
+    /** Si lo que sigue a un saludo no pregunta nada del libro: «Hola», «Hola, Ana», «Hola, ¿cómo estás?». */
+    private static function esSoloSaludo(Idioma $idioma, string $resto): bool
+    {
+        $terminos = count($idioma->terminos($resto));
+        $pregunta = preg_match('/[?¿？]/u', $resto) === 1;
+        return $terminos < ($pregunta ? 1 : ($idioma->esCjk() ? self::TERMINOS_CJK : self::TERMINOS));
     }
 
     /**

@@ -23,7 +23,7 @@ etiqueta.autor	autor|autora
 etiqueta.idioma	idioma|lingua
 etiqueta.capitulo	capitulo|cap.
 abreviaturas	Sr|Sra|Srs|Dr|Dra|Exmo|Exma|Sto|Sta|Prof
-intencion.saludo.inicio	ola|oi|bom dia|boa tarde|boa noite|saudacoes
+intencion.saludo.inicio	ola|oi|bom dia|boa tarde|boa noite|saudacoes|como esta voce|como vai voce|como vai|tudo bem
 intencion.ayuda.contiene	ajuda|o que posso perguntar
 intencion.autor.contiene	quem escreveu|quem e o autor|quem e a autora|quem foi o autor|autor do livro|autora do livro|quem o escreveu
 intencion.titulo.contiene	como se chama|titulo do livro|nome do livro|qual e o titulo

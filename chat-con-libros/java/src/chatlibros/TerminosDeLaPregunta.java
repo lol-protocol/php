@@ -11,9 +11,15 @@ import java.util.Set;
  * sinónimos y, si puede estar en otro idioma, sus traducciones).
  */
 record TerminosDeLaPregunta(Idioma idioma, Sinonimos sinonimos) {
+    /** Las palabras de la pregunta como las lee el idioma del libro, sin el saludo con que empiece. */
+    private List<String> propios(String pregunta) {
+        String sin = Intenciones.sinSaludo(idioma, pregunta);
+        return idioma.terminos(Intenciones.sinSaludo(DetectorDeIdioma.deLaPregunta(sin, idioma), sin));
+    }
+
     /** Cuántas palabras con contenido tiene una pregunta. */
     int cuantos(String pregunta) {
-        return idioma.terminos(pregunta).size();
+        return propios(pregunta).size();
     }
 
     /** Si la pregunta puede estar en un idioma distinto al del libro. */
@@ -24,7 +30,7 @@ record TerminosDeLaPregunta(Idioma idioma, Sinonimos sinonimos) {
     /** Cada palabra propia de la pregunta, sin repetir, con sus sinónimos (y sin traducciones). */
     List<List<String>> palabras(String pregunta) {
         List<List<String>> palabras = new ArrayList<>();
-        for (String t : new LinkedHashSet<>(idioma.terminos(pregunta))) {
+        for (String t : new LinkedHashSet<>(propios(pregunta))) {
             palabras.add(sinonimos.expandir(List.of(t)));
         }
         return palabras;
@@ -35,7 +41,7 @@ record TerminosDeLaPregunta(Idioma idioma, Sinonimos sinonimos) {
      * da si está en otro idioma, y los sinónimos de unos y otros.
      */
     List<String> todos(String pregunta) {
-        List<String> terminos = new ArrayList<>(idioma.terminos(pregunta));
+        List<String> terminos = new ArrayList<>(propios(pregunta));
         for (List<String> traducida : traducciones(pregunta)) {
             for (String t : traducida) {
                 if (!terminos.contains(t)) {
@@ -49,7 +55,7 @@ record TerminosDeLaPregunta(Idioma idioma, Sinonimos sinonimos) {
     /** Los mismos términos agrupados por idea: cada palabra con sus sinónimos y traducciones (ver TerminosDeLaPregunta.php). */
     List<List<String>> ideas(String pregunta) {
         List<List<String>> ideas = new ArrayList<>();
-        for (String t : idioma.terminos(pregunta)) {
+        for (String t : propios(pregunta)) {
             ideas.add(List.of(t));
         }
         for (List<String> traducida : traducciones(pregunta)) {
@@ -79,7 +85,7 @@ record TerminosDeLaPregunta(Idioma idioma, Sinonimos sinonimos) {
     private List<List<String>> traducciones(String pregunta) {
         List<List<String>> traducciones = new ArrayList<>();
         for (Idioma de : DetectorDeIdioma.candidatas(pregunta, idioma)) {
-            for (String t : de.terminos(pregunta)) {
+            for (String t : de.terminos(Intenciones.sinSaludo(de, pregunta))) {
                 traducciones.add(Equivalencias.estandar().traducir(List.of(t), de.codigo(), idioma.codigo()));
             }
         }

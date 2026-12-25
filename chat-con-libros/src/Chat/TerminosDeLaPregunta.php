@@ -6,6 +6,7 @@ namespace ChatLibros\Chat;
 use ChatLibros\Texto\DetectorDeIdioma;
 use ChatLibros\Texto\Equivalencias;
 use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Intenciones;
 use ChatLibros\Texto\Sinonimos;
 
 /**
@@ -19,10 +20,21 @@ final class TerminosDeLaPregunta
     {
     }
 
+    /**
+     * Las palabras de la pregunta como las lee el idioma del libro, sin el saludo con que empiece.
+     *
+     * @return list<string>
+     */
+    private function propios(string $pregunta): array
+    {
+        $pregunta = Intenciones::sinSaludo($this->idioma, $pregunta);
+        return $this->idioma->terminos(Intenciones::sinSaludo(DetectorDeIdioma::deLaPregunta($pregunta, $this->idioma), $pregunta));
+    }
+
     /** Cuántas palabras con contenido tiene una pregunta. */
     public function cuantos(string $pregunta): int
     {
-        return count($this->idioma->terminos($pregunta));
+        return count($this->propios($pregunta));
     }
 
     /** Si la pregunta puede estar en un idioma distinto al del libro. */
@@ -38,7 +50,7 @@ final class TerminosDeLaPregunta
      */
     public function palabras(string $pregunta): array
     {
-        $propias = array_values(array_unique($this->idioma->terminos($pregunta)));
+        $propias = array_values(array_unique($this->propios($pregunta)));
         return array_map(fn (string $t): array => $this->sinonimos->expandir([$t]), $propias);
     }
 
@@ -52,7 +64,7 @@ final class TerminosDeLaPregunta
     {
         // Las palabras de la pregunta tal como las lee el idioma del libro (sirven para los nombres propios) y, si la
         // pregunta puede estar en otro idioma, lo que el diccionario de equivalencias dice de las suyas.
-        $terminos = $this->idioma->terminos($pregunta);
+        $terminos = $this->propios($pregunta);
         foreach (array_merge(...$this->traducciones($pregunta)) as $t) {
             if (!in_array($t, $terminos, true)) {
                 $terminos[] = $t;
@@ -69,7 +81,7 @@ final class TerminosDeLaPregunta
      */
     public function ideas(string $pregunta): array
     {
-        $ideas = array_chunk($this->idioma->terminos($pregunta), 1);
+        $ideas = array_chunk($this->propios($pregunta), 1);
         foreach ($this->traducciones($pregunta) as $traducida) {
             // En chino y japonés una traducción son varios pares de caracteres seguidos: hacen falta todos, no uno cualquiera.
             array_push($ideas, ...($this->idioma->esCjk() ? array_chunk($traducida, 1) : [$traducida]));
@@ -100,7 +112,7 @@ final class TerminosDeLaPregunta
     {
         $traducciones = [];
         foreach (DetectorDeIdioma::candidatas($pregunta, $this->idioma) as $de) {
-            foreach ($de->terminos($pregunta) as $t) {
+            foreach ($de->terminos(Intenciones::sinSaludo($de, $pregunta)) as $t) {
                 $traducciones[] = Equivalencias::estandar()->traducir([$t], $de->codigo, $this->idioma->codigo);
             }
         }

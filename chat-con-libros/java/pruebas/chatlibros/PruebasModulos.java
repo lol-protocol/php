@@ -25,6 +25,15 @@ final class PruebasModulos {
                 Cjk.terminos("书店", c -> false).containsAll(List.of("书", "店", "书店")));
         comprobar("Intenciones reconoce un saludo y no una pregunta del contenido",
                 "saludo".equals(Intenciones.de(es, "hola")) && Intenciones.de(es, "qué pasó con el barco") == null);
+        comprobar("un saludo delante de una pregunta no la tapa",
+                Intenciones.de(es, "Hola, ¿qué decía la carta?") == null && "autor".equals(Intenciones.de(es, "Hola, ¿quién es el autor?"))
+                        && "autor".equals(Intenciones.de(zh, "你好，谁是作者？")));
+        comprobar("un saludo con un nombre o una cortesía sigue siendo un saludo", List.of("Hola, Ana", "Hola, ¿cómo estás?", "¡Buenos días!").stream()
+                .allMatch(p -> "saludo".equals(Intenciones.de(es, p))));
+        comprobar("se quita el saludo más largo, entero",
+                Intenciones.sinSaludo(es, "Buenas noches, ¿quién es Ana?").equals("quién es Ana?"));
+        Libro obra = Libro.desdeTexto("Título: Drama\nAutor: Ana\nIdioma: es\n\n# Acto I\n\nSale el director.\n\nAutor: No me obligues a hablar.");
+        comprobar("«Autor:» en medio de una obra es texto y no cambia el autor", obra.autor().equals("Ana") && obra.pasajes().size() == 2);
         comprobar("DetectorDeIdioma distingue el español del inglés",
                 DetectorDeIdioma.detectar("el perro y la casa de los niños en el parque").codigo().equals("es")
                         && DetectorDeIdioma.detectar("the dog and the house of the children in the park").codigo().equals("en"));

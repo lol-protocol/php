@@ -18,6 +18,7 @@ require __DIR__ . '/../src/cargar.php';
 
 use ChatLibros\Consola\Consola;
 use ChatLibros\Libros\Gutenberg;
+use ChatLibros\Libros\Libro;
 use ChatLibros\Rutas;
 
 const USO = 'uso: php bin/preparar-gutenberg.php libro-de-gutenberg.txt [salida.txt | -]';
@@ -31,6 +32,7 @@ if ($entrada === null || in_array($entrada, ['-h', '--help', '--ayuda'], true)) 
 if (count($argv) > 3) {
     Consola::fallar("Sobra un argumento: {$argv[3]}\n" . USO, 2);
 }
+Consola::intentar(static fn () => Libro::exigirTexto($entrada));
 $bytes = is_file($entrada) ? @file_get_contents($entrada) : false;
 if ($bytes === false) {
     Consola::fallar("No se pudo leer el libro: $entrada\n" . USO, 2);

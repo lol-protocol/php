@@ -24,7 +24,7 @@ etiqueta.autor	autor|autorin|verfasser
 etiqueta.idioma	sprache
 etiqueta.capitulo	kapitel
 abreviaturas	Hr|Fr|Frl|Dr|Prof|St|Mr|Mrs|Mme|Mlle
-intencion.saludo.inicio	hallo|guten morgen|guten tag|guten abend|servus|gruss gott|hi
+intencion.saludo.inicio	hallo|guten morgen|guten tag|guten abend|servus|gruss gott|hi|wie geht es dir|wie geht es ihnen|wie gehts|wie geht s
 intencion.ayuda.contiene	hilfe|was kann ich fragen
 intencion.autor.contiene	wer hat das buch geschrieben|wer hat geschrieben|wer schrieb|wer ist der autor|wer ist die autorin|autor des buches|wer hat es geschrieben
 intencion.titulo.contiene	wie heisst das buch|titel des buches|name des buches|wie lautet der titel
