@@ -23,12 +23,12 @@ final class FormaAlerta
         return [
             'total_events' => $resumen['total'],
             'total_users_affected' => $resumen['usuarios'],
-            'top' => array_map(
+            'top' => array_values(array_map(
                 fn (array $f) => [
                     'user_id' => $f['id'], 'user_name' => $f['nombre'], 'event_count' => (int) $f['cantidad'], 'last_seen' => $f['last_seen'],
                 ] + $detalle($f),
                 $filas
-            ),
+            )),
         ];
     }
 }

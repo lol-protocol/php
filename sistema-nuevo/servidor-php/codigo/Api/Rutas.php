@@ -66,7 +66,7 @@ final class Rutas
     /**
      * La ruta de la tabla que corresponde a $path (idéntica, sin nada antes ni después), o null si no hay ninguna.
      *
-     * @return array{handler:string,args:int[],sesion:bool,lectura:bool}|null
+     * @return array{handler:callable-string,args:int[],sesion:bool,lectura:bool}|null
      */
     public static function resolver(string $path): ?array
     {
