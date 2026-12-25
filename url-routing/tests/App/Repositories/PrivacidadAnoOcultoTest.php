@@ -22,9 +22,9 @@ final class PrivacidadAnoOcultoTest extends PruebaDeNacimientoOculto
         $nina = $repo->find(6128479200);
 
         $this->assertFalse($nina['oculta']);
-        $this->assertSame('1950', $nina['nacimiento'], 'the day is gone, the year stays');
+        $this->assertSame('1950', $nina['nacimiento'], 'the day is gone, as in every date a visitor reads');
         $this->assertNull($nina['lugar_nacimiento'], 'and so is the place');
-        $this->assertSame('1960-01-01', $nina['defuncion'], 'her death has no living participant, so it shows whole');
+        $this->assertSame('1960', $nina['defuncion']);
         $this->assertSame('1950', $repo->buscar('Fallecida')[0]['nacimiento'], 'every list reads it the same way');
     }
 
@@ -39,7 +39,7 @@ final class PrivacidadAnoOcultoTest extends PruebaDeNacimientoOculto
         $antonio = (new PersonaRepository($db, self::publica()))->find(self::ANTONIO);
 
         $this->assertSame('1971', $antonio['defuncion']);
-        $this->assertSame('1898-01-20', $antonio['nacimiento'], 'his birth has nobody who lives');
+        $this->assertSame('1898', $antonio['nacimiento']);
     }
 
     #[DataProvider('drivers')]

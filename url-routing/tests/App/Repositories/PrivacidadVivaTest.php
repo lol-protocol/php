@@ -11,7 +11,7 @@ use Tests\Support\PruebaDePrivacidad;
 use Tests\Support\TestDatabases;
 
 /**
- * Privacy: a death record and how long ago it was, a persona with no dates and the viva flag.
+ * Privacy: a death record and how long ago it was, a persona with no dates (more in PrivacidadSinFechasTest) and the viva flag.
  */
 class PrivacidadVivaTest extends PruebaDePrivacidad
 {
@@ -31,7 +31,7 @@ class PrivacidadVivaTest extends PruebaDePrivacidad
             $persona = $visita->find($id);
             $this->assertSame($oculta, (bool)$persona['oculta'], "murió el {$muere}");
             $this->assertSame($oculta ? Privacidad::NOMBRE_PRIVADO : 'Prueba', $persona['nombres'], 'she is not said to be alive');
-            $this->assertSame($oculta ? null : $muere, $persona['defuncion']);
+            $this->assertSame($oculta ? null : substr($muere, 0, 4), $persona['defuncion']);
         }
         $this->assertSame([6128479010, 6128479013], self::ids($visita->buscar('Límite')), 'nor can the others be found');
         $this->assertCount(4, (new PersonaRepository($db, Privacidad::propietario()))->buscar('Límite'), 'the owner sees them all');
@@ -56,14 +56,14 @@ class PrivacidadVivaTest extends PruebaDePrivacidad
         $this->assertTrue($visita->find(6128479022)['oculta'], 'two dates that disagree: the later one');
     }
 
-    /** Nothing says an undated persona lives, and hiding every undated ancestor would hollow out the catalog. */
+    /** Nothing says an undated persona lives, nor that she does not: she is not shown, and not said to be alive. */
     #[DataProvider('drivers')]
-    public function testAPersonaWithNoDatesIsNotPresumedAlive(string $driver): void
+    public function testAPersonaWithNoDatesIsHiddenButNotSaidToBeAlive(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
         $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479004, 'Sin', 'Fechas')");
 
-        $this->assertFalse((new PersonaRepository($db, self::publica()))->find(6128479004)['oculta']);
+        $this->assertSame(Privacidad::NOMBRE_PRIVADO, (new PersonaRepository($db, self::publica()))->find(6128479004)['nombres']);
     }
 
     // --- the explicit flag ------------------------------------------------------

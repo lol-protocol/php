@@ -11,12 +11,12 @@ use PHPUnit\Framework\Attributes\DataProvider;
 final class PrivacidadOcultosTest extends PruebaDePrivacidadSql
 {
 
-    public function testHiddenMeansAliveOrRecentlyDeadOrPrivateOrWithdrawnOrExcluded(): void
+    public function testHiddenMeansAliveOrRecentlyDeadOrUndatedOrPrivateOrWithdrawnOrExcluded(): void
     {
         $visita = Privacidad::publica(new \DateTimeImmutable('2026-10-09'));
         $sql = $visita->sqlOculta('x');
 
-        $this->assertSame('(' . $visita->sqlViva('x') . ' OR ' . $visita->sqlReciente('x') . ' OR ' . $visita->sqlPrivada('x') . ' OR ' . Privacidad::sqlRetirada('x') . ' OR ' . Privacidad::sqlExcluida('x') . ')', $sql);
+        $this->assertSame('(' . $visita->sqlViva('x') . ' OR ' . $visita->sqlReciente('x') . ' OR ' . $visita->sqlSinFechas('x') . ' OR ' . $visita->sqlPrivada('x') . ' OR ' . Privacidad::sqlRetirada('x') . ' OR ' . Privacidad::sqlExcluida('x') . ')', $sql);
         $this->assertStringContainsString("rr.tipo = 'persona' AND rr.recurso_id = x.id AND rr.estado IN ('oculto', 'retirado')", Privacidad::sqlRetirada('x'));
     }
 
@@ -28,7 +28,7 @@ final class PrivacidadOcultosTest extends PruebaDePrivacidadSql
         $this->assertSame('Persona privada', Privacidad::NOMBRE_PRIVADO);
         $this->assertStringContainsString("'" . Privacidad::NOMBRE_OCULTO . "'", $sql);
         $this->assertStringContainsString("'" . Privacidad::NOMBRE_PRIVADO . "'", $sql);
-        $this->assertStringContainsString('x.viva_presunta OR x.reciente OR x.privada OR x.retirada OR x.excluida', $sql);
+        $this->assertStringContainsString('x.viva_presunta OR x.reciente OR x.sin_fechas OR x.privada OR x.retirada OR x.excluida', $sql);
     }
 
     /** Events and records are filtered by the same notion of hidden, not by "alive" alone. */

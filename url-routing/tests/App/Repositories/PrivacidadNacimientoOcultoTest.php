@@ -50,11 +50,11 @@ final class PrivacidadNacimientoOcultoTest extends PruebaDeNacimientoOculto
         $this->participa($db, 412000012, self::ANTONIO, 'declarante'); // he registered his father José's death (1941)
         $repo = new PersonaRepository($db, self::publica());
 
-        $this->assertSame('1971-01-18', $repo->find(self::ANTONIO)['defuncion']);
-        $this->assertSame('1941-10-05', $repo->find(self::JOSE)['defuncion']);
+        $this->assertSame('1971', $repo->find(self::ANTONIO)['defuncion']);
+        $this->assertSame('1941', $repo->find(self::JOSE)['defuncion']);
 
         $exportada = array_column((new ColeccionRepository($db, self::publica()))->personasParaExportar(1048293), null, 'id');
-        $this->assertSame('1971-01-18', $exportada[self::ANTONIO]['defuncion'], 'the GEDCOM export reads it the same way');
+        $this->assertSame('1971', $exportada[self::ANTONIO]['defuncion'], 'the GEDCOM export reads it the same way');
     }
 
     /** A parent is not born where her child was: the places list the persona an event is about. */
