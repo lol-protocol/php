@@ -462,7 +462,7 @@ Vedisessä astrologiassa jokaisella 27 kuuasunnolla (nakshatralla) on oma puunsa
 
 | # | Nakshatra | Puu | Tieteellinen nimi | Piirteet |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | Nopeus, aloitteellisuus, parantaminen |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | Nopeus, aloitteellisuus, parantaminen |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | Kestävyys, intohimo, muodonmuutos |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | Terävyys, tuli, puhtaus |
 | 4 | Rohini | Jamun | *Syzygium cumini* | Kauneus, hedelmällisyys, yltäkylläisyys |
@@ -474,7 +474,7 @@ Vedisessä astrologiassa jokaisella 27 kuuasunnolla (nakshatralla) on oma puunsa
 | 10 | Magha | Baniano | *Ficus benghalensis* | Suku, arvovalta, jalous |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Nautinto, luovuus, lepo |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Ystävyys, anteliaisuus, tuki |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | Taito, sukkeluus, parantaminen |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Taito, sukkeluus, parantaminen |
 | 14 | Chitra | Bel | *Aegle marmelos* | Kauneus, luominen, loisto |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Itsenäisyys, joustavuus, kauppa |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Päättäväisyys, kunnianhimo, sinnikkyys |

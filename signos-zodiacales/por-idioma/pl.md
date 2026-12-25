@@ -462,7 +462,7 @@ W astrologii wedyjskiej każdy z 27 domów księżycowych (nakszatr) ma swoje dr
 
 | # | Nakszatra | Drzewo | Nazwa naukowa | Cechy |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | Szybkość, inicjatywa, uzdrawianie |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | Szybkość, inicjatywa, uzdrawianie |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | Wytrzymałość, pasja, przemiana |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | Bystrość, ogień, czystość |
 | 4 | Rohini | Jamun | *Syzygium cumini* | Piękno, płodność, obfitość |
@@ -474,7 +474,7 @@ W astrologii wedyjskiej każdy z 27 domów księżycowych (nakszatr) ma swoje dr
 | 10 | Magha | Baniano | *Ficus benghalensis* | Ród, autorytet, szlachetność |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Przyjemność, kreatywność, odpoczynek |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Przyjaźń, hojność, wsparcie |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | Zręczność, dowcip, uzdrawianie |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Zręczność, dowcip, uzdrawianie |
 | 14 | Chitra | Bel | *Aegle marmelos* | Piękno, stwarzanie, blask |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Niezależność, elastyczność, handel |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Determinacja, ambicja, wytrwałość |

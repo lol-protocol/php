@@ -462,7 +462,7 @@ Un horoscop popular cu 21 de copaci, prezentat ca druidic sau galic, dar de crea
 
 | # | Nakshatra | Copac | Denumire științifică | Trăsături |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | Rapiditate, inițiativă, vindecare |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | Rapiditate, inițiativă, vindecare |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | Rezistență, pasiune, transformare |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | Perspicacitate, foc, puritate |
 | 4 | Rohini | Jamun | *Syzygium cumini* | Frumusețe, fertilitate, abundență |
@@ -474,7 +474,7 @@ Un horoscop popular cu 21 de copaci, prezentat ca druidic sau galic, dar de crea
 | 10 | Magha | Baniano | *Ficus benghalensis* | Neam, autoritate, noblețe |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Plăcere, creativitate, odihnă |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Prietenie, generozitate, sprijin |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | Abilitate, spirit, vindecare |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Abilitate, spirit, vindecare |
 | 14 | Chitra | Bel | *Aegle marmelos* | Frumusețe, creație, strălucire |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Independență, flexibilitate, comerț |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Hotărâre, ambiție, perseverență |
