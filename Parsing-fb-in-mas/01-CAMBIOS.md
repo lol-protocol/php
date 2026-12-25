@@ -51,3 +51,6 @@
 - 🐞 `src/Analizador.php`: un perfil de Facebook `/people/Nombre/número` sale con usuario `id:número` y, a la vez, con el aviso «la dirección parece una publicación u otra página, no un perfil: sin usuario» (la ruta `people` está reservada). El aviso era falso y contradecía al campo. Ahora solo se da si el perfil de verdad quedó sin usuario.
 - ♻️ `Campos::descripcionOPersona()` reemplaza la misma expresión copiada en `Facebook` y `LinkedIn`; `Mastodon::reconoce()` usa `titulo()` en vez de repetir su lógica. Sin cambios de comportamiento.
 - ✅ 3 comprobaciones nuevas (524 en total).
+
+## Novena vuelta
+- ✅ `src/YouTube.php`: una dirección de canal `/channel/UC…`, `/c/Nombre` o `/user/nombre` da su identificador como usuario (antes salía sin usuario y sin aviso; solo `/@nombre` contaba). Decisión de la persona. La prueba «una ruta sin @ no da usuario» pasó a decir lo contrario para `/channel/`, y se agregaron `/c/`, `/user/`, `/@`, la página de inicio y una ruta sin canal. 529 comprobaciones.
