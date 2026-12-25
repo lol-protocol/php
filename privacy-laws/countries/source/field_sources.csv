@@ -837,14 +837,21 @@ SI,,genetic_data,63768ab586,low,2026-10-21
 SK,,deceased_data,71d87a69c9,medium,2026-10-21
 SK,,research_exemption,4ad8809da9,low,2026-10-21
 SK,,genetic_data,71d87a69c9,medium,2026-10-21
-SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,law_name,7ec58dfe25,medium,2026-10-22
-SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,jurisdiction,7ec58dfe25,medium,2026-10-22
-SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,enactment_date,7ec58dfe25,medium,2026-10-22
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,law_name,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,jurisdiction,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,enactment_date,5240f62fb4,high,2026-12-25
 SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,effective_date,7ec58dfe25,medium,2026-10-22
-SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,scope,33084dc6b7,medium,2026-10-22
-SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,key_requirements,2d0cd576f8,medium,2026-11-14
-SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,enforcement_authority,7ec58dfe25,medium,2026-10-22
-SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,penalties_range,2d0cd576f8,medium,2026-11-14
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,scope,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,key_requirements,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,enforcement_authority,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,penalties_range,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,applies_to,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,data_categories,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,retention_period,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,exemptions,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,deceased_data,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,research_exemption,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,genetic_data,5240f62fb4,high,2026-12-25
 SN,,enactment_date,ba0bc8ee06,high,2026-10-15
 SN,,retention_period,763d75179b,medium,2026-10-15
 SN,,research_exemption,6335dee235,low,2026-10-21
