@@ -22,10 +22,8 @@
 
   if (DATOS && NOMBRES) {
     Object.keys(DATOS.idiomas).forEach(function (codigo) {
-      var opcion = document.createElement('option');
-      opcion.value = codigo;
+      var opcion = window.EfemeridesInterfazElementos.opcion(codigo, DATOS.idiomas[codigo]);
       opcion.lang = codigo;
-      opcion.textContent = DATOS.idiomas[codigo];
       selector.appendChild(opcion);
     });
     selector.value = NOMBRES.IDIOMA_POR_DEFECTO;

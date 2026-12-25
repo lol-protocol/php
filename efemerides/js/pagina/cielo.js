@@ -21,31 +21,29 @@
     return F.fechaTexto({ anio: fecha.anio, mes: fecha.mes, dia: dia }) + ', hacia las ' + hora + ' h (±' + Math.ceil(suceso.margen_horas + 0.5) + ' h)';
   }
 
+  /** Las líneas de los sucesos [{ nombre, suceso }] que hay (null: fuera del rango), del más antiguo al más reciente. */
+  function enOrden(sucesos, calendario, zona) {
+    return sucesos
+      .filter(function (s) { return s.suceso !== null; })
+      .sort(function (a, b) { return a.suceso.jd - b.suceso.jd; })
+      .map(function (s) { return s.nombre + ': ' + cuando(s.suceso, calendario, zona) + '.'; });
+  }
+
   function textosDeLunas(jd, calendario, zona) {
     var lunas = E.lunasCercanas(jd);
-    var candidatas = [
-      ['Luna nueva anterior', lunas.nueva.anterior], ['Luna llena anterior', lunas.llena.anterior],
-      ['Luna nueva siguiente', lunas.nueva.siguiente], ['Luna llena siguiente', lunas.llena.siguiente]
-    ];
-    return candidatas
-      .filter(function (c) { return c[1] !== null; })
-      .sort(function (a, b) { return a[1].jd - b[1].jd; })
-      .map(function (c) { return c[0] + ': ' + cuando(c[1], calendario, zona) + '.'; });
+    return enOrden([
+      { nombre: 'Luna nueva anterior', suceso: lunas.nueva.anterior }, { nombre: 'Luna llena anterior', suceso: lunas.llena.anterior },
+      { nombre: 'Luna nueva siguiente', suceso: lunas.nueva.siguiente }, { nombre: 'Luna llena siguiente', suceso: lunas.llena.siguiente }
+    ], calendario, zona);
   }
 
   function textosDeEclipses(jd, calendario, zona) {
     var eclipses = E.eclipsesCercanos(jd);
-    var candidatos = [
-      ['anterior', eclipses.sol.anterior], ['anterior', eclipses.luna.anterior],
-      ['siguiente', eclipses.sol.siguiente], ['siguiente', eclipses.luna.siguiente]
-    ];
-    return candidatos
-      .filter(function (c) { return c[1] !== null; })
-      .sort(function (a, b) { return a[1].jd - b[1].jd; })
-      .map(function (c) {
-        var e = c[1];
-        return 'Eclipse de ' + TEXTOS.ASTROS[e.astro] + ' ' + c[0] + ', ' + TEXTOS.ECLIPSES[e.astro][e.clase] + ': ' + cuando(e, calendario, zona) + '.';
-      });
+    function eclipse(astro, lado) {
+      var e = eclipses[astro][lado];
+      return { nombre: e && 'Eclipse de ' + TEXTOS.ASTROS[astro] + ' ' + lado + ', ' + TEXTOS.ECLIPSES[astro][e.clase], suceso: e };
+    }
+    return enOrden([eclipse('sol', 'anterior'), eclipse('luna', 'anterior'), eclipse('sol', 'siguiente'), eclipse('luna', 'siguiente')], calendario, zona);
   }
 
   function textosDeEstaciones(anio, calendario, zona) {
