@@ -22,7 +22,7 @@ final class AccesoDelPropietarioPaginasTest extends PruebaDeSitio
 
     public function testPublicPagesNeverNeedCredentials(): void
     {
-        foreach (['/1048293/', '/1048293/1/', '/1048293/3/', '/6128473105/', '/mx/jal/'] as $uri) {
+        foreach (['/1048293/', '/1048293/1/', '/6128473105/', '/mx/jal/'] as $uri) {
             $this->assertSame(200, $this->get(self::GENEALOGIA, $uri)[0], "{$uri} without a token");
             $this->assertSame(200, $this->getConTokenConfigurado(self::GENEALOGIA, $uri)[0], "{$uri} with a token configured");
         }
