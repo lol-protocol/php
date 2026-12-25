@@ -18,6 +18,49 @@ const escenas = {
             if (Math.abs(proporcion - 1.618) > 0.02) informe.falla(`B a ${width}×${height}: el rectángulo mide ${proporcion.toFixed(2)}:1`);
         }
     },
+    // AC: treinta estrellas, repartidas dentro de la nebulosa y cada una con su rumbo.
+    async ac(page) {
+        const estrellas = await page.$$eval('.star', s => s.map(e => [parseFloat(e.style.left), parseFloat(e.style.top), e.style.getPropertyValue('--tx'), e.style.getPropertyValue('--ty')]));
+        informe.igual('AC: estrellas', estrellas.length, 30);
+        informe.igual('AC: estrellas fuera de la nebulosa', estrellas.filter(([x, y]) => !(x >= 0 && x <= 100 && y >= 0 && y <= 100)).length, 0);
+        informe.igual('AC: rumbos distintos', new Set(estrellas.map(([, , tx, ty]) => tx + ty)).size, 30);
+    },
+    // AF: seis anillos concéntricos y doce puntos a la misma distancia del centro, entre el segundo y el tercero.
+    async af(page) {
+        const { anillos, puntos } = await page.evaluate(() => {
+            const caja = document.querySelector('.mandala-container');
+            const ancho = caja.offsetWidth;
+            return {
+                anillos: [...caja.querySelectorAll('.mandala-ring')].map(a => a.offsetWidth / 2 / ancho),
+                puntos: [...caja.querySelectorAll('.mandala-dot')].map(p => Math.hypot(parseFloat(p.style.left) - 50, parseFloat(p.style.top) - 50) / 100),
+            };
+        });
+        informe.igual('AF: anillos y puntos', [anillos.length, puntos.length], [6, 12]);
+        if (!anillos.every((r, i) => i === 0 || r < anillos[i - 1])) informe.falla('AF: los anillos no van de mayor a menor');
+        if (!puntos.every(r => r < anillos[1] && r > anillos[2])) informe.falla(`AF: los puntos no quedan entre el segundo y el tercer anillo (${puntos[0]})`);
+    },
+    // AG: en un mismo instante los peldaños están girados de forma distinta; si no, no hay hélice.
+    async ag(page) {
+        await congelarEn(page, 6000);
+        const giros = await page.$$eval('.dna-rung', r => r.map(e => Math.round(new DOMMatrix(getComputedStyle(e).transform).m11 * 1000)));
+        informe.igual('AG: peldaños', giros.length, 14);
+        if (new Set(giros).size < 7) informe.falla(`AG: los peldaños giran a la vez (${new Set(giros).size} posiciones)`);
+    },
+    // K: siete barras desfasadas, a distinta altura en el mismo instante.
+    async k(page) {
+        await congelarEn(page, 2000);
+        const alturas = await page.$$eval('.bar', b => b.map(e => Math.round(e.getBoundingClientRect().height)));
+        informe.igual('K: barras', alturas.length, 7);
+        if (new Set(alturas.slice(0, 5)).size !== 5) informe.falla(`K: las cinco primeras barras no van desfasadas (${alturas})`);
+    },
+    // M: seis filas de diez, y la ola avanza en diagonal (el retraso depende de fila + columna).
+    async m(page) {
+        const puntos = await page.$$eval('.dot', d => d.map(e => [e.offsetLeft, e.offsetTop, Math.round(parseFloat(e.style.animationDelay) * 10)]));
+        const columnas = [...new Set(puntos.map(p => p[0]))].sort((a, b) => a - b);
+        const filas = [...new Set(puntos.map(p => p[1]))].sort((a, b) => a - b);
+        informe.igual('M: puntos, columnas y filas', [puntos.length, columnas.length, filas.length], [60, 10, 6]);
+        informe.igual('M: puntos fuera de la diagonal', puntos.filter(([x, y, retraso]) => retraso !== columnas.indexOf(x) + filas.indexOf(y)).length, 0);
+    },
     // B y G: en pausa, al achicar la pantalla las bolas siguen dentro (y en B, sin pisar el borde).
     ...Object.fromEntries([['b', '.golden-rectangle', '.ball'], ['g', 'body', '.particle']].map(([id, caja, bolas]) => [`${id} en pausa`, async (page) => {
         await page.evaluate(() => { toggle.pause(); for (const o of manager.objects) { o.x = o.bounds.width - o.radius; o.y = o.bounds.height - o.radius; o.render(); } });
