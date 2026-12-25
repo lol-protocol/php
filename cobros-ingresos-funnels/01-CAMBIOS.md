@@ -465,3 +465,7 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
   `form-alta`, `_error.php` y `.boton-peligro` (el rojo estaba copiado en dos vistas).
 - 📝 `.env.ejemplo`: si se usa `DATABASE_URL` hay que comentar las `DB_*`, que le ganan y venían con marcadores sin completar.
 
+## Los errores de las tasas no muestran la clave aunque la URL lleve usuario (25-dic-2026)
+- 🔐 Con `TASAS_URL=https://usuario:clave@…/RUTA-CON-CLAVE`, PHP reescribe la URL en su aviso, la censura no coincidía y la clave de
+  la ruta salía en el error (correo del cron, logs). Ahora se reemplaza lo que va entre los paréntesis, sin compararlo.
+
