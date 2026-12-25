@@ -1,5 +1,8 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .nvmrc	Pins Node 22, the version CI uses.	1	1	Otro			no	no		n/a	📄
+00-CONTEXTO_IA.md	🤖 Contexto para otra IA: `document-formats/`	28	23	Markdown			no	no	🤖	n/a	📄🔣
+00-LEEME.md	📄 document-formats · guía rápida	21	15	Markdown			no	no	📄🪟🐍🟢💻🌐⚠️✏📊🧩✅🖥❌📚	n/a	📄🔣
+02-PENDIENTES.md	📌 Pendientes de `document-formats/`	16	12	Markdown			no	no	📌🔴🟡🟢	n/a	📄🔣
 CHANGELOG.md	What changed, newest first, with the pull request that carries the details.	176	151	Markdown			no	no		n/a	📄
 README.md	What the module is, how to load the data from JavaScript or SQL, run the demo and the tests, the columns, the standards and the accessibility notes.	425	353	Markdown			no	no	💬🗃️🧪📏🔣⚠📄	n/a	📄🔣
 api_reference.json	Specification of a REST API over the schema (/formats, /formats/search, /countries/{code}/formats…). No server is included.	407	407	JSON			no	no		n/a	📄
