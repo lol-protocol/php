@@ -42,3 +42,7 @@
 ## Séptima vuelta
 - 🔒 `src/Diagnostico.php`: `bin/diagnostico.php` (con o sin `--esqueleto`) dejaba el dominio de la URL tal cual, y el de una página personal (`ana-perez.com`, `ana.github.io`) o el usuario y la clave dentro de la dirección identifican a alguien: la salida no se podía compartir «sin datos de nadie». Ahora el dominio solo se conserva si es el de una red conocida (`DOMINIOS` de los analizadores), con `www.` o sin él; cualquier otro subdominio y cualquier otro dominio salen enmascarados.
 - ✅ 6 comprobaciones nuevas (514 en total).
+
+## Octava vuelta
+- ⚡ `src/Cruce.php` y `src/IndiceCruce.php`: el índice de `bin/cruzar.php` va por nombre de pila y otra palabra del nombre (`porPrimeroYOtra`, en vez de `porPrimero`), y los nacimientos lejanos se descartan antes de comparar los nombres. Con 20.000 contra 100.000 personas inventadas, de 131 a 5 s con la misma salida, y de 220 a 266 MB de memoria.
+- ✅ 7 comprobaciones nuevas (521 en total).

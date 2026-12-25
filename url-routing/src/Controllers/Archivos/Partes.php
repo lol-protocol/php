@@ -20,7 +20,7 @@ trait Partes
     {
         $repo = $this->repo();
         $ruta = $params['ruta'] ?? [];
-        if (count($ruta) !== 2 || !in_array($ruta[0], $repo->tipos(), true)
+        if (count($ruta) !== 2 || !in_array($ruta[0], $this->tipos(), true)
             || preg_match('/^([1-9]\d{0,5})\.xml$/', $ruta[1], $m) !== 1) {
             return $this->handleNotFound();
         }

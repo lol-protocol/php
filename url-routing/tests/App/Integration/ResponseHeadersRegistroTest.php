@@ -4,17 +4,19 @@ declare(strict_types=1);
 
 namespace Tests\App\Integration;
 
-/** Cabeceras de respuesta: el sitemap da el día solo si la fila lo tiene, y un 404 o 301 se cuenta por forma y nunca por ruta. */
+/** Cabeceras de respuesta: una página que nombra personas no se indexa, y un 404 o 301 se cuenta por forma y nunca por ruta. */
 final class ResponseHeadersRegistroTest extends PruebaDeCabecerasDeRespuesta
 {
 
-    public function testASitemapGivesAPageItsDayOnlyWhenItsRowHasOne(): void
+    public function testAPageThatNamesPeopleSaysNoindexAndAPlaceDoesNot(): void
     {
-        $respuesta = $this->pedirAlServidor(self::GENEALOGIA, '/sitemap/10/1.xml');
-
-        $this->assertSame(200, $respuesta['status']);
-        $this->assertStringContainsString('<loc>http://tudominio.local/6128473101/</loc><lastmod>2026-03-04</lastmod>', $respuesta['body']);
-        $this->assertStringContainsString('<loc>http://tudominio.local/6128473104/</loc></url>', $respuesta['body'], 'a row without a date says nothing');
+        foreach (['/6128473101/', '/582317/', '/mx/jal/1/'] as $uri) {
+            $respuesta = $this->pedirAlServidor(self::GENEALOGIA, $uri);
+            $this->assertSame([200, ['noindex']], [$respuesta['status'], $respuesta['headers']['x-robots-tag'] ?? []], $uri);
+        }
+        foreach (['/', '/mx/jal/'] as $uri) {
+            $this->assertArrayNotHasKey('x-robots-tag', $this->pedirAlServidor(self::GENEALOGIA, $uri)['headers'], $uri);
+        }
     }
 
     /**

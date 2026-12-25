@@ -22,7 +22,7 @@ trait Acceso
      * The tree the request asks for, or the response that refuses it: 400 for
      * a bad id, 404 when missing, and, when the tree is private (or
      * $soloPropietario) and the request isn't the owner's, a 404 for a private
-     * tree or a 401 for the edit page of a public one.
+     * tree or a 401 for the edit page or the GEDCOM of a public one.
      *
      * @param array<string, mixed> $params
      * @return array<string, mixed>|string the colección row, or the response to send instead
