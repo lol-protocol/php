@@ -3,12 +3,22 @@ import re
 import zodiaco
 from generar_constantes import ELEMENTOS_CHINOS, ELEMENTOS_OCCIDENTALES, ESTADOS_DE_REVISION, IDIOMAS, MODALIDADES, POLARIDADES, TERMINOS_DE_INTERFAZ
 from generar_exportar import publicos
-from generar_validar_base import _errores_de_cobertura, _errores_de_terminos, _errores_de_traducciones, _fecha_iso_valida, _fecha_valida, _revisar
+from generar_validar_base import (
+    _errores_de_campos, _errores_de_cobertura, _errores_de_terminos, _errores_de_traducciones, _fecha_iso_valida, _fecha_valida, _revisar,
+)
 
 _CODIGOS = set(IDIOMAS)
 
 
 _TERMINOS = ELEMENTOS_OCCIDENTALES | ELEMENTOS_CHINOS | MODALIDADES | POLARIDADES | TERMINOS_DE_INTERFAZ | set(zodiaco.ORDEN_CALDEO)
+
+
+_CAMPOS = ("version", "revision", "terminos", "nombres_del_ciclo", "troncos", "signos")
+_CAMPOS_DE_SIGNO = ("id", "tipo", "nombres", "descripciones", "descripciones_largas", "elemento", "constelacion", "figura")
+_CAMPOS_POR_TIPO = {"occidental": ("simbolo", "modalidad", *zodiaco.SISTEMAS), "chino": ("rama", "polaridad")}
+
+# Un trazo («d» de un <path>): empieza en M y solo lleva órdenes, números y separadores, así que no puede cerrar el atributo.
+_TRAZO = r"M[MLHVCSQTAZmlhvcsqtaz0-9 .,-]+"
 
 
 def _errores_de_version_y_revision(datos):
@@ -38,13 +48,15 @@ def _errores_del_ciclo(datos):
     if set(ciclo) != _CODIGOS:
         errores.append(f"nombres_del_ciclo: no tiene exactamente los {len(IDIOMAS)} idiomas")
     for codigo, regla in ciclo.items():
+        errores += _errores_de_campos(f"nombres_del_ciclo/{codigo}", regla, ("plantilla", "idiomatica"), ("elision", "elementos"))
         plantilla = regla.get("plantilla", "")
         if "{elemento}" not in plantilla or not ("{animal}" in plantilla or "{animal_minusculas}" in plantilla):
             errores.append(f"nombres_del_ciclo/{codigo}: la plantilla necesita {{elemento}} y {{animal}}")
         if not isinstance(regla.get("idiomatica"), bool):
             errores.append(f"nombres_del_ciclo/{codigo}: idiomatica tiene que ser true o false")
-        if not set(regla.get("elementos", {})) <= ELEMENTOS_CHINOS:
-            errores.append(f"nombres_del_ciclo/{codigo}: elementos solo puede cambiar elementos chinos")
+        elementos = regla.get("elementos", {})
+        if not set(elementos) <= ELEMENTOS_CHINOS or not all(isinstance(t, str) and t.strip() for t in elementos.values()):
+            errores.append(f"nombres_del_ciclo/{codigo}: elementos solo puede cambiar elementos chinos, por un texto no vacío")
     return errores
 
 
@@ -56,6 +68,7 @@ def _errores_de_troncos(datos):
         errores.append("troncos: tienen que ser los 10 troncos celestes")
         return errores
     for i, t in enumerate(troncos):
+        errores += _errores_de_campos(f"troncos/{i}", t, ("hanzi", "pinyin", "elemento", "polaridad"))
         if t.get("elemento") not in ELEMENTOS_CHINOS or not t.get("hanzi") or not t.get("pinyin"):
             errores.append(f"troncos/{i}: falta hanzi o pinyin, o el elemento no es válido")
         if t.get("polaridad") != ("yang" if i % 2 == 0 else "yin"):
@@ -106,6 +119,7 @@ def _errores_de_signo(s):
     for campo in ("nombres", "descripciones", "descripciones_largas"):
         errores += _errores_de_traducciones(f"{sid}/{campo}", s.get(campo, {}))
     if s["tipo"] in _ERRORES_POR_TIPO:
+        errores += _errores_de_campos(sid, s, _CAMPOS_DE_SIGNO + _CAMPOS_POR_TIPO[s["tipo"]], ("variantes",))
         errores += _ERRORES_POR_TIPO[s["tipo"]](sid, s)
     else:
         errores.append(f"{sid}: tipo desconocido {s['tipo']!r}")
@@ -114,6 +128,7 @@ def _errores_de_signo(s):
     for codigo, variante in s.get("variantes", {}).items():
         if codigo not in IDIOMAS:
             errores.append(f"{sid}: variante para un idioma desconocido: {codigo!r}")
+        errores += _errores_de_campos(f"{sid}/variantes/{codigo}", variante, ("constelacion", "figura"))
         errores += _errores_de_figura(f"{sid}/variantes/{codigo}", variante)
     return errores
 
@@ -137,7 +152,7 @@ def validar(datos):
     """Devuelve la lista de problemas de datos/signos.json (vacía si está bien)."""
     if not isinstance(datos, dict) or not isinstance(datos.get("signos"), list):
         return ["signos: el archivo tiene que ser un objeto con la lista «signos»"]
-    errores = (_revisar("version o revision", _errores_de_version_y_revision, datos)
+    errores = (_errores_de_campos("signos.json", datos, _CAMPOS) + _revisar("version o revision", _errores_de_version_y_revision, datos)
                + _revisar("terminos", lambda: _errores_de_terminos("terminos", datos["terminos"], _TERMINOS))
                + _revisar("nombres_del_ciclo", _errores_del_ciclo, datos)
                + _revisar("troncos", _errores_de_troncos, datos))
@@ -154,13 +169,15 @@ def _errores_de_figura(donde, s):
         return [f"{donde}: falta la constelación"]
     estrellas = s["constelacion"]["estrellas"]
     for a, b in s["constelacion"]["lineas"]:
-        if not (0 <= a < len(estrellas) and 0 <= b < len(estrellas)):
+        if not all(zodiaco._es_entero(n) and 0 <= n < len(estrellas) for n in (a, b)):
             errores.append(f"{donde}: una línea apunta a una estrella que no existe")
+        elif a == b:
+            errores.append(f"{donde}: una línea une la estrella {a} consigo misma")
     for x, y in estrellas:
         if not (0 <= x <= 200 and 0 <= y <= 200):
             errores.append(f"{donde}: una estrella cae fuera del cuadro de 200×200")
-    if not s.get("figura") or any(not d.strip() for d in s["figura"]):
-        errores.append(f"{donde}: falta la figura (lista de trazos) o tiene un trazo vacío")
+    if not s.get("figura") or not all(re.fullmatch(_TRAZO, d) for d in s["figura"]):
+        errores.append(f"{donde}: falta la figura (lista de trazos SVG) o tiene un trazo vacío o no válido")
     return errores
 
 
