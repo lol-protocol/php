@@ -1,3 +1,21 @@
+# Cambios: bordes al cambiar de tamaño, búsqueda vacía y menos repetición
+
+## 🐛 Errores
+- **B** · las bolas pisaban 3 px el borde del rectángulo.
+- **B y G** · en pausa (o con «reducir movimiento»), al achicar la pantalla las bolas quedaban fuera.
+- **Galería** · una búsqueda sin resultados dejaba la página vacía; ahora lo dice, y el contador se anuncia.
+
+## 🧩 Modular
+- `gallery-modal.css` sale de `gallery.css`, y `clipboard.js` de `gallery-modal.js`.
+
+## ♻️ Repeticiones
+- `appendTransient()` (W, AH, AJ), `createAnimatedElements()` (K, M, S), `Patterns.toPath()` (F, N),
+  `Patterns.createRadial()` (telaraña de AI) y `Effects.randomBetween()`.
+
+## 🗄️ Obsoleto
+- Marcados `@deprecated`: `randomDelay`, `randomDuration`, `Transform`, `ViewportSize`, `onButtonClick`,
+  `createGrid` y `createStarPattern`.
+
 # Cambios: despliegue, rectángulo áureo, red de nodos y documentación
 
 ## 🐛 Errores

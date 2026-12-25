@@ -80,6 +80,13 @@ class PhysicsObject {
         }
     }
 
+    // Vuelve a meter el objeto en sus bordes y lo dibuja: en pausa no hay cuadros que lo hagan al cambiar el tamaño.
+    keepInside() {
+        this.x = Math.max(this.radius, Math.min(this.bounds.width - this.radius, this.x));
+        this.y = Math.max(this.radius, Math.min(this.bounds.height - this.radius, this.y));
+        this.render();
+    }
+
     render() {
         this.element.style.left = (this.x - this.radius) + 'px';
         this.element.style.top = (this.y - this.radius) + 'px';

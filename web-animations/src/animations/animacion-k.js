@@ -1,8 +1,5 @@
 const container = requireElement('#eqContainer');
 
-for (let i = 0; i < 7; i++) {
-    const bar = createDiv('bar');
-    container.appendChild(bar);
-}
+createAnimatedElements(7, 'bar', container, null);
 
 const toggle = new AnimationToggle('.bar');

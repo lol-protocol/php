@@ -18,7 +18,8 @@ class Ball extends PhysicsObject {
     }
 }
 
-const bounds = { width: container.offsetWidth, height: container.offsetHeight };
+// client* y no offset*: sin el borde, que las bolas pisaban.
+const bounds = { width: container.clientWidth, height: container.clientHeight };
 const balls = [
     new Ball(ball1, bounds, 20),
     new Ball(ball2, bounds, 25)
@@ -29,6 +30,7 @@ const toggle = new ManagerToggle(manager);
 manager.start();
 
 window.addEventListener('resize', () => {
-    bounds.width = container.offsetWidth;
-    bounds.height = container.offsetHeight;
+    bounds.width = container.clientWidth;
+    bounds.height = container.clientHeight;
+    balls.forEach(ball => ball.keepInside());
 });

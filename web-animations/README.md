@@ -25,6 +25,8 @@ web-animations/
 │   ├── animations/
 │   │   ├── index.html                 Galería (marcado nada más: ~80 líneas)
 │   │   ├── gallery.css                Estilos exclusivos de la galería
+│   │   ├── gallery-modal.css          Estilos del modal de detalles
+│   │   ├── clipboard.js               Copiar al portapapeles (con respaldo para páginas no seguras)
 │   │   ├── gallery-controller.js      Busca/filtra las 36 animaciones y arma las tarjetas
 │   │   ├── gallery-modal.js           Modal de detalles y «Copiar iframe»
 │   │   └── animacion-<id>.{html,css,js}
