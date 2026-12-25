@@ -14,7 +14,7 @@ use App\Dominio\RangoEdad;
 use DateTimeImmutable;
 
 /**
- * CRUD de clientes. La segmentacion/LTV vive en SegmentacionRepository y la correccion a mano del rango de edad en RangoDeEdadDeCliente.
+ * CRUD de clientes. La segmentacion vive en SegmentacionRepository, el LTV en LtvRepository y la correccion a mano del rango de edad en RangoDeEdadDeCliente.
  *
  * @phpstan-import-type Pagina from Paginacion
  */
