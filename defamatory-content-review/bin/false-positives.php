@@ -25,7 +25,7 @@ if ($language === '' || !is_file($list)) {
 $limit = max(1, (int) ($argv[3] ?? FrequencyList::DEFAULT_LIMIT));
 $chat = ChatLineReviewer::create(__DIR__ . '/../config', $language);
 $out = STDOUT;
-fputcsv($out, ['rango', 'palabra', 'decision', 'tipos', 'termino']);
+fputcsv($out, ['rango', 'palabra', 'decision', 'tipos', 'termino'], ',', '"', '');
 $rank = 0;
 $flagged = 0;
 
@@ -33,7 +33,7 @@ foreach (FrequencyList::words($list, $limit) as $rank => $word) {
     $result = $chat->review($word);
     if ($result->shouldCensor()) {
         $terms = array_unique(array_map(fn(array $m): string => (string) $m['original'], $result->getMatches()));
-        fputcsv($out, [$rank, $word, $result->getDecision(), implode(' ', $result->getContentTypes()), implode(' ', $terms)]);
+        fputcsv($out, [$rank, $word, $result->getDecision(), implode(' ', $result->getContentTypes()), implode(' ', $terms)], ',', '"', '');
         $flagged++;
     }
 }
