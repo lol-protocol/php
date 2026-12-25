@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import "./navegador-falso.mjs"; // simula localStorage y window.location, que los módulos de interfaz/js/ leen al importarse
 
-const { mensajeDeError } = await import("../../interfaz/js/errores.js");
+const { mensajeDeError, motivoDelFallo } = await import("../../interfaz/js/errores.js");
 const { state } = await import("../../interfaz/js/nucleo.js");
 const { default: ES } = await import("../../interfaz/js/i18n/es.js");
 const { default: EN } = await import("../../interfaz/js/i18n/en.js");
@@ -18,11 +18,11 @@ function archivosPhp(dir) {
   );
 }
 
-/** Los códigos de error que el backend puede mandar: Respuestas::error(<status>, '<codigo>', ...). */
+/** Los códigos de error que el backend puede mandar: Respuestas::error(<status>, '<codigo>', ...) o el ['fallo' => ['<codigo>', ...]] de un validador. */
 function codigosDelBackend() {
   const codigos = new Set();
   for (const archivo of archivosPhp(RAIZ_PHP)) {
-    for (const m of readFileSync(archivo, "utf8").matchAll(/(?:Respuestas|self)::error\(\s*\d+\s*,\s*'([a-z_]+)'/g)) codigos.add(m[1]);
+    for (const m of readFileSync(archivo, "utf8").matchAll(/(?:(?:Respuestas|self)::error\(\s*\d+\s*,\s*|'fallo' => \[)'([a-z_]+)'/g)) codigos.add(m[1]);
   }
   return codigos;
 }
@@ -74,4 +74,12 @@ test("esFuncionApagada: solo los dos códigos de una función apagada, no un int
   assert.equal(esFuncionApagada({ codigo: "no_autenticado" }), false);
   assert.equal(esFuncionApagada(new Error("sin código")), false);
   assert.equal(esFuncionApagada(undefined), false);
+});
+
+test("motivoDelFallo: el motivo del servidor si rechazó lo mandado (4xx con código); si no, el aviso genérico", () => {
+  const rechazo = Object.assign(new Error("el nombre es largo"), { status: 400, codigo: "filtro_nombre_largo" });
+  assert.equal(motivoDelFallo(rechazo, "toast_error_guardar"), "el nombre es largo");
+  const interno = Object.assign(new Error("error interno"), { status: 500, codigo: "error_interno" });
+  assert.equal(motivoDelFallo(interno, "toast_error_guardar"), ES.toast_error_guardar);
+  assert.equal(motivoDelFallo(new TypeError("Failed to fetch"), "toast_error_guardar"), ES.toast_error_guardar);
 });

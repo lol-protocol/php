@@ -136,4 +136,22 @@ final class PeticionTest extends TestCase
         $_POST = [];
         self::assertSame(0.0, Peticion::monto(), 'sin el campo');
     }
+
+    public function testUnIdConLetrasOConDecimalesNoEsUnId(): void
+    {
+        foreach (['1abc', '1.9', '1e0', '-3', 'abc', ''] as $texto) {
+            $_GET['id'] = $texto;
+            self::assertSame(0, Peticion::id(), "«{$texto}»");
+        }
+    }
+
+    public function testUnIdOpcionalDistingueNoElegirDeMandarCualquierCosa(): void
+    {
+        foreach (['' => 0, '0' => 0, '12' => 12, 'abc' => -1, '5x' => -1, '-1' => -1] as $texto => $esperado) {
+            $_POST['boleta_id'] = (string) $texto;
+            self::assertSame($esperado, Peticion::idOpcional('boleta_id'), "«{$texto}»");
+        }
+        unset($_POST['boleta_id']);
+        self::assertSame(0, Peticion::idOpcional('boleta_id'));
+    }
 }

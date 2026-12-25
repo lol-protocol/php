@@ -66,9 +66,13 @@ test("renderAlerts: un tipo habilitado sin resultados (top: []) no dibuja una se
   assert.equal(secciones[0].querySelectorAll(".alerts-item").length, 1);
 });
 
-test("renderAlerts: sin ninguna alerta real, el panel entero queda oculto", () => {
+test("renderAlerts: sin ninguna alerta el panel sigue a la vista (el botón ⚙ está adentro) y lo dice", () => {
   renderAlerts({ ip_pais: { total_events: 0, total_users_affected: 0, top: [] } }, () => {});
-  assert.equal(elementosPorId.get("alerts-panel").hidden, true);
+  const resumen = elementosPorId.get("alerts-summary");
+  assert.deepEqual([elementosPorId.get("alerts-panel").hidden, resumen.hidden, resumen.textContent], [false, false, "Sin alertas por ahora."]);
+  renderAlerts({}, () => {});
+  assert.match(resumen.textContent, /apagadas/, "con todos los tipos apagados dice eso, no que no hay alertas");
+  assert.equal(elementosPorId.get("alerts-panel").hidden, false);
 });
 
 /** Los textos de los botones de una alerta ("Nombre (país) · cantidad") y a quién llevan al hacer clic, en el orden en que se dibujan. */
@@ -116,9 +120,10 @@ test("renderAlerts: el clic en una alerta lleva al usuario de esa fila, de cualq
   assert.deepEqual(elegidos, ["u010", "u020"]);
 });
 
-test("renderAlerts: el panel se muestra si hay eventos en cualquiera de los dos tipos y se oculta si no hay en ninguno", () => {
+test("renderAlerts: con eventos no hay texto de resumen, y el panel solo se oculta si la función está apagada (null)", () => {
   renderAlerts({ cambio_pais: { total_events: 2, total_users_affected: 1, top: [{ user_id: "u1", user_name: "N", event_count: 2, last_seen: "x", previous_country: "AR", current_country: "BR" }] } }, () => {});
   assert.equal(elementosPorId.get("alerts-panel").hidden, false);
-  renderAlerts({ ip_pais: { total_events: 0, total_users_affected: 0, top: [] }, cambio_pais: { total_events: 0, total_users_affected: 0, top: [] } }, () => {});
+  assert.equal(elementosPorId.get("alerts-summary").hidden, true);
+  renderAlerts(null, () => {});
   assert.equal(elementosPorId.get("alerts-panel").hidden, true);
 });

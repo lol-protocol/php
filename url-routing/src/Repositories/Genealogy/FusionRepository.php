@@ -11,7 +11,7 @@ use App\Repositories\Repository;
 /**
  * Merges a duplicate persona into the one that stays, in one transaction:
  * everything that pointed at the duplicate (children, links, events,
- * organizations, colecciones, older aliases) moves to the one that stays,
+ * organizations, colecciones, older aliases, and its history: see HISTORIA) moves to the one that stays,
  * the gaps of the one that stays (parents, surname group, viva mark) are
  * filled from the duplicate, the duplicate is deleted, and its id becomes an
  * alias (persona_alias), so its URLs redirect instead of breaking.
@@ -29,6 +29,13 @@ final class FusionRepository extends Repository
     ];
 
     /**
+     * Tables that keep a persona's history under her id, with no foreign key: without this it would be left on an id that no
+     * longer exists. The exclusions that reach here no longer apply (see validar()). The pedidos de retiro are apart: theirs
+     * is recurso_id, with a type.
+     */
+    private const HISTORIA = ['exclusion', 'solicitudes_persona', 'rectificaciones_persona'];
+
+    /**
      * What a merge would move, without changing anything.
      *
      * @return array<string, int> what => how many rows
@@ -40,9 +47,11 @@ final class FusionRepository extends Repository
             'hijos' => $this->contar('FROM personas WHERE padre_id = ? OR madre_id = ?', $dosVeces),
             'vinculos' => $this->contar('FROM vinculos WHERE persona_a = ? OR persona_b = ?', $dosVeces),
         ];
-        foreach (array_keys(self::RELACIONES) as $tabla) {
+        foreach ([...array_keys(self::RELACIONES), ...self::HISTORIA] as $tabla) {
             $resumen[$tabla] = $this->contar("FROM {$tabla} WHERE persona_id = ?", [$duplicado]);
         }
+
+        $resumen['pedidos_retiro'] = $this->pedidosDe('persona', $duplicado);
 
         return $resumen + ['alias' => $this->contar('FROM persona_alias WHERE persona_id = ?', [$duplicado])];
     }
@@ -76,8 +85,10 @@ final class FusionRepository extends Repository
                 $this->mover($tabla, $clave, $otras, $duplicado, $vigente);
             }
 
-            // Las exclusiones que ya no aplican (rechazadas y revocadas) siguen siendo su historia: pasan a la que se queda.
-            $this->reapuntar('exclusion', 'persona_id', $duplicado, $vigente);
+            foreach (self::HISTORIA as $tabla) {
+                $this->reapuntar($tabla, 'persona_id', $duplicado, $vigente);
+            }
+            $this->reapuntarPedidos('persona', $duplicado, $vigente);
             $this->dejarComoAlias('personas', 'persona_alias', 'persona_id', $duplicado, $vigente);
         });
     }

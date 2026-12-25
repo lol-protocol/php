@@ -112,6 +112,7 @@ return [
                 2 => 'aportes',
                 3 => 'retiros',
                 4 => 'solicitudes',
+                5 => 'revision',
             ],
         ],
     ],

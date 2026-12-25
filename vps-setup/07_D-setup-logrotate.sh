@@ -18,7 +18,7 @@ LOGROTATE_CONF=${LOGROTATE_CONF:-/etc/logrotate.d/nginx-domains}
 
 # Mismo create/postrotate que el paquete nginx de Ubuntu: "invoke-rc.d nginx
 # rotate" hace que Nginx reabra los archivos de log tras la rotacion.
-render_template logrotate/nginx-vps | sudo tee "$LOGROTATE_CONF" > /dev/null
+render_to "$LOGROTATE_CONF" logrotate/nginx-vps
 
 # -d = simulacion: valida la sintaxis sin rotar nada.
 if command -v logrotate &> /dev/null; then

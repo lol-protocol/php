@@ -23,7 +23,7 @@ def leer_co2(ruta):
 
 def serie_por_nombre(ruta, columna, codigo=lambda nombre: nombre):
     """Archivo de owid-datasets (Entity, Year, columna) -> código (o nombre) -> {año: población}."""
-    return serie_por_clave(filas_csv(ruta), lambda f: codigo(f["Entity"]), lambda f: f["Year"], lambda f: f[columna])
+    return serie_por_clave(filas_csv(ruta), lambda f: codigo(f["Entity"]), "Year", columna)
 
 
 def en_orden(series):

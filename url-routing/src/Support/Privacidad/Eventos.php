@@ -7,7 +7,7 @@ namespace App\Support\Privacidad;
 use App\Support\Datos\Identificador;
 
 /**
- * What a persona's summary shows of her own birth and death, and how a visible persona's event is cut down to its year.
+ * What a persona's summary shows of her own birth and death, and how a date is cut down to its year.
  *
  * Part of App\Support\Privacidad (see its docblock for the rules): it only holds the methods, and reads the
  * same $ocultaVivas, $umbral and $porFila of the class that uses it.
@@ -33,9 +33,9 @@ trait Eventos
      * 'lugar_ruta' or 'lugar_nombre' (the place's name).
      *
      * Only an event she is the ROL_PRINCIPAL of counts, so a persona's summary
-     * shows her own birth and death and never one she merely took part in. If
-     * the event has a hidden participant (see sucesos()) the date comes back as
-     * its year alone and the place as NULL. Wrap it in siVisible(): a persona
+     * shows her own birth and death and never one she merely took part in. The
+     * date is only its year for a visitor (see sqlFecha()), and if the event has a
+     * hidden participant (see sucesos()) the place comes back as NULL. Wrap it in siVisible(): a persona
      * who is herself hidden gets NULL.
      */
     public function sqlEventoDe(string $alias, string $tipo, string $campo): string
@@ -43,7 +43,7 @@ trait Eventos
         Identificador::alias($alias);
         Identificador::palabra($tipo, 'tipo de suceso');
         [$valor, $unir] = match ($campo) {
-            'fecha' => [$this->fechaVisible('s'), ''],
+            'fecha' => [$this->sqlFecha('s.fecha'), ''],
             'lugar_ruta' => [$this->soloSiVisible('s', 's.lugar_ruta'), ''],
             'lugar_nombre' => [$this->soloSiVisible('s', 'l.nombre'), ' LEFT JOIN lugares l ON l.ruta = s.lugar_ruta'],
             default => throw new \InvalidArgumentException("Campo de suceso inválido: {$campo}"),
@@ -55,19 +55,15 @@ trait Eventos
     }
 
     /**
-     * The date of the event aliased $q: whole when the event may be seen, only
-     * its year (as text) when a hidden participant hides it. Cast to text on
-     * both sides so PostgreSQL, which will not mix a date and a text in one
-     * CASE, and SQLite agree.
+     * The date $columna, a column the query already reads, as this request may see it: whole for the owner, only its
+     * year (as text) for a visitor. The day and the month say little of an ancestor and much to whoever wants to
+     * pass for a relative. Order by the column itself, not by this.
      */
-    private function fechaVisible(string $q): string
+    public function sqlFecha(string $columna): string
     {
-        if (!$this->ocultaVivas) {
-            return "{$q}.fecha";
-        }
+        Identificador::columna($columna);
 
-        return 'CASE WHEN ' . $this->sqlSucesoVisible($q) . " THEN CAST({$q}.fecha AS TEXT)"
-            . " ELSE SUBSTR(CAST({$q}.fecha AS TEXT), 1, 4) END";
+        return $this->ocultaVivas ? "SUBSTR(CAST({$columna} AS TEXT), 1, 4)" : $columna;
     }
 
     /** $expresion when the event aliased $q may be seen, NULL when a hidden participant hides it. */

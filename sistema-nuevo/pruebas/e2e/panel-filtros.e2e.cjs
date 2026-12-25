@@ -123,7 +123,7 @@ correrPrueba(async ({ page }) => {
         [pais, "21", "29", "O", "refund"]
       );
 
-      // Un filtro con todo en NULL vuelve a los valores de fábrica: todos los países, 18-65, todos los géneros y tipos.
+      // Un filtro con todo en NULL no filtra nada: todos los países, sin límite de edad, todos los géneros y tipos.
       await page.selectOption("#saved-filters-select", { label: "e2e-controles-4" });
       await page.waitForTimeout(500);
       assert.deepEqual(
@@ -131,7 +131,7 @@ correrPrueba(async ({ page }) => {
           await page.inputValue("#scope-select"), await page.inputValue("#age-min"), await page.inputValue("#age-max"),
           await page.inputValue("#gender-select"), await page.inputValue("#type-select"),
         ],
-        ["all", "18", "65", "all", "all"]
+        ["all", "", "", "all", "all"]
       );
     });
 

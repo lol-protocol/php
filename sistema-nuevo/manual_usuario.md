@@ -51,7 +51,7 @@ entrás, separado por tipo de alerta y con los más afectados primero — no hac
 falta elegir un usuario para verlo. Un clic en cualquiera de la lista lo
 selecciona y carga su timeline directamente.
 
-El botón **⚙** del panel abre la configuración: podés apagar cada tipo de
+Si no hay ninguna, el panel lo dice. El botón **⚙** del panel abre la configuración: podés apagar cada tipo de
 alerta por separado, y mover el control de **sensibilidad** (0-100%) — más
 alto detecta cambios de país en ventanas de tiempo más amplias (hasta 4
 horas), más bajo solo marca los casi instantáneos (media hora o menos).

@@ -6,7 +6,7 @@ require_once __DIR__ . '/ayudantes.php';
 
 /**
  * Generadores de valores "crudos": misma información, en uno de varios formatos
- * inconsistentes posibles — lo que el saneador (saneador.php) después normaliza.
+ * inconsistentes posibles — lo que el saneador (Saneador/Accion.php) después normaliza.
  */
 
 function crudo_marca_temporal(int $segundosEpoch): int|string

@@ -59,10 +59,26 @@ final class Peticion
         exit;
     }
 
-    /** El id de la ruta actual, ya sea de un link (?id=) o de un form (name="id"). */
-    public static function id(): int
+    public static function esPost(): bool
     {
-        return (int) ($_GET['id'] ?? $_POST['id'] ?? 0);
+        return ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST';
+    }
+
+    /** El id de la ruta actual, ya sea de un link (?id=) o de un form (name="id"); 0 si no vino o no es un id ("1abc"). */
+    public static function id(string $campo = 'id'): int
+    {
+        return Validacion::idDesdeTexto((string) ($_GET[$campo] ?? $_POST[$campo] ?? '')) ?? 0;
+    }
+
+    /**
+     * Un id del formulario que se puede dejar vacio: 0 si no se eligio nada y -1 si vino algo que no es un id. No son lo
+     * mismo: en un pago, sin boleta quiere decir "anticipo", y "boleta_id=abc" guardaba uno.
+     */
+    public static function idOpcional(string $campo): int
+    {
+        $texto = trim((string) ($_POST[$campo] ?? ''));
+
+        return $texto === '' || $texto === '0' ? 0 : (Validacion::idDesdeTexto($texto) ?? -1);
     }
 
     /**

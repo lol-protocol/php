@@ -28,21 +28,15 @@ final class Cambiar
         $meses = $a->meses;
         $borradas = $repo->depurar($meses);
         if ($borradas !== []) {
-            echo count($borradas) === 1
-                ? "Se borraron el correo y el texto de 1 solicitud cerrada hace más de {$meses} meses.\n"
-                : 'Se borraron el correo y el texto de ' . count($borradas) . " solicitudes cerradas hace más de {$meses} meses.\n";
+            echo Consola::cuantos(count($borradas), "Se borraron el correo y el texto de %d solicitud cerrada hace más de {$meses} meses.\n", "Se borraron el correo y el texto de %d solicitudes cerradas hace más de {$meses} meses.\n");
         }
         $entregas = (new EntregaRepository($db))->depurar($meses);
         if ($entregas > 0) {
-            echo $entregas === 1
-                ? "Se borró 1 entrega con clave vencida hace más de {$meses} meses.\n"
-                : "Se borraron {$entregas} entregas con clave vencidas hace más de {$meses} meses.\n";
+            echo Consola::cuantos($entregas, "Se borró %d entrega con clave vencida hace más de {$meses} meses.\n", "Se borraron %d entregas con clave vencidas hace más de {$meses} meses.\n");
         }
         $correos = (new ExclusionRepository($db))->depurarContactos($meses);
         if ($correos > 0) {
-            echo $correos === 1
-                ? "Se borró el correo de 1 solicitud de exclusión decidida hace más de {$meses} meses.\n"
-                : "Se borraron los correos de {$correos} solicitudes de exclusión decididas hace más de {$meses} meses.\n";
+            echo Consola::cuantos($correos, "Se borró el correo de %d solicitud de exclusión decidida hace más de {$meses} meses.\n", "Se borraron los correos de %d solicitudes de exclusión decididas hace más de {$meses} meses.\n");
         }
 
         return 0;

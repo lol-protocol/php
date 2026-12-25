@@ -424,6 +424,27 @@ const pruebas = {
     });
   },
 
+  async 'los textos por revisar del propietario'() {
+    return con(comoPropietario, async (p) => {
+      igual(200, (await p.goto(`${base}/0/5/`)).status(), 'la página responde al propietario');
+      const cuantos = async () => p.locator('table form').count();
+      const decididos = await cuantos();
+      verdadero(decididos > 0, 'los textos de ejemplo están publicados');
+      await auditar(p, '/0/5/');
+
+      await p.getByRole('button', { name: 'Volver a revisar: Suceso 412000005' }).click();
+      igual(decididos - 1, await cuantos(), 'deja de estar decidido');
+      const texto = p.getByRole('group', { name: 'Suceso 412000005' });
+      verdadero((await texto.innerText()).includes('Llega a Guadalajara'), 'y vuelve a la cola con su texto');
+      await auditar(p, '/0/5/ con un texto por revisar');
+
+      await texto.getByLabel('Publicar', { exact: true }).check();
+      await p.getByRole('button', { name: 'Guardar lo marcado' }).click();
+      verdadero((await p.locator('body').innerText()).includes('Publicados: 1. Sin publicar: 0.'), 'dice qué guardó');
+      igual(decididos, await cuantos(), 'vuelve a estar publicado');
+    });
+  },
+
   async 'la cola de pedidos del propietario'() {
     return con(comoPropietario, async (p) => {
       const respuesta = await p.goto(`${base}/0/3/`);

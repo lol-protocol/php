@@ -34,6 +34,17 @@
 - ➕ Una sola regla para «no hay fila»: `null`, nunca `false`. El código nuevo ya no tiene que recordar cuál de los dos devuelve PDO.
 - 🧪 211 de integración, 385 de PHP y PHPStan, igual que antes.
 
+## 🐞 Errores reproducidos contra la API y el panel
+- 🐞 E1 · `interfaz/js/alertas.js` · el panel de alertas se ocultaba entero sin eventos, y con él el botón ⚙: quien apagaba los dos tipos no podía volver a encenderlos. Ahora queda a la vista y dice que no hay alertas, o que están apagadas.
+- 🐞 E2 · `Api/Endpoints/SesionEndpoint.php` · `GET /api/login` contaba como intento fallido: cinco imágenes en otra página bloqueaban la IP 15 minutos. Ahora login y logout exigen POST (405).
+- 🐞 E3 · `Api/Consulta.php`, `Api/Rutas.php` · daban 500 un texto que no es UTF-8 (`?search=%FF`), una página enorme y un id de filtro de más de 9 cifras. Ahora valen el valor por defecto, y el id da 404.
+- 🐞 E4 · `Api/Consulta.php` · `age_max=` o `age_max=abc` valían 0 y comparaban contra nadie; ahora valen el defecto (150).
+- 🐞 E5 · `Api/Peticion.php` · un carácter NUL en un texto lo cortaba ahí sin avisar; ahora se quita solo ese carácter.
+- 🐞 E6 · `interfaz/js/filtros.js` · un filtro guardado con la edad vacía se aplicaba como 18-65; ahora queda vacía, como se guardó. Al fallar, el aviso dice el motivo del servidor (seis códigos no tenían traducción).
+- 🐞 E7 · `interfaz/js/configuracion-alertas.js`, `aplicacion.js` · guardar la configuración no actualizaba el KPI «usuarios con alertas»; y si la configuración no se podía leer, el panel se abría con todo apagado, listo para guardarlo así.
+- 🐞 E8 · `aplicacion.js` (elegir una alerta con el buscador en uso dejaba el selector en blanco), `modal.js` (Enter sobre «Cancelar» confirmaba) e `idioma.js` (un idioma guardado desconocido rompía la página).
+- 🧹 `Alertas/ReglaDeAlerta.php` (nueva): lo común de las dos reglas; qué tipos hay y cuáles están habilitados se decide solo en `AlmacenAlertas` (antes, en cuatro archivos). También una sola vez: el resolvedor de `Alcance`, los catálogos de `Primitivas`, el 429 del login y la lectura de textos del cuerpo.
+
 ## 🪟 Los pasos de Windows al VPS, con git
 - 📝 `00-LEEME.md` decía FALTANTE. La persona todavía no tiene servidor y eligió dejar escrito el método con git: fusionar en GitHub, entrar por `ssh` y correr `deploy/desplegar-vps.sh`.
 - 🧪 No se probó en un servidor real: queda en `02-PENDIENTES.md`. Cómo se reinician los servicios sigue como FALTANTE.

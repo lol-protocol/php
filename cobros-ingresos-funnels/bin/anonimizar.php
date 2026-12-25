@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use App\Nucleo\Database;
 use App\Dominio\Validacion;
 use App\Nucleo\Argumentos;
 use App\Repositories\Clientes\AnonimizacionRepository;
@@ -91,6 +92,8 @@ try {
     exit(0);
 } catch (Throwable $e) {
     // El mensaje de PDO no trae datos del cliente: trae el servidor, el usuario o la restriccion violada.
-    echo 'No se pudo completar: ' . trim((string) preg_replace('/\s+/', ' ', $e->getMessage())) . "\n";
+    echo $e instanceof PDOException && Database::esValorRepetido($e)
+        ? "El email original del cliente #{$id} ya lo usa otro cliente: no se deshizo nada.\n"
+        : 'No se pudo completar: ' . Database::mensajeSinDatos($e) . "\n";
     exit(1);
 }

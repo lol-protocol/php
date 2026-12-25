@@ -58,6 +58,18 @@ final class Avisos
         return [];
     }
 
+    /**
+     * Los parametros de la URL sin los que muestran una confirmacion (?creada=5): los enlaces de la pantalla no los llevan, o
+     * «Boleta #5 creada» se repetia en cada pagina de la lista.
+     *
+     * @param array<string, mixed> $parametros
+     * @return array<string, mixed>
+     */
+    public static function sinConfirmaciones(array $parametros): array
+    {
+        return array_diff_key($parametros, ...array_values(self::CONFIRMACIONES));
+    }
+
     /** @return array{tipo: string, texto: string} */
     public static function ok(string $texto): array
     {

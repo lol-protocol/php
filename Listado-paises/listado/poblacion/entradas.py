@@ -19,8 +19,8 @@ def cargar_puntos(ruta):
 
 def cargar_natalidad(ruta):
     """codigo -> {anio: nacimientos por persona}; vacío si no existe."""
-    return serie_por_clave(filas_csv(ruta, opcional=True), lambda f: f["codigo"], lambda f: f["anio"],
-                           lambda f: f["tasa_por_mil"], lambda tasa: float(tasa) / 1000)
+    return serie_por_clave(filas_csv(ruta, opcional=True), "codigo", "anio", "tasa_por_mil",
+                           lambda tasa: float(tasa) / 1000)
 
 
 def cargar_ajuste(ruta):

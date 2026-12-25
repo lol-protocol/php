@@ -52,6 +52,7 @@ trait Vistas
 
         $viva = $this->sqlViva('q');
         $reciente = $this->sqlReciente('q');
+        $sinFechas = $this->sqlSinFechas('q');
         $privada = $this->sqlPrivada('q');
         $retirada = self::sqlRetirada('q');
         $excluida = self::sqlExcluida('q');
@@ -66,7 +67,7 @@ trait Vistas
                 CASE WHEN b.oculta THEN NULL ELSE b.aportado_por END AS aportado_por,
                 CASE WHEN b.oculta THEN NULL ELSE b.creado_en END AS creado_en,
                 b.oculta
-           FROM (SELECT x.*, (x.viva_presunta OR x.reciente OR x.privada OR x.retirada OR x.excluida) AS oculta
-                   FROM (SELECT q.*, {$viva} AS viva_presunta, {$reciente} AS reciente, {$privada} AS privada, {$retirada} AS retirada, {$excluida} AS excluida FROM personas q) x) b)";
+           FROM (SELECT x.*, (x.viva_presunta OR x.reciente OR x.sin_fechas OR x.privada OR x.retirada OR x.excluida) AS oculta
+                   FROM (SELECT q.*, {$viva} AS viva_presunta, {$reciente} AS reciente, {$sinFechas} AS sin_fechas, {$privada} AS privada, {$retirada} AS retirada, {$excluida} AS excluida FROM personas q) x) b)";
     }
 }

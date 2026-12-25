@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SistemaNuevo\Api;
 
-use SistemaNuevo\Api\Endpoints\AlertasConfigEndpoint;
+use SistemaNuevo\Alertas\AlmacenAlertas;
 
 /** Valida el cuerpo de POST /api/alerts-config. */
 final class AlertasConfigValidacion
@@ -26,7 +26,7 @@ final class AlertasConfigValidacion
                 return ['fallo' => ['alertas_invalidas', 'alertas debe ser un objeto {tipo: true|false}']];
             }
             foreach ($crudas as $tipo => $habilitado) {
-                if (!in_array($tipo, AlertasConfigEndpoint::TIPOS_VALIDOS, true)) {
+                if (!in_array($tipo, AlmacenAlertas::TIPOS, true)) {
                     continue;
                 }
                 if (!is_bool($habilitado)) {

@@ -27,3 +27,16 @@ render_template() {
     fi
     printf '%s' "$content"
 }
+
+# render_to [-a] <destino> <plantilla> [NOMBRE=valor ...]: renderiza la plantilla y la escribe en <destino> con sudo
+# (con -a, la agrega al final). Primero renderiza y SOLO SI salio bien toca el destino: con
+# "render_template ... | sudo tee destino" (sin pipefail) un marcador sin valor dejaba el archivo vacio y el script seguia
+# como si nada. Falla con codigo 1 sin tocar el destino. El "x" final evita que $(...) se coma el salto de linea del final.
+render_to() {
+    local append=() out
+    if [ "$1" = "-a" ]; then append=(-a); shift; fi
+    local dest=$1
+    shift
+    out=$(render_template "$@" && echo x) || return 1
+    printf '%s' "${out%x}" | sudo tee "${append[@]}" "$dest" > /dev/null
+}

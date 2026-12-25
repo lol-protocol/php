@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
+use DateTimeImmutable;
+use App\Consulta\RangosDeFechas;
 use App\Nucleo\Database;
 
 /**
@@ -53,9 +55,15 @@ final class RangoDeEdadPantallaTest extends AltasTestCase
 
         $viejo = $this->get("page=cliente&id={$id}")['cuerpo'];
         self::assertStringContainsString('puede haber cambiado', $viejo);
-        self::assertStringContainsString('Rango de edad (calculado el ' . date('Y-m-d', strtotime('-2 years')) . ')', $viejo);
+        self::assertStringContainsString('Rango de edad (calculado el ' . RangosDeFechas::restarMeses(new DateTimeImmutable('today'), 24)->format('Y-m-d') . ')', $viejo);
 
         $db->exec("UPDATE clientes SET rango_de_edad_al = CURRENT_DATE - interval '11 months' WHERE id = {$id}");
         self::assertStringNotContainsString('puede haber cambiado', $this->get("page=cliente&id={$id}")['cuerpo'], 'de hace menos de un anio');
+
+        // Justo un anio no es "mas de un anio" (se comparaba contra la hora actual y avisaba en el aniversario); un dia mas, si.
+        $db->exec("UPDATE clientes SET rango_de_edad_al = CURRENT_DATE - interval '1 year' WHERE id = {$id}");
+        self::assertStringNotContainsString('puede haber cambiado', $this->get("page=cliente&id={$id}")['cuerpo'], 'justo un anio');
+        $db->exec("UPDATE clientes SET rango_de_edad_al = CURRENT_DATE - interval '1 year' - interval '1 day' WHERE id = {$id}");
+        self::assertStringContainsString('puede haber cambiado', $this->get("page=cliente&id={$id}")['cuerpo'], 'un anio y un dia');
     }
 }

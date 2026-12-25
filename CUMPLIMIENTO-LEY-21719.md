@@ -30,6 +30,7 @@
 - **A un visitante no se le muestra a nadie que pueda estar vivo.** Se oculta a
   quien nació hace menos de 110 años y no tiene defunción, y a quien el
   propietario marca como vivo (`url-routing/src/Support/Privacidad.php`).
+  **Tampoco a quien murió hace menos de 50 años.**
 - **Hay una salida para quien reclama**: el formulario `/r/{id}/`, una cola con
   historial que solo se agrega, y ocultamiento automático a las 24 horas
   ([`RECLAMOS.md`](RECLAMOS.md), [`url-routing/docs/ACCESO.md`](url-routing/docs/ACCESO.md));
@@ -82,7 +83,7 @@ publica; y hay 30 días corridos para responder y 2 días hábiles para un bloqu
 
 ## Decisiones de la persona a cargo (24 de diciembre de 2026)
 
-Sin abogado y con el texto de la ley leído en una copia (§7), la persona a cargo aprobó estas cinco.
+Sin abogado y con el texto de la ley leído en una copia (§7), la persona a cargo aprobó estas seis.
 **Decidido no es hecho:** la última columna dice qué falta.
 
 | Qué | Decisión | Qué falta |
@@ -91,6 +92,7 @@ Sin abogado y con el texto de la ley leído en una copia (§7), la persona a car
 | **Prueba de quien pide** | No se guardan documentos: solo se anota qué se vio | Nada en el formulario, que no la recibe; decirlo en las guías |
 | **Solicitud pendiente** | La persona sigue visible, pero se oculta si quien pide acredita quién es y pide un bloqueo temporal fundado, hasta que se resuelva (art. 11: 2 días hábiles para responder al bloqueo) | Hecho en el sitio (#1633): se pide con una casilla de `/q/{id}/` y lo aplica quien revisa, en `/x/`. Si se niega, hay que decir por qué y comunicarlo a la Agencia, a mano |
 | **Quién pide por una persona fallecida** | Un familiar hasta el segundo grado **o cualquier heredero** (art. 4) | Hecho (#1626) |
+| **Muertes recientes** ([`EVALUACION-DE-IMPACTO.md`](EVALUACION-DE-IMPACTO.md), opción B) | No se muestra a quien murió hace menos de **50 años**. La ley no fija un plazo | Hecho en el sitio (#1659) y en las guías telefónicas (#1664) |
 | **País del servidor** | **Chile**, para no hacer una transferencia internacional (arts. 27 y 28) | Elegir el proveedor. Comprobar también dónde quedan las copias |
 
 ---
@@ -169,7 +171,7 @@ privacidad. Cada fila se comprobó en el código.
 Nombre, dirección y teléfono de personas, de guías de hasta 1975
 ([`phone-directory/README.md`](phone-directory/README.md)). Un visitante solo ve lo
 de hace más de 92 años o lo de quien el propietario marca como fallecido con su
-comprobante. Las razones sociales que llevan un nombre de pila («Panadería Juan
+comprobante, si murió hace más de 50 años. Las razones sociales que llevan un nombre de pila («Panadería Juan
 Pérez») se ocultan igual que una persona (#233, resuelto); se escapa la empresa con
 solo el apellido y se oculta de más la que tiene una palabra que también es nombre.
 

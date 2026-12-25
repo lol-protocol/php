@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use App\Nucleo\Argumentos;
 use App\Acceso\ComprobadorDeAcceso;
 
 const USO = <<<'TEXTO'
@@ -32,24 +33,20 @@ Uso:
 
 TEXTO;
 
-$argumentos = array_slice($_SERVER['argv'] ?? [], 1);
-if (in_array('--ayuda', $argumentos, true)) {
-    echo USO;
-    exit(0);
-}
-if (count($argumentos) !== 1 || str_starts_with($argumentos[0], '--')) {
-    fwrite(STDERR, "Hay que pasar la dirección del panel, y nada más.\n\n" . USO);
+$direccion = Argumentos::oSalir(USO, conSuelto: true)[''] ?? null;
+if ($direccion === null) {
+    fwrite(STDERR, "Hay que pasar la dirección del panel.\n\n" . USO);
     exit(2);
 }
 
 try {
-    $informe = (new ComprobadorDeAcceso())->comprobar($argumentos[0]);
+    $informe = (new ComprobadorDeAcceso())->comprobar($direccion);
 } catch (InvalidArgumentException $e) {
     fwrite(STDERR, 'Error: ' . $e->getMessage() . "\n\n" . USO);
     exit(2);
 }
 
-printf("Comprobando %s sin enviar credenciales...\n", ComprobadorDeAcceso::normalizar($argumentos[0]));
+printf("Comprobando %s sin enviar credenciales...\n", ComprobadorDeAcceso::normalizar($direccion));
 foreach ($informe['pantallas'] as $pantalla) {
     printf(
         "  %-10s %-4s %s%s\n",

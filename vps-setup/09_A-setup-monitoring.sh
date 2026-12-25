@@ -29,14 +29,14 @@ sudo install -m 755 "$SRC" "$MONITOR_BIN"
 if [ -f "$MONITOR_CONF" ]; then
     echo "  Se conserva la configuracion existente: $MONITOR_CONF"
 else
-    render_template monitoring/vps-monitor.conf MONITOR_BIN="$MONITOR_BIN" PHP_FPM_SERVICE="$PHP_FPM_SERVICE" EMAIL_ARG="$EMAIL_ARG" WEBHOOK_URL_ARG="$WEBHOOK_URL_ARG" | sudo tee "$MONITOR_CONF" > /dev/null
+    render_to "$MONITOR_CONF" monitoring/vps-monitor.conf MONITOR_BIN="$MONITOR_BIN" PHP_FPM_SERVICE="$PHP_FPM_SERVICE" EMAIL_ARG="$EMAIL_ARG" WEBHOOK_URL_ARG="$WEBHOOK_URL_ARG"
     sudo chmod 600 "$MONITOR_CONF"
 fi
 
-render_template cron/vps-monitor MONITOR_BIN="$MONITOR_BIN" | sudo tee "$MONITOR_CRON" > /dev/null
+render_to "$MONITOR_CRON" cron/vps-monitor MONITOR_BIN="$MONITOR_BIN"
 sudo chmod 644 "$MONITOR_CRON"
 
-render_template logrotate/vps-monitor | sudo tee "$MONITOR_LOGROTATE" > /dev/null
+render_to "$MONITOR_LOGROTATE" logrotate/vps-monitor
 
 echo ""
 echo "✓ Monitoreo instalado (cada 15 min)"

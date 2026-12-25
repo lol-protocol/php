@@ -26,6 +26,7 @@ abstract class PruebaDelFormularioDeExclusion extends TestCase
     {
         foreach ([self::PERSONA, self::OTRA] as $id) {
             $db->execute('INSERT INTO personas (id, nombres, apellidos) VALUES (?, ?, ?)', [$id, 'Rosa', 'Excluible']);
+            Siembra::naceEn1850($db, $id);
         }
     }
 

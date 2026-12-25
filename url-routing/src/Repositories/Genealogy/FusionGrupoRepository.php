@@ -27,6 +27,7 @@ final class FusionGrupoRepository extends Repository
         return [
             'personas' => $this->contar('FROM personas WHERE grupo_id = ?', [$duplicado]),
             'alias' => $this->contar('FROM grupo_alias WHERE grupo_id = ?', [$duplicado]),
+            'pedidos_retiro' => $this->pedidosDe('grupo', $duplicado),
         ];
     }
 
@@ -38,14 +39,12 @@ final class FusionGrupoRepository extends Repository
 
             $this->completar('grupos', ['origen', 'descripcion'], $duplicado, $vigente);
             $this->reapuntar('personas', 'grupo_id', $duplicado, $vigente, fechar: true);
+            $this->reapuntarPedidos('grupo', $duplicado, $vigente);
             $this->dejarComoAlias('grupos', 'grupo_alias', 'grupo_id', $duplicado, $vigente);
         });
     }
 
-    /**
-     * Refuses a merge that makes no sense, or that would quietly undo a pedido de retiro: a page the owner hid
-     * or withdrew keeps answering 410 on its old id, so merging it away first would hide the decision.
-     */
+    /** Refuses a merge that makes no sense, or that would undo or lose a pedido de retiro (see sinPedidosDeRetiro()). */
     private function validar(int $duplicado, int $vigente): void
     {
         if ($duplicado === $vigente) {
@@ -57,12 +56,6 @@ final class FusionGrupoRepository extends Repository
             throw new \DomainException('Los dos grupos tienen que existir.');
         }
 
-        $retirados = $this->contar(
-            'FROM grupos g WHERE g.id IN (?, ?) AND ' . RetiroRepository::sqlRetirado('grupo', 'g.id'),
-            [$duplicado, $vigente]
-        );
-        if ($retirados > 0) {
-            throw new \DomainException('Uno de los dos tiene un pedido de retiro que lo oculta o lo retira: resuélvelo antes de fusionar.');
-        }
+        $this->sinPedidosDeRetiro('grupo', $duplicado, $vigente);
     }
 }

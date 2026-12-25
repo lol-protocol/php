@@ -35,7 +35,7 @@ Estado que usa el sitio:
 ## Probar
 
 ```bash
-php pruebas/ejecutar.php            # 190 pruebas: catálogo, dependencias, mínimos, estado, registros, usuarios, bloqueo, escenas y programados
+php pruebas/ejecutar.php            # 192 pruebas: catálogo, dependencias, mínimos, estado, registros, usuarios, bloqueo, escenas y programados
 php pruebas/panel.php               # 52 pruebas: el panel en vivo, con php -S
 php bin/generar.php --comprobar     # FUNCIONES.md al día
 ```
@@ -176,4 +176,4 @@ Las pruebas rechazan un catálogo con ids repetidos, con `:` en un id, con una d
 ## Convenciones
 
 - Documentación en español, como el resto del repo.
-- Sin dependencias externas: PHP 8.1 o más.
+- Sin dependencias externas: PHP 8.1 o más, con las extensiones estándar json y mbstring.

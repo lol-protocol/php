@@ -33,7 +33,7 @@ final class PagosController
         $pagina = Paginacion::pagina();
 
         $ingresosRepo = new IngresosYCobrosRepository();
-        $listado = (new PagoRepository())->listado($desde, $hasta, $cliente ?: null, $pagina);
+        $listado = (new PagoRepository())->listado($desde, $hasta, $cliente, $pagina);
 
         View::render('pagos/listado', $filtros + [
             'cliente' => $cliente,
@@ -63,7 +63,7 @@ final class PagosController
         Descarga::csv(
             CsvDePagos::NOMBRE,
             CsvDePagos::CABECERA,
-            CsvDePagos::filas((new PagoRepository())->exportar($desde, $hasta, $cliente ?: null))
+            CsvDePagos::filas((new PagoRepository())->exportar($desde, $hasta, $cliente))
         );
     }
 
@@ -71,35 +71,29 @@ final class PagosController
     {
         $clienteRepo = new ClienteRepository();
         $boletaRepo = new BoletaRepository();
-        $error = null;
-        $clienteId = (int) ($_GET['cliente_id'] ?? $_POST['cliente_id'] ?? 0);
+        $clienteId = Peticion::id('cliente_id');
         $clienteElegido = $clienteId > 0 ? $clienteRepo->porId($clienteId) : null;
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $token = EnvioUnico::tokenRecibido();
-            // Mismo formulario enviado otra vez (doble clic): el pago ya se
-            // registro. Sin esto se volvia a validar y a crear otro igual.
-            EnvioUnico::redirigirSiYaSeUso($token);
-
-            $fechaPago = (string) ($_POST['fecha_pago'] ?? '');
-            $metodo = (string) ($_POST['metodo'] ?? '');
-            $boletaId = (int) ($_POST['boleta_id'] ?? 0);
-            // La moneda del pago es la de su boleta, o la del pais del cliente si es un anticipo: de ella salen los
-            // decimales con que se lee el monto. (Se vuelve a leer la boleta bajo candado, mas abajo.)
-            $monedaDelPago = $boletaId > 0 ? ($boletaRepo->porId($boletaId)['moneda_codigo'] ?? null) : ($clienteElegido['moneda_codigo'] ?? null);
-            $monto = Peticion::monto('monto', $monedaDelPago !== null ? MonedaRepository::decimales($monedaDelPago) : 2);
-
+        $error = EnvioUnico::procesar(static function (?string $token) use ($boletaRepo, $clienteElegido, $clienteId): array {
             if ($token === null) {
-                $error = EnvioUnico::MENSAJE_SIN_TOKEN;
-            } else {
-                $resultado = RegistroDePago::registrar($token, $clienteElegido, $clienteId, $boletaId, $monto, $fechaPago, $metodo);
-
-                if (isset($resultado['redireccion'])) {
-                    Peticion::redirigir($resultado['redireccion']);
-                }
-                $error = $resultado['error'];
+                return ['error' => EnvioUnico::MENSAJE_SIN_TOKEN];
             }
-        }
+            $boletaId = Peticion::idOpcional('boleta_id');
+            // La moneda del pago es la de su boleta, o la del pais del cliente si es un anticipo: de ella salen los
+            // decimales con que se lee el monto. (Se vuelve a leer la boleta bajo candado, en la operacion.)
+            $moneda = $boletaId > 0 ? ($boletaRepo->porId($boletaId)['moneda_codigo'] ?? null) : ($clienteElegido['moneda_codigo'] ?? null);
+            $monto = Peticion::monto('monto', $moneda !== null ? MonedaRepository::decimales($moneda) : 2);
+
+            return RegistroDePago::registrar(
+                $token,
+                $clienteElegido,
+                $clienteId,
+                $boletaId,
+                $monto,
+                (string) ($_POST['fecha_pago'] ?? ''),
+                (string) ($_POST['metodo'] ?? '')
+            );
+        });
 
         View::render('pagos/alta', [
             'clientes' => $clienteRepo->paraSelector(),
