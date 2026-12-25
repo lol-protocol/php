@@ -37,3 +37,16 @@
 - ✅ Uzbekistán y Gabón (privacy-laws) · filas desde el texto de la ley (`lex.uz` y el Journal Officiel); varios artículos estaban mal citados.
 - ✅ Kirguistán (privacy-laws) · la Ley 58 de 2008 ya no rige: la fila pasa al Código Digital n.º 178, en vigor desde febrero de 2026.
 - ✅ Rama de datos de textos · la migración a `countries/cache/…` funcionó con la rama real.
+
+## Tercera pasada (2026-12-25)
+
+- ✅ C1 · `leyes-comunes/php/cache-texts/` · si la dirección de un PDF devuelve una página web, se omite y se avisa; antes se guardaba como si fuera la ley.
+- ✅ C2 · privacy-laws · 13 valores con solo una web comercial detrás bajan de `high` a `medium`.
+- ✅ C3 · Uzbekistán (privacy-laws) · la autoridad es la del art. 8 de la ley y las multas ya tienen fuente (`medium`).
+- ✅ C4 · Kosovo (copyright-laws) · el enlace ya no lleva a la ley derogada de 2011, sino a una nota sobre la de 2023; el texto sigue pendiente.
+- ✅ C5 · Trinidad y Tobago (privacy-laws) · la entrada en vigor cita el texto oficial de la ley (art. 1(2)).
+- ✅ C6 · Nueva Zelanda (privacy-laws) · el dato genético cita la página del código de salud y dice solo lo que consta.
+- ✅ C7 · `.github/workflows/laws-modules.yml` · las pruebas corren también en PHP 8.3 y 8.5.
+- ✅ D1 · `leyes-comunes/00-LEEME.md` · pasos de Windows al VPS. D2 · `00-CONTEXTO_IA.md` · el despliegue.
+- ✅ D3 · `leyes-comunes/despliegue/desplegar-vps.sh`, `.env.ejemplo` y su prueba, `leyes-comunes/desplegar-vps.test.js`.
+- ✅ D4 · `leyes-comunes/02-PENDIENTES.md` · al día.

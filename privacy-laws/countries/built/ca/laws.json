@@ -115,12 +115,12 @@
       },
       "jurisdiction": {
         "url": "https://clym.io/regulations/quebec-law-25",
-        "confidence": "high",
+        "confidence": "medium",
         "checked": "2026-10-16"
       },
       "enactment_date": {
         "url": "https://clym.io/regulations/quebec-law-25",
-        "confidence": "high",
+        "confidence": "medium",
         "checked": "2026-10-16"
       },
       "effective_date": {
@@ -155,7 +155,7 @@
       },
       "enforcement_authority": {
         "url": "https://clym.io/regulations/quebec-law-25",
-        "confidence": "high",
+        "confidence": "medium",
         "checked": "2026-10-16"
       },
       "penalties_range": {
@@ -355,7 +355,7 @@
       },
       "effective_date": {
         "url": "https://www.clym.io/regulations/british-columbia-personal-information-protection-act-bc-pipa",
-        "confidence": "high",
+        "confidence": "medium",
         "checked": "2026-10-16"
       },
       "scope": {

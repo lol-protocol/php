@@ -4,11 +4,12 @@ declare(strict_types=1);
 // What a response says about a page: a failure, a reason to skip it, or its text.
 
 /**
+ * @param string $url                    the address of the source, before any redirect
  * @param array<string, mixed> $response what fetchUrl returned
  * @param array<string, mixed> $options  parseOptions
  * @return array{failure: ?string, skip: ?string, text: string, title: string, notModified: bool}
  */
-function readPage(array $response, array $options, bool $reusable): array
+function readPage(string $url, array $response, array $options, bool $reusable): array
 {
     $page = ['failure' => null, 'skip' => null, 'text' => '', 'title' => '', 'notModified' => false];
     if (isset($response['blocked'])) {
@@ -19,6 +20,8 @@ function readPage(array $response, array $options, bool $reusable): array
         $page['notModified'] = true;
     } elseif ($response['status'] < 200 || $response['status'] >= 300) {
         $page['failure'] = 'HTTP ' . $response['status'];
+    } elseif (pdfAnsweredWithPage($url, $response)) {
+        $page['skip'] = 'the PDF address answered with a web page, not the document';
     } else {
         $extracted = extractText($response['body'], $response['headers']);
         if (is_string($extracted)) {
