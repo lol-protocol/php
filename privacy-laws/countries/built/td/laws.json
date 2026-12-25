@@ -41,7 +41,7 @@
       },
       "enactment_date": {
         "url": "https://www.consentstack.io/regulations/td-law007",
-        "confidence": "high",
+        "confidence": "medium",
         "checked": "2026-10-16"
       },
       "effective_date": {
@@ -56,7 +56,7 @@
       },
       "applies_to": {
         "url": "https://www.consentstack.io/regulations/td-law007",
-        "confidence": "high",
+        "confidence": "medium",
         "checked": "2026-11-13"
       },
       "key_requirements": {
@@ -71,7 +71,7 @@
       },
       "retention_period": {
         "url": "https://www.consentstack.io/regulations/td-law007",
-        "confidence": "high",
+        "confidence": "medium",
         "checked": "2026-11-13"
       },
       "enforcement_authority": {

@@ -12,8 +12,8 @@
     "key_requirements": "Consent or another listed ground (Art. 18); written consent for special data (Art. 21); biometric, genetic and telecom-user data stored in Uzbekistan (Art. 27-1) in registered databases (Art. 20); written notice within three days of transfer to a third party (Art. 23)",
     "data_categories": "Personal data; special data: racial or social origin, political, religious or ideological beliefs, party and union membership, physical or mental health, private life, criminal record (Art. 25); biometric and genetic data (Art. 26)",
     "retention_period": "Until the purposes of collection and processing are achieved (Art. 10); destroyed then, or when consent is withdrawn, its term expires or a court so orders (Art. 17)",
-    "enforcement_authority": "Personalization Agency under the Ministry of Justice",
-    "penalties_range": "Administrative fines up to 50 base values; criminal liability for repeat offences",
+    "enforcement_authority": "State Personalization Center under the Cabinet of Ministers (Art. 8)",
+    "penalties_range": "Administrative fines of 7 base calculation units for individuals and 50 for officials, 50 to 100 if artificial intelligence is involved (Code of Administrative Liability, Art. 46-2); after an administrative penalty, criminal fines of 100 to 200 units and, in aggravated cases, up to three years in prison (Criminal Code, Art. 141-2)",
     "exemptions": "Personal and household use; National Archive and other archival documents; state secrets, defence and national security; operational-search, intelligence, crime-fighting and anti-money-laundering work (Art. 3)",
     "deceased_data": "Covered: after death the heirs give written consent to processing, unless the person had given it in life; the same for people declared dead or missing by a court (Art. 21)",
     "research_exemption": "Processing for statistical or other research is allowed without consent if the data are anonymised (Arts. 16 and 18); no notice needed when data are passed on for historical, statistical, sociological or scientific purposes (Art. 23); archival documents are outside the law (Art. 3)",
@@ -22,7 +22,7 @@
     "language": "English",
     "frameworks": "",
     "frameworks_not": "GDPR/EU-Adequacy/CoE-108",
-    "notes": "Read in the Russian text on lex.uz, with amendments to 11 September 2026; lex.uz marks the recent ones as unofficial translation (the Uzbek text is the official one). Art. 8 names the State Personalization Center; gov.uz names the Agency under the Ministry of Justice. Fines are set in other laws (Art. 33) and were not checked. Localization narrowed by Law ZRU-1125 of 26 March 2026; adequacy list of 49 countries set Jul 2026. Another regime may apply in territories with a special legal status (Art. 3, since 25 July 2026).",
+    "notes": "Read in the Russian text on lex.uz, with amendments to 11 September 2026; lex.uz marks the recent ones as unofficial translation (the Uzbek text is the official one). Art. 8 names the State Personalization Center; gov.uz names the Agency under the Ministry of Justice. Fines are set in other laws (Art. 33); the amounts come from a law-firm guide, not from the codes. Localization narrowed by Law ZRU-1125 of 26 March 2026; adequacy list of 49 countries set Jul 2026. Another regime may apply in territories with a special legal status (Art. 3, since 25 July 2026).",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
@@ -35,9 +35,9 @@
         "checked": "2026-12-25"
       },
       "enforcement_authority": {
-        "url": "https://gov.uz/en/dpm",
-        "confidence": "medium",
-        "checked": "2026-10-15"
+        "url": "https://lex.uz/en/docs/4396428",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "research_exemption": {
         "url": "https://lex.uz/en/docs/4396428",
@@ -98,9 +98,32 @@
         "url": "https://lex.uz/en/docs/4396428",
         "confidence": "high",
         "checked": "2026-12-25"
+      },
+      "penalties_range": {
+        "url": "https://tax-legal.uz/en/personal-data-protection-localization/",
+        "confidence": "medium",
+        "checked": "2026-12-25"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-25",
+        "field": "notes",
+        "from": "Read in the Russian text on lex.uz, with amendments to 11 September 2026; lex.uz marks the recent ones as unofficial translation (the Uzbek text is the official one). Art. 8 names the State Personalization Center; gov.uz names the Agency under the Ministry of Justice. Fines are set in other laws (Art. 33) and were not checked. Localization narrowed by Law ZRU-1125 of 26 March 2026; adequacy list of 49 countries set Jul 2026. Another regime may apply in territories with a special legal status (Art. 3, since 25 July 2026).",
+        "to": "Read in the Russian text on lex.uz, with amendments to 11 September 2026; lex.uz marks the recent ones as unofficial translation (the Uzbek text is the official one). Art. 8 names the State Personalization Center; gov.uz names the Agency under the Ministry of Justice. Fines are set in other laws (Art. 33); the amounts come from a law-firm guide, not from the codes. Localization narrowed by Law ZRU-1125 of 26 March 2026; adequacy list of 49 countries set Jul 2026. Another regime may apply in territories with a special legal status (Art. 3, since 25 July 2026)."
+      },
+      {
+        "date": "2026-12-25",
+        "field": "penalties_range",
+        "from": "Administrative fines up to 50 base values; criminal liability for repeat offences",
+        "to": "Administrative fines of 7 base calculation units for individuals and 50 for officials, 50 to 100 if artificial intelligence is involved (Code of Administrative Liability, Art. 46-2); after an administrative penalty, criminal fines of 100 to 200 units and, in aggravated cases, up to three years in prison (Criminal Code, Art. 141-2)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "enforcement_authority",
+        "from": "Personalization Agency under the Ministry of Justice",
+        "to": "State Personalization Center under the Cabinet of Ministers (Art. 8)"
+      },
       {
         "date": "2026-12-25",
         "field": "notes",
