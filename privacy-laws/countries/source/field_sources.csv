@@ -508,18 +508,21 @@ KE,,effective_date,76550efb8d,high,2026-10-14
 KE,,enforcement_authority,b12a5ed8f2,high,2026-10-14
 KE,,research_exemption,55e2840ae7,high,2026-10-18
 KE,,genetic_data,1205e11ce8,high,2026-10-18
-KG,,deceased_data,cea070bd45,medium,2026-10-17
-KG,,genetic_data,c99a52a447,medium,2026-11-14
-KG,Law No. 58 of 14 April 2008 on Personal Information,law_name,3235a935a5,medium,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,jurisdiction,3235a935a5,medium,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,enactment_date,3235a935a5,high,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,effective_date,3235a935a5,medium,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,scope,3235a935a5,medium,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,applies_to,3235a935a5,medium,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,key_requirements,3235a935a5,medium,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,data_categories,3235a935a5,medium,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,enforcement_authority,3235a935a5,medium,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,penalties_range,3235a935a5,medium,2026-11-14
+KG,,deceased_data,3252386fb3,high,2026-12-25
+KG,,genetic_data,3252386fb3,high,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),law_name,4108bcd2b8,medium,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),jurisdiction,4108bcd2b8,medium,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),enactment_date,9c127a6de0,medium,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),effective_date,e3b04711a4,medium,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),scope,3252386fb3,high,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),applies_to,3252386fb3,high,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),key_requirements,3252386fb3,high,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),data_categories,3252386fb3,high,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),enforcement_authority,4108bcd2b8,medium,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),penalties_range,adc6418318,medium,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),retention_period,3252386fb3,high,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),exemptions,3252386fb3,high,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),research_exemption,3252386fb3,high,2026-12-25
 KM,Law No. 21-012/AU of 29 June 2021 on the Protection of Personal Data,law_name,180c0b669f,medium,2026-10-25
 KM,Law No. 21-012/AU of 29 June 2021 on the Protection of Personal Data,jurisdiction,180c0b669f,medium,2026-10-25
 KM,Law No. 21-012/AU of 29 June 2021 on the Protection of Personal Data,enactment_date,43417c983f,medium,2026-10-25

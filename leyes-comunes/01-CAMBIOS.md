@@ -34,3 +34,6 @@
 - ✅ Mónaco (copyright-laws) · la fila sale de la Ley 491 en Legimonaco y anuncia la Ley 1.604, en vigor desde el 2028-01-01.
 - ✅ Kuwait y Malawi (copyright-laws) · se quita la multa de 100.000 KD (era de la ley de 2016, derogada) y lo que ninguna fuente abierta respaldaba.
 - ✅ 4 `.gitkeep` más, a `_Garbage/`.
+- ✅ Uzbekistán y Gabón (privacy-laws) · filas desde el texto de la ley (`lex.uz` y el Journal Officiel); varios artículos estaban mal citados.
+- ✅ Kirguistán (privacy-laws) · la Ley 58 de 2008 ya no rige: la fila pasa al Código Digital n.º 178, en vigor desde febrero de 2026.
+- ✅ Rama de datos de textos · la migración a `countries/cache/…` funcionó con la rama real.
