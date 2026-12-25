@@ -7,7 +7,7 @@ Dónde estaban el Sol, la Luna y los siete planetas (de Mercurio a Neptuno) en u
 - **Aproximado, con error de menos de 1°** entre 3000 a. C. y 3000 d. C. (la tabla de abajo da el error real, medido).
 - **El calendario lo elige quien la usa, en cada fecha:** juliano o gregoriano, con conversión entre los dos, y con la opción de «el año empezaba el 25 de marzo» (estilo antiguo) para los documentos ingleses de antes de 1752.
 - **Avisa cuando un signo es dudoso:** si un astro está más cerca del límite de su signo que la incertidumbre del cálculo, lo marca (`dudoso`) y dice qué signo hay al otro lado.
-- **Dice qué hay alrededor de la fecha:** qué planetas retroceden (retrógrados), las lunas nuevas y llenas más cercanas, los solsticios y equinoccios del año y los ángulos entre astros, solo como geometría.
+- **Dice qué hay alrededor de la fecha:** qué planetas retroceden (retrógrados), las lunas nuevas y llenas más cercanas, los eclipses de Sol y de Luna más cercanos (en algún lugar del mundo, no desde dónde se vieron), los solsticios y equinoccios del año y los ángulos entre astros, solo como geometría.
 - **Salida y puesta del Sol**, si se escriben las coordenadas del lugar. Solo en JavaScript: el lugar tampoco sale del navegador.
 - **Enlaza con [`astros-3d/`](../astros-3d/README.md).** El nombre de cada astro abre su ficha en 3D en otra pestaña. De esa carpeta salen también los **nombres en 30 idiomas** del selector «Nombres en» (Wikidata, CC0; ninguna persona nativa los ha revisado); si no está al lado, el selector no aparece y los nombres quedan en español. El enlace no lleva la fecha, y es relativo: las dos carpetas van una al lado de la otra, en el disco y en el servidor.
 - **La fecha no sale del navegador.** El cálculo en JavaScript corre en la máquina de quien lo abre, sin red y sin guardar nada, así que sirve también para personas vivas.
@@ -24,20 +24,20 @@ efemerides/
 ├── index.html, css/pagina.css   la página de demostración (solo marcado y estilos)
 ├── datos/
 │   ├── estatico/                lo que se edita o se captura: modelo.json (la fuente de verdad), adopcion-gregoriano.json, referencia-horizons.json,
-│   │                            referencia-sucesos.json y referencia-salidas.json
+│   │                            referencia-sucesos.json, referencia-salidas.json y referencia-eclipses.json
 │   └── generado/                lo que escribe herramientas/generar.js: modelo.js y adopcion.js (las copias para el navegador) y vectores.json
 ├── js/
 │   ├── efemerides.js            la fachada del cálculo (el objeto Efemerides)
 │   ├── nucleo/                  el cálculo, un módulo por tema: constantes, calendario, tiempo, planetas, luna, zodiaco,
 │   │                            estilo-antiguo, posiciones, posiciones-de-una-fecha, movimiento, lunas-cercanas, estaciones,
-│   │                            busqueda, angulos y salida-puesta
+│   │                            busqueda, angulos, eclipses y salida-puesta
 │   ├── pagina.js, pagina/       la lógica de la página sin DOM (leer, validar, calcular, redactar)
 │   └── interfaz.js, interfaz/   lo único que toca el DOM
 ├── php/src/                     el port a PHP: Efemerides.php (fachada) y Nucleo/ (una clase por módulo de js/nucleo/)
 ├── php/pruebas/                 las pruebas del port: ejecutar.php, ayudas.php y casos/
 ├── despliegue/                  desplegar-vps.sh: publica esta página y astros-3d/ por SSH (simula sin --aplicar)
 ├── herramientas/                generar.js (con generar/), horizontes.py, sucesos-horizons.py,
-│                                salidas-horizons.py (con consulta_horizons.py) y tablas-jpl.py
+│                                salidas-horizons.py (con consulta_horizons.py), eclipses-nasa.py y tablas-jpl.py
 └── pruebas/                     js/ (node --test), navegador/ (Chromium) y herramientas/ (Python)
 ```
 
@@ -84,6 +84,7 @@ Lo que rodea a la fecha se pide con un día juliano en UT (`p.jd`) o con un año
 const jd = E.diaJuliano(2024, 8, 15.5, 'gregoriano');           // el mediodía UT
 E.movimientos(jd).mercurio;                                     // { velocidad: -0.7…, estado: 'retrogrado' }  (o 'directo' o 'estacionario')
 E.lunasCercanas(jd).llena.siguiente;                            // { jd: 2460542.2…, margen_horas: 0.13… }
+E.eclipsesCercanos(jd).sol.anterior;                            // { astro: 'sol', clase: 'total', jd: 2460409.2…, gamma: 0.34…, magnitud: null, … }
 E.estacionesDelAnio(2024, 'gregoriano')[0];                     // { id: 'equinoccio_marzo', jd: 2460389.6…, margen_horas: 0.75… }
 E.angulosEntreAstros(E.longitudes(jd), 5)[0];                   // { astros: ['sol', 'luna'], angulo: 'trigono', separacion: 123.6…, diferencia: 3.6… }
 
@@ -191,9 +192,16 @@ La CI corre todo: JS en Node 22, el script de las tablas, la página en Chromium
 - `python3 -I herramientas/horizontes.py` rehace la referencia de Horizons (`datos/estatico/referencia-horizons.json`): las mismas 157 fechas (salen de una semilla fija), leídas como TT y como UT.
 - `python3 -I herramientas/sucesos-horizons.py` rehace `datos/estatico/referencia-sucesos.json` (cambios de sentido, lunas y estaciones).
 - `python3 -I herramientas/salidas-horizons.py` rehace `datos/estatico/referencia-salidas.json` (la salida y la puesta del Sol en lugares de coordenadas redondas).
+- `python3 -I herramientas/eclipses-nasa.py` rehace `datos/estatico/referencia-eclipses.json` (los eclipses de cinco siglos de los catálogos de la NASA).
 - `python3 -I herramientas/tablas-jpl.py [--comprobar]` saca las Tablas 1, 2a y 2b de la página del JPL y reescribe `tabla1` y `tabla2` de `datos/estatico/modelo.json` sin tocar lo demás; con `--comprobar` solo dice si coinciden (sale con 1 si no). Después, `node herramientas/generar.js`. La CI lo prueba sin red, con una página armada desde el propio modelo (`pruebas/herramientas/test_tablas_jpl.py`).
 
 La página (`index.html`) se prueba en Chromium con Playwright y axe-core (`pruebas/navegador/pagina.js`, con un escenario por archivo en `escenarios/`): que calcule, que aparezca la casilla del estilo antiguo solo cuando toca, los avisos de cúspide, los mensajes de error, que no haga ninguna petición ni guarde nada (ni `localStorage`, ni cookies), que la consola quede limpia, y cero violaciones de axe-core en claro y oscuro, a 1200 y a 320 px, sin desborde.
+
+## Eclipses
+
+`eclipsesCercanos(jd)` da el eclipse de Sol y el de Luna anteriores y siguientes, con el método del capítulo 54 de *Astronomical Algorithms* de Meeus (en JS y en PHP). Cada uno trae la clase (Sol: total, anular, híbrido o parcial; Luna: total, parcial o penumbral), el instante del máximo, `gamma` y la magnitud (en los de Sol, solo si es parcial). **No dice desde dónde se vio.**
+
+Contra los catálogos de la NASA (*Eclipse predictions by Fred Espenak, NASA's GSFC*), los 2389 eclipses de cinco siglos (-999 a -900, 1 a 100, 1001 a 1100, 2001 a 2100 y 2901 a 3000): faltan 2, penumbrales que apenas rozan; 7 salen de otra clase, todos al límite entre dos; el máximo en tiempo terrestre difiere menos de 4 minutos y `gamma`, menos de 0,01. En tiempo universal pesa además ΔT: hasta unos 11 minutos hacia el año 1000. `margen_horas` crece con la distancia a hoy.
 
 ## Decisiones
 
