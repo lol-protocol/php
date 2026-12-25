@@ -34,6 +34,7 @@ def _errores_de_version_y_revision(datos):
         if estado.get("estado") not in ESTADOS_DE_REVISION:
             errores.append(f"revision/{codigo}: estado tiene que ser uno de {ESTADOS_DE_REVISION}")
         elif estado["estado"] == "revisado":
+            errores += _errores_de_campos(f"revision/{codigo}", estado, ("estado", "por", "fecha"))
             if not str(estado.get("por", "")).strip() or not _fecha_iso_valida(estado.get("fecha")):
                 errores.append(f"revision/{codigo}: un idioma revisado necesita «por» (quién) y «fecha» (AAAA-MM-DD)")
         elif set(estado) != {"estado"}:

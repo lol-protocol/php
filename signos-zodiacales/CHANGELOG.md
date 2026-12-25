@@ -4,6 +4,13 @@ Los cambios de `datos/` y de lo que se calcula con ellos, de lo más reciente a 
 
 Versionado semántico: la **mayor** cambia si se rompe el esquema de `datos/signos.json` o lo que devuelven las consultas; la **menor** cuando se agregan datos, campos o funciones; la **parche** cuando se corrige un texto, una fecha o una figura sin cambiar la forma.
 
+## [1.4.7] - 2026-12-25
+
+### Corregido
+- En el port a PHP, `longitudDeLaLuna()` y `nakshatraDeInstante()` descartaban las fracciones de segundo, y en el segundo exacto en que la Luna cambia de nakshatra daban el anterior. Ahora coinciden con Python, y `datos/vectores.json` trae un instante que lo comprueba.
+- `despliegue/desplegar-vps.sh` ya no sube las copias de `.env` (`.env.bak`, `.env~`…), que llevan los datos del servidor.
+- `generar.py` avisa si a un idioma `revisado` le sobran campos, y el índice de las fichas admite un «|» en el nombre de quien revisó.
+
 ## [1.4.6] - 2026-12-25
 
 ### Corregido
