@@ -1,0 +1,60 @@
+/* The results section: heading, tools, news of recent changes and change lists. */
+.results-section {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.results-header h2 {
+  margin: 0;
+}
+
+.results-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+#resultCount {
+  font-weight: 600;
+  color: var(--color-primary);
+  font-size: var(--font-size-lg);
+}
+
+.results-summary {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.history {
+  margin: 0;
+  padding-left: var(--spacing-lg);
+  font-size: var(--font-size-sm);
+}
+
+.history li + li {
+  margin-top: var(--spacing-xs);
+}
+
+.news-section {
+  margin: var(--spacing-lg) 0;
+}
+
+.news-section summary {
+  cursor: pointer;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+.export-extra {
+  font-size: var(--font-size-sm);
+  margin-right: var(--spacing-sm);
+}
