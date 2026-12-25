@@ -15,8 +15,8 @@ de datos: son archivos estáticos. Lo que ves en el navegador es todo lo que hay
 Como es estática, basta con servir la carpeta con cualquier servidor web. El script
 `despliegue/desplegar-vps.sh` copia la carpeta a un destino que tú le indiques.
 
-⚠️ Esta galería todavía no tiene entrada en `vps-setup/` (está pendiente): el script de abajo es
-genérico y sirve para cualquier destino, pero la ruta real en tu servidor la tienes que decidir tú.
+🌐 Si tu servidor se montó con `vps-setup/`, basta con `./remote-run.sh 05_B-deploy-paginas-astros.sh tudominio.com`:
+la galería queda en `/web-animations/`. En cualquier otro servidor, usa el script de abajo; la ruta la decides tú.
 
 Datos que **no tengo** y debes poner tú:
 
