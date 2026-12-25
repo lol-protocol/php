@@ -1,5 +1,8 @@
 archivo	emoji	que_es	lenguaje	version_probada	version_minima_detectada	lineas	loc	bytes	definiciones	lineas_de_comentario	tiene_comentarios	datos_en_duro	contiene_emojis	generado	se_edita_a_mano	calidad	nota_de_calidad
 .gitignore	⚙️	El catálogo completo es salida del generador y se publica como artefacto de CI	Texto	—	—	10	4	389	—	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+00-CONTEXTO_IA.md	📖	🤖 Contexto para otra IA: `marcalibros_b/`	Markdown	—	—	24	19	1461	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
+00-LEEME.md	📖	🔖 marcalibros_b · guía rápida	Markdown	—	—	24	18	1238	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
+02-PENDIENTES.md	📖	📌 Pendientes de `marcalibros_b/`	Markdown	—	—	17	13	1132	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
 CLAUDE.md	📖	Marcalibros	Markdown	—	—	18	16	3676	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
 README.md	📖	Marcalibros — Identidad de marca para Plataforma POS	Markdown	—	—	45	34	4800	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
 _Garbage/README.md	📖	_Garbage	Markdown	—	—	19	16	2104	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
