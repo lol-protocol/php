@@ -1,7 +1,7 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 00-CONTEXTO_IA.md	Contexto para otra IA: siluetas-ancestrales	35	29	Markdown			no	no		n/a	📄
 00-LEEME.md	👤 siluetas-ancestrales · guía corta (Windows → VPS)	23	19	Markdown			no	no	👤🪟🖼️🏞🚀🧰📝👀✅🌐⚠🔐🛠📚	n/a	📄🔣
-01-CAMBIOS.md	📝 Cambios del pulido (2026-12-23)	52	43	Markdown			no	no	📝✅🧪🔁♻️✏📐💪✋🙋🩹🐛🧩🌐🗂	n/a	📄🔣
+01-CAMBIOS.md	📝 Cambios del pulido (2026-12-23)	56	45	Markdown			no	no	📝✅🧪🔁♻️✏📐💪✋🙋🩹🐛🧩🌐🗂👗	n/a	📄🔣
 02-PENDIENTES.md	Pendientes de siluetas-ancestrales	12	9	Markdown			no	no		n/a	📄
 README.md	Guía del proyecto: uso, opciones de la API, catálogo, colores, cobertura por país y cómo se prueba	340	250	Markdown			no	no	🟢🟡🔴	n/a	📄🔣
 bin/argumentos.js	Lectura de argumentos que comparten los programas de bin/. Una opción mal escrita, repetida o sin su valor es un error, no se ignora.	47	36	JavaScript	Node >=22	100	sí	no		sí	💬🧪
@@ -16,12 +16,13 @@ datos/catalogo/atuendos/ampliacion.js	Atuendos de la ampliación. Misma forma qu
 datos/catalogo/atuendos/base.js	Atuendos base: Egipto, Mesopotamia, el mundo clásico, la Edad Media y los pueblos de América, Asia y África.	154	128	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 datos/catalogo/atuendos/cobertura.js	Ropa de trabajo y de diario (1700–1960) de los pueblos de `etnias-cobertura.js`, más el hombre maya posterior al	29	24	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 datos/catalogo/atuendos/epocas.js	Atuendos de épocas que le faltaban a pueblos que ya tenían trajes de los siglos XIX y XX (bávaros, estadounidenses,	17	11	JavaScript	Node >=22	65	sí	no		no	💬📏
-datos/catalogo/atuendos/index.js	Atuendos completos: una combinación de prendas del catálogo (prendas/base.js) típica de una región, una época,	31	24	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+datos/catalogo/atuendos/index.js	Atuendos completos: una combinación de prendas del catálogo (prendas/base.js) típica de una región, una época,	33	26	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 datos/catalogo/atuendos/infantiles.js	Atuendos de niños y niñas (hasta 12 años) de las regiones y épocas más usadas. Sin ellos un niño se vestía como un adulto	108	102	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 datos/catalogo/atuendos/mayores.js	Atuendos de personas mayores (65 años o más). Para quien tiene esa edad, `buscarAtuendos` prefiere estos si la región	112	104	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 datos/catalogo/atuendos/moda.js	Atuendos que usan los tipos de ropa nuevos (tirantes, halter, sirena, trapecio, capuchas, pieles, pantalones y faldas	66	57	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 datos/catalogo/atuendos/pueblos.js	Atuendos de los pueblos de etnias-pueblos.js (un hombre y una mujer de cada uno). Todos con confianza baja y nota: son	35	30	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 datos/catalogo/atuendos/regiones.js	Regiones de los atuendos: id → nombre para mostrar.	14	12	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+datos/catalogo/atuendos/segundos-trajes.js	Segundo traje de mujer y de hombre (pesca, fiesta, islas) de pueblos que solo tenían uno.	19	14	JavaScript	Node >=22	65	sí	no		no	💬📏
 datos/catalogo/atuendos/siglo20.js	Atuendos de 1850 a 1980 (la ropa de abuelos y bisabuelos) y variantes históricas de oficios. Misma forma que	133	118	JavaScript	Node >=22	55	sí	no		no	💬📏
 datos/catalogo/colores/distribucion.js	Catálogo de colores por prenda, con la probabilidad de cada color.	106	69	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 datos/catalogo/colores/perfiles.js	Perfiles de color de las prendas: qué colores (con qué pesos) puede tener cada prenda en cada papel.	198	181	JavaScript	Node >=22	65	sí	sí		sí	💬🗃️🧪📏
@@ -44,7 +45,7 @@ datos/paises-regiones.json	Mapa aproximado país → regiones y etnias del catá
 despliegue/.env.ejemplo	Copia este archivo como despliegue/.env y completa los valores. NO subas el .env a git.	6	6	Otro			no	no		n/a	📄
 despliegue/.gitignore	Deja fuera de git el .env con los datos del VPS	1	1	Otro			no	no		n/a	📄
 despliegue/desplegar-vps.sh	Copia la galería de siluetas-ancestrales (páginas estáticas) a un VPS Ubuntu.	52	33	Shell	bash	100	sí	no		sí	💬🧪
-dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7383	5938	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7411	5959	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 docs/agregar-datos.md	Cómo agregar atuendos, etnias y prendas al catálogo	98	76	Markdown			no	no		n/a	📄
 docs/vista-lateral.md	Plan (sin implementar) para dibujar la vista lateral	66	48	Markdown			no	no		n/a	📄
 ejemplos/abuelo-gaucho.svg	Gaucho. Hombre de 74 años; Gaucho (Río de la Plata, 1750 a 1950).	1	1	SVG			no	no		n/a	📄

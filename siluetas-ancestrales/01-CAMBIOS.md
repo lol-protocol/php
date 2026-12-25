@@ -50,3 +50,7 @@
 ## 🗂️ Pruebas por tema (2026-12-25)
 
 - 🧪 `pruebas/` se reparte en `catalogo/`, `generador/`, `figura/`, `dibujo/` y `entrega/`; se corren con `node --test 'pruebas/**/*.test.js'`.
+
+## 👗 Segundos trajes (2026-12-25)
+
+- 👗 Ocho atuendos más para irlandeses, neerlandeses, escandinavos y griegos (`datos/catalogo/atuendos/segundos-trajes.js`): pesca, fiesta e islas. Confianza baja y sin fuente.
