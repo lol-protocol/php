@@ -17,6 +17,9 @@ en 33 idiomas. **Propone** una decisión; los casos `review` los resuelve una pe
 - `src/Chat/ChatLineReviewer.php`: textos libres (`create()`, `review()`). Los temas están en `config/chat-topics/`, y los de
 	biografías en `config/bio-topics/`.
 - `src/Chat/Inflection/`: plurales y casos. Una clase por idioma en `Languages/` y los ayudantes en `Support/`.
+- `src/Dictionary/TermNormalizer.php`: de un término a su clave de búsqueda. `all()` normaliza un diccionario de una vez, y
+	`remembering()` evita repetir trabajo dentro de un mensaje (al terminar lo olvida: ningún texto queda en memoria).
+- `src/Normalization/PlainNative.php`: atajo para el ruso, el ucraniano, el búlgaro y el griego corrientes, solo en esos idiomas.
 - `src/Http/ModerationEndpoint.php`: la lógica del endpoint, sin superglobales. `public/moderar.php` es quien la publica.
 - `src/Loader.php`: carga la librería sin Composer. Así la usan `url-routing/` y `sistema-nuevo/`.
 - `config/languages/`: un diccionario por idioma. `config/messages/`: los textos que ve la persona.
@@ -46,6 +49,6 @@ pruebas corren también cuando cambia esta carpeta.
 - En las sesiones en la nube, antes del primer `composer install`: `php .claude/scripts/composer-desde-git.php
 	defamatory-content-review`, desde la raíz del repo.
 - El límite de peticiones guarda su cuenta en el directorio temporal; en un servidor compartido hay que definir
-	`MODERAR_LIMITES_DIR`.
+	`MODERAR_LIMITES_DIR`. PHP-FPM no hereda las variables del sistema: van en nginx con `fastcgi_param` (ver el README).
 
 Lo que falta está en [`02-PENDIENTES.md`](02-PENDIENTES.md) y la historia de cambios en [`CHANGELOG.md`](CHANGELOG.md).
