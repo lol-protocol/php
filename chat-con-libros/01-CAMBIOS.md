@@ -221,3 +221,6 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 - ➕ `src/Libros/Pdf.php`, `PaginasDePdf.php` y `ParrafosDePdf.php` · lee `.pdf` en la terminal, la web y las colecciones con el programa `pdftotext`, si está instalado: deduce párrafos y capítulos por la posición y el alto de las líneas. Si falta, o el PDF está escaneado o tiene contraseña, dice qué hacer.
 - 🧩 `src/Libros/DocumentoATexto.php` · título, autor, portada y capítulos, en un solo sitio para Word y PDF (fuera de `Docx`).
 - ✅ `pruebas/secciones/25-pdf.php` y `PruebasTerminal.java`; la CI instala `poppler-utils`.
+
+## Contexto al día
+- ✅ C5 · `00-CONTEXTO_IA.md` · la CI corre también PHP 8.5.
