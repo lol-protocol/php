@@ -78,3 +78,10 @@ Todo es de la carpeta `interruptores/`.
 ## 🧪 PHP 8.5
 
 - La CI prueba también PHP 8.5, el que probablemente traiga Ubuntu 26.04. Era el pendiente 5.
+
+## ♻️ Pruebas sin repetición (25-dic-2026)
+
+- `pruebas/ayudas.php`: `comprobar()` y la carpeta temporal, que cada suite tenía copiados.
+- `pruebas/panel/ayudas.php`: `entrar()`, `verPanel()`, `actuar()` (enviar y ver el panel después) y `guardado()` (el valor en `estado.json`).
+- `seNiega()` en `pruebas/ejecutar.php`: un cambio que se rechaza por una dependencia.
+- Son las mismas 244 comprobaciones, en el mismo orden.

@@ -16,7 +16,9 @@ final class SupresionBorradorRepositoryTest extends PruebaDeSupresionRepository
     #[DataProvider('drivers')]
     public function testTheDraftOfAVisiblePersonaNamesHerAndCountsTheRest(string $driver): void
     {
-        $texto = (new SupresionRepository($this->mundo($driver)))->resumenLegible(self::CONYUGE);
+        $db = $this->mundo($driver);
+        Siembra::enArbolPublico($db, self::CONYUGE);
+        $texto = (new SupresionRepository($db))->resumenLegible(self::CONYUGE);
 
         $this->assertStringContainsString('Quien visita el sitio la ve completa, con tu nombre y tus datos: Cónyuge Prueba.', $texto);
         $this->assertStringContainsString('Apareces en 1 suceso (matrimonio: 1).', $texto);

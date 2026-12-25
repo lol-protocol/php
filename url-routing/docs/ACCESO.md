@@ -81,12 +81,17 @@ Cómo está hecho: `Privacidad` entrega **expresiones de tabla** (`personas()`, 
 
 **Un árbol nuevo es privado** (migración `023_colecciones_privadas.sql`): quien lo guarda sin decir nada en `publica`, como una importación, no lo publica. Se publica, o se vuelve a hacer privado, en su página de edición (`/{id}/2/`), que dice antes cuántas de sus personas ve hoy un visitante. Los árboles que ya existían al aplicar la migración quedan como estaban.
 
-Una colección privada oculta **la colección** (su página, su árbol y su GEDCOM). Para que además no se pueda llegar a sus personas por su id, por la búsqueda o por una página de lugar, apellido o suceso, una persona es **privada** cuando:
+Una colección privada oculta **la colección** (su página, su árbol y su GEDCOM). Para que además no se pueda llegar a sus personas por su id, por la búsqueda o por una página de lugar, apellido o suceso, una persona es **privada** cuando **no está en ninguna colección pública** (`colecciones.publica`): solo en privadas, o en ninguna.
 
-- está en **al menos una** colección, **y**
-- **ninguna** de sus colecciones es pública (`colecciones.publica`).
+Basta una colección pública para que la persona se vea: lo que alguien decidió publicar no se oculta porque otra persona lo haya guardado también en un borrador. Una persona que **no está en ninguna** colección también es privada: nadie ha decidido publicarla (hasta diciembre de 2026 se veía). Así, una importación que se olvide del árbol no publica a nadie.
 
-Basta una colección pública para que la persona se vea: lo que alguien decidió publicar no se oculta porque otra persona lo haya guardado también en un borrador. Una persona que **no está en ninguna** colección no es privada: nada dice que pertenezca a alguien. ⚠️ Una importación que guarde personas sin ponerlas en un árbol las publica, con las demás reglas de esta página.
+`/0/1/` («Mis colecciones») le dice al propietario cuántas hay sueltas. Todavía no hay una pantalla para ponerlas en un árbol; con SQL:
+
+```sql
+INSERT INTO coleccion_personas (coleccion_id, persona_id)
+SELECT 1234567, p.id FROM personas p  -- 1234567: el número del árbol
+ WHERE NOT EXISTS (SELECT 1 FROM coleccion_personas cp WHERE cp.persona_id = p.id);
+```
 
 Se oculta igual que una persona viva (ver la tabla de arriba: ficha vacía, sin búsqueda, sin lugares ni apellidos, sin sus sucesos ni los registros que la documentan, GEDCOM sin datos), con una diferencia: su nombre se lee **«Persona privada»**, no «Persona viva», porque no se trata de que viva. Los sucesos que comparte con una persona visible desaparecen de la cronología de esta, como pasa con los de una persona viva.
 
@@ -300,7 +305,7 @@ php bin/persona.php entrega 6128473105                            # un enlace y 
 
 ## Lo que esto NO cubre
 
-Esto hace privados los **objetos** que ya se presentaban como privados, oculta a las personas que podrían estar vivas, a las que murieron hace menos de 50 años, a las que no tienen fechas y a las que solo figuran en colecciones privadas. No es una garantía de privacidad de los datos de todas las personas. Antes de afirmar en público algo sobre cuidado de datos, hay que tener presente:
+Esto hace privados los **objetos** que ya se presentaban como privados, oculta a las personas que podrían estar vivas, a las que murieron hace menos de 50 años, a las que no tienen fechas y a las que no están en ninguna colección pública. No es una garantía de privacidad de los datos de todas las personas. Antes de afirmar en público algo sobre cuidado de datos, hay que tener presente:
 
 - **El catálogo de personas es compartido.** Una persona puede estar en varias colecciones, de varios usuarios. Basta que una sea pública para que cualquiera la vea, y esa persona se ve en todas las páginas aunque también esté en un borrador privado. Quien guarda una persona en su colección privada no puede impedir que otra colección pública la incluya. Una persona que no está en ninguna colección también se ve.
 - **La protección de personas vivas es una deducción, no una certeza.** Cubre a quien tiene fecha de nacimiento reciente y ninguna defunción, o la marca `viva`. No cubre a quien nació hace más de 110 años y vive, ni a quien tiene una fecha antigua por error. Tampoco cubre texto libre: si alguien escribe el nombre de una persona viva en la descripción de un suceso que no la tiene como participante, o en el título de un registro sin sucesos, se verá cuando el propietario publique ese texto sin notarlo.
@@ -330,7 +335,7 @@ Esto hace privados los **objetos** que ya se presentaban como privados, oculta a
 - `tests/App/Integration/SolicitudTest.php`, `SolicitudesCliTest.php`, `SolicitudesPanelTest.php`, `EntregaTest.php` y `tests/App/Repositories/SolicitudRepositoryTest.php`, `EntregaRepositoryTest.php`: el formulario de `/s/{id}/` (que recibir una solicitud no entregue ni cambie nada, sus topes y el campo trampa), `bin/solicitudes.php` como lo corre cron (silencio, `--solo-nuevas` una vez por solicitud, `--depurar`), el panel `/0/4/` (cerrar, crear la entrega con clave, simular una corrección; nada de esto sin propietario ni sin token CSRF, y el log sin el enlace, la clave ni el correo) y la entrega `/e/{token}/` (7 días, 3 aperturas, 5 claves malas, y una entrega vencida o revocada responde igual que un enlace inventado).
 - `tests/App/Support/Copias*Test.php` y `tests/App/Integration/CopiasCliTest.php`: `bin/copias.php` con SQLite, `pg_dump`/`createdb`/`pg_restore` y age reales (copia comprobada, cifrada, rotación por la fecha del nombre, `--vigilar` y `--verificar`).
 - `tests/App/Integration/PedidosRetiroCliTest.php` (también `--solo-nuevos`: silencio si no llegó nada, cada pedido se anuncia una vez y sin datos personales, no oculta ni lista, y va solo): `bin/pedidos-retiro.php` como lo corre cron (un proceso de verdad y una base SQLite): que no diga nada si no hay pedidos, que no imprima quién pidió ni qué escribió, el código de salida, que `--ocultar` oculte solo lo vencido, el plazo por opción y por entorno, `--depurar` (solo lo resuelto y viejo, nada sin la opción) y los errores de uso. `tests/App/Repositories/RetiroRepositoryTest.php` prueba `pendientes()` y `ocultarVencidos()` (el borde exacto del plazo, el registro y que no pise una decisión).
-- `tests/App/Repositories/PrivadasRepositoriesTest.php` (en SQLite y PostgreSQL): quién es privado (una colección pública basta, ninguna colección no lo es), qué se oculta de él en cada repositorio y que el propietario lo vea todo.
+- `tests/App/Repositories/PrivadasRepositoriesTest.php` (en SQLite y PostgreSQL): quién es privado (una colección pública basta para no serlo; quien no está en ninguna lo es), qué se oculta de él en cada repositorio y que el propietario lo vea todo.
 - `tests/App/Integration/AccesoDelPropietarioTest.php` y `PersonasVivasPropietarioTest.php`: cada URL privada, sin token configurado, con token y sin credenciales, con credenciales equivocadas, como propietario y por sesión; que una colección oculta sea idéntica a una inexistente; que rotar o quitar el token cierre las sesiones; y un recorrido exhaustivo de todas las páginas de la demostración como visitante, que no puede mostrar nada de Carlos, de Lucía ni de Manuel, que está solo en una colección privada (se comprobó que falla si se apaga el enmascarado).
 
 ## Texto que escriban los usuarios

@@ -1,6 +1,6 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 00-CONTEXTO_IA.md	🤖 Contexto para otra IA: `interruptores/`	42	35	Markdown			no	no	🤖	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido	80	65	Markdown			no	no	🧽✅➖🧪🔍🧹➕🧩🖥️🔎📈🔤🪞	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido	87	70	Markdown			no	no	🧽✅➖🧪🔍🧹➕🧩🖥️🔎📈🔤🪞♻	n/a	📄🔣
 02-PENDIENTES.md	📌 Pendientes de `interruptores/`	14	11	Markdown			no	no	📌🔴🟡🟢	n/a	📄🔣
 CONTRATO.md	Contrato para quien consume los interruptores	45	32	Markdown			no	no		n/a	📄
 FUNCIONES.md	Listado de funciones por plataforma	951	699	Markdown			no	no		n/a	📄
@@ -14,6 +14,7 @@ catalogo.json		2393	2393	JSON			no	no		n/a	📄
 escenas.json		73	73	JSON			no	no		n/a	📄
 panel/index.php	Panel interno de interruptores. NO se publica: ver interruptores/README.md.	11	4	PHP		90	sí	no		sí	💬🧪📏
 phpstan.neon.dist		7	7	Otro			no	no		n/a	📄
+pruebas/ayudas.php	Lo que comparten las dos suites (ejecutar.php y panel.php): comprobar y la carpeta temporal.	33	24	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/aplicar.php	aplicar(): varios cambios a la vez, validando el estado final (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	29	21	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/archivos.php	Archivos: lo que comparten todos los archivos de var/ (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	50	42	PHP		100	sí	no		es prueba	💬🧪
 pruebas/casos/bin-estado.php	bin/estado.php: el estado efectivo para quien no es PHP (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	27	21	PHP		90	sí	no		es prueba	💬🧪📏
@@ -21,30 +22,30 @@ pruebas/casos/bloqueo.php	Bloqueo por usuario y origen, con ventana (la carga pr
 pruebas/casos/catalogo-roto.php	Catálogo roto (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	34	26	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/catalogo.php	Catálogo (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	58	44	PHP		100	sí	no		es prueba	💬🧪
 pruebas/casos/congelar.php	Instantánea del estado (congelar) y rendimiento (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	34	26	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/casos/dependencia-de-opcion.php	Dependencias de una opción: la tarjeta depende de Stripe (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	23	16	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/casos/dependencias.php	Dependencias (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	48	34	PHP		100	sí	no		es prueba	💬🧪
+pruebas/casos/dependencia-de-opcion.php	Dependencias de una opción: la tarjeta depende de Stripe (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	18	13	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/dependencias.php	Dependencias (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	40	28	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/escenas.php	Escenas (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	65	50	PHP		100	sí	no		es prueba	💬🧪
 pruebas/casos/funciones-md.php	FUNCIONES.md (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	9	3	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/ip.php	Ip: lo que se guarda en el registro (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	12	5	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/casos/opciones.php	Opciones (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	51	40	PHP		100	sí	no		es prueba	💬🧪
+pruebas/casos/opciones.php	Opciones (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	45	36	PHP		100	sí	no		es prueba	💬🧪
 pruebas/casos/persistencia.php	Persistencia (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	23	14	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/politica-al-apagar.php	Política al apagar (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	14	7	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/casos/privacidad.php	Privacidad: lo que busca, deduce, infiere o estima depende de ella; y las políticas al apagar (la carga pruebas/ejecutar.php: comparte sus variables y funciones	30	22	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/privacidad.php	Privacidad: lo que busca, deduce, infiere o estima depende de ella; y las políticas al apagar (la carga pruebas/ejecutar.php: comparte sus variables y funciones	25	19	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/programados.php	Cambios programados (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	59	50	PHP		100	sí	no		es prueba	💬🧪
 pruebas/casos/registro-de-cambios.php	Registro de cambios (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	40	28	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/registro-jsonl.php	Registro JSON Lines: rotación y lectura desde el final (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	32	23	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/usuarios.php	Usuarios (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	61	51	PHP		100	sí	no		es prueba	💬🧪
-pruebas/ejecutar.php	Pruebas de interruptores/. Sin framework: php pruebas/ejecutar.php	86	68	PHP		100	sí	no		es prueba	💬🧪
-pruebas/panel.php	Prueba en vivo del panel: arranca `php -S` sobre panel/ con una carpeta de datos temporal	60	40	PHP		100	sí	no		es prueba	💬🧪
+pruebas/ejecutar.php	Pruebas de interruptores/. Sin framework: php pruebas/ejecutar.php	77	60	PHP		100	sí	no		es prueba	💬🧪
+pruebas/panel.php	Prueba en vivo del panel: arranca `php -S` sobre panel/ con una carpeta de datos temporal	57	37	PHP		100	sí	no		es prueba	💬🧪
 pruebas/panel/accesos.php	Pruebas del panel, por HTTP: accesos (las carga pruebas/panel.php, que pone el servidor y las variables).	19	11	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/panel/ayudas.php	Lo que comparten las pruebas del panel: comprobar, pedir por HTTP y leer el aviso y el token de la página.	74	58	PHP		100	sí	no		es prueba	💬🧪
+pruebas/panel/ayudas.php	Lo que comparten las pruebas del panel: comprobar, pedir por HTTP y leer el aviso y el token de la página.	102	70	PHP		100	sí	no		es prueba	💬🧪
 pruebas/panel/bloqueo.php	Pruebas del panel, por HTTP: bloqueo (las carga pruebas/panel.php, que pone el servidor y las variables).	19	12	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/panel/cambios.php	Pruebas del panel, por HTTP: cambios (las carga pruebas/panel.php, que pone el servidor y las variables).	27	17	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/panel/cambios.php	Pruebas del panel, por HTTP: cambios (las carga pruebas/panel.php, que pone el servidor y las variables).	22	12	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/panel/entrada.php	Pruebas del panel, por HTTP: entrada (las carga pruebas/panel.php, que pone el servidor y las variables).	28	18	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/panel/escenas.php	Pruebas del panel, por HTTP: escenas (las carga pruebas/panel.php, que pone el servidor y las variables).	40	34	PHP		100	sí	no		es prueba	💬🧪
-pruebas/panel/lector.php	Pruebas del panel, por HTTP: lector (las carga pruebas/panel.php, que pone el servidor y las variables).	25	18	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/panel/escenas.php	Pruebas del panel, por HTTP: escenas (las carga pruebas/panel.php, que pone el servidor y las variables).	31	25	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/panel/lector.php	Pruebas del panel, por HTTP: lector (las carga pruebas/panel.php, que pone el servidor y las variables).	21	14	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/panel/servidor.php	Arranca `php -S` sobre panel/ con la carpeta de datos temporal. Deja $listo, $proc y $base para las pruebas.	29	23	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/panel/sesion.php	Pruebas del panel, por HTTP: sesion (las carga pruebas/panel.php, que pone el servidor y las variables).	43	31	PHP		100	sí	no		es prueba	💬🧪
+pruebas/panel/sesion.php	Pruebas del panel, por HTTP: sesion (las carga pruebas/panel.php, que pone el servidor y las variables).	41	29	PHP		90	sí	no		es prueba	💬🧪📏
 src/AccionProgramada.php	Lo que `Programados` sabe de una acción programada y de la lista: normalizarla y quitar los terminados más viejos.	49	29	PHP		65	sí	no		no	💬📏
 src/Archivos.php	Lo que comparten todos los archivos de var/: crear la carpeta, escribir de forma atómica y trabajar con el archivo	126	77	PHP		100	sí	no		sí	💬🧪
 src/CargadorCatalogo.php	Lee catalogo.json y lo deja normalizado y comprobado: ids únicos, plataformas que existen, políticas válidas y	68	52	PHP		75	sí	no		no	💬

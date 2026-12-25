@@ -69,6 +69,7 @@ abstract class PruebaDePrivacidad extends TestCase
     protected function nacida(Database $db, int $id, string $fecha): void
     {
         $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Prueba', 'Límite')", [$id]);
+        Siembra::enArbolPublico($db, $id);
         $this->suceso($db, $id - 6128000000 + 412000000 + 5000, 'nacimiento', $fecha, [$id]);
     }
 

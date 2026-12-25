@@ -73,11 +73,14 @@ Cada punto sale de un documento del repositorio, que se cita.
   ([`url-routing/docs/ACCESO.md`](url-routing/docs/ACCESO.md)).
 - **Personas vivas.** Se presume viva a quien nació hace menos de 110 años y no
   tiene defunción, o a quien el propietario marca. Un visitante ve «Persona viva»
-  sin nombre, fechas ni lugar. Es una deducción por fechas, no una certeza.
+  sin nombre, fechas ni lugar. Es una deducción por fechas, no una certeza. Quien no
+  tiene fechas también se oculta, salvo que las de un descendiente prueben que es antiguo.
+- **Menos datos.** De una fecha se ve solo el año, y las actas y descripciones no se ven
+  hasta que el propietario las revisa. Las páginas que nombran personas no se indexan.
 - **Muertes recientes.** A quien murió hace menos de 50 años se le ve como «Persona
   privada». El plazo lo decidió la persona a cargo; la ley no fija ninguno.
-- **Colecciones privadas.** Un visitante recibe un 404; quien solo figura en
-  colecciones privadas se muestra como «Persona privada».
+- **Colecciones privadas.** Un visitante recibe un 404; quien no está en
+  ninguna colección pública se muestra como «Persona privada». Un árbol nuevo es privado.
 - **Pedir el retiro.** Cada página lleva «Pedir el retiro de esta página»
   (`/r/{id}/`), sin cuenta. El pedido guarda motivo, texto libre y **el correo de
   quien lo pide**, y un historial que solo se agrega. **Recibir un pedido no
@@ -88,7 +91,7 @@ Cada punto sale de un documento del repositorio, que se cita.
   teléfono de personas, de guías de hasta 1975. Un visitante solo ve las de hace
   más de 92 años, o las de quien el propietario marca como fallecido con su
   comprobante, si murió hace más de 50 años.
-- **Exportación a GEDCOM** de una colección ([`url-routing/docs/ACCESO.md`](url-routing/docs/ACCESO.md)).
+- **Exportación a GEDCOM** de una colección, solo para el propietario ([`url-routing/docs/ACCESO.md`](url-routing/docs/ACCESO.md)).
 - **Lo que se guarda de quien visita:** quien solo lee páginas no recibe cookie
   ni deja sesión en el servidor; la cookie de sesión (`PHPSESSID`) se pone solo a
   quien usa un formulario (pedido de retiro, carrito y pago de la tienda) o entra

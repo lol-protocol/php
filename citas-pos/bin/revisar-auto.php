@@ -53,7 +53,7 @@ function leerArgumentos(array $argv): array
  */
 function leerEntradas(string $rutaSegundo): array
 {
-    $citas = leerJson(DATOS_DINAMICOS . '/citas.json')['citas'] ?? [];
+    $citas = leerCitas();
     $segundo = is_file($rutaSegundo) ? leerJson($rutaSegundo) : null;
     if ($segundo !== null && (!esTextoNoVacio($segundo['herramienta'] ?? null) || !is_array($segundo['etiquetas'] ?? null))) {
         throw new RuntimeException("$rutaSegundo debe tener «herramienta» y «etiquetas».");

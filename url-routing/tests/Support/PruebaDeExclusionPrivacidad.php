@@ -33,6 +33,7 @@ abstract class PruebaDeExclusionPrivacidad extends TestCase
             $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'nacimiento', '1850-05-05')", [$id - 900_000_000]);
             Siembra::participa($db, $id - 900_000_000, $id);
         }
+        Siembra::enArbolPublico($db);
 
         return $db;
     }
