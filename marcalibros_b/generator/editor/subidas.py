@@ -77,9 +77,9 @@ def recodificar(datos):
     im = ImageOps.exif_transpose(im)  # aplica la orientación y descarta el resto de metadatos
     if im.mode.startswith("I"):  # 16 bits o enteros: se normaliza a 8 bits en vez de saturar
         a = np.asarray(im, dtype=float)
-        a = a / (65535.0 if a.max() > 255 else 255.0) * 255.0
+        a = a / (65535.0 if im.mode.startswith("I;16") or a.max() > 255 else 255.0) * 255.0  # «I» puede traer 8 bits
         im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "L")
-    if im.mode in ("RGBA", "LA", "P", "PA"):
+    if im.has_transparency_data:  # canal alfa, paleta o el color transparente de un PNG
         im = im.convert("RGBA")
         fondo = Image.new("RGB", im.size, (255, 255, 255))
         fondo.paste(im, mask=im.getchannel("A"))
@@ -87,4 +87,6 @@ def recodificar(datos):
     else:
         im = im.convert("RGB")
     im.thumbnail((LADO_MAXIMO_GUARDADO, LADO_MAXIMO_GUARDADO), Image.Resampling.LANCZOS)
+    if im.width < MIN_ANCHO or im.height < MIN_ALTO:  # como en la página: ya reducida, no deja un recorte 1:7
+        raise ErrorEditor("la imagen es demasiado alargada: al reducirla no cabe el recorte 1:7")
     return a_jpeg(im, calidad=88)

@@ -52,21 +52,22 @@ def datos_de_glifo(clave):
     return gs, f.getGlyphName(clave[1]), upm
 
 
+def _dibujar(clave, crear_pluma):
+    """Dibuja el glifo, en unidades de 1/100 em y con y hacia abajo, con la pluma que crea `crear_pluma(glyphset)`."""
+    gs, nombre, upm = datos_de_glifo(clave)
+    s = UNIDADES / upm
+    pluma = crear_pluma(gs)
+    gs[nombre].draw(TransformPen(pluma, (s, 0, 0, -s, 0, 0)))
+    return pluma
+
+
 @lru_cache(maxsize=None)
 def trazo(clave):
     """Trazo SVG ('d', y hacia abajo, enteros) del glifo en unidades de 1/100 em."""
-    gs, nombre, upm = datos_de_glifo(clave)
-    s = UNIDADES / upm
-    pen = SVGPathPen(gs, ntos=lambda v: str(round(v)))
-    gs[nombre].draw(TransformPen(pen, (s, 0, 0, -s, 0, 0)))
-    return pen.getCommands()
+    return _dibujar(clave, lambda gs: SVGPathPen(gs, ntos=lambda v: str(round(v)))).getCommands()
 
 
 @lru_cache(maxsize=None)
 def contornos(clave):
     """Contornos poligonales del glifo, en unidades de 1/100 em con y hacia abajo."""
-    gs, nombre, upm = datos_de_glifo(clave)
-    s = UNIDADES / upm
-    pen = Aplanador(gs)
-    gs[nombre].draw(TransformPen(pen, (s, 0, 0, -s, 0, 0)))
-    return [[(round(x), round(y)) for x, y in c] for c in pen.contornos]
+    return [[(round(x), round(y)) for x, y in c] for c in _dibujar(clave, Aplanador).contornos]

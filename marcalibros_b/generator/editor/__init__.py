@@ -16,6 +16,7 @@ origen (dominio sin cookies), solo como `<img>`, con `Content-Type: image/jpeg`,
 from .subidas import MAX_BYTES, MAX_PIXELES, MAX_LADO, MIN_ANCHO, MIN_ALTO, LADO_MAXIMO_GUARDADO, CUOTA_IMAGENES, CUOTA_BYTES, FORMATOS, ErrorEditor, firma_de_imagen, a_jpeg, recodificar
 from .almacen_subidas import AlmacenSubidas
 from .fondos import motivos_validos, fondo_generado, fondo_de_pieza, recorte_imagen
-from .recetas import FRANJA, renderizar_receta, tono_legible
+from .texto_receta import componer_texto, tono_legible
+from .recetas import FRANJA, renderizar_receta
 
-__all__ = ["MAX_BYTES", "MAX_PIXELES", "MAX_LADO", "MIN_ANCHO", "MIN_ALTO", "LADO_MAXIMO_GUARDADO", "CUOTA_IMAGENES", "CUOTA_BYTES", "FORMATOS", "ErrorEditor", "firma_de_imagen", "recodificar", "AlmacenSubidas", "motivos_validos", "fondo_generado", "fondo_de_pieza", "recorte_imagen", "FRANJA", "renderizar_receta", "tono_legible", "a_jpeg"]
+__all__ = ["MAX_BYTES", "MAX_PIXELES", "MAX_LADO", "MIN_ANCHO", "MIN_ALTO", "LADO_MAXIMO_GUARDADO", "CUOTA_IMAGENES", "CUOTA_BYTES", "FORMATOS", "ErrorEditor", "firma_de_imagen", "recodificar", "AlmacenSubidas", "motivos_validos", "fondo_generado", "fondo_de_pieza", "recorte_imagen", "componer_texto", "FRANJA", "renderizar_receta", "tono_legible", "a_jpeg"]

@@ -22,6 +22,7 @@ import sys
 
 from datos_editor.miniaturas import SPRITES, sprites
 from datos_editor.pagina import comprobar, corta, empaquetar, escribir_datos
+from nucleo.rutas import taxonomia
 
 
 def main(argv=None):
@@ -32,6 +33,9 @@ def main(argv=None):
     ap.add_argument("--movimiento", action="append", help="con --sprites, solo ese movimiento (se puede repetir)")
     args = ap.parse_args(argv)
     if args.sprites:
+        desconocidos = sorted(set(args.movimiento or ()) - {m["id"] for m in taxonomia()["movimientos"]})
+        if desconocidos:
+            ap.error(f"no hay movimientos con id {', '.join(desconocidos)}")
         print(f"sprites: {len(sprites(args.movimiento))} movimientos en {corta(SPRITES)}/")
         return 0
     return empaquetar() if args.empaquetar else comprobar() if args.comprobar else escribir_datos()

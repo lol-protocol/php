@@ -48,3 +48,9 @@ def test_un_autor_vivo_o_reciente_sin_libros_queda_no_disponible():
     filas = {(f["pieza"] or f["autor"]): f for f in verificar_gutenberg.prellenar(config, buscar=lambda n: [])}
     assert filas["realismo-magico/rulfo"]["estado"] == "no_disponible" and "1986" in filas["realismo-magico/rulfo"]["nota"]
     assert filas["romanticismo/poe"]["estado"] == ""  # murió en 1849: que no haya resultados no basta para decir no_disponible
+
+
+def test_un_titulo_con_barras_o_saltos_no_rompe_la_tabla_del_informe():
+    from busqueda_gutenberg import fila_de_libro
+    libro = {"id": 1, "title": "Rimas | Leyendas\r\nTomo I", "languages": ["es"], "authors": []}
+    assert fila_de_libro(libro, {"id": "x", "obras": []}) == r"| 1 | Rimas \| Leyendas Tomo I | es |  |  |"
