@@ -1,9 +1,9 @@
 // Pruebas de copiar-web.js: la fuente única de la web y la API, y sus copias en los dos módulos.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, sep } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { copiar, desactualizadas } from "./copiar-web.js";
@@ -72,4 +72,11 @@ test("una opción mal escrita no escribe nada", () => {
 test("las copias del repositorio están al día, y ninguna se vigila además en comprobar-copias.js", async () => {
   assert.deepEqual(await desactualizadas(), []);
   assert.deepEqual(COPIAS.filter((ruta) => /^(app|api)\//.test(ruta)), []);
+});
+
+test("la plantilla enlaza cada hoja de estilos de web/, y solo esas", () => {
+  const estilos = fileURLToPath(new URL("web/app/styles", import.meta.url));
+  const archivos = readdirSync(estilos, { recursive: true }).filter((ruta) => ruta.endsWith(".css")).map((ruta) => ruta.split(sep).join("/"));
+  const plantilla = readFileSync(new URL("plantillas/index.html", import.meta.url), "utf-8");
+  assert.deepEqual([...plantilla.matchAll(/href="styles\/([^"]+)"/g)].map(([, ruta]) => ruta).sort(), archivos.sort());
 });

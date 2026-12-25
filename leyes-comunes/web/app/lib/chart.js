@@ -1,4 +1,4 @@
-// Minimal single-series bar chart built from plain HTML/CSS (styles: styles/filters.css, .viz*).
+// Minimal single-series bar chart built from plain HTML/CSS (styles: styles/chart/, .viz*).
 // All text reaches the DOM through textContent, so data can never inject markup.
 //
 // spec = {
