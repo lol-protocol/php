@@ -4,7 +4,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 02-PENDIENTES.md	Lo que queda por hacer, por prioridad: despliegue, integración con astros-3d y ampliaciones.	18	10	Markdown			no	no	🔴🟡🟢✅	n/a	📄🔣
 README.md	Qué es el módulo, cómo se usa en JS y en PHP, privacidad (viva o fallecida), cómo se calcula, la exactitud medida contra Horizons y la incertidumbre declarada, los límites y las decisiones.	205	155	Markdown			no	no	⚠	n/a	📄🔣
 css/pagina.css	Los estilos de index.html, con sus colores como variables y el modo oscuro.	79	78	CSS		100	sí	no		sí	💬🧪
-datos/estatico/adopcion-gregoriano.json	Desde cuándo rige el gregoriano en cada lugar, con sus fuentes.	598	598	JSON			no	no		n/a	📄
+datos/estatico/adopcion-gregoriano.json	Desde cuándo rige el gregoriano en cada lugar, con sus fuentes.	732	732	JSON			no	no		n/a	📄
 datos/estatico/modelo.json	Fuente de verdad del cálculo: las tablas 1, 2a y 2b del JPL, los 32 términos de la Luna, sus constantes, la ayanamsa, la precesión y la incertidumbre declarada por cuerpo y tramo.	847	847	JSON			no	no		n/a	📄
 datos/estatico/referencia-horizons.json	Longitudes de JPL Horizons en 157 fechas y 9 cuerpos, leídas como TT y como UT: la referencia independiente con la que se mide la exactitud (la baja herramientas/horizontes.py).	3029	3029	JSON			no	no		n/a	📄
 datos/estatico/referencia-salidas.json	Salida y puesta del Sol en siete lugares y seis días, sacadas de JPL Horizons; la usa pruebas/js/salida-puesta.test.js.	299	299	JSON			no	no		n/a	📄
@@ -90,7 +90,7 @@ php/src/Nucleo/Validacion.php	Las comprobaciones de entrada del núcleo: todas l
 php/src/Nucleo/Zodiaco.php	El zodiaco: el signo de una longitud (tropical, o sideral con la ayanamsa de Lahiri), qué tan cerca está del límite de su	84	53	PHP		100	sí	no		sí	💬🧪
 pruebas/herramientas/test_consulta_horizons.py	Pruebas sin red de cómo se lee la tabla que devuelve Horizons.	28	20	Python		90	no	no		es prueba	🧪📏
 pruebas/herramientas/test_tablas_jpl.py	Pruebas de herramientas/tablas-jpl.py sin red: arma una página como la del JPL desde el propio modelo y comprueba que se lee de vuelta idéntica.	129	104	Python		65	no	no		es prueba	🧪📏
-pruebas/js/adopcion.test.js	Pruebas de los datos y las filas de la adopción del gregoriano.	35	27	JavaScript		90	sí	no		es prueba	💬🧪📏
+pruebas/js/adopcion.test.js	Pruebas de los datos y las filas de la adopción del gregoriano.	38	28	JavaScript		90	sí	no		es prueba	💬🧪📏
 pruebas/js/astronomia.test.js	Hechos astronómicos conocidos: equinoccios y solsticios, fases, velocidades, elongaciones y retrogradación.	83	72	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/js/ayudas-pagina.js	Lo que comparten las pruebas de la lógica de la página (js/pagina.js): una fecha de partida y cómo cambiarle campos.	11	6	JavaScript		90	sí	no		es prueba	💬🧪📏
 pruebas/js/ayudas.js	Lo que comparten las pruebas de JS: el cálculo, el modelo, la referencia de JPL Horizons y dos comparadores.	23	15	JavaScript		90	sí	no		es prueba	💬🧪📏
