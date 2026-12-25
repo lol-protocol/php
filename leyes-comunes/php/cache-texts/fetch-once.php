@@ -59,6 +59,5 @@ function fetchOnce(string $url, array $conditional, int $timeout, ?string $pinne
         'error' => $tooBig ? 'page larger than ' . (MAX_DOWNLOAD_BYTES / 1048576) . ' MB' : (curl_errno($ch) ? curl_error($ch) : null),
         'finalUrl' => (string) curl_getinfo($ch, CURLINFO_EFFECTIVE_URL),
     ];
-    curl_close($ch);
     return $result;
 }
