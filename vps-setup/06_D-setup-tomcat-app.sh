@@ -45,7 +45,7 @@ fi
 # solo reenvia todo el trafico del dominio publico hacia Tomcat (puerto 8080
 # local). El $CONTEXT_PATH es la subcarpeta bajo la que Tomcat publica tu
 # app (el nombre del .war sin la extension, ver el aviso final del script).
-render_template nginx/app-tomcat.conf CONTEXTO="${CONTEXT_PATH:-ROOT}" CABECERA="$(nginx_server_head "$DOMAIN")" MAX_UPLOAD="$MAX_UPLOAD" MANAGER_BLOCK="$MANAGER_BLOCK" PROXY="$(nginx_proxy_location "$PROXY_TARGET")" | sudo tee "$NGINX_DIR/sites-available/$DOMAIN" > /dev/null
+render_to "$NGINX_DIR/sites-available/$DOMAIN" nginx/app-tomcat.conf CONTEXTO="${CONTEXT_PATH:-ROOT}" CABECERA="$(nginx_server_head "$DOMAIN")" MAX_UPLOAD="$MAX_UPLOAD" MANAGER_BLOCK="$MANAGER_BLOCK" PROXY="$(nginx_proxy_location "$PROXY_TARGET")"
 
 # Activa el sitio, lo valida con nginx -t (si falla, lo desactiva) y recarga Nginx
 enable_nginx_site "$DOMAIN"

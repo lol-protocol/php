@@ -26,7 +26,7 @@ deploy_files "$SCRIPT_DIR/../landing-page" "$APP_PATH"
 
 # El vhost sale de plantillas/nginx/sitio-landing.conf: render_template cambia solo los @@MARCADORES@@, y los
 # "$uri" de Nginx (que se resuelven en cada peticion, no ahora) quedan tal cual.
-render_template nginx/sitio-landing.conf CABECERA="$(nginx_server_head "$DOMAIN")" APP_PATH="$APP_PATH" OCULTOS="$(nginx_deny_hidden)" | sudo tee "$NGINX_DIR/sites-available/$DOMAIN" > /dev/null
+render_to "$NGINX_DIR/sites-available/$DOMAIN" nginx/sitio-landing.conf CABECERA="$(nginx_server_head "$DOMAIN")" APP_PATH="$APP_PATH" OCULTOS="$(nginx_deny_hidden)"
 
 # 'sites-available' guarda la config; el enlace en 'sites-enabled' es lo que
 # realmente activa el sitio (Nginx solo lee lo que hay en sites-enabled)
