@@ -20,7 +20,6 @@ import { armarCabeza } from './cabeza-persona.js';
 import { armarCuerpo } from './cuerpo-persona.js';
 import { edadAleatoria, elegirCabello, elegirPiel, quienEs } from './rasgos-persona.js';
 import { menorConfianza, normalizarEtnia } from './etnia-persona.js';
-import { generarRopaNueva } from './ropa-nueva.js';
 export { buscarAtuendos, edadesDe, listarCatalogo, listarRegiones } from './consulta-catalogo.js';
 export { generarPaleta, tintesDelAnio } from './paleta.js';
 export { generarRopaNueva } from './ropa-nueva.js';
@@ -73,7 +72,7 @@ export function generarPersona(opc = {}) {
     descripcion: aMedida
       ? `${quienEs(sexo, edad)} con vestuario a medida (${prendas.map((p) => p.nombre ?? p.id ?? p.plantilla).join(', ')}).`
       : `${quienEs(sexo, edad)}; ${atuendo.nombre} (${REGIONES[atuendo.region]}, ${textoDeEpoca(atuendo.epoca)}).`,
-    sexo, edad, atuendo: atuendo.id, region: atuendo.region, epoca: atuendo.epoca, clase: atuendo.clase, anioRopa: vestuario.anioRopa,
+    sexo, edad, atuendo: atuendo.id, region: atuendo.region, epoca: [...atuendo.epoca], clase: atuendo.clase, anioRopa: vestuario.anioRopa,
     cuerpo, rostro, piel,
     cabello: { estilo, color: colorPelo }, barba: { estilo: barbaId, color: colorPelo }, tocado,
     prendas, paleta: pal, nombresPaleta,
@@ -86,28 +85,6 @@ export function generarPersona(opc = {}) {
     detalle: opc.detalle ?? 'medio', contorno: opc.contorno ?? 'ninguno', fondo: opc.fondo ?? 'ninguno',
     ...(opc.vista === 'espalda' ? { vista: 'espalda' } : {}),
   };
-}
-
-// ---------- Ropa nueva ----------
-
-/** Una persona con ropa inventada en lugar de un atuendo del catálogo. */
-export function generarPersonaConRopaNueva(opc = {}) {
-  validarOpciones(opc);
-  const semilla = opc.semilla ?? 1;
-  const sexo = opc.sexo ?? (crearAzar(`persona:${semilla}`).bool() ? 'f' : 'm');
-  const ropa = generarRopaNueva({ semilla, sexo, estilo: opc.estilo ?? 'sobrio', esquema: opc.esquema, paleta: opc.paleta });
-  const base = generarPersona({ ...opc, sexo, prendas: ropa.prendas, paleta: ropa.paleta });
-  base.titulo = ropa.nombre;
-  base.descripcion = `${quienEs(sexo, base.edad)} con ${ropa.nombre.toLowerCase()}.`;
-  base.atuendo = null;
-  const sinUso = ['vestir', 'calzado', 'prendas'].filter((k) => opc[k] !== undefined && opc[k] !== null);
-  if (sinUso.length) base.avisos.push(`Con ropa nueva no se usa: ${enumerar(sinUso)}.`);
-  return base;
-}
-
-export function generarSVG(opc = {}) {
-  const persona = opc.ropaNueva || opc.estilo ? generarPersonaConRopaNueva(opc) : generarPersona(opc);
-  return renderizar(persona, { detalle: opc.detalle, fondo: opc.fondo, contorno: opc.contorno, compacto: opc.compacto });
 }
 
 export { textoDeAnio };
