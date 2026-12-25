@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace SignosZodiacales\Nucleo;
 
 use DateTimeInterface;
-use LogicException;
 use SignosZodiacales\Zodiaco;
 
 /** Los árboles: el calendario celta, el horóscopo de los árboles y los de los 27 nakshatras. Los dos primeros no son antiguos (ver el README). Uso interno: la API es Zodiaco. */
@@ -23,12 +22,9 @@ final class Arboles
         if ($clave === $celta['dia_sin_arbol']) {
             return null;
         }
-        foreach ($celta['meses'] as $mes) {
-            if (Calendario::enRango($clave, $mes['desde'], $mes['hasta'])) {
-                return ['mes' => $mes, 'arbol' => self::arbol($mes['arbol'])];
-            }
-        }
-        throw new LogicException(sprintf('ningún mes celta cubre el %02d/%02d', $clave[1], $clave[0]));
+        $rangos = array_map(fn (array $m): array => [$m['desde'], $m['hasta'], $m], $celta['meses']);
+        $mes = Calendario::elQueCubre($clave, $rangos, 'ningún mes celta');
+        return ['mes' => $mes, 'arbol' => self::arbol($mes['arbol'])];
     }
 
     /**
@@ -38,15 +34,14 @@ final class Arboles
      */
     public static function arbolDeFecha(DateTimeInterface $fecha): array
     {
-        $clave = Calendario::mesDia($fecha);
+        $tramos = [];
         foreach (Datos::cargarArboles()['horoscopo'] as $entrada) {
-            foreach ($entrada['tramos'] as [$desde, $hasta]) {
-                if (Calendario::enRango($clave, $desde, $hasta)) {
-                    return ['arbol' => self::arbol($entrada['arbol']), 'tramo' => [$desde, $hasta], 'rasgos' => $entrada['rasgos']];
-                }
+            foreach ($entrada['tramos'] as $tramo) {
+                $tramos[] = [$tramo[0], $tramo[1], [$entrada, $tramo]];
             }
         }
-        throw new LogicException(sprintf('ningún árbol cubre el %02d/%02d', $clave[1], $clave[0]));
+        [$entrada, $tramo] = Calendario::elQueCubre(Calendario::mesDia($fecha), $tramos, 'ningún árbol');
+        return ['arbol' => self::arbol($entrada['arbol']), 'tramo' => $tramo, 'rasgos' => $entrada['rasgos']];
     }
 
     /** Ver Zodiaco::rasgosDe(). */

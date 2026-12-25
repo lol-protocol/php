@@ -59,3 +59,6 @@ mb_internal_encoding($codificacion);
 igual('', Zodiaco::mayusculaInicial('', 'es'), 'mayusculaInicial de un texto vacío');
 lanza(fn () => Zodiaco::tramosDeDecanatos($piscis, 'marciano'), 'tramosDeDecanatos con un sistema desconocido');
 igual(false, str_contains((string) (new ReflectionMethod(Zodiaco::class, 'tramosDeEspiritus'))->getDocComment(), '@deprecated'), 'tramosDeEspiritus no está obsoleto, solo su $anio');
+
+// -1e-17 llevado a [0, 360) daba 360.0 justo, y de ahí salía el nakshatra 27, que no existe (van de 0 a 26).
+igual([0.0, 0.0, 0.0, 270.0, 5.0], array_map(SignosZodiacales\Nucleo\Calendario::modulo360(...), [-1e-17, 0.0, 360.0, -90.0, 725.0]), 'modulo360 nunca llega a 360');

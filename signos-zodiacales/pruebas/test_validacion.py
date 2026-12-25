@@ -1,6 +1,9 @@
 """Los validadores: lo que dejaban pasar hasta la 1.4.1 y los datos mal formados, que se reportan en vez de tumbarlos."""
 import random
 
+from zodiaco_nucleo.calendario import _el_que_cubre
+from zodiaco_nucleo.luna import _modulo_360
+
 from .apoyo import *  # noqa: F401,F403
 
 
@@ -83,6 +86,22 @@ class PruebasDeEntradasDeLasConsultas(unittest.TestCase):
             self.assertIsNone(zodiaco.cuspide(dia))
             self.assertEqual([s["id"] for s in zodiaco.cuspide(dia, margen=15)],
                              [s["id"] for s in zodiaco.cuspide(dia.replace(year=2001), margen=15)])
+
+    def test_un_instante_que_se_sale_del_calendario_en_china_no_esta_en_la_tabla(self):
+        # Daba OverflowError; tiene que ser el mismo ValueError que cualquier otro año fuera de 1900–2099.
+        utc = datetime.timezone.utc
+        for instante in (datetime.datetime.max.replace(tzinfo=utc),
+                         datetime.datetime.min.replace(tzinfo=datetime.timezone(datetime.timedelta(hours=10)))):
+            with self.assertRaisesRegex(ValueError, "solo hay fechas"):
+                zodiaco.animal_chino_de_fecha(instante)
+
+    def test_los_grados_nunca_llegan_a_360(self):
+        # -1e-17 % 360.0 da 360.0 justo, que está fuera de [0, 360).
+        self.assertEqual([_modulo_360(g) for g in (-1e-17, 0.0, 360.0, -90.0, 725.0)], [0.0, 0.0, 0.0, 270.0, 5.0])
+
+    def test_un_dia_que_nadie_cubre_dice_cual_es(self):
+        with self.assertRaisesRegex(LookupError, "ningún signo cubre el 03/04"):
+            _el_que_cubre((4, 3), [([1, 1], [4, 2], "a"), ([4, 4], [12, 31], "b")], "ningún signo")
 
     def test_mayuscula_inicial_de_un_texto_vacio(self):
         self.assertEqual(zodiaco.mayuscula_inicial("", "es"), "")

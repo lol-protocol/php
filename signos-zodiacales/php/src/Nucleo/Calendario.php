@@ -37,6 +37,22 @@ final class Calendario
         return $mesDia >= $desde || $mesDia <= $hasta;
     }
 
+    /**
+     * El valor del primero de los $candidatos [desde, hasta, valor] cuyo rango contiene [mes, día]; $ninguno encabeza el error.
+     *
+     * @param array{0: int, 1: int} $mesDia
+     * @param iterable<array{array{0: int, 1: int}, array{0: int, 1: int}, mixed}> $candidatos
+     */
+    public static function elQueCubre(array $mesDia, iterable $candidatos, string $ninguno): mixed
+    {
+        foreach ($candidatos as [$desde, $hasta, $valor]) {
+            if (self::enRango($mesDia, $desde, $hasta)) {
+                return $valor;
+            }
+        }
+        throw new LogicException(sprintf('%s cubre el %02d/%02d', $ninguno, $mesDia[1], $mesDia[0]));
+    }
+
     /** Medianoche UTC del año, mes y día dados: sin huso ni horario de verano que cambien el día. */
     public static function fecha(int $anio, int $mes, int $dia): DateTimeImmutable
     {
@@ -91,8 +107,10 @@ final class Calendario
         return $instante->getTimestamp() / 86400 + 2440587.5;
     }
 
+    /** Los grados llevados a [0, 360). Con un negativo diminuto, la resta da 360.0 justo por redondeo: es 0. */
     public static function modulo360(float $grados): float
     {
-        return $grados - 360.0 * floor($grados / 360.0);
+        $resto = $grados - 360.0 * floor($grados / 360.0);
+        return $resto >= 360.0 ? 0.0 : $resto;
     }
 }

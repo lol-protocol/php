@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace SignosZodiacales\Nucleo;
 
 use DateTimeInterface;
-use LogicException;
 
 /** Cómo se parte un signo en tramos (decanatos y los 72 espíritus) con un año de 365 días: el 29/02 cuenta como el 28/02. Uso interno: la API es Zodiaco. */
 final class Tramos
@@ -38,12 +37,11 @@ final class Tramos
     public static function tramoQueContiene(DateTimeInterface $fecha, array $tramos): int
     {
         $clave = Calendario::mesDiaDelDia(Calendario::diaDelAnio(Calendario::mesDia($fecha)));
+        $candidatos = [];
         foreach ($tramos as $k => [$desde, $hasta]) {
-            if (Calendario::enRango($clave, $desde, $hasta)) {
-                return $k;
-            }
+            $candidatos[] = [$desde, $hasta, $k];
         }
-        throw new LogicException('la fecha no cae en ninguno de los tramos de su signo');
+        return Calendario::elQueCubre($clave, $candidatos, 'ningún tramo del signo');
     }
 
     /** @return list<int> Los días de cada uno de los seis tramos de un signo de $dias días: los primeros se llevan el sobrante. */

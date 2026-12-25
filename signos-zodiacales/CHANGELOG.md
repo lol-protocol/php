@@ -4,6 +4,12 @@ Los cambios de `datos/` y de lo que se calcula con ellos, de lo más reciente a 
 
 Versionado semántico: la **mayor** cambia si se rompe el esquema de `datos/signos.json` o lo que devuelven las consultas; la **menor** cuando se agregan datos, campos o funciones; la **parche** cuando se corrige un texto, una fecha o una figura sin cambiar la forma.
 
+## [1.4.3] - 2026-12-25
+
+### Corregido
+- La longitud de la Luna podía dar 360° justos en lugar de 0° por redondeo, y en el port a PHP `nakshatraDeInstante()` se quedaba entonces sin nakshatra.
+- `animal_chino_de_fecha()` lanza `ValueError`, como con cualquier año fuera de 1900–2099, y no `OverflowError`, con un instante que se sale del calendario al pasarlo a la hora de China.
+
 ## [1.4.2] - 2026-12-25
 
 ### Corregido
