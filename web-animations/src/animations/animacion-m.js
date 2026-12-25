@@ -5,12 +5,8 @@ const ROWS = 6;
 
 // CSS (grid-template-columns: repeat(10, ...)) ubica los puntos por orden de aparición: basta con
 // agregarlos de a uno, fila por fila. El delay sigue la diagonal (fila + columna), para la ola.
-for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c < COLUMNS; c++) {
-        const dot = createDiv('dot');
-        dot.style.animationDelay = generateCascadeDelay(r + c);
-        container.appendChild(dot);
-    }
-}
+createAnimatedElements(ROWS * COLUMNS, 'dot', container, null).forEach((dot, i) => {
+    dot.style.animationDelay = generateCascadeDelay(Math.floor(i / COLUMNS) + i % COLUMNS);
+});
 
 const toggle = new AnimationToggle('.dot');

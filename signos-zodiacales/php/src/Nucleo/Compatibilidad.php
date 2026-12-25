@@ -18,10 +18,7 @@ final class Compatibilidad
      */
     public static function compatibilidad(string $idA, string $idB): array
     {
-        $porId = [];
-        foreach (Datos::cargarDatos()['signos'] as $signo) {
-            $porId[$signo['id']] = $signo;
-        }
+        $porId = array_column(Datos::cargarDatos()['signos'], null, 'id');
         foreach ([$idA, $idB] as $id) {
             if (!isset($porId[$id])) {
                 throw new InvalidArgumentException("signo desconocido: '$id'");
@@ -32,9 +29,8 @@ final class Compatibilidad
         if ($a['tipo'] !== $b['tipo']) {
             throw new InvalidArgumentException('solo se comparan signos del mismo zodiaco (occidental con occidental, chino con chino)');
         }
-        $delTipo = array_keys(array_filter($porId, fn (array $s): bool => $s['tipo'] === $a['tipo']));
-        $i = (int) array_search($idA, $delTipo, true);
-        $j = (int) array_search($idB, $delTipo, true);
+        $i = Signos::exigirPosicion($a['tipo'], $idA);
+        $j = Signos::exigirPosicion($a['tipo'], $idB);
         $distancia = min(Calendario::modulo($i - $j, 12), Calendario::modulo($j - $i, 12));
         $relaciones = $distancia === 0 ? ['mismo_signo'] : [];
         if ($a['tipo'] === 'occidental') {

@@ -18,7 +18,7 @@ final class TablaDeContenido
         $titulos = [];
         foreach ($manifiesto as $item) {
             if ($item['ruta'] !== null && str_contains($item['propiedades'], ' nav ')) {
-                $doc = XhtmlAPasajes::htmlADom($zip->entrada($item['ruta']) ?? '');
+                $doc = TextoDeXhtml::documento($zip->entrada($item['ruta']) ?? '');
                 $carpeta = ZipDeEpub::carpetaDe($item['ruta']);
                 $xpath = new \DOMXPath($doc);
                 // Un nav puede traer además la lista de páginas y los «landmarks»: sus enlaces («27») no son títulos.
@@ -28,7 +28,7 @@ final class TablaDeContenido
                 }
                 foreach ($enlaces as $a) {
                     /** @var \DOMElement $a */
-                    self::anotar($titulos, $carpeta, $a->getAttribute('href'), $a->textContent);
+                    self::anotar($titulos, $carpeta, $a->getAttribute('href'), TextoDeXhtml::de($a));
                 }
             }
         }
@@ -66,7 +66,7 @@ final class TablaDeContenido
     private static function anotar(array &$titulos, string $carpeta, string $enlace, string $texto): void
     {
         $ruta = ZipDeEpub::resolver($carpeta, $enlace);
-        $titulo = XhtmlAPasajes::limpiar($texto);
+        $titulo = TextoDeXhtml::limpiar($texto);
         if ($ruta !== null && $titulo !== '') {
             $titulos[$ruta] ??= $titulo;
         }

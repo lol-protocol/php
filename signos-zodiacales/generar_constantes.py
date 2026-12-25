@@ -1,5 +1,6 @@
 """Constantes de validación y de las fichas."""
 import zodiaco
+from generar_exportar import publicos
 
 
 IDIOMAS = {
@@ -67,5 +68,4 @@ TERMINOS_DE_ARBOLES = {"celta_titulo", "horoscopo_titulo", "nakshatra_titulo", "
 TERMINOS_DE_NUMEROLOGIA = {"titulo", "nota", "col_numero", "col_rasgos", "separador"}
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = publicos(globals())

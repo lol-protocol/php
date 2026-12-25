@@ -322,8 +322,8 @@ colección), el libro tiene dos estilos y se cambia de uno a otro en medio de la
   pronombres pegados al verbo a su lugar («díjole» → «le dijo») y convierte el diálogo con raya en
   «Sancho respondió: «…»». Deja el texto original debajo.
 
-Sin ese archivo no hay estilos: `/original` y `/moderno` lo explican y la respuesta es la cita. En la
-web, la casilla del estilo original solo cambia algo en un libro con tabla. Las reglas de
+Solo vale para un libro largo (ver «Libros largos») y en español: uno corto se cita tal cual. Sin ese archivo no hay estilos: `/original` y `/moderno` lo explican y la respuesta es la cita. En la
+web, la casilla del estilo original solo aparece en un libro que los tiene. Las reglas de
 `src/Estilo/Modernizador.php` no inventan palabras: las tablas definen las que pueden salir
 (`Modernizador::permitidas`), y `pruebas/datos/modernizar-ejemplo.json` es una tabla chica para probar.
 Una tabla completa para el *Quijote*, su lista de sinónimos y una evaluación están en

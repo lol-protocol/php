@@ -1,8 +1,9 @@
 """El signo occidental de una fecha y las cúspides."""
 import datetime
 
-from .calendario import _en_rango, _es_entero, _exigir_fecha
-from .datos import _copia, _signos_de, cargar_datos
+from .calendario import _dia_de, _en_rango
+from .datos import _copia, _exigir_posicion, _signos_de, cargar_datos
+from .validacion import _es_entero, _exigir_fecha, _exigir_uno_de
 
 SISTEMAS = ("tropical", "sideral")
 
@@ -19,8 +20,7 @@ def signo_occidental(fecha, sistema="tropical", datos=None):
 def _signo_occidental(fecha, sistema, datos):
     """Como signo_occidental(), pero devuelve el diccionario de los datos y no una copia (para uso interno)."""
     _exigir_fecha(fecha)
-    if sistema not in SISTEMAS:
-        raise ValueError(f"sistema debe ser uno de {SISTEMAS}, no {sistema!r}")
+    _exigir_uno_de("sistema", sistema, SISTEMAS)
     datos = datos or cargar_datos()
     clave = (fecha.month, fecha.day)
     for s in _signos_de("occidental", datos):
@@ -30,10 +30,7 @@ def _signo_occidental(fecha, sistema, datos):
 
 
 def _signo_occidental_por_id(id_signo, datos):
-    for s in _signos_de("occidental", datos):
-        if s["id"] == id_signo:
-            return s
-    raise ValueError(f"signo occidental desconocido: {id_signo!r}")
+    return _signos_de("occidental", datos)[_exigir_posicion(id_signo, "occidental", datos)]
 
 
 def cuspide(fecha, sistema="tropical", margen=1, datos=None):
@@ -44,8 +41,7 @@ def cuspide(fecha, sistema="tropical", margen=1, datos=None):
     """
     if not _es_entero(margen) or margen < 0:
         raise ValueError(f"margen debe ser un entero mayor o igual que 0, no {margen!r}")
-    _exigir_fecha(fecha)
-    dia = datetime.date(fecha.year, fecha.month, fecha.day)
+    dia = _dia_de(fecha)
     propio = _signo_occidental(dia, sistema, datos)
     for d in range(1, margen + 1):
         antes = _signo_occidental(dia - datetime.timedelta(days=d), sistema, datos)

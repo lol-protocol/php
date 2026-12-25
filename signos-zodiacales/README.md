@@ -283,7 +283,7 @@ Están repartidas por el texto; aquí van juntas, con dónde se explica cada una
 | Legiones de los demonios | Se siguen las cifras de Wikipedia (Belial 80, Vassago 26, Morax 36, Ose 30), aunque las ediciones de la *Goetia* y de Weyer no coinciden. | «Los 72 ángeles y los 72 demonios» |
 | Revisión de los idiomas | No habrá revisión con personas nativas: los 30 idiomas siguen en `sin_revisar` y las fichas lo avisan. Los paquetes de `revision/` se conservan como referencia. | «Versión y revisión» |
 | Árboles y nakshatras | El horóscopo de los árboles y los árboles de los nakshatras no se pudieron contrastar con una fuente; los 11 nakshatras dudosos llevan `"variable": true`. | «Los árboles» |
-| Palabras repetidas | Una ficha no puede decir dos veces la misma palabra en un idioma: lo comprueba `generar.py --comprobar`. | `_errores_de_ficha()` en `generar.py` |
+| Palabras repetidas | Una ficha no puede decir dos veces la misma palabra en un idioma: lo comprueba `generar.py --comprobar`. | `_errores_de_ficha()` en `generar_validar_base.py` |
 | Todo es referencia cultural | Nada de esto tiene respaldo científico; las fichas lo dicen en cada tabla. | todo el README |
 
 ## Esquema de `datos/espiritus.json`
@@ -329,7 +329,7 @@ El coro de un ángel y su signo salen del número (de ocho en ocho y de seis en 
 }
 ```
 
-Los rasgos son claves de los glosarios de `arboles.json` y `espiritus.json`; `validar_numerologia()` exige los 12 números en orden y que cada clave exista.
+Los rasgos son claves de los glosarios de `arboles.json` y `espiritus.json`; `validar_numerologia()` exige los 12 números en orden, que cada clave exista y que dos rasgos de un número no se digan igual en ningún idioma.
 
 ## Esquema de `datos/signos.json`
 
@@ -363,7 +363,7 @@ Los rasgos son claves de los glosarios de `arboles.json` y `espiritus.json`; `va
 }
 ```
 
-Los signos chinos van en el orden del ciclo (Rata primero) y `zodiaco.py` depende de ese orden; lo comprueban las pruebas. Los campos se validan en `generar.validar()`. Cualquier cambio de esquema debe tocar ahí, en las pruebas y en este README.
+Los signos chinos van en el orden del ciclo (Rata primero) y `zodiaco.py` depende de ese orden; lo comprueban las pruebas. Los campos se validan en `generar.validar()`, que también exige 12 signos de cada tipo y que los occidentales cubran el año sin huecos ni solapes. Cualquier cambio de esquema debe tocar ahí, en las pruebas y en este README.
 
 ## Las ilustraciones
 

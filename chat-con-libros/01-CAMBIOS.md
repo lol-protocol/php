@@ -164,3 +164,14 @@ Nueve EPUB de Project Gutenberg (en, es, fr, de, zh, ja), que no se guardan en e
 - ✅ C6 · `src/Texto/Codificacion.php` y su port · un `.txt` en UTF-16 sin marca inicial se reconoce.
 - ✅ C7 · `README.md` · el port pide Java 16, no 17.
 - ✅ D1 a D4 · `00-LEEME.md`, `00-CONTEXTO_IA.md` y `02-PENDIENTES.md` al día; `desplegar-vps.sh`, con C4.
+
+## Letras partidas y espacios de más
+- 🐞 `src/Estilo/ElectorDeOracion.php` · una oración larga recortada en «жить;» o «开会；» salía con la última letra rota: `rtrim` quita bytes, no signos.
+- 🐞 `src/Texto/Lineas.php` (`unir`) y su port · en chino y japonés, juntar líneas u oraciones metía espacios que el libro no tiene, y una palabra partida entre dos líneas no se encontraba.
+- 🐞 `src/Libros/TextoDeXhtml.php` y `TablaDeContenido.php` · «Chapter 1The start»: un bloque dentro de un encabezado, o un `<br>` en la tabla de contenido, pegaban las palabras.
+- 🐞 `src/Libros/Libro.php` y `TextoPlano.java` · «Idioma: en-GB» vale en un `.txt` como ya valía en un EPUB.
+- 🐞 `src/Libros/Gutenberg.php` · un título largo que parte en dos líneas la marca de inicio ya no deja el libro sin título, autor ni licencia quitada.
+- 🐞 `src/Web/ListaDeLibros.php` y `Conversador::admiteEstilos` · la web ofrecía el estilo original en libros donde no hacía nada (cortos o en otro idioma).
+- 🐞 `src/Busqueda/CarpetaDeCopias.php` · borra los archivos que dejó a medias un pedido interrumpido.
+- 🧩 `src/Libros/TextoDeXhtml.php` · separado de `XhtmlAPasajes`; `Epub::leer`, en pasos con nombre; el número de capítulo y la marca de Gutenberg, en un solo sitio (`TextoPlano`).
+- ✅ `pruebas/secciones/20-letras-partidas-y-espacios.php` · una prueba por error; en `vectores-largo.tsv`, mismos capítulos y puntajes: solo cambia el hash de los textos citados.
