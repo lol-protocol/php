@@ -46,7 +46,7 @@ final class RegistroDeRespuesta
         }
         self::$avisado = true;
         try {
-            ServiceLocator::getInstance()->getLogger()->warning('El registro de URLs (URL_LOG_DIR) no está funcionando', ['motivo' => $motivo]);
+            ServiceLocator::getInstance()->registro()->warning('El registro de URLs (URL_LOG_DIR) no está funcionando', ['motivo' => $motivo]);
         } catch (\Throwable) {
             // El propio registro es lo que falló: ya no queda a quién avisar.
         }

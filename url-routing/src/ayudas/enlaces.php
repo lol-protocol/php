@@ -8,7 +8,7 @@ use App\Support\Nucleo\ServiceLocator;
 
 function enlace(string $tipo, int|string $id): string
 {
-    return ServiceLocator::getInstance()->getUrlHelper()->enlace($tipo, $id);
+    return ServiceLocator::getInstance()->ayudaDeUrl()->enlace($tipo, $id);
 }
 
 /**
@@ -16,12 +16,12 @@ function enlace(string $tipo, int|string $id): string
  */
 function filtrado(string $tipo, int|string $id, array $filtros): string
 {
-    return ServiceLocator::getInstance()->getUrlHelper()->filtrado($tipo, $id, $filtros);
+    return ServiceLocator::getInstance()->ayudaDeUrl()->filtrado($tipo, $id, $filtros);
 }
 
 function accion(string $tipo, int|string $id, int|string $codigo): string
 {
-    return ServiceLocator::getInstance()->getUrlHelper()->accion($tipo, $id, $codigo);
+    return ServiceLocator::getInstance()->ayudaDeUrl()->accion($tipo, $id, $codigo);
 }
 
 /**
@@ -29,7 +29,7 @@ function accion(string $tipo, int|string $id, int|string $codigo): string
  */
 function enlaceLugar(array $codes): string
 {
-    return ServiceLocator::getInstance()->getUrlHelper()->enlaceLugar($codes);
+    return ServiceLocator::getInstance()->ayudaDeUrl()->enlaceLugar($codes);
 }
 
 /**
@@ -37,15 +37,15 @@ function enlaceLugar(array $codes): string
  */
 function accionLugar(array $codes, int|string $codigo): string
 {
-    return ServiceLocator::getInstance()->getUrlHelper()->accionLugar($codes, $codigo);
+    return ServiceLocator::getInstance()->ayudaDeUrl()->accionLugar($codes, $codigo);
 }
 
 function busqueda(int $digitos, string $texto = '', int $pagina = 1): string
 {
-    return ServiceLocator::getInstance()->getUrlHelper()->busqueda($digitos, $texto, $pagina);
+    return ServiceLocator::getInstance()->ayudaDeUrl()->busqueda($digitos, $texto, $pagina);
 }
 
 function cuenta(int|string|null $codigo = null): string
 {
-    return ServiceLocator::getInstance()->getUrlHelper()->cuenta($codigo);
+    return ServiceLocator::getInstance()->ayudaDeUrl()->cuenta($codigo);
 }

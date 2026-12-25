@@ -34,7 +34,7 @@ trait ConPeticion
     /** The type an id belongs to by its shape (persona, suceso...), null when no type has it. It does not say that it exists. */
     protected static function tipoDeId(string $id): ?string
     {
-        return ServiceLocator::getInstance()->getRouter()->typeForId($id);
+        return ServiceLocator::getInstance()->enrutador()->typeForId($id);
     }
 
     /** A POST field as a string; '' (or $default) when missing or sent as an array ("sku[]=x"). */

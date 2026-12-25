@@ -77,8 +77,8 @@ if (!RateLimiter::getInstance()->permiteElPedido(100, 60)) {
 }
 
 // After the limiter, because this one does reach the database.
-HealthCheck::handleReady($container->get('db'), Migrator::forSite($container->get('db'), $site), $locator->getLogger());
+HealthCheck::handleReady($container->get('db'), Migrator::forSite($container->get('db'), $site), $locator->registro());
 
-$response = $locator->getRouter()->dispatch();
-RegistroDeRespuesta::registrar($locator->getRouter());
+$response = $locator->enrutador()->dispatch();
+RegistroDeRespuesta::registrar($locator->enrutador());
 echo $response;
