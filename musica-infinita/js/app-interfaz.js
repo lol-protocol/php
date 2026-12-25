@@ -18,22 +18,21 @@
 
   const exportar = function () { return exportador.exportar(); };
 
-  function iniciarInterfaz() {
-    exportador = window.Exportador.crear({ estado: estado, $: $, avisar: AppMusica.avisar, alternar: AppMusica.alternar, iniciarAudio: AppMusica.iniciarAudio, crearGenerador: AppMusica.crearGenerador, semillaActual: AppMusica.semillaActual, descargar: AppMusica.descargar });
-    cargarAjustes();
-    estado.pistas = window.Almacen.cargarPistas();
-    const sel = $('estilo');
-    const auto = document.createElement('option');
-    auto.value = 'auto';
-    auto.textContent = 'Automático (cambia solo)';
-    sel.append(auto);
-    for (const k in G.ESTILOS) {
+  /** Rellena un selector con una opción por elemento de `pares` ([valor, texto]) y lo deja en `valor`. */
+  function llenarSelector(sel, pares, valor) {
+    for (const [v, texto] of pares) {
       const o = document.createElement('option');
-      o.value = k;
-      o.textContent = G.ESTILOS[k].nombre;
+      o.value = v;
+      o.textContent = texto;
       sel.append(o);
     }
-    sel.value = estado.ajustes.estilo;
+    sel.value = valor;
+  }
+
+  function ligarEstilo() {
+    const sel = $('estilo');
+    const pares = [['auto', 'Automático (cambia solo)']].concat(Object.keys(G.ESTILOS).map(function (k) { return [k, G.ESTILOS[k].nombre]; }));
+    llenarSelector(sel, pares, estado.ajustes.estilo);
     sel.addEventListener('change', function () {
       estado.ajustes.estilo = sel.value;
       guardarAjustes();
@@ -42,19 +41,18 @@
         AppMusica.siguienteSeccion();
       }
     });
+  }
 
+  function ligarModoVisual() {
     const mv = $('modo-visual');
-    for (const m of V.MODOS) {
-      const o = document.createElement('option');
-      o.value = m;
-      o.textContent = V.NOMBRES_MODOS[m];
-      mv.append(o);
-    }
-    mv.value = estado.ajustes.modoVisual;
+    llenarSelector(mv, V.MODOS.map(function (m) { return [m, V.NOMBRES_MODOS[m]]; }), estado.ajustes.modoVisual);
     mv.addEventListener('change', function () {
       if (estado.vis) estado.vis.ponerModo(mv.value);
       AppMusica.cambiarVisual(mv.value);
     });
+  }
+
+  function ligarMovimiento() {
     // «menos movimiento»: sigue la preferencia del sistema mientras la persona no elija otra cosa
     $('movimiento-reducido').checked = AppMusica.menosMovimiento();
     $('movimiento-reducido').addEventListener('change', function (e) {
@@ -76,17 +74,32 @@
       estado.ajustes.autoVisual = e.target.checked;
       guardarAjustes();
     });
+  }
 
-    const pct = function (x) { return Math.round(x * 100) + ' %'; };
-    AppMusica.enlazarRango('fidelidad', 'fidelidad', function (v) { if (estado.gen) estado.gen.configurar({ fidelidad: v }); }, pct);
-    AppMusica.enlazarRango('variacion', 'variacion', function (v) { if (estado.gen) estado.gen.configurar({ variacion: v }); }, pct);
-    AppMusica.enlazarRango('colorModal', 'colorModal', function (v) { if (estado.gen) estado.gen.configurar({ colorModal: v }); }, pct);
-    AppMusica.enlazarRango('contra', 'contra', function (v) { if (estado.gen) estado.gen.configurar({ contra: v }); }, pct);
-    AppMusica.enlazarRango('cambiosCompas', 'cambiosCompas', function (v) { if (estado.gen) estado.gen.configurar({ cambiosCompas: v }); }, pct);
-    AppMusica.enlazarRango('tempo', 'tempo', function (v) { if (estado.gen) estado.gen.configurar({ tempo: v }); }, function (x) { return '×' + x.toFixed(2); });
-    AppMusica.enlazarRango('volumen', 'volumen', function (v) { estado.silenciado = false; if (estado.motor) estado.motor.ponerVolumen(v); });
-    AppMusica.enlazarRango('reverb', 'reverb', function (v) { if (estado.motor) estado.motor.ponerReverb(v); });
+  const pct = function (x) { return Math.round(x * 100) + ' %'; };
 
+  /** Un rango que le pasa su valor al generador, si ya hay uno. */
+  const alGenerador = function (clave) {
+    return function (v) { if (estado.gen) estado.gen.configurar({ [clave]: v }); };
+  };
+
+  // [id (que es también la clave del ajuste), qué hace al cambiar, cómo se muestra]
+  const RANGOS = [
+    ['fidelidad', alGenerador('fidelidad'), pct],
+    ['variacion', alGenerador('variacion'), pct],
+    ['colorModal', alGenerador('colorModal'), pct],
+    ['contra', alGenerador('contra'), pct],
+    ['cambiosCompas', alGenerador('cambiosCompas'), pct],
+    ['tempo', alGenerador('tempo'), function (x) { return '×' + x.toFixed(2); }],
+    ['volumen', function (v) { estado.silenciado = false; if (estado.motor) estado.motor.ponerVolumen(v); }],
+    ['reverb', function (v) { if (estado.motor) estado.motor.ponerReverb(v); }],
+  ];
+
+  function ligarRangos() {
+    for (const [id, alCambiar, formato] of RANGOS) AppMusica.enlazarRango(id, id, alCambiar, formato);
+  }
+
+  function ligarCampos() {
     $('semilla').value = estado.ajustes.semilla;
     $('semilla').addEventListener('change', function (e) {
       estado.ajustes.semilla = e.target.value;
@@ -100,7 +113,9 @@
       estado.ajustes.bits = e.target.value;
       guardarAjustes();
     });
+  }
 
+  function ligarBotones() {
     $('empezar').focus();
     $('empezar').addEventListener('click', async function () {
       $('inicio').hidden = true;
@@ -119,8 +134,9 @@
     $('quitar-sf2').addEventListener('click', AppMusica.quitarSoundFont);
     $('todos').addEventListener('click', function () { AppMusica.marcarTodas(true); });
     $('ninguno').addEventListener('click', function () { AppMusica.marcarTodas(false); });
+  }
 
-    // arrastrar y soltar
+  function ligarArrastre() {
     let profundidad = 0;
     window.addEventListener('dragenter', function (e) { e.preventDefault(); profundidad++; document.body.classList.add('arrastrando'); });
     window.addEventListener('dragleave', function () { if (--profundidad <= 0) { profundidad = 0; document.body.classList.remove('arrastrando'); } });
@@ -131,26 +147,28 @@
       document.body.classList.remove('arrastrando');
       AppMusica.cargarArchivos(Array.from(e.dataTransfer.files));
     });
+  }
 
-    // teclado (como en Winamp: una tecla, una acción)
-    window.addEventListener('keydown', function (e) {
-      if (e.target.matches('input[type="text"], input[type="number"], select')) return;
-      const k = e.key.toLowerCase();
-      if (k === ' ') { e.preventDefault(); AppMusica.alternar(); }
-      else if (k === 'n') AppMusica.siguienteSeccion();
-      else if (k === 'v' && estado.vis) AppMusica.cambiarVisual(estado.vis.siguienteModo());
-      else if (k === 'p' && estado.vis) AppMusica.avisar('Ajuste visual: ' + estado.vis.siguientePreset());
-      else if (k === 'f') AppMusica.pantallaCompleta();
-      else if (k === 'r') alternarGrabacion();
-      else if (k === 'h') AppMusica.ocultarPanel();
-      else if (k === 'm') AppMusica.alternarSilencio();
-      else if ((k === 'arrowup' || k === 'arrowdown') && !e.target.matches('input[type="range"]')) {
-        e.preventDefault();
-        AppMusica.cambiarVolumen(k === 'arrowup' ? 0.05 : -0.05);
-      } else if (k === '?' || k === '/') AppMusica.avisar(AppMusica.ATAJOS);
-    });
+  /** Teclado, como en Winamp: una tecla, una acción. No se mete con lo que se escribe en un campo. */
+  function alPulsarTecla(e) {
+    if (e.target.matches('input[type="text"], input[type="number"], select')) return;
+    const k = e.key.toLowerCase();
+    if (k === ' ') { e.preventDefault(); AppMusica.alternar(); }
+    else if (k === 'n') AppMusica.siguienteSeccion();
+    else if (k === 'v' && estado.vis) AppMusica.cambiarVisual(estado.vis.siguienteModo());
+    else if (k === 'p' && estado.vis) AppMusica.avisar('Ajuste visual: ' + estado.vis.siguientePreset());
+    else if (k === 'f') AppMusica.pantallaCompleta();
+    else if (k === 'r') alternarGrabacion();
+    else if (k === 'h') AppMusica.ocultarPanel();
+    else if (k === 'm') AppMusica.alternarSilencio();
+    else if ((k === 'arrowup' || k === 'arrowdown') && !e.target.matches('input[type="range"]')) {
+      e.preventDefault();
+      AppMusica.cambiarVolumen(k === 'arrowup' ? 0.05 : -0.05);
+    } else if (k === '?' || k === '/') AppMusica.avisar(AppMusica.ATAJOS);
+  }
 
-    // el panel y la pantallita se esconden solos al no mover el ratón
+  /** El panel y la pantallita se esconden solos al no mover el ratón. */
+  function ligarPanelQuieto() {
     let quieto = null;
     const despertar = function () {
       $('panel').classList.remove('oculto');
@@ -162,15 +180,19 @@
     };
     window.addEventListener('mousemove', despertar);
     window.addEventListener('touchstart', despertar, { passive: true });
+  }
 
-    if ('mediaSession' in navigator) {
-      try {
-        navigator.mediaSession.setActionHandler('play', function () { if (!estado.tocando) AppMusica.alternar(); });
-        navigator.mediaSession.setActionHandler('pause', function () { if (estado.tocando) AppMusica.alternar(); });
-        navigator.mediaSession.setActionHandler('nexttrack', AppMusica.siguienteSeccion);
-      } catch (e) { /* sin controles del sistema */ }
-    }
+  /** Los controles de medios del sistema (teclas multimedia, pantalla de bloqueo). */
+  function ligarControlesDelSistema() {
+    if (!('mediaSession' in navigator)) return;
+    try {
+      navigator.mediaSession.setActionHandler('play', function () { if (!estado.tocando) AppMusica.alternar(); });
+      navigator.mediaSession.setActionHandler('pause', function () { if (estado.tocando) AppMusica.alternar(); });
+      navigator.mediaSession.setActionHandler('nexttrack', AppMusica.siguienteSeccion);
+    } catch (e) { /* sin controles del sistema */ }
+  }
 
+  function crearPanelSesiones() {
     estado.panelSesiones = window.PanelSesiones.crear({
       estado: estado,
       $: $,
@@ -187,6 +209,23 @@
       estilos: Object.keys(G.ESTILOS),
       modos: V.MODOS,
     });
+  }
+
+  function iniciarInterfaz() {
+    exportador = window.Exportador.crear({ estado: estado, $: $, avisar: AppMusica.avisar, alternar: AppMusica.alternar, iniciarAudio: AppMusica.iniciarAudio, crearGenerador: AppMusica.crearGenerador, semillaActual: AppMusica.semillaActual, descargar: AppMusica.descargar });
+    cargarAjustes();
+    estado.pistas = window.Almacen.cargarPistas();
+    ligarEstilo();
+    ligarModoVisual();
+    ligarMovimiento();
+    ligarRangos();
+    ligarCampos();
+    ligarBotones();
+    ligarArrastre();
+    window.addEventListener('keydown', alPulsarTecla);
+    ligarPanelQuieto();
+    ligarControlesDelSistema();
+    crearPanelSesiones();
     AppMusica.cargarBiblioteca();
   }
 

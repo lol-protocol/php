@@ -21,3 +21,8 @@ Una línea por ítem. Diagnóstico hecho sobre el repositorio, solo de lectura, 
 ## 🪟 Cómo llegan los cambios, con git
 - 📝 `00-LEEME.md` decía FALTANTE en los pasos de Windows al VPS. La persona todavía no tiene servidor y eligió el método con git como recomendado; este proyecto ni siquiera lo necesita, porque solo genera archivos.
 - 🧪 Los pasos no se probaron en un Windows real: queda en `02-PENDIENTES.md`.
+
+## ♻️ Una `Pluma` para los adornos (25-dic-2026)
+- `src/Dibujo/Adornos/Pluma.php` lleva el color y el grosor de la línea, que antes se pasaban a mano en cada trazo de las 16 tradiciones y de los motivos. Sus trazos vienen de `Trazos`, que queda solo con los puntos de las curvas y las siluetas.
+- `Adorno::emblema()` prepara la pluma una sola vez; cada tradición escribe `trazarEmblema()`.
+- Los dibujos no cambian: se compararon todos los frisos, emblemas y motivos en varios tamaños y grosores, letra por letra.

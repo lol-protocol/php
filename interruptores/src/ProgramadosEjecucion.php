@@ -33,7 +33,7 @@ trait ProgramadosEjecucion
                     $p['resultado'] = count($cambiados) . ' interruptor(es) cambiado(s)';
                 } catch (\Throwable $e) {
                     $p['estado'] = 'error';
-                    $p['resultado'] = substr($e->getMessage(), 0, 300);
+                    $p['resultado'] = Archivos::limpiarTexto($e->getMessage(), 300);
                 }
                 $p['ejecutado'] = $ahora;
                 $hechos[] = ['id' => $p['id'], 'estado' => $p['estado'], 'resultado' => $p['resultado']];

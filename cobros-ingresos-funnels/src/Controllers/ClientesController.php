@@ -75,21 +75,7 @@ final class ClientesController
 
     public function nuevo(): void
     {
-        $error = null;
-
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $token = EnvioUnico::tokenRecibido();
-            // Mismo formulario enviado otra vez (doble clic): el cliente ya
-            // se creo, se redirige igual que la primera vez.
-            EnvioUnico::redirigirSiYaSeUso($token);
-
-            $resultado = AltaDeCliente::desdeFormulario($_POST, $token);
-            if (isset($resultado['redireccion'])) {
-                Peticion::redirigir($resultado['redireccion']);
-            }
-            $error = $resultado['error'];
-        }
-
+        $error = EnvioUnico::procesar(static fn (?string $token): array => AltaDeCliente::desdeFormulario($_POST, $token));
         $paises = new PaisRepository();
 
         View::render('clientes/alta', [

@@ -114,4 +114,35 @@ final class AltasPagosYBoletasTest extends AltasTestCase
         $this->assertRechazado($mensaje, $edicion);
         self::assertSame(0, self::contar('SELECT COUNT(*) FROM boletas WHERE id = :id AND concepto = :c', [':id' => $boletaId, ':c' => $demasiado]));
     }
+
+    /** "boleta_id=abc" se leia como 0, que quiere decir anticipo: el pago se guardaba sin su boleta y sin aviso. */
+    public function testUnaBoletaQueNoEsUnIdNoSeGuardaComoAnticipo(): void
+    {
+        $ultimo = (int) Database::connection()->query('SELECT MAX(id) FROM pagos')->fetchColumn();
+        $this->alTerminar(static fn () => Database::connection()->exec("DELETE FROM auditoria WHERE entidad = 'pago' AND entidad_id > {$ultimo}; DELETE FROM pagos WHERE id > {$ultimo}"));
+
+        $respuesta = $this->post(self::PAGO_NUEVO, $this->datosDePago('abc'));
+
+        $this->assertRechazado('La boleta elegida no es válida', $respuesta);
+        self::assertSame(0, self::contar('SELECT COUNT(*) FROM pagos WHERE id > :id', [':id' => $ultimo]));
+    }
+
+    /** El texto "0" es falso en PHP: buscarlo mostraba los pagos de todos. */
+    public function testBuscarElClienteCeroFiltra(): void
+    {
+        foreach (['pagos', 'cobros'] as $pagina) {
+            $total = fn (string $cliente): string => preg_match('/<h2>[^<]*\((\d+)\)/', $this->get("page={$pagina}&meses=12&cliente={$cliente}")['cuerpo'], $m) === 1 ? $m[1] : '?';
+            self::assertSame('0', $total('0'), $pagina);
+            self::assertNotSame('0', $total(''), $pagina);
+        }
+    }
+
+    public function testLosEnlacesDeLaListaNoArrastranLaConfirmacion(): void
+    {
+        $cuerpo = $this->get('page=cobros&creada=5&meses=12')['cuerpo'];
+
+        self::assertStringContainsString('Boleta #5 creada.', $cuerpo);
+        self::assertStringContainsString('page=cobros-csv&amp;meses=12', $cuerpo);
+        self::assertStringNotContainsString('creada=5', $cuerpo);
+    }
 }

@@ -139,7 +139,7 @@ src/                          el código (PHP), por responsabilidad; `Rutas` es 
   Texto/                      medir y escribir texto: Texto, PartidorDeLineas, Anchos, TablaDeKerning, Medidor*, TextoATrazos,
                               OrdenVisual, Fuentes (con Fuentes/: índice, fuentes incrustadas, contornos y contornos extra)
   Dibujo/                     dibujar la cubierta: Plantilla (con Rasgos/ y Plantillas/), Disposicion, Svg, Color, Degradado,
-                              Ean13 y Adornos/ (Tradiciones/, Motivos/ y los Trazos que comparten)
+                              Ean13 y Adornos/ (Tradiciones/, Motivos/ y los Trazos y la Pluma que comparten)
   Salida/                     escribir un libro: Generador, Avisos (con Avisos/), Huella, ResumenDeMedidas, HojaDeContactos
   Cli/                        el CLI: Cli, Opciones, Ayuda, LibrosPedidos, Manifiesto, ComprobarEjemplos y UsoIncorrecto
 datos/                        datos que lee el generador

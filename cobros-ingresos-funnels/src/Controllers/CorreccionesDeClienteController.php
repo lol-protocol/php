@@ -29,7 +29,7 @@ final class CorreccionesDeClienteController
         }
 
         $error = null;
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (Peticion::esPost()) {
             $escrito = trim((string) ($_POST['confirmar_email'] ?? ''));
             if (mb_strtolower($escrito) !== mb_strtolower((string) $cliente['email'])) {
                 $error = 'El email que escribiste no es el del cliente: no se anonimizó.';
@@ -61,7 +61,7 @@ final class CorreccionesDeClienteController
         }
 
         $error = null;
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (Peticion::esPost()) {
             $rango = (string) ($_POST['rango_de_edad'] ?? '');
             if (!in_array($rango, RangoEdad::ADULTOS, true)) {
                 $error = 'Elegí uno de los rangos de edad de la lista.';
@@ -87,7 +87,7 @@ final class CorreccionesDeClienteController
     public function deshacerAnonimizacion(): void
     {
         $id = Peticion::id();
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        if (!Peticion::esPost()) {
             Peticion::redirigir('?page=cliente&id=' . $id);
         }
 

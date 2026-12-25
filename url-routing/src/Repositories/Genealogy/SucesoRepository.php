@@ -16,7 +16,7 @@ final class SucesoRepository extends Repository
     public function find(int $id): ?array
     {
         return $this->db->fetchOne(
-            "SELECT s.id, s.tipo, s.fecha, s.descripcion, s.lugar_ruta, l.nombre AS lugar_nombre
+            "SELECT s.id, s.tipo, {$this->privacidad->sqlFecha('s.fecha')} AS fecha, s.descripcion, s.lugar_ruta, l.nombre AS lugar_nombre
                FROM {$this->privacidad->sucesos()} s LEFT JOIN lugares l ON l.ruta = s.lugar_ruta
               WHERE s.id = ?",
             [$id]
@@ -39,7 +39,7 @@ final class SucesoRepository extends Repository
     public function registros(int $id): array
     {
         return $this->db->fetchAll(
-            "SELECT r.id, r.titulo, r.tipo, r.fecha
+            "SELECT r.id, r.titulo, r.tipo, {$this->privacidad->sqlFecha('r.fecha')} AS fecha
                FROM registro_sucesos rs JOIN {$this->privacidad->registros()} r ON r.id = rs.registro_id
               WHERE rs.suceso_id = ?
               ORDER BY r.fecha, r.id",
@@ -51,7 +51,7 @@ final class SucesoRepository extends Repository
     public function buscar(string $texto, int $limit = 50, int $offset = 0): array
     {
         return $this->filasQueContienen(
-            "SELECT s.id, s.tipo, s.fecha, l.nombre AS lugar_nombre
+            "SELECT s.id, s.tipo, {$this->privacidad->sqlFecha('s.fecha')} AS fecha, l.nombre AS lugar_nombre
                FROM {$this->privacidad->sucesos()} s LEFT JOIN lugares l ON l.ruta = s.lugar_ruta",
             "s.tipo || ' ' || COALESCE(s.descripcion, '') || ' ' || COALESCE(l.nombre, '')",
             $texto,

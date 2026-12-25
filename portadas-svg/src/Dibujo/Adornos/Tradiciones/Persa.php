@@ -5,17 +5,18 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Adornos\Tradiciones;
 
 use PortadasSvg\Dibujo\Adornos\Adorno;
+use PortadasSvg\Dibujo\Adornos\Pluma;
 use PortadasSvg\Dibujo\Rectangulo;
 
 /** Tradición persa: el boteh (la gota curvada) en el friso, y el medallón de rayos (shamsa) en el emblema. */
 final class Persa extends Adorno
 {
-    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
+    protected function trazarFriso(Rectangulo $zona, Pluma $pluma): string
     {
         $h = $zona->alto;
         $cy = $zona->centroY();
 
-        return self::repetir($zona, $h * 2, static function (float $x, float $ancho) use ($h, $cy, $color, $grosor): string {
+        return self::repetir($zona, $h * 2, static function (float $x, float $ancho) use ($h, $cy, $pluma): string {
             $cx = $x + $ancho / 2;
             $gota = [];
             for ($i = 0; $i < self::SEGMENTOS; $i++) {
@@ -24,16 +25,16 @@ final class Persa extends Adorno
                 $gota[] = [$cx + 0.4 * $h * sin($t) * sin($t / 2) ** 1.4 - 0.28 * $h * $v, $cy + 0.47 * $h * $v];
             }
 
-            return self::linea($gota, $color, $grosor, true);
-        }, static fn (float $x): string => self::circulo($x, $cy, $h * 0.08, $color, $grosor, true));
+            return $pluma->cerrada($gota);
+        }, static fn (float $x): string => $pluma->disco($x, $cy, $h * 0.08));
     }
 
-    public function emblema(float $cx, float $cy, float $radio, string $color, ?float $trazo = null): string
+    protected function trazarEmblema(float $cx, float $cy, float $radio, Pluma $pluma): string
     {
-        [$grosor, $r] = self::trazoYRadio($radio, $trazo);
+        $r = $pluma->dentro($radio);
 
-        return self::linea(self::estrella($cx, $cy, $r, $r * 0.78, 16), $color, $grosor, true)
-            . self::circulo($cx, $cy, $r * 0.55, $color, $grosor)
-            . self::circulo($cx, $cy, $r * 0.22, $color, $grosor);
+        return $pluma->cerrada(self::estrella($cx, $cy, $r, $r * 0.78, 16))
+            . $pluma->circulo($cx, $cy, $r * 0.55)
+            . $pluma->circulo($cx, $cy, $r * 0.22);
     }
 }

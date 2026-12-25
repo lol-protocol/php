@@ -32,15 +32,15 @@ class PrivacidadPersonasTest extends PruebaDePrivacidad
     }
 
     #[DataProvider('drivers')]
-    public function testAVisiblePersonaKeepsEverything(string $driver): void
+    public function testAVisiblePersonaKeepsEverythingButTheDayOfHerDates(string $driver): void
     {
         $antonio = (new PersonaRepository($this->db($driver), self::publica()))->find(self::ANTONIO);
 
         $this->assertSame('Antonio', $antonio['nombres']);
         $this->assertSame('García Fernández', $antonio['apellidos']);
         $this->assertSame('M', $antonio['sexo']);
-        $this->assertSame('1898-01-20', $antonio['nacimiento']);
-        $this->assertSame('1971-01-18', $antonio['defuncion']);
+        $this->assertSame('1898', $antonio['nacimiento']);
+        $this->assertSame('1971', $antonio['defuncion']);
         $this->assertSame('es/ast/ovi', $antonio['lugar_nacimiento']);
         $this->assertSame('García', $antonio['grupo_apellido']);
     }

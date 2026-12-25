@@ -7,6 +7,7 @@ namespace Tests\App\Repositories;
 use App\Repositories\Genealogy\PersonaRepository;
 use App\Support\Privacidad;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Support\Siembra;
 use Tests\Support\TestDatabases;
 
 /** Quién cuenta como privado: solo está en colecciones privadas; basta una pública; publicar la colección lo muestra. */
@@ -67,6 +68,7 @@ final class PrivadasRepositoriesTest extends PruebaDePrivadasRepositories
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
         $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128473199, 'Sin', 'Colección')");
+        Siembra::naceEn1850($db, 6128473199);
 
         $this->assertFalse((new PersonaRepository($db, self::visita()))->find(6128473199)['oculta']);
     }

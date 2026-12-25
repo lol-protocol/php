@@ -37,6 +37,9 @@ foreach (glob($dirArch . '/*') ?: [] as $archivo) {
 @rmdir($tmp . '/archivos');
 
 comprobar('Archivos::texto quita los caracteres de control y corta al largo pedido', Archivos::limpiarTexto("ana\n\x00bel", 64) === 'anabel' && Archivos::limpiarTexto('abcdef', 3) === 'abc');
+$cortado = Archivos::limpiarTexto('a' . str_repeat('á', 50), 80);
+comprobar('Archivos::limpiarTexto no parte una tilde a la mitad: sigue siendo UTF-8 y json_encode lo acepta', mb_check_encoding($cortado, 'UTF-8') && strlen($cortado) === 79 && json_encode($cortado) !== false);
+comprobar('Archivos::limpiarTexto cambia los bytes inválidos en vez de dejarlos pasar', mb_check_encoding(Archivos::limpiarTexto("ok\xFF", 64), 'UTF-8'));
 file_put_contents($tmp . '/roto.json', '{no es json');
 comprobar('Archivos::leerJson: sin archivo da [], con JSON roto lanza y nombra el archivo',
     Archivos::leerJson($tmp . '/no-hay.json', 'x') === [] && lanza(fn () => Archivos::leerJson($tmp . '/roto.json', 'cosas'), \RuntimeException::class));

@@ -62,3 +62,8 @@ Todo es de la carpeta `interruptores/`.
 - ✅ Error · `EscenasUltima::ultima()` · leía `var/ultima-escena.json` y devolvía el arreglo tal cual si traía `escena` y `antes`, sin mirar el tipo: con `antes` de otra forma (un archivo dañado o editado a mano) `deshacer()` recorría algo que no era un mapa. Ahora arma el resultado con tipos comprobados (`soloBooleanos()`) y devuelve `null` si no es un mapa de refs a booleanos. Un archivo de una versión anterior (sin `quien`, `ts` ni `despues`) se sigue leyendo.
 - ✅ Análisis · `phpstan.neon.dist` sube del nivel 6 al 8 (el único aviso era el de arriba); README, `00-CONTEXTO_IA.md`, el workflow y su viñeta del `README.md` raíz dicen nivel 8.
 - 🧪 5 pruebas nuevas en `pruebas/casos/escenas.php` (4 archivos dañados y uno antiguo): 182 pruebas OK, PHPStan 2.1 nivel 8 sin errores.
+
+## 🔤 Textos cortados en el límite de un carácter
+- **Error corregido:** `Archivos::limpiarTexto()` cortaba con `substr` en bytes. Un motivo con tildes de 80 bytes o más podía quedar partido a mitad de un carácter, y `json_encode` lo rechazaba: el cambio fallaba al escribir el registro. Ahora limpia bytes inválidos (`mb_scrub`) y corta en el límite de un carácter (`mb_strcut`). Lo usa también el mensaje de error de un cambio programado (antes `substr` a 300 bytes), que rompía `programados.json` por lo mismo.
+- `bin/generar.php` lee el catálogo con `Archivos::leerJsonExigido()`, escribe `FUNCIONES.md` con `escribirAtomico()` y respeta `INTERRUPTORES_VAR`.
+- Requisito: la extensión `mbstring` (viene con PHP). Pruebas: 184 + 50.

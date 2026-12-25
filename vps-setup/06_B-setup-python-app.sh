@@ -69,7 +69,7 @@ if app_has_code "$APP_PATH"; then
     echo "$APP_PATH ya tiene archivos: se conserva tu codigo (no se crea la aplicacion de ejemplo)."
 else
     echo "Creando aplicación ejemplo (Flask)..."
-    render_template python/app-prueba.py PORT="$PORT" | sudo tee "$APP_PATH/app.py" > /dev/null
+    render_to "$APP_PATH/app.py" python/app-prueba.py PORT="$PORT"
     sudo chown "$APP_USER:$APP_USER" "$APP_PATH/app.py"
 fi
 
@@ -92,7 +92,7 @@ MEMORY_MAX=$(app_memory_max)
 case "$PROXY_TIMEOUT" in *m) GUNICORN_TIMEOUT=$(( ${PROXY_TIMEOUT%m} * 60 )) ;; *) GUNICORN_TIMEOUT=${PROXY_TIMEOUT%s} ;; esac
 
 echo "Creando servicio systemd..."
-render_template systemd/app-python.service APP_NAME="$APP_NAME" APP_USER="$APP_USER" APP_PATH="$APP_PATH" VENV_PATH="$VENV_PATH" WORKERS="$WORKERS" GUNICORN_TIMEOUT="$GUNICORN_TIMEOUT" PORT="$PORT" MEMORY_MAX="$MEMORY_MAX" | sudo tee "$SYSTEMD_DIR/$APP_NAME.service" > /dev/null
+render_to "$SYSTEMD_DIR/$APP_NAME.service" systemd/app-python.service APP_NAME="$APP_NAME" APP_USER="$APP_USER" APP_PATH="$APP_PATH" VENV_PATH="$VENV_PATH" WORKERS="$WORKERS" GUNICORN_TIMEOUT="$GUNICORN_TIMEOUT" PORT="$PORT" MEMORY_MAX="$MEMORY_MAX"
 
 echo "Iniciando servicio..."
 sudo systemctl daemon-reload   # necesario cada vez que se crea/modifica un archivo .service
@@ -105,7 +105,7 @@ service_enable_restart "$APP_NAME"
 echo "Configurando Nginx (proxy)..."
 # El vhost se llama como el DOMINIO (igual que en 03/06_A/06_D), no como la app.
 LIMITE=$(nginx_rate_limit "$APP_NAME")
-render_template nginx/app-python.conf APP_NAME="$APP_NAME" CABECERA="$(nginx_server_head "$DOMAIN")" MAX_UPLOAD="$MAX_UPLOAD" LIMITE="$LIMITE" PROXY="$(nginx_proxy_location "http://127.0.0.1:$PORT")" | sudo tee "$NGINX_DIR/sites-available/$DOMAIN" > /dev/null
+render_to "$NGINX_DIR/sites-available/$DOMAIN" nginx/app-python.conf APP_NAME="$APP_NAME" CABECERA="$(nginx_server_head "$DOMAIN")" MAX_UPLOAD="$MAX_UPLOAD" LIMITE="$LIMITE" PROXY="$(nginx_proxy_location "http://127.0.0.1:$PORT")"
 
 # Activa el sitio, lo valida con nginx -t (si falla, lo desactiva) y recarga Nginx
 enable_nginx_site "$DOMAIN"

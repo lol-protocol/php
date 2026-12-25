@@ -27,7 +27,7 @@ DEFAULT_CONF=${DEFAULT_CONF:-/etc/nginx/conf.d/00-default-server.conf}
 # No se agrega X-XSS-Protection (obsoleto, los navegadores modernos lo ignoran) ni
 # Content-Security-Policy (requiere ajustarse a cada sitio; una CSP generica
 # romperia el CSS inline de la landing page).
-render_template nginx/seguridad-headers.conf | sudo tee "$HEADERS_CONF" > /dev/null
+render_to "$HEADERS_CONF" nginx/seguridad-headers.conf
 # server_tokens off: no anuncia la version de Nginx en cabeceras ni paginas de error.
 printf 'server_tokens off;\n' | sudo tee "$TOKENS_CONF" > /dev/null
 
@@ -37,7 +37,7 @@ printf 'server_tokens off;\n' | sudo tee "$TOKENS_CONF" > /dev/null
 # El sitio "default" de Ubuntu (sites-enabled/default) ya declara default_server: con los dos, nginx -t falla
 # con "duplicate default server". Solo se quita el enlace; sites-available/default queda.
 sudo rm -f "$NGINX_DIR/sites-enabled/default"
-render_template nginx/default-denegar.conf | sudo tee "$DEFAULT_CONF" > /dev/null
+render_to "$DEFAULT_CONF" nginx/default-denegar.conf
 
 # Valida ANTES de recargar, para no tumbar los sitios que ya funcionan. Si nginx lo rechaza, se quita el vhost
 # por defecto: un archivo malo en conf.d/ haria fallar el nginx -t de todos los sitios que se agreguen despues.

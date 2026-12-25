@@ -176,4 +176,4 @@ Las pruebas rechazan un catálogo con ids repetidos, con `:` en un id, con una d
 ## Convenciones
 
 - Documentación en español, como el resto del repo.
-- Sin dependencias externas: PHP 8.1 o más.
+- Sin dependencias externas: PHP 8.1 o más, con las extensiones estándar json y mbstring.
