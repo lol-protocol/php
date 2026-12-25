@@ -171,35 +171,7 @@ final class Conversador
             $this->estilo = strtolower($m[1]);
             return $i->mensaje('estilo.' . $this->estilo);
         }
-        // Se entiende en el idioma del libro; si no, en el de la pregunta y, si no, en cualquiera de los 9
-        // («hola» a un libro en inglés es un saludo) y se responde en el idioma en que se entendió.
-        foreach ($this->idiomasParaEntender($pregunta) as $idioma) {
-            $clave = $idioma->intencion($pregunta);
-            if ($clave !== null) {
-                return $this->reglas->responder($idioma, $clave);
-            }
-        }
-        return null;
-    }
-
-    /**
-     * El idioma del libro, el de la pregunta (si se reconoce y es otro) y los demás, en ese orden.
-     *
-     * @return list<Idioma>
-     */
-    private function idiomasParaEntender(string $pregunta): array
-    {
-        $orden = [$this->idioma];
-        $de = $this->idiomaDeLaPregunta($pregunta);
-        if ($de->codigo !== $this->idioma->codigo) {
-            $orden[] = $de;
-        }
-        foreach (Idioma::todos() as $idioma) {
-            if (!in_array($idioma, $orden, true)) {
-                $orden[] = $idioma;
-            }
-        }
-        return $orden;
+        return $this->reglas->intencion($pregunta, $this->idiomaDeLaPregunta($pregunta));
     }
 
     /** El idioma en que parece estar escrita la pregunta; el del libro si no se reconoce, o si es dudoso. */

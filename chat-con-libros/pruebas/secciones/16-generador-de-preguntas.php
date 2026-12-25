@@ -74,8 +74,9 @@ comprobar('un capítulo titulado solo con un número cuenta como acierto', \Chat
 exec(PHP_BINARY . ' ' . escapeshellarg(\ChatLibros\Rutas::raiz() . '/bin/generar-preguntas.php') . ' ' . escapeshellarg(\ChatLibros\Rutas::raiz() . '/' . \ChatLibros\Rutas::LIBRO_DE_MUESTRA)
     . ' --n=2 --salida=/no/existe/x.tsv 2>&1', $salidaImposible, $codigoImposible);
 comprobar('generar-preguntas.php no dice «Escribí» si no pudo escribir', $codigoImposible === 1 && $salidaImposible === ['No pude escribir /no/existe/x.tsv']);
-$avisosGutenberg = \ChatLibros\Libros\Gutenberg::convertir("*** START OF THE PROJECT GUTENBERG EBOOK X ***\n\nCHAPTER I\n\nTitre: autre chose\n\nHola.\n\nTítulo: otro\n\n*** END OF THE PROJECT GUTENBERG EBOOK X ***")['avisos'];
-comprobar('Gutenberg avisa de un párrafo que se leería como metadato en cualquier idioma, con o sin acento', count($avisosGutenberg) === 2);
+$avisosDe = static fn (string $cuerpo): int => count(\ChatLibros\Libros\Gutenberg::convertir("*** START OF THE PROJECT GUTENBERG EBOOK X ***\n\nCHAPTER I\n\n$cuerpo\n\n*** END OF THE PROJECT GUTENBERG EBOOK X ***")['avisos']);
+comprobar('Gutenberg avisa de un párrafo que se leería como metadato en cualquier idioma, con o sin acento', $avisosDe("Titre: autre chose\n\nHola.") === 1 && $avisosDe("Título: otro\n\nHola.") === 1);
+comprobar('y no avisa si ya hay texto delante, porque ahí se lee como texto', $avisosDe("Hola.\n\nTítulo: otro") === 0);
 
 // El despliegue, con un ssh y un rsync de mentira que solo anotan lo que se les pide
 $carpetaVps = carpeta_temporal('vps');

@@ -25,6 +25,8 @@ final class TextoPlano {
     private static final Pattern FURIGANA_MARCADA = Pattern.compile("｜([^《》｜\\n]+)《[^》\\n]+》");
     private static final Pattern FURIGANA = Pattern.compile("(?<=[々〆ヶ\\x{3400}-\\x{9FFF}\\x{F900}-\\x{FAFF}\\x{20000}-\\x{3FFFF}])《[ぁ-ゟァ-ヿ]+》");
 
+    private static final int PASAJES_DEL_ENCABEZADO = 10;
+
     private TextoPlano() {
     }
 
@@ -63,9 +65,7 @@ final class TextoPlano {
 
         texto = sinFurigana(texto);
         Etiquetas et = etiquetas();
-        String titulo = "";
-        String autor = "";
-        String codigo = "";
+        Map<String, String> datos = new HashMap<>();
         List<Pasaje> pasajes = new ArrayList<>();
         String capitulo = ""; // abajo se le pone nombre en el idioma del libro
         Map<String, Integer> vistos = new HashMap<>();
@@ -97,13 +97,11 @@ final class TextoPlano {
                 cerrarParrafo(parrafo, pasajes, capitulo);
                 continue;
             }
-            String[] meta = metadato(l, et);
-            if (meta != null) {
-                switch (meta[0]) {
-                    case "titulo" -> titulo = meta[1];
-                    case "autor" -> autor = meta[1];
-                    default -> codigo = meta[1];
-                }
+            // Los datos del libro van al principio y se dicen una vez; más adentro son texto (ver TextoPlano::metadatoDelEncabezado).
+            boolean enEncabezado = pasajes.isEmpty() || (capitulo.isEmpty() && pasajes.size() < PASAJES_DEL_ENCABEZADO);
+            String[] meta = enEncabezado ? metadato(l, et) : null;
+            if (meta != null && datos.getOrDefault(meta[0], "").isEmpty()) {
+                datos.put(meta[0], meta[1]);
             } else if (l.startsWith("#") || abreCapitulo(l, et)) {
                 cerrarParrafo(parrafo, pasajes, capitulo);
                 capitulo = Libro.numerarRepetido(Lineas.recortar(l.replaceFirst("^[# ]+", "")), vistos);
@@ -113,7 +111,7 @@ final class TextoPlano {
         }
         cerrarParrafo(parrafo, pasajes, capitulo);
 
-        return Libro.armar(titulo, autor, pasajes, codigo);
+        return Libro.armar(datos.getOrDefault("titulo", ""), datos.getOrDefault("autor", ""), pasajes, datos.getOrDefault("idioma", ""));
     }
 
     /** Port de TextoPlano::sinFurigana: sin la lectura de los ideogramas ni las notas de composición. */
