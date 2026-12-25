@@ -1,3 +1,8 @@
+# Cambios: pruebas de AC, AF, AG, K y M
+
+- 🧪 `scene-behaviour.mjs` comprueba lo que dibuja cada una: estrellas, anillos y puntos, hélice, barras y la ola diagonal.
+- 📝 El comentario de `animacion-af.js` decía que los puntos van entre el primer anillo y el segundo; van entre el segundo y el tercero.
+
 # Cambios: búsqueda con espacios, fondo quieto con el modal y más módulos
 
 ## 🐛 Errores

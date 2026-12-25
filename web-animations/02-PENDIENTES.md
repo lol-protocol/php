@@ -11,7 +11,3 @@ Prioridad: 🔴 alta · 🟡 media · 🟢 baja.
 
 ## 🟢 Navegadores
 - 🟢 Las pruebas usan solo Chromium: falta mirar las 36 en Firefox (el habitual de Ubuntu) y en Safari.
-
-## 🟢 Cobertura de pruebas
-`animacion-{ac,af,ag,k,m}.js` tienen lógica propia sin una prueba específica: solo se comprueba que abren,
-se mueven, se pausan y caben en la pantalla.
