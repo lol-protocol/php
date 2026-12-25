@@ -75,3 +75,13 @@ def test_el_error_dice_la_fila_real_del_csv_y_se_acepta_el_bom_de_excel(tmp_path
     ruta = _csv(tmp_path, [_fila(pieza="gotico-stoker-01"), _fila(pieza="no-existe-01", estado="no_disponible")])
     ruta.write_text(ruta.read_text(encoding="utf-8"), encoding="utf-8-sig")
     assert gm.aplicar(ruta, escribir=False) == ["fila 3 (no-existe-01): pieza desconocida"]
+
+
+def test_se_acepta_el_punto_y_coma_de_excel_y_un_csv_sin_columnas_se_explica(tmp_path):
+    ruta = _csv(tmp_path, [_fila(pieza="no-existe-01", estado="no_disponible")])
+    ruta.write_text(ruta.read_text(encoding="utf-8").replace(",", ";"), encoding="utf-8-sig")
+    assert gm.aplicar(ruta, escribir=False) == ["fila 2 (no-existe-01): pieza desconocida"]
+    ruta.write_text("pieza,autor,obra,estado,id\ngotico-stoker-01\n", encoding="utf-8")  # fila a medias: sin estado
+    assert gm.aplicar(ruta, escribir=False) == []
+    ruta.write_text("pieza,autor\nx,y\n", encoding="utf-8")
+    assert gm.aplicar(ruta, escribir=False) == ["al CSV le faltan las columnas estado, id"]

@@ -61,3 +61,12 @@ def test_foto_de_movil_mpo_y_png_de_16_bits():
     gris16 = Image.new("I;16", (200, 800), 30000)
     salida = Image.open(io.BytesIO(editor.recodificar(bytes_de_imagen(gris16, "PNG"))))
     assert 100 < salida.convert("L").getpixel((10, 10)) < 140
+
+
+def test_transparencia_de_16_bits_y_alargadas():
+    negro_transparente = bytes_de_imagen(Image.new("RGB", (100, 700)), "PNG", transparency=(0, 0, 0))
+    assert Image.open(io.BytesIO(editor.recodificar(negro_transparente))).getpixel((5, 5)) == (255, 255, 255)
+    casi_negra = bytes_de_imagen(Image.new("I;16", (100, 700), 200), "PNG")  # 200 de 65535
+    assert Image.open(io.BytesIO(editor.recodificar(casi_negra))).getpixel((5, 5)) == (0, 0, 0)
+    with pytest.raises(editor.ErrorEditor, match="alargada"):
+        editor.recodificar(bytes_de_imagen(Image.new("RGB", (60, 8000)), "PNG"))

@@ -133,7 +133,7 @@ Hecha por Claude sin marcas de la página de revisión (no había ninguna guarda
 
 ## Página de revisión
 
-- `generator/bin/revision_web.py` genera `salida/revision/web/` (una hoja de miniaturas por movimiento y la página) y se publica como Artifact: https://claude.ai/artifact/RmfFcDftrNTVdqBG7oTTy9 (privado).
+- `generator/bin/revision_web.py` genera `salida/revision/web/` a partir de `generator/pagina_revision/` (una hoja de miniaturas por movimiento y la página) y se publica como Artifact: https://claude.ai/artifact/RmfFcDftrNTVdqBG7oTTy9 (privado).
 - Permite marcar cada obra y cada autor como «bien» o «corregir» con una nota. Las marcas viven en la base de datos del Artifact (colecciones `revision`, id = id de la pieza, y `autores`, id = `movimiento~autor`) y Claude las lee para aplicar las correcciones a la taxonomía.
 
 ## Paso 3 hecho: los 10 movimientos (generador 0.8)
@@ -396,7 +396,7 @@ Cosas a tener en cuenta:
 - Revisión de errores: `ruff` (F, E7, B, PLE, PLW) no encuentra fallos reales; los `zip()` sin `strict=` son pares desplazados a propósito (`zip(puntos, puntos[1:])`) y no deben llevarlo. Ningún archivo de `generator/` ni de `tests/` pasa de 100 líneas.
 
 ### Reordenación de carpetas y nombres (diciembre)
-- `generator/` ya no tiene archivos sueltos: los **scripts** de línea de comandos viven en `generator/bin/` (`construir.py`, `construir_paralelo.py`, `marca.py`, `editor_datos.py`, `verificar_gutenberg.py`, `gutenberg_manual.py`, `subconjuntos.py`, `revision_web.py` y su `.html`, `manifiesto_tsv.py`) y el **núcleo que dibuja las piezas** en `generator/nucleo/` (`escena`, `color`, `render_svg`, `render_raster`, `muestreo`, `regiones`, `rutas`). `almacen.py` pasó a `modelo/` (lo usan el editor y la moderación, no el render).
+- `generator/` ya no tiene archivos sueltos: los **scripts** de línea de comandos viven en `generator/bin/` (`construir.py`, `construir_paralelo.py`, `marca.py`, `editor_datos.py`, `verificar_gutenberg.py`, `gutenberg_manual.py`, `subconjuntos.py`, `revision_web.py`, `manifiesto_tsv.py`) y el **núcleo que dibuja las piezas** en `generator/nucleo/` (`escena`, `color`, `render_svg`, `render_raster`, `muestreo`, `regiones`, `rutas`). `almacen.py` pasó a `modelo/` (lo usan el editor y la moderación, no el render).
 - Nombres en español: `scene` → `escena`, `build` → `construir`, `build_paralelo` → `construir_paralelo`.
 - Cada script empieza con `import _arranque` (`bin/_arranque.py`), que pone `generator/` en `sys.path`; los comandos son `python generator/bin/construir.py --all`, etc.
 - `MODULOS_DE_RENDER` (y la clave de caché del workflow) pasan a `bin/construir`, `construccion`, `nucleo`, `plantillas`, `qa` y `texto`.
@@ -432,3 +432,15 @@ La salida no cambia: las piezas de referencia, `marca/` y `editor-datos.js` sale
 - **`nucleo/color.py`:** `a_hex` y `degradado`, que `muestreo` y `render_raster` calculaban cada uno por su lado. `nucleo/escena.py`: `es_uno_a_siete`.
 - **`qa.color_contrario`**, **`identidad.rect_svg`**, **`editor.subidas.a_jpeg`** y **`csv_gutenberg.escribir_csv`**: un solo sitio cada una. La moderación arma los campos de estado en `_estado`.
 - `qa.huella_visual` y `qa.revisar_duplicados`, que no llamaba nadie, están en `_Garbage/`. También `recorte_franja` y `manifiesto_del_editor`, que solo llamaban a otra función. Y los parámetros `vb` de `documento_svg` y `ancla` de `texto_svg`, que nadie pasaba. Y los datos sin uso: la lista vacía `REVISION-GUTENBERG.csv` y las `paletas` de cada movimiento en `taxonomia.yaml` (la paleta sale del ánimo).
+
+### Revisión de errores (diciembre, tercera)
+La salida del generador no cambia, pero sí el código de `MODULOS_DE_RENDER`: la primera ejecución de la CI rehace la caché. Cada error corregido lleva su prueba, salvo el movimiento desconocido.
+- **Build:** una pieza sin semilla válida cortaba el build con un `KeyError`, y el guardado periódico podía dejarla en la caché como buena. Ahora se informa, el build sale con error y la pieza no se guarda (`Lote.fallidas`).
+- **Recetas (`editor/texto_receta.py`):** un emoji u otra escritura hacían fallar al servidor con un `KeyError`, y una palabra más ancha que la franja se salía de la tira. Ahora se rechazan con un mensaje, y la página avisa antes (`caracteres` en `editor-datos.js`).
+- **Franja de las plantillas:** la página ponía siempre el texto en el centro; en tres piezas la franja está más abajo (`catalogo.franjas`).
+- **Subidas:** el color transparente de un PNG salía opaco, un PNG de 16 bits muy oscuro salía aclarado, y se aceptaban imágenes que, ya reducidas, no dejan un recorte 1:7.
+- **Moderación:** «marcalibros» con un carácter invisible o con letras de ancho completo no se reconocía.
+- **Gutenberg:** `aplicar` acepta el CSV con `;` (Excel en español) y explica qué columnas faltan; escribe la taxonomía de forma atómica. Un título con `|` o saltos de línea ya no rompe la tabla del informe.
+- **Página de revisión:** leía como mucho 1000 marcas y hay 2000 piezas. El HTML de 367 líneas es ahora `generator/pagina_revision/` (`datos.py`, `pagina.py` y `web/`), con la misma incrustación que el editor (`datos_editor/incrustar.py`). El Artifact publicado sigue con la versión anterior hasta que se republique.
+- `--movimiento` con un id desconocido da error en `verificar_gutenberg.py` y en `editor_datos.py --sprites`.
+- **DRY:** `editor/js/dibujo.js`, `tonoLegible` y `textoEscrito` en la página; `_mejor_tono` en `franja_texto.py`, `_dibujar` en `glifos.py`, `_opciones` en `contenido.py` y `_uso` en `almacen_subidas.py`.

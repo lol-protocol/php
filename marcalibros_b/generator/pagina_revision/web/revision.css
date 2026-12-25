@@ -1,0 +1,59 @@
+/* Página de revisión: colores (claro y oscuro), base, cabecera y progreso. */
+/* Mesa de revisión: barra de estado arriba, navegación por movimiento y autor, y las
+   diez obras de cada autor como fichas de catálogo con su tira vertical al lado. */
+:root {
+  --papel: #F2F3F5;
+  --ficha: #FFFFFF;
+  --tinta: #1C2130;
+  --tinta-suave: #5A6172;
+  --regla: #D9DCE3;
+  --acento: #0E6B6B;
+  --bien: #2F7D4A;
+  --bien-suave: #E3F1E7;
+  --corregir: #A55B00;
+  --corregir-suave: #FBEEDC;
+  --display: "Literata", "Iowan Old Style", Georgia, serif;
+  --texto: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #12151C; --ficha: #1A1F29; --tinta: #E6E8EE; --tinta-suave: #A1A8B8; --regla: #2C3342;
+    --acento: #56B8B4; --bien: #6CC48A; --bien-suave: #183223;
+    --corregir: #F0A04B; --corregir-suave: #3A2812; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #12151C; --ficha: #1A1F29; --tinta: #E6E8EE; --tinta-suave: #A1A8B8; --regla: #2C3342;
+  --acento: #56B8B4; --bien: #6CC48A; --bien-suave: #183223;
+  --corregir: #F0A04B; --corregir-suave: #3A2812; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--papel); color: var(--tinta); font: 15px/1.5 var(--texto);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+.envoltura { max-width: 1240px; margin: 0 auto; display: grid; gap: 20px; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+/* Cabecera y progreso */
+.cabecera {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--papel);
+  padding-block: 16px 12px; border-bottom: 1px solid var(--regla); display: grid; gap: 12px;
+}
+.cabecera-fila { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+h1 { font: 700 1.6rem/1.15 var(--display); margin: 0; text-wrap: balance; }
+h1 small { font: 500 0.8rem var(--mono); color: var(--tinta-suave); letter-spacing: 0.04em; margin-left: 6px; }
+.recuento { display: flex; gap: 16px; flex-wrap: wrap; font-variant-numeric: tabular-nums; font-size: 0.9rem; color: var(--tinta-suave); }
+.recuento b { color: var(--tinta); font-weight: 600; }
+.recuento .c-bien b { color: var(--bien); }
+.recuento .c-corregir b { color: var(--corregir); }
+.barra { height: 6px; border-radius: 3px; background: var(--regla); display: flex; overflow: hidden; }
+.barra i { display: block; height: 100%; }
+.barra .b { background: var(--bien); }
+.barra .c { background: var(--corregir); }
+.aviso { font-size: 0.85rem; color: var(--tinta-suave); margin: 0; }
+.aviso.error { color: var(--corregir); }

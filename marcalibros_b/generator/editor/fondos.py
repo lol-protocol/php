@@ -23,14 +23,14 @@ def fondo_generado(movimiento, paleta, arquetipo, motivo, semilla):
         raise ErrorEditor("arquetipo desconocido")
     if motivo not in motivos_validos():
         raise ErrorEditor("motivo desconocido")
-    return CONSTRUCTORES[movimiento](semilla, paleta, motivo, 0.0, arquetipo, False)
+    return CONSTRUCTORES[movimiento](semilla, paleta, motivo, arquetipo=arquetipo)
 
 
 def fondo_de_pieza(pieza, manifiesto):
     e = next((x for x in manifiesto["entradas"] if x["id"] == pieza), None)
     if e is None:
         raise ErrorEditor("plantilla desconocida")
-    return CONSTRUCTORES[e["movimiento"]](e["semilla"], e["paleta"], e["motivo"], 0.0, e["arquetipo"], False)
+    return CONSTRUCTORES[e["movimiento"]](e["semilla"], e["paleta"], e["motivo"], arquetipo=e["arquetipo"])
 
 
 def recorte_imagen(ruta, rec):

@@ -1,0 +1,38 @@
+<title>Revisión Marcalibros</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="revision.css">
+<link rel="stylesheet" href="fichas.css">
+
+<div class="envoltura">
+  <header class="cabecera">
+    <div class="cabecera-fila">
+      <h1>Revisión Marcalibros <small id="total-piezas"></small></h1>
+      <div class="recuento" id="recuento"></div>
+    </div>
+    <div class="barra" id="barra" aria-hidden="true"><i class="b"></i><i class="c"></i></div>
+    <p class="aviso" id="aviso">Cargando las marcas de revisión…</p>
+  </header>
+
+  <section class="filtros" aria-label="Filtros">
+    <div class="chips" id="movimientos" role="group" aria-label="Movimiento"></div>
+    <div class="chips" id="autores" role="group" aria-label="Autor"></div>
+    <div class="busqueda">
+      <input type="search" id="buscar" placeholder="Buscar título, autor o motivo en todo el catálogo" aria-label="Buscar">
+      <label><input type="checkbox" id="solo-corregir"> Solo «a corregir»</label>
+      <label><input type="checkbox" id="solo-pendientes"> Solo pendientes</label>
+    </div>
+  </section>
+
+  <main id="vista"></main>
+</div>
+
+<script>const DATOS = /*__DATOS__*/null;</script>
+<script src="js/base.js"></script>
+<script src="js/guardado.js"></script>
+<script src="js/fichas.js"></script>
+<script src="js/navegacion.js"></script>
+<script src="js/pintar.js"></script>
+<script src="js/marcas.js"></script>

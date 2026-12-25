@@ -18,15 +18,18 @@ import argparse
 from busqueda_gutenberg.consulta import informe
 from busqueda_gutenberg.prellenado import prellenar
 from csv_gutenberg.lista import escribir_csv
+from nucleo.piezas import recorrer_autores
 from nucleo.rutas import RAIZ, SALIDA, taxonomia
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--movimiento")
     ap.add_argument("--csv", action="store_true", help="prellena salida/revision/gutenberg-prellenado.csv")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     config = taxonomia()
+    if args.movimiento and not any(recorrer_autores(config, args.movimiento)):
+        ap.error(f"no hay movimientos con id '{args.movimiento}'")
     if args.csv:
         destino = SALIDA / "revision" / "gutenberg-prellenado.csv"
         filas = prellenar(config, movimiento=args.movimiento)

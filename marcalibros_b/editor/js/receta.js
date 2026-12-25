@@ -7,8 +7,12 @@ function construir() {
     fondo = { tipo: "imagen", imagen: "0".repeat(32), recorte: { x: r.x, y: r.y, ancho: r.ancho, alto: r.alto } };
   } else if (estado.fondo === "plantilla") fondo = { tipo: "plantilla", pieza: estado.pieza || "" };
   else fondo = { tipo: "generado", paleta: estado.paleta, arquetipo: estado.arq, motivo: estado.motivo, semilla: estado.semilla };
-  var receta = { fondo: fondo }, frase = $("frase").value.trim();
-  if (frase) { receta.texto = { frase: frase }; var a = $("autor").value.trim(); if (a) receta.texto.autor = a; var tono = $("tono").value; receta.texto.tono = tono === "auto" ? ultimo.tono : tono; }
+  var receta = { fondo: fondo }, escrito = textoEscrito();
+  if (escrito.frase) {
+    var tono = $("tono").value; receta.texto = { frase: escrito.frase };
+    if (escrito.autor) receta.texto.autor = escrito.autor;
+    receta.texto.tono = tono === "auto" ? ultimo.tono : tono;
+  }
   return { id: "usr:" + estado.uid, origen: "usuario", version: 1, propietario: "tu-cuenta", creado: new Date().toISOString().replace(/\.\d+Z$/, "Z"), visibilidad: "privado", receta: receta };
 }
 function problemas(doc) {

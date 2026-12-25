@@ -81,3 +81,9 @@ def test_aprobar_tras_un_rechazo_quita_el_motivo_viejo(almacen, monkeypatch):
     assert mod.pedir_publicacion(almacen, ident, "u1")[0]["moderacion_motivo"] == "enlace"
     monkeypatch.setattr(disenos, "evaluar", lambda *_: {"veredicto": "aprobar", "motivos": []})
     assert "moderacion_motivo" not in mod.pedir_publicacion(almacen, ident, "u1")[0]
+
+
+def test_un_nombre_protegido_disfrazado_se_reconoce():
+    for disfraz in ("mar\u200bcalibros", "ｍａｒｃａｌｉｂｒｏｓ"):
+        assert "suplantacion" in mod.revisar_texto(disfraz)
+    assert mod.revisar_texto("Lee despacio… que el tiempo sobra.") == []

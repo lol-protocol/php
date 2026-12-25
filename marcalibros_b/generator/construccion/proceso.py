@@ -28,7 +28,7 @@ class Lote:
     nueva_cache: dict = field(default_factory=dict)
     avisos_texto: list = field(default_factory=list)
     con_velo: list = field(default_factory=list)
-    fallos: int = 0
+    fallidas: list = field(default_factory=list)  # sin semilla válida: su entrada no tiene franja ni contraste
 
 
 def _reutilizar(lote, hit, ident, mini_ruta, rev_ruta):
@@ -41,13 +41,13 @@ def _reutilizar(lote, hit, ident, mini_ruta, rev_ruta):
 def _rehacer(lote, config, mov, autor, v, animos, previas, ident, mini_ruta, rev_ruta):
     entrada, esc, h, intento, problema = elegir_pieza(config, mov, autor, v, animos, previas)
     if problema:
-        lote.fallos += 1
+        lote.fallidas.append(ident)
         print(f"  ✗ {ident}: {problema} tras {MAX_INTENTOS} reintentos de semilla")
     if intento:
         print(f"  ↻ {ident}: semilla cambiada {intento}× (duplicado visual, motivo invisible o sin hueco para el texto)")
     lote.rutas[ident] = escribir(entrada, esc)
     lote.miniaturas[ident] = a_imagen(esc, ESCALA_MINIATURA)
-    img, _ = imagen_para_revision(entrada, esc, lote.rutas[ident])  # QA con Chromium: solo lo rehecho
+    img = imagen_para_revision(entrada, esc, lote.rutas[ident])  # QA con Chromium: solo lo rehecho
     lote.revisiones[ident] = img.resize((round(ANCHO * ESCALA_REVISION), round(ALTO * ESCALA_REVISION)),
                                         Image.Resampling.LANCZOS)
     mini_ruta.parent.mkdir(parents=True, exist_ok=True)
@@ -73,13 +73,14 @@ def procesar_piezas(config, filtro, animos, ids_movimientos, propios, cache, gen
             entrada, h = _reutilizar(lote, hit, ident, mini_ruta, rev_ruta)
         else:
             entrada, h = _rehacer(lote, config, mov, autor, v, animos, previas, ident, mini_ruta, rev_ruta)
-        lote.nueva_cache[ident] = {"clave": clave, "huella": huella_a_texto(h), "entrada": entrada}
+        if ident not in lote.fallidas:  # una pieza fallida no se guarda: la próxima ejecución la daría por buena
+            lote.nueva_cache[ident] = {"clave": clave, "huella": huella_a_texto(h), "entrada": entrada}
         if lote.rehechas[-1:] == [ident] and len(lote.rehechas) % 25 == 0:  # guardado periódico: una interrupción no pierde lo hecho
             previa = {k: x for k, x in cache.items() if x["entrada"]["movimiento"] in propios}
             guardar_cache_mezclando({**previa, **lote.nueva_cache}, propios)
-        if entrada["contraste_texto"] < MIN_CONTRASTE_TEXTO:
+        if ident not in lote.fallidas and entrada["contraste_texto"] < MIN_CONTRASTE_TEXTO:
             lote.avisos_texto.append(f"{ident}: franja a {entrada['contraste_texto']}:1 incluso con velo {entrada['velo']}")
-        if entrada["velo"]:
+        if entrada.get("velo"):
             lote.con_velo.append(ident)
         lote.huellas[ident] = h
         lote.generados.append(entrada)
