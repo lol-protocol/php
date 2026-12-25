@@ -27,3 +27,10 @@
 - ♻️ `src/Analizador.php` (de 351 a 179 líneas) deja en `src/Analizador/Direccion.php` lo que se lee de la dirección y en `src/Analizador/Campos.php` lo que se lee del título, Open Graph y schema.org.
 - ♻️ `deLaDireccion()`: el identificador que lleva la dirección, que buscaban por separado LinkedIn, Bluesky y las páginas de fallecidos.
 - ✅ Dos comprobaciones nuevas: todo analizador pone su `RED`, sin repetirla, y solo Mastodon y el genérico van sin dominio.
+
+## Errores y módulos (quinta vuelta)
+- 🔒 `src/WikidataEntidad.php`: una fecha de muerte de relleno en Wikidata (`+0000-00-00`, `+1850-13-45`, un año de más de cuatro cifras) hacía fallecida a la persona, igual que el fallo ya corregido en schema.org y WikiTree. Ahora se valida con `Fechas::normalizar` (el año a. C. válido se conserva).
+- 🛟 `bin/purgar.php`: con `--en-sitio` no revisaba si la escritura falló (disco lleno) y reemplazaba el archivo con una salida cortada. Ahora sale con 1 y deja el original intacto; el archivo nuevo conserva los permisos del original.
+- ♻️ `Lote::lineas()` reemplaza el bucle de leer JSONL que estaba copiado en `purgar.php`, `cruzar.php` y `wikidata-nombres.php`; `Purga::flujo()` saca de `purgar.php` el recorrido, para probarlo.
+- ♻️ `src/Wikidata.php` (de 400 a 261 líneas) deja en `src/WikidataEntidad.php` (151) lo que se lee de una entidad.
+- ✅ 13 comprobaciones nuevas (501 en total) y el ayudante `memoria()` de las pruebas.

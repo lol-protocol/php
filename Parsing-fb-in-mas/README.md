@@ -29,7 +29,7 @@ Opcionales: `bz2` (volcados de Wikidata `.json.bz2`) e `intl` (normalización Un
   publicaciones ni contadores de seguidores. **Fechas de nacimiento y de muerte, lugares de
   vida y parientes se guardan solo si la fuente da una fecha de muerte**; si una página trae
   `birthDate` de alguien sin `deathDate`, esa fecha se descarta (hay pruebas). Una fecha de muerte de relleno (`0000`,
-  `0000-00-00`) o imposible (`1850-13-45`) no cuenta como muerte, en schema.org igual que en WikiTree (`Fechas::normalizar`).
+  `0000-00-00`) o imposible (`1850-13-45`) no cuenta como muerte, en schema.org, en WikiTree y en Wikidata (`Fechas::normalizar`).
 - **El texto que escribió la persona (titular y descripción) se marca, no se borra.** Tres revisiones que se
   complementan (`src/Revision.php`), y las etiquetas salen en `marcas` con un aviso «leer el texto con cuidado»:
   1. El filtro de `../defamatory-content-review/` en su modo normal: datos personales como el RUT o un teléfono,

@@ -26,6 +26,38 @@ return [
         igual('purga: un arreglo con datos sigue siendo ilegible', true, Purga::linea('[1]', $excluirPurga)['ilegible']);
     },
 
+    'Lote::lineas y Purga::flujo' => static function (): void {
+        igual('Lote::lineas: sin saltos de línea ni líneas vacías', ['uno', 'dos', 'tres'], iterator_to_array(Lote::lineas(memoria("uno\r\n\r\ndos\n\ntres")), false));
+
+        $excluidos = Exclusiones::desdeTexto("twitter:dana\n");
+        $otra = '{"red":"twitter","usuario":"otra","url":"https://x.com/otra"}';
+        $salida = memoria();
+        $cuenta = Purga::flujo(memoria('{"red":"twitter","usuario":"dana","url":"https://x.com/dana"}' . "\n$otra\nno es json\n"), $salida, $excluidos);
+        rewind($salida);
+        igual('Purga::flujo: cuenta lo leído, lo quitado y lo ilegible', ['leidas' => 3, 'quitadas' => 1, 'parientes' => 0, 'ilegibles' => 1], $cuenta);
+        igual('Purga::flujo: escribe lo que queda, una línea cada uno', [$otra, 'no es json'], iterator_to_array(Lote::lineas($salida), false));
+
+        $lleno = is_writable('/dev/full') ? fopen('/dev/full', 'wb') : false;
+        if ($lleno !== false) {
+            try {
+                Purga::flujo(memoria("$otra\n"), $lleno, $excluidos);
+                igual('Purga::flujo: si no se puede escribir, lanza', true, false);
+            } catch (RuntimeException) {
+                igual('Purga::flujo: si no se puede escribir, lanza', true, true);
+            }
+        }
+    },
+
+    'purgar.php --en-sitio conserva los permisos del archivo' => static function (): void {
+        $tmp = carpetaTemporal();
+        file_put_contents("$tmp/p.jsonl", '{"red":"twitter","usuario":"dana","url":"https://x.com/dana"}' . "\n" . '{"red":"twitter","usuario":"otra","url":"https://x.com/otra"}' . "\n");
+        file_put_contents("$tmp/l.txt", "twitter:dana\n");
+        chmod("$tmp/p.jsonl", 0640);
+        [$codigo] = correr('purgar', ["$tmp/p.jsonl", "--excluir=$tmp/l.txt", '--en-sitio']);
+        clearstatcache();
+        igual('purgar.php --en-sitio: sale con 0, quita a la persona y deja los permisos', [0, 1, 0640], [$codigo, count(file("$tmp/p.jsonl") ?: []), fileperms("$tmp/p.jsonl") & 0777]);
+    },
+
     'un JSONL que empieza con la marca BOM' => static function (): void {
         $excluidos = Exclusiones::desdeTexto("twitter:danaejemplo\n");
         $dana = "\xEF\xBB\xBF" . '{"red":"twitter","usuario":"danaejemplo","url":"https://x.com/danaejemplo"}';
