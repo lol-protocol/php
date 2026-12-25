@@ -462,7 +462,7 @@ Katika nyota ya Kivedi, kila moja ya makazi 27 ya mwezi (nakshatra) ina mti wake
 
 | # | Nakshatra | Mti | Jina la kisayansi | Sifa |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | Kasi, mpango, uponyaji |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | Kasi, mpango, uponyaji |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | Ustahimilivu, shauku kali, mabadiliko |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | Makini, moto, usafi |
 | 4 | Rohini | Jamun | *Syzygium cumini* | Uzuri, uzazi, wingi |
@@ -474,7 +474,7 @@ Katika nyota ya Kivedi, kila moja ya makazi 27 ya mwezi (nakshatra) ina mti wake
 | 10 | Magha | Baniano | *Ficus benghalensis* | Ukoo, mamlaka, utukufu |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Starehe, ubunifu, mapumziko |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Urafiki, ukarimu, msaada |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | Ustadi, werevu, uponyaji |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Ustadi, werevu, uponyaji |
 | 14 | Chitra | Bel | *Aegle marmelos* | Uzuri, uumbaji, mng'ao |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Uhuru wa kujitegemea, kubadilika, biashara |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Azimio, tamaa ya mafanikio, uvumilivu |

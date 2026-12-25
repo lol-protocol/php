@@ -462,7 +462,7 @@
 
 | # | नक्षत्र | वृक्ष | वैज्ञानिक नाम | विशेषताएँ |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | तेज़ी, पहल, उपचार |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | तेज़ी, पहल, उपचार |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | सहनशक्ति, जुनून, रूपांतरण |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | तीक्ष्णता, अग्नि, पवित्रता |
 | 4 | Rohini | Jamun | *Syzygium cumini* | सौंदर्य, उर्वरता, प्रचुरता |
@@ -474,7 +474,7 @@
 | 10 | Magha | Baniano | *Ficus benghalensis* | वंश, अधिकार, कुलीनता |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | सुख, रचनात्मकता, विश्राम |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | मित्रता, उदारता, सहयोग |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | कुशलता, चतुराई, उपचार |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | कुशलता, चतुराई, उपचार |
 | 14 | Chitra | Bel | *Aegle marmelos* | सौंदर्य, सृजन, चमक |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | स्वावलंबन, लचीलापन, व्यापार |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | दृढ़ निश्चय, महत्वाकांक्षा, दृढ़ता |

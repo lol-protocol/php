@@ -462,7 +462,7 @@
 
 | # | 月宿 | 树 | 学名 | 特征 |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | 迅捷、主动、疗愈 |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | 迅捷、主动、疗愈 |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | 耐力、激情、变化 |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | 敏锐、火、纯净 |
 | 4 | Rohini | Jamun | *Syzygium cumini* | 美丽、生育力、丰盛 |
@@ -474,7 +474,7 @@
 | 10 | Magha | Baniano | *Ficus benghalensis* | 血统、权威、高贵 |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | 愉悦、创造力、休息 |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | 友谊、慷慨、支持 |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | 技艺、机智、疗愈 |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | 技艺、机智、疗愈 |
 | 14 | Chitra | Bel | *Aegle marmelos* | 美丽、创造、光彩 |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | 独立、灵活、贸易 |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | 决心、雄心、毅力 |

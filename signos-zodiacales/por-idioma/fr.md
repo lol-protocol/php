@@ -462,7 +462,7 @@ En astrologie védique, chacune des 27 demeures lunaires (nakshatras) a son arbr
 
 | # | Nakshatra | Arbre | Nom scientifique | Traits |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | Rapidité, initiative, guérison |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | Rapidité, initiative, guérison |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | Endurance, passion, transformation |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | Acuité, feu, pureté |
 | 4 | Rohini | Jamun | *Syzygium cumini* | Beauté, fécondité, abondance |
@@ -474,7 +474,7 @@ En astrologie védique, chacune des 27 demeures lunaires (nakshatras) a son arbr
 | 10 | Magha | Baniano | *Ficus benghalensis* | Lignée, autorité, noblesse |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Plaisir, créativité, repos |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Amitié, générosité, soutien |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | Dextérité, esprit, guérison |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Dextérité, esprit, guérison |
 | 14 | Chitra | Bel | *Aegle marmelos* | Beauté, création, éclat |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Indépendance, flexibilité, commerce |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Détermination, ambition, persévérance |

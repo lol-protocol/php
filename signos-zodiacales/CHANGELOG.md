@@ -4,6 +4,12 @@ Los cambios de `datos/` y de lo que se calcula con ellos, de lo más reciente a 
 
 Versionado semántico: la **mayor** cambia si se rompe el esquema de `datos/signos.json` o lo que devuelven las consultas; la **menor** cuando se agregan datos, campos o funciones; la **parche** cuando se corrige un texto, una fecha o una figura sin cambiar la forma.
 
+## [1.4.5] - 2026-12-25
+
+### Corregido
+- Hasta: el jazmín «Jai» es *Jasminum grandiflorum*, como lo dan las dos tablas consultadas, y no *Jasminum officinale*.
+- Ashwini lleva ahora el aviso de que las fuentes no coinciden (`"variable": true`): una da *Strychnos nux-vomica* y otra, *Justicia adhatoda*. Son 12 los nakshatras con aviso.
+
 ## [1.4.4] - 2026-12-25
 
 ### Corregido

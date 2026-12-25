@@ -462,7 +462,7 @@ In der vedischen Astrologie hat jedes der 27 Mondhäuser (Nakshatras) seinen eig
 
 | # | Nakshatra | Baum | Wissenschaftlicher Name | Wesenszüge |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | Schnelligkeit, Initiative, Heilung |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | Schnelligkeit, Initiative, Heilung |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | Durchhaltevermögen, Leidenschaft, Verwandlung |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | Scharfsinn, Feuer, Reinheit |
 | 4 | Rohini | Jamun | *Syzygium cumini* | Schönheit, Fruchtbarkeit, Fülle |
@@ -474,7 +474,7 @@ In der vedischen Astrologie hat jedes der 27 Mondhäuser (Nakshatras) seinen eig
 | 10 | Magha | Baniano | *Ficus benghalensis* | Abstammung, Autorität, Edelmut |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Genuss, Kreativität, Ruhe |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Freundschaft, Großzügigkeit, Beistand |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | Geschick, Witz, Heilung |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Geschick, Witz, Heilung |
 | 14 | Chitra | Bel | *Aegle marmelos* | Schönheit, Schöpfung, Glanz |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Unabhängigkeit, Flexibilität, Handel |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Entschlossenheit, Ehrgeiz, Ausdauer |

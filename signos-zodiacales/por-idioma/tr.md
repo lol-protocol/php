@@ -462,7 +462,7 @@ Vedik astrolojide 27 ay konağının (nakshatra) her birinin bir ağacı vardır
 
 | # | Nakshatra | Ağaç | Bilimsel ad | Özellikler |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | Çabukluk, girişimcilik, şifa |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | Çabukluk, girişimcilik, şifa |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | Dayanıklılık, tutku, dönüşüm |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | Keskinlik, ateş, saflık |
 | 4 | Rohini | Jamun | *Syzygium cumini* | Güzellik, bereket, bolluk |
@@ -474,7 +474,7 @@ Vedik astrolojide 27 ay konağının (nakshatra) her birinin bir ağacı vardır
 | 10 | Magha | Baniano | *Ficus benghalensis* | Soy, otorite, asalet |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Zevk, yaratıcılık, dinlenme |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Dostluk, cömertlik, destek |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | Beceri, zekâ, şifa |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Beceri, zekâ, şifa |
 | 14 | Chitra | Bel | *Aegle marmelos* | Güzellik, yaratım, parlaklık |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Bağımsızlık, esneklik, ticaret |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Kararlılık, hırs, azim |

@@ -462,7 +462,7 @@
 
 | # | Νακσάτρα | Δέντρο | Επιστημονική ονομασία | Χαρακτηριστικά |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | Ταχύτητα, πρωτοβουλία, θεραπεία |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | Ταχύτητα, πρωτοβουλία, θεραπεία |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | Αντοχή, πάθος, μεταμόρφωση |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | Οξυδέρκεια, φωτιά, αγνότητα |
 | 4 | Rohini | Jamun | *Syzygium cumini* | Ομορφιά, γονιμότητα, αφθονία |
@@ -474,7 +474,7 @@
 | 10 | Magha | Baniano | *Ficus benghalensis* | Καταγωγή, εξουσία, ευγένεια |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Ευχαρίστηση, δημιουργικότητα, ανάπαυση |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Φιλία, γενναιοδωρία, στήριξη |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | Επιδεξιότητα, εξυπνάδα, θεραπεία |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Επιδεξιότητα, εξυπνάδα, θεραπεία |
 | 14 | Chitra | Bel | *Aegle marmelos* | Ομορφιά, δημιουργία, λάμψη |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Ανεξαρτησία, ευελιξία, εμπόριο |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Αποφασιστικότητα, φιλοδοξία, επιμονή |

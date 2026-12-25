@@ -462,7 +462,7 @@ Ve védské astrologii má každý z 27 měsíčních domů (nakšater) svůj st
 
 | # | Nakšatra | Strom | Odborný název | Rysy |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | Rychlost, iniciativa, uzdravení |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | Rychlost, iniciativa, uzdravení |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | Odolnost, vášeň, proměna |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | Bystrost, oheň, čistota |
 | 4 | Rohini | Jamun | *Syzygium cumini* | Krása, plodnost, hojnost |
@@ -474,7 +474,7 @@ Ve védské astrologii má každý z 27 měsíčních domů (nakšater) svůj st
 | 10 | Magha | Baniano | *Ficus benghalensis* | Rod, autorita, ušlechtilost |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Slast, kreativita, odpočinek |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Přátelství, štědrost, podpora |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | Zručnost, důvtip, uzdravení |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Zručnost, důvtip, uzdravení |
 | 14 | Chitra | Bel | *Aegle marmelos* | Krása, tvoření, třpyt |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Nezávislost, pružnost, obchod |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Odhodlání, ambice, vytrvalost |
