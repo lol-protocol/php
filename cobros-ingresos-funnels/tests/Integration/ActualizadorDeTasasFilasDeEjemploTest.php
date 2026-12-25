@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Tasas\ActualizadorDeTasas;
 use PDOException;
 
 /**
@@ -18,7 +17,7 @@ final class ActualizadorDeTasasFilasDeEjemploTest extends ActualizadorDeTasasTes
         $moneda = $this->monedaSinMovimientos();
         $ids = $this->movimientosEn($moneda);
 
-        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente([$moneda => 100]), 'fuente-de-prueba', ahora: $this->ahora);
+        $informe = $this->actualizar($this->fuente([$moneda => 100]));
 
         self::assertSame('0.01000000', $this->moneda($moneda)['tasa_a_usd']);
         self::assertSame('0.01000000', $this->tasaDe('boletas', $ids['boleta']));
@@ -31,10 +30,9 @@ final class ActualizadorDeTasasFilasDeEjemploTest extends ActualizadorDeTasasTes
     {
         $moneda = $this->monedaSinMovimientos();
         $ids = $this->movimientosEn($moneda);
-        $actualizador = new ActualizadorDeTasas();
-        $actualizador->aplicar($this->fuente([$moneda => 100]), 'fuente-de-prueba', ahora: $this->ahora);
+        $this->actualizar($this->fuente([$moneda => 100]));
 
-        $segunda = $actualizador->aplicar($this->fuente([$moneda => 125]), 'fuente-de-prueba', ahora: $this->ahora->modify('+1 day'));
+        $segunda = $this->actualizar($this->fuente([$moneda => 125]), ahora: $this->ahora->modify('+1 day'));
 
         self::assertSame('0.00800000', $this->moneda($moneda)['tasa_a_usd'], 'la moneda si cambio');
         self::assertArrayNotHasKey($moneda, $segunda['reexpresadas']);
@@ -49,7 +47,7 @@ final class ActualizadorDeTasasFilasDeEjemploTest extends ActualizadorDeTasasTes
         $ids = $this->movimientosEn($moneda);
         Database::connection()->prepare('UPDATE pagos SET tasa_a_usd = 0.5 WHERE id = :id')->execute([':id' => $ids['pago']]);
 
-        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente([$moneda => 100]), 'fuente-de-prueba', ahora: $this->ahora);
+        $informe = $this->actualizar($this->fuente([$moneda => 100]));
 
         self::assertSame('0.50000000', $this->tasaDe('pagos', $ids['pago']), 'la que no era la de ejemplo se respeta');
         self::assertSame('0.01000000', $this->tasaDe('boletas', $ids['boleta']));
@@ -62,7 +60,7 @@ final class ActualizadorDeTasasFilasDeEjemploTest extends ActualizadorDeTasasTes
         $ids = $this->movimientosEn($moneda);
         $ejemplo = $this->moneda($moneda)['tasa_a_usd'];
 
-        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente([$moneda => null]), 'fuente-de-prueba', ahora: $this->ahora);
+        $informe = $this->actualizar($this->fuente([$moneda => null]));
 
         self::assertArrayNotHasKey($moneda, $informe['reexpresadas']);
         self::assertSame($ejemplo, $this->tasaDe('boletas', $ids['boleta']));
@@ -74,7 +72,7 @@ final class ActualizadorDeTasasFilasDeEjemploTest extends ActualizadorDeTasasTes
         $ids = $this->movimientosEn($moneda);
         $ejemplo = $this->moneda($moneda)['tasa_a_usd'];
 
-        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente([$moneda => 1 / (float) $ejemplo]), 'fuente-de-prueba', ahora: $this->ahora);
+        $informe = $this->actualizar($this->fuente([$moneda => 1 / (float) $ejemplo]));
 
         self::assertArrayNotHasKey($moneda, $informe['reexpresadas']);
         self::assertSame($ejemplo, $this->tasaDe('boletas', $ids['boleta']));
@@ -86,7 +84,7 @@ final class ActualizadorDeTasasFilasDeEjemploTest extends ActualizadorDeTasasTes
         $ids = $this->movimientosEn($moneda);
         $ejemplo = $this->moneda($moneda)['tasa_a_usd'];
 
-        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente([$moneda => 100]), 'fuente-de-prueba', simular: true, ahora: $this->ahora);
+        $informe = $this->actualizar($this->fuente([$moneda => 100]), simular: true);
 
         self::assertSame(['boletas' => 1, 'pagos' => 1, 'notas_credito' => 1], $informe['reexpresadas'][$moneda]);
         self::assertSame($ejemplo, $this->tasaDe('boletas', $ids['boleta']));
@@ -99,7 +97,7 @@ final class ActualizadorDeTasasFilasDeEjemploTest extends ActualizadorDeTasasTes
         $moneda = $this->monedaSinMovimientos();
         $this->movimientosEn($moneda);
 
-        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente([$moneda => 100]), 'fuente-de-prueba', ahora: $this->ahora);
+        $informe = $this->actualizar($this->fuente([$moneda => 100]));
 
         // Los totales de la auditoria son la suma de lo que el informe cuenta por moneda (puede haber mas monedas
         // con filas de ejemplo que la de esta prueba): cada tabla con su propio numero.
@@ -127,7 +125,7 @@ final class ActualizadorDeTasasFilasDeEjemploTest extends ActualizadorDeTasasTes
         Database::connection()->exec('ALTER TABLE boletas ADD CONSTRAINT prueba_tasa CHECK (tasa_a_usd <> 0.01)');
 
         try {
-            (new ActualizadorDeTasas())->aplicar($this->fuente([$moneda => 100]), 'fuente-de-prueba', ahora: $this->ahora);
+            $this->actualizar($this->fuente([$moneda => 100]));
             self::fail('la restriccion tenia que frenar la re-expresion de las boletas');
         } catch (PDOException $e) {
             self::assertStringContainsString('prueba_tasa', $e->getMessage());
