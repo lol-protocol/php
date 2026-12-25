@@ -9,7 +9,7 @@ Esta carpeta guarda **estadística y vocabulario** sobre cuánto se vivía y de 
 
 ## 🚀 Pasos
 
-1. 📥 En WSL: `git clone <<COMPLETAR_URL_DEL_REPOSITORIO>>` y entra a `mortalidad-historica/`.
+1. 📥 En WSL: `git clone https://github.com/lol-protocol/php` y entra a `php/mortalidad-historica/`.
 2. 🔑 Comprueba que entras al VPS: `ssh usuario@mi-servidor`.
 3. 📝 Copia `despliegue/.env.ejemplo` a `despliegue/.env` y completa `DESTINO_SSH` y `DESTINO_RUTA`.
 4. 👀 Simula (no cambia nada): `despliegue/desplegar-vps.sh`.
