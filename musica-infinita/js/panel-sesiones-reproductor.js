@@ -24,6 +24,44 @@
     }
 
     /**
+     * Arranca un elemento (un favorito o un MIDI) de la reproducción `mia`. Devuelve 'tocado', 'fallo' (no
+     * arrancó: se salta al siguiente) o 'cambiada' (durante el await la pararon o empezaron otra: se suelta).
+     */
+    async function tocarElemento(mia, r) {
+      try {
+        if (r.favorito) {
+          await tocarConfiguracion(r.favorito, r.favorito.nombre);
+          if (espacio.reproduccion !== mia) return 'cambiada'; // la pararon (o empezaron otra) mientras arrancaba
+          mia.hasta = estado.ctx.currentTime + r.minutos * 60;
+        } else {
+          mia.midiId = r.cancion.id;
+          const c = estado.canciones.find(function (x) { return x.id === r.cancion.id; });
+          await app.tocarMidi(c);
+          if (espacio.reproduccion !== mia) return 'cambiada';
+        }
+      } catch (err) {
+        // no arrancó: se salta al siguiente en vez de dejar la lista parada en este
+        if (espacio.reproduccion !== mia) return 'cambiada';
+        mia.midiId = null;
+        mia.hasta = null;
+        return 'fallo';
+      }
+      return 'tocado';
+    }
+
+    /** Se acabó la lista (o no había nada que tocar): avisa y, si venía de un MIDI, reanuda la música infinita. */
+    function terminarLista(mia, l, saltados) {
+      if (espacio.reproduccion !== mia) return;
+      const termino = l && l.items.length ? 'La lista terminó; sigue la música infinita.' : 'La lista está vacía.';
+      espacio.reproduccion = null;
+      // si el último fue un MIDI, la música infinita se reanuda (el gancho ya no está de por medio)
+      if (estado.modo === 'midi') app.volverAInfinito();
+      app.avisar(saltados && l && l.items.length ? 'Ningún elemento de la lista se pudo tocar.' : termino);
+      espacio.pintarListas();
+      $('lista-estado').textContent = '';
+    }
+
+    /**
      * Pasa al siguiente elemento que se pueda tocar; si no queda ninguno, termina la lista.
      * Durante un await pueden pararla o empezar otra: `mia` es la reproducción que esta llamada
      * atiende, y si `reproduccion` ya es otra (o ninguna) se suelta sin tocar nada.
@@ -46,22 +84,9 @@
           mia.indice = i;
           mia.midiId = null;
           mia.hasta = null;
-          try {
-            if (r.favorito) {
-              await tocarConfiguracion(r.favorito, r.favorito.nombre);
-              if (espacio.reproduccion !== mia) return; // la pararon (o empezaron otra) mientras arrancaba
-              mia.hasta = estado.ctx.currentTime + r.minutos * 60;
-            } else {
-              mia.midiId = r.cancion.id;
-              const c = estado.canciones.find(function (x) { return x.id === r.cancion.id; });
-              await app.tocarMidi(c);
-              if (espacio.reproduccion !== mia) return;
-            }
-          } catch (err) {
-            // no arrancó: se salta al siguiente en vez de dejar la lista parada en este
-            if (espacio.reproduccion !== mia) return;
-            mia.midiId = null;
-            mia.hasta = null;
+          const resultado = await tocarElemento(mia, r);
+          if (resultado === 'cambiada') return;
+          if (resultado === 'fallo') {
             saltados++;
             continue;
           }
@@ -70,15 +95,7 @@
           $('lista-estado').textContent = textoEstado();
           return;
         }
-        // se acabó la lista (o no había nada que tocar)
-        if (espacio.reproduccion !== mia) return;
-        const termino = l && l.items.length ? 'La lista terminó; sigue la música infinita.' : 'La lista está vacía.';
-        espacio.reproduccion = null;
-        // si el último fue un MIDI, la música infinita se reanuda (el gancho ya no está de por medio)
-        if (estado.modo === 'midi') app.volverAInfinito();
-        app.avisar(saltados && l && l.items.length ? 'Ningún elemento de la lista se pudo tocar.' : termino);
-        espacio.pintarListas();
-        $('lista-estado').textContent = '';
+        terminarLista(mia, l, saltados);
       } finally {
         mia.ocupado = false;
       }
