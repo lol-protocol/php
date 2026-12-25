@@ -12,6 +12,8 @@
   const S = raiz.Sintetizador;
   const P = raiz.Planificador;
 
+  const SR = 48000; // la frecuencia de lo que se exporta
+
   function crear(app) {
     const estado = app.estado;
     const $ = app.$;
@@ -62,70 +64,80 @@
     }
 
     /**
-     * Calcula el audio por tramos de 2 minutos, cada uno en su OfflineAudioContext con unos
-     * segundos de arranque (las notas y la reverberación que vienen del tramo anterior), y lo
-     * codifica a medida: así una hora no necesita una hora de audio en memoria.
+     * Calcula el audio de un tramo en su OfflineAudioContext, con unos segundos de arranque (las notas y la
+     * reverberación que vienen del tramo anterior). Las notas se programan de a poco (cada 2 s, como en vivo):
+     * Chrome procesa todo nodo conectado aunque su nota no haya empezado, y programar todo de una vez hace
+     * que el costo crezca con el cuadrado del largo del tramo. `ej` guarda lo que pasa de un tramo al
+     * siguiente (los eventos pendientes y el tempo). Devuelve el audio ya renderizado, con el arranque incluido.
+     */
+    async function renderizarTramo(tr, ej) {
+      const s = tr.inicio;
+      const previo = tr.previo;
+      const ctx = new OfflineAudioContext(2, Math.round((previo + tr.largo) * SR), SR);
+      const motor = new S.Motor(ctx, { cache: ej.cache, maxVoces: 128, volumen: 1 });
+      if (estado.sf) motor.ponerSoundFont(estado.sf);
+      motor.ponerReverb(Number(estado.ajustes.reverb));
+      const desde = s - previo;
+      ej.pendientes = ej.pendientes.concat(ej.gen.eventosHasta(s + P.TRAMO)).filter(function (ev) { return ev.t >= desde - 1; });
+      motor.ponerTempo(ej.bpm, 0);
+      await motor.precargarSf(ej.pendientes); // SoundFont 3: decodifica de antemano lo que se va a tocar
+      const prog = P.programador(ej.pendientes, desde, s + P.TRAMO);
+      const programarHasta = function (lim) {
+        for (const ev of prog.hasta(lim)) {
+          const t = Math.max(ctx.currentTime, ev.t - desde);
+          if (ev.tipo === 'info') {
+            ej.bpm = ev.bpm;
+            motor.ponerTempo(ev.bpm, t);
+          } else motor.tocar(ev, t);
+        }
+      };
+      programarHasta(P.VENTANA * 1.5);
+      for (let tk = P.VENTANA; tk < previo + tr.largo; tk += P.VENTANA) {
+        ctx.suspend(tk).then(function () {
+          programarHasta(tk + P.VENTANA * 1.5);
+          ctx.resume();
+        });
+      }
+      ej.pendientes = ej.pendientes.filter(function (ev) { return ev.t >= s + P.TRAMO - P.PREVIO - 1; });
+      return ctx.startRendering();
+    }
+
+    /** Pasa el audio de un tramo (sin su arranque) al codificador o al WAV, en trozos de 10 s para que la página no se congele. */
+    async function entregarTramo(buf, tr, salida, total, progreso) {
+      const ini = Math.round(tr.previo * SR);
+      const L = buf.getChannelData(0).subarray(ini);
+      const R = buf.getChannelData(1).subarray(ini);
+      for (let k = 0; k < L.length; k += SR * 10) {
+        const l = L.subarray(k, Math.min(L.length, k + SR * 10));
+        const r = R.subarray(k, Math.min(R.length, k + SR * 10));
+        if (salida.enc) salida.enc.agregar([l, r]);
+        else salida.partesWav.push(F.pcm([l, r], salida.bits));
+        progreso(Math.min(0.99, (tr.inicio + (k / SR)) / total));
+        await new Promise(function (ok) { setTimeout(ok, 0); });
+      }
+    }
+
+    /** Lo que recibe el audio: un codificador FLAC, o las partes de un WAV que empieza por su cabecera. */
+    function abrirSalida(formato, semilla, total) {
+      const bits = formato === 'flac24' ? 24 : 16;
+      if (formato.indexOf('wav') === 0) return { enc: null, partesWav: [F.cabeceraWav(2, SR, bits, Math.round((total + P.COLA) * SR))], bits: bits };
+      return { enc: new F.CodificadorFlac({ frecuencia: SR, canales: 2, bits: bits, etiquetas: { TITLE: 'Música infinita', COMMENT: 'semilla ' + semilla } }), partesWav: null, bits: bits };
+    }
+
+    /**
+     * Calcula el audio por tramos de 2 minutos y lo codifica a medida: así una hora no necesita
+     * una hora de audio en memoria.
      */
     async function exportarAudio(minutos, formato, semilla, progreso) {
-      const sr = 48000;
-      const bits = formato === 'flac24' ? 24 : 16;
-      const esWav = formato.indexOf('wav') === 0;
       const total = minutos * 60;
-      const gen = crearGenerador(semilla);
-      const cache = new Map();
-      const enc = esWav ? null : new F.CodificadorFlac({ frecuencia: sr, canales: 2, bits: bits, etiquetas: { TITLE: 'Música infinita', COMMENT: 'semilla ' + semilla } });
-      const partesWav = esWav ? [F.cabeceraWav(2, sr, bits, Math.round((total + P.COLA) * sr))] : null;
-      let pendientes = [];
-      let bpm = 100;
+      const salida = abrirSalida(formato, semilla, total);
+      const ej = { gen: crearGenerador(semilla), cache: new Map(), pendientes: [], bpm: 100 };
       for (const tr of P.tramos(total)) {
-        const s = tr.inicio;
-        const previo = tr.previo;
-        const ctx = new OfflineAudioContext(2, Math.round((previo + tr.largo) * sr), sr);
-        const motor = new S.Motor(ctx, { cache: cache, maxVoces: 128, volumen: 1 });
-        if (estado.sf) motor.ponerSoundFont(estado.sf);
-        motor.ponerReverb(Number(estado.ajustes.reverb));
-        const desde = s - previo;
-        pendientes = pendientes.concat(gen.eventosHasta(s + P.TRAMO)).filter(function (ev) { return ev.t >= desde - 1; });
-        motor.ponerTempo(bpm, 0);
-        await motor.precargarSf(pendientes); // SoundFont 3: decodifica de antemano lo que se va a tocar
-        // Las notas se programan de a poco (cada 2 s, como en vivo): Chrome procesa todo nodo
-        // conectado aunque su nota no haya empezado, y programar todo de una vez hace que el
-        // costo crezca con el cuadrado del largo del tramo.
-        const prog = P.programador(pendientes, desde, s + P.TRAMO);
-        const programarHasta = function (lim) {
-          for (const ev of prog.hasta(lim)) {
-            const t = Math.max(ctx.currentTime, ev.t - desde);
-            if (ev.tipo === 'info') {
-              bpm = ev.bpm;
-              motor.ponerTempo(ev.bpm, t);
-            } else motor.tocar(ev, t);
-          }
-        };
-        programarHasta(P.VENTANA * 1.5);
-        for (let tk = P.VENTANA; tk < previo + tr.largo; tk += P.VENTANA) {
-          ctx.suspend(tk).then(function () {
-            programarHasta(tk + P.VENTANA * 1.5);
-            ctx.resume();
-          });
-        }
-        pendientes = pendientes.filter(function (ev) { return ev.t >= s + P.TRAMO - P.PREVIO - 1; });
-        const buf = await ctx.startRendering();
-        const ini = Math.round(previo * sr);
-        const L = buf.getChannelData(0).subarray(ini);
-        const R = buf.getChannelData(1).subarray(ini);
-        // en trozos, para que la página no se congele
-        for (let k = 0; k < L.length; k += sr * 10) {
-          const l = L.subarray(k, Math.min(L.length, k + sr * 10));
-          const r = R.subarray(k, Math.min(R.length, k + sr * 10));
-          if (enc) enc.agregar([l, r]);
-          else partesWav.push(F.pcm([l, r], bits));
-          progreso(Math.min(0.99, (s + (k / sr)) / total));
-          await new Promise(function (ok) { setTimeout(ok, 0); });
-        }
+        await entregarTramo(await renderizarTramo(tr, ej), tr, salida, total, progreso);
       }
       progreso(1);
-      if (enc) descargar(new Blob(enc.terminar(), { type: 'audio/flac' }), P.nombreArchivo('flac', semilla));
-      else descargar(new Blob(partesWav, { type: 'audio/wav' }), P.nombreArchivo('wav', semilla));
+      if (salida.enc) descargar(new Blob(salida.enc.terminar(), { type: 'audio/flac' }), P.nombreArchivo('flac', semilla));
+      else descargar(new Blob(salida.partesWav, { type: 'audio/wav' }), P.nombreArchivo('wav', semilla));
       avisar('Exportado: ' + minutos + ' min, semilla ' + semilla + '.');
     }
 
