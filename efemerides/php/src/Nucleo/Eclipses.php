@@ -18,12 +18,12 @@ final class Eclipses
 
     private static function sen(float $grados): float
     {
-        return sin(Matematicas::normalizarGrados($grados) * M_PI / 180);
+        return sin(Matematicas::normalizarGrados($grados) * Constantes::RADIANES_POR_GRADO);
     }
 
     private static function coseno(float $grados): float
     {
-        return cos(Matematicas::normalizarGrados($grados) * M_PI / 180);
+        return cos(Matematicas::normalizarGrados($grados) * Constantes::RADIANES_POR_GRADO);
     }
 
     /** @return Argumentos */

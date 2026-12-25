@@ -9,9 +9,7 @@
   function $(id) { return document.getElementById(id); }
 
   P.MESES.forEach(function (m, i) {
-    var o = document.createElement('option');
-    o.value = String(i + 1);
-    o.textContent = m;
+    var o = window.EfemeridesInterfazElementos.opcion(String(i + 1), m);
     if (i === 0) o.selected = true;
     $('mes').appendChild(o);
   });
