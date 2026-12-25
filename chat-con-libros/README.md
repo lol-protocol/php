@@ -48,9 +48,8 @@ Un archivo de texto. Lo normal es UTF-8, pero también se leen solos los de **Wi
 lo común en libros viejos), los de **UTF-16** (el «Unicode» del Bloc de notas) y los viejos en ruso (Windows-1251, KOI8-R,
 CP866), chino (GBK/GB18030, Big5) y japonés (Shift_JIS, EUC-JP): se detecta la codificación y no hace falta convertir nada.
 Con menos de unas cien letras puede equivocarse; entonces, guárdalo como UTF-8. Si un archivo en UTF-8 tiene unos pocos bytes
-dañados, solo se pierden esas letras («�»). Así:
-
-Un PDF, un Word o un RTF no se leen (tampoco con el nombre cambiado a `.txt`): el chat dice qué es y pide guardarlo como texto.
+dañados, solo se pierden esas letras («�»). Un PDF, un Word o un RTF no se leen (tampoco con el nombre cambiado a `.txt`):
+el chat dice qué es y pide guardarlo como texto. Así:
 
 ```text
 Título: Las horas de Tomás
