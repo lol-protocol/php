@@ -23,7 +23,6 @@ class PotentialErrorsDatabaseTest extends TestCase
 
         $reflection = new \ReflectionClass($db);
         $pdoProperty = $reflection->getProperty('pdo');
-        $pdoProperty->setAccessible(true);
         $pdo = $pdoProperty->getValue($db);
 
         // This is the vulnerability: NOT NULL constraint prevents legacy data

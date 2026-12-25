@@ -7,42 +7,42 @@
     "jurisdiction": "Authority for the Protection of Personal Data and Privacy (APDPVP)",
     "enactment_date": "2023-07-12",
     "effective_date": "2023-07-15",
-    "scope": "Data subjects whose personal data is processed in Gabon",
-    "applies_to": "All public and private entities processing personal data",
-    "key_requirements": "Declaration/authorisation to the authority; data subject rights of access, correction, erasure and objection (one month to respond); special measures for children's data",
-    "data_categories": "Personal data; sensitive data such as biometric, health and financial data",
-    "retention_period": "Not specified",
+    "scope": "Processing by a controller in Gabon, or by one abroad using means of processing located there, except for mere transit (Art. 4)",
+    "applies_to": "Natural persons and legal persons under public or private law (Art. 4)",
+    "key_requirements": "Consent or another listed ground (Art. 71); parental consent under 18 (Art. 74); declaration to the authority (Art. 78) or prior authorisation (Art. 81); notice of serious breaches (Art. 79); reply to requests within one month, extendable by two (Art. 93)",
+    "data_categories": "Personal data; sensitive data: racial or ethnic origin, political, philosophical or religious opinions, union membership, biometric and genetic data, health, sex life or sexual orientation (Art. 6)",
+    "retention_period": "No longer than necessary for the purposes of collection and processing (Art. 70)",
     "enforcement_authority": "Authority for the Protection of Personal Data and Privacy (APDPVP)",
-    "penalties_range": "Fines of CFA 1 million to 100 million, plus up to CFA 10 million for severe violations; suspension of processing; criminal penalties including imprisonment for responsible individuals",
-    "exemptions": "Not specified",
-    "deceased_data": "Covered: the data subject definition includes deceased persons (art. 4); data on deceased persons may be processed unless they refused in writing in life (art. 147); spouse, children and heirs may exercise health-data access (art. 46)",
-    "research_exemption": "Erasure and objection rights do not apply to archiving and scientific, historical or statistical research (arts. 54, 65); further processing for such purposes is compatible (art. 66); information-duty exemption (art. 103)",
-    "genetic_data": "Genetic data are sensitive data under a stricter regime; automated processing of genetic data needs prior authorisation (official text; article numbers not located)",
-    "website_url": "https://www.dlapiperdataprotection.com/?c=GA&t=law",
+    "penalties_range": "Suspension of processing and fines of CFA 1 million to 100 million (Arts. 204, 206 and 207); repeat breaches up to CFA 300 million, or 5% of turnover capped at CFA 196 million for companies (Art. 204); obstructing the authority: 6 months to 1 year in prison and CFA 1 million to 10 million (Art. 213)",
+    "exemptions": "Purely personal or household use, unless meant for systematic communication or dissemination; temporary technical copies for network transmission (Art. 5)",
+    "deceased_data": "Covered: the data-subject definition includes deceased persons (Art. 6); for health research their data may be processed unless they refused in writing in life (Art. 153); spouse, children and heirs may access health data through a doctor (Art. 46)",
+    "research_exemption": "No right to erasure where processing is needed for public-interest archiving, research or statistics (Art. 54); right to object limited for scientific, historical or statistical research (Art. 65); duty to inform waived if impossible or disproportionate (Art. 103)",
+    "genetic_data": "Sensitive data (Art. 6) whose processing is prohibited in principle (Art. 75); automated processing needs prior authorisation from the authority, except by doctors or biologists for care (Art. 81)",
+    "website_url": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
     "language": "French",
     "frameworks": "",
     "frameworks_not": "",
-    "notes": "Amends Law 001/2011; some sources date the 2023 law 9 July 2023; published in Journal Officiel 15 July 2023; Ordinance 00002/PR/2020 also amended the 2011 law; former regulator CNPDCP replaced by APDPVP.",
+    "notes": "Read in the Official Journal of 15 July 2023 (No. 218 bis). Some sources date the 2023 law 9 July 2023. Ordinance 00002/PR/2020 also amended the 2011 law; the former regulator CNPDCP was replaced by the APDPVP.",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
-    "confidence": "low",
-    "last_checked": "2026-11-14",
+    "confidence": "medium",
+    "last_checked": "2026-12-25",
     "sources": {
       "law_name": {
         "url": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
         "confidence": "high",
-        "checked": "2026-10-16"
+        "checked": "2026-12-25"
       },
       "jurisdiction": {
-        "url": "https://www.dlapiperdataprotection.com/?c=GA&t=law",
+        "url": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
         "confidence": "high",
-        "checked": "2026-10-16"
+        "checked": "2026-12-25"
       },
       "enactment_date": {
         "url": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
         "confidence": "medium",
-        "checked": "2026-10-16"
+        "checked": "2026-12-25"
       },
       "effective_date": {
         "url": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
@@ -50,52 +50,134 @@
         "checked": "2026-10-16"
       },
       "scope": {
-        "url": "https://www.clym.io/regulations/law-no-0252023-gabon",
-        "confidence": "medium",
-        "checked": "2026-10-18"
+        "url": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "applies_to": {
-        "url": "https://www.clym.io/regulations/law-no-0252023-gabon",
-        "confidence": "medium",
-        "checked": "2026-10-18"
+        "url": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "key_requirements": {
-        "url": "https://www.clym.io/regulations/law-no-0252023-gabon",
-        "confidence": "medium",
-        "checked": "2026-10-18"
+        "url": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "data_categories": {
-        "url": "https://www.clym.io/regulations/law-no-0252023-gabon",
-        "confidence": "medium",
-        "checked": "2026-11-14"
+        "url": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "enforcement_authority": {
-        "url": "https://www.dlapiperdataprotection.com/?c=GA&t=law",
+        "url": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
         "confidence": "high",
-        "checked": "2026-10-16"
+        "checked": "2026-12-25"
       },
       "penalties_range": {
-        "url": "https://www.clym.io/regulations/law-no-0252023-gabon",
-        "confidence": "medium",
-        "checked": "2026-11-14"
+        "url": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "genetic_data": {
         "url": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
-        "confidence": "medium",
-        "checked": "2026-10-31"
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "deceased_data": {
         "url": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
-        "confidence": "medium",
-        "checked": "2026-10-31"
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "research_exemption": {
         "url": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
-        "confidence": "medium",
-        "checked": "2026-10-31"
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "retention_period": {
+        "url": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "exemptions": {
+        "url": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
+        "confidence": "high",
+        "checked": "2026-12-25"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-25",
+        "field": "notes",
+        "from": "Amends Law 001/2011; some sources date the 2023 law 9 July 2023; published in Journal Officiel 15 July 2023; Ordinance 00002/PR/2020 also amended the 2011 law; former regulator CNPDCP replaced by APDPVP.",
+        "to": "Read in the Official Journal of 15 July 2023 (No. 218 bis). Some sources date the 2023 law 9 July 2023. Ordinance 00002/PR/2020 also amended the 2011 law; the former regulator CNPDCP was replaced by the APDPVP."
+      },
+      {
+        "date": "2026-12-25",
+        "field": "website_url",
+        "from": "https://www.dlapiperdataprotection.com/?c=GA&t=law",
+        "to": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "genetic_data",
+        "from": "Genetic data are sensitive data under a stricter regime; automated processing of genetic data needs prior authorisation (official text; article numbers not located)",
+        "to": "Sensitive data (Art. 6) whose processing is prohibited in principle (Art. 75); automated processing needs prior authorisation from the authority, except by doctors or biologists for care (Art. 81)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "research_exemption",
+        "from": "Erasure and objection rights do not apply to archiving and scientific, historical or statistical research (arts. 54, 65); further processing for such purposes is compatible (art. 66); information-duty exemption (art. 103)",
+        "to": "No right to erasure where processing is needed for public-interest archiving, research or statistics (Art. 54); right to object limited for scientific, historical or statistical research (Art. 65); duty to inform waived if impossible or disproportionate (Art. 103)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "deceased_data",
+        "from": "Covered: the data subject definition includes deceased persons (art. 4); data on deceased persons may be processed unless they refused in writing in life (art. 147); spouse, children and heirs may exercise health-data access (art. 46)",
+        "to": "Covered: the data-subject definition includes deceased persons (Art. 6); for health research their data may be processed unless they refused in writing in life (Art. 153); spouse, children and heirs may access health data through a doctor (Art. 46)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "exemptions",
+        "from": "Not specified",
+        "to": "Purely personal or household use, unless meant for systematic communication or dissemination; temporary technical copies for network transmission (Art. 5)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "penalties_range",
+        "from": "Fines of CFA 1 million to 100 million, plus up to CFA 10 million for severe violations; suspension of processing; criminal penalties including imprisonment for responsible individuals",
+        "to": "Suspension of processing and fines of CFA 1 million to 100 million (Arts. 204, 206 and 207); repeat breaches up to CFA 300 million, or 5% of turnover capped at CFA 196 million for companies (Art. 204); obstructing the authority: 6 months to 1 year in prison and CFA 1 million to 10 million (Art. 213)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "retention_period",
+        "from": "Not specified",
+        "to": "No longer than necessary for the purposes of collection and processing (Art. 70)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "data_categories",
+        "from": "Personal data; sensitive data such as biometric, health and financial data",
+        "to": "Personal data; sensitive data: racial or ethnic origin, political, philosophical or religious opinions, union membership, biometric and genetic data, health, sex life or sexual orientation (Art. 6)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "key_requirements",
+        "from": "Declaration/authorisation to the authority; data subject rights of access, correction, erasure and objection (one month to respond); special measures for children's data",
+        "to": "Consent or another listed ground (Art. 71); parental consent under 18 (Art. 74); declaration to the authority (Art. 78) or prior authorisation (Art. 81); notice of serious breaches (Art. 79); reply to requests within one month, extendable by two (Art. 93)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "applies_to",
+        "from": "All public and private entities processing personal data",
+        "to": "Natural persons and legal persons under public or private law (Art. 4)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "scope",
+        "from": "Data subjects whose personal data is processed in Gabon",
+        "to": "Processing by a controller in Gabon, or by one abroad using means of processing located there, except for mere transit (Art. 4)"
+      },
       {
         "date": "2026-11-14",
         "field": "penalties_range",

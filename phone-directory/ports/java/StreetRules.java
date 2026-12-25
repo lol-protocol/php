@@ -88,7 +88,7 @@ final class StreetRules {
 
     /** Whether the line has a street word (a strong street). */
     static boolean hasStreetWord(String line, String language) {
-        if (pattern(language).matcher(line).find()) {
+        if (pattern(language).matcher(line).find() || StreetFallback.wholeAddress(line, language) != null) {
             return true;
         }
         Pattern abbreviation = abbreviationPattern(language);

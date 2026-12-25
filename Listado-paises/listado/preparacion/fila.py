@@ -24,6 +24,16 @@ def poblacion_actual(clave, fuentes):
     return dato, fuente
 
 
+def alfabetizacion_actual(clave, fuentes):
+    """((año, porcentaje), fuente) del último año desde ANIO_MINIMO_ALFABETIZACION: el de Gapminder o, si no
+    tiene ninguno, el del Banco Mundial. Los dos copian el dato de la UNESCO."""
+    dato = ultimo_dato(fuentes.alfabetizacion.get(clave, {}), ANIO_MINIMO_ALFABETIZACION)
+    if dato is None:
+        return (ultimo_dato(fuentes.alfabetizacion_bm.get(codigo_bm(clave), {}), ANIO_MINIMO_ALFABETIZACION),
+                "UNESCO vía Banco Mundial")
+    return dato, "UNESCO vía Gapminder"
+
+
 def completar_fila(fila, clave, fuentes, faltan, detalle):
     """Escribe en `fila` las columnas de datos del país. Cada columna sin dato anota su país en
     `faltan` (columna -> códigos), y cada una con dato, su año y su fuente en `detalle`."""
@@ -48,8 +58,8 @@ def completar_fila(fila, clave, fuentes, faltan, detalle):
     if nominal and nominal[0] != ANIO_PIB_NOMINAL:
         faltan["nominal_anterior"].append(f"{fila['codigo']} {nominal[0]}")
     poner("idh", en_anio(fuentes.idh.get(clave, {}), ANIO_IDH), "{:.3f}".format, "PNUD vía Gapminder")
-    poner("alfabetizacion_adultos", ultimo_dato(fuentes.alfabetizacion.get(clave, {}), ANIO_MINIMO_ALFABETIZACION),
-          UN_DECIMAL, "UNESCO vía Gapminder")
+    alfabetizacion, fuente = alfabetizacion_actual(clave, fuentes)
+    poner("alfabetizacion_adultos", alfabetizacion, UN_DECIMAL, fuente)
     poner("usuarios_internet", ultimo_dato(fuentes.internet.get(clave, {}), ANIO_MINIMO_INTERNET),
           UN_DECIMAL, "Banco Mundial vía Gapminder")
 

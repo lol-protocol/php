@@ -48,7 +48,9 @@ class PrepararDatosDePuntaAPunta(unittest.TestCase):
         self.assertEqual(bb["libertad_fh"], "")  # 2010 es anterior al mínimo
         self.assertEqual(bb["poblacion_millones"], "0.250")  # Banco Mundial, sin OWID
         self.assertEqual(bb["pib_per_capita_usd"], "10000")  # de dos años antes
-        self.assertEqual(bb["alfabetizacion_adultos"], "70.0")
+        self.assertEqual(bb["alfabetizacion_adultos"], "70.0")  # manda Gapminder, aunque el Banco Mundial tenga 2023
+        self.assertEqual(paises["EE"]["alfabetizacion_adultos"], "65.0")  # sin Gapminder: Banco Mundial
+        self.assertEqual(paises["FF"]["alfabetizacion_adultos"], "")  # el del Banco Mundial es de 2009
         self.assertEqual(cc["poblacion_millones"], "")  # Gapminder no da la población actual
         # DD no está en co2-data pero sí en la serie histórica de OWID (2023, 50 000): esa es su población.
         self.assertEqual(paises["DD"]["poblacion_millones"], "0.050")
@@ -59,6 +61,7 @@ class PrepararDatosDePuntaAPunta(unittest.TestCase):
         self.assertEqual(detalle[("BB", "poblacion_millones")], ("2024", "Banco Mundial"))
         self.assertEqual(detalle[("BB", "pib_per_capita_usd")], (str(ANIO_PIB_NOMINAL - 2), "Banco Mundial"))
         self.assertEqual(detalle[("BB", "alfabetizacion_adultos")], ("2020", "UNESCO vía Gapminder"))
+        self.assertEqual(detalle[("EE", "alfabetizacion_adultos")], ("2021", "UNESCO vía Banco Mundial"))
         self.assertNotIn(("CC", "poblacion_millones"), detalle)
         self.assertEqual(detalle[("DD", "poblacion_millones")], ("2023", "Our World in Data (serie histórica)"))
 

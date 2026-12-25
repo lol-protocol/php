@@ -375,16 +375,16 @@ FR,,deceased_data,a08522b1f9,high,2026-10-17
 FR,,research_exemption,52b1ba0138,medium,2026-10-17
 FR,,genetic_data,ad2f27a4f5,medium,2026-10-17
 FR,,notes,718f1e4632,high,2026-10-14
-GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,law_name,37b0dc8e21,high,2026-10-16
-GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,jurisdiction,d189e097ae,high,2026-10-16
-GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,enactment_date,37b0dc8e21,medium,2026-10-16
+GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,law_name,37b0dc8e21,high,2026-12-25
+GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,jurisdiction,37b0dc8e21,high,2026-12-25
+GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,enactment_date,37b0dc8e21,medium,2026-12-25
 GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,effective_date,37b0dc8e21,low,2026-10-16
-GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,scope,b29c25e6a7,medium,2026-10-18
-GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,applies_to,b29c25e6a7,medium,2026-10-18
-GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,key_requirements,b29c25e6a7,medium,2026-10-18
-GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,data_categories,b29c25e6a7,medium,2026-11-14
-GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,enforcement_authority,d189e097ae,high,2026-10-16
-GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,penalties_range,b29c25e6a7,medium,2026-11-14
+GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,scope,37b0dc8e21,high,2026-12-25
+GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,applies_to,37b0dc8e21,high,2026-12-25
+GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,key_requirements,37b0dc8e21,high,2026-12-25
+GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,data_categories,37b0dc8e21,high,2026-12-25
+GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,enforcement_authority,37b0dc8e21,high,2026-12-25
+GA,Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023,penalties_range,37b0dc8e21,high,2026-12-25
 GB,,enforcement_authority,ac22d94360,medium,2026-10-14
 GB,,deceased_data,039c4c27ab,high,2026-10-17
 GB,,research_exemption,7a5bf6a88b,high,2026-10-17
@@ -508,18 +508,21 @@ KE,,effective_date,76550efb8d,high,2026-10-14
 KE,,enforcement_authority,b12a5ed8f2,high,2026-10-14
 KE,,research_exemption,55e2840ae7,high,2026-10-18
 KE,,genetic_data,1205e11ce8,high,2026-10-18
-KG,,deceased_data,cea070bd45,medium,2026-10-17
-KG,,genetic_data,c99a52a447,medium,2026-11-14
-KG,Law No. 58 of 14 April 2008 on Personal Information,law_name,3235a935a5,medium,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,jurisdiction,3235a935a5,medium,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,enactment_date,3235a935a5,high,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,effective_date,3235a935a5,medium,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,scope,3235a935a5,medium,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,applies_to,3235a935a5,medium,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,key_requirements,3235a935a5,medium,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,data_categories,3235a935a5,medium,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,enforcement_authority,3235a935a5,medium,2026-10-16
-KG,Law No. 58 of 14 April 2008 on Personal Information,penalties_range,3235a935a5,medium,2026-11-14
+KG,,deceased_data,3252386fb3,high,2026-12-25
+KG,,genetic_data,3252386fb3,high,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),law_name,4108bcd2b8,medium,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),jurisdiction,4108bcd2b8,medium,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),enactment_date,9c127a6de0,medium,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),effective_date,e3b04711a4,medium,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),scope,3252386fb3,high,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),applies_to,3252386fb3,high,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),key_requirements,3252386fb3,high,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),data_categories,3252386fb3,high,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),enforcement_authority,4108bcd2b8,medium,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),penalties_range,adc6418318,medium,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),retention_period,3252386fb3,high,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),exemptions,3252386fb3,high,2026-12-25
+KG,Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter),research_exemption,3252386fb3,high,2026-12-25
 KM,Law No. 21-012/AU of 29 June 2021 on the Protection of Personal Data,law_name,180c0b669f,medium,2026-10-25
 KM,Law No. 21-012/AU of 29 June 2021 on the Protection of Personal Data,jurisdiction,180c0b669f,medium,2026-10-25
 KM,Law No. 21-012/AU of 29 June 2021 on the Protection of Personal Data,enactment_date,43417c983f,medium,2026-10-25
@@ -558,8 +561,8 @@ LA,Law on Electronic Data Protection No. 25/NA (2017),penalties_range,00418768d7
 LB,,genetic_data,97d8319dcc,medium,2026-10-21
 LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,law_name,56fbcafe40,medium,2026-10-16
 LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,jurisdiction,553b75564a,low,2026-10-16
-LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,enactment_date,0bbdd22148,medium,2026-10-18
-LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,effective_date,0bbdd22148,medium,2026-10-18
+LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,enactment_date,0bbdd22148,medium,2026-12-25
+LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,effective_date,0bbdd22148,medium,2026-12-25
 LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,scope,0bbdd22148,medium,2026-11-13
 LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,applies_to,fb8d88669f,high,2026-11-13
 LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,key_requirements,fb8d88669f,medium,2026-11-13
@@ -760,7 +763,7 @@ PA,,deceased_data,343d70b55f,low,2026-10-21
 PA,,genetic_data,508e6d6979,medium,2026-10-21
 PE,,law_name,f52e0f1234,high,2026-10-14
 PE,,key_requirements,f52e0f1234,medium,2026-10-14
-PE,,genetic_data,85eac08608,medium,2026-10-22
+PE,,genetic_data,85eac08608,high,2026-12-25
 PE,,notes,f52e0f1234,high,2026-10-14
 PH,,law_name,c20a8adbf1,high,2026-10-14
 PH,,enforcement_authority,c032771de3,high,2026-10-14
@@ -824,7 +827,7 @@ SC,Data Protection Act 2023 (Act 24 of 2023),exemptions,3ead514d4e,medium,2026-1
 SC,Data Protection Act 2023 (Act 24 of 2023),genetic_data,3ead514d4e,medium,2026-10-22
 SE,,enforcement_authority,94ae9e2eab,high,2026-10-14
 SE,,deceased_data,8b3a0797ad,low,2026-10-17
-SE,,research_exemption,6856ac9335,medium,2026-10-17
+SE,,research_exemption,6856ac9335,medium,2026-12-25
 SE,,genetic_data,f8b4a5a370,medium,2026-10-17
 SG,,enforcement_authority,b7f3661d5a,high,2026-10-14
 SG,,penalties_range,99edc9bd03,high,2026-10-14
@@ -837,14 +840,21 @@ SI,,genetic_data,63768ab586,low,2026-10-21
 SK,,deceased_data,71d87a69c9,medium,2026-10-21
 SK,,research_exemption,4ad8809da9,low,2026-10-21
 SK,,genetic_data,71d87a69c9,medium,2026-10-21
-SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,law_name,7ec58dfe25,medium,2026-10-22
-SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,jurisdiction,7ec58dfe25,medium,2026-10-22
-SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,enactment_date,7ec58dfe25,medium,2026-10-22
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,law_name,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,jurisdiction,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,enactment_date,5240f62fb4,high,2026-12-25
 SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,effective_date,7ec58dfe25,medium,2026-10-22
-SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,scope,33084dc6b7,medium,2026-10-22
-SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,key_requirements,2d0cd576f8,medium,2026-11-14
-SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,enforcement_authority,7ec58dfe25,medium,2026-10-22
-SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,penalties_range,2d0cd576f8,medium,2026-11-14
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,scope,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,key_requirements,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,enforcement_authority,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,penalties_range,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,applies_to,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,data_categories,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,retention_period,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,exemptions,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,deceased_data,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,research_exemption,5240f62fb4,high,2026-12-25
+SM,Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data,genetic_data,5240f62fb4,high,2026-12-25
 SN,,enactment_date,ba0bc8ee06,high,2026-10-15
 SN,,retention_period,763d75179b,medium,2026-10-15
 SN,,research_exemption,6335dee235,low,2026-10-21
@@ -880,7 +890,7 @@ SZ,"Data Protection Act, 2022 (Act No. 5 of 2022)",applies_to,64c9424cf5,medium,
 SZ,"Data Protection Act, 2022 (Act No. 5 of 2022)",data_categories,64c9424cf5,low,2026-10-25
 SZ,"Data Protection Act, 2022 (Act No. 5 of 2022)",penalties_range,f6651f8527,medium,2026-11-14
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,law_name,6b9704bff8,high,2026-10-16
-TD,Law No. 007/PR/2015 on the Protection of Personal Data,jurisdiction,f75ddfb866,medium,2026-10-18
+TD,Law No. 007/PR/2015 on the Protection of Personal Data,jurisdiction,f75ddfb866,medium,2026-12-25
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,enactment_date,b63797fa3e,high,2026-10-16
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,effective_date,b63797fa3e,low,2026-10-16
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,scope,f75ddfb866,medium,2026-11-13
@@ -888,7 +898,7 @@ TD,Law No. 007/PR/2015 on the Protection of Personal Data,applies_to,b63797fa3e,
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,key_requirements,6b9704bff8,medium,2026-10-16
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,data_categories,6b9704bff8,medium,2026-10-16
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,retention_period,b63797fa3e,high,2026-11-13
-TD,Law No. 007/PR/2015 on the Protection of Personal Data,enforcement_authority,f75ddfb866,medium,2026-10-18
+TD,Law No. 007/PR/2015 on the Protection of Personal Data,enforcement_authority,f75ddfb866,medium,2026-12-25
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,penalties_range,afa3f45bc3,medium,2026-10-16
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,exemptions,f75ddfb866,medium,2026-11-13
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,research_exemption,6b9704bff8,low,2026-10-16
@@ -950,7 +960,7 @@ TR,,genetic_data,50fea08604,high,2026-10-17
 TR,,notes,8f5027682d,high,2026-10-14
 TT,"Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04)",law_name,2b7d18cd64,high,2026-10-16
 TT,"Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04)",jurisdiction,1ba1b37259,medium,2026-10-16
-TT,"Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04)",enactment_date,c7be510271,high,2026-10-18
+TT,"Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04)",enactment_date,c7be510271,high,2026-12-25
 TT,"Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04)",effective_date,c7be510271,medium,2026-10-18
 TT,"Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04)",scope,2b7d18cd64,medium,2026-10-16
 TT,"Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04)",applies_to,2c1969f144,medium,2026-10-16
@@ -1339,11 +1349,21 @@ US,"Virginia Consumer Data Protection Act (VCDPA), Va. Code 59.1-575 et seq. (20
 UY,,enactment_date,753b1dba5a,high,2026-10-15
 UY,,deceased_data,f8840ce2cc,high,2026-10-21
 UY,,research_exemption,25d87a92fa,high,2026-10-21
-UY,,genetic_data,316e7e87ee,medium,2026-10-22
-UZ,,retention_period,8d76808775,medium,2026-10-15
+UY,,genetic_data,316e7e87ee,high,2026-12-25
+UZ,,retention_period,9caa1dd154,high,2026-12-25
 UZ,,enforcement_authority,014dc3ba17,medium,2026-10-15
-UZ,,research_exemption,306c3982fb,low,2026-10-21
-UZ,,genetic_data,381f7e2839,medium,2026-10-21
+UZ,,research_exemption,9caa1dd154,high,2026-12-25
+UZ,,genetic_data,9caa1dd154,high,2026-12-25
+UZ,,scope,9caa1dd154,high,2026-12-25
+UZ,,applies_to,9caa1dd154,high,2026-12-25
+UZ,,key_requirements,9caa1dd154,high,2026-12-25
+UZ,,data_categories,9caa1dd154,high,2026-12-25
+UZ,,exemptions,9caa1dd154,high,2026-12-25
+UZ,,deceased_data,9caa1dd154,high,2026-12-25
+UZ,,law_name,9caa1dd154,high,2026-12-25
+UZ,,enactment_date,9caa1dd154,high,2026-12-25
+UZ,,effective_date,9caa1dd154,high,2026-12-25
+UZ,,jurisdiction,9caa1dd154,high,2026-12-25
 VA,General Regulation on the Protection of Personal Data (Decree No. DCLVII of the Pontifical Commission for Vatican City State),law_name,04f20661db,high,2026-10-25
 VA,General Regulation on the Protection of Personal Data (Decree No. DCLVII of the Pontifical Commission for Vatican City State),jurisdiction,c3d2201642,medium,2026-10-25
 VA,General Regulation on the Protection of Personal Data (Decree No. DCLVII of the Pontifical Commission for Vatican City State),enactment_date,04f20661db,high,2026-10-25
@@ -1403,13 +1423,15 @@ SO,,genetic_data,733bb3a0c6,high,2026-10-31
 NE,,genetic_data,212d5052a3,low,2026-10-29
 ML,,genetic_data,ea71478e68,medium,2026-10-31
 GN,,genetic_data,bce5d58649,low,2026-10-29
-GA,,genetic_data,37b0dc8e21,medium,2026-10-31
+GA,,genetic_data,37b0dc8e21,high,2026-12-25
 SV,,deceased_data,8b41790523,high,2026-10-31
 SV,,research_exemption,8b41790523,high,2026-10-31
 CL,,deceased_data,9d24042256,high,2026-10-31
 SO,,deceased_data,733bb3a0c6,medium,2026-10-31
-GA,,deceased_data,37b0dc8e21,medium,2026-10-31
-GA,,research_exemption,37b0dc8e21,medium,2026-10-31
+GA,,deceased_data,37b0dc8e21,high,2026-12-25
+GA,,research_exemption,37b0dc8e21,high,2026-12-25
+GA,,retention_period,37b0dc8e21,high,2026-12-25
+GA,,exemptions,37b0dc8e21,high,2026-12-25
 ML,,deceased_data,ea71478e68,low,2026-10-31
 ML,,research_exemption,ea71478e68,medium,2026-10-31
 AG,,data_categories,cb771ad605,medium,2026-11-13

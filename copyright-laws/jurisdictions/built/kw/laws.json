@@ -9,27 +9,39 @@
     "author_rights": "Economic & moral rights",
     "moral_rights": "Moral rights recognised",
     "orphan_works": "Not specified",
-    "digital_protection": "Circumvention of TPMs penalised (fines up to KD 100,000) (unconfirmed)",
+    "digital_protection": "Not specified",
     "fair_use_exceptions": "Limited exceptions (reporting, private use, research & teaching)",
     "registration_required": "No (voluntary deposit available)",
     "enforcement_body": "National Library of Kuwait (previously Ministry of Information)",
     "treaties_signatory": "Berne/TRIPS",
     "treaties_not_party": "",
     "linked_resources": "https://www.wipo.int/wipolex/en/legislation/details/19908",
-    "notes": "Term: the text of Law No. 75 of 2019 itself was not checked",
+    "notes": "Term: Art. 23 as quoted by Wikimedia Commons; the official Arabic text was not read. The fine of up to KD 100,000 for circumventing technical protection belonged to Law No. 22 of 2016, which this law repealed; the current rule was not checked.",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-10-14",
+    "last_checked": "2026-12-25",
     "sources": {
-      "digital_protection": {
-        "url": "https://infojustice.knowledgegov.org/?p=38003",
-        "confidence": "low",
-        "checked": "2026-10-14"
+      "term_of_protection": {
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Kuwait",
+        "confidence": "medium",
+        "checked": "2026-12-25"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-25",
+        "field": "notes",
+        "from": "Term: the text of Law No. 75 of 2019 itself was not checked",
+        "to": "Term: Art. 23 as quoted by Wikimedia Commons; the official Arabic text was not read. The fine of up to KD 100,000 for circumventing technical protection belonged to Law No. 22 of 2016, which this law repealed; the current rule was not checked."
+      },
+      {
+        "date": "2026-12-25",
+        "field": "digital_protection",
+        "from": "Circumvention of TPMs penalised (fines up to KD 100,000) (unconfirmed)",
+        "to": "Not specified"
+      },
       {
         "date": "2026-10-14",
         "field": "digital_protection",
