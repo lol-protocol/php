@@ -4,7 +4,7 @@ Los 12 signos del zodiaco occidental y los 12 animales del horóscopo chino, en 
 
 > **Aviso.** Las descripciones recogen lo que la astrología y el horóscopo chino *atribuyen* a cada signo. No hay evidencia científica de que la fecha de nacimiento influya en el carácter. Las constelaciones occidentales son figuras de la tradición, no grupos de estrellas físicamente relacionados, y los animales chinos **no tienen constelaciones**: sus figuras estelares son un dibujo hecho para este proyecto.
 
-> **Estado de las traducciones.** Las escribió una IA y **ninguna persona nativa las ha revisado**, tampoco la versión en género neutro (ver más abajo). Antes de mostrarlas a usuarios hay que revisarlas, sobre todo en los idiomas de menos recursos (suajili, bengalí, urdu, persa, tailandés, hebreo, árabe) y los nombres de los signos en suajili. El estado de cada idioma está en `revision` de `datos/signos.json` (hoy los 30 son `sin_revisar`), sale en su ficha y en el índice de `por-idioma/`, y lo consulta `zodiaco.revision(idioma)`. Ver «Revisar una traducción».
+> **Estado de las traducciones.** Las escribió una IA y **ninguna persona nativa las ha revisado**, tampoco la versión en género neutro (ver más abajo). Se decidió no hacer esa revisión (ver «Versión y revisión»): quien las muestre a usuarios debe saberlo, sobre todo en los idiomas de menos recursos (suajili, bengalí, urdu, persa, tailandés, hebreo, árabe) y los nombres de los signos en suajili. El estado de cada idioma está en `revision` de `datos/signos.json` (hoy los 30 son `sin_revisar`), sale en su ficha y en el índice de `por-idioma/`, y lo consulta `zodiaco.revision(idioma)`. Ver «Revisar una traducción».
 
 ## Contenido
 
@@ -140,7 +140,7 @@ En todas, un `date` o un `datetime` **sin** huso se toma tal cual (nadie le inve
 **Las consultas devuelven copias.** Lo que devuelve `signo_occidental()`, `decanato()`, `angel_de_fecha()`, `arbol_celta()` y las demás es una copia de los datos: puedes modificarla sin que cambien las respuestas siguientes. Las funciones `cargar_*()` (`cargar_datos()`, `cargar_espiritus()`…) sí devuelven los datos compartidos por todas las consultas: no los modifiques. En PHP los arrays se copian al pasarlos, así que no hace falta.
 
 ```sh
-python3 generar.py              # regenera constelaciones/, constelaciones-sin-fondo/, por-idioma/, revision/ y galeria.html
+python3 generar.py              # regenera constelaciones/, constelaciones-sin-fondo/, por-idioma/, revision/, galeria.html y datos/vectores.json
 python3 generar.py --comprobar  # falla si lo committeado no coincide con datos/signos.json
 python3 -m unittest -v pruebas  # pruebas
 php php/pruebas/ejecutar.php    # el port a PHP contra datos/vectores.json
@@ -179,7 +179,7 @@ Los nombres pasan a camelCase (`signo_occidental` → `signoOccidental`, `anios_
 - **Los 72 ángeles** son los del *Shem ha-Mephorash*, «el nombre de 72 letras». La Cábala medieval lo deriva de tres versículos de Éxodo 14:19-21 que tienen 72 letras cada uno; los nombres de los ángeles salen de combinar esas letras. Los versículos son bíblicos; **los nombres de los ángeles, no**: son de la tradición cabalística y cristiano-hermética. Van de ocho en ocho en nueve coros, de los Serafines a los Ángeles.
 - **Los 72 demonios** son los de la *Goetia* (*Ars Goetia*), el primer libro de la *Llave Menor de Salomón* (siglo XVII). Es un grimorio, **no forma parte de la Biblia** ni de su tradición canónica, aunque suele nombrarse junto a los ángeles. Cada uno trae un rango (rey, duque, príncipe, marqués, conde, presidente o caballero; algunos tienen dos) y un número de legiones. La *Goetia* y la *Pseudomonarchia* de Weyer no siempre coinciden en la cifra: aquí se siguió la de Wikipedia (por ejemplo, Belial 80, Vassago 26, Morax 36 y Ose 30).
 
-**El tramo del año.** Cada uno se atribuye a 5° del zodiaco tropical (72 × 5° = 360°), seis por signo desde Aries. Aquí cada signo occidental se parte en seis tramos de fechas casi iguales, y el ángel y el demonio del mismo número comparten tramo: el 1 va del 21/03 al 25/03 (Vehuiah y Bael), y el 72, del 16/03 al 20/03 (Mumiah y Andromalius). Los signos de 31 o 32 días dan un día más a los primeros tramos. **Los tramos son los mismos todos los años**: se reparten en un año de 365 días y el 29 de febrero cuenta con el 28, así que un día no cambia de ángel (ni de decanato) por caer en un año bisiesto. La correspondencia de los demonios con los mismos tramos es de la esoterología moderna (siglos XIX y XX), no de los grimorios, y cada autor reparte las fechas de los ángeles a su manera: son aproximadas, como las de los signos.
+**El tramo del año.** Cada uno se atribuye a 5° del zodiaco tropical (72 × 5° = 360°), seis por signo desde Aries. Aquí cada signo occidental se parte en seis tramos de fechas casi iguales, y el ángel y el demonio del mismo número comparten tramo: el 1 va del 21/03 al 25/03 (Vehuiah y Bael), y el 72, del 16/03 al 20/03 (Mumiah y Andromalius). Los signos de 31 o 32 días dan un día más a los primeros tramos. **Los tramos son los mismos todos los años**: se reparten en un año de 365 días y el 29 de febrero cuenta con el 28, así que un día no cambia de ángel (ni de decanato) por caer en un año bisiesto. La correspondencia de los demonios con los mismos tramos es del esoterismo moderno (siglos XIX y XX), no de los grimorios, y cada autor reparte las fechas de los ángeles a su manera: son aproximadas, como las de los signos.
 
 **Las cualidades** son lo que la tradición atribuye a cada uno (virtudes y dones en los ángeles; oficios y poderes en los demonios), en tres o cuatro palabras. Cada una es una clave de un **glosario** (`cualidades` en `espiritus.json`) con su traducción a los 30 idiomas, así que «protección» se dice igual en todas las fichas, y se ven y se corrigen en un solo sitio. Se unen con el separador de cada idioma (`، ` en árabe, persa y urdu; `、` en chino y japonés).
 
@@ -200,7 +200,7 @@ zodiaco.espiritu_por_nombre("nadie")               # None
 
 **Buscar por nombre.** `espiritu_por_nombre(nombre)` devuelve `{"tipo": "angel" | "demonio", "entrada": …}` o `None`. Ignora mayúsculas, acentos, guiones y espacios (`Nith Haiah` encuentra a Nith-Haiah), y también encuentra las grafías alternativas que guarda el campo `alias` (28 ángeles y 12 demonios, las que difieren en la tabla de Reuchlin de Wikipedia). Un nombre o alias no puede ser de dos entradas: `validar_espiritus()` lo exige. En PHP, `Zodiaco::espirituPorNombre()`; los acentos se quitan con la extensión `intl`.
 
-En PHP: `Zodiaco::angelDeFecha()`, `demonioDeFecha()`, `tramosDeEspiritus()` y `cualidadesDe()`. Cada ficha de `por-idioma/` termina con las dos tablas (número, nombre, coro o rango, legiones, fechas y cualidades) en su idioma.
+En PHP: `Zodiaco::angelDeFecha()`, `demonioDeFecha()`, `tramosDeEspiritus()` y `cualidadesDe()`. Cada ficha de `por-idioma/` trae las dos tablas (número, nombre, coro o rango, legiones, fechas y cualidades) en su idioma.
 
 Para corregir una cualidad, edita su traducción en `cualidades`; para cambiar las de un ángel o un demonio, su lista de claves; luego `python3 generar.py`. `validar_espiritus()` exige 72 de cada uno numerados en orden, que cada clave esté en el glosario y que no sobre ninguna, los 30 idiomas en cada texto y rangos de la lista.
 
@@ -214,7 +214,7 @@ Para corregir una cualidad, edita su traducción en `cualidades`; para cambiar l
 
 **La Luna.** Para el tercer sistema, `longitud_de_la_luna()` calcula la longitud eclíptica de la Luna con la serie abreviada de Meeus (32 términos) y la pasa al zodiaco sideral con el ayanamsa de Lahiri. Comparada con una efeméride real (`ephem`) en 20 000 instantes entre 1900 y 2100, el error máximo fue de 0,05° (unos 4 minutos de movimiento de la Luna), frente a los 13,33° de cada nakshatra. Aun así, **hace falta el instante del nacimiento**: con solo una fecha se toma el mediodía UTC y puede salir el nakshatra del día anterior o del siguiente. Un `datetime` sin huso se toma como UTC.
 
-> **Lo que no está verificado.** Intenté contrastar las tres listas con la web, y solo pude en parte (el contenedor no deja abrir Wikipedia ni las páginas con las tablas completas; las búsquedas devolvieron resúmenes):
+> **Lo que no está verificado.** Intenté contrastar las tres listas con la web, y solo pude en parte (algunas páginas solo las leí por un resumen automático, y ninguna es una fuente primaria):
 > - **Calendario celta:** las fechas de los 13 meses coinciden con las de varias fuentes. El 17/11/2026 comprobé en el artículo *Ogham* de Wikipedia el árbol de 12 de las 13 letras (abedul, serbal, fresno, aliso, sauce, espino, roble, acebo, avellano, vid, hiedra, saúco); en la 13.ª (Ngetal) la tradición medieval da «retama o helecho» y aquí va «carrizo», la lectura de Graves. Esa misma fuente presenta las teorías de Graves como desacreditadas, y no encontré en Wikipedia un artículo con las fechas del calendario, así que **las fechas siguen sin contrastarse con una fuente primaria**.
 > - **Horóscopo de los árboles:** el 25/12/2026 comparé los 21 árboles y sus fechas con dos listas en inglés, la de [druidry.org](https://druidry.org/resources/nature-and-the-celtic-tree-calendar) y la de Her Campus (de esta solo pude leer un resumen automático). Los 21 árboles y sus tramos coinciden con la segunda, salvo el 1 de enero, que aquí es del manzano, como en la primera. La primera cambia más: pone almez donde aquí va el cedro y jazmín (1–14 de mayo y 3–11 de noviembre) donde aquí van el álamo y el nogal, y en diciembre corre un día la higuera (hasta el 20), el haya (el 21) y el manzano (desde el 22). Son variantes de una creación moderna: ninguna es la «correcta».
 > - **Nakshatras:** las fuentes **no coinciden** en el árbol de muchos. El 25/12/2026 comparé los 27 con la tabla del artículo [*Nakshatravana*](https://en.wikipedia.org/wiki/Nakshatravana) de Wikipedia y con la de [eSamskriti](https://esamskriti.com/e/Culture/Indian-Culture/NAKSHATRAVAN-1.aspx) (esta, por un resumen automático). En 12 (Ashwini, Ardra, Ashlesha, Uttara Phalguni, Hasta, Vishakha, Jyeshtha, Mula, Purva Ashadha, Dhanishta y los dos Bhadrapada) el dato es `"variable": true` y las fichas los marcan con asterisco; dos de ellos, Uttara Phalguni (*Ficus virens*) y Purva Ashadha (*Saraca asoca*), no salen en ninguna de las dos tablas. El árbol de los otros 15 sale en las dos (a veces con un sinónimo botánico o con otra especie del mismo bambú), aunque Wikipedia da además alternativas regionales en algunos. Los rasgos de cada nakshatra son resúmenes habituales escritos de memoria.
@@ -234,7 +234,7 @@ n["nakshatra"]["nombre"], n["nakshatra"]["arbol"]                          # ('A
 zodiaco.rasgos_de("horoscopo", "olivo", "es")                              # 'Equilibrio, sabiduría, paz'
 ```
 
-En PHP: `Zodiaco::arbolCelta()`, `arbolDeFecha()`, `nakshatraDeInstante()`, `longitudDeLaLuna()` y `rasgosDe()`; un `DateTime` de PHP siempre es un instante. Cada ficha de `por-idioma/` termina con las tres tablas. Los rasgos usan los glosarios de `arboles.json` y de `espiritus.json` (los conceptos que ya estaban en el segundo no se repiten: `validar_arboles()` lo exige).
+En PHP: `Zodiaco::arbolCelta()`, `arbolDeFecha()`, `nakshatraDeInstante()`, `longitudDeLaLuna()` y `rasgosDe()`; un `DateTime` de PHP siempre es un instante. Cada ficha de `por-idioma/` trae las tres tablas. Los rasgos usan los glosarios de `arboles.json` y de `espiritus.json` (los conceptos que ya estaban en el segundo no se repiten: `validar_arboles()` lo exige).
 
 ### Numerología
 
@@ -314,7 +314,7 @@ El coro de un ángel y su signo salen del número (de ocho en ocho y de seis en 
                                      "rasgos": ["comienzos", "pureza", "renacimiento"] }, … ] },
   "horoscopo": [ { "arbol": "abeto", "tramos": [[[1, 2], [1, 11]], [[7, 5], [7, 14]]], "rasgos": ["misterio", …] }, … ],
   "nakshatras": [ { "numero": 1, "id": "ashwini", "nombre": "Ashwini", "arbol": "Kuchila", "cientifico": "Strychnos nux-vomica",
-                    "variable": false, "rasgos": ["rapidez", "iniciativa", "curacion"] }, … ]
+                    "variable": true, "rasgos": ["rapidez", "iniciativa", "curacion"] }, … ]
 }
 ```
 
@@ -335,7 +335,7 @@ Los rasgos son claves de los glosarios de `arboles.json` y `espiritus.json`; `va
 
 ```jsonc
 {
-  "version": "1.1.0",                                               // la de CHANGELOG.md
+  "version": "X.Y.Z",                                               // la de CHANGELOG.md
   "revision": { "es": { "estado": "sin_revisar" }, … },             // los 30 idiomas; «revisado» lleva «por» y «fecha»
   "terminos": { "fuego": { "es": "Fuego", "en": "Fire", … }, … },   // elementos, modalidades, yin/yang, los 7 astros
                                                                     // y los textos de la galería y las fichas × 30 idiomas

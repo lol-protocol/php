@@ -3,7 +3,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 00-LEEME.md	Léeme corto con emojis: qué necesitas, los pasos para comprobar y regenerar, y qué falta (el despliegue a un VPS).	39	32	Markdown			no	no	🔭🌙🧰🐍🐘🌐️✅🧪📖🖼✏📚🤖📝🗂🖥🪟🔎🚀👀🚧📦	n/a	📄🔣
 01-CAMBIOS.md	Qué cambió en el pulido: el hallazgo C1, los opcionales aplicados y lo que no se pudo verificar.	34	28	Markdown			no	no	🧾✅🧪🚧	n/a	📄🔣
 02-PENDIENTES.md	Lo que queda por hacer, con prioridad: contrastes sin fuente, verificaciones y faltantes.	15	11	Markdown			no	no	📝🟡🗂️🐧🏷📌⚪🖥🧹🌿	n/a	📄🔣
-CHANGELOG.md	Historial de cambios de los datos; su primera entrada coincide con la versión de signos.json.	132	93	Markdown			no	no		n/a	📄
+CHANGELOG.md	Historial de cambios de los datos; su primera entrada coincide con la versión de signos.json.	137	96	Markdown			no	no		n/a	📄
 README.md	Instalación, uso, esquemas de los datos y decisiones del proyecto.	390	286	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
 constelaciones-sin-fondo/acuario.svg	Las mismas ilustraciones, transparentes y en currentColor.	31	31	SVG			no	no		n/a	📄
 constelaciones-sin-fondo/aries.svg	Las mismas ilustraciones, transparentes y en currentColor.	29	29	SVG			no	no		n/a	📄
@@ -64,7 +64,7 @@ datos/vectores.json	Las respuestas de zodiaco.py a entradas fijas, que comparten
 despliegue/.env.ejemplo	Plantilla de los datos del servidor (host, usuario, ruta, puerto y llave) con marcadores <<COMPLETAR_...>>; se copia a despliegue/.env.	9	9	Otro			no	no		n/a	📄
 despliegue/desplegar-vps.sh	Despliega el proyecto a un VPS por SSH y tar: sin argumentos simula; con --aplicar respalda el destino y copia, sin borrar nada del servidor.	91	70	Shell	bash	65	sí	no	❌🔎💾📤✅	no	💬🔣
 galeria.html	Página para ver las ilustraciones con su nombre y descripción en cada idioma.	95	94	HTML		90	sí	no	♈♉♊♋♌♍♎♏♐♑♒♓	sí	💬🧪🔣
-generar.py	Script de entrada y fachada: genera lo demás y con --comprobar verifica que esté al día.	117	97	Python		100	sí	no		sí	💬🧪
+generar.py	Script de entrada y fachada: genera lo demás y con --comprobar verifica que esté al día.	121	100	Python		100	sí	no		sí	💬🧪
 generar_cargar.py	"La lectura de los datos con todas sus validaciones: si algo está mal, generar.py no escribe nada."""""""	39	31	Python		85	no	no		sí	🧪
 generar_constantes.py	Constantes compartidas: los 30 idiomas, elementos, modalidades, estados de revisión y los términos que exige cada archivo de datos.	71	35	Python		75	sí	no		no	💬
 generar_exportar.py	"Qué reexporta cada módulo generar_*.py cuando la fachada hace `import *`."""""""	7	5	Python		65	no	no		no	📏
@@ -141,7 +141,7 @@ pruebas/test_documentos.py	El README y el manifiesto.tsv de la carpeta.	81	63	Py
 pruebas/test_espiritus.py	Los 72 ángeles y los 72 demonios, con su validación.	242	196	Python		80	sí	no		es prueba	💬🧪📏
 pruebas/test_idiomas.py	Los 30 idiomas: textos traducidos, correcciones, el buscador de frases y los paquetes de revisión.	309	258	Python		80	sí	no		es prueba	💬🧪📏
 pruebas/test_numerologia.py	El camino de vida, con su validación.	112	89	Python		85	no	no		es prueba	🧪
-pruebas/test_reglas.py	"Las reglas de los validadores, una por una: cada caso rompe un dato y tiene que salir su aviso."""""""	168	149	Python		80	sí	no		es prueba	💬🧪📏
+pruebas/test_reglas.py	"Las reglas de los validadores, una por una: cada caso rompe un dato y tiene que salir su aviso."""""""	173	153	Python		80	sí	no		es prueba	💬🧪📏
 pruebas/test_salidas.py	Lo que escribe generar.py: SVG, galería, vectores del port a PHP y la escritura de lo que cambia.	193	156	Python		80	sí	no		es prueba	💬🧪📏
 pruebas/test_validacion.py	"Los validadores: lo que dejaban pasar hasta la 1.4.1 y los datos mal formados, que se reportan en vez de tumbarlos."""""""	118	93	Python		100	sí	no		es prueba	💬🧪
 pruebas_navegador.py	Abre la galería en Chromium y la recorre en los 30 idiomas (Playwright).	107	93	Python		60	no	no		no	

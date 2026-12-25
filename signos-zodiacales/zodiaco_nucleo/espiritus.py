@@ -65,8 +65,8 @@ def angel_de_fecha(fecha, datos=None):
 def demonio_de_fecha(fecha, datos=None):
     """El demonio de la Goetia que se atribuye a una fecha: el del mismo número que su ángel.
 
-    Devuelve {"demonio": …, "signo": …, "tramo": [[mes, día], [mes, día]]}. Esa correspondencia es de la
-    esoterología moderna, no de los grimorios.
+    Devuelve {"demonio": …, "signo": …, "tramo": [[mes, día], [mes, día]]}. Esa correspondencia es del
+    esoterismo moderno, no de los grimorios.
     """
     datos = datos or cargar_datos()
     numero, signo, tramo = _espiritu_de_fecha(fecha, datos)
