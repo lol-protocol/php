@@ -129,23 +129,44 @@ async function auditar(pagina, nombre) {
   verdadero(r.incomplete.length === 0, `${nombre}: axe no pudo decidir:\n${lista(r.incomplete)}`);
 }
 
+const textoDe = (pagina) => pagina.locator('body').innerText();
+
+/** Cada control con uno de esos nombres existe y tiene una etiqueta asociada con texto. */
+async function conEtiquetas(pagina, campos) {
+  for (const campo of campos) {
+    const controles = await pagina.locator(`[name="${campo}"]`).all();
+    verdadero(controles.length > 0, `no hay ningún control «${campo}»`);
+    for (const control of controles) {
+      const etiqueta = await control.evaluate((e) => e.labels?.[0]?.textContent?.trim() ?? '');
+      verdadero(etiqueta !== '', `cada control de «${campo}» tiene una etiqueta asociada`);
+    }
+  }
+}
+
+/** El campo trampa existe para los robots: ni una persona con lector de pantalla ni con el teclado debe llegar a él. */
+async function trampaInalcanzable(pagina) {
+  const trampa = pagina.locator('[name="sitio_web"]');
+  igual(0, await trampa.evaluate((e) => e.tabIndex + 1), 'el campo trampa no recibe el foco del teclado');
+  verdadero((await trampa.boundingBox()).x < 0, 'está fuera de la pantalla: nadie la ve ni la alcanza con el ratón');
+  igual('true', await trampa.evaluate((e) => (e.closest('[aria-hidden]')?.getAttribute('aria-hidden') ?? e.getAttribute('aria-hidden'))), 'ni se anuncia');
+}
+
+/** Envía sin rellenar el formulario que tiene ese campo, sin la validación del navegador: contesta el servidor. */
+async function enviarVacio(pagina, campo) {
+  const formulario = pagina.locator(`form:has([name="${campo}"])`);
+  await formulario.evaluate((f) => { f.noValidate = true; });
+  await formulario.locator('button[type="submit"], input[type="submit"]').first().click();
+  await pagina.waitForLoadState();
+}
+
 const pruebas = {
   async 'el formulario de pedir el retiro, para un visitante'() {
     return con({}, async (p) => {
       const respuesta = await p.goto(`${base}/r/6128473105/`);
       igual(200, respuesta.status(), 'el formulario responde');
       await auditar(p, '/r/{id}/');
-      for (const campo of ['motivo', 'detalle', 'contacto']) {
-        for (const control of await p.locator(`[name="${campo}"]`).all()) {
-          const nombre = await control.evaluate((e) => e.labels?.[0]?.textContent?.trim() ?? '');
-          verdadero(nombre !== '', `cada control de «${campo}» tiene una etiqueta asociada`);
-        }
-      }
-      // El campo trampa existe para los robots: ni una persona con lector de pantalla ni con el teclado debe llegar a él.
-      const trampa = p.locator('[name="sitio_web"]');
-      igual(0, await trampa.evaluate((e) => e.tabIndex + 1), 'el campo trampa no recibe el foco del teclado');
-      verdadero((await trampa.boundingBox()).x < 0, 'está fuera de la pantalla: nadie la ve ni la alcanza con el ratón');
-      igual('true', await trampa.evaluate((e) => (e.closest('[aria-hidden]')?.getAttribute('aria-hidden') ?? e.getAttribute('aria-hidden'))), 'ni se anuncia');
+      await conEtiquetas(p, ['motivo', 'detalle', 'contacto']);
+      await trampaInalcanzable(p);
     });
   },
 
@@ -156,13 +177,8 @@ const pruebas = {
       const respuesta = await p.goto(`${baseEng}/r/6128473105/`);
       igual(200, respuesta.status(), 'el formulario responde en inglés');
       igual('en', await p.locator('html').getAttribute('lang'), 'declara el idioma de la página');
-      verdadero((await p.locator('body').innerText()).includes('Ask for a page to be withdrawn'), 'el texto está en inglés');
-      for (const campo of ['motivo', 'detalle', 'contacto']) {
-        for (const control of await p.locator(`[name="${campo}"]`).all()) {
-          const nombre = await control.evaluate((e) => e.labels?.[0]?.textContent?.trim() ?? '');
-          verdadero(nombre !== '', `cada control de «${campo}» tiene una etiqueta asociada, en inglés`);
-        }
-      }
+      verdadero((await textoDe(p)).includes('Ask for a page to be withdrawn'), 'el texto está en inglés');
+      await conEtiquetas(p, ['motivo', 'detalle', 'contacto']);
       await auditar(p, '/r/{id}/ (en)');
     });
   },
@@ -216,11 +232,8 @@ const pruebas = {
   async 'el formulario con sus errores'() {
     return con({}, async (p) => {
       await p.goto(`${base}/r/6128473105/`);
-      const formulario = p.locator('form:has([name="motivo"])');
-      await formulario.evaluate((f) => { f.noValidate = true; });
-      await formulario.locator('button[type="submit"], input[type="submit"]').first().click();
-      await p.waitForLoadState();
-      verdadero((await p.locator('body').innerText()).includes('Elige un motivo'), 'muestra el error del motivo');
+      await enviarVacio(p, 'motivo');
+      verdadero((await textoDe(p)).includes('Elige un motivo'), 'muestra el error del motivo');
       await auditar(p, '/r/{id}/ con errores');
     });
   },
@@ -230,28 +243,16 @@ const pruebas = {
       const respuesta = await p.goto(`${base}/s/6128473105/`);
       igual(200, respuesta.status(), 'el formulario responde');
       await auditar(p, '/s/{id}/');
-      for (const campo of ['derecho', 'detalle', 'contacto']) {
-        for (const control of await p.locator(`[name="${campo}"]`).all()) {
-          const nombre = await control.evaluate((e) => e.labels?.[0]?.textContent?.trim() ?? '');
-          verdadero(nombre !== '', `cada control de «${campo}» tiene una etiqueta asociada`);
-        }
-      }
-      // El mismo campo trampa que el del retiro: ni el teclado ni un lector de pantalla deben llegar a él.
-      const trampa = p.locator('[name="sitio_web"]');
-      igual(0, await trampa.evaluate((e) => e.tabIndex + 1), 'el campo trampa no recibe el foco del teclado');
-      verdadero((await trampa.boundingBox()).x < 0, 'está fuera de la pantalla');
-      igual('true', await trampa.evaluate((e) => (e.closest('[aria-hidden]')?.getAttribute('aria-hidden') ?? e.getAttribute('aria-hidden'))), 'ni se anuncia');
+      await conEtiquetas(p, ['derecho', 'detalle', 'contacto']);
+      await trampaInalcanzable(p);
     });
   },
 
   async 'el formulario de datos con sus errores'() {
     return con({}, async (p) => {
       await p.goto(`${base}/s/6128473105/`);
-      const formulario = p.locator('form:has([name="derecho"])');
-      await formulario.evaluate((f) => { f.noValidate = true; });
-      await formulario.locator('button[type="submit"], input[type="submit"]').first().click();
-      await p.waitForLoadState();
-      verdadero((await p.locator('body').innerText()).includes('Elige qué quieres pedir'), 'muestra el error del derecho');
+      await enviarVacio(p, 'derecho');
+      verdadero((await textoDe(p)).includes('Elige qué quieres pedir'), 'muestra el error del derecho');
       await auditar(p, '/s/{id}/ con errores');
     });
   },
@@ -266,7 +267,7 @@ const pruebas = {
       await formulario.evaluate((f) => { f.noValidate = true; });
       await enviar.click();
       await p.waitForLoadState();
-      verdadero((await p.locator('body').innerText()).includes('Escribe un correo donde podamos responderte'), 'muestra el error del correo');
+      verdadero((await textoDe(p)).includes('Escribe un correo donde podamos responderte'), 'muestra el error del correo');
       await auditar(p, '/q/{id}/ con errores');
 
       await p.locator('[name="solicitante"][value="familiar_fallecido"]').check();
@@ -275,7 +276,7 @@ const pruebas = {
       await p.getByLabel('Tu correo, para responderte').fill('quien-pide@example.com');
       await enviar.click();
       await p.waitForLoadState();
-      const texto = await p.locator('body').innerText();
+      const texto = await textoDe(p);
       verdadero(texto.includes('Recibimos la solicitud'), 'confirma el envío');
       verdadero(!texto.includes('quien-pide@example.com'), 'sin repetir el correo');
     });
@@ -285,10 +286,7 @@ const pruebas = {
     return con({}, async (p) => {
       igual(200, (await p.goto(`${base}/e/${entrega.token}/`)).status(), 'el enlace responde');
       await auditar(p, '/e/{token}/');
-      for (const control of await p.locator('[name="clave"]').all()) {
-        const nombre = await control.evaluate((e) => e.labels?.[0]?.textContent?.trim() ?? '');
-        verdadero(nombre !== '', 'el campo de la clave tiene su etiqueta');
-      }
+      await conEtiquetas(p, ['clave']);
     });
   },
 
@@ -298,7 +296,7 @@ const pruebas = {
       await p.fill('[name="clave"]', 'AAAA-AAAA-AAAA');
       await p.getByRole('button', { name: 'Ver mis datos' }).click();
       await p.waitForLoadState();
-      verdadero((await p.locator('body').innerText()).includes('La clave no es correcta'), 'dice que la clave no es correcta');
+      verdadero((await textoDe(p)).includes('La clave no es correcta'), 'dice que la clave no es correcta');
       await auditar(p, '/e/{token}/ con una clave mala');
     });
   },
@@ -309,7 +307,7 @@ const pruebas = {
       await p.fill('[name="clave"]', entrega.clave);
       await p.getByRole('button', { name: 'Ver mis datos' }).click();
       await p.waitForLoadState();
-      const texto = await p.locator('body').innerText();
+      const texto = await textoDe(p);
       verdadero(texto.includes('Esto es lo que el sitio guarda de ti hoy'), 'muestra sus datos');
       verdadero(!texto.includes(entrega.clave), 'no repite la clave');
       await auditar(p, '/e/{token}/ con la clave buena');
@@ -320,7 +318,7 @@ const pruebas = {
     return con(comoPropietario, async (p) => {
       const respuesta = await p.goto(`${base}/0/4/`);
       igual(200, respuesta.status(), 'el panel responde al propietario');
-      const texto = await p.locator('body').innerText();
+      const texto = await textoDe(p);
       verdadero(texto.includes('Solicitud n.º'), 'lista las solicitudes');
       verdadero(texto.includes('Marcar como atendida'), 'la pendiente tiene sus botones');
       await auditar(p, '/0/4/');
@@ -333,7 +331,7 @@ const pruebas = {
     return con({ esperados: [404] }, async (p) => {
       const respuesta = await p.goto(`${base}/999999999/`);
       igual(404, respuesta.status(), 'un id que no existe');
-      verdadero((await p.locator('body').innerText()).includes('Volver al inicio'), 'ofrece volver');
+      verdadero((await textoDe(p)).includes('Volver al inicio'), 'ofrece volver');
       await auditar(p, '404 (genealogía)');
     });
   },
@@ -365,7 +363,7 @@ const pruebas = {
     return con({ esperados: [404] }, async (p) => {
       const respuesta = await p.goto(`${basePos}/9999999999/`);
       igual(404, respuesta.status(), 'un id que no existe en el POS');
-      verdadero((await p.locator('body').innerText()).includes('Contrastocolor'), 'es el layout del POS, no el de genealogía');
+      verdadero((await textoDe(p)).includes('Contrastocolor'), 'es el layout del POS, no el de genealogía');
       await auditar(p, '404 (POS)');
     });
   },
@@ -375,12 +373,7 @@ const pruebas = {
       await p.goto(`${base}/0/4/`);
       // Lo que está dentro de un <details> cerrado no se ve, y axe no lo revisa: se abre antes de auditar.
       await p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
-      for (const nombre of ['dias', 'campo', 'valor', 'suceso']) {
-        for (const control of await p.locator(`[name="${nombre}"]`).all()) {
-          const etiqueta = await control.evaluate((e) => e.labels?.[0]?.textContent?.trim() ?? '');
-          verdadero(etiqueta !== '', `el control «${nombre}» tiene una etiqueta asociada`);
-        }
-      }
+      await conEtiquetas(p, ['dias', 'campo', 'valor', 'suceso']);
       await auditar(p, '/0/4/ con las acciones abiertas');
     });
   },
@@ -391,7 +384,7 @@ const pruebas = {
       await p.locator('details:has-text("Crear una entrega con clave") summary').first().click();
       await p.getByRole('button', { name: 'Crear la entrega' }).first().click();
       await p.waitForLoadState();
-      const texto = await p.locator('body').innerText();
+      const texto = await textoDe(p);
       verdadero(texto.includes('única vez que se muestran'), 'avisa de que se muestran una sola vez');
       verdadero(/\/e\/[0-9a-f]{64}\//.test(texto), 'muestra el enlace completo');
       verdadero(/[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}/.test(texto), 'muestra la clave');
@@ -406,7 +399,7 @@ const pruebas = {
       await p.locator('[name="valor"]').first().fill('Apellido Nuevo');
       await p.getByRole('button', { name: 'Simular' }).first().click();
       await p.waitForLoadState();
-      const texto = await p.locator('body').innerText();
+      const texto = await textoDe(p);
       verdadero(texto.includes('Se corregiría'), 'dice qué corregiría');
       verdadero(texto.includes('Nada cambió'), 'dice que no cambió nada');
       await auditar(p, '/0/4/ → simulación');
@@ -442,7 +435,7 @@ const pruebas = {
 
       await texto.getByLabel('Publicar', { exact: true }).check();
       await p.getByRole('button', { name: 'Guardar lo marcado' }).click();
-      verdadero((await p.locator('body').innerText()).includes('Publicados: 1. Sin publicar: 0.'), 'dice qué guardó');
+      verdadero((await textoDe(p)).includes('Publicados: 1. Sin publicar: 0.'), 'dice qué guardó');
       igual(decididos, await cuantos(), 'vuelve a estar publicado');
     });
   },
@@ -455,11 +448,11 @@ const pruebas = {
       await auditar(p, '/{colección}/2/');
 
       await p.getByRole('button', { name: 'Publicar la colección' }).click();
-      verdadero((await p.locator('body').innerText()).includes('La colección ya es pública.'), 'dice que se publicó');
+      verdadero((await textoDe(p)).includes('La colección ya es pública.'), 'dice que se publicó');
       await auditar(p, '/{colección}/2/ publicada');
 
       await p.getByRole('button', { name: 'Hacerla privada' }).click();
-      verdadero((await p.locator('body').innerText()).includes('La colección ya es privada.'), 'y que volvió a ser privada');
+      verdadero((await textoDe(p)).includes('La colección ya es privada.'), 'y que volvió a ser privada');
     });
   },
 
@@ -467,7 +460,7 @@ const pruebas = {
     return con(comoPropietario, async (p) => {
       const respuesta = await p.goto(`${base}/0/3/`);
       igual(200, respuesta.status(), 'la cola responde al propietario');
-      const texto = await p.locator('body').innerText();
+      const texto = await textoDe(p);
       verdadero(texto.includes('Borrados el'), 'el pedido depurado lo dice (y ya no ofrece su correo)');
       await auditar(p, '/0/3/');
     });
