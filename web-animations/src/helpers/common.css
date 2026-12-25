@@ -13,6 +13,7 @@
     --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.3);
     --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.3);
     --radius: 8px;
+    --gradient-ball: radial-gradient(circle at 35% 35%, var(--color-7), var(--color-8)); /* bolas, puntos y ejes */
     --scene-size: min(400px, 90vw); /* el lado de las escenas cuadradas: en un teléfono no se cortan */
     --transition: all 0.3s ease;
 

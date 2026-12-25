@@ -26,26 +26,13 @@ class GalleryController {
             this.render();
         });
 
-        this.attachFilterListeners('[data-filter]', (e) => {
-            this.currentFilter = e.target.dataset.filter;
-            this.currentCategoryFilter = null;
-            this.updateActiveButton(e.target);
-        });
-
-        this.attachFilterListeners('[data-filter-category]', (e) => {
-            this.currentCategoryFilter = e.target.dataset.filterCategory;
-            this.currentFilter = null;
-            this.updateActiveButton(e.target);
-        });
-    }
-
-    attachFilterListeners(selector, callback) {
-        document.querySelectorAll(selector).forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                callback(e);
-                this.render();
-            });
-        });
+        // Cada botón filtra por grupo (data-filter) o por categoría (data-filter-category), nunca por los dos.
+        document.querySelectorAll('.filter-btn').forEach(button => button.addEventListener('click', () => {
+            this.currentFilter = button.dataset.filter ?? null;
+            this.currentCategoryFilter = button.dataset.filterCategory ?? null;
+            this.updateActiveButton(button);
+            this.render();
+        }));
     }
 
     // Las cifras de los botones salen del catálogo, no escritas a mano en el HTML.
@@ -70,7 +57,7 @@ class GalleryController {
     }
 
     matchesFilters(anim) {
-        const matchesSearch = this.normalize(`${anim.title}\n${anim.description}`).includes(this.normalize(this.searchTerm));
+        const matchesSearch = this.normalize(`${anim.title}\n${anim.description}`).includes(this.normalize(this.searchTerm.trim()));
         const matchesCategory = !this.currentCategoryFilter || anim.category === this.currentCategoryFilter;
         return matchesSearch && matchesCategory;
     }

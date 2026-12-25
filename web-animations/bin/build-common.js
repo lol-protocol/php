@@ -12,6 +12,7 @@ import { armarComun } from './armar-comun.js';
 // Orden de lectura humana: alternadores, DOM/ventana, física, ciclo de animación, visuales, patrones.
 const MODULOS = [
     'toggles.js',
+    'sequence-toggle.js',
     'toggle-variants.js',
     'dom.js',
     'physics.js',

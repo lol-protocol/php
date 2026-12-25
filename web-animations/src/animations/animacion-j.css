@@ -15,7 +15,7 @@
     position: absolute;
     width: 7.5%;
     height: 7.5%;
-    background: radial-gradient(circle at 35% 35%, var(--color-7), var(--color-8));
+    background: var(--gradient-ball);
     border-radius: 50%;
     animation: rollMaze 8s linear infinite alternate;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
