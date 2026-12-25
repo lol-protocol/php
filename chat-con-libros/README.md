@@ -148,8 +148,8 @@ en la variable `PDFTOTEXT`. Todo lo demás funciona sin él.
 
 Un PDF no guarda párrafos ni capítulos, solo dónde va cada palabra, así que `src/Libros/ParrafosDePdf.php` los deduce: un párrafo
 empieza con sangría, tras un espacio más alto o después de una línea corta que termina en punto; un capítulo es una línea corta con
-letra más grande que la del texto o un «Capítulo N». Quita los encabezados y pies que se repiten, los números de página y las líneas
-del índice, une las palabras cortadas con guion y lee dos columnas en su orden. **Puede equivocarse:** si tienes el mismo libro en
+letra más grande que la del texto o un «Capítulo N». `AdornosDePagina.php` quita los encabezados y pies que se repiten, los números de página y las líneas
+del índice; además une las palabras cortadas con guion y lee dos columnas en su orden. **Puede equivocarse:** si tienes el mismo libro en
 EPUB o Word, usa ese.
 
 - Uno **escaneado** (fotos de las páginas) no trae texto: pásalo antes por un programa de reconocimiento de texto (OCR).

@@ -57,7 +57,7 @@ final class TextoPlano
             } elseif (($meta = self::metadatoDelEncabezado($l, $datos, $pasajes, $capitulo)) !== null) {
                 [$clave, $valor] = $meta;
                 $datos[$clave] = $valor;
-            } elseif (str_starts_with($l, '#') || EtiquetasDeLibro::abreCapitulo($l)) {
+            } elseif (str_starts_with($l, '#') || EtiquetasDeLibro::abreCapitulo($l, $parrafo !== [])) {
                 self::cerrarParrafo($parrafo, $pasajes, $capitulo);
                 $capitulo = Libro::numerarRepetido(Lineas::recortar(ltrim($l, '# ')), $vistos);
             } else {
