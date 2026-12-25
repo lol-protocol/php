@@ -136,7 +136,7 @@ src/                          el código (PHP), por responsabilidad; `Rutas` es 
   Apoyo/                      ayudantes sin dominio: Archivos, Nombres, Numeros, Mayusculas, Rutas
   Libro/                      lo que es un libro: Libro, Textos, Formato, Ficha, Catalogo, Frases, Isbn, RutaDeImagen,
                               Campos (leer un campo con su id), Lista/ (el CSV) y Lectura/ (colores, formato y textos)
-  Texto/                      medir y escribir texto: Texto, PartidorDeLineas, Anchos, TablaDeKerning, Medidor*, TextoATrazos,
+  Texto/                      medir y escribir texto: Texto, PartidorDeLineas, Anchos, TablaDeKerning, ParesDeKerning, Medidor*, TextoATrazos,
                               OrdenVisual, Fuentes (con Fuentes/: índice, fuentes incrustadas, contornos y contornos extra)
   Dibujo/                     dibujar la cubierta: Plantilla (con Rasgos/ y Plantillas/), Disposicion, Svg, Color, Degradado,
                               Ean13 y Adornos/ (Tradiciones/, Motivos/ y los Trazos y la Pluma que comparten)

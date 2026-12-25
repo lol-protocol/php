@@ -15,6 +15,19 @@ class StreetFallback:
     _DWELLING = re.compile(r"(?:apt|apartment|unit|flat|suite|ste|bldg|building)\.?\s*#?\d{1,5}[a-z]?"
                            rf"(?:\s+(?:{_L}|\d|#)(?:{_L}|{_M}|\d|['’.\-#])*)*", re.IGNORECASE)
 
+    # Rural mail ("RR 2", "R.F.D. 3, Box 14", "General Delivery") and "R." (rua) with a house number: as in PHP.
+    _WHOLE_ADDRESS = {
+        'en': re.compile(r"(?:r\.?\s?r\.?|r\.?\s?f\.?\s?d\.?|rural\s+route)\s*#?\d{1,3}(?:,?\s+box\s+\d{1,5}[a-z]?)?"
+                         r"|general\s+delivery", re.IGNORECASE),
+        'pt': re.compile(rf"r\.\s+{_WORD}(?:\s+{_WORD})*,?\s+\d{{1,5}}[a-z]?(?:\s*(?:,|[-–]\s).*)?", re.IGNORECASE),
+    }
+
+    @classmethod
+    def whole_address(cls, line: str, language: str) -> Optional[str]:
+        """A whole line that is an address in `language` by its own shape, though it has no street word."""
+        shape = cls._WHOLE_ADDRESS.get(language)
+        return cls._matching(shape, line) if shape else None
+
     @classmethod
     def number_first(cls, line: str) -> Optional[str]:
         return cls._matching(cls._NUMBER_FIRST, line)
@@ -93,7 +106,7 @@ class StreetRules:
     @classmethod
     def has_street_word(cls, line: str, language: str) -> bool:
         """Whether the line has a street word (a strong street)."""
-        if cls.pattern(language).search(line):
+        if cls.pattern(language).search(line) or StreetFallback.whole_address(line, language) is not None:
             return True
         abbreviation = cls._abbreviation_pattern(language)
         matches = list(abbreviation.finditer(line)) if abbreviation else []

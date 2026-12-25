@@ -7,7 +7,7 @@ namespace App\Support\Privacidad;
 use App\Support\Datos\Identificador;
 
 /**
- * Why a persona is hidden from a visitor, as SQL booleans: she may be alive, died recently or is only private (Ocultas adds the rest).
+ * Why a persona is hidden from a visitor, as SQL booleans: she may be alive, died recently or is in no public tree (Ocultas adds the rest).
  *
  * Part of App\Support\Privacidad (see its docblock for the rules): it only holds the methods, and reads the
  * same $ocultaVivas, $umbral, $umbralDefuncion and $porFila of the class that uses it.
@@ -60,24 +60,23 @@ trait Causas
     }
 
     /**
-     * SQL boolean: the persona aliased $q is in some colección and in none that
-     * is public. Same alias rule as sqlViva().
+     * SQL boolean: the persona aliased $q is in no colección that is public, or in none at all: nobody has decided to
+     * publish her. Same alias rule as sqlViva().
      */
     public function sqlPrivada(string $q): string
     {
         Identificador::alias($q);
 
-        return '(' . $this->existePersona($q, 'mp', 'coleccion_personas')
-            . ' AND ' . $this->existePersona($q, 'pp', 'coleccion_personas',
-                join: " JOIN colecciones {$q}_pc ON {$q}_pc.id = {$q}_pp.coleccion_id",
-                extra: "{$q}_pc.publica",
-                negado: true,
-            ) . ')';
+        return $this->existePersona($q, 'pp', 'coleccion_personas',
+            join: " JOIN colecciones {$q}_pc ON {$q}_pc.id = {$q}_pp.coleccion_id",
+            extra: "{$q}_pc.publica",
+            negado: true,
+        );
     }
 
     /**
      * `[NOT ]EXISTS (SELECT 1 FROM $tabla {$q}_$sufijo[$join] WHERE {$q}_$sufijo.persona_id = {$q}.id[ AND $extra])`
-     * — the shape sqlViva()'s own-death check and both of sqlPrivada()'s checks repeat. $join and $extra are
+     * — the shape sqlViva()'s own-death check and sqlPrivada() repeat. $join and $extra are
      * written as given, already built from constants here, never from a request.
      *
      * In porFila() mode it is the same test as a one-row lookup, `(SELECT 1 ... LIMIT 1) IS NOT NULL`: PostgreSQL

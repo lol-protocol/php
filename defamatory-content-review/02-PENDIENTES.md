@@ -19,6 +19,8 @@ Lo que queda, por prioridad. Todo sale de lo que ya dicen el README, el CHANGELO
 7. 🧮 **Flexión de idiomas sin reglas:** suajili (decidido: sin reglas) e islandés (adjetivos no añadidos; UniMorph no permite llegar al 50 %).
 8. 🖥️ **Dominio propio para `public/moderar.php`:** `despliegue/desplegar-vps.sh` copia la librería al VPS, pero nginx y el dominio se configuran a mano. Falta también probarlo en un VPS real.
 
+9. ⏱️ **Carga inicial en español:** crear el revisor y revisar la primera línea tarda unos 15 ms por petición. Unos 3,7 ms se van en compilar las frases con forma aunque el mensaje no se parezca a ninguna; falta probar si se pueden descartar antes.
+
 ## ✔️ Decidido, no es pendiente
 
 - Los códigos de idioma son siempre ISO 639-3.

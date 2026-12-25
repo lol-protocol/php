@@ -67,6 +67,12 @@ para quien revisa; decide una persona.
 - **Quien murió hace menos de 50 años tampoco se muestra**, por respeto a su familia: aparece como
   «Persona privada», sin sus datos. Si se sabe que murió pero no cuándo, se oculta mientras haya nacido
   hace menos de 110 años. Si nació antes y no consta su defunción, se muestra.
+- **Tampoco se muestra a quien no tiene fechas**, salvo que un suceso suyo o de un descendiente, de hace 110 años o más,
+  pruebe que es antiguo, **ni a quien no está en ningún árbol público**. Un árbol es privado hasta que el propietario lo
+  publica.
+- **De una fecha se ve solo el año.** Las actas y las descripciones no se ven hasta que el propietario las revisa.
+- **Pedimos a los buscadores que no muestren las páginas que nombran personas**, y un visitante no puede descargar un
+  árbol. Los buscadores conocidos respetan ese pedido, pero no podemos impedir que otro programa copie una página pública.
 - **De las guías telefónicas** solo se ve lo de hace más de 92 años, o lo de quien el propietario
   marcó como fallecido con su comprobante, si murió hace más de 50 años. Los negocios que llevan un nombre de pila o un apellido
   común se ocultan igual que una persona.

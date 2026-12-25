@@ -17,7 +17,7 @@ use ChatLibros\Texto\Idioma;
  *  - Un EPUB con DRM no se puede leer: se dice, en vez de devolver texto cifrado.
  *
  * Necesita las extensiones zip y dom de PHP. Solo PHP: el port a Java no lee EPUB.
- * Lo que no hace: imágenes, notas al pie enlazadas ni fórmulas (solo el texto), ni PDF.
+ * Lo que no hace: imágenes, notas al pie enlazadas ni fórmulas (solo el texto).
  *
  * @phpstan-import-type Pasaje from Libro
  */

@@ -48,6 +48,7 @@ function crear() {
         }).join(' + ') + ')');
         for (const h of hijos) base.children.push(h);
       },
+      setAttribute: function (k, v) { registro.push(nombre + '.setAttribute(' + k + ',' + texto(v) + ')'); },
       focus: function () { registro.push(nombre + '.focus()'); },
       matches: function (sel) {
         return sel.indexOf('input[type="' + base.tipo + '"]') >= 0 || (base.tipo === 'select' && /(^|, )select$/.test(sel));

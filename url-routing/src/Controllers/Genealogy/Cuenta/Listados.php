@@ -21,8 +21,10 @@ trait Listados
      */
     public function colecciones(array $params = []): string
     {
-        return $this->pedirPropietario(fn() => view('genealogy/cuenta/colecciones', [
-            'colecciones' => (new ColeccionRepository($this->db(), $this->privacidad()))->deUsuario(self::DEFAULT_USER_ID),
+        $repo = new ColeccionRepository($this->db(), $this->privacidad());
+
+        return $this->pedirPropietario(static fn() => view('genealogy/cuenta/colecciones', [
+            'colecciones' => $repo->deUsuario(self::DEFAULT_USER_ID), 'sinArbol' => $repo->cuantasSinArbol(),
         ]));
     }
 

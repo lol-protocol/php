@@ -442,3 +442,20 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
   mandaba copia oculta a un tercero. `enlace_de_correo()` codifica el destino.
 - 📝 README: los parámetros de `DATABASE_URL` (como `sslmode`) se ignoran; para exigir TLS, `PGSSLMODE`.
 
+## `sslmode` de `DATABASE_URL` se respeta (25-dic-2026)
+- 🔐 `?sslmode=require` (o `verify-full`) se ignoraba: la app y el respaldo conectaban sin exigir TLS. Ahora llega a la
+  conexión y a `pg_dump`; también se puede definir como `DB_SSLMODE`. Un valor que no sea de PostgreSQL es un error.
+
+## Documentación de `ReglasDeCliente` fuera del código (25-dic-2026)
+- 📝 `ReglasDeCliente` (118 → 98): el porqué de las reglas del alta (la casilla de «sin restricciones» y su constancia en la auditoría, por qué el
+	idioma se normaliza, por qué el chequeo del país va antes que el de la edad) pasa a `docs/REGLAS-DE-CLIENTE.md`, con el texto original completo.
+	En el código queda un resumen de una línea por miembro y las anotaciones de tipos de `errorDelAlta()`. El código no cambia.
+
+## `Validacion` partida por responsabilidad (25-dic-2026)
+- 🧩 `Validacion` (157 líneas) hacía cuatro cosas distintas. Ahora son cuatro clases de entre 31 y 77 líneas, y el código de cada método se movió tal cual:
+	- `ValidacionDeMontos` (38): `MONTO_MAXIMO`, `montoEnRango()` y `montoCabeEnLosDecimales()`.
+	- `ValidacionDeTextos` (42): los `MAX_*` de los textos libres, `primerTextoLargo()` y `emailEsValido()`.
+	- `ValidacionDeFechas` (31): `fechaEsValida()` y `fechaNoEsFutura()`.
+	- `Validacion` (77) se queda con `faltanCampos()`, `errorDeCamposYMonto()`, `idDesdeTexto()`, `ID_MAXIMO` y `mensajeDeConflicto()`, que juntan las demás.
+- Los llamadores (reglas de boleta, pago y cliente, `FiltroDePeriodo`, `MonedaRepository`, las vistas de alta y la función de montos de la vista) apuntan a la clase nueva. Las 18 pruebas de `ValidacionTest` pasaron tal cual a un archivo por clase.
+- El comentario de los largos máximos estaba suelto sobre `ID_MAXIMO`, lejos de sus constantes: ahora va junto a los `MAX_*`.

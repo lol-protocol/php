@@ -1,8 +1,20 @@
 # 📝 Cambios del pulido · defamatory-content-review
 
-Pasada del 24-dic-2026. La historia completa de la librería está en [`CHANGELOG.md`](CHANGELOG.md).
+La historia completa de la librería está en [`CHANGELOG.md`](CHANGELOG.md).
 
-## Hallazgos corregidos
+## Pasada del 25-dic-2026
+- ✅ **C1** · `README.md` · el nginx de ejemplo acepta 64 KB, como el endpoint. Con 16 KB rechazaba textos válidos (probado: 413).
+- ✅ **C2** · `README.md` · cómo pasar las variables `MODERAR_*` a PHP-FPM, que ignora las del sistema (probado con nginx y FPM 8.3).
+- ✅ **C3** · `src/Http/RateLimiter.php` y su prueba · borra, una vez por hora, los archivos de clientes que no vuelven.
+- ✅ **C4, D1** · `00-LEEME.md` · el despliegue va con `sudo` (el respaldo se guarda en `/var/backups/`) o con `--respaldos=RUTA`.
+- ✅ **C5** · `src/Http/ModerationEndpoint.php` · el comentario decía que se acepta «es»; responde 400. Solo cambia el comentario.
+- ✅ **D2** · `00-CONTEXTO_IA.md` · agrega `TermNormalizer`, `PlainNative` y la trampa de PHP-FPM.
+- ✅ **D4** · `02-PENDIENTES.md` · agrega la carga inicial en español.
+- ➖ **D3** · `despliegue/desplegar-vps.sh` · sin cambios: ya simula, respalda y no borra.
+
+C6 es de `Parsing-fb-in-mas/` y C7 de `phone-directory/`: van en su propio PR.
+
+## Pasada del 24-dic-2026: hallazgos corregidos
 - ✅ **C1** · `../.github/workflows/pruebas-defamatory-content-review.yml` y `README.md` · las pruebas corren también en PHP 8.5,
 	el que trae Ubuntu 26.04.
 - ✅ **C2** · `manifiesto.tsv` · regenerado: le faltaban tres archivos y tenía viejas las líneas de otros.

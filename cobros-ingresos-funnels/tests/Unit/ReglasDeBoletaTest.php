@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Unit;
 
 use App\Dominio\ReglasDeBoleta;
-use App\Dominio\Validacion;
+use App\Dominio\ValidacionDeMontos;
 use PHPUnit\Framework\TestCase;
 
 final class ReglasDeBoletaTest extends TestCase
@@ -108,7 +108,7 @@ final class ReglasDeBoletaTest extends TestCase
         self::assertSame($faltan, ReglasDeBoleta::errorDeLosCampos('', 100.0, '2026-01-01', '2026-02-01'), 'sin concepto');
         self::assertSame($faltan, ReglasDeBoleta::errorDeLosCampos('Cuota', 100.0, '', '2026-02-01'), 'sin emision');
         self::assertSame($faltan, ReglasDeBoleta::errorDeLosCampos('Cuota', 0.0, '2026-01-01', '2026-02-01'), 'monto en cero');
-        self::assertSame($faltan, ReglasDeBoleta::errorDeLosCampos('Cuota', Validacion::MONTO_MAXIMO + 1, '2026-01-01', '2026-02-01'), 'monto que no cabe en la columna');
+        self::assertSame($faltan, ReglasDeBoleta::errorDeLosCampos('Cuota', ValidacionDeMontos::MONTO_MAXIMO + 1, '2026-01-01', '2026-02-01'), 'monto que no cabe en la columna');
         self::assertSame(
             'El concepto no puede superar los 200 caracteres.',
             ReglasDeBoleta::errorDeLosCampos(str_repeat('x', 201), 100.0, '2026-01-01', '2026-02-01')

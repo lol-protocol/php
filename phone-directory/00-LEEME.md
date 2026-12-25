@@ -38,6 +38,6 @@ php bin/phonedir search --name=garcia --dsn=sqlite:madrid.sqlite
 ```
 
 ## ⚠️ Ojo
-- 🐧 Ubuntu 26.04 y PHP 8.5: **no están verificados**. Probado: Ubuntu 24.04 con PHP 8.3 (la CI prueba PHP 8.1 a 8.4).
+- 🐧 Ubuntu 26.04: **no está verificado**. Probado: Ubuntu 24.04 (la CI prueba PHP 8.1 a 8.5 ahí).
 - 🪟 Si copias a mano desde Windows, no conviertas los saltos de línea a CRLF (`.gitattributes` lo evita en git).
 - 📋 Lo que falta por hacer está en `02-PENDIENTES.md`; lo que cambió, en `01-CAMBIOS.md`.

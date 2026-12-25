@@ -1,5 +1,6 @@
 """Los datos reales de esperanza de vida: bandas, décadas anteriores a 1800 y diferencias por sexo."""
 from .apoyo import *  # noqa: F401,F403
+from .apoyo_esperanza import FilasDeEsperanza
 
 
 class EsperanzaDeVidaBandasTest(FilasDeEsperanza, unittest.TestCase):

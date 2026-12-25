@@ -9,19 +9,19 @@
     "author_rights": "Economic rights",
     "moral_rights": "Moral rights recognised (s. 30)",
     "orphan_works": "No specific provision",
-    "digital_protection": "TPM & rights-management info protected (s. 86), with library-use safeguard",
+    "digital_protection": "Safeguard for library uses of works protected by technological measures (s. 86)",
     "fair_use_exceptions": "Specific exceptions only (no fair dealing): libraries & archives (s. 48), education etc.",
     "registration_required": "No",
     "enforcement_body": "Copyright Society of Malawi (COSOMA) - Copyright Office",
     "treaties_signatory": "Berne/TRIPS",
     "treaties_not_party": "",
     "linked_resources": "https://www.wipo.int/wipolex/en/legislation/details/17267",
-    "notes": "",
+    "notes": "Read from an EIFL review and slides, and Wikimedia Commons for the term (s. 35); the text of the Act was not reachable. The general rules on technological measures and rights-management information were not checked.",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-10-14",
+    "last_checked": "2026-12-25",
     "sources": {
       "moral_rights": {
         "url": "https://malawilii.org/akn/mw/act/2016/26",
@@ -29,22 +29,39 @@
         "checked": "2026-10-14"
       },
       "orphan_works": {
-        "url": "https://infojustice.knowledgegov.org/?p=39003",
-        "confidence": "high",
-        "checked": "2026-10-14"
+        "url": "https://infojustice.org/archives/39003",
+        "confidence": "medium",
+        "checked": "2026-12-25"
       },
       "digital_protection": {
-        "url": "https://infojustice.knowledgegov.org/?p=39003",
-        "confidence": "high",
-        "checked": "2026-10-14"
+        "url": "https://eifl.net/system/files/resources/202407/teresa_slides_malico_meeting_july_2024_ed1.pdf",
+        "confidence": "medium",
+        "checked": "2026-12-25"
       },
       "fair_use_exceptions": {
         "url": "https://eifl.net/system/files/resources/202407/teresa_slides_malico_meeting_july_2024_ed1.pdf",
         "confidence": "medium",
         "checked": "2026-10-14"
+      },
+      "term_of_protection": {
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Malawi",
+        "confidence": "medium",
+        "checked": "2026-12-25"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-25",
+        "field": "notes",
+        "from": "",
+        "to": "Read from an EIFL review and slides, and Wikimedia Commons for the term (s. 35); the text of the Act was not reachable. The general rules on technological measures and rights-management information were not checked."
+      },
+      {
+        "date": "2026-12-25",
+        "field": "digital_protection",
+        "from": "TPM & rights-management info protected (s. 86), with library-use safeguard",
+        "to": "Safeguard for library uses of works protected by technological measures (s. 86)"
+      },
       {
         "date": "2026-10-14",
         "field": "fair_use_exceptions",

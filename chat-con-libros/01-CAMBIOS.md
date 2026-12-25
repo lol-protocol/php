@@ -216,3 +216,8 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 - 🐞 `src/Libros/CarpetaDeLibros.php` · los «~$libro.docx» que Word deja con un documento abierto no son libros.
 - ✅ `.github/workflows/pruebas-chat-con-libros.yml` · las pruebas corren también en PHP 8.5.
 - ✅ `pruebas/secciones/24-word.php` y `PruebasTerminal.java`.
+
+## Libros en PDF
+- ➕ `src/Libros/Pdf.php`, `PaginasDePdf.php` y `ParrafosDePdf.php` · lee `.pdf` en la terminal, la web y las colecciones con el programa `pdftotext`, si está instalado: deduce párrafos y capítulos por la posición y el alto de las líneas. Si falta, o el PDF está escaneado o tiene contraseña, dice qué hacer.
+- 🧩 `src/Libros/DocumentoATexto.php` · título, autor, portada y capítulos, en un solo sitio para Word y PDF (fuera de `Docx`).
+- ✅ `pruebas/secciones/25-pdf.php` y `PruebasTerminal.java`; la CI instala `poppler-utils`.

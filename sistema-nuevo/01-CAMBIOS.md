@@ -45,6 +45,10 @@
 - 🐞 E8 · `aplicacion.js` (elegir una alerta con el buscador en uso dejaba el selector en blanco), `modal.js` (Enter sobre «Cancelar» confirmaba) e `idioma.js` (un idioma guardado desconocido rompía la página).
 - 🧹 `Alertas/ReglaDeAlerta.php` (nueva): lo común de las dos reglas; qué tipos hay y cuáles están habilitados se decide solo en `AlmacenAlertas` (antes, en cuatro archivos). También una sola vez: el resolvedor de `Alcance`, los catálogos de `Primitivas`, el 429 del login y la lectura de textos del cuerpo.
 
+## 🔒 Lo que quedaba de esa revisión
+- 🐞 E9 · `Datos/AlmacenConfiguracion.php` · la configuración de alertas se guardaba en varias sentencias y un fallo a la mitad la dejaba a medias; `guardarVarias()` la guarda en una sola: todo o nada.
+- 🐞 E10 · `Api/Rutas.php` · las siete rutas de solo lectura aceptaban POST como si fuera GET; ahora llevan la marca `lectura` y `publico/index.php` responde 405.
+
 ## 🪟 Los pasos de Windows al VPS, con git
 - 📝 `00-LEEME.md` decía FALTANTE. La persona todavía no tiene servidor y eligió dejar escrito el método con git: fusionar en GitHub, entrar por `ssh` y correr `deploy/desplegar-vps.sh`.
 - 🧪 No se probó en un servidor real: queda en `02-PENDIENTES.md`. Cómo se reinician los servicios sigue como FALTANTE.

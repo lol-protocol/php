@@ -7,9 +7,9 @@ Solo lo que quedó anotado en la conversación o salió de este pulido. Nada inv
 - Activar el reporte privado de vulnerabilidades en GitHub (ajuste del repositorio).
 
 ## 🟠 Prioridad media
-- Probar el parser con fragmentos **reales** (aunque estén anonimizados) de guías escaneadas: los 95 casos de
+- Probar el parser con fragmentos **reales** (aunque estén anonimizados) de guías escaneadas: los 103 casos de
 `tests/fixtures/parser-evaluation.json` están inventados y no miden los fallos reales.
-- Verificar Ubuntu 26.04 y PHP 8.5: hoy solo se probó Ubuntu 24.04 con PHP 8.3 (la CI llega a PHP 8.4). Ya se evitó la constante de MySQL que PHP 8.5 declara obsoleta (`SqlDialect::mysqlFoundRowsAttribute()`), pero nadie ha corrido la suite en 8.5: hay que hacerlo en un Ubuntu 26.04 (`composer install && ./vendor/bin/phpunit`).
+- Verificar Ubuntu 26.04: la CI prueba PHP 8.1 a 8.5, pero en Ubuntu 24.04. Hay que correrlo en un Ubuntu 26.04 (`composer install && ./vendor/bin/phpunit`).
 - Completar los datos del VPS (`<<COMPLETAR_VPS_HOST>>`, `<<COMPLETAR_VPS_USUARIO>>`, `<<COMPLETAR_VPS_RUTA>>`)
 y decidir qué base se usa allá (SQLite, MySQL o PostgreSQL).
 - Regenerar `manifiesto.tsv` de esta carpeta (`python3 .github/scripts/manifiesto.py phone-directory`, desde la raíz) con cada cambio de archivos, y el de la raíz (`python3 .github/scripts/manifiesto-repositorio.py`) tras fusionar; el de la raíz no está en la CI de los PR, así que se queda viejo.
@@ -45,16 +45,14 @@ cuántas líneas ocupa, qué lo sostiene y qué se pierde si se quita. Cifras to
 - `docs/ESTIMATES_AND_SCALABILITY.md` (104 líneas): sus cifras se rehicieron el 2026-12-23 con `bin/benchmark.php` (PHP 8.3, 4 núcleos); la CI no las rehace, así que envejecen con el código.
 - Puerto de Python: `database.py` (109) + `manager.py` (54) + `__main__.py` (43) = 206 líneas. Solo guardan personas en SQLite y no tienen claves fonéticas; los usa `ManagerTest`. Quitarlos deja el puerto como parser puro.
 
-## 🟡 Prioridad baja (fallos conocidos del parser, raros)
-- Portugués: `R. Augusta 100 - 2.º Esq.` (`R.` no cuenta como palabra de calle).
-- Letras cirílicas dentro de un teléfono.
-- Inglés: `RR 2` y `General Delivery` no son calles. Francés: la central con nombre `Passy 12-34`.
-- Un punto y coma dentro de una dirección (`12 Oak St; Apt 3`) ahora parte el campo.
+## 🟡 Prioridad baja
+- Francés: la central con nombre (`Passy 12-34`) solo se lee cuando ocupa toda la línea o todo el campo, porque `Avenue Foch 12-14` tiene la misma forma.
 - Las tablas de archivos de los README de otras carpetas siguen ahí, aunque `../manifiesto.tsv` ya las aprovecha.
 
 ## ✅ Decidido (no tocar sin preguntar)
 - Parientes de un fallecido: la entrada no se muestra al visitante mientras otra que pueda estar viva comparta
-teléfono o dirección exacta.
+teléfono o dirección, sin distinguir mayúsculas ni tildes (decidido el 2026-12-25).
+- Una empresa sin nombre o sin calle no se guarda (decidido el 2026-12-25).
 - `manifiesto.tsv` de la raíz no va en la CI de los PR, a propósito.
 - Código sin uso se marca `@deprecated` y se deja donde está (regla del repositorio).
 

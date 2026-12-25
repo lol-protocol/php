@@ -52,9 +52,9 @@ trait Acceso
     /**
      * @param array<string, mixed> $params
      */
-    private function renderAccesible(array $params, string $view, bool $soloPropietario = false): string
+    private function renderAccesible(array $params, string $view): string
     {
-        $coleccion = $this->accesible($params, $soloPropietario);
+        $coleccion = $this->accesible($params);
         if (is_string($coleccion)) {
             return $coleccion;
         }

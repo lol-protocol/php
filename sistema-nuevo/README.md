@@ -693,7 +693,8 @@ autenticación y la dejan abierta para escribirla). Agregar un endpoint sin toca
 más lo deja protegido; antes había que sumarlo a una lista de rutas protegidas y a un
 `if/elseif`, y olvidar la primera lo dejaba abierto. `publico/index.php` solo consulta la
 tabla (`Rutas::resolver()`): una ruta que no figura da 404, una que exige sesión y no
-la tiene da 401, el resto va a su función. `pruebas/php/rutas-test.php` prueba la
+la tiene da 401, una marcada `'lectura'` pedida con otro método que GET o HEAD da 405, el
+resto va a su función. `pruebas/php/rutas-test.php` prueba la
 resolución (y que `/api/users/`, `/api/filtros/abc` o `/api/USERS` no resuelvan), que
 las únicas rutas con `'sesion'` sean esas tres, que cada método exista y reciba justo
 los argumentos de su ruta, y que ningún otro archivo escriba rutas.

@@ -39,13 +39,14 @@ final class AlertasConfigEndpoint
         }
         ['alertas' => $alertas, 'umbral' => $umbral] = $validado['valores'];
 
-        $almacen = AlmacenConfiguracion::abrir();
+        $valores = [];
         foreach ($alertas as $tipo => $habilitado) {
-            $almacen->guardar('alerta_' . $tipo, $habilitado ? 'true' : 'false');
+            $valores['alerta_' . $tipo] = $habilitado ? 'true' : 'false';
         }
         if ($umbral !== null) {
-            $almacen->guardar('umbral_sensibilidad', (string) $umbral);
+            $valores['umbral_sensibilidad'] = (string) $umbral;
         }
+        AlmacenConfiguracion::abrir()->guardarVarias($valores);
 
         Respuestas::responder(['ok' => true]);
     }

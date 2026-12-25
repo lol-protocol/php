@@ -20,11 +20,10 @@ const VEREDICTOS_DE_REVISION = ['correcto', 'corregir', 'corregido', 'dudoso'];
  */
 function elementosRevisables(): array
 {
-    $archivoDeCitas = DATOS_DINAMICOS . '/citas.json';
-    $citas = is_file($archivoDeCitas) ? (leerJson($archivoDeCitas)['citas'] ?? []) : [];
+    $citas = is_file(DATOS_DINAMICOS . '/citas.json') ? leerCitas() : [];
     $existenCitas = $conTexto = $conEtiquetas = [];
     foreach ($citas as $cita) {
-        $id = (string) $cita['id'];
+        $id = $cita['id'];
         $existenCitas[$id] = true;
         if (esTextoNoVacio($cita['texto'] ?? null)) {
             $conTexto[$id] = true;

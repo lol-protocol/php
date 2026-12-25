@@ -30,7 +30,8 @@
 - **A un visitante no se le muestra a nadie que pueda estar vivo.** Se oculta a
   quien nació hace menos de 110 años y no tiene defunción, y a quien el
   propietario marca como vivo (`url-routing/src/Support/Privacidad.php`).
-  **Tampoco a quien murió hace menos de 50 años.**
+  **Tampoco a quien murió hace menos de 50 años, a quien no tiene fechas ni a quien no está en ningún árbol público.**
+  De las fechas se ve solo el año, y las actas y descripciones esperan a que el propietario las revise.
 - **Hay una salida para quien reclama**: el formulario `/r/{id}/`, una cola con
   historial que solo se agrega, y ocultamiento automático a las 24 horas
   ([`RECLAMOS.md`](RECLAMOS.md), [`url-routing/docs/ACCESO.md`](url-routing/docs/ACCESO.md));
@@ -93,6 +94,9 @@ Sin abogado y con el texto de la ley leído en una copia (§7), la persona a car
 | **Solicitud pendiente** | La persona sigue visible, pero se oculta si quien pide acredita quién es y pide un bloqueo temporal fundado, hasta que se resuelva (art. 11: 2 días hábiles para responder al bloqueo) | Hecho en el sitio (#1633): se pide con una casilla de `/q/{id}/` y lo aplica quien revisa, en `/x/`. Si se niega, hay que decir por qué y comunicarlo a la Agencia, a mano |
 | **Quién pide por una persona fallecida** | Un familiar hasta el segundo grado **o cualquier heredero** (art. 4) | Hecho (#1626) |
 | **Muertes recientes** ([`EVALUACION-DE-IMPACTO.md`](EVALUACION-DE-IMPACTO.md), opción B) | No se muestra a quien murió hace menos de **50 años**. La ley no fija un plazo | Hecho en el sitio (#1659) y en las guías telefónicas (#1664) |
+| **Publicar menos datos** (opción C) | Solo el año; quien no tiene fechas se oculta; las actas y descripciones no se ven sin revisar | Hecho (#1701 y #1704). Que el propietario revise los textos en `/0/5/` |
+| **Fuera de los buscadores** (opción D) | Las páginas que nombran personas no se indexan, y el GEDCOM solo lo baja el propietario | Hecho (#1707). Si el sitio ya estuvo abierto, pedir a los buscadores que retiren lo que tengan |
+| **Árboles privados por defecto** (opción E) | Un árbol nuevo es privado, y quien no está en ninguno público no se ve | Hecho (#1717 y #1763) |
 | **País del servidor** | **Chile**, para no hacer una transferencia internacional (arts. 27 y 28) | Elegir el proveedor. Comprobar también dónde quedan las copias |
 
 ---
@@ -142,9 +146,9 @@ privacidad. Cada fila se comprobó en el código.
 
 | Dato | Dónde | Para qué | Quién lo ve | Cuánto dura |
 |---|---|---|---|---|
-| Nombres, apellidos, sexo, padres y apellido de cada persona | `personas` | La ficha genealógica | Visitantes: solo quien no pueda estar vivo ni sea privado ni esté retirado. Propietario: todo | Sin plazo |
-| Fechas y lugares de nacimiento, matrimonio y defunción | `sucesos` | Lo mismo | Igual; si un participante está oculto, el suceso no se ve | Sin plazo |
-| Documentos de respaldo (actas, censos) | `registros` | La fuente de cada dato | Igual | Sin plazo |
+| Nombres, apellidos, sexo, padres y apellido de cada persona | `personas` | La ficha genealógica | Visitantes: solo quien está en un árbol público y no se oculta por otra razón (§1). Propietario: todo | Sin plazo |
+| Fechas y lugares de nacimiento, matrimonio y defunción | `sucesos` | Lo mismo | Igual, y solo el año; si un participante está oculto, el suceso no se ve | Sin plazo |
+| Documentos de respaldo (actas, censos) | `registros` | La fuente de cada dato | Igual, y solo los que el propietario revisó y publicó | Sin plazo |
 | Árboles de personas con nombre de autor | `colecciones`, `usuarios` | Publicar un árbol | Los públicos, todos; los privados, solo el propietario | Sin plazo |
 | Correo y nombre de quien aportó | `usuarios` | Saber quién aportó | Solo el propietario | Sin plazo |
 | **Pedidos de retiro**: motivo, texto libre, **correo de contacto** | `pedidos_retiro`, `pedido_retiro_eventos` | Atender el reclamo y dejar el registro | Solo el propietario | El correo, el texto y las marcas se borran 12 meses después de resolverse **si el cron lleva `--depurar`** (opcional; [`url-routing/docs/ACCESO.md`](url-routing/docs/ACCESO.md)). Se conservan el número, la página, el motivo, el estado y el historial. Pendientes u ocultos no se tocan |
@@ -187,7 +191,7 @@ solo el apellido y se oculta de más la que tiene una palabra que también es no
 | 4 | **Rectificación** | Se pide en `/s/{id}/`. `php bin/persona.php rectificar <id> tabla.columna=valor` corrige un campo (nombres, apellidos, sexo, la fecha o la descripción de un suceso que es solo de la persona), dice si el cambio la oculta o la muestra a un visitante y lo anota (`rectificaciones_persona`: persona, fecha, campo y pedido, **nunca los valores**). Lo demás sigue a mano ([`SOLICITUDES.md`](url-routing/docs/SOLICITUDES.md), «Rectificar»). El panel `/0/4/` lista y cierra las solicitudes; corregir sigue siendo por línea de comandos | ◐ | Falta ensayarlo con datos reales |
 | 5 | **Supresión** | «Retirar» **oculta**. Borrar de verdad: `php bin/persona.php suprimir <id> [--pedido=N] --confirmar`, en una transacción, con un registro sin el nombre y `reaplicar` si se restaura una copia vieja. Lista los textos libres que nombran a la persona **para leerlos a mano** (no los toca) | ◐ | Ensayarla con datos reales (sobre una copia restaurada, no sobre producción). Leer esos textos. Confirmar tres decisiones que tomé yo: se **borra** (no se anonimiza), los **registros** se conservan, los **sucesos compartidos** se conservan con ella fuera |
 | 6 | **Oposición** | El formulario `/r/{id}/` con el motivo «habla de mí» o «de un familiar fallecido» | ✅ | Solo atender dentro del plazo |
-| 7 | **Portabilidad** | Exporta a GEDCOM una colección (`/{id}/3/`) | ◐ | Nada para las fichas: solo aplica a datos que la propia persona entregó y que se tratan con su consentimiento (art. 9) |
+| 7 | **Portabilidad** | El propietario exporta a GEDCOM una colección (`/{id}/3/`); un visitante no puede | ◐ | Nada para las fichas: solo aplica a datos que la propia persona entregó y que se tratan con su consentimiento (art. 9) |
 | 8 | **Bloqueo temporal** mientras se revisa | El estado «oculto» hace justo eso. A las 24 horas se aplica solo, **cuando el cron del servidor lleve `--ocultar`** (decidido; falta instalarlo) | ✅ | La ley lo llama bloqueo (arts. 8 ter y 11): hay 2 días hábiles para responder si es fundado, y mientras tanto no se usan los datos. Falta instalar el cron, y atender a mano el que llegue por `/s/{id}/`. En `/q/{id}/` se pide con una casilla (#1633) |
 | 9 | **Plazo de respuesta** | Los términos prometen [30] días corridos para responder a una solicitud de datos (plazo interno **provisional**, fijado el 30 de noviembre de 2026) y [10] días hábiles para un pedido de retiro | ◐ | Los 30 días coinciden con el art. 11, que además pide **acusar recibo**, responder por escrito, guardar el respaldo y, si se niega, dar la razón y decir que hay 30 días hábiles para reclamar ante la Agencia |
 | 10 | **Decisiones automatizadas** sobre personas | Ninguna. El filtro de difamación solo marca para quien revisa; decide una persona | ✅ | — |
@@ -201,7 +205,7 @@ solo el apellido y se oculta de más la que tiene una palabra que también es no
 | 18 | **Cookies** | Solo la técnica, solo si usas un formulario o entras como propietario ([`ACCESO.md`](url-routing/docs/ACCESO.md)) | ✅ | Decir lo mismo en la política |
 | 19 | **Delegado o modelo de cumplimiento** | Una persona administra todo | ✅ | Nada: son voluntarios (arts. 49 y 50) |
 | 20 | **Razones sociales con nombre propio** (guías históricas) | Las que llevan un nombre de pila **o un apellido común** se ocultan como una persona (#233, #493, lista `GivenNames`); el #321 corrigió que una persona se guarde como empresa y se salte el filtro. Un nombre tras «San», «Santa», «Saint» o «St.» se salta (el negocio lleva el nombre de un santo) | ◐ | Es una heurística con tres límites que se aceptan o se ajustan en la lista: se escapa el apellido que no está en ella (los que también son palabras corrientes, como «Flores» o «Torres», se dejaron fuera a propósito); se oculta de más la palabra que también es nombre sin santo delante («Florería Rosa»); y se **muestra** «Ferretería San José» aunque el dueño se llame José |
-| 21 | **Personas vivas sin fechas** | Quien no tiene nacimiento ni defunción **no** se presume viva (decisión documentada en `Privacidad.php`) | ◐ | Es una decisión que tomó la persona a cargo; mantenerla por escrito y marcar a mano los casos que se conozcan |
+| 21 | **Personas vivas sin fechas** | Quien no tiene fechas se oculta, salvo que un suceso de hace 110 años o más, suyo o de un descendiente, pruebe que es antiguo (decidido el 24 de diciembre de 2026; antes se mostraba) | ✅ | — |
 
 ---
 

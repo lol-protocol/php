@@ -13,8 +13,7 @@ $meses = \App\Repositories\Genealogy\SolicitudRepository::mesesDeConservacion();
 <?= abrir_formulario('/q/' . $id . '/') ?>
     <?= campo_opciones('solicitante', 'Quién pide', $solicitantes, $valores, $errores) ?>
     <?= campo_opciones('motivo', 'Motivo', $etiquetas['motivos'], $valores, $errores) ?>
-    <p><label><input type="checkbox" name="bloqueo" value="1"<?= ($valores['bloqueo'] ?? '') === '1' ? ' checked' : '' ?>>
-        Pido que no se muestre mientras se resuelve (bloqueo temporal)</label><br>
+    <p><?= casilla('bloqueo', '1', 'Pido que no se muestre mientras se resuelve (bloqueo temporal)', ($valores['bloqueo'] ?? '') === '1') ?><br>
         <span class="meta">Te responderemos en dos días hábiles. Para aplicarlo hay que comprobar antes quién eres.</span></p>
     <?= campo_trampa('No llenes este campo') ?>
 <?php $preguntaContacto = 'Tu correo, para responderte'; include __DIR__ . '/../_partials/contacto.php'; ?>

@@ -56,6 +56,29 @@ trait ConPeticion
         return ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
     }
 
+    /**
+     * The ids of a list of checkboxes («personas[]»), without repeats; anything that is not an id is left out.
+     *
+     * @return list<int>
+     */
+    protected function postIds(string $name): array
+    {
+        $valores = is_array($_POST[$name] ?? null) ? $_POST[$name] : [];
+
+        return array_values(array_unique(array_map(intval(...), array_filter(
+            $valores,
+            static fn(mixed $valor): bool => is_string($valor) && ctype_digit($valor) && strlen($valor) <= 18
+        ))));
+    }
+
+    /** A text of the query string, cut to 255 characters; '' when missing or sent as an array, null when it is not UTF-8. */
+    protected function getString(string $name): ?string
+    {
+        $valor = is_string($_GET[$name] ?? null) ? mb_substr($_GET[$name], 0, 255) : '';
+
+        return mb_check_encoding($valor, 'UTF-8') ? $valor : null;
+    }
+
     /** The path this request asked for, without the query string. */
     protected function rutaPedida(): string
     {

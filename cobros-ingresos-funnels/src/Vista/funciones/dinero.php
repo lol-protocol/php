@@ -35,8 +35,8 @@ function dinero_en_moneda(float $monto, string $codigoMoneda): string
 
 /**
  * El <input> del monto de los formularios de boleta y de pago, con los mismos limites que aplica el
- * servidor (Validacion::montoEnRango): de la unidad menor de la moneda (un centavo, una milesima) a
- * Validacion::MONTO_MAXIMO, de a una unidad menor. Asi el
+ * servidor (ValidacionDeMontos::montoEnRango): de la unidad menor de la moneda (un centavo, una milesima) a
+ * ValidacionDeMontos::MONTO_MAXIMO, de a una unidad menor. Asi el
  * navegador rechaza un monto fuera de rango antes de enviarlo, igual que maxlength lo hace con los
  * textos. $valor es lo que se muestra de entrada (lo ya escrito, o el monto guardado) y se escapa aca.
  * $codigoMoneda, cuando ya se sabe (la edicion, y el alta de un pago: la del cliente), hace que una moneda sin decimales
@@ -57,7 +57,7 @@ function campo_monto(string|int|float|null $valor = null, ?string $codigoMoneda 
         '<input type="number" name="monto" id="monto" required min="%s" max="%s" step="%s" value="%s">',
         $minimo,
         // El tope se corta (no se redondea) a los decimales de la moneda: 999999999999.999 en dos decimales es ...99, no 1e12.
-        substr(number_format(\App\Dominio\Validacion::MONTO_MAXIMO, 3, '.', ''), 0, 12 + ($decimales > 0 ? 1 + $decimales : 0)),
+        substr(number_format(\App\Dominio\ValidacionDeMontos::MONTO_MAXIMO, 3, '.', ''), 0, 12 + ($decimales > 0 ? 1 + $decimales : 0)),
         $paso,
         e($valor)
     );
