@@ -400,6 +400,11 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - ♻️ El LTV (`cobradoNetoPorClienteSql()` y `ltvPorCohorte()`) pasa de `SegmentacionRepository` a `Reportes/LtvRepository`.
 - ♻️ `views/_filtro_de_periodo.php` reemplaza tres copias del formulario, y `comparaciones()` tres pares de insignias.
 
+## Fechas límite y zonas horarias (25-dic-2026)
+- 🐛 La ficha del cliente avisaba «de hace más de un año» el mismo día del aniversario: comparaba con la hora actual.
+- 🧪 La suite fallaba con `APP_TIMEZONE` distinto de UTC (daba las horas por UTC) y un 29 de febrero (restaba años con
+  `modify()`, que se pasa a marzo). La app estaba bien en los dos casos.
+
 ## Pruebas de las altas y de las tasas sin repetición (25-dic-2026)
 - ♻️ `tests/Http/FormulariosDeAlta.php`: los tres formularios de alta (boleta, pago y cliente) llenos y con sus tokens; cada prueba dice solo el campo que
 	cambia. Las limpiezas pasan a `BorradoDeAltas.php`. `RangoDeEdadPantallaTest` y `DevolucionDeNotasTest` heredan de `AltasTestCase` en vez de copiarlo.

@@ -1,5 +1,6 @@
 """De los CSV a las filas de cada tabla: genealogía, POS, priorizacion.csv y los registros de la vista."""
 from listado.niveles import lenguas_de
+from listado.sugerencias.desvios import desvios_por_pais
 from listado.tablas.columnas import NUMERICAS_PAISES, UMBRAL_GENEALOGIA, UMBRAL_POS
 from listado.tablas.escenarios import ESCENARIOS_GEN, ESCENARIOS_POS
 from listado.tablas.formato import celda, clave_nombre, numero, si_no
@@ -26,10 +27,13 @@ class Pais:
         self.ig, self.io = int(f["indice_genealogia"]), int(f["indice_operabilidad"])
         self.il, self.ip, self.ipl = int(p["indice_lectura"]), int(p["indice_pos"]), int(p["indice_pos_local"])
         self.indices = {"ig": self.ig, "io": self.io, "il": self.il, "ip": self.ip, "ipl": self.ipl}
-        _, puntaje_gen, excluye_gen = ESCENARIOS_GEN[0]
-        _, puntaje_pos, excluye_pos = ESCENARIOS_POS[0]
-        self.prioridad_gen, self.prioridad_pos = puntaje_gen(self.indices), puntaje_pos(self.indices)
-        self.excluido_gen, self.excluido_pos = excluye_gen(self.indices), excluye_pos(self.indices)
+        self.prioridad_gen, self.excluido_gen = ESCENARIOS_GEN[0].evaluar(self.indices)
+        self.prioridad_pos, self.excluido_pos = ESCENARIOS_POS[0].evaluar(self.indices)
+
+
+def ordenadas(filas):
+    """Las celdas de cada fila (lo último de cada una), de mayor a menor prioridad y con los excluidos al final."""
+    return [celdas for *_, celdas in sorted(filas, key=lambda fila: fila[:3])]
 
 
 def fila_genealogia(c):
@@ -61,6 +65,14 @@ def registro_de_la_vista(c, banda):
         "pp": c.prioridad_pos, "xp": c.excluido_pos, "cp": p["comentarios_pos"]}
 
 
+def registros_de_la_vista(registros):
+    """Los registros con el puntaje y la exclusión de cada escenario, y los índices que se apartan de los datos."""
+    marcas = desvios_por_pais(registros)
+    return [{**{k: v for k, v in d.items() if k not in CLAVES_SIN_USO_EN_LA_VISTA},
+             "eg": [e.evaluar(d) for e in ESCENARIOS_GEN], "ep": [e.evaluar(d) for e in ESCENARIOS_POS],
+             "sg": marcas.get(d["c"], {})} for d in registros]
+
+
 def fila_priorizacion(c):
     f, local = c.f, c.local
     return {
@@ -79,6 +91,5 @@ def fila_priorizacion(c):
 
 def paises_con_indices(paises, pos_por_codigo, lenguas):
     """Un Pais por fila de paises.csv, en su orden, con su fila de paises_pos.csv y su lengua local."""
-    return [Pais(f, pos_por_codigo[f["codigo"]],
-                 lenguas[lenguas_de(pos_por_codigo[f["codigo"]])[0]])
-            for _, f in paises]
+    pares = [(f, pos_por_codigo[f["codigo"]]) for f in paises]
+    return [Pais(f, p, lenguas[lenguas_de(p)[0]]) for f, p in pares]

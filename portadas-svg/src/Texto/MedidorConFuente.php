@@ -13,6 +13,12 @@ final class MedidorConFuente implements MedidorDeTexto
 {
     use LetrasSinFuente;
 
+    /** Cuántas palabras medidas se recuerdan: de sobra para un libro, sin que una lista larga acumule memoria. */
+    private const PALABRAS_RECORDADAS = 20_000;
+
+    /** @var array<string, int> lo que mide cada palabra ya medida, en milésimas de em */
+    private array $palabras = [];
+
     /**
      * @param array<int, int> $anchos código Unicode => ancho en milésimas de em
      * @param array<int, int> $extras lo mismo, para las letras que la fuente no tiene pero sí las fuentes extra (ver Fuentes::usarExtras)
@@ -49,7 +55,35 @@ final class MedidorConFuente implements MedidorDeTexto
         return $suma / $this->unidades;
     }
 
+    /**
+     * Lo que mide un texto sin palabras compuestas. El kerning solo ajusta letras de una misma palabra (ningún par lleva
+     * espacio), así que es la suma de sus palabras más sus espacios. Al envolver un texto se mide la misma palabra
+     * cientos de veces: cada una se suma letra por letra una sola vez.
+     */
     private function sumar(string $texto): int
+    {
+        $palabras = explode(' ', $texto);
+        $suma = (count($palabras) - 1) * $this->anchoDe(0x20);
+        foreach ($palabras as $palabra) {
+            if (!isset($this->palabras[$palabra])) {
+                if (count($this->palabras) >= self::PALABRAS_RECORDADAS) {
+                    $this->palabras = [];
+                }
+                $this->palabras[$palabra] = $this->sumarLetras($palabra);
+            }
+            $suma += $this->palabras[$palabra];
+        }
+
+        return $suma;
+    }
+
+    /** El ancho de una letra por su código Unicode, en milésimas de em y sin kerning. */
+    private function anchoDe(int $codigo): int
+    {
+        return $this->anchos[$codigo] ?? $this->extras[$codigo] ?? $this->promedio;
+    }
+
+    private function sumarLetras(string $texto): int
     {
         $suma = 0;
         $anterior = '';
@@ -59,7 +93,7 @@ final class MedidorConFuente implements MedidorDeTexto
                 $anterior = '';
                 continue;
             }
-            $suma += ($this->anchos[$codigo] ?? $this->extras[$codigo] ?? $this->promedio) + $this->ajuste($anterior, $letra);
+            $suma += $this->anchoDe($codigo) + $this->ajuste($anterior, $letra);
             $anterior = $letra;
         }
 

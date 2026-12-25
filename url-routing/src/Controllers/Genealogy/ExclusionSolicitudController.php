@@ -10,6 +10,7 @@ use App\Controllers\Genealogy\ExclusionSolicitud\Confirmacion;
 use App\Controllers\Genealogy\ExclusionSolicitud\Cupo;
 use App\Controllers\Genealogy\ExclusionSolicitud\ErroresDelFormulario;
 use App\Repositories\Genealogy\ExclusionRepository;
+use App\Repositories\Genealogy\PersonaRepository;
 
 /**
  * /q/{id}/ — anyone can ask for a persona not to be shown: the person, a direct relative if they died, or a proxy.
@@ -77,7 +78,8 @@ class ExclusionSolicitudController extends BaseController
             return $negado;
         }
 
-        $persona = (int)$id;
+        // An id that was merged away (a form left open, an old bookmark) is still her: without this the request would be dropped.
+        $persona = (new PersonaRepository($this->db(), $this->privacidad()))->aliasDe((int)$id) ?? (int)$id;
         // Whether she already has a request open is decided by the unique index, not by a read first: two sends at once
         // cannot both get in. Either way the answer is the same.
         if ($repo->personaExiste($persona) && $repo->solicitarSiLibre(bin2hex(random_bytes(16)), $persona, $valores['solicitante'], $valores['motivo'], self::ACTOR, contacto: $valores['contacto'], pideBloqueo: $valores['bloqueo'] === '1')) {

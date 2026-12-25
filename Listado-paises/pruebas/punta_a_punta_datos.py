@@ -25,8 +25,7 @@ class PrepararDatosDePuntaAPunta(unittest.TestCase):
 
     def serie_larga(self):
         """código -> {año: población} de poblacion_larga.csv."""
-        return serie_por_clave(filas_csv(self.rutas.poblacion_larga), lambda f: f["codigo"], lambda f: f["anio"],
-                               lambda f: f["poblacion"], int)
+        return serie_por_clave(filas_csv(self.rutas.poblacion_larga), "codigo", "anio", "poblacion", int)
 
     def test_las_fuentes_retiradas_son_opcionales(self):
         self.preparar(sin=[f"--{fuente}" for fuente in FUENTES_RETIRADAS])

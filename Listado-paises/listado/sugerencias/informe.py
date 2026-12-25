@@ -8,6 +8,33 @@ def _dato(valor, decimales):
     return "—" if valor is None else f"{valor:.{decimales}f}"
 
 
+def _modelo(nombre, coef, variables):
+    """«IG ≈ 0.50 + 1.20 × IDH − …»."""
+    terminos = (f"{'+' if c >= 0 else '−'} {abs(c):.2f} × {variable}" for c, (variable, _) in zip(coef[1:], variables))
+    return f"{nombre} ≈ {coef[0]:.2f} {' '.join(terminos)}"
+
+
+def _fila(d, sugerido, clave):
+    return [d["n"], str(d[clave]), f"{sugerido:.1f}", _dato(d["emi"], 1), _dato(d["idh"], 3), _dato(d["net"], 0),
+            _dato(d["alf"], 0), celda(d["fh"]), _dato(d["cpi"], 0), _dato(d["eiu"], 1),
+            d["cg"] if clave in ("ig", "io") else d["cp"]]
+
+
+def seccion(registros, nombre, clave, variables):
+    """Las líneas de un índice, debajo de su título: el modelo y los países que se apartan."""
+    ajuste = ajuste_del_modelo(registros, clave, variables)
+    if not ajuste:
+        return ["No hay países con datos suficientes para ajustar el modelo."]
+    usados, coef, r2, marcados = ajuste
+    lineas = [f"{len(usados)} países ({len(registros) - len(usados)} sin datos suficientes). "
+              f"R² = {r2:.2f}. Modelo: {_modelo(nombre, coef, variables)}.", ""]
+    if not marcados:
+        return [*lineas, "Ningún país se aparta tanto."]
+    encabezados = ["País", f"{nombre} actual", "Sugerido", "Emigrantes (%)", "IDH", "Internet (%)",
+                   "Alfabetización (%)", "Libertad", "CPI", "Democracia (EIU)", "Comentario"]
+    return lineas + lineas_de_tabla(encabezados, [_fila(d, sugerido, clave) for d, sugerido in marcados])
+
+
 def sugerencias_md(registros):
     """El informe sugerencias_indices.md."""
     partes = ["# Sugerencias de índices desde los datos", "",
@@ -18,25 +45,5 @@ def sugerencias_md(registros):
               "faltante cuenta como la media de los demás países; los países a los que les falta más "
               f"de {FALTANTES_MAXIMOS} dato del modelo quedan fuera.", ""]
     for nombre, clave, variables in MODELOS:
-        ajuste = ajuste_del_modelo(registros, clave, variables)
-        if not ajuste:
-            partes += [f"## {nombre}", "", "No hay países con datos suficientes para ajustar el modelo.", ""]
-            continue
-        usados, coef, r2, marcados = ajuste
-        partes += [f"## {nombre}", "",
-                   f"{len(usados)} países ({len(registros) - len(usados)} sin datos suficientes). "
-                   f"R² = {r2:.2f}. Modelo: {nombre} ≈ {coef[0]:.2f} "
-                   + " ".join(f"{'+' if c >= 0 else '−'} {abs(c):.2f} × {v}" for c, (v, _) in zip(coef[1:], variables))
-                   + ".", ""]
-        if not marcados:
-            partes += ["Ningún país se aparta tanto.", ""]
-            continue
-        encabezados = ["País", f"{nombre} actual", "Sugerido", "Emigrantes (%)", "IDH", "Internet (%)",
-                       "Alfabetización (%)", "Libertad", "CPI", "Democracia (EIU)", "Comentario"]
-        filas = [[d["n"], str(d[clave]), f"{sugerido:.1f}", _dato(d["emi"], 1), _dato(d["idh"], 3), _dato(d["net"], 0),
-                  _dato(d["alf"], 0), celda(d["fh"]), _dato(d["cpi"], 0), _dato(d["eiu"], 1),
-                  d["cg"] if clave in ("ig", "io") else d["cp"]]
-                 for d, sugerido in marcados]
-        partes += [*lineas_de_tabla(encabezados, filas), ""]
+        partes += [f"## {nombre}", "", *seccion(registros, nombre, clave, variables), ""]
     return "\n".join(partes)
-
