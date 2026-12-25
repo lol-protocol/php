@@ -152,6 +152,9 @@ final class TextoPlano
         return preg_match('/^(?:[IVXLCDM]+|\d{1,3})\.?$/', $linea) === 1;
     }
 
+    /** Cuántas letras del comienzo de una línea se miran para saber si abre un capítulo (la palabra más larga tiene 8). */
+    public const LETRAS_DE_ENCABEZADO = 60;
+
     /**
      * Si la línea abre un capítulo: empieza con la palabra «capítulo» de algún idioma seguida de
      * un espacio, una cifra o dos puntos, o con una forma como «第一章».
@@ -160,7 +163,8 @@ final class TextoPlano
      */
     private static function abreCapitulo(string $linea, array $etiquetas): bool
     {
-        $plano = Plegado::plegar($linea);
+        // Solo importa el comienzo: plegar un párrafo entero para mirar sus primeras letras era lo más caro de leer un libro.
+        $plano = Plegado::plegar(mb_substr($linea, 0, self::LETRAS_DE_ENCABEZADO));
         foreach ($etiquetas['capitulo'] as $palabra) {
             if (str_starts_with($plano, $palabra)) {
                 $siguiente = mb_substr($plano, mb_strlen($palabra), 1);
