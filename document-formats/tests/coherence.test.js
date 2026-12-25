@@ -105,8 +105,9 @@ test('api_reference.json: the examples taken from CSV rows are those rows (tools
 });
 
 test('no file of the project is named in capitals only, except the usual convention names', () => {
-    // README.md and friends keep their standard name; every other file is mixed or lower case.
-    const CONVENTION = new Set(['README', 'LICENSE', 'CHANGELOG', 'CONTRIBUTING']);
+    // README.md and friends keep their standard name, and so do the three guides every project of the repo has;
+    // every other file is mixed or lower case.
+    const CONVENTION = new Set(['README', 'LICENSE', 'CHANGELOG', 'CONTRIBUTING', '00-LEEME', '00-CONTEXTO_IA', '02-PENDIENTES']);
     const offenders = [];
     const walk = (dir) => {
         for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
