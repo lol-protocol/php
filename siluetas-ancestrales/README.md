@@ -225,6 +225,7 @@ Cada tipo de archivo vive en su carpeta:
 | `docs/` | guías y propuestas | sí |
 | `despliegue/` | el script que publica la galería en un VPS (simula por defecto; ver [`00-LEEME.md`](00-LEEME.md)) | sí |
 | `galeria.html`, `prendas.html` | las páginas, que cargan `dist/` desde el disco | sí |
+| `galeria/` | los scripts de la galería, uno por tarea (clásicos, sin `import`, para que la página abra desde el disco) | sí |
 | `manifiesto.tsv` | el inventario de archivos, que escribe el script común del repo | no: se regenera |
 
 ### Manifiesto de archivos

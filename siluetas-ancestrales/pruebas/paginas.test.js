@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
+/** Los scripts propios que carga una página (todos menos el paquete de dist/). */
+const scriptsDe = (html) => [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]).filter((src) => !src.startsWith('dist/'));
 
 for (const pagina of ['galeria.html', 'prendas.html']) {
   test(`${pagina}: carga dist/ y cada id que busca su script existe`, () => {
@@ -15,8 +17,9 @@ for (const pagina of ['galeria.html', 'prendas.html']) {
     assert.match(html, /<html lang="es">/);
     assert.match(html, /<meta name="viewport"/);
     const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
-    for (const m of html.matchAll(/\$\('([\w-]+)'\)/g)) assert.ok(ids.has(m[1]), `${pagina}: el script busca #${m[1]}, que no está`);
-    for (const [, usado] of html.matchAll(/for \(const id of \[([^\]]+)\]\)/g)) for (const id of usado.match(/'([\w-]+)'/g).map((x) => x.slice(1, -1))) assert.ok(ids.has(id), `${pagina}: falta #${id}`);
+    const codigo = [html, ...scriptsDe(html).map((src) => readFileSync(join(RAIZ, src), 'utf8'))].join('\n');
+    for (const m of codigo.matchAll(/\$\('([\w-]+)'\)/g)) assert.ok(ids.has(m[1]), `${pagina}: el script busca #${m[1]}, que no está`);
+    for (const [, usado] of codigo.matchAll(/for \(const id of \[([^\]]+)\]\)/g)) for (const id of usado.match(/'([\w-]+)'/g).map((x) => x.slice(1, -1))) assert.ok(ids.has(id), `${pagina}: falta #${id}`);
   });
 }
 
@@ -68,4 +71,14 @@ test('galeria.html: enlace para saltar a la figura, la figura no es una región 
   assert.match(html, /id="info"[^>]*role="status"/);
   assert.equal((html.match(/<section\b/g) ?? []).length, (html.match(/<\/section>/g) ?? []).length);
   for (const s of html.matchAll(/<section aria-label="([^"]+)"/g)) assert.ok(s[1].length > 3);
+});
+
+test('los scripts de las páginas se entienden y el despliegue publica todos', () => {
+  const desplegar = readFileSync(join(RAIZ, 'despliegue', 'desplegar-vps.sh'), 'utf8');
+  for (const pagina of ['galeria.html', 'prendas.html']) {
+    for (const src of scriptsDe(readFileSync(join(RAIZ, pagina), 'utf8'))) {
+      assert.doesNotThrow(() => new Function(readFileSync(join(RAIZ, src), 'utf8')), `${src}: error de sintaxis`);
+      assert.ok(desplegar.includes(`${src.split('/')[0]}/*.js`), `desplegar-vps.sh no publica ${src}`);
+    }
+  }
 });

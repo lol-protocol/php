@@ -48,6 +48,17 @@ trait InterruptoresValidacion
         return $errores;
     }
 
+    /** Por qué cambiar() rechazaría este cambio, o null si se puede: dependencias y mínimos, las mismas reglas. */
+    public function motivoParaNoCambiar(string $ref, bool $encendido): ?string
+    {
+        try {
+            $this->validarCambio($ref, $encendido);
+        } catch (DependenciaRota $e) {
+            return $e->getMessage();
+        }
+        return null;
+    }
+
     /** @throws DependenciaRota si el cambio dejaría algo roto (con el estado bloqueado). */
     private function validarCambio(string $ref, bool $encendido): void
     {

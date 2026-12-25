@@ -34,3 +34,18 @@ comprobar('con una opción encendida, la función vuelve a encenderse', $i->acti
 $i->cambiar('gen.pagos:transferencia', true);
 $i->cambiar('gen.pagos:efectivo', true);
 $i->cambiar('gen.pagos:tarjeta', true);
+
+// El motivo que muestra el panel es el mismo por el que cambiar() rechazaría: también el mínimo de opciones.
+$i = $nuevo();
+$i->cambiar('gen.pagos:transferencia', false);
+$i->cambiar('gen.pagos:tarjeta', false);
+comprobar('la última opción tiene motivo para no apagarse',
+    str_contains((string) $i->motivoParaNoCambiar('gen.pagos:efectivo', false), 'al menos 1'));
+comprobar('las otras se pueden encender', $i->motivoParaNoCambiar('gen.pagos:transferencia', true) === null);
+comprobar('consultar el motivo no cambia nada', $i->activo('gen.pagos:efectivo') && !$i->activo('gen.pagos:tarjeta'));
+$i->cambiar('gen.pagos:transferencia', true);
+$i->cambiar('gen.pagos:tarjeta', true);
+comprobar('una fecha real se lee como UTC', \LolProtocol\Interruptores\Tiempo::leer('2026-12-01T03:00') === 1796094000);
+foreach (['2026-02-31T03:00:00Z', '2026-13-01', 'mañana', ''] as $mala) {
+    comprobar("«{$mala}» no es una fecha", \LolProtocol\Interruptores\Tiempo::leer($mala) === null);
+}
