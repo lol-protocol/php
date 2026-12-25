@@ -432,3 +432,8 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - 🐛 Una boleta, un pago o una nota que se guardaba durante la primera carga real de su moneda se quedaba con la tasa de
   ejemplo para siempre. La reexpresión espera ahora a las escrituras en curso y frena las nuevas mientras dura (`LOCK TABLE`).
 
+## La carga de tasas ya no se traba con un pago en curso (25-dic-2026)
+- 🐛 El candado de tablas de la entrada anterior podía cruzarse con un pago a medio guardar: PostgreSQL abortaba la carga o el
+  pago (error 500). Ahora no se toma ningún candado de tabla durante la carga: se confirma la tasa, se espera sin retener nada a
+  quienes estaban guardando y se reexpresa otra vez.
+

@@ -99,7 +99,13 @@ return [
 
     'el usuario sale de la ruta si el título no lo trae' => static function (): void {
         igual('tiktok: usuario desde la ruta si el título no lo trae', 'ana.ejemplo', Detector::analizar('<link rel="canonical" href="https://www.tiktok.com/@ana.ejemplo"><meta property="og:title" content="TikTok">')->usuario);
-        igual('youtube: una ruta sin @ no da usuario', null, Detector::analizar('<link rel="canonical" href="https://www.youtube.com/channel/UC123"><meta property="og:title" content="Canal">')->usuario);
+        igual('youtube: una ruta de canal («/channel/UC…») da su identificador como usuario', 'UC123', Detector::analizar('<link rel="canonical" href="https://www.youtube.com/channel/UC123"><meta property="og:title" content="Canal">')->usuario);
+        $usuario = static fn (string $url): ?string => Detector::analizar('<link rel="canonical" href="' . $url . '"><meta property="og:title" content="Canal">')->usuario;
+        igual('youtube: /c/AnaEjemplo', 'AnaEjemplo', $usuario('https://www.youtube.com/c/AnaEjemplo'));
+        igual('youtube: /user/anaej', 'anaej', $usuario('https://www.youtube.com/user/anaej'));
+        igual('youtube: /@ana sigue dando «ana»', 'ana', $usuario('https://www.youtube.com/@ana'));
+        igual('youtube: la página de inicio no da usuario', null, $usuario('https://www.youtube.com/'));
+        igual('youtube: una ruta sin canal («/feed/trending») no da usuario', null, $usuario('https://www.youtube.com/feed/trending'));
         igual('pinterest: sin paréntesis cae al usuario de la ruta', 'anaejemplo', Detector::analizar('<link rel="canonical" href="https://www.pinterest.com/anaejemplo/"><meta property="og:title" content="Ana Ejemplo | Pinterest">')->usuario);
         igual('genérico: el titular también sale', 'Paleógrafa', Detector::analizar(muestra('generico'))->titular);
     },
