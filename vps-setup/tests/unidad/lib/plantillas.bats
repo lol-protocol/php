@@ -48,3 +48,29 @@ setup() {
         ! grep -nE '\$\{|@@[a-z]' "$f" || { echo "revisa $f"; return 1; }
     done
 }
+
+# ---------------- render_to ----------------
+@test "render_to escribe el destino byte a byte y -a agrega al final" {
+    sudo() { "$@"; }   # sin elevar: el destino es una ruta de la prueba
+    printf 'a @@X@@\n\n' > "$TEMPLATES_DIR/t.conf"
+    render_to "$BATS_TEST_TMPDIR/dest" t.conf X=1
+    render_to -a "$BATS_TEST_TMPDIR/dest" t.conf X=2
+    printf 'a 1\n\na 2\n\n' > "$BATS_TEST_TMPDIR/esperado"
+    cmp "$BATS_TEST_TMPDIR/dest" "$BATS_TEST_TMPDIR/esperado"
+}
+
+@test "render_to con un marcador sin valor falla y NO toca el destino (antes tee lo dejaba vacio)" {
+    sudo() { "$@"; }   # sin elevar: el destino es una ruta de la prueba
+    printf 'a @@X@@ @@Y@@\n' > "$TEMPLATES_DIR/t.conf"
+    echo previo > "$BATS_TEST_TMPDIR/dest"
+    run render_to "$BATS_TEST_TMPDIR/dest" t.conf X=1
+    [ "$status" -eq 1 ]
+    [ "$(cat "$BATS_TEST_TMPDIR/dest")" = previo ]
+}
+
+@test "render_to con una plantilla inexistente falla sin crear el destino" {
+    sudo() { "$@"; }   # sin elevar: el destino es una ruta de la prueba
+    run render_to "$BATS_TEST_TMPDIR/dest" no-existe.conf
+    [ "$status" -eq 1 ]
+    [ ! -e "$BATS_TEST_TMPDIR/dest" ]
+}

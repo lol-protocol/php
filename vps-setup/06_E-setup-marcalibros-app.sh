@@ -18,10 +18,10 @@ DOMAIN="" PNG=${MARCALIBROS_PNG:-0} REPO=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --png) PNG=1; shift ;;
-        --repo) [ $# -ge 2 ] || { echo "Falta el valor de $1"; exit 2; }; REPO=$2; shift 2 ;;
+        --repo) need_value "$1" $#; REPO=$2; shift 2 ;;
         -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
-        -*) echo "Opcion desconocida: $1 (usa --help)"; exit 2 ;;
-        *) [ -z "$DOMAIN" ] || { echo "Solo se admite un dominio (sobra: $1)"; exit 2; }
+        -*) usage_error "Opcion desconocida: $1 (usa --help)" ;;
+        *) [ -z "$DOMAIN" ] || usage_error "Solo se admite un dominio (sobra: $1)"
            DOMAIN=$1; shift ;;
     esac
 done
@@ -120,14 +120,14 @@ setup_php_pool "$APP_USER"
 echo "Configurando Nginx..."
 FASTCGI_RETENTION=""
 [ -z "$RETENTION" ] || FASTCGI_RETENTION="fastcgi_param MARCALIBROS_RETENTION_DAYS $RETENTION;"
-render_template nginx/app-marcalibros.conf MARK="$MARK" CABECERA="$(nginx_server_head "$DOMAIN")" PUBLIC_DIR="$PUBLIC_DIR" MAX_UPLOAD="$MAX_UPLOAD" STORAGE="$STORAGE" DOMAIN="$DOMAIN" FASTCGI_RETENTION="$FASTCGI_RETENTION" APP_USER="$APP_USER" | sudo tee "$NGINX_DIR/sites-available/$DOMAIN" > /dev/null
+render_to "$NGINX_DIR/sites-available/$DOMAIN" nginx/app-marcalibros.conf MARK="$MARK" CABECERA="$(nginx_server_head "$DOMAIN")" PUBLIC_DIR="$PUBLIC_DIR" MAX_UPLOAD="$MAX_UPLOAD" STORAGE="$STORAGE" DOMAIN="$DOMAIN" FASTCGI_RETENTION="$FASTCGI_RETENTION" APP_USER="$APP_USER"
 raise_php_upload_limit "$MAX_UPLOAD"
 
 # --- Limpieza diaria de los marcalibros vencidos (no hay copias de seguridad, a proposito) ---
 PHP_BIN=$(command -v php)   # el mismo php que se comprobo arriba (no siempre es /usr/bin/php)
 CRON_ENV="MARCALIBROS_STORAGE=$STORAGE"
 [ -z "$RETENTION" ] || CRON_ENV+=$'\n'"MARCALIBROS_RETENTION_DAYS=$RETENTION"
-render_template cron/marcalibros MARK="$MARK" CRON_ENV="$CRON_ENV" APP_USER="$APP_USER" PHP_BIN="$PHP_BIN" APP_PATH="$APP_PATH" PROJECT="$PROJECT" | sudo tee "$CRON_DIR/marcalibros" > /dev/null
+render_to "$CRON_DIR/marcalibros" cron/marcalibros MARK="$MARK" CRON_ENV="$CRON_ENV" APP_USER="$APP_USER" PHP_BIN="$PHP_BIN" APP_PATH="$APP_PATH" PROJECT="$PROJECT"
 sudo chmod 644 "$CRON_DIR/marcalibros"
 
 enable_nginx_site "$DOMAIN"

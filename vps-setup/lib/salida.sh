@@ -12,6 +12,15 @@ print_header() {
     echo ""
 }
 
+# print_box <linea>...: recuadro de 58 columnas con una fila por argumento (los banners de install-all). Con el
+# texto en un campo de ancho fijo el borde derecho siempre queda alineado; antes cada banner lo armaba a mano.
+print_box() {
+    local line
+    echo "╔════════════════════════════════════════════════════════════╗"
+    for line in "$@"; do printf "║ %-58s ║\n" "$line"; done
+    echo "╚════════════════════════════════════════════════════════════╝"
+}
+
 # require_arg <valor> <uso>: sin valor, muestra el uso y sale con 2. Los scripts NO usan
 # un dominio por defecto: correr uno sin argumentos en el servidor equivocado configuraria
 # (o pediria certificados para) un dominio que no es el tuyo.
@@ -20,6 +29,18 @@ require_arg() {
         echo "Uso: $2" >&2
         exit 2
     fi
+}
+
+# usage_error <mensaje>: error de uso (argumento invalido): el mensaje va a stderr y sale con 2. Antes unos scripts lo
+# escribian en stdout y otros en stderr.
+usage_error() {
+    echo "$*" >&2
+    exit 2
+}
+
+# need_value <opcion> $#: dentro del "case" de opciones, exige que despues de <opcion> venga su valor.
+need_value() {
+    [ "$2" -ge 2 ] || usage_error "Falta el valor de $1"
 }
 
 # Check if a required command/package is installed

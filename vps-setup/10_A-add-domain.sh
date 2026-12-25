@@ -21,7 +21,7 @@ TYPE=landing NAME="" CONTEXT="" PORT="" DOCROOT="" SSL=0 EMAIL="" DRY_RUN=0 DOMA
 while [ $# -gt 0 ]; do
     case "$1" in
         --type|--name|--context|--port|--email|--docroot)
-            [ $# -ge 2 ] || { echo "Falta el valor de $1"; exit 2; }
+            need_value "$1" $#
             case "$1" in
                 --type) TYPE=$2 ;; --name) NAME=$2 ;; --context) CONTEXT=$2 ;; --port) PORT=$2 ;; --email) EMAIL=$2 ;; --docroot) DOCROOT=$2 ;;
             esac
@@ -29,8 +29,8 @@ while [ $# -gt 0 ]; do
         --ssl) SSL=1; shift ;;
         --dry-run) DRY_RUN=1; shift ;;
         -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
-        -*) echo "Opcion desconocida: $1 (usa --help)"; exit 2 ;;
-        *) [ -z "$DOMAIN" ] || { echo "Solo se admite un dominio (sobra: $1)"; exit 2; }
+        -*) usage_error "Opcion desconocida: $1 (usa --help)" ;;
+        *) [ -z "$DOMAIN" ] || usage_error "Solo se admite un dominio (sobra: $1)"
            DOMAIN=$1; shift ;;
     esac
 done

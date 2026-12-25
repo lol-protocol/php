@@ -22,13 +22,13 @@ REMOVED_DIR=${REMOVED_DIR:-/var/backups/vps-setup/removed}
 DOMAIN="" APP="" YES=0 DRY_RUN=0 PURGE=0
 while [ $# -gt 0 ]; do
     case "$1" in
-        --app) [ $# -ge 2 ] || { echo "Falta el valor de --app"; exit 2; }; APP=$2; shift 2 ;;
+        --app) need_value "--app" $#; APP=$2; shift 2 ;;
         --purge-app) PURGE=1; shift ;;
         --yes|-y) YES=1; shift ;;
         --dry-run) DRY_RUN=1; shift ;;
         -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
-        -*) echo "Opcion desconocida: $1 (usa --help)"; exit 2 ;;
-        *) [ -z "$DOMAIN" ] || { echo "Solo se admite un dominio (sobra: $1)"; exit 2; }
+        -*) usage_error "Opcion desconocida: $1 (usa --help)" ;;
+        *) [ -z "$DOMAIN" ] || usage_error "Solo se admite un dominio (sobra: $1)"
            DOMAIN=$1; shift ;;
     esac
 done
