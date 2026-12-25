@@ -1,0 +1,57 @@
+[
+    {
+        "slug": "law-on-personal-data-zru-547",
+        "law": "Law on Personal Data (ZRU-547)",
+        "source": "https://lex.uz/en/docs/4396428",
+        "file": "law-on-personal-data-zru-547.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:53:06Z",
+        "checkedAt": "2026-12-25T19:53:06Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "a7e61e23cae7a5c61558bbe04e82582236a60370e2bed917ebf7b998e59a72d0",
+        "chars": 58062
+    },
+    {
+        "slug": "law-on-personal-data-zru-547--2b28bf44",
+        "law": "Law on Personal Data (ZRU-547) (retention_period)",
+        "source": "https://gratanet.com/news/in-uzbekistan-liability-for-the-breach-of-law-on-personal-data-has-been-tightened",
+        "file": "law-on-personal-data-zru-547--2b28bf44.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:53:09Z",
+        "checkedAt": "2026-12-25T19:53:09Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "c3a6aa0058a0e0ed8a646d8ec05af7a34f8c9a0d4c5e286b1fb0663d00630723",
+        "chars": 2116
+    },
+    {
+        "slug": "law-on-personal-data-zru-547--55f487d5",
+        "law": "Law on Personal Data (ZRU-547) (enforcement_authority)",
+        "source": "https://kun.uz/en/news/2021/10/31/uzbekistan-strengthens-liability-for-breaching-the-law-on-personal-data",
+        "status": "skipped",
+        "error": "no readable text (the page probably needs JavaScript)",
+        "checkedAt": "2026-12-25T19:53:10Z"
+    },
+    {
+        "slug": "law-on-personal-data-zru-547--6ae2d43a",
+        "law": "Law on Personal Data (ZRU-547) (research_exemption)",
+        "source": "https://tax-legal.uz/en/personal-data-protection-localization/",
+        "file": "law-on-personal-data-zru-547--6ae2d43a.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:53:12Z",
+        "checkedAt": "2026-12-25T19:53:12Z",
+        "etag": "W/\"8b08a7816268e6625d379b6088f55b43\"",
+        "lastModified": "Fri, 25 Dec 2026 11:09:38 GMT",
+        "sha256": "96a977086f18cd89a14e51c6fdf40542578fcfdde0e45e0ef40ef19d2cda5969",
+        "chars": 32200
+    },
+    {
+        "slug": "law-on-personal-data-zru-547--9456cc09",
+        "law": "Law on Personal Data (ZRU-547) (genetic_data)",
+        "source": "https://lex.uz/docs/97664",
+        "status": "error",
+        "error": "page larger than 5 MB",
+        "checkedAt": "2026-12-25T19:53:15Z"
+    }
+]

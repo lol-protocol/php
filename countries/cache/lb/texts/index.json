@@ -1,0 +1,52 @@
+[
+    {
+        "slug": "law-no-81-of-2018-on-electronic-transactions-and-personal-data",
+        "law": "Law No. 81 of 2018 on Electronic Transactions and Personal Data",
+        "source": "https://alp.unescwa.org/legislations/law-81-2018-electronic-transactions-and-personal-data",
+        "status": "error",
+        "error": "HTTP 403",
+        "checkedAt": "2026-12-25T18:43:55Z"
+    },
+    {
+        "slug": "law-no-81-of-2018-on-electronic-transactions-and-personal-data--0bbdd221",
+        "law": "Law No. 81 of 2018 on Electronic Transactions and Personal Data (enactment_date, effective_date, scope, data_categories)",
+        "source": "https://www.clym.io/regulations/law-no-81-on-electronic-transactions-and-personal-data-lebanon",
+        "file": "law-no-81-of-2018-on-electronic-transactions-and-personal-data--0bbdd221.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:43:57Z",
+        "checkedAt": "2026-12-25T18:43:57Z",
+        "etag": "W/\"9lcgexkq3g5j9t\"",
+        "lastModified": null,
+        "sha256": "81d48edcdc35a2b0a05b45c95999cfdf1bfb36d1dc5861a14e12f786c1976800",
+        "chars": 4839
+    },
+    {
+        "slug": "law-no-81-of-2018-on-electronic-transactions-and-personal-data--553b7556",
+        "law": "Law No. 81 of 2018 on Electronic Transactions and Personal Data (jurisdiction)",
+        "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=LB",
+        "status": "skipped",
+        "error": "robots.txt answered with a server error, so the site is not fetched",
+        "checkedAt": "2026-12-25T18:43:56Z"
+    },
+    {
+        "slug": "law-no-81-of-2018-on-electronic-transactions-and-personal-data--97d8319d",
+        "law": "Law No. 81 of 2018 on Electronic Transactions and Personal Data (genetic_data)",
+        "source": "https://rm.coe.int/3692-1-2-study-pdp-lebanon-coe-108-/1680a1caa2",
+        "status": "error",
+        "error": "HTTP 403",
+        "checkedAt": "2026-12-25T18:44:00Z"
+    },
+    {
+        "slug": "law-no-81-of-2018-on-electronic-transactions-and-personal-data--fb8d8866",
+        "law": "Law No. 81 of 2018 on Electronic Transactions and Personal Data (applies_to, key_requirements, retention_period, enforcement_authority)",
+        "source": "https://www.consentstack.io/regulations/lb-law81",
+        "file": "law-no-81-of-2018-on-electronic-transactions-and-personal-data--fb8d8866.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:43:59Z",
+        "checkedAt": "2026-12-25T18:43:59Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "1120b167fbb6278a7fd1e517eaf9d2c86ddc54f1c29d9563ad5a6afc631fb084",
+        "chars": 5318
+    }
+]

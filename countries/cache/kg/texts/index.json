@@ -1,0 +1,49 @@
+[
+    {
+        "slug": "law-no-58-of-14-april-2008-on-personal-information",
+        "law": "Law No. 58 of 14 April 2008 on Personal Information",
+        "source": "https://dpa.gov.kg/",
+        "file": "law-no-58-of-14-april-2008-on-personal-information.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:59:58Z",
+        "checkedAt": "2026-12-25T18:59:58Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "1c5e5a1bb673864490294902e058c767bef4b9455160bb0ddd2af9eebfe1e493",
+        "chars": 3963
+    },
+    {
+        "slug": "law-no-58-of-14-april-2008-on-personal-information--3235a935",
+        "law": "Law No. 58 of 14 April 2008 on Personal Information (jurisdiction, enactment_date, effective_date, scope, applies_to, key_requirements, data_categories, enforcement_authority, penalties_range)",
+        "source": "https://www.consentstack.io/regulations/kg-law58",
+        "file": "law-no-58-of-14-april-2008-on-personal-information--3235a935.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:00:03Z",
+        "checkedAt": "2026-12-25T19:00:03Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "6c28ff3870e47078319b5f810945ba2fc62b8ccb75232b34bd368383fa30c340",
+        "chars": 3767
+    },
+    {
+        "slug": "law-no-58-of-14-april-2008-on-personal-information--3252386f",
+        "law": "Law No. 58 of 14 April 2008 on Personal Information (law_name)",
+        "source": "https://internetpolicy.kg/wp-content/uploads/2025/10/Digital-Code-Of-The-Kyrgyz-Republic-.pdf",
+        "file": "law-no-58-of-14-april-2008-on-personal-information--3252386f.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:00:01Z",
+        "checkedAt": "2026-12-25T19:00:01Z",
+        "etag": "\"cf429-64044d871e42e\"",
+        "lastModified": "Fri, 03 Oct 2025 17:58:13 GMT",
+        "sha256": "51b61017373b3314013ce242fc40f31d6b4ceb0b29ff9a378a74c02dbc304bb7",
+        "chars": 358222
+    },
+    {
+        "slug": "law-no-58-of-14-april-2008-on-personal-information--cea070bd",
+        "law": "Law No. 58 of 14 April 2008 on Personal Information (deceased_data)",
+        "source": "https://www.dlapiperdataprotection.com/?c=KG&t=law",
+        "status": "skipped",
+        "error": "robots.txt answered with a server error, so the site is not fetched",
+        "checkedAt": "2026-12-25T19:00:24Z"
+    }
+]

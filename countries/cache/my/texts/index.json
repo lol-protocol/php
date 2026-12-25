@@ -1,0 +1,73 @@
+[
+    {
+        "slug": "personal-data-protection-act-pdpa",
+        "law": "Personal Data Protection Act (PDPA)",
+        "source": "https://www.pdp.gov.my/",
+        "file": "personal-data-protection-act-pdpa.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:44:05Z",
+        "checkedAt": "2026-12-25T18:44:05Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "fb3d29896948efe67dc2af73fdd62195c3fdefa44200e39d69ebb114f82cbf56",
+        "chars": 4232
+    },
+    {
+        "slug": "personal-data-protection-act-pdpa--0257e22f",
+        "law": "Personal Data Protection Act (PDPA) (key_requirements, notes)",
+        "source": "https://insightplus.bakermckenzie.com/bm/data-technology/malaysia-personal-data-protection-amendment-act-2024-to-come-into-force",
+        "status": "error",
+        "error": "HTTP 429",
+        "checkedAt": "2026-12-25T18:44:06Z"
+    },
+    {
+        "slug": "personal-data-protection-act-pdpa--0cfc79d3",
+        "law": "Personal Data Protection Act (PDPA) (penalties_range)",
+        "source": "https://www.americanlegalblogger.com/2025/01/new-horizons-in-data-protection-malaysias-personal-data-protection-amendment-act-2024/",
+        "status": "error",
+        "error": "HTTP 403",
+        "checkedAt": "2026-12-25T18:44:29Z"
+    },
+    {
+        "slug": "personal-data-protection-act-pdpa--2409ccb5",
+        "law": "Personal Data Protection Act (PDPA) (genetic_data)",
+        "source": "https://insightplus.bakermckenzie.com/bm/data-technology/malaysia-personal-data-protection-amendment-bill-2024",
+        "status": "error",
+        "error": "HTTP 429",
+        "checkedAt": "2026-12-25T18:44:34Z"
+    },
+    {
+        "slug": "personal-data-protection-act-pdpa--42fcedd8",
+        "law": "Personal Data Protection Act (PDPA) (research_exemption)",
+        "source": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20709%2014%206%202016.pdf",
+        "status": "skipped",
+        "error": "robots.txt answered with a server error, so the site is not fetched",
+        "checkedAt": "2026-12-25T18:44:33Z"
+    },
+    {
+        "slug": "personal-data-protection-act-pdpa--89912a43",
+        "law": "Personal Data Protection Act (PDPA) (deceased_data)",
+        "source": "https://www.dfdl.com/insights/legal-and-tax-updates/malaysia-implementation-of-the-personal-data-protection-amendment-act-2024/",
+        "file": "personal-data-protection-act-pdpa--89912a43.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:44:31Z",
+        "checkedAt": "2026-12-25T18:44:31Z",
+        "etag": null,
+        "lastModified": "Fri, 25 Dec 2026 10:29:15 GMT",
+        "sha256": "2d70f63bc790c793a89a71df4241d6e624b95446ec03216fff2f9b667fa0f0bf",
+        "chars": 4599
+    },
+    {
+        "slug": "personal-data-protection-act-pdpa--f3ffc54c",
+        "law": "Personal Data Protection Act (PDPA) (enforcement_authority)",
+        "source": "https://www.malaysia.gov.my/en/quick-links/protection-of-personal-data",
+        "file": "personal-data-protection-act-pdpa--f3ffc54c.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:44:09Z",
+        "checkedAt": "2026-12-25T18:44:09Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "3ea9785fd5165ac019466fe32ceaa8cf5ed11d2e2e39f34a393cbe8798035bd0",
+        "chars": 1283
+    }
+]

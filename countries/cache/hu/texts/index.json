@@ -1,0 +1,65 @@
+[
+    {
+        "slug": "act-cxii-of-2011-on-informational-self-determination-and-freedom-of-information-",
+        "law": "Act CXII of 2011 on Informational Self-Determination and Freedom of Information (Infotv.)",
+        "source": "https://naih.hu/",
+        "file": "act-cxii-of-2011-on-informational-self-determination-and-freedom-of-information-.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:43:17Z",
+        "checkedAt": "2026-12-25T18:43:17Z",
+        "etag": null,
+        "lastModified": "Fri, 25 Dec 2026 18:43:17 GMT",
+        "sha256": "0b6445466660a9c06d773fd13360642a1e75c9c46c59d1b5040921390f0bd3d6",
+        "chars": 36176
+    },
+    {
+        "slug": "act-cxii-of-2011-on-informational-self-determination-and-freedom-of-information---0a0f882b",
+        "law": "Act CXII of 2011 on Informational Self-Determination and Freedom of Information (Infotv.) (notes)",
+        "source": "https://www.dataguidance.com/jurisdiction/hungary",
+        "status": "skipped",
+        "error": "no readable text (the page probably needs JavaScript)",
+        "checkedAt": "2026-12-25T18:43:47Z"
+    },
+    {
+        "slug": "act-cxii-of-2011-on-informational-self-determination-and-freedom-of-information---2c262c1d",
+        "law": "Act CXII of 2011 on Informational Self-Determination and Freedom of Information (Infotv.) (genetic_data)",
+        "source": "https://njt.hu/jogszabaly/2008-21-00-00",
+        "status": "error",
+        "error": "Recv failure: Connection reset by peer",
+        "checkedAt": "2026-12-25T18:43:36Z"
+    },
+    {
+        "slug": "act-cxii-of-2011-on-informational-self-determination-and-freedom-of-information---895987e1",
+        "law": "Act CXII of 2011 on Informational Self-Determination and Freedom of Information (Infotv.) (enforcement_authority)",
+        "source": "https://edpb.europa.eu/about-edpb/our-members_en",
+        "file": "act-cxii-of-2011-on-informational-self-determination-and-freedom-of-information---895987e1.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:43:20Z",
+        "checkedAt": "2026-12-25T18:43:20Z",
+        "etag": "\"1798214688-gzip\"",
+        "lastModified": "Fri, 25 Dec 2026 16:04:48 GMT",
+        "sha256": "af3d9144f7d6dfd03546d7944ecad8969edcf38867b5c7748db01659c1a6c4ba",
+        "chars": 7718
+    },
+    {
+        "slug": "act-cxii-of-2011-on-informational-self-determination-and-freedom-of-information---b6830198",
+        "law": "Act CXII of 2011 on Informational Self-Determination and Freedom of Information (Infotv.) (deceased_data)",
+        "source": "https://www.whitecase.com/insight-our-thinking/gdpr-guide-national-implementation-hungary",
+        "status": "error",
+        "error": "HTTP 403",
+        "checkedAt": "2026-12-25T18:43:21Z"
+    },
+    {
+        "slug": "act-cxii-of-2011-on-informational-self-determination-and-freedom-of-information---db833aa7",
+        "law": "Act CXII of 2011 on Informational Self-Determination and Freedom of Information (Infotv.) (research_exemption)",
+        "source": "https://mnl.gov.hu/download/file/fid/41197",
+        "file": "act-cxii-of-2011-on-informational-self-determination-and-freedom-of-information---db833aa7.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:43:33Z",
+        "checkedAt": "2026-12-25T18:43:33Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "157f934a17b6eaba6d80e49ebc418920794ebb2c4245efb6c598aacfec9d153b",
+        "chars": 1432
+    }
+]

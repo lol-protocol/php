@@ -1,0 +1,36 @@
+[
+    {
+        "slug": "personal-data-privacy-protection-law-pdppl",
+        "law": "Personal Data Privacy Protection Law (PDPPL)",
+        "source": "https://www.dlapiperdataprotection.com/?c=QA&t=law",
+        "status": "skipped",
+        "error": "robots.txt answered with a server error, so the site is not fetched",
+        "checkedAt": "2026-12-25T18:45:05Z"
+    },
+    {
+        "slug": "personal-data-privacy-protection-law-pdppl--0ac14708",
+        "law": "Personal Data Privacy Protection Law (PDPPL) (research_exemption)",
+        "source": "https://www.clym.io/regulations/law-no13-of-2016-qatar",
+        "file": "personal-data-privacy-protection-law-pdppl--0ac14708.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:45:06Z",
+        "checkedAt": "2026-12-25T18:45:06Z",
+        "etag": "W/\"g0zck9tlaa5h1p\"",
+        "lastModified": null,
+        "sha256": "6217024fd895067bb96cc57baeb55a30754239ad4877b2ae6a6bd91ba443715d",
+        "chars": 3924
+    },
+    {
+        "slug": "personal-data-privacy-protection-law-pdppl--4cef451b",
+        "law": "Personal Data Privacy Protection Law (PDPPL) (genetic_data)",
+        "source": "https://www.mondaq.com/Article/664862",
+        "file": "personal-data-privacy-protection-law-pdppl--4cef451b.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:45:08Z",
+        "checkedAt": "2026-12-25T18:45:08Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "61a8b6a4f98e5c76d6035ec7435e0107c84ee0c7a733c7944938c36cf2556367",
+        "chars": 9248
+    }
+]

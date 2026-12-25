@@ -1,0 +1,62 @@
+[
+    {
+        "slug": "privacy-act-2020",
+        "law": "Privacy Act 2020",
+        "source": "https://www.privacy.org.nz/",
+        "file": "privacy-act-2020.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:51:28Z",
+        "checkedAt": "2026-12-25T19:51:28Z",
+        "etag": "\"6d2b5f02d417907507a9dae158135a42-gzip\"",
+        "lastModified": null,
+        "sha256": "a7ce29927210fadcc97d676291d4175033fbce92b252752dd00c5c7c958914be",
+        "chars": 6253
+    },
+    {
+        "slug": "privacy-act-2020--2bd867e1",
+        "law": "Privacy Act 2020 (notes)",
+        "source": "https://www.justice.govt.nz/justice-sector-policy/key-initiatives/enhancing-the-privacy-act",
+        "file": "privacy-act-2020--2bd867e1.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:52:14Z",
+        "checkedAt": "2026-12-25T19:52:14Z",
+        "etag": "\"d444104f9ee2a6842008eaca4b4bc71d-gzip\"",
+        "lastModified": null,
+        "sha256": "6cc2bbce1735079df4df43200b3d72c71c23e66207676a04494c6b8d2d988a50",
+        "chars": 2489
+    },
+    {
+        "slug": "privacy-act-2020--8aee84fa",
+        "law": "Privacy Act 2020 (deceased_data)",
+        "source": "https://www.privacy.org.nz/assets/DOCUMENTS/20260108-HIPC-2020-including-Amendment-1-and-2-Draft-marked-up-for-consultation-A1148898.pdf",
+        "status": "error",
+        "error": "HTTP 404",
+        "checkedAt": "2026-12-25T19:51:51Z"
+    },
+    {
+        "slug": "privacy-act-2020--8c9f4518",
+        "law": "Privacy Act 2020 (research_exemption)",
+        "source": "https://www.privacy.org.nz/privacy-act-2020/codes-of-practice/hipc2020/",
+        "file": "privacy-act-2020--8c9f4518.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:52:12Z",
+        "checkedAt": "2026-12-25T19:52:12Z",
+        "etag": "\"74cf63bfc4320371bdd4b17d83d7013c-gzip\"",
+        "lastModified": null,
+        "sha256": "a9a954d4a57a080b4bd04c1cc815cbd4566c9fcfba6b4f94da0a814bcd0512ad",
+        "chars": 5229
+    },
+    {
+        "slug": "privacy-act-2020--e7132b16",
+        "law": "Privacy Act 2020 (key_requirements)",
+        "source": "https://www.privacy.org.nz/assets/DOCUMENTS/HIPC-Fact-Sheets/HIPC-Factsheet-1-Health-Information-Privacy-Overview-2025-Brand-Update-A1084401.pdf",
+        "file": "privacy-act-2020--e7132b16.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:51:40Z",
+        "checkedAt": "2026-12-25T19:51:40Z",
+        "etag": "\"69e15ec8-38ae3\"",
+        "lastModified": "Thu, 16 Apr 2026 22:12:24 GMT",
+        "sha256": "f5b857f343810e8a3bbf98cf7611e7f452d41d5a834f9958bad1f568e89f36a5",
+        "chars": 5321
+    }
+]

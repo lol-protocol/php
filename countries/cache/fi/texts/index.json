@@ -1,0 +1,52 @@
+[
+    {
+        "slug": "data-protection-act-1050-2018",
+        "law": "Data Protection Act (1050/2018)",
+        "source": "https://tietosuoja.fi/",
+        "file": "data-protection-act-1050-2018.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:42:56Z",
+        "checkedAt": "2026-12-25T18:42:56Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "3f1bf46a75ea9201ba9ffcffad41c0472d6c40c0dcf36ca962a53cba6540ef60",
+        "chars": 1588
+    },
+    {
+        "slug": "data-protection-act-1050-2018--830bf984",
+        "law": "Data Protection Act (1050/2018) (research_exemption)",
+        "source": "https://migri.fi/en/disclosure-of-data-for-scientific-research-purposes",
+        "status": "error",
+        "error": "HTTP 403",
+        "checkedAt": "2026-12-25T18:43:06Z"
+    },
+    {
+        "slug": "data-protection-act-1050-2018--86f767d0",
+        "law": "Data Protection Act (1050/2018) (law_name, effective_date)",
+        "source": "https://www.linklaters.com/en/insights/data-protected/data-protected---finland",
+        "status": "skipped",
+        "error": "no readable text (the page probably needs JavaScript)",
+        "checkedAt": "2026-12-25T18:43:00Z"
+    },
+    {
+        "slug": "data-protection-act-1050-2018--895987e1",
+        "law": "Data Protection Act (1050/2018) (enforcement_authority)",
+        "source": "https://edpb.europa.eu/about-edpb/our-members_en",
+        "file": "data-protection-act-1050-2018--895987e1.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:43:04Z",
+        "checkedAt": "2026-12-25T18:43:04Z",
+        "etag": "\"1798214688-gzip\"",
+        "lastModified": "Fri, 25 Dec 2026 16:04:48 GMT",
+        "sha256": "af3d9144f7d6dfd03546d7944ecad8969edcf38867b5c7748db01659c1a6c4ba",
+        "chars": 7718
+    },
+    {
+        "slug": "data-protection-act-1050-2018--d2a7d8d4",
+        "law": "Data Protection Act (1050/2018) (genetic_data)",
+        "source": "https://valtioneuvosto.fi/en/-//1271139/better-health-through-genomic-data-genome-strategy-updated",
+        "status": "error",
+        "error": "HTTP 403",
+        "checkedAt": "2026-12-25T18:43:09Z"
+    }
+]

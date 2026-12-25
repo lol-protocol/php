@@ -1,0 +1,36 @@
+[
+    {
+        "slug": "personal-data-protection-law-law-no-29733",
+        "law": "Personal Data Protection Law (Law No. 29733)",
+        "source": "https://www.gob.pe/anpd",
+        "file": "personal-data-protection-law-law-no-29733.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:45:00Z",
+        "checkedAt": "2026-12-25T18:45:00Z",
+        "etag": "W/\"1cc6c5f7262c35ab9d8ad2a01ab53841\"",
+        "lastModified": "Fri, 25 Dec 2026 08:49:05 GMT",
+        "sha256": "2ead15784eb2bd7cf2a759b7b1403b372de6343b3a597ed7077502c819847074",
+        "chars": 7885
+    },
+    {
+        "slug": "personal-data-protection-law-law-no-29733--85eac086",
+        "law": "Personal Data Protection Law (Law No. 29733) (genetic_data)",
+        "source": "https://www.minsa.gob.pe/Recursos/OGTI/SINADEF/Ley-29733.pdf",
+        "file": "personal-data-protection-law-law-no-29733--85eac086.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:45:04Z",
+        "checkedAt": "2026-12-25T18:45:04Z",
+        "etag": "\"50303ae68d8ad11:0\"",
+        "lastModified": "Wed, 30 Mar 2016 14:10:22 GMT",
+        "sha256": "a03bc6cd5ea37831df5a478aaf7e88a823b55eeffec6022c7d943353efa84d02",
+        "chars": 50045
+    },
+    {
+        "slug": "personal-data-protection-law-law-no-29733--f52e0f12",
+        "law": "Personal Data Protection Law (Law No. 29733) (law_name, key_requirements, notes)",
+        "source": "https://lpderecho.pe/reglamento-ley-proteccion-datos-personales-decreto-supremo-016-2024-jus/",
+        "status": "error",
+        "error": "HTTP 403",
+        "checkedAt": "2026-12-25T18:45:02Z"
+    }
+]

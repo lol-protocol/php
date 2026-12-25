@@ -1,0 +1,62 @@
+[
+    {
+        "slug": "personal-data-protection-and-habeas-data-act-law-no-18-331",
+        "law": "Personal Data Protection and Habeas Data Act (Law No. 18.331)",
+        "source": "https://www.bps.gub.uy/bps/file/10816/25/ley-18.331---habeas-data.pdf",
+        "status": "error",
+        "error": "Failed to connect to www.bps.gub.uy port 443 after 10002 ms: Timeout was reached",
+        "checkedAt": "2026-12-25T18:53:23Z"
+    },
+    {
+        "slug": "personal-data-protection-and-habeas-data-act-law-no-18-331--25d87a92",
+        "law": "Personal Data Protection and Habeas Data Act (Law No. 18.331) (research_exemption)",
+        "source": "https://www.impo.com.uy/bases/leyes/18331-2008/18",
+        "file": "personal-data-protection-and-habeas-data-act-law-no-18-331--25d87a92.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:53:42Z",
+        "checkedAt": "2026-12-25T18:53:42Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "e8ac049707b2ccf31254cc0ae2dba99fe69932fe5b01ff3f1a6f5fd19b0a667d",
+        "chars": 2411
+    },
+    {
+        "slug": "personal-data-protection-and-habeas-data-act-law-no-18-331--316e7e87",
+        "law": "Personal Data Protection and Habeas Data Act (Law No. 18.331) (genetic_data)",
+        "source": "https://impo.com.uy/bases/leyes/18331-2008",
+        "file": "personal-data-protection-and-habeas-data-act-law-no-18-331--316e7e87.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:53:59Z",
+        "checkedAt": "2026-12-25T18:53:59Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "16f6e68420d5bd3ce1d4e55c62c5963b9916091a0cb587d35731df0663e7fbd0",
+        "chars": 57584
+    },
+    {
+        "slug": "personal-data-protection-and-habeas-data-act-law-no-18-331--753b1dba",
+        "law": "Personal Data Protection and Habeas Data Act (Law No. 18.331) (enactment_date)",
+        "source": "https://www.gub.uy/unidad-reguladora-control-datos-personales/comunicacion/noticias/dia-internacional-proteccion-datos-personales-1",
+        "file": "personal-data-protection-and-habeas-data-act-law-no-18-331--753b1dba.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:53:27Z",
+        "checkedAt": "2026-12-25T18:53:27Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "62ca6922969c099e672cc60b2e8be7df89b959f59e1aa35fed84f4a4f9a6231b",
+        "chars": 7548
+    },
+    {
+        "slug": "personal-data-protection-and-habeas-data-act-law-no-18-331--f8840ce2",
+        "law": "Personal Data Protection and Habeas Data Act (Law No. 18.331) (deceased_data)",
+        "source": "https://www.gub.uy/unidad-reguladora-control-datos-personales/institucional/normativa/dictamen-n-5025-consulta",
+        "file": "personal-data-protection-and-habeas-data-act-law-no-18-331--f8840ce2.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:53:30Z",
+        "checkedAt": "2026-12-25T18:53:30Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "e7a63508c5e9f64ddf7ba0e0c41e1cebe8e7deedc992b3bc05f967b5cde3031f",
+        "chars": 12661
+    }
+]

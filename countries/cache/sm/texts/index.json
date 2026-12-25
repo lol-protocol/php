@@ -1,0 +1,36 @@
+[
+    {
+        "slug": "law-no-171-of-21-december-2018-on-the-protection-of-natural-persons-with-regard-",
+        "law": "Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data",
+        "source": "https://www.consigliograndeegenerale.sm/on-line/home/documento17124613.html",
+        "file": "law-no-171-of-21-december-2018-on-the-protection-of-natural-persons-with-regard-.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:45:12Z",
+        "checkedAt": "2026-12-25T18:45:12Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "26e332b50ddfe7e5cd2cfb8d497bbaea08b8a402866a9883b5aff09e0dcde266",
+        "chars": 24535
+    },
+    {
+        "slug": "law-no-171-of-21-december-2018-on-the-protection-of-natural-persons-with-regard---2d0cd576",
+        "law": "Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data (key_requirements, penalties_range)",
+        "source": "https://www.editorialedomani.it/giustizia/la-guerra-giudiziaria-di-san-marino-contro-facebook-udy9zhax",
+        "file": "law-no-171-of-21-december-2018-on-the-protection-of-natural-persons-with-regard---2d0cd576.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:45:25Z",
+        "checkedAt": "2026-12-25T18:45:25Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "28afb6baba5b0a75fe8379dcd0bd7c5f458a6b9d42960be6d77ca26ab2666390",
+        "chars": 4738
+    },
+    {
+        "slug": "law-no-171-of-21-december-2018-on-the-protection-of-natural-persons-with-regard---7ec58dfe",
+        "law": "Law No. 171 of 21 December 2018 on the Protection of Natural Persons with regard to the Processing of Personal Data (law_name, jurisdiction, enactment_date, effective_date, enforcement_authority)",
+        "source": "https://www.dataguidance.com/jurisdiction/san-marino",
+        "status": "skipped",
+        "error": "no readable text (the page probably needs JavaScript)",
+        "checkedAt": "2026-12-25T18:45:23Z"
+    }
+]

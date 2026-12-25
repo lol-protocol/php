@@ -1,0 +1,44 @@
+[
+    {
+        "slug": "law-no-007-pr-2015-on-the-protection-of-personal-data",
+        "law": "Law No. 007/PR/2015 on the Protection of Personal Data",
+        "source": "https://www.dlapiperdataprotection.com/?t=law&c=TD",
+        "status": "skipped",
+        "error": "robots.txt answered with a server error, so the site is not fetched",
+        "checkedAt": "2026-12-25T18:42:45Z"
+    },
+    {
+        "slug": "law-no-007-pr-2015-on-the-protection-of-personal-data--afa3f45b",
+        "law": "Law No. 007/PR/2015 on the Protection of Personal Data (penalties_range)",
+        "source": "https://caseguard.com/articles/establecer-una-norma-para-la-proteccion-de-datos-en-chad/",
+        "status": "error",
+        "error": "HTTP 403",
+        "checkedAt": "2026-12-25T18:42:50Z"
+    },
+    {
+        "slug": "law-no-007-pr-2015-on-the-protection-of-personal-data--b63797fa",
+        "law": "Law No. 007/PR/2015 on the Protection of Personal Data (enactment_date, effective_date, applies_to, retention_period)",
+        "source": "https://www.consentstack.io/regulations/td-law007",
+        "file": "law-no-007-pr-2015-on-the-protection-of-personal-data--b63797fa.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:42:49Z",
+        "checkedAt": "2026-12-25T18:42:49Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "f15bc2c3f426da93ef2945a5df4d83ba31c737c02ddcc318c4931087e1b259ef",
+        "chars": 5123
+    },
+    {
+        "slug": "law-no-007-pr-2015-on-the-protection-of-personal-data--f75ddfb8",
+        "law": "Law No. 007/PR/2015 on the Protection of Personal Data (jurisdiction, scope, enforcement_authority, exemptions)",
+        "source": "https://www.clym.io/regulations/law-no-007pr2015-chad",
+        "file": "law-no-007-pr-2015-on-the-protection-of-personal-data--f75ddfb8.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:42:46Z",
+        "checkedAt": "2026-12-25T18:42:46Z",
+        "etag": "W/\"uo55pnhp8g5h0n\"",
+        "lastModified": null,
+        "sha256": "330f83158c3303446eeddb406ca092fb1871e1e3e9de79f7b53e86e52cb7a469",
+        "chars": 4145
+    }
+]

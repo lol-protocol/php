@@ -1,0 +1,57 @@
+[
+    {
+        "slug": "data-protection-act-2011-act-no-13-of-2011-chap-22-04",
+        "law": "Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04)",
+        "source": "https://www.central-bank.org.tt/cbtt_storage/pdf/Data-Protection-Act-No-13-2011.pdf",
+        "file": "data-protection-act-2011-act-no-13-of-2011-chap-22-04.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:52:16Z",
+        "checkedAt": "2026-12-25T19:52:16Z",
+        "etag": "\"23298-67128465-228040c0;;;\"",
+        "lastModified": "Fri, 18 Oct 2024 15:53:09 GMT",
+        "sha256": "507fe0f203c3daf120b26e45dc012f3d0cf88689e3fd5f76c90502002f5a4559",
+        "chars": 89453
+    },
+    {
+        "slug": "data-protection-act-2011-act-no-13-of-2011-chap-22-04--1ba1b372",
+        "law": "Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04) (jurisdiction, enforcement_authority)",
+        "source": "https://www.dataguidance.com/jurisdiction/trinidad-and-tobago",
+        "status": "skipped",
+        "error": "no readable text (the page probably needs JavaScript)",
+        "checkedAt": "2026-12-25T19:52:29Z"
+    },
+    {
+        "slug": "data-protection-act-2011-act-no-13-of-2011-chap-22-04--2c1969f1",
+        "law": "Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04) (applies_to, key_requirements, data_categories)",
+        "source": "https://www.dlapiperdataprotection.com/?c=TT&t=law",
+        "status": "skipped",
+        "error": "robots.txt answered with a server error, so the site is not fetched",
+        "checkedAt": "2026-12-25T19:53:01Z"
+    },
+    {
+        "slug": "data-protection-act-2011-act-no-13-of-2011-chap-22-04--7639ea7c",
+        "law": "Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04) (law_name)",
+        "source": "https://ttcsirt.gov.tt/wp-content/uploads/2024/07/Data_Protection_Act_2011.pdf",
+        "file": "data-protection-act-2011-act-no-13-of-2011-chap-22-04--7639ea7c.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:52:19Z",
+        "checkedAt": "2026-12-25T19:52:19Z",
+        "etag": "\"32851-61c6b08dc5600\"",
+        "lastModified": "Thu, 04 Jul 2024 12:24:56 GMT",
+        "sha256": "2a43f48e4b6576f765321c5e0c42dd7b3df1767cc021934b641b399bcc38dfa3",
+        "chars": 104649
+    },
+    {
+        "slug": "data-protection-act-2011-act-no-13-of-2011-chap-22-04--c7be5102",
+        "law": "Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04) (enactment_date, effective_date)",
+        "source": "https://www.ttparliament.org/publication/the-data-protection-act-2011/",
+        "file": "data-protection-act-2011-act-no-13-of-2011-chap-22-04--c7be5102.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:52:40Z",
+        "checkedAt": "2026-12-25T19:52:40Z",
+        "etag": null,
+        "lastModified": "Wed, 16 Dec 2026 14:49:09 GMT",
+        "sha256": "99ad5d6dab3c5606d5ad984a6e4c1f145fb261246d9d1747fb347df5a9b8da30",
+        "chars": 206
+    }
+]

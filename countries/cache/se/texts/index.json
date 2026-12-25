@@ -1,0 +1,67 @@
+[
+    {
+        "slug": "act-2018-218-with-supplementary-provisions-to-the-gdpr-dataskyddslagen",
+        "law": "Act (2018:218) with supplementary provisions to the GDPR (Dataskyddslagen)",
+        "source": "https://www.imy.se/",
+        "file": "act-2018-218-with-supplementary-provisions-to-the-gdpr-dataskyddslagen.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:45:28Z",
+        "checkedAt": "2026-12-25T18:45:28Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "d7fe305bec28fc0a5eba480e233f03d2fe76b8d58b45d440f221b45ca22d8e30",
+        "chars": 2794
+    },
+    {
+        "slug": "act-2018-218-with-supplementary-provisions-to-the-gdpr-dataskyddslagen--6856ac93",
+        "law": "Act (2018:218) with supplementary provisions to the GDPR (Dataskyddslagen) (research_exemption)",
+        "source": "https://researchdata.se/en/manage-data/data-containing-personal-information/handbook-data-containing-personal-information/legal-aspects/research-data-and-gdpr",
+        "file": "act-2018-218-with-supplementary-provisions-to-the-gdpr-dataskyddslagen--6856ac93.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:45:34Z",
+        "checkedAt": "2026-12-25T18:45:34Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "e9f87107cb7e642088e76f81c4ff3602fe82118bfa2b695f3e3943d0b8f34484",
+        "chars": 3670
+    },
+    {
+        "slug": "act-2018-218-with-supplementary-provisions-to-the-gdpr-dataskyddslagen--8b3a0797",
+        "law": "Act (2018:218) with supplementary provisions to the GDPR (Dataskyddslagen) (deceased_data)",
+        "source": "https://www.privacy-regulation.eu/sv/r27.htm",
+        "file": "act-2018-218-with-supplementary-provisions-to-the-gdpr-dataskyddslagen--8b3a0797.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:45:32Z",
+        "checkedAt": "2026-12-25T18:45:32Z",
+        "etag": "W/\"2b2d-5f8810df23500\"",
+        "lastModified": "Tue, 04 Apr 2023 11:34:12 GMT",
+        "sha256": "0357566a66d36997e4486e40b5c91df72559f0ebacf2a4f01769a15aff8c3f31",
+        "chars": 964
+    },
+    {
+        "slug": "act-2018-218-with-supplementary-provisions-to-the-gdpr-dataskyddslagen--94ae9e2e",
+        "law": "Act (2018:218) with supplementary provisions to the GDPR (Dataskyddslagen) (enforcement_authority)",
+        "source": "https://www.imy.se/en/about-us/swedish-authority-for-privacy-protections-assignment/",
+        "file": "act-2018-218-with-supplementary-provisions-to-the-gdpr-dataskyddslagen--94ae9e2e.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:45:30Z",
+        "checkedAt": "2026-12-25T18:45:30Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "09b12bbe490785dba631e803286cd79f5bd8d33fd6365f6150b43db570a7bc19",
+        "chars": 5210
+    },
+    {
+        "slug": "act-2018-218-with-supplementary-provisions-to-the-gdpr-dataskyddslagen--f8b4a5a3",
+        "law": "Act (2018:218) with supplementary provisions to the GDPR (Dataskyddslagen) (genetic_data)",
+        "source": "https://svenskforfattningssamling.se/sites/default/files/sfs/2018-05/SFS2018-443.pdf",
+        "file": "act-2018-218-with-supplementary-provisions-to-the-gdpr-dataskyddslagen--f8b4a5a3.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:45:37Z",
+        "checkedAt": "2026-12-25T18:45:37Z",
+        "etag": "\"6b2dbda5-5d126\"",
+        "lastModified": "Fri, 25 Dec 2026 00:49:41 GMT",
+        "sha256": "516ead4ddeb3cecf15d2c50337c467b63f83d9a70f94676560a4287b27c100b3",
+        "chars": 1165
+    }
+]

@@ -1,0 +1,36 @@
+[
+    {
+        "slug": "law-no-001-2011-of-25-september-2011-on-the-protection-of-personal-data-as-amend",
+        "law": "Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023",
+        "source": "https://www.dlapiperdataprotection.com/?c=GA&t=law",
+        "status": "skipped",
+        "error": "robots.txt answered with a server error, so the site is not fetched",
+        "checkedAt": "2026-12-25T18:43:10Z"
+    },
+    {
+        "slug": "law-no-001-2011-of-25-september-2011-on-the-protection-of-personal-data-as-amend--37b0dc8e",
+        "law": "Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023 (law_name, enactment_date, effective_date, genetic_data, deceased_data, research_exemption)",
+        "source": "https://www.afapdp.org/wp-content/uploads/2023/12/Gabon-Loi-025-2023-du-12-juillet-2023-portant-modification-de-la-loi-001-2011-du-25-septembre-relative-a-la-protection-des-donnees-a-caractere-personnel.pdf",
+        "file": "law-no-001-2011-of-25-september-2011-on-the-protection-of-personal-data-as-amend--37b0dc8e.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:43:13Z",
+        "checkedAt": "2026-12-25T18:43:13Z",
+        "etag": null,
+        "lastModified": "Tue, 05 Dec 2023 14:16:11 GMT",
+        "sha256": "f67f4e39049f9a3ac5e51065421c16b0dce1e59cc51b338a6140d513bbba28b5",
+        "chars": 240191
+    },
+    {
+        "slug": "law-no-001-2011-of-25-september-2011-on-the-protection-of-personal-data-as-amend--b29c25e6",
+        "law": "Law No. 001/2011 of 25 September 2011 on the Protection of Personal Data as amended by Law No. 025/2023 of 12 July 2023 (scope, applies_to, key_requirements, data_categories, penalties_range)",
+        "source": "https://www.clym.io/regulations/law-no-0252023-gabon",
+        "file": "law-no-001-2011-of-25-september-2011-on-the-protection-of-personal-data-as-amend--b29c25e6.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T18:43:14Z",
+        "checkedAt": "2026-12-25T18:43:14Z",
+        "etag": "W/\"jdj51qaeam5je3\"",
+        "lastModified": null,
+        "sha256": "3968afa374afe6909ac63b7d13ef324ffe3bd41de3275834bda3b1d5c13e4c14",
+        "chars": 5121
+    }
+]
