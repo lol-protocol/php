@@ -22,7 +22,7 @@ final class Router
             echo '404 - página no encontrada';
             return;
         }
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && !Csrf::valido()) {
+        if (Peticion::esPost() && !Csrf::valido()) {
             http_response_code(403);
             echo 'Token de seguridad inválido o expirado. Volvé atrás y probá de nuevo.';
             return;

@@ -38,7 +38,7 @@ final class CorreccionesDePagoController
         }
 
         $error = null;
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (Peticion::esPost()) {
             $monto = Peticion::monto('monto', MonedaRepository::decimales($pago['moneda_codigo']));
             $fechaPago = (string) ($_POST['fecha_pago'] ?? '');
             $metodo = (string) ($_POST['metodo'] ?? '');
@@ -75,7 +75,7 @@ final class CorreccionesDePagoController
             return;
         }
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (Peticion::esPost()) {
             $congelado = AnulacionDePago::anular($id);
             if (Peticion::abortarSiConflicto($congelado, self::NO_SE_ANULA_UN_PAGO_DE_BOLETA_ANULADA)) {
                 return;

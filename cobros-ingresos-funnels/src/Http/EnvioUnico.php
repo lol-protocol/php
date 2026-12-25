@@ -69,6 +69,28 @@ final class EnvioUnico
     }
 
     /**
+     * Lo que hace cada pantalla de alta con su formulario: nada si no es un envio (GET); si ya se proceso (un doble clic), va a
+     * donde fue la primera vez; si no, corre $alta y va a su destino. Devuelve el error para el formulario, o null si no hay.
+     *
+     * @param callable(?string): (array{redireccion: string}|array{error: string}) $alta recibe el token (null si no vino uno valido)
+     */
+    public static function procesar(callable $alta): ?string
+    {
+        if (!Peticion::esPost()) {
+            return null;
+        }
+        $token = self::tokenRecibido();
+        self::redirigirSiYaSeUso($token);
+
+        $resultado = $alta($token);
+        if (isset($resultado['redireccion'])) {
+            Peticion::redirigir($resultado['redireccion']);
+        }
+
+        return $resultado['error'];
+    }
+
+    /**
      * Corre $operacion -que escribe y devuelve la URL a la que redirigir- y
      * registra el token en la misma transaccion. Devuelve la URL.
      *

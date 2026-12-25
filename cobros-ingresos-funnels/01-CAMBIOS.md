@@ -405,3 +405,15 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 	cambia. Las limpiezas pasan a `BorradoDeAltas.php`. `RangoDeEdadPantallaTest` y `DevolucionDeNotasTest` heredan de `AltasTestCase` en vez de copiarlo.
 - ♻️ `ActualizadorDeTasasTestCase::actualizar()` reemplaza la misma llamada larga en tres clases.
 - Solo cambian pruebas: son las mismas 1.107, con las mismas aserciones en cada una.
+
+## Más errores y menos repetición (25-dic-2026)
+- 🐛 Un pago con `boleta_id=abc` se guardaba como anticipo, sin su boleta. Ahora se rechaza (`Peticion::idOpcional()`), y un id como
+	`1abc` ya no vale por `1` en ninguna pantalla.
+- 🔒 `bin/anonimizar.php --deshacer` imprimía el email del cliente si otro ya lo usaba. Los errores de la base salen sin la fila, en la consola
+	y en el log (`Database::mensajeSinDatos()`).
+- 🐛 Buscar el cliente «0» en Pagos o Cobros mostraba los de todos.
+- 🐛 «Boleta #5 creada» se repetía en cada página de la lista: los enlaces no llevan la confirmación.
+- 🐛 Una pantalla que fallaba a la mitad salía delante de la página de error. `purgar_anonimizados` sin base mostraba la traza de PHP.
+- ♻️ Las tres altas comparten `EnvioUnico::procesar()`; `Peticion::esPost()` reemplaza 12 comparaciones, y `comprobar_acceso` lee
+	con `Argumentos`.
+- ♻️ `recrear_con_datos_de_ejemplo` (331 → 76): el generador pasa a cuatro clases de `src/Desarrollo/`. Los datos son los mismos.
