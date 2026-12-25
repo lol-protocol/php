@@ -74,3 +74,7 @@ Todo es de la carpeta `interruptores/`.
 - **Fechas:** programar para el 31 de febrero quedaba en marzo sin avisar; ahora se rechaza (`Tiempo::leer`).
 - **Botones:** al llegar al mínimo de opciones parecían disponibles y fallaban al pulsarlos; ahora salen bloqueados con su motivo (`motivoParaNoCambiar`, las mismas reglas que `cambiar()`).
 - **Menos repetición:** los formularios del panel salen de `panel/formularios.php`, y la descripción de un cambio programado, de `AccionProgramada::describir()`.
+
+## 🧪 PHP 8.5
+
+- La CI prueba también PHP 8.5, el que probablemente traiga Ubuntu 26.04. Era el pendiente 5.
