@@ -9,6 +9,10 @@ final class PruebasModulos {
     private PruebasModulos() {
     }
 
+    private static String formato(String bytes) {
+        return Codificacion.formatoAjeno(bytes.getBytes(java.nio.charset.StandardCharsets.ISO_8859_1));
+    }
+
     static void modulos() {
         Idioma es = Idioma.cargar("es");
         Idioma zh = Idioma.cargar("zh");
@@ -35,6 +39,14 @@ final class PruebasModulos {
         List<Pasaje> aozora = TextoPlano.leer("漢字《かんじ》を、｜山田《やまだ》さん［＃７字下げ］が。\n\n他读《红楼梦》。\n\n坊《《ぼつ》ちやん").pasajes();
         comprobar("TextoPlano quita la furigana y las notas de Aozora Bunko, y deja los títulos chinos entre 《》",
                 aozora.get(0).texto().equals("漢字を、山田さんが。") && aozora.get(1).texto().equals("他读《红楼梦》。") && aozora.get(2).texto().equals("坊《《ぼつ》ちやん"));
+        Libro partida = TextoPlano.leer("Title: X\n\n*** START OF THE PROJECT GUTENBERG EBOOK A LONG\nTITLE ***\n\nCHAPTER I\n\nIt was dark.");
+        comprobar("TextoPlano quita entera una marca de Gutenberg partida en dos líneas",
+                partida.pasajes().equals(List.of(new Pasaje("CHAPTER I", "It was dark."))));
+        comprobar("Idioma.mensaje deja tal cual un título que dice «{autor}»",
+                es.mensaje("saludo", "titulo", "El {autor} $1 oculto", "autor", "Ana").contains("«El {autor} $1 oculto», de Ana"));
+        comprobar("Codificacion reconoce un PDF, un zip, un Office antiguo y un RTF, y no un texto",
+                "un PDF".equals(formato("%PDF-1.4")) && formato("PK\u0003\u0004x").startsWith("un zip") && formato("{\\rtf1").equals("un RTF")
+                        && formato("\u00D0\u00CF\u0011\u00E0").contains("Office") && formato("Título: X") == null && formato("") == null);
         Libro repetido = TextoPlano.leer("# Capítulo I\n\nUno.\n\n# Capítulo I\n\nDos.\n");
         comprobar("TextoPlano numera los capítulos repetidos, como PHP",
                 repetido.pasajes().get(0).capitulo().equals("Capítulo I") && repetido.pasajes().get(1).capitulo().equals("Capítulo I · 2"));

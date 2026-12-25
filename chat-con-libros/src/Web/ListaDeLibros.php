@@ -19,8 +19,11 @@ final class ListaDeLibros
     {
         $libros = [];
         foreach ($biblioteca->ids() as $id) {
+            $saltados = [];
             try {
-                $libro = $biblioteca->cargar($id);
+                $libro = $biblioteca->cargar($id, static function (string $motivo) use (&$saltados): void {
+                    $saltados[] = $motivo;
+                });
                 $conEstilos = $biblioteca->modernizador($id) !== null && Conversador::admiteEstilos($libro);
             } catch (\RuntimeException $e) {
                 // Un EPUB (o una tabla de modernización) que no se puede leer no tumba la lista: aparece con su motivo y no se puede elegir.
@@ -31,7 +34,7 @@ final class ListaDeLibros
                 'id' => $id, 'titulo' => $libro->titulo, 'autor' => $libro->autor,
                 'idioma' => $libro->perfil()->codigo, 'estilos' => $conEstilos,
                 'pasajes' => count($libro->pasajes), 'libros' => count($libro->obras),
-            ];
+            ] + ($saltados === [] ? [] : ['aviso' => implode(' ', $saltados)]);
         }
         $motivo = $hayGenerador ? null : GeneradorClaude::motivoNoDisponible();
         // Los textos de la página, en cada idioma que aparece (y en español, que es el de respaldo).

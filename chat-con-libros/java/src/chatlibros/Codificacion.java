@@ -40,6 +40,15 @@ final class Codificacion {
     private Codificacion() {
     }
 
+    /** Qué formato que no es texto dicen los primeros bytes de un archivo; null si ninguno conocido (ver Codificacion.php). */
+    static String formatoAjeno(byte[] inicio) {
+        String s = new String(inicio, StandardCharsets.ISO_8859_1);
+        return s.startsWith("%PDF-") ? "un PDF"
+                : s.startsWith("PK\u0003\u0004") ? "un zip (un Word, o un EPUB sin su extensión)"
+                : s.startsWith("\u00D0\u00CF\u0011\u00E0") ? "un documento antiguo de Office"
+                : s.startsWith("{\\rtf") ? "un RTF" : null;
+    }
+
     /** El texto de unos bytes que no son UTF-8, UTF-8 con algo dañado, o en la codificación que diga detectar(). */
     static String leer(byte[] bytes) {
         String reparado = repararUtf8(bytes);
