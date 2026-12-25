@@ -44,10 +44,14 @@ final class Archivos
         }
     }
 
-    /** Un texto libre listo para guardar en un registro: sin caracteres de control y con un largo máximo. */
+    /**
+     * Un texto libre listo para guardar en un registro: sin caracteres de control, UTF-8 válido y de $largo bytes como
+     * máximo. Se corta en el límite de un carácter: partir una tilde a la mitad dejaba un texto que json_encode rechaza.
+     */
     public static function limpiarTexto(string $texto, int $largo): string
     {
-        return substr((string) preg_replace('/[[:cntrl:]]/', '', $texto), 0, $largo);
+        $limpio = mb_scrub((string) preg_replace('/[[:cntrl:]]/', '', $texto), 'UTF-8');
+        return mb_strcut($limpio, 0, $largo, 'UTF-8');
     }
 
     /**
