@@ -22,3 +22,4 @@ reactivar algo se devuelve a ese archivo.
 | Vistas `v_material_protections_summary` y `v_treaty_overview`, columna `material_types` de `v_protection_terms`, un índice y 2 consultas de ejemplo | `copyright-laws/database_schema.sql` | Leían esas tablas: salían vacías o en 0. |
 | Índices `idx_code`, `idx_name` e `idx_country` / `idx_jurisdiction` | `database_schema.sql` de los dos módulos | Otro índice ya los cubre. |
 | 6 `.gitkeep` | `privacy-laws/` y `copyright-laws/`, en `docs/`, `specs/` y `src/` | `docs/` ya tiene archivos; `specs/` y `src/` estaban vacías y dejan de existir en git. |
+| 4 `.gitkeep` | `privacy-laws/` y `copyright-laws/`, en `app/` y `scripts/` | Las dos carpetas ya tienen archivos. |

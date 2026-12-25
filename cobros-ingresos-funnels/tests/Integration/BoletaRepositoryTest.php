@@ -14,10 +14,10 @@ use App\Repositories\Pagos\PagoRepository;
 /**
  * Corre contra la base configurada por las env vars DB_*. Requiere haber
  * corrido antes `php bin/recrear_con_datos_de_ejemplo.php` (mismas variables) para tener datos.
- * El reporting de ingresos (kpis/carteraPorAntiguedad/etc.) se prueba en
- * IngresosYCobrosRepositoryTest.
+ * Aquí, los filtros y los importes de las boletas. La paginación se prueba en BoletaPaginacionTest, el orden de la
+ * ficha en FichaDeClienteOrdenTest y el reporting de ingresos en IngresosYCobrosRepositoryTest.
  */
-final class BoletaRepositoryTest extends IntegracionTestCase
+final class BoletaRepositoryTest extends BoletaRepositoryTestCase
 {
     public function testListadoFiltradoPorEstadoSoloDevuelveEseEstado(): void
     {
@@ -64,108 +64,6 @@ final class BoletaRepositoryTest extends IntegracionTestCase
         }
     }
 
-    public function testPaginacionDevuelveComoMaximoElTamanioDePaginaYRespetaElTotal(): void
-    {
-        $repo = new BoletaRepository();
-        $listado = $repo->listado('2000-01-01', '2100-01-01', null, null, 1);
-
-        self::assertGreaterThan(1, $listado['totalPaginas'], 'el seed tiene que dar mas de una pagina de boletas para que esta prueba pruebe algo');
-
-        // Se recorren todas las paginas: cada una trae como maximo POR_PAGINA
-        // filas y, juntas, tienen exactamente el total, sin repetir ninguna.
-        $ids = [];
-        for ($pagina = 1; $pagina <= $listado['totalPaginas']; $pagina++) {
-            $filas = $repo->listado('2000-01-01', '2100-01-01', null, null, $pagina)['filas'];
-            self::assertLessThanOrEqual(\App\Vista\Paginacion::POR_PAGINA, count($filas));
-            array_push($ids, ...array_column($filas, 'id'));
-        }
-
-        self::assertCount($listado['total'], $ids, 'las paginas, juntas, tienen exactamente el total de filas');
-        self::assertSame($ids, array_values(array_unique($ids)), 'ninguna fila aparece en dos paginas');
-    }
-
-    /**
-     * Reproduce a proposito el escenario que antes rompia la paginacion: un
-     * grupo de filas empatadas en fecha_emision (la columna de ORDER BY) que
-     * cruza el borde entre pagina 1 y pagina 2. Sin un desempate deterministico
-     * (id), Postgres puede ordenar ese empate distinto en cada ejecucion y
-     * una misma fila aparece en las dos paginas (o en ninguna).
-     */
-    public function testPaginacionNoDuplicaNiPierdeFilasCuandoHayEmpateEnLaFechaDeCorte(): void
-    {
-        $cliente = (new ClienteRepository())->porId(1);
-        self::assertNotNull($cliente, 'este test asume que el cliente #1 existe (lo trae el seed)');
-
-        $fechaFija = '1901-01-01';
-        $cantidad = \App\Vista\Paginacion::POR_PAGINA + 5;
-        $repo = new BoletaRepository();
-        for ($i = 0; $i < $cantidad; $i++) {
-            $repo->crear([
-                'cliente_id' => 1,
-                'concepto' => 'Test empate paginacion',
-                'monto' => 100,
-                'moneda_codigo' => $cliente['moneda_codigo'],
-                'fecha_emision' => $fechaFija,
-                'fecha_vencimiento' => $fechaFija,
-            ]);
-        }
-
-        $pagina1 = $repo->listado($fechaFija, $fechaFija, null, null, 1);
-        $pagina2 = $repo->listado($fechaFija, $fechaFija, null, null, 2);
-
-        self::assertSame($cantidad, $pagina1['total']);
-        $idsPagina1 = array_column($pagina1['filas'], 'id');
-        $idsPagina2 = array_column($pagina2['filas'], 'id');
-
-        self::assertEmpty(array_intersect($idsPagina1, $idsPagina2), 'la misma fila no debe aparecer en dos paginas distintas');
-        self::assertCount($cantidad, array_unique(array_merge($idsPagina1, $idsPagina2)), 'entre ambas paginas no se debe perder ninguna fila');
-    }
-
-    public function testListadoSinFiltroDeEstadoPaginaEnSqlYElTotalCoincideConUnaCuentaIndependiente(): void
-    {
-        // Sin filtro de estado, listado() pagina con LIMIT/OFFSET en SQL en
-        // vez de traer todo a PHP; esto confirma que el total que devuelve
-        // coincide con una cuenta hecha aparte, directo contra la base.
-        $repo = new BoletaRepository();
-        $listado = $repo->listado('2000-01-01', '2100-01-01', null, null, 1);
-
-        $totalIndependiente = (int) Database::connection()->query(
-            "SELECT COUNT(*) FROM boletas WHERE fecha_emision BETWEEN '2000-01-01' AND '2100-01-01'"
-        )->fetchColumn();
-
-        self::assertSame($totalIndependiente, $listado['total']);
-    }
-
-    /**
-     * Reproduce el caso real: pedir una pagina que no existe devolvia una
-     * tabla vacia rotulada "Pagina 5000 de 4", y con un numero lo bastante
-     * grande el offset se desbordaba a float y tiraba un 500. Ahora la
-     * peticion cae en la ultima pagina real, que si trae filas, y el listado
-     * informa en que pagina quedo parado para que la vista no mienta.
-     *
-     * Vale con y sin filtro de estado: en los dos casos listado() pagina en SQL.
-     */
-    public function testUnaPaginaFueraDeRangoCaeEnLaUltimaQueExiste(): void
-    {
-        $repo = new BoletaRepository();
-
-        foreach ([null, 'pagada'] as $estado) {
-            $primera = $repo->listado('2000-01-01', '2100-01-01', $estado, null, 1);
-            if ($primera['total'] === 0) {
-                continue;
-            }
-
-            $ultima = $repo->listado('2000-01-01', '2100-01-01', $estado, null, (int) '9999999999999999999');
-
-            self::assertSame($primera['totalPaginas'], $ultima['pagina'], 'tiene que quedar parado en la ultima pagina');
-            self::assertNotEmpty($ultima['filas'], 'la ultima pagina real siempre trae filas');
-            self::assertSame(
-                $repo->listado('2000-01-01', '2100-01-01', $estado, null, $primera['totalPaginas'])['filas'],
-                $ultima['filas']
-            );
-        }
-    }
-
     /**
      * El filtro de estado se resuelve en SQL con la misma regla que el estado
      * que muestra cada fila (EstadoBoleta; EstadoBoletaSqlTest compara las dos en
@@ -176,23 +74,15 @@ final class BoletaRepositoryTest extends IntegracionTestCase
      */
     public function testCadaFiltroDeEstadoDevuelveExactamenteLasBoletasDeEseEstado(): void
     {
-        $cliente = (new ClienteRepository())->porId(1);
-        self::assertNotNull($cliente, 'este test asume que el cliente #1 existe (lo trae el seed)');
+        $cliente = $this->clienteUno();
 
         $fecha = '1903-03-03';
         $vencida = '1903-04-02';
         $futuro = date('Y-m-d', strtotime('+10 days'));
         $repo = new BoletaRepository();
         $pagos = new PagoRepository();
-        $crear = static function (string $vencimiento, float $pagado = 0.0, bool $anular = false) use ($repo, $pagos, $cliente, $fecha): void {
-            $id = $repo->crear([
-                'cliente_id' => 1,
-                'concepto' => 'Test de filtro de estado',
-                'monto' => 100,
-                'moneda_codigo' => $cliente['moneda_codigo'],
-                'fecha_emision' => $fecha,
-                'fecha_vencimiento' => $vencimiento,
-            ]);
+        $crear = function (string $vencimiento, float $pagado = 0.0, bool $anular = false) use ($repo, $pagos, $cliente, $fecha): void {
+            $id = $this->crearBoleta($cliente, $fecha, $vencimiento, concepto: 'Test de filtro de estado');
             if ($pagado > 0) {
                 $pagos->crear([
                     'boleta_id' => $id,
@@ -251,18 +141,10 @@ final class BoletaRepositoryTest extends IntegracionTestCase
      */
     public function testPagadoYSaldoSoloCuentanLosPagosVigentes(): void
     {
-        $cliente = (new ClienteRepository())->porId(1);
-        self::assertNotNull($cliente, 'este test asume que el cliente #1 existe (lo trae el seed)');
+        $cliente = $this->clienteUno();
 
         $boletas = new BoletaRepository();
-        $id = $boletas->crear([
-            'cliente_id' => 1,
-            'concepto' => 'Boleta de prueba de saldo',
-            'monto' => 1000,
-            'moneda_codigo' => $cliente['moneda_codigo'],
-            'fecha_emision' => '2020-01-01',
-            'fecha_vencimiento' => '2020-02-01',
-        ]);
+        $id = $this->crearBoleta($cliente, '2020-01-01', '2020-02-01', 1000, 'Boleta de prueba de saldo');
         $pagos = new PagoRepository();
         $datosPago = ['boleta_id' => $id, 'cliente_id' => 1, 'moneda_codigo' => $cliente['moneda_codigo'], 'fecha_pago' => '2020-01-10', 'metodo' => 'tarjeta'];
         $pagos->crear($datosPago + ['monto' => 300]);
@@ -275,71 +157,6 @@ final class BoletaRepositoryTest extends IntegracionTestCase
         self::assertEqualsWithDelta(300.0, (float) $boleta['pagado'], 0.001);
         self::assertEqualsWithDelta(700.0, $boleta['saldo'], 0.001);
         self::assertSame('2020-01-10', $boleta['primer_pago']);
-    }
-
-    /**
-     * La ficha del cliente lista todo su historial, lo mas reciente primero.
-     * Con varias boletas el mismo dia el SQL no promete ningun orden entre
-     * ellas (y puede cambiarlo entre dos cargas): a igual fecha va primero la
-     * de mayor id, la cargada despues, como ya hacen las notas de credito.
-     */
-    public function testLaFichaDesempataPorIdLasBoletasDeLaMismaFecha(): void
-    {
-        $cliente = (new ClienteRepository())->porId(1);
-        self::assertNotNull($cliente, 'este test asume que el cliente #1 existe (lo trae el seed)');
-
-        $fecha = '1901-01-01';
-        $repo = new BoletaRepository();
-        for ($i = 0; $i < 4; $i++) {
-            $repo->crear([
-                'cliente_id' => 1,
-                'concepto' => 'Test desempate de la ficha',
-                'monto' => 100,
-                'moneda_codigo' => $cliente['moneda_codigo'],
-                'fecha_emision' => $fecha,
-                'fecha_vencimiento' => $fecha,
-            ]);
-        }
-
-        $ids = array_values(array_map(
-            static fn (array $b): int => (int) $b['id'],
-            array_filter($repo->porCliente(1), static fn (array $b): bool => $b['fecha_emision'] === $fecha)
-        ));
-        $esperado = $ids;
-        rsort($esperado);
-
-        self::assertCount(4, $ids);
-        self::assertSame($esperado, $ids, 'a igual fecha, la de mayor id primero');
-    }
-
-    /** Lo mismo para los pagos de la ficha: a igual fecha, el de mayor id primero. */
-    public function testLaFichaDesempataPorIdLosPagosDeLaMismaFecha(): void
-    {
-        $cliente = (new ClienteRepository())->porId(1);
-        self::assertNotNull($cliente, 'este test asume que el cliente #1 existe (lo trae el seed)');
-
-        $fecha = '1901-01-01';
-        $repo = new PagoRepository();
-        for ($i = 0; $i < 4; $i++) {
-            $repo->crear([
-                'boleta_id' => null,
-                'cliente_id' => 1,
-                'monto' => 10,
-                'moneda_codigo' => $cliente['moneda_codigo'],
-                'fecha_pago' => $fecha,
-                'metodo' => 'efectivo',
-            ]);
-        }
-
-        $ids = array_values(array_map(
-            static fn (array $p): int => (int) $p['id'],
-            array_filter($repo->porCliente(1), static fn (array $p): bool => $p['fecha_pago'] === $fecha)
-        ));
-        $esperado = $ids;
-        rsort($esperado);
-
-        self::assertCount(4, $ids);
-        self::assertSame($esperado, $ids, 'a igual fecha, el de mayor id primero');
     }
 
     public function testElMontoMaximoSeGuardaExacto(): void

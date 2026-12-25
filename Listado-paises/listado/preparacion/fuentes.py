@@ -21,6 +21,7 @@ class Fuentes:
     fecundidad: dict
     idh: dict
     alfabetizacion: dict
+    alfabetizacion_bm: dict
     internet: dict
     pib_ppa: dict
     emigrantes: dict
@@ -59,7 +60,8 @@ def leer_fuentes(args, claves_owid):
         poblacion=poblacion, regiones=regiones, maddison=maddison, clio=clio, hyde=hyde, historica=historica,
         tasas=leer_gapminder(args.natalidad_gapminder), natalidad_bm=leer_bm_api(args.natalidad_bm),
         fecundidad=leer_gapminder(args.fecundidad_gapminder), idh=leer_gapminder(args.idh),
-        alfabetizacion=leer_gapminder(args.alfabetizacion), internet=leer_gapminder(args.internet),
+        alfabetizacion=leer_gapminder(args.alfabetizacion),
+        alfabetizacion_bm=leer_bm_api(args.alfabetizacion_bm), internet=leer_gapminder(args.internet),
         pib_ppa=leer_gapminder(args.pib_ppa), emigrantes=leer_gapminder(args.emigrantes),
         gobernanza=(("libertad_fh", leer_gapminder(args.libertad, lambda v: ESTATUS_LIBERTAD[v])),
                     ("democracia_eiu", leer_gapminder(args.democracia)),

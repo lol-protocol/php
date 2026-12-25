@@ -9,8 +9,13 @@ namespace PhoneDirectory\Parser;
 final class PhoneFormats
 {
     public const BY_LANGUAGE = [
-        // 01 42 68 53 00, 01.42.68.53.00, +33 1 42 68 53 00
-        'fr' => ['(?:\+33[ .]?[1-9]|0[1-9])(?:[ .]?\d{2}){4}'],
+        'fr' => [
+            // 01 42 68 53 00, 01.42.68.53.00, +33 1 42 68 53 00
+            '(?:\+33[ .]?[1-9]|0[1-9])(?:[ .]?\d{2}){4}',
+            // Passy 12-34, Port-Royal 12-34: a named exchange, only as the whole line or field and without a street word,
+            // because "Avenue Foch 12-14" has the same shape
+            '^(?!(?i:rue|avenue|allée|place|boulevard|cours|square|quai|villa|cité|résidence|appt|appartement|bât|bâtiment|lot|porte|escalier)\b)[A-ZÀ-ÖØ-Þ][^\W\d_]{2,}(?:[ -][A-ZÀ-ÖØ-Þ][^\W\d_]{2,})?[ ]\d{2}-\d{2}$',
+        ],
         // 030 123456, (089) 654321, 0711/12345, 030 12345-67, +49 30 123456, (030) 12 34 56
         'de' => ['(?:\+49[ ]?[1-9]\d{1,3}|\(0\d{2,4}\)|0\d{2,4})[ \/-]?(?:\d{3,8}|\d{2}(?:[ ]\d{2}){2,3})(?:-\d{1,4})?'],
         // 06 1234567, 02/12345678, +39 06 1234567

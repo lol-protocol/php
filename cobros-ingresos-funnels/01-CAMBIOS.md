@@ -442,3 +442,11 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
   mandaba copia oculta a un tercero. `enlace_de_correo()` codifica el destino.
 - 📝 README: los parámetros de `DATABASE_URL` (como `sslmode`) se ignoran; para exigir TLS, `PGSSLMODE`.
 
+## `sslmode` de `DATABASE_URL` se respeta (25-dic-2026)
+- 🔐 `?sslmode=require` (o `verify-full`) se ignoraba: la app y el respaldo conectaban sin exigir TLS. Ahora llega a la
+  conexión y a `pg_dump`; también se puede definir como `DB_SSLMODE`. Un valor que no sea de PostgreSQL es un error.
+
+## Documentación de `ReglasDeCliente` fuera del código (25-dic-2026)
+- 📝 `ReglasDeCliente` (118 → 98): el porqué de las reglas del alta (la casilla de «sin restricciones» y su constancia en la auditoría, por qué el
+	idioma se normaliza, por qué el chequeo del país va antes que el de la edad) pasa a `docs/REGLAS-DE-CLIENTE.md`, con el texto original completo.
+	En el código queda un resumen de una línea por miembro y las anotaciones de tipos de `errorDelAlta()`. El código no cambia.

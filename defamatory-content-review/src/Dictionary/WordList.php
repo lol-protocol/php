@@ -3,7 +3,6 @@
 namespace DefamatoryContentReview\Dictionary;
 
 use DefamatoryContentReview\Chat\Inflection\TopicInflector;
-use DefamatoryContentReview\Normalization\{AccentFolding, EvasionCleaner, Leetspeak, ScriptFolding};
 
 /** Diccionario de un idioma: carga, normalización, búsqueda literal y fonética. Delega en WordListIndex/WordListPhonetics sin cambiar la API.
  * @phpstan-import-type WordEntry from WordListIndex
@@ -42,14 +41,15 @@ class WordList
     {
         $entries = array_map(fn(array $terms): array => array_map(fn($t): array => is_array($t) ? $t : ['word' => $t], $terms), array_filter($categories, 'is_array'));
         foreach (TopicInflector::expand($entries, $this->language, true) as $category => $terms) {
-            foreach ($terms as $term) {
-                $this->addWord($term, (string) $category);
+            $keys = TermNormalizer::all(array_column($terms, 'word'), $this->language);
+            foreach ($terms as $i => $term) {
+                $this->addWord($term, (string) $category, $keys[$i]);
             }
         }
     }
 
     /** @param TopicEntry $data nameCollision: también apellido o nombre legítimo; se registra, pero no basta para rechazar solo. `generated`: una forma de TopicInflector, que no pisa una entrada que ya tenga esa clave (con la clave plegada, «prasě» y «prase» son la misma). */
-    private function addWord(array $data, string $category): void
+    private function addWord(array $data, string $category, string $key): void
     {
         $term = $data['word'];
         if ($term === '') {
@@ -64,15 +64,13 @@ class WordList
             'nameCollision' => $data['nameCollision'] ?? false, 'ambiguous' => $data['ambiguous'] ?? false,
             'targeted' => $data['targeted'] ?? null, 'whenTargeted' => $data['whenTargeted'] ?? null, // ver TargetContext
         ];
-        $this->index->set($this->normalize($term), $entry, (bool) ($data['generated'] ?? false));
+        $this->index->set($key, $entry, (bool) ($data['generated'] ?? false));
     }
 
     /** Minúsculas + diacríticos + leet + separadores intercalados + variantes de script ("ΜΑΛΑΚΑΣ", "козел", "مـدمـن"), para que todas lleguen a la misma clave. Conserva espacios internos (entradas multipalabra). */
     public function normalize(string $word): string
     {
-        $word = mb_strtolower(trim(EvasionCleaner::clean($word, $this->language)), 'UTF-8');
-        $word = preg_replace('/\s+/u', ' ', $word) ?? $word;
-        return ScriptFolding::fold(AccentFolding::fold(Leetspeak::unleet(WordListScanner::stripInsideWord($word)), $this->language));
+        return TermNormalizer::one($word, $this->language);
     }
     /** @return WordEntry|null */
     public function search(string $word): ?array { return $this->index->get($this->normalize($word)); }

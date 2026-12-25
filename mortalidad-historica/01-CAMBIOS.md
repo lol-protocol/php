@@ -7,7 +7,7 @@ Diagnóstico: 6 hallazgos (C1…C6), todos de riesgo bajo o medio; se aplicaron 
 - ✅ C3 · `02-PENDIENTES.md` · sin cambios: el punto 6 («ningún archivo pasa de cien líneas») vuelve a ser cierto al resolver C1 y C2.
 - ✅ C4 · `despliegue/desplegar-vps.sh` · en la simulación, si `rsync --dry-run` falla (por ejemplo, un destino que aún no existe) avisa y sigue en vez de cortar; con `--aplicar` sigue cortando.
 - ✅ C5 · `despliegue/desplegar-vps.sh` · rechaza un `DESTINO_SSH` o `DESTINO_RUTA` con comillas simples, que romperían las órdenes remotas.
-- ✅ C6 · `00-CONTEXTO_IA.md` · los PR se fusionan «solo cuando la persona lo pide («Fusiona»)», en vez de «los fusiona la persona».
+- ✅ C6 · `00-CONTEXTO_IA.md` · ya lo había corregido otra sesión en `master` (cada sesión fusiona los suyos cuando están en verde, como dice el `CLAUDE.md` raíz); al fusionar se dejó esa redacción.
 - ✅ D1–D4 · `00-LEEME.md`, `02-PENDIENTES.md` · sin cambios (siguen al día).
 
 ## Supuestos y faltantes (a confirmar)

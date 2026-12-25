@@ -7,42 +7,42 @@
     "jurisdiction": "San Marino Data Protection Authority (Garante)",
     "enactment_date": "2018-12-21",
     "effective_date": "2019-01-05",
-    "scope": "Natural persons with regard to processing of their personal data (including data held abroad)",
-    "applies_to": "Not specified",
-    "key_requirements": "Modelled on the GDPR; art. 33 requires controller and processor to apply technical and organisational measures appropriate to the risk (security of processing); Garante authority established",
-    "data_categories": "Not specified",
-    "retention_period": "Not specified",
+    "scope": "Processing by anyone established in San Marino, and by controllers or processors abroad that offer goods or services to data subjects in San Marino or monitor their behaviour there (Art. 3)",
+    "applies_to": "Controllers and processors, public and private (Arts. 2-3)",
+    "key_requirements": "GDPR-style law: lawful basis (Art. 5), accountability (Art. 4), security of processing (Art. 33), breach notification to the authority within 72 hours where feasible (Art. 34), impact assessment for high-risk processing (Art. 36)",
+    "data_categories": "Personal data; special categories: racial or ethnic origin, political opinions, religious or philosophical beliefs, trade union membership, genetic, biometric and health data, sex life or sexual orientation (Art. 8)",
+    "retention_period": "No longer than necessary for the purposes; longer for archiving in the public interest, research or statistics, with safeguards (Arts. 4(1)(e) and 99)",
     "enforcement_authority": "Data Protection Guarantor of San Marino (Garante per la protezione dei dati personali)",
-    "penalties_range": "Administrative fines: Garante decision no. 19 of 6 July 2021 ordered Facebook Ireland Ltd and Facebook Inc. to jointly pay EUR 4,000,000 (reportedly challenged); statutory range not in source",
-    "exemptions": "Not specified",
-    "deceased_data": "",
-    "research_exemption": "",
-    "genetic_data": "",
-    "website_url": "https://www.consigliograndeegenerale.sm/on-line/home/documento17124613.html",
+    "penalties_range": "Administrative fines up to EUR 5 million or 2% of annual turnover, and up to EUR 10 million or 4% for the most serious infringements, whichever is higher (Art. 72)",
+    "exemptions": "Purely personal or household use, unless meant for systematic communication or dissemination; law enforcement by public bodies; foreign policy and national security; international tax cooperation (Art. 3)",
+    "deceased_data": "Covered: the rights in Arts. 15-22 over a deceased person's data may be exercised by whoever has a personal interest, acts as heir or agent, or has family reasons worthy of protection, unless the person had forbidden it in writing for online services (Art. 25)",
+    "research_exemption": "Further use for archiving, research or statistics is compatible (Art. 4) and may outlast the original purpose (Art. 99); health research without consent possible with an impact assessment (Art. 108); reuse may be authorised, except genetic data (Art. 109)",
+    "genetic_data": "Special category: processing prohibited unless an exception such as explicit consent applies, and dissemination forbidden (Art. 8)",
+    "website_url": "https://www.consigliograndeegenerale.sm/on-line/documento17134328.html",
     "language": "Italian",
     "frameworks": "",
     "frameworks_not": "",
-    "notes": "Garante has 3 members and 2 alternates (art. 52 as amended by Decree 84/2021); took office 2020-02-01; drafted to seek EU adequacy",
+    "notes": "Read in the English consolidated text published by the Great and General Council (amendments to Law 207/2021); the Italian text is the authentic one. In force on the fifteenth day after publication (Art. 129). Authority: a panel of three members plus two alternates (Art. 52). Garante decision no. 19 of 6 July 2021 fined Facebook EUR 4 million (reportedly challenged). Later amendments not searched.",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-11-14",
+    "last_checked": "2026-12-25",
     "sources": {
       "law_name": {
-        "url": "https://www.dataguidance.com/jurisdiction/san-marino",
-        "confidence": "medium",
-        "checked": "2026-10-22"
+        "url": "https://www.consigliograndeegenerale.sm/on-line/documento17134328.html",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "jurisdiction": {
-        "url": "https://www.dataguidance.com/jurisdiction/san-marino",
-        "confidence": "medium",
-        "checked": "2026-10-22"
+        "url": "https://www.consigliograndeegenerale.sm/on-line/documento17134328.html",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "enactment_date": {
-        "url": "https://www.dataguidance.com/jurisdiction/san-marino",
-        "confidence": "medium",
-        "checked": "2026-10-22"
+        "url": "https://www.consigliograndeegenerale.sm/on-line/documento17134328.html",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "effective_date": {
         "url": "https://www.dataguidance.com/jurisdiction/san-marino",
@@ -50,27 +50,134 @@
         "checked": "2026-10-22"
       },
       "scope": {
-        "url": "https://www.consigliograndeegenerale.sm/on-line/home/documento17124613.html",
-        "confidence": "medium",
-        "checked": "2026-10-22"
+        "url": "https://www.consigliograndeegenerale.sm/on-line/documento17134328.html",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "key_requirements": {
-        "url": "https://www.editorialedomani.it/giustizia/la-guerra-giudiziaria-di-san-marino-contro-facebook-udy9zhax",
-        "confidence": "medium",
-        "checked": "2026-11-14"
+        "url": "https://www.consigliograndeegenerale.sm/on-line/documento17134328.html",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "enforcement_authority": {
-        "url": "https://www.dataguidance.com/jurisdiction/san-marino",
-        "confidence": "medium",
-        "checked": "2026-10-22"
+        "url": "https://www.consigliograndeegenerale.sm/on-line/documento17134328.html",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "penalties_range": {
-        "url": "https://www.editorialedomani.it/giustizia/la-guerra-giudiziaria-di-san-marino-contro-facebook-udy9zhax",
-        "confidence": "medium",
-        "checked": "2026-11-14"
+        "url": "https://www.consigliograndeegenerale.sm/on-line/documento17134328.html",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "applies_to": {
+        "url": "https://www.consigliograndeegenerale.sm/on-line/documento17134328.html",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "data_categories": {
+        "url": "https://www.consigliograndeegenerale.sm/on-line/documento17134328.html",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "retention_period": {
+        "url": "https://www.consigliograndeegenerale.sm/on-line/documento17134328.html",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "exemptions": {
+        "url": "https://www.consigliograndeegenerale.sm/on-line/documento17134328.html",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "deceased_data": {
+        "url": "https://www.consigliograndeegenerale.sm/on-line/documento17134328.html",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "research_exemption": {
+        "url": "https://www.consigliograndeegenerale.sm/on-line/documento17134328.html",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "genetic_data": {
+        "url": "https://www.consigliograndeegenerale.sm/on-line/documento17134328.html",
+        "confidence": "high",
+        "checked": "2026-12-25"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-25",
+        "field": "notes",
+        "from": "Garante has 3 members and 2 alternates (art. 52 as amended by Decree 84/2021); took office 2020-02-01; drafted to seek EU adequacy",
+        "to": "Read in the English consolidated text published by the Great and General Council (amendments to Law 207/2021); the Italian text is the authentic one. In force on the fifteenth day after publication (Art. 129). Authority: a panel of three members plus two alternates (Art. 52). Garante decision no. 19 of 6 July 2021 fined Facebook EUR 4 million (reportedly challenged). Later amendments not searched."
+      },
+      {
+        "date": "2026-12-25",
+        "field": "website_url",
+        "from": "https://www.consigliograndeegenerale.sm/on-line/home/documento17124613.html",
+        "to": "https://www.consigliograndeegenerale.sm/on-line/documento17134328.html"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "genetic_data",
+        "from": "",
+        "to": "Special category: processing prohibited unless an exception such as explicit consent applies, and dissemination forbidden (Art. 8)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "research_exemption",
+        "from": "",
+        "to": "Further use for archiving, research or statistics is compatible (Art. 4) and may outlast the original purpose (Art. 99); health research without consent possible with an impact assessment (Art. 108); reuse may be authorised, except genetic data (Art. 109)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "deceased_data",
+        "from": "",
+        "to": "Covered: the rights in Arts. 15-22 over a deceased person's data may be exercised by whoever has a personal interest, acts as heir or agent, or has family reasons worthy of protection, unless the person had forbidden it in writing for online services (Art. 25)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "exemptions",
+        "from": "Not specified",
+        "to": "Purely personal or household use, unless meant for systematic communication or dissemination; law enforcement by public bodies; foreign policy and national security; international tax cooperation (Art. 3)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "penalties_range",
+        "from": "Administrative fines: Garante decision no. 19 of 6 July 2021 ordered Facebook Ireland Ltd and Facebook Inc. to jointly pay EUR 4,000,000 (reportedly challenged); statutory range not in source",
+        "to": "Administrative fines up to EUR 5 million or 2% of annual turnover, and up to EUR 10 million or 4% for the most serious infringements, whichever is higher (Art. 72)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "retention_period",
+        "from": "Not specified",
+        "to": "No longer than necessary for the purposes; longer for archiving in the public interest, research or statistics, with safeguards (Arts. 4(1)(e) and 99)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "data_categories",
+        "from": "Not specified",
+        "to": "Personal data; special categories: racial or ethnic origin, political opinions, religious or philosophical beliefs, trade union membership, genetic, biometric and health data, sex life or sexual orientation (Art. 8)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "key_requirements",
+        "from": "Modelled on the GDPR; art. 33 requires controller and processor to apply technical and organisational measures appropriate to the risk (security of processing); Garante authority established",
+        "to": "GDPR-style law: lawful basis (Art. 5), accountability (Art. 4), security of processing (Art. 33), breach notification to the authority within 72 hours where feasible (Art. 34), impact assessment for high-risk processing (Art. 36)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "applies_to",
+        "from": "Not specified",
+        "to": "Controllers and processors, public and private (Arts. 2-3)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "scope",
+        "from": "Natural persons with regard to processing of their personal data (including data held abroad)",
+        "to": "Processing by anyone established in San Marino, and by controllers or processors abroad that offer goods or services to data subjects in San Marino or monitor their behaviour there (Art. 3)"
+      },
       {
         "date": "2026-11-14",
         "field": "penalties_range",

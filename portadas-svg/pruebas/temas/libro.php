@@ -19,6 +19,12 @@ return [
         rechazaLibro(['lomo_direccion' => 'raro']);
     },
 
+    'Libro rechaza un texto que no es UTF-8 válido y un NAN en los números, sin dejar escapar un TypeError' => function (): void {
+        rechazaLibro(['titulo' => "El \xff\xfe libro"]);
+        rechazaLibro(['solapas_mm' => NAN]);
+        rechazaLibro(['paginas' => NAN]);
+    },
+
     'Plantilla::crear rechaza una plantilla que no existe' => function (): void {
         lanza(InvalidArgumentException::class, fn () => Plantilla::crear('inexistente'));
     },

@@ -58,7 +58,8 @@ final class SingleLineEntrySplitter
     ): ?array
     {
         // Text that is not UTF-8 cannot be split into fields; the unicode patterns below would fail on it.
-        if (!Utf8::valid($line)) {
+        // Nor is a line that is all address ("R. do Ouro, 12") a whole record, though its comma makes it look like one.
+        if (!Utf8::valid($line) || StreetFallback::wholeAddress($line, $language ?? '') !== null) {
             return null;
         }
 

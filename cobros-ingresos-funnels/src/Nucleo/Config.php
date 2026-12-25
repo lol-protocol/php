@@ -79,7 +79,7 @@ final class Config
      * que sabe las DB_* y sus valores de desarrollo: Database la usa para conectarse y RespaldoDeLaBase para
      * el pg_dump, asi que no pueden desviarse.
      *
-     * @return array{host: string, port: string, nombre: string, usuario: string, clave: string}
+     * @return array{host: string, port: string, nombre: string, usuario: string, clave: string, sslmode?: string}
      */
     public static function credencialesDeLaBase(): array
     {
@@ -89,13 +89,24 @@ final class Config
             'DB_PASSWORD' => 'cobros_app_dev',
         ]);
 
-        return [
+        $base = [
             'host' => self::variable('DB_HOST', '127.0.0.1'),
             'port' => self::variable('DB_PORT', '5432'),
             'nombre' => $nombre,
             'usuario' => $usuario,
             'clave' => $clave,
         ];
+
+        // Sin definir, no se manda nada: libpq sigue mirando PGSSLMODE. Lista cerrada porque va dentro del DSN.
+        $sslmode = self::variable('DB_SSLMODE', '');
+        if ($sslmode === '') {
+            return $base;
+        }
+        if (!in_array($sslmode, ['disable', 'allow', 'prefer', 'require', 'verify-ca', 'verify-full'], true)) {
+            throw new RuntimeException('DB_SSLMODE (o el sslmode de DATABASE_URL) debe ser disable, allow, prefer, require, verify-ca o verify-full.');
+        }
+
+        return $base + ['sslmode' => $sslmode];
     }
 
     /** Una variable con un valor por defecto que sirve en cualquier entorno (ej. el puerto estandar de Postgres). */
@@ -126,7 +137,7 @@ final class Config
     }
 
     /**
-     * El valor de una variable de configuracion, en este orden: la del entorno del proceso, la del archivo .env (ver ArchivoDeEntorno) y, para DB_HOST, DB_PORT, DB_NAME, DB_USER y DB_PASSWORD, la que sale de DATABASE_URL. Lo que se define de verdad
+     * El valor de una variable de configuracion, en este orden: la del entorno del proceso, la del archivo .env (ver ArchivoDeEntorno) y, para DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD y DB_SSLMODE, la que sale de DATABASE_URL. Lo que se define de verdad
      * en el entorno (el pool de PHP-FPM, `export`) siempre gana al archivo, y una DB_* suelta gana a la URL.
      */
     private static function leer(string $nombre): ?string
@@ -142,7 +153,7 @@ final class Config
     /** El dato de la base que trae DATABASE_URL (del entorno o del .env), o null si no hay URL o no es una de las DB_*. */
     private static function delUrlDeLaBase(string $nombre): ?string
     {
-        if (!in_array($nombre, ['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'], true)) {
+        if (!in_array($nombre, ['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'DB_SSLMODE'], true)) {
             return null;
         }
         $url = getenv('DATABASE_URL');

@@ -36,6 +36,7 @@ final class Database
         ['usuario' => $usuario, 'clave' => $clave] = $base;
 
         $dsn = sprintf('pgsql:host=%s;port=%s;dbname=%s', $base['host'], $base['port'], $base['nombre']);
+        $dsn .= isset($base['sslmode']) ? ';sslmode=' . $base['sslmode'] : '';
 
         try {
             return self::abrir($dsn, $usuario, $clave, $persistente, $zona);

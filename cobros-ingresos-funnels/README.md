@@ -229,9 +229,10 @@ Todo se lee de variables de entorno (con PHP-FPM, `env[...]` en el pool):
 | Variable | Obligatoria | Para qué |
 |---|---|---|
 | `DB_NAME`, `DB_USER`, `DB_PASSWORD` | sí | La conexión a Postgres. Si falta alguna, la app no arranca y el log de errores nombra todas las que faltan. Pueden salir de `DATABASE_URL` (abajo). |
-| `DATABASE_URL` | no | `postgresql://usuario:clave@host:puerto/base`: la forma en que `vps-setup/` entrega la base. Rellena `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD` que no estén definidas aparte. La clave puede ir con `%40`, `%3A`… (se decodifica). Los parámetros tras `?` (p. ej. `sslmode`) **se ignoran**: para exigir TLS, definí `PGSSLMODE=require` (o `verify-full`) en el entorno. |
+| `DATABASE_URL` | no | `postgresql://usuario:clave@host:puerto/base`: la forma en que `vps-setup/` entrega la base. Rellena `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD` que no estén definidas aparte. La clave puede ir con `%40`, `%3A`… (se decodifica). De los parámetros tras `?` solo se usa `sslmode` (también suelto, como `DB_SSLMODE`); para `verify-full` el certificado raíz va en `PGSSLROOTCERT`. |
 | `APP_ENV_FILE` | no | La ruta de un archivo `.env` (ver «El archivo `.env`»). Si no se define, se busca `.env` en la carpeta del proyecto y en la de arriba. |
 | `DB_HOST`, `DB_PORT` | no (`127.0.0.1`, `5432`) | |
+| `DB_SSLMODE` | no | `sslmode` de libpq (`require`, `verify-full`…); también sale de `?sslmode=` en `DATABASE_URL`. Sin definir, vale `PGSSLMODE` o el `prefer` de libpq. |
 | `DB_PERSISTENT` | no (`1` en la web) | Si la conexión a Postgres se reutiliza entre peticiones (ahorra entre 10 y 20 ms por petición; en CLI nunca es persistente). Poné `0` detrás de un pooler como PgBouncer, o si hay más procesos de PHP-FPM que `max_connections` en Postgres: cada proceso guarda su conexión abierta, así que `pm.max_children` no debería superarlo. |
 | `APP_TIMEZONE` | no (`UTC`) | La zona horaria del negocio, en formato IANA (ej. `America/Argentina/Buenos_Aires`). Define qué día es "hoy" para vencimientos, rangos de fechas y notas de crédito, y se aplica a PHP y a Postgres por igual. |
 | `TASAS_URL` | no (`https://open.er-api.com/v6/latest/USD`) | Solo para `bin/actualizar_tasas.php`: de dónde baja las tasas de cambio (tiene que ser https). Ver «Tasas de cambio». |
@@ -244,7 +245,7 @@ Todo se lee de variables de entorno (con PHP-FPM, `env[...]` en el pool):
 `APP_ENV_FILE`). Reglas, pensadas para que el archivo no pueda hacer daño:
 
 - **Lo que está definido de verdad en el entorno siempre gana** al archivo, y una `DB_*` suelta gana a la `DATABASE_URL`.
-- **Solo se leen estos nombres**: `DATABASE_URL`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_PERSISTENT`, `APP_TIMEZONE`, `TASAS_URL`,
+- **Solo se leen estos nombres**: `DATABASE_URL`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_SSLMODE`, `DB_PERSISTENT`, `APP_TIMEZONE`, `TASAS_URL`,
   `TASAS_FUENTE` y `RESPALDOS_CARPETA`. Un `APP_ENV=dev` escrito en el archivo se ignora: no puede convertir producción en desarrollo.
 - Hay una plantilla: [`.env.ejemplo`](.env.ejemplo) (cópiala a `.env` y cambia los `<<COMPLETAR_...>>`).
 - Formato mínimo: `NOMBRE=valor` por línea, `#` para comentarios, comillas opcionales; sin interpolación ni ejecución de nada.
@@ -845,7 +846,8 @@ src/
                         no alcanza la mayoría de edad del país
   Dominio/ReglasDePago.php,
   Dominio/ReglasDeCliente.php    las reglas del alta de un cliente (campos, país, edad, casilla de
-                        restricciones, género y segmento) como función pura, testeado
+                        restricciones, género y segmento) como función pura, testeado; el porqué de cada
+                        regla, en [`docs/REGLAS-DE-CLIENTE.md`](docs/REGLAS-DE-CLIENTE.md)
   Dominio/ReglasDeBoleta.php     las reglas de negocio de un pago y de una boleta (que el
                         monto no pase del saldo, que la fecha cuadre, los campos
                         del formulario...) como funciones puras que comparten el

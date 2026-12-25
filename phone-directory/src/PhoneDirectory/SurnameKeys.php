@@ -40,7 +40,7 @@ final class SurnameKeys
 
     public static function languageKey(?string $surname, ?string $language): ?string
     {
-        $folderLanguage = self::FOLDER_LANGUAGES[$language] ?? null;
+        $folderLanguage = self::FOLDER_LANGUAGES[$language ?? ''] ?? null;
         if ($folderLanguage === null || $surname === null || trim($surname) === '') {
             return null;
         }

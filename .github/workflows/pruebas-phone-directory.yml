@@ -37,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ['8.1', '8.2', '8.3', '8.4']
+        php-version: ['8.1', '8.2', '8.3', '8.4', '8.5']
 
     services:
       postgres:
@@ -72,7 +72,7 @@ jobs:
       - name: Run tests
         env:
           PHONEDIR_PGSQL_DSN: pgsql:host=127.0.0.1;port=5432;dbname=phonedir_test;user=postgres;password=postgres
-        run: ./vendor/bin/phpunit
+        run: ./vendor/bin/phpunit --display-deprecations --fail-on-deprecation
 
       - name: Static analysis
         run: phpstan analyse --no-progress

@@ -16,7 +16,9 @@ final class PhonePattern {
     // The looser formats are kept per language because they would read a house number as part of a phone
     // in another language's directory.
     private static final Map<String, List<String>> LANGUAGE_FORMATS = Map.of(
-        "fr", List.of("(?:\\+33[ .]?[1-9]|0[1-9])(?:[ .]?\\d{2}){4}"),
+        // The second one is a named exchange ("Passy 12-34"), only as the whole line or field.
+        "fr", List.of("(?:\\+33[ .]?[1-9]|0[1-9])(?:[ .]?\\d{2}){4}",
+                      "^(?!(?i:rue|avenue|allée|place|boulevard|cours|square|quai|villa|cité|résidence|appt|appartement|bât|bâtiment|lot|porte|escalier)\\b)[A-ZÀ-ÖØ-Þ][^\\W\\d_]{2,}(?:[ -][A-ZÀ-ÖØ-Þ][^\\W\\d_]{2,})?[ ]\\d{2}-\\d{2}$"),
         "de", List.of("(?:\\+49[ ]?[1-9]\\d{1,3}|\\(0\\d{2,4}\\)|0\\d{2,4})[ /-]?(?:\\d{3,8}|\\d{2}(?:[ ]\\d{2}){2,3})(?:-\\d{1,4})?"),
         "it", List.of("(?:\\+39[ ]?)?0\\d{1,3}[ /-]?\\d{4,8}"),
         "pt", List.of("(?:\\+351[ ]?)?(?:[2-9]\\d[ ]\\d{3}[ ]\\d{4}|[2-9]\\d[ ]\\d{3}[ ]\\d{2}[ ]\\d{2}|[2-9]\\d{2}[ ]\\d{3}[ ]\\d{3})"),
@@ -54,9 +56,12 @@ final class PhonePattern {
         return match.find() ? match.group() : null;
     }
 
-    private static final Pattern OCR_CHEAP_TEST = Pattern.compile("\\d[ .\\-]?[OolI]|[OolI][ .\\-]?\\d");
+    // The last six are Cyrillic, look-alikes of 0, 1, 3 and 6; READ_AS has the digit of each letter.
+    private static final String MISREAD = "OolIОоІЗзб";
+    private static final String READ_AS = "0011001336";
+    private static final Pattern OCR_CHEAP_TEST = Pattern.compile("\\d[ .\\-]?[" + MISREAD + "]|[" + MISREAD + "][ .\\-]?\\d");
     private static final Pattern OCR_RUN =
-        Pattern.compile("(?<![\\p{L}\\d])[\\dOolI](?:[ .\\-]?[\\dOolI])+(?![\\p{L}\\d])");
+        Pattern.compile("(?<![\\p{L}\\d])[\\d" + MISREAD + "](?:[ .\\-]?[\\d" + MISREAD + "])+(?![\\p{L}\\d])");
 
     /**
      * "l" or "I" for 1 and "O" or "o" for 0 inside what looks like a phone number ("555-l23-4567" gives
@@ -70,9 +75,14 @@ final class PhonePattern {
         return OCR_RUN.matcher(line).replaceAll(m -> {
             String run = m.group();
             long digits = run.chars().filter(c -> c >= '0' && c <= '9').count();
-            long letters = run.chars().filter(c -> "OolI".indexOf(c) >= 0).count();
-            return Matcher.quoteReplacement(letters > 0 && letters <= 2 && digits >= 6
-                ? run.replace('O', '0').replace('o', '0').replace('l', '1').replace('I', '1') : run);
+            long letters = run.chars().filter(c -> MISREAD.indexOf(c) >= 0).count();
+            if (letters == 0 || letters > 2 || digits < 6) {
+                return Matcher.quoteReplacement(run);
+            }
+            for (int i = 0; i < MISREAD.length(); i++) {
+                run = run.replace(MISREAD.charAt(i), READ_AS.charAt(i));
+            }
+            return Matcher.quoteReplacement(run);
         });
     }
 

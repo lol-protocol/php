@@ -60,7 +60,7 @@ final class StreetRules
             return false;
         }
 
-        if (preg_match(self::pattern($language), $line) === 1) {
+        if (preg_match(self::pattern($language), $line) === 1 || StreetFallback::wholeAddress($line, $language) !== null) {
             return true;
         }
 

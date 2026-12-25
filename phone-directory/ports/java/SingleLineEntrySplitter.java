@@ -37,6 +37,10 @@ final class SingleLineEntrySplitter {
 
     static Split split(String line, Predicate<String> looksLikeStreet, int surnameWordCount,
                        String language, Function<String, Integer> streetStart) {
+        // A line that is all address ("R. do Ouro, 12") is not a whole record, though its comma makes it look like one.
+        if (language != null && StreetFallback.wholeAddress(line, language) != null) {
+            return null;
+        }
         // A phone the scan misread ("555-l23-4567") would otherwise pass for a street starting with a digit.
         line = PhonePattern.repairOcrDigits(line);
         List<String> fields = new ArrayList<>();
@@ -98,7 +102,7 @@ final class SingleLineEntrySplitter {
             }
         }
         String name = String.join(", ", nameFields);
-        String street = fields.get(streetIndex);
+        String street = withDwelling(fields, streetIndex, phone, language);
 
         // A name with no letters is a house number cut off by its comma ("12, rue de la Paix"), not a name.
         if (!PhonePattern.LETTER.matcher(name).find()
@@ -129,11 +133,23 @@ final class SingleLineEntrySplitter {
         // ("John 12 Oak Street 555-123-4567", after "SMITH,") holds the rest of the name too.
         if (language == null || !StreetRules.NUMBER_LAST_LANGUAGES.contains(language)) {
             Matcher before = Pattern.compile("^([^\\d]*\\p{L}[^\\d]*)\\d").matcher(street);
-            if (before.find() && !looksLikeStreet.test(before.group(1))) {
+            if (before.find() && !looksLikeStreet.test(before.group(1)) && StreetFallback.wholeAddress(street, "en") == null) {
                 return null;
             }
         }
         return new Split(name, street, phone);
+    }
+
+    /** The street with the English dwelling its own comma or semicolon cut off ("12 Oak St; Apt 3"). */
+    private static String withDwelling(List<String> fields, int streetIndex, String phone, String language) {
+        String street = fields.get(streetIndex);
+        String next = streetIndex + 1 < fields.size() ? fields.get(streetIndex + 1) : null;
+        if (next == null || next.equals(phone) || language != null && !language.equals("en")
+            || PhonePattern.regexFor(language).matcher(street).find()) {
+            return street;
+        }
+        String joined = street + ", " + next;
+        return StreetFallback.dwelling(next) != null || StreetFallback.wholeAddress(joined, "en") != null ? joined : street;
     }
 
     /** The position of the first field, other than the phone, that meets the condition; -1 if none does. */

@@ -44,7 +44,7 @@ más el conjunto de evaluación del parser (`tests/fixtures/parser-evaluation.js
 correrlas está en la sección «Pruebas» del [README](../README.md). La cobertura de código no se mide en CI.
 
 ### Integración continua (`.github/workflows/pruebas-phone-directory.yml`)
-- `phone-directory / PHP 8.1–8.4`: suite PHPUnit (incluidos los ejemplos) contra SQLite y un PostgreSQL 16 real,
+- `phone-directory / PHP 8.1–8.5`: suite PHPUnit (incluidos los ejemplos) contra SQLite y un PostgreSQL 16 real,
   análisis estático con PHPStan, una corrida corta de `bin/benchmark.php` y el conjunto de evaluación del parser.
 - `phone-directory / Python and Java ports`: tests de los dos ports.
 
