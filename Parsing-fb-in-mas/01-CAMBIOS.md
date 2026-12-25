@@ -64,3 +64,6 @@
 - ⚠️ `src/LinkedIn.php` + `src/Analizador.php` (gancho nuevo `avisosDeLaRed`, vacío por defecto): una dirección de `/company/`, `/school/`, `/showcase/`, `/groups/` o `/jobs/` avisa «no es una persona: no es un perfil que cruzar». Antes se procesaba como si fuera un perfil, sin aviso.
 - 🛠️ `src/Metadatos.php`: el JSON-LD envuelto en `//<![CDATA[ … //]]>` (o `/*<![CDATA[*/ … /*]]>*/`) se leía mal y la persona se perdía en silencio; ahora se quita la envoltura antes de `json_decode`.
 - ✅ 2 pruebas nuevas (547 comprobaciones); fallan con el código anterior.
+
+## Pasada del 25-dic-2026
+- ✅ C6 · `02-PENDIENTES.md` · quita «Acelerar `WordListScanner`»: ya se hizo en `../defamatory-content-review/` (#1769).

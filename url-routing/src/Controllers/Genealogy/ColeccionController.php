@@ -6,6 +6,7 @@ namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
 use App\Controllers\Genealogy\Coleccion\Acceso;
+use App\Controllers\Genealogy\Coleccion\Composicion;
 use App\Controllers\Genealogy\Coleccion\Visibilidad;
 use App\Support\Dominio\GedcomExporter;
 
@@ -19,7 +20,11 @@ use App\Support\Dominio\GedcomExporter;
 class ColeccionController extends BaseController
 {
     use Acceso;
+    use Composicion;
     use Visibilidad;
+
+    /** How many personas to add are listed at once; past that, the page asks to search by name. */
+    private const CANDIDATAS = 50;
 
     /**
      * @param array<string, mixed> $params

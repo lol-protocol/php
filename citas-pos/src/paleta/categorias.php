@@ -22,6 +22,44 @@ const DALTONISMO = [
 ];
 
 /**
+ * La paleta de datos/estaticos/paleta.json, con la forma que dan por hecha los demás: fondo, grupos y categorías con
+ * los campos de texto que se usan. Lo que dicen los datos (colores, marcas, las 17 categorías) lo juzga
+ * erroresDeEstructuraDePaleta(); quien genera algo (render.php, prototipo.php) lee con leerPaletaValida().
+ *
+ * @return array<string, mixed>
+ * @throws RuntimeException|JsonException si el archivo no se puede leer o no tiene esa forma
+ */
+function leerPaleta(): array
+{
+    $paleta = leerJson(DATOS_ESTATICOS . '/paleta.json');
+    $problema = static function (string $que): never {
+        throw new RuntimeException("datos/estaticos/paleta.json: $que.");
+    };
+    $textosDe = static fn (mixed $objeto, array $campos): bool => is_array($objeto) && array_filter($campos, static fn (string $campo): bool => !is_string($objeto[$campo] ?? null)) === [];
+
+    if (!$textosDe($paleta['fondo'] ?? null, ['claro', 'oscuro'])) {
+        $problema('«fondo» debe ser un objeto con «claro» y «oscuro» de texto');
+    }
+    if (!is_array($paleta['grupos'] ?? null)) {
+        $problema('«grupos» debe ser un objeto');
+    }
+    foreach ($paleta['grupos'] as $id => $grupo) {
+        if (!$textosDe($grupo, ['nombre', 'marca'])) {
+            $problema("el grupo $id necesita «nombre» y «marca» de texto");
+        }
+    }
+    if (!is_array($paleta['categorias'] ?? null) || !array_is_list($paleta['categorias'])) {
+        $problema('«categorias» debe ser una lista');
+    }
+    foreach ($paleta['categorias'] as $indice => $categoria) {
+        if (!$textosDe($categoria, ['codigo', 'nombre', 'grupo', 'claro', 'oscuro'])) {
+            $problema('la categoría ' . ($indice + 1) . ' necesita «codigo», «nombre», «grupo», «claro» y «oscuro» de texto');
+        }
+    }
+    return $paleta;
+}
+
+/**
  * @param array<string, mixed> $paleta
  * @return array<string, array<string, mixed>> las categorías por código
  */

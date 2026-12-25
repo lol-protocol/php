@@ -25,7 +25,7 @@ function lienzo() { var o = []; return new Proxy({ o: o }, { set: function (t, k
 
 
 def _ejecutar(modulo, codigo):
-    guion = PREPARACION + (JS / modulo).read_text(encoding="utf-8") + codigo
+    guion = PREPARACION + "".join((JS / m).read_text(encoding="utf-8") for m in ("dibujo.js", modulo)) + codigo
     r = subprocess.run(["node", "-"], input=guion, capture_output=True, text=True, check=False)
     assert r.returncode == 0, r.stderr
     return json.loads(r.stdout)
