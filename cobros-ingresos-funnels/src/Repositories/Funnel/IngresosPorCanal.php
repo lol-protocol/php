@@ -6,7 +6,7 @@ namespace App\Repositories\Funnel;
 
 use App\Repositories\Consultas;
 use App\Repositories\ConsultasEnRango;
-use App\Repositories\Reportes\SegmentacionRepository;
+use App\Repositories\Reportes\LtvRepository;
 
 /** Cuanto cobro cada canal de adquisicion del funnel: visitantes, clientes, cobrado, LTV y lo que vale cada visita. */
 final class IngresosPorCanal
@@ -16,7 +16,7 @@ final class IngresosPorCanal
     /**
      * Lo que vale hoy la cohorte del periodo, por canal de adquisicion: los usuarios cuya visita cae en el rango
      * (los mismos que cuenta porCanal()) y, de los que se volvieron clientes, lo que cada uno lleva cobrado hasta
-     * hoy, neto de sus notas de credito y en USD a la tasa de cada pago (SegmentacionRepository::cobradoNetoPorClienteSql(),
+     * hoy, neto de sus notas de credito y en USD a la tasa de cada pago (LtvRepository::cobradoNetoPorClienteSql(),
      * la misma definicion del LTV por cohorte). No es lo facturado ni lo cobrado EN el periodo: es el valor, a la fecha,
      * de quienes llegaron en el.
      *
@@ -39,7 +39,7 @@ final class IngresosPorCanal
                     COUNT(uf.cliente_id) AS con_cliente,
                     COALESCE(SUM(cobrado.cobrado_usd), 0) AS cobrado_usd
              FROM usuarios_funnel uf
-             LEFT JOIN (' . SegmentacionRepository::cobradoNetoPorClienteSql() . ') cobrado ON cobrado.cliente_id = uf.cliente_id
+             LEFT JOIN (' . LtvRepository::cobradoNetoPorClienteSql() . ') cobrado ON cobrado.cliente_id = uf.cliente_id
              WHERE uf.fecha_visita BETWEEN :desde AND :hasta
              GROUP BY uf.canal ORDER BY visitantes DESC, etiqueta',
             $desde,

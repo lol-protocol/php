@@ -22,19 +22,15 @@ class MultiLanguagePhoneDirectoryParserBusinessTest extends MultiLanguagePhoneDi
     /** A line of text that is neither street nor phone can still say what the business is. */
     public function testADescriptionLineBetweenNameAndStreetStillGivesTheBusinessType(): void
     {
-        $entries = $this->parser->parseContent("Casa Lola\nRestaurante\nCalle Luna 3\n555-444-5555", 'es');
+        $entry = $this->onlyEntry("Casa Lola\nRestaurante\nCalle Luna 3\n555-444-5555", 'es');
 
-        $this->assertCount(1, $entries);
-        $this->assertSame('juridical', $entries[0]['type']);
-        $this->assertSame('restaurante', $entries[0]['entity']->getBusinessType());
+        $this->assertSame('juridical', $entry['type']);
+        $this->assertSame('restaurante', $entry['entity']->getBusinessType());
     }
 
     public function testBusinessIsJuridical(): void
     {
-        $entries = $this->parser->parseContent("Farmacia Central\nCalle Luna 3\n555-444-5555", 'es');
-
-        $this->assertCount(1, $entries);
-        $this->assertEquals('juridical', $entries[0]['type']);
+        $this->assertEquals('juridical', $this->onlyEntry("Farmacia Central\nCalle Luna 3\n555-444-5555", 'es')['type']);
     }
 
     public function testCatalogDirectorySetsCountrySourceAndLine(): void

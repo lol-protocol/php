@@ -59,7 +59,7 @@ INSERT INTO sucesos (id, tipo, fecha, lugar_ruta, descripcion) VALUES
     (412000010, 'nacimiento', '1952-03-22', 'mx/jal/gdl', NULL),
     (412000011, 'nacimiento', '1955-08-09', 'mx/jal/gdl', NULL),
     (412000012, 'defuncion', '1941-10-05', 'es/ast/ovi', NULL),
-    (412000013, 'defuncion', '1977-01-18', 'mx/jal/gdl', NULL),
+    (412000013, 'defuncion', '1971-01-18', 'mx/jal/gdl', NULL),
     (412000014, 'nacimiento', '1870-03-04', 'es/ast/ovi', NULL),
     (412000015, 'defuncion', '1944-08-19', 'es/ast/ovi', NULL),
     (412000016, 'migracion', '1921-05-10', 'es/ast/ovi', 'Viaja a Oviedo a despedir a su padrino.');

@@ -12,10 +12,10 @@ for (let i = 0; i < COLUMNAS; i++) {
         () => CARACTERES[Math.floor(Math.random() * CARACTERES.length)]).join('\n');
     // En porcentaje: siguen repartidas si cambia el ancho de la ventana.
     columna.style.left = (i / COLUMNAS) * 100 + '%';
-    const segundos = Effects.randomDuration(4, 10);
+    const segundos = Effects.randomBetween(4, 10);
     columna.style.animationDuration = segundos + 's';
     // Retraso negativo: cada columna empieza a mitad de su caída, y la pantalla no arranca vacía.
-    columna.style.animationDelay = -Effects.randomDelay(0, segundos) + 's';
+    columna.style.animationDelay = -Effects.randomBetween(0, segundos) + 's';
     fondo.appendChild(columna);
 }
 

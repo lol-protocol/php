@@ -22,6 +22,13 @@ final class Signos
         return $posicion === false ? null : $posicion;
     }
 
+    /** Como posicion(), pero un id que no es de ese tipo lanza una excepción. */
+    public static function exigirPosicion(string $tipo, string $id): int
+    {
+        return self::posicion($tipo, $id)
+            ?? throw new InvalidArgumentException(($tipo === 'chino' ? 'animal' : 'signo occidental') . " desconocido: '$id'");
+    }
+
     /** @return list<array<string, mixed>> */
     public static function occidentales(): array
     {
@@ -31,11 +38,6 @@ final class Signos
     /** @return array<string, mixed> */
     public static function signoOccidentalPorId(string $id): array
     {
-        foreach (self::occidentales() as $signo) {
-            if ($signo['id'] === $id) {
-                return $signo;
-            }
-        }
-        throw new InvalidArgumentException("signo occidental desconocido: '$id'");
+        return self::occidentales()[self::exigirPosicion('occidental', $id)];
     }
 }

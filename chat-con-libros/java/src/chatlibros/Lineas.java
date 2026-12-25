@@ -13,7 +13,26 @@ import java.util.regex.Pattern;
 public final class Lineas {
     private static final Pattern ESPACIOS_DE_LOS_LADOS = Pattern.compile("^[\\p{Z}\\p{Cc}]+|[\\p{Z}\\p{Cc}]+\\z");
 
+    /** Ideogramas, kana y signos de ancho completo: entre ellos no va espacio. */
+    private static final String ANCHOS = "\\x{3000}-\\x{30FF}\\x{3400}-\\x{9FFF}\\x{F900}-\\x{FAFF}\\x{FF00}-\\x{FF9F}\\x{20000}-\\x{3FFFF}";
+    private static final Pattern TERMINA_ANCHO = Pattern.compile("[" + ANCHOS + "][”’…—]*\\z");
+    private static final Pattern EMPIEZA_ANCHO = Pattern.compile("^[“‘…—]*[" + ANCHOS + "]");
+
     private Lineas() {
+    }
+
+    /** Varios trozos en uno, con un espacio entre ellos salvo en medio de un texto en chino o japonés (ver Lineas.php). */
+    public static String unir(List<String> trozos) {
+        StringBuilder unido = new StringBuilder();
+        String anterior = null;
+        for (String trozo : trozos) {
+            if (anterior != null && !(TERMINA_ANCHO.matcher(anterior).find() && EMPIEZA_ANCHO.matcher(trozo).find())) {
+                unido.append(' ');
+            }
+            unido.append(trozo);
+            anterior = trozo;
+        }
+        return unido.toString();
     }
 
     /** El texto sin los espacios de los lados, también los de Unicode, como «　» en chino y japonés (ver Lineas.php). */

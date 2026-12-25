@@ -19,7 +19,7 @@ Visor WebGL2 de 52 astros: 12 planetas (con 4 enanos), 21 lunas y 19 soles. Cada
 - `datos/estatico/nombres.json`: los nombres en 30 idiomas, de Wikidata (`herramientas/nombres-wikidata.js` los baja; `herramientas/nombres/limpiar.js` los limpia).
 - `herramientas/generar.js` (piezas en `herramientas/generar/`): genera `datos/generado/astros.js` y `datos/generado/nombres.js` (para el visor) y `datos/generado/caracteristicas.md`. No se editan a mano.
 - `js/nucleo/`: lógica pura probada en Node (cámara, caché LRU, ajustes, sombras de anillos, sentido de giro).
-- `js/texturas.js` (fachada) y `js/texturas/`: ruido, formas, relieve, color por tipo (`tipos.js`) y recorrido (`generar.js`).
+- `js/texturas.js` (fachada) y `js/texturas/`: ruido, color, formas, relieve, color por tipo (`tipos.js`) y recorrido (`generar.js`).
 - `js/visor.js` (entrada) y `js/visor/`: matrices, geometría, shaders, GPU, recursos, astros en GPU, pasos de dibujo, entrada y ficha.
 - `css/visor.css`, `pruebas/js/` (Node) y `pruebas/navegador/` (Chromium).
 

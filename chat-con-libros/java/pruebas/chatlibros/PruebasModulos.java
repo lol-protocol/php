@@ -9,6 +9,10 @@ final class PruebasModulos {
     private PruebasModulos() {
     }
 
+    private static String formato(String bytes) {
+        return Codificacion.formatoAjeno(bytes.getBytes(java.nio.charset.StandardCharsets.ISO_8859_1));
+    }
+
     static void modulos() {
         Idioma es = Idioma.cargar("es");
         Idioma zh = Idioma.cargar("zh");
@@ -29,12 +33,28 @@ final class PruebasModulos {
         comprobar("TextoPlano lee título, autor, capítulo y pasaje", libro.titulo().equals("Prueba") && libro.autor().equals("Ana")
                 && libro.pasajes().size() == 1 && libro.pasajes().get(0).capitulo().equals("Uno"));
 
+        Libro crudo = TextoPlano.leer("The Project Gutenberg eBook of X\n\nTitle: X\n\nAuthor: Ana\n\n*** START OF THE PROJECT GUTENBERG EBOOK X ***\n\nChapter 1\n\nThe clock stopped.\n\n*** END OF THE PROJECT GUTENBERG EBOOK X ***\n\nLicense.");
+        comprobar("TextoPlano lee un .txt de Gutenberg sin preparar sin su encabezado ni su licencia", crudo.titulo().equals("X") && crudo.autor().equals("Ana")
+                && crudo.pasajes().equals(List.of(new Pasaje("Chapter 1", "The clock stopped."))));
         List<Pasaje> aozora = TextoPlano.leer("漢字《かんじ》を、｜山田《やまだ》さん［＃７字下げ］が。\n\n他读《红楼梦》。\n\n坊《《ぼつ》ちやん").pasajes();
         comprobar("TextoPlano quita la furigana y las notas de Aozora Bunko, y deja los títulos chinos entre 《》",
                 aozora.get(0).texto().equals("漢字を、山田さんが。") && aozora.get(1).texto().equals("他读《红楼梦》。") && aozora.get(2).texto().equals("坊《《ぼつ》ちやん"));
+        Libro partida = TextoPlano.leer("Title: X\n\n*** START OF THE PROJECT GUTENBERG EBOOK A LONG\nTITLE ***\n\nCHAPTER I\n\nIt was dark.");
+        comprobar("TextoPlano quita entera una marca de Gutenberg partida en dos líneas",
+                partida.pasajes().equals(List.of(new Pasaje("CHAPTER I", "It was dark."))));
+        comprobar("Idioma.mensaje deja tal cual un título que dice «{autor}»",
+                es.mensaje("saludo", "titulo", "El {autor} $1 oculto", "autor", "Ana").contains("«El {autor} $1 oculto», de Ana"));
+        comprobar("Codificacion reconoce un PDF, un zip, un Office antiguo y un RTF, y no un texto",
+                "un PDF".equals(formato("%PDF-1.4")) && formato("PK\u0003\u0004x").startsWith("un zip") && formato("{\\rtf1").equals("un RTF")
+                        && formato("\u00D0\u00CF\u0011\u00E0").contains("Office") && formato("Título: X") == null && formato("") == null);
         Libro repetido = TextoPlano.leer("# Capítulo I\n\nUno.\n\n# Capítulo I\n\nDos.\n");
         comprobar("TextoPlano numera los capítulos repetidos, como PHP",
                 repetido.pasajes().get(0).capitulo().equals("Capítulo I") && repetido.pasajes().get(1).capitulo().equals("Capítulo I · 2"));
+
+        comprobar("Lineas.unir y «Idioma: en-GB», como en PHP",
+                Lineas.unir(List.of("uno", "dos")).equals("uno dos") && Lineas.unir(List.of("他来到了上", "海。", "“好。”", "他说")).equals("他来到了上海。“好。”他说")
+                        && Lineas.unir(List.of("他说 OK", "好")).equals("他说 OK 好") && Lineas.unir(List.of()).isEmpty()
+                        && TextoPlano.leer("Idioma: en-GB\n\nxyz abc").idioma().equals("en") && TextoPlano.leer("Idioma: pt_BR\n\nxyz abc").idioma().equals("pt"));
 
         PreparadorDeTerminos preparado = PreparadorDeTerminos.preparar(libro, List.of(new Pasaje("Capítulo 1: Faro", "El barco salió del puerto.")), es, AjustesDeBusqueda.largo(false));
         comprobar("PreparadorDeTerminos da los temas y suma el título del capítulo al índice si el ajuste lo pide",

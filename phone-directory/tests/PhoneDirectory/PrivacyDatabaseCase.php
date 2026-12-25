@@ -24,10 +24,7 @@ abstract class PrivacyDatabaseCase extends TestCase
     /** @return array{PhoneDirectoryPDODatabase, PhoneDirectoryPDODatabase, array<string, int>} [visitor, owner, ids] */
     protected function loaded(string $dsn, ?string $user, ?string $password): array
     {
-        self::emptyDatabase($dsn, $user, $password);
-
-        $owner = new PhoneDirectoryPDODatabase($dsn, $user, $password, Privacy::forOwner());
-        $owner->createTable();
+        $owner = self::freshPeopleDatabase($dsn, $user, $password);
 
         $ids = [];
         // The recent entry goes in first, so a lookup that takes "the first row" for a number finds the hidden one.

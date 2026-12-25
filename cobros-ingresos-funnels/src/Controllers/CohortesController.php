@@ -9,7 +9,7 @@ use App\Http\Descarga;
 use App\Consulta\FiltroDePeriodo;
 use App\Repositories\Funnel\FunnelRepository;
 use App\Repositories\Catalogos\MonedaRepository;
-use App\Repositories\Reportes\SegmentacionRepository;
+use App\Repositories\Reportes\LtvRepository;
 use App\Vista\View;
 
 final class CohortesController
@@ -22,7 +22,7 @@ final class CohortesController
         View::render('cohortes/conversion_y_ltv', $filtros + [
             'tasas' => MonedaRepository::estadoDeLasTasas(),
             'cohortes' => (new FunnelRepository())->cohortes($desde, $hasta),
-            'ltvPorCohorte' => (new SegmentacionRepository())->ltvPorCohorte(),
+            'ltvPorCohorte' => (new LtvRepository())->ltvPorCohorte(),
             'activePage' => 'cohortes',
             'titulo' => 'Cohortes de conversión',
         ]);

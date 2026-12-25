@@ -45,8 +45,8 @@
 Este archivo es la fachada: junta las consultas, que están en zodiaco_nucleo/, un módulo por tema.
 Hay un port a PHP en php/, con los mismos temas, que da las mismas respuestas (datos/vectores.json las fija).
 
-Las funciones devuelven los diccionarios de los datos tal cual (con nombres y descripciones en los
-30 idiomas) y lanzan excepción ante una entrada no válida. Solo usa la biblioteca estándar.
+Las funciones devuelven copias de los diccionarios de los datos (con nombres y descripciones en los
+30 idiomas), así que puedes modificarlas, y lanzan excepción ante una entrada no válida. Solo usa la biblioteca estándar.
 """
 from zodiaco_nucleo.arboles import SISTEMAS_DE_ARBOLES, arbol_celta, arbol_de_fecha, rasgos_de  # noqa: F401
 from zodiaco_nucleo.calendario import HORA_DE_CHINA, _dia_de, _dia_del_anio, _en_rango, _mes_dia  # noqa: F401
@@ -55,12 +55,12 @@ from zodiaco_nucleo.chino import (  # noqa: F401
 )
 from zodiaco_nucleo.compatibilidad import AFINIDADES, compatibilidad  # noqa: F401
 from zodiaco_nucleo.datos import (  # noqa: F401
-    ANIO_NUEVO, ARBOLES, DATOS, ESPIRITUS, NUMEROLOGIA, _copia, cargar_arboles, cargar_datos, cargar_espiritus,
-    cargar_numerologia, fechas_anio_nuevo, revision, version,
+    ANIO_NUEVO, ARBOLES, DATOS, ESPIRITUS, NUMEROLOGIA, _copia, _signos_de, cargar_arboles, cargar_datos,
+    cargar_espiritus, cargar_numerologia, fechas_anio_nuevo, revision, version,
 )
 from zodiaco_nucleo.espiritus import (  # noqa: F401
-    CHOROS, RANGOS, TIPOS_DE_ESPIRITU, angel_de_fecha, clave_de_nombre, cualidades_de, demonio_de_fecha,
-    espiritu_por_nombre, tramos_de_espiritus,
+    CHOROS, RANGOS, TIPOS_DE_ESPIRITU, _LISTAS, _coro_de, angel_de_fecha, clave_de_nombre, cualidades_de, demonio_de_fecha,
+    _nombres_de, espiritu_por_nombre, tramos_de_espiritus,
 )
 from zodiaco_nucleo.frases import _frase, mayuscula_inicial  # noqa: F401
 from zodiaco_nucleo.luna import longitud_de_la_luna, nakshatra_de_instante  # noqa: F401

@@ -1,22 +1,23 @@
 """Casos de los vectores."""
 import datetime
 import zodiaco
+from generar_exportar import publicos
 
 
-# Casos que tienen que fallar, para que cualquier port compruebe que también lanza excepción. «args» usa
-# fechas como texto AAAA-MM-DD; el tipo de error es el de Python (TypeError o ValueError) y en un port
-# basta con que lance cualquier excepción.
 def _consultas_por_nombre():
     """[consulta, tipo, número] de cada nombre y alias (tal cual, en mayúsculas y con los guiones como espacios), y de cuatro que no existen."""
     consultas = []
-    for tipo, lista in (("angel", "angeles"), ("demonio", "demonios")):
+    for tipo, lista in zodiaco._LISTAS.items():
         for e in zodiaco.cargar_espiritus()[lista]:
-            for nombre in [e["nombre"], *e.get("alias", [])]:
+            for nombre in zodiaco._nombres_de(e):
                 for consulta in dict.fromkeys([nombre, nombre.upper(), nombre.replace("-", " ")]):
                     consultas.append([consulta, tipo, e["numero"]])
     return consultas + [[c, None, None] for c in ("Nadie", "", "  ", "Jeliell")]
 
 
+# Casos que tienen que fallar, para que cualquier port compruebe que también lanza excepción. «args» usa
+# fechas como texto AAAA-MM-DD; el tipo de error es el de Python (TypeError o ValueError) y en un port
+# basta con que lance cualquier excepción.
 CASOS_DE_ERROR = (
     ("signo_occidental", ["1990-04-03", "marciano"]),
     ("cuspide", ["1990-04-03", "tropical", -1]),
@@ -84,11 +85,6 @@ INSTANTES = (
 )
 
 
-def _dias_del_anio_bisiesto():
-    inicio = datetime.date(2024, 1, 1)
-    return [inicio + datetime.timedelta(days=n) for n in range(366)]
-
-
 def _claves_de_arboles():
     """[(sistema, clave)] de los 13 meses celtas, los 21 árboles del horóscopo y los 27 nakshatras."""
     arb = zodiaco.cargar_arboles()
@@ -96,5 +92,4 @@ def _claves_de_arboles():
             + [("nakshatra", n["id"]) for n in arb["nakshatras"]])
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = publicos(globals())

@@ -34,40 +34,30 @@ Cli::sinUrls([$entrada]);
 $origen = Cli::abrirLectura($entrada);
 
 $temporal = $enSitio ? $entrada . '.purga-' . getmypid() . '.tmp' : null;
-$destino = $temporal !== null ? fopen($temporal, 'wb') : STDOUT;
+$destino = $temporal !== null ? @fopen($temporal, 'wb') : STDOUT;
 if ($destino === false) {
     fwrite(STDERR, "No se pudo escribir $temporal\n");
     exit(1);
 }
 
-$leidas = 0;
-$quitadas = 0;
-$parientes = 0;
-$ilegibles = 0;
-while (($linea = fgets($origen)) !== false) {
-    $linea = rtrim($linea, "\r\n");
-    if ($linea === '') {
-        continue;
+try {
+    $c = Purga::flujo($origen, $destino, $exclusiones);
+    fclose($origen);
+    if ($temporal !== null) {
+        // El archivo nuevo conserva los permisos del original, y solo lo reemplaza si se escribió completo.
+        fclose($destino);
+        @chmod($temporal, fileperms($entrada) & 0777);
+        if (!rename($temporal, $entrada)) {
+            throw new RuntimeException("No se pudo reemplazar $entrada");
+        }
     }
-    $leidas++;
-    $r = Purga::linea($linea, $exclusiones);
-    $ilegibles += $r['ilegible'] ? 1 : 0;
-    $parientes += $r['parientes'];
-    if ($r['linea'] === null) {
-        $quitadas++;
-        continue;
-    }
-    fwrite($destino, $r['linea'] . "\n");
-}
-fclose($origen);
-if ($temporal !== null) {
-    fclose($destino);
-    if (!rename($temporal, $entrada)) {
+} catch (RuntimeException $e) {
+    if ($temporal !== null) {
         @unlink($temporal);
-        fwrite(STDERR, "No se pudo reemplazar $entrada\n");
-        exit(1);
     }
+    fwrite(STDERR, $e->getMessage() . ($temporal !== null ? ": $entrada queda como estaba" : '') . "\n");
+    exit(1);
 }
 
-fwrite(STDERR, "$leidas líneas, $quitadas personas quitadas, $parientes parientes quitados" . ($ilegibles > 0 ? ", $ilegibles líneas ilegibles conservadas sin revisar" : '') . "\n");
-exit($ilegibles > 0 ? 1 : 0);
+fwrite(STDERR, "{$c['leidas']} líneas, {$c['quitadas']} personas quitadas, {$c['parientes']} parientes quitados" . ($c['ilegibles'] > 0 ? ", {$c['ilegibles']} líneas ilegibles conservadas sin revisar" : '') . "\n");
+exit($c['ilegibles'] > 0 ? 1 : 0);

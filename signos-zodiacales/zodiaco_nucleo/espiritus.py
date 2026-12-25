@@ -2,11 +2,11 @@
 import re
 import unicodedata
 
-from .calendario import _es_entero
-from .datos import _copia, _posicion_de, cargar_datos, cargar_espiritus
+from .datos import _copia, _exigir_posicion, cargar_datos, cargar_espiritus
 from .frases import _frase_de
 from .occidental import _signo_occidental, _signo_occidental_por_id
 from .tramos import _largos_de_tramos, _tramo_que_contiene, _tramos_del_signo
+from .validacion import _exigir_entero, _exigir_uno_de
 
 # Cada uno se atribuye a un tramo de 5° del zodiaco tropical: seis por signo, desde Aries. Aquí cada signo se
 # parte en seis tramos de fechas casi iguales (los primeros se llevan el día que sobre en los signos de 31 o 32
@@ -16,6 +16,9 @@ from .tramos import _largos_de_tramos, _tramo_que_contiene, _tramos_del_signo
 CHOROS = ("serafines", "querubines", "tronos", "dominaciones", "virtudes", "potestades", "principados",
           "arcangeles", "angeles")
 TIPOS_DE_ESPIRITU = ("angel", "demonio")
+
+# La lista de espiritus.json donde está cada tipo.
+_LISTAS = {"angel": "angeles", "demonio": "demonios"}
 RANGOS = ("rey", "duque", "principe", "marques", "conde", "presidente", "caballero")
 
 
@@ -27,10 +30,15 @@ def tramos_de_espiritus(id_signo, anio=None, datos=None):
     parámetro `anio` está @deprecated desde 1.3.1: antes elegía el año de las fechas y ahora no cambia nada (se
     sigue comprobando que sea un entero, para no romper quien lo pasaba).
     """
-    if anio is not None and not _es_entero(anio):
-        raise TypeError(f"anio debe ser int, no {type(anio).__name__}")
+    if anio is not None:
+        _exigir_entero("anio", anio)
     datos = datos or cargar_datos()
     return _tramos_del_signo(_signo_occidental_por_id(id_signo, datos), "tropical", _largos_de_tramos)
+
+
+def _coro_de(numero):
+    """El coro del ángel de un número (1 a 72): van de ocho en ocho."""
+    return CHOROS[(numero - 1) // 8]
 
 
 def _espiritu_de_fecha(fecha, datos):
@@ -38,7 +46,7 @@ def _espiritu_de_fecha(fecha, datos):
     signo = _signo_occidental(fecha, "tropical", datos)
     tramos = _tramos_del_signo(signo, "tropical", _largos_de_tramos)
     k = _tramo_que_contiene(fecha, tramos)
-    return _posicion_de(signo["id"], "occidental", datos) * 6 + k + 1, signo, tramos[k]
+    return _exigir_posicion(signo["id"], "occidental", datos) * 6 + k + 1, signo, tramos[k]
 
 
 def angel_de_fecha(fecha, datos=None):
@@ -51,7 +59,7 @@ def angel_de_fecha(fecha, datos=None):
     datos = datos or cargar_datos()
     numero, signo, tramo = _espiritu_de_fecha(fecha, datos)
     return _copia({"angel": cargar_espiritus()["angeles"][numero - 1], "signo": signo,
-                   "coro": CHOROS[(numero - 1) // 8], "tramo": tramo})
+                   "coro": _coro_de(numero), "tramo": tramo})
 
 
 def demonio_de_fecha(fecha, datos=None):
@@ -72,6 +80,11 @@ def clave_de_nombre(nombre):
     return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", nombre.lower()).encode("ascii", "ignore").decode())
 
 
+def _nombres_de(entrada):
+    """El nombre de un ángel o demonio y sus grafías alternativas, en una lista."""
+    return [entrada["nombre"], *entrada.get("alias", [])]
+
+
 def espiritu_por_nombre(nombre):
     """El ángel o el demonio que lleva ese nombre o una de sus grafías alternativas, o None si ninguno.
 
@@ -82,9 +95,9 @@ def espiritu_por_nombre(nombre):
     clave = clave_de_nombre(nombre)
     if clave:
         datos = cargar_espiritus()
-        for tipo, lista in (("angel", datos["angeles"]), ("demonio", datos["demonios"])):
-            for entrada in lista:
-                if clave in (clave_de_nombre(n) for n in [entrada["nombre"], *entrada.get("alias", [])]):
+        for tipo, lista in _LISTAS.items():
+            for entrada in datos[lista]:
+                if clave in (clave_de_nombre(n) for n in _nombres_de(entrada)):
                     return _copia({"tipo": tipo, "entrada": entrada})
     return None
 
@@ -95,11 +108,9 @@ def cualidades_de(tipo, numero, idioma):
     tipo es "angel" o "demonio"; numero, de 1 a 72. Las cualidades salen del glosario de espiritus.json, así
     que cada una se dice igual en todas las fichas.
     """
-    if tipo not in TIPOS_DE_ESPIRITU:
-        raise ValueError(f"tipo debe ser uno de {TIPOS_DE_ESPIRITU}, no {tipo!r}")
-    if not _es_entero(numero):
-        raise TypeError(f"numero debe ser int, no {type(numero).__name__}")
+    _exigir_uno_de("tipo", tipo, TIPOS_DE_ESPIRITU)
+    _exigir_entero("numero", numero)
     if not 1 <= numero <= 72:
         raise ValueError(f"numero debe estar entre 1 y 72, no {numero}")
     esp = cargar_espiritus()
-    return _frase_de(esp["angeles" if tipo == "angel" else "demonios"], "numero", numero, idioma, [esp["cualidades"]], esp["terminos"], tipo)
+    return _frase_de(esp[_LISTAS[tipo]], "numero", numero, idioma, [esp["cualidades"]], esp["terminos"], tipo)

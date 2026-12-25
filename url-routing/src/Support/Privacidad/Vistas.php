@@ -11,7 +11,7 @@ namespace App\Support\Privacidad;
  * Only the owner (see AccessPolicy) sees everything. For anyone else:
  *  - personas() hides a hidden persona's name, sex, surname group and who
  *    contributed it (the name reads NOMBRE_OCULTO if she may be alive,
- *    NOMBRE_PRIVADO if she is only private), but keeps its id and its
+ *    NOMBRE_PRIVADO for any other cause), but keeps its id and its
  *    parents' ids so family trees keep their shape;
  *  - a hidden persona is also left out of everything that is derived from
  *    names or events and could be searched, sorted or counted: the search,
@@ -23,6 +23,10 @@ namespace App\Support\Privacidad;
  *    birth or death is still hers to state, but not the day or the place, which
  *    would point at the living person who was there. Lists of births by place
  *    leave it out altogether, since the place is what they list.
+ *
+ * A persona is private when she is in at least one colección and in none that is public (colecciones.publica):
+ * a private tree hides its collection, and this hides the people only it holds, or anyone with a persona's id
+ * could read what it was meant to keep. A persona in no colección at all is not private.
  *
  * The methods return SQL table expressions that REPLACE the tables, so a query
  * cannot forget to hide something: it only ever sees the hidden version. For
@@ -47,6 +51,7 @@ trait Vistas
         }
 
         $viva = $this->sqlViva('q');
+        $reciente = $this->sqlReciente('q');
         $privada = $this->sqlPrivada('q');
         $retirada = self::sqlRetirada('q');
         $excluida = self::sqlExcluida('q');
@@ -61,7 +66,7 @@ trait Vistas
                 CASE WHEN b.oculta THEN NULL ELSE b.aportado_por END AS aportado_por,
                 CASE WHEN b.oculta THEN NULL ELSE b.creado_en END AS creado_en,
                 b.oculta
-           FROM (SELECT x.*, (x.viva_presunta OR x.privada OR x.retirada OR x.excluida) AS oculta
-                   FROM (SELECT q.*, {$viva} AS viva_presunta, {$privada} AS privada, {$retirada} AS retirada, {$excluida} AS excluida FROM personas q) x) b)";
+           FROM (SELECT x.*, (x.viva_presunta OR x.reciente OR x.privada OR x.retirada OR x.excluida) AS oculta
+                   FROM (SELECT q.*, {$viva} AS viva_presunta, {$reciente} AS reciente, {$privada} AS privada, {$retirada} AS retirada, {$excluida} AS excluida FROM personas q) x) b)";
     }
 }

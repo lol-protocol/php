@@ -1,5 +1,4 @@
-// Alternadores de pausa/reanudación: AnimationToggle y sus tres variantes (secuencias repetidas, emisores de
-// partículas, ciclos de AnimationManager). Todas comparten el mismo botón y el mismo estado isAnimating; lo que
+// Alternadores de pausa/reanudación: AnimationToggle, la base. Sus tres variantes (toggle-variants.js) comparten el mismo botón y el mismo estado isAnimating; lo que
 // cambia es qué más hay que detener o arrancar además del CSS.
 
 class AnimationToggle {
@@ -19,7 +18,11 @@ class AnimationToggle {
     // No usa pause(): congelaría las entradas en su primer cuadro, y las que empiezan invisibles no se verían.
     _startStill() {
         this.isAnimating = false;
-        if (this.button) this.button.textContent = 'Reanudar';
+        this._setLabel('Reanudar');
+    }
+
+    _setLabel(text) {
+        if (this.button) this.button.textContent = text;
     }
 
     toggle() {
@@ -37,7 +40,7 @@ class AnimationToggle {
         // El selector no alcanza a ::before/::after ni a los elementos creados después: los congela esta clase.
         document.body.classList.add('animations-paused');
         this.isAnimating = false;
-        if (this.button) this.button.textContent = 'Reanudar';
+        this._setLabel('Reanudar');
     }
 
     resume() {
@@ -47,101 +50,6 @@ class AnimationToggle {
         document.body.classList.remove('animations-paused');
         document.documentElement.classList.add('motion-requested');
         this.isAnimating = true;
-        if (this.button) this.button.textContent = 'Pausar/Reanudar';
-    }
-}
-
-// Sequence-based toggle for repeated callbacks
-class SequenceToggle extends AnimationToggle {
-    constructor(callback, delay = 4000) {
-        super();
-        this.callback = callback;
-        this.delay = delay;
-        this.timeoutId = null;
-    }
-
-    // toggle() es el de AnimationToggle: llama a pause() o a resume() de esta clase, que ya detienen o
-    // reanudan la secuencia. Antes también la reanudaba aquí, y el callback corría dos veces.
-    pause() {
-        super.pause();
-        this._clearTimeout();
-    }
-
-    resume() {
-        super.resume();
-        this.scheduleNext();
-    }
-
-    _clearTimeout() {
-        if (this.timeoutId) {
-            clearTimeout(this.timeoutId);
-            this.timeoutId = null;
-        }
-    }
-
-    scheduleNext() {
-        this._clearTimeout();
-        this.callback();
-        if (this.isAnimating) {
-            this.timeoutId = setTimeout(() => this.scheduleNext(), this.delay);
-        }
-    }
-}
-
-// Particle emitter for spawning/destroying elements on interval
-class ParticleEmitterToggle extends AnimationToggle {
-    constructor(emitFn, emitInterval) {
-        super();
-        this.emitFn = emitFn;
-        this.emitInterval = emitInterval;
-        this.emitterIntervalId = null;
-    }
-
-    // toggle() es el de AnimationToggle: pause() y resume() de esta clase ya detienen o arrancan el emisor.
-    pause() {
-        super.pause();
-        this._stopEmitting();
-    }
-
-    resume() {
-        super.resume();
-        this.startEmitting();
-    }
-
-    _stopEmitting() {
-        if (this.emitterIntervalId) {
-            clearInterval(this.emitterIntervalId);
-            this.emitterIntervalId = null;
-        }
-    }
-
-    startEmitting() {
-        this._stopEmitting();
-        if (!this.isAnimating) return;
-        this.emitterIntervalId = setInterval(() => {
-            if (this.isAnimating) this.emitFn();
-        }, this.emitInterval);
-    }
-}
-
-// Toggle for pages driven by an AnimationManager (physics objects)
-class ManagerToggle extends AnimationToggle {
-    constructor(manager) {
-        super();
-        this.manager = manager;
-        if (!this.isAnimating) {
-            manager.pause();
-            manager.objects.forEach(obj => obj.render?.());  // quietos, pero cada uno en su sitio
-        }
-    }
-
-    pause() {
-        super.pause();
-        this.manager.pause();
-    }
-
-    resume() {
-        super.resume();
-        this.manager.resume();
+        this._setLabel('Pausar/Reanudar');
     }
 }

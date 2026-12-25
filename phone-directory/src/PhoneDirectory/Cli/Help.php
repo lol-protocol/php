@@ -49,8 +49,9 @@ final class Help
 
         deceased:
           Marca que la persona de una entrada murió, para que un visitante pueda verla aunque su guía sea
-          reciente (hoy se ocultan las de 92 años o menos). Una marca equivocada publica la dirección y el
-          teléfono de alguien vivo, así que exige el comprobante y no se puede hacer desde la vista pública.
+          reciente (hoy se ocultan las de 92 años o menos), si murió hace más de 50 años; si no, sigue oculta.
+          Una marca equivocada publica la dirección y el teléfono de alguien vivo, así que exige el
+          comprobante y no se puede hacer desde la vista pública.
           --year=<AAAA>        Año de la defunción (no antes de un año antes de la guía, ni en el futuro)
           --evidence=<texto>   Dónde consta: una esquela, un acta de defunción, el libro de familia (máx. 1000)
           --clear              Quita la marca: la entrada vuelve a seguir el año de su guía
@@ -70,7 +71,7 @@ final class Help
           phonedir search --name=garcia --dsn=sqlite:madrid.sqlite
           phonedir search --surname-sound=valdez --language=es --dsn=sqlite:madrid.sqlite
           phonedir link --sources=es_1930_madrid,es_1975_national --dsn=sqlite:madrid.sqlite
-          phonedir deceased 42 --year=1988 --evidence="Esquela, La Vanguardia, 12/03/1988" --dsn=sqlite:madrid.sqlite
+          phonedir deceased 42 --year=1975 --evidence="Esquela, La Vanguardia, 12/03/1975" --dsn=sqlite:madrid.sqlite
           phonedir publishable 7 --evidence="Razón social: Farmacia Rosa, S.L. (Registro Mercantil de Madrid)" --dsn=sqlite:madrid.sqlite
 
         TXT;

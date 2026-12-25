@@ -58,7 +58,7 @@ final class Modernizador
     private static function tabla(array $tablas, string $nombre, string $rutaTablas): array
     {
         $tabla = $tablas[$nombre] ?? [];
-        if (!is_array($tabla) || array_filter($tabla, 'is_string') !== $tabla) {
+        if (!is_array($tabla) || array_filter($tabla, 'is_string') !== $tabla || ($tabla !== [] && array_is_list($tabla))) {
             throw new \RuntimeException("«{$nombre}» debe ser una lista de palabra → palabra en " . basename($rutaTablas));
         }
         return $tabla;
@@ -101,7 +101,7 @@ final class Modernizador
     public function modernizar(string $texto): string
     {
         foreach ($this->frases as $vieja => $nueva) {
-            $texto = self::reemplazarPalabra($texto, $vieja, $nueva);
+            $texto = self::reemplazarPalabra($texto, (string) $vieja, $nueva);
         }
         return preg_replace_callback('/\b\p{L}+\b/u', function (array $m): string {
             $min = mb_strtolower($m[0]);

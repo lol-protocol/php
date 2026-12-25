@@ -8,7 +8,8 @@ Un módulo para parsear guías telefónicas históricas en varios idiomas, extra
 > [Privacidad: personas que podrían estar vivas](#privacidad-personas-que-podrían-estar-vivas));
 > para leer todo lo que hay guardado hay que pedirlo (`Privacy::forOwner()`).
 > Una persona de la que se sabe que murió se puede marcar entrada por entrada
-> (`markDeceased()`, con su comprobante) y entonces sí se muestra.
+> (`markDeceased()`, con su comprobante) y entonces sí se muestra, si murió hace
+> más de 50 años.
 > El criterio general está en [`../PRIVACIDAD-Y-HONRA.md`](../PRIVACIDAD-Y-HONRA.md).
 
 ## Características
@@ -255,18 +256,19 @@ php bin/phonedir publishable 7 --clear --dsn=sqlite:madrid.sqlite
 
 #### Una persona que murió
 
-Si se sabe que la persona de una entrada murió, ya no es alguien que «podría estar viva» y un visitante puede ver su entrada aunque la guía sea reciente. Se marca entrada por entrada, y **una marca equivocada publica la dirección y el teléfono de alguien que vive**, así que la base pide lo que otra persona necesita para comprobarla:
+Si se sabe que la persona de una entrada murió, ya no es alguien que «podría estar viva» y un visitante puede ver su entrada aunque la guía sea reciente, **si murió hace más de 50 años** (`Privacy::YEARS_SINCE_DEATH`, el mismo plazo que `url-routing/`; la ley no fija ninguno). Se marca entrada por entrada, y **una marca equivocada publica la dirección y el teléfono de alguien que vive**, así que la base pide lo que otra persona necesita para comprobarla:
 
 ```php
 $propietario = new PhoneDirectoryPDODatabase($dsn, privacy: Privacy::forOwner());
 
-$propietario->markDeceased($id, 1988, 'Esquela, La Vanguardia, 12/03/1988');   // año y comprobante
+$propietario->markDeceased($id, 1975, 'Esquela, La Vanguardia, 12/03/1975');   // año y comprobante
 $propietario->getDeceasedEvidence($id);                                         // solo el propietario lo lee
 $propietario->clearDeceased($id);                                               // la entrada vuelve a seguir el año de su guía
 ```
 
 - **Solo con la vista del propietario.** Una base abierta para visitantes (también la que se abre sin decir nada) lanza `LogicException` al marcar, quitar la marca o leer el comprobante.
 - **El comprobante es obligatorio** (hasta 1000 caracteres: dónde consta, no el documento) y **el año tiene que ser verosímil**: entre 1800 y el año en curso, y no más de un año antes de la guía de la entrada (una defunción anterior sería otra persona con el mismo nombre). Si no, `InvalidArgumentException` y no queda ninguna marca.
+- **Una muerte reciente oculta la entrada**, también la de una guía antigua que sin la marca se vería. Como solo se guarda el año, se cuentan años completos: en 2026 se ve a quien murió hasta 1975, y a quien murió en 1976, desde el 1 de enero de 2027. La marca se puede anotar igual; `phonedir deceased` avisa de que todavía no se ve.
 - **El comprobante no forma parte de la entrada**: puede nombrar a parientes. El visitante ve solo el año (`getDeceasedYear()`, y `deceasedYear` en `toArray()`).
 - **`update()` no toca la marca, e `insert()` no guarda una que traiga la entrada** (`withDeceasedYear()` solo sirve para razonar en memoria): la única forma de registrar una defunción es `markDeceased()`, con su comprobante.
 - **También levanta el límite del enlazador**: las ediciones de una persona que murió se pueden enlazar, porque no arman el perfil de alguien vivo.
@@ -274,11 +276,11 @@ $propietario->clearDeceased($id);                                               
 
 ```bash
 php bin/phonedir search --name=garcia --dsn=sqlite:madrid.sqlite            # [persona #42] García Ruiz, José | …
-php bin/phonedir deceased 42 --year=1988 --evidence="Esquela, La Vanguardia, 12/03/1988" --dsn=sqlite:madrid.sqlite
+php bin/phonedir deceased 42 --year=1975 --evidence="Esquela, La Vanguardia, 12/03/1975" --dsn=sqlite:madrid.sqlite
 php bin/phonedir deceased 42 --clear --dsn=sqlite:madrid.sqlite
 ```
 
-Qué ve entonces un visitante: nombre, dirección y teléfono de esa persona, con `† 1988`. **Lo que la marca no hace:** no muestra la entrada mientras otra que pueda estar viva (un pariente) tenga el mismo teléfono o la misma dirección, porque la guía de una persona recién fallecida puede ser la de una familia viva. Se muestra cuando esa otra también está marcada o cuando su guía es lo bastante antigua. Cuenta como «puede estar viva» cualquier entrada sin marca que no esté en una guía del catálogo lo bastante antigua (incluidas las de un id fuera del catálogo): se oculta de más, nunca de menos. No mira si comparten apellido, solo teléfono o dirección exacta; una entrada de una guía antigua nunca depende de esto. El propietario lo ve todo.
+Qué ve entonces un visitante: nombre, dirección y teléfono de esa persona, con `† 1975`. **Lo que la marca no hace:** no muestra la entrada mientras otra que pueda estar viva (un pariente) tenga el mismo teléfono o la misma dirección, porque la guía de una persona recién fallecida puede ser la de una familia viva. Se muestra cuando esa otra también está marcada o cuando su guía es lo bastante antigua. Cuenta como «puede estar viva» cualquier entrada sin marca que no esté en una guía del catálogo lo bastante antigua (incluidas las de un id fuera del catálogo): se oculta de más, nunca de menos. No mira si comparten apellido, solo teléfono o dirección exacta; una entrada de una guía antigua nunca depende de esto. El propietario lo ve todo.
 
 Límites, a propósito:
 

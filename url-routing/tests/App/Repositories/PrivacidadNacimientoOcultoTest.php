@@ -26,7 +26,7 @@ final class PrivacidadNacimientoOcultoTest extends PruebaDeNacimientoOculto
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
         $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479300, 'Abuela', 'Fallecida'), (6128479301, 'Hija', 'Declarante')");
         $this->suceso($db, 412999300, 'nacimiento', '1940-01-01', [6128479300]);
-        $this->suceso($db, 412999301, 'defuncion', '2020-06-01', [6128479300]);
+        $this->suceso($db, 412999301, 'defuncion', '1975-06-01', [6128479300]);
         $this->suceso($db, 412999302, 'nacimiento', '1970-05-05', [6128479301]);
         $this->participa($db, 412999301, 6128479301, 'declarante');
         $repo = new PersonaRepository($db, self::publica());
@@ -50,11 +50,11 @@ final class PrivacidadNacimientoOcultoTest extends PruebaDeNacimientoOculto
         $this->participa($db, 412000012, self::ANTONIO, 'declarante'); // he registered his father José's death (1941)
         $repo = new PersonaRepository($db, self::publica());
 
-        $this->assertSame('1977-01-18', $repo->find(self::ANTONIO)['defuncion']);
+        $this->assertSame('1971-01-18', $repo->find(self::ANTONIO)['defuncion']);
         $this->assertSame('1941-10-05', $repo->find(self::JOSE)['defuncion']);
 
         $exportada = array_column((new ColeccionRepository($db, self::publica()))->personasParaExportar(1048293), null, 'id');
-        $this->assertSame('1977-01-18', $exportada[self::ANTONIO]['defuncion'], 'the GEDCOM export reads it the same way');
+        $this->assertSame('1971-01-18', $exportada[self::ANTONIO]['defuncion'], 'the GEDCOM export reads it the same way');
     }
 
     /** A parent is not born where her child was: the places list the persona an event is about. */

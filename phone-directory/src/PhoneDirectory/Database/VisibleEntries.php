@@ -63,7 +63,7 @@ trait VisibleEntries
     /**
      * The entries matching $where that this reader may see. For a visitor, the rows that cannot be shown
      * whatever their content (a catalog directory that is too recent, or no directory at all, and no death
-     * recorded) are left out in SQL; Privacy::filter() then decides the rest, such as an id outside the catalog.
+     * recorded; or a death that is too recent) are left out in SQL; Privacy::filter() then decides the rest, such as an id outside the catalog.
      * With $limit it is one page of that, counted over what the reader may see.
      *
      * @param SqlParams $params
@@ -75,7 +75,9 @@ trait VisibleEntries
             $hidden = self::placeholders('hidden', $this->privacy->hiddenCatalogDirectories(), $params);
             $notHidden = $hidden === '' ? '' : " AND source_directory_id NOT IN ({$hidden})";
             $living = $this->livingRelativeExists($params);
-            $where = "({$where}) AND ((deceased_year IS NOT NULL AND NOT {$living}) OR (source_directory_id IS NOT NULL{$notHidden}))";
+            $params[':shownDeath'] = $this->privacy->latestShownDeathYear();
+            $where = "({$where}) AND (deceased_year IS NULL OR deceased_year <= :shownDeath)"
+                . " AND ((deceased_year IS NOT NULL AND NOT {$living}) OR (source_directory_id IS NOT NULL{$notHidden}))";
         }
 
         return $this->fetchPage($where, $params, $orderBy, $limit, $offset, $this->privacy->hidesLiving(), fn(array $rows) => $this->shown($rows));

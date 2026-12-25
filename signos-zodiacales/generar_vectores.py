@@ -4,12 +4,9 @@ import hashlib
 import json
 import zodiaco
 from generar_constantes import IDIOMAS
-from generar_vectores_casos import CASOS_DE_ERROR, FECHAS_NUMEROLOGICAS, INSTANTES, INSTANTES_LUNARES, MUESTRA_DE_CUALIDADES, _claves_de_arboles, _consultas_por_nombre, _dias_del_anio_bisiesto
-
-
-def _signos_de(datos, tipo):
-    """Los signos de un tipo («occidental» o «chino») en el orden de los datos."""
-    return [s for s in datos["signos"] if s["tipo"] == tipo]
+from generar_exportar import publicos
+from generar_validar_base import _dias_del_anio
+from generar_vectores_casos import CASOS_DE_ERROR, FECHAS_NUMEROLOGICAS, INSTANTES, INSTANTES_LUNARES, MUESTRA_DE_CUALIDADES, _claves_de_arboles, _consultas_por_nombre
 
 
 def _compacto(valor):
@@ -24,16 +21,6 @@ def vectores_de(datos):
     mismo. Lo genera esta función con zodiaco.py, así que Python manda y --comprobar avisa si cambia.
     """
     return _formatear(_armar_cuerpo(datos))
-
-
-def _huella(frases):
-    """La huella SHA-256 de unas frases, una por línea: comprueba todas sin guardarlas."""
-    return hashlib.sha256("\n".join(frases).encode("utf-8")).hexdigest()
-
-
-def _todos_los_espiritus():
-    """Los 144 pares (tipo, número) de los ángeles y los demonios."""
-    return [(t, n) for t in zodiaco.TIPOS_DE_ESPIRITU for n in range(1, 73)]
 
 
 def _animal_chino_de_cada_anio(datos):
@@ -63,7 +50,7 @@ def _compatibilidades(datos):
     """Cada par de signos del mismo zodiaco (occidental y chino), en el orden de los datos."""
     filas = []
     for tipo in ("occidental", "chino"):
-        del_tipo = [s["id"] for s in _signos_de(datos, tipo)]
+        del_tipo = [s["id"] for s in zodiaco._signos_de(tipo, datos)]
         for a in del_tipo:
             for b in del_tipo:
                 c = zodiaco.compatibilidad(a, b, datos)
@@ -71,94 +58,123 @@ def _compatibilidades(datos):
     return filas
 
 
+def _mes_dia(dia):
+    return dia.strftime("%m-%d")
+
+
+def _ids(signos):
+    return None if signos is None else [s["id"] for s in signos]
+
+
+def _decanato_de(dia, sistema, datos):
+    d = zodiaco.decanato(dia, sistema, datos)
+    return [_mes_dia(dia), d["signo"]["id"], d["numero"], d["regente"], d["signo_regente"]["id"]]
+
+
 def _espiritu_de(dia, datos):
     """El ángel (número, id y coro), su tramo y el demonio de un día."""
     a, x = zodiaco.angel_de_fecha(dia, datos), zodiaco.demonio_de_fecha(dia, datos)
-    return [dia.strftime("%m-%d"), a["angel"]["numero"], a["angel"]["id"], a["coro"], x["demonio"]["id"], a["tramo"]]
+    return [_mes_dia(dia), a["angel"]["numero"], a["angel"]["id"], a["coro"], x["demonio"]["id"], a["tramo"]]
 
 
-def _armar_cuerpo(datos):
-    """Los vectores como un dict, antes de darles forma de texto."""
-    dias = _dias_del_anio_bisiesto()
-    claves = _claves_de_arboles()
-    ids = lambda signos: None if signos is None else [s["id"] for s in signos]
+def _arbol_celta_de(dia):
+    celta = zodiaco.arbol_celta(dia)
+    return [_mes_dia(dia), celta and [celta["mes"]["id"], celta["arbol"]["id"]]]
+
+
+def _arbol_de(dia):
+    h = zodiaco.arbol_de_fecha(dia)
+    return [_mes_dia(dia), h["arbol"]["id"], h["tramo"]]
+
+
+def _nakshatra_de(instante):
+    n = zodiaco.nakshatra_de_instante(datetime.datetime.fromisoformat(instante))
+    return [instante, n["nakshatra"]["numero"], round(n["longitud_sideral"], 6)]
+
+
+def _frases(consulta, claves, muestra):
+    """Las frases de `consulta(*clave, idioma)`: todas en español y la muestra en los demás."""
+    return {c: [[*k, consulta(*k, c)] for k in (claves if c == "es" else muestra)] for c in IDIOMAS}
+
+
+def _huellas(consulta, claves):
+    """La huella SHA-256 de las frases de todas las claves, una por línea, en cada idioma: las comprueba todas sin guardarlas."""
+    return {c: hashlib.sha256("\n".join(consulta(*k, c) for k in claves).encode("utf-8")).hexdigest() for c in IDIOMAS}
+
+
+def _vectores_de_signos(datos, dias):
+    occidentales, chinos = (zodiaco._signos_de(tipo, datos) for tipo in ("occidental", "chino"))
     return {
         "version": datos["version"],
         "signo_occidental": {
-            sistema: [[d.strftime("%m-%d"), zodiaco.signo_occidental(d, sistema, datos)["id"]] for d in dias]
-            for sistema in zodiaco.SISTEMAS
+            sistema: [[_mes_dia(d), zodiaco.signo_occidental(d, sistema, datos)["id"]] for d in dias] for sistema in zodiaco.SISTEMAS
         },
-        "cuspide": [[d.strftime("%m-%d"), ids(zodiaco.cuspide(d, "tropical", 1, datos))] for d in dias],
+        "cuspide": [[_mes_dia(d), _ids(zodiaco.cuspide(d, "tropical", 1, datos))] for d in dias],
         "animal_chino": _animal_chino_de_cada_anio(datos),
         "animal_chino_de_fecha": _animal_chino_en_los_cambios_de_anio(datos),
         "animal_chino_de_instante": _animal_chino_de_instantes(datos),
         "nombre_del_anio": {c: [zodiaco.nombre_del_anio(a, c, datos) for a in range(2020, 2036)] for c in IDIOMAS},
         "compatibilidad": _compatibilidades(datos),
-        "decanato": {
-            sistema: [
-                [d.strftime("%m-%d"), x["signo"]["id"], x["numero"], x["regente"], x["signo_regente"]["id"]]
-                for d in dias for x in [zodiaco.decanato(d, sistema, datos)]
-            ]
-            for sistema in zodiaco.SISTEMAS
-        },
-        "regentes_de_decanatos": {
-            s["id"]: zodiaco.regentes_de_decanatos(s["id"], datos) for s in _signos_de(datos, "occidental")
-        },
+        "decanato": {sistema: [_decanato_de(d, sistema, datos) for d in dias] for sistema in zodiaco.SISTEMAS},
+        "regentes_de_decanatos": {s["id"]: zodiaco.regentes_de_decanatos(s["id"], datos) for s in occidentales},
         "tramos_de_decanatos": {
-            sistema: {s["id"]: zodiaco.tramos_de_decanatos(s, sistema) for s in _signos_de(datos, "occidental")}
-            for sistema in zodiaco.SISTEMAS
+            sistema: {s["id"]: zodiaco.tramos_de_decanatos(s, sistema) for s in occidentales} for sistema in zodiaco.SISTEMAS
         },
-        "anios_del_animal": {
-            s["id"]: zodiaco.anios_del_animal(s["id"], 1900, 2099, datos) for s in _signos_de(datos, "chino")
-        },
+        "anios_del_animal": {s["id"]: zodiaco.anios_del_animal(s["id"], 1900, 2099, datos) for s in chinos},
         "revision": {c: datos["revision"][c] for c in IDIOMAS},
+    }
+
+
+def _vectores_de_espiritus(datos, dias):
+    los_144 = [(t, n) for t in zodiaco.TIPOS_DE_ESPIRITU for n in range(1, 73)]
+    return {
         "espiritu_de_fecha": [_espiritu_de(d, datos) for d in dias],
         "tramos_de_espiritus": {
-            s["id"]: zodiaco.tramos_de_espiritus(s["id"], datos=datos) for s in _signos_de(datos, "occidental")
+            s["id"]: zodiaco.tramos_de_espiritus(s["id"], datos=datos) for s in zodiaco._signos_de("occidental", datos)
         },
-        "cualidades_de": {
-            codigo: [[t, n, zodiaco.cualidades_de(t, n, codigo)]
-                     for t, n in (MUESTRA_DE_CUALIDADES if codigo != "es" else _todos_los_espiritus())]
-            for codigo in IDIOMAS
-        },
-        # Huella de las 144 frases de cada idioma: comprueba todas sin guardarlas (las muestras de arriba dicen cuál).
-        "cualidades_de_sha256": {
-            codigo: _huella(zodiaco.cualidades_de(t, n, codigo) for t, n in _todos_los_espiritus())
-            for codigo in IDIOMAS
-        },
-        "arbol_celta": [[d.strftime("%m-%d"), (c["mes"]["id"], c["arbol"]["id"]) if (c := zodiaco.arbol_celta(d)) else None] for d in dias],
-        "arbol_de_fecha": [[d.strftime("%m-%d"), h["arbol"]["id"], h["tramo"]] for d in dias for h in [zodiaco.arbol_de_fecha(d)]],
-        "nakshatra_de_instante": [
-            [i, n["nakshatra"]["numero"], round(n["longitud_sideral"], 6)]
-            for i in INSTANTES_LUNARES for n in [zodiaco.nakshatra_de_instante(datetime.datetime.fromisoformat(i))]
-        ],
-        "rasgos_de": {
-            codigo: [[s, k, zodiaco.rasgos_de(s, k, codigo)]
-                     for s, k in (claves if codigo == "es" else claves[::7])]
-            for codigo in IDIOMAS
-        },
+        "cualidades_de": _frases(zodiaco.cualidades_de, los_144, MUESTRA_DE_CUALIDADES),
+        "cualidades_de_sha256": _huellas(zodiaco.cualidades_de, los_144),
+    }
+
+
+def _vectores_de_arboles(dias):
+    claves = _claves_de_arboles()
+    return {
+        "arbol_celta": [_arbol_celta_de(d) for d in dias],
+        "arbol_de_fecha": [_arbol_de(d) for d in dias],
+        "nakshatra_de_instante": [_nakshatra_de(i) for i in INSTANTES_LUNARES],
+        "rasgos_de": _frases(zodiaco.rasgos_de, claves, claves[::7]),
         "claves_de_arboles": [list(k) for k in claves],  # las 61, para que el port no las reconstruya
-        "rasgos_de_sha256": {
-            codigo: _huella(zodiaco.rasgos_de(s, k, codigo) for s, k in claves)
-            for codigo in IDIOMAS
-        },
-        "camino_de_vida": [[f, zodiaco.camino_de_vida(datetime.date.fromisoformat(f))] for f in FECHAS_NUMEROLOGICAS],
-        "anio_personal": [[f, anio, zodiaco.anio_personal(datetime.date.fromisoformat(f), anio)]
-                          for f in FECHAS_NUMEROLOGICAS[::13] for anio in (1999, 2026)],
-        "reducir_numero": [[n, zodiaco.reducir_numero(n), zodiaco.reducir_numero(n, False)] for n in list(range(0, 200)) + [999, 1999, 29999]],
-        "rasgos_de_numero": {
-            codigo: [[n["numero"], zodiaco.rasgos_de_numero(n["numero"], codigo)]
-                     for n in zodiaco.cargar_numerologia()["numeros"][(0 if codigo == "es" else 9):]]
-            for codigo in IDIOMAS
-        },
+        "rasgos_de_sha256": _huellas(zodiaco.rasgos_de, claves),
+    }
+
+
+def _vectores_de_numerologia():
+    fecha = datetime.date.fromisoformat
+    numeros = [(n["numero"],) for n in zodiaco.cargar_numerologia()["numeros"]]
+    return {
+        "camino_de_vida": [[f, zodiaco.camino_de_vida(fecha(f))] for f in FECHAS_NUMEROLOGICAS],
+        "anio_personal": [[f, anio, zodiaco.anio_personal(fecha(f), anio)] for f in FECHAS_NUMEROLOGICAS[::13] for anio in (1999, 2026)],
+        "reducir_numero": [[n, zodiaco.reducir_numero(n), zodiaco.reducir_numero(n, False)] for n in [*range(200), 999, 1999, 29999]],
+        "rasgos_de_numero": _frases(zodiaco.rasgos_de_numero, numeros, numeros[9:]),
+    }
+
+
+def _armar_cuerpo(datos):
+    """Los vectores como un dict, antes de darles forma de texto. El orden de las claves es el del archivo."""
+    dias = _dias_del_anio(2024)  # bisiesto: entra también el 29/02
+    return {
+        **_vectores_de_signos(datos, dias),
+        **_vectores_de_espiritus(datos, dias),
+        **_vectores_de_arboles(dias),
+        **_vectores_de_numerologia(),
         "espiritu_por_nombre": _consultas_por_nombre(),
         "errores": [{"funcion": f, "args": a} for f, a in CASOS_DE_ERROR],
     }
 
 
 def _formatear(cuerpo):
-    """El texto de datos/vectores.json: una línea por entrada de primer nivel y cada vector en una línea."""
-    # Una línea por entrada de primer nivel y cada vector en una línea: se lee y el diff es corto.
+    """El texto de datos/vectores.json: una línea por entrada de primer nivel y cada vector en una línea, para que el diff sea corto."""
     lineas = []
     for clave, valor in cuerpo.items():
         if isinstance(valor, dict) and clave != "revision":
@@ -178,5 +194,4 @@ def _formatear(cuerpo):
     return "{\n" + ",\n".join(lineas) + "\n}\n"
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = publicos(globals())

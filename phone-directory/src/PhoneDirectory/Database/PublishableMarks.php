@@ -37,10 +37,7 @@ trait PublishableMarks
      */
     public function clearPublishable(int $id): bool
     {
-        $this->requireOwner('take back a publishable mark');
-        $this->validateEntityId($id);
-
-        return $this->updateColumns($id, ['publishable_evidence' => null]);
+        return $this->clearMark($id, 'take back a publishable mark', ['publishable_evidence']);
     }
 
     /**
@@ -51,10 +48,6 @@ trait PublishableMarks
      */
     public function getPublishableEvidence(int $id): ?string
     {
-        $this->requireOwner('read the evidence of a publishable mark');
-
-        $row = $this->findOneById($id);
-
-        return $row === null ? null : RowValues::nullableString($row, 'publishable_evidence');
+        return $this->evidenceOf($id, 'read the evidence of a publishable mark', 'publishable_evidence');
     }
 }

@@ -1,5 +1,6 @@
 """Rutas del proyecto."""
 from pathlib import Path
+from generar_exportar import publicos
 
 
 RAIZ = Path(__file__).resolve().parent
@@ -26,5 +27,4 @@ SALIDA_MD = RAIZ / "por-idioma"
 SALIDA_REVISION = RAIZ / "revision"
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = publicos(globals())

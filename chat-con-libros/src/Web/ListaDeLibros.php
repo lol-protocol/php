@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace ChatLibros\Web;
 
+use ChatLibros\Chat\Conversador;
 use ChatLibros\Ia\GeneradorClaude;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Texto\Idioma;
@@ -18,19 +19,22 @@ final class ListaDeLibros
     {
         $libros = [];
         foreach ($biblioteca->ids() as $id) {
+            $saltados = [];
             try {
-                $libro = $biblioteca->cargar($id);
-                $conEstilos = $biblioteca->modernizador($id) !== null;
+                $libro = $biblioteca->cargar($id, static function (string $motivo) use (&$saltados): void {
+                    $saltados[] = $motivo;
+                });
+                $conEstilos = $biblioteca->modernizador($id) !== null && Conversador::admiteEstilos($libro);
             } catch (\RuntimeException $e) {
                 // Un EPUB (o una tabla de modernización) que no se puede leer no tumba la lista: aparece con su motivo y no se puede elegir.
-                $libros[] = ['id' => $id, 'titulo' => basename($id), 'autor' => '', 'idioma' => 'es', 'estilos' => false, 'pasajes' => 0, 'libros' => 0, 'error' => $e->getMessage()];
+                $libros[] = ['id' => $id, 'titulo' => basename($id), 'autor' => '', 'idioma' => Idioma::PREDETERMINADO, 'estilos' => false, 'pasajes' => 0, 'libros' => 0, 'error' => $e->getMessage()];
                 continue;
             }
             $libros[] = [
                 'id' => $id, 'titulo' => $libro->titulo, 'autor' => $libro->autor,
                 'idioma' => $libro->perfil()->codigo, 'estilos' => $conEstilos,
                 'pasajes' => count($libro->pasajes), 'libros' => count($libro->obras),
-            ];
+            ] + ($saltados === [] ? [] : ['aviso' => implode(' ', $saltados)]);
         }
         $motivo = $hayGenerador ? null : GeneradorClaude::motivoNoDisponible();
         // Los textos de la página, en cada idioma que aparece (y en español, que es el de respaldo).

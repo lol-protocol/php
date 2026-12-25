@@ -13,7 +13,9 @@
 
   const esNode = typeof module !== 'undefined' && module.exports;
   const RUIDO = esNode ? require('./ruido.js') : raiz.AstrosTexturasRuido;
-  const { clamp, suavizar, transicion, muestraEsfera, hexARgb, rampa, temperaturaARgb, mezclar } = RUIDO;
+  const { clamp, suavizar, transicion, muestraEsfera } = RUIDO;
+  const COLOR = esNode ? require('./color.js') : raiz.AstrosTexturasColor;
+  const { hexARgb, rampa, temperaturaARgb, mezclar } = COLOR;
   const FORMAS = esNode ? require('./formas.js') : raiz.AstrosTexturasFormas;
   const { OCTAVAS_TERRENO, INTENSIDAD_VOLCANES, coberturaDeNubes } = FORMAS;
 

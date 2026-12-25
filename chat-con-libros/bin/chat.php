@@ -86,7 +86,13 @@ if ($usarIa && ($motivo = GeneradorClaude::motivoNoDisponible()) !== null) {
 
 // Un .txt, un .epub o una carpeta con libros (se consulta como una colección), con los sinónimos del idioma y
 // los suyos («<libro>.sinonimos.tsv» o «sinonimos.tsv» en la carpeta) y su modernización, si la tiene.
-$conversador = Consola::intentar(static fn (): Conversador => Biblioteca::conversadorDeRuta(Rutas::raiz(), $ruta));
+$conversador = Consola::intentar(static fn (): Conversador => Biblioteca::conversadorDeRuta(
+    Rutas::raiz(),
+    $ruta,
+    alSaltar: static function (string $motivo): void {
+        fwrite(STDERR, "Aviso: un libro de la carpeta queda fuera. $motivo\n");
+    },
+));
 $libro = $conversador->libro();
 if ($libro->pasajes === []) {
     Consola::fallar("No hay texto que leer en: $ruta");

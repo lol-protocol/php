@@ -15,10 +15,18 @@ import { TINTES_POR_ID } from './tintes.js';
 import { ATUENDOS } from '../atuendos/index.js';
 import { PRENDAS_POR_ID } from '../prendas/index.js';
 import { perfilDe } from './perfiles.js';
+import { enEpoca } from '../../../src/nucleo/numeros.js';
+import { propio as deTabla } from '../../../src/nucleo/tablas.js';
+
+function prendaPorId(id) {
+  const prenda = deTabla(PRENDAS_POR_ID, id);
+  if (!prenda) throw new Error(`Prenda desconocida: ${id}`);
+  return prenda;
+}
 
 const disponible = (tinteId, anio) => {
   const t = TINTES_POR_ID[tinteId];
-  return !!t && (anio === undefined || anio === null || (anio >= t.desde && anio <= t.hasta));
+  return !!t && enEpoca([t.desde, t.hasta], anio);
 };
 
 function normalizar(pares, anio) {
@@ -31,6 +39,9 @@ function normalizar(pares, anio) {
 
 const cache = new Map();
 
+/** Un color de la lista según su %; los `preferidos` pesan `refuerzo` veces más. */
+const sortear = (lista, azar, preferidos, refuerzo) => azar.ponderado(lista.map((x) => [x, x.pct * (preferidos.includes(x.id) ? refuerzo : 1)]));
+
 /**
  * Probabilidad de cada color de una prenda para un rol ('principal', 'secundario', 'ribete', 'detalle').
  * Devuelve [{ id, nombre, hex, pct }] de mayor a menor, sumando 100. Con `anio` descarta los tintes que aún no existían;
@@ -38,9 +49,9 @@ const cache = new Map();
  */
 export function distribucionColor(prendaId, rol = 'principal', { anio, atuendo } = {}) {
   const clave = `${prendaId}|${rol}|${anio ?? ''}|${atuendo ?? ''}`;
-  if (cache.has(clave)) return cache.get(clave);
-  const prenda = PRENDAS_POR_ID[prendaId];
-  if (!prenda) throw new Error(`Prenda desconocida: ${prendaId}`);
+  const copia = (lista) => lista.map((x) => ({ ...x })); // quien la ordene o la cambie no altera la caché
+  if (cache.has(clave)) return copia(cache.get(clave));
+  const prenda = prendaPorId(prendaId);
   let r;
   const propio = perfilDe(prendaId, rol);
   if (propio) r = normalizar(propio.pesos, anio).map((x) => ({ ...x, origen: `perfil ${propio.nombre}` }));
@@ -48,7 +59,7 @@ export function distribucionColor(prendaId, rol = 'principal', { anio, atuendo }
     const letra = prenda.col[rol];
     let usos = ATUENDOS.filter((a) => a.prendas.includes(prendaId));
     if (atuendo) usos = usos.filter((a) => a.id === atuendo);
-    else if (anio !== undefined && anio !== null) { const cerca = usos.filter((a) => anio >= a.epoca[0] && anio <= a.epoca[1]); if (cerca.length) usos = cerca; }
+    else if (anio !== undefined && anio !== null) { const cerca = usos.filter((a) => enEpoca(a.epoca, anio)); if (cerca.length) usos = cerca; }
     const acum = new Map();
     for (const a of usos) {
       const ids = (a.paleta[letra] ?? []).filter((id) => disponible(id, anio));
@@ -58,13 +69,12 @@ export function distribucionColor(prendaId, rol = 'principal', { anio, atuendo }
     r = acum.size ? normalizar([...acum.entries()], anio).map((x) => ({ ...x, origen: 'atuendo' })) : [];
   }
   cache.set(clave, r);
-  return r;
+  return copia(r);
 }
 
 /** Todos los roles de color de una prenda: { principal: [...], secundario: [...], ... } (solo los que tienen datos). */
 export function catalogoColores(prendaId, opc = {}) {
-  const prenda = PRENDAS_POR_ID[prendaId];
-  if (!prenda) throw new Error(`Prenda desconocida: ${prendaId}`);
+  const prenda = prendaPorId(prendaId);
   const out = {};
   for (const rol of Object.keys(prenda.col)) {
     const d = distribucionColor(prendaId, rol, opc);
@@ -80,9 +90,7 @@ export function catalogoColores(prendaId, opc = {}) {
 export function muestrearColor(prendaId, rol, azar, { anio, preferidos = [], refuerzo = 2.5 } = {}) {
   const propio = perfilDe(prendaId, rol);
   if (!propio) return null;
-  const base = normalizar(propio.pesos, anio);
-  const pesos = base.map((x) => [x, x.pct * (preferidos.includes(x.id) ? refuerzo : 1)]);
-  const elegido = azar.ponderado(pesos);
+  const elegido = sortear(normalizar(propio.pesos, anio), azar, preferidos, refuerzo);
   return { id: elegido.id, nombre: elegido.nombre, hex: elegido.hex, pct: elegido.pct };
 }
 
@@ -93,6 +101,6 @@ export function muestrearColor(prendaId, rol, azar, { anio, preferidos = [], ref
 export function muestrearColorLibre(prendaId, rol, azar, { anio, preferidos = [], refuerzo = 2.5 } = {}) {
   const lista = distribucionColor(prendaId, rol, { anio });
   if (!lista.length) return null;
-  const elegido = azar.ponderado(lista.map((x) => [x, x.pct * (preferidos.includes(x.id) ? refuerzo : 1)]));
+  const elegido = sortear(lista, azar, preferidos, refuerzo);
   return { id: elegido.id, nombre: elegido.nombre, hex: elegido.hex, pct: elegido.pct, origen: elegido.origen };
 }

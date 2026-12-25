@@ -10,7 +10,7 @@ use RuntimeException;
  * Ayuda para ajustar un analizador a una página real sin tener que mirar el HTML a mano:
  *
  * - {@see informe()}: qué analizador reconoció la página y qué campos le sacó (solo sí o no, sin valores; la ruta
- *   de la URL, donde suele ir el usuario, sale enmascarada).
+ *   de la URL, donde suele ir el usuario, sale enmascarada, y el dominio también si no es el de una red conocida).
  * - {@see esqueleto()}: la estructura que ve el analizador (qué etiquetas hay y qué forma tienen sus valores)
  *   con las letras cambiadas por «x» y los dígitos por «9», conservando el largo y la puntuación. Se puede
  *   compartir sin compartir el nombre, el usuario ni la biografía de nadie.
@@ -82,12 +82,28 @@ final class Diagnostico
         return (string) preg_replace(['/\p{L}/u', '/\p{N}/u'], ['x', '9'], $texto);
     }
 
-    /** Conserva el esquema y el dominio (no son personales) y enmascara la ruta, donde suele ir el usuario. */
+    /**
+     * Conserva el esquema y el dominio SOLO si es el de una red que conocemos (`facebook.com`, `wikitree.com`…): el de
+     * una página personal (`ana-perez.com`, `ana.github.io`) o un usuario y clave dentro de la dirección identifican a
+     * alguien, así que van enmascarados. De un subdominio de una red conocida (`es-la.facebook.com`) se enmascara el
+     * subdominio y se conserva la red.
+     */
     private static function enmascararUrl(string $url): string
     {
-        if (preg_match('#^(https?://[^/?\#]+)(.*)$#i', $url, $m) !== 1) {
+        if (preg_match('#^(https?://)([^/?\#]+)(.*)$#i', $url, $m) !== 1) {
             return self::enmascarar($url);
         }
-        return $m[1] . self::enmascarar($m[2]);
+        $autoridad = self::enmascarar($m[2]);
+        foreach (Detector::analizadores() as $analizador) {
+            foreach ($analizador::DOMINIOS as $dominio) {
+                if (preg_match('#^((?:[a-z0-9-]+\.)*)' . preg_quote($dominio, '#') . '(:\d+)?$#i', $m[2], $conocida) === 1) {
+                    // «www.» no dice nada de nadie; cualquier otro subdominio (de idioma, de país…) se enmascara.
+                    $prefijo = strtolower($conocida[1]) === 'www.' ? 'www.' : self::enmascarar($conocida[1]);
+                    $autoridad = $prefijo . $dominio . ($conocida[2] ?? '');
+                    break 2;
+                }
+            }
+        }
+        return $m[1] . $autoridad . self::enmascarar($m[3]);
     }
 }

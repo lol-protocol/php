@@ -1,17 +1,19 @@
 """Fichas por idioma."""
+import zodiaco
 from generar_constantes import DERECHA_A_IZQUIERDA, GRUPOS, IDIOMAS
+from generar_exportar import publicos
 from generar_fichas_base import anios, decanatos, rasgos, texto_de_revision
 from generar_fichas_secciones import seccion_de_arboles, seccion_de_espiritus, seccion_de_numerologia
 
 
+def _cabecera(titulo):
+    return [f"# {titulo}", "", "> Generado por `generar.py` desde `datos/signos.json`. No editar a mano.", ""]
+
 
 def ficha_de(datos, codigo):
-    signos, terminos = datos["signos"], datos["terminos"]
+    terminos = datos["terminos"]
     lineas = [
-        f"# {IDIOMAS[codigo]} (`{codigo}`)",
-        "",
-        "> Generado por `generar.py` desde `datos/signos.json`. No editar a mano.",
-        "",
+        *_cabecera(f"{IDIOMAS[codigo]} (`{codigo}`)"),
         f"> {texto_de_revision(datos['revision'][codigo])}",
         "",
     ]
@@ -21,17 +23,12 @@ def ficha_de(datos, codigo):
         lineas += [f'<div dir="rtl" lang="{codigo}">', ""]
     for tipo, clave in GRUPOS.items():
         lineas += [f"## {terminos[clave][codigo]}", ""]
-        for s in signos:
-            if s["tipo"] != tipo:
-                continue
-            encabezado = s["nombres"][codigo]
+        for s in zodiaco._signos_de(tipo, datos):
             if tipo == "occidental":
-                encabezado = f"{s['simbolo']} {encabezado}"
-            lineas += [f"### {encabezado}", "", f"*{rasgos(s, terminos, codigo)}*", ""]
-            if tipo == "occidental":
-                lineas += [decanatos(s, datos, codigo), ""]
-            if tipo == "chino":
-                lineas += [anios(s, datos, codigo), ""]
+                simbolo, fechas = f"{s['simbolo']} ", decanatos(s, datos, codigo)
+            else:
+                simbolo, fechas = "", anios(s, datos, codigo)
+            lineas += [f"### {simbolo}{s['nombres'][codigo]}", "", f"*{rasgos(s, terminos, codigo)}*", "", fechas, ""]
             lineas += [s["descripciones"][codigo], "", s["descripciones_largas"][codigo], ""]
     lineas += seccion_de_espiritus(codigo)
     lineas += seccion_de_arboles(codigo)
@@ -43,10 +40,7 @@ def ficha_de(datos, codigo):
 
 def indice_de(datos):
     lineas = [
-        "# Fichas por idioma",
-        "",
-        "> Generado por `generar.py` desde `datos/signos.json`. No editar a mano.",
-        "",
+        *_cabecera("Fichas por idioma"),
         f"Versión de los datos: {datos['version']}. La columna «Revisión» sale de `revision` en `datos/signos.json`.",
         "",
         "| Idioma | Código | Ficha | Revisión |",
@@ -60,5 +54,4 @@ def indice_de(datos):
     return "\n".join(lineas)
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = publicos(globals())

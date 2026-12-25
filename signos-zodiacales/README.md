@@ -73,7 +73,7 @@ El *elemento fijo* es el de la rama y no cambia; el *elemento del año* sale del
 
 **El año empieza en el Año Nuevo lunar**, que cae entre el 21 de enero y el 20 de febrero. Quien nació en enero o principios de febrero puede tener el animal del año anterior. `animal_chino_de_fecha()` lo resuelve con `datos/anio-nuevo-lunar.json`, de 1900 a 2099; `animal_chino()` sigue recibiendo directamente el año lunar y sirve para cualquier año.
 
-Las fechas del Año Nuevo son las de la hora de China (UTC+8). Coinciden en los 200 años dos tablas independientes, las de las bibliotecas `lunardate` 0.2.2 y `LunarCalendar` 0.0.9; 2100 solo lo traía una y quedó fuera. `animal_chino_de_fecha()` pasa a esa hora un `datetime` con huso horario antes de comparar: las 20:00 UTC del 16/02/2026 ya son el 17/02 en China, año del Caballo. Una fecha o un `datetime` sin huso se toma tal cual.
+Las fechas del Año Nuevo son las de la hora de China (UTC+8). Coinciden en los 200 años dos tablas independientes, las de las bibliotecas `lunardate` 0.2.2 y `LunarCalendar` 0.0.9; 2100 solo lo traía una y quedó fuera. También coinciden las 200 con las calculadas con el Sol y la Luna de `efemerides/` y las reglas del calendario (el solsticio cae en el mes 11 y el mes bisiesto es el que no tiene término principal), con la hora local de Pekín (UTC+7:45:40) hasta 1928 y UTC+8 desde 1929. Ese cambio solo decide 1916: su luna nueva cayó unos 5 minutos después de la medianoche de UTC+8, por eso otras tablas dan el 4 de febrero y no el 3. `animal_chino_de_fecha()` pasa a esa hora un `datetime` con huso horario antes de comparar: las 20:00 UTC del 16/02/2026 ya son el 17/02 en China, año del Caballo. Una fecha o un `datetime` sin huso se toma tal cual.
 
 Algunos idiomas usan otro animal para el mismo lugar del ciclo: en vietnamita el conejo es *Mèo* (gato) y el buey es *Trâu* (búfalo), y en japonés y coreano 羊 es la oveja (*ひつじ*, *양*) donde el español dice cabra. Para el vietnamita hay una ilustración propia del gato (`conejo-vi.svg`), que la galería usa en lugar del conejo; está en `variantes` del signo (ver el esquema).
 
@@ -125,7 +125,7 @@ datos["terminos"][d["regente"]]["fr"]                 # 'Soleil'
 - **Compatibilidad** (`compatibilidad`): las afinidades de la tradición entre dos signos del mismo zodiaco. En el occidental, mismo elemento (`alta`), elementos complementarios —fuego y aire, tierra y agua— (`alta`), opuestos (`media`) y cuadratura (`baja`); en el chino, trino 三合 y amigos secretos 六合 (`alta`) y choque 六冲 (`baja`). Lo demás es `neutra`. No tiene respaldo científico, como el resto.
 - **Decanatos** (`decanato`, `regentes_de_decanatos`, `tramos_de_decanatos`): cada signo se parte en tres tramos de unos 10 días. El regente sigue el orden caldeo (Marte, Sol, Venus, Mercurio, Luna, Saturno, Júpiter, desde Aries), y `signo_regente` el sistema por triplicidad (los tres signos del mismo elemento). Las fichas los muestran con el nombre del astro en cada idioma.
 
-Las funciones devuelven los diccionarios de `datos/signos.json` tal cual y lanzan excepción si la entrada no es válida (`TypeError` si la fecha no es `datetime.date` o el año no es `int`, `ValueError` si el sistema, el idioma o el signo no existen, o si se comparan signos de zodiacos distintos).
+Las funciones devuelven copias de los diccionarios de los datos, que puedes modificar (las `cargar_*()` sí devuelven los datos compartidos), y lanzan excepción si la entrada no es válida (`TypeError` si la fecha no es `datetime.date` o el año no es `int`, `ValueError` si el sistema, el idioma o el signo no existen, o si se comparan signos de zodiacos distintos).
 
 **Husos horarios.** Cada tradición cuenta el día como ella lo define, y no hay una regla única para todas:
 
@@ -283,7 +283,7 @@ Están repartidas por el texto; aquí van juntas, con dónde se explica cada una
 | Legiones de los demonios | Se siguen las cifras de Wikipedia (Belial 80, Vassago 26, Morax 36, Ose 30), aunque las ediciones de la *Goetia* y de Weyer no coinciden. | «Los 72 ángeles y los 72 demonios» |
 | Revisión de los idiomas | No habrá revisión con personas nativas: los 30 idiomas siguen en `sin_revisar` y las fichas lo avisan. Los paquetes de `revision/` se conservan como referencia. | «Versión y revisión» |
 | Árboles y nakshatras | El horóscopo de los árboles y los árboles de los nakshatras no se pudieron contrastar con una fuente; los 11 nakshatras dudosos llevan `"variable": true`. | «Los árboles» |
-| Palabras repetidas | Una ficha no puede decir dos veces la misma palabra en un idioma: lo comprueba `generar.py --comprobar`. | `_errores_de_ficha()` en `generar.py` |
+| Palabras repetidas | Una ficha no puede decir dos veces la misma palabra en un idioma: lo comprueba `generar.py --comprobar`. | `_errores_de_ficha()` en `generar_validar_base.py` |
 | Todo es referencia cultural | Nada de esto tiene respaldo científico; las fichas lo dicen en cada tabla. | todo el README |
 
 ## Esquema de `datos/espiritus.json`
@@ -329,7 +329,7 @@ El coro de un ángel y su signo salen del número (de ocho en ocho y de seis en 
 }
 ```
 
-Los rasgos son claves de los glosarios de `arboles.json` y `espiritus.json`; `validar_numerologia()` exige los 12 números en orden y que cada clave exista.
+Los rasgos son claves de los glosarios de `arboles.json` y `espiritus.json`; `validar_numerologia()` exige los 12 números en orden, que cada clave exista y que dos rasgos de un número no se digan igual en ningún idioma.
 
 ## Esquema de `datos/signos.json`
 
@@ -363,7 +363,7 @@ Los rasgos son claves de los glosarios de `arboles.json` y `espiritus.json`; `va
 }
 ```
 
-Los signos chinos van en el orden del ciclo (Rata primero) y `zodiaco.py` depende de ese orden; lo comprueban las pruebas. Los campos se validan en `generar.validar()`. Cualquier cambio de esquema debe tocar ahí, en las pruebas y en este README.
+Los signos chinos van en el orden del ciclo (Rata primero) y `zodiaco.py` depende de ese orden; lo comprueban las pruebas. Los campos se validan en `generar.validar()`, que también exige 12 signos de cada tipo y que los occidentales cubran el año sin huecos ni solapes. Cualquier cambio de esquema debe tocar ahí, en las pruebas y en este README.
 
 ## Las ilustraciones
 

@@ -15,40 +15,15 @@
   const NOMBRES = window.AstrosNombres;
   const DATOS_NOMBRES = window.ASTROS_NOMBRES;
 
-  const canvas = document.getElementById('escena');
-  const aviso = document.getElementById('aviso');
-  const lista = document.getElementById('lista-astros');
-  const ficha = document.getElementById('ficha');
-  const botonGirar = document.getElementById('girar');
-  const botonReiniciar = document.getElementById('reiniciar');
-  const deslizadorVelocidad = document.getElementById('velocidad');
-  const selectorIdioma = document.getElementById('idioma');
-  const textoVelocidad = document.getElementById('velocidad-texto');
-
-  function avisar(texto) {
-    aviso.hidden = false;
-    aviso.textContent = texto;
-  }
-
-  // Sin WebGL2 no hay nada que dibujar: se dice por qué y se quita el lienzo. La lista y la ficha siguen funcionando.
-  function quedarSinLienzo(motivo) {
-    contexto.gl = null;
-    canvas.hidden = true;
-    avisar(motivo);
-  }
+  const porId = id => document.getElementById(id);
+  const canvas = porId('escena');
+  const lista = porId('lista-astros');
+  const ficha = porId('ficha');
 
   // ---------- WebGL ----------
 
-  // `contexto.gl` queda en null si el navegador no tiene WebGL2; `perdido` es true mientras se recupera.
-  const contexto = { gl: null, perdido: false };
-  try {
-    contexto.gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
-  } catch {
-    contexto.gl = null;
-  }
-  if (!contexto.gl) {
-    quedarSinLienzo('Este navegador no tiene WebGL2, así que no se pueden dibujar los astros. La ficha de cada uno sigue disponible.');
-  }
+  const webgl = V.contexto.crearContexto(canvas, porId('aviso'));
+  const contexto = webgl.contexto;
 
   // ---------- Estado ----------
 
@@ -83,55 +58,22 @@
   const dibujante = gpu ? V.dibujante.crearDibujante(canvas, contexto, gpu, recursos, estado, astrosEnGpu) : null;
   const entrada = V.entrada.conectarEntrada(canvas, estado, pedirDibujo);
 
-  function bucle(ahora) {
-    if (!estado.ultimoTiempo) estado.ultimoTiempo = ahora;
-    const dt = Math.min((ahora - estado.ultimoTiempo) / 1000, 0.1);
-    estado.ultimoTiempo = ahora;
-    const girando = estado.girando && !entrada.hayPunteros();
-    if (girando) estado.giro += dt * estado.velocidad;
-    // Generar un astro nuevo bloquea la página unas décimas de segundo: se deja pasar un cuadro para que se vean antes su
-    // ficha y su botón marcado.
-    if (estado.esperaPintar) {
-      estado.esperaPintar = false;
-      requestAnimationFrame(bucle);
-      return;
-    }
-    // Dibujar a 60 cuadros por segundo una imagen quieta gasta batería sin mostrar nada nuevo.
-    if (girando || estado.sucio) {
-      estado.sucio = false;
-      dibujante.dibujar();
-      canvas.removeAttribute('aria-busy');
-    }
-    requestAnimationFrame(bucle);
-  }
-
-  // Si el navegador pierde el contexto WebGL (poca memoria, cambio de tarjeta gráfica), el visor lo recupera solo.
-  // Sin preventDefault en "lost", el navegador no intenta restaurarlo y el visor se queda congelado.
-  canvas.addEventListener('webglcontextlost', function (e) {
-    e.preventDefault();
-    contexto.perdido = true;
-    avisar('Se perdió el contexto gráfico. Se intentará recuperar solo.');
-  });
-  canvas.addEventListener('webglcontextrestored', function () {
+  webgl.vigilarPerdida(function () {
     astrosEnGpu.vaciar();   // las texturas del contexto anterior ya no existen: no se liberan, se descartan
-    try {
-      recursos.inicializar();
-      contexto.perdido = false;
-      aviso.hidden = true;
-      if (estado.actual) astrosEnGpu.preparar(estado.actual);
-      pedirDibujo();
-    } catch (err) {
-      avisar('No se pudo recuperar WebGL: ' + err.message);
-    }
+    recursos.inicializar();
+    contexto.perdido = false;
+    if (estado.actual) astrosEnGpu.preparar(estado.actual);
+    pedirDibujo();
   });
 
   // ---------- Ficha, lista y controles ----------
 
-  const nombreDe = id => NOMBRES.nombreEn(DATOS.astros.find(x => x.id === id), estado.idioma, DATOS_NOMBRES);
+  const astroDe = id => DATOS.astros.find(x => x.id === id);
+  const nombreDe = id => NOMBRES.nombreEn(astroDe(id), estado.idioma, DATOS_NOMBRES);
   const mostrarFicha = () => V.ficha.mostrarFicha(ficha, canvas, estado.actual, DATOS.astros, nombreDe(estado.actual.id));
 
   function seleccionar(id) {
-    const a = DATOS.astros.find(x => x.id === id);
+    const a = astroDe(id);
     if (!a) return;
     estado.actual = a;
     V.ficha.marcarElegido(lista, id);
@@ -147,33 +89,19 @@
     pedirDibujo();
   }
 
-  function actualizarControlesGiro() {
-    botonGirar.setAttribute('aria-pressed', String(estado.girando));
-    botonGirar.textContent = estado.girando ? 'Pausar giro' : 'Girar';
-    deslizadorVelocidad.value = String(estado.velocidad);
-    textoVelocidad.textContent = 'una vuelta cada ' + AJUSTES.segundosPorVuelta(estado.velocidad) + ' s';
-  }
-
-  botonGirar.addEventListener('click', function () {
-    estado.girando = !estado.girando;
-    actualizarControlesGiro();
-    guardado.guardar(estado);
-  });
-  deslizadorVelocidad.addEventListener('input', function () {
-    estado.velocidad = AJUSTES.limitarVelocidad(deslizadorVelocidad.value);
-    actualizarControlesGiro();
-    guardado.guardar(estado);
-  });
-  selectorIdioma.addEventListener('change', function () {
-    estado.idioma = NOMBRES.idiomaValido(selectorIdioma.value, DATOS_NOMBRES);
-    V.ficha.nombrarLista(lista, nombreDe);
-    mostrarFicha();
-    guardado.guardar(estado);
-  });
-  botonReiniciar.addEventListener('click', function () {
-    V.entrada.aplicarVista(estado, CAMARA.aplicarAccion(estado, { reiniciar: true }));
-    pedirDibujo();
-  });
+  V.controles.conectarControles(
+    { girar: porId('girar'), velocidad: porId('velocidad'), textoVelocidad: porId('velocidad-texto'), idioma: porId('idioma'), reiniciar: porId('reiniciar') },
+    estado,
+    {
+      datosNombres: DATOS_NOMBRES,
+      guardado: guardado,
+      pedirDibujo: pedirDibujo,
+      alCambiarIdioma: function () {
+        V.ficha.nombrarLista(lista, nombreDe);
+        mostrarFicha();
+      }
+    }
+  );
 
   // ---------- Arranque ----------
 
@@ -187,18 +115,13 @@
     seleccionar(id);
   });
   V.ficha.nombrarLista(lista, nombreDe);
-  V.ficha.llenarIdiomas(selectorIdioma, DATOS_NOMBRES.idiomas);
-  selectorIdioma.value = estado.idioma;
-  deslizadorVelocidad.min = String(AJUSTES.VELOCIDAD_MINIMA);
-  deslizadorVelocidad.max = String(AJUSTES.VELOCIDAD_MAXIMA);
-  actualizarControlesGiro();
   if (contexto.gl) {
     try {
       recursos.inicializar();
     } catch (e) {
-      quedarSinLienzo('No se pudo preparar WebGL: ' + e.message);
+      webgl.quedarSinLienzo('No se pudo preparar WebGL: ' + e.message);
     }
   }
   seleccionar(pedido() || 'tierra');
-  if (contexto.gl) requestAnimationFrame(bucle);
+  if (contexto.gl) V.bucle.arrancarBucle(canvas, estado, entrada, dibujante);
 })();

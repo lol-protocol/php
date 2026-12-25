@@ -21,9 +21,7 @@
     },
 
     dibujarCircular: function () {
-      const c = this.c2d;
-      const W = this.canvas.width;
-      const H = this.canvas.height;
+      const { c, W, H } = this.lienzo();
       const calma = this.movimientoReducido ? 0.3 : 1;
       this.desvanecer(0.28);
       this.giroNuevo += (0.003 + (this.energia || 0) * 0.012) * calma;
@@ -64,9 +62,7 @@
     },
 
     dibujarKaleidoscopio: function () {
-      const c = this.c2d;
-      const W = this.canvas.width;
-      const H = this.canvas.height;
+      const { c, W, H } = this.lienzo();
       const calma = this.movimientoReducido ? 0.3 : 1;
       this.desvanecer(0.2);
       this.giroNuevo += (0.004 + (this.energia || 0) * 0.014) * calma;

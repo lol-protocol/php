@@ -55,10 +55,8 @@ class PhoneDirectoryParserFieldsTest extends PhoneDirectoryParserCase
         555-456-7890
         TXT;
 
-        $entries = $this->parser->parseContent($content);
+        $entry = $this->onlyEntry($content);
 
-        $this->assertCount(1, $entries);
-        $entry = $entries[0];
         $this->assertStringContainsString('Pine', $entry->getStreet());
         $this->assertStringContainsString('Street', $entry->getStreet());
     }
@@ -71,11 +69,10 @@ class PhoneDirectoryParserFieldsTest extends PhoneDirectoryParserCase
         555-789-0123
         TXT;
 
-        $entries = $this->parser->parseContent($content);
+        $entry = $this->onlyEntry($content);
 
-        $this->assertCount(1, $entries);
-        $this->assertNotNull($entries[0]->getPhoneNumber());
-        $this->assertStringContainsString('555', $entries[0]->getPhoneNumber());
+        $this->assertNotNull($entry->getPhoneNumber());
+        $this->assertStringContainsString('555', $entry->getPhoneNumber());
     }
 
     public function testParseEntriesWithoutPhone(): void
@@ -85,10 +82,7 @@ class PhoneDirectoryParserFieldsTest extends PhoneDirectoryParserCase
         654 Birch Road
         TXT;
 
-        $entries = $this->parser->parseContent($content);
-
-        $this->assertCount(1, $entries);
-        $this->assertNull($entries[0]->getPhoneNumber());
+        $this->assertNull($this->onlyEntry($content)->getPhoneNumber());
     }
 
     public function testParseVariousPhoneFormats(): void

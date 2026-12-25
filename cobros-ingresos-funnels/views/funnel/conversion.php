@@ -34,12 +34,7 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
 <p class="subtitulo">De visitante a cliente: dónde se pierden usuarios y qué tan rápido convierten, y cuánto valen los que llegan por cada canal.</p>
 <?php include __DIR__ . '/../_tasas_de_cambio.php'; ?>
 
-<form class="filtros" method="get">
-    <input type="hidden" name="page" value="funnel">
-    <?php include __DIR__ . '/../_filtro_fechas.php'; ?>
-    <button type="submit">Aplicar</button>
-</form>
-<?php include __DIR__ . '/../_avisos.php'; ?>
+<?php $pagina = 'funnel'; include __DIR__ . '/../_filtro_de_periodo.php'; ?>
 
 <div class="grid grid-kpis">
     <?= tarjeta_kpi('Visitantes (período)', $resumen['visitantes']) ?>

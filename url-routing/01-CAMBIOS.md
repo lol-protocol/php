@@ -335,3 +335,17 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 - ♻️ `tests/Support/Siembra.php`: `participa()`, la fila de `suceso_participantes` que se escribía a mano 18 veces.
 - ♻️ `tests/Support/ConCarpetaTemporal.php`: la carpeta de trabajo que cuatro clases creaban y borraban cada una.
 - ♻️ `TestDatabases::enArchivo()`: la base SQLite migrada y con datos de ejemplo que armaban por separado `ConPeticiones`, `PruebaDeSitio` y `ServidorDePrueba`.
+
+## 🕯️ Quien murió hace menos de 50 años no se muestra
+
+- 🕯️ `Privacidad::sqlReciente()` es una causa más de ocultamiento: vale en la ficha, las búsquedas, los árboles, el GEDCOM y el sitemap. Sale como «Persona privada».
+- ⚠️ La marca «Falleció» ya no basta para mostrar a alguien nacido hace menos de 110 años: hace falta una defunción con fecha.
+- 🌱 En los datos de ejemplo, la muerte de Antonio pasa de 1977 a 1971, para que las pruebas no cambien de resultado en enero de 2027.
+
+## 🔍 Revisión de errores, módulos y repeticiones (ronda 20)
+
+- 🐞 Se buscaron errores y descuidos en `src/`, `public/` y `bin/` (`$_SERVER` sin `??`, `json_decode` sin validar, `file_put_contents` sin bloqueo, `unserialize`/`eval`/`md5`/`rand`, comparaciones laxas, fechas sin zona, bloques repetidos de 3 y 5 líneas entre archivos): no apareció ningún error.
+- 🧹 `AccessPolicy`: se quita un `use App\Support\Web\ErrorPage;` sin uso (quedó de cuando `CUERPO_404` pasó a `_Garbage/`). PHPStan no lo avisa.
+- 🧩 `ExclusionRepository` (105 → 67 líneas, el único archivo de `src/` que pasaba de 100): `solicitar()` pasa al trait `Exclusion/Solicitud.php` (55 líneas), como las demás operaciones de esa clase. La API no cambia.
+- ♻️ `ArchivoMatchStrategy` y `ReservedMatchStrategy` armaban a mano el mismo acierto `controller/method/params` que ya hace `ResolvesActions::acierto()`; ahora lo llaman (−8 LOC).
+- 🧪 Mismas pruebas antes y después; PHPStan sin errores.

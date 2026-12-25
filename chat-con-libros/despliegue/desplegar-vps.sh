@@ -38,7 +38,9 @@ VPS_RUTA="${VPS_RUTA%/}"
 VPS_RUTA="${VPS_RUTA#\~/}"
 # Tiene que ser una carpeta propia: en la personal o en la raíz se mezclaría con lo demás, y el respaldo no la cubriría.
 case "$VPS_RUTA" in
-	""|"/"|"~"|"."|"..") echo "VPS_RUTA debe ser una carpeta propia, como ~/chat-con-libros." >&2; exit 1 ;;
+	""|"/"|"~"|"."|".."|/root|/home|"/home/$VPS_USUARIO") echo "VPS_RUTA debe ser una carpeta propia, como ~/chat-con-libros." >&2; exit 1 ;;
+	# Con «..» acabaría en otra carpeta, y «$HOME» no se expande: crearía una con ese nombre. Una comilla rompería el comando del respaldo.
+	../*|*/..|*/../*|*'$'*|*\'*) echo "VPS_RUTA no puede llevar «..», «\$» ni comillas: escribe la ruta completa o ~/chat-con-libros." >&2; exit 1 ;;
 esac
 _destino="$VPS_USUARIO@$VPS_HOST"
 _ssh="ssh -p $VPS_PUERTO"

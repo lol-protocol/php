@@ -14,36 +14,30 @@
     elemento.dir = 'auto';
   }
 
+  // Crea un elemento dentro de `padre`, con su texto si lo lleva.
+  function agregar(padre, etiqueta, texto) {
+    const elemento = document.createElement(etiqueta);
+    if (texto !== undefined) elemento.textContent = texto;
+    padre.appendChild(elemento);
+    return elemento;
+  }
+
   // `nombre` es { texto, lang }: el del astro en el idioma elegido. El resto de la ficha está en español.
   function mostrarFicha(ficha, canvas, a, astros, nombre) {
     const dl = document.createElement('dl');
     for (const [etiqueta, valor] of F.filasFicha(a, astros)) {
-      const dt = document.createElement('dt');
-      dt.textContent = etiqueta;
-      const dd = document.createElement('dd');
-      dd.textContent = valor;
-      dl.appendChild(dt);
-      dl.appendChild(dd);
+      agregar(dl, 'dt', etiqueta);
+      agregar(dl, 'dd', valor);
     }
     ficha.replaceChildren();
     // El nombre accesible del lienzo dice qué astro se ve, igual que la ficha.
     canvas.setAttribute('aria-label', 'Vista 3D de ' + a.nombre);
-    const h = document.createElement('h2');
-    ponerNombre(h, nombre);
-    const p = document.createElement('p');
-    p.className = 'categoria';
-    p.textContent = F.ETIQUETA_CATEGORIA[a.categoria] + (nombre.texto === a.nombre ? '' : ' (en español, ' + a.nombre + ')');
-    ficha.appendChild(h);
-    ficha.appendChild(p);
+    ponerNombre(agregar(ficha, 'h2'), nombre);
+    agregar(ficha, 'p', F.ETIQUETA_CATEGORIA[a.categoria] + (nombre.texto === a.nombre ? '' : ' (en español, ' + a.nombre + ')')).className = 'categoria';
     ficha.appendChild(dl);
     const enlace = raiz.AstrosVisor.enlaces.enlaceAEfemerides(a);
     if (enlace) {
-      const parrafo = document.createElement('p');
-      const vinculo = document.createElement('a');
-      vinculo.href = enlace.href;
-      vinculo.textContent = enlace.texto;
-      parrafo.appendChild(vinculo);
-      ficha.appendChild(parrafo);
+      agregar(agregar(ficha, 'p'), 'a', enlace.texto).href = enlace.href;
     }
   }
 
@@ -56,21 +50,18 @@
     ];
     for (const g of grupos) {
       const sec = document.createElement('section');
-      const h = document.createElement('h2');
-      h.textContent = g.titulo;
-      sec.appendChild(h);
+      agregar(sec, 'h2', g.titulo);
       for (const a of g.astros) {
         const b = document.createElement('button');
         b.type = 'button';
         b.dataset.id = a.id;
         if (a.categoria === 'sol') {
-          const punto = document.createElement('span');
+          const punto = agregar(b, 'span');
           punto.className = 'punto';
           punto.setAttribute('aria-hidden', 'true');
           punto.style.background = a.textura.color || '#ffffff';
-          b.appendChild(punto);
         }
-        b.appendChild(document.createElement('span')).className = 'nombre';
+        agregar(b, 'span').className = 'nombre';
         b.setAttribute('aria-pressed', 'false');
         b.addEventListener('click', () => alElegir(a.id));
         sec.appendChild(b);
@@ -87,11 +78,9 @@
   // Las opciones del selector de idioma, cada una con el nombre del idioma en ese idioma.
   function llenarIdiomas(selector, idiomas) {
     for (const [codigo, nombre] of Object.entries(idiomas)) {
-      const o = document.createElement('option');
+      const o = agregar(selector, 'option', nombre);
       o.value = codigo;
-      o.textContent = nombre;
       o.lang = codigo;
-      selector.appendChild(o);
     }
   }
 

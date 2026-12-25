@@ -15,12 +15,12 @@ class PrivacyDatabaseUpgradeTest extends PrivacyDatabaseCase
     public function testUpdateAndInsertLeaveTheMarkAlone(string $dsn, ?string $user, ?string $password): void
     {
         [$visitor, $owner, $ids] = $this->loaded($dsn, $user, $password);
-        $owner->markDeceased($ids['recent'], 1988, 'Esquela');
+        $owner->markDeceased($ids['recent'], 1975, 'Esquela');
 
         $edited = $owner->findById($ids['recent']);
         $this->assertNotNull($edited);
         $this->assertTrue($owner->update($edited));
-        $this->assertSame(1988, $owner->findById($ids['recent'])?->getDeceasedYear(), 'update() keeps the mark');
+        $this->assertSame(1975, $owner->findById($ids['recent'])?->getDeceasedYear(), 'update() keeps the mark');
         $this->assertNotNull($visitor->findById($ids['recent']));
 
         $unchecked = $owner->insert((new PhoneDirectoryEntry(
@@ -42,7 +42,7 @@ class PrivacyDatabaseUpgradeTest extends PrivacyDatabaseCase
     public function testARecordedDeathLetsTheLinkerJoinThatPersonsEditions(string $dsn, ?string $user, ?string $password): void
     {
         [$visitor, $owner, $ids] = $this->loaded($dsn, $user, $password);
-        $owner->markDeceased($ids['recent'], 1988, 'Esquela');
+        $owner->markDeceased($ids['recent'], 1975, 'Esquela');
 
         $links = (new RecordLinker(minimumScore: 0.3, privacy: Privacy::forVisitors(self::today())))->link($owner->getAll());
 
@@ -64,7 +64,7 @@ class PrivacyDatabaseUpgradeTest extends PrivacyDatabaseCase
         $owner->createTable();
 
         $this->assertNull($owner->findById($ids['old'])?->getDeceasedYear());
-        $this->assertTrue($owner->markDeceased($ids['recent'], 1988, 'Esquela'));
+        $this->assertTrue($owner->markDeceased($ids['recent'], 1975, 'Esquela'));
         $this->assertNotNull($visitor->findById($ids['recent']));
         $this->assertCount(4, $owner->getAll(), 'the rows that were there are still there');
         $visitor->disconnect();

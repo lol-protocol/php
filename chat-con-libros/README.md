@@ -47,7 +47,9 @@ con IA: no gastan una llamada.
 Un archivo de texto. Lo normal es UTF-8, pero también se leen solos los de **Windows-1252** (Latin-1,
 lo común en libros viejos), los de **UTF-16** (el «Unicode» del Bloc de notas) y los viejos en ruso (Windows-1251, KOI8-R,
 CP866), chino (GBK/GB18030, Big5) y japonés (Shift_JIS, EUC-JP): se detecta la codificación y no hace falta convertir nada.
-Con menos de unas cien letras puede equivocarse; entonces, guárdalo como UTF-8. Así:
+Con menos de unas cien letras puede equivocarse; entonces, guárdalo como UTF-8. Si un archivo en UTF-8 tiene unos pocos bytes
+dañados, solo se pierden esas letras («�»). Un PDF, un Word o un RTF no se leen (tampoco con el nombre cambiado a `.txt`):
+el chat dice qué es y pide guardarlo como texto. Así:
 
 ```text
 Título: Las horas de Tomás
@@ -142,6 +144,8 @@ Esta colección se llama «Obra de Elena Varela» y reúne: «El jardín de la s
 Esto dice el libro: — [La balsa — Capítulo 2: El pescador] «…»
 ```
 
+Si uno de los libros de la carpeta no se puede leer, la colección se arma con los demás, y la terminal y la lista de la web dicen cuál falta.
+
 Los sinónimos de la colección van en un `sinonimos.tsv` dentro de su carpeta. Si en conjunto
 suma 1.000 pasajes o más, se busca como un libro largo (ver «Libros largos»).
 
@@ -149,7 +153,7 @@ suma 1.000 pasajes o más, se busca como un libro largo (ver «Libros largos»).
 
 ## Uso en la terminal
 
-En PHP 8.1 o superior (probado con 8.3), desde esta carpeta. En Ubuntu, `php-cli` no trae `mbstring` (que el proyecto exige) ni `zip` y `xml` (para leer EPUB): `sudo apt install php-cli php-mbstring php-zip php-xml`.
+En PHP 8.1 o superior (probado con 8.3), desde esta carpeta. En Ubuntu, `php-cli` no trae `mbstring` (que el proyecto exige) ni `zip` y `xml` (para leer EPUB): `sudo apt install php-cli php-mbstring php-zip php-xml`. En Windows se activan en `php.ini`: los pasos están en `00-LEEME.md`.
 
 ```bash
 php bin/chat.php                       # usa datos/estaticos/ejemplos/muestra.txt
@@ -163,7 +167,7 @@ php bin/chat.php --ayuda               # todas las opciones
 Escribe una pregunta y Enter; `salir` termina. En la terminal, una pregunta corta como «¿y la
 hermana?» se completa con la anterior (solo con IA).
 
-En Java 17 o superior (solo la versión sin IA, y solo un `.txt` a la vez: ni EPUB ni carpetas):
+En Java 16 o superior (solo la versión sin IA, y solo un `.txt` a la vez: ni EPUB ni carpetas):
 
 ```bash
 javac -encoding UTF-8 -d /tmp/chat-libros $(find java -name '*.java')
@@ -321,8 +325,8 @@ colección), el libro tiene dos estilos y se cambia de uno a otro en medio de la
   pronombres pegados al verbo a su lugar («díjole» → «le dijo») y convierte el diálogo con raya en
   «Sancho respondió: «…»». Deja el texto original debajo.
 
-Sin ese archivo no hay estilos: `/original` y `/moderno` lo explican y la respuesta es la cita. En la
-web, la casilla del estilo original solo cambia algo en un libro con tabla. Las reglas de
+Solo vale para un libro largo (ver «Libros largos») y en español: uno corto se cita tal cual. Sin ese archivo no hay estilos: `/original` y `/moderno` lo explican y la respuesta es la cita. En la
+web, la casilla del estilo original solo aparece en un libro que los tiene. Las reglas de
 `src/Estilo/Modernizador.php` no inventan palabras: las tablas definen las que pueden salir
 (`Modernizador::permitidas`), y `pruebas/datos/modernizar-ejemplo.json` es una tabla chica para probar.
 Una tabla completa para el *Quijote*, su lista de sinónimos y una evaluación están en
@@ -338,7 +342,8 @@ php bin/chat.php "datos/dinamicos/mis-libros/<título>.txt"
 `bin/preparar-gutenberg.php` toma el «Plain Text UTF-8» de cualquier idioma, quita el encabezado y la
 licencia, saca título, autor e idioma, y arma los capítulos (`Capítulo`, `Chapter`, `Chapitre`,
 `Kapitel`, `Глава`, `第…章`… o solo el número romano o arábigo en su línea; descarta el índice y los
-preliminares). No es perfecto: si un libro numera sus partes desde el I, los capítulos se repiten
+preliminares). Un `.txt` de Gutenberg cargado sin prepararlo también se lee sin su encabezado ni su licencia, pero con el
+índice y los preliminares. No es perfecto: si un libro numera sus partes desde el I, los capítulos se repiten
 (el aviso lo dice), y conviene revisar el resultado. `datos/dinamicos/mis-libros/` está en `.gitignore`: no subas
 libros al repositorio.
 

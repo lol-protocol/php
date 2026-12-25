@@ -1,8 +1,9 @@
 """El animal, el tronco y el elemento de un año del calendario chino."""
 import re
 
-from .calendario import HORA_DE_CHINA, _dia_de, _es_entero
-from .datos import _copia, _fechas_anio_nuevo, _posicion_de, _signos_de, cargar_datos
+from .calendario import HORA_DE_CHINA, _dia_de
+from .datos import _copia, _exigir_posicion, _fechas_anio_nuevo, _signos_de, cargar_datos
+from .validacion import _exigir_entero, _exigir_idioma
 
 # 1984 fue 甲子 (madera, rata): el primer año de un ciclo de 60. El ciclo empieza en el año 4 de la era común.
 _ANIO_BASE = 4
@@ -16,7 +17,10 @@ def animal_chino_de_fecha(fecha, datos=None):
     datetime con huso horario se pasa a esa hora antes de comparar (las 20:00 UTC del 16/02/2026
     ya son el 17/02 en China, Caballo). Una fecha o un datetime sin huso se toma tal cual.
     """
-    dia = _dia_de(fecha, HORA_DE_CHINA)
+    try:
+        dia = _dia_de(fecha, HORA_DE_CHINA)
+    except OverflowError:  # al pasar a la hora de China se sale del calendario (año 1 o 9999): tampoco está en la tabla
+        dia = _dia_de(fecha)
     tabla = _fechas_anio_nuevo()
     if dia.year not in tabla:
         raise ValueError(f"solo hay fechas del Año Nuevo lunar de {min(tabla)} a {max(tabla)}, no de {dia.year}")
@@ -42,17 +46,21 @@ def animal_chino(anio_lunar, datos=None):
 
 def _animal_chino(anio_lunar, datos):
     """Como animal_chino(), pero devuelve los diccionarios de los datos y no copias (para uso interno)."""
-    if not _es_entero(anio_lunar):
-        raise TypeError(f"anio_lunar debe ser int, no {type(anio_lunar).__name__}")
+    _exigir_entero("anio_lunar", anio_lunar)
     datos = datos or cargar_datos()
-    signo = _signos_de("chino", datos)[(anio_lunar - _ANIO_BASE) % 12]
-    tronco = datos["troncos"][(anio_lunar - _ANIO_BASE) % 10]
+    signo = _signos_de("chino", datos)[_posicion_en_el_ciclo(anio_lunar, 12)]
+    tronco = datos["troncos"][_posicion_en_el_ciclo(anio_lunar, 10)]
     return {
         "signo": signo,
         "tronco": tronco,
         "elemento_del_anio": tronco["elemento"],
         "polaridad": tronco["polaridad"],
     }
+
+
+def _posicion_en_el_ciclo(anio_lunar, largo):
+    """La posición (desde 0) de un año lunar en un ciclo de `largo`: 10 troncos o 12 animales."""
+    return (anio_lunar - _ANIO_BASE) % largo
 
 
 def nombre_del_anio(anio_lunar, idioma, datos=None):
@@ -62,8 +70,7 @@ def nombre_del_anio(anio_lunar, idioma, datos=None):
     género o caso, es la genérica «Animal (Elemento)» y nombres_del_ciclo[idioma]["idiomatica"] es False.
     """
     datos = datos or cargar_datos()
-    if idioma not in datos["nombres_del_ciclo"]:
-        raise ValueError(f"idioma desconocido: {idioma!r}")
+    _exigir_idioma(idioma, datos["nombres_del_ciclo"])
     regla = datos["nombres_del_ciclo"][idioma]
     anio = _animal_chino(anio_lunar, datos)
     elemento = regla.get("elementos", {}).get(anio["elemento_del_anio"]) or datos["terminos"][anio["elemento_del_anio"]][idioma]
@@ -78,7 +85,5 @@ def nombre_del_anio(anio_lunar, idioma, datos=None):
 def anios_del_animal(id_animal, desde, hasta, datos=None):
     """Los años lunares entre desde y hasta (inclusive) que corresponden a un animal."""
     datos = datos or cargar_datos()
-    posicion = _posicion_de(id_animal, "chino", datos)
-    if posicion is None:
-        raise ValueError(f"animal desconocido: {id_animal!r}")
-    return [a for a in range(desde, hasta + 1) if (a - _ANIO_BASE) % 12 == posicion]
+    posicion = _exigir_posicion(id_animal, "chino", datos)
+    return [a for a in range(desde, hasta + 1) if _posicion_en_el_ciclo(a, 12) == posicion]

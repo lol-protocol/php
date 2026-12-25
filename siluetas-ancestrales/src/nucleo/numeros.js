@@ -3,6 +3,9 @@
 export const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 
+/** Si `anio` cae en la época [desde, hasta]; sin año, cualquier época vale. */
+export const enEpoca = ([desde, hasta], anio) => anio === undefined || anio === null || (anio >= desde && anio <= hasta);
+
 /**
  * Valor de una tabla de puntos a la altura `v`, interpolando entre los dos vecinos; fuera de la tabla, el del extremo.
  * `de` y `a`: en qué posición del punto está lo que se busca y lo que se devuelve.

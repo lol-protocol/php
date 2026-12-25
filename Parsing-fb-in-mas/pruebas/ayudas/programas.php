@@ -41,6 +41,22 @@ function correr(string $programa, array $argumentos): array
     return [$codigo, $lineas($salida), $lineas($errores)];
 }
 
+/**
+ * Un flujo en memoria con ese contenido, listo para leerlo desde el principio (y para escribir en él).
+ *
+ * @return resource
+ */
+function memoria(string $contenido = '')
+{
+    $f = fopen('php://memory', 'w+b');
+    if ($f === false) {
+        throw new RuntimeException('php://memory no se pudo abrir');
+    }
+    fwrite($f, $contenido);
+    rewind($f);
+    return $f;
+}
+
 /** Una carpeta temporal vacía, que se borra con lo que tenga dentro al terminar las pruebas. */
 function carpetaTemporal(): string
 {

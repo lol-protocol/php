@@ -12,9 +12,7 @@
 
   const metodos = {
     dibujarEspectro: function () {
-      const c = this.c2d;
-      const W = this.canvas.width;
-      const H = this.canvas.height;
+      const { c, W, H } = this.lienzo();
       c.fillStyle = '#05070a';
       c.fillRect(0, 0, W, H);
       const ancho = Math.max(8, Math.round(W / 64));
@@ -57,9 +55,7 @@
     },
 
     dibujarOsciloscopio: function () {
-      const c = this.c2d;
-      const W = this.canvas.width;
-      const H = this.canvas.height;
+      const { c, W, H } = this.lienzo();
       c.fillStyle = 'rgba(2,6,4,0.35)';
       c.fillRect(0, 0, W, H);
       c.lineWidth = Math.max(1.5, W / 500);
@@ -104,9 +100,7 @@
     },
 
     dibujarCascada: function () {
-      const c = this.c2d;
-      const W = this.canvas.width;
-      const H = this.canvas.height;
+      const { c, W, H } = this.lienzo();
       const dt = this.pasoDeTiempo();
       const calma = this.movimientoReducido ? 0.5 : 1;
       if (this.limpiarCascada !== this.canvas) {

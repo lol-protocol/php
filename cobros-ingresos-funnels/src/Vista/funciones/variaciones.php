@@ -56,3 +56,10 @@ function porcentaje_de(float $parte, float $total, int $decimales = 1): string
 {
     return $total > 0 ? porcentaje($parte / $total * 100, $decimales) : '0%';
 }
+
+/** Las dos insignias de un indicador del tablero: contra el periodo anterior y contra el mismo del año anterior. */
+function comparaciones(?float $contraElPeriodo, ?float $contraElAnio, string $unidad = '%'): string
+{
+    return insignia_de_variacion($contraElPeriodo, unidad: $unidad) . "\n"
+        . insignia_de_variacion($contraElAnio, etiqueta: 'vs. año anterior', unidad: $unidad);
+}

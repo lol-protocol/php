@@ -22,6 +22,10 @@ use PhoneDirectory\Entity\PhoneDirectoryEntry;
  * A recorded death does not show its entry to a visitor while another entry that may be alive (a relative)
  * has the same phone number or the same address: the entry would give that person's contact details.
  *
+ * Nor does it show someone who died less than YEARS_SINCE_DEATH (50) years ago, as in `url-routing`, for the family's sake.
+ * Only the year of death is kept, so it counts whole years: a death on the last day of Y is 50 years old by the end of
+ * Y + 50, and is shown from Y + 51 on.
+ *
  * An entry whose directory has no known year (no source, an id outside the catalog that embeds no
  * year) is hidden too. `url-routing` goes the other way for people with no dates, because hiding every
  * undated ancestor would hollow out a catalog of the dead; here the data is contact details, and a
@@ -38,11 +42,15 @@ use PhoneDirectory\Entity\PhoneDirectoryEntry;
  */
 final class Privacy
 {
+    use PrivacyDeaths;
     use PrivacyFilters;
     use PrivacyCatalog;
 
     /** Someone born less than this many years ago may still be alive. */
     public const LIVING_YEARS = 110;
+
+    /** A person who died less than this many years ago is not shown. The law sets no number: it was decided on 24 December 2026. */
+    public const YEARS_SINCE_DEATH = 50;
 
     /** A directory lists adult subscribers: nobody in one is taken to be younger than this when it came out. */
     public const MINIMUM_SUBSCRIBER_AGE = 18;
@@ -50,9 +58,11 @@ final class Privacy
     /**
      * @param int|null $latestPublishableYear the latest directory year whose entries may be shown; null
      *        means nothing is hidden (the owner). One field, so "hides" and "has a limit" cannot disagree.
+     * @param int|null $latestShownDeathYear the latest recorded year of death that may be shown; null for the owner
      */
     private function __construct(
         private readonly ?int $latestPublishableYear,
+        private readonly ?int $latestShownDeathYear,
         private readonly PhoneDirectoryCatalog $catalog,
     ) {
     }
@@ -66,15 +76,16 @@ final class Privacy
 
         // Y - 18 + 110 < this year, by whole years: a directory from the last day of Y could list
         // someone who turned 18 that day, so a year that merely equals the limit is not old enough.
-        $latest = (int) $today->format('Y') - (self::LIVING_YEARS - self::MINIMUM_SUBSCRIBER_AGE) - 1;
+        $year = (int) $today->format('Y');
+        $latest = $year - (self::LIVING_YEARS - self::MINIMUM_SUBSCRIBER_AGE) - 1;
 
-        return new self($latest, $catalog ?? new PhoneDirectoryCatalog());
+        return new self($latest, $year - self::YEARS_SINCE_DEATH - 1, $catalog ?? new PhoneDirectoryCatalog());
     }
 
     /** What the owner of the database sees: everything. */
     public static function forOwner(): self
     {
-        return new self(null, new PhoneDirectoryCatalog());
+        return new self(null, null, new PhoneDirectoryCatalog());
     }
 
     public function hidesLiving(): bool
@@ -86,21 +97,6 @@ final class Privacy
     public function latestPublishableYear(): ?int
     {
         return $this->latestPublishableYear;
-    }
-
-    /**
-     * Whether the entry is shown only because a death was recorded: its directory is too recent (or has no
-     * year), so without the mark it would be hidden. An entry from an old directory is shown anyway, and a
-     * relative with the same phone number in a later edition changes nothing about it.
-     */
-    public function showsOnlyBecauseOfDeath(PhoneDirectoryEntry $entry): bool
-    {
-        $latest = $this->latestPublishableYear;
-        if ($latest === null || $entry->getDeceasedYear() === null) {
-            return false;
-        }
-
-        return $this->tooRecent($entry->getSourceDirectoryId(), $latest);
     }
 
     /** Whether the person in this entry may still be alive, and so must not be shown. */

@@ -39,11 +39,8 @@ $entrada = Cli::abrirLectura($archivos[1]);
  */
 $lineas = static function () use ($entrada): Generator {
     rewind($entrada);
-    while (($linea = fgets($entrada)) !== false) {
-        $texto = rtrim($linea, "\r\n");
-        if ($texto !== '') {
-            yield [$texto, Json::objeto($texto)];
-        }
+    foreach (Lote::lineas($entrada) as $texto) {
+        yield [$texto, Json::objeto($texto)];
     }
 };
 /** Solo los perfiles legibles, para pedir identificadores. */

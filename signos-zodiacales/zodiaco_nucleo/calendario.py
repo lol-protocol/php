@@ -1,22 +1,14 @@
 """Fechas: qué día es, si cae en un rango, y el año de 365 días con que se reparten los signos."""
 import datetime
 
+from .validacion import _exigir_fecha
+
 HORA_DE_CHINA = datetime.timezone(datetime.timedelta(hours=8))
 
 # Para repartir un signo en tramos (decanatos, los 72) se usa un año de 365 días: el 29/02 cuenta como el 28/02. Así un
 # tramo es el mismo todos los años y su día no se corre en los bisiestos (antes dependía del año y la ficha, calculada
 # para 2025, no coincidía con la función en un año bisiesto).
 _DIAS_POR_MES = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
-
-
-def _es_entero(n):
-    """Si es un int de verdad: True y False también lo son para Python, pero aquí no cuentan."""
-    return isinstance(n, int) and not isinstance(n, bool)
-
-
-def _exigir_fecha(fecha):
-    if not isinstance(fecha, datetime.date):
-        raise TypeError(f"fecha debe ser datetime.date, no {type(fecha).__name__}")
 
 
 def _dia_de(fecha, huso=None):
@@ -40,6 +32,15 @@ def _en_rango(mes_dia, desde, hasta):
     if desde <= hasta:
         return desde <= mes_dia <= hasta
     return mes_dia >= desde or mes_dia <= hasta
+
+
+def _el_que_cubre(mes_dia, candidatos, ninguno):
+    """El valor del primero de los `candidatos` (desde, hasta, valor) cuyo rango contiene (mes, día); `ninguno` encabeza el error."""
+    for desde, hasta, valor in candidatos:
+        if _en_rango(mes_dia, desde, hasta):
+            return valor
+    mes, dia = mes_dia
+    raise LookupError(f"{ninguno} cubre el {dia:02d}/{mes:02d}")
 
 
 def _dia_del_anio(mes_dia):

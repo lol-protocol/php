@@ -5,6 +5,7 @@
 
 import { PATRONES_ID } from '../nucleo/patrones.js';
 import { sugerencia } from '../nucleo/texto.js';
+import { propio } from '../nucleo/tablas.js';
 
 export const LARGOS = ['pecho', 'cintura', 'cadera', 'muslo-alto', 'muslo', 'rodilla', 'bajo-rodilla', 'pantorrilla', 'tobillo', 'suelo'];
 
@@ -72,7 +73,7 @@ const PARAMS_DE_PATRON = ['bandaPatron', 'bordadoPecho'];
  * parámetros que la plantilla no lee, valores fuera de las listas y patrones que no existen.
  */
 export function problemasDeParams(plantilla, params = {}, ruta = plantilla) {
-  const permitidos = PARAMS[plantilla];
+  const permitidos = propio(PARAMS, plantilla);
   if (!permitidos) return [`Plantilla desconocida: ${plantilla}`];
   const out = [];
   for (const [k, v] of Object.entries(params)) {

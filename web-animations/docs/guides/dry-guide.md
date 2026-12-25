@@ -79,10 +79,10 @@ element.style.left = pos.x + 'px';
 element.style.top = pos.y + 'px';
 
 // Delays aleatorios
-element.style.animationDelay = Effects.randomDelay(0, 1) + 's';
+element.style.animationDelay = Effects.randomBetween(0, 1) + 's';
 
 // Duración aleatoria
-element.style.animationDuration = Effects.randomDuration(1, 3) + 's';
+element.style.animationDuration = Effects.randomBetween(1, 3) + 's';
 
 // Convertir polar a cartesiano
 const point = Effects.polarToCartesian(100, Math.PI / 4);

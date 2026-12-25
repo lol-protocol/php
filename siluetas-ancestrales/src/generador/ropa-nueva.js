@@ -3,7 +3,7 @@ import { crearAzar } from '../nucleo/azar.js';
 import { oscurecer } from '../nucleo/color.js';
 import { redondear } from '../nucleo/numeros.js';
 import { PATRONES_ID } from '../nucleo/patrones.js';
-import { validarOpciones } from './validacion.js';
+import { LETRAS_PALETA, validarNombres, validarOpciones } from './validacion.js';
 import { TIPOS } from '../ropa/tipos.js';
 import { generarPaleta } from './paleta.js';
 
@@ -64,11 +64,13 @@ function paramsManto(azar, ornato) {
  * Inventa una ropa que no está en el catálogo: combina plantillas con parámetros al azar.
  * estilo: 'sobrio' | 'trabajo' | 'festivo' | 'ceremonial'. Devuelve { prendas, paleta, nombre }.
  */
-export function generarRopaNueva({ semilla = 1, sexo = 'f', estilo = 'sobrio', esquema, paleta } = {}) {
-  validarOpciones({ sexo, estilo, esquema, paleta });
+export function generarRopaNueva(opc = {}) {
+  validarNombres(opc, ['semilla', 'sexo', 'estilo', 'esquema', 'paleta']);
+  const { semilla = 1, sexo = 'f', estilo = 'sobrio', esquema, paleta } = opc;
+  validarOpciones({ semilla, sexo, estilo, esquema, paleta });
   const azar = crearAzar(`ropa:${semilla}:${sexo}:${estilo}`);
   const festivo = estilo === 'festivo' || estilo === 'ceremonial';
-  const completa = paleta && ['A', 'B', 'C', 'D'].every((k) => paleta[k]);
+  const completa = paleta && LETRAS_PALETA.every((k) => paleta[k]);
   const pal = completa ? paleta : { ...generarPaleta({ semilla, esquema: esquema ?? (estilo === 'trabajo' ? 'tierra' : festivo ? 'festivo' : azar.elegir(['analogo', 'monocromo', 'complementario'])) }), ...paleta };
   const col = (r = {}) => ({ principal: pal.A, secundario: pal.B, ribete: pal.C, detalle: pal.D, ...r });
   const out = [];

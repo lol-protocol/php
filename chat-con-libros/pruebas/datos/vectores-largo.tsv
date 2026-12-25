@@ -18,10 +18,10 @@
 @libro	datos/estaticos/ejemplos/muestra-en.txt	10	30bbb845e9a2c12cadb88a4e74998242
 @libro	datos/estaticos/ejemplos/muestra-fr.txt	10	24837866f2810a43dd4ec937786602fc
 @libro	datos/estaticos/ejemplos/muestra-it.txt	10	260bd04c1bfd921295032f74fda0bdca
-@libro	datos/estaticos/ejemplos/muestra-ja.txt	9	b98efecdaba29656bd7f335acf0d6011
+@libro	datos/estaticos/ejemplos/muestra-ja.txt	9	4fb6aded22c223eb78c9e23b530676f6
 @libro	datos/estaticos/ejemplos/muestra-pt.txt	10	7531a89e94f5e49d981198c6d4df7cca
 @libro	datos/estaticos/ejemplos/muestra-ru.txt	10	e6f890a3822370a2541f375b54c9bd65
-@libro	datos/estaticos/ejemplos/muestra-zh.txt	6	196bb6c7ab5998b4c4147fcce1ca1056
+@libro	datos/estaticos/ejemplos/muestra-zh.txt	6	ca3da1d5b8c23a375a15426f21bd9bde
 @libro	datos/estaticos/ejemplos/muestra.txt	10	213e445c4fe2b474b6499e07d276619c
 pregunta	datos/estaticos/ejemplos/muestra-en.txt	What did the letter say?	1	Chapter 2: The Letter	21.761318	ec2670020d784b160962ed01f2403f7c
 pregunta	datos/estaticos/ejemplos/muestra-en.txt	Why did the clock stop?	2	Chapter 1: The Clockmaker	45.709289	8d607fdfa51ef6bb11806c60ecfb33f0	Chapter 2: The Letter	36.712828	ec2670020d784b160962ed01f2403f7c
@@ -71,19 +71,19 @@ pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Что почувствовал
 pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Кто ждал Томаса в кафе?	2	Глава 3: Порт	165.268003	c9d13662645a202d06a8f3dba721fdc4	Глава 1: Часовщик	1.662915	827bc47f15c69de413b7c0f6105a3570
 pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Как прошла дорога?	1	Глава 3: Порт	23.778331	82cbf771648014ae55b82ee47a056076
 pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Кто был болен?	1	Глава 2: Письмо	17.681966	715ee2f8579102ea98e0bfa5eba1e42e
-pregunta	datos/estaticos/ejemplos/muestra-zh.txt	信上说了什么？	2	第二章：信	14.199064	bcb317147f924301e4677d222d851501	第一章：钟表匠	1.949213	b966f080560d072cbb34a3cd6dc85b6f
-pregunta	datos/estaticos/ejemplos/muestra-zh.txt	钟为什么会停下来？	2	第一章：钟表匠	35.373614	b966f080560d072cbb34a3cd6dc85b6f	第二章：信	2.342162	bcb317147f924301e4677d222d851501
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	信上说了什么？	2	第二章：信	14.199064	edb2a1413f639bc880313f00a70c7ab7	第一章：钟表匠	1.949213	6130175715c549b1aefd56fc85b67e94
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	钟为什么会停下来？	2	第一章：钟表匠	35.373614	6130175715c549b1aefd56fc85b67e94	第二章：信	2.342162	edb2a1413f639bc880313f00a70c7ab7
 pregunta	datos/estaticos/ejemplos/muestra-zh.txt	雨是什么样的？	0
-pregunta	datos/estaticos/ejemplos/muestra-zh.txt	码头在哪里？	2	第三章：港口	15.461804	03397af99794848684c3f9f6f22cd1a0	第二章：信	0.180125	e9c014705316babb0585565cdb69b8a1
-pregunta	datos/estaticos/ejemplos/muestra-zh.txt	托马斯望着海水时有什么感觉？	2	第三章：港口	53.526705	03397af99794848684c3f9f6f22cd1a0	第一章：钟表匠	4.645996	b966f080560d072cbb34a3cd6dc85b6f
-pregunta	datos/estaticos/ejemplos/muestra-zh.txt	谁在咖啡馆等托马斯？	2	第三章：港口	36.221833	03397af99794848684c3f9f6f22cd1a0	第二章：信	3.952497	bcb317147f924301e4677d222d851501
-pregunta	datos/estaticos/ejemplos/muestra-zh.txt	旅程怎么样？	1	第三章：港口	19.370866	cf256665e5002c5290d6c6891f7ed839
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	码头在哪里？	2	第三章：港口	15.461804	4e4bd4ccfd1738b2b1cd2ce362217b95	第二章：信	0.180125	276a9260168086c28b95c178572cb221
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	托马斯望着海水时有什么感觉？	2	第三章：港口	53.526705	4e4bd4ccfd1738b2b1cd2ce362217b95	第一章：钟表匠	4.645996	6130175715c549b1aefd56fc85b67e94
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	谁在咖啡馆等托马斯？	2	第三章：港口	36.221833	4e4bd4ccfd1738b2b1cd2ce362217b95	第二章：信	3.952497	edb2a1413f639bc880313f00a70c7ab7
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	旅程怎么样？	1	第三章：港口	19.370866	1a6b71fd3ee38e1470f2bf8a6bdc17a0
 pregunta	datos/estaticos/ejemplos/muestra-zh.txt	谁病了？	0
-pregunta	datos/estaticos/ejemplos/muestra-ja.txt	手紙には何が書いてありましたか？	2	第2章：手紙	21.352864	d76fed0cc05b93727e6766a9221c1579	第3章：港	1.844828	aed6bcdb2d002416f82a995dbd7a5035
-pregunta	datos/estaticos/ejemplos/muestra-ja.txt	時計はなぜ止まったのですか？	2	第1章：時計職人	23.225629	0ca5c19be152147056fe3f848ed481ad	第3章：港	8.684606	4429b8e39456224d393066077e329092
-pregunta	datos/estaticos/ejemplos/muestra-ja.txt	雨はどんなでしたか？	2	第2章：手紙	7.221216	b2dc0e3a92d97c46426acba0dab91728	第3章：港	6.250015	0ee02b0c940c5e7f9b873e18fba870b3
-pregunta	datos/estaticos/ejemplos/muestra-ja.txt	桟橋はどこにありましたか？	1	第3章：港	20.650316	4429b8e39456224d393066077e329092
-pregunta	datos/estaticos/ejemplos/muestra-ja.txt	トマスは水を見て何を感じましたか？	2	第3章：港	36.277098	aed6bcdb2d002416f82a995dbd7a5035	第1章：時計職人	10.509344	19243f1253d4ca7719cd9cb480984fe5
-pregunta	datos/estaticos/ejemplos/muestra-ja.txt	喫茶店で誰がトマスを待っていましたか？	2	第3章：港	48.608939	4429b8e39456224d393066077e329092	第1章：時計職人	3.626397	19243f1253d4ca7719cd9cb480984fe5
-pregunta	datos/estaticos/ejemplos/muestra-ja.txt	旅はどうでしたか？	1	第3章：港	8.553039	0ee02b0c940c5e7f9b873e18fba870b3
-pregunta	datos/estaticos/ejemplos/muestra-ja.txt	誰が病気でしたか？	2	第2章：手紙	20.937212	62aeb8397e406021673fd33f3e851420	第3章：港	2.483526	0ee02b0c940c5e7f9b873e18fba870b3
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	手紙には何が書いてありましたか？	2	第2章：手紙	21.352864	0c5c80f9004f00080630afe6b28a1588	第3章：港	1.844828	30a56516a74e9928be3e815df39c5346
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	時計はなぜ止まったのですか？	2	第1章：時計職人	23.225629	38275e8a7390a793a594ac3f6f2b1dfe	第3章：港	8.684606	0d89cba0646dbbc957fca52fce030e2d
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	雨はどんなでしたか？	2	第2章：手紙	7.221216	3efa5827a083a2540b3a91e6897add92	第3章：港	6.250015	fc862c7586a6c5a9f83259f6389c7f00
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	桟橋はどこにありましたか？	1	第3章：港	20.650316	0d89cba0646dbbc957fca52fce030e2d
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	トマスは水を見て何を感じましたか？	2	第3章：港	36.277098	30a56516a74e9928be3e815df39c5346	第1章：時計職人	10.509344	2dcfd49059f8e49babf4a6ff7c14522e
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	喫茶店で誰がトマスを待っていましたか？	2	第3章：港	48.608939	0d89cba0646dbbc957fca52fce030e2d	第1章：時計職人	3.626397	2dcfd49059f8e49babf4a6ff7c14522e
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	旅はどうでしたか？	1	第3章：港	8.553039	fc862c7586a6c5a9f83259f6389c7f00
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	誰が病気でしたか？	2	第2章：手紙	20.937212	33bbf4d27e2ef1fa08ef2bf704213f45	第3章：港	2.483526	fc862c7586a6c5a9f83259f6389c7f00

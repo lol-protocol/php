@@ -6,6 +6,12 @@ namespace ChatLibros\Texto;
 /** Lo que se repetía en cada lector de archivos de texto de datos/: partir en líneas y saltar las vacías y los comentarios. */
 final class Lineas
 {
+    /** Ideogramas, kana y signos de ancho completo: entre ellos no va espacio. */
+    private const ANCHOS = '\x{3000}-\x{30FF}\x{3400}-\x{9FFF}\x{F900}-\x{FAFF}\x{FF00}-\x{FF9F}\x{20000}-\x{3FFFF}';
+
+    /** Un salto de línea en medio de un texto en chino o japonés, que al juntar las líneas no deja un espacio. */
+    public const SALTO_ENTRE_ANCHOS = '/(?<=[' . self::ANCHOS . '])[ \t]*[\r\n]\s*(?=[' . self::ANCHOS . '])/u';
+
     /** @return list<string> las líneas de un texto, con cualquier salto de línea (\r\n, \n o \r) */
     public static function de(string $texto): array
     {
@@ -19,6 +25,25 @@ final class Lineas
     public static function recortar(string $texto): string
     {
         return preg_replace('/^[\p{Z}\p{Cc}]+|[\p{Z}\p{Cc}]+$/Du', '', $texto) ?? trim($texto);
+    }
+
+    /**
+     * Varios trozos de un texto en uno: con un espacio entre ellos, salvo si a los dos lados hay chino o japonés (sin contar
+     * las comillas, los puntos suspensivos y la raya, que comparten con otras lenguas). Java: Lineas.unir.
+     *
+     * @param list<string> $trozos
+     */
+    public static function unir(array $trozos): string
+    {
+        $unido = '';
+        $anterior = null;
+        foreach ($trozos as $trozo) {
+            $juntos = $anterior !== null && preg_match('/[' . self::ANCHOS . '][”’…—]*$/Du', $anterior) === 1
+                && preg_match('/^[“‘…—]*[' . self::ANCHOS . ']/u', $trozo) === 1;
+            $unido .= ($anterior === null || $juntos ? '' : ' ') . $trozo;
+            $anterior = $trozo;
+        }
+        return $unido;
     }
 
     /** @return list<string> las líneas que no están vacías ni empiezan con «#» (sin recortarlas) */
