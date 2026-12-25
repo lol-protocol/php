@@ -1,6 +1,6 @@
 """Reglas de la validación por campo, comunes a varios CSV: valores permitidos, repetidos, nombres, años, estado y fuente."""
-from comun import ESTADOS, RE_ID
-from validacion_base import como_entero, recorrer_filas, como_numero
+from comun import ESTADOS
+from validacion_base import RE_ID, como_entero, recorrer_filas, como_numero
 
 
 def uno_de(aviso, campo, valor, permitidos, femenino=False):

@@ -3,8 +3,8 @@ import re
 from datetime import date
 
 import modelo
-from comun import CONFIANZAS, IDIOMAS, RE_FECHA, RESULTADOS_REVISION, REGIONES
-from validacion_base import como_entero, recorrer_filas, leer_tabla, leer_tabla_o_nada
+from comun import CONFIANZAS, IDIOMAS, RESULTADOS_REVISION, REGIONES
+from validacion_base import RE_FECHA, como_entero, recorrer_filas, leer_tabla, leer_tabla_o_nada
 from validacion_campos import anios_de_fila, estado_y_fuente, ids_unicos, numero_entre, uno_de
 
 

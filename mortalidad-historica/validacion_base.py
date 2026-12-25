@@ -28,6 +28,13 @@ COLUMNAS = {
 # Solo cifras normales: int() y float() también leen «1_629», « 1629» o cifras de otros alfabetos, que PHP y JavaScript no.
 RE_ENTERO = re.compile(r"-?[0-9]+")
 RE_NUMERO = re.compile(r"-?[0-9]+(\.[0-9]+)?(e[-+]?[0-9]+)?")
+# Los formatos de los identificadores y las fechas (se prueban con fullmatch).
+RE_ID = re.compile(r"^[a-z0-9_]+$")
+RE_CIE10 = re.compile(r"^[A-Z][0-9]{2}(\.[0-9])?$")
+RE_PAIS = re.compile(r"^[A-Z]{2}$")
+RE_MONDO = re.compile(r"^MONDO:[0-9]{7}$")
+RE_OMIM = re.compile(r"^[0-9]{6}$")
+RE_FECHA = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 
 
 class Errores:
