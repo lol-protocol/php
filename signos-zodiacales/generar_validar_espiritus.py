@@ -1,14 +1,17 @@
 """Validación de espíritus, numerología y año nuevo."""
 import datetime
-import re
 import zodiaco
 from generar_constantes import TERMINOS_DE_ESPIRITUS, TERMINOS_DE_NUMEROLOGIA
 from generar_exportar import publicos
 from generar_validar_base import (
-    _errores_de_estructura, _errores_de_ficha, _errores_de_glosario, _errores_de_sobrantes, _errores_de_terminos, _fecha_iso_valida, _revisar,
+    _errores_de_campos, _errores_de_estructura, _errores_de_ficha, _errores_de_glosario, _errores_de_ids, _errores_de_sobrantes,
+    _errores_de_terminos, _fecha_iso_valida, _revisar,
 )
 
-_CAMPOS_DE_ANGEL = {"numero", "id", "nombre", "alias", "cualidades"}
+_CAMPOS_COMUNES = ("numero", "id", "nombre", "cualidades")
+_CAMPOS = {"angeles": _CAMPOS_COMUNES, "demonios": (*_CAMPOS_COMUNES, "rangos", "legiones")}
+_NUMEROS = [*range(1, 10), *zodiaco.NUMEROS_MAESTROS]
+_ANIOS = (1900, 2099)  # los que trae la tabla del Año Nuevo lunar
 
 
 def _errores_de_demonio(donde, e):
@@ -17,7 +20,7 @@ def _errores_de_demonio(donde, e):
     rangos, legiones = e.get("rangos"), e.get("legiones")
     if not rangos or not set(rangos) <= set(zodiaco.RANGOS) or len(set(rangos)) != len(rangos):
         errores.append(f"{donde}: rangos tiene que ser una lista sin repetir de {zodiaco.RANGOS}")
-    if legiones is not None and (isinstance(legiones, bool) or not isinstance(legiones, int) or legiones < 1):
+    if legiones is not None and (not zodiaco._es_entero(legiones) or legiones < 1):
         errores.append(f"{donde}: legiones es un entero positivo o null")
     return errores
 
@@ -37,28 +40,23 @@ def _errores_de_nombres(donde, e, quien, claves_de_nombre):
 
 def _errores_de_espiritu(donde, tipo, e, glosario, usadas, claves_de_nombre):
     """Problemas de un ángel o un demonio."""
-    errores = []
-    if not re.fullmatch(r"[a-z]+(-[a-z]+)?", str(e.get("id", ""))) or not str(e.get("nombre", "")).strip():
-        errores.append(f"{donde}: id (minúsculas) o nombre no válidos")
+    errores = _errores_de_campos(donde, e, _CAMPOS[tipo], ("alias",))
+    if not str(e.get("nombre", "")).strip():
+        errores.append(f"{donde}: nombre vacío")
     cualidades = e.get("cualidades", [])
     usadas.update(cualidades)
     errores += _errores_de_ficha(donde, cualidades, glosario, "cualidades", "la cualidad", "el glosario")
     if tipo == "demonios":
         errores += _errores_de_demonio(donde, e)
-    elif not set(e) <= _CAMPOS_DE_ANGEL or "cualidades" not in e:
-        errores.append(f"{donde}: un ángel solo lleva numero, id, nombre, alias (opcional) y cualidades")
     return errores + _errores_de_nombres(donde, e, (tipo, e.get("numero")), claves_de_nombre)
 
 
 def _errores_de_numeracion(donde, lista):
-    """Problemas de una de las dos listas: los 72 en orden y sin ids repetidos."""
+    """Problemas de una de las dos listas: los 72 en orden, con ids válidos y sin repetir."""
     errores = []
     if [e.get("numero") for e in lista] != list(range(1, 73)):
         errores.append(f"{donde}: tienen que ser 72, numerados del 1 al 72 en orden")
-    ids = [e.get("id") for e in lista]
-    if len(set(ids)) != len(ids):
-        errores.append(f"{donde}: ids repetidos")
-    return errores
+    return errores + _errores_de_ids(donde, lista, r"[a-z]+(-[a-z]+)?")
 
 
 def validar_espiritus(esp):
@@ -80,10 +78,12 @@ def validar_espiritus(esp):
 
 def _errores_de_numeros(numeros, glosario):
     errores = []
-    if [n.get("numero") for n in numeros] != [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33]:
+    if [n.get("numero") for n in numeros] != _NUMEROS:
         errores.append("numerologia/numeros: tienen que ser 1 a 9, 11, 22 y 33, en ese orden")
     for n in numeros:
-        errores += _errores_de_ficha(f"numerologia/numeros/{n.get('numero')}", n.get("rasgos", []), glosario, "rasgos", "el rasgo", "ningún glosario")
+        donde = f"numerologia/numeros/{n.get('numero')}"
+        errores += _errores_de_campos(donde, n, ("numero", "rasgos"))
+        errores += _errores_de_ficha(donde, n.get("rasgos", []), glosario, "rasgos", "el rasgo", "ningún glosario")
     return errores
 
 
@@ -103,10 +103,8 @@ def validar_anio_nuevo(fechas):
         anios = sorted(int(a) for a in fechas)
     except ValueError:
         return ["anio-nuevo-lunar: hay un año que no es un número"]
-    if not anios:
-        return ["anio-nuevo-lunar: no tiene ningún año"]
-    if anios != list(range(anios[0], anios[-1] + 1)):
-        errores.append("anio-nuevo-lunar: faltan años en el medio")
+    if anios != list(range(_ANIOS[0], _ANIOS[1] + 1)):
+        errores.append(f"anio-nuevo-lunar: faltan o sobran años (son todos los de {_ANIOS[0]} a {_ANIOS[1]})")
     anterior = None
     for anio in anios:
         # fromisoformat() también admite «20260217», pero el port a PHP compara las fechas como texto: solo vale AAAA-MM-DD.
