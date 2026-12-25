@@ -38,7 +38,7 @@ trait Pasos
             return $this->handleBadRequest('La dirección debe tener entre ' . self::DIRECCION_MIN . ' y ' . self::DIRECCION_MAX . ' caracteres');
         }
 
-        SessionManager::getInstance()->ensureStarted();
+        SessionManager::getInstance()->asegurarIniciada();
         $_SESSION['envio'] = $direccion;
 
         return $this->redirect('/p/2/');

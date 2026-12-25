@@ -2,7 +2,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Lo que git no versiona en esta carpeta	3	3	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto para otra IA · defamatory-content-review	54	45	Markdown			no	no		n/a	📄
 00-LEEME.md	🛡️ Revisión de contenido difamatorio — guía corta	46	34	Markdown			no	no	🛡️🧭✅🧰📦🧪👀🔌🌐🔤🚦🗂🙈🖥📖🔎📤❓⚠🧑⚖🔐🧱	n/a	📄🔣
-01-CAMBIOS.md	📝 Cambios del pulido · defamatory-content-review	35	28	Markdown			no	no	📝✅➖	n/a	📄🔣
+01-CAMBIOS.md	📝 Cambios del pulido · defamatory-content-review	38	30	Markdown			no	no	📝✅➖	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de `defamatory-content-review/`	32	20	Markdown			no	no	📋🔴🏷️🗣🧾🟡🧩🌐🟢🔡🧮🖥✔✅	n/a	📄🔣
 CHANGELOG.md	Changelog	1730	1533	Markdown			no	no	🙂	n/a	📄🔣
 CONTRIBUTING.md	Contribuir	171	144	Markdown			no	no		n/a	📄

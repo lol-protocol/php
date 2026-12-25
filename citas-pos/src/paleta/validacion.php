@@ -22,8 +22,16 @@ function erroresDeEstructuraDePaleta(array $paleta, array $categorias): array
     if ($faltan !== [] || $sobran !== [] || count($paleta['categorias']) !== count(UPOS)) {
         $errores[] = 'Las categorías no son las 17 de UPOS (faltan: ' . implode(' ', $faltan) . '; sobran: ' . implode(' ', $sobran) . ').';
     }
+    foreach (MODOS_DE_COLOR as $modo) {
+        if (!preg_match('/^#[0-9a-f]{6}\z/', $paleta['fondo'][$modo])) {
+            $errores[] = "El fondo $modo no es #rrggbb en minúsculas.";
+        }
+    }
     $gruposPorMarca = [];
     foreach ($paleta['grupos'] as $idGrupo => $grupo) {
+        if (!isset(ESTILO_DE_MARCA[$grupo['marca']])) {
+            $errores[] = "El grupo $idGrupo usa la marca desconocida «{$grupo['marca']}» (debe ser " . implode(', ', array_keys(ESTILO_DE_MARCA)) . ').';
+        }
         if (isset($gruposPorMarca[$grupo['marca']])) {
             $errores[] = "Los grupos {$gruposPorMarca[$grupo['marca']]} y $idGrupo comparten la marca {$grupo['marca']}: no se distinguirían sin color.";
         }
@@ -40,6 +48,22 @@ function erroresDeEstructuraDePaleta(array $paleta, array $categorias): array
         }
     }
     return $errores;
+}
+
+/**
+ * Lo que lee quien genera algo a partir de la paleta: la forma de leerPaleta() y, además, sin errores de estructura.
+ *
+ * @return array<string, mixed>
+ * @throws RuntimeException|JsonException si no se puede leer o bin/comprobar-paleta.php la rechazaría
+ */
+function leerPaletaValida(): array
+{
+    $paleta = leerPaleta();
+    $errores = erroresDeEstructuraDePaleta($paleta, categoriasPorCodigo($paleta));
+    if ($errores !== []) {
+        throw new RuntimeException('datos/estaticos/paleta.json no pasa bin/comprobar-paleta.php: ' . $errores[0] . (count($errores) > 1 ? ' (y ' . (count($errores) - 1) . ' más)' : ''));
+    }
+    return $paleta;
 }
 
 /**

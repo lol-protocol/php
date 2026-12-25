@@ -21,11 +21,17 @@ def consultar(busqueda):
     return libros
 
 
+def _celda(valor):
+    """Un valor dentro de una tabla de Markdown: en una línea y con las barras escapadas (hay títulos con saltos de línea)."""
+    return " ".join(str(valor).split()).replace("|", "\\|")
+
+
 def fila_de_libro(libro, autor):
     """Fila del informe. «Coincide con» lista las obras del catálogo cuyo título se parece al del libro."""
     autores = "; ".join(f"{a['name']} ({a.get('birth_year')}–{a.get('death_year')})" for a in libro["authors"])
     obras = ", ".join(o["titulo"] for o, ok in zip(autor["obras"], obras_del_libro(libro, autor)) if ok)
-    return f"| {libro['id']} | {libro['title']} | {', '.join(libro['languages'])} | {autores} | {obras} |"
+    celdas = (libro["id"], libro["title"], ", ".join(libro["languages"]), autores, obras)
+    return "| " + " | ".join(_celda(c) for c in celdas) + " |"
 
 
 def informe(config, movimiento=None, buscar=consultar):

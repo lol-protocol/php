@@ -1,11 +1,11 @@
 """La página del editor (editor/index.html): sus datos generados y su copia de un solo archivo."""
 import json
-import re
 import shutil
 
 from nucleo.rutas import GENERADOS, RAIZ, SALIDA
 
 from .contenido import datos
+from .incrustar import incrustar, locales
 from .miniaturas import SPRITES
 
 PAGINA = RAIZ / "editor" / "index.html"
@@ -14,8 +14,6 @@ ENLACE = '<script src="../datos/generados/editor-datos.js"></script>'
 PAQUETE = SALIDA / "editor"
 CABECERA = ("// Generado por generator/bin/editor_datos.py: no se edita a mano.\n"
             "// Lo que editor/index.html copia del generador (franja, tonos, paletas, límites y catálogo de plantillas).\n")
-HOJA_LOCAL = re.compile(r'<link rel="stylesheet" href="([\w.-]+\.css)">')
-SCRIPT_LOCAL = re.compile(r'<script src="((?:[\w-]+/)?[\w.-]+\.js)"></script>')
 
 
 def corta(ruta):
@@ -33,9 +31,7 @@ def pagina_autocontenida(texto_pagina, texto_datos, carpeta=None):
     if ENLACE not in texto_pagina:
         raise ValueError(f"la página no enlaza los datos ({ENLACE})")
     carpeta = carpeta or PAGINA.parent
-    pagina = texto_pagina.replace(ENLACE, f"<script>\n{texto_datos}</script>", 1)
-    pagina = HOJA_LOCAL.sub(lambda m: f"<style>\n{(carpeta / m[1]).read_text(encoding='utf-8')}</style>", pagina)
-    pagina = SCRIPT_LOCAL.sub(lambda m: f"<script>\n{(carpeta / m[1]).read_text(encoding='utf-8')}</script>", pagina)
+    pagina = incrustar(texto_pagina, carpeta).replace(ENLACE, f"<script>\n{texto_datos}</script>", 1)
     return pagina if pagina.lstrip().lower().startswith("<!doctype") else "<!DOCTYPE html>\n" + pagina
 
 
@@ -57,7 +53,7 @@ def comprobar():
     texto = PAGINA.read_text(encoding="utf-8")
     if ENLACE not in texto:
         problemas.append(f"{corta(PAGINA)} no enlaza los datos ({ENLACE})")
-    for local in HOJA_LOCAL.findall(texto) + SCRIPT_LOCAL.findall(texto):
+    for local in locales(texto):
         if not (PAGINA.parent / local).is_file():
             problemas.append(f"{corta(PAGINA)} enlaza {local}, que no existe")
     for problema in problemas:

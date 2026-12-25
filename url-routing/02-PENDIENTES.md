@@ -23,5 +23,5 @@ Lo que queda, por prioridad. Lo que no depende de código está marcado 🧑 (lo
 - 🔎 Ningún archivo activo de `src/` pasa de 100 líneas: `QueryCache` y `PersonaCli`, que estaban `@deprecated`, ahora están en `_Garbage/`. Un archivo nuevo que pase de 100 se parte por su división natural.
 
 ## 🟢 Baja
-- 🔎 Revisar nombres que mezclan español e inglés (por ejemplo `Support/Rutas/Router.php`). Renombrar es riesgoso: se hace por carpeta, con la CI en verde.
+- 🔎 Revisar nombres que mezclan español e inglés. Hechas `Support/Web/` y `Support/Seguridad/`; faltan `Support/Nucleo/` (`getBool`, `getInt`…), `Support/Datos/` (`execute`, `fetchAll`…) y `Support/Rutas/Router.php`. Renombrar es riesgoso: se hace por carpeta, con la CI en verde.
 - 🔎 Regenerar `manifiesto.tsv` de la raíz tras los movimientos de carpetas (PR aparte).

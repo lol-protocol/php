@@ -37,3 +37,6 @@
 - ✅ Uzbekistán y Gabón (privacy-laws) · filas desde el texto de la ley (`lex.uz` y el Journal Officiel); varios artículos estaban mal citados.
 - ✅ Kirguistán (privacy-laws) · la Ley 58 de 2008 ya no rige: la fila pasa al Código Digital n.º 178, en vigor desde febrero de 2026.
 - ✅ Rama de datos de textos · la migración a `countries/cache/…` funcionó con la rama real.
+
+## Tercera pasada (2026-12-25)
+- ✅ C3 · `leyes-comunes/php/cache-texts/fetch-once.php` · sin `curl_close()`, obsoleta en PHP 8.5 y sin efecto desde PHP 8.0.

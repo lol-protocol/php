@@ -11,7 +11,7 @@ use App\Support\Seguridad\RateLimiter\Ventana;
 class RateLimiter
 {
     /**
-     * The longest window isAllowed() accepts: a client's file is swept (STALE_AFTER) after this long, so a longer
+     * The longest window permite() accepts: a client's file is swept (STALE_AFTER) after this long, so a longer
      * window would lose requests along with it. The pedidos de retiro use all of it (one hour); the site, a minute.
      */
     public const VENTANA_MAXIMA = 3600;
@@ -22,7 +22,7 @@ class RateLimiter
     private static ?RateLimiter $instance = null;
     private string $storePath;
     private Barrido $barrido;
-    private int $retryAfter = 0;
+    private int $esperaEnSegundos = 0;
 
     private function __construct()
     {
@@ -43,7 +43,7 @@ class RateLimiter
      * @throws \InvalidArgumentException when the window is negative or longer than VENTANA_MAXIMA (a window of
      *         0 s is allowed: it remembers nothing, so it never limits)
      */
-    public function isAllowed(string $ip, int $maxRequests = 100, int $windowSeconds = 60): bool
+    public function permite(string $ip, int $maxRequests = 100, int $windowSeconds = 60): bool
     {
         if ($windowSeconds < 0 || $windowSeconds > self::VENTANA_MAXIMA) {
             throw new \InvalidArgumentException(
@@ -56,32 +56,32 @@ class RateLimiter
             return true;
         }
 
-        $this->retryAfter = $espera;
+        $this->esperaEnSegundos = $espera;
         return false;
     }
 
     /** La IP del cliente, sin fiarse de cabeceras que no vengan de un proxy de TRUSTED_PROXIES (ver IpCliente). */
-    public function getClientIp(): string
+    public function ipDelCliente(): string
     {
         return IpCliente::obtener();
     }
 
     /** Seconds until the client that was just refused may try again (0 if it was not refused). */
-    public function retryAfter(): int
+    public function esperaEnSegundos(): int
     {
-        return $this->retryAfter;
+        return $this->esperaEnSegundos;
     }
 
-    public function checkLimit(int $maxRequests = 100, int $windowSeconds = 60): bool
+    public function permiteElPedido(int $maxRequests = 100, int $windowSeconds = 60): bool
     {
         $this->barrido->siToca(self::STALE_AFTER);
 
-        $ip = $this->getClientIp();
-        $this->retryAfter = 0;
-        if (!$this->isAllowed($ip, $maxRequests, $windowSeconds)) {
+        $ip = $this->ipDelCliente();
+        $this->esperaEnSegundos = 0;
+        if (!$this->permite($ip, $maxRequests, $windowSeconds)) {
             http_response_code(429);
             if (!headers_sent()) {
-                header('Retry-After: ' . $this->retryAfter);
+                header('Retry-After: ' . $this->esperaEnSegundos);
             }
             return false;
         }

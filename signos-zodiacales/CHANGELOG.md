@@ -4,6 +4,11 @@ Los cambios de `datos/` y de lo que se calcula con ellos, de lo más reciente a 
 
 Versionado semántico: la **mayor** cambia si se rompe el esquema de `datos/signos.json` o lo que devuelven las consultas; la **menor** cuando se agregan datos, campos o funciones; la **parche** cuando se corrige un texto, una fecha o una figura sin cambiar la forma.
 
+## [1.4.6] - 2026-12-25
+
+### Corregido
+- `generar.py` rechaza un argumento que no conoce: antes, una errata como `--comprobrar` escribía los archivos y salía con 0, como si la comprobación hubiera pasado. Los datos no cambian.
+
 ## [1.4.5] - 2026-12-25
 
 ### Corregido
