@@ -15,7 +15,7 @@
     "enforcement_body": "SONECA - collective management body collecting and distributing royalties (Ministerial order 2007, based on arts. 68 and 111 of Ordonnance-loi 86-033)",
     "treaties_signatory": "Berne/TRIPS",
     "treaties_not_party": "",
-    "linked_resources": "https://wipo.int/wipolex/en/details.jsp?id=7511",
+    "linked_resources": "https://www.wipo.int/wipolex/en/legislation/details/7511",
     "notes": "Law dates from 1986; implementing order 1994; no replacement found. Details from secondary summaries; WCT/WPPT status not checked.",
     "pending_change": "",
     "pending_date": "",
@@ -24,12 +24,12 @@
     "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
-        "url": "https://wipo.int/wipolex/en/details.jsp?id=7511",
+        "url": "https://www.wipo.int/wipolex/en/legislation/details/7511",
         "confidence": "high",
         "checked": "2026-10-16"
       },
       "protection_type": {
-        "url": "https://wipo.int/wipolex/en/details.jsp?id=7511",
+        "url": "https://www.wipo.int/wipolex/en/legislation/details/7511",
         "confidence": "high",
         "checked": "2026-10-16"
       },
@@ -39,12 +39,12 @@
         "checked": "2026-12-24"
       },
       "author_rights": {
-        "url": "https://wipo.int/wipolex/en/details.jsp?id=7511",
+        "url": "https://www.wipo.int/wipolex/en/legislation/details/7511",
         "confidence": "medium",
         "checked": "2026-10-16"
       },
       "orphan_works": {
-        "url": "https://wipo.int/wipolex/en/details.jsp?id=7511",
+        "url": "https://www.wipo.int/wipolex/en/legislation/details/7511",
         "confidence": "medium",
         "checked": "2026-11-26"
       },
@@ -55,6 +55,12 @@
       }
     },
     "changes": [
+      {
+        "date": "2026-12-25",
+        "field": "linked_resources",
+        "from": "https://wipo.int/wipolex/en/details.jsp?id=7511",
+        "to": "https://www.wipo.int/wipolex/en/legislation/details/7511"
+      },
       {
         "date": "2026-11-26",
         "field": "orphan_works",

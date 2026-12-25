@@ -1,0 +1,110 @@
+/* Bar chart: axes, grid and columns. */
+.viz-yaxis {
+  position: relative;
+  width: 2.4ch;
+  height: calc(var(--top-pad) + var(--plot-h) + var(--axis-h));
+}
+
+.viz-ytick {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--axis-h) + var(--p) * var(--plot-h));
+  transform: translateY(50%);
+  color: var(--viz-muted);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.viz-scroll {
+  overflow-x: auto;
+}
+
+.viz-plot {
+  position: relative;
+  height: calc(var(--top-pad) + var(--plot-h) + var(--axis-h));
+  min-width: calc(var(--cols) * 16px);
+}
+
+.viz-grid {
+  position: absolute;
+  inset: 0;
+}
+
+.viz-grid i {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--axis-h) + var(--p) * var(--plot-h));
+  left: 0;
+  height: 1px;
+  background-color: var(--viz-grid);
+}
+
+.viz-grid i.viz-baseline {
+  background-color: var(--viz-axis);
+}
+
+.viz-cols {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.viz-col {
+  display: grid;
+  grid-template-rows: calc(var(--top-pad) + var(--plot-h)) var(--axis-h);
+  min-width: 0;
+  border-radius: 4px;
+}
+
+.viz-col:focus-visible {
+  outline: 2px solid var(--viz-series-1);
+  outline-offset: -2px;
+}
+
+.viz-barwrap {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.viz-bar {
+  width: min(calc(100% - 4px), 24px);
+  height: calc(var(--v) * var(--plot-h));
+  border-radius: 4px 4px 0 0;
+  background-color: var(--viz-series-1);
+}
+
+.viz-col:hover .viz-bar,
+.viz-col:focus-visible .viz-bar {
+  filter: brightness(1.15);
+}
+
+.viz-peak {
+  position: absolute;
+  bottom: calc(var(--v) * var(--plot-h) + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--viz-ink);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+
+.viz-x {
+  align-self: center;
+  color: var(--viz-muted);
+  font-size: 0.7rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .viz-bar {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+}

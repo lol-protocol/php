@@ -74,6 +74,8 @@ Cada punto sale de un documento del repositorio, que se cita.
 - **Personas vivas.** Se presume viva a quien nació hace menos de 110 años y no
   tiene defunción, o a quien el propietario marca. Un visitante ve «Persona viva»
   sin nombre, fechas ni lugar. Es una deducción por fechas, no una certeza.
+- **Muertes recientes.** A quien murió hace menos de 50 años se le ve como «Persona
+  privada». El plazo lo decidió la persona a cargo; la ley no fija ninguno.
 - **Colecciones privadas.** Un visitante recibe un 404; quien solo figura en
   colecciones privadas se muestra como «Persona privada».
 - **Pedir el retiro.** Cada página lleva «Pedir el retiro de esta página»
@@ -85,7 +87,7 @@ Cada punto sale de un documento del repositorio, que se cita.
 - **Guías telefónicas históricas** (`phone-directory/`): nombre, dirección y
   teléfono de personas, de guías de hasta 1975. Un visitante solo ve las de hace
   más de 92 años, o las de quien el propietario marca como fallecido con su
-  comprobante.
+  comprobante, si murió hace más de 50 años.
 - **Exportación a GEDCOM** de una colección ([`url-routing/docs/ACCESO.md`](url-routing/docs/ACCESO.md)).
 - **Lo que se guarda de quien visita:** quien solo lee páginas no recibe cookie
   ni deja sesión en el servidor; la cookie de sesión (`PHPSESSID`) se pone solo a

@@ -10,8 +10,9 @@ reactivar algo se devuelve a ese archivo.
 | Qué | Archivo | Por qué estaba sin uso |
 |---|---|---|
 | Lista de sugerencias `.suggestions-list` | `web/app/styles/search.css` | El buscador sugiere con el `<datalist>` del navegador. |
-| Fila `.empty-state` | `web/app/styles/search.css` | La página usa `.empty-state-block` (`filters.css`). |
+| Fila `.empty-state` | `web/app/styles/search.css` | La página usa `.empty-state-block` (`components.css`). |
 | `.hidden`, `.mt-1`, `.mt-2`, `.mb-1` y `.mb-2` | `web/app/styles/base.css` | Ninguna página las usa; se oculta con el atributo `hidden`. |
+| Colores del gráfico con `data-theme="dark"` | `web/app/styles/chart/frame.css` | Nada pone `data-theme`: el modo oscuro sale de la preferencia del sistema. |
 | 5 variables CSS (`--color-success`, `--color-danger`, `--color-dark`, `--box-shadow-lg`, `--transition-base`) | `web/app/styles/base.css` | Ninguna regla las lee. |
 | `LEGACY_MASTER_CSVS` y `showMaster()` | `js/record-changes/record.js` | Leían el CSV maestro en su ruta anterior a #1014 (17 dic 2026). Sin esto, `npm run changes -- --since=` no acepta una revisión anterior a esa fecha. |
 | `$run['problems']` | `php/cache-texts/job-result.php` | Se escribía y nadie lo leía: el motivo ya se imprime. |
