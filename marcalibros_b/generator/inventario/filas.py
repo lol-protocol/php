@@ -57,6 +57,7 @@ def fila(ruta):
         if not base["que_es"]:
             base["que_es"] = "Archivo binario."
         return base
+    base["definiciones"], dato = NO_APLICA, 0
     if ruta.endswith(".py"):
         con, solo = comentarios_python(texto)
         base["version_probada"], base["version_minima_detectada"] = VERSION_PROBADA, minima_python(texto)
@@ -64,13 +65,10 @@ def fila(ruta):
         dato = datos_python(texto)
     elif ruta.endswith((".svg", ".html")):
         con, solo = comentarios_en_bloque(texto, MARCADO)
-        base["definiciones"], dato = NO_APLICA, 0
     elif ext in (".js", ".css"):
         con, solo = comentarios_en_bloque(texto, GUION)
-        base["definiciones"], dato = NO_APLICA, 0
     else:
         con, solo = comentarios_almohadilla(texto) if ext in (".yaml", ".ini", ".gitignore") else (0, 0)
-        base["definiciones"], dato = NO_APLICA, 0
     admite = ext in (".py", ".yaml", ".ini", ".gitignore", ".svg", ".html", ".js", ".css")  # lenguajes con comentarios
     es_dato = ext in (".json", ".yaml", ".csv", ".tsv") or dato > 0 or ruta.startswith(("datos/generados/", "marca/"))
     loc = lineas_de_codigo(texto, solo)
