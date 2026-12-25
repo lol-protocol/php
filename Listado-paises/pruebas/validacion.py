@@ -85,6 +85,7 @@ class ReglasEntreArchivos(unittest.TestCase):
             ("niveles_lenguas", "chichewa", {"codigos": ""}, "(chichewa): codigos '' debe ser uno o más ISO 639-3"),
             ("paises", "MW", {"pais": ""}, "pais '' está vacío o tiene espacios de más"),
             ("paises", "MW", {"pais": " Malaui"}, "pais ' Malaui' está vacío o tiene espacios de más"),
+            ("paises", "MW", {"comentarios": ""}, "comentarios '' está vacío o tiene espacios de más"),
             ("paises", "MW", {"pib_per_capita_usd": "417.9"}, "pib_per_capita_usd debe ser un entero: 417.9"),
             ("paises_pos", "MW", {"indice_pos": "4"}, "IP 4 debería ser 5"),
             ("paises_pos", "MW", {"indice_pos_local": "2"}, "IP local 2 debería ser 3 (nivel de «chichewa»)"),

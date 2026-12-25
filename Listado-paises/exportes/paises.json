@@ -222,7 +222,7 @@
    "indice_operabilidad": 3,
    "prioridad_genealogia": 6,
    "excluido_genealogia": false,
-   "comentarios": "Sin registros civiles públicos de acceso abierto; control de contenido en línea; árabe; control estatal de internet (no libre según Freedom House)",
+   "comentarios": "Sin registros civiles públicos de acceso abierto; control de contenido en línea; árabe; control estatal de internet; país «no libre» según Freedom House",
    "idiomas": [
     "árabe"
    ],
@@ -231,7 +231,7 @@
    "indice_pos_local": 5,
    "prioridad_pos": 20,
    "excluido_pos": false,
-   "comentarios_pos": "internet universal e IDH alto"
+   "comentarios_pos": "Internet universal e IDH alto"
   },
   {
    "codigo": "DZ",
@@ -490,7 +490,7 @@
    "indice_operabilidad": 3,
    "prioridad_genealogia": 6,
    "excluido_genealogia": false,
-   "comentarios": "Reino pequeño; árabe e inglés; registros poco públicos; control estatal de internet (no libre según Freedom House)",
+   "comentarios": "Reino pequeño; árabe e inglés; registros poco públicos; control estatal de internet; país «no libre» según Freedom House",
    "idiomas": [
     "árabe",
     "inglés"
@@ -500,7 +500,7 @@
    "indice_pos_local": 5,
    "prioridad_pos": 20,
    "excluido_pos": false,
-   "comentarios_pos": "internet universal e IDH alto, como los demás países del Golfo"
+   "comentarios_pos": "Internet universal e IDH alto, como los demás países del Golfo"
   },
   {
    "codigo": "BD",
@@ -1110,7 +1110,7 @@
    "indice_pos_local": 1,
    "prioridad_pos": 2,
    "excluido_pos": false,
-   "comentarios_pos": "IP por inglés (mejor recurso listado)."
+   "comentarios_pos": "IP por inglés (mejor recurso listado). La segmentación sin espacios exige herramientas"
   },
   {
    "codigo": "CM",
@@ -1202,7 +1202,7 @@
    "indice_operabilidad": 3,
    "prioridad_genealogia": 6,
    "excluido_genealogia": false,
-   "comentarios": "Muy rico y estable; registros poco públicos; árabe e inglés; control estatal de internet (no libre según Freedom House)",
+   "comentarios": "Muy rico y estable; registros poco públicos; árabe e inglés; control estatal de internet; país «no libre» según Freedom House",
    "idiomas": [
     "árabe",
     "inglés"
@@ -1212,7 +1212,7 @@
    "indice_pos_local": 5,
    "prioridad_pos": 20,
    "excluido_pos": false,
-   "comentarios_pos": "internet universal e IDH alto, como los demás países del Golfo"
+   "comentarios_pos": "Internet universal e IDH alto, como los demás países del Golfo"
   },
   {
    "codigo": "TD",
@@ -1910,7 +1910,7 @@
    "indice_operabilidad": 3,
    "prioridad_genealogia": 6,
    "excluido_genealogia": false,
-   "comentarios": "Estable y abierto a los negocios; leyes de ciberdelito y de contenido estrictas; árabe e inglés; control estatal de internet (no libre según Freedom House)",
+   "comentarios": "Estable y abierto a los negocios; leyes de ciberdelito y de contenido estrictas; árabe e inglés; control estatal de internet; país «no libre» según Freedom House",
    "idiomas": [
     "árabe",
     "inglés",
@@ -1921,7 +1921,7 @@
    "indice_pos_local": 5,
    "prioridad_pos": 20,
    "excluido_pos": false,
-   "comentarios_pos": "internet universal e IDH alto"
+   "comentarios_pos": "Internet universal e IDH alto"
   },
   {
    "codigo": "ER",
@@ -2250,7 +2250,7 @@
    "indice_operabilidad": 3,
    "prioridad_genealogia": 9,
    "excluido_genealogia": false,
-   "comentarios": "Registros civiles dispersos; inglés muy usado; Ley de Privacidad de Datos (2012); corrupción alta (índice de Transparencia Internacional por debajo de 35)",
+   "comentarios": "Registros civiles dispersos; inglés muy usado; Ley de Privacidad de Datos (2012); corrupción percibida alta (CPI 33)",
    "idiomas": [
     "filipino",
     "inglés"
@@ -2400,10 +2400,10 @@
    "codigo": "GE",
    "pais": "Georgia",
    "tipo": "estado",
-   "region": "Europa",
+   "region": "Asia",
    "poblacion_millones": 3.81,
    "poblacion_historica_acumulada": 101.53,
-   "nacidos_minimo_millones": 61.19,
+   "nacidos_minimo_millones": 67.17,
    "nacidos_maximo_millones": 111.68,
    "idh": 0.844,
    "pib_per_capita_usd": 8968,
@@ -2902,7 +2902,7 @@
    "indice_pos_local": 3,
    "prioridad_pos": 12,
    "excluido_pos": false,
-   "comentarios_pos": "IP por inglés (mejor recurso listado)."
+   "comentarios_pos": "IP por inglés (mejor recurso listado). La segmentación exige herramientas"
   },
   {
    "codigo": "HU",
@@ -3375,7 +3375,7 @@
    "indice_pos_local": 5,
    "prioridad_pos": 15,
    "excluido_pos": false,
-   "comentarios_pos": "mercado lector menor que el que sugiere su IDH"
+   "comentarios_pos": "Mercado lector menor que el que sugiere su IDH"
   },
   {
    "codigo": "JP",
@@ -3679,7 +3679,7 @@
    "indice_pos_local": 5,
    "prioridad_pos": 20,
    "excluido_pos": false,
-   "comentarios_pos": "internet universal e IDH alto, como los demás países del Golfo"
+   "comentarios_pos": "Internet universal e IDH alto, como los demás países del Golfo"
   },
   {
    "codigo": "LA",
@@ -3712,7 +3712,7 @@
    "indice_pos_local": 1,
    "prioridad_pos": 3,
    "excluido_pos": false,
-   "comentarios_pos": ""
+   "comentarios_pos": "La segmentación sin espacios exige herramientas"
   },
   {
    "codigo": "LS",
@@ -4016,7 +4016,7 @@
    "indice_pos_local": 3,
    "prioridad_pos": 12,
    "excluido_pos": false,
-   "comentarios_pos": "IP por portugués (mejor recurso listado)."
+   "comentarios_pos": "IP por portugués (mejor recurso listado). La segmentación exige herramientas"
   },
   {
    "codigo": "MK",
@@ -4562,7 +4562,7 @@
    "indice_pos_local": 4,
    "prioridad_pos": 16,
    "excluido_pos": false,
-   "comentarios_pos": "alfabetización e IDH altos"
+   "comentarios_pos": "Alfabetización e IDH altos"
   },
   {
    "codigo": "MZ",
@@ -4629,7 +4629,7 @@
    "indice_pos_local": 1,
    "prioridad_pos": 3,
    "excluido_pos": true,
-   "comentarios_pos": ""
+   "comentarios_pos": "La segmentación sin espacios exige herramientas"
   },
   {
    "codigo": "NA",
@@ -4928,7 +4928,7 @@
    "indice_operabilidad": 3,
    "prioridad_genealogia": 6,
    "excluido_genealogia": false,
-   "comentarios": "Estable; sin registros civiles públicos de acceso abierto; restricciones a contenidos en línea; árabe e inglés; control estatal de internet (no libre según Freedom House)",
+   "comentarios": "Estable; sin registros civiles públicos de acceso abierto; restricciones a contenidos en línea; árabe e inglés; control estatal de internet; país «no libre» según Freedom House",
    "idiomas": [
     "árabe",
     "inglés"
@@ -4938,7 +4938,7 @@
    "indice_pos_local": 5,
    "prioridad_pos": 20,
    "excluido_pos": false,
-   "comentarios_pos": "internet universal e IDH alto, como los demás países del Golfo"
+   "comentarios_pos": "Internet universal e IDH alto, como los demás países del Golfo"
   },
   {
    "codigo": "NL",
@@ -5168,7 +5168,7 @@
    "indice_operabilidad": 3,
    "prioridad_genealogia": 9,
    "excluido_genealogia": false,
-   "comentarios": "Registros civiles parcialmente digitalizados; guaraní y español; diáspora alemana y brasileña; corrupción alta (índice de Transparencia Internacional por debajo de 35)",
+   "comentarios": "Registros civiles parcialmente digitalizados; guaraní y español; diáspora alemana y brasileña; corrupción percibida alta (CPI 24)",
    "idiomas": [
     "guaraní",
     "español"
@@ -5245,7 +5245,7 @@
    "indice_pos_local": 5,
    "prioridad_pos": 20,
    "excluido_pos": false,
-   "comentarios_pos": "mercado editorial grande y lectores numerosos"
+   "comentarios_pos": "Mercado editorial grande y lectores numerosos"
   },
   {
    "codigo": "PT",
