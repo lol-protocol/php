@@ -3,7 +3,7 @@ ruta	emoji	tipo	nombre	descripcion	lenguaje	version_minima	lineas	loc	comentario
 .gitignore	⚙️	configuracion	.gitignore	Ignora mis-libros/ (tus libros, casi siempre con derechos de autor) y los archivos locales.	texto	-	6	3	2	256	A	100	-	-	-	-	-	-	no	-	116	🏆
 00-CONTEXTO_IA.md	📝	documento	00-CONTEXTO_IA.md	Contexto para otra IA · chat-con-libros.	Markdown	-	34	29	0	3810	A	100	-	-	-	-	-	-	no	-	458	🏆
 00-LEEME.md	📝	documento	00-LEEME.md	📚 chat-con-libros · guía rápida.	Markdown	-	24	19	0	1894	A	100	-	-	-	-	-	-	si	-	324	🏆😀
-01-CAMBIOS.md	📝	documento	01-CAMBIOS.md	Cambios del pulido.	Markdown	-	190	161	0	22926	A	100	-	-	-	-	-	-	si	-	541	🏆😀
+01-CAMBIOS.md	📝	documento	01-CAMBIOS.md	Cambios del pulido.	Markdown	-	193	163	0	23146	A	100	-	-	-	-	-	-	si	-	541	🏆😀
 02-PENDIENTES.md	📝	documento	02-PENDIENTES.md	Pendientes · chat-con-libros.	Markdown	-	13	12	0	1579	A	100	-	-	-	-	-	-	si	-	351	🏆😀
 README.md	📝	documento	README.md	Guía del proyecto: qué es, formato del libro, uso en terminal y web, modo con IA, pruebas y convenciones.	Markdown	-	535	436	0	39996	A	100	-	-	-	-	-	-	si	-	772	🏆😀
 _Garbage/	🚧	carpeta	_Garbage	Material guardado como referencia (regla del repo: no se borra ni se limpia).	JSON+Java+Markdown+PHP+TSV	-	596	509	46	27397	A	92	-	-	-	-	-	-	-	-	475	
