@@ -33,7 +33,7 @@ final class RespuestasDeReglas {
         // Se entiende en el idioma del libro; si no, en el de la pregunta y, si no, en cualquiera de los 9
         // («hola» a un libro en inglés es un saludo) y se responde en el idioma en que se entendió.
         for (Idioma i : idiomasParaEntender(pregunta)) {
-            String clave = i.intencion(pregunta);
+            String clave = i.intencion(pregunta, libro.titulo() + " " + libro.autor());
             if (clave != null) {
                 return contestar(i, clave);
             }

@@ -27,8 +27,9 @@ intencion.saludo.inicio	bonjour|salut|bonsoir|coucou|allo|comment allez vous|com
 intencion.ayuda.contiene	aide|que puis je demander|que puis je poser
 intencion.autor.contiene	qui a ecrit|qui est l auteur|qui est l autrice|qui est l auteure|auteur du livre|qui l a ecrit|qui a redige
 intencion.titulo.contiene	comment s appelle|titre du livre|nom du livre|quel est le titre
-intencion.resumen.inicio	de quoi parle|de quoi s agit|resume|resumer|resume moi
+intencion.resumen.inicio	de quoi parle|de quoi s agit|resume|resumer|resume moi|donne moi un resume|fais moi un resume|un resume
 intencion.resumen.contiene	de quoi parle le livre|de quoi s agit il
+intencion.resumen.libro	livre|roman|histoire|conte|recit|oeuvre|texte|intrigue|plait|bref|court|rapide|complet|entier|general|exactement|merci
 mensaje.vacia	Écris une question sur le livre.
 mensaje.saludo	Bonjour. Je suis l’assistant de « {titulo} », de {autor}. Pose-moi une question sur le livre : je réponds en citant ses passages.
 mensaje.ayuda	Je réponds en citant des passages du livre. Demande-moi un sujet, un personnage ou un objet (par exemple, « que se passe-t-il avec l’horloge ? »), ou demande « un résumé », « qui l’a écrit » ou « comment il s’appelle ». Si le livre n’en parle pas, je te le dis.

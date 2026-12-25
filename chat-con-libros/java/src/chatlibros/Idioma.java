@@ -221,6 +221,11 @@ public final class Idioma {
         return Intenciones.de(this, pregunta);
     }
 
+    /** La misma, con el título y el autor del libro (ver Intenciones.de). */
+    String intencion(String pregunta, String nombres) {
+        return Intenciones.de(this, pregunta, nombres);
+    }
+
     /** Las frases de una clave del perfil («intencion.saludo.inicio»…). */
     public List<String> frases(String clave) {
         return lista(datos.getOrDefault(clave, ""));

@@ -24,8 +24,9 @@ final class RespuestasDeReglas
      */
     public function intencion(string $pregunta, Idioma $de): ?string
     {
+        $nombres = implode(' ', $this->datosDelLibro());
         foreach ($this->idiomasParaEntender($de) as $idioma) {
-            $clave = $idioma->intencion($pregunta);
+            $clave = $idioma->intencion($pregunta, $nombres);
             if ($clave !== null) {
                 return $this->responder($idioma, $clave);
             }

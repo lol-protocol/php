@@ -28,6 +28,7 @@ intencion.autor.contiene	誰が書|作者は誰|著者は誰|作者は|著者は
 intencion.titulo.contiene	タイトル|題名|本の名前|書名
 intencion.resumen.inicio	どんな話|あらすじ|要約|概要
 intencion.resumen.contiene	何についての本|何の本|どんな本
+intencion.resumen.libro	この本|本|物語|小説|作品|話|内容|全体|教えて|ください|お願いします|ですか|です|何|して|を|は|の|が|か
 mensaje.vacia	この本についての質問を書いてください。
 mensaje.saludo	こんにちは。『{titulo}』（{autor}）のアシスタントです。本について質問してください。本文の一節を引用してお答えします。
 mensaje.ayuda	本文の一節を引用してお答えします。話題・登場人物・物の名前などを聞いてください（例：「時計はどうなりますか？」）。「要約」「誰が書いたか」「タイトルは何か」も聞けます。本に書かれていないことは、そうお伝えします。

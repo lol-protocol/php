@@ -21,14 +21,14 @@ final class TerminosDeLaPregunta
     }
 
     /**
-     * Las palabras de la pregunta como las lee el idioma del libro, sin el saludo con que empiece.
+     * Las palabras de la pregunta como las lee el idioma del libro, sin saludo ni «resumen de…».
      *
      * @return list<string>
      */
     private function propios(string $pregunta): array
     {
-        $pregunta = Intenciones::sinSaludo($this->idioma, $pregunta);
-        return $this->idioma->terminos(Intenciones::sinSaludo(DetectorDeIdioma::deLaPregunta($pregunta, $this->idioma), $pregunta));
+        $pregunta = Intenciones::loQueSeBusca($this->idioma, $pregunta);
+        return $this->idioma->terminos(Intenciones::loQueSeBusca(DetectorDeIdioma::deLaPregunta($pregunta, $this->idioma), $pregunta));
     }
 
     /** Cuántas palabras con contenido tiene una pregunta. */
@@ -112,7 +112,7 @@ final class TerminosDeLaPregunta
     {
         $traducciones = [];
         foreach (DetectorDeIdioma::candidatas($pregunta, $this->idioma) as $de) {
-            foreach ($de->terminos(Intenciones::sinSaludo($de, $pregunta)) as $t) {
+            foreach ($de->terminos(Intenciones::loQueSeBusca($de, $pregunta)) as $t) {
                 $traducciones[] = Equivalencias::estandar()->traducir([$t], $de->codigo, $this->idioma->codigo);
             }
         }

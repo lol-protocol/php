@@ -27,8 +27,9 @@ intencion.saludo.inicio	ola|oi|bom dia|boa tarde|boa noite|saudacoes|como esta v
 intencion.ayuda.contiene	ajuda|o que posso perguntar
 intencion.autor.contiene	quem escreveu|quem e o autor|quem e a autora|quem foi o autor|autor do livro|autora do livro|quem o escreveu
 intencion.titulo.contiene	como se chama|titulo do livro|nome do livro|qual e o titulo
-intencion.resumen.inicio	do que trata|sobre o que e|sobre o que fala|resumo|resuma
+intencion.resumen.inicio	do que trata|sobre o que e|sobre o que fala|resumo|resuma|me de um resumo|faca um resumo|faz um resumo|um resumo
 intencion.resumen.contiene	do que trata o livro|sobre o que e o livro
+intencion.resumen.libro	livro|obra|romance|conto|historia|texto|enredo|favor|breve|curto|rapido|completo|inteiro|geral|exatamente|obrigado|obrigada
 mensaje.vacia	Escreva uma pergunta sobre o livro.
 mensaje.saludo	Olá. Sou o assistente de «{titulo}», de {autor}. Pergunte-me algo sobre o livro: respondo citando as suas passagens.
 mensaje.ayuda	Respondo citando passagens do livro. Pergunte por um tema, um personagem ou um objeto (por exemplo, «o que acontece com o relógio?»), ou peça «um resumo», «quem o escreveu» ou «como se chama». Se o livro não fala de algo, eu digo.

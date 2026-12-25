@@ -28,8 +28,9 @@ intencion.saludo.inicio	hallo|guten morgen|guten tag|guten abend|servus|gruss go
 intencion.ayuda.contiene	hilfe|was kann ich fragen
 intencion.autor.contiene	wer hat das buch geschrieben|wer hat geschrieben|wer schrieb|wer ist der autor|wer ist die autorin|autor des buches|wer hat es geschrieben
 intencion.titulo.contiene	wie heisst das buch|titel des buches|name des buches|wie lautet der titel
-intencion.resumen.inicio	worum geht es|wovon handelt|zusammenfassung|fasse zusammen
+intencion.resumen.inicio	worum geht es|wovon handelt|zusammenfassung|fasse zusammen|gib mir eine zusammenfassung|eine zusammenfassung
 intencion.resumen.contiene	worum geht es in dem buch|wovon handelt das buch
+intencion.resumen.libro	buch|buches|buchs|roman|romans|geschichte|erzahlung|werk|werks|werkes|text|textes|handlung|bitte|kurz|kurze|ganze|ganzen|genau|danke
 mensaje.vacia	Schreibe eine Frage zum Buch.
 mensaje.saludo	Hallo. Ich bin der Assistent für „{titulo}“ von {autor}. Frag mich etwas zum Buch: Ich antworte, indem ich seine Stellen zitiere.
 mensaje.ayuda	Ich antworte mit Zitaten aus dem Buch. Frag nach einem Thema, einer Figur oder einem Gegenstand (zum Beispiel „was passiert mit der Uhr?“), oder bitte um „eine Zusammenfassung“, „wer es geschrieben hat“ oder „wie es heißt“. Wenn das Buch etwas nicht behandelt, sage ich es dir.

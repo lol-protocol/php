@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /*
- * Parte de pruebas/ejecutar.php: preguntas que empiezan con un saludo, «Autor:» en medio de una obra, un PDF que se pasa a
+ * Parte de pruebas/ejecutar.php: preguntas que empiezan con un saludo, el resumen de algo de dentro del libro, «Autor:» en medio de una obra, un PDF que se pasa a
  * preparar-gutenberg.php y las cláusulas seguidas de una oración larga.
  */
 
@@ -29,6 +29,26 @@ comprobar('se quita el saludo más largo, entero («buenas noches», no solo «b
     && Intenciones::sinSaludo($esSaludos, 'La hola del mar') === 'La hola del mar');
 comprobar('en chino y japonés, que no separan palabras, también',
     Intenciones::de(Idioma::cargar('zh'), '你好，谁是作者？') === 'autor' && Intenciones::de(Idioma::cargar('ja'), 'こんにちは、手紙には何が書いてありましたか？') === null);
+
+$pideResumen = ['es' => ['resumen', 'Hola, dame un resumen', '¿De qué trata esta novela?', 'Resumen del libro, por favor'], 'en' => ['summary please'], 'fr' => ['Résumé du livre'],
+    'pt' => ['resumo do livro'], 'it' => ['riassunto del libro'], 'de' => ['Zusammenfassung des Buches'], 'ru' => ['краткое содержание романа'], 'zh' => ['总结一下这本书'], 'ja' => ['あらすじを教えてください']];
+$pideAlgo = ['es' => ['resumen de la carta', '¿de qué trata la carta?', 'dame un resumen de la carta'], 'en' => ['summary of the letter'], 'fr' => ['résumé de la lettre'],
+    'pt' => ['resumo da carta'], 'it' => ['riassunto della lettera'], 'de' => ['Zusammenfassung des Briefes'], 'ru' => ['краткое содержание письма'], 'zh' => ['总结那封信'], 'ja' => ['要約：手紙']];
+$malEntendidos = [];
+foreach ([[$pideResumen, 'resumen'], [$pideAlgo, null]] as [$porIdioma, $esperado]) {
+    foreach ($porIdioma as $codigo => $preguntas) {
+        foreach ($preguntas as $p) {
+            if (Intenciones::de(Idioma::cargar($codigo), $p) !== $esperado) {
+                $malEntendidos[] = "$codigo: $p";
+            }
+        }
+    }
+}
+comprobar('«resumen» y «resumen del libro» piden el del libro; «resumen de la carta» se busca, en los 9 idiomas', $malEntendidos === [], implode(' | ', $malEntendidos));
+comprobar('«resumen de <título>» pide el del libro', str_contains($cuentoSaludado->responder('resumen de Las horas de Tomás'), 'trata sobre'));
+comprobar('«resumen de la carta que recibió Tomás» se responde con la carta, y «resumen» no cuenta como palabra buscada',
+    str_contains($cuentoSaludado->responder('resumen de la carta que recibió Tomás'), '[Capítulo 2: La carta]')
+    && $cuentoSaludado->ideasParaBuscar('resumen de la carta') === $cuentoSaludado->ideasParaBuscar('la carta'));
 
 $obra = Libro::desdeTexto("Título: Drama\nAutor: Ana\nIdioma: es\n\n# Acto I\n\nSale el director.\n\nAutor: No me obligues a hablar.\n\nTítulo: el que quieras.");
 comprobar('«Autor:» y «Título:» en medio de una obra son texto: no cambian los datos del libro ni se pierden',

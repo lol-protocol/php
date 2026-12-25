@@ -32,6 +32,11 @@ final class PruebasModulos {
                 .allMatch(p -> "saludo".equals(Intenciones.de(es, p))));
         comprobar("se quita el saludo más largo, entero",
                 Intenciones.sinSaludo(es, "Buenas noches, ¿quién es Ana?").equals("quién es Ana?"));
+        comprobar("«resumen del libro» pide el del libro; «resumen de la carta» se busca",
+                "resumen".equals(Intenciones.de(es, "Hola, dame un resumen")) && "resumen".equals(Intenciones.de(es, "Resumen del libro, por favor"))
+                        && "resumen".equals(Intenciones.de(es, "resumen de Las horas", "Las horas de Tomás")) && "resumen".equals(Intenciones.de(zh, "总结一下这本书"))
+                        && Intenciones.de(es, "resumen de la carta") == null && Intenciones.de(zh, "总结那封信") == null
+                        && Intenciones.loQueSeBusca(es, "resumen de la carta").equals("de la carta"));
         Libro obra = Libro.desdeTexto("Título: Drama\nAutor: Ana\nIdioma: es\n\n# Acto I\n\nSale el director.\n\nAutor: No me obligues a hablar.");
         comprobar("«Autor:» en medio de una obra es texto y no cambia el autor", obra.autor().equals("Ana") && obra.pasajes().size() == 2);
         comprobar("DetectorDeIdioma distingue el español del inglés",

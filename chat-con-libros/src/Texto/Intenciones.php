@@ -13,23 +13,26 @@ final class Intenciones
     /**
      * Qué se está preguntando, si es de las preguntas que se contestan con reglas: «saludo»,
      * «ayuda», «autor», «titulo» o «resumen»; null si hay que buscar en el libro.
+     *
+     * @param string $nombres el título y el autor del libro: «resumen del Quijote» pide el del libro entero
      */
-    public static function de(Idioma $idioma, string $pregunta): ?string
+    public static function de(Idioma $idioma, string $pregunta, string $nombres = ''): ?string
     {
         $resto = self::sinSaludo($idioma, $pregunta);
-        if ($resto !== $pregunta) {
-            if (self::esSoloSaludo($idioma, $resto)) {
-                return 'saludo';
-            }
-            $pregunta = $resto; // «Hola, ¿quién es el autor?» pregunta por el autor
-        }
+        // «Hola, ¿quién es el autor?» pregunta por el autor
+        return self::deReglas($idioma, $resto, $nombres) ?? ($resto !== $pregunta && self::esSoloSaludo($idioma, $resto) ? 'saludo' : null);
+    }
+
+    /** Como «de», con la pregunta ya sin saludo. */
+    private static function deReglas(Idioma $idioma, string $pregunta, string $nombres): ?string
+    {
         $texto = self::comparable($idioma, self::soloPalabras($idioma, $pregunta));
         $coincide = static fn (string $clave, bool $alInicio): bool => self::coincide($idioma, $clave, $texto, $alInicio);
         return match (true) {
             $coincide('intencion.ayuda.contiene', false) => 'ayuda',
             $coincide('intencion.autor.contiene', false) => 'autor',
             $coincide('intencion.titulo.contiene', false) => 'titulo',
-            $coincide('intencion.resumen.inicio', true), $coincide('intencion.resumen.contiene', false) => 'resumen',
+            self::pideResumenDelLibro($idioma, $pregunta, $nombres), $coincide('intencion.resumen.contiene', false) => 'resumen',
             default => null,
         };
     }
@@ -37,20 +40,60 @@ final class Intenciones
     /** La pregunta sin el saludo con que empieza («Hola, buenos días: ¿quién es Ana?» → «quién es Ana?»); igual si no saluda. */
     public static function sinSaludo(Idioma $idioma, string $pregunta): string
     {
-        $frases = $idioma->frases('intencion.saludo.inicio');
-        // La más larga primero: «buenas noches» antes que «buenas», para no dejar «noches» en la pregunta.
-        usort($frases, static fn (string $a, string $b): int => mb_strlen($b) <=> mb_strlen($a));
-        foreach ($frases as $frase) {
+        return self::sinComienzo($idioma, $pregunta, 'intencion.saludo.inicio');
+    }
+
+    /** Lo que hay que buscar: la pregunta sin saludo ni «resumen de…», que no son palabras del libro. */
+    public static function loQueSeBusca(Idioma $idioma, string $pregunta): string
+    {
+        $pregunta = self::sinSaludo($idioma, $pregunta);
+        $tema = self::sinComienzo($idioma, $pregunta, 'intencion.resumen.inicio');
+        return $idioma->terminos($tema) === [] ? $pregunta : $tema;
+    }
+
+    /**
+     * «Resumen», «¿De qué trata esta novela?» o «Resumen de <título>»; pero no «resumen de la carta», que pide algo de dentro del
+     * libro: tras la frase solo pueden quedar palabras que hablan del libro entero (intencion.resumen.libro) o de su título o autor.
+     */
+    private static function pideResumenDelLibro(Idioma $idioma, string $pregunta, string $nombres): bool
+    {
+        $tema = self::sinComienzo($idioma, $pregunta, 'intencion.resumen.inicio');
+        if ($tema === $pregunta) {
+            return false;
+        }
+        $tema = self::comparable($idioma, self::soloPalabras($idioma, $tema));
+        foreach (self::deMayorAMenor($idioma->frases('intencion.resumen.libro')) as $palabra) {
+            $tema = str_replace(self::comparable($idioma, $palabra), $idioma->esCjk() ? '' : ' ', $tema);
+        }
+        return array_diff($idioma->terminos($tema), $idioma->terminos($nombres)) === [];
+    }
+
+    /** La pregunta sin las frases de la clave con que empieza. */
+    private static function sinComienzo(Idioma $idioma, string $pregunta, string $clave): string
+    {
+        foreach (self::deMayorAMenor($idioma->frases($clave)) as $frase) {
             // Tantas palabras del principio como tiene la frase; en chino y japonés, tantos caracteres.
             $patron = $idioma->esCjk()
                 ? '/^[^\p{L}\p{N}]*(?:[\p{L}\p{N}]\p{M}*){' . mb_strlen($frase) . '}/u'
                 : '/^[^\p{L}\p{N}]*(?:[\p{L}\p{M}\p{N}]+(?:[^\p{L}\p{M}\p{N}]+|$)){' . (substr_count($frase, ' ') + 1) . '}/Du';
             if (preg_match($patron, $pregunta, $m) === 1
                 && self::comparable($idioma, self::soloPalabras($idioma, $m[0])) === self::comparable($idioma, $frase)) {
-                return self::sinSaludo($idioma, substr($pregunta, strlen($m[0])));
+                return self::sinComienzo($idioma, substr($pregunta, strlen($m[0])), $clave);
             }
         }
         return $pregunta;
+    }
+
+    /**
+     * La más larga primero: «buenas noches» antes que «buenas», para no dejar «noches» en la pregunta.
+     *
+     * @param list<string> $frases
+     * @return list<string>
+     */
+    private static function deMayorAMenor(array $frases): array
+    {
+        usort($frases, static fn (string $a, string $b): int => mb_strlen($b) <=> mb_strlen($a));
+        return $frases;
     }
 
     /** Si lo que sigue a un saludo no pregunta nada del libro: «Hola», «Hola, Ana», «Hola, ¿cómo estás?». */

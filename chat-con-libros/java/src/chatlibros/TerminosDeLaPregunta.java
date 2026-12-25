@@ -11,10 +11,10 @@ import java.util.Set;
  * sinónimos y, si puede estar en otro idioma, sus traducciones).
  */
 record TerminosDeLaPregunta(Idioma idioma, Sinonimos sinonimos) {
-    /** Las palabras de la pregunta como las lee el idioma del libro, sin el saludo con que empiece. */
+    /** Las palabras de la pregunta como las lee el idioma del libro, sin saludo ni «resumen de…». */
     private List<String> propios(String pregunta) {
-        String sin = Intenciones.sinSaludo(idioma, pregunta);
-        return idioma.terminos(Intenciones.sinSaludo(DetectorDeIdioma.deLaPregunta(sin, idioma), sin));
+        String sin = Intenciones.loQueSeBusca(idioma, pregunta);
+        return idioma.terminos(Intenciones.loQueSeBusca(DetectorDeIdioma.deLaPregunta(sin, idioma), sin));
     }
 
     /** Cuántas palabras con contenido tiene una pregunta. */
@@ -85,7 +85,7 @@ record TerminosDeLaPregunta(Idioma idioma, Sinonimos sinonimos) {
     private List<List<String>> traducciones(String pregunta) {
         List<List<String>> traducciones = new ArrayList<>();
         for (Idioma de : DetectorDeIdioma.candidatas(pregunta, idioma)) {
-            for (String t : de.terminos(Intenciones.sinSaludo(de, pregunta))) {
+            for (String t : de.terminos(Intenciones.loQueSeBusca(de, pregunta))) {
                 traducciones.add(Equivalencias.estandar().traducir(List.of(t), de.codigo(), idioma.codigo()));
             }
         }
