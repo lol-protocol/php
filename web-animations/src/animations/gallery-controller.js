@@ -105,6 +105,7 @@ class GalleryController {
 
     render() {
         const total = this.groups.reduce((sum, group) => sum + this.renderGroup(group), 0);
+        document.getElementById('noResults').hidden = total > 0;
         this.resultCountEl.textContent = `Mostrando ${total} de ${getAllAnimations().length} animaciones`;
     }
 }

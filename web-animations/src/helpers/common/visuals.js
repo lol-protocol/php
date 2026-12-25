@@ -11,7 +11,7 @@ const Colors = {
 };
 
 // Helpers para posicionamiento y transformaciones
-// @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
+/** @deprecated desde dic 2026: las animaciones escriben sus transform en CSS. */
 const Transform = {
     rotate: (angle) => `rotate(${angle}deg)`,
     scale: (factor) => `scale(${factor})`,
@@ -26,13 +26,15 @@ const Transform = {
 
 // Helpers para crear efectos comunes
 const Effects = {
-    // @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
     randomPosition: (maxX, maxY) => ({
         x: Math.random() * maxX,
         y: Math.random() * maxY
     }),
-    randomDelay: (min = 0, max = 1) => Math.random() * (max - min) + min,
-    randomDuration: (min = 1, max = 3) => Math.random() * (max - min) + min,
+    randomBetween: (min, max) => Math.random() * (max - min) + min,
+    /** @deprecated desde dic 2026: era igual a randomDuration; usa randomBetween. */
+    randomDelay: (min = 0, max = 1) => Effects.randomBetween(min, max),
+    /** @deprecated desde dic 2026: era igual a randomDelay; usa randomBetween. */
+    randomDuration: (min = 1, max = 3) => Effects.randomBetween(min, max),
     polarToCartesian: (radius, angle) => ({
         x: Math.cos(angle) * radius,
         y: Math.sin(angle) * radius

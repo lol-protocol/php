@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ParsingFbInMas;
 
+use RuntimeException;
+
 /**
  * Quita de un archivo JSONL ya generado a las personas de una lista de exclusión (ver {@see Exclusiones}).
  * Trabaja línea por línea, sin cargar el archivo en memoria.
@@ -13,6 +15,35 @@ namespace ParsingFbInMas;
  */
 final class Purga
 {
+    /**
+     * Purga un archivo abierto entero: lee `$origen` y escribe en `$destino` lo que queda, línea por línea.
+     *
+     * @param resource $origen
+     * @param resource $destino
+     * @return array{leidas: int, quitadas: int, parientes: int, ilegibles: int}
+     * @throws RuntimeException si no se pudo escribir (disco lleno, tubería cerrada): quien reemplaza un archivo no debe
+     *         hacerlo con una salida cortada
+     */
+    public static function flujo($origen, $destino, Exclusiones $excluidos): array
+    {
+        $cuenta = ['leidas' => 0, 'quitadas' => 0, 'parientes' => 0, 'ilegibles' => 0];
+        foreach (Lote::lineas($origen) as $linea) {
+            $cuenta['leidas']++;
+            $r = self::linea($linea, $excluidos);
+            $cuenta['ilegibles'] += $r['ilegible'] ? 1 : 0;
+            $cuenta['parientes'] += $r['parientes'];
+            if ($r['linea'] === null) {
+                $cuenta['quitadas']++;
+            } elseif (@fwrite($destino, $r['linea'] . "\n") === false) {
+                throw new RuntimeException('No se pudo escribir la salida');
+            }
+        }
+        if (!@fflush($destino)) {
+            throw new RuntimeException('No se pudo escribir la salida');
+        }
+        return $cuenta;
+    }
+
     /**
      * @return array{linea: ?string, parientes: int, ilegible: bool} `linea` es null si la persona se quita
      *         (si no, la línea original, o re-escrita si se le quitaron parientes); `parientes` cuenta los

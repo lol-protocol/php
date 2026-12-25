@@ -1,4 +1,5 @@
-/* Estilos del modal de detalles de la galería (gallery-modal.js). Las variables están en gallery.css. */
+/* El modal de detalles de la galería (gallery-modal.js). Usa las variables de gallery.css. */
+
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -97,6 +98,12 @@
 
 .category-badge {
     background: var(--accent);
+}
+
+.techniques-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 .technique-tag {

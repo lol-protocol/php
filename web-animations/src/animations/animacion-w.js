@@ -1,8 +1,7 @@
 const container = requireElement('.wave-container');
 
 function createWave() {
-    const wave = createDiv('wave');
-    appendUntilAnimationEnds(container, wave);
+    appendTransient(container, createDiv('wave'));
 }
 
 const toggle = new ParticleEmitterToggle(createWave, 600);

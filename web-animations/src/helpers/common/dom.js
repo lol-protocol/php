@@ -24,9 +24,10 @@ function createSVGElement(tag, attributes = {}) {
     return element;
 }
 
-// Animación rápida para crear múltiples elementos
-function createAnimatedElements(count, className, parentSelector, position = 'absolute') {
-    const container = requireElement(parentSelector);
+// Animación rápida para crear múltiples elementos. `parent` es un selector o el elemento; con position = null
+// los elementos quedan donde los ponga el CSS del contenedor (flex o grid).
+function createAnimatedElements(count, className, parent, position = 'absolute') {
+    const container = typeof parent === 'string' ? requireElement(parent) : parent;
     const elements = [];
     for (let i = 0; i < count; i++) {
         const el = createDiv(className);
@@ -37,25 +38,19 @@ function createAnimatedElements(count, className, parentSelector, position = 'ab
     return elements;
 }
 
+// Para los emisores: agrega un elemento que se borra solo al terminar su animación (en pausa no termina).
+function appendTransient(container, element) {
+    element.addEventListener('animationend', () => element.remove());
+    container.appendChild(element);
+}
+
 // Generador de delays para cascadas
 function generateCascadeDelay(index, step = 0.1) {
     return (index * step) + 's';
 }
 
-// Para lo que se emite sin parar (ondas, estrellas, arena): se agrega y se borra solo al terminar su animación,
-// no con un reloj, que seguiría corriendo en pausa.
-function appendUntilAnimationEnds(container, element) {
-    element.addEventListener('animationend', () => element.remove());
-    container.appendChild(element);
-}
-
-// El atributo d de un <path> que une los puntos {x, y}; closed lo cierra.
-function svgPath(points, closed = false) {
-    return `M${points.map(({ x, y }) => `${x.toFixed(2)},${y.toFixed(2)}`).join('L')}${closed ? 'Z' : ''}`;
-}
-
 // Gestión de eventos
-// @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
+/** @deprecated desde dic 2026: ninguna animación lo usa (el botón lleva onclick). */
 function onButtonClick(callback) {
     const button = document.querySelector('button');
     if (button) {
@@ -64,7 +59,7 @@ function onButtonClick(callback) {
 }
 
 // Utilidades de ventana
-// @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
+/** @deprecated desde dic 2026: ninguna animación lo usa. */
 const ViewportSize = {
     getWidth: () => window.innerWidth,
     getHeight: () => window.innerHeight,

@@ -1,21 +1,36 @@
-# Cambios: modularización, menos repetición y una prueba inestable
+# Cambios: más módulos, plantillas con las piezas comunes y una prueba inestable
 
 ## 🐛 Errores
-- `createAnimatedElements` seguía de largo si faltaba el contenedor; ahora avisa como el resto (`requireElement`).
 - `adapts-to-viewer.mjs` fallaba con la máquina cargada: ahora espera a que terminen las animaciones.
 
 ## 🧩 Módulos
 - `toggles.js` → `toggles.js` + `toggle-variants.js`.
-- `gallery-modal.js` → modal, `gallery-modal-template.js` y `gallery-clipboard.js`.
-- `gallery.css` → `gallery.css` + `gallery-modal.css`.
+- `gallery-modal-template.js` sale de `gallery-modal.js`.
 
 ## ♻️ Repeticiones
-- `BouncingBall` (B y la plantilla), `appendUntilAnimationEnds` (W, AH, AJ), `svgPath` (F, N y los engranajes).
-- K y las plantillas usan `createAnimatedElements`; las etiquetas de la galería comparten una regla.
+- `BouncingBall` (B y la plantilla de física); las plantillas usan las mismas piezas que las animaciones.
+- Los engranajes usan `Patterns.toPath`, y las etiquetas de la tarjeta comparten una regla.
 
-## 🗄️ Obsoleto (marcado `@deprecated`, no borrado)
-- `onButtonClick`, `ViewportSize`, `Transform`, `Effects.randomPosition`, `Patterns.createGrid`,
-  `SVGPatterns.createStarPattern` y los campos `color` del catálogo.
+## 🗄️ Obsoleto
+- Los campos `color` del catálogo y el `description` de cada grupo: nada los lee.
+
+# Cambios: bordes al cambiar de tamaño, búsqueda vacía y menos repetición
+
+## 🐛 Errores
+- **B** · las bolas pisaban 3 px el borde del rectángulo.
+- **B y G** · en pausa (o con «reducir movimiento»), al achicar la pantalla las bolas quedaban fuera.
+- **Galería** · una búsqueda sin resultados dejaba la página vacía; ahora lo dice, y el contador se anuncia.
+
+## 🧩 Modular
+- `gallery-modal.css` sale de `gallery.css`, y `clipboard.js` de `gallery-modal.js`.
+
+## ♻️ Repeticiones
+- `appendTransient()` (W, AH, AJ), `createAnimatedElements()` (K, M, S), `Patterns.toPath()` (F, N),
+  `Patterns.createRadial()` (telaraña de AI) y `Effects.randomBetween()`.
+
+## 🗄️ Obsoleto
+- Marcados `@deprecated`: `randomDelay`, `randomDuration`, `Transform`, `ViewportSize`, `onButtonClick`,
+  `createGrid` y `createStarPattern`.
 
 # Cambios: despliegue, rectángulo áureo, red de nodos y documentación
 

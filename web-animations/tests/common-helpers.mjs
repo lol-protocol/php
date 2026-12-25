@@ -80,7 +80,6 @@ const medido = await page.evaluate(async () => {
         new Function(`${js}\ntoggle.pause();`)();
         return contenedor.children.length;
     });
-    r.punto = svgPath([{ x: 0, y: 0 }, { x: 1.005, y: 2 }], true);
     try { createAnimatedElements(1, 'x', '#no-existe'); } catch (error) { r.sinContenedor = true; }
 
     r.cascada = [generateCascadeDelay(0), generateCascadeDelay(2), generateCascadeDelay(2, 0.5)];
@@ -131,7 +130,6 @@ informe.igual('la plantilla corre su función una vez al cargarse', medido.plant
 informe.igual('enlaces rotos en la página de htmlBase', medido.enlaces.filter(e => !existsSync(join(ANIMACIONES, e))), []);
 informe.igual('ManagerToggle pausa y reanuda su AnimationManager', medido.gestor, [false, true, false, true]);
 informe.igual('elementos que crean las plantillas', medido.plantillas, [3, 2]);
-informe.igual('svgPath', medido.punto, 'M0.00,0.00L1.00,2.00Z');
 informe.igual('createAnimatedElements avisa del contenedor que falta', medido.sinContenedor, true);
 informe.igual('generateCascadeDelay', medido.cascada, ['0s', '0.2s', '1s']);
 informe.igual('requireElement encuentra el elemento', medido.requerido, true);

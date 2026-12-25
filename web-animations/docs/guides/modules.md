@@ -88,10 +88,6 @@ generateCascadeDelay(index, step = 0.1)
 // Tomar un elemento que tiene que estar en la página (si falta, el error dice cuál)
 requireElement(selector)
 
-// Agregar algo que se borra solo al terminar su animación, y el `d` de un <path> a partir de puntos
-appendUntilAnimationEnds(container, element)
-svgPath(points, closed)
-
 // Crear elementos
 createDiv(className, innerHTML)
 createSVGElement(tag, attributes)

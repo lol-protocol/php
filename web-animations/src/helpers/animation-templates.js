@@ -68,7 +68,7 @@ const AnimationTemplate = {
 
     // Patrón JS para crear elementos dinámicos
     jsCreateElements: (count, className, parentId) => `
-createAnimatedElements(${count}, '${className}', '#${parentId}', '');
+createAnimatedElements(${count}, '${className}', '#${parentId}', null);
 const toggle = new AnimationToggle('.${className}');`,
 
     // Patrón JS para crear elementos en patrón radial

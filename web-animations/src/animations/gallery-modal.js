@@ -1,5 +1,4 @@
-// Modal de detalles de la galería (index.html): abrirlo, cerrarlo, el foco y los clics. Su HTML está en
-// gallery-modal-template.js y la copia al portapapeles, en gallery-clipboard.js.
+// Modal de detalles de la galería (index.html) y copia al portapapeles del código para insertar una animación.
 class GalleryModal {
   static SELECTORS = {
     CARD: '[data-anim-id]',
@@ -11,6 +10,7 @@ class GalleryModal {
     COPY_IFRAME_BTN: '.copy-iframe-btn',
   };
 
+  static FEEDBACK_MS = 2000;
 
   constructor() {
     this.opener = null; // el botón que abrió el modal: el foco vuelve a él al cerrarlo
@@ -41,7 +41,7 @@ class GalleryModal {
     // El botón «Copiar iframe» está dentro del modal, fuera de las tarjetas.
     document.addEventListener('click', (e) => {
       const btn = e.target.closest(GalleryModal.SELECTORS.COPY_IFRAME_BTN);
-      if (btn) GalleryClipboard.copy(btn.parentElement.querySelector('textarea').value, btn);
+      if (btn) this.copyText(btn.parentElement.querySelector('textarea').value, btn);
     });
 
     document.addEventListener('keydown', (e) => {
@@ -70,9 +70,33 @@ class GalleryModal {
     }
   }
 
+  // Método propio para que las pruebas puedan reemplazarlo.
+  writeClipboard(text) {
+    return copyToClipboard(text);
+  }
+
+  async copyText(text, btn) {
+    this.showButtonFeedback(btn, await this.writeClipboard(text) ? '✅ Copiado!' : '❌ Error');
+  }
+
+  // Un iframe y no el HTML suelto: cada animación necesita su propio marcado, que solo está en su página.
+  getIframeCode(animId) {
+    return `<iframe src="src/animations/animacion-${animId}.html" width="100%" height="600"></iframe>`;
+  }
+
   async copyAnimationCode(animId) {
     const btn = document.querySelector(`[data-anim-id="${animId}"] ${GalleryModal.SELECTORS.COPY_BTN}`);
-    await GalleryClipboard.copy(GalleryClipboard.iframeCode(animId), btn);
+    await this.copyText(this.getIframeCode(animId), btn);
+  }
+
+  showButtonFeedback(btn, message) {
+    if (btn.dataset.originalText === undefined) btn.dataset.originalText = btn.textContent;
+    btn.textContent = message;
+    clearTimeout(btn.feedbackTimer);
+    btn.feedbackTimer = setTimeout(() => {
+      btn.textContent = btn.dataset.originalText;
+      delete btn.dataset.originalText;
+    }, GalleryModal.FEEDBACK_MS);
   }
 
   showDetailsModal(animId) {
@@ -81,7 +105,7 @@ class GalleryModal {
 
     const modal = document.createElement('div');
     modal.className = 'modal-overlay';
-    modal.innerHTML = ModalTemplate.build(data, animId);
+    modal.innerHTML = ModalTemplate.build(data, animId, this.getIframeCode(animId));
 
     this.opener = document.activeElement;
     document.body.appendChild(modal);

@@ -151,10 +151,9 @@ h1 {
     border-color: var(--accent);
 }
 
-/* Filas que se parten: etiquetas y técnicas, en la tarjeta y en el modal */
+/* Filas que se parten: las etiquetas y las técnicas de la tarjeta */
 .card-meta,
-.techniques,
-.techniques-list {
+.techniques {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
@@ -312,6 +311,12 @@ footer {
 .view-details-btn:hover {
     background: #e0e0e0;
     transform: scale(1.05);
+}
+
+.no-results {
+    color: white;
+    text-align: center;
+    margin-bottom: 40px;
 }
 
 @media (max-width: 768px) {

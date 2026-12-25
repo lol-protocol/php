@@ -10,7 +10,7 @@ const Gears = {
         const points = Array.from({ length: teeth }, (_, tooth) => corners.map(([angle, height]) =>
             Effects.polarToCartesian(radius + height * toothSize, (tooth + angle) * toothAngle))).flat();
         const hole = radius * 0.3;
-        return `${svgPath(points, true)} M${hole},0 A${hole},${hole} 0 1 0 ${-hole},0 A${hole},${hole} 0 1 0 ${hole},0Z`;
+        return `${Patterns.toPath(points)}Z M${hole},0 A${hole},${hole} 0 1 0 ${-hole},0 A${hole},${hole} 0 1 0 ${hole},0Z`;
     },
 
     // gears: [{ teeth, angle }]. La primera se centra en start; angle dice hacia dónde queda cada una de la anterior.

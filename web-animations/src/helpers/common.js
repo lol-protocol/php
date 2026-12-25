@@ -180,9 +180,10 @@ function createSVGElement(tag, attributes = {}) {
     return element;
 }
 
-// Animación rápida para crear múltiples elementos
-function createAnimatedElements(count, className, parentSelector, position = 'absolute') {
-    const container = requireElement(parentSelector);
+// Animación rápida para crear múltiples elementos. `parent` es un selector o el elemento; con position = null
+// los elementos quedan donde los ponga el CSS del contenedor (flex o grid).
+function createAnimatedElements(count, className, parent, position = 'absolute') {
+    const container = typeof parent === 'string' ? requireElement(parent) : parent;
     const elements = [];
     for (let i = 0; i < count; i++) {
         const el = createDiv(className);
@@ -193,25 +194,19 @@ function createAnimatedElements(count, className, parentSelector, position = 'ab
     return elements;
 }
 
+// Para los emisores: agrega un elemento que se borra solo al terminar su animación (en pausa no termina).
+function appendTransient(container, element) {
+    element.addEventListener('animationend', () => element.remove());
+    container.appendChild(element);
+}
+
 // Generador de delays para cascadas
 function generateCascadeDelay(index, step = 0.1) {
     return (index * step) + 's';
 }
 
-// Para lo que se emite sin parar (ondas, estrellas, arena): se agrega y se borra solo al terminar su animación,
-// no con un reloj, que seguiría corriendo en pausa.
-function appendUntilAnimationEnds(container, element) {
-    element.addEventListener('animationend', () => element.remove());
-    container.appendChild(element);
-}
-
-// El atributo d de un <path> que une los puntos {x, y}; closed lo cierra.
-function svgPath(points, closed = false) {
-    return `M${points.map(({ x, y }) => `${x.toFixed(2)},${y.toFixed(2)}`).join('L')}${closed ? 'Z' : ''}`;
-}
-
 // Gestión de eventos
-// @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
+/** @deprecated desde dic 2026: ninguna animación lo usa (el botón lleva onclick). */
 function onButtonClick(callback) {
     const button = document.querySelector('button');
     if (button) {
@@ -220,7 +215,7 @@ function onButtonClick(callback) {
 }
 
 // Utilidades de ventana
-// @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
+/** @deprecated desde dic 2026: ninguna animación lo usa. */
 const ViewportSize = {
     getWidth: () => window.innerWidth,
     getHeight: () => window.innerHeight,
@@ -310,6 +305,13 @@ class PhysicsObject {
             this.vx *= -1;
             this.x = Math.max(this.radius, Math.min(this.bounds.width - this.radius, this.x));
         }
+    }
+
+    // Vuelve a meter el objeto en sus bordes y lo dibuja: en pausa no hay cuadros que lo hagan al cambiar el tamaño.
+    keepInside() {
+        this.x = Math.max(this.radius, Math.min(this.bounds.width - this.radius, this.x));
+        this.y = Math.max(this.radius, Math.min(this.bounds.height - this.radius, this.y));
+        this.render();
     }
 
     render() {
@@ -422,7 +424,7 @@ const Colors = {
 };
 
 // Helpers para posicionamiento y transformaciones
-// @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
+/** @deprecated desde dic 2026: las animaciones escriben sus transform en CSS. */
 const Transform = {
     rotate: (angle) => `rotate(${angle}deg)`,
     scale: (factor) => `scale(${factor})`,
@@ -437,13 +439,15 @@ const Transform = {
 
 // Helpers para crear efectos comunes
 const Effects = {
-    // @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
     randomPosition: (maxX, maxY) => ({
         x: Math.random() * maxX,
         y: Math.random() * maxY
     }),
-    randomDelay: (min = 0, max = 1) => Math.random() * (max - min) + min,
-    randomDuration: (min = 1, max = 3) => Math.random() * (max - min) + min,
+    randomBetween: (min, max) => Math.random() * (max - min) + min,
+    /** @deprecated desde dic 2026: era igual a randomDuration; usa randomBetween. */
+    randomDelay: (min = 0, max = 1) => Effects.randomBetween(min, max),
+    /** @deprecated desde dic 2026: era igual a randomDelay; usa randomBetween. */
+    randomDuration: (min = 1, max = 3) => Effects.randomBetween(min, max),
     polarToCartesian: (radius, angle) => ({
         x: Math.cos(angle) * radius,
         y: Math.sin(angle) * radius
@@ -455,7 +459,7 @@ const Effects = {
 
 // Helpers para crear grillas y patrones
 const Patterns = {
-    // @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
+    /** @deprecated desde dic 2026: ninguna animación lo usa. */
     createGrid: (rows, cols, width, height) => {
         const cells = [];
         const cellWidth = width / cols;
@@ -473,15 +477,15 @@ const Patterns = {
         return cells;
     },
 
+    // El atributo `d` de un camino SVG que une los puntos {x, y}, corridos en (centerX, centerY).
+    toPath: (points, centerX = 0, centerY = 0) =>
+        'M' + points.map(({ x, y }) => `${(centerX + x).toFixed(2)},${(centerY + y).toFixed(2)}`).join('L'),
+
     createRadial: (count, radius) => {
         const points = [];
         for (let i = 0; i < count; i++) {
             const angle = (i / count) * Math.PI * 2;
-            points.push({
-                angle,
-                x: Math.cos(angle) * radius,
-                y: Math.sin(angle) * radius
-            });
+            points.push({ angle, ...Effects.polarToCartesian(radius, angle) });
         }
         return points;
     }
@@ -504,10 +508,11 @@ const SVGPatterns = {
             const radius = (layer / layers) * 100;
             const layerPoints = [];
 
+            const ring = Patterns.createRadial(pointsPerLayer, radius);
             for (let i = 0; i < pointsPerLayer; i++) {
-                const angle = (i / pointsPerLayer) * Math.PI * 2;
-                const x = centerX + Math.cos(angle) * radius;
-                const y = centerY + Math.sin(angle) * radius;
+                const { angle } = ring[i];
+                const x = centerX + ring[i].x;
+                const y = centerY + ring[i].y;
                 layerPoints.push({ x, y, angle, radius });
 
                 if (i > 0) {
@@ -550,7 +555,7 @@ const SVGPatterns = {
         return points;
     },
 
-    // @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
+    /** @deprecated desde dic 2026: ninguna animación lo usa. */
     createStarPattern: (container, count, radius, color = '#fff') => {
         const points = Patterns.createRadial(count, radius);
         points.forEach(p => {
@@ -577,7 +582,7 @@ const Gears = {
         const points = Array.from({ length: teeth }, (_, tooth) => corners.map(([angle, height]) =>
             Effects.polarToCartesian(radius + height * toothSize, (tooth + angle) * toothAngle))).flat();
         const hole = radius * 0.3;
-        return `${svgPath(points, true)} M${hole},0 A${hole},${hole} 0 1 0 ${-hole},0 A${hole},${hole} 0 1 0 ${hole},0Z`;
+        return `${Patterns.toPath(points)}Z M${hole},0 A${hole},${hole} 0 1 0 ${-hole},0 A${hole},${hole} 0 1 0 ${hole},0Z`;
     },
 
     // gears: [{ teeth, angle }]. La primera se centra en start; angle dice hacia dónde queda cada una de la anterior.

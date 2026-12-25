@@ -15,10 +15,11 @@ const SVGPatterns = {
             const radius = (layer / layers) * 100;
             const layerPoints = [];
 
+            const ring = Patterns.createRadial(pointsPerLayer, radius);
             for (let i = 0; i < pointsPerLayer; i++) {
-                const angle = (i / pointsPerLayer) * Math.PI * 2;
-                const x = centerX + Math.cos(angle) * radius;
-                const y = centerY + Math.sin(angle) * radius;
+                const { angle } = ring[i];
+                const x = centerX + ring[i].x;
+                const y = centerY + ring[i].y;
                 layerPoints.push({ x, y, angle, radius });
 
                 if (i > 0) {
@@ -61,7 +62,7 @@ const SVGPatterns = {
         return points;
     },
 
-    // @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
+    /** @deprecated desde dic 2026: ninguna animación lo usa. */
     createStarPattern: (container, count, radius, color = '#fff') => {
         const points = Patterns.createRadial(count, radius);
         points.forEach(p => {

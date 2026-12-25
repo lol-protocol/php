@@ -10,9 +10,9 @@ const ModalTemplate = {
     return `<div class="modal-section"><h3>${title}</h3>${content}</div>`;
   },
 
-  build(data, animId) {
+  build(data, animId, iframeHtml) {
     const page = `animacion-${animId}`;
-    const iframeCode = GalleryClipboard.iframeCode(animId).replaceAll('<', '&lt;');
+    const iframeCode = iframeHtml.replaceAll('<', '&lt;');
     const links = [['html', 'Ver Animación'], ['css', 'Ver CSS'], ['js', 'Ver JS']]
       .map(([ext, label]) => `<a href="${page}.${ext}" target="_blank" class="link-btn">${label} ↗</a>`).join('');
     const techniques = data.techniques.map(t => `<span class="technique-tag">${t}</span>`).join('');

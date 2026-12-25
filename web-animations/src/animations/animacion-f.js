@@ -38,11 +38,9 @@ class MorphingPolygon {
         const eased = (1 - Math.cos(progress * Math.PI)) / 2;
         const from = SHAPES[index % SHAPES.length];
         const to = SHAPES[(index + 1) % SHAPES.length];
-        const points = from.map((radius, i) => {
-            const { x, y } = Effects.polarToCartesian(radius + (to[i] - radius) * eased, 2 * Math.PI * i / POINTS);
-            return { x: SVG_CENTER + x, y: SVG_CENTER + y };
-        });
-        this.path.setAttribute('d', svgPath(points, true));
+        const points = from.map((radius, i) =>
+            Effects.polarToCartesian(radius + (to[i] - radius) * eased, 2 * Math.PI * i / POINTS));
+        this.path.setAttribute('d', `${Patterns.toPath(points, SVG_CENTER, SVG_CENTER)}Z`);
     }
 }
 

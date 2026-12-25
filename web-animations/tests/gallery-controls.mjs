@@ -40,7 +40,10 @@ for (const texto of ['brújula', 'brujula', 'BRÚJULA']) {
     await page.fill('#searchInput', texto);
     informe.igual(`búsqueda «${texto}»`, await visibles(), ['v']);
 }
+await page.fill('#searchInput', 'zzzz');
+informe.igual('búsqueda sin resultados: aviso visible', await page.isVisible('#noResults'), true);
 await page.fill('#searchInput', '');
+informe.igual('aviso oculto con resultados', await page.isVisible('#noResults'), false);
 
 for (const { id } of catalogo) {
     await page.click(`[data-anim-id="${id}"] .view-details-btn`);
@@ -50,7 +53,7 @@ for (const { id } of catalogo) {
 }
 
 // El código copiado, pegado en una página que vive en la raíz del proyecto (de ahí parten sus rutas).
-await page.evaluate(() => { GalleryClipboard.write = async (texto) => { window.copiado = texto; return true; }; });
+await page.evaluate(() => { galleryModal.writeClipboard = async (texto) => { window.copiado = texto; return true; }; });
 const otra = await browser.newPage();
 const anfitriona = urlDe(RAIZ, 'pagina-de-prueba.html');
 let html = '';
