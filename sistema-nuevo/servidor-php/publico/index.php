@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use SistemaNuevo\Api\InterruptoresApi;
+use SistemaNuevo\Api\Peticion;
 use SistemaNuevo\Api\Rutas;
 use SistemaNuevo\Api\Respuestas;
 use SistemaNuevo\Auth\Sesion;
@@ -53,6 +54,8 @@ try {
         Respuestas::noEncontrado();
     } elseif (!$ruta['sesion'] && !Sesion::estaAutenticado()) {
         Respuestas::noAutenticado();
+    } elseif ($ruta['lectura'] && !Peticion::exigirLectura()) {
+        // Peticion::exigirLectura() ya respondió 405: la ruta solo se lee.
     } elseif (!$ruta['sesion'] && !InterruptoresApi::exigir($ruta['handler'])) {
         // InterruptoresApi::exigir() ya respondió: la función de esta ruta está apagada (ver InterruptoresApi).
     } else {
