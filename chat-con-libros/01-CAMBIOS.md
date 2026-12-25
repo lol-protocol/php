@@ -188,3 +188,6 @@ Nueve EPUB de Project Gutenberg (en, es, fr, de, zh, ja), que no se guardan en e
 - 🧩 `src/Chat/TerminosDeLaPregunta.php` y su port · los términos, sinónimos y traducciones de una pregunta, fuera de `Conversador`; `src/Medicion/Medidor.php`, fuera de `bin/medir.php`; en Java, `Libro.armar`, `idiomaDe` y `numerarRepetido`, como en PHP.
 - 🧹 `datos/estaticos/idiomas/` · palabras vacías repetidas en francés, japonés y portugués.
 - ✅ `pruebas/secciones/21-entradas-que-no-son-libros.php`, `17-sangrias-y-citas.php` y `PruebasModulos.java`.
+
+## Lo que borró #1521, a `_Garbage/` (25 dic 2026)
+- 📦 `_Garbage/README.md` · los métodos, constantes y textos sin uso vuelven del historial y se guardan como referencia, a pedido de la persona. La app no cambia.
