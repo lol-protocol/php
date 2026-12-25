@@ -47,6 +47,12 @@ $cambiosDePaleta = [
     'un grupo que no existe' => [static function (array &$p): void {
         $p['categorias'][0]['grupo'] = 'inventado';
     }, 'grupo desconocido'],
+    'una marca que no existe' => [static function (array &$p): void {
+        $p['grupos']['verbal']['marca'] = 'rayado';
+    }, 'usa la marca desconocida «rayado»'],
+    'un fondo mal escrito' => [static function (array &$p): void {
+        $p['fondo']['claro'] = 'blanco';
+    }, 'El fondo claro no es #rrggbb'],
 ];
 foreach ($cambiosDePaleta as $nombre => [$cambio, $mensaje]) {
     $pruebas["comprobar-paleta rechaza $nombre"] = function () use ($cambio, $mensaje): void {
@@ -83,6 +89,26 @@ $pruebas['prototipo --comprobar falla si el HTML guardado no está al día'] = f
     rechaza(correr($dir . '/bin/prototipo.php', ['--comprobar']), 'no está al día');
     pasa(correr($dir . '/bin/prototipo.php'), 'Escrito');
     pasa(correr($dir . '/bin/prototipo.php', ['--comprobar']), 'al día');
+};
+
+$pruebas['paleta.json con otra forma: comprobar-paleta, prototipo y render avisan, sin traza'] = function (): void {
+    $cambios = [
+        'sin fondo' => static function (array &$p): void { unset($p['fondo']); },
+        'grupos que no es un objeto' => static function (array &$p): void { $p['grupos'] = 'x'; },
+        'una categoría con un color que no es texto' => static function (array &$p): void { $p['categorias'][0]['claro'] = 5; },
+        'categorías que no es una lista' => static function (array &$p): void { $p['categorias'] = ['a' => $p['categorias'][0]]; },
+    ];
+    foreach ($cambios as $nombre => $cambio) {
+        $dir = proyecto();
+        $paleta = leerJson($dir . '/datos/estaticos/paleta.json');
+        $cambio($paleta);
+        escribirJson($dir . '/datos/estaticos/paleta.json', $paleta);
+        foreach ([['comprobar-paleta.php', []], ['prototipo.php', ['--comprobar']], ['render.php', ['--comprobar']]] as [$script, $argumentos]) {
+            $r = correr($dir . '/bin/' . $script, $argumentos);
+            rechaza($r, 'datos/estaticos/paleta.json:');
+            verdadero(!preg_match('/PHP (Fatal|Warning|Notice|Deprecated)|Stack trace/', $r[1]), "$nombre, $script: avisos de PHP: " . $r[1]);
+        }
+    }
 };
 
 $pruebas['comprobar-paleta rechaza un argumento desconocido y un paleta.json ilegible, sin traza'] = function (): void {
