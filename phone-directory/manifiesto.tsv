@@ -247,7 +247,7 @@ tests/PhoneDirectory/PhoneDirectoryParserProvenanceTest.php	Country, source dire
 tests/PhoneDirectory/PhoneDirectoryParserSingleLineTest.php	Records written on a single line, and the historical phone exchanges.	70	52	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PhonePatternRecognizingTest.php	Recognizing a whole phone number, and finding it inside a line.	82	69	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PhonePatternRepairingTest.php	The base pattern by language, misread digits and a name beside the phone.	67	54	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/PotentialErrorsDatabaseTest.php	Migration, inserts, batches and wildcards.	130	82	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/PotentialErrorsDatabaseTest.php	Migration, inserts, batches and wildcards.	129	81	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PotentialErrorsParsingTest.php	Names, languages, phones and characters that could go wrong.	144	84	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PrivacyCase.php	Builds the entries the Privacy tests filter.	22	17	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/PrivacyDatabaseCase.php	What a reader gets out of the database, on every engine CrossDatabaseCase runs on. Today is 2026-10-20, so the limit is 1933: the 1930 Madrid directory may be s	58	42	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪

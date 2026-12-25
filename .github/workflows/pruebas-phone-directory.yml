@@ -72,7 +72,7 @@ jobs:
       - name: Run tests
         env:
           PHONEDIR_PGSQL_DSN: pgsql:host=127.0.0.1;port=5432;dbname=phonedir_test;user=postgres;password=postgres
-        run: ./vendor/bin/phpunit
+        run: ./vendor/bin/phpunit --display-deprecations --fail-on-deprecation
 
       - name: Static analysis
         run: phpstan analyse --no-progress
