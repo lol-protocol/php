@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace SignosZodiacales\Nucleo;
 
 use DateTimeInterface;
-use InvalidArgumentException;
 use LogicException;
 use SignosZodiacales\Zodiaco;
 
@@ -53,9 +52,7 @@ final class Arboles
     /** Ver Zodiaco::rasgosDe(). */
     public static function rasgosDe(string $sistema, string $clave, string $idioma): string
     {
-        if (!in_array($sistema, Zodiaco::SISTEMAS_DE_ARBOLES, true)) {
-            throw new InvalidArgumentException('sistema debe ser uno de ' . implode(', ', Zodiaco::SISTEMAS_DE_ARBOLES) . ", no '$sistema'");
-        }
+        Validacion::exigirUnoDe('sistema', $sistema, Zodiaco::SISTEMAS_DE_ARBOLES);
         $arb = Datos::cargarArboles();
         $entradas = match ($sistema) {
             'celta' => $arb['calendario_celta']['meses'],

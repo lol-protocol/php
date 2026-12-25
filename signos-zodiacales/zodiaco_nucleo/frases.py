@@ -1,11 +1,11 @@
 """Los rasgos dichos en un idioma, en una frase."""
 from .datos import cargar_arboles, cargar_espiritus
+from .validacion import _exigir_idioma
 
 
 def _frase_de(entradas, campo, clave, idioma, glosarios, terminos, que):
     """La frase de rasgos de la entrada de `entradas` cuyo `campo` vale `clave`, en un idioma; `que` nombra lo buscado en el error."""
-    if idioma not in terminos["separador"]:
-        raise ValueError(f"idioma desconocido: {idioma!r}")
+    _exigir_idioma(idioma, terminos["separador"])
     for e in entradas:
         if e[campo] == clave:
             return _frase(e["rasgos" if "rasgos" in e else "cualidades"], idioma, glosarios, terminos["separador"])
@@ -29,6 +29,6 @@ def _frase(claves, idioma, glosarios, separador):
 
 
 def mayuscula_inicial(texto, idioma):
-    """El texto con la primera letra en mayúscula; en turco, la i pasa a İ."""
-    primera = "İ" if idioma == "tr" and texto[0] == "i" else texto[0].upper()
+    """El texto con la primera letra en mayúscula; en turco, la i pasa a İ. Un texto vacío queda vacío."""
+    primera = "İ" if idioma == "tr" and texto[:1] == "i" else texto[:1].upper()
     return primera + texto[1:]
