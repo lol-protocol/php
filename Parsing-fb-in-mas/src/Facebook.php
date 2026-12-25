@@ -19,7 +19,7 @@ final class Facebook extends Analizador
         }
 
         // «1.234 likes · 5 talking about this. Texto…» / «1.234 Me gusta · 5 personas…»
-        $descripcion = $d['meta']['og:description'] ?? ($d['persona']['descripcion'] ?? null);
+        $descripcion = self::descripcionOPersona($d);
         if ($descripcion !== null) {
             $descripcion = (string) preg_replace('/^[\d.,\s]+(likes?|me gusta)[^.]*\.\s*/iu', '', $descripcion);
         }

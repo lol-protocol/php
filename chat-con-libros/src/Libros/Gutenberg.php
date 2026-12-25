@@ -67,6 +67,7 @@ final class Gutenberg
             }
         }
         $n = 0;
+        $hayTexto = false;
         foreach ($conTexto as $c) {
             $salida[] = '';
             if ($c['titulo'] !== '') {
@@ -76,10 +77,11 @@ final class Gutenberg
             }
             foreach ($c['parrafos'] as $parrafo) {
                 $parrafo = self::sinMarcas($parrafo);
-                if (TextoPlano::seLeeComoEncabezado($parrafo)) {
+                if (TextoPlano::seLeeComoEncabezado($parrafo, $hayTexto)) {
                     $avisos[] = 'una línea del cuerpo parece un encabezado y se leerá como tal: ' . mb_substr($parrafo, 0, 60);
                 }
                 $salida[] = $parrafo;
+                $hayTexto = $n > 0;
                 $salida[] = '';
             }
         }

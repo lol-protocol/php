@@ -26,7 +26,7 @@ final class LinkedIn extends Analizador
         }
 
         // «Ubicación: Santiago, Chile · 500+ contactos · …»
-        $descripcion = $d['meta']['og:description'] ?? ($d['persona']['descripcion'] ?? null);
+        $descripcion = self::descripcionOPersona($d);
         $lugar = $d['persona']['lugar'] ?? null;
         if ($lugar === null && $descripcion !== null
             && preg_match('/(?:Ubicaci[oó]n|Location)\s*:\s*([^·|]+)/iu', $descripcion, $m) === 1) {

@@ -68,4 +68,5 @@ from zodiaco_nucleo.numerologia import (  # noqa: F401
     NUMEROS_MAESTROS, anio_personal, camino_de_vida, rasgos_de_numero, reducir_numero,
 )
 from zodiaco_nucleo.occidental import SISTEMAS, cuspide, es_cuspide, signo_occidental  # noqa: F401
+from zodiaco_nucleo.validacion import _es_entero  # noqa: F401
 from zodiaco_nucleo.tramos import ORDEN_CALDEO, decanato, regentes_de_decanatos, tramos_de_decanatos  # noqa: F401

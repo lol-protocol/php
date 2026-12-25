@@ -35,6 +35,16 @@ trait Campos
     }
 
     /**
+     * La descripción de `og:description` o, si la página no la trae, la de la persona de schema.org.
+     *
+     * @param Pagina $d
+     */
+    protected static function descripcionOPersona(array $d): ?string
+    {
+        return self::descripcion($d) ?? ($d['persona']['descripcion'] ?? null);
+    }
+
+    /**
      * Separa «Ana Ejemplo (@anaejemplo) / X» en nombre y usuario. Con `$arroba` en falso busca
      * «Ana Ejemplo (anaejemplo)», como Pinterest.
      *

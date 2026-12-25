@@ -63,6 +63,11 @@ function mostrarError(texto) {
   errorCaja.hidden = !texto;
 }
 
+// Lo que se dice de un error: el motivo del servidor y, si ni se pudo conectar (fetch da un TypeError en inglés), el mensaje de siempre.
+function motivoDe(e, porDefecto) {
+  return (e instanceof TypeError ? '' : e.message) || t('error') || porDefecto;
+}
+
 function elemento(etiqueta, clase, texto) {
   const e = document.createElement(etiqueta);
   if (clase) e.className = clase;
@@ -168,7 +173,7 @@ async function cargar() {
     }
     reiniciar();
   } catch (e) {
-    mostrarError(e.message || 'No pude cargar los libros.');
+    mostrarError(motivoDe(e, 'No pude cargar los libros.'));
     boton.disabled = true;
   }
 }
@@ -205,7 +210,7 @@ formulario.addEventListener('submit', async (ev) => {
       historial = historial.slice(-MAX_TURNOS);
     }
   } catch (e) {
-    mostrarError(e.message || t('error') || 'Algo salió mal.');
+    mostrarError(motivoDe(e, 'Algo salió mal.'));
   } finally {
     boton.disabled = false;
     selLibro.disabled = false;
