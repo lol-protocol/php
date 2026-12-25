@@ -65,7 +65,7 @@ class PersonName
         $lower = mb_strtolower($word, 'UTF-8');
 
         return in_array($lower, self::PARTICLES, true)
-            || in_array($lower, NameWords::LANGUAGE_CONNECTORS[$this->language] ?? [], true);
+            || in_array($lower, NameWords::LANGUAGE_CONNECTORS[$this->language ?? ''] ?? [], true);
     }
 
     private function normalizeCase(string $word, bool $isLeadingToken = false): string
@@ -100,7 +100,7 @@ class PersonName
 
         // Walk backwards taking one surname per iteration, pulling in any particles that precede it
         // ("de la Cruz", "van der Rohe", "Ortega y Gasset"); the first token always stays a given name.
-        $surnameCount = self::LANGUAGE_SURNAME_COUNT[$this->language] ?? 1;
+        $surnameCount = self::LANGUAGE_SURNAME_COUNT[$this->language ?? ''] ?? 1;
         $lastNames = [];
         $taken = 0;
 
