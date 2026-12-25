@@ -1,3 +1,18 @@
+# Cambios: búsqueda con espacios, fondo quieto con el modal y más módulos
+
+## 🐛 Errores
+- **Galería** · buscar con un espacio antes o después no encontraba nada.
+- **Galería** · con la ventana de detalles abierta, la página de atrás se seguía desplazando.
+- `animation-motion.mjs` fallaba con la máquina cargada: ahora espera a que la página reaccione.
+
+## 🧩 Módulos
+- `focus-trap.js` y `gallery-cards.css` salen del modal y de `gallery.css`; `sequence-toggle.js`, de `toggle-variants.js`.
+
+## ♻️ Repeticiones
+- Un solo manejador para los dos tipos de filtro y uno solo para los clics del modal.
+- `techniqueTags()` para la tarjeta y el modal; el aviso de «Copiado» va con el portapapeles.
+- El degradado de las bolas, escrito seis veces, es `--gradient-ball`.
+
 # Cambios: reanudar continúa, tarjetas clicables y filtros anunciados
 
 ## 🐛 Errores
