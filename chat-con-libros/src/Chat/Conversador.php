@@ -110,7 +110,7 @@ final class Conversador
         // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
         // (<libro>.modernizar.json) es opcional y solo vale para español antiguo.
         $this->parafrasea = $parafrasea ?? ($ajustes->dosPasos
-            ? new Parafraseador($this->idioma, $indiceTexto, $this->idioma->codigo === 'es' ? $modernizador : null)
+            ? new Parafraseador($this->idioma, $indiceTexto, self::admiteEstilos($libro, $ajustes) ? $modernizador : null)
             : null);
     }
 
@@ -123,6 +123,12 @@ final class Conversador
     public function parafrasea(): bool
     {
         return $this->parafrasea !== null;
+    }
+
+    /** Si a un libro le sirve una tabla de modernización: solo a los que se responden con una oración (los largos) y en español. */
+    public static function admiteEstilos(Libro $libro, ?AjustesDeBusqueda $ajustes = null): bool
+    {
+        return $libro->idioma === 'es' && ($ajustes ?? AjustesDeBusqueda::paraLibro($libro))->dosPasos;
     }
 
     /** Si este libro tiene los estilos «moderno» y «original» (los que traen una tabla de modernización). */

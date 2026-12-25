@@ -117,7 +117,7 @@ final class Ventanas
                 continue;
             }
             for ($k = 0; $k < count($o); $k += $paso) {
-                $ventanas[] = ['capitulo' => $p['capitulo'], 'texto' => implode(' ', array_slice($o, $k, $tamano))];
+                $ventanas[] = ['capitulo' => $p['capitulo'], 'texto' => Lineas::unir(array_slice($o, $k, $tamano))];
                 if ($k + $tamano >= count($o)) {
                     break;
                 }
