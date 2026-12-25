@@ -259,3 +259,7 @@ Los cinco que estaban anotados en `02-PENDIENTES.md`, arreglados igual en PHP, P
 
 ## 🧽 Pasada del 25-dic-2026
 - ✅ C7 · `00-CONTEXTO_IA.md` · quita la cantidad de pruebas: quedaba vieja con cada prueba nueva.
+
+## 🏠 `C/ Luna 3` y `Calle Luna 3` son la misma dirección
+- 🔒 La regla de los parientes de un fallecido compara la calle con sus abreviaturas unificadas (`LinkText::streetKey()`), guardada en la columna nueva `street_key`. Una base vieja la recibe sola la próxima vez que corre `createTable()`.
+- 🔗 `LinkText` conoce además `Avda.`, `Pza.`, `R.` (rua) y `bd`, también al cruzar guías.

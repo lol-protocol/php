@@ -29,7 +29,7 @@ y los guarda como registros genealógicos. Escrito en español; responde y docum
 - Un visitante solo ve guías con más de 92 años (en 2026, hasta 1933): se supone un suscriptor adulto de 18 años y
 que vive hasta los 110. El propietario puede marcar una defunción con comprobante (`markDeceased`); aun así, esa
 entrada no se muestra si murió hace menos de 50 años (`Privacy::YEARS_SINCE_DEATH`) ni mientras otra que pueda estar
-viva comparta teléfono o dirección, sin distinguir mayúsculas ni tildes.
+viva comparta teléfono o dirección, sin distinguir mayúsculas, tildes ni abreviaturas de calle (`street_key`).
 - Una empresa sin nombre o sin calle no se guarda; si una base vieja ya tiene una, se sigue leyendo.
 - Una empresa con un nombre de pila en su nombre se oculta como una persona; el propietario puede marcarla
 publicable, con comprobante (`markPublishable`).
