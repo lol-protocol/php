@@ -26,11 +26,7 @@ function createSVGElement(tag, attributes = {}) {
 
 // Animación rápida para crear múltiples elementos
 function createAnimatedElements(count, className, parentSelector, position = 'absolute') {
-    const container = document.querySelector(parentSelector);
-    if (!container) {
-        console.error('Container not found: ' + parentSelector);
-        return [];
-    }
+    const container = requireElement(parentSelector);
     const elements = [];
     for (let i = 0; i < count; i++) {
         const el = createDiv(className);
@@ -46,7 +42,20 @@ function generateCascadeDelay(index, step = 0.1) {
     return (index * step) + 's';
 }
 
+// Para lo que se emite sin parar (ondas, estrellas, arena): se agrega y se borra solo al terminar su animación,
+// no con un reloj, que seguiría corriendo en pausa.
+function appendUntilAnimationEnds(container, element) {
+    element.addEventListener('animationend', () => element.remove());
+    container.appendChild(element);
+}
+
+// El atributo d de un <path> que une los puntos {x, y}; closed lo cierra.
+function svgPath(points, closed = false) {
+    return `M${points.map(({ x, y }) => `${x.toFixed(2)},${y.toFixed(2)}`).join('L')}${closed ? 'Z' : ''}`;
+}
+
 // Gestión de eventos
+// @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
 function onButtonClick(callback) {
     const button = document.querySelector('button');
     if (button) {
@@ -55,6 +64,7 @@ function onButtonClick(callback) {
 }
 
 // Utilidades de ventana
+// @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
 const ViewportSize = {
     getWidth: () => window.innerWidth,
     getHeight: () => window.innerHeight,

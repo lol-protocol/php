@@ -8,11 +8,8 @@ const POINTS_PER_TURN = 40;
 // Espiral de Arquímedes: el radio crece lo mismo en cada vuelta.
 function spiralPath(startAngle) {
     const total = TURNS * POINTS_PER_TURN;
-    const points = Array.from({ length: total + 1 }, (_, i) => {
-        const { x, y } = Effects.polarToCartesian(RADIUS * i / total, startAngle + 2 * Math.PI * i / POINTS_PER_TURN);
-        return `${x.toFixed(2)},${y.toFixed(2)}`;
-    });
-    return `M${points.join('L')}`;
+    return svgPath(Array.from({ length: total + 1 }, (_, i) =>
+        Effects.polarToCartesian(RADIUS * i / total, startAngle + 2 * Math.PI * i / POINTS_PER_TURN)));
 }
 
 for (let arm = 0; arm < ARMS; arm++) {

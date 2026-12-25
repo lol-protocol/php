@@ -3,6 +3,7 @@
 
 // Helpers para crear grillas y patrones
 const Patterns = {
+    // @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
     createGrid: (rows, cols, width, height) => {
         const cells = [];
         const cellWidth = width / cols;

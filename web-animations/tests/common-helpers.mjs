@@ -70,6 +70,19 @@ const medido = await page.evaluate(async () => {
     r.gestor = [];
     for (const accion of ['toggle', 'toggle', 'pause', 'resume']) { conGestor[accion](); r.gestor.push(gestionado.isRunning); }
 
+    // Las plantillas de elementos y de física generan código que corre sobre un contenedor.
+    r.plantillas = [['cajas', AnimationTemplate.jsCreateElements(3, 'caja', 'cajas')],
+        ['bolas', AnimationTemplate.jsPhysicsObjects(2, 5, 'bolas')]].map(([id, js]) => {
+        const contenedor = createDiv('');
+        contenedor.id = id;
+        contenedor.style.cssText = 'position:relative;width:100px;height:100px';
+        document.body.appendChild(contenedor);
+        new Function(`${js}\ntoggle.pause();`)();
+        return contenedor.children.length;
+    });
+    r.punto = svgPath([{ x: 0, y: 0 }, { x: 1.005, y: 2 }], true);
+    try { createAnimatedElements(1, 'x', '#no-existe'); } catch (error) { r.sinContenedor = true; }
+
     r.cascada = [generateCascadeDelay(0), generateCascadeDelay(2), generateCascadeDelay(2, 0.5)];
     r.requerido = requireElement('#web') === svg;
     try { requireElement('#no-existe'); } catch (error) { r.faltante = error.message; }
@@ -117,6 +130,9 @@ informe.igual('la plantilla no declara SequenceToggle', medido.plantilla.declara
 informe.igual('la plantilla corre su función una vez al cargarse', medido.plantilla.construyo, 1);
 informe.igual('enlaces rotos en la página de htmlBase', medido.enlaces.filter(e => !existsSync(join(ANIMACIONES, e))), []);
 informe.igual('ManagerToggle pausa y reanuda su AnimationManager', medido.gestor, [false, true, false, true]);
+informe.igual('elementos que crean las plantillas', medido.plantillas, [3, 2]);
+informe.igual('svgPath', medido.punto, 'M0.00,0.00L1.00,2.00Z');
+informe.igual('createAnimatedElements avisa del contenedor que falta', medido.sinContenedor, true);
 informe.igual('generateCascadeDelay', medido.cascada, ['0s', '0.2s', '1s']);
 informe.igual('requireElement encuentra el elemento', medido.requerido, true);
 informe.igual('requireElement avisa del que falta', medido.faltante, 'Animation setup failed: #no-existe not found');

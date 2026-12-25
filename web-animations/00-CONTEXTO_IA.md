@@ -20,8 +20,8 @@ servidor, sin build de producción: lo que está en `src/` es exactamente lo que
 
 ## Arquitectura
 - `src/animations/`: las 36 páginas (`animacion-a.html` … `animacion-aj.html`), su `index.html`
-  (galería), `gallery-controller.js` (filtros y render de la galería) y `gallery-modal.js`
-  (modal de detalles y «Copiar iframe»). Los metadatos de las 36 para la galería están en
+  (galería), `gallery-controller.js` (filtros y render de la galería), `gallery-modal.js`,
+  `gallery-modal-template.js` (modal de detalles) y `gallery-clipboard.js` (copiar). Los metadatos de las 36 para la galería están en
   `data/catalog.js`, no en esta carpeta.
 - `src/helpers/common.js` y `src/helpers/common.css`: artefactos **generados**, no se editan a mano.
   Se arman desde los módulos de `src/helpers/common/` con `bin/build-common.js` (JS) y

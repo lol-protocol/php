@@ -40,9 +40,9 @@ class MorphingPolygon {
         const to = SHAPES[(index + 1) % SHAPES.length];
         const points = from.map((radius, i) => {
             const { x, y } = Effects.polarToCartesian(radius + (to[i] - radius) * eased, 2 * Math.PI * i / POINTS);
-            return `${(SVG_CENTER + x).toFixed(2)},${(SVG_CENTER + y).toFixed(2)}`;
+            return { x: SVG_CENTER + x, y: SVG_CENTER + y };
         });
-        this.path.setAttribute('d', `M${points.join('L')}Z`);
+        this.path.setAttribute('d', svgPath(points, true));
     }
 }
 

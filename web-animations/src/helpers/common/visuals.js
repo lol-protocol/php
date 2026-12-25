@@ -11,6 +11,7 @@ const Colors = {
 };
 
 // Helpers para posicionamiento y transformaciones
+// @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
 const Transform = {
     rotate: (angle) => `rotate(${angle}deg)`,
     scale: (factor) => `scale(${factor})`,
@@ -25,6 +26,7 @@ const Transform = {
 
 // Helpers para crear efectos comunes
 const Effects = {
+    // @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
     randomPosition: (maxX, maxY) => ({
         x: Math.random() * maxX,
         y: Math.random() * maxY

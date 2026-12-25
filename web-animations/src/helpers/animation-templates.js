@@ -68,51 +68,25 @@ const AnimationTemplate = {
 
     // Patrón JS para crear elementos dinámicos
     jsCreateElements: (count, className, parentId) => `
-const container = document.getElementById('${parentId}');
-for (let i = 0; i < ${count}; i++) {
-    const el = createDiv('${className}');
-    container.appendChild(el);
-}
+createAnimatedElements(${count}, '${className}', '#${parentId}', '');
 const toggle = new AnimationToggle('.${className}');`,
 
     // Patrón JS para crear elementos en patrón radial
     jsCreateRadialPattern: (count, className, parentId, radius) => `
-const container = document.getElementById('${parentId}');
 const points = Patterns.createRadial(${count}, ${radius});
-points.forEach((p, i) => {
-    const el = createDiv('${className}');
-    el.style.left = (${radius} + p.x) + 'px';
-    el.style.top = (${radius} + p.y) + 'px';
+createAnimatedElements(${count}, '${className}', '#${parentId}').forEach((el, i) => {
+    el.style.left = (${radius} + points[i].x) + 'px';
+    el.style.top = (${radius} + points[i].y) + 'px';
     el.style.animationDelay = generateCascadeDelay(i);
-    container.appendChild(el);
 });
 const toggle = new AnimationToggle('.${className}');`,
 
     // Patrón JS para física con múltiples objetos
     jsPhysicsObjects: (objectCount, objectRadius, containerId) => `
-class Ball extends PhysicsObject {
-    constructor(element, bounds, radius) {
-        super(element, {
-            x: Math.random() * (bounds.width - radius * 2) + radius,
-            y: Math.random() * (bounds.height - radius * 2) + radius,
-            vx: (Math.random() - 0.5) * 4,
-            vy: (Math.random() - 0.5) * 4,
-            radius: radius,
-            bounceCoeff: 1,
-            bounds: bounds
-        });
-        this.render();
-    }
-}
-
-const container = document.getElementById('${containerId}');
+const container = requireElement('#${containerId}');
 const bounds = { width: container.offsetWidth, height: container.offsetHeight };
-const objects = [];
-for (let i = 0; i < ${objectCount}; i++) {
-    const el = createDiv('ball');
-    container.appendChild(el);
-    objects.push(new Ball(el, bounds, ${objectRadius}));
-}
+const objects = createAnimatedElements(${objectCount}, 'ball', '#${containerId}')
+    .map(el => new BouncingBall(el, bounds, ${objectRadius}));
 
 const manager = new AnimationManager(objects);
 const toggle = new ManagerToggle(manager);
@@ -120,7 +94,7 @@ manager.start();`,
 
     // Patrón JS para red radial SVG
     jsSVGRadialWeb: (layers, pointsPerLayer, centerX, centerY, svgId) => `
-const svg = document.getElementById('${svgId}');
+const svg = requireElement('#${svgId}');
 SVGPatterns.createRadialWeb(svg, ${centerX}, ${centerY}, ${layers}, ${pointsPerLayer});
 const toggle = new AnimationToggle('.web-svg');`,
 

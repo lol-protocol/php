@@ -61,6 +61,7 @@ const SVGPatterns = {
         return points;
     },
 
+    // @deprecated desde 2026-12-25: ninguna animación lo usa; se conserva como referencia
     createStarPattern: (container, count, radius, color = '#fff') => {
         const points = Patterns.createRadial(count, radius);
         points.forEach(p => {

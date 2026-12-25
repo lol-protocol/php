@@ -50,7 +50,7 @@ for (const { id } of catalogo) {
 }
 
 // El código copiado, pegado en una página que vive en la raíz del proyecto (de ahí parten sus rutas).
-await page.evaluate(() => { galleryModal.writeClipboard = async (texto) => { window.copiado = texto; return true; }; });
+await page.evaluate(() => { GalleryClipboard.write = async (texto) => { window.copiado = texto; return true; }; });
 const otra = await browser.newPage();
 const anfitriona = urlDe(RAIZ, 'pagina-de-prueba.html');
 let html = '';

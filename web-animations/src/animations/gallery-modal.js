@@ -1,4 +1,5 @@
-// Modal de detalles de la galería (index.html) y copia al portapapeles del código para insertar una animación.
+// Modal de detalles de la galería (index.html): abrirlo, cerrarlo, el foco y los clics. Su HTML está en
+// gallery-modal-template.js y la copia al portapapeles, en gallery-clipboard.js.
 class GalleryModal {
   static SELECTORS = {
     CARD: '[data-anim-id]',
@@ -10,12 +11,6 @@ class GalleryModal {
     COPY_IFRAME_BTN: '.copy-iframe-btn',
   };
 
-  static DIFFICULTY_COLORS = {
-    'Fácil': '#2e7d32',
-    'Medio': '#b45309',
-    'Alto': '#c62828',
-  };
-  static FEEDBACK_MS = 2000;
 
   constructor() {
     this.opener = null; // el botón que abrió el modal: el foco vuelve a él al cerrarlo
@@ -46,7 +41,7 @@ class GalleryModal {
     // El botón «Copiar iframe» está dentro del modal, fuera de las tarjetas.
     document.addEventListener('click', (e) => {
       const btn = e.target.closest(GalleryModal.SELECTORS.COPY_IFRAME_BTN);
-      if (btn) this.copyText(btn.parentElement.querySelector('textarea').value, btn);
+      if (btn) GalleryClipboard.copy(btn.parentElement.querySelector('textarea').value, btn);
     });
 
     document.addEventListener('keydown', (e) => {
@@ -75,79 +70,9 @@ class GalleryModal {
     }
   }
 
-  // Copia al portapapeles con navigator.clipboard y, si la página no es segura o lo rechaza, con un campo
-  // oculto y execCommand. Devuelve si se pudo copiar.
-  async writeClipboard(text) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch (err) {
-      const field = document.createElement('textarea');
-      field.value = text;
-      field.setAttribute('readonly', '');
-      field.style.position = 'fixed';
-      field.style.opacity = '0';
-      document.body.appendChild(field);
-      field.select();
-      let copied = false;
-      try { copied = document.execCommand('copy'); } catch (failure) { /* no se copió */ }
-      field.remove();
-      return copied;
-    }
-  }
-
-  async copyText(text, btn) {
-    this.showButtonFeedback(btn, await this.writeClipboard(text) ? '✅ Copiado!' : '❌ Error');
-  }
-
-  // Un iframe y no el HTML suelto: cada animación necesita su propio marcado, que solo está en su página.
-  getIframeCode(animId) {
-    return `<iframe src="src/animations/animacion-${animId}.html" width="100%" height="600"></iframe>`;
-  }
-
   async copyAnimationCode(animId) {
     const btn = document.querySelector(`[data-anim-id="${animId}"] ${GalleryModal.SELECTORS.COPY_BTN}`);
-    await this.copyText(this.getIframeCode(animId), btn);
-  }
-
-  showButtonFeedback(btn, message) {
-    if (btn.dataset.originalText === undefined) btn.dataset.originalText = btn.textContent;
-    btn.textContent = message;
-    clearTimeout(btn.feedbackTimer);
-    btn.feedbackTimer = setTimeout(() => {
-      btn.textContent = btn.dataset.originalText;
-      delete btn.dataset.originalText;
-    }, GalleryModal.FEEDBACK_MS);
-  }
-
-  createSection(title, content) {
-    return `<div class="modal-section"><h3>${title}</h3>${content}</div>`;
-  }
-
-  buildModalHtml(data, animId) {
-    const htmlPath = `src/animations/animacion-${animId}.html`;
-    const diffColor = GalleryModal.DIFFICULTY_COLORS[data.difficulty];
-    const iframeCode = this.getIframeCode(animId).replaceAll('<', '&lt;');
-
-    return `
-      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-header">
-          <h2 id="modal-title">${data.title}</h2>
-          <button type="button" class="modal-close" aria-label="Cerrar">&times;</button>
-        </div>
-        <div class="modal-body">
-          ${this.createSection('📝 Descripción', `<p>${data.description}</p>`)}
-          <div class="modal-grid">
-            ${this.createSection('📊 Dificultad', `<div class="difficulty-badge" style="background:${diffColor}">${data.difficulty}</div>`)}
-            ${this.createSection('🏷️ Categoría', `<div class="category-badge">${data.category}</div>`)}
-          </div>
-          ${this.createSection('⚙️ Técnicas Utilizadas', `<div class="techniques-list">${data.techniques.map(t => `<span class="technique-tag">${t}</span>`).join('')}</div>`)}
-          ${this.createSection('📋 Archivo HTML', `<code class="code-block">${htmlPath}</code>`)}
-          ${this.createSection('💻 Código de Inicio Rápido', `<textarea class="code-block code-textarea" readonly>${iframeCode}</textarea><button type="button" class="copy-btn copy-iframe-btn">Copiar iframe</button>`)}
-          ${this.createSection('🔗 Links', `<div class="links-grid"><a href="animacion-${animId}.html" target="_blank" class="link-btn">Ver Animación ↗</a><a href="animacion-${animId}.css" target="_blank" class="link-btn">Ver CSS ↗</a><a href="animacion-${animId}.js" target="_blank" class="link-btn">Ver JS ↗</a></div>`)}
-        </div>
-      </div>
-    `;
+    await GalleryClipboard.copy(GalleryClipboard.iframeCode(animId), btn);
   }
 
   showDetailsModal(animId) {
@@ -156,7 +81,7 @@ class GalleryModal {
 
     const modal = document.createElement('div');
     modal.className = 'modal-overlay';
-    modal.innerHTML = this.buildModalHtml(data, animId);
+    modal.innerHTML = ModalTemplate.build(data, animId);
 
     this.opener = document.activeElement;
     document.body.appendChild(modal);
@@ -178,5 +103,5 @@ class GalleryModal {
 }
 
 // Estilos del modal (.modal-*, .code-block, .link-btn, etc.) viven en
-// gallery.css, junto al resto del CSS de la galería.
+// gallery-modal.css.
 window.galleryModal = new GalleryModal();

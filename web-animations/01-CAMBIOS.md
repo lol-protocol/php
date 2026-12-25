@@ -1,3 +1,22 @@
+# Cambios: modularización, menos repetición y una prueba inestable
+
+## 🐛 Errores
+- `createAnimatedElements` seguía de largo si faltaba el contenedor; ahora avisa como el resto (`requireElement`).
+- `adapts-to-viewer.mjs` fallaba con la máquina cargada: ahora espera a que terminen las animaciones.
+
+## 🧩 Módulos
+- `toggles.js` → `toggles.js` + `toggle-variants.js`.
+- `gallery-modal.js` → modal, `gallery-modal-template.js` y `gallery-clipboard.js`.
+- `gallery.css` → `gallery.css` + `gallery-modal.css`.
+
+## ♻️ Repeticiones
+- `BouncingBall` (B y la plantilla), `appendUntilAnimationEnds` (W, AH, AJ), `svgPath` (F, N y los engranajes).
+- K y las plantillas usan `createAnimatedElements`; las etiquetas de la galería comparten una regla.
+
+## 🗄️ Obsoleto (marcado `@deprecated`, no borrado)
+- `onButtonClick`, `ViewportSize`, `Transform`, `Effects.randomPosition`, `Patterns.createGrid`,
+  `SVGPatterns.createStarPattern` y los campos `color` del catálogo.
+
 # Cambios: despliegue, rectángulo áureo, red de nodos y documentación
 
 ## 🐛 Errores
