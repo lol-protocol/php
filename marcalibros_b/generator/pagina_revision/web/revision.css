@@ -29,11 +29,13 @@
   --corregir: #F0A04B; --corregir-suave: #3A2812; color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }  /* si no, gana el display de .chips */
 body {
+  margin: 0;
   background: var(--papel); color: var(--tinta); font: 15px/1.5 var(--texto);
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 0 48px;
+  padding-block: env(safe-area-inset-top, 0px) 48px;
 }
 .envoltura { max-width: 1240px; margin: 0 auto; display: grid; gap: 20px; }
 button, input, textarea, select { font: inherit; color: inherit; }

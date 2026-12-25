@@ -80,7 +80,7 @@ datos/generados/muestras/surrealismo/surrealismo-aragon-03.svg	🎨	Pieza de mue
 datos/generados/muestras/vanguardias/vanguardias-huidobro-01.jpg	🖼️	Pieza de muestra del catálogo (versionada).	JPG	—	—	—	—	46354	—	—	—	—	no	sí	no	—	Binario o generado: no se evalúa como código
 datos/generados/muestras/vanguardias/vanguardias-huidobro-02.svg	🎨	Pieza de muestra del catálogo (versionada).	SVG	—	—	51	51	3550	—	0	no	sí	no	sí	no	—	Generado: no se evalúa como código
 datos/generados/muestras/vanguardias/vanguardias-huidobro-03.svg	🎨	Pieza de muestra del catálogo (versionada).	SVG	—	—	23	23	8901	—	0	no	sí	no	sí	no	—	Generado: no se evalúa como código
-docs/PLAN.md	📖	Marcalibros — plan, decisiones y estado	Markdown	—	—	446	357	71085	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
+docs/PLAN.md	📖	Marcalibros — plan, decisiones y estado	Markdown	—	—	446	357	71159	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
 docs/REVISION-DUDAS.md	📖	Lo dudoso: revisar solo esto	Markdown	—	—	83	68	7866	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
 editor/editor.css	⚙️	Estilo del editor web (tokens de la marca de Plataforma POS).	CSS	—	—	84	82	6971	—	2	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
 editor/index.html	🌐	El editor web de marcalibros: el HTML de una página estática que carga editor.css, los módulos de editor/js/ y datos/generados/editor-datos.js.	HTML	—	—	105	96	7150	—	0	no	no	no	no	sí	🟢 alta	sin problemas según la regla
@@ -173,14 +173,14 @@ generator/pagina_revision/__init__.py	🐍	La página de revisión del catálogo
 generator/pagina_revision/datos.py	🐍	Lo que la página de revisión sabe de cada movimiento, autor y pieza, en forma compacta.	Python	3.13	3.8	41	31	2034	3	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/pagina_revision/pagina.py	🐍	El HTML de la página de revisión: web/index.html con sus estilos, sus scripts y los datos dentro.	Python	3.13	3.8	16	10	710	1	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/pagina_revision/web/fichas.css	⚙️	Estilo de la página de revisión: filtros, autor y fichas.	CSS	—	—	58	52	3675	—	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-generator/pagina_revision/web/index.html	🌐	La página de revisión del catálogo; revision_web.py le incrusta los datos, los estilos y los scripts.	HTML	—	—	38	34	1772	—	0	no	no	no	no	sí	🟢 alta	sin problemas según la regla
+generator/pagina_revision/web/index.html	🌐	La página de revisión del catálogo; revision_web.py le incrusta los datos, los estilos y los scripts.	HTML	—	—	48	44	2225	—	0	no	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/pagina_revision/web/js/base.js	📜	Datos de la página, nombres en pantalla, estado y ayudas para crear elementos.	JavaScript	—	—	27	25	2114	—	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/pagina_revision/web/js/fichas.js	📜	Los controles de revisión (obra o autor) y la ficha de una obra.	JavaScript	—	—	56	52	3250	—	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/pagina_revision/web/js/guardado.js	📜	Guardado de las marcas, avisos y recuento.	JavaScript	—	—	33	29	1868	—	3	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/pagina_revision/web/js/marcas.js	📜	Las marcas guardadas en la base de datos del Artifact.	JavaScript	—	—	28	25	1474	—	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/pagina_revision/web/js/navegacion.js	📜	Navegación por movimiento y autor, y filtros.	JavaScript	—	—	38	35	1959	—	2	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
 generator/pagina_revision/web/js/pintar.js	📜	Pinta la vista, sin perder lo que se está escribiendo.	JavaScript	—	—	42	38	2133	—	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-generator/pagina_revision/web/revision.css	⚙️	Estilo de la página de revisión: colores, base, cabecera y progreso.	CSS	—	—	59	54	2920	—	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+generator/pagina_revision/web/revision.css	⚙️	Estilo de la página de revisión: colores, base, cabecera y progreso.	CSS	—	—	61	56	3040	—	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/plantillas/__init__.py	🐍	Plantillas por movimiento literario.	Python	3.13	3.8	19	10	1167	0	9	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/plantillas/adornos/__init__.py	🐍	Adornos propios de cada movimiento: se dibujan al final, ya elegida la franja de texto, y la respetan.	Python	3.13	3.8	7	4	428	0	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/plantillas/adornos/barroco_a_simbolismo.py	🐍	Adornos de Barroco, Clasicismo y Simbolismo.	Python	3.13	3.8	43	30	2016	3	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
@@ -301,7 +301,7 @@ tests/editor_web/test_logica_editor.py	🧪	La lógica de editor/js/ ejecutada c
 tests/editor_web/test_moderacion_cola.py	🧪	La cola de revisión humana, el esquema de compartir y el borrado de imágenes en cascada.	Python	3.13	3.8	72	60	4342	5	9	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/editor_web/test_moderacion_reglas.py	🧪	Las reglas de texto, los veredictos y la publicación automática.	Python	3.13	3.8	89	72	4792	7	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/editor_web/test_pagina_editor.py	🧪	La página del editor: sus datos al día, paletas, catálogo y género de cada plantilla.	Python	3.13	3.8	89	65	4122	10	3	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/editor_web/test_pagina_revision.py	🧪	La página de revisión del catálogo: un solo archivo, con las 2000 piezas y todas las marcas.	Python	3.13	3.8	41	31	2166	3	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/editor_web/test_pagina_revision.py	🧪	La página de revisión del catálogo: un solo archivo, con las 2000 piezas y todas las marcas.	Python	3.13	3.8	42	32	2265	3	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/editor_web/test_recetas.py	🧪	Recetas: tamaño, imagen de fondo, contraste del texto y plantillas.	Python	3.13	3.8	86	67	4679	7	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/editor_web/test_sprites_editor.py	🧪	Los sprites de las plantillas: rejilla, escenas en vectores y su fidelidad con la receta.	Python	3.13	3.8	47	37	2072	3	3	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/editor_web/test_subidas.py	🧪	Subidas: qué imágenes se aceptan y cómo se recodifican.	Python	3.13	3.8	72	53	3257	6	9	sí	no	no	no	sí	🟢 alta	sin problemas según la regla

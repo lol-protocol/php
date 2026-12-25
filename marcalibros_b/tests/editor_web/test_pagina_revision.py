@@ -22,6 +22,7 @@ def test_los_datos_llevan_cada_pieza_en_su_lugar_de_la_hoja():
 def test_la_pagina_es_un_solo_archivo_y_un_titulo_no_puede_cerrar_el_script():
     html = pagina_con_datos({"t": "</script><b>"})
     assert not re.search(r'src="|href="[\w-]+\.css"', html) and "function pintar()" in html
+    assert html.startswith("<!DOCTYPE html>") and "[hidden] { display: none !important; }" in html
     crudo = re.search(r"const DATOS = (.*?);</script>", html)[1]
     assert "<" not in crudo and json.loads(crudo) == {"t": "</script><b>"}
 
