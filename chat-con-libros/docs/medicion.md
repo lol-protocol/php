@@ -94,7 +94,7 @@ Lo que dice: con estas preguntas, cuando el capítulo acierta, casi siempre el p
 
 ## Reordenar por cobertura
 
-El coseno premia las palabras en común, pero no que estén todas: un pasaje que repite una palabra de la pregunta puede ganarle a otro que trae las tres. En la búsqueda de libro largo (solo PHP; la de párrafos y el puerto a Java no cambian), `Indice::reordenarPorCobertura` multiplica el puntaje de cada candidato por 1 + peso × (la parte del idf de los términos de la pregunta que el pasaje contiene). Se aplica a los 30 mejores del índice con título, antes de votar el capítulo, y a los 90 mejores del índice de texto, antes de elegir el pasaje. El umbral para callar sigue mirando el coseno puro, así que callar no cambia.
+El coseno premia las palabras en común, pero no que estén todas: un pasaje que repite una palabra de la pregunta puede ganarle a otro que trae las tres. En la búsqueda de libro largo (solo PHP; la de párrafos y el puerto a Java no cambian), `Reordenador::porCobertura` multiplica el puntaje de cada candidato por 1 + peso × (la parte del idf de los términos de la pregunta que el pasaje contiene). Se aplica a los 30 mejores del índice con título, antes de votar el capítulo, y a los 90 mejores del índice de texto, antes de elegir el pasaje. El umbral para callar sigue mirando el coseno puro, así que callar no cambia.
 
 Seis libros (inglés, francés, portugués, italiano, español y alemán), 300 preguntas generadas por libro (1.800), con dos palabras corrientes de ruido por pregunta:
 
@@ -171,7 +171,7 @@ La única que se pierde es «¿Dónde entierran el tesoro?» a *Noli me tángere
 
 ## Premiar la proximidad entre las palabras
 
-Dos pasajes pueden traer las mismas palabras de la pregunta, uno con ellas pegadas y otro con una al principio y otra al final. `Indice::reordenarPorProximidad` multiplica el puntaje por 1 + peso × k / tramo, con k las palabras distintas de la pregunta que el pasaje tiene (al menos 2) y tramo la menor cantidad de términos seguidos que las contiene a todas: vale 1 si están pegadas. Va después de la cobertura, sobre los mismos candidatos, y solo en la búsqueda de libro largo (PHP). El umbral para callar no cambia, porque mira el coseno antes de reordenar.
+Dos pasajes pueden traer las mismas palabras de la pregunta, uno con ellas pegadas y otro con una al principio y otra al final. `Reordenador::porProximidad` multiplica el puntaje por 1 + peso × k / tramo, con k las palabras distintas de la pregunta que el pasaje tiene (al menos 2) y tramo la menor cantidad de términos seguidos que las contiene a todas: vale 1 si están pegadas. Va después de la cobertura, sobre los mismos candidatos, y solo en la búsqueda de libro largo (PHP). El umbral para callar no cambia, porque mira el coseno antes de reordenar.
 
 Sobre 6 libros y 1.800 preguntas con respuesta (peso 0 = sin proximidad):
 

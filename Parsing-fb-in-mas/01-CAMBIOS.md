@@ -46,3 +46,21 @@
 ## Octava vuelta
 - ⚡ `src/Cruce.php` y `src/IndiceCruce.php`: el índice de `bin/cruzar.php` va por nombre de pila y otra palabra del nombre (`porPrimeroYOtra`, en vez de `porPrimero`), y los nacimientos lejanos se descartan antes de comparar los nombres. Con 20.000 contra 100.000 personas inventadas, de 131 a 5 s con la misma salida, y de 220 a 266 MB de memoria.
 - ✅ 7 comprobaciones nuevas (521 en total).
+
+## Octava vuelta
+- 🐞 `src/Analizador.php`: un perfil de Facebook `/people/Nombre/número` sale con usuario `id:número` y, a la vez, con el aviso «la dirección parece una publicación u otra página, no un perfil: sin usuario» (la ruta `people` está reservada). El aviso era falso y contradecía al campo. Ahora solo se da si el perfil de verdad quedó sin usuario.
+- ♻️ `Campos::descripcionOPersona()` reemplaza la misma expresión copiada en `Facebook` y `LinkedIn`; `Mastodon::reconoce()` usa `titulo()` en vez de repetir su lógica. Sin cambios de comportamiento.
+- ✅ 3 comprobaciones nuevas (524 en total).
+
+## Novena vuelta
+- ✅ `src/YouTube.php`: una dirección de canal `/channel/UC…`, `/c/Nombre` o `/user/nombre` da su identificador como usuario (antes salía sin usuario y sin aviso; solo `/@nombre` contaba). Decisión de la persona. La prueba «una ruta sin @ no da usuario» pasó a decir lo contrario para `/channel/`, y se agregaron `/c/`, `/user/`, `/@`, la página de inicio y una ruta sin canal. 529 comprobaciones.
+
+## Décima vuelta
+- 🔒 `src/Lote.php` (`claveUrl`): una página guardada desde un subdominio de idioma con pestaña (`es-la.facebook.com/ana/about`) o con el nombre del memorial (`es.findagrave.com/memorial/123/ana`) NO coincidía con la exclusión `facebook.com/ana` ni `findagrave.com/memorial/123`: el subdominio se quitaba después de las reglas que quitan la pestaña y el nombre, que miran el dominio ya limpio. Una persona excluida podía salir al reprocesar. Ahora el subdominio se quita primero.
+- 🔒 `src/Lote.php`: `github.com/Ana.Ej/?tab=repositories` (con barra antes de `?`) no coincidía con `github.com/ana.ej`; sin la barra sí. Ahora ambas dan la misma clave.
+- ✅ Una prueba de propiedad (la clave de una clave es la misma, 162 direcciones × 2 modos) y 7 casos puntuales: 537 comprobaciones. Las pruebas nuevas fallan con el código anterior.
+
+## Undécima vuelta
+- ⚠️ `src/LinkedIn.php` + `src/Analizador.php` (gancho nuevo `avisosDeLaRed`, vacío por defecto): una dirección de `/company/`, `/school/`, `/showcase/`, `/groups/` o `/jobs/` avisa «no es una persona: no es un perfil que cruzar». Antes se procesaba como si fuera un perfil, sin aviso.
+- 🛠️ `src/Metadatos.php`: el JSON-LD envuelto en `//<![CDATA[ … //]]>` (o `/*<![CDATA[*/ … /*]]>*/`) se leía mal y la persona se perdía en silencio; ahora se quita la envoltura antes de `json_decode`.
+- ✅ 2 pruebas nuevas (547 comprobaciones); fallan con el código anterior.

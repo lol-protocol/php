@@ -47,7 +47,7 @@ class PruebasDeAnioNuevo(unittest.TestCase):
         self.assertTrue(any("faltan" in e for e in generar.validar_anio_nuevo(malas)))
 
     def test_la_validacion_avisa_sin_caerse_si_no_hay_anios_o_una_fecha_no_es_texto(self):
-        self.assertEqual(generar.validar_anio_nuevo({}), ["anio-nuevo-lunar: no tiene ningún año"])
+        self.assertEqual(generar.validar_anio_nuevo({}), ["anio-nuevo-lunar: faltan o sobran años (son todos los de 1900 a 2099)"])
         malas = dict(self.crudas, **{"2024": None})
         self.assertTrue(any("2024" in e and "AAAA-MM-DD" in e for e in generar.validar_anio_nuevo(malas)))
 

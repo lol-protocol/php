@@ -20,8 +20,10 @@ const abrir = async () => { await page.evaluate(() => document.querySelectorAll(
 const esperarCierre = () => page.waitForFunction(() => document.querySelectorAll('.modal-overlay').length === 0, null, { timeout: 2000 }).then(() => true, () => false);
 
 const medido = {};
+const fondo = () => page.evaluate(() => getComputedStyle(document.body).overflowY);
 await abrir();
 medido.abre = await abiertos();
+medido.fondoAbierto = await fondo();
 
 await page.click('.modal-content .modal-body');           // dentro del contenido: no cierra
 await page.waitForTimeout(450);
@@ -29,6 +31,7 @@ medido.contenidoNoCierra = await abiertos();
 
 await page.click('.modal-close');
 medido.cierraConLaX = await esperarCierre();
+medido.fondoCerrado = await fondo();
 
 // Accesibilidad: un diálogo con nombre, el foco dentro, Tab que da la vuelta y el foco que vuelve.
 await abrir();
@@ -76,6 +79,8 @@ medido.cierraElReabierto = await esperarCierre();
 await browser.close();
 
 informe.igual('el modal se abre', medido.abre, 1);
+informe.igual('con el modal abierto la página de atrás no se desplaza', medido.fondoAbierto, 'hidden');
+informe.igual('al cerrarlo vuelve a desplazarse', medido.fondoCerrado === 'hidden', false);
 informe.igual('un clic dentro del contenido no lo cierra', medido.contenidoNoCierra, 1);
 informe.igual('la × lo cierra', medido.cierraConLaX, true);
 informe.igual('un clic en el fondo lo cierra', medido.cierraConElFondo, true);

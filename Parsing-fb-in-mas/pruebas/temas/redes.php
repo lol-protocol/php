@@ -7,6 +7,15 @@ use ParsingFbInMas\Detector;
 
 /** Cada red social: qué se lee de una página guardada de ejemplo. */
 return [
+    'Facebook: un perfil «/people/Nombre/número» tiene usuario y no avisa de que no lo tiene' => static function (): void {
+        $pagina = static fn (string $url): array => Detector::analizar('<html><head><link rel="canonical" href="' . $url . '"><meta property="og:title" content="Ana Ejemplo | Facebook"></head></html>', '2026-12-25', false)->aArreglo();
+        $conNumero = $pagina('https://www.facebook.com/people/Ana-Ejemplo/100000000000001/');
+        igual('Facebook: /people/Nombre/número da el usuario id:número', 'id:100000000000001', $conNumero['usuario']);
+        igual('Facebook: y no avisa «sin usuario»', [], $conNumero['avisos']);
+        $grupos = $pagina('https://www.facebook.com/groups/ejemplo');
+        igual('Facebook: una ruta reservada sin usuario sí avisa', [null, true], [$grupos['usuario'], str_contains(implode(' ', $grupos['avisos']), 'sin usuario')]);
+    },
+
     'facebook' => static function (): void {
         $f = Detector::analizar(muestra('facebook'), '2026-11-04')->aArreglo();
         igual('facebook: red', 'facebook', $f['red']);
@@ -20,6 +29,23 @@ return [
         $f = Detector::analizar(muestra('facebook-id'))->aArreglo();
         igual('facebook profile.php: usuario por id', 'id:100000000000001', $f['usuario']);
         igual('facebook: sin fecha de captura se avisa', true, in_array('sin fecha de captura: anótala al citar la fuente', $f['avisos'], true));
+    },
+
+    'linkedin: una página de empresa, escuela o grupo avisa que no es una persona' => static function (): void {
+        foreach (['company/acme', 'school/uni', 'showcase/x', 'groups/123', 'jobs/view/1'] as $ruta) {
+            $avisos = Detector::analizar('<link rel="canonical" href="https://www.linkedin.com/' . $ruta . '"><meta property="og:title" content="Acme | LinkedIn">', '2026-12-25', false)->aArreglo()['avisos'];
+            igual("linkedin: {$ruta} avisa", true, count(array_filter($avisos, static fn (string $a): bool => str_contains($a, 'no es una persona') || str_contains($a, 'no de una persona'))) === 1);
+        }
+        $avisos = Detector::analizar('<link rel="canonical" href="https://www.linkedin.com/in/ana"><meta property="og:title" content="Ana Ejemplo - Ingeniera | LinkedIn">', '2026-12-25', false)->aArreglo()['avisos'];
+        igual('linkedin: un perfil de persona no avisa de empresa', [], array_values(array_filter($avisos, static fn (string $a): bool => str_contains($a, 'persona'))));
+    },
+
+    'json-ld envuelto en CDATA (con // o con /* */) se lee igual' => static function (): void {
+        $json = '{"@context":"https://schema.org","@type":"Person","name":"Ana Ejemplo","jobTitle":"Archivista"}';
+        foreach (['sin envoltura' => $json, 'con //' => "//<![CDATA[\n$json\n//]]>", 'con /* */' => "/*<![CDATA[*/\n$json\n/*]]>*/", 'con espacios' => "  <![CDATA[ $json ]]>  "] as $caso => $texto) {
+            $p = Detector::analizar('<html><head><link rel="canonical" href="https://ejemplo.org/ana"><script type="application/ld+json">' . $texto . '</script></head></html>', '2026-12-25', false)->aArreglo();
+            igual("json-ld CDATA: {$caso}", 'Ana Ejemplo', $p['nombre']);
+        }
     },
 
     'linkedin' => static function (): void {
@@ -90,7 +116,13 @@ return [
 
     'el usuario sale de la ruta si el título no lo trae' => static function (): void {
         igual('tiktok: usuario desde la ruta si el título no lo trae', 'ana.ejemplo', Detector::analizar('<link rel="canonical" href="https://www.tiktok.com/@ana.ejemplo"><meta property="og:title" content="TikTok">')->usuario);
-        igual('youtube: una ruta sin @ no da usuario', null, Detector::analizar('<link rel="canonical" href="https://www.youtube.com/channel/UC123"><meta property="og:title" content="Canal">')->usuario);
+        igual('youtube: una ruta de canal («/channel/UC…») da su identificador como usuario', 'UC123', Detector::analizar('<link rel="canonical" href="https://www.youtube.com/channel/UC123"><meta property="og:title" content="Canal">')->usuario);
+        $usuario = static fn (string $url): ?string => Detector::analizar('<link rel="canonical" href="' . $url . '"><meta property="og:title" content="Canal">')->usuario;
+        igual('youtube: /c/AnaEjemplo', 'AnaEjemplo', $usuario('https://www.youtube.com/c/AnaEjemplo'));
+        igual('youtube: /user/anaej', 'anaej', $usuario('https://www.youtube.com/user/anaej'));
+        igual('youtube: /@ana sigue dando «ana»', 'ana', $usuario('https://www.youtube.com/@ana'));
+        igual('youtube: la página de inicio no da usuario', null, $usuario('https://www.youtube.com/'));
+        igual('youtube: una ruta sin canal («/feed/trending») no da usuario', null, $usuario('https://www.youtube.com/feed/trending'));
         igual('pinterest: sin paréntesis cae al usuario de la ruta', 'anaejemplo', Detector::analizar('<link rel="canonical" href="https://www.pinterest.com/anaejemplo/"><meta property="og:title" content="Ana Ejemplo | Pinterest">')->usuario);
         igual('genérico: el titular también sale', 'Paleógrafa', Detector::analizar(muestra('generico'))->titular);
     },

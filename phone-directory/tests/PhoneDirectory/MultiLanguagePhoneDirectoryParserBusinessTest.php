@@ -2,11 +2,14 @@
 
 namespace Tests\PhoneDirectory;
 
+use PhoneDirectory\Entity\JuridicalEntity;
 use PhoneDirectory\Parser\MultiLanguagePhoneDirectoryParser;
 
 /** Businesses: type, country, source and the languages that have them. */
 class MultiLanguagePhoneDirectoryParserBusinessTest extends MultiLanguagePhoneDirectoryParserCase
 {
+    use ExpectedExceptions;
+
     /** A person who lives on "Bank Street" or "Calle del Banco" is still a person: the street says where, not what. */
     public function testABusinessWordInTheStreetLineDoesNotMakeAPersonABusiness(): void
     {
@@ -82,5 +85,23 @@ class MultiLanguagePhoneDirectoryParserBusinessTest extends MultiLanguagePhoneDi
             $this->assertCount(1, $entries, $language);
             $this->assertEquals('juridical', $entries[0]['type'], $language);
         }
+    }
+
+    public function testThePeopleAndTheBusinessesOfAParsedTextAreListedApart(): void
+    {
+        $this->parser->parseContent("GARCÍA LÓPEZ, Juan\nCalle Mayor 12\n\nFarmacia Central\nCalle Sol 5\n\nSIN CALLE", 'es');
+
+        $this->assertSame([0], array_keys($this->parser->getNaturalPeople()));
+        $this->assertSame([1], array_keys($this->parser->getJuridicalEntities()));
+
+        $this->parser->reset();
+        $this->assertSame([[], [], 'en'], [$this->parser->getEntries(), $this->parser->getErrors(), $this->parser->getDetectedLanguage()]);
+    }
+
+    public function testABadCountryOrABlankDirectoryIsRefusedBeforeParsing(): void
+    {
+        $this->assertThrows(\InvalidArgumentException::class, fn() => new MultiLanguagePhoneDirectoryParser('ESP'));
+        $this->assertThrows(\InvalidArgumentException::class, fn() => new MultiLanguagePhoneDirectoryParser('ES', ' '));
+        $this->assertThrows(\InvalidArgumentException::class, fn() => new JuridicalEntity('Farmacia Sol', 'Calle Luna 5', countryCode: 'ESP'));
     }
 }

@@ -6,6 +6,40 @@ use ParsingFbInMas\Lote;
 
 /** Lote: cuándo dos direcciones son la misma página. */
 return [
+    'claveUrl: un subdominio de idioma y una pestaña juntos, y la barra antes de «?tab=»' => static function (): void {
+        foreach ([
+            ['https://es-la.facebook.com/ana/about', 'facebook.com/ana'],
+            ['https://es-la.facebook.com/ana/photos?ref=a&id=5', 'facebook.com/ana?id=5'],
+            ['https://es.findagrave.com/memorial/123/ana-perez', 'findagrave.com/memorial/123'],
+            ['https://cl.linkedin.com/in/ana/es', 'linkedin.com/in/ana'],
+            ['https://github.com/Ana.Ej/?tab=repositories', 'github.com/ana.ej'],
+            ['https://github.com/Ana.Ej?tab=repositories', 'github.com/ana.ej'],
+            ['https://github.com/ana?tab=repositories&x=1', 'github.com/ana?tab=repositories&x=1'],
+        ] as [$entrada, $clave]) {
+            igual("claveUrl: {$entrada}", $clave, Lote::claveUrl($entrada));
+        }
+    },
+
+    'claveUrl: la clave de una clave es la misma (una exclusión no depende de cuántas veces se normalice)' => static function (): void {
+        $sitios = ['facebook.com', 'es-la.facebook.com', 'x.com', 'cl.linkedin.com', 'es.findagrave.com', 'github.com', 'wikidata.org', 'youtube.com', 'example.com'];
+        $rutas = ['', '/', '/Ana.Ej/', '/ana/about', '/in/ana/es', '/memorial/123/ana', '/wiki/Special:EntityData/Q42.json', '/@ana', '/ana/photos'];
+        $consultas = ['', '?utm_source=a', '?id=5&ref=x', '?tab=repositories', '?uselang=es&x=1', '?s=20'];
+        $malas = [];
+        foreach ($sitios as $sitio) {
+            foreach ($rutas as $ruta) {
+                foreach ($consultas as $consulta) {
+                    foreach ([false, true] as $mayusculas) {
+                        $clave = Lote::claveUrl("https://$sitio$ruta$consulta", $mayusculas);
+                        if (Lote::claveUrl("https://$clave", $mayusculas) !== $clave) {
+                            $malas[] = "$sitio$ruta$consulta";
+                        }
+                    }
+                }
+            }
+        }
+        igual('claveUrl: ninguna dirección cambia al normalizar su clave', [], $malas);
+    },
+
     'esUrl' => static function (): void {
         igual('esUrl: https', true, Lote::esUrl('https://www.facebook.com/ana'));
         igual('esUrl: ftp', true, Lote::esUrl('ftp://x/y'));

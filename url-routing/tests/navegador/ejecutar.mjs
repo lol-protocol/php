@@ -447,6 +447,22 @@ const pruebas = {
     });
   },
 
+  async 'publicar un árbol y volver a hacerlo privado'() {
+    return con(comoPropietario, async (p) => {
+      // Un árbol privado responde 404 sin pedir la clave: el propietario entra por su cuenta.
+      await p.goto(`${base}/0/`);
+      igual(200, (await p.goto(`${base}/1048294/2/`)).status(), 'la página responde al propietario');
+      await auditar(p, '/{colección}/2/');
+
+      await p.getByRole('button', { name: 'Publicar la colección' }).click();
+      verdadero((await p.locator('body').innerText()).includes('La colección ya es pública.'), 'dice que se publicó');
+      await auditar(p, '/{colección}/2/ publicada');
+
+      await p.getByRole('button', { name: 'Hacerla privada' }).click();
+      verdadero((await p.locator('body').innerText()).includes('La colección ya es privada.'), 'y que volvió a ser privada');
+    });
+  },
+
   async 'la cola de pedidos del propietario'() {
     return con(comoPropietario, async (p) => {
       const respuesta = await p.goto(`${base}/0/3/`);

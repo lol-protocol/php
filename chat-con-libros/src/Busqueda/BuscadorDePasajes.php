@@ -16,7 +16,7 @@ final class BuscadorDePasajes
 {
     /**
      * En la búsqueda de libro largo, cuánto pesa que el pasaje traiga todas las palabras de la pregunta (ver
-     * Indice::reordenarPorCobertura). Con más de 12 ya casi no sube; con menos, un pasaje que repite una palabra le gana al que
+     * Reordenador::porCobertura). Con más de 12 ya casi no sube; con menos, un pasaje que repite una palabra le gana al que
      * las trae todas. Las medidas, en docs/medicion.md («Una idea, un voto»).
      */
     public const PESO_COBERTURA = 12.0;
@@ -28,7 +28,7 @@ final class BuscadorDePasajes
     private const CANDIDATOS = 30;
 
     /**
-     * Peso de la proximidad (ver Indice::reordenarPorProximidad): con 1 a 6 el resultado fue parecido, con 3 el mejor, y con 12 ya
+     * Peso de la proximidad (ver Reordenador::porProximidad): con 1 a 6 el resultado fue parecido, con 3 el mejor, y con 12 ya
      * empeora. En chino y japonés no se usa: los bigramas se solapan y la ventana no mide cercanía.
      */
     public const PESO_PROXIMIDAD = 3.0;
@@ -134,8 +134,8 @@ final class BuscadorDePasajes
      */
     private function reordenar(Indice $indice, array $candidatos, array $ideas): array
     {
-        $porCobertura = $indice->reordenarPorCobertura($candidatos, $ideas, $this->pesoCobertura);
-        return $indice->reordenarPorProximidad($porCobertura, $ideas, $this->pesoProximidad);
+        $reordenador = new Reordenador($indice);
+        return $reordenador->porProximidad($reordenador->porCobertura($candidatos, $ideas, $this->pesoCobertura), $ideas, $this->pesoProximidad);
     }
 
     /**

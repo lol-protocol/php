@@ -44,7 +44,7 @@ final class Codificacion {
     static String formatoAjeno(byte[] inicio) {
         String s = new String(inicio, StandardCharsets.ISO_8859_1);
         return s.startsWith("%PDF-") ? "un PDF"
-                : s.startsWith("PK\u0003\u0004") ? "un zip (un Word, o un EPUB sin su extensión)"
+                : s.startsWith("PK\u0003\u0004") ? "un zip (un Word o un EPUB sin su extensión)"
                 : s.startsWith("\u00D0\u00CF\u0011\u00E0") ? "un documento antiguo de Office"
                 : s.startsWith("{\\rtf") ? "un RTF" : null;
     }

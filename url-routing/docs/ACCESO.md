@@ -79,12 +79,14 @@ Cómo está hecho: `Privacidad` entrega **expresiones de tabla** (`personas()`, 
 
 ## Personas de colecciones privadas
 
+**Un árbol nuevo es privado** (migración `023_colecciones_privadas.sql`): quien lo guarda sin decir nada en `publica`, como una importación, no lo publica. Se publica, o se vuelve a hacer privado, en su página de edición (`/{id}/2/`), que dice antes cuántas de sus personas ve hoy un visitante. Los árboles que ya existían al aplicar la migración quedan como estaban.
+
 Una colección privada oculta **la colección** (su página, su árbol y su GEDCOM). Para que además no se pueda llegar a sus personas por su id, por la búsqueda o por una página de lugar, apellido o suceso, una persona es **privada** cuando:
 
 - está en **al menos una** colección, **y**
 - **ninguna** de sus colecciones es pública (`colecciones.publica`).
 
-Basta una colección pública para que la persona se vea: lo que alguien decidió publicar no se oculta porque otra persona lo haya guardado también en un borrador. Una persona que **no está en ninguna** colección no es privada: nada dice que pertenezca a alguien.
+Basta una colección pública para que la persona se vea: lo que alguien decidió publicar no se oculta porque otra persona lo haya guardado también en un borrador. Una persona que **no está en ninguna** colección no es privada: nada dice que pertenezca a alguien. ⚠️ Una importación que guarde personas sin ponerlas en un árbol las publica, con las demás reglas de esta página.
 
 Se oculta igual que una persona viva (ver la tabla de arriba: ficha vacía, sin búsqueda, sin lugares ni apellidos, sin sus sucesos ni los registros que la documentan, GEDCOM sin datos), con una diferencia: su nombre se lee **«Persona privada»**, no «Persona viva», porque no se trata de que viva. Los sucesos que comparte con una persona visible desaparecen de la cronología de esta, como pasa con los de una persona viva.
 

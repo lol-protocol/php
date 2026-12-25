@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace ChatLibros\Libros;
 
-use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
-use ChatLibros\Texto\Plegado;
 
 /**
  * Lee un libro en texto plano: «Título:», «Autor:» e «Idioma:» como metadatos (en cualquier idioma con perfil),
@@ -15,6 +13,12 @@ use ChatLibros\Texto\Plegado;
  */
 final class TextoPlano
 {
+    /** Ver EtiquetasDeLibro. */
+    public const LETRAS_DE_ENCABEZADO = EtiquetasDeLibro::LETRAS_DE_ENCABEZADO;
+
+    /** Sin capítulos, hasta cuántos párrafos puede haber delante de «Autor:»: el encabezado de Project Gutenberg trae unos pocos. */
+    private const PASAJES_DEL_ENCABEZADO = 10;
+
     public static function leer(string $texto): Libro
     {
         // Quita el BOM de UTF-8 si el archivo lo trae.
@@ -23,10 +27,7 @@ final class TextoPlano
         }
 
         $texto = self::sinFurigana($texto);
-        $etiquetas = self::etiquetasDeTodosLosIdiomas();
-        $titulo = '';
-        $autor = '';
-        $codigo = '';
+        $datos = ['titulo' => '', 'autor' => '', 'idioma' => ''];
         $pasajes = [];
         $capitulo = ''; // Libro::armar le pone nombre en el idioma del libro
         $parrafo = [];
@@ -53,14 +54,10 @@ final class TextoPlano
 
             if ($l === '') {
                 self::cerrarParrafo($parrafo, $pasajes, $capitulo);
-            } elseif (($meta = self::metadato($l, $etiquetas)) !== null) {
+            } elseif (($meta = self::metadatoDelEncabezado($l, $datos, $pasajes, $capitulo)) !== null) {
                 [$clave, $valor] = $meta;
-                match ($clave) {
-                    'titulo' => $titulo = $valor,
-                    'autor' => $autor = $valor,
-                    default => $codigo = strtolower($valor),
-                };
-            } elseif (str_starts_with($l, '#') || self::abreCapitulo($l, $etiquetas)) {
+                $datos[$clave] = $valor;
+            } elseif (str_starts_with($l, '#') || EtiquetasDeLibro::abreCapitulo($l)) {
                 self::cerrarParrafo($parrafo, $pasajes, $capitulo);
                 $capitulo = Libro::numerarRepetido(Lineas::recortar(ltrim($l, '# ')), $vistos);
             } else {
@@ -69,7 +66,7 @@ final class TextoPlano
         }
         self::cerrarParrafo($parrafo, $pasajes, $capitulo);
 
-        return Libro::armar($titulo, $autor, $pasajes, $codigo);
+        return Libro::armar($datos['titulo'], $datos['autor'], $pasajes, $datos['idioma']);
     }
 
     /** Las líneas que encierran el texto en un .txt de Project Gutenberg empiezan así, con START o END en %s. */
@@ -111,97 +108,43 @@ final class TextoPlano
     }
 
     /**
-     * «Título: X» → ['titulo', 'X']; null si la línea no es un metadato. La etiqueta es lo que
-     * hay antes de los dos puntos (de ancho normal o completo), sin importar mayúsculas ni
-     * marcas, y puede ser de cualquier idioma con perfil.
+     * «Autor: X» → ['autor', 'X'] si está donde van los datos del libro: al principio, y la primera vez que se dice. Más adentro
+     * es texto: en una obra de teatro, «Autor: no me obligues» es lo que dice un personaje. Java hace lo mismo.
      *
-     * @param array{titulo:list<string>, autor:list<string>, idioma:list<string>, capitulo:list<string>, regex:list<string>} $etiquetas
+     * @param array{titulo:string, autor:string, idioma:string} $datos los que ya se saben
+     * @param list<Pasaje> $pasajes los que ya se leyeron
      * @return array{string,string}|null
      */
-    private static function metadato(string $linea, array $etiquetas): ?array
+    private static function metadatoDelEncabezado(string $linea, array $datos, array $pasajes, string $capitulo): ?array
     {
-        if (preg_match('/^([^:：]{1,30}?)\s*[:：]\s*(.*)$/u', $linea, $m) !== 1) {
+        if ($pasajes !== [] && ($capitulo !== '' || count($pasajes) >= self::PASAJES_DEL_ENCABEZADO)) {
             return null;
         }
-        $etiqueta = Plegado::plegar($m[1]);
-        foreach (['titulo', 'autor', 'idioma'] as $clave) {
-            if (in_array($etiqueta, $etiquetas[$clave], true)) {
-                return [$clave, Lineas::recortar($m[2])];
-            }
-        }
-        return null;
+        $meta = EtiquetasDeLibro::metadato($linea);
+        return $meta !== null && $datos[$meta[0]] === '' ? $meta : null;
     }
 
-    /** Si, dentro de un libro, la línea se leería como metadato («Titre: …») o como encabezado y no como texto. */
-    public static function seLeeComoEncabezado(string $linea): bool
+    /**
+     * Si, dentro de un libro, la línea se leería como encabezado, o como metadato («Titre: …»), y no como texto.
+     *
+     * @param bool $yaHayTexto si delante hay un capítulo con texto: desde ahí ya no se leen metadatos
+     */
+    public static function seLeeComoEncabezado(string $linea, bool $yaHayTexto = false): bool
     {
         $linea = Lineas::recortar($linea);
-        return str_starts_with($linea, '#') || self::metadato($linea, self::etiquetasDeTodosLosIdiomas()) !== null
+        return str_starts_with($linea, '#') || (!$yaHayTexto && EtiquetasDeLibro::metadato($linea) !== null)
             || self::abreCapituloEnCualquierIdioma($linea);
     }
 
     /** Si una línea abre un capítulo según las palabras de todos los idiomas con perfil («Chapter 3», «Kapitel 3», «第一章»…). */
     public static function abreCapituloEnCualquierIdioma(string $linea): bool
     {
-        return self::abreCapitulo(Lineas::recortar($linea), self::etiquetasDeTodosLosIdiomas());
+        return EtiquetasDeLibro::abreCapitulo(Lineas::recortar($linea));
     }
 
     /** Si una línea es solo un número de capítulo, romano o arábigo: «IV», «12.». */
     public static function esNumeroDeCapitulo(string $linea): bool
     {
         return preg_match('/^(?:[IVXLCDM]+|\d{1,3})\.?$/', $linea) === 1;
-    }
-
-    /** Cuántas letras del comienzo de una línea se miran para saber si abre un capítulo (la palabra más larga tiene 8). */
-    public const LETRAS_DE_ENCABEZADO = 60;
-
-    /**
-     * Si la línea abre un capítulo: empieza con la palabra «capítulo» de algún idioma seguida de
-     * un espacio, una cifra o dos puntos, o con una forma como «第一章».
-     *
-     * @param array{titulo:list<string>, autor:list<string>, idioma:list<string>, capitulo:list<string>, regex:list<string>} $etiquetas
-     */
-    private static function abreCapitulo(string $linea, array $etiquetas): bool
-    {
-        // Solo importa el comienzo: plegar un párrafo entero para mirar sus primeras letras era lo más caro de leer un libro.
-        $plano = Plegado::plegar(mb_substr($linea, 0, self::LETRAS_DE_ENCABEZADO));
-        foreach ($etiquetas['capitulo'] as $palabra) {
-            if (str_starts_with($plano, $palabra)) {
-                $siguiente = mb_substr($plano, mb_strlen($palabra), 1);
-                if ($siguiente === '' || preg_match('/^[\s\d:：]$/u', $siguiente) === 1) {
-                    return true;
-                }
-            }
-        }
-        foreach ($etiquetas['regex'] as $regex) {
-            if (preg_match('/' . str_replace('/', '\/', $regex) . '/u', $linea) === 1) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
-     * Las etiquetas de todos los perfiles juntas: un libro puede decir «Title:» sin decir de qué
-     * idioma es, y el idioma se detecta después, con el texto.
-     *
-     * @return array{titulo:list<string>, autor:list<string>, idioma:list<string>, capitulo:list<string>, regex:list<string>}
-     */
-    private static function etiquetasDeTodosLosIdiomas(): array
-    {
-        static $juntas = null;
-        if ($juntas === null) {
-            $juntas = ['regex' => []];
-            foreach (['titulo', 'autor', 'idioma', 'capitulo'] as $clave) {
-                $deCadaIdioma = array_map(static fn (Idioma $i): array => $i->etiquetas($clave), Idioma::todos());
-                $juntas[$clave] = array_values(array_unique(array_map(Plegado::plegar(...), array_merge(...$deCadaIdioma))));
-            }
-            foreach (Idioma::todos() as $idioma) {
-                if ($idioma->capituloRegex() !== null) {
-                    $juntas['regex'][] = $idioma->capituloRegex();
-                }
-            }
-        }
-        return $juntas;
     }
 }

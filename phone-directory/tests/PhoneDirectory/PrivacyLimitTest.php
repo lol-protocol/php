@@ -65,4 +65,23 @@ class PrivacyLimitTest extends PrivacyCase
         $this->assertTrue($privacy->mayBeAlive(self::entry('mi_guia_sin_anio')));
         $this->assertTrue($privacy->mayBeAlive(self::entry('guia_12345_x')), 'digits that are not a year');
     }
+
+    /** The SQL of a database leaves rows out with these two lists: a directory of exactly the limit year must be in the shown one. */
+    public function testACatalogDirectoryOfTheLimitYearIsShownAndNotHidden(): void
+    {
+        $limit = Privacy::forVisitors(new \DateTimeImmutable('2023-06-01'));
+        $yearBefore = Privacy::forVisitors(new \DateTimeImmutable('2022-06-01'));
+
+        $this->assertSame(1930, $limit->latestPublishableYear());
+        $this->assertContains('es_1930_madrid', $limit->shownCatalogDirectories());
+        $this->assertNotContains('es_1930_madrid', $limit->hiddenCatalogDirectories());
+        $this->assertNotContains('es_1930_madrid', $yearBefore->shownCatalogDirectories());
+        $this->assertContains('es_1930_madrid', $yearBefore->hiddenCatalogDirectories());
+    }
+
+    public function testNothingIsHiddenFromTheOwnerNorListedAsShown(): void
+    {
+        $this->assertSame([], Privacy::forOwner()->hiddenCatalogDirectories());
+        $this->assertSame([], Privacy::forOwner()->shownCatalogDirectories());
+    }
 }

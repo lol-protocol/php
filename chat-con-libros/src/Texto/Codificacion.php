@@ -87,11 +87,17 @@ final class Codificacion
     {
         return match (true) {
             str_starts_with($inicio, '%PDF-') => 'un PDF',
-            str_starts_with($inicio, "PK\x03\x04") => 'un zip (un Word, o un EPUB sin su extensión)',
-            str_starts_with($inicio, "\xD0\xCF\x11\xE0") => 'un documento antiguo de Office',
+            str_starts_with($inicio, "PK\x03\x04") => 'un zip (un Word o un EPUB sin su extensión)',
+            self::esOfficeAntiguo($inicio) => 'un documento antiguo de Office',
             str_starts_with($inicio, '{\rtf') => 'un RTF',
             default => null,
         };
+    }
+
+    /** Si unos primeros bytes son los de un documento de Office de antes de 2007, o de uno nuevo con contraseña. */
+    public static function esOfficeAntiguo(string $inicio): bool
+    {
+        return str_starts_with($inicio, "\xD0\xCF\x11\xE0");
     }
 
     public static function detectar(string $bytes): string

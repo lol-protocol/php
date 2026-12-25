@@ -422,3 +422,23 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - ♻️ Las tres altas comparten `EnvioUnico::procesar()`; `Peticion::esPost()` reemplaza 12 comparaciones, y `comprobar_acceso` lee
 	con `Argumentos`.
 - ♻️ `recrear_con_datos_de_ejemplo` (331 → 76): el generador pasa a cuatro clases de `src/Desarrollo/`. Los datos son los mismos.
+
+## Cargar mientras se anonimiza (25-dic-2026)
+- 🐛 Si alguien anonimizaba a un cliente mientras otra persona le cargaba una boleta o un pago, o anotaba una devolución,
+  la operación usaba el cliente leído antes: el nombre real quedaba **para siempre** en la auditoría (y la boleta o el pago,
+  en un anonimizado). Las tres bloquean ahora la fila del cliente y la vuelven a leer (`ClienteRepository::porIdConCandado()`).
+
+## La primera carga de tasas no pierde lo que se está guardando (25-dic-2026)
+- 🐛 Una boleta, un pago o una nota que se guardaba durante la primera carga real de su moneda se quedaba con la tasa de
+  ejemplo para siempre. La reexpresión espera ahora a las escrituras en curso y frena las nuevas mientras dura (`LOCK TABLE`).
+
+## La carga de tasas ya no se traba con un pago en curso (25-dic-2026)
+- 🐛 El candado de tablas de la entrada anterior podía cruzarse con un pago a medio guardar: PostgreSQL abortaba la carga o el
+  pago (error 500). Ahora no se toma ningún candado de tabla durante la carga: se confirma la tasa, se espera sin retener nada a
+  quienes estaban guardando y se reexpresa otra vez.
+
+## El enlace de correo no puede agregar destinatarios (25-dic-2026)
+- 🐛 Un email como `a?bcc=otro@ejemplo.com` es válido, y el `mailto:` de Cobranza lo ponía tal cual: al escribirle al deudor se
+  mandaba copia oculta a un tercero. `enlace_de_correo()` codifica el destino.
+- 📝 README: los parámetros de `DATABASE_URL` (como `sslmode`) se ignoran; para exigir TLS, `PGSSLMODE`.
+

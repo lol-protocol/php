@@ -23,6 +23,27 @@ final class ReexpresionDeTasas
     }
 
     /**
+     * Segunda vuelta, ya CONFIRMADA la tasa real: una fila que se estaba guardando mientras tanto tomo la de ejemplo y no se veia.
+     * Espera a quienes escriben ahora en cada tabla (las que empiecen despues ya graban la real) y vuelve a expresar. Cada espera va
+     * en su propia transaccion, sin nada tomado: bloquear las tablas dentro de la carga se cruzaba con un pago a medio guardar
+     * (tiene su boleta tomada y espera la tabla de pagos) y PostgreSQL abortaba a uno de los dos.
+     *
+     * @param array<string, array{anterior: string, nueva: string}> $primeras
+     * @return array<string, array{boletas: int, pagos: int, notas_credito: int}>
+     */
+    public function repasar(array $primeras): array
+    {
+        if ($primeras === []) {
+            return [];
+        }
+        foreach (['boletas', 'pagos', 'notas_credito'] as $tabla) {   // nombres fijos de tablas
+            Database::transaccion(fn () => $this->db->exec("LOCK TABLE {$tabla} IN SHARE MODE"));
+        }
+
+        return $this->ejecutar($primeras, false);
+    }
+
+    /**
      * Vuelve a expresar con la tasa real las filas que se grabaron con la de ejemplo
      * de cada moneda de $primeras: las que tienen exactamente esa tasa anterior. Una
      * sola consulta por tabla, no una por moneda. Con $simular solo las cuenta.

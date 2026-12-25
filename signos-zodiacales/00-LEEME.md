@@ -3,7 +3,7 @@
 Los 12 signos del zodiaco occidental y los 12 animales del horóscopo chino en **30 idiomas**, con una ilustración SVG de cada uno, y extras de cultura popular: los 72 ángeles y 72 demonios, tres sistemas de árboles y numerología. **Solo referencia cultural: la astrología no tiene respaldo científico.** 🌙
 
 ## 🧰 Qué necesitas
-- 🐍 **Python 3** (probado con 3.11, 3.12 y 3.13). No instala nada: usa solo la biblioteca estándar.
+- 🐍 **Python 3** (probado con 3.11, 3.12, 3.13 y 3.14). No instala nada: usa solo la biblioteca estándar.
 - 🐘 **PHP 8.1 o más** *(solo si quieres el port a PHP)*, con la extensión **mbstring** (en Ubuntu, el paquete `php-mbstring`). La extensión `intl` es opcional.
 - 🌐 **Playwright 1.55.0 y Chromium** *(solo para la prueba de la galería en el navegador)*.
 

@@ -462,7 +462,7 @@
 
 | # | 낙샤트라 | 나무 | 학명 | 특징 |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | 민첩함, 주도성, 치유 |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | 민첩함, 주도성, 치유 |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | 지구력, 열정적임, 변모 |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | 예리함, 불, 순결 |
 | 4 | Rohini | Jamun | *Syzygium cumini* | 아름다움, 다산, 풍요 |
@@ -474,7 +474,7 @@
 | 10 | Magha | Baniano | *Ficus benghalensis* | 가문, 권위, 고귀함 |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | 즐거움, 창의성, 휴식 |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | 우정, 관대함, 지지 |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | 솜씨, 재치, 치유 |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | 솜씨, 재치, 치유 |
 | 14 | Chitra | Bel | *Aegle marmelos* | 아름다움, 창조, 광채 |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | 독립심, 유연성, 무역 |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | 결단력, 야망, 끈기 |

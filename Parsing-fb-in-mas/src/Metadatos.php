@@ -56,7 +56,7 @@ final class Metadatos
 
         $persona = null;
         foreach (self::elementos($xp, '//script[@type="application/ld+json"]') as $nodo) {
-            $json = json_decode($nodo->textContent, true);
+            $json = json_decode(self::sinCdata($nodo->textContent), true);
             if (is_array($json) && ($p = self::buscarPersona($json)) !== null) {
                 $persona = self::filtrarPersona($p);
                 break;
@@ -66,6 +66,16 @@ final class Metadatos
         $persona ??= self::microdatos($xp);
 
         return ['meta' => $meta, 'canonica' => $canonica, 'titulo' => $titulo, 'persona' => $persona];
+    }
+
+    /**
+     * El JSON de un bloque `ld+json` sin la envoltura `//<![CDATA[ … //]]>` (o con comentario de bloque) que algunos
+     * sitios le ponen para que valide como XHTML; con ella `json_decode` falla y la persona se perdía en silencio.
+     */
+    private static function sinCdata(string $texto): string
+    {
+        $texto = (string) preg_replace('~^\s*(?://|/\*)?\s*<!\[CDATA\[\s*(?:\*/)?~', '', $texto);
+        return (string) preg_replace('~(?://|/\*)?\s*\]\]>\s*(?:\*/)?\s*$~', '', $texto);
     }
 
     /**

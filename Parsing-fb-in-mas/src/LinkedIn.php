@@ -10,6 +10,12 @@ final class LinkedIn extends Analizador
     public const array DOMINIOS = ['linkedin.com'];
     protected const array PUBLICACIONES = ['^/(posts|feed/update|pulse)/'];
 
+    protected function avisosDeLaRed(?string $url): array
+    {
+        $ruta = self::deLaDireccion($url, '#^[a-z]+://[^/]+(/(?:company|school|showcase|groups|jobs)/)#i');
+        return $ruta === null ? [] : ['la dirección es de una empresa, escuela, grupo u oferta, no de una persona: no es un perfil que cruzar'];
+    }
+
     protected function extraer(array $d, ?string $url): array
     {
         // «Ana Ejemplo - Ingeniera - Acme | LinkedIn»
@@ -26,7 +32,7 @@ final class LinkedIn extends Analizador
         }
 
         // «Ubicación: Santiago, Chile · 500+ contactos · …»
-        $descripcion = $d['meta']['og:description'] ?? ($d['persona']['descripcion'] ?? null);
+        $descripcion = self::descripcionOPersona($d);
         $lugar = $d['persona']['lugar'] ?? null;
         if ($lugar === null && $descripcion !== null
             && preg_match('/(?:Ubicaci[oó]n|Location)\s*:\s*([^·|]+)/iu', $descripcion, $m) === 1) {

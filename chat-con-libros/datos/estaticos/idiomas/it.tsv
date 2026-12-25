@@ -23,12 +23,13 @@ etiqueta.autor	autore|autrice
 etiqueta.idioma	lingua
 etiqueta.capitulo	capitolo|cap.
 abreviaturas	Sig|Sigg|Dott|Prof|Avv|Ing|Mons
-intencion.saludo.inicio	ciao|buongiorno|buonasera|salve|buonanotte
+intencion.saludo.inicio	ciao|buongiorno|buonasera|salve|buonanotte|come stai|come sta|come va
 intencion.ayuda.contiene	aiuto|cosa posso chiedere
 intencion.autor.contiene	chi ha scritto|chi e l autore|chi e l autrice|autore del libro|autrice del libro|chi l ha scritto
 intencion.titulo.contiene	come si chiama|titolo del libro|nome del libro|qual e il titolo
-intencion.resumen.inicio	di cosa parla|di che parla|di che cosa parla|riassunto|riassumi
+intencion.resumen.inicio	di cosa parla|di che parla|di che cosa parla|riassunto|riassumi|dammi un riassunto|fammi un riassunto|un riassunto
 intencion.resumen.contiene	di cosa parla il libro|di che parla il libro
+intencion.resumen.libro	libro|opera|romanzo|racconto|storia|testo|trama|favore|breve|corto|rapido|completo|intero|generale|esattamente|grazie
 mensaje.vacia	Scrivi una domanda sul libro.
 mensaje.saludo	Ciao. Sono l’assistente di «{titulo}», di {autor}. Chiedimi qualcosa sul libro: rispondo citando i suoi passaggi.
 mensaje.ayuda	Rispondo citando passaggi del libro. Chiedi di un tema, un personaggio o un oggetto (per esempio, «cosa succede con l’orologio?»), oppure chiedi «un riassunto», «chi l’ha scritto» o «come si chiama». Se il libro non parla di qualcosa, te lo dico.

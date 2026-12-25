@@ -35,31 +35,17 @@ final class Epub
 
     public static function disponible(): bool
     {
-        return class_exists(\ZipArchive::class) && class_exists(\DOMDocument::class);
+        return ZipDeEpub::disponible();
     }
 
     /** @throws \RuntimeException si no se puede leer (no es un EPUB, tiene DRM, es enorme…) */
     public static function desdeArchivo(string $ruta): Libro
     {
-        if (!self::disponible()) {
-            throw new \RuntimeException('Leer EPUB necesita las extensiones zip y dom de PHP.');
-        }
-        $zip = new \ZipArchive();
-        if ($zip->open($ruta, \ZipArchive::RDONLY) !== true) {
-            throw new \RuntimeException('No se pudo abrir el EPUB (¿es un archivo .epub válido?): ' . basename($ruta));
-        }
-        try {
-            return (new self(new ZipDeEpub($zip)))->leer(basename($ruta));
-        } finally {
-            $zip->close();
-        }
+        return ZipDeEpub::leerArchivo($ruta, 'EPUB', static fn (ZipDeEpub $zip): Libro => (new self($zip))->leer(basename($ruta)));
     }
 
     private function leer(string $nombreDeArchivo): Libro
     {
-        if ($this->zip->cantidad() > ZipDeEpub::MAX_ENTRADAS) {
-            throw new \RuntimeException('El EPUB tiene demasiadas entradas.');
-        }
         $this->rechazarSiTieneDrm();
 
         $contenedor = $this->zip->xpathDe('META-INF/container.xml');

@@ -1,3 +1,27 @@
+# Cambios: notas de publicación
+
+- 📝 La galería ya se publica con `vps-setup/` (#1732): `00-LEEME.md` y `02-PENDIENTES.md` lo dicen.
+
+# Cambios: pruebas de AC, AF, AG, K y M
+
+- 🧪 `scene-behaviour.mjs` comprueba lo que dibuja cada una: estrellas, anillos y puntos, hélice, barras y la ola diagonal.
+- 📝 El comentario de `animacion-af.js` decía que los puntos van entre el primer anillo y el segundo; van entre el segundo y el tercero.
+
+# Cambios: búsqueda con espacios, fondo quieto con el modal y más módulos
+
+## 🐛 Errores
+- **Galería** · buscar con un espacio antes o después no encontraba nada.
+- **Galería** · con la ventana de detalles abierta, la página de atrás se seguía desplazando.
+- `animation-motion.mjs` fallaba con la máquina cargada: ahora espera a que la página reaccione.
+
+## 🧩 Módulos
+- `focus-trap.js` y `gallery-cards.css` salen del modal y de `gallery.css`; `sequence-toggle.js`, de `toggle-variants.js`.
+
+## ♻️ Repeticiones
+- Un solo manejador para los dos tipos de filtro y uno solo para los clics del modal.
+- `techniqueTags()` para la tarjeta y el modal; el aviso de «Copiado» va con el portapapeles.
+- El degradado de las bolas, escrito seis veces, es `--gradient-ball`.
+
 # Cambios: reanudar continúa, tarjetas clicables y filtros anunciados
 
 ## 🐛 Errores

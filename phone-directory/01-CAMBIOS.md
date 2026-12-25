@@ -236,3 +236,9 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - ⚡ `LinkCandidate` prepara una vez los textos de cada entrada (nombre, apellido, calle y teléfono). Antes `RecordLinker` los normalizaba de nuevo en cada pareja. Con 20.000 personas inventadas por edición, de 15,5 a 2,3 s, con los mismos 343.142 enlaces en el mismo orden.
 - ⚡ El enlace que no llega al puntaje mínimo se descarta antes de crearlo y de buscar los años de sus guías.
 - 🧪 phpunit 872 → 875 OK con SQLite, PHPStan nivel 9 limpio.
+
+## 🧬 Reglas que ninguna prueba vigilaba
+- 🐞 Dos corridas de las pruebas a la vez se rompían entre sí: las de base de datos compartían un archivo SQLite de nombre fijo, y los ejemplos escribían en rutas fijas. Cada corrida usa ahora las suyas y las borra.
+- 🔎 Se rompió `src/` a propósito 702 veces, una por vez: 125 cambios no los detectaba ninguna prueba. Con las pruebas nuevas se detectan 40 más. Casi todos los 85 que quedan dan el mismo resultado, repiten otra validación o son ramas de MySQL o de un archivo ilegible.
+- 🧪 Reglas que ahora sí se vigilan: el año límite exacto de una guía del catálogo, una entrada sin guía o sin apellido no se enlaza, un id 0 no se marca, los filtros de personas y empresas del parser, los totales de `bin/evaluate-parser.php`, los extremos de `--min-score`, `--limite` y `--desde`, y el «… y N más» de la importación.
+- 🧪 phpunit 875 → 891 OK con SQLite. `src/` no cambia: cumplía todas.

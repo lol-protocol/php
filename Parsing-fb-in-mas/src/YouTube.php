@@ -15,7 +15,8 @@ final class YouTube extends Analizador
     protected function extraer(array $d, ?string $url): array
     {
         return [
-            'usuario' => self::usuarioConArroba($url),
+            // «/@ana», o las direcciones de canal de antes de los @nombres: «/channel/UC…», «/c/Ana» y «/user/ana».
+            'usuario' => self::usuarioConArroba($url) ?? self::deLaDireccion($url, '#/(?:channel|c|user)/([^/?\#]+)#i'),
             'nombre' => $d['meta']['og:title'] ?? ($d['persona']['nombre'] ?? null),
             'descripcion' => self::descripcion($d),
         ];

@@ -46,3 +46,11 @@
 - 🐛 «Descargar PNG» fallaba siempre: pedía un lienzo de alto 0.
 - 🌐 El despliegue publica también `galeria/*.js`, y se puede correr desde cualquier carpeta.
 - 🧪 Las pruebas de las páginas leen esos scripts, comprueban su sintaxis y que el despliegue los publique.
+
+## 🗂️ Pruebas por tema (2026-12-25)
+
+- 🧪 `pruebas/` se reparte en `catalogo/`, `generador/`, `figura/`, `dibujo/` y `entrega/`; se corren con `node --test 'pruebas/**/*.test.js'`.
+
+## 👗 Segundos trajes (2026-12-25)
+
+- 👗 Atuendos: ocho más para irlandeses, neerlandeses, escandinavos y griegos, y otros ocho para polacos, ingleses, luxemburgueses y centroamericanos (`datos/catalogo/atuendos/segundos-trajes.js`): pesca, fiesta, domingo e islas. Confianza baja y sin fuente.

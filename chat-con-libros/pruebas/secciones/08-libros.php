@@ -102,7 +102,7 @@ if (!Epub::disponible()) {
     $e2 = Epub::desdeArchivo("$tmp/libro2.epub");
     comprobar('EPUB 2: el capítulo sale de la NCX; sin ella, del primer encabezado; sin nada, «Sección N»',
         array_column($e2->pasajes, 'capitulo') === ['Primera parte', 'Un título propio', 'Sección 3'], json_encode(array_column($e2->pasajes, 'capitulo')) ?: '');
-    comprobar('sin dc:creator, el autor es el genérico', $e2->autor === Libro::AUTOR_POR_DEFECTO);
+    comprobar('sin dc:creator, el autor es el genérico', $e2->autor === 'autor desconocido');
 
     comprobar('resolver: quita el #fragmento, decodifica y normaliza', Epub::resolver('OEBPS', 'a/../b.xhtml#x') === 'OEBPS/b.xhtml' && Epub::resolver('OEBPS', '%41.xhtml') === 'OEBPS/A.xhtml'
         && Epub::resolver('OEBPS', '/abs.xhtml') === 'abs.xhtml');
@@ -147,12 +147,12 @@ if (!Epub::disponible()) {
 echo "Colecciones y Biblioteca\n";
 $a = new Libro('Libro A', 'Autora Uno', [['capitulo' => 'Cap 1: x', 'texto' => 'Texto de A.']]);
 $b = new Libro('Libro B', 'Autora Dos', [['capitulo' => 'Cap 1', 'texto' => 'Texto de B.']]);
-$c = new Libro('Libro C', Libro::AUTOR_POR_DEFECTO, []);
+$c = new Libro('Libro C', 'autor desconocido', []);
 $col = Libro::coleccion('Mi colección', [$a, $b]);
 comprobar('una colección antepone el título del libro al capítulo de cada pasaje', array_column($col->pasajes, 'capitulo') === ['Libro A — Cap 1: x', 'Libro B — Cap 1']
     && $col->obras === ['Libro A', 'Libro B'] && $col->titulo === 'Mi colección');
 comprobar('el autor de una colección: uno, varios («A y B»), ninguno', Libro::coleccion('x', [$a])->autor === 'Autora Uno' && $col->autor === 'Autora Uno y Autora Dos'
-    && Libro::coleccion('x', [$c])->autor === Libro::AUTOR_POR_DEFECTO
+    && Libro::coleccion('x', [$c])->autor === 'autor desconocido'
     && Libro::coleccion('x', [new Libro('1', 'A', []), new Libro('2', 'B', []), new Libro('3', 'C', []), new Libro('4', 'D', [])])->autor === 'varios autores');
 comprobar('un libro suelto no tiene obras', $libro->obras === []);
 

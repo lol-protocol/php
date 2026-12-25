@@ -42,3 +42,12 @@ function enlace_a_cliente(int|string $id, string $nombre): string
 {
     return '<a href="?page=cliente&id=' . (int) $id . '">' . e($nombre) . '</a>';
 }
+
+/**
+ * Un email como enlace para escribirle. En el destino se codifica: un «?», un «&» o un «%» son validos en un email, y sin codificar
+ * «a?bcc=otro@ejemplo.com» le ponia copia oculta a un tercero a quien escribiera. La «@» se deja como esta.
+ */
+function enlace_de_correo(string $email): string
+{
+    return '<a href="mailto:' . e(str_replace('%40', '@', rawurlencode($email))) . '">' . e($email) . '</a>';
+}

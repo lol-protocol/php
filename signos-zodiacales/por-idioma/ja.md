@@ -462,7 +462,7 @@
 
 | # | ナクシャトラ | 木 | 学名 | 特徴 |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | 素早さ、主導性、癒やし |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | 素早さ、主導性、癒やし |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | 持久力、情熱、変容 |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | 鋭さ、火、清らかさ |
 | 4 | Rohini | Jamun | *Syzygium cumini* | 美、多産、豊かさ |
@@ -474,7 +474,7 @@
 | 10 | Magha | Baniano | *Ficus benghalensis* | 家系、権威、高潔 |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | 楽しみ、創造性、休息 |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | 友情、寛大さ、支え |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | 腕前、機知、癒やし |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | 腕前、機知、癒やし |
 | 14 | Chitra | Bel | *Aegle marmelos* | 美、創造、輝き |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | 自立、柔軟性、商業 |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | 決意、野心、粘り強さ |

@@ -1,0 +1,4 @@
+/* Quitado de generator/bin/revision_web.html. No se carga. */
+:root { --acento-suave: #DDEEEE; }
+/* tema oscuro: en la media query y en :root[data-theme="dark"] */
+:root[data-theme="dark"] { --acento-suave: #173434; }

@@ -72,5 +72,8 @@ th bdi { font-weight: 400; }
 .casilla { flex-direction: row; align-items: center; gap: 8px; margin-top: 8px; }
 .casilla input { min-height: 0; width: 1.2rem; height: 1.2rem; }
 .cuspide { color: var(--aviso); font-size: .85rem; }
+#adopcion summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+#adopcion a { color: var(--acento); }
+.nota-lugar { display: block; font-weight: 400; font-size: .85rem; }
 footer { padding-bottom: 24px; color: var(--texto-suave); font-size: .85rem; }
 .sin-js { padding: 12px; border: 1px dashed var(--borde); border-radius: 8px; }

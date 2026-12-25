@@ -462,7 +462,7 @@
 
 | # | นักษัตร | ต้นไม้ | ชื่อวิทยาศาสตร์ | ลักษณะ |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | ความรวดเร็ว, ความริเริ่ม, การเยียวยา |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | ความรวดเร็ว, ความริเริ่ม, การเยียวยา |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | ความทนทาน, ความหลงใหล, การแปรเปลี่ยน |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | ความเฉียบคม, ไฟ, ความบริสุทธิ์ |
 | 4 | Rohini | Jamun | *Syzygium cumini* | ความงาม, การเจริญพันธุ์, ความอุดมสมบูรณ์ |
@@ -474,7 +474,7 @@
 | 10 | Magha | Baniano | *Ficus benghalensis* | เชื้อสาย, อำนาจ, ความสูงส่ง |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | ความเพลิดเพลิน, ความคิดสร้างสรรค์, การพักผ่อน |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | มิตรภาพ, ความใจกว้าง, การสนับสนุน |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | ความชำนาญ, ไหวพริบ, การเยียวยา |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | ความชำนาญ, ไหวพริบ, การเยียวยา |
 | 14 | Chitra | Bel | *Aegle marmelos* | ความงาม, การสร้างสรรค์, ความเจิดจ้า |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | ความเป็นอิสระ, ความยืดหยุ่น, การค้า |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | ความมุ่งมั่น, ความทะเยอทะยาน, ความพากเพียร |

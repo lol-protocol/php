@@ -18,3 +18,16 @@ async function copyToClipboard(text) {
     return copied;
   }
 }
+
+const FEEDBACK_MS = 2000;
+
+// Muestra un rato el mensaje en el botón y le devuelve su texto, aunque se pulse varias veces seguidas.
+function showButtonFeedback(button, message) {
+  if (button.dataset.originalText === undefined) button.dataset.originalText = button.textContent;
+  button.textContent = message;
+  clearTimeout(button.feedbackTimer);
+  button.feedbackTimer = setTimeout(() => {
+    button.textContent = button.dataset.originalText;
+    delete button.dataset.originalText;
+  }, FEEDBACK_MS);
+}

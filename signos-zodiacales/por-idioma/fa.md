@@ -464,7 +464,7 @@
 
 | # | ناکشاترا | درخت | نام علمی | ویژگی‌ها |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | چابکی، ابتکار، شفا |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | چابکی، ابتکار، شفا |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | پایداری در سختی، شور، دگرگونی |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | تیزبینی، آتش، پاکی |
 | 4 | Rohini | Jamun | *Syzygium cumini* | زیبایی، باروری، فراوانی |
@@ -476,7 +476,7 @@
 | 10 | Magha | Baniano | *Ficus benghalensis* | تبار، اقتدار، نجابت |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | لذت، خلاقیت، آسودگی |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | دوستی، بخشندگی، پشتیبانی |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | مهارت، نکته‌سنجی، شفا |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | مهارت، نکته‌سنجی، شفا |
 | 14 | Chitra | Bel | *Aegle marmelos* | زیبایی، آفرینش، درخشش |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | استقلال، انعطاف‌پذیری، تجارت |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | عزم راسخ، جاه‌طلبی، پشتکار |

@@ -462,7 +462,7 @@ Nell'astrologia vedica ognuna delle 27 dimore lunari (nakshatra) ha il suo alber
 
 | # | Nakshatra | Albero | Nome scientifico | Tratti |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | Rapidità, iniziativa, guarigione |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | Rapidità, iniziativa, guarigione |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | Resistenza, passione, trasformazione |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | Acume, fuoco, purezza |
 | 4 | Rohini | Jamun | *Syzygium cumini* | Bellezza, fecondità, abbondanza |
@@ -474,7 +474,7 @@ Nell'astrologia vedica ognuna delle 27 dimore lunari (nakshatra) ha il suo alber
 | 10 | Magha | Baniano | *Ficus benghalensis* | Stirpe, autorità, nobiltà |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Piacere, creatività, riposo |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Amicizia, generosità, sostegno |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | Abilità, ingegno, guarigione |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Abilità, ingegno, guarigione |
 | 14 | Chitra | Bel | *Aegle marmelos* | Bellezza, creazione, splendore |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Indipendenza, flessibilità, commercio |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Determinazione, ambizione, perseveranza |

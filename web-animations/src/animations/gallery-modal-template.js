@@ -15,7 +15,7 @@ const ModalTemplate = {
     const iframeCode = iframeHtml.replaceAll('<', '&lt;');
     const links = [['html', 'Ver Animación'], ['css', 'Ver CSS'], ['js', 'Ver JS']]
       .map(([ext, label]) => `<a href="${page}.${ext}" target="_blank" class="link-btn">${label} ↗</a>`).join('');
-    const techniques = data.techniques.map(t => `<span class="technique-tag">${t}</span>`).join('');
+    const techniques = techniqueTags(data.techniques, 'technique-tag');
 
     return `
       <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
