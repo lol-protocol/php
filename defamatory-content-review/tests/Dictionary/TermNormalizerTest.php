@@ -37,4 +37,27 @@ class TermNormalizerTest extends TestCase
         $this->assertSame(['nandu', 'pu ta', '', 'idiota', 'puta', 'halfbreed', 'puta', 'idiota', 'hijo de puta', 'cul'], array_map(fn(int $i): string => $keys[$i], array_keys($words)));
         $this->assertSame([], TermNormalizer::all([], 'spa'));
     }
+
+    public function testRememberingGivesTheSameKeysPerLanguageAndForgetsAtTheEnd(): void
+    {
+        $words = ['Ñandú', '1d10ta', 'når', 'hijo de  puta', "pu\u{200B}ta", '12'];
+        $plain = array_map(fn(string $w): array => [TermNormalizer::one($w, 'spa'), TermNormalizer::one($w, 'dan')], $words);
+        $twice = fn(): array => array_map(function (string $w): array {
+            TermNormalizer::one($w, 'spa');
+
+            return [TermNormalizer::one($w, 'spa'), TermNormalizer::one($w, 'dan')];
+        }, $words);
+        $this->assertSame($plain, TermNormalizer::remembering($twice));
+
+        $remembered = new \ReflectionProperty(TermNormalizer::class, 'remembered');
+        $this->assertNull($remembered->getValue());
+        try {
+            TermNormalizer::remembering(function (): never {
+                TermNormalizer::one('texto privado', 'spa');
+                throw new \RuntimeException('falla');
+            });
+        } catch (\RuntimeException) {
+        }
+        $this->assertNull($remembered->getValue(), 'un mensaje no queda en memoria aunque la revisión falle');
+    }
 }

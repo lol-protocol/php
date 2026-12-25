@@ -23,6 +23,11 @@
 
 ### Cambiado
 
+- **Revisar una línea de chat cuesta bastante menos** (con el revisor ya creado): español de 0,96 a 0,37 ms, ruso de 0,80 a 0,35,
+  vietnamita de 1,29 a 0,36, árabe de 1,04 a 0,53, inglés de 0,59 a 0,49, y un mensaje de 5.000 letras en español de 69 a 15 ms. Cada grupo
+  de palabras se normalizaba dos veces, para el diccionario y para los temas: ahora se recuerda mientras dura la revisión y se olvida al
+  terminar (`TermNormalizer::remembering()`), así que ningún mensaje queda en memoria. Las frases con tildes ya no toman el camino
+  largo, y las letras repetidas solo se buscan donde hay dos iguales seguidas. Mismos hallazgos y decisiones en los 33 idiomas.
 - **La primera línea de cada petición se revisa antes, sobre todo fuera del español.** En PHP cada petición carga el diccionario de
   nuevo, y casi todo ese tiempo se iba en normalizar sus términos uno por uno. Ahora los corrientes se normalizan juntos
   (`TermNormalizer`), las palabras cirílicas y griegas se reconocen como corrientes en sus idiomas (`PlainNative`), el texto ASCII se
