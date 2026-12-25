@@ -1,11 +1,13 @@
 {
- "version": 1,
+ "version": 2,
  "fuentes": [
   "https://en.wikipedia.org/w/index.php?title=List_of_adoption_dates_of_the_Gregorian_calendar_by_country&oldid=1392222246",
-  "https://en.wikipedia.org/w/index.php?title=Adoption_of_the_Gregorian_calendar&oldid=1392703801"
+  "https://en.wikipedia.org/w/index.php?title=Adoption_of_the_Gregorian_calendar&oldid=1392703801",
+  "https://es.wikisource.org/wiki/Pragm%C3%A1tica_sobre_los_diez_d%C3%ADas_del_a%C3%B1o",
+  "https://journals.openedition.org/nuevomundo/87249"
  ],
- "licencia": "Las fechas salen de Wikipedia (CC BY-SA 4.0).",
- "aviso": "Las fronteras son las de entonces y dentro de un mismo país actual puede haber varias fechas. No están todos los países.",
+ "licencia": "Las fechas salen de Wikipedia (CC BY-SA 4.0), salvo la de la América española, de la pragmática de 1583 (transcrita en Wikisource) y de R. Uribe, «El calendario gregoriano en el Nuevo Mundo».",
+ "aviso": "Las fronteras son las de entonces y dentro de un mismo país actual puede haber varias fechas. No están todos los lugares: de Brasil y de cada país hispanoamericano por separado no se encontró una fecha comprobable.",
  "lugares": [
   {
    "id": "espana",
@@ -593,6 +595,138 @@
    },
    "antes": "Islámico",
    "nota": "El cambio se aplicó al pago de los empleados públicos."
+  },
+  {
+   "id": "america_espanola",
+   "lugar": "América española",
+   "ultimo": {
+    "anio": 1583,
+    "mes": 10,
+    "dia": 4
+   },
+   "primero": {
+    "anio": 1583,
+    "mes": 10,
+    "dia": 15
+   },
+   "nota": "Es lo que ordenó Felipe II en mayo de 1583. Donde la orden llegó tarde se hizo en 1584 o después: el Perú la recibió en abril de 1584."
+  },
+  {
+   "id": "suiza_basilea",
+   "lugar": "Suiza: diócesis de Basilea",
+   "ultimo": {
+    "anio": 1583,
+    "mes": 10,
+    "dia": 20
+   },
+   "primero": {
+    "anio": 1583,
+    "mes": 10,
+    "dia": 31
+   }
+  },
+  {
+   "id": "suiza_central",
+   "lugar": "Suiza: Lucerna, Uri, Schwyz, Zug, Friburgo, Soleura y Le Landeron",
+   "ultimo": {
+    "anio": 1584,
+    "mes": 1,
+    "dia": 11
+   },
+   "primero": {
+    "anio": 1584,
+    "mes": 1,
+    "dia": 22
+   }
+  },
+  {
+   "id": "suiza_unterwalden",
+   "lugar": "Suiza: Obwalden y Nidwalden",
+   "ultimo": {
+    "anio": 1584,
+    "mes": 2,
+    "dia": 11
+   },
+   "primero": {
+    "anio": 1584,
+    "mes": 2,
+    "dia": 22
+   }
+  },
+  {
+   "id": "suiza_valais",
+   "lugar": "Suiza: Valais",
+   "ultimo": {
+    "anio": 1655,
+    "mes": 2,
+    "dia": 28
+   },
+   "primero": {
+    "anio": 1655,
+    "mes": 3,
+    "dia": 11
+   },
+   "nota": "El Bajo Valais ya había cambiado en 1623."
+  },
+  {
+   "id": "suiza_protestante",
+   "lugar": "Suiza protestante (Basilea, Berna, Ginebra, Neuchâtel, Sargans, Schaffhausen y Zúrich)",
+   "ultimo": {
+    "anio": 1700,
+    "mes": 12,
+    "dia": 31
+   },
+   "primero": {
+    "anio": 1701,
+    "mes": 1,
+    "dia": 12
+   },
+   "nota": "La parte católica de Glaris cambió el mismo día; la ciudad de San Galo, en 1724."
+  },
+  {
+   "id": "suiza_glaris",
+   "lugar": "Suiza: Glaris (parte protestante)",
+   "ultimo": {
+    "anio": 1798,
+    "mes": 6,
+    "dia": 22
+   },
+   "primero": {
+    "anio": 1798,
+    "mes": 7,
+    "dia": 4
+   }
+  },
+  {
+   "id": "suiza_appenzell",
+   "lugar": "Suiza: Appenzell Rodas Exteriores",
+   "ultimo": {
+    "anio": 1798,
+    "mes": 12,
+    "dia": 13
+   },
+   "primero": {
+    "anio": 1798,
+    "mes": 12,
+    "dia": 25
+   },
+   "nota": "Ya lo había usado desde 1584 y volvió al juliano en 1597. En la parte protestante de los Grisones, cada municipio cambió entre 1783 y 1812."
+  },
+  {
+   "id": "alaska",
+   "lugar": "Alaska",
+   "ultimo": {
+    "anio": 1867,
+    "mes": 10,
+    "dia": 6
+   },
+   "primero": {
+    "anio": 1867,
+    "mes": 10,
+    "dia": 18
+   },
+   "linea_de_fecha": true,
+   "nota": "Al pasar a Estados Unidos cambió también de lado la línea de fecha: a un viernes le siguió otro viernes."
   }
  ]
 }
