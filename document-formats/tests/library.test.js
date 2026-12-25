@@ -35,7 +35,14 @@ test('escapeHtml neutralises every HTML-significant character', () => {
     assert.equal(escapeHtml(null), '');
 });
 
-test('splitCSVLine keeps a quoted comma inside its field', () => {
+test('a specification asked for before loading is found after loading', async () => {
+    const specs = new SpecificationManager();
+    assert.equal(specs.getColorSpace('sRGB'), null);
+    await specs.loadAllSpecifications('./');
+    assert.equal(specs.getColorSpace('sRGB')?.color_space, 'sRGB');
+});
+
+test('splitCSVLine keeps inside its field', () => {
     assert.deepEqual(splitCSVLine('A4,"Cyprus, Northern",210'), ['A4', 'Cyprus, Northern', '210']);
 });
 
