@@ -31,7 +31,7 @@ puedes corregirlo cuando las fechas no lo dicen. Tampoco se muestra quien murió
         <p><label><input type="radio" name="viva" value="deducir"<?= $seleccion === 'deducir' ? ' checked' : '' ?>>
             Deducirlo de las fechas.</label></p>
     </fieldset>
-    <p class="meta">Una persona que solo figura en colecciones privadas se oculta de todos modos, sea cual sea la marca.</p>
+    <p class="meta">Una persona que no está en ninguna colección pública se oculta de todos modos, sea cual sea la marca.</p>
     <button type="submit">Guardar</button>
 </form>
 <?php $content = ob_get_clean(); $title = 'Privacidad · ' . $nombreCompleto; include __DIR__ . '/../_layout.php';

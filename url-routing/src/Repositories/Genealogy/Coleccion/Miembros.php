@@ -48,6 +48,12 @@ trait Miembros
         ));
     }
 
+    /** How many personas are in no tree, public or private: a visitor sees none of them (see Privacidad\Causas::sqlPrivada()). */
+    public function cuantasSinArbol(): int
+    {
+        return (int)$this->db->fetchValue('SELECT COUNT(*) FROM personas p WHERE NOT EXISTS (SELECT 1 FROM coleccion_personas cp WHERE cp.persona_id = p.id)');
+    }
+
     /** @return list<array> */
     public function deUsuario(int $usuarioId): array
     {

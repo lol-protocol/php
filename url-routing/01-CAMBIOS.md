@@ -381,3 +381,8 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 - 🗃️ Migración 023: `colecciones.publica` vale `FALSE` por omisión. Los árboles que ya existen quedan como estaban. En SQLite necesita la versión 3.35 o más.
 - 🔘 La página de edición de un árbol (`/{id}/2/`) tiene un botón para publicarlo o hacerlo privado, y dice cuántas de sus personas ve hoy un visitante.
 - ✅ Con esto quedan hechas las opciones B, C, D y E de la evaluación de impacto.
+
+## 🍂 Quien no está en ningún árbol tampoco se muestra
+
+- 🍂 `Privacidad::sqlPrivada()`: una persona es privada si no está en ninguna colección pública. Antes, la que no estaba en ninguna colección se veía. ⚠️ **Al desplegar dejan de verse las sueltas.**
+- 🔢 «Mis colecciones» (`/0/1/`) avisa cuántas personas no están en ninguna.

@@ -15,7 +15,8 @@ Lo que queda, por prioridad. Lo que no depende de código está marcado 🧑 (lo
 - **Revisión de un hablante nativo del inglés** de `resources/lang/eng.php` (unos 55 textos, escritos por una IA).
 - **Probar la guía en Ubuntu 26.04.** La CI ya corre PHP 8.5 (el de esa versión de Ubuntu) y bloquea como las demás: sus avisos de obsolescencia se corrigieron y el job pasa. Falta probar la guía en un servidor real. Está probada en 24.04 con PHP 8.3; el nombre del servicio y del socket de PHP-FPM cambia con la versión de PHP.
 - **Lo que sigue sin probarse** (`docs/DESPLIEGUE.md`, «Lo que sigue sin probarse»): Apache y su `.htaccess`, un certificado de verdad (certbot), las unidades de systemd, un proxy inverso con `TRUSTED_PROXIES`, y las copias con un cron, un `rsync` y un servidor de correo reales.
-- 🧑 **¿Ocultar también a quien no está en ningún árbol?** Hoy se ve, así que una importación sin árbol publica personas sin que nadie lo decida (`docs/ACCESO.md`, «Personas de colecciones privadas»).
+- 🧑 **Poner en un árbol público a las personas sueltas** que quieras mostrar: desde ahora no se ven. `/0/1/` dice cuántas hay, y el SQL está en `docs/ACCESO.md`.
+- 🖱️ Una pantalla para agregar personas a un árbol o quitarlas: hoy se hace con SQL.
 - 🧑 Ensayo con datos reales (`docs/ENSAYO-SOLICITUDES.md`).
 - 🔎 `deploy/desplegar-vps.sh` borra sus copias de bases viejas solo cuando se despliega, y nunca borra los `.tar.gz` del código, que llevan `.env` y `var/`: la política es de 30 días.
 - 🔎 El script crea `/var/backups/url-routing` como `root` si no existe. Si eso pasa antes de activar el cron de copias, que corre como `www-data`, el cron no podrá escribir ahí: crea la carpeta con `sudo install -d -o www-data -m 700 /var/backups/url-routing`.
