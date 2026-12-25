@@ -12,7 +12,7 @@ namespace App\Respaldo;
 final class ClienteDePostgres
 {
     /**
-     * @param array{host: string, port: string, nombre: string, usuario: string, clave: string} $conexion
+     * @param array{host: string, port: string, nombre: string, usuario: string, clave: string, sslmode?: string} $conexion
      */
     public function __construct(
         private readonly array $conexion,
@@ -81,7 +81,11 @@ final class ClienteDePostgres
             ],
             $tuberias,
             null,
-            array_merge(getenv(), ['PGPASSWORD' => $this->conexion['clave'], 'PGCONNECT_TIMEOUT' => '15'])
+            array_merge(
+                getenv(),
+                ['PGPASSWORD' => $this->conexion['clave'], 'PGCONNECT_TIMEOUT' => '15'],
+                isset($this->conexion['sslmode']) ? ['PGSSLMODE' => $this->conexion['sslmode']] : [],
+            )
         );
         if ($proceso === false) {
             return [null, '', ''];

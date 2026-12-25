@@ -15,7 +15,7 @@ use RuntimeException;
  */
 final class ConfigArchivoDeEntornoTest extends TestCase
 {
-    private const NOMBRES = ['APP_ENV', 'APP_ENV_FILE', 'DATABASE_URL', 'DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'APP_TIMEZONE'];
+    private const NOMBRES = ['APP_ENV', 'APP_ENV_FILE', 'DB_SSLMODE', 'DATABASE_URL', 'DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'APP_TIMEZONE'];
 
     /** @var array<string, string|false> */
     private array $entornoOriginal = [];
@@ -182,4 +182,18 @@ final class ConfigArchivoDeEntornoTest extends TestCase
 
         self::assertSame('del-archivo-explicito', Config::variable('DB_NAME', 'x'));
     }
+
+    public function testElSslmodeDeLaUrlLlegaALaConexionYUnoInventadoEsUnError(): void
+    {
+        putenv('DATABASE_URL=postgres://u:p@h/b?sslmode=verify-full');
+        self::assertSame('verify-full', Config::credencialesDeLaBase()['sslmode'] ?? null);
+
+        putenv('DB_SSLMODE=require');
+        self::assertContains('require', Config::credencialesDeLaBase(), 'la suelta gana a la URL');
+
+        putenv('DB_SSLMODE=require;host=otro');
+        $this->expectExceptionMessage('DB_SSLMODE');
+        Config::credencialesDeLaBase();
+    }
 }
+
