@@ -14,8 +14,8 @@ desde la prehistoria.
 
 **Para consultarla:** abre `vista.html` en un navegador (mapa coloreado por prioridad, filtros y
 tabla ordenable), o usa `priorizacion.csv` desde otro programa. Las tablas en Markdown
-(`tabla_genealogia.md` y `tabla_pos.md`) tienen todas las columnas. En la vista se puede elegir el
-escenario de ranking (los mismos de `escenarios.md`) y ver solo los países cuyo índice se aparta
+(`informes/tabla_genealogia.md` e `informes/tabla_pos.md`) tienen todas las columnas. En la vista se puede elegir el
+escenario de ranking (los mismos de `informes/escenarios.md`) y ver solo los países cuyo índice se aparta
 de lo que predicen sus datos («≠ datos», ver «Sugerencias desde los datos»). Para usarla desde código, `exportes/paises.json` y `exportes/paises.sql`.
 
 ## Resumen
@@ -26,10 +26,10 @@ están al día, así que el resto del README las remite aquí en vez de repetirl
 <!-- resumen: lo escribe generar_tabla.py; no editar a mano -->
 - **Filas:** 208 (193 estados, 12 territorios y 3 entidades disputadas).
 - **Excluidos de genealogía** (IO ≤ 1): 23: Afganistán, Bielorrusia, Burkina Faso, Corea del Norte, Cuba, Eritrea, Haití, Irán, Libia, Malí, Myanmar, Níger, Palestina, República Centroafricana, República Democrática del Congo, Rusia, Siria, Somalia, Sudán, Sudán del Sur, Turkmenistán, Venezuela y Yemen. Con IO ≤ 2 serían 54.
-- **Excluidos del etiquetador POS:** 7: Eritrea, Myanmar, República Centroafricana, República Democrática del Congo, Somalia, Sudán del Sur y Turkmenistán. Otros 33 no tienen corpus anotado en su lengua local y siguen dentro, con prioridad baja.
+- **Excluidos del etiquetador POS:** 6: Myanmar, República Centroafricana, República Democrática del Congo, Somalia, Sudán del Sur y Turkmenistán. Otros 32 no tienen corpus anotado en su lengua local y siguen dentro, con prioridad baja.
 - **IP de la mejor lengua**, países por nivel: 5: 181, 4: 16, 3: 7, 2: 1, 1: 3.
-- **IP local**, países por nivel: 5: 107, 4: 23, 3: 31, 2: 7, 1: 40.
-- **Lenguas por nivel:** 5: 21, 4: 26, 3: 35, 2: 11, 1: 70.
+- **IP local**, países por nivel: 5: 107, 4: 24, 3: 30, 2: 9, 1: 38.
+- **Lenguas por nivel:** 5: 21, 4: 27, 3: 34, 2: 13, 1: 68.
 - **Corrupción mediana por IO** (100 = sin corrupción): IO 1: 16.5; IO 2: 26; IO 3: 38; IO 4: 56; IO 5: 77.
 <!-- fin del resumen -->
 
@@ -141,7 +141,7 @@ python3 descargar_fuentes.py --destino /tmp/fuentes --rehacer   # baja todo y re
 
 Todos los scripts usan solo la biblioteca estándar de Python 3. `generar_tabla.py` se detiene con
 un mensaje si una fila está mal: encabezado distinto, índice fuera de 1–5, código, país o lengua repetidos, código que
-no coincida entre los archivos, un número negativo, no finito o fuera de su rango (los emigrantes,
+no coincida entre los archivos, un país sin comentario, un número negativo, no finito o fuera de su rango (los emigrantes,
 como el IDH o el internet, no pasan del 100 %), nivel de una lengua que no sale de sus palabras
 anotadas, o un IL o IO por encima del tope que fijan sus datos (ver las rúbricas). Los empates de
 las tablas se ordenan por nombre sin tener en cuenta los acentos, como la búsqueda de `vista.html`.
@@ -162,13 +162,13 @@ Vaticano ni otros territorios menores.
 | `codigo` | Código ISO 3166-1 alfa-2, como en el catálogo de `cobros-ingresos-funnels/`. Kosovo usa `XK`, que no es ISO oficial. |
 | `pais` | Nombre en español. |
 | `tipo` | `estado`, `territorio` o `entidad disputada`. |
-| `region` | África, América, Asia, Europa u Oceanía. |
+| `region` | África, América, Asia, Europa u Oceanía. Georgia va en Asia, como en la ONU y en Our World in Data, y Chipre en Europa, como en Our World in Data (la ONU lo pone en Asia). |
 | `poblacion_millones` | Población de 2024, en millones (con tres decimales por debajo de un millón: 0.185), de Our World in Data (basada en ONU, *World Population Prospects 2024*). Gibraltar, Isla de Man y Puerto Rico, que esa fuente no incluye, usan la del Banco Mundial (`SP.POP.TOTL`). Guernsey, Jersey y Reunión usan la de 2023, la última de la serie histórica de Our World in Data (el año de cada dato está en `datos_detalle.csv`). |
 | `poblacion_historica_acumulada` | Personas nacidas en el territorio del país desde el 10 000 a. C., en millones. Es una estimación (ver «Población histórica acumulada»). |
 | `idh` | Índice de Desarrollo Humano de **2023**, del PNUD (*Informe sobre Desarrollo Humano 2025*), vía Gapminder. Vacía donde el PNUD no lo publica: 6 países y los 9 territorios nuevos. |
 | `pib_per_capita_usd` | PIB per cápita **nominal** de 2024 en dólares corrientes, del Banco Mundial (`NY.GDP.PCAP.CD`). Si falta 2024, el del último año desde 2021; si no, vacía (ver «Estado de los datos»). |
 | `pib_per_capita_ppa_usd` | PIB per cápita en **paridad de poder adquisitivo** de 2023, en dólares internacionales de 2021 (Gapminder, basado en el Banco Mundial). Vacía en Kosovo, Liechtenstein, Macao, Puerto Rico y los 9 territorios nuevos. |
-| `alfabetizacion_adultos` | Porcentaje de mayores de 15 años que saben leer y escribir (UNESCO, vía Gapminder), del último año desde 2010. Vacía en 73, casi todos de ingreso alto: la UNESCO no la mide donde es casi universal. |
+| `alfabetizacion_adultos` | Porcentaje de mayores de 15 años que saben leer y escribir (UNESCO, vía Gapminder), del último año desde 2010. Los 8 que Gapminder no trae (Chequia, Croacia, Guinea Ecuatorial, Hong Kong, Hungría, Kazajistán, Santa Lucía y Tayikistán) usan la que copia el Banco Mundial (`SE.ADT.LITR.ZS`), también de la UNESCO. Vacía en 65: muchos son de ingreso alto, donde la UNESCO no la mide porque es casi universal, pero también faltan otros sin dato desde 2010 (Kenia, Sudán, Yibuti…). |
 | `usuarios_internet` | Porcentaje de la población que usa internet (Banco Mundial, `IT.NET.USER.ZS`, vía Gapminder), del último año desde 2020; casi todos son de 2024. Vacía en 21. |
 | `emigrantes_pct` | Personas nacidas en el país que viven en otro, en porcentaje de la población residente, de 2024 (ONU, *International Migrant Stock*, vía Gapminder). Mide la diáspora que puede buscar sus raíces. Vacía en 12, entre ellos los territorios nuevos. |
 | `libertad_fh` | Estatus de Freedom House de 2022: `libre`, `parcial` o `no libre` (vía Gapminder). Vacía en 14. |
@@ -289,7 +289,7 @@ y la República Democrática del Congo de 3 a 2, e Irán de 4 a 3.
 
 **IP (operabilidad para un etiquetador POS, 1–5).** Equivale a IO para la lengua. Mide los
 recursos abiertos para entrenar y evaluar el etiquetador, **contados, no estimados**: las palabras
-con etiqueta gramatical en Universal Dependencies (versión 2.18) y en MasakhaPOS (20 lenguas
+con etiqueta gramatical en Universal Dependencies (versión 2.19) y en MasakhaPOS (20 lenguas
 africanas). **No usa sanciones ni política**: eso lo cubre IO.
 
 | Palabras anotadas | Nivel | Qué significa |
@@ -321,7 +321,7 @@ Hay **dos versiones**, porque responden a preguntas distintas:
 IL × IP local. **Excluido POS** (decidido) = la lengua local no tiene ninguna palabra anotada en
 esas fuentes (IP local ≤ 1) **y además** el país es inviable para operar (IO ≤ 1); los
 excluidos, en «Resumen». Los demás países cuya lengua local no tiene corpus anotado (birmano,
-jemer, malgache, mongol, tok pisin…) siguen dentro, con prioridad baja: su IP local de 1 los deja
+jemer, malgache, tok pisin…) siguen dentro, con prioridad baja: su IP local de 1 los deja
 al final. Los umbrales están en `UMBRAL_POS` y `UMBRAL_GENEALOGIA`.
 
 `generar_tabla.py` se detiene si el nivel de una lengua no sale de sus palabras anotadas, si IP no
@@ -521,8 +521,10 @@ Banco Mundial. `ourworldindata.org`, `www.prb.org` y `api.worldbank.org` se habi
   2022): natalidad por época antes de 1800 y total de comparación. No lo lee ningún script.
 - [API del Banco Mundial](https://api.worldbank.org/v2/country/all/indicator/SP.DYN.CBRT.IN?format=json&per_page=20000&date=1960:2025),
   `SP.DYN.CBRT.IN` (tasa bruta de natalidad), bajada el 11 de noviembre de 2026 con datos hasta
-  2024. No tiene versiones fijas, así que `fuentes.sha256` no guarda su SHA-256 (`SIN_HASH` en
-  `listado/descarga/catalogo.py`): si el Banco Mundial la actualiza y eso cambia algún dato, lo avisa
+  2024, y [`SE.ADT.LITR.ZS`](https://api.worldbank.org/v2/country/all/indicator/SE.ADT.LITR.ZS?format=json&per_page=20000&date=2010:2025)
+  (alfabetización de adultos, de la UNESCO), bajada el 25 de diciembre de 2026, para los países que
+  Gapminder no trae. No tiene versiones fijas, así que `fuentes.sha256` no guarda su SHA-256 (`SIN_HASH` en
+  `listado/descarga/catalogo.py`): si el Banco Mundial las actualiza y eso cambia algún dato, lo avisa
   el `git diff` de `--rehacer`, no la verificación del manifiesto.
 - William M. Denevan (ed.), *The Native Population of the Americas in 1492*, 2.ª ed., University of
   Wisconsin Press, 1992: población de América en 1492 por región (`DENEVAN` en
@@ -556,12 +558,12 @@ Banco Mundial. `ourworldindata.org`, `www.prb.org` y `api.worldbank.org` se habi
 
 Para los recursos de las lenguas y el mapa:
 
-- [Universal Dependencies](https://universaldependencies.org/), versión 2.18 (15 de mayo de
-  2026): el `stats.xml` de cada uno de sus 353 treebanks, en la etiqueta `r2.18` de cada
+- [Universal Dependencies](https://universaldependencies.org/), versión 2.19 (15 de noviembre de
+  2026): el `stats.xml` de cada uno de sus 402 treebanks, en la etiqueta `r2.19` de cada
   repositorio. La lista de treebanks (`valdan/releases.json`) y los códigos de cada lengua
   (`codes_and_flags.yaml`) son de
   [`UniversalDependencies/docs-automation`](https://github.com/UniversalDependencies/docs-automation),
-  commit `dd6111b` (17 de octubre de 2026).
+  commit `b17e54a` (23 de diciembre de 2026).
 - [`masakhane-io/masakhane-pos`](https://github.com/masakhane-io/masakhane-pos), commit `376f416`
   (25 de junio de 2025): MasakhaPOS, carpeta `data/`.
 - [`commoncrawl/cc-crawl-statistics`](https://github.com/commoncrawl/cc-crawl-statistics), commit
@@ -575,13 +577,13 @@ Para los recursos de las lenguas y el mapa:
   Natural Earth (dominio público), escala 1:50 millones.
 
 **Para reproducir todo de una vez:** `python3 descargar_fuentes.py --destino /tmp/fuentes --rehacer`
-baja las 434 fuentes (unos 35 MB) desde sus commits fijos, compara cada una (salvo la de la API del Banco Mundial) con su SHA-256 en
+baja las 484 fuentes (unos 40 MB) desde sus commits fijos, compara cada una (salvo las dos de la API del Banco Mundial) con su SHA-256 en
 `fuentes.sha256` y corre todos los scripts. Si las fuentes no cambiaron, el proyecto queda
 idéntico. El job `reproducir` de `pruebas-listado-paises.yml` lo hace en la CI cuando se lanza a
 mano (*Run workflow*) y el día 3 de cada mes, y falla si algún archivo cambia; la corrida mensual, si falla, abre un issue (uno solo mientras siga abierto) con el enlace y los pasos para rehacer el manifiesto. Como el grapher de
 Our World in Data no tiene versiones fijas, una falla mensual suele querer decir que se actualizó:
 hay que bajarlo, revisar el cambio y rehacer el manifiesto con `--escribir-manifiesto`. La API del
-Banco Mundial tampoco, pero no está en el manifiesto: si cambia y eso altera algún dato, la corrida
+Banco Mundial tampoco, pero sus dos archivos no están en el manifiesto: si cambian y eso altera algún dato, la corrida
 falla en «Comprobar que nada cambió», y los archivos cambiados se commitean tras revisarlos.
 
 `listado/descarga/catalogo.py` es la única lista de fuentes, con la URL de cada archivo, y
@@ -615,7 +617,7 @@ Léelo antes de usar la tabla para decidir.
 - **Población histórica acumulada: estimada** con el método de arriba. Sirve para
   comparar países, no como conteo exacto.
 - **Alfabetización, internet y emigrantes: de fuente** (UNESCO, Banco Mundial y ONU, vía
-  Gapminder). En alfabetización e internet el año varía por país; es el último disponible.
+  Gapminder; en 8 países la alfabetización de la UNESCO viene del Banco Mundial). En alfabetización e internet el año varía por país; es el último disponible.
 - **Libertad, democracia y corrupción: de fuente** (Freedom House 2022 y EIU 2020, vía Gapminder;
   Transparencia Internacional 2024, vía Our World in Data; en unos pocos países, de un año anterior, que
   está en `datos_detalle.csv`). Son los últimos años que publican esas fuentes; el de la EIU es el más viejo. La corrupción salió de Our World in Data porque va un año
@@ -632,7 +634,7 @@ Léelo antes de usar la tabla para decidir.
 
 ## Sugerencias desde los datos
 
-`sugerencias_indices.md` (lo escribe `generar_tabla.py` y lo comprueba `--comprobar`) ajusta una
+`informes/sugerencias_indices.md` (lo escribe `generar_tabla.py` y lo comprueba `--comprobar`) ajusta una
 regresión lineal para cada índice, con los puntajes actuales como objetivo:
 
 - **IG** con emigrantes, IDH e internet;

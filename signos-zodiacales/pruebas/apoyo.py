@@ -14,6 +14,7 @@ import unittest  # noqa: F401  (las usan los test_*.py con `from .apoyo import *
 from xml.etree import ElementTree  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
 import generar  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
 import zodiaco  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
+from generar_validar_base import _dias_del_anio
 
 
 SVG_NS = "{http://www.w3.org/2000/svg}"
@@ -53,10 +54,7 @@ textos_de = generar.textos_de  # la lista de textos traducidos vive en el genera
 
 
 def dias_del_anio_bisiesto():
-    dia = datetime.date(2024, 1, 1)
-    while dia.year == 2024:
-        yield dia
-        dia += datetime.timedelta(days=1)
+    return _dias_del_anio(2024)
 
 
 # SHA-256 de "aries:fondo:0", ":1" y ":2", primeros 8 bytes / 2**64 (calculado aparte con sha256sum).

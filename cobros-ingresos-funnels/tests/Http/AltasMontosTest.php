@@ -207,7 +207,7 @@ final class AltasMontosTest extends AltasTestCase
 
     /**
      * El campo del monto lleva en el HTML los limites que aplica el servidor (de la unidad menor de la moneda, o mas de
-     * un centavo en las boletas, a Validacion::MONTO_MAXIMO) en las cuatro pantallas que lo tienen; en el alta de una boleta la moneda aun no se
+     * un centavo en las boletas, a ValidacionDeMontos::MONTO_MAXIMO) en las cuatro pantallas que lo tienen; en el alta de una boleta la moneda aun no se
      * sabe y deja hasta milesimas, que el servidor revisa segun la del cliente. El navegador
      * rechaza un monto fuera de rango antes de enviarlo, como ya hace maxlength con los textos. Sin
      * max, un 1e20 solo se rechazaba despues del envio.

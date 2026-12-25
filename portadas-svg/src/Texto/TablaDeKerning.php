@@ -20,11 +20,9 @@ final class TablaDeKerning
      * El kerning de una cara, de datos/tablas/kerning.json.gz (ver herramientas/kerning.py). Sin ese archivo, o sin esa cara,
      * no hay ajuste.
      *
-     * @return array{primero: array<string, string>, segundo: array<string, string>, pares: array<string, int>}
      */
-    public static function de(string $familia, string $estilo, int $peso, int $unidades): array
+    public static function de(string $familia, string $estilo, int $peso, int $unidades): ParesDeKerning
     {
-        $vacio = ['primero' => [], 'segundo' => [], 'pares' => []];
         if (self::$kerning === null) {
             self::$kerning = ArchivoJson::leer(Rutas::tabla('kerning.json.gz'), 16, true) ?? [];
         }
@@ -34,7 +32,7 @@ final class TablaDeKerning
         $porEstilo = is_array($porFamilia[$estilo] ?? null) ? $porFamilia[$estilo] : [];
         $cara = $porEstilo[(string) $peso] ?? null;
         if (!is_array($cara)) {
-            return $vacio;
+            return new ParesDeKerning();
         }
 
         $texto = static function (mixed $tabla): array {
@@ -54,6 +52,6 @@ final class TablaDeKerning
             }
         }
 
-        return ['primero' => $texto($cara['primero'] ?? null), 'segundo' => $texto($cara['segundo'] ?? null), 'pares' => $pares];
+        return new ParesDeKerning($texto($cara['primero'] ?? null), $texto($cara['segundo'] ?? null), $pares);
     }
 }

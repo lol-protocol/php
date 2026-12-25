@@ -462,7 +462,7 @@
 
 | # | Накшатра | Дерево | Научное название | Черты |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | Быстрота, инициатива, исцеление |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | Быстрота, инициатива, исцеление |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | Выносливость, страсть, превращение |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | Проницательность, огонь, чистота |
 | 4 | Rohini | Jamun | *Syzygium cumini* | Красота, плодородие, изобилие |
@@ -474,7 +474,7 @@
 | 10 | Magha | Baniano | *Ficus benghalensis* | Род, авторитет, благородство |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Удовольствие, творчество, отдых |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Дружба, щедрость, поддержка |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | Мастерство, остроумие, исцеление |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Мастерство, остроумие, исцеление |
 | 14 | Chitra | Bel | *Aegle marmelos* | Красота, созидание, блеск |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Независимость, гибкость, торговля |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Решимость, честолюбие, упорство |

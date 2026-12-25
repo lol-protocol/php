@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/cargar-todo.php';
 
+use LolProtocol\Interruptores\AccionProgramada;
 use LolProtocol\Interruptores\Archivos;
 use LolProtocol\Interruptores\Tiempo;
 use LolProtocol\Interruptores\Consola;
@@ -49,19 +50,15 @@ try {
                 echo "No hay cambios programados.\n";
             }
             foreach ($lista as $p) {
-                $que = isset($p['accion']['escena']) ? 'escena ' . $p['accion']['escena'] : $p['accion']['ref'] . ' → ' . ($p['accion']['valor'] ? 'on' : 'off');
+                $que = AccionProgramada::describir($p['accion']);
                 printf("%s  %s  %-10s %-34s %s %s\n", $p['id'], Tiempo::iso((int) $p['cuando']), $p['estado'], $que, $p['creado_por'], $p['resultado']);
             }
             break;
 
         case 'agendar':
             // Sin zona en el texto (p. ej. 2026-12-01T03:00:00) cuenta como UTC, no como la zona del servidor.
-            try {
-                $cuando = (new DateTimeImmutable((string) ($args[0] ?? ''), new DateTimeZone('UTC')))->getTimestamp();
-            } catch (\Throwable) {
-                uso();
-            }
-            if (count($args) < 3) {
+            $cuando = Tiempo::leer((string) ($args[0] ?? ''));
+            if ($cuando === null || count($args) < 3) {
                 uso();
             }
             if ($args[1] === 'escena' && count($args) === 3) {

@@ -22,7 +22,7 @@ Datos y consultas sobre esperanza de vida (1800-2009 por país, década, sexo y 
 - Códigos de idioma ISO 639-3 de tres letras.
 - Sin revisión de hablantes nativos del glosario; no se tocan términos étnicos, religiosos ni de discapacidad.
 - No se borra código sin uso: se marca `@deprecated`.
-- Los PR van en borrador y los fusiona la persona.
+- Los PR van en borrador, y cada sesión fusiona los suyos cuando están en verde (regla del `CLAUDE.md` raíz).
 
 ## Comandos
 - `python3 generar_tabla.py --comprobar` · `python3 -m unittest pruebas`

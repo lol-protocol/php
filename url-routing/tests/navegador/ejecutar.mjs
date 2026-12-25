@@ -50,6 +50,8 @@ function puertoLibre() {
 const dir = mkdtempSync(path.join(os.tmpdir(), 'url-routing-navegador-'));
 const entorno = {
   ...process.env,
+  // El límite de peticiones guarda sus contadores en el directorio temporal: con uno propio, dos corridas seguidas no se suman.
+  TMPDIR: dir,
   DB_DSN_GENEALOGY: `sqlite:${dir}/genealogy.sqlite`,
   DB_DSN_POS: `sqlite:${dir}/pos.sqlite`,
   LOG_FILE: `${dir}/app.log`,
@@ -442,6 +444,22 @@ const pruebas = {
       await p.getByRole('button', { name: 'Guardar lo marcado' }).click();
       verdadero((await p.locator('body').innerText()).includes('Publicados: 1. Sin publicar: 0.'), 'dice qué guardó');
       igual(decididos, await cuantos(), 'vuelve a estar publicado');
+    });
+  },
+
+  async 'publicar un árbol y volver a hacerlo privado'() {
+    return con(comoPropietario, async (p) => {
+      // Un árbol privado responde 404 sin pedir la clave: el propietario entra por su cuenta.
+      await p.goto(`${base}/0/`);
+      igual(200, (await p.goto(`${base}/1048294/2/`)).status(), 'la página responde al propietario');
+      await auditar(p, '/{colección}/2/');
+
+      await p.getByRole('button', { name: 'Publicar la colección' }).click();
+      verdadero((await p.locator('body').innerText()).includes('La colección ya es pública.'), 'dice que se publicó');
+      await auditar(p, '/{colección}/2/ publicada');
+
+      await p.getByRole('button', { name: 'Hacerla privada' }).click();
+      verdadero((await p.locator('body').innerText()).includes('La colección ya es privada.'), 'y que volvió a ser privada');
     });
   },
 

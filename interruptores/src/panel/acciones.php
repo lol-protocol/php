@@ -60,7 +60,7 @@ function mensajeDeshacer(array $resultado): string
 function agendar(Contexto $contexto, \LolProtocol\Interruptores\Escenas $escenas, string $quien): string
 {
     $cuando = (string) ($_POST['cuando'] ?? '');
-    if (preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}\z/', $cuando) !== 1 || ($marca = strtotime($cuando . ':00 UTC')) === false) {
+    if (preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}\z/', $cuando) !== 1 || ($marca = Tiempo::leer($cuando)) === null) {
         return 'La fecha no es válida (UTC).';
     }
     $escena = (string) ($_POST['escena'] ?? '');

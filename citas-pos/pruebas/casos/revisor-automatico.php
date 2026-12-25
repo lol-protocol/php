@@ -195,6 +195,22 @@ $pruebas['revisar-auto: fuentes en forma de objeto, etiquetas torcidas o un id q
     pasa(correr($dir . '/bin/revisar-auto.php'), 'Las etiquetas no tienen la forma [palabra, categoría]');
 };
 
+$pruebas['citas.json que no es una lista de fichas con id, idioma y estado: los scripts que lo leen avisan, sin traza'] = function (): void {
+    $malas = [
+        ['a' => ['id' => 'spa-x', 'idioma' => 'spa', 'estado' => 'verificada']], // un objeto en vez de una lista
+        [['idioma' => 'spa', 'estado' => 'verificada']], // sin id
+        [['id' => ['spa-x'], 'idioma' => 'spa', 'estado' => 'verificada']], // id que no es texto
+    ];
+    foreach ($malas as $citas) {
+        $dir = proyectoConCitas($citas);
+        foreach ([['revisar-auto.php', []], ['comprobar-revisiones.php', []], ['render.php', ['--comprobar']], ['segundo-etiquetador.php', ['--comprobar']]] as [$script, $argumentos]) {
+            $r = correr($dir . '/bin/' . $script, $argumentos);
+            rechaza($r, 'datos/dinamicos/citas.json:');
+            verdadero(!preg_match('/PHP (Fatal|Warning|Notice|Deprecated)|Stack trace/', $r[1]), "$script: avisos de PHP: " . $r[1]);
+        }
+    }
+};
+
 $pruebas['revisar-auto: si la cita deja de estar verificada, su «correcto» pasa a «dudoso»'] = function (): void {
     $dir = proyectoConCitas([citaConExtractos()], EXTRACTOS_BUENOS);
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), '1 fila(s)');

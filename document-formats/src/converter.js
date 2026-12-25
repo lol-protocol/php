@@ -49,10 +49,7 @@ class FormatConverter {
             name: item.format.format_name,
             country: item.format.country,
             similarity: item.similarity,
-            dimensions: {
-                mm: `${item.format.width_mm}×${item.format.height_mm}`,
-                inches: `${item.format.width_inches}"×${item.format.height_inches}"`
-            }
+            dimensions: sizeInBoth(item.format)
         }));
     }
 
@@ -83,14 +80,8 @@ class FormatConverter {
             to: toName,
             similarity: similarity,
             rotated,
-            fromSize: {
-                mm: `${from.width_mm}×${from.height_mm}`,
-                inches: `${from.width_inches}"×${from.height_inches}"`
-            },
-            toSize: {
-                mm: `${to.width_mm}×${to.height_mm}`,
-                inches: `${to.width_inches}"×${to.height_inches}"`
-            },
+            fromSize: sizeInBoth(from),
+            toSize: sizeInBoth(to),
             differences: {
                 width: fixed(widthDiff),
                 height: fixed(heightDiff)

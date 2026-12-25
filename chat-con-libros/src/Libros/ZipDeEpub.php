@@ -3,16 +3,18 @@ declare(strict_types=1);
 
 namespace ChatLibros\Libros;
 
+use ChatLibros\Texto\Codificacion;
+
 /**
- * El zip de un EPUB, que es una entrada de otra persona: lee por nombre (nunca extrae a disco), con tope por entrada y
- * en total, resuelve las rutas del propio EPUB sin salirse del zip y lee el XML sin entidades externas ni red.
+ * El zip de un EPUB o de un Word (.docx), que es una entrada de otra persona: lee por nombre (nunca extrae a disco), con tope por entrada y
+ * en total, resuelve las rutas del propio libro sin salirse del zip y lee el XML sin entidades externas ni red.
  */
 final class ZipDeEpub
 {
     /** Bytes descomprimidos que se aceptan de una sola entrada. */
     public const MAX_ENTRADA = 20 * 1024 * 1024;
 
-    /** Bytes descomprimidos que se leen en total de un EPUB (los capítulos, no las imágenes). */
+    /** Bytes descomprimidos que se leen en total de un libro (los capítulos, no las imágenes). */
     public const MAX_TOTAL = 150 * 1024 * 1024;
 
     /** Entradas del zip que se aceptan. */
@@ -20,8 +22,44 @@ final class ZipDeEpub
 
     private int $leido = 0;
 
-    public function __construct(private readonly \ZipArchive $zip)
+    /** @param string $formato cómo se llama el libro en los mensajes de error */
+    public function __construct(private readonly \ZipArchive $zip, private readonly string $formato = 'EPUB')
     {
+    }
+
+    /** Si PHP tiene las extensiones que hacen falta. */
+    public static function disponible(): bool
+    {
+        return class_exists(\ZipArchive::class) && class_exists(\DOMDocument::class);
+    }
+
+    /**
+     * Abre un libro que es un zip, lo lee con $leer y lo cierra.
+     *
+     * @param callable(self):Libro $leer
+     * @throws \RuntimeException si faltan extensiones, no es un zip o tiene demasiadas entradas
+     */
+    public static function leerArchivo(string $ruta, string $formato, callable $leer): Libro
+    {
+        if (!self::disponible()) {
+            throw new \RuntimeException("Leer $formato necesita las extensiones zip y dom de PHP.");
+        }
+        $zip = new \ZipArchive();
+        if ($zip->open($ruta, \ZipArchive::RDONLY) !== true) {
+            // Word guarda un documento con contraseña, y los .doc de antes de 2007, en el formato antiguo de Office.
+            $deOffice = is_file($ruta) && Codificacion::esOfficeAntiguo((string) @file_get_contents($ruta, false, null, 0, 8));
+            throw new \RuntimeException($deOffice
+                ? basename($ruta) . ' tiene contraseña o es un Word antiguo (.doc): ábrelo en Word y guárdalo como .docx sin contraseña.'
+                : "No se pudo abrir el $formato (¿es un archivo válido?): " . basename($ruta));
+        }
+        try {
+            if ($zip->numFiles > self::MAX_ENTRADAS) {
+                throw new \RuntimeException("El $formato tiene demasiadas entradas.");
+            }
+            return $leer(new self($zip, $formato));
+        } finally {
+            $zip->close();
+        }
     }
 
     /** Cuántas entradas trae el zip. */
@@ -42,7 +80,7 @@ final class ZipDeEpub
         }
         $this->leido += strlen($datos);
         if ($this->leido > self::MAX_TOTAL) {
-            throw new \RuntimeException('El EPUB descomprimido es demasiado grande.');
+            throw new \RuntimeException("El {$this->formato} descomprimido es demasiado grande.");
         }
         return $datos;
     }

@@ -20,7 +20,7 @@ function vistaEscenas(Escenas $escenasLista, string $csrf, bool $puedeCambiar): 
         <div class="meta"><?= escapar($e['descripcion']) ?> · <?= count($escenasLista->cambios($e['id'])) ?> interruptores</div>
       </div>
       <form class="boton" method="post" action="index.php">
-        <input type="hidden" name="accion" value="escena"><input type="hidden" name="csrf" value="<?= escapar($csrf) ?>"><input type="hidden" name="escena" value="<?= escapar($e['id']) ?>">
+        <?= camposOcultos('escena', $csrf, ['escena' => $e['id']]) ?>
         <?php if ($e['confirmar']): ?><label class="meta"><input type="checkbox" name="confirmo" value="1"> Confirmo</label><?php endif; ?>
         <button type="submit" class="sw"<?= $puedeCambiar ? '' : ' disabled title="Solo lectura"' ?>>Aplicar</button>
       </form>
@@ -29,7 +29,7 @@ function vistaEscenas(Escenas $escenasLista, string $csrf, bool $puedeCambiar): 
 <?php endforeach; ?>
 <?php if ($ultimaEscena !== null): ?>
   <p class="meta">Última escena: «<?= escapar((string) $ultimaEscena['escena']) ?>» por <?= escapar((string) $ultimaEscena['quien']) ?> (<?= escapar((string) $ultimaEscena['ts']) ?>).</p>
-  <form class="boton" method="post" action="index.php"><input type="hidden" name="accion" value="deshacer"><input type="hidden" name="csrf" value="<?= escapar($csrf) ?>"><button type="submit" class="sw"<?= $puedeCambiar ? '' : ' disabled' ?>>Deshacer la última escena</button></form>
+  <?= formulario('deshacer', $csrf, [], '<button type="submit" class="sw"' . ($puedeCambiar ? '' : ' disabled') . '>Deshacer la última escena</button>') ?>
 <?php endif; ?>
     <?php
 }

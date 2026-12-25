@@ -7,13 +7,13 @@ declare(strict_types=1);
 //   php pruebas/panel.php
 
 require_once __DIR__ . '/../src/cargar-todo.php';
+require_once __DIR__ . '/ayudas.php';
 require_once __DIR__ . '/panel/ayudas.php';
 
 use LolProtocol\Interruptores\Usuarios;
 
 $raiz = dirname(__DIR__);
-$var = sys_get_temp_dir() . '/interruptores-panel-' . bin2hex(random_bytes(4));
-mkdir($var, 0775, true);
+$var = crearTemporal('interruptores-panel');
 $fallos = 0;
 $pasadas = 0;
 
@@ -51,10 +51,7 @@ if (is_resource($proc)) {
     proc_terminate($proc);
     proc_close($proc);
 }
-foreach (glob($var . '/*') ?: [] as $archivo) {
-    @unlink($archivo);
-}
-@rmdir($var);
+borrarTemporal($var);
 
 echo "$pasadas pruebas del panel pasaron, $fallos fallaron.\n";
 exit($fallos === 0 ? 0 : 1);

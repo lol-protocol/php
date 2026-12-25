@@ -25,6 +25,81 @@
 
   // ------------------------------------------------------------ motor
 
+  /** Un compresor con sus cinco ajustes (umbral en dB, rodilla, razón, ataque y liberación en segundos). */
+  function crearCompresor(ctx, umbral, rodilla, razon, ataque, liberacion) {
+    const c = ctx.createDynamicsCompressor();
+    c.threshold.value = umbral;
+    c.knee.value = rodilla;
+    c.ratio.value = razon;
+    c.attack.value = ataque;
+    c.release.value = liberacion;
+    return c;
+  }
+
+  /** Un nodo de ganancia ya puesto en `valor`. */
+  function crearGanancia(ctx, valor) {
+    const g = ctx.createGain();
+    g.gain.value = valor;
+    return g;
+  }
+
+  /** La cadena de salida: mezcla -> nivelador -> compresor -> limitador -> [analizador, grabación] -> volumen -> destino. */
+  function armarSalida(motor, ctx, volumen) {
+    motor.mezcla = ctx.createGain();
+    // El nivelador iguala la sonoridad entre secciones y estilos: una compresión lenta y fuerte
+    // que baja lo que está muy alto y, con su ganancia de compensación, deja lo suave más cerca.
+    // Sin él, dos secciones del mismo estilo llegaban a diferir 6 LU (medido con LUFS).
+    motor.nivelador = crearCompresor(ctx, NIVELADOR.umbral, NIVELADOR.rodilla, NIVELADOR.razon, NIVELADOR.ataque, NIVELADOR.liberacion);
+    motor.compensacion = crearGanancia(ctx, Math.pow(10, NIVELADOR.compensacionDb / 20));
+    motor.compresor = crearCompresor(ctx, -16, 12, 3, 0.006, 0.25);
+    motor.limitador = crearCompresor(ctx, -2, 0, 20, 0.001, 0.1);
+    motor.postMezcla = crearGanancia(ctx, 0.9);
+    motor.volumen = crearGanancia(ctx, volumen == null ? 0.8 : volumen);
+    motor.mezcla.connect(motor.nivelador);
+    motor.nivelador.connect(motor.compensacion);
+    motor.compensacion.connect(motor.compresor);
+    motor.compresor.connect(motor.limitador);
+    motor.limitador.connect(motor.postMezcla);
+    motor.postMezcla.connect(motor.volumen);
+    motor.volumen.connect(ctx.destination);
+    // el punto de donde se graba y se analiza (antes del volumen: no depende de él)
+    motor.salida = motor.postMezcla;
+  }
+
+  /** La reverberación: un envío que vuelve a la mezcla. */
+  function armarReverb(motor, ctx) {
+    motor.reverb = ctx.createConvolver();
+    motor.reverb.buffer = impulso(ctx, 3.2, 17);
+    motor.reverbVuelta = crearGanancia(ctx, 0.55);
+    motor.reverbEnvio = ctx.createGain();
+    motor.reverbEnvio.connect(motor.reverb);
+    motor.reverb.connect(motor.reverbVuelta);
+    motor.reverbVuelta.connect(motor.mezcla);
+  }
+
+  /** El eco estéreo (ping-pong), sincronizado con el tempo; vuelve a la mezcla y a la reverberación. */
+  function armarEco(motor, ctx) {
+    motor.ecoEnvio = ctx.createGain();
+    motor.ecoI = ctx.createDelay(2);
+    motor.ecoD = ctx.createDelay(2);
+    motor.ecoFiltro = ctx.createBiquadFilter();
+    motor.ecoFiltro.type = 'lowpass';
+    motor.ecoFiltro.frequency.value = 2800;
+    motor.ecoRealim = crearGanancia(ctx, 0.32);
+    const merger = ctx.createChannelMerger(2);
+    motor.ecoEnvio.connect(motor.ecoFiltro);
+    motor.ecoFiltro.connect(motor.ecoI);
+    motor.ecoI.connect(motor.ecoD);
+    motor.ecoD.connect(motor.ecoRealim);
+    motor.ecoRealim.connect(motor.ecoFiltro);
+    motor.ecoI.connect(merger, 0, 0);
+    motor.ecoD.connect(merger, 0, 1);
+    const ecoVuelta = crearGanancia(ctx, 0.5);
+    merger.connect(ecoVuelta);
+    ecoVuelta.connect(motor.mezcla);
+    ecoVuelta.connect(motor.reverbEnvio);
+  }
+
   function Motor(ctx, opciones) {
     opciones = opciones || {};
     this.ctx = ctx;
@@ -37,77 +112,9 @@
     this.alTocar = null;
     this.ondas = {};
 
-    // salida: mezcla -> nivelador -> compresor -> limitador -> [analizador, grabación] -> volumen -> destino
-    this.mezcla = ctx.createGain();
-    // El nivelador iguala la sonoridad entre secciones y estilos: una compresión lenta y fuerte
-    // que baja lo que está muy alto y, con su ganancia de compensación, deja lo suave más cerca.
-    // Sin él, dos secciones del mismo estilo llegaban a diferir 6 LU (medido con LUFS).
-    this.nivelador = ctx.createDynamicsCompressor();
-    this.nivelador.threshold.value = NIVELADOR.umbral;
-    this.nivelador.knee.value = NIVELADOR.rodilla;
-    this.nivelador.ratio.value = NIVELADOR.razon;
-    this.nivelador.attack.value = NIVELADOR.ataque;
-    this.nivelador.release.value = NIVELADOR.liberacion;
-    this.compensacion = ctx.createGain();
-    this.compensacion.gain.value = Math.pow(10, NIVELADOR.compensacionDb / 20);
-    this.compresor = ctx.createDynamicsCompressor();
-    this.compresor.threshold.value = -16;
-    this.compresor.knee.value = 12;
-    this.compresor.ratio.value = 3;
-    this.compresor.attack.value = 0.006;
-    this.compresor.release.value = 0.25;
-    this.limitador = ctx.createDynamicsCompressor();
-    this.limitador.threshold.value = -2;
-    this.limitador.knee.value = 0;
-    this.limitador.ratio.value = 20;
-    this.limitador.attack.value = 0.001;
-    this.limitador.release.value = 0.1;
-    this.postMezcla = ctx.createGain();
-    this.postMezcla.gain.value = 0.9;
-    this.volumen = ctx.createGain();
-    this.volumen.gain.value = opciones.volumen == null ? 0.8 : opciones.volumen;
-    this.mezcla.connect(this.nivelador);
-    this.nivelador.connect(this.compensacion);
-    this.compensacion.connect(this.compresor);
-    this.compresor.connect(this.limitador);
-    this.limitador.connect(this.postMezcla);
-    this.postMezcla.connect(this.volumen);
-    this.volumen.connect(ctx.destination);
-    // el punto de donde se graba y se analiza (antes del volumen: no depende de él)
-    this.salida = this.postMezcla;
-
-    // reverberación
-    this.reverb = ctx.createConvolver();
-    this.reverb.buffer = impulso(ctx, 3.2, 17);
-    this.reverbVuelta = ctx.createGain();
-    this.reverbVuelta.gain.value = 0.55;
-    this.reverbEnvio = ctx.createGain();
-    this.reverbEnvio.connect(this.reverb);
-    this.reverb.connect(this.reverbVuelta);
-    this.reverbVuelta.connect(this.mezcla);
-
-    // eco estéreo (ping-pong), sincronizado con el tempo
-    this.ecoEnvio = ctx.createGain();
-    this.ecoI = ctx.createDelay(2);
-    this.ecoD = ctx.createDelay(2);
-    this.ecoFiltro = ctx.createBiquadFilter();
-    this.ecoFiltro.type = 'lowpass';
-    this.ecoFiltro.frequency.value = 2800;
-    this.ecoRealim = ctx.createGain();
-    this.ecoRealim.gain.value = 0.32;
-    const merger = ctx.createChannelMerger(2);
-    this.ecoEnvio.connect(this.ecoFiltro);
-    this.ecoFiltro.connect(this.ecoI);
-    this.ecoI.connect(this.ecoD);
-    this.ecoD.connect(this.ecoRealim);
-    this.ecoRealim.connect(this.ecoFiltro);
-    this.ecoI.connect(merger, 0, 0);
-    this.ecoD.connect(merger, 0, 1);
-    const ecoVuelta = ctx.createGain();
-    ecoVuelta.gain.value = 0.5;
-    merger.connect(ecoVuelta);
-    ecoVuelta.connect(this.mezcla);
-    ecoVuelta.connect(this.reverbEnvio);
+    armarSalida(this, ctx, opciones.volumen);
+    armarReverb(this, ctx);
+    armarEco(this, ctx);
     this.ponerTempo(100);
 
     this.canales = [];

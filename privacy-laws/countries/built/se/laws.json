@@ -27,7 +27,7 @@
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-10-17",
+    "last_checked": "2026-12-25",
     "sources": {
       "enforcement_authority": {
         "url": "https://www.imy.se/en/about-us/swedish-authority-for-privacy-protections-assignment/",
@@ -42,7 +42,7 @@
       "research_exemption": {
         "url": "https://researchdata.se/en/manage-data/data-containing-personal-information/handbook-data-containing-personal-information/legal-aspects/research-data-and-gdpr",
         "confidence": "medium",
-        "checked": "2026-10-17"
+        "checked": "2026-12-25"
       },
       "genetic_data": {
         "url": "https://svenskforfattningssamling.se/sites/default/files/sfs/2018-05/SFS2018-443.pdf",

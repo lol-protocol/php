@@ -5,7 +5,7 @@ from typing import List, Dict, Optional
 from dataclasses import dataclass
 from .patterns import _L
 from .phone_pattern import PhonePattern
-from .street_rules import StreetRules
+from .street_rules import StreetFallback, StreetRules
 
 
 @dataclass(frozen=True)
@@ -113,6 +113,9 @@ class SingleLineEntrySplitter:
     @classmethod
     def split(cls, line: str, looks_like_street, surname_word_count: int = 1,
               language: Optional[str] = None, street_start=None) -> Optional[Dict]:
+        # A line that is all address ("R. do Ouro, 12") is not a whole record, though its comma makes it look like one.
+        if StreetFallback.whole_address(line, language or '') is not None:
+            return None
         # A phone the scan misread ("555-l23-4567") would otherwise pass for a street starting with a digit.
         line = PhonePattern.repair_ocr_digits(line)
         fields = [f.strip(' \n\r\t\x0b\0') for f in cls.FIELD_DELIMITER.split(line) if f]
@@ -151,7 +154,7 @@ class SingleLineEntrySplitter:
             return None
 
         name = ', '.join(f for i, f in enumerate(fields) if i < street_index and f != phone)
-        street = fields[street_index]
+        street = cls._with_dwelling(fields, street_index, phone, language)
 
         # A name with no letters is a house number cut off by its comma ("12, rue de la Paix"), not a name.
         if not re.search(_L, name) or re.fullmatch(r'\d+\s*(?:bis|ter|quater)?', name, re.I) or street == '':
@@ -176,9 +179,22 @@ class SingleLineEntrySplitter:
         # ("John 12 Oak Street 555-123-4567", after "SMITH,") holds the rest of the name too.
         if language not in StreetRules.NUMBER_LAST_LANGUAGES:
             before = re.match(r'([^\d]*' + _L + r'[^\d]*)\d', street)
-            if before and not looks_like_street(before.group(1)):
+            if (before and not looks_like_street(before.group(1))
+                    and StreetFallback.whole_address(street, 'en') is None):
                 return None
         return {'name': name, 'street': street, 'phone': phone}
+
+    @staticmethod
+    def _with_dwelling(fields: List[str], street_index: int, phone: Optional[str], language: Optional[str]) -> str:
+        """The street with the English dwelling its own comma or semicolon cut off ("12 Oak St; Apt 3")."""
+        street = fields[street_index]
+        following = fields[street_index + 1] if street_index + 1 < len(fields) else None
+        if (following is None or following == phone or language not in (None, 'en')
+                or PhonePattern.regex_for(language).search(street)):
+            return street
+        joined = f'{street}, {following}'
+        is_dwelling = StreetFallback.dwelling(following) is not None
+        return joined if is_dwelling or StreetFallback.whole_address(joined, 'en') is not None else street
 
     @classmethod
     def _split_by_digit_boundary(cls, line: str, looks_like_street, language: Optional[str], street_start) -> Optional[Dict]:

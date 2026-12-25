@@ -17,7 +17,7 @@
     "exemptions": "Personal/domestic use; public security, defence & State security",
     "deceased_data": "Heirs: right of access to a deceased person's data exercised by any universal successor, proven by declaratoria de herederos (art. 14)",
     "research_exemption": "Sensitive data may be processed for statistical or scientific purposes when dissociated from data subjects (art. 18)",
-    "genetic_data": "No express genetic-data rule; genetic information treated as health data, a sensitive category requiring express written consent (arts. 4(E), 18)",
+    "genetic_data": "Genetic data not mentioned in the law; sensitive data (Art. 4(E)) include health information and need express written consent (Art. 18)",
     "website_url": "https://www.bps.gub.uy/bps/file/10816/25/ley-18.331---habeas-data.pdf",
     "language": "Spanish",
     "frameworks": "EU-Adequacy/CoE-108",
@@ -27,7 +27,7 @@
     "pending_date": "",
     "data_status": "researched",
     "confidence": "high",
-    "last_checked": "2026-10-22",
+    "last_checked": "2026-12-25",
     "sources": {
       "enactment_date": {
         "url": "https://www.gub.uy/unidad-reguladora-control-datos-personales/comunicacion/noticias/dia-internacional-proteccion-datos-personales-1",
@@ -46,11 +46,17 @@
       },
       "genetic_data": {
         "url": "https://impo.com.uy/bases/leyes/18331-2008",
-        "confidence": "medium",
-        "checked": "2026-10-22"
+        "confidence": "high",
+        "checked": "2026-12-25"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-25",
+        "field": "genetic_data",
+        "from": "No express genetic-data rule; genetic information treated as health data, a sensitive category requiring express written consent (arts. 4(E), 18)",
+        "to": "Genetic data not mentioned in the law; sensitive data (Art. 4(E)) include health information and need express written consent (Art. 18)"
+      },
       {
         "date": "2026-10-21",
         "field": "genetic_data",

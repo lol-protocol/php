@@ -4,6 +4,17 @@ Los cambios de `datos/` y de lo que se calcula con ellos, de lo más reciente a 
 
 Versionado semántico: la **mayor** cambia si se rompe el esquema de `datos/signos.json` o lo que devuelven las consultas; la **menor** cuando se agregan datos, campos o funciones; la **parche** cuando se corrige un texto, una fecha o una figura sin cambiar la forma.
 
+## [1.4.5] - 2026-12-25
+
+### Corregido
+- Hasta: el jazmín «Jai» es *Jasminum grandiflorum*, como lo dan las dos tablas consultadas, y no *Jasminum officinale*.
+- Ashwini lleva ahora el aviso de que las fuentes no coinciden (`"variable": true`): una da *Strychnos nux-vomica* y otra, *Justicia adhatoda*. Son 12 los nakshatras con aviso.
+
+## [1.4.4] - 2026-12-25
+
+### Corregido
+- `generar.py` ya no deja pasar datos rotos que antes aceptaba sin aviso: campos mal escritos, que falten o que sobren en cualquier entrada; ids repetidos o no válidos en los meses celtas y los nakshatras; una tabla del Año Nuevo lunar a la que le falte el primer o el último año; trazos que no sean SVG; y líneas que unan una estrella consigo misma. Los datos publicados no tenían ninguno de estos problemas y no cambian.
+
 ## [1.4.3] - 2026-12-25
 
 ### Corregido

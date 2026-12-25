@@ -8,13 +8,51 @@ use ChatLibros\Texto\Idioma;
 
 /**
  * Las respuestas que no buscan en el texto del libro: saludo, ayuda, autor, título y resumen (con los temas
- * más repetidos). Conversador decide cuándo; aquí está lo que se dice, en el idioma en que se entendió la pregunta.
+ * más repetidos). Aquí se decide si una pregunta es de esas y lo que se dice, en el idioma en que se entendió.
  */
 final class RespuestasDeReglas
 {
     /** @param list<string> $temas las palabras más repetidas del libro */
     public function __construct(private readonly Libro $libro, private readonly array $temas)
     {
+    }
+
+    /**
+     * La respuesta si la pregunta es de las que se contestan con reglas; null si hay que buscar en el libro. Se entiende en el
+     * idioma del libro; si no, en el suyo ($de) y, si no, en cualquiera de los que tienen perfil («hola» a un libro en inglés es
+     * un saludo), y se responde en el idioma en que se entendió.
+     */
+    public function intencion(string $pregunta, Idioma $de): ?string
+    {
+        $nombres = implode(' ', $this->datosDelLibro());
+        foreach ($this->idiomasParaEntender($de) as $idioma) {
+            $clave = $idioma->intencion($pregunta, $nombres);
+            if ($clave !== null) {
+                return $this->responder($idioma, $clave);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * El idioma del libro, el de la pregunta (si se reconoce y es otro) y los demás, en ese orden.
+     *
+     * @param Idioma $de el de la pregunta
+     * @return list<Idioma>
+     */
+    private function idiomasParaEntender(Idioma $de): array
+    {
+        $suyo = $this->libro->perfil();
+        $orden = [$suyo];
+        if ($de->codigo !== $suyo->codigo) {
+            $orden[] = $de;
+        }
+        foreach (Idioma::todos() as $idioma) {
+            if (!in_array($idioma, $orden, true)) {
+                $orden[] = $idioma;
+            }
+        }
+        return $orden;
     }
 
     /** La respuesta de una pregunta de reglas («saludo», «autor»…), en el idioma $i. */

@@ -47,7 +47,7 @@ final class ReglasDeBoleta
      * chequeos que comparten el alta y la edicion, con los mismos mensajes: antes
      * estaban escritos dos veces y un mensaje corregido en una podia quedar viejo
      * en la otra. Devuelve el mensaje y no un booleano porque el formulario lo
-     * muestra tal cual, igual que Validacion::primerTextoLargo(); lo que es solo
+     * muestra tal cual, igual que ValidacionDeTextos::primerTextoLargo(); lo que es solo
      * de la edicion (lo ya cobrado, el primer pago) lo chequea editar().
      *
      * $moneda es la de la boleta: en una moneda sin decimales (yen, won) el monto tiene que ser entero.
@@ -62,10 +62,10 @@ final class ReglasDeBoleta
         if (Dinero::cuentaComoCero($monto)) {
             return self::MENSAJE_MONTO_MINIMO;
         }
-        if (($largo = Validacion::primerTextoLargo([['El concepto', $concepto, Validacion::MAX_CONCEPTO]])) !== null) {
+        if (($largo = ValidacionDeTextos::primerTextoLargo([['El concepto', $concepto, ValidacionDeTextos::MAX_CONCEPTO]])) !== null) {
             return $largo;
         }
-        if (!Validacion::fechaEsValida($fechaEmision) || !Validacion::fechaEsValida($fechaVencimiento)) {
+        if (!ValidacionDeFechas::fechaEsValida($fechaEmision) || !ValidacionDeFechas::fechaEsValida($fechaVencimiento)) {
             return 'La fecha de emisión o de vencimiento no es válida.';
         }
         if (!self::vencimientoNoAnteriorALaEmision($fechaEmision, $fechaVencimiento)) {

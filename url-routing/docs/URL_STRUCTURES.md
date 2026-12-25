@@ -143,7 +143,7 @@ spa.tudominio.com/6128473190/4/       cronología
 
 spa.tudominio.com/1048293/            colección (árbol)
 spa.tudominio.com/1048293/1/          vista
-spa.tudominio.com/1048293/3/          exportar
+spa.tudominio.com/1048293/3/          exportar (solo el propietario)
 
 spa.tudominio.com/582317/             grupo (apellido)
 spa.tudominio.com/582317/1/           red (árbol del apellido)
@@ -162,13 +162,12 @@ spa.tudominio.com/0/2/                cuenta: mis aportes
 
 spa.tudominio.com/robots.txt          deja fuera /0/ y apunta al sitemap
 spa.tudominio.com/sitemap.xml         índice de sitemaps
-spa.tudominio.com/sitemap/10/1.xml    personas, parte 1 (50.000 URLs por parte)
-spa.tudominio.com/sitemap/l/1.xml     lugares
+spa.tudominio.com/sitemap/l/1.xml     lugares, parte 1 (50.000 URLs por parte)
 ```
 
 Las páginas de una persona oculta (viva o privada) llevan `<meta name="robots" content="noindex">`. Las de lugares, personas y productos llevan migas de pan (`Inicio › México › Jalisco › Guadalajara`), también como `BreadcrumbList` en JSON-LD; la ficha de una persona visible se describe como `Person` (nombre, nacimiento, defunción) y la de un producto como `Product` (precio, moneda, disponibilidad). Una persona oculta no emite nada sobre sí. Toda página declara su URL canónica (`rel="canonical"`: la suya si está traducida a este idioma, y si no, la del idioma base). Las traducidas declaran además la misma ruta en los otros idiomas con texto (`hreflang` `es`, `en` y `x-default` en el dominio sin subdominio); hoy solo el formulario de pedir el retiro.
 
-El sitemap lista solo lo que un visitante puede ver, lo pida quien lo pida: ninguna persona que podría estar viva o que solo está en colecciones privadas, ningún suceso ni registro que la delataría, ninguna colección privada. Cada parte se nombra por el largo de dígitos de su tipo (`10`, `9`, `8`, `7`, `6`, `5`) o `l` para lugares. Las URLs absolutas usan `SITE_URL_GENEALOGY` (o, sin ella, el esquema y el host de la petición).
+**El sitemap de genealogía lista solo los lugares.** Un tipo con `'noindex' => true` en `config/routes/` no entra (`ArchivosController::tipos()`), y todos los que nombran personas lo llevan: ver «Qué no se indexa». Si algún día se quita esa marca a un tipo, vuelve al sitemap con las reglas de siempre: solo lo que un visitante puede ver, lo pida quien lo pida: ninguna persona que podría estar viva o que solo está en colecciones privadas, ningún suceso ni registro que la delataría, ninguna colección privada. Cada parte se nombra por el largo de dígitos de su tipo (`10`, `9`, `8`, `7`, `6`, `5`) o `l` para lugares. Las URLs absolutas usan `SITE_URL_GENEALOGY` (o, sin ella, el esquema y el host de la petición).
 
 Cada petición vuelve a preguntar a la base, así que una página que se oculta o se retira sale del sitemap en ese momento. Lo que un buscador sí se ahorra es la descarga:
 
@@ -195,7 +194,13 @@ Cada petición vuelve a preguntar a la base, así que una página que se oculta 
 
 ### Qué no se indexa
 
-`robots.txt` deja fuera `/0/`, `/b/` (y en el POS `/c/` y `/p/`), pero eso solo le dice a un buscador que no recorra esos caminos: una URL que alguien enlace desde otro sitio puede aparecer igual en los resultados. Por eso cada ruta funcional lleva `'noindex' => true` en su entrada de `reserved` (`config/routes/*.php`) y el router responde con `X-Robots-Tag: noindex`: la cuenta, la búsqueda, el carrito, el pago y pedir un retiro (`/r/{id}/`). La exportación GEDCOM (`/{colección}/3/`) la manda también, porque es un archivo y no una página. Una prueba exige que todo lo que `robots.txt` excluye lleve `noindex`, para que las dos listas no se separen.
+**Ninguna página de genealogía que nombre personas** (opción D de [`EVALUACION-DE-IMPACTO.md`](../../EVALUACION-DE-IMPACTO.md), decidida el 24 de diciembre de 2026): personas, sucesos, registros, colecciones, apellidos y organizaciones, con todas sus acciones, y las listas de un lugar (`/mx/jal/1/` y `/mx/jal/2/`). Sí se indexan la portada y la ficha de cada lugar. Se decide en un solo sitio, el `noindex` de cada entrada de `config/routes/genealogy.php`.
+
+- **`robots.txt` no las excluye, a propósito:** un buscador tiene que poder leer la página para enterarse de que lleva `noindex`. Si se la prohíbe, puede dejar en sus resultados la que ya tenía.
+- **Lo que ya estaba en un buscador no se va al instante:** sale cuando vuelva a pasar. Para apurarlo están las herramientas de retiro de cada buscador.
+- Es una petición, no una barrera: los buscadores conocidos la respetan, y un programa que copie el sitio no tiene por qué.
+
+`robots.txt` deja fuera `/0/`, `/b/` (y en el POS `/c/` y `/p/`), pero eso solo le dice a un buscador que no recorra esos caminos: una URL que alguien enlace desde otro sitio puede aparecer igual en los resultados. Por eso cada ruta funcional lleva `'noindex' => true` en su entrada de `reserved` (`config/routes/*.php`) y el router responde con `X-Robots-Tag: noindex`: la cuenta, la búsqueda, el carrito, el pago y pedir un retiro (`/r/{id}/`). Una prueba exige que todo lo que `robots.txt` excluye lleve `noindex`, para que las dos listas no se separen.
 
 Una cabecera sirve donde un `<meta>` no puede (un archivo que no es HTML). La excepción son las páginas de una persona oculta, que ya llevan el `<meta name="robots" content="noindex">` en su HTML.
 

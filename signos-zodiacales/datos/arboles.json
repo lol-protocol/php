@@ -151,7 +151,7 @@
     {"arbol": "haya", "tramos": [[[12, 22], [12, 22]]], "rasgos": ["talento", "creacion", "perseverancia"]}
   ],
   "nakshatras": [
-    {"numero": 1, "id": "ashwini", "nombre": "Ashwini", "arbol": "Kuchila", "cientifico": "Strychnos nux-vomica", "variable": false, "rasgos": ["rapidez", "iniciativa", "curacion"]},
+    {"numero": 1, "id": "ashwini", "nombre": "Ashwini", "arbol": "Kuchila", "cientifico": "Strychnos nux-vomica", "variable": true, "rasgos": ["rapidez", "iniciativa", "curacion"]},
     {"numero": 2, "id": "bharani", "nombre": "Bharani", "arbol": "Amla", "cientifico": "Phyllanthus emblica", "variable": false, "rasgos": ["resistencia", "pasion", "transformacion"]},
     {"numero": 3, "id": "krittika", "nombre": "Krittika", "arbol": "Udumbara (Gular)", "cientifico": "Ficus racemosa", "variable": false, "rasgos": ["agudeza", "fuego", "pureza"]},
     {"numero": 4, "id": "rohini", "nombre": "Rohini", "arbol": "Jamun", "cientifico": "Syzygium cumini", "variable": false, "rasgos": ["belleza", "fecundidad", "abundancia"]},
@@ -163,7 +163,7 @@
     {"numero": 10, "id": "magha", "nombre": "Magha", "arbol": "Baniano", "cientifico": "Ficus benghalensis", "variable": false, "rasgos": ["linaje", "autoridad", "nobleza"]},
     {"numero": 11, "id": "purva_phalguni", "nombre": "Purva Phalguni", "arbol": "Palash", "cientifico": "Butea monosperma", "variable": false, "rasgos": ["placer", "creatividad", "descanso"]},
     {"numero": 12, "id": "uttara_phalguni", "nombre": "Uttara Phalguni", "arbol": "Pakar", "cientifico": "Ficus virens", "variable": true, "rasgos": ["amistad", "generosidad", "apoyo"]},
-    {"numero": 13, "id": "hasta", "nombre": "Hasta", "arbol": "Jai", "cientifico": "Jasminum officinale", "variable": true, "rasgos": ["habilidad", "ingenio", "curacion"]},
+    {"numero": 13, "id": "hasta", "nombre": "Hasta", "arbol": "Jai", "cientifico": "Jasminum grandiflorum", "variable": true, "rasgos": ["habilidad", "ingenio", "curacion"]},
     {"numero": 14, "id": "chitra", "nombre": "Chitra", "arbol": "Bel", "cientifico": "Aegle marmelos", "variable": false, "rasgos": ["belleza", "creacion", "brillo"]},
     {"numero": 15, "id": "swati", "nombre": "Swati", "arbol": "Arjuna", "cientifico": "Terminalia arjuna", "variable": false, "rasgos": ["independencia", "flexibilidad", "comercio"]},
     {"numero": 16, "id": "vishakha", "nombre": "Vishakha", "arbol": "Kaith", "cientifico": "Limonia acidissima", "variable": true, "rasgos": ["determinacion", "ambicion", "perseverancia"]},

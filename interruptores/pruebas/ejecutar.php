@@ -6,24 +6,15 @@ declare(strict_types=1);
 // Cada tema vive en pruebas/casos/ y se carga aquí, en este orden: todos comparten estas variables y funciones.
 
 require_once __DIR__ . '/../src/cargar-todo.php';
+require_once __DIR__ . '/ayudas.php';
 
+use LolProtocol\Interruptores\DependenciaRota;
 use LolProtocol\Interruptores\Interruptores;
 
 $raiz = dirname(__DIR__);
 $repo = dirname($raiz);
 $fallos = 0;
 $pasadas = 0;
-
-function comprobar(string $nombre, bool $ok, string $detalle = ''): void
-{
-    global $fallos, $pasadas;
-    if ($ok) {
-        $pasadas++;
-        return;
-    }
-    $fallos++;
-    echo "FALLA: $nombre" . ($detalle !== '' ? " ($detalle)" : '') . "\n";
-}
 
 function lanza(callable $f, string $clase): bool
 {
@@ -35,6 +26,12 @@ function lanza(callable $f, string $clase): bool
     return false;
 }
 
+/** ¿Se niega a poner $ref en $valor porque rompería una dependencia? */
+function seNiega(Interruptores $i, string $ref, bool $valor): bool
+{
+    return lanza(fn () => $i->cambiar($ref, $valor), DependenciaRota::class);
+}
+
 /** Apaga $ref después de apagar, primero, todo lo que depende de ella. */
 function apagarEnCascada(Interruptores $i, string $ref): void
 {
@@ -44,9 +41,7 @@ function apagarEnCascada(Interruptores $i, string $ref): void
     $i->cambiar($ref, false);
 }
 
-// Estado en una carpeta temporal, para no tocar var/ del repo.
-$tmp = sys_get_temp_dir() . '/interruptores-' . bin2hex(random_bytes(4));
-mkdir($tmp, 0775, true);
+$tmp = crearTemporal('interruptores');
 $cat = $raiz . '/catalogo.json';
 $estado = $tmp . '/estado.json';
 $nuevo = fn (): Interruptores => new Interruptores($cat, $estado);
@@ -76,11 +71,7 @@ foreach ([
     require __DIR__ . "/casos/{$caso}.php";
 }
 
-// Limpieza de la carpeta temporal.
-foreach (glob($tmp . '/*') ?: [] as $archivo) {
-    @unlink($archivo);
-}
-@rmdir($tmp);
+borrarTemporal($tmp);
 
 echo "$pasadas pruebas pasaron, $fallos fallaron.\n";
 exit($fallos === 0 ? 0 : 1);

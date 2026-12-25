@@ -83,4 +83,26 @@ class StreetFallbackTest extends TestCase
     {
         $this->assertSame($expected, StreetFallback::numberLast($line));
     }
+
+    /** @return array<string, array{string, string, bool}> */
+    public static function wholeAddressLines(): array
+    {
+        return [
+            'ruta rural' => ['RR 2', 'en', true],
+            'ruta rural con casilla' => ['R.F.D. 3, Box 14', 'en', true],
+            'lista de correos' => ['General Delivery', 'en', true],
+            'negocio que empieza igual' => ['General Delivery Service', 'en', false],
+            'ruta rural en otro idioma' => ['RR 2', 'es', false],
+            'rua abreviada' => ['R. Augusta 100 - 2.º Esq.', 'pt', true],
+            'rua abreviada con coma' => ['R. do Ouro, 12', 'pt', true],
+            'inicial de un nombre' => ['R. SILVA', 'pt', false],
+            'inicial de un nombre y teléfono' => ['R. SILVA 21 234 5678', 'pt', false],
+        ];
+    }
+
+    #[DataProvider('wholeAddressLines')]
+    public function testWholeAddress(string $line, string $language, bool $isAddress): void
+    {
+        $this->assertSame($isAddress ? $line : null, StreetFallback::wholeAddress($line, $language));
+    }
 }

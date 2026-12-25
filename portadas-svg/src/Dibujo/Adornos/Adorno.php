@@ -5,22 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Adornos;
 
 use PortadasSvg\Apoyo\Numeros;
-use PortadasSvg\Dibujo\Adornos\Tradiciones\Arabe;
-use PortadasSvg\Dibujo\Adornos\Tradiciones\Celta;
-use PortadasSvg\Dibujo\Adornos\Tradiciones\China;
-use PortadasSvg\Dibujo\Adornos\Tradiciones\Egipcia;
-use PortadasSvg\Dibujo\Adornos\Tradiciones\Griega;
-use PortadasSvg\Dibujo\Adornos\Tradiciones\Hebrea;
-use PortadasSvg\Dibujo\Adornos\Tradiciones\India;
-use PortadasSvg\Dibujo\Adornos\Tradiciones\Japonesa;
-use PortadasSvg\Dibujo\Adornos\Tradiciones\Medieval;
-use PortadasSvg\Dibujo\Adornos\Tradiciones\Mesopotamica;
-use PortadasSvg\Dibujo\Adornos\Tradiciones\Moderna;
-use PortadasSvg\Dibujo\Adornos\Tradiciones\Nordica;
-use PortadasSvg\Dibujo\Adornos\Tradiciones\Persa;
-use PortadasSvg\Dibujo\Adornos\Tradiciones\Precolombina;
-use PortadasSvg\Dibujo\Adornos\Tradiciones\Renacentista;
-use PortadasSvg\Dibujo\Adornos\Tradiciones\Romana;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\Registro;
 use PortadasSvg\Dibujo\Rectangulo;
 
 /**
@@ -33,25 +18,7 @@ abstract class Adorno extends Trazos
     /** El adorno de una tradición (ver datos/catalogos/tradiciones.json), o el genérico si no tiene o aún no hay uno. */
     public static function de(?string $tradicion): self
     {
-        return match ($tradicion) {
-            'griega' => new Griega(),
-            'romana' => new Romana(),
-            'egipcia' => new Egipcia(),
-            'mesopotamica' => new Mesopotamica(),
-            'hebrea' => new Hebrea(),
-            'persa' => new Persa(),
-            'arabe' => new Arabe(),
-            'india' => new India(),
-            'china' => new China(),
-            'japonesa' => new Japonesa(),
-            'celta' => new Celta(),
-            'nordica' => new Nordica(),
-            'medieval' => new Medieval(),
-            'renacentista' => new Renacentista(),
-            'precolombina' => new Precolombina(),
-            'moderna' => new Moderna(),
-            default => new Generico(),
-        };
+        return Registro::adornoDe($tradicion);
     }
 
     /**

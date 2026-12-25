@@ -147,6 +147,29 @@ def conversor(contexto, url):
     pagina.close()
 
 
+def separadores_de_otros_teclados(contexto, url):
+    pagina, _ = abrir(contexto, url)
+    pagina.click('[data-tab="comparison"]')
+    for separador in (",", "，", "、", "،"):
+        pagina.fill("#compare-search", f"tabloid{separador}ledger")
+        filas = pagina.locator("#comparison-body").inner_text().lower()
+        if "tabloid" not in filas or "ledger" not in filas:
+            falla("comparar", f"con el separador «{separador}» no salen los dos formatos")
+    pagina.close()
+
+
+def noruego_del_navegador(navegador, url):
+    for codigo in ("nb-NO", "nn-NO"):
+        contexto = navegador.new_context(locale=codigo)
+        pagina = contexto.new_page()
+        pagina.goto(url)
+        pagina.wait_for_selector("#formats-container .format-card")
+        lang = pagina.evaluate("document.documentElement.lang")
+        if lang != "no":
+            falla("idioma del navegador", f"con {codigo} la página sale en {lang}")
+        contexto.close()
+
+
 def sin_desborde_a_320(navegador, url):
     contexto = navegador.new_context(viewport={"width": 320, "height": 700})
     for idioma in ("en", "de", "ar", "ja", "ru"):
@@ -169,6 +192,8 @@ def main():
         copiar_enlace(contexto, url)
         busqueda_con_palabras_traducidas(contexto, url)
         conversor(contexto, url)
+        separadores_de_otros_teclados(contexto, url)
+        noruego_del_navegador(navegador, url)
         sin_desborde_a_320(navegador, url)
         navegador.close()
     servidor.shutdown()
@@ -177,7 +202,7 @@ def main():
         for p in problemas:
             print(f"    {p}")
         sys.exit(1)
-    print(f"✓ demo en Chromium: {len(IDIOMAS)} idiomas, copiar enlace, búsqueda traducida, conversor y 320 px")
+    print(f"✓ demo en Chromium: {len(IDIOMAS)} idiomas, copiar enlace, búsqueda traducida, conversor, separadores, noruego y 320 px")
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 namespace DefamatoryContentReview\Chat;
 
 use DefamatoryContentReview\DefamatoryContentReviewer;
-use DefamatoryContentReview\Dictionary\WordList;
+use DefamatoryContentReview\Dictionary\{TermNormalizer, WordList};
 use DefamatoryContentReview\Normalization\EvasionCleaner;
 
 /**
@@ -48,7 +48,9 @@ final class ChatLineReviewer
         return new self(DefamatoryContentReviewer::create($configDir, $language), rtrim($configDir, '/') . '/' . $topics, $topicsOnly);
     }
 
-    public function review(string $line): ChatLineResult
+    public function review(string $line): ChatLineResult { return TermNormalizer::remembering(fn(): ChatLineResult => $this->reviewLine($line)); }
+
+    private function reviewLine(string $line): ChatLineResult
     {
         $line = mb_scrub($line, 'UTF-8'); // un byte inválido hacía fallar todas las expresiones regulares: se aprobaba
         $topics = $this->topicsFor($language = $this->reviewer->getLanguage());

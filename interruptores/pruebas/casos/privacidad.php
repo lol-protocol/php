@@ -4,21 +4,16 @@ declare(strict_types=1);
 
 // Privacidad: lo que busca, deduce, infiere o estima depende de ella; y las políticas al apagar (la carga pruebas/ejecutar.php: comparte sus variables y funciones).
 
-use LolProtocol\Interruptores\DependenciaRota;
-
-
 $i = $nuevo();
 $buscan = ['gen.fuentes-externas', 'gen.directorios', 'gen.busqueda', 'gen.prensa', 'gen.congresos', 'gen.deduccion', 'gen.inferencia', 'gen.estimacion', 'gen.busqueda-fuentes', 'gen.busqueda-paises', 'gen.exclusiones'];
 $dependientes = $i->dependientesActivos('gen.privacidad');
 sort($buscan);
 sort($dependientes);
 comprobar('todo lo que busca, deduce, infiere o estima depende de gen.privacidad', $dependientes === $buscan, implode(',', $dependientes));
-comprobar('no se apaga la protección de personas vivas mientras algo las busca',
-    lanza(fn () => $i->cambiar('gen.privacidad', false), DependenciaRota::class));
+comprobar('no se apaga la protección de personas vivas mientras algo las busca', seNiega($i, 'gen.privacidad', false));
 apagarEnCascada($i, 'gen.privacidad');
 comprobar('en cascada se apaga todo lo que las busca y luego la protección', !$i->activo('gen.privacidad') && !$i->activo('gen.prensa'));
-comprobar('sin la protección, no se enciende una búsqueda',
-    lanza(fn () => $i->cambiar('gen.prensa', true), DependenciaRota::class));
+comprobar('sin la protección, no se enciende una búsqueda', seNiega($i, 'gen.prensa', true));
 
 $conNoDisponible = ['gen.pagos', 'gen.pasarela', 'pos.pasarela', 'gen.retiros', 'gen.exportar'];
 foreach ($conNoDisponible as $id) {

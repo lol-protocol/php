@@ -24,13 +24,13 @@ final class FechaDeDevolucion
     public static function validar(string $texto, string $fechaDeLaNota, string $hoy): string
     {
         $fecha = trim($texto);
-        if (!Validacion::fechaEsValida($fecha)) {
+        if (!ValidacionDeFechas::fechaEsValida($fecha)) {
             throw new InvalidArgumentException('La fecha de devolución no es válida.');
         }
         if ($fecha < $fechaDeLaNota) {
             throw new InvalidArgumentException("La fecha de devolución no puede ser anterior a la nota de crédito ({$fechaDeLaNota}).");
         }
-        if (!Validacion::fechaNoEsFutura($fecha, $hoy)) {
+        if (!ValidacionDeFechas::fechaNoEsFutura($fecha, $hoy)) {
             throw new InvalidArgumentException('La fecha de devolución no puede ser futura.');
         }
 

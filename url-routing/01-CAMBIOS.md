@@ -370,3 +370,19 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 - 📜 Un visitante no ve un registro, ni la descripción de un suceso, una colección o un apellido, hasta que el propietario lo publique en `/0/5/`. Un texto que cambia vuelve a la cola.
 - 🗃️ Migración 022 (`revisado_en` y `revisado_publico` en cuatro tablas). ⚠️ **Al aplicarla se oculta todo lo que ya había.**
 - 🧬 `Privacidad::sqlTexto()` quita el texto en la consulta, así que tampoco se adivina buscándolo.
+
+## 🔎 Las fichas no salen en los buscadores
+
+- 🔎 Toda página de genealogía que nombra personas responde `X-Robots-Tag: noindex`, y el sitemap lista solo los lugares. Se decide en `config/routes/genealogy.php` (`noindex` en un tipo o en las acciones de un lugar).
+- 📦 El GEDCOM lo baja solo el propietario: a un visitante le responde 401, y ya no ve el enlace.
+
+## 🔒 Los árboles nuevos nacen privados
+
+- 🗃️ Migración 023: `colecciones.publica` vale `FALSE` por omisión. Los árboles que ya existen quedan como estaban. En SQLite necesita la versión 3.35 o más.
+- 🔘 La página de edición de un árbol (`/{id}/2/`) tiene un botón para publicarlo o hacerlo privado, y dice cuántas de sus personas ve hoy un visitante.
+- ✅ Con esto quedan hechas las opciones B, C, D y E de la evaluación de impacto.
+
+## 🍂 Quien no está en ningún árbol tampoco se muestra
+
+- 🍂 `Privacidad::sqlPrivada()`: una persona es privada si no está en ninguna colección pública. Antes, la que no estaba en ninguna colección se veía. ⚠️ **Al desplegar dejan de verse las sueltas.**
+- 🔢 «Mis colecciones» (`/0/1/`) avisa cuántas personas no están en ninguna.

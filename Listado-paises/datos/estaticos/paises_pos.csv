@@ -5,7 +5,7 @@ DE,alemán,5,5,5,Mercado editorial grande
 AD,catalán; español,4,5,5,"Mercado pequeño; lee en catalán y español, dos mercados editoriales grandes"
 AO,portugués,2,5,5,Alfabetización baja
 AG,inglés,4,5,5,Mercado editorial pequeño
-SA,árabe,4,5,5,internet universal e IDH alto
+SA,árabe,4,5,5,Internet universal e IDH alto
 DZ,árabe; francés,3,5,5,
 AR,español,4,5,5,
 AM,armenio; ruso; inglés,3,5,4,IP por ruso (mejor recurso listado).
@@ -13,7 +13,7 @@ AU,inglés,5,5,5,
 AT,alemán,5,5,5,
 AZ,azerí; ruso,4,5,2,IP por ruso (mejor recurso listado).
 BS,inglés,4,5,5,
-BH,árabe; inglés,4,5,5,"internet universal e IDH alto, como los demás países del Golfo"
+BH,árabe; inglés,4,5,5,"Internet universal e IDH alto, como los demás países del Golfo"
 BD,bengalí,3,2,2,
 BB,inglés,4,5,5,
 BM,inglés,4,5,5,
@@ -31,10 +31,10 @@ BG,búlgaro,4,4,4,
 BF,moré; francés,1,5,3,IP por francés (mejor recurso listado). Alfabetización muy baja
 BI,kirundi; francés; inglés,2,5,1,"IP por francés (mejor recurso listado). Alfabetización baja, mercado editorial muy reducido"
 CV,portugués; criollo caboverdiano,3,5,5,
-KH,jemer; inglés,2,5,1,IP por inglés (mejor recurso listado).
+KH,jemer; inglés,2,5,1,IP por inglés (mejor recurso listado). La segmentación sin espacios exige herramientas
 CM,francés; inglés,2,5,5,
 CA,inglés; francés,5,5,5,
-QA,árabe; inglés,4,5,5,"internet universal e IDH alto, como los demás países del Golfo"
+QA,árabe; inglés,4,5,5,"Internet universal e IDH alto, como los demás países del Golfo"
 TD,árabe chadiano; francés; árabe,1,5,1,IP por francés (mejor recurso listado). Alfabetización muy baja
 CZ,checo,4,5,5,
 CL,español,4,5,5,
@@ -55,8 +55,8 @@ DM,inglés; criollo dominiqués,3,5,5,
 EC,español; quechua,4,5,5,
 EG,árabe; árabe egipcio,3,5,5,
 SV,español,3,5,5,
-AE,árabe; inglés; urdu,4,5,5,internet universal e IDH alto
-ER,tigriña; árabe; inglés,2,5,1,IP por árabe (mejor recurso listado).
+AE,árabe; inglés; urdu,4,5,5,Internet universal e IDH alto
+ER,tigriña; árabe; inglés,2,5,2,IP por árabe (mejor recurso listado).
 SK,eslovaco,4,4,4,
 SI,esloveno,4,4,4,
 ES,español; catalán; gallego; euskera,4,5,5,
@@ -84,7 +84,7 @@ GW,portugués; criollo guineense,2,5,5,
 GY,inglés,3,5,5,
 HT,criollo haitiano; francés,2,5,3,IP por francés (mejor recurso listado).
 HN,español,3,5,5,
-HK,chino cantonés; inglés; chino,4,5,3,IP por inglés (mejor recurso listado).
+HK,chino cantonés; inglés; chino,4,5,3,IP por inglés (mejor recurso listado). La segmentación exige herramientas
 HU,húngaro,4,3,3,
 IN,hindi; inglés; bengalí,3,5,4,IP por inglés (mejor recurso listado).
 ID,indonesio,3,4,4,
@@ -98,7 +98,7 @@ MH,marshalés; inglés,3,5,1,IP por inglés (mejor recurso listado).
 SB,pijin de las Salomón; inglés,3,5,1,IP por inglés (mejor recurso listado).
 IL,hebreo; árabe; inglés,4,5,4,IP por árabe (mejor recurso listado).
 IT,italiano,4,5,5,
-JM,inglés; criollo jamaiquino,3,5,5,mercado lector menor que el que sugiere su IDH
+JM,inglés; criollo jamaiquino,3,5,5,Mercado lector menor que el que sugiere su IDH
 JP,japonés,5,5,5,La segmentación de palabras exige herramientas específicas
 JE,inglés,4,5,5,
 JO,árabe; inglés,3,5,5,
@@ -107,8 +107,8 @@ KE,suajili; inglés,3,5,3,IP por inglés (mejor recurso listado).
 KG,kirguís; ruso,3,5,3,IP por ruso (mejor recurso listado).
 KI,gilbertés; inglés,3,5,1,IP por inglés (mejor recurso listado).
 XK,albanés; serbio,3,4,3,IP por serbio (mejor recurso listado).
-KW,árabe; inglés,4,5,5,"internet universal e IDH alto, como los demás países del Golfo"
-LA,lao,3,1,1,
+KW,árabe; inglés,4,5,5,"Internet universal e IDH alto, como los demás países del Golfo"
+LA,lao,3,1,1,La segmentación sin espacios exige herramientas
 LS,sesoto; inglés,3,5,1,IP por inglés (mejor recurso listado).
 LV,letón,4,4,4,
 LB,árabe; francés; inglés,3,5,5,
@@ -117,7 +117,7 @@ LY,árabe,3,5,5,
 LI,alemán,4,5,5,Mercado editorial pequeño
 LT,lituano,4,3,3,
 LU,francés; alemán; luxemburgués,4,5,5,
-MO,chino cantonés; portugués; chino,4,5,3,IP por portugués (mejor recurso listado).
+MO,chino cantonés; portugués; chino,4,5,3,IP por portugués (mejor recurso listado). La segmentación exige herramientas
 MK,macedonio; albanés,4,3,2,IP por albanés (mejor recurso listado).
 MG,malgache; francés; inglés,2,5,1,IP por francés (mejor recurso listado).
 MY,malayo; inglés; chino,4,5,4,IP por inglés (mejor recurso listado).
@@ -132,10 +132,10 @@ MX,español,4,5,5,
 FM,chuukés; inglés,3,5,1,IP por inglés (mejor recurso listado).
 MD,rumano; ruso,4,5,5,
 MC,francés,4,5,5,Mercado editorial pequeño
-MN,mongol; ruso,4,5,1,IP por ruso (mejor recurso listado).
-ME,montenegrino (serbocroata); serbio,4,4,4,alfabetización e IDH altos
+MN,mongol; ruso,4,5,2,IP por ruso (mejor recurso listado).
+ME,montenegrino (serbocroata); serbio,4,4,4,Alfabetización e IDH altos
 MZ,portugués; emakhuwa,2,5,5,
-MM,birmano,3,1,1,
+MM,birmano,3,1,1,La segmentación sin espacios exige herramientas
 NA,oshiwambo; inglés; afrikáans,3,5,1,IP por inglés (mejor recurso listado).
 NR,nauruano; inglés,3,5,1,IP por inglés (mejor recurso listado).
 NP,nepalí; inglés,2,5,2,IP por inglés (mejor recurso listado).
@@ -144,7 +144,7 @@ NE,hausa; francés; zarma,1,5,3,IP por francés (mejor recurso listado). Alfabet
 NG,hausa; inglés; yoruba; igbo,2,5,3,IP por inglés (mejor recurso listado).
 NO,noruego; inglés,5,5,5,
 NZ,inglés; maorí,5,5,5,
-OM,árabe; inglés,4,5,5,"internet universal e IDH alto, como los demás países del Golfo"
+OM,árabe; inglés,4,5,5,"Internet universal e IDH alto, como los demás países del Golfo"
 NL,neerlandés; inglés,5,5,5,
 PK,urdu; punyabí; pastún; inglés,2,5,4,IP por inglés (mejor recurso listado).
 PW,palauano; inglés,3,5,1,IP por inglés (mejor recurso listado).
@@ -153,7 +153,7 @@ PA,español,4,5,5,
 PG,tok pisin; inglés; hiri motu,2,5,1,IP por inglés (mejor recurso listado).
 PY,guaraní; español,3,5,2,IP por español (mejor recurso listado).
 PE,español; quechua,3,5,5,
-PL,polaco,4,5,5,mercado editorial grande y lectores numerosos
+PL,polaco,4,5,5,Mercado editorial grande y lectores numerosos
 PT,portugués,4,5,5,
 PR,español; inglés,3,5,5,El mercado editorial local es pequeño
 GB,inglés,5,5,5,
@@ -184,7 +184,7 @@ SS,árabe juba; inglés,1,5,1,IP por inglés (mejor recurso listado).
 SE,sueco; inglés,5,5,4,IP por inglés (mejor recurso listado).
 CH,alemán; francés; italiano; romanche,5,5,5,
 SR,neerlandés; sranan tongo,3,5,5,
-TH,tailandés; inglés,4,5,3,IP por inglés (mejor recurso listado). La segmentación sin espacios exige herramientas
+TH,tailandés; inglés,4,5,4,IP por inglés (mejor recurso listado). La segmentación sin espacios exige herramientas
 TW,chino tradicional,5,4,4,La segmentación exige herramientas
 TZ,suajili; inglés,3,5,3,IP por inglés (mejor recurso listado).
 TJ,tayiko; ruso,3,5,1,"IP por ruso (mejor recurso listado). IDH 0,69 y mercado editorial en tayiko chico"

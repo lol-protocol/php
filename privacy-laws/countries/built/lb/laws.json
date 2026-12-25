@@ -27,7 +27,7 @@
     "pending_date": "",
     "data_status": "researched",
     "confidence": "low",
-    "last_checked": "2026-11-13",
+    "last_checked": "2026-12-25",
     "sources": {
       "genetic_data": {
         "url": "https://rm.coe.int/3692-1-2-study-pdp-lebanon-coe-108-/1680a1caa2",
@@ -47,12 +47,12 @@
       "enactment_date": {
         "url": "https://www.clym.io/regulations/law-no-81-on-electronic-transactions-and-personal-data-lebanon",
         "confidence": "medium",
-        "checked": "2026-10-18"
+        "checked": "2026-12-25"
       },
       "effective_date": {
         "url": "https://www.clym.io/regulations/law-no-81-on-electronic-transactions-and-personal-data-lebanon",
         "confidence": "medium",
-        "checked": "2026-10-18"
+        "checked": "2026-12-25"
       },
       "scope": {
         "url": "https://www.clym.io/regulations/law-no-81-on-electronic-transactions-and-personal-data-lebanon",

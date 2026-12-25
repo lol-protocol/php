@@ -18,10 +18,12 @@ module.exports = async function enlaces({ contexto, abrir, paso }) {
   await pagina.waitForTimeout(100);
   assert.equal(await titulo(), 'Luna', 'un id que no existe no cambia el astro');
 
-  paso('enlaces: la Luna enlaza a efemerides/; la Tierra, no');
+  paso('enlaces: la Luna enlaza a efemerides/ y dice dónde se ve ahora; la Tierra, no');
+  assert.match(await pagina.textContent('#ficha .hoy'), /^Ahora, visto desde la Tierra: \d+(,\d)?° de \S+.* \(.+\)\. Zodiaco tropical/);
   assert.match(await pagina.locator('#ficha a').evaluate((a) => a.href), /\/efemerides\/index\.html$/);
   await pagina.click('#lista-astros button[data-id="tierra"]');
   assert.equal(await pagina.locator('#ficha a').count(), 0);
+  assert.equal(await pagina.locator('#ficha .hoy').count(), 0);
   await pagina.click('#lista-astros button[data-id="sol"]');
   await pagina.click('#ficha a');
   await pagina.waitForSelector('h1:has-text("Efemérides")');

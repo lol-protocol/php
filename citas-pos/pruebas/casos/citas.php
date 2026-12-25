@@ -72,6 +72,10 @@ $pruebas['comprobar-citas: un id, idioma, estado o fuentes de otro tipo se recha
     }
 };
 
+$pruebas['comprobar-citas: «citas» que no es una lista se rechaza, no se da por vacía'] = function (): void {
+    rechaza(correrComprobarCitas(['a' => cita('spa-s1')]), '«citas» debe ser una lista de fichas');
+};
+
 $pruebas['comprobar-citas: un signo suelto («—») no cuenta como palabra'] = function (): void {
     rechaza(correrComprobarCitas([verificada('spa-p1', ['texto' => 'Una — frase — de — prueba — con'])]), 'el texto tiene 5 palabras');
     pasa(correrComprobarCitas([verificada('spa-p2', ['texto' => 'Una — frase — de — prueba con seis'])]), 'Citas correctas');

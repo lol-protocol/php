@@ -5,7 +5,7 @@ Guía para agregar un tinte, una prenda, un atuendo o una etnia, o para corregir
 El flujo es siempre el mismo:
 
 1. Edita el archivo de datos (los ejemplos de abajo van en un archivo nuevo, para no chocar con otros cambios: `datos/catalogo/atuendos/<tema>.js` y se suma a la lista de `atuendos/index.js`).
-2. `node --test 'pruebas/*.test.js'` y lee el primer error: nombra la prenda, el atuendo o la etnia y qué valor no existe.
+2. `node --test 'pruebas/**/*.test.js'` y lee el primer error: nombra la prenda, el atuendo o la etnia y qué valor no existe.
 3. `node bin/construir.js` regenera `dist/` y `ejemplos/`; commitea lo que cambie.
 4. Mira el resultado: `node bin/generar.js --atuendo mi-atuendo -o prueba.svg` y ábrelo.
 
@@ -92,7 +92,7 @@ E('sierra', 'Pueblo de la sierra', {
 
 ## Lista de verificación
 
-- [ ] `node --test 'pruebas/*.test.js'` pasa.
+- [ ] `node --test 'pruebas/**/*.test.js'` pasa.
 - [ ] `node bin/construir.js --comprobar` pasa (después de correr `node bin/construir.js` y commitear lo que cambie).
 - [ ] Lo nuevo se ve bien (`prendas.html`, `galeria.html` o `node bin/generar.js …`).
 - [ ] Lo que no se pudo reproducir está en la `nota`, la confianza es honesta y no hay una `fuente` inventada.

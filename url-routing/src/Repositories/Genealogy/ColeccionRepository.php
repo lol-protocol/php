@@ -28,6 +28,15 @@ final class ColeccionRepository extends Repository
     }
 
     /**
+     * Publishes the tree or makes it private. It does not move `actualizado_en`: who may see a page is not what it says
+     * (see docs/URL_STRUCTURES.md).
+     */
+    public function fijarPublica(int $id, bool $publica): void
+    {
+        $this->db->execute('UPDATE colecciones SET publica = ' . ($publica ? 'TRUE' : 'FALSE') . ' WHERE id = ?', [$id]);
+    }
+
+    /**
      * Private trees (publica = false) are left out unless $incluirPrivadas:
      * a search must not even reveal that they exist.
      *

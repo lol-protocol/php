@@ -13,6 +13,8 @@ use PhoneDirectory\Parser\ParserEvaluation;
  */
 class ParserEvaluationTest extends TestCase
 {
+    use TemporaryFiles;
+
     private const SET = __DIR__ . '/../fixtures/parser-evaluation.json';
 
     /** @return iterable<string, array{array<string, mixed>}> */
@@ -62,5 +64,32 @@ class ParserEvaluationTest extends TestCase
         $ids = array_column(ParserEvaluation::fromFile(self::SET)->cases(), 'id');
 
         $this->assertSame(array_values(array_unique($ids)), $ids);
+    }
+
+    /** The figures bin/evaluate-parser.php prints: one good case, one that breaks, a known failure, a fixed one still marked and a wrong language. */
+    public function testTheTotalsCountWhatPassesAndWhatNobodyExpected(): void
+    {
+        $text = "SMITH, John\n12 Main Street";
+        $right = ['tipo' => 'natural', 'nombre' => 'SMITH, John', 'calle' => '12 Main Street', 'telefono' => null];
+        $wrong = ['nombre' => 'SMITH, Jane'] + $right;
+        $file = $this->temporaryFile(json_encode(['casos' => [
+            ['id' => 'good', 'idioma' => 'en', 'entrada' => $text, 'esperado' => [$right]],
+            ['id' => 'broken', 'idioma' => 'en', 'entrada' => $text, 'esperado' => [$wrong]],
+            ['id' => 'known', 'idioma' => 'en', 'entrada' => $text, 'esperado' => [$wrong], 'falla_conocida' => 'x'],
+            ['id' => 'fixed', 'idioma' => 'en', 'entrada' => $text, 'esperado' => [$right], 'falla_conocida' => 'x'],
+            ['id' => 'language', 'idioma' => null, 'entrada' => $text, 'esperado' => [$right], 'idioma_detectado' => 'es'],
+            ['id' => 'error', 'idioma' => 'en', 'entrada' => 'SMITH, John', 'esperado' => []],
+        ]], JSON_THROW_ON_ERROR));
+
+        $run = ParserEvaluation::fromFile($file)->run();
+
+        $this->assertSame(
+            ['good' => true, 'broken' => false, 'known' => false, 'fixed' => true, 'language' => false, 'error' => true],
+            array_column($run['results'], 'passes', 'id')
+        );
+        $this->assertSame([
+            'cases' => 6, 'passing' => 3, 'knownFailures' => 1, 'unexpected' => 3,
+            'expectedRows' => 5, 'producedRows' => 5, 'correctRows' => 3, 'parseErrors' => 1,
+        ], $run['totals']);
     }
 }

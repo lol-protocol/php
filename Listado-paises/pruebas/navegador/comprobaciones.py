@@ -15,6 +15,14 @@ def comprobar_carga(pagina, v, e, exigir):
     formas = pagina.eval_on_selector_all("[data-codigo]", "els => new Set(els.filter(e => e.closest('svg'))"
                                          ".map(e => e.dataset.codigo)).size")
     exigir(formas >= e["en_mapa"], f"el mapa tiene {formas} países, se esperaban {e['en_mapa']} o más")
+    sin_ver = pagina.evaluate("""() => {
+        const marcas = [...document.querySelectorAll("#svg .marca")];
+        const centro = (m) => [Number(m.getAttribute("cx")), Number(m.getAttribute("cy"))];
+        const pisa = (a, b) => Math.hypot(centro(a)[0] - centro(b)[0], centro(a)[1] - centro(b)[1]) < 6;
+        const pisados = marcas.filter((a) => marcas.some((b) => a !== b && pisa(a, b))).map((m) => m.dataset.codigo);
+        return [...(marcas.some((m) => m.dataset.codigo === "CV") ? [] : ["CV"]), ...pisados];
+    }""")
+    exigir(not sin_ver, f"países chicos sin punto en el mapa o con el punto tapado por otro: {sin_ver}")
     regiones = pagina.eval_on_selector_all("#region option", "os => os.slice(1).map(o => o.value)")
     exigir(sorted(regiones) == e["regiones"], f"regiones del filtro: {regiones}")
     exigir(f"{e['excluidos_gen'][0]} excluidos" in v.resumen(), f"resumen de genealogía: {v.resumen()!r}")

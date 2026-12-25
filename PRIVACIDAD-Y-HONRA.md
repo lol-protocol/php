@@ -64,8 +64,10 @@ De ahí salen tres certezas que guían todo lo demás:
 | **Nadie publica el RUT, el teléfono, el correo ni la dirección de otro.** | `defamatory-content-review`: `PersonalData` (tipo `privado`), en cualquier idioma. |
 | **Nada que publique la plataforma escapa al filtro.** | `marcalibros-plataforma-pos-brand-identity/app`: el texto de cada marcalibro (se comparte por enlace) pasa por `LabelPolicy`. |
 | **Un insulto disfrazado sigue siendo un insulto.** | `EvasionCleaner`, `MaskedTerms`, letras sueltas y repetidas, signos. |
-| **Las personas vivas son privadas por defecto.** | `url-routing`: `AccessPolicy` y `Privacidad`. Sin defunción y nacida hace menos de 110 años, se muestra como «Persona viva»; quien solo figura en colecciones privadas, como «Persona privada» (ver `url-routing/docs/ACCESO.md`). |
+| **Las personas vivas son privadas por defecto.** | `url-routing`: `AccessPolicy` y `Privacidad`. Sin defunción y nacida hace menos de 110 años, se muestra como «Persona viva»; quien no tiene fechas o no está en ninguna colección pública, como «Persona privada» (ver `url-routing/docs/ACCESO.md`). |
 | **Quien murió hace poco tampoco se muestra.** | Menos de 50 años desde la muerte: `Privacidad::ANIOS_DEFUNCION` en `url-routing` y `Privacy::YEARS_SINCE_DEATH` en `phone-directory`. |
+| **Nada se publica sin que alguien lo decida.** | `url-routing`: un árbol nuevo es privado, y un acta o una descripción no se ve hasta que el propietario la publica en `/0/5/`. |
+| **Una ficha no se encuentra por casualidad.** | `url-routing`: las páginas que nombran personas llevan `noindex`, y el GEDCOM solo lo baja el propietario. |
 | **Un registro que delata a un vivo tampoco se muestra.** | `url-routing`: sucesos y registros con un participante vivo dan 404. |
 | **Un teléfono de una guía reciente no se publica.** | `phone-directory`: `Privacy`. La base y el enlazador solo devuelven entradas de guías de hace más de 92 años (en 2026, hasta 1933); una guía sin año conocido se oculta, salvo la entrada de quien el propietario marca como fallecido, con su comprobante, si murió hace más de 50 años (ver `phone-directory/README.md`). |
 | **El filtro propone, una persona decide.** | Las decisiones `review` necesitan una cola y alguien que la atienda. |
@@ -77,7 +79,7 @@ Están identificados y hay que resolverlos antes de abrir la plataforma al públ
 
 1. **`url-routing` todavía no pasa ningún texto por el filtro.** Hoy no hace
    falta, porque no tiene formularios: sus datos entran por semillas e
-   importaciones. Pero el día que se pueda escribir (descripciones, notas,
+   importaciones, y las descripciones y actas esperan a que el propietario las lea. Pero el día que se pueda escribir (descripciones, notas,
    biografías, pies de foto, nombres de colecciones), **todo** texto libre tiene
    que pasar por `ChatLineReviewer` antes de publicarse, y lo que quede en
    `review` no se muestra hasta que alguien lo apruebe. Lo importado (GEDCOM,

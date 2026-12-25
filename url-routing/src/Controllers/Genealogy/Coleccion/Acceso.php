@@ -22,7 +22,7 @@ trait Acceso
      * The tree the request asks for, or the response that refuses it: 400 for
      * a bad id, 404 when missing, and, when the tree is private (or
      * $soloPropietario) and the request isn't the owner's, a 404 for a private
-     * tree or a 401 for the edit page of a public one.
+     * tree or a 401 for the edit page or the GEDCOM of a public one.
      *
      * @param array<string, mixed> $params
      * @return array<string, mixed>|string the colección row, or the response to send instead
@@ -52,9 +52,9 @@ trait Acceso
     /**
      * @param array<string, mixed> $params
      */
-    private function renderAccesible(array $params, string $view, bool $soloPropietario = false): string
+    private function renderAccesible(array $params, string $view): string
     {
-        $coleccion = $this->accesible($params, $soloPropietario);
+        $coleccion = $this->accesible($params);
         if (is_string($coleccion)) {
             return $coleccion;
         }

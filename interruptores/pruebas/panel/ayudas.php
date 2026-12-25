@@ -2,18 +2,7 @@
 
 declare(strict_types=1);
 
-// Lo que comparten las pruebas del panel: comprobar, pedir por HTTP y leer el aviso y el token de la página.
-
-function comprobar(string $nombre, bool $ok, string $detalle = ''): void
-{
-    global $fallos, $pasadas;
-    if ($ok) {
-        $pasadas++;
-        return;
-    }
-    $fallos++;
-    echo "FALLA: $nombre" . ($detalle !== '' ? " ($detalle)" : '') . "\n";
-}
+// Lo que comparten las pruebas del panel: pedir por HTTP, entrar, actuar como una persona y leer el aviso, el token y el estado.
 
 /**
  * Pide una URL y devuelve estado, cuerpo, cookies que el servidor manda y la redirección.
@@ -57,6 +46,45 @@ function pedir(string $url, string $metodo = 'GET', array $cookies = [], array $
         }
     }
     return $respuesta;
+}
+
+/**
+ * Envía el formulario de entrada. La respuesta trae en `cookies` la sesión de quien entró.
+ *
+ * @return array{estado: int, cuerpo: string, cookies: array<string, string>, ubicacion: string}
+ */
+function entrar(string $usuario, string $clave): array
+{
+    global $base;
+    return pedir($base, 'POST', [], ['accion' => 'entrar', 'usuario' => $usuario, 'clave' => $clave]);
+}
+
+/** @param array<string, string> $sesion */
+function verPanel(array $sesion): string
+{
+    global $base;
+    return pedir($base, 'GET', $sesion)['cuerpo'];
+}
+
+/**
+ * Envía una acción con la sesión dada y devuelve el panel que se ve después, con su aviso.
+ *
+ * @param array<string, string> $sesion
+ * @param array<string, string> $campos
+ */
+function actuar(array $sesion, string $csrf, string $accion, array $campos = []): string
+{
+    global $base;
+    pedir($base, 'POST', $sesion, ['accion' => $accion, 'csrf' => $csrf] + $campos);
+    return verPanel($sesion);
+}
+
+/** Lo que quedó guardado de un interruptor en estado.json, o null si nadie lo ha cambiado. */
+function guardado(string $ref): ?bool
+{
+    global $var;
+    $estado = json_decode((string) @file_get_contents($var . '/estado.json'), true) ?: [];
+    return $estado[$ref] ?? null;
 }
 
 /** Aviso que el panel guardó para mostrar en la siguiente página (el texto va escapado). */

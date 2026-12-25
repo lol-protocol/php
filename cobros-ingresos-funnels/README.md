@@ -229,9 +229,10 @@ Todo se lee de variables de entorno (con PHP-FPM, `env[...]` en el pool):
 | Variable | Obligatoria | Para qué |
 |---|---|---|
 | `DB_NAME`, `DB_USER`, `DB_PASSWORD` | sí | La conexión a Postgres. Si falta alguna, la app no arranca y el log de errores nombra todas las que faltan. Pueden salir de `DATABASE_URL` (abajo). |
-| `DATABASE_URL` | no | `postgresql://usuario:clave@host:puerto/base`: la forma en que `vps-setup/` entrega la base. Rellena `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD` que no estén definidas aparte. La clave puede ir con `%40`, `%3A`… (se decodifica). |
+| `DATABASE_URL` | no | `postgresql://usuario:clave@host:puerto/base`: la forma en que `vps-setup/` entrega la base. Rellena `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD` que no estén definidas aparte. La clave puede ir con `%40`, `%3A`… (se decodifica). De los parámetros tras `?` solo se usa `sslmode` (también suelto, como `DB_SSLMODE`); para `verify-full` el certificado raíz va en `PGSSLROOTCERT`. |
 | `APP_ENV_FILE` | no | La ruta de un archivo `.env` (ver «El archivo `.env`»). Si no se define, se busca `.env` en la carpeta del proyecto y en la de arriba. |
 | `DB_HOST`, `DB_PORT` | no (`127.0.0.1`, `5432`) | |
+| `DB_SSLMODE` | no | `sslmode` de libpq (`require`, `verify-full`…); también sale de `?sslmode=` en `DATABASE_URL`. Sin definir, vale `PGSSLMODE` o el `prefer` de libpq. |
 | `DB_PERSISTENT` | no (`1` en la web) | Si la conexión a Postgres se reutiliza entre peticiones (ahorra entre 10 y 20 ms por petición; en CLI nunca es persistente). Poné `0` detrás de un pooler como PgBouncer, o si hay más procesos de PHP-FPM que `max_connections` en Postgres: cada proceso guarda su conexión abierta, así que `pm.max_children` no debería superarlo. |
 | `APP_TIMEZONE` | no (`UTC`) | La zona horaria del negocio, en formato IANA (ej. `America/Argentina/Buenos_Aires`). Define qué día es "hoy" para vencimientos, rangos de fechas y notas de crédito, y se aplica a PHP y a Postgres por igual. |
 | `TASAS_URL` | no (`https://open.er-api.com/v6/latest/USD`) | Solo para `bin/actualizar_tasas.php`: de dónde baja las tasas de cambio (tiene que ser https). Ver «Tasas de cambio». |
@@ -244,7 +245,7 @@ Todo se lee de variables de entorno (con PHP-FPM, `env[...]` en el pool):
 `APP_ENV_FILE`). Reglas, pensadas para que el archivo no pueda hacer daño:
 
 - **Lo que está definido de verdad en el entorno siempre gana** al archivo, y una `DB_*` suelta gana a la `DATABASE_URL`.
-- **Solo se leen estos nombres**: `DATABASE_URL`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_PERSISTENT`, `APP_TIMEZONE`, `TASAS_URL`,
+- **Solo se leen estos nombres**: `DATABASE_URL`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_SSLMODE`, `DB_PERSISTENT`, `APP_TIMEZONE`, `TASAS_URL`,
   `TASAS_FUENTE` y `RESPALDOS_CARPETA`. Un `APP_ENV=dev` escrito en el archivo se ignora: no puede convertir producción en desarrollo.
 - Hay una plantilla: [`.env.ejemplo`](.env.ejemplo) (cópiala a `.env` y cambia los `<<COMPLETAR_...>>`).
 - Formato mínimo: `NOMBRE=valor` por línea, `#` para comentarios, comillas opcionales; sin interpolación ni ejecución de nada.
@@ -482,7 +483,7 @@ nuevos es 18, salvo Puerto Rico, que es 21 según su código civil (migración `
 **Decimales de cada moneda.** `monedas.decimales` guarda los de ISO 4217: 0 para el yen, el
 won, el peso chileno o los francos CFA; 3 para los dinares y el rial omani; 2 para el resto.
 La aplicación hace con ellos lo siguiente: en las monedas **sin decimales** los montos de
-boletas y pagos tienen que ser enteros (`Validacion::montoCabeEnLosDecimales()`; la edición y el
+boletas y pagos tienen que ser enteros (`ValidacionDeMontos::montoCabeEnLosDecimales()`; la edición y el
 alta de un pago piden `step="1"`) y se muestran sin decimales (`dinero_en_moneda()`); un monto viejo
 que traiga centavos se sigue mostrando con ellos. Las monedas de **3 decimales** (dinar kuwaiti,
 bahreiní, jordano, iraquí, libio y tunecino, y el rial omaní) guardan y muestran las milésimas
@@ -845,7 +846,8 @@ src/
                         no alcanza la mayoría de edad del país
   Dominio/ReglasDePago.php,
   Dominio/ReglasDeCliente.php    las reglas del alta de un cliente (campos, país, edad, casilla de
-                        restricciones, género y segmento) como función pura, testeado
+                        restricciones, género y segmento) como función pura, testeado; el porqué de cada
+                        regla, en [`docs/REGLAS-DE-CLIENTE.md`](docs/REGLAS-DE-CLIENTE.md)
   Dominio/ReglasDeBoleta.php     las reglas de negocio de un pago y de una boleta (que el
                         monto no pase del saldo, que la fecha cuadre, los campos
                         del formulario...) como funciones puras que comparten el
@@ -853,9 +855,14 @@ src/
                         con el resultado, testeado sin HTTP ni base; el porqué de cada regla
                         de pago está en [`docs/REGLAS-DE-PAGO.md`](docs/REGLAS-DE-PAGO.md)
   Dominio/Validacion.php         chequeos repetidos entre formularios: campos
-                        obligatorios vacios, largos maximos de los textos,
-                        formato de email, fechas que existen y mensaje de
-                        email duplicado, testeado
+                        obligatorios vacios, ids y mensaje de email duplicado,
+                        testeado
+  Dominio/ValidacionDeMontos.php  si un monto entra en la columna y en los decimales de
+                        su moneda (tope, minimo y fraccion), testeado
+  Dominio/ValidacionDeTextos.php  largos maximos de los textos libres y formato de
+                        email, testeado
+  Dominio/ValidacionDeFechas.php  fechas que existen (Y-m-d) y que no son futuras,
+                        testeado
   Dominio/FechaDeDevolucion.php el día en que se devolvió la plata: devuelve la fecha
                         ya validada o lanza una excepción con el mensaje para
                         la pantalla (entre la nota y hoy), como Dinero::milesimas()
@@ -1077,10 +1084,10 @@ Ese 0,01 está escrito en un solo lugar, `Dinero::UN_CENTAVO` (y `Dinero::cuenta
 compararlo): lo leen el PHP, las consultas SQL y las vistas.
 
 Una **boleta** tiene que ser mayor que `0,01` (`ReglasDeBoleta`, al darla de alta y al editarla): con un centavo o menos
-nacería pagada. En los pagos vale la regla general: el monto mínimo que acepta `Validacion::montoEnRango()` es la unidad menor de la moneda (un
+nacería pagada. En los pagos vale la regla general: el monto mínimo que acepta `ValidacionDeMontos::montoEnRango()` es la unidad menor de la moneda (un
 centavo, o una milésima en las de tres decimales). El HTML de los cuatro formularios de monto
 (alta y edición de boletas y de pagos) sale de `campo_monto()`, que le pone `min`, `max` y `step`
-desde los decimales de la moneda (`MonedaRepository::decimales()`) y `Validacion::MONTO_MAXIMO`. En
+desde los decimales de la moneda (`MonedaRepository::decimales()`) y `ValidacionDeMontos::MONTO_MAXIMO`. En
 el alta de una boleta la moneda depende del cliente que se elige en el mismo formulario, así que
 ahí admite hasta milésimas. El navegador rechaza un monto fuera de rango antes de enviarlo, y el
 servidor lo vuelve a validar con la moneda ya conocida.

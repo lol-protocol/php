@@ -13,6 +13,57 @@
   const { MODOS_COLOR } = enNode ? require('./progresiones.js') : raiz.Progresiones;
   const { acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
+  const FORMAS = [['A', 'A2', 'B', 'A'], ['A', 'B', 'A', 'B2'], ['A', 'B', 'C', 'A'], ['A', 'A2', 'B', 'B2', 'A'], ['A', 'B', 'A2', 'C', 'A']];
+
+  // Las funciones de aquí abajo sacan cada una su parte del azar de la sección, y nuevaSeccion las llama
+  // siempre en el mismo orden: cambiar ese orden hace que una misma semilla suene distinta (ver VERSION).
+
+  /** La tonalidad: la primera, la de la canción ancla; después, modula de a poco. */
+  function elegirTonalidad(az, previa, ancla) {
+    let modo = ancla ? ancla.modo : 'mayor';
+    if (!previa) return { tonica: ancla ? ancla.tonica : 0, modo: modo };
+    const r = az.num();
+    let tonica = previa.tonica;
+    if (r < 0.35) {
+      // misma tónica
+    } else if (r < 0.5) {
+      // relativa
+      if (previa.modo === 'mayor') {
+        tonica = previa.tonica + 9;
+        modo = 'menor';
+      } else {
+        tonica = previa.tonica + 3;
+        modo = 'mayor';
+      }
+    } else if (r < 0.65) tonica = previa.tonica + 7;
+    else if (r < 0.8) tonica = previa.tonica + 5;
+    else if (r < 0.93) tonica = previa.tonica + 2;
+    else tonica = previa.tonica + 1;
+    return { tonica: T.mod(tonica, 12), modo: modo };
+  }
+
+  /** El estilo: el fijo si lo hay; si no, casi siempre el de antes y a veces uno nuevo. */
+  function elegirEstilo(az, fijo, previa) {
+    if (fijo) return fijo;
+    const nombres = Object.keys(ESTILOS);
+    return previa && az.prob(0.6) ? previa.estilo : az.elegir(nombres);
+  }
+
+  /** El tempo de la sección, sin saltos bruscos respecto al de la anterior. */
+  function elegirTempo(az, E, ancla, previa, tempoFactor) {
+    const bpmBase = ancla ? ancla.bpm : 96;
+    let bpm = acotar(bpmBase * E.tempo * az.entre(0.94, 1.06), 56, 150);
+    if (previa) bpm = previa.bpm + (bpm - previa.bpm) * 0.5;
+    return bpm * tempoFactor;
+  }
+
+  /** Los pulsos del compás: los de la canción ancla, y a veces cambia a ternario o a cuaternario. */
+  function elegirCompas(az, ancla, previa, cambiosCompas) {
+    let pulsosCompas = ancla && ancla.pulsosCompas === 3 ? 3 : 4;
+    if (previa && az.prob(cambiosCompas)) pulsosCompas = previa.pulsosCompas === 3 ? 4 : 3;
+    return pulsosCompas;
+  }
+
   /** Métodos que generador.js añade al prototipo de Generador. */
   const metodos = {
     nuevaSeccion: function () {
@@ -22,47 +73,11 @@
 
       // ¿De qué canción se ancla? (su modo, compás y tempo guían la sección)
       const ancla = this.canciones.length ? this.elegirCancion(previa && previa.ancla) : null;
-
-      // tonalidad: la primera, la de la canción; después, modula de a poco
-      let tonica;
-      let modo = ancla ? ancla.modo : 'mayor';
-      if (!previa) {
-        tonica = ancla ? ancla.tonica : 0;
-      } else {
-        const r = az.num();
-        tonica = previa.tonica;
-        if (r < 0.35) {
-          // misma tónica
-        } else if (r < 0.5) {
-          // relativa
-          if (previa.modo === 'mayor') {
-            tonica = previa.tonica + 9;
-            modo = 'menor';
-          } else {
-            tonica = previa.tonica + 3;
-            modo = 'mayor';
-          }
-        } else if (r < 0.65) tonica = previa.tonica + 7;
-        else if (r < 0.8) tonica = previa.tonica + 5;
-        else if (r < 0.93) tonica = previa.tonica + 2;
-        else tonica = previa.tonica + 1;
-        tonica = T.mod(tonica, 12);
-      }
-
-      let estilo = this.estiloFijo;
-      if (!estilo) {
-        const nombres = Object.keys(ESTILOS);
-        estilo = previa && az.prob(0.6) ? previa.estilo : az.elegir(nombres);
-      }
+      const { tonica, modo } = elegirTonalidad(az, previa, ancla);
+      const estilo = elegirEstilo(az, this.estiloFijo, previa);
       const E = ESTILOS[estilo] || ESTILOS.ambiente;
-
-      const bpmBase = ancla ? ancla.bpm : 96;
-      let bpm = acotar(bpmBase * E.tempo * az.entre(0.94, 1.06), 56, 150);
-      if (previa) bpm = previa.bpm + (bpm - previa.bpm) * 0.5; // sin saltos bruscos
-      bpm *= this.tempoFactor;
-
-      let pulsosCompas = ancla && ancla.pulsosCompas === 3 ? 3 : 4;
-      if (previa && az.prob(this.cambiosCompas)) pulsosCompas = previa.pulsosCompas === 3 ? 4 : 3;
+      const bpm = elegirTempo(az, E, ancla, previa, this.tempoFactor);
+      const pulsosCompas = elegirCompas(az, ancla, previa, this.cambiosCompas);
 
       // color modal para las frases libres, y contramelodía
       const modoColor = this.colorModal > 0 && az.prob(this.colorModal) ? az.elegir(MODOS_COLOR[modo] || MODOS_COLOR.mayor) : null;
@@ -93,7 +108,7 @@
         septimas: E.septimas,
         dominante7: !!E.dominante7,
         swing: E.swing || 0,
-        forma: az.elegir([['A', 'A2', 'B', 'A'], ['A', 'B', 'A', 'B2'], ['A', 'B', 'C', 'A'], ['A', 'A2', 'B', 'B2', 'A'], ['A', 'B', 'A2', 'C', 'A']]),
+        forma: az.elegir(FORMAS).slice(),
         materiales: {},
         paso: 0,
         siguienteFrase: null,

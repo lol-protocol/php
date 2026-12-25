@@ -11,12 +11,13 @@
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use PhoneDirectory\Cli\CommandLine;
 use PhoneDirectory\Parser\ParityCorpus;
 
 $path = __DIR__ . '/../tests/fixtures/parser-paridad.json';
 $text = ParityCorpus::encode(ParityCorpus::build());
 
-if (in_array('--comprobar', $argv, true)) {
+if (in_array('--comprobar', CommandLine::arguments(), true)) {
     if (@file_get_contents($path) === $text) {
         echo "El corpus de paridad está al día.\n";
         exit(0);

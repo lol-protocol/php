@@ -14,8 +14,8 @@ use App\Support\Privacidad\VistasDeSucesos;
 use App\Support\Seguridad\AccessPolicy;
 
 /**
- * What a request may see about people who may still be alive, or who belong
- * only to private collections.
+ * What a request may see about people who may still be alive, or who are in no
+ * public collection.
  *
  * A persona is presumed alive when she has no 'defuncion' event of her own and
  * her birth is less than ANIOS_VIVA years old; personas.viva overrides that
@@ -49,7 +49,7 @@ final class Privacidad
     /** What a living persona's name reads as. */
     public const NOMBRE_OCULTO = 'Persona viva';
 
-    /** What the name of any other hidden persona reads as: only in private collections, died recently, with no dates, withdrawn or excluded. */
+    /** What the name of any other hidden persona reads as: in no public collection, died recently, with no dates, withdrawn or excluded. */
     public const NOMBRE_PRIVADO = 'Persona privada';
 
     /** The role of the persona an event is about: the one who is born or who dies, not a parent, a witness or a declarant. */

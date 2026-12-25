@@ -6,18 +6,20 @@ namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
 use App\Controllers\Genealogy\Coleccion\Acceso;
+use App\Controllers\Genealogy\Coleccion\Visibilidad;
 use App\Support\Dominio\GedcomExporter;
 
 /**
  * Coleccion (family tree) — 7-digit id. A public tree is open to anyone; a
  * private one (publica = false) is for the owner only and answers 404 to
  * everyone else, so it cannot be told apart from an id that doesn't exist. The
- * edit page is owner-only too; on a public tree, which is known to exist, it
- * asks for the token instead.
+ * edit page and the GEDCOM are owner-only too; on a public tree, which is known
+ * to exist, they ask for the token instead.
  */
 class ColeccionController extends BaseController
 {
     use Acceso;
+    use Visibilidad;
 
     /**
      * @param array<string, mixed> $params
@@ -36,21 +38,14 @@ class ColeccionController extends BaseController
     }
 
     /**
-     * @param array<string, mixed> $params
-     */
-    public function editar(array $params = []): string
-    {
-        return $this->renderAccesible($params, 'genealogy/coleccion/editar', soloPropietario: true);
-    }
-
-    /**
-     * Downloads the tree as GEDCOM 5.5.1.
+     * Downloads the tree as GEDCOM 5.5.1. Only the owner: a file with the whole tree is what makes copying it easy
+     * (option D of EVALUACION-DE-IMPACTO.md).
      *
      * @param array<string, mixed> $params
      */
     public function exportar(array $params = []): string
     {
-        $coleccion = $this->accesible($params);
+        $coleccion = $this->accesible($params, soloPropietario: true);
         if (is_string($coleccion)) {
             return $coleccion;
         }
@@ -59,8 +54,6 @@ class ColeccionController extends BaseController
         $gedcom = (new GedcomExporter())->export($this->repo()->personasParaExportar($id), $coleccion['nombre']);
 
         header('Content-Type: text/vnd.familysearch.gedcom; charset=UTF-8');
-        // A file for whoever asked for it, not a page for a search engine.
-        header('X-Robots-Tag: noindex');
         header("Content-Disposition: attachment; filename=\"coleccion-{$id}.ged\"");
 
         return $gedcom;

@@ -15,7 +15,7 @@ final class BuscadorDePasajes {
     static final double PESO_COBERTURA = 12.0;
     /** El de chino y japonés (ver BuscadorDePasajes.php). */
     static final double PESO_COBERTURA_CJK = 4.0;
-    /** Peso de la proximidad entre las palabras de la pregunta (ver Indice.reordenarPorProximidad); se apaga en chino y japonés. */
+    /** Peso de la proximidad entre las palabras de la pregunta (ver Reordenador.porProximidad); se apaga en chino y japonés. */
     static final double PESO_PROXIMIDAD = 3.0;
     /** Cuántos de los mejores resultados se reordenan por cobertura. */
     private static final int CANDIDATOS = 30;
@@ -102,7 +102,8 @@ final class BuscadorDePasajes {
 
     /** Los candidatos reordenados por cobertura y después por proximidad. */
     private List<Indice.Resultado> reordenar(Indice en, List<Indice.Resultado> candidatos, List<List<String>> ideas) {
-        return en.reordenarPorProximidad(en.reordenarPorCobertura(candidatos, ideas, pesoCobertura), ideas, pesoProximidad);
+        Reordenador reordenador = new Reordenador(en);
+        return reordenador.porProximidad(reordenador.porCobertura(candidatos, ideas, pesoCobertura), ideas, pesoProximidad);
     }
 
     /** Los capítulos de unos pasajes, del mejor al peor, cada uno con el puntaje de su mejor pasaje. */

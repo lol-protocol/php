@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\App\Integration;
 
+use App\Repositories\Genealogy\SitemapRepository;
+use App\Support\Privacidad;
+
 /** Pedidos de retiro de extremo a extremo: el filtro marca el texto sin bloquearlo, lo oculto no se puede denunciar, y el propietario resuelve cada paso. */
 final class RetiroResolucionTest extends PruebaDeRetiro
 {
@@ -85,11 +88,12 @@ final class RetiroResolucionTest extends PruebaDeRetiro
         $this->assertStringNotContainsString('Acta', $body);
         $this->assertSame(410, $this->pedir('/81372002/1/')[0], 'its actions too');
         $this->assertSame(200, $this->pedir('/81372002/', secreto: self::TOKEN)[0], 'the owner still sees it');
-        $this->assertStringNotContainsString('/81372002/', $this->pedir('/sitemap/8/1.xml')[1], 'out of the sitemap');
+        $enElSitemap = fn(): array => (new SitemapRepository($this->db(), Privacidad::publica()))->claves('8', 1);
+        $this->assertNotContains('81372002', $enElSitemap(), 'out of what a sitemap may list');
 
         $this->assertSame(303, $decidir('rechazar', 'El acta es pública.'));
         $this->assertSame(200, $this->pedir('/81372002/')[0], 'rejected: shown again');
-        $this->assertStringContainsString('/81372002/', $this->pedir('/sitemap/8/1.xml')[1]);
+        $this->assertContains('81372002', $enElSitemap());
 
         $this->assertSame(303, $decidir('retirar'));
         $this->assertSame(410, $this->pedir('/81372002/')[0]);

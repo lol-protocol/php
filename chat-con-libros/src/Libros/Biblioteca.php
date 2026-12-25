@@ -10,7 +10,7 @@ use ChatLibros\Rutas;
 use ChatLibros\Texto\Sinonimos;
 
 /**
- * Los libros que se pueden elegir: los .txt y .epub de datos/estaticos/ejemplos/ y datos/dinamicos/mis-libros/, y cada subcarpeta
+ * Los libros que se pueden elegir: los .txt, .epub, .docx y .pdf de datos/estaticos/ejemplos/ y datos/dinamicos/mis-libros/, y cada subcarpeta
  * de ellas que tenga libros, que se consulta como una colección (la obra de un autor, una saga…).
  *
  * El id de un libro es su ruta relativa a la raíz del proyecto («datos/estaticos/ejemplos/muestra.txt»,
@@ -82,7 +82,7 @@ final class Biblioteca
     }
 
     /**
-     * Un archivo (.txt o .epub) o una carpeta con libros, que se junta en una colección. Un libro de
+     * Un archivo (.txt, .epub, .docx o .pdf) o una carpeta con libros, que se junta en una colección. Un libro de
      * la carpeta sin texto se salta; si no queda ninguno, el resultado trae cero pasajes. Uno que no se puede leer
      * también se salta, para no perder los demás.
      *
@@ -125,7 +125,7 @@ final class Biblioteca
     }
 
     /**
-     * El conversador de un .txt, un .epub o una carpeta de libros: con su libro, sus sinónimos (los del idioma y los
+     * El conversador de un .txt, un .epub, un .docx, un .pdf o una carpeta de libros: con su libro, sus sinónimos (los del idioma y los
      * suyos) y su tabla de modernización, si la tiene. Es lo que armaban a mano la terminal, la web, los scripts de
      * bin/ y las pruebas.
      *

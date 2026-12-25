@@ -462,7 +462,7 @@
 
 | # | নক্ষত্র | গাছ | বৈজ্ঞানিক নাম | বৈশিষ্ট্য |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | দ্রুততা, উদ্যোগ, আরোগ্য |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | দ্রুততা, উদ্যোগ, আরোগ্য |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | সহনশীলতা, অনুরাগ, রূপান্তর |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | তীক্ষ্ণতা, আগুন, বিশুদ্ধতা |
 | 4 | Rohini | Jamun | *Syzygium cumini* | সৌন্দর্য, উর্বরতা, প্রাচুর্য |
@@ -474,7 +474,7 @@
 | 10 | Magha | Baniano | *Ficus benghalensis* | বংশ, কর্তৃত্ব, আভিজাত্য |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | আনন্দ-উপভোগ, সৃজনশীলতা, বিশ্রাম |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | বন্ধুত্ব, বদান্যতা, সহায়তা |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | দক্ষতা, বুদ্ধিমত্তা, আরোগ্য |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | দক্ষতা, বুদ্ধিমত্তা, আরোগ্য |
 | 14 | Chitra | Bel | *Aegle marmelos* | সৌন্দর্য, সৃষ্টি, দীপ্তি |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | স্বাধীনচেতা, নমনীয়তা, বাণিজ্য |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | দৃঢ়সংকল্প, উচ্চাকাঙ্ক্ষা, অধ্যবসায় |

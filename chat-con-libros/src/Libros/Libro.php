@@ -27,9 +27,6 @@ use ChatLibros\Texto\Normalizador;
  */
 final class Libro
 {
-    /** @deprecated desde 2026-11: el valor por defecto sale de mensaje.sin-autor del perfil del idioma del libro. */
-    public const AUTOR_POR_DEFECTO = 'autor desconocido';
-
     /**
      * @param list<Pasaje> $pasajes
      * @param list<string> $obras los títulos de los libros que reúne, si es una colección (vacío en un libro suelto)
@@ -137,16 +134,29 @@ final class Libro
         return $nombre === '' ? $porDefecto : Mayusculas::inicial($nombre);
     }
 
-    /** Un .epub se lee con Epub; todo lo demás, como texto plano, salvo lo que se ve que no lo es (un PDF, un Word…). */
-    public static function desdeArchivo(string $ruta): self
+    /** @throws \RuntimeException si por sus primeros bytes se ve que el archivo no es texto (un PDF con otra extensión, un Word antiguo…) */
+    public static function exigirTexto(string $ruta): void
     {
-        if (preg_match('/\.epub$/i', $ruta)) {
-            return Epub::desdeArchivo($ruta);
-        }
         $formato = is_file($ruta) ? Codificacion::formatoAjeno((string) @file_get_contents($ruta, false, null, 0, 8)) : null;
         if ($formato !== null) {
-            throw new \RuntimeException(basename($ruta) . " no es un libro en texto: es $formato. Guárdalo como texto (.txt) o como EPUB.");
+            throw new \RuntimeException(basename($ruta) . " no es un libro en texto: es $formato. Guárdalo como texto (.txt), EPUB o Word (.docx); si es un PDF, ponle la extensión .pdf.");
         }
+    }
+
+    /** Un .epub se lee con Epub, un .docx con Docx y un .pdf con Pdf; todo lo demás, como texto plano, salvo lo que se ve que no lo es (un RTF…). */
+    public static function desdeArchivo(string $ruta): self
+    {
+        return match (strtolower(pathinfo($ruta, PATHINFO_EXTENSION))) {
+            'epub' => Epub::desdeArchivo($ruta),
+            'docx' => Docx::desdeArchivo($ruta),
+            'pdf' => Pdf::desdeArchivo($ruta),
+            default => self::desdeArchivoDeTexto($ruta),
+        };
+    }
+
+    private static function desdeArchivoDeTexto(string $ruta): self
+    {
+        self::exigirTexto($ruta);
         return self::desdeTexto(Normalizador::leer($ruta) ?? throw new \RuntimeException("No se pudo leer el libro: $ruta"));
     }
 

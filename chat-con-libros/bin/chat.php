@@ -7,6 +7,8 @@ declare(strict_types=1);
  *   php bin/chat.php                          # usa datos/estaticos/ejemplos/muestra.txt, sin IA
  *   php bin/chat.php ruta/al/libro.txt        # cualquier .txt con el formato del README
  *   php bin/chat.php ruta/al/libro.epub       # un EPUB
+ *   php bin/chat.php ruta/al/libro.docx       # un Word
+ *   php bin/chat.php ruta/al/libro.pdf        # un PDF (necesita el programa pdftotext)
  *   php bin/chat.php datos/dinamicos/mis-libros/Un-autor      # una carpeta con varios libros: se consulta como uno solo
  *   php bin/chat.php --ia ruta/al/libro.txt   # además redacta con Claude (ver README: modo con IA)
  *   php bin/chat.php --ayuda                  # todas las opciones
@@ -31,7 +33,7 @@ use ChatLibros\Texto\Normalizador;
 function uso(): string
 {
     return <<<'TXT'
-Uso: php bin/chat.php [opciones] [libro.txt | libro.epub | carpeta]
+Uso: php bin/chat.php [opciones] [libro.txt | libro.epub | libro.docx | libro.pdf | carpeta]
 
 Sin argumento usa datos/estaticos/ejemplos/muestra.txt. Una carpeta con varios libros se consulta como uno solo.
 
@@ -84,7 +86,7 @@ if ($usarIa && ($motivo = GeneradorClaude::motivoNoDisponible()) !== null) {
     Consola::fallar("No se puede usar --ia. $motivo");
 }
 
-// Un .txt, un .epub o una carpeta con libros (se consulta como una colección), con los sinónimos del idioma y
+// Un .txt, un .epub, un .docx, un .pdf o una carpeta con libros (se consulta como una colección), con los sinónimos del idioma y
 // los suyos («<libro>.sinonimos.tsv» o «sinonimos.tsv» en la carpeta) y su modernización, si la tiene.
 $conversador = Consola::intentar(static fn (): Conversador => Biblioteca::conversadorDeRuta(
     Rutas::raiz(),

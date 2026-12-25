@@ -4,12 +4,14 @@ import zodiaco
 from generar_constantes import TERMINOS_DE_ARBOLES
 from generar_exportar import publicos
 from generar_validar_base import (
-    _errores_de_cobertura, _errores_de_estructura, _errores_de_ficha, _errores_de_glosario, _errores_de_sobrantes, _errores_de_terminos,
-    _errores_de_traducciones, _fecha_valida, _revisar,
+    _errores_de_campos, _errores_de_cobertura, _errores_de_estructura, _errores_de_ficha, _errores_de_glosario, _errores_de_ids,
+    _errores_de_sobrantes, _errores_de_terminos, _errores_de_traducciones, _fecha_valida, _revisar,
 )
 
 _ESTRUCTURA = {"terminos": dict, "rasgos": dict, "arboles": dict, "calendario_celta": dict, "horoscopo": list, "nakshatras": list}
 _DIA_SIN_ARBOL = (12, 23)
+_CAMPOS_DE_MES = ("id", "arbol", "ogham", "desde", "hasta", "rasgos")
+_CAMPOS_DE_NAKSHATRA = ("numero", "id", "nombre", "arbol", "cientifico", "variable", "rasgos")
 
 
 def _errores_de_los_arboles(arb, esp):
@@ -19,6 +21,7 @@ def _errores_de_los_arboles(arb, esp):
         if clave in esp["cualidades"]:
             errores.append(f"arboles/rasgos/{clave}: ya está en el glosario de espiritus.json (úsalo desde ahí)")
     for clave, a in arb["arboles"].items():
+        errores += _errores_de_campos(f"arboles/arboles/{clave}", a, ("cientifico", "nombres"))
         if not re.fullmatch(r"[a-z_]+", clave) or not str(a.get("cientifico", "")).strip():
             errores.append(f"arboles/arboles/{clave}: id (minúsculas) o nombre científico no válidos")
         errores += _errores_de_traducciones(f"arboles/arboles/{clave}/nombres", a.get("nombres", {}))
@@ -27,14 +30,18 @@ def _errores_de_los_arboles(arb, esp):
 
 def _errores_del_calendario_celta(arb, errores_de_entrada):
     """Problemas de los 13 meses celtas: sus árboles, sus fechas, que cubran el año sin huecos ni solapes y duren 28 días."""
-    errores, rangos = [], []
+    rangos = []
     celta = arb["calendario_celta"]
     meses = celta.get("meses", [])
+    errores = (_errores_de_campos("arboles/calendario_celta", celta, ("meses", "dia_sin_arbol"))
+               + _errores_de_ids("arboles/calendario_celta", meses))
     if len(meses) != 13 or celta.get("dia_sin_arbol") != list(_DIA_SIN_ARBOL):
         errores.append("arboles/calendario_celta: tienen que ser 13 meses y el día sin árbol, el 23/12")
     for m in meses:
         donde = f"arboles/calendario_celta/{m.get('id')}"
-        errores += errores_de_entrada(donde, m)
+        errores += _errores_de_campos(donde, m, _CAMPOS_DE_MES) + errores_de_entrada(donde, m)
+        if not str(m.get("ogham", "")).strip():
+            errores.append(f"{donde}: ogham vacío")
         desde, hasta = m.get("desde"), m.get("hasta")
         if not _fecha_valida(desde) or not _fecha_valida(hasta):
             errores.append(f"{donde}: desde o hasta no son fechas [mes, día] válidas")
@@ -53,7 +60,7 @@ def _errores_del_horoscopo(arb, errores_de_entrada):
         errores.append("arboles/horoscopo: tienen que ser 21 árboles distintos")
     for h in horoscopo:
         donde = f"arboles/horoscopo/{h.get('arbol')}"
-        errores += errores_de_entrada(donde, h)
+        errores += _errores_de_campos(donde, h, ("arbol", "tramos", "rasgos")) + errores_de_entrada(donde, h)
         for tramo in h.get("tramos", []):
             if len(tramo) != 2 or not all(_fecha_valida(p) for p in tramo):
                 errores.append(f"{donde}: tramo no válido {tramo}")
@@ -64,12 +71,13 @@ def _errores_del_horoscopo(arb, errores_de_entrada):
 
 def _errores_de_nakshatras(arb, errores_de_rasgos):
     """Problemas de las 27 mansiones lunares: numeración, nombres, árbol, nombre científico, `variable` y rasgos."""
-    errores = []
     naks = arb["nakshatras"]
-    if [n.get("numero") for n in naks] != list(range(1, 28)) or len({n.get("id") for n in naks}) != 27:
-        errores.append("arboles/nakshatras: tienen que ser 27, numerados del 1 al 27 en orden, con ids distintos")
+    errores = _errores_de_ids("arboles/nakshatras", naks)
+    if [n.get("numero") for n in naks] != list(range(1, 28)):
+        errores.append("arboles/nakshatras: tienen que ser 27, numerados del 1 al 27 en orden")
     for n in naks:
         donde = f"arboles/nakshatras/{n.get('numero')}"
+        errores += _errores_de_campos(donde, n, _CAMPOS_DE_NAKSHATRA)
         if not all(str(n.get(c, "")).strip() for c in ("nombre", "arbol", "cientifico")) or not isinstance(n.get("variable"), bool):
             errores.append(f"{donde}: nombre, arbol y cientifico no vacíos, y variable true o false")
         errores += errores_de_rasgos(donde, n)

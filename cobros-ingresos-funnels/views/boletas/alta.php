@@ -3,7 +3,7 @@
 use App\Http\Csrf;
 use App\Http\EnvioUnico;
 use App\Repositories\Clientes\ClienteRepository;
-use App\Dominio\Validacion;
+use App\Dominio\ValidacionDeTextos;
 
 /** @var array $clientes */
 /** @var bool $clientesTruncados */
@@ -33,7 +33,7 @@ $vencimientoDefault = date('Y-m-d', strtotime('+30 days'));
         <?php endif; ?>
 
         <label for="concepto">Concepto</label>
-        <input type="text" name="concepto" id="concepto" required maxlength="<?= Validacion::MAX_CONCEPTO ?>" value="<?= e($valores['concepto'] ?? '') ?>" placeholder="Ej: Suscripción mensual">
+        <input type="text" name="concepto" id="concepto" required maxlength="<?= ValidacionDeTextos::MAX_CONCEPTO ?>" value="<?= e($valores['concepto'] ?? '') ?>" placeholder="Ej: Suscripción mensual">
 
         <label for="monto">Monto (en la moneda del país del cliente)</label>
         <?= campo_monto($valores['monto'] ?? '', null, \App\Dominio\Dinero::UN_CENTAVO) ?>

@@ -72,4 +72,13 @@ class PersonNameTitlesTest extends TestCase
 
         $this->assertSame('Mrs.', $name->toArray()['title']);
     }
+
+    public function testAWidowPhraseWithNoNameAfterItIsStillTheTitle(): void
+    {
+        $name = new PersonName('GARCÍA, Vda. de');
+
+        $this->assertSame('Vda. de', $name->getTitle());
+        $this->assertSame([], $name->getFirstNames());
+        $this->assertSame('', $name->getFirstName());
+    }
 }

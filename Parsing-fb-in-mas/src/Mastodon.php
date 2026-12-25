@@ -17,7 +17,7 @@ final class Mastodon extends Analizador
 
     public function reconoce(array $d): bool
     {
-        return preg_match(self::TITULO, $d['meta']['og:title'] ?? ($d['titulo'] ?? '')) === 1;
+        return preg_match(self::TITULO, self::titulo($d) ?? '') === 1;
     }
 
     protected function extraer(array $d, ?string $url): array

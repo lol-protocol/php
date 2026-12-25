@@ -16,6 +16,22 @@ final class StreetFallback {
         "(?:apt|apartment|unit|flat|suite|ste|bldg|building)\\.?\\s*#?\\d{1,5}[a-z]?"
             + "(?:\\s+[\\p{L}\\d#][\\p{L}\\p{M}\\d'’.\\-#]*)*", FLAGS);
 
+    // Rural mail ("RR 2", "R.F.D. 3, Box 14", "General Delivery") and "R." (rua) with a house number: as in PHP.
+    private static final Pattern RURAL = Pattern.compile(
+        "(?:r\\.?\\s?r\\.?|r\\.?\\s?f\\.?\\s?d\\.?|rural\\s+route)\\s*#?\\d{1,3}(?:,?\\s+box\\s+\\d{1,5}[a-z]?)?"
+            + "|general\\s+delivery", FLAGS);
+    private static final Pattern RUA = Pattern.compile(
+        "r\\.\\s+" + WORD + "(?:\\s+" + WORD + ")*,?\\s+\\d{1,5}[a-z]?(?:\\s*(?:,|[-–]\\s).*)?", FLAGS);
+
+    /** A whole line that is an address in {@code language} by its own shape, though it has no street word. */
+    static String wholeAddress(String line, String language) {
+        return switch (language) {
+            case "en" -> matching(RURAL, line);
+            case "pt" -> matching(RUA, line);
+            default -> null;
+        };
+    }
+
     static String numberFirst(String line) {
         return matching(NUMBER_FIRST, line);
     }

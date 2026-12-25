@@ -462,7 +462,7 @@ I vedisk astrologi har hver af de 27 månehuse (nakshatras) sit eget træ. Det a
 
 | # | Nakshatra | Træ | Videnskabeligt navn | Træk |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | Hurtighed, initiativ, helbredelse |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | Hurtighed, initiativ, helbredelse |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | Udholdenhed i modgang, passion, forvandling |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | Skarphed, ild, renhed |
 | 4 | Rohini | Jamun | *Syzygium cumini* | Skønhed, frugtbarhed, overflod |
@@ -474,7 +474,7 @@ I vedisk astrologi har hver af de 27 månehuse (nakshatras) sit eget træ. Det a
 | 10 | Magha | Baniano | *Ficus benghalensis* | Slægt, autoritet, ædelhed |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Nydelse, kreativitet, hvile |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Venskab, generøsitet, støtte |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | Færdighed, vid, helbredelse |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Færdighed, vid, helbredelse |
 | 14 | Chitra | Bel | *Aegle marmelos* | Skønhed, skabelse, glans |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Uafhængighed, fleksibilitet, handel |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Besluttsomhed, ambition, udholdenhed |

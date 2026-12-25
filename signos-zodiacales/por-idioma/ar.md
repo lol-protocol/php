@@ -464,7 +464,7 @@
 
 | # | ناكشاترا | الشجرة | الاسم العلمي | السمات |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | سرعة، مبادرة، شفاء |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | سرعة، مبادرة، شفاء |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | صمود، شغف، تحوّل |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | حدة الذهن، نار، نقاء |
 | 4 | Rohini | Jamun | *Syzygium cumini* | جمال، خصوبة، وفرة |
@@ -476,7 +476,7 @@
 | 10 | Magha | Baniano | *Ficus benghalensis* | نسب، سلطة، نبل |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | متعة، إبداع، راحة |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | صداقة، كرم، دعم |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | مهارة، ذكاء حاد، شفاء |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | مهارة، ذكاء حاد، شفاء |
 | 14 | Chitra | Bel | *Aegle marmelos* | جمال، خلق، بريق |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | استقلال، مرونة، تجارة |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | عزم، طموح، مثابرة |
