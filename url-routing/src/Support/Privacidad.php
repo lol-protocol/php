@@ -8,6 +8,7 @@ use App\Support\Privacidad\Causas;
 use App\Support\Privacidad\Eventos;
 use App\Support\Privacidad\Ocultas;
 use App\Support\Privacidad\SinFechas;
+use App\Support\Privacidad\Textos;
 use App\Support\Privacidad\Vistas;
 use App\Support\Privacidad\VistasDeSucesos;
 use App\Support\Seguridad\AccessPolicy;
@@ -34,6 +35,7 @@ final class Privacidad
     use Causas;
     use Ocultas;
     use SinFechas;
+    use Textos;
     use Vistas;
     use VistasDeSucesos;
     use Eventos;

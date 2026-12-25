@@ -364,3 +364,9 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 
 - 📅 `Privacidad::sqlFecha()`: un visitante lee solo el año de cualquier fecha, en las páginas, el GEDCOM y los datos para buscadores.
 - 🫥 `Privacidad::sqlSinFechas()`: quien no tiene fechas se oculta, salvo que un suceso de hace 110 años o más, suyo o de un descendiente, pruebe que es antiguo. Cambia lo que se hacía antes, por decisión de la persona a cargo.
+
+## 📜 Los textos que nadie ha revisado no se muestran
+
+- 📜 Un visitante no ve un registro, ni la descripción de un suceso, una colección o un apellido, hasta que el propietario lo publique en `/0/5/`. Un texto que cambia vuelve a la cola.
+- 🗃️ Migración 022 (`revisado_en` y `revisado_publico` en cuatro tablas). ⚠️ **Al aplicarla se oculta todo lo que ya había.**
+- 🧬 `Privacidad::sqlTexto()` quita el texto en la consulta, así que tampoco se adivina buscándolo.

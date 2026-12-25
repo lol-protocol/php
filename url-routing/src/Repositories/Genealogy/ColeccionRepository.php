@@ -17,10 +17,10 @@ final class ColeccionRepository extends Repository
     public function find(int $id): ?array
     {
         $row = $this->db->fetchOne(
-            'SELECT c.id, c.nombre, c.descripcion, c.usuario_id, c.publica, u.nombre AS autor,
+            "SELECT c.id, c.nombre, {$this->privacidad->sqlTexto('c', 'descripcion')} AS descripcion, c.usuario_id, c.publica, u.nombre AS autor,
                     (SELECT COUNT(*) FROM coleccion_personas cp WHERE cp.coleccion_id = c.id) AS total_personas
                FROM colecciones c JOIN usuarios u ON u.id = c.usuario_id
-              WHERE c.id = ?',
+              WHERE c.id = ?",
             [$id]
         );
 

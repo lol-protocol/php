@@ -15,6 +15,7 @@ La lógica está en [`src/Support/Seguridad/AccessPolicy.php`](../src/Support/Se
 | Búsqueda de colecciones (`/b/7/`) | las privadas no aparecen, ni buscándolas por su nombre exacto |
 | Marca de «vive / falleció» de una persona: `/{id de persona}/5/` | **401** (el navegador pide la clave); **404** si no hay `OWNER_TOKEN`. Guardar exige además el token CSRF del formulario |
 | Pedidos de retiro: `/0/3/` | **401**, como el resto del área de cuenta. Decidir exige además el token CSRF |
+| Textos por revisar: `/0/5/` | Igual que la anterior |
 | Página retirada (ver «Pedidos de retiro»): `/{id}/` y todas sus acciones | **410** «Página retirada». El propietario la sigue viendo |
 
 **Por qué 404 y no 401 o 403.** Los ids son URLs públicas y casi secuenciales: un 401 o un 403 confirmaría cuáles existen. Es lo que la sección «Recursos privados» de `README_URLS.md` ya prometía y el código no cumplía. Lo único que responde 401 es lo que se sabe que existe: el área de cuenta, la edición de una colección pública y la marca de vida de una persona (las personas son públicas, así que pedir la clave no confirma nada). El área de cuenta es además el punto de entrada del propietario.
@@ -39,7 +40,14 @@ Una fecha de nacimiento a exactamente 110 años ya cuenta como antigua.
 
 Para que un antepasado sin fechas se vea, basta anotar un nacimiento, un matrimonio o una defunción antiguos, suyos o de un descendiente. La marca «Falleció» no basta, porque no dice cuándo.
 
-**Un visitante solo ve el año de una fecha** (`Privacidad::sqlFecha()`): en las fichas, las listas, los sucesos, los registros, los miembros de una organización, el GEDCOM y los datos para buscadores. Las listas siguen en el orden de la fecha completa. Los **textos** (el título de un registro, la descripción de un suceso) todavía no se filtran: uno que lleve una fecha escrita la muestra.
+**Un visitante solo ve el año de una fecha** (`Privacidad::sqlFecha()`): en las fichas, las listas, los sucesos, los registros, los miembros de una organización, el GEDCOM y los datos para buscadores. Las listas siguen en el orden de la fecha completa.
+
+**Un visitante no lee un texto que nadie ha revisado** (`Privacidad::sqlTexto()` y `sqlRevisado()`, migración `022_textos_revisados.sql`). Un registro sin revisar no existe para él: su título y su fuente suelen nombrar a alguien. De un suceso, una colección o un apellido ve lo demás, sin la descripción (ni el origen del apellido), y no la encuentra buscando.
+
+- El propietario los lee y decide en **`/0/5/`** («Textos por revisar»): publicar, no publicar o dejarlo para después. Puede publicar de una vez los que dejó sin marcar en la página, y volver atrás una decisión.
+- **Un texto que cambia vuelve a esperar.** Se compara la revisión con `actualizado_en`, así que quien cambia una fila a mano o en una importación tiene que poner esa fecha (migración 010). Si no la pone, el texto nuevo se ve sin que nadie lo haya leído.
+- **Al aplicar la migración, todo lo que ya había queda sin revisar**, y por tanto oculto.
+- **No cubre** el nombre de una colección, de una organización ni de un lugar, el tipo de un registro, ni el rol de un participante o de un miembro: son textos libres que se siguen mostrando.
 
 **Quien murió hace menos de 50 años tampoco se muestra** (`Privacidad::ANIOS_DEFUNCION`, decidido por la persona a cargo el 24 de diciembre de 2026; la ley no fija un número: ver [`EVALUACION-DE-IMPACTO.md`](../../EVALUACION-DE-IMPACTO.md)). Se oculta en los mismos lugares, con el nombre «Persona privada». Cincuenta años exactos ya cuentan como antiguos.
 
@@ -292,7 +300,7 @@ php bin/persona.php entrega 6128473105                            # un enlace y 
 Esto hace privados los **objetos** que ya se presentaban como privados, oculta a las personas que podrían estar vivas, a las que murieron hace menos de 50 años, a las que no tienen fechas y a las que solo figuran en colecciones privadas. No es una garantía de privacidad de los datos de todas las personas. Antes de afirmar en público algo sobre cuidado de datos, hay que tener presente:
 
 - **El catálogo de personas es compartido.** Una persona puede estar en varias colecciones, de varios usuarios. Basta que una sea pública para que cualquiera la vea, y esa persona se ve en todas las páginas aunque también esté en un borrador privado. Quien guarda una persona en su colección privada no puede impedir que otra colección pública la incluya. Una persona que no está en ninguna colección también se ve.
-- **La protección de personas vivas es una deducción, no una certeza.** Cubre a quien tiene fecha de nacimiento reciente y ninguna defunción, o la marca `viva`. No cubre a quien nació hace más de 110 años y vive, ni a quien tiene una fecha antigua por error. Tampoco cubre texto libre: si alguien escribe el nombre de una persona viva en la descripción de un suceso que no la tiene como participante, o en el título de un registro sin sucesos, se verá.
+- **La protección de personas vivas es una deducción, no una certeza.** Cubre a quien tiene fecha de nacimiento reciente y ninguna defunción, o la marca `viva`. No cubre a quien nació hace más de 110 años y vive, ni a quien tiene una fecha antigua por error. Tampoco cubre texto libre: si alguien escribe el nombre de una persona viva en la descripción de un suceso que no la tiene como participante, o en el título de un registro sin sucesos, se verá cuando el propietario publique ese texto sin notarlo.
 - **La persona oculta se reconoce por su ausencia.** Su página existe y dice «Persona viva» o «Persona privada», y sus padres ya muestran que tienen un descendiente oculto. Eso revela la forma del árbol, no a quién pertenece.
 - **El coste de decidir quién vive crece con el catálogo, salvo en la búsqueda de personas.** Decidirlo son varias consultas por persona. La búsqueda (`/b/10/…`) lo decide solo para las filas que alcanza (lee las personas en el orden del índice `personas_orden_idx` hasta juntar la página), así que su coste ya no depende del tamaño del catálogo: con 80.000 personas, 11 ms en SQLite y 16 ms en PostgreSQL, donde antes eran 5,4 s y 5,7 s. Las listas de un lugar y la búsqueda de sucesos (en PostgreSQL, según el tamaño de las tablas) siguen calculándolo para todas las filas. Con millones de personas convendrá guardar el resultado en una columna calculada; hoy no hace falta.
 - **Un solo propietario y un solo secreto.** No hay cuentas por persona ni roles. Quien tenga el token lo ve todo, incluidas las colecciones y los pedidos de otros usuarios de la base de datos. Las páginas de cuenta actúan siempre sobre la cuenta fija (`DEFAULT_USER_ID`).
@@ -307,6 +315,7 @@ Esto hace privados los **objetos** que ya se presentaban como privados, oculta a
 
 - `tests/App/Support/AccessPolicyTest.php`: lectura de credenciales (Basic y Bearer), comparación del token, caducidad de la sesión y las dos formas de negar.
 - `tests/App/Repositories/PrivacidadSinFechasTest.php`: quién se oculta por no tener fechas, qué lo prueba antiguo (el borde de los 110 años, varias generaciones, un bucle en los datos) y que ninguna consulta le dé a un visitante un día o un mes.
+- `tests/App/Repositories/RevisionRepositoryTest.php` y `tests/App/Integration/RevisionPanelTest.php`: que ningún texto sin revisar llegue a un visitante, tampoco buscando; que uno que cambia vuelva a esperar; y quién puede decidir.
 - `tests/App/Support/GedcomExporterTest.php`: fecha completa, solo el año y lugar.
 - `tests/App/Support/PrivacidadTest.php`: el umbral, que el SQL del propietario sea el de siempre y que un alias inválido se rechace antes de llegar al SQL.
 - `tests/App/Repositories/Privacidad*Test.php` (en SQLite y PostgreSQL, con fecha fija): quién se oculta y quién no, el borde exacto de los 110 años y el de los 50 desde la defunción, la marca `viva`, el rol de cada participante (firmar una defunción no es morir), el año que deja un suceso oculto y qué ve un visitante en cada repositorio.
