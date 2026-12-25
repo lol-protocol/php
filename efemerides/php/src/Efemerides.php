@@ -7,6 +7,7 @@ namespace Efemerides;
 use Efemerides\Nucleo\Angulos;
 use Efemerides\Nucleo\Calendario;
 use Efemerides\Nucleo\Constantes;
+use Efemerides\Nucleo\Eclipses;
 use Efemerides\Nucleo\Estaciones;
 use Efemerides\Nucleo\EstiloAntiguo;
 use Efemerides\Nucleo\Luna;
@@ -35,13 +36,14 @@ require_once __DIR__ . '/Nucleo/Busqueda.php';
 require_once __DIR__ . '/Nucleo/LunasCercanas.php';
 require_once __DIR__ . '/Nucleo/Estaciones.php';
 require_once __DIR__ . '/Nucleo/Angulos.php';
+require_once __DIR__ . '/Nucleo/Eclipses.php';
 
 /**
  * Port a PHP de js/efemerides.js: dónde estaban el Sol, la Luna y los planetas en una fecha, con un error de una
  * fracción de grado (menos de 1° entre 3000 a. C. y 3000 d. C.; ver el README). Lee datos/estatico/modelo.json, el mismo que usa JS.
  *
  * Esta clase es solo la fachada: cada función delega en la clase de Nucleo/ que la calcula (Calendario, Tiempo, Planetas, Luna,
- * Zodiaco, EstiloAntiguo, Posiciones, PosicionesDeUnaFecha, Movimiento, LunasCercanas, Estaciones y Angulos), igual que js/efemerides.js lo hace con js/nucleo/.
+ * Zodiaco, EstiloAntiguo, Posiciones, PosicionesDeUnaFecha, Movimiento, LunasCercanas, Estaciones, Angulos y Eclipses), igual que js/efemerides.js lo hace con js/nucleo/.
  *
  * Las respuestas coinciden con las de JS: lo comprueba pruebas/ejecutar.php con datos/generado/vectores.json. Ante una entrada
  * no válida lanza InvalidArgumentException (y TypeError si el tipo es otro, con strict_types).
@@ -232,6 +234,16 @@ final class Efemerides
     public static function lunasCercanas(float $jdUT): array
     {
         return LunasCercanas::lunasCercanas($jdUT);
+    }
+
+    /**
+     * El eclipse de Sol y el de Luna anteriores y siguientes a un instante (null el que cae fuera del rango).
+     *
+     * @return array<string, array{anterior: array{astro: string, clase: string, jd: float, jd_tt: float, gamma: float, magnitud: float|null, margen_horas: float}|null, siguiente: array{astro: string, clase: string, jd: float, jd_tt: float, gamma: float, magnitud: float|null, margen_horas: float}|null}>
+     */
+    public static function eclipsesCercanos(float $jdUT): array
+    {
+        return Eclipses::eclipsesCercanos($jdUT);
     }
 
     /**
