@@ -38,3 +38,7 @@
 ## Sexta vuelta
 - 🐞 `src/Metadatos.php`: el JSON-LD con `@type` escrito como `"schema:Person"` o `"https://schema.org/Person"` (el mismo tipo con prefijo o dirección completa, solo o en una lista) no se reconocía como persona, y se perdían sus datos, la fecha de muerte incluida. Ahora lo reconoce `esPersona()` (`PersonalAssistant` y `MyPerson` siguen sin serlo).
 - ✅ 7 comprobaciones nuevas (508 en total).
+
+## Séptima vuelta
+- 🔒 `src/Diagnostico.php`: `bin/diagnostico.php` (con o sin `--esqueleto`) dejaba el dominio de la URL tal cual, y el de una página personal (`ana-perez.com`, `ana.github.io`) o el usuario y la clave dentro de la dirección identifican a alguien: la salida no se podía compartir «sin datos de nadie». Ahora el dominio solo se conserva si es el de una red conocida (`DOMINIOS` de los analizadores), con `www.` o sin él; cualquier otro subdominio y cualquier otro dominio salen enmascarados.
+- ✅ 6 comprobaciones nuevas (514 en total).
