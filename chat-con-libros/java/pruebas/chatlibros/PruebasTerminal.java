@@ -76,6 +76,8 @@ final class PruebasTerminal {
         Salida epub = correrChat("", "libro.epub");
         Salida word = correrChat("", "libro.docx");
         comprobar("Chat con un .docx también", word.codigo() == 1 && word.errores().contains("php bin/chat.php"), word.toString());
+        Salida pdf = correrChat("", "libro.pdf");
+        comprobar("Chat con un .pdf también", pdf.codigo() == 1 && pdf.errores().contains("php bin/chat.php"), pdf.toString());
         comprobar("Chat con un .epub manda a php bin/chat.php",
                 epub.codigo() == 1 && epub.errores().contains("php bin/chat.php"), epub.toString());
         Salida carpeta = correrChat("", "datos/estaticos/ejemplos");

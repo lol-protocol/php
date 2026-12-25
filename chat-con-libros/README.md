@@ -48,8 +48,8 @@ Un archivo de texto. Lo normal es UTF-8, pero también se leen solos los de **Wi
 lo común en libros viejos), los de **UTF-16** (el «Unicode» del Bloc de notas) y los viejos en ruso (Windows-1251, KOI8-R,
 CP866), chino (GBK/GB18030, Big5) y japonés (Shift_JIS, EUC-JP): se detecta la codificación y no hace falta convertir nada.
 Con menos de unas cien letras puede equivocarse; entonces, guárdalo como UTF-8. Si un archivo en UTF-8 tiene unos pocos bytes
-dañados, solo se pierden esas letras («�»). Un PDF, un RTF o un Word antiguo (`.doc`) no se leen (tampoco con el nombre cambiado a
-`.txt`): el chat dice qué es y qué hacer. Los `.epub` y los `.docx` de Word sí, y tienen su apartado más abajo. Así:
+dañados, solo se pierden esas letras («�»). Un RTF o un Word antiguo (`.doc`) no se leen, y un PDF, solo con su extensión `.pdf`
+(no con el nombre cambiado a `.txt`): el chat dice qué es y qué hacer. Los `.epub`, los `.docx` de Word y los `.pdf` tienen su apartado más abajo. Así:
 
 ```text
 Título: Las horas de Tomás
@@ -127,7 +127,7 @@ Un EPUB es un zip de otra persona, así que se lee con cuidado: no se extrae nad
 rutas internas no pueden salirse del archivo, hay topes de tamaño y no se cargan entidades
 externas ni se abre la red. Un EPUB **con DRM** (cifrado) no se puede leer y lo dice. Solo lee el
 texto: sin imágenes, fórmulas, llamadas de nota, la lectura de los ideogramas japoneses (furigana) ni la licencia de
-Project Gutenberg. PDF no está soportado.
+Project Gutenberg.
 
 ### Word (`.docx`)
 
@@ -140,9 +140,27 @@ No lee imágenes, notas al pie, encabezados y pies de página, comentarios, lo b
 contraseña, o un `.doc` antiguo, se rechaza y dice cómo arreglarlo. Se abre con los mismos cuidados que un EPUB, y necesita también
 `zip` y `dom`.
 
+### PDF
+
+`php bin/chat.php datos/dinamicos/mis-libros/mi-libro.pdf` (o elígelo en la web). PHP no sabe leer un PDF: hace falta el programa
+gratuito **`pdftotext`** (en Ubuntu, `sudo apt install poppler-utils`; en otro sistema, Poppler). Si no está en el `PATH`, pon su ruta
+en la variable `PDFTOTEXT`. Todo lo demás funciona sin él.
+
+Un PDF no guarda párrafos ni capítulos, solo dónde va cada palabra, así que `src/Libros/ParrafosDePdf.php` los deduce: un párrafo
+empieza con sangría, tras un espacio más alto o después de una línea corta que termina en punto; un capítulo es una línea corta con
+letra más grande que la del texto o un «Capítulo N». Quita los encabezados y pies que se repiten, los números de página y las líneas
+del índice, une las palabras cortadas con guion y lee dos columnas en su orden. **Puede equivocarse:** si tienes el mismo libro en
+EPUB o Word, usa ese.
+
+- Uno **escaneado** (fotos de las páginas) no trae texto: pásalo antes por un programa de reconocimiento de texto (OCR).
+- Uno con contraseña, o que no permite copiar, se rechaza y lo dice. Hay un tope de 60 segundos y otro de tamaño.
+- Las notas al pie, los pies de ilustración y las tablas quedan mezclados con el texto.
+- Una palabra compuesta partida justo en su guion lo pierde («franco-/español» queda «francoespañol»).
+- El texto se guarda en una carpeta temporal tuya para no releer el PDF en cada pregunta (los 12 últimos).
+
 ### Varios libros: la obra de un autor
 
-Una **carpeta con varios libros** (`.txt`, `.epub` o `.docx`) se consulta como un solo libro, y cada cita
+Una **carpeta con varios libros** (`.txt`, `.epub`, `.docx` o `.pdf`) se consulta como un solo libro, y cada cita
 dice de cuál viene: `[La balsa — Capítulo 2: El pescador]`. Sirve para preguntarle a toda la obra
 de un autor o a una saga. Pon la carpeta en `datos/dinamicos/mis-libros/` (el título de la colección es el nombre
 de la carpeta) y elígela en la web, o pásala a la terminal:
@@ -191,7 +209,7 @@ java -cp /tmp/chat-libros chatlibros.Chat datos/dinamicos/mis-libros/mi.txt
 php -S 127.0.0.1:8080 -t web
 ```
 
-y abre <http://127.0.0.1:8080>. Elige el libro (los `.txt`, `.epub` y `.docx` de `datos/estaticos/ejemplos/` y `datos/dinamicos/mis-libros/`, o una
+y abre <http://127.0.0.1:8080>. Elige el libro (los `.txt`, `.epub`, `.docx` y `.pdf` de `datos/estaticos/ejemplos/` y `datos/dinamicos/mis-libros/`, o una
 carpeta con varios libros, que se consulta como una colección),
 escribe tu pregunta y, si el modo con IA está disponible, marca la casilla. Cada respuesta dice
 cómo se obtuvo (reglas, pasajes del libro, o IA) y, con IA, deja ver los pasajes usados.
@@ -403,7 +421,7 @@ libro no responde para ver si el chat calla (`php bin/generar-preguntas.php libr
    dice que el libro no habla de eso.
 8. **Redacción con IA** (`src/Ia/GeneradorClaude.php`): solo en el modo con IA.
 
-Antes de todo eso, `src/Libros/Biblioteca.php` decide qué libros hay (los `.txt`, `.epub` y `.docx` de `datos/estaticos/ejemplos/`
+Antes de todo eso, `src/Libros/Biblioteca.php` decide qué libros hay (los `.txt`, `.epub`, `.docx` y `.pdf` de `datos/estaticos/ejemplos/`
 y `datos/dinamicos/mis-libros/`, y cada subcarpeta con libros como una colección) y `src/Libros/Epub.php` lee los EPUB, y `src/Libros/Docx.php`, los Word.
 Las colecciones, los EPUB, los Word y la web son solo PHP: el port a Java lee `.txt` de a uno.
 

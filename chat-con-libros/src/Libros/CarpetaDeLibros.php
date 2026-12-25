@@ -6,12 +6,12 @@ namespace ChatLibros\Libros;
 use ChatLibros\Texto\Normalizador;
 
 /**
- * Lo que se sabe de una carpeta de libros sin abrir ninguno: cuáles son (.txt, .epub y .docx, en orden alfabético de verdad,
+ * Lo que se sabe de una carpeta de libros sin abrir ninguno: cuáles son (.txt, .epub, .docx y .pdf, en orden alfabético de verdad,
  * sin ocultos) y dónde van los archivos de datos de un libro o de una colección.
  */
 final class CarpetaDeLibros
 {
-    public const EXTENSIONES = ['txt', 'epub', 'docx'];
+    public const EXTENSIONES = ['txt', 'epub', 'docx', 'pdf'];
 
     /**
      * Donde se guarda un archivo de datos de un libro o de una colección: «<libro>.<nombre>» junto al libro (sin su
@@ -24,7 +24,7 @@ final class CarpetaDeLibros
             : self::sinExtension($ruta) . '.' . $nombre;
     }
 
-    /** La ruta o el nombre de un libro sin su .txt, .epub o .docx; cualquier otra extensión se queda. */
+    /** La ruta o el nombre de un libro sin su .txt, .epub, .docx o .pdf; cualquier otra extensión se queda. */
     public static function sinExtension(string $ruta): string
     {
         return (string) preg_replace('/\.(' . implode('|', self::EXTENSIONES) . ')$/i', '', $ruta);
