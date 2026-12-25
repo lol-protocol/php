@@ -13,11 +13,17 @@ const setupLanguageSelect = (select) => {
 
 // The language: the one in the URL, else the saved one, else (first visit) the browser's
 // when the demo has it.
+// Browsers name Norwegian by its written forms (nb, nn); the demo's file is "no".
+const LANGUAGE_ALIASES = {nb: 'no', nn: 'no'};
+
 const chooseLanguage = (fromUrl) => {
-    const browserLanguage = (navigator.language || '').slice(0, 2).toLowerCase();
-    if (fromUrl in LocalizationManager.LANGUAGE_NAMES) {
+    const code = (navigator.language || '').slice(0, 2).toLowerCase();
+    const browserLanguage = LANGUAGE_ALIASES[code] ?? code;
+    // Object.hasOwn, not `in`: "#lang=constructor" is no language.
+    const has = (lang) => Object.hasOwn(LocalizationManager.LANGUAGE_NAMES, lang ?? '');
+    if (has(fromUrl)) {
         i18n.currentLanguage = fromUrl;
-    } else if (!LocalizationManager.savedLanguage() && browserLanguage in LocalizationManager.LANGUAGE_NAMES) {
+    } else if (!LocalizationManager.savedLanguage() && has(browserLanguage)) {
         i18n.currentLanguage = browserLanguage;
     }
 };

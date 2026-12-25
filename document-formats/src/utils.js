@@ -32,6 +32,12 @@ const inchesToMm = (inches) => inches * MM_PER_INCH;
 // Fixed decimals as text ("21.0"), so reports keep their trailing zeros.
 const fixed = (value, decimals = 1) => Number(value).toFixed(decimals);
 
+// A sheet's two sizes as the reports write them, from a row of the catalogs.
+const sizeInBoth = (format) => ({
+    mm: `${format.width_mm}×${format.height_mm}`,
+    inches: `${format.width_inches}"×${format.height_inches}"`
+});
+
 // Text as it is compared when searching: lower case, and Latin letters without their accents
 // ("Papel térmico" and "papel termico" are the same). Only the combining marks of Latin letters
 // are removed, so Devanagari, Thai or Arabic text keeps the marks that give it its meaning.
