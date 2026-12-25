@@ -1,4 +1,4 @@
-<?php /* Expects $coleccion, $personas, $visibles (how many of them a visitor can see right now), and, to add more, $buscada (the name typed), $candidatas and $hayMas. */ ?>
+<?php /* Expects $coleccion, $personas, $visibles (how many of them a visitor can see right now), to add more, $buscada (the name typed), $candidatas and $hayMas, and what _textos.php expects. */ ?>
 <?php ob_start(); $activa = 2; include __DIR__ . '/_cabecera.php'; ?>
 <dl class="ficha">
     <dt>Nombre</dt><dd><?= esc($coleccion['nombre']) ?></dd>
@@ -16,7 +16,7 @@
     <button type="submit">Publicar la colección</button>
 <?php endif; ?>
 </form>
-<p class="meta">El nombre y la descripción todavía no se pueden cambiar desde aquí.</p>
+<?php include __DIR__ . '/_textos.php'; ?>
 <h2>Agregar personas</h2>
 <form action="<?= esc(accion('coleccion', $coleccion['id'], 2)) ?>" method="get">
     <label>Nombre o apellido <input type="search" name="persona" value="<?= esc($buscada) ?>" maxlength="255"></label>

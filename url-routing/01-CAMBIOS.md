@@ -400,3 +400,8 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 - ♻️ `HttpSecurityHeaders`: `isHttps` → `esHttps`, `setSecurityHeaders` → `enviarCabeceras`.
 - ➖ No se renombran `getInstance()` (la convención del singleton, la usan todas las clases), `start()`/`resume()` ni los nombres de la API de otras carpetas (`Database::execute`, `fetchAll`…), que se hacen por carpeta en otra ronda.
 - 🧪 Mismas pruebas antes y después; PHPStan sin errores. 23 archivos, 89 cambios (código, vistas, pruebas y documentos).
+
+## ✏️ Cambiar el nombre y la descripción de un árbol
+
+- ✏️ Se cambian en `/{id}/2/`, solo el propietario. Una descripción nueva no se ve hasta publicarla en `/0/5/`; el nombre se ve enseguida.
+- 🚦 Los dos pasan por el filtro de difamación. Un nombre marcado pide confirmar que se leyó; una descripción marcada lo dice en el aviso.

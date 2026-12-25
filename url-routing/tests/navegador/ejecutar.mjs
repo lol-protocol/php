@@ -463,6 +463,26 @@ const pruebas = {
     });
   },
 
+  async 'cambiar el nombre de un árbol, con uno que el filtro marca'() {
+    return con(comoPropietario, async (p) => {
+      await p.goto(`${base}/0/`);
+      await p.goto(`${base}/1048294/2/`);
+      const nombre = p.getByLabel('Nombre', { exact: true });
+      const guardar = p.getByRole('button', { name: 'Guardar nombre y descripción' });
+      await nombre.fill('El ladrón de Luis');
+      await guardar.click();
+      verdadero((await p.locator('body').innerText()).includes('El filtro marcó este nombre'), 'dice por qué no se guardó');
+      await auditar(p, '/{colección}/2/ con un nombre marcado');
+
+      await p.getByRole('checkbox', { name: 'Lo leí y se puede mostrar así' }).check();
+      await guardar.click();
+      igual('El ladrón de Luis', await p.locator('h1').innerText(), 'se guarda al confirmarlo');
+      await nombre.fill('Borrador de Luis');
+      await guardar.click();
+      igual('Borrador de Luis', await p.locator('h1').innerText(), 'y vuelve al de antes');
+    });
+  },
+
   async 'agregar una persona a un árbol y quitarla'() {
     return con(comoPropietario, async (p) => {
       await p.goto(`${base}/0/`);
