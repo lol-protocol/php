@@ -175,10 +175,11 @@ escribe cada pareja como **candidata que requiere revisión humana**: nunca fusi
 reales**: conviene mirar el puntaje y la evidencia de lo que sale y ajustarlos.
 
 **Escala.** El archivo `b` se guarda como un índice compacto (por persona, solo lo necesario para comparar) y el `a` se
-lee línea por línea. Con 20.000 contra 100.000 personas inventadas, los mismos candidatos que antes con 174 MB de pico
-en vez de 688 MB; en tiempo la mejora fue modesta (17 s a 15 s), porque lo que más cuesta es leer el JSON y plegar los
-nombres. Son unos 1,7 KB por persona de `b`: un millón ocupa del orden de 1,7 GB, y no hay un mecanismo para partir
-el trabajo en bloques. **Omite todo perfil que pueda estar vivo** y cuenta cuántos omitió: un
+lee línea por línea. El índice va por nombre de pila y una segunda palabra, así que «José García» no se compara con todos los
+José. Con 20.000 contra 100.000 personas inventadas, unos pocos nombres muy repetidos y las opciones por defecto, tarda unos 5 s
+(131 s antes de ese índice) y ocupa 266 MB de pico (220 antes). Son unos 2,5 KB por persona de `b`: un millón ocupa del orden de
+2,5 GB, y no hay un mecanismo para partir el trabajo en bloques. Con `--palabras=1` se comparan todas las que comparten nombre de
+pila, y tarda bastante más. **Omite todo perfil que pueda estar vivo** y cuenta cuántos omitió: un
 perfil de red social no se empareja con registros de fallecidos ni con nada.
 
 ## Cómo agregar una red

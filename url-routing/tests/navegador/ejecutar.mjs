@@ -50,6 +50,8 @@ function puertoLibre() {
 const dir = mkdtempSync(path.join(os.tmpdir(), 'url-routing-navegador-'));
 const entorno = {
   ...process.env,
+  // El límite de peticiones guarda sus contadores en el directorio temporal: con uno propio, dos corridas seguidas no se suman.
+  TMPDIR: dir,
   DB_DSN_GENEALOGY: `sqlite:${dir}/genealogy.sqlite`,
   DB_DSN_POS: `sqlite:${dir}/pos.sqlite`,
   LOG_FILE: `${dir}/app.log`,

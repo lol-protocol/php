@@ -46,6 +46,18 @@ abstract class ArchivosController extends BaseController
      */
     abstract protected function excluidas(): array;
 
+    /**
+     * The types the sitemap lists: a type whose pages say `noindex` (config/routes/) is no use to a search engine.
+     *
+     * @return list<string>
+     */
+    private function tipos(): array
+    {
+        $router = ServiceLocator::getInstance()->getRouter();
+
+        return array_values(array_filter($this->repo()->tipos(), static fn(string $tipo): bool => !$router->noindexDeLargo((int)$tipo)));
+    }
+
     /** The page of $clave in sitemap file $tipo, relative to the site's root. */
     protected function enlaceDe(string $tipo, string $clave): string
     {

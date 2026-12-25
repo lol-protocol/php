@@ -21,6 +21,7 @@ class ConfigValidator
                 self::filtros($porLargo, $entrada, "by_length entry at length {$largo}");
             }
             self::exigir(is_bool($entrada['verificador'] ?? false), "by_length entry at length {$largo}: verificador must be true or false");
+            self::exigir(is_bool($entrada['noindex'] ?? false), "by_length entry at length {$largo}: noindex must be true or false");
         }
 
         foreach ($config['reserved'] ?? [] as $clave => $entrada) {
@@ -37,6 +38,8 @@ class ConfigValidator
         }
 
         self::exigir(!isset($config['place']) || isset($config['place']['controller']), 'Invalid place entry: missing controller');
+        $sinIndice = $config['place']['noindex'] ?? [];
+        self::exigir(is_array($sinIndice) && array_diff($sinIndice, array_keys($config['place']['actions'] ?? [])) === [], 'place: noindex must be a list of its actions');
     }
 
     /**

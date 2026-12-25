@@ -44,50 +44,40 @@ class SitemapsTest extends PruebaDeSitio
         $this->assertSame(404, $this->get(self::POS, '/sitemap/16/1.xml')[0]);
     }
 
-    public function testSitemapIndexListsAPartPerType(): void
+    /** Only the places: a page that names people is not for a search engine (see NoindexTest). */
+    public function testTheGenealogySitemapListsOnlyPlaces(): void
     {
         [$codigo, $indice] = $this->get(self::GENEALOGIA, '/sitemap.xml');
 
         $this->assertSame(200, $codigo);
-        foreach (['10', '9', '8', '7', '6', '5', 'l'] as $tipo) {
-            $this->assertStringContainsString("<loc>http://tudominio.local/sitemap/{$tipo}/1.xml</loc>", $indice);
-        }
-    }
-
-    /** Even for the owner: a sitemap is what a visitor may see, whoever asks for it. */
-    public function testSitemapListsOnlyWhatAVisitorMaySee(): void
-    {
-        [, $personas] = $this->getComoPropietario(self::GENEALOGIA, '/sitemap/10/1.xml');
-        $this->assertStringContainsString('<loc>http://tudominio.local/6128473101/</loc>', $personas);
-        $this->assertStringNotContainsString(self::CARLOS, $personas, 'alive');
-        $this->assertStringNotContainsString(self::MANUEL, $personas, 'only in a private colección');
-
-        [, $colecciones] = $this->getComoPropietario(self::GENEALOGIA, '/sitemap/7/1.xml');
-        $this->assertStringContainsString('/1048293/', $colecciones);
-        $this->assertStringNotContainsString('/1048294/', $colecciones, 'private');
+        $this->assertSame(1, substr_count($indice, '<loc>'));
+        $this->assertStringContainsString('<loc>http://tudominio.local/sitemap/l/1.xml</loc>', $indice);
 
         [, $lugares] = $this->get(self::GENEALOGIA, '/sitemap/l/1.xml');
         $this->assertStringContainsString('<loc>http://tudominio.local/mx/jal/gdl/</loc>', $lugares);
+        foreach (['10', '9', '8', '7', '6', '5'] as $tipo) {
+            $this->assertSame(404, $this->getComoPropietario(self::GENEALOGIA, "/sitemap/{$tipo}/1.xml")[0], "{$tipo}: nor for the owner");
+        }
     }
 
     public function testSitemapPartsThatDontExistAre404(): void
     {
-        foreach (['/sitemap/10/2.xml', '/sitemap/99/1.xml', '/sitemap/10/0.xml', '/sitemap/10/1.txt', '/sitemap/10.xml'] as $uri) {
+        foreach (['/sitemap/l/2.xml', '/sitemap/99/1.xml', '/sitemap/l/0.xml', '/sitemap/l/1.txt', '/sitemap/l.xml'] as $uri) {
             $this->assertSame(404, $this->get(self::GENEALOGIA, $uri)[0], $uri);
         }
     }
 
     public function testTheIndexDatesEachPartOnceItHasBeenServed(): void
     {
-        $this->get(self::GENEALOGIA, '/sitemap/7/1.xml');
+        $this->get(self::GENEALOGIA, '/sitemap/l/1.xml');
         [, $indice] = $this->get(self::GENEALOGIA, '/sitemap.xml');
 
         $this->assertMatchesRegularExpression(
-            '#<loc>http://tudominio\.local/sitemap/7/1\.xml</loc><lastmod>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z</lastmod>#',
+            '#<loc>http://tudominio\.local/sitemap/l/1\.xml</loc><lastmod>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z</lastmod>#',
             $indice
         );
-        [, $colecciones] = $this->get(self::GENEALOGIA, '/sitemap/7/1.xml');
-        $this->assertStringNotContainsString('<lastmod>', $colecciones, 'the pages carry no date: the tables keep none');
+        [, $lugares] = $this->get(self::GENEALOGIA, '/sitemap/l/1.xml');
+        $this->assertStringNotContainsString('<lastmod>', $lugares, 'the pages carry no date: the tables keep none');
     }
 
     /** CLI's $_SERVER holds the environment, so a request header goes in as an HTTP_* variable. */

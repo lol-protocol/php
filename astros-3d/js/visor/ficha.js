@@ -35,6 +35,8 @@
     ponerNombre(agregar(ficha, 'h2'), nombre);
     agregar(ficha, 'p', F.ETIQUETA_CATEGORIA[a.categoria] + (nombre.texto === a.nombre ? '' : ' (en español, ' + a.nombre + ')')).className = 'categoria';
     ficha.appendChild(dl);
+    const hoy = raiz.AstrosVisor.hoy.lineaDeAhora(a.id);
+    if (hoy) agregar(ficha, 'p', hoy).className = 'hoy';
     const enlace = raiz.AstrosVisor.enlaces.enlaceAEfemerides(a);
     if (enlace) {
       agregar(agregar(ficha, 'p'), 'a', enlace.texto).href = enlace.href;
