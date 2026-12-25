@@ -59,6 +59,7 @@ final class WordListScanner
     {
         $matches = [];
         $count = count($tokens);
+        $lengths = array_map(static fn(array $token): int => mb_strlen($token[0]), $tokens);
 
         for ($i = 0; $i < $count; $i++) {
             for ($span = min(self::MAX_WORDS, $count - $i); $span >= 1; $span--) {
@@ -67,7 +68,7 @@ final class WordListScanner
                 for ($k = 1; $k < $span; $k++) { // pegadas si eran contiguas (japonés, tailandés…), con espacio si no
                     $phrase .= ($slice[$k - 1][1] + strlen($slice[$k - 1][0]) === $slice[$k][1] ? '' : ' ') . $slice[$k][0];
                 }
-                $found = $search($phrase) ?? self::searchSyllables($slice, $search, $text);
+                $found = $search($phrase) ?? self::searchSyllables($slice, array_slice($lengths, $i, $span), $search, $text);
 
                 if ($found !== null) {
                     $last = $slice[count($slice) - 1];
@@ -90,16 +91,13 @@ final class WordListScanner
      * de 2; si son sólo dos, separados por algo más que un espacio: «la mer de Chine» no es «merde».
      *
      * @param array<int,array{0:string,1:int}> $slice
+     * @param array<int,int> $lengths las letras de cada trozo
      * @param callable(string):(ScanEntry|null) $search
      * @return ScanEntry|null
      */
-    private static function searchSyllables(array $slice, callable $search, string $text): ?array
+    private static function searchSyllables(array $slice, array $lengths, callable $search, string $text): ?array
     {
-        if (count($slice) < 2) {
-            return null;
-        }
-        $lengths = array_map(fn(array $token): int => mb_strlen($token[0]), $slice);
-        if (max($lengths) > 3 || min($lengths) !== 2) {
+        if (count($lengths) < 2 || max($lengths) > 3 || min($lengths) !== 2) {
             return null;
         }
         $gap = substr($text, $slice[0][1] + strlen($slice[0][0]), $slice[1][1] - $slice[0][1] - strlen($slice[0][0]));
