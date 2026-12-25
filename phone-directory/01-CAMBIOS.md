@@ -251,3 +251,8 @@ Los cinco que estaban anotados en `02-PENDIENTES.md`, arreglados igual en PHP, P
 - 🔤 Letras cirílicas dentro de un teléfono (`555-12З-45б7`) se corrigen como ya se hacía con `l` y `O`.
 - 🏠 `12 Oak St; Apt 3` en una sola línea ya no pierde el departamento; tampoco con coma.
 - 🧪 La CI prueba también PHP 8.5, y falla si PHP avisa de algo obsoleto. La primera corrida dio cuatro avisos (`null` como clave de una lista en `PersonName` y `SurnameKeys`, y un `setAccessible()` en una prueba), ya corregidos. PHPStan en 8.5 pidió además que los guiones de `bin/` no dependan de `$argv`: ahora usan `Cli\CommandLine::arguments()`. phpunit 891 → 908 OK con SQLite; el conjunto de evaluación pasa de 95 a 103 casos, todos bien.
+
+## 🏠 Direcciones: parientes y empresas
+- 🔒 La regla de los parientes de un fallecido ya no distingue mayúsculas ni tildes: `CALLE LUNA 3` y `Calle Luna 3` son la misma dirección. Antes, en SQLite y PostgreSQL, el fallecido se mostraba aunque alguien quizá vivo figurara ahí.
+- 🏢 Guardar o editar una empresa sin nombre o sin calle lanza `InvalidArgumentException`; en un lote no se guarda ninguna. Una fila así de antes se sigue leyendo.
+- 🧪 phpunit 909 → 914 OK con SQLite.
