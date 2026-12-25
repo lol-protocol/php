@@ -2,14 +2,14 @@
 
 Las notas de [`frases.md`](frases.md) piden verificar contra el producto toda frase que prometa algo. Este documento deja el resultado de esa revisión, para que quien decida qué publicar no tenga que repetirla.
 
-**Fecha y alcance.** 17 de octubre de 2026. Se miró este repositorio: el sitio de genealogía de `url-routing/`, la librería `defamatory-content-review/` y [`PRIVACIDAD-Y-HONRA.md`](../PRIVACIDAD-Y-HONRA.md). **No se pudo mirar ningún producto que viva fuera de este repositorio**: si crear árboles, invitar o guardar existen en otro sistema, las filas «no hay respaldo aquí» pueden estar equivocadas. Quien conozca ese producto debe confirmarlas.
+**Fecha y alcance.** 17 de octubre de 2026. Se miró este repositorio: el sitio de genealogía de `url-routing/`, la librería `defamatory-content-review/` y [`PRIVACIDAD-Y-HONRA.md`](../PRIVACIDAD-Y-HONRA.md). **No se pudo mirar ningún producto que viva fuera de este repositorio**: si crear árboles, invitar o guardar existen en otro sistema, las filas «no hay respaldo aquí» pueden estar equivocadas. Quien conozca ese producto debe confirmarlas. El 25 de diciembre de 2026 se volvió a mirar solo lo que ve un visitante y la exportación a GEDCOM; el resto sigue como en octubre.
 
 ## Lo que hace hoy el sitio de genealogía de este repositorio
 
 - Es de **solo lectura**: no tiene formularios de genealogía. Los datos entran por semillas e importaciones.
 - No hay cuentas por persona ni invitaciones: hay un único propietario, identificado con un secreto (`OWNER_TOKEN`).
-- Se pueden ver personas, árboles (ascendencia, descendencia, vínculos), sucesos, registros, lugares, apellidos (con su red y su dispersión), organizaciones y colecciones, y exportar una colección a GEDCOM.
-- A quien no es el propietario: las **personas que podrían estar vivas** aparecen como «Persona viva» (sin nombre, fechas ni lugar), no salen en las búsquedas y sus sucesos y registros no existen; las **colecciones privadas** responden 404, y quien solo figura en colecciones privadas se muestra como «Persona privada». Es una deducción por fechas, con los límites que explica [`url-routing/docs/ACCESO.md`](../url-routing/docs/ACCESO.md).
+- Se pueden ver personas, árboles (ascendencia, descendencia, vínculos), sucesos, registros, lugares, apellidos (con su red y su dispersión), organizaciones y colecciones. **Exportar una colección a GEDCOM solo lo puede hacer el propietario**: a un visitante se le niega, aunque la colección sea pública.
+- A quien no es el propietario: las **personas que podrían estar vivas** aparecen como «Persona viva» (sin nombre, fechas ni lugar), no salen en las búsquedas y sus sucesos y registros no existen; las **colecciones privadas** responden 404, y quien no está en ninguna colección pública, murió hace menos de 50 años o no tiene fechas se muestra como «Persona privada». De una fecha se ve solo el año, y un registro o una descripción no se ve hasta que el propietario lo publica. Es una deducción por fechas, con los límites que explica [`url-routing/docs/ACCESO.md`](../url-routing/docs/ACCESO.md).
 - El filtro de insultos y acusaciones (`defamatory-content-review/`) **existe como librería, pero `url-routing` no la usa todavía**, porque no tiene dónde escribir texto.
 - Faltan, según `PRIVACIDAD-Y-HONRA.md`: un botón para pedir el retiro de un contenido y un registro de quién publicó qué. Los términos de uso existen solo como **borrador** ([`TERMINOS-DE-USO.md`](../TERMINOS-DE-USO.md), 17 de octubre): falta que los revise un abogado, y sus secciones de retiro y registro prometen justamente lo que todavía no existe.
 
@@ -34,10 +34,10 @@ Las notas de [`frases.md`](frases.md) piden verificar contra el producto toda fr
 
 Estas están respaldadas hoy por este repositorio, con los límites de [`ACCESO.md`](../url-routing/docs/ACCESO.md). Están en [`frases.md`](frases.md), en la sección «Privacidad y control», y traducidas a los 15 idiomas como el resto: **borrador sin revisión nativa** (ver [`idiomas/README.md`](idiomas/README.md)). Publicarlas sigue siendo decisión de quien las usa, y si el producto cambia hay que volver a verificarlas.
 
-- «Las personas que podrían estar vivas no se muestran a quien visita tu árbol.» (es una deducción por fechas, no una certeza: no cubre a quien vive pero no tiene fechas)
+- «Las personas que podrían estar vivas no se muestran a quien visita tu árbol.» (es una deducción por fechas, no una certeza: falla si las fechas están mal)
 - «Tus colecciones privadas solo las ves tú.»
-- «Puedes llevarte tu árbol: exporta a GEDCOM.» (hoy, a partir de una colección que el propietario puede abrir)
+- «Puedes llevarte tu árbol: exporta a GEDCOM.» (**solo vale para el propietario del sitio**: quien visita no puede exportar nada, y no hay cuentas para los demás)
 
-Los límites que no se deben ocultar al usarlas: la primera es una deducción por fechas (no cubre a quien vive pero no tiene fechas ni marca), la segunda no impide que una persona de una colección privada se vea si otra colección pública la incluye, y la tercera exporta una colección que el propietario puede abrir.
+Los límites que no se deben ocultar al usarlas: la primera es una deducción por fechas (falla si las fechas están mal), la segunda no impide que una persona de una colección privada se vea si otra colección pública la incluye, y la tercera no es para quien visita: solo el propietario exporta.
 
 Lo que **no** se puede decir con lo que hay: «tus datos están seguros», «nadie puede ver…» sin matices, «puedes borrar tu información cuando quieras» (no hay borrado) ni nada sobre moderación mientras el filtro no esté conectado.
