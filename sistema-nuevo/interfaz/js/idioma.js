@@ -6,7 +6,8 @@ const DICCIONARIOS = { es: ES, en: EN };
 const CLAVE_GUARDADO = "backoffice_idioma";
 const CLAVE_GENERO = { M: "gender_m", F: "gender_f", O: "gender_o" };
 
-state.lang = localStorage.getItem(CLAVE_GUARDADO) || "es";
+const guardado = localStorage.getItem(CLAVE_GUARDADO);
+state.lang = Object.hasOwn(DICCIONARIOS, guardado) ? guardado : "es"; // un valor que no es un idioma rompía toda la página
 
 /** @param {string} key @param {Record<string,string|number>} [vars] */
 export function t(key, vars = {}) {

@@ -36,11 +36,7 @@ final class Primitivas
 
     public static function tipoAccion(mixed $valor): ?string
     {
-        if (!is_string($valor)) {
-            return null;
-        }
-        $limpio = strtolower(trim($valor));
-        return in_array($limpio, Accion::TIPOS_VALIDOS, true) ? $limpio : null;
+        return self::deCatalogo($valor, Accion::TIPOS_VALIDOS, strtolower(...));
     }
 
     public static function numero(mixed $valor): ?float
@@ -59,11 +55,7 @@ final class Primitivas
     /** @param string[] $monedasValidas */
     public static function moneda(mixed $valor, array $monedasValidas): ?string
     {
-        if (!is_string($valor)) {
-            return null;
-        }
-        $limpio = strtoupper(trim($valor));
-        return in_array($limpio, $monedasValidas, true) ? $limpio : null;
+        return self::deCatalogo($valor, $monedasValidas, strtoupper(...));
     }
 
     public static function codigoHttp(mixed $valor): ?int
@@ -95,10 +87,22 @@ final class Primitivas
     /** @param string[] $paisesValidos */
     public static function codigoPais(mixed $valor, array $paisesValidos): ?string
     {
+        return self::deCatalogo($valor, $paisesValidos, strtoupper(...));
+    }
+
+    /**
+     * Un valor de una lista cerrada, sin espacios y con las mayúsculas del catálogo; null si no está en ella.
+     *
+     * @param string[] $validos
+     * @param callable(string): string $mayusculas
+     */
+    private static function deCatalogo(mixed $valor, array $validos, callable $mayusculas): ?string
+    {
         if (!is_string($valor)) {
             return null;
         }
-        $limpio = strtoupper(trim($valor));
-        return in_array($limpio, $paisesValidos, true) ? $limpio : null;
+        $limpio = $mayusculas(trim($valor));
+
+        return in_array($limpio, $validos, true) ? $limpio : null;
     }
 }

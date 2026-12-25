@@ -59,7 +59,8 @@ final class Peticion
 
     /**
      * El cuerpo JSON del pedido como array: siempre un array, también si viene vacío, mal formado o no es un
-     * objeto (un número, un string). $crudo es para las pruebas; sin él se lee php://input.
+     * objeto (un número, un string). Sin caracteres NUL en los textos: PostgreSQL no los admite y PDO cortaba el texto ahí
+     * sin avisar («a\0b» se guardaba «a»). $crudo es para las pruebas; sin él se lee php://input.
      *
      * @return array<array-key,mixed>
      */
@@ -67,6 +68,13 @@ final class Peticion
     {
         $crudo ??= file_get_contents('php://input') ?: '';
         $cuerpo = json_decode($crudo === '' ? '{}' : $crudo, true);
-        return is_array($cuerpo) ? $cuerpo : [];
+        if (!is_array($cuerpo)) {
+            return [];
+        }
+        array_walk_recursive($cuerpo, static function (mixed &$valor): void {
+            $valor = is_string($valor) ? str_replace("\0", '', $valor) : $valor;
+        });
+
+        return $cuerpo;
     }
 }
