@@ -32,6 +32,22 @@ final class Lote
         return is_file($ruta) ? @fopen($ruta, 'rb') : false;
     }
 
+    /**
+     * Las líneas no vacías de un archivo abierto, de una en una y sin el salto de línea (`\n` ni `\r\n`): en memoria solo hay una.
+     *
+     * @param resource $f
+     * @return \Generator<int, string>
+     */
+    public static function lineas($f): \Generator
+    {
+        while (($linea = fgets($f)) !== false) {
+            $texto = rtrim($linea, "\r\n");
+            if ($texto !== '') {
+                yield $texto;
+            }
+        }
+    }
+
     /** Si el argumento es una dirección (`https://…`): los programas de `bin/` no descargan nada. */
     public static function esUrl(string $texto): bool
     {
