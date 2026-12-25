@@ -23,6 +23,16 @@ final class AccionProgramada
     }
 
     /**
+     * Cómo se lee una acción en una lista: «escena silencio» o «gen.pagos → off».
+     *
+     * @param array<string, mixed> $accion
+     */
+    public static function describir(array $accion): string
+    {
+        return isset($accion['escena']) ? 'escena ' . $accion['escena'] : $accion['ref'] . ' → ' . ($accion['valor'] ? 'on' : 'off');
+    }
+
+    /**
      * @param list<array<string, mixed>> $lista
      * @return list<array<string, mixed>>
      */
