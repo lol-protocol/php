@@ -37,13 +37,19 @@ trait Tablas
     }
 
     /**
-     * Whether this request is for a functional page (the account, search, the cart...) that must stay out
-     * of search results: its `reserved` entry says `noindex`. robots.txt only keeps crawlers from walking
-     * those paths, it does not stop a search engine from listing a URL that someone links to.
+     * Whether this request is for a page that must stay out of search results: a functional one (the account,
+     * search, the cart...) or one that names people (see Tipos::noindex()). robots.txt only keeps crawlers from
+     * walking a path, it does not stop a search engine from listing a URL that someone links to.
      */
     public function noindex(): bool
     {
-        return ($this->config['reserved'][$this->segments[0] ?? '']['noindex'] ?? false) === true;
+        return Tipos::noindex($this->config, $this->segments);
+    }
+
+    /** Whether the pages of the type with ids of $length digits stay out of search results, and so of the sitemap. */
+    public function noindexDeLargo(int $length): bool
+    {
+        return ($this->config['by_length'][$length]['noindex'] ?? false) === true;
     }
 
     /**

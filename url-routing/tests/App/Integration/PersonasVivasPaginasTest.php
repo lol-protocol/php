@@ -54,16 +54,15 @@ final class PersonasVivasPaginasTest extends PruebaDePersonasOcultas
         $this->assertStringNotContainsString('Carlos', $todos);
     }
 
-    public function testTheGedcomOfAPublicTreeCarriesNothingAboutLivingPeople(): void
+    /** What the file would say to a visitor is in PrivacidadListadosTest; here, that no visitor gets it or is offered it. */
+    public function testAVisitorCannotDownloadAPublicTree(): void
     {
-        [$codigo, $gedcom] = $this->get(self::GENEALOGIA, '/1048293/3/');
+        [$codigo, $cuerpo] = $this->getConTokenConfigurado(self::GENEALOGIA, '/1048293/3/');
 
-        $this->assertSame(200, $codigo);
-        $this->assertSame(9, substr_count($gedcom, ' INDI'), 'the shape of the tree is kept');
-        $this->assertStringContainsString('1 NAME José /García Álvarez/', $gedcom);
-        foreach (self::DATOS_DE_VIVAS as $dato) {
-            $this->assertStringNotContainsString($dato, $gedcom, $dato);
-        }
-        $this->assertStringContainsString('1 NAME Persona viva', $gedcom);
+        $this->assertSame(401, $codigo);
+        $this->assertStringNotContainsString(' INDI', $cuerpo);
+        $this->assertSame(404, $this->get(self::GENEALOGIA, '/1048293/3/')[0], 'with no OWNER_TOKEN, nobody is the owner');
+        $this->assertStringNotContainsString('GEDCOM', $this->get(self::GENEALOGIA, '/1048293/')[1]);
+        $this->assertStringContainsString('Exportar GEDCOM', $this->getComoPropietario(self::GENEALOGIA, '/1048293/')[1]);
     }
 }

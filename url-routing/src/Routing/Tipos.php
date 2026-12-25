@@ -47,6 +47,27 @@ final class Tipos
     }
 
     /**
+     * Whether the page of these segments stays out of search engines, as the config says it: a type or a reserved path
+     * with `'noindex' => true`, or a place's action listed in the `noindex` of `place`.
+     *
+     * @param array<string, mixed> $config
+     * @param list<string> $segments
+     */
+    public static function noindex(array $config, array $segments): bool
+    {
+        $primero = $segments[0] ?? '';
+        if (ctype_digit($primero) && isset($config['by_length'][strlen($primero)])) {
+            return ($config['by_length'][strlen($primero)]['noindex'] ?? false) === true;
+        }
+        if (isset($config['reserved'][$primero])) {
+            return ($config['reserved'][$primero]['noindex'] ?? false) === true;
+        }
+        $ultimo = end($segments);
+
+        return (new PlaceMatchStrategy())->matches($segments, $config) && ctype_digit((string)$ultimo) && in_array((int)$ultimo, $config['place']['noindex'] ?? [], true);
+    }
+
+    /**
      * Whether ids carry a check digit here (IDS_DIGITO_VERIFICADOR, see DigitoVerificador) and this one's does not add up.
      * A type whose entry says `'verificador' => false` (an order's random code) is never checked.
      *
