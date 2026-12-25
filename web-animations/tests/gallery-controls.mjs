@@ -40,6 +40,13 @@ for (const texto of ['brújula', 'brujula', 'BRÚJULA']) {
     await page.fill('#searchInput', texto);
     informe.igual(`búsqueda «${texto}»`, await visibles(), ['v']);
 }
+await page.fill('#searchInput', '');
+informe.igual('solo el filtro activo está pulsado', await page.$$eval('[aria-pressed="true"]', b => b.map(x => x.dataset.filter)), ['all']);
+informe.igual('cifras de los grupos', await page.$$eval('[data-filter]', b => b.map(x => x.textContent)), ['Todas (36)', 'Iniciales (22)', 'Extendidas (4)', 'Complejas (10)']);
+await page.click('.card .card-desc');
+await page.waitForURL(/animacion-a\.html$/, { timeout: 3000 }).catch(() => informe.falla('un clic en la tarjeta no abre la animación'));
+await page.goBack();
+
 await page.fill('#searchInput', 'zzzz');
 informe.igual('búsqueda sin resultados: aviso visible', await page.isVisible('#noResults'), true);
 await page.fill('#searchInput', '');

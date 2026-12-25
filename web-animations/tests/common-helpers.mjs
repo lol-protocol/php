@@ -22,6 +22,8 @@ const medido = await page.evaluate(async () => {
 
     let llamadas = 0;
     const secuencia = new SequenceToggle(() => llamadas++, 1e6);
+    secuencia.scheduleNext();                 // como en las páginas: el ciclo ya está en marcha
+    llamadas = 0;
     secuencia.toggle();                       // pausa
     r.alPausar = llamadas;
     secuencia.toggle();                       // reanuda
@@ -32,6 +34,19 @@ const medido = await page.evaluate(async () => {
     r.conResume = llamadas;
     secuencia.pause();
     r.temporizadorTrasPausa = secuencia.timeoutId;
+
+    // Pausada a mitad de ciclo: el siguiente llega con lo que faltaba, ni antes ni desde cero.
+    let ciclos = 0;
+    const espera = (ms) => new Promise(listo => setTimeout(listo, ms));
+    const corta = new SequenceToggle(() => ciclos++, 600);
+    corta.scheduleNext();
+    await espera(400); corta.pause(); await espera(300); corta.resume();
+    ciclos = 0;
+    await espera(50);
+    const antes = ciclos;
+    await espera(350);
+    r.continua = [antes, ciclos];
+    corta.pause();
 
     // Un emisor: se cuentan los setInterval que abre toggle().
     const abiertos = [];
@@ -119,8 +134,9 @@ const medido = await page.evaluate(async () => {
 await browser.close();
 
 informe.igual('callback al pausar', medido.alPausar, 0);
-informe.igual('callback al reanudar con toggle()', medido.alReanudar, 1);
-informe.igual('callback al reanudar con resume()', medido.conResume, 1);
+informe.igual('reanudar a mitad de ciclo no repite el callback', medido.alReanudar, 0);
+informe.igual('resume() tampoco', medido.conResume, 0);
+informe.igual('el ciclo pausado termina cuando le tocaba', medido.continua, [0, 1]);
 informe.igual('temporizador tras pausar', medido.temporizadorTrasPausa, null);
 informe.igual('emisores al reanudar con toggle()', medido.emisoresAlReanudar, 1);
 informe.igual('líneas de 3 capas de 6 puntos', medido.lineas, 18 + 2 * 6);

@@ -27,6 +27,7 @@ web-animations/
 │   │   ├── gallery.css                Estilos exclusivos de la galería
 │   │   ├── gallery-modal.css          Estilos del modal de detalles
 │   │   ├── clipboard.js               Copiar al portapapeles (con respaldo para páginas no seguras)
+│   │   ├── gallery-card-template.js   La tarjeta de cada animación
 │   │   ├── gallery-controller.js      Busca/filtra las 36 animaciones y arma las tarjetas
 │   │   ├── gallery-modal-template.js  El HTML del modal
 │   │   ├── gallery-modal.js           Modal de detalles y «Copiar iframe»
