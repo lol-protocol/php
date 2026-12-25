@@ -46,16 +46,16 @@ final class EvasionCleaner
     public static function clean(string $text, string $language = ''): string
     {
         $text = self::unmarkup(mb_scrub($text, 'UTF-8')); // un byte inválido apagaba todas las expresiones regulares
-        if (preg_match('/[^\x00-\x7F]/', $text) !== 1 || PlainLatin::matches($text)) {
-            return $text; // ASCII puro, o letras latinas que el camino largo no toca: nada que deshacer
+        if (preg_match('/[^\x00-\x7F]/', $text) !== 1 || PlainLatin::matches($text) || PlainNative::matches($text, $language)) {
+            return $text; // ASCII puro, o letras que el camino largo no toca: nada que deshacer
         }
 
         return self::deepClean($text, $language);
     }
 
     /**
-     * El camino largo, para texto con algo que no es ASCII ni PlainLatin. Interno: es público para que
-     * `PlainLatinTest` compruebe que el atajo de `clean()` da lo mismo.
+     * El camino largo, para texto con algo que no es ASCII, PlainLatin ni PlainNative. Interno: es público para que
+     * `PlainLatinTest` y `PlainNativeTest` comprueben que el atajo de `clean()` da lo mismo.
      *
      * @internal
      */

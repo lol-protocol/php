@@ -10,6 +10,12 @@ final class LinkedIn extends Analizador
     public const array DOMINIOS = ['linkedin.com'];
     protected const array PUBLICACIONES = ['^/(posts|feed/update|pulse)/'];
 
+    protected function avisosDeLaRed(?string $url): array
+    {
+        $ruta = self::deLaDireccion($url, '#^[a-z]+://[^/]+(/(?:company|school|showcase|groups|jobs)/)#i');
+        return $ruta === null ? [] : ['la dirección es de una empresa, escuela, grupo u oferta, no de una persona: no es un perfil que cruzar'];
+    }
+
     protected function extraer(array $d, ?string $url): array
     {
         // «Ana Ejemplo - Ingeniera - Acme | LinkedIn»

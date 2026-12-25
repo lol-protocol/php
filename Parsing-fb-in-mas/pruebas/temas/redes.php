@@ -31,6 +31,23 @@ return [
         igual('facebook: sin fecha de captura se avisa', true, in_array('sin fecha de captura: anótala al citar la fuente', $f['avisos'], true));
     },
 
+    'linkedin: una página de empresa, escuela o grupo avisa que no es una persona' => static function (): void {
+        foreach (['company/acme', 'school/uni', 'showcase/x', 'groups/123', 'jobs/view/1'] as $ruta) {
+            $avisos = Detector::analizar('<link rel="canonical" href="https://www.linkedin.com/' . $ruta . '"><meta property="og:title" content="Acme | LinkedIn">', '2026-12-25', false)->aArreglo()['avisos'];
+            igual("linkedin: {$ruta} avisa", true, count(array_filter($avisos, static fn (string $a): bool => str_contains($a, 'no es una persona') || str_contains($a, 'no de una persona'))) === 1);
+        }
+        $avisos = Detector::analizar('<link rel="canonical" href="https://www.linkedin.com/in/ana"><meta property="og:title" content="Ana Ejemplo - Ingeniera | LinkedIn">', '2026-12-25', false)->aArreglo()['avisos'];
+        igual('linkedin: un perfil de persona no avisa de empresa', [], array_values(array_filter($avisos, static fn (string $a): bool => str_contains($a, 'persona'))));
+    },
+
+    'json-ld envuelto en CDATA (con // o con /* */) se lee igual' => static function (): void {
+        $json = '{"@context":"https://schema.org","@type":"Person","name":"Ana Ejemplo","jobTitle":"Archivista"}';
+        foreach (['sin envoltura' => $json, 'con //' => "//<![CDATA[\n$json\n//]]>", 'con /* */' => "/*<![CDATA[*/\n$json\n/*]]>*/", 'con espacios' => "  <![CDATA[ $json ]]>  "] as $caso => $texto) {
+            $p = Detector::analizar('<html><head><link rel="canonical" href="https://ejemplo.org/ana"><script type="application/ld+json">' . $texto . '</script></head></html>', '2026-12-25', false)->aArreglo();
+            igual("json-ld CDATA: {$caso}", 'Ana Ejemplo', $p['nombre']);
+        }
+    },
+
     'linkedin' => static function (): void {
         $l = Detector::analizar(muestra('linkedin'))->aArreglo();
         igual('linkedin: red (subdominio cl.)', 'linkedin', $l['red']);
