@@ -34,13 +34,13 @@ trait Ciclo
         }
     }
 
-    public function regenerateId(): void
+    public function regenerarId(): void
     {
         session_regenerate_id(true);
     }
 
     private function isSecure(): bool
     {
-        return HttpSecurityHeaders::isHttps();
+        return HttpSecurityHeaders::esHttps();
     }
 }

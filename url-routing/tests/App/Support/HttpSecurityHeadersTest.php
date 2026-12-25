@@ -27,7 +27,7 @@ class HttpSecurityHeadersTest extends TestCase
     {
         $_SERVER['SERVER_PORT'] = '443';
 
-        $this->assertTrue(HttpSecurityHeaders::isHttps());
+        $this->assertTrue(HttpSecurityHeaders::esHttps());
     }
 
     public function testHttpsFlagIsHttps(): void
@@ -35,7 +35,7 @@ class HttpSecurityHeadersTest extends TestCase
         $_SERVER['HTTPS'] = 'on';
         $_SERVER['SERVER_PORT'] = '8443';
 
-        $this->assertTrue(HttpSecurityHeaders::isHttps());
+        $this->assertTrue(HttpSecurityHeaders::esHttps());
     }
 
     public function testHttpsOffOnPort80IsNotHttps(): void
@@ -43,11 +43,11 @@ class HttpSecurityHeadersTest extends TestCase
         $_SERVER['HTTPS'] = 'off';
         $_SERVER['SERVER_PORT'] = '80';
 
-        $this->assertFalse(HttpSecurityHeaders::isHttps());
+        $this->assertFalse(HttpSecurityHeaders::esHttps());
     }
 
     public function testMissingServerPortIsNotHttpsAndDoesNotWarn(): void
     {
-        $this->assertFalse(HttpSecurityHeaders::isHttps());
+        $this->assertFalse(HttpSecurityHeaders::esHttps());
     }
 }
