@@ -16,9 +16,6 @@ final class Docx
     /** Elementos cuyo texto no es del libro: lo borrado o movido con control de cambios, y la copia de un cuadro de texto para Word viejos. */
     private const OMITIR = ['del', 'moveFrom', 'Fallback'];
 
-    /** Cuántos párrafos del principio pueden decir «Título:» o «Autor:» (ver TextoPlano). */
-    private const PARRAFOS_CON_DATOS = 10;
-
     private function __construct(private readonly ZipDeEpub $zip)
     {
     }
@@ -41,48 +38,7 @@ final class Docx
         $estilos = new EstilosDeDocx($this->zip->xpathDe(ZipDeEpub::carpetaDe($rutaDelTexto) . '/styles.xml'));
         $parrafos = [];
         self::recorrer($cuerpo, $estilos, $parrafos);
-        return TextoPlano::leer($this->comoTextoPlano($parrafos, $nombreDeArchivo));
-    }
-
-    /**
-     * El documento como lo espera TextoPlano: sus datos, «# » en cada capítulo y una línea en blanco entre párrafos.
-     *
-     * @param list<array{clase:string, texto:string}> $parrafos
-     */
-    private function comoTextoPlano(array $parrafos, string $nombreDeArchivo): string
-    {
-        $dichos = [];
-        foreach (explode("\n", implode("\n", array_column(array_slice($parrafos, 0, self::PARRAFOS_CON_DATOS), 'texto'))) as $linea) {
-            $dichos[] = EtiquetasDeLibro::metadato($linea)[0] ?? '';
-        }
-        $portada = array_search(EstilosDeDocx::TITULO, array_column($parrafos, 'clase'), true);
-        $titulo = $portada === false ? '' : self::enUnaLinea($parrafos[$portada]['texto']);
-        $autor = $this->propiedad('creator');
-        if ($portada !== false) {
-            unset($parrafos[$portada]);
-        }
-
-        $lineas = [];
-        if (!in_array('titulo', $dichos, true)) {
-            $titulo = $titulo ?: $this->propiedad('title') ?: Libro::nombreLegible(CarpetaDeLibros::sinExtension($nombreDeArchivo), '');
-            $lineas[] = "Title: $titulo";
-        }
-        if (!in_array('autor', $dichos, true) && $autor !== '') {
-            $lineas[] = "Author: $autor";
-        }
-        foreach ($parrafos as $i => $p) {
-            if ($i < self::PARRAFOS_CON_DATOS && $p['texto'] === $autor) {
-                continue; // el nombre del autor en la portada no es texto del libro
-            }
-            $lineas[] = '';
-            $lineas[] = $p['clase'] === EstilosDeDocx::CAPITULO ? '# ' . self::enUnaLinea($p['texto']) : $p['texto'];
-        }
-        return implode("\n", $lineas) . "\n";
-    }
-
-    private static function enUnaLinea(string $texto): string
-    {
-        return str_replace("\n", ' ', $texto);
+        return TextoPlano::leer(DocumentoATexto::armar($parrafos, $this->propiedad('title'), $this->propiedad('creator'), $nombreDeArchivo));
     }
 
     /** Una propiedad del documento («title», «creator»), o vacío. */
