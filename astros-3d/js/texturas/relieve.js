@@ -7,7 +7,10 @@
 
   const RUIDO = typeof module !== 'undefined' && module.exports
     ? require('./ruido.js') : raiz.AstrosTexturasRuido;
-  const { clamp, semillaDe, fbm, muestraEsfera, hexARgb, rampa, recorrerPixeles } = RUIDO;
+  const { clamp, semillaDe, fbm, muestraEsfera, recorrerPixeles } = RUIDO;
+  const COLOR = typeof module !== 'undefined' && module.exports
+    ? require('./color.js') : raiz.AstrosTexturasColor;
+  const { hexARgb, rampa } = COLOR;
 
   const FORMAS = typeof module !== 'undefined' && module.exports
     ? require('./formas.js') : raiz.AstrosTexturasFormas;
