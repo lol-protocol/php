@@ -28,7 +28,8 @@ y los guarda como registros genealógicos. Escrito en español; responde y docum
 ## Decisiones que no se cambian sin preguntar
 - Un visitante solo ve guías con más de 92 años (en 2026, hasta 1933): se supone un suscriptor adulto de 18 años y
 que vive hasta los 110. El propietario puede marcar una defunción con comprobante (`markDeceased`); aun así, esa
-entrada no se muestra mientras otra que pueda estar viva comparta teléfono o dirección exacta.
+entrada no se muestra si murió hace menos de 50 años (`Privacy::YEARS_SINCE_DEATH`) ni mientras otra que pueda estar
+viva comparta teléfono o dirección exacta.
 - Una empresa con un nombre de pila en su nombre se oculta como una persona; el propietario puede marcarla
 publicable, con comprobante (`markPublishable`).
 - Las listas de palabras salen de `data/palabras.json` (`bin/generar-palabras.php`) y se escriben en `StreetRules`, `LanguageDetector`,

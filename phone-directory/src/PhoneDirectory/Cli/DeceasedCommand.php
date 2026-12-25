@@ -6,8 +6,8 @@ use PhoneDirectory\Manager\ReadyDatabase;
 use PhoneDirectory\Privacy;
 
 /**
- * phonedir deceased: anota, o quita, que la persona de una entrada murió. Marcarla deja que un visitante la vea,
- * así que es de quien tiene la base y nunca de la vista pública.
+ * phonedir deceased: anota, o quita, que la persona de una entrada murió. Marcarla deja que un visitante la vea
+ * si murió hace bastante (Privacy::YEARS_SINCE_DEATH), así que es de quien tiene la base y nunca de la vista pública.
  */
 final class DeceasedCommand
 {
@@ -41,7 +41,9 @@ final class DeceasedCommand
 
         $database->markDeceased($id, (int) $year, $evidence);
         echo "Registrado: {$entry->getFormattedName()} murió en {$year}.\n";
-        echo "Un visitante ya puede ver esta entrada aunque su guía sea reciente. El comprobante queda en la base.\n";
+        echo ((int) $year <= Privacy::forVisitors()->latestShownDeathYear()
+            ? 'Un visitante ya puede ver esta entrada aunque su guía sea reciente, salvo que comparta teléfono o dirección con alguien que pueda estar vivo.'
+            : 'Un visitante no la ve todavía: murió hace menos de ' . Privacy::YEARS_SINCE_DEATH . ' años.') . " El comprobante queda en la base.\n";
 
         return 0;
     }
