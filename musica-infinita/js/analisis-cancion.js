@@ -31,45 +31,32 @@
     return analizarCon(midi, nombre, null);
   }
 
-  function analizarCon(midi, nombre, pedida) {
-    const tonales = notasTonales(midi);
-    if (tonales.length < 6) return null;
-
-    const ton = T.detectarTonalidad(tonales.map(function (n) {
-      return { nota: n.nota, dur: n.durPulsos };
-    }), { final: bajoEn(tonales, 'ultimo'), inicial: bajoEn(tonales, 'primero') });
-    const compas = midi.compases[0] || { num: 4, den: 4 };
-    let pulsosCompas = (compas.num * 4) / compas.den;
-    if (!(pulsosCompas >= 0.5 && pulsosCompas <= 16)) pulsosCompas = 4; // por si llega un análisis con un compás absurdo
-    const bpm = Math.round(60e6 / midi.tempos[0].uspq);
-
-    // Grupos por pista y canal; el más melódico da la melodía, salvo que la persona haya elegido otro.
+  /**
+   * La melodía que se analiza: la que pidió la persona o, si no pidió ninguna, el grupo (pista y canal) más
+   * melódico. Devuelve {elegido, automatica}, o null si la pista pedida no existe o no tiene melodía
+   * (analizar() cae entonces a la automática).
+   */
+  function elegirMelodia(midi, tonales, pedida) {
     const grupos = agrupar(tonales);
+    if (pedida === TODAS) return { elegido: { clave: TODAS, notas: tonales }, automatica: false };
+    if (pedida && grupos.has(pedida) && grupos.get(pedida).notas.length >= 4) return { elegido: grupos.get(pedida), automatica: false };
+    if (pedida) return null;
     let elegido = null;
-    let automatica = true;
-    if (pedida === TODAS) {
-      elegido = { clave: TODAS, notas: tonales };
-      automatica = false;
-    } else if (pedida && grupos.has(pedida) && grupos.get(pedida).notas.length >= 4) {
-      elegido = grupos.get(pedida);
-      automatica = false;
-    } else if (pedida) {
-      return null; // la pista pedida no existe o no tiene melodía: analizar() cae a la automática
-    }
-    if (!elegido) {
-      let mejor = -Infinity;
-      grupos.forEach(function (g) {
-        const nombrePista = midi.pistas[g.pista] ? midi.pistas[g.pista].nombre : '';
-        const p = puntajeMelodia(g, nombrePista);
-        if (p > mejor) {
-          mejor = p;
-          elegido = g;
-        }
-      });
-    }
-    if (!elegido) elegido = { clave: TODAS, notas: tonales };
+    let mejor = -Infinity;
+    grupos.forEach(function (g) {
+      const nombrePista = midi.pistas[g.pista] ? midi.pistas[g.pista].nombre : '';
+      const p = puntajeMelodia(g, nombrePista);
+      if (p > mejor) {
+        mejor = p;
+        elegido = g;
+      }
+    });
+    return { elegido: elegido || { clave: TODAS, notas: tonales }, automatica: true };
+  }
 
-    const linea = lineaSuperior(elegido.notas);
+  /** La melodía en grados de la tonalidad, con inicios y duraciones cuantizados y sin inicios repetidos. */
+  function melodiaCuantizada(notas, ton) {
+    const linea = lineaSuperior(notas);
     const melodia = [];
     for (let i = 0; i < linea.length; i++) {
       const n = linea[i];
@@ -91,9 +78,31 @@
       m.inicio = redondear(m.inicio);
       delete m.durReal;
     }
+    return melodia;
+  }
 
-    const frases = segmentarFrases(melodia, pulsosCompas);
-    const acordes = extraerAcordes(tonales, ton.tonica, pulsosCompas);
+  /** Los pulsos de un compás; si llega un análisis con un compás absurdo, 4. */
+  function pulsosDelCompas(compas) {
+    const pulsos = (compas.num * 4) / compas.den;
+    return pulsos >= 0.5 && pulsos <= 16 ? pulsos : 4;
+  }
+
+  function analizarCon(midi, nombre, pedida) {
+    const tonales = notasTonales(midi);
+    if (tonales.length < 6) return null;
+
+    const ton = T.detectarTonalidad(tonales.map(function (n) {
+      return { nota: n.nota, dur: n.durPulsos };
+    }), { final: bajoEn(tonales, 'ultimo'), inicial: bajoEn(tonales, 'primero') });
+    const compas = midi.compases[0] || { num: 4, den: 4 };
+    const pulsosCompas = pulsosDelCompas(compas);
+    const bpm = Math.round(60e6 / midi.tempos[0].uspq);
+
+    const eleccion = elegirMelodia(midi, tonales, pedida);
+    if (!eleccion) return null;
+    const { elegido, automatica } = eleccion;
+    const melodia = melodiaCuantizada(elegido.notas, ton);
+    if (!melodia) return null;
 
     return {
       nombre: nombre || 'Sin nombre',
@@ -108,8 +117,8 @@
       melodiaClave: elegido.clave || TODAS,
       melodiaAutomatica: automatica,
       melodia: melodia,
-      frases: frases,
-      acordes: acordes,
+      frases: segmentarFrases(melodia, pulsosCompas),
+      acordes: extraerAcordes(tonales, ton.tonica, pulsosCompas),
       // @deprecated Nadie lo lee (visto en diciembre de 2026); se conserva como referencia.
       duracionPulsos: redondear(Math.max.apply(null, tonales.map(function (n) { return n.inicioPulso + n.durPulsos; }))),
     };
