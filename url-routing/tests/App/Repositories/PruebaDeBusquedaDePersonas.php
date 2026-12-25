@@ -71,9 +71,7 @@ abstract class PruebaDeBusquedaDePersonas extends TestCase
                 $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'defuncion', '1971-01-01')", [300_000_000 + $i]);
                 Siembra::participa($db, 300_000_000 + $i, self::idDe($i));
             }
-            if ($i % 4 === 3) {
-                $db->execute('INSERT INTO coleccion_personas (coleccion_id, persona_id) VALUES (1000001, ?)', [self::idDe($i)]);
-            }
+            $db->execute('INSERT INTO coleccion_personas (coleccion_id, persona_id) VALUES (?, ?)', [$i % 4 === 3 ? 1000001 : 1000002, self::idDe($i)]);
         }
         $db->execute('INSERT INTO coleccion_personas (coleccion_id, persona_id) VALUES (1000002, ?)', [self::idDe(7)]);
         $db->execute('UPDATE personas SET viva = FALSE WHERE id = ?', [self::idDe(5)]);

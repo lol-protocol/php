@@ -35,7 +35,7 @@ final class FieldSplitter
         }
 
         $name = implode(', ', $nameFields);
-        $street = $fields[$streetIndex];
+        $street = self::withDwelling($fields[$streetIndex], $fields[$streetIndex + 1] ?? null, $phone, $language);
 
         // A name with no letters is a house number cut off by its comma ("12, rue de la Paix"), not a name; nor
         // is one with only a number and its suffix ("12 bis, rue de la Paix").

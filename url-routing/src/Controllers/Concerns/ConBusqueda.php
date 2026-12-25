@@ -60,9 +60,9 @@ trait ConBusqueda
             return $this->handleBadRequest('Tipo de listado inválido');
         }
 
-        $q = is_string($_GET['q'] ?? null) ? mb_substr($_GET['q'], 0, 255) : '';
+        $q = $this->getString('q');
         $p = max(1, self::entero($_GET['p'] ?? null, 6) ?? 1);
-        if (!mb_check_encoding($q, 'UTF-8')) {
+        if ($q === null) {
             return $this->handleBadRequest('Texto inválido');
         }
 

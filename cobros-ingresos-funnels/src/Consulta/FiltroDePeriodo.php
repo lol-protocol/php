@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Consulta;
 
-use App\Dominio\Validacion;
+use App\Dominio\ValidacionDeFechas;
 use App\Vista\Avisos;
 
 final class FiltroDePeriodo
@@ -79,7 +79,7 @@ final class FiltroDePeriodo
         if ($desde === '' || $hasta === '') {
             return 'Para usar un rango exacto completá «Desde» y «Hasta»';
         }
-        if (!Validacion::fechaEsValida($desde) || !Validacion::fechaEsValida($hasta)) {
+        if (!ValidacionDeFechas::fechaEsValida($desde) || !ValidacionDeFechas::fechaEsValida($hasta)) {
             return '«Desde» y «Hasta» tienen que ser fechas válidas';
         }
         if ($desde > $hasta) {

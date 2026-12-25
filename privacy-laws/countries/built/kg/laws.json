@@ -3,94 +3,199 @@
     "country_code": "KG",
     "country_name": "Kyrgyzstan",
     "region": "asia_pacific",
-    "law_name": "Law No. 58 of 14 April 2008 on Personal Information",
+    "law_name": "Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter)",
     "jurisdiction": "State Agency for Personal Data Protection",
-    "enactment_date": "2008-04-14",
-    "effective_date": "2008-04-18",
-    "scope": "Data subjects (individuals)",
-    "applies_to": "Holders (owners) and processors of personal data arrays",
-    "key_requirements": "Consent of the subject; mandatory registration of personal data arrays and holders with the State Agency; security of personal data",
-    "data_categories": "Personal data; special categories",
-    "retention_period": "Not specified",
+    "enactment_date": "2025-07-31",
+    "effective_date": "2026-02-05",
+    "scope": "Any processing of personal data, in digital records and resources or otherwise (Art. 77)",
+    "applies_to": "Records owners, joint owners and processors, including state bodies and organisations (Arts. 86, 87 and 90)",
+    "key_requirements": "Legal ground or consent (Art. 79); incident notice to the regulator within 72 hours (Art. 63); impact assessment for certain processing (Art. 82); a person responsible in organisations with more than ten employees (Art. 88); transfers abroad to listed countries or on grounds such as consent (Art. 89)",
+    "data_categories": "Personal data; special categories: racial or ethnic origin, political opinions, religious or philosophical beliefs, union membership, genetic information, biometric data for identification, health, sex life or sexual orientation (Art. 80)",
+    "retention_period": "No longer than the purposes require, unless a law or a contract binding on the person sets a period; then destroyed or depersonalised (Art. 78)",
     "enforcement_authority": "State Agency for Personal Data Protection (Personal Data Protection Agency)",
-    "penalties_range": "Administrative fines of KGS 10,000 to KGS 1,000,000 (about USD 110-11,000), introduced May 2025",
-    "exemptions": "Not specified",
-    "deceased_data": "On state registration of death the subject gets 'deceased' status and data must be archived and stored (2022 amendment, Law No. 61); law replaced by Digital Code No. 178 from 5 Feb 2026",
-    "research_exemption": "",
-    "genetic_data": "Not listed: Art. 8 special categories are racial or ethnic origin, nationality, political opinions, religious or philosophical beliefs, health status, sexual inclinations",
-    "website_url": "https://dpa.gov.kg/",
+    "penalties_range": "Fines under the Code on Offenses since 23 November 2025: KGS 7,500 for individuals and KGS 65,000 for legal entities, up to KGS 25,000 and KGS 120,000 if repeated within a year; other amounts for unlawful transfers abroad, refusing access or ignoring the authority",
+    "exemptions": "Processing by an individual for personal or family matters only (Art. 77); access rights are restricted for investigative and intelligence data, criminal procedure and state secrets (Art. 74)",
+    "deceased_data": "Covered: after death, consent to processing is given and withdrawn by the person's heirs (Art. 79(6))",
+    "research_exemption": "Special categories may be processed for scientific or other research if anonymised, with safeguards set by law (Art. 80); records may be kept for scientific, historical, statistical and archival purposes despite the duty to delete (Art. 83)",
+    "genetic_data": "Special category: processing genetic information is prohibited except in listed cases with safeguards set by law (Art. 80)",
+    "website_url": "https://internetpolicy.kg/wp-content/uploads/2025/10/Digital-Code-Of-The-Kyrgyz-Republic-.pdf",
     "language": "Kyrgyz/Russian",
     "frameworks": "",
     "frameworks_not": "",
-    "notes": "Last amendments seen 29 Nov 2021; EUI database says authority not yet established, conflicting with other sources",
+    "notes": "Read in the English translation published on internetpolicy.kg; later amendments not checked. Replaced Law No. 58 of 14 April 2008 on Personal Information. ICNL gives 5 February 2026 as the start date; another source gives 6 February. Fines are in the Code on Offenses, read in an ICNL note of September 2025.",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-11-14",
+    "last_checked": "2026-12-25",
     "sources": {
       "deceased_data": {
-        "url": "https://www.dlapiperdataprotection.com/?c=KG&t=law",
-        "confidence": "medium",
-        "checked": "2026-10-17"
+        "url": "https://internetpolicy.kg/wp-content/uploads/2025/10/Digital-Code-Of-The-Kyrgyz-Republic-.pdf",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "genetic_data": {
-        "url": "https://dpa.gov.kg/",
-        "confidence": "medium",
-        "checked": "2026-11-14"
+        "url": "https://internetpolicy.kg/wp-content/uploads/2025/10/Digital-Code-Of-The-Kyrgyz-Republic-.pdf",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "law_name": {
-        "url": "https://www.consentstack.io/regulations/kg-law58",
+        "url": "https://ilia.ae/en/blog/infosec/cis-regulations-for-tech-companies/",
         "confidence": "medium",
-        "checked": "2026-10-16"
+        "checked": "2026-12-25"
       },
       "jurisdiction": {
-        "url": "https://www.consentstack.io/regulations/kg-law58",
+        "url": "https://ilia.ae/en/blog/infosec/cis-regulations-for-tech-companies/",
         "confidence": "medium",
-        "checked": "2026-10-16"
+        "checked": "2026-12-25"
       },
       "enactment_date": {
-        "url": "https://www.consentstack.io/regulations/kg-law58",
-        "confidence": "high",
-        "checked": "2026-10-16"
+        "url": "https://osce-academy.net/wp-content/uploads/2026/07/pb115.pdf",
+        "confidence": "medium",
+        "checked": "2026-12-25"
       },
       "effective_date": {
-        "url": "https://www.consentstack.io/regulations/kg-law58",
+        "url": "https://www.icnl.org/post/news/kyrgyzstans-digital-code-understanding-and-complying-with-personal-data-provisions",
         "confidence": "medium",
-        "checked": "2026-10-16"
+        "checked": "2026-12-25"
       },
       "scope": {
-        "url": "https://www.consentstack.io/regulations/kg-law58",
-        "confidence": "medium",
-        "checked": "2026-10-16"
+        "url": "https://internetpolicy.kg/wp-content/uploads/2025/10/Digital-Code-Of-The-Kyrgyz-Republic-.pdf",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "applies_to": {
-        "url": "https://www.consentstack.io/regulations/kg-law58",
-        "confidence": "medium",
-        "checked": "2026-10-16"
+        "url": "https://internetpolicy.kg/wp-content/uploads/2025/10/Digital-Code-Of-The-Kyrgyz-Republic-.pdf",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "key_requirements": {
-        "url": "https://www.consentstack.io/regulations/kg-law58",
-        "confidence": "medium",
-        "checked": "2026-10-16"
+        "url": "https://internetpolicy.kg/wp-content/uploads/2025/10/Digital-Code-Of-The-Kyrgyz-Republic-.pdf",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "data_categories": {
-        "url": "https://www.consentstack.io/regulations/kg-law58",
-        "confidence": "medium",
-        "checked": "2026-10-16"
+        "url": "https://internetpolicy.kg/wp-content/uploads/2025/10/Digital-Code-Of-The-Kyrgyz-Republic-.pdf",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "enforcement_authority": {
-        "url": "https://www.consentstack.io/regulations/kg-law58",
+        "url": "https://ilia.ae/en/blog/infosec/cis-regulations-for-tech-companies/",
         "confidence": "medium",
-        "checked": "2026-10-16"
+        "checked": "2026-12-25"
       },
       "penalties_range": {
-        "url": "https://www.consentstack.io/regulations/kg-law58",
+        "url": "https://www.icnl.org/wp-content/uploads/KG-Personal-Data-Guidance-Note_August-2025_eng.pdf",
         "confidence": "medium",
-        "checked": "2026-11-14"
+        "checked": "2026-12-25"
+      },
+      "retention_period": {
+        "url": "https://internetpolicy.kg/wp-content/uploads/2025/10/Digital-Code-Of-The-Kyrgyz-Republic-.pdf",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "exemptions": {
+        "url": "https://internetpolicy.kg/wp-content/uploads/2025/10/Digital-Code-Of-The-Kyrgyz-Republic-.pdf",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "research_exemption": {
+        "url": "https://internetpolicy.kg/wp-content/uploads/2025/10/Digital-Code-Of-The-Kyrgyz-Republic-.pdf",
+        "confidence": "high",
+        "checked": "2026-12-25"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-25",
+        "field": "notes",
+        "from": "Last amendments seen 29 Nov 2021; EUI database says authority not yet established, conflicting with other sources",
+        "to": "Read in the English translation published on internetpolicy.kg; later amendments not checked. Replaced Law No. 58 of 14 April 2008 on Personal Information. ICNL gives 5 February 2026 as the start date; another source gives 6 February. Fines are in the Code on Offenses, read in an ICNL note of September 2025."
+      },
+      {
+        "date": "2026-12-25",
+        "field": "website_url",
+        "from": "https://dpa.gov.kg/",
+        "to": "https://internetpolicy.kg/wp-content/uploads/2025/10/Digital-Code-Of-The-Kyrgyz-Republic-.pdf"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "genetic_data",
+        "from": "Not listed: Art. 8 special categories are racial or ethnic origin, nationality, political opinions, religious or philosophical beliefs, health status, sexual inclinations",
+        "to": "Special category: processing genetic information is prohibited except in listed cases with safeguards set by law (Art. 80)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "research_exemption",
+        "from": "",
+        "to": "Special categories may be processed for scientific or other research if anonymised, with safeguards set by law (Art. 80); records may be kept for scientific, historical, statistical and archival purposes despite the duty to delete (Art. 83)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "deceased_data",
+        "from": "On state registration of death the subject gets 'deceased' status and data must be archived and stored (2022 amendment, Law No. 61); law replaced by Digital Code No. 178 from 5 Feb 2026",
+        "to": "Covered: after death, consent to processing is given and withdrawn by the person's heirs (Art. 79(6))"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "exemptions",
+        "from": "Not specified",
+        "to": "Processing by an individual for personal or family matters only (Art. 77); access rights are restricted for investigative and intelligence data, criminal procedure and state secrets (Art. 74)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "penalties_range",
+        "from": "Administrative fines of KGS 10,000 to KGS 1,000,000 (about USD 110-11,000), introduced May 2025",
+        "to": "Fines under the Code on Offenses since 23 November 2025: KGS 7,500 for individuals and KGS 65,000 for legal entities, up to KGS 25,000 and KGS 120,000 if repeated within a year; other amounts for unlawful transfers abroad, refusing access or ignoring the authority"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "retention_period",
+        "from": "Not specified",
+        "to": "No longer than the purposes require, unless a law or a contract binding on the person sets a period; then destroyed or depersonalised (Art. 78)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "data_categories",
+        "from": "Personal data; special categories",
+        "to": "Personal data; special categories: racial or ethnic origin, political opinions, religious or philosophical beliefs, union membership, genetic information, biometric data for identification, health, sex life or sexual orientation (Art. 80)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "key_requirements",
+        "from": "Consent of the subject; mandatory registration of personal data arrays and holders with the State Agency; security of personal data",
+        "to": "Legal ground or consent (Art. 79); incident notice to the regulator within 72 hours (Art. 63); impact assessment for certain processing (Art. 82); a person responsible in organisations with more than ten employees (Art. 88); transfers abroad to listed countries or on grounds such as consent (Art. 89)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "applies_to",
+        "from": "Holders (owners) and processors of personal data arrays",
+        "to": "Records owners, joint owners and processors, including state bodies and organisations (Arts. 86, 87 and 90)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "scope",
+        "from": "Data subjects (individuals)",
+        "to": "Any processing of personal data, in digital records and resources or otherwise (Art. 77)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "effective_date",
+        "from": "2008-04-18",
+        "to": "2026-02-05"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "enactment_date",
+        "from": "2008-04-14",
+        "to": "2025-07-31"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "law_name",
+        "from": "Law No. 58 of 14 April 2008 on Personal Information",
+        "to": "Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025 (personal data chapter)"
+      },
       {
         "date": "2026-12-17",
         "field": "website_url",

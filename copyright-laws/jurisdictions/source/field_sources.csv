@@ -306,7 +306,7 @@ KP,"Law on Copyright of the DPRK (Decree No. 2141 of 2001, amended up to Decree 
 KP,"Law on Copyright of the DPRK (Decree No. 2141 of 2001, amended up to Decree No. 1532 of 2006)",fair_use_exceptions,7caded8108,medium,2026-10-16
 KP,"Law on Copyright of the DPRK (Decree No. 2141 of 2001, amended up to Decree No. 1532 of 2006)",treaties_signatory,7caded8108,medium,2026-10-16
 KR,,enforcement_body,baaf311a47,high,2026-10-14
-KW,,digital_protection,56f5874244,low,2026-10-14
+KW,,term_of_protection,f0a4a94b59,medium,2026-12-25
 KZ,,digital_protection,ffedbced8d,medium,2026-10-14
 KZ,,fair_use_exceptions,41d7d713b2,medium,2026-10-14
 LA,,digital_protection,c226ae0fe2,high,2026-11-26
@@ -345,14 +345,16 @@ LY,Law No. 9 of 1968 Issuing the Copyright Protection Law,registration_required,
 LY,Law No. 9 of 1968 Issuing the Copyright Protection Law,enforcement_body,fa9773a70f,medium,2026-11-25
 LY,Law No. 9 of 1968 Issuing the Copyright Protection Law,treaties_signatory,a4476dbf77,medium,2026-12-24
 MA,,digital_protection,f530363cb0,high,2026-10-14
-MC,Law No. 491 of 24 November 1948 on the protection of literary and artistic works (as amended to Law No. 1.526 of 1 July 2022),law_name,2ba01d3d21,medium,2026-12-24
+MC,Law No. 491 of 24 November 1948 on the protection of literary and artistic works (as amended to Law No. 1.526 of 1 July 2022),law_name,ef6c3355de,high,2026-12-25
 MC,Law No. 491 of 24 November 1948 on the protection of literary and artistic works (as amended to Law No. 1.526 of 1 July 2022),protection_type,42377c20df,medium,2026-10-22
-MC,Law No. 491 of 24 November 1948 on the protection of literary and artistic works (as amended to Law No. 1.526 of 1 July 2022),term_of_protection,2ba01d3d21,medium,2026-12-24
-MC,Law No. 491 of 24 November 1948 on the protection of literary and artistic works (as amended to Law No. 1.526 of 1 July 2022),author_rights,42377c20df,high,2026-11-25
+MC,Law No. 491 of 24 November 1948 on the protection of literary and artistic works (as amended to Law No. 1.526 of 1 July 2022),term_of_protection,ef6c3355de,high,2026-12-25
+MC,Law No. 491 of 24 November 1948 on the protection of literary and artistic works (as amended to Law No. 1.526 of 1 July 2022),author_rights,ef6c3355de,high,2026-12-25
 MC,Law No. 491 of 24 November 1948 on the protection of literary and artistic works (as amended to Law No. 1.526 of 1 July 2022),orphan_works,42377c20df,low,2026-10-22
-MC,Law No. 491 of 24 November 1948 on the protection of literary and artistic works (as amended to Law No. 1.526 of 1 July 2022),registration_required,42377c20df,high,2026-11-25
+MC,Law No. 491 of 24 November 1948 on the protection of literary and artistic works (as amended to Law No. 1.526 of 1 July 2022),registration_required,ef6c3355de,high,2026-12-25
 MC,Law No. 491 of 24 November 1948 on the protection of literary and artistic works (as amended to Law No. 1.526 of 1 July 2022),enforcement_body,422a6eabac,medium,2026-10-22
 MC,Law No. 491 of 24 November 1948 on the protection of literary and artistic works (as amended to Law No. 1.526 of 1 July 2022),treaties_signatory,2ba01d3d21,medium,2026-12-24
+MC,Law No. 491 of 24 November 1948 on the protection of literary and artistic works (as amended to Law No. 1.526 of 1 July 2022),moral_rights,ef6c3355de,high,2026-12-25
+MC,Law No. 491 of 24 November 1948 on the protection of literary and artistic works (as amended to Law No. 1.526 of 1 July 2022),fair_use_exceptions,ef6c3355de,high,2026-12-25
 MD,,digital_protection,95b779937e,medium,2026-10-15
 MD,,fair_use_exceptions,46072676db,medium,2026-10-18
 ME,,moral_rights,bc643ca9a3,medium,2026-10-14
@@ -392,9 +394,10 @@ MV,"Copyright and Related Rights Act (Law No. 23/2010), as amended by first amen
 MV,"Copyright and Related Rights Act (Law No. 23/2010), as amended by first amendment ratified 10 December 2024",enforcement_body,2ffb76c350,medium,2026-11-25
 MV,"Copyright and Related Rights Act (Law No. 23/2010), as amended by first amendment ratified 10 December 2024",treaties_signatory,a595be4574,medium,2026-10-25
 MW,,moral_rights,85ed60bdf3,medium,2026-10-14
-MW,,orphan_works,6344e0cf9d,high,2026-10-14
-MW,,digital_protection,6344e0cf9d,high,2026-10-14
+MW,,orphan_works,cc75f57ec8,medium,2026-12-25
+MW,,digital_protection,e409ddb844,medium,2026-12-25
 MW,,fair_use_exceptions,e409ddb844,medium,2026-10-14
+MW,,term_of_protection,c82f9e6d1b,medium,2026-12-25
 MX,,notes,721816a8c4,medium,2026-10-14
 MY,,digital_protection,b834fbfb7d,high,2026-11-26
 MY,,enforcement_body,c0508ee1d5,high,2026-10-14

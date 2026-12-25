@@ -48,12 +48,16 @@ final class AccentFolding
         'fin' => ['å', 'ä', 'ö'],
     ];
 
+    /** @var array<string,array<string,string>> idioma de LANGUAGE_EXCLUSIONS => MAP sin sus letras propias */
+    private static array $maps = [];
+
     public static function fold(string $text, string $language = ''): string
     {
-        $map = self::MAP;
-        foreach (self::LANGUAGE_EXCLUSIONS[$language] ?? [] as $letter) {
-            unset($map[$letter]);
+        if (preg_match('/[^\x00-\x7F]/', $text) !== 1) {
+            return $text; // ASCII puro: no hay marcas que quitar
         }
+        $excluded = self::LANGUAGE_EXCLUSIONS[$language] ?? [];
+        $map = $excluded === [] ? self::MAP : (self::$maps[$language] ??= array_diff_key(self::MAP, array_flip($excluded)));
 
         $text = strtr(self::compose($text), $map);
         if ($language === 'vie' || !class_exists(\Normalizer::class) || preg_match('/[\x{1E00}-\x{1EFF}]/u', $text) !== 1) {

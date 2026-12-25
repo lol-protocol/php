@@ -72,6 +72,12 @@ function error_descrito_en(array $errores, string $campo): string
     return isset($errores[$campo]) ? ' aria-describedby="error-' . esc($campo) . '"' : '';
 }
 
+/** Una casilla con su texto al lado. Para elegir varios de una lista, $nombre termina en «[]». */
+function casilla(string $nombre, mixed $valor, string $texto, bool $marcada = false): string
+{
+    return '<label><input type="checkbox" name="' . esc($nombre) . '" value="' . esc($valor) . '"' . ($marcada ? ' checked' : '') . '> ' . esc($texto) . '</label>';
+}
+
 /**
  * Una pregunta de opción única: el <fieldset> con un botón por opción y, si lo hay, su error.
  *

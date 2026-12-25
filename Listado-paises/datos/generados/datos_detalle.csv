@@ -349,6 +349,7 @@ CZ,corrupcion_cpi,2024,Transparencia Internacional vía Our World in Data
 CZ,pib_per_capita_ppa_usd,2023,Gapminder (Banco Mundial)
 CZ,pib_per_capita_usd,2024,Banco Mundial
 CZ,idh,2023,PNUD vía Gapminder
+CZ,alfabetizacion_adultos,2016,UNESCO vía Banco Mundial
 CZ,usuarios_internet,2024,Banco Mundial vía Gapminder
 CL,poblacion_millones,2024,Our World in Data
 CL,emigrantes_pct,2024,ONU vía Gapminder
@@ -452,6 +453,7 @@ HR,corrupcion_cpi,2024,Transparencia Internacional vía Our World in Data
 HR,pib_per_capita_ppa_usd,2023,Gapminder (Banco Mundial)
 HR,pib_per_capita_usd,2024,Banco Mundial
 HR,idh,2023,PNUD vía Gapminder
+HR,alfabetizacion_adultos,2011,UNESCO vía Banco Mundial
 HR,usuarios_internet,2024,Banco Mundial vía Gapminder
 CU,poblacion_millones,2024,Our World in Data
 CU,emigrantes_pct,2024,ONU vía Gapminder
@@ -722,6 +724,7 @@ GQ,corrupcion_cpi,2024,Transparencia Internacional vía Our World in Data
 GQ,pib_per_capita_ppa_usd,2023,Gapminder (Banco Mundial)
 GQ,pib_per_capita_usd,2024,Banco Mundial
 GQ,idh,2023,PNUD vía Gapminder
+GQ,alfabetizacion_adultos,2023,UNESCO vía Banco Mundial
 GQ,usuarios_internet,2024,Banco Mundial vía Gapminder
 GW,poblacion_millones,2024,Our World in Data
 GW,emigrantes_pct,2024,ONU vía Gapminder
@@ -770,6 +773,7 @@ HK,corrupcion_cpi,2024,Transparencia Internacional vía Our World in Data
 HK,pib_per_capita_ppa_usd,2023,Gapminder (Banco Mundial)
 HK,pib_per_capita_usd,2024,Banco Mundial
 HK,idh,2023,PNUD vía Gapminder
+HK,alfabetizacion_adultos,2021,UNESCO vía Banco Mundial
 HK,usuarios_internet,2024,Banco Mundial vía Gapminder
 HU,poblacion_millones,2024,Our World in Data
 HU,emigrantes_pct,2024,ONU vía Gapminder
@@ -779,6 +783,7 @@ HU,corrupcion_cpi,2024,Transparencia Internacional vía Our World in Data
 HU,pib_per_capita_ppa_usd,2023,Gapminder (Banco Mundial)
 HU,pib_per_capita_usd,2024,Banco Mundial
 HU,idh,2023,PNUD vía Gapminder
+HU,alfabetizacion_adultos,2022,UNESCO vía Banco Mundial
 HU,usuarios_internet,2024,Banco Mundial vía Gapminder
 IN,poblacion_millones,2024,Our World in Data
 IN,emigrantes_pct,2024,ONU vía Gapminder
@@ -914,6 +919,7 @@ KZ,corrupcion_cpi,2024,Transparencia Internacional vía Our World in Data
 KZ,pib_per_capita_ppa_usd,2023,Gapminder (Banco Mundial)
 KZ,pib_per_capita_usd,2024,Banco Mundial
 KZ,idh,2023,PNUD vía Gapminder
+KZ,alfabetizacion_adultos,2021,UNESCO vía Banco Mundial
 KZ,usuarios_internet,2024,Banco Mundial vía Gapminder
 KE,poblacion_millones,2024,Our World in Data
 KE,emigrantes_pct,2024,ONU vía Gapminder
@@ -1503,6 +1509,7 @@ LC,corrupcion_cpi,2024,Transparencia Internacional vía Our World in Data
 LC,pib_per_capita_ppa_usd,2023,Gapminder (Banco Mundial)
 LC,pib_per_capita_usd,2024,Banco Mundial
 LC,idh,2023,PNUD vía Gapminder
+LC,alfabetizacion_adultos,2016,UNESCO vía Banco Mundial
 LC,usuarios_internet,2024,Banco Mundial vía Gapminder
 ST,poblacion_millones,2024,Our World in Data
 ST,emigrantes_pct,2024,ONU vía Gapminder
@@ -1676,6 +1683,7 @@ TJ,corrupcion_cpi,2024,Transparencia Internacional vía Our World in Data
 TJ,pib_per_capita_ppa_usd,2023,Gapminder (Banco Mundial)
 TJ,pib_per_capita_usd,2024,Banco Mundial
 TJ,idh,2023,PNUD vía Gapminder
+TJ,alfabetizacion_adultos,2020,UNESCO vía Banco Mundial
 TJ,usuarios_internet,2024,Banco Mundial vía Gapminder
 TL,poblacion_millones,2024,Our World in Data
 TL,emigrantes_pct,2024,ONU vía Gapminder

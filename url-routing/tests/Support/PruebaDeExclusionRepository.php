@@ -27,6 +27,7 @@ abstract class PruebaDeExclusionRepository extends TestCase
         $db->execute('INSERT INTO personas (id, nombres, apellidos) VALUES (?, ?, ?)', [self::PERSONA, 'Rosa', 'Excluible']);
         $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'nacimiento', '1850-05-05')", [self::PERSONA - 900_000_000]);
         Siembra::participa($db, self::PERSONA - 900_000_000, self::PERSONA);
+        Siembra::enArbolPublico($db);
 
         return $db;
     }

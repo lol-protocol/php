@@ -56,7 +56,7 @@ EC,español; quechua,4,5,5,
 EG,árabe; árabe egipcio,3,5,5,
 SV,español,3,5,5,
 AE,árabe; inglés; urdu,4,5,5,Internet universal e IDH alto
-ER,tigriña; árabe; inglés,2,5,1,IP por árabe (mejor recurso listado).
+ER,tigriña; árabe; inglés,2,5,2,IP por árabe (mejor recurso listado).
 SK,eslovaco,4,4,4,
 SI,esloveno,4,4,4,
 ES,español; catalán; gallego; euskera,4,5,5,
@@ -132,7 +132,7 @@ MX,español,4,5,5,
 FM,chuukés; inglés,3,5,1,IP por inglés (mejor recurso listado).
 MD,rumano; ruso,4,5,5,
 MC,francés,4,5,5,Mercado editorial pequeño
-MN,mongol; ruso,4,5,1,IP por ruso (mejor recurso listado).
+MN,mongol; ruso,4,5,2,IP por ruso (mejor recurso listado).
 ME,montenegrino (serbocroata); serbio,4,4,4,Alfabetización e IDH altos
 MZ,portugués; emakhuwa,2,5,5,
 MM,birmano,3,1,1,La segmentación sin espacios exige herramientas
@@ -184,7 +184,7 @@ SS,árabe juba; inglés,1,5,1,IP por inglés (mejor recurso listado).
 SE,sueco; inglés,5,5,4,IP por inglés (mejor recurso listado).
 CH,alemán; francés; italiano; romanche,5,5,5,
 SR,neerlandés; sranan tongo,3,5,5,
-TH,tailandés; inglés,4,5,3,IP por inglés (mejor recurso listado). La segmentación sin espacios exige herramientas
+TH,tailandés; inglés,4,5,4,IP por inglés (mejor recurso listado). La segmentación sin espacios exige herramientas
 TW,chino tradicional,5,4,4,La segmentación exige herramientas
 TZ,suajili; inglés,3,5,3,IP por inglés (mejor recurso listado).
 TJ,tayiko; ruso,3,5,1,"IP por ruso (mejor recurso listado). IDH 0,69 y mercado editorial en tayiko chico"

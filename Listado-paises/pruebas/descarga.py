@@ -51,8 +51,9 @@ class Descarga(unittest.TestCase):
             manifiesto.sin_sobrantes({"uno.txt": "x", "ud-stats/viejo.xml": "x"}, {"uno.txt": "url"})
 
     def test_los_archivos_sin_hash_no_entran_en_las_sumas(self):
-        self.assertEqual(SIN_HASH, {"natalidad-bm.json"})
-        (self.carpeta / "natalidad-bm.json").write_text("[]", encoding="utf-8")
+        self.assertEqual(SIN_HASH, {"natalidad-bm.json", "alfabetizacion-bm.json"})
+        for nombre in SIN_HASH:
+            (self.carpeta / nombre).write_text("[]", encoding="utf-8")
         (self.carpeta / "otro.csv").write_text("x", encoding="utf-8")
         self.assertEqual(list(manifiesto.sumas_de(self.carpeta)), ["otro.csv"])
 

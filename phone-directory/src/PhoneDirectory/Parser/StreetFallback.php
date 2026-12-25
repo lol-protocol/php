@@ -22,6 +22,23 @@ final class StreetFallback
 
     private const NUMBER_LAST = "/^\\p{L}[\\p{L}\\p{M}'’.\\-]*(?:\\s+\\p{L}[\\p{L}\\p{M}'’.\\-]*)*\\s+\\d{1,5}[a-z]?$/iu";
 
+    // "RR 2", "R.F.D. 3, Box 14", "Rural Route 2", "General Delivery": rural mail, with no street at all.
+    private const RURAL = '/^(?:(?:r\.?\s?r\.?|r\.?\s?f\.?\s?d\.?|rural\s+route)\s*#?\d{1,3}(?:,?\s+box\s+\d{1,5}[a-z]?)?|general\s+delivery)$/iu';
+
+    // "R. Augusta 100 - 2.º Esq.": "R." (rua) with a house number, so that "R. SILVA" stays a name and
+    // "R. SILVA 21 234 5678" a name with its phone.
+    private const RUA = "/^r\\.\\s+\\p{L}[\\p{L}\\p{M}'’.\\-]*(?:\\s+\\p{L}[\\p{L}\\p{M}'’.\\-]*)*,?\\s+\\d{1,5}[a-z]?(?:\\s*(?:,|[\\-–]\\s).*)?$/iu";
+
+    /** A whole line that is an address in $language by its own shape, though it has no street word. */
+    public static function wholeAddress(string $line, string $language): ?string
+    {
+        return match ($language) {
+            'en' => self::matching(self::RURAL, $line),
+            'pt' => self::matching(self::RUA, $line),
+            default => null,
+        };
+    }
+
     public static function numberFirst(string $line): ?string
     {
         return self::matching(self::NUMBER_FIRST, $line);

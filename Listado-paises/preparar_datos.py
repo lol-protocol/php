@@ -11,7 +11,7 @@ Uso (desde esta carpeta; las rutas apuntan a copias locales de las fuentes, ver 
         --libertad libertad-gapminder.csv --democracia democracia-gapminder.csv \
         --corrupcion corrupcion-owid.csv \
         --pib-ppa pib-ppa-gapminder.csv --pib-pc-bm pib-pc.csv --poblacion-bm population.csv \
-        --natalidad-bm natalidad-bm.json
+        --natalidad-bm natalidad-bm.json --alfabetizacion-bm alfabetizacion-bm.json
 
 --clio y --poblacion-gapminder (población de Clio-Infra y de Gapminder) son opcionales y están retiradas: ya no
 cambian ningún dato. Ver FUENTES_RETIRADAS en listado/descarga/catalogo.py.
@@ -61,7 +61,8 @@ país desde ANIO_MINIMO_GOBERNANZA. Libertad y democracia vienen vía Gapminder;
 grapher de Our World in Data, que va un año por delante de Gapminder y trae Hong Kong, Kosovo y
 Taiwán.
 Alfabetización de adultos (UNESCO) y usuarios de internet (Banco Mundial), también vía Gapminder:
-el último dato de cada país desde ANIO_MINIMO_ALFABETIZACION y ANIO_MINIMO_INTERNET.
+el último dato de cada país desde ANIO_MINIMO_ALFABETIZACION y ANIO_MINIMO_INTERNET. Los países sin
+alfabetización en Gapminder usan la que copia el Banco Mundial (SE.ADT.LITR.ZS), también de la UNESCO.
 Emigrantes: los de ANIO_EMIGRANTES (ONU, vía Gapminder), en porcentaje de la población residente.
 
 Solo biblioteca estándar.

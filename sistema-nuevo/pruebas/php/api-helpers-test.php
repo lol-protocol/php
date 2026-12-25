@@ -37,6 +37,12 @@ assert_igual([true, 200, ''], [$r['resultado'], $r['estado'], $r['salida']], 'm�
 $r = $ejecutar(fn () => Peticion::exigirMetodo('DELETE'));
 assert_igual([false, 405], [$r['resultado'], $r['estado']], 'método: otro método responde 405 y avisa que hay que cortar');
 assert_igual('metodo_no_permitido', json_decode($r['salida'], true)['codigo'] ?? null, 'método: el 405 lleva su codigo');
+foreach (['GET' => true, 'HEAD' => true, 'POST' => false, 'DELETE' => false] as $metodo => $pasa) {
+    $_SERVER['REQUEST_METHOD'] = $metodo;
+    http_response_code(200);
+    $r = $ejecutar(fn () => Peticion::exigirLectura());
+    assert_igual([$pasa, $pasa ? 200 : 405], [$r['resultado'], $r['estado']], "lectura: $metodo " . ($pasa ? 'pasa' : 'responde 405'));
+}
 unset($_SERVER['REQUEST_METHOD']);
 
 // api_exigir_csrf: el token del header tiene que ser el de la sesión.

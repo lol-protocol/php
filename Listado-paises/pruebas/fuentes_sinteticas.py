@@ -64,4 +64,11 @@ def escribir_fuentes(carpeta):
         {"countryiso3code": "EEE", "date": "2020", "value": 12.0},
         {"countryiso3code": "", "date": "2020", "value": 5.0}]]), encoding="utf-8")
     a["--natalidad-bm"] = str(bm)
+    alfabetizacion = carpeta / "alf-bm.json"
+    alfabetizacion.write_text(json.dumps([{"page": 1}, [
+        {"countryiso3code": "BBB", "date": "2023", "value": 75.0},  # BB ya la tiene en Gapminder
+        {"countryiso3code": "EEE", "date": "2015", "value": 60.0},
+        {"countryiso3code": "EEE", "date": "2021", "value": 65.0},
+        {"countryiso3code": "FFF", "date": "2009", "value": 50.0}]]), encoding="utf-8")
+    a["--alfabetizacion-bm"] = str(alfabetizacion)
     return a

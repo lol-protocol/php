@@ -375,3 +375,20 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 
 - 🔎 Toda página de genealogía que nombra personas responde `X-Robots-Tag: noindex`, y el sitemap lista solo los lugares. Se decide en `config/routes/genealogy.php` (`noindex` en un tipo o en las acciones de un lugar).
 - 📦 El GEDCOM lo baja solo el propietario: a un visitante le responde 401, y ya no ve el enlace.
+
+## 🔒 Los árboles nuevos nacen privados
+
+- 🗃️ Migración 023: `colecciones.publica` vale `FALSE` por omisión. Los árboles que ya existen quedan como estaban. En SQLite necesita la versión 3.35 o más.
+- 🔘 La página de edición de un árbol (`/{id}/2/`) tiene un botón para publicarlo o hacerlo privado, y dice cuántas de sus personas ve hoy un visitante.
+- ✅ Con esto quedan hechas las opciones B, C, D y E de la evaluación de impacto.
+
+## 🍂 Quien no está en ningún árbol tampoco se muestra
+
+- 🍂 `Privacidad::sqlPrivada()`: una persona es privada si no está en ninguna colección pública. Antes, la que no estaba en ninguna colección se veía. ⚠️ **Al desplegar dejan de verse las sueltas.**
+- 🔢 «Mis colecciones» (`/0/1/`) avisa cuántas personas no están en ninguna.
+
+## 🖱️ Poner personas en un árbol, o quitarlas, desde el sitio
+
+- 🖱️ `/{id}/2/` lista a las personas que no están en ninguna colección, busca a las demás por nombre y agrega o quita a las marcadas, solo para el propietario.
+- 🔒 Si la colección es pública lo avisa antes: a quien se agregue lo verá un visitante, salvo que se oculte siempre.
+- 🧰 Ayudas comunes nuevas: `casilla()`, `postIds()` y `getString()`.

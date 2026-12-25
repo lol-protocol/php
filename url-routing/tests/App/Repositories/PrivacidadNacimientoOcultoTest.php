@@ -10,6 +10,7 @@ use App\Repositories\Genealogy\LugarRepository;
 use App\Repositories\Genealogy\PersonaRepository;
 use App\Support\Privacidad;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Support\Siembra;
 use Tests\Support\TestDatabases;
 
 /** El papel de una persona en un evento: registrar la muerte de alguien no te mata, y un padre no nace donde nació su hijo. */
@@ -25,6 +26,7 @@ final class PrivacidadNacimientoOcultoTest extends PruebaDeNacimientoOculto
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
         $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479300, 'Abuela', 'Fallecida'), (6128479301, 'Hija', 'Declarante')");
+        Siembra::enArbolPublico($db);
         $this->suceso($db, 412999300, 'nacimiento', '1940-01-01', [6128479300]);
         $this->suceso($db, 412999301, 'defuncion', '1975-06-01', [6128479300]);
         $this->suceso($db, 412999302, 'nacimiento', '1970-05-05', [6128479301]);
@@ -63,6 +65,7 @@ final class PrivacidadNacimientoOcultoTest extends PruebaDeNacimientoOculto
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
         $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479310, 'Hijo', 'García Fernández')");
+        Siembra::enArbolPublico($db);
         $this->suceso($db, 412999310, 'nacimiento', '1895-04-04', [6128479310]);
         $db->execute("UPDATE sucesos SET lugar_ruta = 'mx/jal/gdl' WHERE id = 412999310");
         $this->participa($db, 412999310, self::MARIA, 'madre'); // María was born in Oviedo
@@ -86,6 +89,7 @@ final class PrivacidadNacimientoOcultoTest extends PruebaDeNacimientoOculto
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
         $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479320, 'Madre', 'De Carlos'), (6128479321, 'Madre', 'De José')");
+        Siembra::enArbolPublico($db);
         $this->participa($db, 412000010, 6128479320, 'madre'); // Carlos, born 1952
         $this->participa($db, 412000001, 6128479321, 'madre'); // José, born 1868
         $repo = new PersonaRepository($db, self::publica());

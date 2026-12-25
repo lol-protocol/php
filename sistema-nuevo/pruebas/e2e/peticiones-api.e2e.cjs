@@ -177,12 +177,15 @@ function rutasDeLaApi() {
     return (metodo, ruta) => pedir({ metodo, url: vars.baseUrl + ruta, headers, cuerpo: "" }, sesion);
   };
 
-  await paso("un parámetro mal formado no da un 500, y GET /api/login no cuenta como intento fallido", async () => {
+  await paso("un parámetro mal formado no da un 500, una ruta de lectura no acepta POST, y GET /api/login no cuenta como intento fallido", async () => {
     const pedirConSesion = await abrirSesion();
     const estado = async (metodo, ruta) => (await pedirConSesion(metodo, ruta)).status;
     assert.equal(await estado("GET", "/api/users?search=%FF"), 200);
     assert.equal(await estado("GET", "/api/users?page=9223372036854775807&per_page=100"), 200);
     assert.equal(await estado("DELETE", "/api/filtros/99999999999"), 404);
+    for (const ruta of ["/api/users", "/api/groups", "/api/action-types", "/api/alerts", "/api/kpis", "/api/timeline", "/api/session"]) {
+      assert.equal(await estado("POST", ruta), 405, `POST ${ruta}: es de solo lectura`);
+    }
     const intentos = () => consultarSql("SELECT COUNT(*) FROM intentos_login")[0][0];
     const antes = intentos();
     for (let i = 0; i < 6; i++) assert.equal(await estado("GET", "/api/login"), 405);

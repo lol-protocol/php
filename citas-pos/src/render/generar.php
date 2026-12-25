@@ -14,7 +14,7 @@ function generarPiezas(array &$pendientes): array
     $categorias = categoriasPorCodigo($paleta);
     $frases = frasesParaGenerar(
         leerJson(DATOS_ESTATICOS . '/ejemplos.json'),
-        leerJson(DATOS_DINAMICOS . '/citas.json'),
+        ['citas' => leerCitas()],
         leerJson(DATOS_ESTATICOS . '/idiomas.json'),
         elementosAprobados(ARCHIVO_REVISIONES),
         $pendientes

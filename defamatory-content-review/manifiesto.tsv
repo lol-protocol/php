@@ -1,12 +1,12 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .gitignore	Lo que git no versiona en esta carpeta	3	3	Otro			no	no		n/a	📄
-00-CONTEXTO_IA.md	Contexto para otra IA · defamatory-content-review	51	42	Markdown			no	no		n/a	📄
-00-LEEME.md	🛡️ Revisión de contenido difamatorio — guía corta	43	31	Markdown			no	no	🛡️🧭✅🧰📦🧪👀🔌🌐🔤🚦🗂🙈🖥📖🔎📤❓⚠🧑⚖🔐🧱	n/a	📄🔣
-01-CAMBIOS.md	📝 Cambios del pulido · defamatory-content-review	23	18	Markdown			no	no	📝✅	n/a	📄🔣
-02-PENDIENTES.md	📋 Pendientes de `defamatory-content-review/`	30	19	Markdown			no	no	📋🔴🏷️🗣🧾🟡🧩🌐🟢🔡🧮🖥✔✅	n/a	📄🔣
-CHANGELOG.md	Changelog	1718	1521	Markdown			no	no	🙂	n/a	📄🔣
+00-CONTEXTO_IA.md	Contexto para otra IA · defamatory-content-review	54	45	Markdown			no	no		n/a	📄
+00-LEEME.md	🛡️ Revisión de contenido difamatorio — guía corta	46	34	Markdown			no	no	🛡️🧭✅🧰📦🧪👀🔌🌐🔤🚦🗂🙈🖥📖🔎📤❓⚠🧑⚖🔐🧱	n/a	📄🔣
+01-CAMBIOS.md	📝 Cambios del pulido · defamatory-content-review	35	28	Markdown			no	no	📝✅➖	n/a	📄🔣
+02-PENDIENTES.md	📋 Pendientes de `defamatory-content-review/`	32	20	Markdown			no	no	📋🔴🏷️🗣🧾🟡🧩🌐🟢🔡🧮🖥✔✅	n/a	📄🔣
+CHANGELOG.md	Changelog	1730	1533	Markdown			no	no	🙂	n/a	📄🔣
 CONTRIBUTING.md	Contribuir	171	144	Markdown			no	no		n/a	📄
-README.md	Módulo de Revisión de Contenido Difamatorio	1272	1054	Markdown			no	no	🙂	n/a	📄🔣
+README.md	Módulo de Revisión de Contenido Difamatorio	1278	1059	Markdown			no	no	🙂	n/a	📄🔣
 bin/apply-review.php	Aplica a config/ una planilla de review/ llenada por un hablante nativo (ver	47	34	PHP	PHP >=8.1	75	sí	no		no	💬
 bin/benchmark.php	Benchmark: nombres completos validados por segundo, por idioma, sobre el	40	26	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 bin/false-positives.php	Palabras frecuentes de un idioma que el chat censuraría (decisión review o reject).	41	23	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
@@ -178,7 +178,7 @@ review/urgente/tha.csv	Planilla de revisión urgente del tailandés (ver review/
 review/vie.csv	Planilla de revisión nativa del idioma vie (ver review/README.md)	227	227	CSV			no	no		n/a	📄
 review/yue.csv	Planilla de revisión nativa del idioma yue (ver review/README.md)	180	180	CSV			no	no		n/a	📄
 src/Chat/ChatLineResult.php	Decisión, tipos de contenido y línea censurada de un mensaje	74	46	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/Chat/ChatLineReviewer.php	Revisión de mensajes de chat — ver «Revisar mensajes de chat»	124	75	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/Chat/ChatLineReviewer.php	Revisión de mensajes de chat — ver «Revisar mensajes de chat»	126	76	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/ChatMatches.php	Operaciones sobre los hallazgos y frases con forma — internos	104	58	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/ChatPatternMatcher.php	Operaciones sobre los hallazgos y frases con forma — internos	60	32	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/ChatTopics.php	Lista de temas de un idioma (palabras, ambiguas y patrones) — interno	117	62	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
@@ -226,11 +226,11 @@ src/Chat/Inflection/Support/PortugueseVerbs.php	Conjugación regular del portugu
 src/Chat/Inflection/Support/RomanceVerbs.php	Conjugación regular por tablas, común a las lenguas romances: cada idioma	51	31	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Chat/Inflection/Support/SpanishVerbs.php	Conjugación regular del español para SpanishInflection: todos los tiempos	60	47	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Chat/Inflection/TopicInflection.php	Formas regulares de una palabra de las listas de chat (config/chat-topics/).	17	5	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
-src/Chat/Inflection/TopicInflector.php	Expande las entradas con `forms` (noun, adj, verb) en una entrada por forma: «follar» cubre «follamos»,	94	68	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/Chat/Inflection/TopicInflector.php	Expande las entradas con `forms` (noun, adj, verb) en una entrada por forma: «follar» cubre «follamos»,	95	69	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/MaskedTerms.php	Insultos con asteriscos («p*ta») — interno	64	44	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/PersonalData.php	Datos que identifican o ubican a una persona: un RUT válido, un correo, un	75	48	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Chat/RepeatedLetters.php	Letras repetidas («puuuta»), leídas como 1 o 2 — internos	84	42	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/Chat/RepeatedReadings.php	Letras repetidas («puuuta»), leídas como 1 o 2 — internos	62	37	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/Chat/RepeatedReadings.php	Letras repetidas («puuuta»), leídas como 1 o 2 — internos	64	39	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/SearchStrategy.php	Cómo busca ChatTopics cada frase de una línea: el término tal cual, y si no, sus lecturas	30	13	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/Chat/SpacedLetters.php	Letras sueltas («p u t a») unidas en una palabra — interno	93	58	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/SpacedRunTerms.php	Términos dentro de una racha más larga («h o l a p u t a») — interno	102	62	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
@@ -238,17 +238,18 @@ src/Chat/TargetContext.php	Sólo cuenta si va dirigido a alguien («eres un cerd
 src/Chat/TargetWindow.php	Sólo cuenta si va dirigido a alguien («eres un cerdo») — internos	80	46	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Cli/FrequencyList.php	Lista de frecuencias de palabras (formato de github.com/hermitdave/FrequencyWords): una palabra por línea,	48	27	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/DefamatoryContentReviewer.php	Fachada: construcción y validación en el idioma principal	100	66	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/Dictionary/TermNormalizer.php	De un término a su clave de búsqueda: minúsculas, sin tildes, leet resuelto, sin separadores intercalados y con las	101	63	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Dictionary/WholeWords.php	Segundo paso: la palabra entera sin separadores o leída con símbolos de hacker	53	30	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/Dictionary/WordList.php	Diccionario: carga, normalización, búsqueda	116	72	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/Dictionary/WordList.php	Diccionario: carga, normalización, búsqueda	114	70	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Dictionary/WordListIndex.php	Colaboradores de WordList (almacén, plegado)	78	45	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Dictionary/WordListPhonetics.php	Colaboradores de WordList (almacén, plegado)	88	47	PHP	PHP >=8.1	75	sí	no		no	💬
-src/Dictionary/WordListScanner.php	Búsqueda de términos en texto	109	60	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/Dictionary/WordListScanner.php	Búsqueda de términos en texto	107	57	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Dictionary/WordSegmenter.php	Parte en palabras el japonés, cantonés y tailandés (ICU, ext-intl)	53	31	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Http/Findings.php	Los hallazgos de una línea tal como los muestra ModerationEndpoint: uno por	40	22	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/Http/LongText.php	Un texto largo (una biografía, una nota) revisado por partes de hasta PIECE_CHARS:	92	59	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Http/LongTextSeam.php	La costura de un corte de LongText: el final de una parte unido al principio de la	62	34	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Http/ModerationEndpoint.php	Endpoint JSON del chat, sin superglobales — lo usa public/moderar.php	113	73	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/Http/RateLimiter.php	Cuántas peticiones puede hacer un mismo cliente en una ventana de tiempo, sin	86	62	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/Http/RateLimiter.php	Cuántas peticiones puede hacer un mismo cliente en una ventana de tiempo, sin	111	80	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Http/TextMarks.php	Qué encuentra el filtro en un texto de cualquier largo, revisado en varios idiomas a la vez y con una etiqueta	48	25	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/Language/LanguageAccess.php	Diccionarios y cobertura — $reviewer->languages()	76	42	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Language/LanguageAffinity.php	Afinidad léxica — colaborador de LanguageRegistry	47	30	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
@@ -256,12 +257,13 @@ src/Language/LanguageRegistry.php	Identidad de idiomas (códigos, alias, familia
 src/Language/RelatedLanguageValidator.php	Validación entre idiomas emparentados — $reviewer->related()	57	29	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/Loader.php	Carga la librería clase por clase, sin Composer, para quien la usa desde otra carpeta del repositorio	37	23	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/NameEvaluator.php	Coincidencias literales y fusión fonética (interno)	99	71	PHP	PHP >=8.1	75	sí	no		no	💬
-src/Normalization/AccentFolding.php	Plegado de diacríticos	88	54	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/Normalization/AccentFolding.php	Plegado de diacríticos	92	56	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Normalization/EvasionCleaner.php	Deshace disfraces de Unicode: cirílico camuflado, invisibles, ancho completo, emoji	97	59	PHP	PHP >=8.1	90	sí	no	🙂️	sí	💬🧪🔣
 src/Normalization/HackerSpelling.php	Lecturas de una palabra con símbolos: «p|_|ta», «1d!0t4», «N.4.Z.|»	38	21	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/Normalization/Leetspeak.php	Sustitución numérica («c3rda»)	28	12	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/Normalization/LeetspeakFolding.php	Sustitución numérica («c3rda»)	25	12	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/Normalization/PlainLatin.php	Texto hecho solo de letras latinas que `EvasionCleaner` no cambia: las ASCII y 631 letras de Latin-1, Latin Extendida-A	20	9	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
+src/Normalization/PlainNative.php	Lo mismo que PlainLatin, para el ruso, el ucraniano, el búlgaro y el griego: un término hecho solo de las letras con	30	16	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/Normalization/ScriptFolding.php	Variantes estándar de griego, cirílico, árabe y hebreo	41	15	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/Normalization/StyledLetters.php	Letras «de adorno» que se ven como el alfabeto latino y que NFKC no	50	31	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Normalization/UpsideDown.php	Texto cabeza abajo: «ɐʇnd», «ǝʇoᴉpᴉ sǝ». Cada palabra con alguna letra que	29	18	PHP	PHP >=8.1	65	sí	no		no	💬📏
@@ -366,6 +368,7 @@ tests/Dictionary/GeneratedFormsTest.php	Una forma generada nunca reemplaza a una
 tests/Dictionary/NameCollisionAuditTest.php	Auditoría de `nameCollision` en los diccionarios `moderate`/`basic`: nombres	74	58	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Dictionary/NameCollisionRegressionTest.php	Apellidos reales que en algún momento se rechazaron en automático por	48	31	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Dictionary/StripInsideWordTest.php	(auto) define StripInsideWordTest	21	15	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
+tests/Dictionary/TermNormalizerTest.php	Normalizar una lista de una vez (`all`) da lo mismo que palabra por palabra (`one`).	63	54	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Dictionary/WordSegmenterTest.php	Japonés, cantonés y tailandés no separan palabras con espacios: WordSegmenter las parte con ICU.	51	40	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/ExamplesRunTest.php	Los ejemplos de examples/ son documentación ejecutable: si la API cambia y uno se rompe, falla aquí.	32	24	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/FileSizeLimitTest.php	Regla del proyecto: ningún archivo de lógica supera 100 líneas de código, sin contar las vacías ni las de comentario (los diccionarios de config/ quedan exentos	54	41	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
@@ -376,7 +379,7 @@ tests/Http/LongTextTest.php	Una biografía de más de 2.000 caracteres se revisa
 tests/Http/ModerationEndpointTest.php	(auto) define ModerationEndpointTest	101	79	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Http/ModerationLanguagesTest.php	El idioma lo elige quien escribe: el endpoint revisa además los de la plataforma.	43	31	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Http/ModerationServerTest.php	public/router.php y public/moderar.php de punta a punta, con el servidor embebido de PHP.	94	75	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/Http/RateLimiterTest.php	Límite de peticiones por cliente de public/moderar.php: sin base de datos y sin guardar la IP.	81	65	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/Http/RateLimiterTest.php	Límite de peticiones por cliente de public/moderar.php: sin base de datos y sin guardar la IP.	104	85	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Http/TextMarksTest.php	(auto) define TextMarksTest	35	27	PHP	PHP >=8.1	90	no	no		es prueba	🧪📏
 tests/Language/CrossLanguageValidationTest.php	(auto) define CrossLanguageValidationTest	89	66	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Language/LanguageAffinityFormatTest.php	(auto) define LanguageAffinityFormatTest	30	23	PHP	PHP >=8.1	90	no	no		es prueba	🧪📏
@@ -391,6 +394,7 @@ tests/Normalization/LayoutEvasionTest.php	Evasión con la forma del texto, no co
 tests/Normalization/MarkEvasionTest.php	Letras tachadas, subrayadas, encerradas o con marcas apiladas (zalgo), letras con	65	49	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Normalization/NumericEvasionTest.php	"Transliteración numérica (""c3rda"", ""v4g1na""): cubierta — WordList::normalize()"	63	42	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Normalization/PlainLatinTest.php	El atajo de EvasionCleaner::clean() para PlainLatin da lo mismo que el camino largo (deepClean).	67	59	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/Normalization/PlainNativeTest.php	El atajo de EvasionCleaner::clean() para PlainNative da lo mismo que el camino largo, y solo vale en su idioma.	33	27	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/Normalization/ScriptNormalizationTest.php	Variantes ortográficas estándar de scripts no latinos (ver ScriptFolding).	72	51	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Normalization/StructuralEvasionTest.php	Apellidos compuestos con guion/conector (cubierto vía literal — la vía	93	53	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Normalization/SymbolEvasionTest.php	Separadores raros y letras dibujadas con símbolos (HackerSpelling,	67	51	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪

@@ -15,10 +15,27 @@ final class AlmacenConfiguracion extends Almacen
 
     public function guardar(string $clave, string $valor): void
     {
+        $this->guardarVarias([$clave => $valor]);
+    }
+
+    /**
+     * Guarda varias claves en una sola sentencia: o quedan todas o ninguna, sin una configuración a medias si algo falla.
+     *
+     * @param array<string,string> $valores clave => valor
+     */
+    public function guardarVarias(array $valores): void
+    {
+        if ($valores === []) {
+            return;
+        }
+        $parametros = [];
+        foreach ($valores as $clave => $valor) {
+            array_push($parametros, (string) $clave, $valor);
+        }
         $this->ejecutar(
-            'INSERT INTO configuracion_alertas (clave, valor) VALUES (?, ?)
+            'INSERT INTO configuracion_alertas (clave, valor) VALUES ' . implode(', ', array_fill(0, count($valores), '(?, ?)')) . '
              ON CONFLICT (clave) DO UPDATE SET valor = EXCLUDED.valor',
-            [$clave, $valor]
+            $parametros
         );
     }
 

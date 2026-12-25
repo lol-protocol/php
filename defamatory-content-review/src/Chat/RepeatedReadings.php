@@ -19,6 +19,9 @@ final class RepeatedReadings
      */
     public static function of(string $phrase, array $legit): array
     {
+        if (preg_match('/([\p{L}\p{N}])\1/iu', $phrase) !== 1) {
+            return [[], 0]; // sin dos letras iguales seguidas no hay nada que reducir: es lo corriente
+        }
         $runs = self::runs($phrase, $legit);
         $count = count($runs);
         $masks = $count === 0 ? [] : ($count <= self::MAX_RUNS ? range(0, 2 ** $count - 1) : [0, 2 ** $count - 1]);
@@ -48,10 +51,9 @@ final class RepeatedReadings
         $runs = [];
         preg_match_all('/[\p{L}\p{N}]+/u', $phrase, $words, PREG_OFFSET_CAPTURE);
         foreach ($words[0] as [$word, $start]) {
-            if (isset($legit[RepeatedLetters::key($word)])) {
+            if (preg_match_all('/([\p{L}\p{N}])\1+/iu', $word, $found, PREG_OFFSET_CAPTURE | PREG_SET_ORDER) < 1 || isset($legit[RepeatedLetters::key($word)])) {
                 continue;
             }
-            preg_match_all('/([\p{L}\p{N}])\1+/iu', $word, $found, PREG_OFFSET_CAPTURE | PREG_SET_ORDER);
             foreach ($found as $run) {
                 $runs[] = ['offset' => $start + $run[0][1], 'bytes' => strlen($run[0][0]), 'length' => mb_strlen($run[0][0]), 'letter' => $run[1][0]];
             }
