@@ -68,7 +68,7 @@ final class LineaTiempoEndpoint
         $cohortes = LineaTiempoCohortes::armar($paginaAcciones['items'], $user['country'], $universo, InterruptoresApi::encendida('gen.backoffice:comparacion'));
 
         Respuestas::responder([
-            'user' => $user + ['country_name' => $groups['countries'][$user['country']] ?? $user['country']],
+            'user' => $user,
             'filters' => [
                 'scope' => $scope,
                 'scope_label' => Alcance::etiqueta($scope, $groups),

@@ -181,3 +181,13 @@ test("modalPrompt: el texto escrito al confirmar, null al cancelar o con Escape"
   document.teclear("Escape");
   assert.equal(await respuesta, null);
 });
+
+test("Enter con el foco en «Cancelar» no confirma: decide el botón que tiene el foco", async () => {
+  montarDocumento();
+  const eleccion = modalPrompt("¿Nombre?", "Guardar");
+  boton("Cancelar").focus();
+  document.teclear("Enter");
+  assert.equal(fondoAbierto().removido, false, "la tecla sola no cierra: el clic lo da el navegador al botón con foco");
+  boton("Cancelar").disparar("click");
+  assert.equal(await eleccion, null);
+});

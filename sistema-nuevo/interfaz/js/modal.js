@@ -9,7 +9,8 @@ let modalActivo = null;
  * Abre un modal con un mensaje, un título y un campo de texto si se piden, y una fila de botones. Devuelve
  * { eleccion, descartar }: eleccion es una promesa con el valor del botón pulsado (o con alDescartar si el
  * modal se cierra con Escape, con un clic en el fondo, con descartar() o porque se abre otro), y descartar()
- * lo cierra desde afuera. Con un campo de texto, Enter confirma (el primer botón). El foco va al campo o, si no
+ * lo cierra desde afuera. Con un campo de texto, Enter confirma (el primer botón), salvo que el
+ * foco esté en un botón: ahí Enter es el clic de ese botón, y con Tab hasta «Cancelar» confirmaba. El foco va al campo o, si no
  * hay, al botón cuyo valor es alDescartar: la opción segura.
  *
  * @param {{ titulo?: string, mensaje: string, conInput?: boolean, alDescartar: unknown,
@@ -37,7 +38,7 @@ export function abrirModal({ titulo = null, mensaje, conInput = false, botones, 
 
   const alTeclear = (ev) => {
     if (ev.key === "Escape") descartar();
-    else if (ev.key === "Enter" && inputEl) cerrar(valorDe(botones[0]));
+    else if (ev.key === "Enter" && inputEl && !botonesEl.includes(document.activeElement)) cerrar(valorDe(botones[0]));
   };
 
   const botonesEl = botones.map((boton) => {

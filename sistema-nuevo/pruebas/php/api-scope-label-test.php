@@ -23,7 +23,7 @@ assert_igual('XX', Alcance::etiqueta('country:XX', $grupos), 'scope_label: país
 assert_igual(null, Alcance::etiqueta('cualquier-cosa', $grupos), 'scope_label: formato no reconocido -> null (el resolvedor también lo trata como "todos"), no el string crudo');
 
 // Coherencia con el resolvedor: hay etiqueta si y solo si hay filtro de país.
-foreach (['all', '', 'preset:latam', 'preset:borrado', 'country:AR', 'country:XX', 'cualquier-cosa'] as $scope) {
+foreach (['all', '', 'preset:latam', 'preset:borrado', 'country:AR', 'country:XX', 'country:', 'preset:', 'cualquier-cosa'] as $scope) {
     assert_igual(
         Alcance::paisesDelAlcance($scope, $grupos) === null,
         Alcance::etiqueta($scope, $grupos) === null,

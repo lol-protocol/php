@@ -190,9 +190,9 @@ Cualquier combinación de universo/edad/género/tipo se puede nombrar y guardar
 (`filtros_guardados` en PostgreSQL: `AlmacenFiltros.php`, `GET/POST /api/filtros`,
 `DELETE /api/filtros/{id}`) y volver a aplicar después desde un desplegable en la
 barra superior. El `scope` se guarda tal cual sale de `#scope-select`
-(`country:XX`/`preset:XX`/`all`) — el mismo valor se usa para poblar el selector y
-para reconstruirlo al aplicar el filtro, sin una capa de traducción intermedia que
-pueda desincronizarse. Guardar (nombre) y eliminar (confirmación) usan
+(`country:XX`/`preset:XX`), salvo «todos los países», que en la base es `all_countries`
+y en el desplegable `all`: `filtros.js` lo traduce al guardar y al aplicar. Una edad
+vacía es «sin límite»: se guarda como NULL y al aplicar el filtro el campo queda vacío. Guardar (nombre) y eliminar (confirmación) usan
 `interfaz/js/modal.js` -- un modal propio con la estética del panel, no los
 `prompt()`/`confirm()` nativos del navegador. `abrirModal()` es el modal general (título,
 mensaje, campo de texto opcional y los botones que se le pasen; devuelve la elección y un
@@ -249,7 +249,7 @@ dato de la acción en sí, es metadata operativa. Se guarda solo con un debounce
 de 600ms **por acción** (un `Map` de timers, no un debounce compartido: escribir
 en una tarjeta no debe cancelar el guardado pendiente de otra) contra
 `POST /api/notes`; texto vacío elimina la fila en vez de guardar un string
-vacío. Una nota tiene a lo sumo 5000 caracteres (`NOTA_MAX_CARACTERES` en
+vacío. Una nota tiene a lo sumo 5000 caracteres (`MAX_CARACTERES` en
 `Api/Endpoints/NotasEndpoint.php`, el mismo `maxlength` en el textarea); más largo, la API
 responde 400 `nota_demasiado_larga`. Para evitar N+1 requests, la nota viaja como columna más
 (`LEFT JOIN notas_acciones`) en la misma consulta paginada de
@@ -291,7 +291,8 @@ interfaz en inglés.
 `GET /api/alerts` agrupa, para **todos** los usuarios (no solo el elegido), dos tipos
 de anomalía — a diferencia del aviso rojo en cada tarjeta (que hay que ir a buscar
 acción por acción), este panel aparece solo en la barra lateral apenas se entra al
-sistema, con los usuarios más afectados primero, una sección por tipo. Un clic en
+sistema, con los usuarios más afectados primero, una sección por tipo. Si no hay ninguna
+alerta lo dice en vez de ocultarse, porque el botón ⚙ que las configura está adentro. Un clic en
 cualquiera de la lista selecciona ese usuario y carga su timeline.
 
 - **IP fuera del país declarado** (`AlmacenAlertas::ipMismatches()`): igual que el
@@ -303,9 +304,9 @@ cualquiera de la lista selecciona ese usuario y carga su timeline.
   interpolada linealmente entre 0.5h (sensibilidad 0) y 4h (sensibilidad 100); el
   hueco tiene que ser estrictamente menor que la ventana.
 
-Las dos reglas viven solo en `AlmacenAlertas` (constantes SQL y `ventanaHoras()`):
-el KPI del dashboard las reutiliza con `usuariosConIpFueraDelPais()` y
-`usuariosConCambioPaisImposible()`, que cuentan usuarios sin armar el top, y el
+Cada regla es una clase de `codigo/Alertas/` que extiende `ReglaDeAlerta`:
+`/api/alerts` pide `activas()` y el KPI del dashboard `usuariosAfectados()`, que cuenta
+usuarios sin armar el top; las dos miran en un solo lugar qué tipos están habilitados. El
 `ip_mismatch` de cada tarjeta usa `esIpFueraDelPais()`, la misma regla de IP para
 una acción ya leída. Antes `AlmacenKpis` tenía su propia copia de la consulta y de
 la fórmula del umbral, con un comentario que pedía cambiar las dos a la vez.
@@ -317,8 +318,8 @@ la fórmula del umbral, con un comentario que pedía cambiar las dos a la vez.
 un umbral de sensibilidad único (0-100) que hoy usa `cambiosPaisImposibles()` como
 se describió arriba. Se edita desde el botón **⚙** del panel de alertas en la
 interfaz (`interfaz/js/configuracion-alertas.js`): checkboxes por tipo + un
-slider, sin recargar la página — guardar dispara un `GET /api/alerts` para
-refrescar el panel con la configuración nueva.
+slider, sin recargar la página — guardar vuelve a pedir `/api/alerts` y `/api/kpis`
+para refrescar el panel y el KPI «usuarios con alertas».
 
 ## Idioma de la interfaz (ES/EN)
 
@@ -418,9 +419,9 @@ Los logs de acciones se generan en dos pasos, para poder mostrar un saneador rea
    descarta el registro completo si le faltan campos esenciales. El resultado
    (`acciones.json` + lo que se carga en PostgreSQL) es lo único que lee el backend
    en vivo — el saneamiento corre una sola vez al generar los datos. La lógica está
-   modularizada: `primitivas.php` (validadores sueltos), `marca-temporal.php`
-   (fechas), `accion-monto.php`, `accion-campos.php`, `accion-ip.php` (uno por grupo
-   de campos) y `accion.php` (orquesta todo). Las primitivas están cubiertas por
+   modularizada: `Primitivas.php` (validadores sueltos), `MarcaTemporal.php`
+   (fechas), `AccionMonto.php`, `AccionCampos.php`, `AccionIp.php` (uno por grupo
+   de campos) y `Accion.php` (orquesta todo). Las primitivas están cubiertas por
    pruebas unitarias (ver "Pruebas automatizadas").
 
    Se puede verificar que funcionó: `acciones-crudas.json` sí contiene fragmentos

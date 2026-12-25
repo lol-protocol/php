@@ -24,7 +24,7 @@ trait Indice
         $base = $this->base();
         $estado = SitemapEstado::desdeConfig();
         $partes = [];
-        foreach ($repo->tipos() as $tipo) {
+        foreach ($this->tipos() as $tipo) {
             // The count only decides how many files are announced: a few minutes old is fine, and it is the
             // costly query of the index (every page of the type, behind the privacy filters).
             $cuantas = $estado->cuenta("{$base}/{$tipo}", self::SEGUNDOS_DE_LA_CUENTA, static fn(): int => $repo->cuantas($tipo));

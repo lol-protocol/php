@@ -3,9 +3,9 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	.class	1	1	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto para otra IA: sistema-nuevo	36	30	Markdown			no	no		n/a	📄
 00-LEEME.md	🧭 sistema-nuevo · guía corta	24	19	Markdown			no	no	🧭🐘☕🖥️📦🔑🚀🌐🪟➡🐧🔀📥🧪✅🔁⚠🗑🔐📚	n/a	📄🔣
-01-CAMBIOS.md	🧾 Cambios del pulido	39	33	Markdown			no	no	🧾⚠️🐞🧹✅➕🧪🪟📝	n/a	📄🔣
+01-CAMBIOS.md	🧾 Cambios del pulido	50	43	Markdown			no	no	🧾⚠️🐞🧹✅➕🧪⚙🪟📝	n/a	📄🔣
 02-PENDIENTES.md	📝 Pendientes de sistema-nuevo	15	11	Markdown			no	no	📝🧑🔴🟡🟢🔎	n/a	📄🔣
-README.md	Backoffice de actividad de usuarios	830	726	Markdown			no	no	✓⚠👁⚙	n/a	📄🔣
+README.md	Backoffice de actividad de usuarios	831	727	Markdown			no	no	✓⚠👁⚙	n/a	📄🔣
 datos/catalogos/grupos-de-paises.json		254	254	JSON			no	no		n/a	📄
 datos/catalogos/monedas.json		149	149	JSON			no	no		n/a	📄
 datos/ejemplos/muestra-antes-despues.json	Muestra de lo que hace el saneador: registros crudos y cómo quedan ya canónicos	181	181	JSON			no	no		n/a	📄
@@ -61,24 +61,24 @@ interfaz/css/sesion.css	Caja de sesión (usuario conectado + cerrar sesión) en 
 interfaz/css/tarjetas.css	Tarjeta de una acción: encabezado y métricas coloreadas por tipo de dato.	68	54	CSS		75	sí	no		no	💬
 interfaz/css/topbar.css	Barra superior: título, filtros, caja de sesión.	103	85	CSS		100	sí	no		sí	💬🧪
 interfaz/index.php	Página única del panel: ensambla las partes y enlaza las hojas de estilo y los módulos	36	34	PHP		85	no	no		sí	🧪
-interfaz/js/alertas.js	Los tipos de alerta del panel, en el orden en que se dibujan. Sus claves son las de /api/alerts y las de	51	39	JavaScript		100	sí	no		sí	💬🧪
-interfaz/js/aplicacion.js	eventos (entry point), configuracion-alertas, filtros,	93	77	JavaScript		90	sí	no	⚠	sí	💬🧪🔣
-interfaz/js/configuracion-alertas.js	(auto) define cargarConfigAlertas, toggleConfigPanel, guardarConfigAlertas	39	33	JavaScript		60	no	no		no	
+interfaz/js/alertas.js	Los tipos de alerta del panel, en el orden en que se dibujan. Sus claves son las de /api/alerts y las de	55	39	JavaScript		90	sí	no	⚙	sí	💬🧪🔣
+interfaz/js/aplicacion.js	eventos (entry point), configuracion-alertas, filtros,	106	86	JavaScript		90	sí	no	⚠	sí	💬🧪🔣
+interfaz/js/configuracion-alertas.js	(auto) define cargarConfigAlertas, toggleConfigPanel, guardarConfigAlertas	46	38	JavaScript		75	sí	no		no	💬
 interfaz/js/controles-filtro.js	Los cinco controles de filtro de la barra superior (partes/topbar.php). Sus ids se escriben solo acá; el resto de la	51	33	JavaScript		100	sí	no		sí	💬🧪
-interfaz/js/errores.js	El texto de un error de la API en el idioma de la interfaz. El backend manda `error` (en español,	21	9	JavaScript		90	sí	no		sí	💬🧪📏
+interfaz/js/errores.js	El texto de un error de la API en el idioma de la interfaz. El backend manda `error` (en español,	30	13	JavaScript		90	sí	no		sí	💬🧪📏
 interfaz/js/eventos.js	eventos (entry point), configuracion-alertas, filtros,	68	57	JavaScript		85	no	no		sí	🧪
-interfaz/js/filtros.js	(auto) define cargarFiltrosGuardados, renderFiltrosDropdown, aplicarFiltroGuardado, parseIntOrNull y más	96	78	JavaScript		100	sí	no		sí	💬🧪
+interfaz/js/filtros.js	(auto) define cargarFiltrosGuardados, renderFiltrosDropdown, aplicarFiltroGuardado, parseIntOrNull y más	98	79	JavaScript		100	sí	no		sí	💬🧪
 interfaz/js/formato.js	El timestamp ya llega del backend como texto en formato Y.m.d.H.i.s	50	28	JavaScript		90	sí	no		sí	💬🧪📏
 interfaz/js/grafico.js	Gráfico de evolución temporal, SVG armado a mano (sin librerías): barras de	63	53	JavaScript		75	sí	no		no	💬
-interfaz/js/i18n/en.js	tarjeta-usuario, metricas, linea-tiempo, paginacion,	160	136	JavaScript		45	sí	no	⚠	no	💬📏🔣
-interfaz/js/i18n/es.js	tarjeta-usuario, metricas, linea-tiempo, paginacion,	160	136	JavaScript		45	sí	no	⚠	no	💬📏🔣
+interfaz/js/i18n/en.js	tarjeta-usuario, metricas, linea-tiempo, paginacion,	168	144	JavaScript		45	sí	no	⚠⚙	no	💬📏🔣
+interfaz/js/i18n/es.js	tarjeta-usuario, metricas, linea-tiempo, paginacion,	168	144	JavaScript		45	sí	no	⚠⚙	no	💬📏🔣
 interfaz/js/idioma-refrescar.js	Vuelve a pintar todo lo que ya está en pantalla en el nuevo idioma, usando lo	51	36	JavaScript		100	sí	no		sí	💬🧪
-interfaz/js/idioma.js	(auto) define t, tieneTraduccion, etiquetaGenero, aplicarEstatico y más	61	49	JavaScript		100	sí	no		sí	💬🧪
+interfaz/js/idioma.js	(auto) define t, tieneTraduccion, etiquetaGenero, aplicarEstatico y más	62	50	JavaScript		100	sí	no		sí	💬🧪
 interfaz/js/inactividad.js	(auto) define iniciarMonitorInactividad, detenerMonitorInactividad, registrarActividad, verificarInactividad y más	82	68	JavaScript		75	sí	no		no	💬
 interfaz/js/kpis.js	(auto) define buildTile, renderKpis	25	21	JavaScript		80	no	no	👥📊💰⚠🏆	sí	🧪📏🔣
 interfaz/js/linea-tiempo.js	(auto) define buildDeltaBadge, buildStatsTooltip, renderTimeline	78	66	JavaScript		90	sí	no	💬	sí	💬🧪🔣
 interfaz/js/metricas.js	Cada tipo de dato mostrado tiene su propia clase de color (ver css/tarjetas.css).	45	36	JavaScript		65	sí	no	📁💰⚙📎🌐	no	💬🔣
-interfaz/js/modal.js	El modal abierto ahora (si hay uno): permite cerrarlo si se abre otro antes de que se haya cerrado, para no	94	60	JavaScript		100	sí	no		sí	💬🧪
+interfaz/js/modal.js	El modal abierto ahora (si hay uno): permite cerrarlo si se abre otro antes de que se haya cerrado, para no	95	60	JavaScript		100	sí	no		sí	💬🧪
 interfaz/js/nota-bloque.js	(auto) define buildNoteBlock	43	38	JavaScript		50	no	no	✓👁⚠📝	no	🔣
 interfaz/js/notas.js	(auto) define guardarNota, encolar, guardarNotaConDebounce	53	33	JavaScript		90	sí	no	✓	sí	💬🧪🔣
 interfaz/js/notificaciones.js	(auto) define mostrarError	18	13	JavaScript		65	sí	no		no	💬📏
@@ -86,7 +86,7 @@ interfaz/js/nucleo.js	Backend PHP (API): mismo host donde se sirve este panel (n
 interfaz/js/paginacion.js	"Dibuja los controles Anterior/Siguiente + ""Página X de Y (N acciones)""."	33	22	JavaScript		65	sí	no		no	💬📏
 interfaz/js/respuesta-timeline.js	Pinta todo lo que trae una respuesta de /api/timeline: la tarjeta del usuario, el resumen de filtros, el aviso del	23	12	JavaScript		90	sí	no		sí	💬🧪📏
 interfaz/js/selectores.js	(auto) define populateScopeSelect, populateTypeSelect, renderUserOptions	55	47	JavaScript		75	sí	no		no	💬
-interfaz/js/sesion.js	Único punto donde se hace fetch() contra la API: así una sesión que ya no	99	79	JavaScript		100	sí	no		sí	💬🧪
+interfaz/js/sesion.js	Único punto donde se hace fetch() contra la API: así una sesión que ya no	100	80	JavaScript		100	sí	no		sí	💬🧪
 interfaz/js/tarjeta-usuario.js	(auto) define renderUserCard, renderFilterSummary, mostrarAviso, renderStatusMessage	49	43	JavaScript		100	sí	no		sí	💬🧪
 interfaz/partes/panel-principal.php	Parte del panel: los KPIs, la barra lateral de alertas y el contenido principal	62	56	PHP		50	no	no	⚠⚙	no	🔣
 interfaz/partes/pantalla-login.php	Parte del panel: la pantalla de inicio de sesión	13	13	PHP		90	no	no		sí	🧪📏
@@ -107,19 +107,19 @@ pruebas/e2e/panel-estilos.e2e.cjs	Las piezas visuales que comparten el login, lo
 pruebas/e2e/panel-filtros.e2e.cjs	Los cinco filtros de la barra superior (país, edad mínima y máxima, género, tipo de acción) y el aviso de error que	167	152	Otro			no	no	⚠	n/a	📄🔣
 pruebas/e2e/panel-flujo.e2e.cjs	Prueba e2e: elegir un usuario y ver su tarjeta y su flujo de acciones	78	68	Otro			no	no		n/a	📄
 pruebas/e2e/panel-inactividad.e2e.cjs	"El cierre de sesión por inactividad: a los 29 minutos sin actividad aparece un aviso (""Sesión por expirar"") con dos"	175	161	Otro			no	no		n/a	📄
-pruebas/e2e/panel-nuevas-features.e2e.cjs	Prueba e2e de las funciones nuevas del panel, entre ellas el bloqueo tras intentos de login fallidos	194	166	Otro			no	no	✓👁	n/a	📄🔣
-pruebas/e2e/peticiones-api.e2e.cjs	Reproduce datos/ejemplos/peticiones-api.http contra la API real (sin navegador):	215	198	Otro			no	no		n/a	📄
+pruebas/e2e/panel-nuevas-features.e2e.cjs	Prueba e2e de las funciones nuevas del panel, entre ellas el bloqueo tras intentos de login fallidos	237	206	Otro			no	no	✓👁⚙	n/a	📄🔣
+pruebas/e2e/peticiones-api.e2e.cjs	Reproduce datos/ejemplos/peticiones-api.http contra la API real (sin navegador):	235	216	Otro			no	no		n/a	📄
 pruebas/ejecutar-e2e.sh	Runner e2e (Playwright, ya instalado)	16	10	Shell	bash	90	sí	no		es prueba	💬🧪📏
 pruebas/ejecutar-integracion.php	Runner de integración (Almacen*.php, PostgreSQL real)	24	10	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/ejecutar-js.sh	Runner (node:test, ya viene con Node)	6	3	Shell	bash	90	sí	no		es prueba	💬🧪📏
 pruebas/ejecutar-php.php	Framework mínimo + ayudantes (procesos, servidores falsos) + runner	16	7	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/js/alertas.test.mjs	DOM mínimo, sin dependencias: alcanza con lo que usan el() y renderAlerts().	124	111	JavaScript		70	sí	no	⚠	es prueba	💬🧪📏🔣
+pruebas/js/alertas.test.mjs	DOM mínimo, sin dependencias: alcanza con lo que usan el() y renderAlerts().	129	116	JavaScript		70	sí	no	⚙⚠	es prueba	💬🧪📏🔣
 pruebas/js/aviso-estado.test.mjs	Pruebas de mostrarAviso y del mensaje de estado del servicio de estadísticas	42	35	JavaScript		90	sí	no	⚠	es prueba	💬🧪🔣
 pruebas/js/controles-filtro.test.mjs	(auto) define ControlFalso, montarControles	115	99	JavaScript		100	sí	no		es prueba	💬🧪
-pruebas/js/errores.test.mjs	(auto) define archivosPhp, codigosDelBackend	77	65	JavaScript		100	sí	no		es prueba	💬🧪
+pruebas/js/errores.test.mjs	(auto) define archivosPhp, codigosDelBackend	85	72	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/js/formato.test.mjs	Pruebas de los formateadores (formatDuration y similares)	84	65	JavaScript		100	sí	no		es prueba	💬🧪
-pruebas/js/idioma.test.mjs	Pruebas de t(): interpolación de variables, clave inexistente y cambio de diccionario	33	27	JavaScript		90	no	no		es prueba	🧪📏
-pruebas/js/modal.test.mjs	Un nodo de DOM mínimo: hijos, clases, texto, listeners que se pueden disparar a mano, remove() y focus().	183	160	JavaScript		80	sí	no		es prueba	💬🧪📏
+pruebas/js/idioma.test.mjs	Pruebas de t(): interpolación de variables, clave inexistente y cambio de diccionario	42	35	JavaScript		85	no	no		es prueba	🧪
+pruebas/js/modal.test.mjs	Un nodo de DOM mínimo: hijos, clases, texto, listeners que se pueden disparar a mano, remove() y focus().	193	169	JavaScript		80	sí	no		es prueba	💬🧪📏
 pruebas/js/navegador-falso.mjs	Lo mínimo del navegador que los módulos de interfaz/js/ leen al importarse y que Node no trae: idioma.js lee	6	2	JavaScript		90	sí	no		es prueba	💬🧪📏
 pruebas/js/sesion-codigo.test.mjs	(auto) define responder	26	20	JavaScript		90	sí	no		es prueba	💬🧪📏
 pruebas/js/un-solo-lugar.test.mjs	Cada cosa de la interfaz que se repetía en varios módulos vive ahora en uno solo, y estas pruebas cuidan que no vuelva	74	56	JavaScript		100	sí	no		es prueba	💬🧪
@@ -148,7 +148,7 @@ pruebas/php-integracion/sembrar-si-falta-test.php	Prueba de integración de semb
 pruebas/php/alertas-config-validacion-test.php		36	29	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php/api-delta-pct-test.php	Prueba de api_delta_pct(): cuánto se aparta una acción del promedio de su universo	28	18	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php/api-error-test.php	Prueba de la respuesta de error de la API	45	33	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php/api-helpers-test.php	Prueba de los ayudantes de la API	106	86	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php/api-helpers-test.php	Prueba de los ayudantes de la API	112	92	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php/api-scope-label-test.php	Prueba de la etiqueta del universo de comparación (países o grupo) que arma la API	32	23	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php/cliente-estadisticas-reintento-test.php	Qué vuelve a pedir ClienteEstadisticas cuando unos tipos responden y otros no.	36	26	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php/ejecutar-sh-test.php	"ejecutar.sh levanta 3 servidores y se queda esperándolos, así que no se puede correr ""de"	68	49	PHP		100	sí	no		es prueba	💬🧪
@@ -176,39 +176,40 @@ servicio-estadisticas-java/JsonBuilder.java	Arma objetos JSON campo por campo (s
 servicio-estadisticas-java/ManejadorEstadisticas.java	GET /stats: filtra el cohort según los query params	60	50	Java		75	sí	no		no	💬
 servicio-estadisticas-java/ServicioEstadisticas.java	main(): carga el CSV, arranca el watcher, levanta el HTTP	66	44	Java		100	sí	no		sí	💬🧪
 servicio-estadisticas-java/UtilHttp.java	Parseo de query string, escape JSON, respuesta HTTP	79	65	Java		75	sí	no		no	💬
-servidor-php/codigo/Alertas/AlmacenAlertas.php	"Las dos reglas de alerta, en un solo lugar: el panel de alertas arma el ""top"" de cada una y el KPI del"	55	33	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Alertas/AlmacenAlertas.php	"Las dos reglas de alerta, en un solo lugar: el panel de alertas arma el ""top"" de cada una y el KPI del"	98	50	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Alertas/FormaAlerta.php	La forma que comparten las dos alertas: cuántos eventos hay en total y de cuántos usuarios, y el top de usuarios.	34	19	PHP		65	sí	no		no	💬📏
-servidor-php/codigo/Alertas/ReglaCambioDePais.php	Regla de alerta: el usuario aparece en otro país en menos horas de las que alcanzaría para viajar.	83	60	PHP		75	sí	no		no	💬
-servidor-php/codigo/Alertas/ReglaIpFueraDelPais.php	Regla de alerta: la IP de la acción es de un país distinto al que declaró el usuario.	52	37	PHP		75	sí	no		no	💬
-servidor-php/codigo/Api/Alcance.php	Deltas contra el promedio y los presets de país (el «alcance» de un universo).	70	48	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Alertas/ReglaCambioDePais.php	Regla de alerta: el usuario aparece en otro país en menos horas de las que alcanzaría para viajar.	72	51	PHP		75	sí	no		no	💬
+servidor-php/codigo/Alertas/ReglaDeAlerta.php	Lo que comparten las reglas de alerta: el panel y los totales de cada una, y contar eventos y usuarios.	40	13	PHP		65	sí	no		no	💬📏
+servidor-php/codigo/Alertas/ReglaIpFueraDelPais.php	Regla de alerta: la IP de la acción es de un país distinto al que declaró el usuario.	43	31	PHP		75	sí	no		no	💬
+servidor-php/codigo/Api/Alcance.php	Deltas contra el promedio y los presets de país (el «alcance» de un universo).	62	33	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Api/AlertasConfigValidacion.php	Valida el cuerpo de POST /api/alerts-config.	50	34	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/Api/Consulta.php	Cómo se lee la query de un pedido y la paginación que se devuelve.	45	24	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/Api/Endpoints/AlertasConfigEndpoint.php	Endpoint /api/alerts-config.	56	45	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/Api/Endpoints/AlertasEndpoint.php	Endpoint: /api/alerts. Anomalías proactivas según configuración. Cada tipo habilitado llega bajo el mismo id que en	35	23	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/Api/Endpoints/FiltrosEndpoint.php	Endpoints /api/filtros y /api/filtros/{id}.	61	49	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/Consulta.php	Cómo se lee la query de un pedido y la paginación que se devuelve.	49	25	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/Api/Endpoints/AlertasConfigEndpoint.php	Endpoint /api/alerts-config.	52	42	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/Endpoints/AlertasEndpoint.php	Endpoint: /api/alerts. Anomalías proactivas según configuración. Cada tipo habilitado llega bajo el mismo id que en	24	14	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/Api/Endpoints/FiltrosEndpoint.php	Endpoints /api/filtros y /api/filtros/{id}.	62	50	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Api/Endpoints/KpisEndpoint.php	Endpoint: /api/kpis. Métricas agregadas para el dashboard inicial.	18	12	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Api/Endpoints/LineaTiempoEndpoint.php	Endpoint principal: /api/timeline. Paginado y filtrable por tipo de acción.	86	65	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/Api/Endpoints/NotasEndpoint.php	Endpoint: /api/notes. Notas libres del admin sobre una acción puntual. Cada nota pasa por	92	66	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/Api/Endpoints/SesionEndpoint.php	Endpoints de sesión: /api/login, /api/logout, /api/session.	71	58	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/Endpoints/NotasEndpoint.php	Endpoint: /api/notes. Notas libres del admin sobre una acción puntual. Cada nota pasa por	93	67	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/Endpoints/SesionEndpoint.php	Endpoints de sesión: /api/login, /api/logout, /api/session.	82	66	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Api/Endpoints/UsuariosEndpoint.php	Endpoints de catálogo: /api/users (paginado, buscable), /api/groups, /api/action-types.	39	29	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/Api/FiltroValidacion.php	Valida el cuerpo de POST /api/filtros.	55	41	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/FiltroValidacion.php	Valida el cuerpo de POST /api/filtros.	61	40	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Api/InterruptoresApi.php	Qué partes de la API puede apagar el equipo con los interruptores del repositorio (`interruptores/`).	107	70	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Api/LineaTiempoCohortes.php	Comparación de cada acción de una página contra el universo elegido (cohorte, deltas e IP fuera del país).	54	29	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Api/Paginacion.php	La página y el tamaño de página que pide la query.	24	16	PHP		65	sí	no		no	💬📏
-servidor-php/codigo/Api/Peticion.php	Lo que la API exige del pedido que recibe: método HTTP, token CSRF y cuerpo JSON.	72	44	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/Peticion.php	Lo que la API exige del pedido que recibe: método HTTP, token CSRF y cuerpo JSON.	80	50	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Api/Respuestas.php	Cómo responde la API: JSON, errores, método, CSRF y cuerpo del pedido.	47	26	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/Api/Rutas.php	Tabla de rutas de la API: la única lista de qué método atiende cada ruta y cuáles exigen sesión.	84	51	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/Rutas.php	Tabla de rutas de la API: la única lista de qué método atiende cada ruta y cuáles exigen sesión.	85	51	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Auth/Credenciales.php	Verificar usuario y contraseña contra la tabla de administradores.	27	13	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Auth/Csrf.php	El token CSRF de la sesión: pedirlo y validarlo.	31	23	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Auth/Sesion.php	Autenticación simple por sesión (un único usuario admin, sin roles ni registro).	48	33	PHP		75	sí	no		no	💬
-servidor-php/codigo/Datos/Almacen.php	Base de los almacenes de PostgreSQL: guarda la conexión y ofrece los dos gestos que todos repetían,	82	42	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Datos/Almacen.php	Base de los almacenes de PostgreSQL: guarda la conexión y ofrece los dos gestos que todos repetían,	79	39	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Datos/AlmacenAcciones.php	Acceso de solo lectura a las acciones de un usuario: paginado, filtrable por tipo.	88	65	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Datos/AlmacenAdministradores.php	Credenciales de los administradores del panel (login).	16	9	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Datos/AlmacenConfiguracion.php	(auto) define AlmacenConfiguracion	46	34	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Datos/AlmacenDatos.php	Acceso de solo lectura a usuarios/países/grupos — PostgreSQL, no JSON (los	69	46	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Datos/AlmacenFiltros.php	(auto) define AlmacenFiltros	39	29	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Datos/AlmacenIntentosLogin.php	Rate limiting simple de /api/login por IP: N intentos fallidos → bloqueo temporal.	88	49	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/Datos/AlmacenKpis.php	Métricas agregadas para el dashboard inicial, antes de elegir un usuario puntual.	72	48	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Datos/AlmacenKpis.php	Métricas agregadas para el dashboard inicial, antes de elegir un usuario puntual.	45	35	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Datos/AlmacenNotas.php	(auto) define AlmacenNotas	34	26	PHP		90	no	no		sí	🧪📏
 servidor-php/codigo/Datos/AlmacenRegistroNotas.php	Registro de cada guardado de una nota: quién, cuándo, sobre qué acción y qué decidió el	44	25	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Datos/ConexionBd.php	Conexión PDO a PostgreSQL, compartida por el backend en vivo (AlmacenDatos)	39	24	PHP		90	sí	no		sí	💬🧪📏
@@ -221,7 +222,7 @@ servidor-php/codigo/Saneador/AccionCampos.php	Los campos propios de cada tipo de
 servidor-php/codigo/Saneador/AccionIp.php	La IP de una acción cruda y el país que se deduce de ella.	44	27	PHP		65	sí	no		no	💬📏
 servidor-php/codigo/Saneador/AccionMonto.php	El monto y la moneda de una acción cruda.	40	22	PHP		65	sí	no		no	💬📏
 servidor-php/codigo/Saneador/MarcaTemporal.php	Saneamiento de fecha/hora y duración. Formato canónico de salida: Y-m-d H:i:s	64	41	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/Saneador/Primitivas.php	Primitivas de saneamiento: cada una limpia/valida un valor suelto (texto, id,	104	80	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Saneador/Primitivas.php	Primitivas de saneamiento: cada una limpia/valida un valor suelto (texto, id,	108	76	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/cargador.php	Cargador de clases del backend: `SistemaNuevo\<Módulo>\<Clase>` está en `<Módulo>/<Clase>.php`, al lado de este	19	11	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/credenciales.php	Solo semilla: carga admin/hash a la tabla al generar datos	25	5	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/publico/index.php	Front controller de la API: CORS y cookies, preflight y despacho por la tabla de rutas	64	38	PHP		100	sí	no		sí	💬🧪

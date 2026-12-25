@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SistemaNuevo\Api\Endpoints;
 
 use RuntimeException;
+use SistemaNuevo\Api\Consulta;
 use SistemaNuevo\Api\Peticion;
 use SistemaNuevo\Api\Respuestas;
 use SistemaNuevo\Auth\Sesion;
@@ -34,8 +35,8 @@ final class NotasEndpoint
 
         $body = Peticion::cuerpoJson();
         self::guardar(
-            is_string($body['accion_id'] ?? null) ? $body['accion_id'] : '',
-            is_string($body['texto'] ?? null) ? $body['texto'] : '',
+            Consulta::texto($body, 'accion_id'),
+            Consulta::texto($body, 'texto'),
             Sesion::usuarioActual() ?? ''
         );
     }

@@ -6,8 +6,8 @@ namespace SistemaNuevo\Saneador;
 
 /**
  * Orquesta el saneamiento de un registro de acción completo, combinando las
- * primitivas y los sub-saneadores (accion-monto.php, accion-campos.php,
- * accion-ip.php) según el esquema canónico.
+ * primitivas y los sub-saneadores (AccionMonto, AccionCampos,
+ * AccionIp) según el esquema canónico.
  */
 final class Accion
 {

@@ -370,3 +370,8 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 - 📜 Un visitante no ve un registro, ni la descripción de un suceso, una colección o un apellido, hasta que el propietario lo publique en `/0/5/`. Un texto que cambia vuelve a la cola.
 - 🗃️ Migración 022 (`revisado_en` y `revisado_publico` en cuatro tablas). ⚠️ **Al aplicarla se oculta todo lo que ya había.**
 - 🧬 `Privacidad::sqlTexto()` quita el texto en la consulta, así que tampoco se adivina buscándolo.
+
+## 🔎 Las fichas no salen en los buscadores
+
+- 🔎 Toda página de genealogía que nombra personas responde `X-Robots-Tag: noindex`, y el sitemap lista solo los lugares. Se decide en `config/routes/genealogy.php` (`noindex` en un tipo o en las acciones de un lugar).
+- 📦 El GEDCOM lo baja solo el propietario: a un visitante le responde 401, y ya no ve el enlace.

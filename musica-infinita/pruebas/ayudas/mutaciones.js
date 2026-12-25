@@ -6,6 +6,8 @@
 // los fabricaría alguien que quiere romper el lector. El mismo número de semilla da las mismas
 // variantes, así un fallo se puede repetir.
 
+const crypto = require('node:crypto');
+
 function azar(semilla) {
   let s = semilla >>> 0 || 1;
   return function () {
@@ -118,4 +120,22 @@ function mutarTexto(texto, r, k) {
   }
 }
 
-module.exports = { azar: azar, entre: entre, mutar: mutar, mutarTexto: mutarTexto };
+// Lee cada caso ([nombre, bytes]) y resume en un hash lo que sale: el texto de lo leído o el mensaje del error.
+function huella(casos, leer) {
+  const h = crypto.createHash('sha256');
+  const total = { leidos: 0, rotos: 0 };
+  for (const [nombre, bytes] of casos) {
+    let texto;
+    try {
+      texto = leer(bytes);
+      total.leidos++;
+    } catch (e) {
+      texto = e.constructor.name + ': ' + e.message;
+      total.rotos++;
+    }
+    h.update(nombre + '\n' + texto + '\n');
+  }
+  return Object.assign(total, { hash: h.digest('hex').slice(0, 16) });
+}
+
+module.exports = { azar: azar, entre: entre, mutar: mutar, mutarTexto: mutarTexto, huella: huella };

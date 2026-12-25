@@ -4,21 +4,25 @@ import { t } from "./idioma.js";
 // Los tipos de alerta del panel, en el orden en que se dibujan. Sus claves son las de /api/alerts y las de
 // /api/alerts-config; cada uno con su título y con el país que se muestra junto al nombre (el que declaró el usuario, o
 // el país de donde venía antes del cambio). Todo lo demás de una alerta es igual para los dos tipos.
-const TIPOS_DE_ALERTA = [
+export const TIPOS_DE_ALERTA = [
   { clave: "ip_pais", titulo: "alerts_title_ip", pais: (fila) => fila.country },
   { clave: "cambio_pais", titulo: "alerts_title_cambios", pais: (fila) => fila.previous_country },
 ];
 
-/** @param {(userId: string) => void} onSelectUser */
+/**
+ * El panel se ve siempre que el servidor dé alertas, aunque no haya ninguna: el botón ⚙ vive adentro, y con el panel
+ * oculto no quedaba cómo volver a encender un tipo apagado. Solo se oculta si la función está apagada (data es null).
+ * @param {(userId: string) => void} onSelectUser
+ */
 export function renderAlerts(data, onSelectUser) {
   const panel = document.getElementById("alerts-panel");
-  const totalEventos = TIPOS_DE_ALERTA.reduce((suma, tipo) => suma + (data[tipo.clave]?.total_events ?? 0), 0);
+  panel.hidden = data === null;
+  if (data === null) return;
 
-  if (totalEventos === 0) {
-    panel.hidden = true;
-    return;
-  }
-  panel.hidden = false;
+  const totalEventos = TIPOS_DE_ALERTA.reduce((suma, tipo) => suma + (data[tipo.clave]?.total_events ?? 0), 0);
+  const resumen = document.getElementById("alerts-summary");
+  resumen.hidden = totalEventos > 0;
+  resumen.textContent = t(Object.keys(data).length === 0 ? "alerts_all_off" : "alerts_none");
 
   const list = document.getElementById("alerts-list");
   list.innerHTML = "";

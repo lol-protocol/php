@@ -65,7 +65,7 @@ CREATE TABLE notas_acciones (
 );
 
 -- Cada guardado de una nota (también los rechazados y los borrados): quién, cuándo y qué
--- decidió el filtro (servidor-php/codigo/AlmacenRegistroNotas.php). Sin el texto: su largo
+-- decidió el filtro (servidor-php/codigo/Datos/AlmacenRegistroNotas.php). Sin el texto: su largo
 -- y su huella SHA-256. Sin FK a acciones: el registro tiene que quedar aunque se borre la
 -- nota o la acción (por eso se dropea arriba, aparte).
 CREATE TABLE registro_notas (
