@@ -1,15 +1,12 @@
 # 📌 Pendientes
 
 ## 🟠 Media
-- **Uzbekistán (privacy-laws)**: la fuente (`ziraatbank.uz/...`) da 404 y la buena está en `lex.uz`, que esta sesión no resuelve.
-  Necesita que alguien abra el dominio.
+- **Páginas del #251 que ni el runner abre (privacy-laws)**: Finlandia (`valtioneuvosto.fi`, 403), Malasia (`lom.agc.gov.my`), Hungría (`njt.hu`) y la ley de Tennessee (`tnsosfiles.com`, 403); la UE y Nueva Zelanda no se pidieron en esta tanda. Falta leerlas o cambiar de fuente.
+- **Kirguistán (privacy-laws)**: las multas salen de una nota de ICNL de 2025; falta leer el Código de Infracciones.
 - **Kuwait y Malawi (copyright-laws)**: falta leer el texto oficial. WIPO Lex devuelve su ficha en vez del PDF (ni desde el runner), y `malawilii.org` da 403.
 - **Textos oficiales**: contrastar valores `(unconfirmed)` pide abrir los dominios de cada fuente.
-- **Rama de datos `datos/leyes-textos-*`**: correr una vez `laws-textos-oficiales.yml` para ver que la migración a
-  `countries/cache/…` funciona con la rama real (solo se probó con un remoto de juguete).
 
 ## 🟡 Baja
-- **Kirguistán**: `reestr.dpa.gov.kg/en/npa/4` dio 404 en una corrida; confirmar y, si sigue muerto, `npm run replace-url`.
 - **Indonesia (ID)**: `pending_date` 2027-01-16, revisar cuando llegue.
 - **Mónaco (copyright-laws)**: la Ley 1.604 sustituye a la 491 el 2028-01-01 (`pending_date`); rehacer la fila ese día.
 - **Barbados (copyright-laws)** y **Sri Lanka (privacy-laws)**: sin fecha de entrada en vigor publicada (visto el 2026-12-25); volver a mirar en unas semanas.

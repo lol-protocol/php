@@ -7,32 +7,32 @@
     "jurisdiction": "State Personalization Center",
     "enactment_date": "2019-07-02",
     "effective_date": "2019-10-01",
-    "scope": "Individuals in Uzbekistan",
-    "applies_to": "Public & private owners and operators of personal databases",
-    "key_requirements": "Consent, registration of personal databases, local storage of Uzbek citizens' data, data subject rights",
-    "data_categories": "Personal data; biometric & genetic data",
-    "retention_period": "Art. 10: storage period determined by date purposes of collection/processing are achieved; identifiable only as purposes require; destroy when purpose met",
+    "scope": "Any processing and protection of personal data, whatever the means used (Art. 3)",
+    "applies_to": "State bodies, individuals and legal entities that own or operate personal databases (Art. 4)",
+    "key_requirements": "Consent or another listed ground (Art. 18); written consent for special data (Art. 21); biometric, genetic and telecom-user data stored in Uzbekistan (Art. 27-1) in registered databases (Art. 20); written notice within three days of transfer to a third party (Art. 23)",
+    "data_categories": "Personal data; special data: racial or social origin, political, religious or ideological beliefs, party and union membership, physical or mental health, private life, criminal record (Art. 25); biometric and genetic data (Art. 26)",
+    "retention_period": "Until the purposes of collection and processing are achieved (Art. 10); destroyed then, or when consent is withdrawn, its term expires or a court so orders (Art. 17)",
     "enforcement_authority": "Personalization Agency under the Ministry of Justice",
     "penalties_range": "Administrative fines up to 50 base values; criminal liability for repeat offences",
-    "exemptions": "Household use; state secrets; defence & national security information",
-    "deceased_data": "",
-    "research_exemption": "Archival documents listed among exclusions from the law's scope (art. 3); no specific scientific/statistical research exemption found (unconfirmed)",
-    "genetic_data": "Biometric and genetic data subject to more stringent requirements (art. 7 on biometric and genetic data)",
-    "website_url": "https://www.dlapiperdataprotection.com/?c=UZ&t=law",
+    "exemptions": "Personal and household use; National Archive and other archival documents; state secrets, defence and national security; operational-search, intelligence, crime-fighting and anti-money-laundering work (Art. 3)",
+    "deceased_data": "Covered: after death the heirs give written consent to processing, unless the person had given it in life; the same for people declared dead or missing by a court (Art. 21)",
+    "research_exemption": "Processing for statistical or other research is allowed without consent if the data are anonymised (Arts. 16 and 18); no notice needed when data are passed on for historical, statistical, sociological or scientific purposes (Art. 23); archival documents are outside the law (Art. 3)",
+    "genetic_data": "Genetic data used to identify a person need their consent, except in listed cases such as treaties, justice and enforcement proceedings (Art. 26); must be stored in Uzbekistan (Art. 27-1)",
+    "website_url": "https://lex.uz/en/docs/4396428",
     "language": "English",
     "frameworks": "",
     "frameworks_not": "GDPR/EU-Adequacy/CoE-108",
-    "notes": "Localization rule (2021) narrowed by Mar 2026 amendment; adequacy list of 49 countries set Jul 2026",
+    "notes": "Read in the Russian text on lex.uz, with amendments to 11 September 2026; lex.uz marks the recent ones as unofficial translation (the Uzbek text is the official one). Art. 8 names the State Personalization Center; gov.uz names the Agency under the Ministry of Justice. Fines are set in other laws (Art. 33) and were not checked. Localization narrowed by Law ZRU-1125 of 26 March 2026; adequacy list of 49 countries set Jul 2026. Another regime may apply in territories with a special legal status (Art. 3, since 25 July 2026).",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
-    "confidence": "low",
-    "last_checked": "2026-10-21",
+    "confidence": "medium",
+    "last_checked": "2026-12-25",
     "sources": {
       "retention_period": {
-        "url": "https://lex.uz/en/docs/4831939",
-        "confidence": "medium",
-        "checked": "2026-10-15"
+        "url": "https://lex.uz/en/docs/4396428",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "enforcement_authority": {
         "url": "https://gov.uz/en/dpm",
@@ -40,17 +40,133 @@
         "checked": "2026-10-15"
       },
       "research_exemption": {
-        "url": "https://president.uz/ru/lists/view/3020",
-        "confidence": "low",
-        "checked": "2026-10-21"
+        "url": "https://lex.uz/en/docs/4396428",
+        "confidence": "high",
+        "checked": "2026-12-25"
       },
       "genetic_data": {
-        "url": "https://www.mondaq.com/data-protection/828474/uzbekistan-enacts-first-data-protection-law",
-        "confidence": "medium",
-        "checked": "2026-10-21"
+        "url": "https://lex.uz/en/docs/4396428",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "scope": {
+        "url": "https://lex.uz/en/docs/4396428",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "applies_to": {
+        "url": "https://lex.uz/en/docs/4396428",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "key_requirements": {
+        "url": "https://lex.uz/en/docs/4396428",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "data_categories": {
+        "url": "https://lex.uz/en/docs/4396428",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "exemptions": {
+        "url": "https://lex.uz/en/docs/4396428",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "deceased_data": {
+        "url": "https://lex.uz/en/docs/4396428",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "law_name": {
+        "url": "https://lex.uz/en/docs/4396428",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "enactment_date": {
+        "url": "https://lex.uz/en/docs/4396428",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "effective_date": {
+        "url": "https://lex.uz/en/docs/4396428",
+        "confidence": "high",
+        "checked": "2026-12-25"
+      },
+      "jurisdiction": {
+        "url": "https://lex.uz/en/docs/4396428",
+        "confidence": "high",
+        "checked": "2026-12-25"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-25",
+        "field": "notes",
+        "from": "Localization rule (2021) narrowed by Mar 2026 amendment; adequacy list of 49 countries set Jul 2026",
+        "to": "Read in the Russian text on lex.uz, with amendments to 11 September 2026; lex.uz marks the recent ones as unofficial translation (the Uzbek text is the official one). Art. 8 names the State Personalization Center; gov.uz names the Agency under the Ministry of Justice. Fines are set in other laws (Art. 33) and were not checked. Localization narrowed by Law ZRU-1125 of 26 March 2026; adequacy list of 49 countries set Jul 2026. Another regime may apply in territories with a special legal status (Art. 3, since 25 July 2026)."
+      },
+      {
+        "date": "2026-12-25",
+        "field": "website_url",
+        "from": "https://www.dlapiperdataprotection.com/?c=UZ&t=law",
+        "to": "https://lex.uz/en/docs/4396428"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "genetic_data",
+        "from": "Biometric and genetic data subject to more stringent requirements (art. 7 on biometric and genetic data)",
+        "to": "Genetic data used to identify a person need their consent, except in listed cases such as treaties, justice and enforcement proceedings (Art. 26); must be stored in Uzbekistan (Art. 27-1)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "research_exemption",
+        "from": "Archival documents listed among exclusions from the law's scope (art. 3); no specific scientific/statistical research exemption found (unconfirmed)",
+        "to": "Processing for statistical or other research is allowed without consent if the data are anonymised (Arts. 16 and 18); no notice needed when data are passed on for historical, statistical, sociological or scientific purposes (Art. 23); archival documents are outside the law (Art. 3)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "deceased_data",
+        "from": "",
+        "to": "Covered: after death the heirs give written consent to processing, unless the person had given it in life; the same for people declared dead or missing by a court (Art. 21)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "exemptions",
+        "from": "Household use; state secrets; defence & national security information",
+        "to": "Personal and household use; National Archive and other archival documents; state secrets, defence and national security; operational-search, intelligence, crime-fighting and anti-money-laundering work (Art. 3)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "retention_period",
+        "from": "Art. 10: storage period determined by date purposes of collection/processing are achieved; identifiable only as purposes require; destroy when purpose met",
+        "to": "Until the purposes of collection and processing are achieved (Art. 10); destroyed then, or when consent is withdrawn, its term expires or a court so orders (Art. 17)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "data_categories",
+        "from": "Personal data; biometric & genetic data",
+        "to": "Personal data; special data: racial or social origin, political, religious or ideological beliefs, party and union membership, physical or mental health, private life, criminal record (Art. 25); biometric and genetic data (Art. 26)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "key_requirements",
+        "from": "Consent, registration of personal databases, local storage of Uzbek citizens' data, data subject rights",
+        "to": "Consent or another listed ground (Art. 18); written consent for special data (Art. 21); biometric, genetic and telecom-user data stored in Uzbekistan (Art. 27-1) in registered databases (Art. 20); written notice within three days of transfer to a third party (Art. 23)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "applies_to",
+        "from": "Public & private owners and operators of personal databases",
+        "to": "State bodies, individuals and legal entities that own or operate personal databases (Art. 4)"
+      },
+      {
+        "date": "2026-12-25",
+        "field": "scope",
+        "from": "Individuals in Uzbekistan",
+        "to": "Any processing and protection of personal data, whatever the means used (Art. 3)"
+      },
       {
         "date": "2026-10-21",
         "field": "genetic_data",
