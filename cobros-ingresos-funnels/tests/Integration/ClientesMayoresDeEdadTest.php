@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
+use App\Consulta\RangosDeFechas;
 use App\Dominio\ClienteMenorDeEdad;
 use App\Nucleo\Database;
 use App\Dominio\MayoriaDeEdad;
@@ -64,7 +65,8 @@ final class ClientesMayoresDeEdadTest extends IntegracionTestCase
 
     private function nacimientoHaceAnios(int $anios, int $masDias = 0): string
     {
-        return $this->hoy->modify("-{$anios} years")->modify(sprintf('%+d days', $masDias))->format('Y-m-d');
+        // restarMeses() y no modify("-N years"): desde un 29 de febrero, PHP se pasa al 1 de marzo y la persona tiene un anio menos.
+        return RangosDeFechas::restarMeses($this->hoy, 12 * $anios)->modify(sprintf('%+d days', $masDias))->format('Y-m-d');
     }
 
     /** El SQLSTATE con que la base rechaza un INSERT/UPDATE de $sql, o null si lo acepta. */

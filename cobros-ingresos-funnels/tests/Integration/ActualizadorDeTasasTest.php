@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Tasas\ActualizadorDeTasas;
 use App\Tasas\RespuestaDeTasas;
 use App\Tasas\TasasInvalidas;
 use PDOException;
@@ -21,7 +20,7 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
     public function testGuardaLaInversaDeLaCotizacionYDeDondeViene(): void
     {
         $eurAntes = $this->moneda('EUR')['tasa_a_usd'];
-        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente(['EUR' => 0.8, 'CLP' => 800]), 'fuente-de-prueba', ahora: $this->ahora);
+        $informe = $this->actualizar($this->fuente(['EUR' => 0.8, 'CLP' => 800]));
 
         self::assertSame('1.25000000', $this->moneda('EUR')['tasa_a_usd'], '0.8 EUR por dolar = 1.25 dolares por euro');
         self::assertSame('0.00125000', $this->moneda('CLP')['tasa_a_usd']);
@@ -35,7 +34,7 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
 
     public function testElDolarNoSeToca(): void
     {
-        (new ActualizadorDeTasas())->aplicar($this->fuente(), 'fuente-de-prueba', ahora: $this->ahora);
+        $this->actualizar($this->fuente());
 
         self::assertSame('1.00000000', $this->moneda('USD')['tasa_a_usd']);
         self::assertNull($this->moneda('USD')['actualizada']);
@@ -46,7 +45,7 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
     {
         $haceDosDias = $this->ahora->modify('-2 days');
 
-        (new ActualizadorDeTasas())->aplicar($this->fuente([], ['time_last_update_unix' => $haceDosDias->getTimestamp()]), 'fuente-de-prueba', ahora: $this->ahora);
+        $this->actualizar($this->fuente([], ['time_last_update_unix' => $haceDosDias->getTimestamp()]));
 
         self::assertSame('2026-10-05 12:00:00', $this->moneda('EUR')['actualizada']);
     }
@@ -55,7 +54,7 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
     {
         $manana = $this->ahora->modify('+1 day');
 
-        (new ActualizadorDeTasas())->aplicar($this->fuente([], ['time_last_update_unix' => $manana->getTimestamp()]), 'fuente-de-prueba', ahora: $this->ahora);
+        $this->actualizar($this->fuente([], ['time_last_update_unix' => $manana->getTimestamp()]));
 
         self::assertSame('2026-10-07 12:00:00', $this->moneda('EUR')['actualizada']);
     }
@@ -65,7 +64,7 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
         $antesEur = $this->moneda('EUR');
         $antesClp = $this->moneda('CLP');
 
-        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente(['EUR' => null, 'CLP' => null]), 'fuente-de-prueba', ahora: $this->ahora);
+        $informe = $this->actualizar($this->fuente(['EUR' => null, 'CLP' => null]));
 
         self::assertSame(['CLP', 'EUR'], $informe['sinDato']);
         self::assertSame($antesEur, $this->moneda('EUR'));
@@ -79,7 +78,7 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
         $pocas = RespuestaDeTasas::desdeJson((string) json_encode(['base_code' => 'USD', 'rates' => array_fill_keys($unas, 2)]));
 
         try {
-            (new ActualizadorDeTasas())->aplicar($pocas, 'fuente-de-prueba', ahora: $this->ahora);
+            $this->actualizar($pocas);
             self::fail('una fuente con 10 monedas no alcanza');
         } catch (TasasInvalidas $e) {
             self::assertStringContainsString('solo trae 10 de las', $e->getMessage());
@@ -93,7 +92,7 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
         $vieja = $this->fuente([], ['time_last_update_unix' => $this->ahora->modify('-8 days')->getTimestamp()]);
 
         try {
-            (new ActualizadorDeTasas())->aplicar($vieja, 'fuente-de-prueba', ahora: $this->ahora);
+            $this->actualizar($vieja);
             self::fail('datos de hace 8 dias no sirven');
         } catch (TasasInvalidas $e) {
             self::assertStringContainsString('2026-09-29', $e->getMessage());
@@ -104,10 +103,8 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
 
     public function testUnaFuenteDeHaceSeisDiasSiSirve(): void
     {
-        $informe = (new ActualizadorDeTasas())->aplicar(
-            $this->fuente([], ['time_last_update_unix' => $this->ahora->modify('-6 days')->getTimestamp()]),
-            'fuente-de-prueba',
-            ahora: $this->ahora
+        $informe = $this->actualizar(
+            $this->fuente([], ['time_last_update_unix' => $this->ahora->modify('-6 days')->getTimestamp()])
         );
 
         self::assertNotEmpty($informe['actualizadas']);
@@ -117,10 +114,8 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
     public function testUnaTasaConValorImposibleSeRechazaYLasDemasSeActualizan(): void
     {
         $antes = $this->moneda('CLP');
-        $informe = (new ActualizadorDeTasas())->aplicar(
-            $this->fuente(['CLP' => 0, 'ARS' => 'abc', 'EUR' => 1e-12, 'JPY' => 1e12]),
-            'fuente-de-prueba',
-            ahora: $this->ahora
+        $informe = $this->actualizar(
+            $this->fuente(['CLP' => 0, 'ARS' => 'abc', 'EUR' => 1e-12, 'JPY' => 1e12])
         );
 
         // BGN no estaba en la fuente: se deriva del euro, y este euro no entra en la columna, asi que su derivada tampoco.
@@ -134,11 +129,10 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
 
     public function testUnSaltoDeMasDelCincuentaPorCientoSeFrenaSiLaTasaYaEraReal(): void
     {
-        $actualizador = new ActualizadorDeTasas();
-        $actualizador->aplicar($this->fuente(), 'fuente-de-prueba', ahora: $this->ahora);
+        $this->actualizar($this->fuente());
 
         // 0.5 USD por unidad pasaria a 2 USD (+300%): una devaluacion de verdad, o un error de la fuente.
-        $informe = $actualizador->aplicar($this->fuente(['ARS' => 0.5]), 'fuente-de-prueba', ahora: $this->ahora->modify('+1 day'));
+        $informe = $this->actualizar($this->fuente(['ARS' => 0.5]), ahora: $this->ahora->modify('+1 day'));
 
         self::assertSame(['ARS' => ['anterior' => '0.50000000', 'propuesta' => '2.00000000']], $informe['sospechosas']);
         self::assertArrayNotHasKey('ARS', $informe['actualizadas']);
@@ -148,10 +142,9 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
 
     public function testForzarAceptaElSalto(): void
     {
-        $actualizador = new ActualizadorDeTasas();
-        $actualizador->aplicar($this->fuente(), 'fuente-de-prueba', ahora: $this->ahora);
+        $this->actualizar($this->fuente());
 
-        $informe = $actualizador->aplicar($this->fuente(['ARS' => 0.5]), 'fuente-de-prueba', forzar: true, ahora: $this->ahora->modify('+1 day'));
+        $informe = $this->actualizar($this->fuente(['ARS' => 0.5]), forzar: true, ahora: $this->ahora->modify('+1 day'));
 
         self::assertSame([], $informe['sospechosas']);
         self::assertSame('2.00000000', $this->moneda('ARS')['tasa_a_usd']);
@@ -161,11 +154,10 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
     /** El umbral es "mas de 50%": el 50% justo pasa y un poco mas, no. */
     public function testElBordeDelCincuentaPorCiento(): void
     {
-        $actualizador = new ActualizadorDeTasas();
-        $actualizador->aplicar($this->fuente(), 'fuente-de-prueba', ahora: $this->ahora);
+        $this->actualizar($this->fuente());
 
         // De 0.5 USD a 0.25 (-50% justo, 4 unidades por USD) y a 0.2439 (-51.2%, 4.1 unidades por USD); y +40% (0.7).
-        $informe = $actualizador->aplicar($this->fuente(['MXN' => 4, 'BRL' => 4.1, 'COP' => 2 / 1.4]), 'fuente-de-prueba', ahora: $this->ahora->modify('+1 day'));
+        $informe = $this->actualizar($this->fuente(['MXN' => 4, 'BRL' => 4.1, 'COP' => 2 / 1.4]), ahora: $this->ahora->modify('+1 day'));
 
         self::assertArrayHasKey('MXN', $informe['actualizadas']);
         self::assertArrayHasKey('COP', $informe['actualizadas']);
@@ -175,7 +167,7 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
     /** La primera carga: las de ejemplo pueden estar lejisimos de las reales, y no hay nada que proteger. */
     public function testLaPrimeraCargaAceptaCualquierDiferenciaConLasDeEjemplo(): void
     {
-        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente(['ARS' => 1000000]), 'fuente-de-prueba', ahora: $this->ahora);
+        $informe = $this->actualizar($this->fuente(['ARS' => 1000000]));
 
         self::assertSame([], $informe['sospechosas']);
         self::assertSame('0.00000100', $this->moneda('ARS')['tasa_a_usd']);
@@ -183,9 +175,8 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
 
     public function testCorrerloDosVecesSeguidasConLaMismaFuenteNoFrenaNada(): void
     {
-        $actualizador = new ActualizadorDeTasas();
-        $primera = $actualizador->aplicar($this->fuente(['EUR' => 0.8]), 'fuente-de-prueba', ahora: $this->ahora);
-        $segunda = $actualizador->aplicar($this->fuente(['EUR' => 0.8]), 'fuente-de-prueba', ahora: $this->ahora->modify('+1 day'));
+        $primera = $this->actualizar($this->fuente(['EUR' => 0.8]));
+        $segunda = $this->actualizar($this->fuente(['EUR' => 0.8]), ahora: $this->ahora->modify('+1 day'));
 
         self::assertSame([], $segunda['sospechosas']);
         self::assertCount(count($primera['actualizadas']), $segunda['actualizadas']);
@@ -198,7 +189,7 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
         $antes = $this->moneda('EUR');
         $filasDeAuditoria = (int) Database::connection()->query('SELECT COUNT(*) FROM auditoria')->fetchColumn();
 
-        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente(['EUR' => 0.8]), 'fuente-de-prueba', simular: true, ahora: $this->ahora);
+        $informe = $this->actualizar($this->fuente(['EUR' => 0.8]), simular: true);
 
         self::assertTrue($informe['simulacion']);
         self::assertSame('1.25000000', $informe['actualizadas']['EUR']['nueva'], 'dice lo que haria');
@@ -209,7 +200,7 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
 
     public function testDejaUnaEntradaEnLaAuditoria(): void
     {
-        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente(['EUR' => null]), 'fuente-de-prueba', ahora: $this->ahora);
+        $informe = $this->actualizar($this->fuente(['EUR' => null]));
 
         $fila = Database::connection()->query("SELECT accion, entidad, entidad_id, detalle FROM auditoria WHERE entidad = 'monedas' ORDER BY id DESC LIMIT 1")->fetch();
 
@@ -231,7 +222,7 @@ final class ActualizadorDeTasasTest extends ActualizadorDeTasasTestCase
         $db->exec('ALTER TABLE monedas ADD CONSTRAINT prueba_clp CHECK (codigo <> \'CLP\' OR tasa_a_usd <> 0.00125)');
 
         try {
-            (new ActualizadorDeTasas())->aplicar($this->fuente(['CLP' => 800]), 'fuente-de-prueba', ahora: $this->ahora);
+            $this->actualizar($this->fuente(['CLP' => 800]));
             self::fail('la restriccion tenia que frenar la actualizacion de CLP');
         } catch (PDOException $e) {
             self::assertStringContainsString('prueba_clp', $e->getMessage());

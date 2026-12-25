@@ -40,6 +40,17 @@ class Pagina:
     def escenario(self, i):
         self.p.select_option("#escenario", str(i))
 
+    def boton(self, clave):
+        """El selector del botón que ordena por esa columna."""
+        return f'#tabla thead button[data-clave="{clave}"]'
+
+    def ordenar_por(self, clave):
+        self.p.click(self.boton(clave))
+
+    def tocar(self, codigo):
+        """Un clic en el país, en el mapa."""
+        self.p.locator(f'svg [data-codigo="{codigo}"]').first.dispatch_event("click")
+
     def resumen(self):
         return self.p.inner_text("#resumen")
 

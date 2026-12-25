@@ -9,6 +9,7 @@ use App\Repositories\Boletas\BoletaRepository;
 use App\Repositories\Clientes\ClienteRepository;
 use App\Repositories\Notas\NotaCreditoRepository;
 use App\Repositories\Pagos\PagoRepository;
+use App\Tasas\ActualizadorDeTasas;
 use App\Tasas\RespuestaDeTasas;
 use DateTimeImmutable;
 use DateTimeZone;
@@ -58,6 +59,16 @@ abstract class ActualizadorDeTasasTestCase extends IntegracionTestCase
         }
 
         return RespuestaDeTasas::desdeJson((string) json_encode(['base_code' => 'USD', 'rates' => $rates] + $extra));
+    }
+
+    /**
+     * Pasa a la base las tasas de $respuesta, como 'fuente-de-prueba' y a la hora fija del test salvo que se pida otra.
+     *
+     * @return array<string, mixed> el informe de ActualizadorDeTasas::aplicar()
+     */
+    protected function actualizar(RespuestaDeTasas $respuesta, bool $simular = false, bool $forzar = false, ?DateTimeImmutable $ahora = null): array
+    {
+        return (new ActualizadorDeTasas())->aplicar($respuesta, 'fuente-de-prueba', $simular, $forzar, $ahora ?? $this->ahora);
     }
 
     /** @return array{tasa_a_usd: string, actualizada: ?string, tasa_fuente: ?string} */
