@@ -44,7 +44,7 @@
 
 ## Etiquetador POS
 
-| País | Vigente: IL × IP local, excluye IP local ≤ 1 con IO ≤ 1 (7 excl.) | Excluye IP local ≤ 1 (la regla anterior) (40 excl.) | IL × IP de la mejor lengua (7 excl.) | Más peso a la lectura: IL² × IP local (7 excl.) |
+| País | Vigente: IL × IP local, excluye IP local ≤ 1 con IO ≤ 1 (6 excl.) | Excluye IP local ≤ 1 (la regla anterior) (38 excl.) | IL × IP de la mejor lengua (6 excl.) | Más peso a la lectura: IL² × IP local (6 excl.) |
 |---|---|---|---|---|
 | Alemania | 1 | 1 | 1 | 1 |
 | Australia | 1 | 1 | 1 | 1 |
@@ -115,16 +115,16 @@
 | Chipre | 66 | 66 | 18 | 66 |
 | Israel | 66 | 66 | 18 | 66 |
 | Malasia | 66 | 66 | 18 | 66 |
+| Tailandia | 66 | 66 | 18 | 66 |
 | Ucrania | 66 | 66 | 18 | 66 |
-| Hong Kong | 113 | 113 | 18 | 80 |
-| Kazajistán | 113 | 113 | 18 | 80 |
-| Macao | 113 | 113 | 18 | 80 |
-| Malta | 113 | 113 | 18 | 80 |
-| Sudáfrica | 113 | 113 | 18 | 80 |
-| Tailandia | 113 | 113 | 18 | 80 |
-| Uzbekistán | 113 | 113 | 18 | 80 |
+| Hong Kong | 114 | 114 | 18 | 81 |
+| Kazajistán | 114 | 114 | 18 | 81 |
+| Macao | 114 | 114 | 18 | 81 |
+| Malta | 114 | 114 | 18 | 81 |
+| Sudáfrica | 114 | 114 | 18 | 81 |
+| Uzbekistán | 114 | 114 | 18 | 81 |
 | Azerbaiyán | 150 | 150 | 18 | 129 |
 | Filipinas | 150 | 150 | 18 | 129 |
+| Mongolia | 150 | 150 | 18 | 129 |
 | Sri Lanka | 150 | 150 | 18 | 129 |
-| Fiyi | 165 | excl. | 18 | 156 |
-| Mongolia | 165 | excl. | 18 | 156 |
+| Fiyi | 166 | excl. | 18 | 157 |

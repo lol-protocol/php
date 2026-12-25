@@ -8,8 +8,8 @@ SYSTEMA_GLOBALIS = f"{RAW}/open-numbers/ddf--gapminder--systema_globalis/ee19060
 FASTTRACK = f"{RAW}/open-numbers/ddf--gapminder--fasttrack/dee8978535ee563526704d2793497f8537280469/countries_etc_datapoints"
 WDI = f"{RAW}/datasets/world-development-indicators/4ebec5a2273f531ba238a34dbe440394dc5a6c4b"
 POBLACION_BM = f"{RAW}/datasets/population/d4b1a4a9a17e2123baf0ef119de05bceced1ab1b/data/population.csv"
-UD_AUTOMATIZACION = f"{RAW}/UniversalDependencies/docs-automation/dd6111b95cfe7a5c012bf62d0ea406323f0e232c"
-UD_VERSION = "2.18"
+UD_AUTOMATIZACION = f"{RAW}/UniversalDependencies/docs-automation/b17e54a45d173e62aaeb41fc7b2933e3d62144c1"
+UD_VERSION = "2.19"
 MASAKHAPOS = f"{RAW}/masakhane-io/masakhane-pos/376f4161f0425584d4bd7664122b56fa026926d3/data"
 MASAKHAPOS_LENGUAS = ["bam", "bbj", "ewe", "fon", "hau", "ibo", "kin", "lug", "luo", "mos",
                       "nya", "pcm", "sna", "swa", "tsn", "twi", "wol", "xho", "yor", "zul"]
@@ -19,9 +19,6 @@ POBLACION_OWID = ("https://ourworldindata.org/grapher/population.csv"
                   "?v=1&csvType=full&useColumnShortNames=true")
 CORRUPCION_OWID = ("https://ourworldindata.org/grapher/ti-corruption-perception-index.csv"
                    "?v=1&csvType=full&useColumnShortNames=true")
-# La API del Banco Mundial tampoco, y su SHA-256 no se guarda (ver SIN_HASH).
-NATALIDAD_BM = ("https://api.worldbank.org/v2/country/all/indicator/SP.DYN.CBRT.IN"
-                "?format=json&per_page=20000&date=1960:2025")
 NATURAL_EARTH = (f"{RAW}/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19"
                  "/geojson/ne_50m_admin_0_countries.geojson")
 
@@ -34,9 +31,15 @@ def gapminder(base, indicador, por):
     return f"{base}/ddf--datapoints--{indicador}--by--{por}--time.csv"
 
 
+def banco_mundial(indicador, desde):
+    """La API del Banco Mundial tampoco tiene versiones fijas, y su SHA-256 no se guarda (ver SIN_HASH)."""
+    return (f"https://api.worldbank.org/v2/country/all/indicator/{indicador}"
+            f"?format=json&per_page=20000&date={desde}:2025")
+
+
 # Se bajan, pero su SHA-256 no se guarda ni se compara: la API del Banco Mundial se actualiza sin aviso
 # y no tiene versión fija. Si su cambio altera los datos, lo avisa el git diff de `--rehacer`.
-SIN_HASH = {"natalidad-bm.json"}
+SIN_HASH = {"natalidad-bm.json", "alfabetizacion-bm.json"}
 
 # argumento de preparar_datos.py -> (archivo local, URL)
 FUENTES_DE_DATOS = {
@@ -59,7 +62,8 @@ FUENTES_DE_DATOS = {
     "corrupcion": ("corrupcion-owid.csv", CORRUPCION_OWID),
     "pib-pc-bm": ("pib-pc.csv", f"{WDI}/indicators/ny.gdp.pcap.cd/data.csv"),
     "poblacion-bm": ("population.csv", POBLACION_BM),
-    "natalidad-bm": ("natalidad-bm.json", NATALIDAD_BM),
+    "natalidad-bm": ("natalidad-bm.json", banco_mundial("SP.DYN.CBRT.IN", 1960)),
+    "alfabetizacion-bm": ("alfabetizacion-bm.json", banco_mundial("SE.ADT.LITR.ZS", 2010)),
 }
 # @deprecated desde diciembre de 2026: no se bajan, porque con la serie histórica de Our World in Data ya no
 # cambian ningún dato. preparar_datos.py las acepta todavía como argumentos opcionales. Para volver a usar una,
