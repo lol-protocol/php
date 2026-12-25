@@ -7,6 +7,6 @@
     (int)$c['total_personas'] . ' personas' . ($c['publica'] ? '' : ' · privada'),
 ]) ?>
 <?php if ($sinArbol > 0): ?>
-<p class="aviso">Personas que no están en ninguna colección: <?= (int)$sinArbol ?>. Un visitante no las ve hasta que estén en una pública.</p>
+<p class="aviso">Personas que no están en ninguna colección: <?= (int)$sinArbol ?>. Un visitante no las ve hasta que estén en una pública. Se agregan en «Editar», dentro de cada colección.</p>
 <?php endif; ?>
 <?php $content = ob_get_clean(); $title = 'Mis colecciones'; include __DIR__ . '/../_layout.php';
