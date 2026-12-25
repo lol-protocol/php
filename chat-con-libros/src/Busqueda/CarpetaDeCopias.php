@@ -58,6 +58,9 @@ final class CarpetaDeCopias
         if (function_exists('posix_geteuid') && fileowner($this->carpeta) !== posix_geteuid()) {
             return false;
         }
+        if (PHP_OS_FAMILY === 'Windows') {
+            return true; // PHP dice siempre 0777 en Windows, donde la carpeta temporal ya es de cada persona
+        }
         $permisos = fileperms($this->carpeta);
         return $permisos !== false && ($permisos & 0022) === 0;
     }

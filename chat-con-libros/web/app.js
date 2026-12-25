@@ -10,12 +10,11 @@ const API = 'api.php';
 let textos = {};
 let idiomaActual = 'es';
 
-function t(clave, datos) {
-  let texto = (textos[idiomaActual] || textos.es || {})[clave] || (textos.es || {})[clave] || '';
-  for (const [nombre, valor] of Object.entries(datos || {})) {
-    texto = texto.split('{' + nombre + '}').join(String(valor));
-  }
-  return texto;
+// Un texto de la página en el idioma actual o, en la lista de libros, en el de cada libro.
+function t(clave, datos, idioma) {
+  const texto = (textos[idioma || idiomaActual] || textos.es || {})[clave] || (textos.es || {})[clave] || '';
+  // De una sola vez: un título que diga «{autor}» se queda como está.
+  return texto.replace(/\{(\w+)\}/g, (marca, nombre) => String((datos || {})[nombre] ?? marca));
 }
 
 // Pone en cada elemento con «data-t…» su texto en el idioma actual; si falta, deja el que trae la página.
@@ -57,15 +56,6 @@ let ia = { disponible: false, motivo: '' };
 
 function notaIaTexto() {
   notaIa.textContent = ia.disponible ? t('ia-nota') : t('ia-no') + ' ' + (ia.motivo || '');
-}
-
-// Un texto de la página en el idioma de un libro (para la lista de libros, donde cada uno va en el suyo).
-function tEn(idioma, clave, datos) {
-  const antes = idiomaActual;
-  idiomaActual = idioma || 'es';
-  const texto = t(clave, datos);
-  idiomaActual = antes;
-  return texto;
 }
 
 function mostrarError(texto) {
@@ -155,22 +145,27 @@ async function cargar() {
       if (l.error) {
         // Un EPUB que no se pudo leer: aparece, pero no se puede elegir, y dice por qué.
         o.disabled = true;
-        o.textContent = l.titulo + ' (' + tEn(l.idioma, 'ilegible', { motivo: l.error }) + ')';
+        o.textContent = l.titulo + ' (' + t('ilegible', { motivo: l.error }, l.idioma) + ')';
       } else {
-        const coleccion = l.libros > 0 ? ' · ' + tEn(l.idioma, 'coleccion', { n: l.libros }) : '';
-        o.textContent = l.titulo + ' — ' + l.autor + coleccion;
+        const coleccion = l.libros > 0 ? ' · ' + t('coleccion', { n: l.libros }, l.idioma) : '';
+        // Los libros de la colección que no se pudieron leer: se consulta sin ellos, pero se dice.
+        const aviso = l.aviso ? ' (' + t('ilegible', { motivo: l.aviso }, l.idioma) + ')' : '';
+        o.textContent = l.titulo + ' — ' + l.autor + coleccion + aviso;
       }
       o.dataset.titulo = l.titulo;
       o.dataset.idioma = l.idioma || 'es';
       o.dataset.estilos = l.estilos ? '1' : '';
       selLibro.appendChild(o);
     }
-    if (datos.libros.length === 0) {
-      mostrarError(t('sin-libros'));
-      boton.disabled = true;
-    }
     ia = datos.ia;
     casillaIa.disabled = !ia.disponible;
+    // Sin libros, o si ninguno se puede leer, no hay a quién preguntarle.
+    if (datos.libros.every((l) => l.error)) {
+      aplicarIdioma();
+      mostrarError(t('sin-libros'));
+      boton.disabled = true;
+      return;
+    }
     reiniciar();
   } catch (e) {
     mostrarError(e.message || 'No pude cargar los libros.');

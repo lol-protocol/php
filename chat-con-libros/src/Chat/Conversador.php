@@ -13,7 +13,6 @@ use ChatLibros\Estilo\Parafraseador;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Libros\Ventanas;
 use ChatLibros\Texto\DetectorDeIdioma;
-use ChatLibros\Texto\Equivalencias;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Sinonimos;
@@ -71,8 +70,8 @@ final class Conversador
     /** El idioma del libro: con él se normaliza y se busca. */
     private Idioma $idioma;
 
-    /** Los sinónimos con que se amplía la pregunta; sin ninguno, vacíos. */
-    private Sinonimos $sinonimos;
+    /** De una pregunta a los términos con que se busca. */
+    private TerminosDeLaPregunta $terminos;
 
     /** La última pregunta y su idioma, para no detectarlo dos veces en el mismo turno. */
     private string $ultimaPregunta = "\0";
@@ -87,7 +86,7 @@ final class Conversador
         ?CacheDeTerminos $cache = null,
     ) {
         $this->idioma = $libro->perfil();
-        $this->sinonimos = $sinonimos ?? new Sinonimos($this->idioma);
+        $this->terminos = new TerminosDeLaPregunta($this->idioma, $sinonimos ?? new Sinonimos($this->idioma));
         $this->idiomaUltimaPregunta = $this->idioma;
         $ajustes ??= AjustesDeBusqueda::paraLibro($libro);
         $unidades = $ajustes->ventana > 0
@@ -235,87 +234,39 @@ final class Conversador
      */
     private function ignoraLoQueSePregunta(string $pregunta): bool
     {
-        if (DetectorDeIdioma::candidatas($pregunta, $this->idioma) !== []) {
+        if ($this->terminos->hayQueTraducir($pregunta)) {
             return false;
         }
-        $palabras = [];
-        foreach (array_unique($this->idioma->terminos($pregunta)) as $t) {
-            $palabras[] = $this->sinonimos->expandir([$t]);
-        }
+        $palabras = $this->terminos->palabras($pregunta);
         $conocidas = $this->indice->fraccionConocida($palabras);
         return $conocidas < self::MIN_CONOCIDOS
             || ($conocidas <= 0.5 && $this->indice->presenciaMaxima($palabras) < self::MIN_PRESENCIA);
     }
 
     /**
-     * Los términos con que se busca una pregunta: los suyos en el idioma del libro, los que el diccionario de equivalencias
-     * da si está en otro idioma, y los sinónimos de unos y otros.
+     * Los términos con que se busca una pregunta (ver TerminosDeLaPregunta::todos).
      *
      * @return list<string>
      */
     public function terminosParaBuscar(string $pregunta): array
     {
-        // Las palabras de la pregunta tal como las lee el idioma del libro (sirven para los nombres propios) y, si la
-        // pregunta puede estar en otro idioma, lo que el diccionario de equivalencias dice de las suyas.
-        $terminos = $this->idioma->terminos($pregunta);
-        foreach (array_merge(...$this->traducciones($pregunta)) as $t) {
-            if (!in_array($t, $terminos, true)) {
-                $terminos[] = $t;
-            }
-        }
-        return $this->sinonimos->expandir($terminos);
+        return $this->terminos->todos($pregunta);
     }
 
     /**
-     * Los mismos términos que terminosParaBuscar, agrupados por idea: cada palabra de la pregunta con sus sinónimos y, si está
-     * en otro idioma, con sus traducciones. Un término va solo en la primera idea en que sale.
+     * Los mismos términos, agrupados por idea (ver TerminosDeLaPregunta::ideas).
      *
      * @return list<list<string>>
      */
     public function ideasParaBuscar(string $pregunta): array
     {
-        $ideas = array_chunk($this->idioma->terminos($pregunta), 1);
-        foreach ($this->traducciones($pregunta) as $traducida) {
-            // En chino y japonés una traducción son varios pares de caracteres seguidos: hacen falta todos, no uno cualquiera.
-            array_push($ideas, ...($this->idioma->esCjk() ? array_chunk($traducida, 1) : [$traducida]));
-        }
-        $vistos = [];
-        $salida = [];
-        foreach ($ideas as $idea) {
-            $nuevos = [];
-            foreach ($this->sinonimos->expandir($idea) as $t) {
-                if (!isset($vistos[$t])) {
-                    $vistos[$t] = true;
-                    $nuevos[] = $t;
-                }
-            }
-            if ($nuevos !== []) {
-                $salida[] = $nuevos;
-            }
-        }
-        return $salida;
-    }
-
-    /**
-     * Si la pregunta puede estar en otro idioma, lo que el diccionario de equivalencias da para cada una de sus palabras.
-     *
-     * @return list<list<string>>
-     */
-    private function traducciones(string $pregunta): array
-    {
-        $traducciones = [];
-        foreach (DetectorDeIdioma::candidatas($pregunta, $this->idioma) as $de) {
-            foreach ($de->terminos($pregunta) as $t) {
-                $traducciones[] = Equivalencias::estandar()->traducir([$t], $de->codigo, $this->idioma->codigo);
-            }
-        }
-        return $traducciones;
+        return $this->terminos->ideas($pregunta);
     }
 
     /** Cuántos términos de búsqueda tiene una pregunta (una muy corta se completa con la anterior: ver Dialogo). */
     public function cantidadDeTerminos(string $pregunta): int
     {
-        return count($this->idioma->terminos($pregunta));
+        return $this->terminos->cuantos($pregunta);
     }
 
     /** El mensaje de «no encuentro eso», que también usan el modo con IA y la web. */

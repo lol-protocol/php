@@ -258,11 +258,9 @@ final class Idioma
      */
     public function mensaje(string $clave, array $datos = []): string
     {
-        $texto = $this->datos["mensaje.$clave"] ?? '';
-        foreach ($datos as $nombre => $valor) {
-            $texto = str_replace('{' . $nombre . '}', $valor, $texto);
-        }
-        return $texto;
+        // strtr reemplaza todo de una vez: un título que diga «{autor}» se queda como está.
+        $marcas = array_map(static fn (string $nombre): string => '{' . $nombre . '}', array_keys($datos));
+        return strtr($this->datos["mensaje.$clave"] ?? '', array_combine($marcas, $datos));
     }
 
     /** Un título entre las comillas de este idioma («…», “…”, 《…》). */

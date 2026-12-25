@@ -1,8 +1,10 @@
 package chatlibros;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -66,12 +68,17 @@ final class TextoPlano {
         String codigo = "";
         List<Pasaje> pasajes = new ArrayList<>();
         String capitulo = ""; // abajo se le pone nombre en el idioma del libro
-        java.util.Map<String, Integer> vistos = new java.util.HashMap<>();
+        Map<String, Integer> vistos = new HashMap<>();
         List<String> parrafo = new ArrayList<>();
+        boolean enMarca = false; // dentro de una marca de inicio que el título parte en varias líneas
 
         for (String linea : Lineas.de(texto)) {
             String l = Lineas.recortar(linea);
 
+            if (enMarca) {
+                enMarca = !l.isEmpty() && !l.endsWith("***");
+                continue;
+            }
             Matcher marca = MARCA_DE_GUTENBERG.matcher(l);
             if (marca.find()) {
                 if (marca.group(1).equalsIgnoreCase("END")) {
@@ -82,6 +89,7 @@ final class TextoPlano {
                 capitulo = "";
                 parrafo.clear();
                 vistos.clear();
+                enMarca = !l.endsWith("***");
                 continue;
             }
 
@@ -89,49 +97,23 @@ final class TextoPlano {
                 cerrarParrafo(parrafo, pasajes, capitulo);
                 continue;
             }
-            Matcher meta = METADATO.matcher(l);
-            if (meta.find() && esMetadato(Plegado.plegar(meta.group(1)), et)) {
-                String etiqueta = Plegado.plegar(meta.group(1));
-                String valor = Lineas.recortar(meta.group(2));
-                if (et.titulo().contains(etiqueta)) {
-                    titulo = valor;
-                } else if (et.autor().contains(etiqueta)) {
-                    autor = valor;
-                } else {
-                    codigo = valor.toLowerCase(java.util.Locale.ROOT);
+            String[] meta = metadato(l, et);
+            if (meta != null) {
+                switch (meta[0]) {
+                    case "titulo" -> titulo = meta[1];
+                    case "autor" -> autor = meta[1];
+                    default -> codigo = meta[1];
                 }
             } else if (l.startsWith("#") || abreCapitulo(l, et)) {
                 cerrarParrafo(parrafo, pasajes, capitulo);
-                capitulo = Lineas.recortar(l.replaceFirst("^[# ]+", ""));
-                // Si cada parte reinicia «Capítulo I», las etiquetas repetidas se numeran para no fundir capítulos.
-                int veces = vistos.merge(capitulo, 1, Integer::sum);
-                if (veces > 1) {
-                    capitulo += " · " + veces;
-                }
+                capitulo = Libro.numerarRepetido(Lineas.recortar(l.replaceFirst("^[# ]+", "")), vistos);
             } else {
                 parrafo.add(l);
             }
         }
         cerrarParrafo(parrafo, pasajes, capitulo);
 
-        Idioma idioma = Idioma.porCodigo(codigo.replaceFirst("[-_].*$", "")); // «en-GB» es «en»
-        if (idioma == null) {
-            StringBuilder muestra = new StringBuilder();
-            for (int i = 0; i < Math.min(60, pasajes.size()); i++) {
-                if (i > 0) {
-                    muestra.append(' ');
-                }
-                muestra.append(pasajes.get(i).texto());
-            }
-            idioma = DetectorDeIdioma.detectar(muestra.toString());
-        }
-        String sinCapitulo = idioma.mensaje("sin-capitulo");
-        pasajes.replaceAll(p -> p.capitulo().isEmpty() ? new Pasaje(sinCapitulo, p.texto()) : p);
-        return new Libro(
-                titulo.isEmpty() ? idioma.mensaje("sin-titulo") : titulo,
-                autor.isEmpty() ? idioma.mensaje("sin-autor") : autor,
-                pasajes,
-                idioma.codigo());
+        return Libro.armar(titulo, autor, pasajes, codigo);
     }
 
     /** Port de TextoPlano::sinFurigana: sin la lectura de los ideogramas ni las notas de composición. */
@@ -140,8 +122,17 @@ final class TextoPlano {
         return FURIGANA.matcher(FURIGANA_MARCADA.matcher(sinNotas).replaceAll("$1")).replaceAll("");
     }
 
-    private static boolean esMetadato(String etiqueta, Etiquetas et) {
-        return et.titulo().contains(etiqueta) || et.autor().contains(etiqueta) || et.idioma().contains(etiqueta);
+    /** «Título: X» → {"titulo", "X"}; null si la línea no es un metadato (ver TextoPlano::metadato). */
+    private static String[] metadato(String linea, Etiquetas et) {
+        Matcher m = METADATO.matcher(linea);
+        if (!m.find()) {
+            return null;
+        }
+        String etiqueta = Plegado.plegar(m.group(1));
+        String clave = et.titulo().contains(etiqueta) ? "titulo"
+                : et.autor().contains(etiqueta) ? "autor"
+                : et.idioma().contains(etiqueta) ? "idioma" : null;
+        return clave == null ? null : new String[] {clave, Lineas.recortar(m.group(2))};
     }
 
     private static boolean abreCapitulo(String linea, Etiquetas et) {

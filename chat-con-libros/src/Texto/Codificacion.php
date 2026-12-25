@@ -79,6 +79,21 @@ final class Codificacion
         return $nulos[1] > $nulos[0] ? 'UTF-16LE' : 'UTF-16BE';
     }
 
+    /**
+     * Qué formato que no es texto dicen los primeros bytes de un archivo («un PDF»); null si ninguno conocido. Sin esto, se leía
+     * como un libro en Windows-1252 y citaba basura. Java: Codificacion.formatoAjeno.
+     */
+    public static function formatoAjeno(string $inicio): ?string
+    {
+        return match (true) {
+            str_starts_with($inicio, '%PDF-') => 'un PDF',
+            str_starts_with($inicio, "PK\x03\x04") => 'un zip (un Word, o un EPUB sin su extensión)',
+            str_starts_with($inicio, "\xD0\xCF\x11\xE0") => 'un documento antiguo de Office',
+            str_starts_with($inicio, '{\rtf') => 'un RTF',
+            default => null,
+        };
+    }
+
     public static function detectar(string $bytes): string
     {
         $muestra = substr($bytes, 0, self::MUESTRA);

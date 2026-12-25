@@ -51,9 +51,10 @@ final class Biblioteca
         return $ids;
     }
 
-    public function cargar(string $id): Libro
+    /** @param (callable(string): void)|null $alSaltar ver cargarRuta */
+    public function cargar(string $id, ?callable $alSaltar = null): Libro
     {
-        return self::cargarRuta($this->ruta($id));
+        return self::cargarRuta($this->ruta($id), $alSaltar);
     }
 
     private function ruta(string $id): string
@@ -82,19 +83,34 @@ final class Biblioteca
 
     /**
      * Un archivo (.txt o .epub) o una carpeta con libros, que se junta en una colección. Un libro de
-     * la carpeta sin texto se salta; si no queda ninguno, el resultado trae cero pasajes.
+     * la carpeta sin texto se salta; si no queda ninguno, el resultado trae cero pasajes. Uno que no se puede leer
+     * también se salta, para no perder los demás.
+     *
+     * @param (callable(string): void)|null $alSaltar recibe el motivo de cada libro de la carpeta que no se pudo leer
+     * @throws \RuntimeException si no se puede leer el libro o ninguno de los de la carpeta
      */
-    public static function cargarRuta(string $ruta): Libro
+    public static function cargarRuta(string $ruta, ?callable $alSaltar = null): Libro
     {
         if (!is_dir($ruta)) {
             return Libro::desdeArchivo($ruta);
         }
-        $libros = [];
+        $libros = $errores = [];
         foreach (CarpetaDeLibros::librosDe($ruta) as $archivo) {
-            $libro = Libro::desdeArchivo($archivo);
+            try {
+                $libro = Libro::desdeArchivo($archivo);
+            } catch (\RuntimeException $e) {
+                $errores[] = $e;
+                continue;
+            }
             if ($libro->pasajes !== []) {
                 $libros[] = $libro;
             }
+        }
+        if ($libros === [] && $errores !== []) {
+            throw $errores[0];
+        }
+        foreach ($alSaltar === null ? [] : $errores as $e) {
+            $alSaltar($e->getMessage());
         }
         return Libro::coleccion(Libro::nombreLegible(basename(rtrim($ruta, '/')), 'Colección'), $libros);
     }
@@ -112,10 +128,12 @@ final class Biblioteca
      * El conversador de un .txt, un .epub o una carpeta de libros: con su libro, sus sinónimos (los del idioma y los
      * suyos) y su tabla de modernización, si la tiene. Es lo que armaban a mano la terminal, la web, los scripts de
      * bin/ y las pruebas.
+     *
+     * @param (callable(string): void)|null $alSaltar ver cargarRuta
      */
-    public static function conversadorDeRuta(string $raiz, string $ruta, ?CacheDeTerminos $cache = null): Conversador
+    public static function conversadorDeRuta(string $raiz, string $ruta, ?CacheDeTerminos $cache = null, ?callable $alSaltar = null): Conversador
     {
-        $libro = self::cargarRuta($ruta);
+        $libro = self::cargarRuta($ruta, $alSaltar);
         return new Conversador($libro, self::sinonimosDeRuta($raiz, $ruta, $libro), null, self::modernizadorDeRuta($ruta), null, $cache);
     }
 

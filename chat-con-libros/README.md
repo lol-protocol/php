@@ -50,6 +50,8 @@ CP866), chino (GBK/GB18030, Big5) y japonés (Shift_JIS, EUC-JP): se detecta la 
 Con menos de unas cien letras puede equivocarse; entonces, guárdalo como UTF-8. Si un archivo en UTF-8 tiene unos pocos bytes
 dañados, solo se pierden esas letras («�»). Así:
 
+Un PDF, un Word o un RTF no se leen (tampoco con el nombre cambiado a `.txt`): el chat dice qué es y pide guardarlo como texto.
+
 ```text
 Título: Las horas de Tomás
 Autor: Elena Varela
@@ -142,6 +144,8 @@ Esta colección se llama «Obra de Elena Varela» y reúne: «El jardín de la s
 > ¿Quién ayudó al pescador?
 Esto dice el libro: — [La balsa — Capítulo 2: El pescador] «…»
 ```
+
+Si uno de los libros de la carpeta no se puede leer, la colección se arma con los demás, y la terminal y la lista de la web dicen cuál falta.
 
 Los sinónimos de la colección van en un `sinonimos.tsv` dentro de su carpeta. Si en conjunto
 suma 1.000 pasajes o más, se busca como un libro largo (ver «Libros largos»).

@@ -184,13 +184,16 @@ public final class Idioma {
 
     // ---- preguntas y respuestas -----------------------------------------------------------------
 
-    /** Un mensaje del perfil con {titulo}, {autor}, {temas}… reemplazados, en el orden en que se dan. */
+    private static final Pattern MARCA = Pattern.compile("\\{(\\w+)\\}");
+
+    /** Un mensaje del perfil con {titulo}, {autor}, {temas}… reemplazados de una vez: un título que diga «{autor}» se queda como está. */
     public String mensaje(String clave, String... clavesYValores) {
-        String texto = datos.getOrDefault("mensaje." + clave, "");
+        Map<String, String> valores = new HashMap<>();
         for (int i = 0; i + 1 < clavesYValores.length; i += 2) {
-            texto = texto.replace("{" + clavesYValores[i] + "}", clavesYValores[i + 1]);
+            valores.put(clavesYValores[i], clavesYValores[i + 1]);
         }
-        return texto;
+        return MARCA.matcher(datos.getOrDefault("mensaje." + clave, ""))
+                .replaceAll(m -> Matcher.quoteReplacement(valores.getOrDefault(m.group(1), m.group())));
     }
 
     /** Lo que dice el libro, entre comillas: en chino y japonés no son las de los títulos (ver Idioma.php). */

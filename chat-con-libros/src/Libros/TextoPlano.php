@@ -31,10 +31,15 @@ final class TextoPlano
         $capitulo = ''; // Libro::armar le pone nombre en el idioma del libro
         $parrafo = [];
         $vistos = [];
+        $enMarca = false; // dentro de una marca de inicio que el título parte en varias líneas
 
         foreach (Lineas::de($texto) as $linea) {
             $l = Lineas::recortar($linea);
 
+            if ($enMarca) {
+                $enMarca = $l !== '' && !str_ends_with($l, '***');
+                continue;
+            }
             $marca = self::marcaDeGutenberg($l);
             if ($marca === 'END') {
                 break; // lo que sigue es la licencia
@@ -42,6 +47,7 @@ final class TextoPlano
             if ($marca === 'START') {
                 // Lo de antes es el encabezado: de él solo valen el título, el autor y el idioma, ya leídos.
                 [$pasajes, $capitulo, $parrafo, $vistos] = [[], '', [], []];
+                $enMarca = !str_ends_with($l, '***');
                 continue;
             }
 
