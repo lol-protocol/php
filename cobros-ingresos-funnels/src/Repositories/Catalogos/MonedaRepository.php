@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Repositories\Catalogos;
 
 use App\Nucleo\Database;
-use App\Dominio\Validacion;
+use App\Dominio\ValidacionDeMontos;
 use DateTimeImmutable;
 use PDO;
 
@@ -74,7 +74,7 @@ final class MonedaRepository
     {
         $decimales = self::decimales($codigo);
 
-        return Validacion::montoCabeEnLosDecimales(abs($monto), $decimales) ? $decimales : 2;
+        return ValidacionDeMontos::montoCabeEnLosDecimales(abs($monto), $decimales) ? $decimales : 2;
     }
 
     /**
