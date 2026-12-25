@@ -27,9 +27,6 @@ use ChatLibros\Texto\Normalizador;
  */
 final class Libro
 {
-    /** @deprecated desde 2026-11: el valor por defecto sale de mensaje.sin-autor del perfil del idioma del libro. */
-    public const AUTOR_POR_DEFECTO = 'autor desconocido';
-
     /**
      * @param list<Pasaje> $pasajes
      * @param list<string> $obras los títulos de los libros que reúne, si es una colección (vacío en un libro suelto)

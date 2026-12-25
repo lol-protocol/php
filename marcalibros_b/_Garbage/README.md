@@ -16,3 +16,4 @@ tiene la ruta del que lo contenía: para reactivar algo, se devuelve ahí.
 | parámetro `ancla` de `identidad.svg.texto_svg()` | `generator/identidad/svg.py` | 2 | Nadie lo pasaba: el texto empieza siempre en `x`. Se guarda la función entera, como era. |
 | `REVISION-GUTENBERG.csv` | `datos/estaticos/revision/REVISION-GUTENBERG.csv` | 2201 | Sus 2200 filas estaban sin rellenar. `python generator/bin/gutenberg_manual.py lista` la escribe otra vez en su sitio. |
 | `paletas` de cada movimiento | `datos/estaticos/catalogo/taxonomia.yaml` | 126 | La paleta sale del ánimo de cada obra (`animos.yaml`). `qa/datos.py` solo miraba que existieran (3 líneas, también quitadas). |
+| variable `--acento-suave` de la página de revisión | `generator/bin/revision_web.css` | 3 | Se definía en los dos temas y nada la usaba. Movida el 25 dic 2026. |

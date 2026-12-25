@@ -102,7 +102,8 @@ abstract class Analizador
         $titular = self::textoLimpio($c['titular'] ?? null);
         $descripcion = self::recortar(self::textoLimpio($c['descripcion'] ?? null));
 
-        $avisos = $this->avisosDeLaPagina($url, $capturado, $publicacion, $nombre);
+        $usuario = self::textoLimpio($c['usuario'] ?? null);
+        $avisos = $this->avisosDeLaPagina($url, $capturado, $publicacion, $nombre, $usuario);
         // Sin texto no hay nada que revisar: ni se llama al filtro (que cuesta unos 5 ms por texto) ni se avisa de su falta.
         $texto = implode("\n", array_filter([$titular, $descripcion]));
         $marcas = $revisar && $texto !== '' ? Revision::marcas($texto) : [];
@@ -116,7 +117,7 @@ abstract class Analizador
         return new Perfil(
             static::RED,
             $url,
-            self::textoLimpio($c['usuario'] ?? null),
+            $usuario,
             $nombre,
             $titular,
             self::textoLimpio($c['lugar'] ?? null),
@@ -137,7 +138,7 @@ abstract class Analizador
      *
      * @return list<string>
      */
-    private function avisosDeLaPagina(?string $url, ?string $capturado, bool $publicacion, ?string $nombre): array
+    private function avisosDeLaPagina(?string $url, ?string $capturado, bool $publicacion, ?string $nombre, ?string $usuario): array
     {
         $avisos = [];
         if ($nombre === null && !$publicacion) {
@@ -152,7 +153,8 @@ abstract class Analizador
         if ($publicacion) {
             $avisos[] = 'la dirección es de una publicación, no de un perfil: su texto no se guarda (ni descripción, ni nombre, ni titular, ni lugar)';
         }
-        if ($this->rutaReservada($url)) {
+        // Solo si de verdad quedó sin usuario: /people/Ana/1000 es una ruta «reservada», pero su número es el usuario.
+        if ($usuario === null && $this->rutaReservada($url)) {
             $avisos[] = 'la dirección parece una publicación u otra página, no un perfil: sin usuario';
         }
         return $avisos;

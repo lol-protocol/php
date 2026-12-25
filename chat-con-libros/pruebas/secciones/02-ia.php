@@ -110,7 +110,7 @@ $crearGenerador = static function (?GeneradorError $falla = null): object {
     };
 };
 $sinIa = new Dialogo($conversador);
-comprobar('sin IA, un saludo es «reglas»', $sinIa->responder('hola')['modo'] === 'reglas' && !$sinIa->iaActiva());
+comprobar('sin IA, un saludo es «reglas»', $sinIa->responder('hola')['modo'] === 'reglas');
 $r = $sinIa->responder('la llave de la torre');
 comprobar('sin IA, una pregunta del contenido es «busqueda» y cita el libro', $r['modo'] === 'busqueda' && str_contains($r['texto'], 'Esto dice el libro'));
 $gen = $crearGenerador();

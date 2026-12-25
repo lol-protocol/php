@@ -5,6 +5,9 @@ carries the details. Dates are those of the merge.
 
 ## Unreleased
 
+- Fix: in the demo, a browser set to Norwegian (`nb`, `nn`) starts in Norwegian instead of English, and the Compare tab
+  also splits names on `，`, `、` and `،`. In the library, `SpecificationManager` no longer keeps the "not found" of a
+  question asked before the specifications loaded.
 - Fix: the paper of seven countries follows Unicode CLDR 49: Chile, Costa Rica, El Salvador, Guatemala, Nicaragua and
   Panama use Carta (they said A4), and Brazil A4 (it said Carta). Canada and the Philippines are metric, and Bouvet Island
   is not in Oceania. `country_compatibility_guide.csv` said Letter for Australia, Brazil and India, against

@@ -1,5 +1,10 @@
 /* El modal de detalles de la galería (gallery-modal.js). Usa las variables de gallery.css. */
 
+/* Con el modal abierto la página de atrás no se desplaza */
+body.modal-open {
+    overflow: hidden;
+}
+
 .modal-overlay {
     position: fixed;
     top: 0;

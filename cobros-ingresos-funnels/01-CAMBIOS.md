@@ -422,3 +422,13 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - ♻️ Las tres altas comparten `EnvioUnico::procesar()`; `Peticion::esPost()` reemplaza 12 comparaciones, y `comprobar_acceso` lee
 	con `Argumentos`.
 - ♻️ `recrear_con_datos_de_ejemplo` (331 → 76): el generador pasa a cuatro clases de `src/Desarrollo/`. Los datos son los mismos.
+
+## Cargar mientras se anonimiza (25-dic-2026)
+- 🐛 Si alguien anonimizaba a un cliente mientras otra persona le cargaba una boleta o un pago, o anotaba una devolución,
+  la operación usaba el cliente leído antes: el nombre real quedaba **para siempre** en la auditoría (y la boleta o el pago,
+  en un anonimizado). Las tres bloquean ahora la fila del cliente y la vuelven a leer (`ClienteRepository::porIdConCandado()`).
+
+## La primera carga de tasas no pierde lo que se está guardando (25-dic-2026)
+- 🐛 Una boleta, un pago o una nota que se guardaba durante la primera carga real de su moneda se quedaba con la tasa de
+  ejemplo para siempre. La reexpresión espera ahora a las escrituras en curso y frena las nuevas mientras dura (`LOCK TABLE`).
+

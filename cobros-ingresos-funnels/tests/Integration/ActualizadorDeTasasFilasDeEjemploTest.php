@@ -136,4 +136,29 @@ final class ActualizadorDeTasasFilasDeEjemploTest extends ActualizadorDeTasasTes
         self::assertSame($ejemplo, $this->tasaDe('boletas', $ids['boleta']));
         self::assertSame($ejemplo, $this->tasaDe('pagos', $ids['pago']));
     }
+
+    /**
+     * Una boleta que se esta guardando durante la primera carga toma la tasa de ejemplo (la real aun no se confirmo) y se
+     * confirma despues de la reexpresion: se quedaba con la tasa falsa para siempre. La carga tiene que esperarla.
+     */
+    public function testLaPrimeraCargaEsperaALoQueSeEstaGuardando(): void
+    {
+        $moneda = $this->monedaSinMovimientos();
+        $otra = Database::conectar();
+        $otra->beginTransaction();
+        try {
+            $otra->prepare(
+                "INSERT INTO boletas (cliente_id, concepto, monto, moneda_codigo, fecha_emision, fecha_vencimiento)
+                 SELECT MIN(id), 'en curso', 10, :moneda, CURRENT_DATE, CURRENT_DATE FROM clientes WHERE anonimizado_en IS NULL"
+            )->execute([':moneda' => $moneda]);
+            Database::connection()->exec("SET LOCAL lock_timeout = '500ms'");
+
+            $this->expectException(PDOException::class);
+            $this->expectExceptionMessage('lock timeout');
+
+            $this->actualizar($this->fuente());
+        } finally {
+            $otra->rollBack();
+        }
+    }
 }

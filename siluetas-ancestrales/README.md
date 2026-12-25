@@ -38,7 +38,7 @@ node bin/exportar.js huaso.svg huaso.pdf --fondo '#efe9dd'   # PDF de una págin
 
 La **galería** (`galeria.html`) se abre directo desde el disco: elige región y atuendo, edad, complexión, postura, piel, nivel de detalle y fondo, genera ropa nueva y descarga el SVG o un PNG al doble de tamaño. Usa `dist/siluetas-ancestrales.js`, el mismo código empaquetado en un solo archivo. Tiene enlace para saltar a la figura, etiquetas en todos los campos, tema claro y oscuro con contraste de al menos 4,5 a 1 (una prueba lo comprueba) y anuncia la descripción de cada persona.
 
-La página **`prendas.html`** (también desde el disco) muestra cada prenda del catálogo sola, sobre un niño, un adulto y un anciano corpulento, con filtros por ranura y plantilla: sirve para ver a ojo si una plantilla se deforma. `pruebas/prendas-sobre-cuerpos.test.js` hace la misma comprobación por las coordenadas.
+La página **`prendas.html`** (también desde el disco) muestra cada prenda del catálogo sola, sobre un niño, un adulto y un anciano corpulento, con filtros por ranura y plantilla: sirve para ver a ojo si una plantilla se deforma. `pruebas/dibujo/prendas-sobre-cuerpos.test.js` hace la misma comprobación por las coordenadas.
 
 Ejemplos ya generados en [`ejemplos/`](ejemplos/).
 
@@ -221,7 +221,7 @@ Cada tipo de archivo vive en su carpeta:
 | `datos/*.json` | datos estáticos en JSON: `paises-regiones.json` (cobertura por país) y `ejemplos.json` (la lista de ejemplos) | sí |
 | `dist/`, `ejemplos/` | lo generado por `bin/construir.js` (el paquete de un solo archivo y los SVG de ejemplo) | no: se regenera |
 | `bin/` | los programas de línea de comandos | sí |
-| `pruebas/` | las pruebas (`node --test`) | sí |
+| `pruebas/` | las pruebas (`node --test`), por tema: `catalogo/`, `generador/`, `figura/`, `dibujo/` y `entrega/` (CLI, paquete, páginas y documentos); `ayuda.js`, lo que comparten | sí |
 | `docs/` | guías y propuestas | sí |
 | `despliegue/` | el script que publica la galería en un VPS (simula por defecto; ver [`00-LEEME.md`](00-LEEME.md)) | sí |
 | `galeria.html`, `prendas.html` | las páginas, que cargan `dist/` desde el disco | sí |
@@ -298,7 +298,7 @@ El mapeo de cada país a sus regiones y etnias está en [`datos/paises-regiones.
 
 ```bash
 cd siluetas-ancestrales
-node --test 'pruebas/*.test.js'     # catálogo, SVG, generador y paquete
+node --test 'pruebas/**/*.test.js'     # catálogo, SVG, generador y paquete
 node bin/construir.js --comprobar   # dist/ y ejemplos/ al día con src/
 node bin/construir.js               # regenera dist/ y ejemplos/ tras cambiar src/
 ```
@@ -338,4 +338,3 @@ Por prioridad (de mayor a menor):
 2. **Vista lateral**: solo hay plan, sin código (ver [`docs/vista-lateral.md`](docs/vista-lateral.md)).
 3. **Más profundidad por país**: todos los países no excluidos tienen ya ropa propia de mujer y de hombre (`node bin/cobertura.js`), pero en muchos es un solo traje de cada uno.
 4. **Más trajes infantiles y de personas mayores.** Todas las regiones ya tienen trajes infantiles y de personas mayores; falta afinarlos por época y por pueblo dentro de cada región.
-5. **`pruebas/` en subcarpetas**: pide cambiar antes el comando de `CLAUDE.md` de la raíz (`node --test 'pruebas/*.test.js'`), en un PR aparte.

@@ -7,6 +7,15 @@ use ParsingFbInMas\Detector;
 
 /** Cada red social: qué se lee de una página guardada de ejemplo. */
 return [
+    'Facebook: un perfil «/people/Nombre/número» tiene usuario y no avisa de que no lo tiene' => static function (): void {
+        $pagina = static fn (string $url): array => Detector::analizar('<html><head><link rel="canonical" href="' . $url . '"><meta property="og:title" content="Ana Ejemplo | Facebook"></head></html>', '2026-12-25', false)->aArreglo();
+        $conNumero = $pagina('https://www.facebook.com/people/Ana-Ejemplo/100000000000001/');
+        igual('Facebook: /people/Nombre/número da el usuario id:número', 'id:100000000000001', $conNumero['usuario']);
+        igual('Facebook: y no avisa «sin usuario»', [], $conNumero['avisos']);
+        $grupos = $pagina('https://www.facebook.com/groups/ejemplo');
+        igual('Facebook: una ruta reservada sin usuario sí avisa', [null, true], [$grupos['usuario'], str_contains(implode(' ', $grupos['avisos']), 'sin usuario')]);
+    },
+
     'facebook' => static function (): void {
         $f = Detector::analizar(muestra('facebook'), '2026-11-04')->aArreglo();
         igual('facebook: red', 'facebook', $f['red']);

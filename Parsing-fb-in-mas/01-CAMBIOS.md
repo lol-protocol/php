@@ -46,3 +46,8 @@
 ## Octava vuelta
 - ⚡ `src/Cruce.php` y `src/IndiceCruce.php`: el índice de `bin/cruzar.php` va por nombre de pila y otra palabra del nombre (`porPrimeroYOtra`, en vez de `porPrimero`), y los nacimientos lejanos se descartan antes de comparar los nombres. Con 20.000 contra 100.000 personas inventadas, de 131 a 5 s con la misma salida, y de 220 a 266 MB de memoria.
 - ✅ 7 comprobaciones nuevas (521 en total).
+
+## Octava vuelta
+- 🐞 `src/Analizador.php`: un perfil de Facebook `/people/Nombre/número` sale con usuario `id:número` y, a la vez, con el aviso «la dirección parece una publicación u otra página, no un perfil: sin usuario» (la ruta `people` está reservada). El aviso era falso y contradecía al campo. Ahora solo se da si el perfil de verdad quedó sin usuario.
+- ♻️ `Campos::descripcionOPersona()` reemplaza la misma expresión copiada en `Facebook` y `LinkedIn`; `Mastodon::reconoce()` usa `titulo()` en vez de repetir su lógica. Sin cambios de comportamiento.
+- ✅ 3 comprobaciones nuevas (524 en total).

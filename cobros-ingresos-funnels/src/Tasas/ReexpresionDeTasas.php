@@ -42,6 +42,12 @@ final class ReexpresionDeTasas
         $nuevas = '{' . implode(',', array_column($primeras, 'nueva')) . '}';
         $cambios = 'unnest(:codigos::char(3)[], :anteriores::numeric[], :nuevas::numeric[]) AS r(codigo, anterior, nueva)';
 
+        // Una fila que se esta guardando tomo la tasa de ejemplo y aun no se ve: se espera a que termine (y las que llegan
+        // despues esperan a esta carga, y ya graban la real). Sin esto se quedaba con la tasa falsa para siempre.
+        if (!$simular) {
+            $this->db->exec('LOCK TABLE boletas, pagos, notas_credito IN SHARE ROW EXCLUSIVE MODE');
+        }
+
         $porMoneda = [];
         foreach (['boletas', 'pagos', 'notas_credito'] as $tabla) {   // nombres fijos de tablas, nunca entrada de usuario
             $sql = $simular

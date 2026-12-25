@@ -47,6 +47,8 @@ await page.click('.card .card-desc');
 await page.waitForURL(/animacion-a\.html$/, { timeout: 3000 }).catch(() => informe.falla('un clic en la tarjeta no abre la animación'));
 await page.goBack();
 
+await page.fill('#searchInput', '  brujula ');
+informe.igual('búsqueda con espacios alrededor', await visibles(), ['v']);
 await page.fill('#searchInput', 'zzzz');
 informe.igual('búsqueda sin resultados: aviso visible', await page.isVisible('#noResults'), true);
 await page.fill('#searchInput', '');
