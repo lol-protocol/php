@@ -28,7 +28,7 @@ Carpeta del monorepo `lol-protocol/php`. Las reglas del repo están en `../CLAUD
 - Un PR por carpeta, en borrador; quien lo abre lo fusiona con squash cuando todos los checks están en verde.
 
 ## Comandos
-- Probar: `node --test 'pruebas/*.test.js'` y `node bin/construir.js --comprobar`.
+- Probar: `node --test 'pruebas/**/*.test.js'` y `node bin/construir.js --comprobar`.
 - Tras cambiar `src/` o `datos/`: `node bin/construir.js`.
 - Manifiesto, desde la raíz del repo: `python3 .github/scripts/manifiesto.py siluetas-ancestrales` (y `--comprobar`).
 - Generar: `node bin/generar.js --ayuda`. Exportar: `node bin/exportar.js entrada.svg salida.png`.

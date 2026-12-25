@@ -1,9 +1,9 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 00-CONTEXTO_IA.md	Contexto para otra IA: siluetas-ancestrales	35	29	Markdown			no	no		n/a	📄
 00-LEEME.md	👤 siluetas-ancestrales · guía corta (Windows → VPS)	23	19	Markdown			no	no	👤🪟🖼️🏞🚀🧰📝👀✅🌐⚠🔐🛠📚	n/a	📄🔣
-01-CAMBIOS.md	📝 Cambios del pulido (2026-12-23)	48	41	Markdown			no	no	📝✅🧪🔁♻️✏📐💪✋🙋🩹🐛🧩🌐	n/a	📄🔣
+01-CAMBIOS.md	📝 Cambios del pulido (2026-12-23)	52	43	Markdown			no	no	📝✅🧪🔁♻️✏📐💪✋🙋🩹🐛🧩🌐🗂	n/a	📄🔣
 02-PENDIENTES.md	Pendientes de siluetas-ancestrales	12	9	Markdown			no	no		n/a	📄
-README.md	Guía del proyecto: uso, opciones de la API, catálogo, colores, cobertura por país y cómo se prueba	341	251	Markdown			no	no	🟢🟡🔴	n/a	📄🔣
+README.md	Guía del proyecto: uso, opciones de la API, catálogo, colores, cobertura por país y cómo se prueba	340	250	Markdown			no	no	🟢🟡🔴	n/a	📄🔣
 bin/argumentos.js	Lectura de argumentos que comparten los programas de bin/. Una opción mal escrita, repetida o sin su valor es un error, no se ignora.	47	36	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 bin/cobertura.js	Informe de cobertura del catálogo por país, ordenado por la prioridad genealógica de Listado-paises/priorizacion.csv.	34	25	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 bin/construir.js	Genera dist/ y ejemplos/ (derivados del código) o los comprueba con --comprobar	103	82	JavaScript	Node >=22	100	sí	no		sí	💬🧪
@@ -127,41 +127,41 @@ galeria/listas.js	Rellena las listas desplegables de la galería con el catálog
 galeria/opciones.js	Las opciones de la biblioteca que salen de los campos de la galería.	29	27	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 package.json	Metadatos del paquete (ES modules, Node ≥22, sin dependencias) y atajos de npm	16	16	JSON			no	no		n/a	📄
 prendas.html	Muestra cada prenda del catálogo sola y sobre un niño, un adulto y un anciano corpulento	105	100	HTML		85	no	no		sí	🧪
-pruebas/ayuda.js	Ayudantes compartidos por las pruebas (no es una prueba: el glob 'pruebas/*.test.js' no lo ejecuta).	42	33	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/catalogo-integridad.test.js	Revisiones del catálogo que no se ven al dibujar: que un traje no use un tinte de otra época sin avisar	101	87	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/catalogo.test.js	Pruebas del catálogo: ids únicos y en ASCII, colores hex válidos, plantillas y ranuras que existen	96	84	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/cli.test.js	La línea de comandos: una opción mal escrita o sin valor es un error claro (antes se ignoraba y salía otra persona).	101	89	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/cobertura.test.js	Informe de cobertura por país: lector de CSV, mapeo país→región→etnia y semáforo.	138	122	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
-pruebas/colores-prendas.test.js	Pruebas de los perfiles de color: tintes que existen, pesos positivos y catálogos que suman 100 %	152	134	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
-pruebas/consistencia.test.js	Lo que antes se ignoraba o se contaba mal en silencio: opciones mal escritas, textos de años negativos, ropa a medida y programas de bin/.	103	91	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/documentacion.test.js	El README de la carpeta no debe quedarse atrás del código: las cifras del catálogo y los archivos que describe.	40	34	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/ejemplos.test.js	Los ejemplos commiteados deben ser lo que el código genera hoy. `node bin/construir.js --comprobar` lo mira en la CI;	32	26	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
-pruebas/empaquetado.test.js	Pruebas de dist/: el paquete sin módulos da el mismo SVG que src/ y no trae import ni export	41	35	JavaScript	Node >=22	85	no	no		es prueba	🧪
-pruebas/entradas-raras.test.js	Entradas mal escritas o hostiles: dan un error claro o un aviso, y nunca un SVG con código ajeno.	82	72	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/epoca-por-defecto.test.js	La época por defecto de las etnias cuyas regiones mezclan épocas: niños, adultos y mayores se visten de los mismos años.	51	45	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/espalda.test.js	Vista de espalda: la figura reflejada, sin rostro ni barba y sin las prendas ni los detalles que solo se ven por delante.	79	69	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/etnia.test.js	Pruebas de las etnias: datos válidos y estimación de región, atuendo, rasgos y año	128	111	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
-pruebas/exportar.test.js	bin/exportar.js: PNG y PDF con Chromium sin interfaz. Las pruebas que lo necesitan se omiten si no hay navegador.	46	41	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/familia.test.js	Árbol de ascendencia: estructura, coherencia de fechas y etnias, dibujo y errores.	103	91	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/generador.test.js	Pruebas del generador: semillas, filtros de región, año, sexo y clase, y qué pasa si no hay coincidencia	125	111	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
-pruebas/hoja.test.js	Hoja de contacto: la rejilla, las semillas de cada figura, las opciones comunes y las de cada una, los rótulos y los errores.	136	119	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
-pruebas/numeros.test.js	Ayudantes de src/nucleo/numeros.js: redondeo, ángulos y vectores.	24	19	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
-pruebas/paginas.test.js	Las páginas HTML (galeria.html, prendas.html) se abren desde el disco con dist/: aquí se comprueba, sin navegador,	84	70	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/piel.test.js	El sorteo de la piel: siempre un tono de la lista del pueblo o del traje, y todos con la misma frecuencia.	36	29	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
-pruebas/poncho.test.js	Los flecos del poncho: solo salen si se piden y cuelgan de su borde, que baja hasta la punta.	36	31	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/pose.test.js	Pruebas de la pose casual y la firme: variantes, rangos naturales y simetría	115	103	JavaScript	Node >=22	65	no	no		es prueba	🧪📏
-pruebas/poses-nuevas.test.js	Poses nuevas: mano sobre el pecho, manos juntas, brazos cruzados y las poses por edad.	185	162	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
-pruebas/prendas-sobre-cuerpos.test.js	Cada prenda del catálogo, sola, sobre un niño, un adulto y un anciano corpulento, de mujer y de hombre: la misma	31	27	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
-pruebas/propiedades.test.js	Pruebas de propiedades: en vez de casos escogidos, se barren muchas combinaciones de opciones con un generador	61	53	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/pueblos.test.js	Los pueblos agregados por cobertura de país (sami, finés, romaní, bálticos, afrikáner, malayo del Cabo, francocanadiense,	44	38	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/ropa-nueva.test.js	Pruebas de la ropa nueva: escotes, mangas, formas de falda y demás variantes de las plantillas	158	142	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
-pruebas/ropa-por-edad.test.js	La ropa depende de la edad: un niño no se viste con la armadura de un legionario ni un adulto con un traje infantil.	140	122	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
-pruebas/saludo.test.js	Pruebas del saludo: mano derecha o izquierda, altura de la mano y sin saludo	72	63	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/svg.test.js	Pruebas del SVG: cada atuendo se dibuja a varias edades y complexiones; niveles de detalle, fondo y título	130	115	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
-pruebas/tablas-y-opciones.test.js	Ids heredados de Object, opciones mal escritas y catálogo que no se altera desde fuera.	53	47	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/tipos.test.js	Los tipos de src/index.d.ts se escriben a mano: esta prueba evita que se queden atrás del código.	32	26	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
-pruebas/validacion.test.js	Un error de uso (valor mal escrito, fuera de rango o peso inválido) debe fallar con un mensaje claro,	97	83	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/xml.test.js	Un .svg suelto lo lee un analizador XML, más exigente que el HTML de una página: un atributo sin valor (`<g data-x>`) o un id	43	36	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/ayuda.js	Ayudantes compartidos por las pruebas (no es una prueba: el glob 'pruebas/**/*.test.js' no lo ejecuta).	42	33	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/catalogo/catalogo-integridad.test.js	Revisiones del catálogo que no se ven al dibujar: que un traje no use un tinte de otra época sin avisar	101	87	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/catalogo/catalogo.test.js	Pruebas del catálogo: ids únicos y en ASCII, colores hex válidos, plantillas y ranuras que existen	96	84	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/catalogo/colores-prendas.test.js	Pruebas de los perfiles de color: tintes que existen, pesos positivos y catálogos que suman 100 %	152	134	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/catalogo/consistencia.test.js	Lo que antes se ignoraba o se contaba mal en silencio: opciones mal escritas, textos de años negativos, ropa a medida y programas de bin/.	103	91	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/catalogo/pueblos.test.js	Los pueblos agregados por cobertura de país (sami, finés, romaní, bálticos, afrikáner, malayo del Cabo, francocanadiense,	44	38	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/catalogo/ropa-por-edad.test.js	La ropa depende de la edad: un niño no se viste con la armadura de un legionario ni un adulto con un traje infantil.	140	122	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/dibujo/familia.test.js	Árbol de ascendencia: estructura, coherencia de fechas y etnias, dibujo y errores.	103	91	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/dibujo/hoja.test.js	Hoja de contacto: la rejilla, las semillas de cada figura, las opciones comunes y las de cada una, los rótulos y los errores.	136	119	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/dibujo/poncho.test.js	Los flecos del poncho: solo salen si se piden y cuelgan de su borde, que baja hasta la punta.	36	31	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/dibujo/prendas-sobre-cuerpos.test.js	Cada prenda del catálogo, sola, sobre un niño, un adulto y un anciano corpulento, de mujer y de hombre: la misma	31	27	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
+pruebas/dibujo/svg.test.js	Pruebas del SVG: cada atuendo se dibuja a varias edades y complexiones; niveles de detalle, fondo y título	130	115	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/dibujo/xml.test.js	Un .svg suelto lo lee un analizador XML, más exigente que el HTML de una página: un atributo sin valor (`<g data-x>`) o un id	43	36	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/entrega/cli.test.js	La línea de comandos: una opción mal escrita o sin valor es un error claro (antes se ignoraba y salía otra persona).	101	89	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/entrega/cobertura.test.js	Informe de cobertura por país: lector de CSV, mapeo país→región→etnia y semáforo.	138	122	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/entrega/documentacion.test.js	El README de la carpeta no debe quedarse atrás del código: las cifras del catálogo y los archivos que describe.	40	34	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/entrega/ejemplos.test.js	Los ejemplos commiteados deben ser lo que el código genera hoy. `node bin/construir.js --comprobar` lo mira en la CI;	32	26	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
+pruebas/entrega/empaquetado.test.js	Pruebas de dist/: el paquete sin módulos da el mismo SVG que src/ y no trae import ni export	41	35	JavaScript	Node >=22	85	no	no		es prueba	🧪
+pruebas/entrega/exportar.test.js	bin/exportar.js: PNG y PDF con Chromium sin interfaz. Las pruebas que lo necesitan se omiten si no hay navegador.	46	41	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/entrega/paginas.test.js	Las páginas HTML (galeria.html, prendas.html) se abren desde el disco con dist/: aquí se comprueba, sin navegador,	84	70	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/entrega/tipos.test.js	Los tipos de src/index.d.ts se escriben a mano: esta prueba evita que se queden atrás del código.	32	26	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
+pruebas/figura/espalda.test.js	Vista de espalda: la figura reflejada, sin rostro ni barba y sin las prendas ni los detalles que solo se ven por delante.	79	69	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/figura/pose.test.js	Pruebas de la pose casual y la firme: variantes, rangos naturales y simetría	115	103	JavaScript	Node >=22	65	no	no		es prueba	🧪📏
+pruebas/figura/poses-nuevas.test.js	Poses nuevas: mano sobre el pecho, manos juntas, brazos cruzados y las poses por edad.	185	162	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/figura/saludo.test.js	Pruebas del saludo: mano derecha o izquierda, altura de la mano y sin saludo	72	63	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/generador/entradas-raras.test.js	Entradas mal escritas o hostiles: dan un error claro o un aviso, y nunca un SVG con código ajeno.	82	72	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/generador/epoca-por-defecto.test.js	La época por defecto de las etnias cuyas regiones mezclan épocas: niños, adultos y mayores se visten de los mismos años.	51	45	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/generador/etnia.test.js	Pruebas de las etnias: datos válidos y estimación de región, atuendo, rasgos y año	128	111	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/generador/generador.test.js	Pruebas del generador: semillas, filtros de región, año, sexo y clase, y qué pasa si no hay coincidencia	125	111	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/generador/numeros.test.js	Ayudantes de src/nucleo/numeros.js: redondeo, ángulos y vectores.	24	19	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
+pruebas/generador/piel.test.js	El sorteo de la piel: siempre un tono de la lista del pueblo o del traje, y todos con la misma frecuencia.	36	29	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
+pruebas/generador/propiedades.test.js	Pruebas de propiedades: en vez de casos escogidos, se barren muchas combinaciones de opciones con un generador	61	53	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/generador/ropa-nueva.test.js	Pruebas de la ropa nueva: escotes, mangas, formas de falda y demás variantes de las plantillas	158	142	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/generador/tablas-y-opciones.test.js	Ids heredados de Object, opciones mal escritas y catálogo que no se altera desde fuera.	53	47	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/generador/validacion.test.js	Un error de uso (valor mal escrito, fuera de rango o peso inválido) debe fallar con un mensaje claro,	97	83	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 src/cobertura.js	Cobertura del catálogo por país: cruza la prioridad genealógica de cada país (Listado-paises/priorizacion.csv) con las	107	81	JavaScript	Node >=22	90	sí	no	🟢🟡🔴✔	sí	💬🧪🔣
 src/dibujo/capas.js	Las capas de la figura, de atrás hacia adelante. Cada función recibe la escena `E` que arma `renderizar`	123	96	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/dibujo/definiciones.js	Definiciones fijas de cada figura: degradados de volumen, sombra del suelo y filtros de desenfoque.	12	9	JavaScript	Node >=22	65	sí	no		no	💬📏

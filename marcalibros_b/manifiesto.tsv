@@ -2,9 +2,10 @@ archivo	emoji	que_es	lenguaje	version_probada	version_minima_detectada	lineas	lo
 .gitignore	⚙️	El catálogo completo es salida del generador y se publica como artefacto de CI	Texto	—	—	10	4	389	—	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 CLAUDE.md	📖	Marcalibros	Markdown	—	—	18	16	3676	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
 README.md	📖	Marcalibros — Identidad de marca para Plataforma POS	Markdown	—	—	45	34	4800	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
-_Garbage/README.md	📖	_Garbage	Markdown	—	—	18	15	1937	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
+_Garbage/README.md	📖	_Garbage	Markdown	—	—	19	16	2104	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
 _Garbage/datos/estaticos/catalogo/taxonomia.yaml	🧾	De datos/estaticos/catalogo/taxonomia.yaml: la lista `paletas` de cada movimiento.	YAML	—	—	144	142	1945	—	2	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
 _Garbage/datos/estaticos/revision/REVISION-GUTENBERG.csv	🗂️	La lista anterior sin rellenar; gutenberg_manual.py lista la escribe de nuevo.	CSV	—	—	2201	2201	314356	—	—	—	sí	no	no	sí	🟢 alta	sin problemas según la regla
+_Garbage/generator/bin/revision_web.css	⚙️	De generator/bin/revision_web.html: una variable de color que nada usaba.	CSS	—	—	4	2	219	—	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 _Garbage/generator/construccion/navegador.py	🐍	De construccion/navegador.py: una función.	Python	3.13	3.8	9	3	374	1	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 _Garbage/generator/datos_editor/contenido.py	🐍	De datos_editor/contenido.py: una función.	Python	3.13	3.8	7	3	308	1	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 _Garbage/generator/identidad/svg.py	🐍	De identidad/svg.py: dos funciones, con los parámetros que nadie usaba.	Python	3.13	3.8	24	16	1212	2	3	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
@@ -100,7 +101,7 @@ generator/bin/editor_datos.py	🐍	Mantiene al día los datos que `editor/index.
 generator/bin/gutenberg_manual.py	🐍	Verificación de ids de Project Gutenberg a mano (cuando no hay red desde el entorno).	Python	3.13	3.8	43	25	1742	1	13	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
 generator/bin/manifiesto_tsv.py	🐍	Genera marcalibros_b/manifiesto.tsv: una fila por archivo versionado, con qué es, líneas, lenguaje, calidad y banderas.	Python	3.13	3.8	31	20	1149	1	7	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/bin/marca.py	🐍	Línea de marca de Plataforma POS y Marcalibros (marca/).	Python	3.13	3.8	69	44	2817	3	15	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
-generator/bin/revision_web.html	🌐	Página de revisión del catálogo generada por revision_web.py.	HTML	—	—	367	348	20002	—	0	no	no	sí	no	sí	🟢 alta	sin problemas según la regla
+generator/bin/revision_web.html	🌐	Página de revisión del catálogo generada por revision_web.py.	HTML	—	—	366	347	19925	—	0	no	no	sí	no	sí	🟢 alta	sin problemas según la regla
 generator/bin/revision_web.py	🐍	Genera la página de revisión del catálogo (salida/revision/web/).	Python	3.13	3.8	74	51	3465	2	14	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/bin/subconjuntos.py	🐍	Rehace los subconjuntos de las fuentes Noto (SIL OFL) de datos/estaticos/fuentes/.	Python	3.13	3.8	78	54	3620	3	16	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/bin/verificar_gutenberg.py	🐍	Busca candidatos de Project Gutenberg para cada autor de la taxonomía (API Gutendex).	Python	3.13	3.8	45	26	2078	1	15	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
@@ -140,7 +141,7 @@ generator/identidad/pantallas.py	🐍	Estados vacíos, cabeceras y previews soci
 generator/identidad/svg.py	🐍	Ayudas de dibujo SVG: números, texto vectorial, colinas y cipreses.	Python	3.13	3.8	51	35	2119	7	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/inventario/__init__.py	🐍	El manifiesto de marcalibros_b: una fila por archivo con qué es, sus medidas, banderas y calidad.	Python	3.13	3.8	5	3	285	0	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/inventario/calidad.py	🐍	La calidad de un archivo: una regla automática de tres niveles, no una revisión de código.	Python	3.13	3.8	19	14	927	1	3	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
-generator/inventario/descripcion.py	🐍	Qué es cada archivo: su docstring o cabecera si la tiene, y si no, lo que dice su carpeta.	Python	3.13	3.8	74	60	3996	4	3	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
+generator/inventario/descripcion.py	🐍	Qué es cada archivo: su docstring o cabecera si la tiene, y si no, lo que dice su carpeta.	Python	3.13	3.8	75	61	4120	4	3	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
 generator/inventario/filas.py	🐍	Una fila del manifiesto por archivo que git rastrea en marcalibros_b/.	Python	3.13	3.8	84	74	4838	3	2	sí	sí	sí	no	sí	🟢 alta	sin problemas según la regla
 generator/inventario/medidas.py	🐍	Lo que se mide de un archivo de texto: líneas, líneas de código, comentarios, datos en duro y emoji.	Python	3.13	3.8	68	48	3439	6	11	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
 generator/inventario/tsv.py	🐍	El manifiesto como TSV: se arma desde los archivos y se compara con el guardado.	Python	3.13	3.8	22	13	624	3	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla

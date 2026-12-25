@@ -1,5 +1,5 @@
 // Tipos del paquete (a mano: el código es JavaScript puro y no se compila). Los exporta `package.json` con "types".
-// La prueba pruebas/tipos.test.js comprueba que cada nombre exportado por src/index.js esté declarado aquí.
+// La prueba pruebas/entrega/tipos.test.js comprueba que cada nombre exportado por src/index.js esté declarado aquí.
 
 export type Sexo = 'f' | 'm';
 export type Detalle = 'minimo' | 'medio' | 'alto';

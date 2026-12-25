@@ -17,7 +17,7 @@ class CompareTab {
 
     update({announceCount = false} = {}) {
         const {compareNote, compareSearch, compareBody} = this.els;
-        const terms = compareSearch.value.split(',').map(normalizeText).map(t => t.trim()).filter(Boolean);
+        const terms = compareSearch.value.split(/[,，、،]/).map(normalizeText).map(t => t.trim()).filter(Boolean);
         const all = terms.length === 0 ? [] : this.formats.filter(format =>
             terms.some(term => normalizeText(format.format_name).includes(term)));
         const matches = all.slice(0, COMPARE_LIMIT);

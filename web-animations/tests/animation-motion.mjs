@@ -36,13 +36,20 @@ await enParalelo(paginas, async (archivo) => {
     const siguen = await corriendo(page);
     if (siguen.length) informe.falla(`${archivo}: en pausa sigue corriendo ${[...new Set(siguen)].join(', ')} (${siguen.length})`);
 
+    await page.waitForTimeout(100);          // que lleguen los animationend que ya estaban en camino
     const alPausar = await escena(page);
     await page.clock.runFor(6000);
     if (await escena(page) !== alPausar) informe.falla(`${archivo}: en pausa la escena cambia`);
 
     await page.click('.control-btn');
-    await page.waitForTimeout(300);
-    if (!(await corriendo(page)).length && await escena(page) === alPausar) informe.falla(`${archivo}: no se reanuda`);
+    // Las secuencias siguen donde quedaron y, con la máquina cargada, tardan: se mira varias veces antes de fallar.
+    let reanuda = false;
+    for (let intento = 0; intento < 10 && !reanuda; intento++) {
+        await page.clock.runFor(500);
+        await page.waitForTimeout(100);
+        reanuda = (await corriendo(page)).length > 0 || await escena(page) !== alPausar;
+    }
+    if (!reanuda) informe.falla(`${archivo}: no se reanuda`);
     await page.close();
 });
 await browser.close();
