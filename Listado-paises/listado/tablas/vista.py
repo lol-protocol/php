@@ -14,7 +14,7 @@ MARCA_PAGINA = '\n<div class="pagina">'
 
 def leer_plantilla(ruta):
     """La plantilla con sus archivos incluidos: cada /*ARCHIVO nombre*/ se cambia por el contenido de ese
-    archivo, que está junto a la plantilla (estilos.css y comportamiento.js)."""
+    archivo, que está junto a la plantilla (estilos.css y las partes del script)."""
     texto = ruta.read_text(encoding="utf-8")
     return re.sub(r"/\*ARCHIVO ([\w.]+)\*/",
                   lambda m: (ruta.parent / m.group(1)).read_text(encoding="utf-8").rstrip("\n"), texto)
@@ -34,8 +34,8 @@ def vista_html(registros, anios, documento=True, rutas=RUTAS):
     mapa = [[fila["codigo"], fila["trazado"], float(fila["x"]), float(fila["y"])] for fila in filas_csv(rutas.mapa)]
     datos = {  # marca de la plantilla -> lo que va en su lugar
         "/*DATOS*/null": registros, "/*MAPA*/null": mapa, "/*ANIOS*/null": anios,
-        "/*ESCENARIOS*/null": {"gen": [n for n, _, _ in ESCENARIOS_GEN], "pos": [n for n, _, _ in ESCENARIOS_POS],
-                               "pos_sin_io": [excluido is sin_corpus for _, _, excluido in ESCENARIOS_POS],
+        "/*ESCENARIOS*/null": {"gen": [e.nombre for e in ESCENARIOS_GEN], "pos": [e.nombre for e in ESCENARIOS_POS],
+                               "pos_sin_io": [e.excluido is sin_corpus for e in ESCENARIOS_POS],
                                "umbral": {"io": UMBRAL_GENEALOGIA, "ipl": UMBRAL_POS}}}
     texto = leer_plantilla(rutas.plantilla_vista)
     # Una marca que falta no daría error al reemplazar: la vista saldría con «null» donde van los datos.

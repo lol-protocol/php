@@ -31,7 +31,7 @@ def imprimir_resumen(filas_larga, filas_natalidad, factores_america, avisos, fal
           f"{lista(avisos['extendidas'], 'ninguna')}; desde su poblamiento, sin nada antes: "
           f"{lista(avisos['poblados'])}; América hasta {ANIO_CONTACTO} ajustada a Denevan: "
           + ", ".join(f"{r} x{f:.2f}" for r, f in factores_america.items()))
-    print(f"natalidad.csv: {len(filas_natalidad)} filas; sin tasa de Gapminder (qué usan): "
+    print(f"natalidad.csv: {len(filas_natalidad)} filas; sin tasa de Gapminder ni del Banco Mundial (qué usan): "
           f"{lista(faltan['natalidad'])}")
     print(f"paises.csv: población {ANIO_POBLACION} sin dato (vacía): {lista(faltan['poblacion_millones'])}")
     print(f"población del Banco Mundial (sin dato en OWID): {lista(fuentes.con_poblacion_bm)}")

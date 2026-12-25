@@ -12,23 +12,21 @@ def codigo_bm(clave):
 
 def leer_bm(ruta):
     """Archivo del Banco Mundial (Country Code, Year, Value) -> codigo -> {anio: valor}."""
-    return serie_por_clave(filas_csv(ruta), lambda f: f["Country Code"], lambda f: f["Year"],
-                           lambda f: f["Value"])
+    return serie_por_clave(filas_csv(ruta), "Country Code", "Year", "Value")
 
 
 def leer_gapminder(ruta, convertir=float):
     """Archivo DDF de Gapminder (geo o country, time, valor) -> código ISO alfa-3 -> {anio: valor}."""
     filas = filas_csv(ruta)
     (columna,) = set(filas[0]) - {"geo", "country", "time"}
-    return serie_por_clave(filas, lambda f: (f.get("geo") or f["country"]).upper(), lambda f: f["time"],
-                           lambda f: f[columna], convertir)
+    return serie_por_clave(filas, lambda f: (f.get("geo") or f["country"]).upper(), "time", columna, convertir)
 
 
 def leer_owid(ruta):
     """Archivo de un grapher de OWID (entity, code, year, valor[, owid_region]) -> código OWID -> {anio: valor}."""
     filas = filas_csv(ruta)
     (columna,) = set(filas[0]) - {"entity", "code", "year", "owid_region"}
-    return serie_por_clave(filas, lambda f: f["code"], lambda f: f["year"], lambda f: f[columna])
+    return serie_por_clave(filas, "code", "year", columna)
 
 
 def leer_bm_api(ruta):
@@ -36,5 +34,5 @@ def leer_bm_api(ruta):
     meta, filas = json.loads(Path(ruta).read_text(encoding="utf-8"))
     if meta.get("pages", 1) != 1:  # per_page de descargar_fuentes.py ya no alcanza: faltarían países
         raise SystemExit(f"{Path(ruta).name} viene en {meta['pages']} páginas: sube per_page en la URL")
-    return serie_por_clave(filas, lambda f: f["countryiso3code"], lambda f: f["date"], lambda f: f["value"])
+    return serie_por_clave(filas, "countryiso3code", "date", "value")
 
