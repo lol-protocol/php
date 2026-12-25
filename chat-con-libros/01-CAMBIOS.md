@@ -154,3 +154,37 @@ Nueve EPUB de Project Gutenberg (en, es, fr, de, zh, ja), que no se guardan en e
 ## Libros viejos que no están en UTF-8
 - ✅ `src/Texto/Codificacion.php` y su port · un `.txt` en Windows-1251, KOI8-R, CP866 (ruso), GB18030, Big5 (chino), Shift_JIS o EUC-JP (japonés) se reconoce por las letras que más se repiten; antes se leía como Windows-1252 y salía basura. Probado con nueve libros reales en cada una de sus codificaciones; los de lenguas latinas siguen igual.
 - ✅ `TextoPlano` (PHP y Java) · los ideogramas de la furigana van por rango: `\p{Han}` incluye signos como «《» en las versiones nuevas de PCRE y en Java no.
+
+## Revisión con entradas dañadas y raras
+- ✅ C1 · `src/Texto/Codificacion.php`, `Normalizador.php` y sus ports · unos pocos bytes dañados, o un archivo cortado, ya no estropean un `.txt` en UTF-8.
+- ✅ C2 · `src/cargar.php`, `00-LEEME.md`, `README.md` · sin `mbstring` se dice qué instalar; pasos para activarla en Windows.
+- ✅ C3 · `src/Libros/XhtmlAPasajes.php` · los capítulos de un EPUB en UTF-16, Windows-1251 u otra codificación declarada se leen bien, y un `<meta charset>` equivocado no los estropea.
+- ✅ C4 · `despliegue/desplegar-vps.sh` · `VPS_RUTA` no admite `..` ni `$`.
+- ✅ C5 · `src/Libros/TextoPlano.php` y su port · un `.txt` de Project Gutenberg sin preparar se lee sin encabezado ni licencia.
+- ✅ C6 · `src/Texto/Codificacion.php` y su port · un `.txt` en UTF-16 sin marca inicial se reconoce.
+- ✅ C7 · `README.md` · el port pide Java 16, no 17.
+- ✅ D1 a D4 · `00-LEEME.md`, `00-CONTEXTO_IA.md` y `02-PENDIENTES.md` al día; `desplegar-vps.sh`, con C4.
+
+## Letras partidas y espacios de más
+- 🐞 `src/Estilo/ElectorDeOracion.php` · una oración larga recortada en «жить;» o «开会；» salía con la última letra rota: `rtrim` quita bytes, no signos.
+- 🐞 `src/Texto/Lineas.php` (`unir`) y su port · en chino y japonés, juntar líneas u oraciones metía espacios que el libro no tiene, y una palabra partida entre dos líneas no se encontraba.
+- 🐞 `src/Libros/TextoDeXhtml.php` y `TablaDeContenido.php` · «Chapter 1The start»: un bloque dentro de un encabezado, o un `<br>` en la tabla de contenido, pegaban las palabras.
+- 🐞 `src/Libros/Libro.php` y `TextoPlano.java` · «Idioma: en-GB» vale en un `.txt` como ya valía en un EPUB.
+- 🐞 `src/Libros/Gutenberg.php` · un título largo que parte en dos líneas la marca de inicio ya no deja el libro sin título, autor ni licencia quitada.
+- 🐞 `src/Web/ListaDeLibros.php` y `Conversador::admiteEstilos` · la web ofrecía el estilo original en libros donde no hacía nada (cortos o en otro idioma).
+- 🐞 `src/Busqueda/CarpetaDeCopias.php` · borra los archivos que dejó a medias un pedido interrumpido.
+- 🧩 `src/Libros/TextoDeXhtml.php` · separado de `XhtmlAPasajes`; `Epub::leer`, en pasos con nombre; el número de capítulo y la marca de Gutenberg, en un solo sitio (`TextoPlano`).
+- ✅ `pruebas/secciones/20-letras-partidas-y-espacios.php` · una prueba por error; en `vectores-largo.tsv`, mismos capítulos y puntajes: solo cambia el hash de los textos citados.
+
+## Archivos que no son libros y colecciones con un libro roto
+- 🐞 `src/Libros/Libro.php`, `src/Texto/Codificacion.php` y sus ports · un PDF, un Word, un Office antiguo o un RTF se leían como un libro y el chat respondía con basura: ahora se dice qué es. En Java, el chat lo dice sin volcar la traza.
+- 🐞 `src/Libros/Biblioteca.php` · un libro roto tumbaba la colección entera: se salta, y la terminal y la lista de la web dicen cuál falta.
+- 🐞 `src/Estilo/Modernizador.php` · una tabla escrita como lista, o con un número como palabra, cortaba la conversación con un error de PHP.
+- 🐞 `src/Texto/Idioma.php`, `Idioma.java` y `web/app.js` · un título que diga «{autor}» salía cambiado en los mensajes.
+- 🐞 `src/Libros/TextoPlano.php` y su port · si el título parte en dos líneas la marca de inicio de Gutenberg, la segunda quedaba como texto del libro.
+- 🐞 `despliegue/desplegar-vps.sh` · aceptaba `/home/usuario` y `/root` (la carpeta personal, ya rechazada como `~`) y una comilla en la ruta, que rompía el comando del respaldo.
+- 🐞 `web/app.js` · sin ningún libro legible, dejaba preguntar.
+- 🐞 `src/Busqueda/CarpetaDeCopias.php` · en Windows, PHP da siempre permisos 0777 y la caché nunca se usaba (visto en el código; sin probar en un Windows).
+- 🧩 `src/Chat/TerminosDeLaPregunta.php` y su port · los términos, sinónimos y traducciones de una pregunta, fuera de `Conversador`; `src/Medicion/Medidor.php`, fuera de `bin/medir.php`; en Java, `Libro.armar`, `idiomaDe` y `numerarRepetido`, como en PHP.
+- 🧹 `datos/estaticos/idiomas/` · palabras vacías repetidas en francés, japonés y portugués.
+- ✅ `pruebas/secciones/21-entradas-que-no-son-libros.php`, `17-sangrias-y-citas.php` y `PruebasModulos.java`.

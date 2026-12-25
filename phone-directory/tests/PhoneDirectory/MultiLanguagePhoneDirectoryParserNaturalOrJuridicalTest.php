@@ -7,19 +7,15 @@ class MultiLanguagePhoneDirectoryParserNaturalOrJuridicalTest extends MultiLangu
 {
     public function testSurnameContainingStreetAbbreviationIsNotStreet(): void
     {
-        $entries = $this->parser->parseContent("Robert Johnston\n12 Oak Avenue\n555-111-2222", 'en');
+        $entity = $this->onlyEntry("Robert Johnston\n12 Oak Avenue\n555-111-2222", 'en')['entity'];
 
-        $this->assertCount(1, $entries);
-        $this->assertEquals('12 Oak Avenue', $entries[0]['entity']->getStreet());
-        $this->assertEquals(['Johnston'], $entries[0]['entity']->getLastNames());
+        $this->assertEquals('12 Oak Avenue', $entity->getStreet());
+        $this->assertEquals(['Johnston'], $entity->getLastNames());
     }
 
     public function testNameContainingEntityMarkerIsNotJuridical(): void
     {
-        $entries = $this->parser->parseContent("Sara Espinosa\nCalle Luna 3\n555-444-5555", 'es');
-
-        $this->assertCount(1, $entries);
-        $this->assertEquals('natural', $entries[0]['type']);
+        $this->assertEquals('natural', $this->onlyEntry("Sara Espinosa\nCalle Luna 3\n555-444-5555", 'es')['type']);
     }
 
     /**

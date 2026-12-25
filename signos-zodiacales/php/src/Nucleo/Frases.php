@@ -12,9 +12,9 @@ final class Frases
     /** Ver Zodiaco::mayusculaInicial(). */
     public static function mayusculaInicial(string $texto, string $idioma): string
     {
-        $primera = mb_substr($texto, 0, 1);
-        $primera = $idioma === 'tr' && $primera === 'i' ? 'İ' : mb_strtoupper($primera);
-        return $primera . mb_substr($texto, 1);
+        $primera = mb_substr($texto, 0, 1, 'UTF-8');
+        $primera = $idioma === 'tr' && $primera === 'i' ? 'İ' : mb_strtoupper($primera, 'UTF-8');
+        return $primera . mb_substr($texto, 1, null, 'UTF-8');
     }
 
     /**
@@ -26,9 +26,7 @@ final class Frases
      */
     public static function fraseDe(array $entradas, string $campo, int|string $clave, string $idioma, array $glosarios, array $terminos, string $que): string
     {
-        if (!isset($terminos['separador'][$idioma])) {
-            throw new InvalidArgumentException("idioma desconocido: '$idioma'");
-        }
+        Validacion::exigirIdioma($idioma, $terminos['separador']);
         foreach ($entradas as $e) {
             if ($e[$campo] === $clave) {
                 return self::frase($e['rasgos'] ?? $e['cualidades'], $idioma, $glosarios, $terminos['separador']);

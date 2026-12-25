@@ -13,7 +13,7 @@ namespace ChatLibros\Texto;
  *
  * Las palabras que agrega son las de los demás miembros del grupo, después de las que
  * escribió la persona, y al ordenar los pasajes cuentan
- * como la misma palabra (ver Conversador::ideasParaBuscar). Java hace lo mismo (Sinonimos.java).
+ * como la misma palabra (ver TerminosDeLaPregunta::ideas). Java hace lo mismo (Sinonimos.java).
  */
 final class Sinonimos
 {

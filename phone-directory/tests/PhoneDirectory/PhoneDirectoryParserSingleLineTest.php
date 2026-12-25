@@ -20,47 +20,40 @@ class PhoneDirectoryParserSingleLineTest extends PhoneDirectoryParserCase
 
     public function testSingleLineEntryWithSingleSpaces(): void
     {
-        $entries = $this->parser->parseContent('SMITH John 12 Oak Street 555-123-4567');
+        $entry = $this->onlyEntry('SMITH John 12 Oak Street 555-123-4567');
 
-        $this->assertCount(1, $entries);
-        $this->assertEquals('12 Oak Street', $entries[0]->getStreet());
-        $this->assertEquals('555-123-4567', $entries[0]->getPhoneNumber());
+        $this->assertEquals('12 Oak Street', $entry->getStreet());
+        $this->assertEquals('555-123-4567', $entry->getPhoneNumber());
     }
 
     public function testSingleLineEntryWithoutPhone(): void
     {
-        $entries = $this->parser->parseContent('SMITH John 12 Oak Street');
+        $entry = $this->onlyEntry('SMITH John 12 Oak Street');
 
-        $this->assertCount(1, $entries);
-        $this->assertEquals('12 Oak Street', $entries[0]->getStreet());
-        $this->assertNull($entries[0]->getPhoneNumber());
+        $this->assertEquals('12 Oak Street', $entry->getStreet());
+        $this->assertNull($entry->getPhoneNumber());
     }
 
     public function testSingleLineEntryCommaDelimitedWithHistoricalExchangePhone(): void
     {
-        $entries = $this->parser->parseContent('BROWN, Alfred, 12 Fleet Street, BUtterfield 8-4521');
+        $entry = $this->onlyEntry('BROWN, Alfred, 12 Fleet Street, BUtterfield 8-4521');
 
-        $this->assertCount(1, $entries);
-        $this->assertEquals('Brown, Alfred', $entries[0]->getFormattedName());
-        $this->assertEquals('12 Fleet Street', $entries[0]->getStreet());
-        $this->assertEquals('BUtterfield 8-4521', $entries[0]->getPhoneNumber());
+        $this->assertEquals('Brown, Alfred', $entry->getFormattedName());
+        $this->assertEquals('12 Fleet Street', $entry->getStreet());
+        $this->assertEquals('BUtterfield 8-4521', $entry->getPhoneNumber());
     }
 
     public function testHistoricalExchangePhoneAcrossMultipleLines(): void
     {
-        $entries = $this->parser->parseContent("BROWN, Alfred\n12 Fleet Street\nBUtterfield 8-4521");
-
-        $this->assertCount(1, $entries);
-        $this->assertEquals('BUtterfield 8-4521', $entries[0]->getPhoneNumber());
+        $this->assertEquals('BUtterfield 8-4521', $this->onlyEntry("BROWN, Alfred\n12 Fleet Street\nBUtterfield 8-4521")->getPhoneNumber());
     }
 
     public function testPhoneLineWithSpacesIsNotAlsoReadAsStreet(): void
     {
-        $entries = $this->parser->parseContent("JONES, Ann\n555 234 5678\n45 Pine Street");
+        $entry = $this->onlyEntry("JONES, Ann\n555 234 5678\n45 Pine Street");
 
-        $this->assertCount(1, $entries);
-        $this->assertEquals('45 Pine Street', $entries[0]->getStreet());
-        $this->assertEquals('555 234 5678', $entries[0]->getPhoneNumber());
+        $this->assertEquals('45 Pine Street', $entry->getStreet());
+        $this->assertEquals('555 234 5678', $entry->getPhoneNumber());
     }
 
     public function testMultiLineBlocksStillWorkAlongsideSingleLineEntries(): void

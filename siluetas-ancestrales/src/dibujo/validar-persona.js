@@ -6,7 +6,7 @@ import { validarPrenda } from '../ropa/tipos.js';
 import { esHex } from '../nucleo/color.js';
 
 function comprobarId(campo, id, tabla) {
-  if (id !== undefined && id !== null && !(id in tabla)) throw new Error(`${campo} desconocido: ${JSON.stringify(id)}. Disponibles: ${Object.keys(tabla).join(', ')}.`);
+  if (id !== undefined && id !== null && !Object.hasOwn(tabla, id)) throw new Error(`${campo} desconocido: ${JSON.stringify(id)}. Disponibles: ${Object.keys(tabla).join(', ')}.`);
 }
 
 /** Los colores van dentro del SVG: solo se admite #rrggbb, para que un texto cualquiera no pueda meter código en él. */

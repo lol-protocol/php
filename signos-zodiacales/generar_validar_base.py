@@ -1,7 +1,46 @@
 """Validaciones comunes."""
 import datetime
 import re
+import zodiaco
 from generar_constantes import IDIOMAS
+from generar_exportar import publicos
+
+
+def _revisar(donde, revision, *argumentos):
+    """Los problemas que devuelve `revision(*argumentos)`; si los datos tienen una forma que la hace caerse, eso es el problema."""
+    try:
+        return revision(*argumentos)
+    except (ArithmeticError, AttributeError, LookupError, TypeError, ValueError) as e:
+        return [f"{donde}: los datos no tienen la forma esperada ({type(e).__name__}: {e})"]
+
+
+def _errores_de_estructura(donde, datos, tipos):
+    """Problemas de la forma de un archivo de datos: las claves de `tipos` y ninguna más, cada una del tipo que dice."""
+    if not isinstance(datos, dict) or set(datos) != set(tipos):
+        return [f"{donde}: tiene que tener {', '.join(tipos)}, y nada más"]
+    return [f"{donde}/{clave}: tiene que ser {'un objeto' if tipo is dict else 'una lista'}"
+            for clave, tipo in tipos.items() if not isinstance(datos[clave], tipo)]
+
+
+def _dias_del_anio(anio):
+    """Los días (datetime.date) de un año, del 1 de enero al 31 de diciembre."""
+    inicio = datetime.date(anio, 1, 1)
+    return [inicio + datetime.timedelta(days=n) for n in range((datetime.date(anio + 1, 1, 1) - inicio).days)]
+
+
+def _errores_de_cobertura(donde, rangos, que, sin_cubrir=()):
+    """El primer día de un año bisiesto que no cae exactamente en uno de los `rangos` (o que cae en alguno, si está en `sin_cubrir`)."""
+    for dia in _dias_del_anio(2024):
+        clave = (dia.month, dia.day)
+        veces = sum(zodiaco._en_rango(clave, desde, hasta) for desde, hasta in rangos)
+        if veces != (0 if clave in sin_cubrir else 1):
+            return [f"{donde}: el {dia.day:02d}/{dia.month:02d} cae en {veces} {que}"]
+    return []
+
+
+def _errores_de_sobrantes(donde, glosario, usadas, por_que):
+    """Las claves de un glosario que ninguna entrada usa."""
+    return [f"{donde}/{clave}: {por_que}" for clave in sorted(set(glosario) - usadas)]
 
 
 def _fecha_valida(par):
@@ -99,5 +138,4 @@ def _errores_de_ficha(donde, claves, glosario, plural, singular, ausente):
     return errores + _errores_de_palabras_repetidas(donde, claves, glosario)
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = publicos(globals())

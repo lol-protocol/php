@@ -31,9 +31,25 @@ final class TextoPlano
         $capitulo = ''; // Libro::armar le pone nombre en el idioma del libro
         $parrafo = [];
         $vistos = [];
+        $enMarca = false; // dentro de una marca de inicio que el título parte en varias líneas
 
         foreach (Lineas::de($texto) as $linea) {
             $l = Lineas::recortar($linea);
+
+            if ($enMarca) {
+                $enMarca = $l !== '' && !str_ends_with($l, '***');
+                continue;
+            }
+            $marca = self::marcaDeGutenberg($l);
+            if ($marca === 'END') {
+                break; // lo que sigue es la licencia
+            }
+            if ($marca === 'START') {
+                // Lo de antes es el encabezado: de él solo valen el título, el autor y el idioma, ya leídos.
+                [$pasajes, $capitulo, $parrafo, $vistos] = [[], '', [], []];
+                $enMarca = !str_ends_with($l, '***');
+                continue;
+            }
 
             if ($l === '') {
                 self::cerrarParrafo($parrafo, $pasajes, $capitulo);
@@ -54,6 +70,15 @@ final class TextoPlano
         self::cerrarParrafo($parrafo, $pasajes, $capitulo);
 
         return Libro::armar($titulo, $autor, $pasajes, $codigo);
+    }
+
+    /** Las líneas que encierran el texto en un .txt de Project Gutenberg empiezan así, con START o END en %s. */
+    public const MARCA_DE_GUTENBERG = '^\*{3}\s*%s OF (?:THE|THIS) PROJECT GUTENBERG EBOOK';
+
+    /** «START» o «END» si la línea es una de las que encierran el texto en un .txt de Project Gutenberg; null si no. */
+    private static function marcaDeGutenberg(string $linea): ?string
+    {
+        return preg_match('/' . sprintf(self::MARCA_DE_GUTENBERG, '(START|END)') . '/i', $linea, $m) === 1 ? strtoupper($m[1]) : null;
     }
 
     /**
@@ -80,7 +105,7 @@ final class TextoPlano
     private static function cerrarParrafo(array &$parrafo, array &$pasajes, string $capitulo): void
     {
         if ($parrafo !== []) {
-            $pasajes[] = ['capitulo' => $capitulo, 'texto' => implode(' ', $parrafo)];
+            $pasajes[] = ['capitulo' => $capitulo, 'texto' => Lineas::unir($parrafo)];
             $parrafo = [];
         }
     }
@@ -119,6 +144,12 @@ final class TextoPlano
     public static function abreCapituloEnCualquierIdioma(string $linea): bool
     {
         return self::abreCapitulo(Lineas::recortar($linea), self::etiquetasDeTodosLosIdiomas());
+    }
+
+    /** Si una línea es solo un número de capítulo, romano o arábigo: «IV», «12.». */
+    public static function esNumeroDeCapitulo(string $linea): bool
+    {
+        return preg_match('/^(?:[IVXLCDM]+|\d{1,3})\.?$/', $linea) === 1;
     }
 
     /**

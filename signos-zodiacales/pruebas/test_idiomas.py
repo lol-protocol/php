@@ -6,7 +6,7 @@ class PruebasDeIdiomas(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.datos = cargar_datos()
-        cls.archivos = generar.esperados(cls.datos)
+        cls.archivos = esperados()
 
     def test_los_24_nombres_son_distintos_en_cada_idioma(self):
         # Si Tauro y el Buey se llaman igual, quien lee no sabe de cuál se habla.
@@ -40,7 +40,7 @@ class PruebasDeTextosTraducidos(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.datos = cargar_datos()
-        cls.archivos = generar.esperados(cls.datos)
+        cls.archivos = esperados()
 
     def test_las_secciones_de_cada_ficha_estan_en_su_idioma(self):
         t = self.datos["terminos"]
@@ -62,7 +62,7 @@ class PruebasDeTextosTraducidos(unittest.TestCase):
 
     def test_la_galeria_trae_la_interfaz_en_los_30_idiomas(self):
         html = self.archivos[generar.GALERIA]
-        contenido = json.loads(re.search(r"const DATOS = (.*);\n", html).group(1).replace("<\\/", "</"))
+        contenido = datos_de_la_galeria(html)
         self.assertEqual(set(contenido["ui"]), set(generar.IDIOMAS))
         for codigo, ui in contenido["ui"].items():
             self.assertEqual(set(ui), generar.TERMINOS_DE_INTERFAZ, codigo)
@@ -278,7 +278,7 @@ class PruebasDeLosPaquetesDeRevision(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.datos = cargar_datos()
-        cls.archivos = generar.esperados(cls.datos)
+        cls.archivos = esperados()
 
     def test_hay_un_paquete_por_idioma_con_todos_los_textos(self):
         esperadas = len(list(generar.textos_de(self.datos))) // len(generar.IDIOMAS)

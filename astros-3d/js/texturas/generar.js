@@ -7,7 +7,9 @@
 
   const esNode = typeof module !== 'undefined' && module.exports;
   const RUIDO = esNode ? require('./ruido.js') : raiz.AstrosTexturasRuido;
-  const { clamp, crearRng, semillaDe, hexARgb, recorrerPixeles } = RUIDO;
+  const { clamp, crearRng, semillaDe, recorrerPixeles } = RUIDO;
+  const COLOR = esNode ? require('./color.js') : raiz.AstrosTexturasColor;
+  const { hexARgb } = COLOR;
   const FORMAS = esNode ? require('./formas.js') : raiz.AstrosTexturasFormas;
   const { mapaCrateres, estamparVolcanes } = FORMAS;
   const TIPOS = esNode ? require('./tipos.js') : raiz.AstrosTexturasTipos;

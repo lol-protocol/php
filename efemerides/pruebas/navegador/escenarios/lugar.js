@@ -24,6 +24,14 @@ module.exports = async function lugar({ pagina, paso, llenar }) {
   await pagina.click('button[type=submit]');
   assert.match(await pagina.textContent('#sol'), /sale a las 6:/);
 
+  paso('el día tecleado con coma se rechaza en vez de perderla');
+  const dia = await pagina.inputValue('#dia');
+  await pagina.fill('#dia', '');
+  await pagina.locator('#dia').pressSequentially('2,7');
+  await pagina.click('button[type=submit]');
+  assert.match(await pagina.textContent('#error'), /El día debe ser/);
+  await pagina.fill('#dia', dia);
+
   await llenar(pagina, { longitud: '' });
   await pagina.click('button[type=submit]');
   assert.match(await pagina.textContent('#error'), /hacen falta la latitud y la longitud/);

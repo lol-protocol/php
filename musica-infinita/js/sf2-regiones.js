@@ -30,6 +30,117 @@
     return g[G[direccion + 'Offset']] + 32768 * g[G[direccion + 'CoarseOffset']];
   }
 
+  /** Un generador que se corre con la tecla: base + (60 - tecla) * lo que la nota lo desplaza por tecla. */
+  function conTecla(g, base, porTecla, tecla) {
+    return g[G[base]] + (60 - tecla) * g[G[porTecla]];
+  }
+
+  // Valores dentro de lo que la norma permite (un archivo dañado puede traer cualquier cosa, y una
+  // afinación de -2^15 semitonos da una razón de reproducción de 0 y una duración infinita).
+  const LIMITES = [
+    ['coarseTune', -120, 120], ['fineTune', -99, 99], ['scaleTuning', 0, 1200],
+    ['initialAttenuation', 0, 1440], ['initialFilterFc', 1500, 13500], ['initialFilterQ', 0, 960], ['pan', -500, 500],
+    ['modLfoToPitch', -12000, 12000], ['vibLfoToPitch', -12000, 12000], ['modEnvToPitch', -12000, 12000],
+    ['modLfoToFilterFc', -12000, 12000], ['modEnvToFilterFc', -12000, 12000], ['modLfoToVolume', -960, 960],
+  ];
+
+  /** Los generadores de una región con todos los moduladores aplicados y dentro de lo permitido. */
+  function generadoresResueltos(r, nota, vel, ctl) {
+    const g = Float64Array.from(r.gens);
+    aplicarMods(g, r.mods, nota, vel, ctl);
+    aplicarMods(g, r.modsPreset, nota, vel, ctl);
+    // los moduladores por defecto de la norma, salvo que el archivo traiga el suyo igual
+    aplicarMods(g, MODS_POR_OMISION.filter(function (d) { return !repiteMod(r.mods, d) && !repiteMod(r.modsPreset, d); }), nota, vel, ctl);
+    // moduladores por defecto de la velocidad, salvo que el archivo traiga el suyo
+    if (!sobreescribeVelocidad(r.mods, G.initialAttenuation) && !sobreescribeVelocidad(r.modsPreset, G.initialAttenuation)) {
+      g[G.initialAttenuation] += 960 * concava(1 - vel / 127);
+    }
+    if (!sobreescribeVelocidad(r.mods, G.initialFilterFc) && !sobreescribeVelocidad(r.modsPreset, G.initialFilterFc)) {
+      g[G.initialFilterFc] -= 2400 * (1 - vel / 127);
+    }
+    for (const [clave, lo, hi] of LIMITES) g[G[clave]] = acotar(g[G[clave]], lo, hi);
+    return g;
+  }
+
+  /** El paneo de la región: las muestras enlazadas van cada una a su lado si la zona no dice otra cosa. */
+  function paneo(g, m) {
+    const pan = g[G.pan];
+    if (pan === 0 && (m.tipo & MUESTRA_IZQUIERDA)) return -500;
+    if (pan === 0 && (m.tipo & MUESTRA_DERECHA)) return 500;
+    return pan;
+  }
+
+  /** La envolvente de modulación (afinación y filtro), o null si la zona no mueve ninguno de los dos. */
+  function envolventeMod(g, tecla) {
+    const centsPitch = g[G.modEnvToPitch];
+    const centsFiltro = g[G.modEnvToFilterFc];
+    if (!centsPitch && !centsFiltro) return null;
+    return {
+      retardo: seg(g[G.delayModEnv]),
+      ataque: seg(g[G.attackModEnv]),
+      sostenido: seg(conTecla(g, 'holdModEnv', 'keynumToModEnvHold', tecla)),
+      decaimiento: seg(conTecla(g, 'decayModEnv', 'keynumToModEnvDecay', tecla)),
+      sustain: 1 - acotar(g[G.sustainModEnv], 0, 1000) / 1000,
+      liberacion: Math.max(0.01, seg(g[G.releaseModEnv])),
+      centsPitch: centsPitch,
+      centsFiltro: centsFiltro,
+    };
+  }
+
+  /** El LFO de modulación (afinación, filtro y volumen), o null si la zona no mueve ninguno. */
+  function lfoMod(g) {
+    const mod = { centsPitch: g[G.modLfoToPitch], centsFiltro: g[G.modLfoToFilterFc], cbVolumen: g[G.modLfoToVolume] };
+    if (!mod.centsPitch && !mod.centsFiltro && !mod.cbVolumen) return null;
+    return Object.assign({ retardo: seg(g[G.delayModLFO]), frecuencia: hzLfo(g[G.freqModLFO]) }, mod);
+  }
+
+  /** Los puntos de la muestra: SoundFont 3 trae inicio y fin en bytes del bloque (no se desplazan). */
+  function puntosDeMuestra(g, m, comprimida) {
+    return {
+      inicio: comprimida ? 0 : m.inicio + desplazamiento(g, 'startAddrs'),
+      fin: comprimida ? 0 : m.fin + desplazamiento(g, 'endAddrs'),
+      loopIni: m.loopIni + desplazamiento(g, 'startloopAddrs'),
+      loopFin: m.loopFin + desplazamiento(g, 'endloopAddrs'),
+    };
+  }
+
+  /** La región lista para el sintetizador: la muestra, su afinación, sus envolventes y sus LFO. */
+  function regionLista(r, m, g, nota) {
+    const comprimida = (m.tipo & MUESTRA_OGG) !== 0;
+    const raizNota = g[G.overridingRootKey] >= 0 ? g[G.overridingRootKey] : m.tono === 255 ? 60 : m.tono;
+    const tecla = g[G.keynum] >= 0 ? g[G.keynum] : nota;
+    const cents = acotar((tecla - raizNota) * g[G.scaleTuning] + g[G.coarseTune] * 100 + g[G.fineTune] + m.correccion, -14400, 14400);
+    const sustainCb = acotar(g[G.sustainVolEnv], 0, 1440);
+    const vibCents = g[G.vibLfoToPitch];
+    return Object.assign({
+      muestra: r.muestra,
+      comprimida: comprimida,
+      frecuencia: m.frecuencia,
+    }, puntosDeMuestra(g, m, comprimida), {
+      bucle: g[G.sampleModes] & 3, // 0 sin bucle, 1 continuo, 3 hasta soltar
+      relacion: Math.pow(2, cents / 1200), // playbackRate sobre la muestra a su propia frecuencia
+      semitonos: cents / 100,
+      ganancia: Math.pow(10, -Math.max(0, g[G.initialAttenuation]) / 200),
+      pan: acotar(paneo(g, m) / 500, -1, 1),
+      env: {
+        retardo: seg(g[G.delayVolEnv]),
+        ataque: seg(g[G.attackVolEnv]),
+        sostenido: seg(conTecla(g, 'holdVolEnv', 'keynumToVolEnvHold', tecla)),
+        decaimiento: seg(conTecla(g, 'decayVolEnv', 'keynumToVolEnvDecay', tecla)),
+        sustain: Math.pow(10, -sustainCb / 200),
+        liberacion: Math.max(0.01, seg(g[G.releaseVolEnv])),
+      },
+      filtroHz: g[G.initialFilterFc] >= 13500 ? null : 8.176 * Math.pow(2, Math.max(1500, g[G.initialFilterFc]) / 1200),
+      filtroQ: Math.max(0, g[G.initialFilterQ]) / 10, // en dB
+      // vibrato: LFO de afinación (cents de pico a cada lado)
+      vibrato: vibCents ? { retardo: seg(g[G.delayVibLFO]), frecuencia: hzLfo(g[G.freqVibLFO]), cents: vibCents } : null,
+      lfoMod: lfoMod(g),
+      envMod: envolventeMod(g, tecla),
+      reverb: acotar(g[G.reverbEffectsSend], 0, 1000) / 1000,
+      claseExclusiva: g[G.exclusiveClass],
+    });
+  }
+
   /**
    * Las regiones que suenan para una nota, ya con todos sus parámetros resueltos.
    * percusion = true usa el banco 128 (la batería GM).
@@ -41,98 +152,7 @@
     const out = [];
     for (const r of p.regiones) {
       if (nota < r.teclas[0] || nota > r.teclas[1] || vel < r.vel[0] || vel > r.vel[1]) continue;
-      const m = sf.muestras[r.muestra];
-      // generadores con los moduladores aplicados (en coma flotante)
-      const g = Float64Array.from(r.gens);
-      aplicarMods(g, r.mods, nota, vel, ctl);
-      aplicarMods(g, r.modsPreset, nota, vel, ctl);
-      // los moduladores por defecto de la norma, salvo que el archivo traiga el suyo igual
-      aplicarMods(g, MODS_POR_OMISION.filter(function (d) { return !repiteMod(r.mods, d) && !repiteMod(r.modsPreset, d); }), nota, vel, ctl);
-      // moduladores por defecto de la velocidad, salvo que el archivo traiga el suyo
-      if (!sobreescribeVelocidad(r.mods, G.initialAttenuation) && !sobreescribeVelocidad(r.modsPreset, G.initialAttenuation)) {
-        g[G.initialAttenuation] += 960 * concava(1 - vel / 127);
-      }
-      if (!sobreescribeVelocidad(r.mods, G.initialFilterFc) && !sobreescribeVelocidad(r.modsPreset, G.initialFilterFc)) {
-        g[G.initialFilterFc] -= 2400 * (1 - vel / 127);
-      }
-      // valores dentro de lo que la norma permite (un archivo dañado puede traer cualquier cosa, y una
-      // afinación de -2^15 semitonos da una razón de reproducción de 0 y una duración infinita)
-      g[G.coarseTune] = acotar(g[G.coarseTune], -120, 120);
-      g[G.fineTune] = acotar(g[G.fineTune], -99, 99);
-      g[G.scaleTuning] = acotar(g[G.scaleTuning], 0, 1200);
-      g[G.initialAttenuation] = acotar(g[G.initialAttenuation], 0, 1440);
-      g[G.initialFilterFc] = acotar(g[G.initialFilterFc], 1500, 13500);
-      g[G.initialFilterQ] = acotar(g[G.initialFilterQ], 0, 960);
-      g[G.pan] = acotar(g[G.pan], -500, 500);
-      for (const op of [G.modLfoToPitch, G.vibLfoToPitch, G.modEnvToPitch, G.modLfoToFilterFc, G.modEnvToFilterFc]) g[op] = acotar(g[op], -12000, 12000);
-      g[G.modLfoToVolume] = acotar(g[G.modLfoToVolume], -960, 960);
-      const comprimida = (m.tipo & MUESTRA_OGG) !== 0;
-      const raizNota = g[G.overridingRootKey] >= 0 ? g[G.overridingRootKey] : m.tono === 255 ? 60 : m.tono;
-      // SoundFont 3: inicio y fin son bytes del bloque (no se desplazan) y los bucles, muestras desde el
-      // inicio de la propia muestra ya decodificada.
-      const inicio = comprimida ? 0 : m.inicio + desplazamiento(g, 'startAddrs');
-      const fin = comprimida ? 0 : m.fin + desplazamiento(g, 'endAddrs');
-      const loopIni = m.loopIni + desplazamiento(g, 'startloopAddrs');
-      const loopFin = m.loopFin + desplazamiento(g, 'endloopAddrs');
-      const teclaEfectiva = g[G.keynum] >= 0 ? g[G.keynum] : nota;
-      const cents = acotar((teclaEfectiva - raizNota) * g[G.scaleTuning] + g[G.coarseTune] * 100 + g[G.fineTune] + m.correccion, -14400, 14400);
-      const decaimiento = g[G.decayVolEnv] + (60 - teclaEfectiva) * g[G.keynumToVolEnvDecay];
-      const sostenido = g[G.holdVolEnv] + (60 - teclaEfectiva) * g[G.keynumToVolEnvHold];
-      const sustainCb = acotar(g[G.sustainVolEnv], 0, 1440);
-      // muestras enlazadas: la izquierda a la izquierda y la derecha a la derecha, si la zona no dice otra cosa
-      let pan = g[G.pan];
-      if (pan === 0 && (m.tipo & MUESTRA_IZQUIERDA)) pan = -500;
-      else if (pan === 0 && (m.tipo & MUESTRA_DERECHA)) pan = 500;
-
-      const vibCents = g[G.vibLfoToPitch];
-      const modLfo = { centsPitch: g[G.modLfoToPitch], centsFiltro: g[G.modLfoToFilterFc], cbVolumen: g[G.modLfoToVolume] };
-      const modEnvPitch = g[G.modEnvToPitch];
-      const modEnvFiltro = g[G.modEnvToFilterFc];
-      const sustainMod = acotar(g[G.sustainModEnv], 0, 1000);
-
-      out.push({
-        muestra: r.muestra,
-        comprimida: comprimida,
-        frecuencia: m.frecuencia,
-        inicio: inicio,
-        fin: fin,
-        loopIni: loopIni,
-        loopFin: loopFin,
-        bucle: g[G.sampleModes] & 3, // 0 sin bucle, 1 continuo, 3 hasta soltar
-        relacion: Math.pow(2, cents / 1200), // playbackRate sobre la muestra a su propia frecuencia
-        semitonos: cents / 100,
-        ganancia: Math.pow(10, -Math.max(0, g[G.initialAttenuation]) / 200),
-        pan: acotar(pan / 500, -1, 1),
-        env: {
-          retardo: seg(g[G.delayVolEnv]),
-          ataque: seg(g[G.attackVolEnv]),
-          sostenido: seg(sostenido),
-          decaimiento: seg(decaimiento),
-          sustain: Math.pow(10, -sustainCb / 200),
-          liberacion: Math.max(0.01, seg(g[G.releaseVolEnv])),
-        },
-        filtroHz: g[G.initialFilterFc] >= 13500 ? null : 8.176 * Math.pow(2, Math.max(1500, g[G.initialFilterFc]) / 1200),
-        filtroQ: Math.max(0, g[G.initialFilterQ]) / 10, // en dB
-        // vibrato: LFO de afinación (cents de pico a cada lado)
-        vibrato: vibCents ? { retardo: seg(g[G.delayVibLFO]), frecuencia: hzLfo(g[G.freqVibLFO]), cents: vibCents } : null,
-        // LFO de modulación: afinación, filtro y volumen
-        lfoMod: modLfo.centsPitch || modLfo.centsFiltro || modLfo.cbVolumen ? Object.assign({ retardo: seg(g[G.delayModLFO]), frecuencia: hzLfo(g[G.freqModLFO]) }, modLfo) : null,
-        // envolvente de modulación: afinación y filtro
-        envMod: modEnvPitch || modEnvFiltro
-          ? {
-            retardo: seg(g[G.delayModEnv]),
-            ataque: seg(g[G.attackModEnv]),
-            sostenido: seg(g[G.holdModEnv] + (60 - teclaEfectiva) * g[G.keynumToModEnvHold]),
-            decaimiento: seg(g[G.decayModEnv] + (60 - teclaEfectiva) * g[G.keynumToModEnvDecay]),
-            sustain: 1 - sustainMod / 1000,
-            liberacion: Math.max(0.01, seg(g[G.releaseModEnv])),
-            centsPitch: modEnvPitch,
-            centsFiltro: modEnvFiltro,
-          }
-          : null,
-        reverb: acotar(g[G.reverbEffectsSend], 0, 1000) / 1000,
-        claseExclusiva: g[G.exclusiveClass],
-      });
+      out.push(regionLista(r, sf.muestras[r.muestra], generadoresResueltos(r, nota, vel, ctl), nota));
     }
     return out;
   }

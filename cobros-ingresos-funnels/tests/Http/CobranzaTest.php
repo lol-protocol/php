@@ -116,6 +116,9 @@ final class CobranzaTest extends HttpTestCase
         self::assertStringNotContainsString("mailto:anonimizado-{$cliente['id']}@", $lista);
         self::assertStringNotContainsString("page=pago-nuevo&amp;cliente_id={$cliente['id']}\"", $lista);
         self::assertStringContainsString('Anonimizó', $this->get('page=auditoria')['cuerpo'], 'la accion se muestra en palabras');
+        $csv = $this->get('page=cobranza-csv&alcance=todos')['cuerpo'];
+        self::assertStringContainsString("Cliente anonimizado #{$cliente['id']}", $csv);
+        self::assertStringNotContainsString('@anonimizado.invalid', $csv, 'ese email no existe: tampoco va en el CSV');
     }
 
     public function testElCsvNoCuentaDiasNegativosSiNadaVencio(): void

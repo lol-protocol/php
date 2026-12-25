@@ -31,7 +31,7 @@ use ChatLibros\Consola\Consola;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Libros\CarpetaDeLibros;
 use ChatLibros\Libros\Libro;
-use ChatLibros\Medicion\Aciertos;
+use ChatLibros\Medicion\Medidor;
 use ChatLibros\Rutas;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
@@ -66,10 +66,9 @@ function leerArgumentos(array $argv): array
 $filas = [];
 for ($i = 0; $i < count($archivos); $i += 2) {
     $libro = Consola::intentar(static fn (): Libro => Libro::desdeArchivo($archivos[$i]));
-    $idioma = $libro->perfil();
     $ajustes = match ($modo) {
         'parrafos' => AjustesDeBusqueda::parrafos(),
-        'largo' => AjustesDeBusqueda::largo($idioma->esCjk()),
+        'largo' => AjustesDeBusqueda::largo($libro->perfil()->esCjk()),
         default => AjustesDeBusqueda::paraLibro($libro),
     };
     $textoPreguntas = Normalizador::leer($archivos[$i + 1]);
@@ -83,43 +82,20 @@ for ($i = 0; $i < count($archivos); $i += 2) {
     $nombre = CarpetaDeLibros::sinExtension(basename($archivos[$i]));
     $capitulosDelLibro = count(array_unique(array_column($libro->pasajes, 'capitulo')));
 
-    $validas = $descartadas = $cap1 = $cap3 = $conClave = $sinRespuesta = $callan = 0;
-    $msPreguntas = 0.0;
-    foreach (Lineas::utiles($textoPreguntas) as $linea) {
-        [$pregunta, $claves] = array_pad(explode("\t", $linea, 2), 2, '');
-        $claves = array_values(array_filter(array_map('trim', explode('|', $claves)), static fn (string $c): bool => $c !== ''));
-        if ($claves === []) {
-            $sinRespuesta++;
-            $callan += (int) ($conversador->pasajesPara($pregunta, 3) === []);
-            continue;
-        }
-        $correctos = Aciertos::capitulosCorrectos($libro, $claves, $idioma);
-        if ($correctos === [] || count($correctos) > Aciertos::MAX_CAPITULOS_CORRECTOS) {
-            $descartadas++;
-            fwrite(STDERR, "  descartada ($nombre): " . count($correctos) . " capítulos con la clave — $pregunta\n");
-            continue;
-        }
-        $validas++;
-        $t0 = hrtime(true);
-        $resultados = $conversador->pasajesPara($pregunta, 3);
-        $msPreguntas += (hrtime(true) - $t0) / 1e6;
-        $primero = $resultados[0] ?? null;
-        $ok1 = $primero !== null && in_array($primero['capitulo'], $correctos, true);
-        $ok3 = array_intersect(array_column($resultados, 'capitulo'), $correctos) !== [];
-        $okClave = $primero !== null && Aciertos::contieneAlguna($primero['texto'], $claves, $idioma);
-        $cap1 += (int) $ok1;
-        $cap3 += (int) $ok3;
-        $conClave += (int) $okClave;
-        if ($detalle && !$ok1) {
-            echo "  falla ($nombre): $pregunta → " . ($primero['capitulo'] ?? '(nada)') . ' (correcto: ' . implode(' / ', $correctos) . ")\n";
-        }
-    }
+    $cuenta = Medidor::medir(
+        $conversador,
+        Lineas::utiles($textoPreguntas),
+        static fn (string $pregunta, int $capitulos) => fwrite(STDERR, "  descartada ($nombre): $capitulos capítulos con la clave — $pregunta\n"),
+        static function (string $pregunta, ?string $citado, array $correctos) use ($detalle, $nombre): void {
+            if ($detalle) {
+                echo "  falla ($nombre): $pregunta → " . ($citado ?? '(nada)') . ' (correcto: ' . implode(' / ', $correctos) . ")\n";
+            }
+        },
+    );
     $filas[] = [
         'libro' => $nombre, 'idioma' => $libro->idioma, 'pasajes' => count($libro->pasajes), 'capitulos' => $capitulosDelLibro,
-        'modo' => $ajustes->dosPasos ? 'largo' : 'párrafos', 'validas' => $validas, 'descartadas' => $descartadas,
-        'cap1' => $cap1, 'cap3' => $cap3, 'clave' => $conClave, 'sinRespuesta' => $sinRespuesta, 'callan' => $callan,
-        'msIndice' => $msIndice, 'msPregunta' => $validas > 0 ? $msPreguntas / $validas : 0.0,
-    ];
+        'modo' => $ajustes->dosPasos ? 'largo' : 'párrafos', 'msIndice' => $msIndice,
+    ] + $cuenta;
 }
 
 printf("%-16s %-3s %7s %5s %-8s %6s %5s %7s %7s %7s %9s %8s\n", 'libro', 'id.', 'pasajes', 'cap.', 'modo', 'válid.', 'desc.', 'cap 1°', 'cap 3°', 'clave', 'índice ms', 'preg. ms');

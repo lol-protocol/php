@@ -1,4 +1,5 @@
 """Plantilla de la galería."""
+from generar_exportar import publicos
 from generar_rutas import RAIZ
 
 
@@ -104,5 +105,4 @@ pintar();
 """
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = publicos(globals())

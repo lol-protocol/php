@@ -394,3 +394,9 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 	se filtra por estado en la base y no en PHP —con 120 mil boletas la pantalla salía en blanco—; por qué el orden lleva desempate por `id`) pasa a
 	`docs/LISTADO-DE-BOLETAS.md`, con el texto original completo. En el código queda un resumen por método; las anotaciones de tipos se quedan.
 	El código no cambia. En el documento, la referencia vieja a `listado()` pasó a `pagina()`, que es como se llama hoy el método.
+
+## Email falso en el CSV, LTV aparte y menos repetición en las vistas (25-dic-2026)
+- 🐛 El CSV de Cobranza exportaba el email `…@anonimizado.invalid` de un cliente anonimizado, que la pantalla ya ocultaba.
+- ♻️ El LTV (`cobradoNetoPorClienteSql()` y `ltvPorCohorte()`) pasa de `SegmentacionRepository` a `Reportes/LtvRepository`.
+- ♻️ `views/_filtro_de_periodo.php` reemplaza tres copias del formulario, y `comparaciones()` tres pares de insignias.
+

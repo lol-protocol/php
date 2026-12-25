@@ -44,32 +44,24 @@ $coloresSegmento = [
 <p class="subtitulo">Vista general de ingresos, cobros y conversión de usuarios a clientes.</p>
 <?php include __DIR__ . '/../_tasas_de_cambio.php'; ?>
 
-<form class="filtros" method="get">
-    <input type="hidden" name="page" value="dashboard">
-    <?php include __DIR__ . '/../_filtro_fechas.php'; ?>
-    <button type="submit">Aplicar</button>
-</form>
-<?php include __DIR__ . '/../_avisos.php'; ?>
+<?php $pagina = 'dashboard'; include __DIR__ . '/../_filtro_de_periodo.php'; ?>
 <p class="subtitulo">Si completás "Desde" y "Hasta" se usa ese rango exacto en vez del período de arriba.</p>
 
 <div class="grid grid-kpis">
     <div class="panel stat-tile">
         <span class="label">Facturado (período)</span>
         <span class="value"><?= Config::dinero($kpis['facturado']) ?></span>
-        <?= insignia_de_variacion(variacion_pct($kpis['facturado'], $kpisAnterior['facturado'])) ?>
-        <?= insignia_de_variacion(variacion_pct($kpis['facturado'], $kpisAnioAnterior['facturado']), etiqueta: 'vs. año anterior') ?>
+        <?= comparaciones(variacion_pct($kpis['facturado'], $kpisAnterior['facturado']), variacion_pct($kpis['facturado'], $kpisAnioAnterior['facturado'])) ?>
     </div>
     <div class="panel stat-tile">
         <span class="label">Cobrado (período)</span>
         <span class="value"><?= Config::dinero($kpis['cobrado']) ?></span>
-        <?= insignia_de_variacion(variacion_pct($kpis['cobrado'], $kpisAnterior['cobrado'])) ?>
-        <?= insignia_de_variacion(variacion_pct($kpis['cobrado'], $kpisAnioAnterior['cobrado']), etiqueta: 'vs. año anterior') ?>
+        <?= comparaciones(variacion_pct($kpis['cobrado'], $kpisAnterior['cobrado']), variacion_pct($kpis['cobrado'], $kpisAnioAnterior['cobrado'])) ?>
     </div>
     <div class="panel stat-tile">
         <span class="label">Tasa de cobranza</span>
         <span class="value"><?= porcentaje($kpis['tasa_cobranza'] * 100) ?></span>
-        <?= insignia_de_variacion($variacionDeLaTasa($kpisAnterior), unidad: ' pp') ?>
-        <?= insignia_de_variacion($variacionDeLaTasa($kpisAnioAnterior), etiqueta: 'vs. año anterior', unidad: ' pp') ?>
+        <?= comparaciones($variacionDeLaTasa($kpisAnterior), $variacionDeLaTasa($kpisAnioAnterior), ' pp') ?>
     </div>
     <div class="panel stat-tile">
         <span class="label">Cartera pendiente</span>

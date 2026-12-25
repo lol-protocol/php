@@ -8,6 +8,7 @@ use App\Nucleo\Database;
 use App\Repositories\Boletas\BoletaRepository;
 use App\Repositories\Clientes\ClienteRepository;
 use App\Repositories\Catalogos\MonedaRepository;
+use App\Repositories\Reportes\LtvRepository;
 use App\Repositories\Reportes\SegmentacionRepository;
 use DateTimeImmutable;
 
@@ -64,7 +65,7 @@ final class MonedaYSegmentacionTest extends IntegracionTestCase
             return null;
         };
 
-        $antes = $ltvDe($repo->ltvPorCohorte(), $mesCohorte);
+        $antes = $ltvDe((new LtvRepository())->ltvPorCohorte(), $mesCohorte);
         self::assertNotNull($antes);
 
         $stmt = $db->prepare(
@@ -78,7 +79,7 @@ final class MonedaYSegmentacionTest extends IntegracionTestCase
             ':motivo' => 'Nota de prueba ' . uniqid(),
         ]);
 
-        $despues = $ltvDe($repo->ltvPorCohorte(), $mesCohorte);
+        $despues = $ltvDe((new LtvRepository())->ltvPorCohorte(), $mesCohorte);
         self::assertNotNull($despues);
         self::assertLessThan($antes, $despues, 'emitir una nota de credito tiene que bajar el LTV de esa cohorte');
     }

@@ -1,5 +1,5 @@
 """La afinidad tradicional entre dos signos."""
-from .datos import _posicion_de, cargar_datos
+from .datos import _exigir_posicion, cargar_datos
 
 AFINIDADES = ("alta", "media", "neutra", "baja")
 _COMPLEMENTARIOS = {frozenset({"fuego", "aire"}), frozenset({"tierra", "agua"})}
@@ -22,7 +22,7 @@ def compatibilidad(id_a, id_b, datos=None):
     a, b = por_id[id_a], por_id[id_b]
     if a["tipo"] != b["tipo"]:
         raise ValueError("solo se comparan signos del mismo zodiaco (occidental con occidental, chino con chino)")
-    i, j = (_posicion_de(s["id"], a["tipo"], datos) for s in (a, b))
+    i, j = (_exigir_posicion(s["id"], a["tipo"], datos) for s in (a, b))
     relaciones, afinidad = _occidental(a, b, i, j) if a["tipo"] == "occidental" else _chino(i, j)
     return {"relaciones": relaciones, "afinidad": afinidad}
 

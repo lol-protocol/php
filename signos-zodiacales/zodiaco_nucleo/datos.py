@@ -4,6 +4,8 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from .validacion import _exigir_idioma
+
 _CARPETA = Path(__file__).resolve().parent.parent / "datos"
 DATOS = _CARPETA / "signos.json"
 ANIO_NUEVO = _CARPETA / "anio-nuevo-lunar.json"
@@ -56,8 +58,7 @@ def revision(idioma, datos=None):
     """El estado de revisión de las traducciones de un idioma: {"estado": "sin_revisar"} o
     {"estado": "revisado", "por": …, "fecha": "AAAA-MM-DD"}."""
     datos = datos or cargar_datos()
-    if idioma not in datos["revision"]:
-        raise ValueError(f"idioma desconocido: {idioma!r}")
+    _exigir_idioma(idioma, datos["revision"])
     return _copia(datos["revision"][idioma])
 
 
@@ -87,3 +88,11 @@ def _signos_de(tipo, datos):
 def _posicion_de(id_signo, tipo, datos):
     """La posición (0 a 11) de un signo entre los de su tipo, o None si no hay ninguno con ese id."""
     return next((k for k, s in enumerate(_signos_de(tipo, datos)) if s["id"] == id_signo), None)
+
+
+def _exigir_posicion(id_signo, tipo, datos):
+    """Como _posicion_de(), pero un id que no es de ese tipo lanza ValueError."""
+    posicion = _posicion_de(id_signo, tipo, datos)
+    if posicion is None:
+        raise ValueError(f"{'animal' if tipo == 'chino' else 'signo occidental'} desconocido: {id_signo!r}")
+    return posicion

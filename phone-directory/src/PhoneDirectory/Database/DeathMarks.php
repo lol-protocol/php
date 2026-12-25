@@ -46,11 +46,7 @@ trait DeathMarks
      */
     public function clearDeceased(int $id): bool
     {
-        $this->requireOwner('take back a death');
-
-        $this->validateEntityId($id);
-
-        return $this->updateColumns($id, ['deceased_year' => null, 'deceased_evidence' => null]);
+        return $this->clearMark($id, 'take back a death', ['deceased_year', 'deceased_evidence']);
     }
 
     /**
@@ -61,11 +57,7 @@ trait DeathMarks
      */
     public function getDeceasedEvidence(int $id): ?string
     {
-        $this->requireOwner('read the evidence of a death');
-
-        $row = $this->findOneById($id);
-
-        return $row === null ? null : RowValues::nullableString($row, 'deceased_evidence');
+        return $this->evidenceOf($id, 'read the evidence of a death', 'deceased_evidence');
     }
 
     /**

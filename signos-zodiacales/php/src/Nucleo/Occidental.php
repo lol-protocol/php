@@ -6,7 +6,6 @@ namespace SignosZodiacales\Nucleo;
 
 use DateTimeInterface;
 use InvalidArgumentException;
-use LogicException;
 use SignosZodiacales\Zodiaco;
 
 /** El signo occidental de una fecha (tropical o sideral), las cúspides y los decanatos. Uso interno: la API es Zodiaco. */
@@ -19,14 +18,9 @@ final class Occidental
      */
     public static function signoOccidental(DateTimeInterface $fecha, string $sistema = 'tropical'): array
     {
-        self::sistemaValido($sistema);
-        $clave = Calendario::mesDia($fecha);
-        foreach (Datos::cargarDatos()['signos'] as $signo) {
-            if ($signo['tipo'] === 'occidental' && Calendario::enRango($clave, $signo[$sistema]['desde'], $signo[$sistema]['hasta'])) {
-                return $signo;
-            }
-        }
-        throw new LogicException(sprintf('ningún signo %s cubre el %02d/%02d', $sistema, $clave[1], $clave[0]));
+        Validacion::exigirUnoDe('sistema', $sistema, Zodiaco::SISTEMAS);
+        $rangos = array_map(fn (array $s): array => [$s[$sistema]['desde'], $s[$sistema]['hasta'], $s], Signos::occidentales());
+        return Calendario::elQueCubre(Calendario::mesDia($fecha), $rangos, "ningún signo $sistema");
     }
 
     /**
@@ -70,7 +64,7 @@ final class Occidental
         $signo = self::signoOccidental($fecha, $sistema);
         $numero = Tramos::tramoQueContiene($fecha, Tramos::tramosDelSigno($signo, $sistema, Tramos::largosDeDecanatos(...))) + 1;
         $occidentales = Signos::occidentales();
-        $indice = (int) Signos::posicion('occidental', $signo['id']);
+        $indice = Signos::exigirPosicion('occidental', $signo['id']);
         return [
             'signo' => $signo,
             'numero' => $numero,
@@ -82,10 +76,7 @@ final class Occidental
     /** @return list<string> Los astros regentes de los tres decanatos de un signo, en el orden caldeo. */
     public static function regentesDeDecanatos(string $idSigno): array
     {
-        $indice = Signos::posicion('occidental', $idSigno);
-        if ($indice === null) {
-            throw new InvalidArgumentException("signo occidental desconocido: '$idSigno'");
-        }
+        $indice = Signos::exigirPosicion('occidental', $idSigno);
         return array_map(fn (int $n): string => Zodiaco::ORDEN_CALDEO[($indice * 3 + $n) % 7], [0, 1, 2]);
     }
 
@@ -97,14 +88,7 @@ final class Occidental
      */
     public static function tramosDeDecanatos(array $signo, string $sistema = 'tropical', ?int $anio = null): array
     {
-        self::sistemaValido($sistema);
+        Validacion::exigirUnoDe('sistema', $sistema, Zodiaco::SISTEMAS);
         return Tramos::tramosDelSigno($signo, $sistema, Tramos::largosDeDecanatos(...));
-    }
-
-    private static function sistemaValido(string $sistema): void
-    {
-        if (!in_array($sistema, Zodiaco::SISTEMAS, true)) {
-            throw new InvalidArgumentException('sistema debe ser uno de ' . implode(', ', Zodiaco::SISTEMAS) . ", no '$sistema'");
-        }
     }
 }

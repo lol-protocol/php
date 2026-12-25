@@ -45,7 +45,7 @@ legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
 .fila { display: flex; flex-wrap: wrap; gap: 12px; }
 label { display: flex; flex-direction: column; gap: 2px; font-size: .9rem; color: var(--texto-suave); }
 input, select, button { font: inherit; color: var(--texto); background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: 6px 10px; min-height: 40px; }
-input[type="number"], input.decimal { width: 6.5rem; }
+input[type="text"] { width: 6.5rem; }
 button { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); cursor: pointer; padding: 6px 18px; }
 :is(input, select, button):focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
 .ayuda { color: var(--texto-suave); font-size: .9rem; margin: 4px 0 0; }
