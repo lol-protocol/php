@@ -1,5 +1,6 @@
 """Los datos reales de esperanza de vida: edades, calidad, fuentes y décadas."""
 from .apoyo import *  # noqa: F401,F403
+from .apoyo_esperanza import FilasDeEsperanza
 
 
 class EsperanzaDeVidaRealTest(FilasDeEsperanza, unittest.TestCase):

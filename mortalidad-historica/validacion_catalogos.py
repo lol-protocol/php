@@ -1,9 +1,7 @@
 """Validación de los catálogos: países, causas y hitos del registro civil."""
-from comun import (
-    CONFIANZAS, GRUPOS_CAUSA, HERENCIAS, IDIOMAS, INICIOS, RE_CIE10, RE_MONDO, RE_OMIM, RE_PAIS, REGIONES,
-)
+from comun import CONFIANZAS, GRUPOS_CAUSA, HERENCIAS, IDIOMAS, INICIOS, REGIONES
 from textos import escritura_coherente
-from validacion_base import recorrer_filas, leer_tabla
+from validacion_base import RE_CIE10, RE_MONDO, RE_OMIM, RE_PAIS, recorrer_filas, leer_tabla
 from validacion_campos import anio_valido, anios_de_fila, estado_y_fuente, ids_unicos, nombres_es_en, sin_repetir, uno_de
 
 
