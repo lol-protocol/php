@@ -31,6 +31,8 @@ class HealthCheck
         }
 
         header('Content-Type: application/json');
+        // A cached "ok" would hide a site that is down (Apache's mod_expires would keep it a month).
+        header('Cache-Control: no-store');
         echo json_encode([
             'status' => 'ok',
             'timestamp' => time(),

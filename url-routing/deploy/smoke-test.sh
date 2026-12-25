@@ -279,6 +279,7 @@ echo "== Paso 6: comprobar que quedó bien (genealogía)"
 H=$GENEALOGIA
 reiniciar_limitador
 contiene "/health responde ok" '"status":"ok"' "$(cuerpo "$H" "$HTTP/health")"
+contiene "/health no se guarda (Cache-Control: no-store)" 'cache-control: no-store' "$(cabeceras "$H" "$HTTP/health")"
 ok "/ responde 200" 200 "$(codigo "$H" "$HTTP/")"
 ok "/ready: la base responde y las migraciones están aplicadas" 200 "$(codigo "$H" "$HTTP/ready")"
 contiene "/ready dice qué comprobó" '"migrations":"applied"' "$(cuerpo "$H" "$HTTP/ready")"
