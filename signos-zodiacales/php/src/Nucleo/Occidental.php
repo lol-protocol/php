@@ -6,7 +6,6 @@ namespace SignosZodiacales\Nucleo;
 
 use DateTimeInterface;
 use InvalidArgumentException;
-use LogicException;
 use SignosZodiacales\Zodiaco;
 
 /** El signo occidental de una fecha (tropical o sideral), las cúspides y los decanatos. Uso interno: la API es Zodiaco. */
@@ -20,13 +19,8 @@ final class Occidental
     public static function signoOccidental(DateTimeInterface $fecha, string $sistema = 'tropical'): array
     {
         Validacion::exigirUnoDe('sistema', $sistema, Zodiaco::SISTEMAS);
-        $clave = Calendario::mesDia($fecha);
-        foreach (Signos::occidentales() as $signo) {
-            if (Calendario::enRango($clave, $signo[$sistema]['desde'], $signo[$sistema]['hasta'])) {
-                return $signo;
-            }
-        }
-        throw new LogicException(sprintf('ningún signo %s cubre el %02d/%02d', $sistema, $clave[1], $clave[0]));
+        $rangos = array_map(fn (array $s): array => [$s[$sistema]['desde'], $s[$sistema]['hasta'], $s], Signos::occidentales());
+        return Calendario::elQueCubre(Calendario::mesDia($fecha), $rangos, "ningún signo $sistema");
     }
 
     /**

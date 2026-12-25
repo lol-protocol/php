@@ -34,6 +34,15 @@ def _en_rango(mes_dia, desde, hasta):
     return mes_dia >= desde or mes_dia <= hasta
 
 
+def _el_que_cubre(mes_dia, candidatos, ninguno):
+    """El valor del primero de los `candidatos` (desde, hasta, valor) cuyo rango contiene (mes, día); `ninguno` encabeza el error."""
+    for desde, hasta, valor in candidatos:
+        if _en_rango(mes_dia, desde, hasta):
+            return valor
+    mes, dia = mes_dia
+    raise LookupError(f"{ninguno} cubre el {dia:02d}/{mes:02d}")
+
+
 def _dia_del_anio(mes_dia):
     """El día 1–365 de un [mes, día] en un año sin 29 de febrero (el 29/02 cuenta como el 28/02)."""
     mes, dia = mes_dia

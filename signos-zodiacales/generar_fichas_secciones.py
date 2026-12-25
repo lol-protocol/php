@@ -21,7 +21,7 @@ def seccion_de_espiritus(codigo):
     tramos = [_fechas(*tramo) for s in zodiaco._signos_de("occidental", zodiaco.cargar_datos())
               for tramo in zodiaco.tramos_de_espiritus(s["id"])]
     angeles = [
-        (n, a["nombre"], t[f"coro_{zodiaco.CHOROS[(n - 1) // 8]}"], tramos[n - 1], zodiaco.cualidades_de("angel", n, codigo))
+        (n, a["nombre"], t[f"coro_{zodiaco._coro_de(n)}"], tramos[n - 1], zodiaco.cualidades_de("angel", n, codigo))
         for a in esp["angeles"] for n in [a["numero"]]
     ]
     demonios = [

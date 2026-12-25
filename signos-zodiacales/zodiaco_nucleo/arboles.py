@@ -1,5 +1,5 @@
 """Los árboles: el calendario celta, el horóscopo de los árboles y los rasgos de los 27 nakshatras."""
-from .calendario import _en_rango
+from .calendario import _el_que_cubre
 from .datos import _copia, cargar_arboles
 from .frases import _frase_de, _glosarios
 from .validacion import _exigir_fecha, _exigir_uno_de
@@ -24,10 +24,8 @@ def arbol_celta(fecha):
     celta = cargar_arboles()["calendario_celta"]
     if list(clave) == celta["dia_sin_arbol"]:
         return None
-    for mes in celta["meses"]:
-        if _en_rango(clave, mes["desde"], mes["hasta"]):
-            return _copia({"mes": mes, "arbol": _arbol(mes["arbol"])})
-    raise LookupError(f"ningún mes celta cubre el {fecha.day:02d}/{fecha.month:02d}")
+    mes = _el_que_cubre(clave, ((m["desde"], m["hasta"], m) for m in celta["meses"]), "ningún mes celta")
+    return _copia({"mes": mes, "arbol": _arbol(mes["arbol"])})
 
 
 def arbol_de_fecha(fecha):
@@ -37,12 +35,9 @@ def arbol_de_fecha(fecha):
     contiene a `fecha` (un árbol tiene uno, dos o tres) y las claves de sus rasgos. Cubre todos los días del año.
     """
     _exigir_fecha(fecha)
-    clave = (fecha.month, fecha.day)
-    for entrada in cargar_arboles()["horoscopo"]:
-        for desde, hasta in entrada["tramos"]:
-            if _en_rango(clave, desde, hasta):
-                return _copia({"arbol": _arbol(entrada["arbol"]), "tramo": [desde, hasta], "rasgos": entrada["rasgos"]})
-    raise LookupError(f"ningún árbol cubre el {fecha.day:02d}/{fecha.month:02d}")
+    tramos = ((*tramo, (entrada, tramo)) for entrada in cargar_arboles()["horoscopo"] for tramo in entrada["tramos"])
+    entrada, tramo = _el_que_cubre((fecha.month, fecha.day), tramos, "ningún árbol")
+    return _copia({"arbol": _arbol(entrada["arbol"]), "tramo": tramo, "rasgos": entrada["rasgos"]})
 
 
 def rasgos_de(sistema, clave, idioma):

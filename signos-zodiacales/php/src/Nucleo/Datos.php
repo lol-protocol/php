@@ -12,7 +12,7 @@ final class Datos
     /** @var array<string, array<string, mixed>> Lo ya leído, por nombre de archivo. */
     private static array $leidos = [];
 
-    /** @var array<int, string>|null */
+    /** @var non-empty-array<int, string>|null */
     private static ?array $anioNuevo = null;
 
     /** @return array<string, mixed> Lee datos/signos.json una sola vez. */
@@ -39,14 +39,18 @@ final class Datos
         return self::leerJson('numerologia');
     }
 
-    /** @return array<int, string> {año: fecha ISO del Año Nuevo lunar}, de 1900 a 2099. */
+    /** @return non-empty-array<int, string> {año: fecha ISO del Año Nuevo lunar}, de 1900 a 2099. */
     public static function fechasAnioNuevo(): array
     {
         if (self::$anioNuevo === null) {
-            self::$anioNuevo = [];
+            $fechas = [];
             foreach (self::leerJson('anio-nuevo-lunar')['fechas'] as $anio => $fecha) {
-                self::$anioNuevo[(int) $anio] = $fecha;
+                $fechas[(int) $anio] = $fecha;
             }
+            if ($fechas === []) {
+                throw new RuntimeException('datos/anio-nuevo-lunar.json no trae ninguna fecha');
+            }
+            self::$anioNuevo = $fechas;
         }
         return self::$anioNuevo;
     }

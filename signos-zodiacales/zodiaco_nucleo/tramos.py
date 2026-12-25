@@ -1,5 +1,5 @@
 """Los tramos en que se parte un signo: los tres decanatos y los seis de los ángeles y demonios."""
-from .calendario import _dia_del_anio, _en_rango, _mes_dia
+from .calendario import _dia_del_anio, _el_que_cubre, _mes_dia
 from .datos import _copia, _exigir_posicion, _signos_de, cargar_datos
 from .occidental import SISTEMAS, _signo_occidental
 from .validacion import _exigir_uno_de
@@ -23,7 +23,7 @@ def _tramos_del_signo(signo, sistema, largos):
 def _tramo_que_contiene(fecha, tramos):
     """La posición (desde 0) del tramo que contiene el día de `fecha`; el 29/02 cuenta como el 28/02."""
     clave = tuple(_mes_dia(_dia_del_anio((fecha.month, fecha.day))))
-    return next(k for k, (desde, hasta) in enumerate(tramos) if _en_rango(clave, desde, hasta))
+    return _el_que_cubre(clave, ((*tramo, k) for k, tramo in enumerate(tramos)), "ningún tramo del signo")
 
 
 def _largos_de_decanatos(dias):

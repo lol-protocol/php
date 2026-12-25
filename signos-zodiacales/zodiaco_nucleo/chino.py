@@ -17,7 +17,10 @@ def animal_chino_de_fecha(fecha, datos=None):
     datetime con huso horario se pasa a esa hora antes de comparar (las 20:00 UTC del 16/02/2026
     ya son el 17/02 en China, Caballo). Una fecha o un datetime sin huso se toma tal cual.
     """
-    dia = _dia_de(fecha, HORA_DE_CHINA)
+    try:
+        dia = _dia_de(fecha, HORA_DE_CHINA)
+    except OverflowError:  # al pasar a la hora de China se sale del calendario (año 1 o 9999): tampoco está en la tabla
+        dia = _dia_de(fecha)
     tabla = _fechas_anio_nuevo()
     if dia.year not in tabla:
         raise ValueError(f"solo hay fechas del Año Nuevo lunar de {min(tabla)} a {max(tabla)}, no de {dia.year}")

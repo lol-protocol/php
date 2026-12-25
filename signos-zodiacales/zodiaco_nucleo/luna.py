@@ -23,6 +23,12 @@ _TERMINOS_LUNARES = (
 )
 
 
+def _modulo_360(grados):
+    """Los grados llevados a [0, 360). Con un negativo diminuto, el % da 360.0 justo por redondeo: es 0."""
+    resto = grados % 360.0
+    return 0.0 if resto >= 360.0 else resto
+
+
 def _dia_juliano(instante):
     if not isinstance(instante, datetime.date):
         raise TypeError(f"instante debe ser datetime.date o datetime.datetime, no {type(instante).__name__}")
@@ -51,7 +57,7 @@ def longitud_de_la_luna(instante):
     a1 = math.radians(119.75 + 131.849 * t)
     a2 = math.radians(53.09 + 479264.290 * t)
     suma += 3958 * math.sin(a1) + 1962 * math.sin(math.radians(media) - f) + 318 * math.sin(a2)
-    return (media + suma / 1e6) % 360.0
+    return _modulo_360(media + suma / 1e6)
 
 
 def nakshatra_de_instante(instante):
@@ -62,5 +68,5 @@ def nakshatra_de_instante(instante):
     del siguiente. Para una persona, hace falta el instante del nacimiento (con su huso horario).
     """
     jd = _dia_juliano(instante)
-    sideral = (longitud_de_la_luna(instante) - (_AYANAMSA_J2000 + (jd - 2451545.0) / 365.25 * _AYANAMSA_POR_ANIO)) % 360.0
+    sideral = _modulo_360(longitud_de_la_luna(instante) - (_AYANAMSA_J2000 + (jd - 2451545.0) / 365.25 * _AYANAMSA_POR_ANIO))
     return _copia({"nakshatra": cargar_arboles()["nakshatras"][int(sideral // (360 / 27))], "longitud_sideral": sideral})
