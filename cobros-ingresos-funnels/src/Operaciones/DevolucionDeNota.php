@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Operaciones;
 
+use App\Repositories\Clientes\ClienteRepository;
 use App\Dominio\FechaDeDevolucion;
 use App\Nucleo\Database;
 use App\Repositories\Auditoria\AuditoriaRepository;
@@ -29,6 +30,9 @@ final class DevolucionDeNota
             if ($nota === null) {
                 return 'La nota de crédito ya no existe.';
             }
+            // Con el cliente bloqueado se vuelve a leer: el nombre que va a la auditoria es el de ahora (porIdConCandado()).
+            (new ClienteRepository())->porIdConCandado((int) $nota['cliente_id']);
+            $nota = $repo->porId($id) ?? $nota;
             if ($nota['fecha_devolucion'] !== null) {
                 return null;   // un doble clic, o un formulario viejo: no se registra ni se audita otra vez
             }

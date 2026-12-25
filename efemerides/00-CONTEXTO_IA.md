@@ -15,8 +15,8 @@ Posiciones del Sol, la Luna y los planetas (Mercurio a Neptuno) en una fecha, co
 
 ## Arquitectura
 
-- `datos/estatico/`: `modelo.json` (los elementos orbitales), `referencia-horizons.json`, `referencia-sucesos.json` y `referencia-salidas.json`.
-- `datos/generado/`: `modelo.js` y `vectores.json`, generados con `herramientas/generar.js`. No se editan a mano.
+- `datos/estatico/`: `modelo.json` (los elementos orbitales), `adopcion-gregoriano.json`, `referencia-horizons.json`, `referencia-sucesos.json` y `referencia-salidas.json`.
+- `datos/generado/`: `modelo.js`, `adopcion.js` y `vectores.json`, generados con `herramientas/generar.js`. No se editan a mano.
 - `js/nucleo/`: el cálculo (calendarios, tiempo, planetas, Luna, zodiaco, estilo antiguo, movimiento, lunas cercanas, estaciones, ángulos, salida y puesta del Sol). `js/efemerides.js` es la fachada.
 - `js/pagina/`, `js/pagina.js`, `js/interfaz.js`, `js/interfaz/`, `css/pagina.css`: la página.
 - Los nombres en 30 idiomas se cargan de `../astros-3d/` (`datos/generado/nombres.js` y `js/nucleo/nombres.js`); no se copian aquí.

@@ -41,6 +41,8 @@ class SpecificationManager {
             console.error(`Error loading ${name}:`, error);
             this.specifications.set(name, []);
         }
+        // What was asked before the rows arrived ("not found") must not stay as the answer.
+        this.cache.clear();
     }
 
     _buildIndex(name, data) {

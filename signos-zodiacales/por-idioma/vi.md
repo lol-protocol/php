@@ -462,7 +462,7 @@ Trong chiêm tinh Vệ Đà, mỗi một trong 27 cung trăng (nakshatra) có m�
 
 | # | Nakshatra | Cây | Tên khoa học | Đặc điểm |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | Sự nhanh nhẹn, sự chủ động, sự chữa lành |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | Sự nhanh nhẹn, sự chủ động, sự chữa lành |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | Sức bền, niềm đam mê, sự biến đổi |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | Sự sắc sảo, lửa, sự thanh khiết |
 | 4 | Rohini | Jamun | *Syzygium cumini* | Vẻ đẹp, sự sinh sôi, sự dồi dào |
@@ -474,7 +474,7 @@ Trong chiêm tinh Vệ Đà, mỗi một trong 27 cung trăng (nakshatra) có m�
 | 10 | Magha | Baniano | *Ficus benghalensis* | Dòng dõi, uy quyền, sự cao quý |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Niềm vui thú, sự sáng tạo, sự nghỉ ngơi |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Tình bạn, lòng hào phóng, sự hỗ trợ |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | Sự khéo léo, sự thông minh, sự chữa lành |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Sự khéo léo, sự thông minh, sự chữa lành |
 | 14 | Chitra | Bel | *Aegle marmelos* | Vẻ đẹp, sự sáng tạo, sự rực rỡ |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Sự độc lập, sự linh hoạt, thương mại |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Sự quyết tâm, tham vọng, sự bền bỉ |

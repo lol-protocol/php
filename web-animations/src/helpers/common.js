@@ -1,7 +1,8 @@
 // Utilidades Compartidas
 // GENERADO por bin/build-common.js a partir de src/helpers/common/*.js — no editar a mano.
 
-// Alternadores de pausa/reanudación: AnimationToggle, la base. Sus tres variantes (toggle-variants.js) comparten el mismo botón y el mismo estado isAnimating; lo que
+// Alternadores de pausa/reanudación: AnimationToggle, la base. Sus tres variantes (sequence-toggle.js y
+// toggle-variants.js) comparten el mismo botón y el mismo estado isAnimating; lo que
 // cambia es qué más hay que detener o arrancar además del CSS.
 
 class AnimationToggle {
@@ -57,9 +58,8 @@ class AnimationToggle {
     }
 }
 
-// Variantes de AnimationToggle: secuencias repetidas, emisores de partículas y ciclos de AnimationManager.
+// SequenceToggle: un callback que se repite cada tanto, y que en pausa recuerda cuánto faltaba.
 
-// Sequence-based toggle for repeated callbacks
 class SequenceToggle extends AnimationToggle {
     constructor(callback, delay = 4000) {
         super();
@@ -105,6 +105,8 @@ class SequenceToggle extends AnimationToggle {
         if (this.isAnimating) this._schedule(this.delay);
     }
 }
+
+// Variantes de AnimationToggle (la de secuencias está en sequence-toggle.js): emisores de partículas y ciclos de AnimationManager.
 
 // Particle emitter for spawning/destroying elements on interval
 class ParticleEmitterToggle extends AnimationToggle {

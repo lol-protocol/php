@@ -9,7 +9,7 @@ require_valid domain "$DOMAIN" "El dominio (argumento 1)"
 # La carpeta de la landing del dominio (la misma de 03 y 05): cada pagina queda en una subcarpeta.
 SITE_PATH="$WWW_DIR/landing-page/$DOMAIN"
 
-print_header "05_B" "Paginas de astros para $DOMAIN"
+print_header "05_B" "Paginas de astros y animaciones para $DOMAIN"
 
 if [ ! -d "$SITE_PATH" ]; then
     echo "ERROR: no existe $SITE_PATH"
@@ -33,9 +33,10 @@ preparar() {   # preparar <proyecto> <ruta>...
     (cd "$REPO_DIR/$proyecto" && cp -r --parents "$@" "$STAGING/$proyecto/")
 }
 preparar astros-3d index.html css js datos/generado   # todo lo generado lo usa la pagina
-preparar efemerides index.html css js datos/generado/modelo.js   # vectores.json es de las pruebas
+preparar efemerides index.html css js datos/generado/modelo.js datos/generado/adopcion.js   # vectores.json es de las pruebas
+preparar web-animations index.html src data README.md docs/guides   # el pie de la galeria enlaza estos dos
 
-for proyecto in astros-3d efemerides; do
+for proyecto in astros-3d efemerides web-animations; do
     sudo mkdir -p "$SITE_PATH/$proyecto"
     deploy_files "$STAGING/$proyecto" "$SITE_PATH/$proyecto"
 done
@@ -44,3 +45,4 @@ echo ""
 echo "✓ Paginas publicadas (Nginx no necesita recargarse):"
 echo "  https://$DOMAIN/astros-3d/"
 echo "  https://$DOMAIN/efemerides/"
+echo "  https://$DOMAIN/web-animations/"

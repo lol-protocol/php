@@ -39,3 +39,18 @@
 - 🧩 Módulos nuevos: `generador/persona-vestida.js`, `generador/comprobaciones.js`, `nucleo/tablas.js` y `bin/listados.js`.
 - ♻️ Una sola regla de «este año cae en esta época», un solo sorteo de color y una sola forma de leer `vestir`.
 - 🧪 `pruebas/tablas-y-opciones.test.js`. Los dibujos no cambian.
+
+## 🧩 Galería en módulos (2026-12-25)
+
+- 🧩 El script de `galeria.html` pasa a `galeria/`: `base`, `listas`, `opciones`, `figura`, `descargas`, `catalogo` e `inicio`.
+- 🐛 «Descargar PNG» fallaba siempre: pedía un lienzo de alto 0.
+- 🌐 El despliegue publica también `galeria/*.js`, y se puede correr desde cualquier carpeta.
+- 🧪 Las pruebas de las páginas leen esos scripts, comprueban su sintaxis y que el despliegue los publique.
+
+## 🗂️ Pruebas por tema (2026-12-25)
+
+- 🧪 `pruebas/` se reparte en `catalogo/`, `generador/`, `figura/`, `dibujo/` y `entrega/`; se corren con `node --test 'pruebas/**/*.test.js'`.
+
+## 👗 Segundos trajes (2026-12-25)
+
+- 👗 Atuendos: ocho más para irlandeses, neerlandeses, escandinavos y griegos, y otros ocho para polacos, ingleses, luxemburgueses y centroamericanos (`datos/catalogo/atuendos/segundos-trajes.js`): pesca, fiesta, domingo e islas. Confianza baja y sin fuente.

@@ -10,8 +10,6 @@ class GalleryModal {
     COPY_IFRAME_BTN: '.copy-iframe-btn',
   };
 
-  static FEEDBACK_MS = 2000;
-
   constructor() {
     this.opener = null; // el botón que abrió el modal: el foco vuelve a él al cerrarlo
     this.initializeEventListeners();
@@ -27,6 +25,13 @@ class GalleryModal {
         return;
       }
 
+      // El botón «Copiar iframe» está dentro del modal, fuera de las tarjetas.
+      const iframeButton = e.target.closest(GalleryModal.SELECTORS.COPY_IFRAME_BTN);
+      if (iframeButton) {
+        this.copyText(iframeButton.parentElement.querySelector('textarea').value, iframeButton);
+        return;
+      }
+
       const card = e.target.closest(GalleryModal.SELECTORS.CARD);
       if (!card) return;
 
@@ -38,36 +43,13 @@ class GalleryModal {
       }
     });
 
-    // El botón «Copiar iframe» está dentro del modal, fuera de las tarjetas.
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest(GalleryModal.SELECTORS.COPY_IFRAME_BTN);
-      if (btn) this.copyText(btn.parentElement.querySelector('textarea').value, btn);
-    });
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') this.closeModal();
-      else if (e.key === 'Tab') this.keepFocusInModal(e);
+      else if (e.key === 'Tab') {
+        const modal = document.querySelector(GalleryModal.SELECTORS.MODAL_OVERLAY);
+        if (modal) keepFocusInside(modal, e);
+      }
     });
-  }
-
-  // Con el modal abierto, Tab y Mayús+Tab dan la vuelta dentro de él en vez de salir a la página de atrás.
-  keepFocusInModal(e) {
-    const modal = document.querySelector(GalleryModal.SELECTORS.MODAL_OVERLAY);
-    if (!modal) return;
-    const focusables = [...modal.querySelectorAll('button, a[href], textarea, [tabindex]:not([tabindex="-1"])')];
-    if (focusables.length === 0) return;
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (!modal.contains(document.activeElement)) {
-      e.preventDefault();
-      first.focus();
-    } else if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
   }
 
   // Método propio para que las pruebas puedan reemplazarlo.
@@ -76,7 +58,7 @@ class GalleryModal {
   }
 
   async copyText(text, btn) {
-    this.showButtonFeedback(btn, await this.writeClipboard(text) ? '✅ Copiado!' : '❌ Error');
+    showButtonFeedback(btn, await this.writeClipboard(text) ? '✅ Copiado!' : '❌ Error');
   }
 
   // Un iframe y no el HTML suelto: cada animación necesita su propio marcado, que solo está en su página.
@@ -89,16 +71,6 @@ class GalleryModal {
     await this.copyText(this.getIframeCode(animId), btn);
   }
 
-  showButtonFeedback(btn, message) {
-    if (btn.dataset.originalText === undefined) btn.dataset.originalText = btn.textContent;
-    btn.textContent = message;
-    clearTimeout(btn.feedbackTimer);
-    btn.feedbackTimer = setTimeout(() => {
-      btn.textContent = btn.dataset.originalText;
-      delete btn.dataset.originalText;
-    }, GalleryModal.FEEDBACK_MS);
-  }
-
   showDetailsModal(animId) {
     const data = getAnimationById(animId);
     if (!data) return;
@@ -109,6 +81,7 @@ class GalleryModal {
 
     this.opener = document.activeElement;
     document.body.appendChild(modal);
+    document.body.classList.add('modal-open'); // la página de atrás no se desplaza
     setTimeout(() => modal.classList.add('active'), 10);
     modal.querySelector(GalleryModal.SELECTORS.MODAL_CLOSE).focus();
   }
@@ -118,6 +91,7 @@ class GalleryModal {
     if (modal) {
       modal.classList.remove('active');
       modal.classList.add('closing');
+      document.body.classList.remove('modal-open');
       setTimeout(() => modal.remove(), 300);
       // El foco vuelve al botón que abrió el modal (si sigue en la página).
       if (this.opener?.isConnected) this.opener.focus();

@@ -74,6 +74,8 @@ final class PruebasTerminal {
         comprobar("Chat con una opción que no conoce lo dice, con los acentos bien",
                 opcion.codigo() == 1 && opcion.errores().contains("Opción desconocida: --ia"), opcion.toString());
         Salida epub = correrChat("", "libro.epub");
+        Salida word = correrChat("", "libro.docx");
+        comprobar("Chat con un .docx también", word.codigo() == 1 && word.errores().contains("php bin/chat.php"), word.toString());
         comprobar("Chat con un .epub manda a php bin/chat.php",
                 epub.codigo() == 1 && epub.errores().contains("php bin/chat.php"), epub.toString());
         Salida carpeta = correrChat("", "datos/estaticos/ejemplos");

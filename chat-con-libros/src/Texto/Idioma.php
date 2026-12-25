@@ -230,9 +230,9 @@ final class Idioma
     // ---- preguntas y respuestas ---------------------------------------------------------------
 
     /** Qué se está preguntando si se contesta con reglas («saludo», «ayuda»…), o null (ver Intenciones). */
-    public function intencion(string $pregunta): ?string
+    public function intencion(string $pregunta, string $nombres = ''): ?string
     {
-        return Intenciones::de($this, $pregunta);
+        return Intenciones::de($this, $pregunta, $nombres);
     }
 
     /** «por-que», «quien», «donde» o «defecto» (ver Intenciones). */

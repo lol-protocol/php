@@ -42,6 +42,20 @@ final class ClienteRepository
     }
 
     /**
+     * El cliente, con su fila bloqueada hasta que termine la transaccion (de quien llama): para lo que despues escribe su
+     * nombre en la auditoria. Anonimizar la bloquea FOR UPDATE, asi que las dos operaciones se turnan: o se carga antes y
+     * la anonimizacion saca el nombre, o se lee ya anonimizado. Sin esto se cruzaban y el nombre quedaba para siempre.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function porIdConCandado(int $id): ?array
+    {
+        $this->ejecutar('SELECT id FROM clientes WHERE id = :id FOR SHARE', [':id' => $id]);
+
+        return $this->porId($id);
+    }
+
+    /**
      * Listado paginado de clientes con buscador opcional por nombre/email.
      *
      * @return Pagina

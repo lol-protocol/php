@@ -80,6 +80,14 @@ classDiagram
         +partirPorEscritura(corrida) list
         +terminos(trozo, corta) list~string~
     }
+    class EtiquetasDeLibro {
+        +metadato(linea) list?
+        +abreCapitulo(linea) bool
+    }
+    class Reordenador {
+        +porCobertura(resultados, ideas, peso) list
+        +porProximidad(resultados, ideas, peso) list
+    }
     class TextoPlano {
         +leer(texto) Libro
         +abreCapituloEnCualquierIdioma(linea) bool
@@ -91,6 +99,7 @@ classDiagram
         +unirCortos(pasajes) list~Pasaje~
     }
     class RespuestasDeReglas {
+        +intencion(pregunta, idioma) string?
         +responder(idioma, clave) string
     }
     class PreparadorDeTerminos {
@@ -198,6 +207,8 @@ classDiagram
     Libro "1" *-- "many" Pasaje
     Libro ..> Epub : si es .epub
     Libro ..> TextoPlano : si es texto
+    TextoPlano ..> EtiquetasDeLibro : título, autor, capítulos
+    Reordenador --> Indice : cobertura y proximidad
     Epub ..> XhtmlAPasajes : lee cada capítulo
     Gutenberg ..> CapitulosDeGutenberg : parte el cuerpo
     CacheDeTerminos --> CarpetaDeCopias : guarda con cuidado

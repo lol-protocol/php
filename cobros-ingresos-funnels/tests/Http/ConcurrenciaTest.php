@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use App\Dominio\ReglasDeCliente;
 use App\Nucleo\Database;
 use App\Http\EnvioUnico;
 use App\Repositories\Boletas\BoletaRepository;
@@ -53,10 +55,11 @@ final class ConcurrenciaTest extends HttpTestCase
         $db = Database::connection();
         $db->exec('DROP TRIGGER IF EXISTS prueba_pausa_en_pagos ON pagos');
         $db->exec('DROP TRIGGER IF EXISTS prueba_pausa_en_notas_credito ON notas_credito');
+        $db->exec('DROP TRIGGER IF EXISTS prueba_pausa_en_clientes ON clientes');
         $db->exec('DROP FUNCTION IF EXISTS prueba_pausa()');
     }
 
-    /** Hace que cada $evento en $tabla (pagos o notas_credito) tarde PAUSA segundos mas, dentro de su transaccion. */
+    /** Hace que cada $evento en $tabla (pagos, notas_credito o clientes) tarde PAUSA segundos mas, dentro de su transaccion. */
     private function pausarEn(string $tabla, string $evento = 'INSERT'): void
     {
         $db = Database::connection();
@@ -225,5 +228,70 @@ final class ConcurrenciaTest extends HttpTestCase
         $auditadas = Database::connection()->query("SELECT COUNT(*) FROM auditoria WHERE entidad = 'nota_credito' AND accion = 'devolver' AND entidad_id = {$notaId}");
         self::assertNotFalse($auditadas);
         self::assertSame(1, (int) $auditadas->fetchColumn(), 'el que llega segundo no registra ni audita nada');
+    }
+
+    /**
+     * Cargarle algo a un cliente mientras otra persona lo anonimiza: la carga esperaba con el cliente leido antes, y dejaba
+     * una boleta o un pago de un anonimizado y su nombre en la auditoria para siempre.
+     */
+    #[DataProvider('cargas')]
+    public function testLoQueSeCargaMientrasSeAnonimizaNoDejaElNombre(string $pantalla): void
+    {
+        $cliente = $this->clienteConBoleta(100.0);
+        $datos = (new ClienteRepository())->porId($cliente['id']);
+        self::assertNotNull($datos);
+        $this->alTerminar(static fn () => Database::connection()->exec(
+            "DELETE FROM auditoria WHERE detalle LIKE '%{$datos['nombre']}%' OR (entidad = 'cliente' AND entidad_id = {$cliente['id']})"
+        ));
+        $notaId = 0;
+        if ($pantalla === 'nota-devolver') {
+            $notaId = (new NotaCreditoRepository())->crear([
+                'boleta_id' => $cliente['boleta'], 'cliente_id' => $cliente['id'], 'monto' => 60.0, 'moneda_codigo' => 'USD',
+                'fecha' => '2020-03-01', 'motivo' => 'Prueba de concurrencia',
+            ]);
+        }
+        $query = match ($pantalla) {
+            'nota-devolver' => "page=nota-devolver&id={$notaId}",
+            default => "page={$pantalla}&cliente_id={$cliente['id']}",
+        };
+        $sesion = $this->sesionAparte($query);
+        $carga = ['query' => $query, 'cookie' => $sesion['cookie'], 'despues' => 0.3, 'datos' => [
+            'csrf_token' => self::campoOculto($sesion['cuerpo'], 'csrf_token'),
+        ] + match ($pantalla) {
+            'nota-devolver' => ['fecha_devolucion' => '2020-03-05'],
+            'boleta-nueva' => [
+                EnvioUnico::CAMPO => self::campoOculto($sesion['cuerpo'], EnvioUnico::CAMPO), 'cliente_id' => $cliente['id'],
+                'concepto' => 'Mientras se anonimiza', 'monto' => '10.00', 'fecha_emision' => '2020-01-20', 'fecha_vencimiento' => '2020-02-20',
+            ],
+            default => [
+                EnvioUnico::CAMPO => self::campoOculto($sesion['cuerpo'], EnvioUnico::CAMPO), 'cliente_id' => $cliente['id'],
+                'boleta_id' => 0, 'monto' => '10.00', 'fecha_pago' => '2020-01-20', 'metodo' => 'tarjeta',
+            ],
+        }];
+        $queryDeAnonimizar = 'page=cliente-anonimizar&id=' . $cliente['id'];
+        $otra = $this->sesionAparte($queryDeAnonimizar);
+        $anonimizacion = ['query' => $queryDeAnonimizar, 'cookie' => $otra['cookie'], 'datos' => [
+            'csrf_token' => self::campoOculto($otra['cuerpo'], 'csrf_token'), 'confirmar_email' => $datos['email'],
+        ]];
+        $this->pausarEn('clientes', 'UPDATE');   // el ultimo paso: la auditoria ya se limpio y nada se confirmo
+
+        $respuestas = $this->enParalelo([$anonimizacion, $carga]);
+
+        self::assertSame(302, $respuestas[0]['status'], 'la anonimizacion termina bien');
+        self::assertContains($respuestas[1]['status'], [200, 302], 'la carga responde sin error del servidor');
+        $conNombre = Database::connection()->query("SELECT COUNT(*) FROM auditoria WHERE detalle LIKE '%{$datos['nombre']}%'");
+        self::assertNotFalse($conNombre);
+        self::assertSame(0, (int) $conNombre->fetchColumn(), 'el nombre no queda en la auditoria');
+        if ($pantalla !== 'nota-devolver') {
+            self::assertStringContainsString(ReglasDeCliente::MENSAJE_ANONIMIZADO, html_entity_decode($respuestas[1]['cuerpo']));
+        }
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function cargas(): iterable
+    {
+        yield 'una boleta' => ['boleta-nueva'];
+        yield 'un pago' => ['pago-nuevo'];
+        yield 'una devolucion' => ['nota-devolver'];
     }
 }

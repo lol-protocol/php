@@ -462,7 +462,7 @@ Dalam astrologi Weda, masing-masing dari 27 rumah bulan (nakshatra) punya pohonn
 
 | # | Nakshatra | Pohon | Nama ilmiah | Ciri |
 | --- | --- | --- | --- | --- |
-| 1 | Ashwini | Kuchila | *Strychnos nux-vomica* | Kecepatan, inisiatif, penyembuhan |
+| 1 | Ashwini | Kuchila \* | *Strychnos nux-vomica* | Kecepatan, inisiatif, penyembuhan |
 | 2 | Bharani | Amla | *Phyllanthus emblica* | Daya tahan, gairah, transformasi |
 | 3 | Krittika | Udumbara (Gular) | *Ficus racemosa* | Ketajaman, api, kemurnian |
 | 4 | Rohini | Jamun | *Syzygium cumini* | Keindahan, kesuburan, kelimpahan |
@@ -474,7 +474,7 @@ Dalam astrologi Weda, masing-masing dari 27 rumah bulan (nakshatra) punya pohonn
 | 10 | Magha | Baniano | *Ficus benghalensis* | Garis keturunan, otoritas, kemuliaan |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Kenikmatan, kreativitas, istirahat |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Persahabatan, kedermawanan, dukungan |
-| 13 | Hasta | Jai \* | *Jasminum officinale* | Keterampilan, kecerdikan, penyembuhan |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Keterampilan, kecerdikan, penyembuhan |
 | 14 | Chitra | Bel | *Aegle marmelos* | Keindahan, penciptaan, kemilau |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Kemandirian, fleksibilitas, perdagangan |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Tekad, ambisi, ketekunan |

@@ -13,7 +13,7 @@ _aplicar=0
 # Solo lo que las páginas cargan: lo que se sube queda público. Es la misma lista de vps-setup/05_B.
 _publicar=(
 	astros-3d/index.html astros-3d/css astros-3d/js astros-3d/datos/generado
-	efemerides/index.html efemerides/css efemerides/js efemerides/datos/generado/modelo.js
+	efemerides/index.html efemerides/css efemerides/js efemerides/datos/generado/modelo.js efemerides/datos/generado/adopcion.js
 )
 
 _fallar() { echo "❌ $*" >&2; exit 1; }

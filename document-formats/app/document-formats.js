@@ -41,6 +41,12 @@ const inchesToMm = (inches) => inches * MM_PER_INCH;
 // Fixed decimals as text ("21.0"), so reports keep their trailing zeros.
 const fixed = (value, decimals = 1) => Number(value).toFixed(decimals);
 
+// A sheet's two sizes as the reports write them, from a row of the catalogs.
+const sizeInBoth = (format) => ({
+    mm: `${format.width_mm}×${format.height_mm}`,
+    inches: `${format.width_inches}"×${format.height_inches}"`
+});
+
 // Text as it is compared when searching: lower case, and Latin letters without their accents
 // ("Papel térmico" and "papel termico" are the same). Only the combining marks of Latin letters
 // are removed, so Devanagari, Thai or Arabic text keeps the marks that give it its meaning.
@@ -484,10 +490,7 @@ class FormatConverter {
             name: item.format.format_name,
             country: item.format.country,
             similarity: item.similarity,
-            dimensions: {
-                mm: `${item.format.width_mm}×${item.format.height_mm}`,
-                inches: `${item.format.width_inches}"×${item.format.height_inches}"`
-            }
+            dimensions: sizeInBoth(item.format)
         }));
     }
 
@@ -518,14 +521,8 @@ class FormatConverter {
             to: toName,
             similarity: similarity,
             rotated,
-            fromSize: {
-                mm: `${from.width_mm}×${from.height_mm}`,
-                inches: `${from.width_inches}"×${from.height_inches}"`
-            },
-            toSize: {
-                mm: `${to.width_mm}×${to.height_mm}`,
-                inches: `${to.width_inches}"×${to.height_inches}"`
-            },
+            fromSize: sizeInBoth(from),
+            toSize: sizeInBoth(to),
             differences: {
                 width: fixed(widthDiff),
                 height: fixed(heightDiff)
@@ -1373,6 +1370,8 @@ class SpecificationManager {
             console.error(`Error loading ${name}:`, error);
             this.specifications.set(name, []);
         }
+        // What was asked before the rows arrived ("not found") must not stay as the answer.
+        this.cache.clear();
     }
 
     _buildIndex(name, data) {

@@ -33,21 +33,21 @@ Todo es de la carpeta `interruptores/`.
 ## 🧹 DRY: lectura de JSON y textos del registro
 - ✅ E1 · `src/Archivos.php` · `leerJson()` (si no hay archivo, `[]`; si está roto, lanza con su nombre) y `texto()` (sin caracteres de control y con largo máximo). `Interruptores`, `Programados` y `Usuarios` leían el JSON cada uno a su manera, y el mismo `preg_replace('/[[:cntrl:]]/')` estaba en tres sitios.
 - ➕ El mensaje de un estado roto pasa de «El estado está dañado» a «El archivo de estado está dañado», como los otros dos.
-- 🧪 172 pruebas (2 nuevas), 50 del panel, PHPStan nivel 6, `generar.php --comprobar`; `marketing/` y `sistema-nuevo/` siguen igual.
+- 🧪 190 pruebas (2 nuevas), 50 del panel, PHPStan nivel 6, `generar.php --comprobar`; `marketing/` y `sistema-nuevo/` siguen igual.
 
 ## 🧩 Módulos de unas 100 líneas
 - ✅ `src/` · `Interruptores.php` (587 líneas) se reparte en traits por tema (`InterruptoresCatalogo`, `Refs`, `Estado`, `Dependencias`, `Validacion`, `Cambios`, `Registro`) y dos clases (`CargadorCatalogo`, `NormalizadorFuncion`); `Usuarios`, `Escenas`, `Programados` y `RegistroJsonl` también (`Intentos`, `AccionProgramada`, `CargadorEscenas`, `LectorJsonl`…). La API pública no cambia.
 - ✅ `src/Archivos.php` · `carpetaVar()` (la resolución de `INTERRUPTORES_VAR` estaba repetida en cinco scripts) y `ConReloj` (el reloj de `Usuarios` y `Programados`). `src/cargar-todo.php` carga todo, y `bin/`, el panel y las pruebas dejan de listar `require_once` a mano.
 - ✅ `panel/index.php` (470 líneas) queda en un arranque; el código está en `src/panel/` (contexto, sesión, acciones y una vista por sección). `bin/generar.php` pasa su Markdown a `GeneradorFunciones`.
-- ✅ `pruebas/` · `ejecutar.php` y `panel.php` cargan un archivo por tema (`pruebas/casos/`, `pruebas/panel/`). Mismas 172 y 50 pruebas.
+- ✅ `pruebas/` · `ejecutar.php` y `panel.php` cargan un archivo por tema (`pruebas/casos/`, `pruebas/panel/`). Mismas 172 y 52 pruebas.
 - ➖ Sin cambios de comportamiento: `FUNCIONES.md` sale idéntico y los cinco consumidores (sistema-nuevo, citas-pos, marketing, marcalibros app, portadas-svg) pasan con el código nuevo.
-- 🧪 172 pruebas y 50 del panel OK, `generar.php --comprobar` OK, PHPStan 2.1 nivel 6 sin errores.
+- 🧪 190 pruebas y 50 del panel OK, `generar.php --comprobar` OK, PHPStan 2.1 nivel 6 sin errores.
 
 ## 🖥️ Ayudas para los scripts de `bin/`
 - ✅ `src/Consola.php` (nuevo, 23 líneas) · `Consola::uso()` y `Consola::fallar()` reemplazan los 8 bloques `fwrite(STDERR…)` + `exit` de `bin/estado.php`, `registro.php`, `usuarios.php` y `programados.php`.
 - ✅ `bin/registro.php` · seguía resolviendo `INTERRUPTORES_VAR` a mano: ahora usa `Archivos::carpetaVar()` (se había escapado del cambio anterior).
 - ✅ `bin/estado.php` · usa `Archivos::aJson()` en vez de repetir las banderas de `json_encode`; los demás scripts importan `Archivos` en vez de escribir el nombre completo.
-- 🧪 172 pruebas y 50 del panel OK, `generar.php --comprobar` OK, PHPStan 2.1 nivel 6 sin errores.
+- 🧪 190 pruebas y 50 del panel OK, `generar.php --comprobar` OK, PHPStan 2.1 nivel 6 sin errores.
 
 ## 🔎 Revisión de errores, nombres y repetición
 - ✅ Error · `Usuarios::NOMBRE_VALIDO`, `CargadorEscenas` y la fecha de `agendar` · `$` en una expresión regular también acepta un salto de línea al final: «ana\n» valía como nombre de usuario. Ahora usan `\z`. Prueba nueva.
@@ -67,3 +67,14 @@ Todo es de la carpeta `interruptores/`.
 - **Error corregido:** `Archivos::limpiarTexto()` cortaba con `substr` en bytes. Un motivo con tildes de 80 bytes o más podía quedar partido a mitad de un carácter, y `json_encode` lo rechazaba: el cambio fallaba al escribir el registro. Ahora limpia bytes inválidos (`mb_scrub`) y corta en el límite de un carácter (`mb_strcut`). Lo usa también el mensaje de error de un cambio programado (antes `substr` a 300 bytes), que rompía `programados.json` por lo mismo.
 - `bin/generar.php` lee el catálogo con `Archivos::leerJsonExigido()`, escribe `FUNCIONES.md` con `escribirAtomico()` y respeta `INTERRUPTORES_VAR`.
 - Requisito: la extensión `mbstring` (viene con PHP). Pruebas: 184 + 50.
+
+## 🪞 Panel, fechas y motivos
+
+- **Panel:** escribía dos veces `<main>` y repetía cada aviso.
+- **Fechas:** programar para el 31 de febrero quedaba en marzo sin avisar; ahora se rechaza (`Tiempo::leer`).
+- **Botones:** al llegar al mínimo de opciones parecían disponibles y fallaban al pulsarlos; ahora salen bloqueados con su motivo (`motivoParaNoCambiar`, las mismas reglas que `cambiar()`).
+- **Menos repetición:** los formularios del panel salen de `panel/formularios.php`, y la descripción de un cambio programado, de `AccionProgramada::describir()`.
+
+## 🧪 PHP 8.5
+
+- La CI prueba también PHP 8.5, el que probablemente traiga Ubuntu 26.04. Era el pendiente 5.

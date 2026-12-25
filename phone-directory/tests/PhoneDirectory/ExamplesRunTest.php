@@ -8,6 +8,8 @@ use PHPUnit\Framework\TestCase;
 /** The examples are runnable documentation: if the API moves and one breaks, fail here. */
 class ExamplesRunTest extends TestCase
 {
+    use TemporaryFiles;
+
     public static function examples(): array
     {
         $cases = [];
@@ -21,7 +23,10 @@ class ExamplesRunTest extends TestCase
     #[DataProvider('examples')]
     public function testExampleRunsWithoutErrors(string $file): void
     {
-        $command = escapeshellarg(PHP_BINARY) . ' -d error_reporting=-1 -d display_errors=1 ' . escapeshellarg($file) . ' 2>&1';
+        // Its own temporary directory: the examples write to files with a fixed name, which two runs at once would share.
+        $directory = $this->freePath('_examples');
+        mkdir($directory);
+        $command = 'TMPDIR=' . escapeshellarg($directory) . ' ' . escapeshellarg(PHP_BINARY) . ' -d error_reporting=-1 -d display_errors=1 ' . escapeshellarg($file) . ' 2>&1';
         exec($command, $output, $exitCode);
         $text = implode("\n", $output);
 

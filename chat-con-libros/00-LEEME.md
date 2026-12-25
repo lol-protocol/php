@@ -7,7 +7,7 @@ Chat con un libro: responde **citando pasajes** (sin IA) o, con tu clave, redact
    - 🔧 En la carpeta de PHP, copia `php.ini-development` como `php.ini`.
    - ✏️ Quita el `;` del principio de estas tres líneas: `extension_dir = "ext"`, `extension=mbstring` y `extension=zip`.
    - ✅ Comprueba con `php -m`: tienen que salir `mbstring` y `zip` (la segunda es para leer EPUB).
-2. 📂 Pon tus `.txt` / `.epub` en `datos\dinamicos\mis-libros\` (esa carpeta no se sube a git).
+2. 📂 Pon tus `.txt`, `.epub` o `.docx` en `datos\dinamicos\mis-libros\` (esa carpeta no se sube a git).
 3. 💬 `php bin\chat.php datos\dinamicos\mis-libros\mi.txt`
 4. 🌐 Web: `php -S 127.0.0.1:8080 -t web` y abre http://127.0.0.1:8080
 

@@ -24,12 +24,13 @@ etiqueta.autor	author
 etiqueta.idioma	language|lang
 etiqueta.capitulo	chapter
 abreviaturas	Mr|Mrs|Ms|Messrs|Dr|St|Rev|Hon|Capt|Col|Gen|Lieut|Lt|Sgt|Prof
-intencion.saludo.inicio	hello|hi|hey|good morning|good afternoon|good evening|greetings
+intencion.saludo.inicio	hello|hi|hey|good morning|good afternoon|good evening|greetings|how are you|how are you doing
 intencion.ayuda.contiene	help|what can i ask
 intencion.autor.contiene	who wrote|who is the author|who is its author|who authored|author of the book|who wrote this book
 intencion.titulo.contiene	what is the book called|what is it called|title of the book|name of the book|what is the title
-intencion.resumen.inicio	what is it about|what is this book about|what is the book about|summary|summarize
+intencion.resumen.inicio	what is it about|what is this book about|what is the book about|summary|summarize|give me a summary|a summary
 intencion.resumen.contiene	what is the book about|what is this book about
+intencion.resumen.libro	book|novel|story|tale|work|text|plot|please|short|brief|quick|whole|entire|general|exactly|thanks
 mensaje.vacia	Write a question about the book.
 mensaje.saludo	Hello. I am the assistant for “{titulo}”, by {autor}. Ask me something about the book: I answer by quoting its passages.
 mensaje.ayuda	I answer by quoting passages from the book. Ask about a topic, a character or an object (for example, “what happens with the clock?”), or ask for “a summary”, “who wrote it” or “what is it called”. If the book does not talk about something, I will tell you.

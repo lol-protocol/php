@@ -27,6 +27,7 @@ intencion.autor.contiene
 intencion.titulo.contiene	
 intencion.resumen.inicio	
 intencion.resumen.contiene	
+intencion.resumen.libro	
 mensaje.vacia	Write a question about the book.
 mensaje.saludo	Hello. I am the assistant for “{titulo}”, by {autor}. Ask me something about the book: I answer by quoting its passages.
 mensaje.ayuda	I answer by quoting passages from the book. Ask about a topic, a character or an object. If the book does not talk about something, I will tell you.

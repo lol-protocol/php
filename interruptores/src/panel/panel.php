@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace LolProtocol\Interruptores\Panel;
 
-foreach (['Contexto', 'http', 'acceso', 'acciones', 'vista-estilos', 'vista-entrar', 'vista-boton', 'vista-funciones',
+foreach (['Contexto', 'http', 'formularios', 'acceso', 'acciones', 'vista-estilos', 'vista-entrar', 'vista-boton', 'vista-funciones',
     'vista-escenas', 'vista-programados', 'vista-historial', 'vista-pagina'] as $modulo) {
     require_once __DIR__ . "/{$modulo}.php";
 }
@@ -37,10 +37,11 @@ function procesarPost(Contexto $contexto, string $accion): never
     if ($accion === 'salir') {
         accionSalir($contexto);
     }
-    exigirPost(in_array($accion, ['cambiar', 'escena', 'deshacer', 'agendar', 'cancelar_programado'], true));
+    $deEscenas = in_array($accion, ['escena', 'deshacer', 'agendar', 'cancelar_programado'], true);
+    exigirPost($deEscenas || $accion === 'cambiar');
     match (true) {
         $accion === 'cambiar' => accionCambiar($contexto),
-        in_array($accion, ['escena', 'deshacer', 'agendar', 'cancelar_programado'], true) => accionEscenas($contexto, $accion),
+        $deEscenas => accionEscenas($contexto, $accion),
         default => volver('Acción desconocida.'),
     };
 }

@@ -14,25 +14,13 @@ use LolProtocol\Interruptores\Interruptores;
 function boton(Interruptores $interruptores, array $propios, string $ref, string $csrf, bool $puedeCambiar): string
 {
     $on = $propios[$ref];
-    $motivo = '';
-    if (!$puedeCambiar) {
-        $motivo = 'Solo lectura: tu rol no cambia interruptores.';
-    } elseif (!$on) {
-        $faltan = $interruptores->faltanParaEncender($ref);
-        $motivo = $faltan !== [] ? 'Necesita encendido: ' . implode(', ', $faltan) : '';
-    } elseif ($on) {
-        $dep = $interruptores->dependientesActivos($ref);
-        $motivo = $dep !== [] ? 'Otras la necesitan: ' . implode(', ', $dep) : '';
-    }
+    $motivo = $puedeCambiar
+        ? (string) $interruptores->motivoParaNoCambiar($ref, !$on)
+        : 'Solo lectura: tu rol no cambia interruptores.';
 
-    $html = '<form class="boton" method="post" action="index.php">';
-    $html .= '<input type="hidden" name="accion" value="cambiar">';
-    $html .= '<input type="hidden" name="csrf" value="' . escapar($csrf) . '">';
-    $html .= '<input type="hidden" name="ref" value="' . escapar($ref) . '">';
-    $html .= '<input type="hidden" name="valor" value="' . ($on ? '0' : '1') . '">';
-    $html .= '<button type="submit" class="sw' . ($on ? ' on' : '') . '"' . ($motivo !== '' ? ' disabled' : '')
+    $boton = '<button type="submit" class="sw' . ($on ? ' on' : '') . '"' . ($motivo !== '' ? ' disabled' : '')
         . ' title="' . escapar($motivo) . '">' . ($on ? 'Encendido' : 'Apagado') . '</button>';
-    $html .= '</form>';
+    $html = formulario('cambiar', $csrf, ['ref' => $ref, 'valor' => $on ? '0' : '1'], $boton);
     if ($motivo !== '' && $puedeCambiar) {
         $html .= '<div class="dep">' . escapar($motivo) . '</div>';
     }

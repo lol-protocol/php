@@ -6,7 +6,7 @@ Carpeta `signos-zodiacales/` del monorepo `lol-protocol/php`. Versión de los da
 Datos y consultas sobre los 12 signos occidentales y los 12 animales chinos en 30 idiomas, con ilustraciones SVG, y extras de cultura popular (72 ángeles y 72 demonios, tres sistemas de árboles, numerología). Es referencia cultural, sin respaldo científico: las fichas lo dicen.
 
 ## Stack
-- **Python 3, solo biblioteca estándar** (probado con 3.11, 3.12 y 3.13). Playwright 1.55.0 solo para la prueba de la galería.
+- **Python 3, solo biblioteca estándar** (probado con 3.11, 3.12, 3.13 y 3.14). Playwright 1.55.0 solo para la prueba de la galería.
 - **PHP 8.1 o más**, sin Composer, con la extensión `mbstring` (obligatoria) e `intl` (opcional, para quitar acentos).
 - Sin base de datos, sin servidor y sin secretos.
 
@@ -22,7 +22,7 @@ Datos y consultas sobre los 12 signos occidentales y los 12 animales chinos en 3
 - **Tramos** (decanatos y los 72): un año de 365 días; el 29/02 cuenta con el 28/02.
 - **Legiones** de los demonios: las cifras de Wikipedia, aunque las ediciones de la *Goetia* y de Weyer no coinciden.
 - **Revisión nativa de los idiomas: no habrá.** Los 30 siguen en `sin_revisar` y las fichas lo avisan. Los paquetes de `revision/` se conservan como referencia.
-- **Árboles:** el horóscopo y los nakshatras no se pudieron contrastar con una fuente; los 11 nakshatras dudosos llevan `"variable": true`.
+- **Árboles:** el horóscopo y los nakshatras se contrastaron con dos listas cada uno (README, «Los árboles»); los 12 nakshatras en que las fuentes no coinciden llevan `"variable": true`.
 - Una ficha no puede decir dos veces la misma palabra en un idioma (lo comprueba el validador).
 - Nada de código sin uso se borra: se marca `@deprecated`.
 

@@ -22,6 +22,19 @@ def _errores_de_estructura(donde, datos, tipos):
             for clave, tipo in tipos.items() if not isinstance(datos[clave], tipo)]
 
 
+def _errores_de_campos(donde, entrada, obligatorios, opcionales=()):
+    """Los campos que le faltan o le sobran a una entrada: uno mal escrito falla aquí en vez de quedar sin efecto."""
+    mal = (set(obligatorios) - set(entrada)) | (set(entrada) - set(obligatorios) - set(opcionales))
+    return [f"{donde}: faltan o sobran los campos {sorted(mal)}"] if mal else []
+
+
+def _errores_de_ids(donde, entradas, patron=r"[a-z_]+"):
+    """Problemas de los ids de una lista: cada uno con la forma de `patron` y ninguno repetido."""
+    ids = [str(e.get("id")) if "id" in e else "" for e in entradas]
+    errores = [f"{donde}: id no válido {i!r} (son minúsculas)" for i in ids if not re.fullmatch(patron, i)]
+    return errores + [f"{donde}: ids repetidos {sorted({i for i in ids if ids.count(i) > 1})}"] * (len(set(ids)) != len(ids))
+
+
 def _dias_del_anio(anio):
     """Los días (datetime.date) de un año, del 1 de enero al 31 de diciembre."""
     inicio = datetime.date(anio, 1, 1)

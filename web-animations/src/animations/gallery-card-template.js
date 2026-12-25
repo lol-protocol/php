@@ -1,9 +1,14 @@
 // La tarjeta de una animación en la galería (la usa gallery-controller.js).
+// La lista de técnicas como etiquetas, en la tarjeta y en el modal.
+function techniqueTags(techniques, className) {
+    return techniques.map(t => `<span class="${className}">${t}</span>`).join('');
+}
+
 function createCard(anim) {
     const card = document.createElement('div');
     card.className = 'card';
     card.dataset.animId = anim.id;
-    const techniques = anim.techniques.map(t => `<span class="technique-chip">${t}</span>`).join('');
+    const techniques = techniqueTags(anim.techniques, 'technique-chip');
 
     card.innerHTML = `
         <div class="card-header"><div class="card-letter">${anim.id.toUpperCase()}</div></div>
