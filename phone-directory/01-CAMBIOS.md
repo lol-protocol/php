@@ -256,3 +256,6 @@ Los cinco que estaban anotados en `02-PENDIENTES.md`, arreglados igual en PHP, P
 - 🔒 La regla de los parientes de un fallecido ya no distingue mayúsculas ni tildes: `CALLE LUNA 3` y `Calle Luna 3` son la misma dirección. Antes, en SQLite y PostgreSQL, el fallecido se mostraba aunque alguien quizá vivo figurara ahí.
 - 🏢 Guardar o editar una empresa sin nombre o sin calle lanza `InvalidArgumentException`; en un lote no se guarda ninguna. Una fila así de antes se sigue leyendo.
 - 🧪 phpunit 909 → 914 OK con SQLite.
+
+## 🧽 Pasada del 25-dic-2026
+- ✅ C7 · `00-CONTEXTO_IA.md` · quita la cantidad de pruebas: quedaba vieja con cada prueba nueva.

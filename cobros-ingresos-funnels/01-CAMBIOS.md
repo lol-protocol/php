@@ -459,3 +459,9 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 	- `Validacion` (77) se queda con `faltanCampos()`, `errorDeCamposYMonto()`, `idDesdeTexto()`, `ID_MAXIMO` y `mensajeDeConflicto()`, que juntan las demás.
 - Los llamadores (reglas de boleta, pago y cliente, `FiltroDePeriodo`, `MonedaRepository`, las vistas de alta y la función de montos de la vista) apuntan a la clase nueva. Las 18 pruebas de `ValidacionTest` pasaron tal cual a un archivo por clase.
 - El comentario de los largos máximos estaba suelto sobre `ID_MAXIMO`, lejos de sus constantes: ahora va junto a los `MAX_*`.
+
+## Formularios de cliente como los demás (25-dic-2026)
+- 🎨 «Anonimizar cliente» y «Corregir rango de edad» no tenían la clase de los formularios: campos y botón salían sin estilo. Usan
+  `form-alta`, `_error.php` y `.boton-peligro` (el rojo estaba copiado en dos vistas).
+- 📝 `.env.ejemplo`: si se usa `DATABASE_URL` hay que comentar las `DB_*`, que le ganan y venían con marcadores sin completar.
+
