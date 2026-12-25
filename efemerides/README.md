@@ -37,14 +37,14 @@ efemerides/
 ├── php/pruebas/                 las pruebas del port: ejecutar.php, ayudas.php y casos/
 ├── despliegue/                  desplegar-vps.sh: publica esta página y astros-3d/ por SSH (simula sin --aplicar)
 ├── herramientas/                generar.js (con generar/), horizontes.py, sucesos-horizons.py,
-│                                salidas-horizons.py y tablas-jpl.py
+│                                salidas-horizons.py (con consulta_horizons.py) y tablas-jpl.py
 └── pruebas/                     js/ (node --test), navegador/ (Chromium) y herramientas/ (Python)
 ```
 
 - `js/efemerides.js` junta lo que calcula cada módulo de `js/nucleo/`; `php/src/Efemerides.php` es su port, con una clase de `php/src/Nucleo/` por cada módulo.
 - `js/pagina.js` junta `js/pagina/`: la lógica de la página (leer, validar, calcular, redactar), sin tocar el DOM; `index.html` y `js/interfaz.js` solo pintan lo que sale de ahí. Se carga con una etiqueta `<script>` por archivo porque la página se abre desde el disco, sin servidor ni empaquetador.
 - `datos/estatico/modelo.json`: las tablas, constantes e incertidumbres que usa (la fuente de verdad); `datos/generado/modelo.js` y `datos/generado/vectores.json` se **generan** de él.
-- `herramientas/`: `horizontes.py` rehace la referencia de JPL Horizons y `tablas-jpl.py` saca las tablas del JPL (ver «Pruebas»); son un solo archivo cada uno porque se corren con `python3 -I`, que no deja importar los archivos de al lado.
+- `herramientas/`: `horizontes.py` rehace la referencia de JPL Horizons y `tablas-jpl.py` saca las tablas del JPL (ver «Pruebas»); lo que comparten los tres programas que consultan Horizons está en `consulta_horizons.py`; como se corren con `python3 -I`, cada uno añade su carpeta a `sys.path` para importarlo.
 
 ## Uso
 

@@ -12,6 +12,7 @@ datos/generado/modelo.js	Copia de modelo.json para el navegador, que abre index.
 datos/generado/vectores.json	Respuestas de JS (fechas, conversiones, posiciones con su margen de cúspide, días con y sin hora, estilo antiguo e incertidumbres) que el port a PHP tiene que repetir (las escribe herramientas/generar.js).	6985	6985	JSON			no	no		n/a	📄
 despliegue/.env.ejemplo	Plantilla de los datos del servidor para desplegar-vps.sh (se copia a .env, que no se sube).	10	10	Otro			no	no		n/a	📄
 despliegue/desplegar-vps.sh	Publica efemerides/ y astros-3d/ por SSH: sin --aplicar solo simula; respalda antes de copiar y nunca borra.	93	72	Shell	bash	65	sí	no	❌🔎💾📤✅	no	💬🔣
+herramientas/consulta_horizons.py	La consulta a JPL Horizons y la lectura de su tabla, compartida por los tres programas que bajan referencias.	32	24	Python		90	no	no		sí	🧪📏
 herramientas/generar.js	Escribe datos/generado/ desde datos/estatico/modelo.json y js/efemerides.js; con --comprobar solo verifica que estén al día (sale con 1 si no, con 2 ante un argumento desconocido).	64	44	JavaScript		100	sí	no		sí	💬🧪
 herramientas/generar/modelo-navegador.js	El texto de datos/generado/modelo.js: el modelo envuelto para cargarlo con una etiqueta script o con require.	14	11	JavaScript		65	sí	no		no	💬📏
 herramientas/generar/vectores/ayudas.js	Redondeo a 9 decimales y la comprobación de que un vector «inválido» de verdad lance.	13	8	JavaScript		90	sí	no		sí	💬🧪📏
@@ -22,9 +23,9 @@ herramientas/generar/vectores/fechas.js	Los vectores de fechas válidas e invál
 herramientas/generar/vectores/incertidumbres.js	Incertidumbre declarada por cuerpo y tramo (justo en cada límite de tramo y a ambos lados).	13	10	JavaScript		90	sí	no		sí	💬🧪📏
 herramientas/generar/vectores/index.js	Junta los vectores de cada tema en el orden con que se escribe datos/generado/vectores.json.	32	25	JavaScript		90	sí	no		sí	💬🧪📏
 herramientas/generar/vectores/posiciones.js	Los vectores de posiciones en 18 instantes y los dos zodiacos, con los números redondeados.	43	37	JavaScript		100	sí	no		sí	💬🧪
-herramientas/horizontes.py	Baja de JPL Horizons la referencia de exactitud, en TT y en UT; las fechas salen de una semilla fija.	77	60	Python		75	sí	no		no	💬
-herramientas/salidas-horizons.py	Baja de JPL Horizons la salida y la puesta del Sol en varios lugares: la referencia de js/nucleo/salida-puesta.js.	53	43	Python		75	sí	no		no	💬
-herramientas/sucesos-horizons.py	Baja de JPL Horizons las fechas de referencia de lo que js/nucleo/ busca: cambios de sentido, lunas y estaciones.	72	55	Python		75	sí	no		no	💬
+herramientas/horizontes.py	Baja de JPL Horizons la referencia de exactitud, en TT y en UT; las fechas salen de una semilla fija.	66	50	Python		75	sí	no		no	💬
+herramientas/salidas-horizons.py	Baja de JPL Horizons la salida y la puesta del Sol en varios lugares: la referencia de js/nucleo/salida-puesta.js.	48	37	Python		75	sí	no		no	💬
+herramientas/sucesos-horizons.py	Baja de JPL Horizons las fechas de referencia de lo que js/nucleo/ busca: cambios de sentido, lunas y estaciones.	67	49	Python		75	sí	no		no	💬
 herramientas/tablas-jpl.py	Saca las Tablas 1, 2a y 2b de la página del JPL y reescribe tabla1 y tabla2 de datos/estatico/modelo.json (o con --comprobar, dice si coinciden).	123	99	Python		100	sí	no		sí	💬🧪
 index.html	Página de demostración: fecha, calendario, estilo antiguo, hora y zodiaco; muestra signo, grado, aviso de cúspide y fase de cada astro, todo en el navegador y sin red. Solo pinta: la lógica está en js/pagina.js.	131	126	HTML		65	no	no		sí	🧪📏
 js/efemerides.js	La fachada del cálculo: junta en el objeto Efemerides lo que calculan los módulos de js/nucleo/.	87	58	JavaScript		100	sí	no		sí	💬🧪
@@ -83,6 +84,7 @@ php/src/Nucleo/PosicionesDeUnaFecha.php	Las posiciones de una fecha de calendari
 php/src/Nucleo/Tiempo.php	Escalas de tiempo: el año con decimales de un día juliano y ΔT (la diferencia entre el tiempo terrestre y el universal).	29	19	PHP		65	sí	no		no	💬📏
 php/src/Nucleo/Validacion.php	Las comprobaciones de entrada del núcleo: todas lanzan InvalidArgumentException con un mensaje que dice qué se esperaba.	46	36	PHP		75	sí	no		no	💬
 php/src/Nucleo/Zodiaco.php	El zodiaco: el signo de una longitud (tropical, o sideral con la ayanamsa de Lahiri), qué tan cerca está del límite de su	84	53	PHP		100	sí	no		sí	💬🧪
+pruebas/herramientas/test_consulta_horizons.py	Pruebas sin red de cómo se lee la tabla que devuelve Horizons.	28	20	Python		90	no	no		es prueba	🧪📏
 pruebas/herramientas/test_tablas_jpl.py	Pruebas de herramientas/tablas-jpl.py sin red: arma una página como la del JPL desde el propio modelo y comprueba que se lee de vuelta idéntica.	129	104	Python		65	no	no		es prueba	🧪📏
 pruebas/js/astronomia.test.js	Hechos astronómicos conocidos: equinoccios y solsticios, fases, velocidades, elongaciones y retrogradación.	83	72	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/js/ayudas-pagina.js	Lo que comparten las pruebas de la lógica de la página (js/pagina.js): una fecha de partida y cómo cambiarle campos.	11	6	JavaScript		90	sí	no		es prueba	💬🧪📏
