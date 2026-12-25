@@ -39,6 +39,11 @@ final class PruebasModulos {
         comprobar("TextoPlano numera los capítulos repetidos, como PHP",
                 repetido.pasajes().get(0).capitulo().equals("Capítulo I") && repetido.pasajes().get(1).capitulo().equals("Capítulo I · 2"));
 
+        comprobar("Lineas.unir y «Idioma: en-GB», como en PHP",
+                Lineas.unir(List.of("uno", "dos")).equals("uno dos") && Lineas.unir(List.of("他来到了上", "海。", "“好。”", "他说")).equals("他来到了上海。“好。”他说")
+                        && Lineas.unir(List.of("他说 OK", "好")).equals("他说 OK 好") && Lineas.unir(List.of()).isEmpty()
+                        && TextoPlano.leer("Idioma: en-GB\n\nxyz abc").idioma().equals("en") && TextoPlano.leer("Idioma: pt_BR\n\nxyz abc").idioma().equals("pt"));
+
         PreparadorDeTerminos preparado = PreparadorDeTerminos.preparar(libro, List.of(new Pasaje("Capítulo 1: Faro", "El barco salió del puerto.")), es, AjustesDeBusqueda.largo(false));
         comprobar("PreparadorDeTerminos da los temas y suma el título del capítulo al índice si el ajuste lo pide",
                 preparado.temas().size() <= 5 && preparado.indice().get(0).contains("faro") && !preparado.texto().get(0).contains("faro"));

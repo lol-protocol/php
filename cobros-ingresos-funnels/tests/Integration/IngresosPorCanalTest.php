@@ -9,7 +9,7 @@ use App\Repositories\Boletas\BoletaRepository;
 use App\Repositories\Clientes\ClienteRepository;
 use App\Repositories\Funnel\ConversionPorDimension;
 use App\Repositories\Funnel\FunnelRepository;
-use App\Repositories\Reportes\SegmentacionRepository;
+use App\Repositories\Reportes\LtvRepository;
 
 /**
  * Lo que vale cada canal de adquisicion: de los usuarios que visitaron en el periodo, lo que cobraron los que se
@@ -191,7 +191,7 @@ final class IngresosPorCanalTest extends IntegracionTestCase
         $this->usuario('referido', '2018-01-15', true, $cliente);
 
         $ltvDeLaCohorte = null;
-        foreach ((new SegmentacionRepository())->ltvPorCohorte() as $cohorte) {
+        foreach ((new LtvRepository())->ltvPorCohorte() as $cohorte) {
             if ($cohorte['cohorte'] === '2018-01') {
                 $ltvDeLaCohorte = (float) $cohorte['ltv_promedio'];
             }

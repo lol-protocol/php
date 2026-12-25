@@ -18,7 +18,7 @@ final class Numerologia
             throw new InvalidArgumentException("n debe ser un entero mayor o igual que 0, no $n");
         }
         while ($n > 9 && !($maestros && in_array($n, Zodiaco::NUMEROS_MAESTROS, true))) {
-            $n = array_sum(array_map('intval', str_split((string) $n)));
+            $n = self::sumaDeDigitos((string) $n);
         }
         return $n;
     }

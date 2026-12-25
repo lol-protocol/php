@@ -33,8 +33,9 @@ final class Gutenberg
         $texto = str_replace(["\r\n", "\r"], "\n", Normalizador::aUtf8($bytes));
         $titulo = $autor = $codigo = '';
 
-        $inicio = preg_match('/^\*{3}\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK.*?\*{3}[ \t]*$/mi', $texto, $m, PREG_OFFSET_CAPTURE);
-        $fin = preg_match('/^\*{3}\s*END OF (?:THE|THIS) PROJECT GUTENBERG EBOOK/mi', $texto, $f, PREG_OFFSET_CAPTURE);
+        // Un título largo puede partir la marca en varias líneas.
+        $inicio = preg_match('/' . sprintf(TextoPlano::MARCA_DE_GUTENBERG, 'START') . '(?:[^*\n]|\*(?!\*\*)|\n(?!\s*\n)){0,600}\*{3}[ \t]*$/mi', $texto, $m, PREG_OFFSET_CAPTURE);
+        $fin = preg_match('/' . sprintf(TextoPlano::MARCA_DE_GUTENBERG, 'END') . '/mi', $texto, $f, PREG_OFFSET_CAPTURE);
         if ($inicio === 1 && $fin === 1 && $f[0][1] > $m[0][1]) {
             $encabezado = substr($texto, 0, $m[0][1]);
             $desde = $m[0][1] + strlen($m[0][0]);

@@ -127,10 +127,10 @@ src/animations/animacion-y.js	Arma un panal de 19 hexágonos por filas; el anill
 src/animations/animacion-z.css	Estilos y @keyframes de «Zoom Infinito»	61	54	CSS		60	no	no		no	
 src/animations/animacion-z.html	Página de la animación Z) Zoom Infinito: Efecto de zoom infinito con capas anidadas	28	26	HTML		65	no	no		no	📏
 src/animations/animacion-z.js	AnimationToggle para `.zoom-layer` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
-src/animations/clipboard.js	Copia al portapapeles con navigator.clipboard y, si la página no es segura o lo rechaza, con un campo	20	18	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+src/animations/clipboard.js	Copiar al portapapeles, con respaldo para páginas no seguras	20	18	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/animations/gallery-controller.js	Busca/filtra las 36 animaciones y arma las tarjetas de la galería; separado de gallery-modal.js (el modal de detalles)	114	93	JavaScript	Node >=22	65	sí	no	📋️	no	💬🔣
 src/animations/gallery-modal-template.js	ModalTemplate: el HTML del modal de detalles y los colores de dificultad	40	36	JavaScript	Node >=22	90	sí	no	📝📊🏷️⚙📋💻🔗	sí	💬🧪🔣
-src/animations/gallery-modal.css	El modal de detalles de la galería (gallery-modal.js). Usa las variables de gallery.css.	177	151	CSS		80	sí	no		sí	💬🧪📏
+src/animations/gallery-modal.css	Estilos del modal de detalles de la galería	177	151	CSS		80	sí	no		sí	💬🧪📏
 src/animations/gallery-modal.js	Modal de detalles de la galería y copia del código para insertar una animación	131	102	JavaScript	Node >=22	70	sí	no	✅❌	sí	💬🧪📏🔣
 src/animations/gallery.css	Estilos exclusivos de la galería (index.html): no los usa ninguna animacion-<id>.*.	330	279	CSS		80	sí	no		sí	💬🧪📏
 src/animations/index.html	Galería interactiva de las 36 animaciones: búsqueda, filtros por grupo/categoría, tarjetas con 'Copiar iframe' y modal de detalles	92	81	HTML		90	sí	no	🎬📁🎯⚙️🔍🚀⚡🎨📚📦📖	sí	💬🧪🔣

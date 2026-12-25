@@ -8,6 +8,7 @@ use App\Nucleo\Database;
 use App\Repositories\Cartera\CarteraAbierta;
 use App\Repositories\Reportes\IngresosYCobrosRepository;
 use App\Repositories\Notas\NotaCreditoRepository;
+use App\Repositories\Reportes\LtvRepository;
 use App\Repositories\Reportes\SegmentacionRepository;
 
 /**
@@ -84,7 +85,7 @@ final class TasaDelDiaIngresosYCarteraTest extends TasaDelDiaTestCase
         $this->pago($boleta, '400.00');
         $this->pago(null, '100.00');   // un anticipo, sin boleta
 
-        $ltv = static fn (): array => array_column((new SegmentacionRepository())->ltvPorCohorte(), 'ltv_promedio', 'cohorte');
+        $ltv = static fn (): array => array_column((new LtvRepository())->ltvPorCohorte(), 'ltv_promedio', 'cohorte');
         $ciudad = static function () use ($repo): array {
             return array_column($repo->topPorDimensiones(1000000)['ciudad'], 'total_facturado', 'etiqueta');
         };
@@ -113,7 +114,7 @@ final class TasaDelDiaIngresosYCarteraTest extends TasaDelDiaTestCase
             'moneda_codigo' => $this->moneda, 'fecha' => '2090-03-25', 'motivo' => 'Boleta anulada',
         ]);
 
-        $ltv = array_column((new SegmentacionRepository())->ltvPorCohorte(), 'ltv_promedio', 'cohorte');
+        $ltv = array_column((new LtvRepository())->ltvPorCohorte(), 'ltv_promedio', 'cohorte');
 
         self::assertEqualsWithDelta(0.0, (float) $ltv['2091-02'], 0.001, 'cobrado y devuelto a la misma tasa: el cliente no dejo nada');
     }

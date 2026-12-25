@@ -1,7 +1,8 @@
 """Los árboles: el calendario celta, el horóscopo de los árboles y los rasgos de los 27 nakshatras."""
-from .calendario import _en_rango, _exigir_fecha
+from .calendario import _en_rango
 from .datos import _copia, cargar_arboles
 from .frases import _frase_de, _glosarios
+from .validacion import _exigir_fecha, _exigir_uno_de
 
 # Tres sistemas distintos que no vienen del mismo sitio ni son antiguos los dos primeros (ver el README).
 SISTEMAS_DE_ARBOLES = ("celta", "horoscopo", "nakshatra")
@@ -50,8 +51,7 @@ def rasgos_de(sistema, clave, idioma):
     sistema es "celta" (clave: el id del mes, «beth»), "horoscopo" (clave: el id del árbol, «olivo») o
     "nakshatra" (clave: su id, «ashlesha»). Salen de los glosarios de arboles.json y de espiritus.json.
     """
-    if sistema not in SISTEMAS_DE_ARBOLES:
-        raise ValueError(f"sistema debe ser uno de {SISTEMAS_DE_ARBOLES}, no {sistema!r}")
+    _exigir_uno_de("sistema", sistema, SISTEMAS_DE_ARBOLES)
     arb = cargar_arboles()
     entradas = (arb["calendario_celta"]["meses"] if sistema == "celta" else arb["horoscopo"] if sistema == "horoscopo"
                 else arb["nakshatras"])

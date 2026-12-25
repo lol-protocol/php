@@ -114,7 +114,7 @@ final class TextoPlano {
         }
         cerrarParrafo(parrafo, pasajes, capitulo);
 
-        Idioma idioma = Idioma.porCodigo(codigo);
+        Idioma idioma = Idioma.porCodigo(codigo.replaceFirst("[-_].*$", "")); // «en-GB» es «en»
         if (idioma == null) {
             StringBuilder muestra = new StringBuilder();
             for (int i = 0; i < Math.min(60, pasajes.size()); i++) {
@@ -165,7 +165,7 @@ final class TextoPlano {
 
     private static void cerrarParrafo(List<String> parrafo, List<Pasaje> pasajes, String capitulo) {
         if (!parrafo.isEmpty()) {
-            pasajes.add(new Pasaje(capitulo, String.join(" ", parrafo)));
+            pasajes.add(new Pasaje(capitulo, Lineas.unir(parrafo)));
             parrafo.clear();
         }
     }

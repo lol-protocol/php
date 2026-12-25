@@ -24,3 +24,14 @@ test('lo que no es un número da un error, no un cálculo con otro valor', () =>
     assert.throws(() => P.calcular(con({ hora: escrito })), /Escribe la hora/, escrito);
   }
 });
+
+test('el día y el año solo admiten dígitos: «2,7» no pasa a ser el 27', () => {
+  for (const dia of ['2,7', '2.7', '0x1b', '1e1', '']) assert.throws(() => P.calcular(con({ dia })), /El día debe ser/, dia);
+  for (const anio of ['1,987', '1.987', '0x10', '1e3', '-44']) assert.throws(() => P.calcular(con({ anio })), /Escribe el año/, anio);
+});
+
+test('el título escribe la hora como número, con coma', () => {
+  for (const [escrito, leido] of [['.5', '0,5'], ['5.', '5'], ['14,50', '14,5'], [' 7 ', '7']]) {
+    assert.ok(P.calcular(con({ hora: escrito })).titulo.endsWith(', a las ' + leido + ' h'), escrito);
+  }
+});

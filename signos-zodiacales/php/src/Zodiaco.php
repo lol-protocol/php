@@ -18,6 +18,7 @@ use SignosZodiacales\Nucleo\Occidental;
 use SignosZodiacales\Nucleo\Signos;
 use SignosZodiacales\Nucleo\Tramos;
 
+require_once __DIR__ . '/Nucleo/Validacion.php';
 require_once __DIR__ . '/Nucleo/Datos.php';
 require_once __DIR__ . '/Nucleo/Calendario.php';
 require_once __DIR__ . '/Nucleo/Tramos.php';
@@ -178,8 +179,8 @@ final class Zodiaco
 
     /**
      * Los seis tramos de un signo occidental como [[mes, día] desde, [mes, día] hasta]. Aries tiene los números 1 a
-     * 6, Tauro del 7 al 12… Son los mismos todos los años: el 29/02 cuenta con el 28/02. El parámetro $anio está
-     * @deprecated desde 1.3.1: antes elegía el año de las fechas y ahora no cambia nada.
+     * 6, Tauro del 7 al 12… Son los mismos todos los años: el 29/02 cuenta con el 28/02. El parámetro $anio
+     * (solo él, no el método) está obsoleto desde 1.3.1: antes elegía el año de las fechas y ahora no cambia nada.
      *
      * @return list<array{0: array{0: int, 1: int}, 1: array{0: int, 1: int}}>
      */

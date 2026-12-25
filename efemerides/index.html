@@ -20,11 +20,11 @@
       <fieldset>
         <legend>Fecha</legend>
         <div class="fila">
-          <label for="dia">Día<input id="dia" type="number" inputmode="numeric" min="1" max="31" value="27" required></label>
+          <label for="dia">Día<input id="dia" type="text" inputmode="numeric" autocomplete="off" value="27" required></label>
           <label for="mes">Mes
             <select id="mes" required></select>
           </label>
-          <label for="anio">Año<input id="anio" type="number" inputmode="numeric" min="1" max="3001" value="1987" required></label>
+          <label for="anio">Año<input id="anio" type="text" inputmode="numeric" autocomplete="off" value="1987" required></label>
           <label for="era">Era
             <select id="era"><option value="dC">d. C.</option><option value="aC">a. C.</option></select>
           </label>
@@ -42,8 +42,8 @@
       <fieldset>
         <legend>Hora (opcional)</legend>
         <div class="fila">
-          <label for="hora">Hora local (0 a 23,99)<input id="hora" class="decimal" type="text" inputmode="decimal" autocomplete="off" placeholder="sin hora"></label>
-          <label for="zona">Diferencia con UT, en horas<input id="zona" class="decimal" type="text" inputmode="text" autocomplete="off" value="0"></label>
+          <label for="hora">Hora local (0 a 23,99)<input id="hora" type="text" inputmode="decimal" autocomplete="off" placeholder="sin hora"></label>
+          <label for="zona">Diferencia con UT, en horas<input id="zona" type="text" inputmode="text" autocomplete="off" value="0"></label>
           <label for="sistema">Zodiaco
             <select id="sistema"><option value="tropical">Tropical (el de las estaciones)</option><option value="sideral">Sideral (Lahiri)</option></select>
           </label>
@@ -56,8 +56,8 @@
       <fieldset>
         <legend>Lugar (opcional)</legend>
         <div class="fila">
-          <label for="latitud">Latitud<input id="latitud" class="decimal" type="text" inputmode="text" autocomplete="off" placeholder="norte +"></label>
-          <label for="longitud">Longitud<input id="longitud" class="decimal" type="text" inputmode="text" autocomplete="off" placeholder="este +"></label>
+          <label for="latitud">Latitud<input id="latitud" type="text" inputmode="text" autocomplete="off" placeholder="norte +"></label>
+          <label for="longitud">Longitud<input id="longitud" type="text" inputmode="text" autocomplete="off" placeholder="este +"></label>
         </div>
         <p class="ayuda">Solo para la salida y la puesta del Sol. En grados con decimales: el sur y el oeste llevan signo menos (Bogotá es 4,7 y −74,1). Escribe también la diferencia con UT de ese lugar.</p>
       </fieldset>
