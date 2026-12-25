@@ -7,6 +7,7 @@ namespace App\Support;
 use App\Support\Privacidad\Causas;
 use App\Support\Privacidad\Eventos;
 use App\Support\Privacidad\Ocultas;
+use App\Support\Privacidad\SinFechas;
 use App\Support\Privacidad\Vistas;
 use App\Support\Privacidad\VistasDeSucesos;
 use App\Support\Seguridad\AccessPolicy;
@@ -20,8 +21,8 @@ use App\Support\Seguridad\AccessPolicy;
  * either way (TRUE = alive, FALSE = dead, NULL = deduce). Her own event is one
  * where she is the ROL_PRINCIPAL: registering someone's death, or being a
  * parent or a godparent at a birth, is being there, not dying or being born.
- * A persona with no birth date and no death date is NOT presumed alive: nothing says so, and hiding every undated
- * ancestor would hollow out the catalog (mark the rare living one with personas.viva instead).
+ * A persona nothing dates is hidden too, as one who may be alive, unless a descendant's dates say she is old enough: see
+ * SinFechas (until December 2026 she was shown, not to hollow out the catalog).
  *
  * A persona who died less than ANIOS_DEFUNCION years ago is hidden too, for her family's sake: see Causas::sqlReciente(),
  * which also says what counts as recent when it is not known when she died.
@@ -32,6 +33,7 @@ final class Privacidad
 {
     use Causas;
     use Ocultas;
+    use SinFechas;
     use Vistas;
     use VistasDeSucesos;
     use Eventos;
@@ -45,7 +47,7 @@ final class Privacidad
     /** What a living persona's name reads as. */
     public const NOMBRE_OCULTO = 'Persona viva';
 
-    /** What the name of any other hidden persona reads as: only in private collections, died recently, withdrawn or excluded. */
+    /** What the name of any other hidden persona reads as: only in private collections, died recently, with no dates, withdrawn or excluded. */
     public const NOMBRE_PRIVADO = 'Persona privada';
 
     /** The role of the persona an event is about: the one who is born or who dies, not a parent, a witness or a declarant. */

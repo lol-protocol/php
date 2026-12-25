@@ -18,7 +18,7 @@ final class RegistroRepository extends Repository
     public function find(int $id): ?array
     {
         return $this->db->fetchOne(
-            "SELECT r.id, r.titulo, r.tipo, r.fecha, r.fuente, r.url,
+            "SELECT r.id, r.titulo, r.tipo, {$this->privacidad->sqlFecha('r.fecha')} AS fecha, r.fuente, r.url,
                     r.lugar_ruta, l.nombre AS lugar_nombre,
                     r.organizacion_id, o.nombre AS organizacion_nombre
                FROM {$this->privacidad->registros()} r
@@ -33,7 +33,7 @@ final class RegistroRepository extends Repository
     public function sucesos(int $id): array
     {
         return $this->db->fetchAll(
-            "SELECT s.id, s.tipo, s.fecha
+            "SELECT s.id, s.tipo, {$this->privacidad->sqlFecha('s.fecha')} AS fecha
                FROM registro_sucesos rs JOIN {$this->privacidad->sucesos()} s ON s.id = rs.suceso_id
               WHERE rs.registro_id = ?
               ORDER BY s.fecha, s.id",
@@ -45,7 +45,7 @@ final class RegistroRepository extends Repository
     public function aportadosPor(int $usuarioId): array
     {
         return $this->db->fetchAll(
-            "SELECT r.id, r.titulo, r.tipo, r.fecha FROM {$this->privacidad->registros()} r
+            "SELECT r.id, r.titulo, r.tipo, {$this->privacidad->sqlFecha('r.fecha')} AS fecha FROM {$this->privacidad->registros()} r
               WHERE r.aportado_por = ? ORDER BY r.fecha, r.id",
             [$usuarioId]
         );
@@ -55,7 +55,7 @@ final class RegistroRepository extends Repository
     public function buscar(string $texto, int $limit = 50, int $offset = 0): array
     {
         return $this->filasQueContienen(
-            "SELECT r.id, r.titulo, r.tipo, r.fecha FROM {$this->privacidad->registros()} r",
+            "SELECT r.id, r.titulo, r.tipo, {$this->privacidad->sqlFecha('r.fecha')} AS fecha FROM {$this->privacidad->registros()} r",
             'r.titulo',
             $texto,
             $this->sinRetiradas('registro', 'r.id'),
