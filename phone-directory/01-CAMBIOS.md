@@ -242,3 +242,12 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - 🔎 Se rompió `src/` a propósito 702 veces, una por vez: 125 cambios no los detectaba ninguna prueba. Con las pruebas nuevas se detectan 40 más. Casi todos los 85 que quedan dan el mismo resultado, repiten otra validación o son ramas de MySQL o de un archivo ilegible.
 - 🧪 Reglas que ahora sí se vigilan: el año límite exacto de una guía del catálogo, una entrada sin guía o sin apellido no se enlaza, un id 0 no se marca, los filtros de personas y empresas del parser, los totales de `bin/evaluate-parser.php`, los extremos de `--min-score`, `--limite` y `--desde`, y el «… y N más» de la importación.
 - 🧪 phpunit 875 → 891 OK con SQLite. `src/` no cambia: cumplía todas.
+
+## 🩹 Los fallos conocidos del parser
+Los cinco que estaban anotados en `02-PENDIENTES.md`, arreglados igual en PHP, Python y Java:
+- 🇵🇹 `R. Augusta 100 - 2.º Esq.` es una calle; `R. SILVA` sigue siendo un nombre. De paso, `R. do Ouro, 12` ya no se toma por un registro entero, que borraba el nombre de la línea anterior.
+- 🇬🇧 `RR 2`, `R.F.D. 3, Box 14` y `General Delivery` son direcciones. Antes el registro se perdía.
+- 🇫🇷 `Passy 12-34` es un teléfono cuando ocupa toda la línea o el campo; `Avenue Foch 12-14` no.
+- 🔤 Letras cirílicas dentro de un teléfono (`555-12З-45б7`) se corrigen como ya se hacía con `l` y `O`.
+- 🏠 `12 Oak St; Apt 3` en una sola línea ya no pierde el departamento; tampoco con coma.
+- 🧪 La CI prueba también PHP 8.5. phpunit 891 → 908 OK con SQLite; el conjunto de evaluación pasa de 95 a 103 casos, todos bien.

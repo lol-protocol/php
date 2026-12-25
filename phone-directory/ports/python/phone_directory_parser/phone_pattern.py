@@ -18,7 +18,9 @@ class PhonePattern:
     # The looser formats are kept per language because they would read a house number as part of a phone
     # in another language's directory.
     LANGUAGE_FORMATS = {
-        'fr': [r'(?:\+33[ .]?[1-9]|0[1-9])(?:[ .]?\d{2}){4}'],
+        # The second one is a named exchange ("Passy 12-34"), only as the whole line or field.
+        'fr': [r'(?:\+33[ .]?[1-9]|0[1-9])(?:[ .]?\d{2}){4}',
+               r'^(?!(?i:rue|avenue|allée|place|boulevard|cours|square|quai|villa|cité|résidence|appt|appartement|bât|bâtiment|lot|porte|escalier)\b)[A-ZÀ-ÖØ-Þ][^\W\d_]{2,}(?:[ -][A-ZÀ-ÖØ-Þ][^\W\d_]{2,})?[ ]\d{2}-\d{2}$'],
         'de': [r'(?:\+49[ ]?[1-9]\d{1,3}|\(0\d{2,4}\)|0\d{2,4})[ /-]?(?:\d{3,8}|\d{2}(?:[ ]\d{2}){2,3})(?:-\d{1,4})?'],
         'it': [r'(?:\+39[ ]?)?0\d{1,3}[ /-]?\d{4,8}'],
         'pt': [r'(?:\+351[ ]?)?(?:[2-9]\d[ ]\d{3}[ ]\d{4}|[2-9]\d[ ]\d{3}[ ]\d{2}[ ]\d{2}|[2-9]\d{2}[ ]\d{3}[ ]\d{3})'],
@@ -49,8 +51,10 @@ class PhonePattern:
         match = regex.search(repaired) if repaired != line else None
         return match.group() if match else None
 
-    _OCR_CHEAP_TEST = re.compile(r'\d[ .\-]?[OolI]|[OolI][ .\-]?\d')
-    _OCR_RUN = re.compile(r'(?<![^\W_])[\dOolI](?:[ .\-]?[\dOolI])+(?![^\W_])')
+    # The last six are Cyrillic, look-alikes of 0, 1, 3 and 6.
+    _MISREAD = str.maketrans('OolIОоІЗзб', '0011001336')
+    _OCR_CHEAP_TEST = re.compile(r'\d[ .\-]?[OolIОоІЗзб]|[OolIОоІЗзб][ .\-]?\d')
+    _OCR_RUN = re.compile(r'(?<![^\W_])[\dOolIОоІЗзб](?:[ .\-]?[\dOolIОоІЗзб])+(?![^\W_])')
 
     @classmethod
     def repair_ocr_digits(cls, line: str) -> str:
@@ -62,8 +66,8 @@ class PhonePattern:
 
         def fix(m):
             digits = len(re.findall(r'\d', m.group()))
-            letters = len(re.findall(r'[OolI]', m.group()))
-            return m.group().translate(str.maketrans('OolI', '0011')) if 0 < letters <= 2 and digits >= 6 else m.group()
+            letters = len(re.findall(r'[OolIОоІЗзб]', m.group()))
+            return m.group().translate(cls._MISREAD) if 0 < letters <= 2 and digits >= 6 else m.group()
         return cls._OCR_RUN.sub(fix, line)
 
     @staticmethod
