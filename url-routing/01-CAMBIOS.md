@@ -386,3 +386,9 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 
 - 🍂 `Privacidad::sqlPrivada()`: una persona es privada si no está en ninguna colección pública. Antes, la que no estaba en ninguna colección se veía. ⚠️ **Al desplegar dejan de verse las sueltas.**
 - 🔢 «Mis colecciones» (`/0/1/`) avisa cuántas personas no están en ninguna.
+
+## 🖱️ Poner personas en un árbol, o quitarlas, desde el sitio
+
+- 🖱️ `/{id}/2/` lista a las personas que no están en ninguna colección, busca a las demás por nombre y agrega o quita a las marcadas, solo para el propietario.
+- 🔒 Si la colección es pública lo avisa antes: a quien se agregue lo verá un visitante, salvo que se oculte siempre.
+- 🧰 Ayudas comunes nuevas: `casilla()`, `postIds()` y `getString()`.
