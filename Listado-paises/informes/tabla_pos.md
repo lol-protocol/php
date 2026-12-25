@@ -190,7 +190,7 @@
 | Níger | hausa; francés; zarma | estado | 35.6 | 15.6 | 1 | 5 | 3 | 94 556 | 0.0030 | 3 | no | IP por francés (mejor recurso listado). Alfabetización muy baja |
 | Palaos | palauano; inglés | estado | 100.0 | 83.9 | 3 | 5 | 1 | 0 | — | 3 | no | IP por inglés (mejor recurso listado). |
 | Samoa | samoano; inglés | estado | 98.0 | — | 3 | 5 | 1 | 0 | 0.0007 | 3 | no | IP por inglés (mejor recurso listado). |
-| Tayikistán | tayiko; ruso | estado | 99.8 | 55.8 | 3 | 5 | 1 | 0 | 0.0065 | 3 | no | IP por ruso (mejor recurso listado). IDH 0,69 y mercado editorial en tayiko chico |
+| Tayikistán | tayiko; ruso | estado | 99.8 | 55.8 | 3 | 5 | 1 | 0 | 0.0065 | 3 | no | IP por ruso (mejor recurso listado). IDH 0,74 y mercado editorial en tayiko chico |
 | Tonga | tongano; inglés | estado | 91.0 | 67.4 | 3 | 5 | 1 | 0 | 0.0001 | 3 | no | IP por inglés (mejor recurso listado). |
 | Tuvalu | tuvaluano; inglés | estado | 100.0 | — | 3 | 5 | 1 | 0 | — | 3 | no | IP por inglés (mejor recurso listado). |
 | Vanuatu | bislama; inglés; francés | estado | 88.0 | — | 3 | 5 | 1 | 0 | 0.0002 | 3 | no | IP por inglés (mejor recurso listado). |
