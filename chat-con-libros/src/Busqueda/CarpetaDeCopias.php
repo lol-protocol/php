@@ -65,6 +65,12 @@ final class CarpetaDeCopias
     /** Borra las copias más viejas (también las «.json» de versiones anteriores) hasta dejar $maxCopias; nunca la que se acaba de guardar. */
     private function podar(string $conservar): void
     {
+        // Lo que dejó a medias un pedido interrumpido (otro reciente puede estar escribiéndose).
+        foreach (glob($this->carpeta . '/tmp*') ?: [] as $temporal) {
+            if ((int) @filemtime($temporal) < time() - 3600) {
+                @unlink($temporal);
+            }
+        }
         $archivos = array_values(array_filter(array_merge(glob($this->carpeta . '/*.copia') ?: [], glob($this->carpeta . '/*.json') ?: []), static fn (string $a): bool => $a !== $conservar));
         if (count($archivos) < $this->maxCopias) {
             return;

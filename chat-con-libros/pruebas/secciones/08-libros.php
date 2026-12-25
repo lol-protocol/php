@@ -219,12 +219,15 @@ $l3 = $api3->manejar('GET', 'libros', ['host' => 'localhost'], '');
 comprobar('un EPUB ilegible no tumba la lista: aparece con su motivo', $l3['codigo'] === 200 && count($l3['cuerpo']['libros']) === 2
     && isset(array_values(array_filter($l3['cuerpo']['libros'], static fn (array $l): bool => $l['id'] === 'datos/estaticos/ejemplos/roto.epub'))[0]['error']));
 crear_arbol("$tmp/raiz2", [
-    'datos/estaticos/ejemplos/antiguo.txt' => "Título: Antiguo\n\nUn párrafo.",
-    'datos/estaticos/ejemplos/antiguo.modernizar.json' => (string) file_get_contents("$raiz/pruebas/datos/modernizar-ejemplo.json"),
+    'datos/estaticos/ejemplos/antiguo.txt' => "Título: Antiguo\nIdioma: es\n\n" . str_repeat("Un párrafo.\n\n", 1000),
+    'datos/estaticos/ejemplos/antiguo.modernizar.json' => $tablaDeEjemplo = (string) file_get_contents("$raiz/pruebas/datos/modernizar-ejemplo.json"),
+    'datos/estaticos/ejemplos/corto.txt' => "Título: Corto\n\nUn párrafo.",
+    'datos/estaticos/ejemplos/corto.modernizar.json' => $tablaDeEjemplo,
 ]);
 $l4 = (new Api("$tmp/raiz2"))->manejar('GET', 'libros', ['host' => 'localhost'], '')['cuerpo']['libros'];
 $estilosPorId = array_column($l4, 'estilos', 'id');
 comprobar('un libro con <libro>.modernizar.json lo dice (estilos: true) y uno sin tabla no', ($estilosPorId['datos/estaticos/ejemplos/antiguo.txt'] ?? null) === true && ($estilosPorId['datos/estaticos/ejemplos/bueno.txt'] ?? null) === false);
+comprobar('un libro corto con tabla no ofrece estilos: se cita tal cual, y la casilla de la web no haría nada', ($estilosPorId['datos/estaticos/ejemplos/corto.txt'] ?? null) === false);
 $r = $pedir($api3, $buenas, ['libro' => 'datos/estaticos/ejemplos/roto.epub', 'pregunta' => 'hola']);
 comprobar('preguntarle a un EPUB ilegible es 422 con el motivo, no un error de PHP', $r['codigo'] === 422 && str_contains($r['cuerpo']['error'], 'No se pudo leer'));
 

@@ -96,7 +96,8 @@ final class ElectorDeOracion
         }
         $mejor = self::mejor(array_map(fn (string $c): float => $this->coincidencias($c, $terminos), $clausulas));
         $partes = $mejor === 0 ? [$clausulas[0]] : [$clausulas[0], '(…)', $clausulas[$mejor]];
-        $texto = rtrim(implode(' ', $partes), ';:,；：， ');
+        // Con rtrim() se quitarían bytes, no signos, y una «ь» o una «会» del final quedaría partida.
+        $texto = (string) preg_replace('/[;:,；：，\s]+$/Du', '', implode(' ', $partes));
         return $mejor < count($clausulas) - 1 ? "$texto (…)" : $texto;
     }
 }

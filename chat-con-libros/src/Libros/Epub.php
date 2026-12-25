@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace ChatLibros\Libros;
 
+use ChatLibros\Texto\Idioma;
+
 /**
  * Lee un libro EPUB (2 o 3) y lo convierte en un Libro: título y autor de sus metadatos, los
  * capítulos de su tabla de contenido y un pasaje por cada párrafo (los muy cortos se unen).
@@ -72,15 +74,29 @@ final class Epub
         }
         $base = ZipDeEpub::carpetaDe($rutaOpf);
 
-        $titulo = XhtmlAPasajes::limpiar((string) $opf->evaluate("string(//*[local-name()='metadata']/*[local-name()='title'][1])"));
-        $autores = [];
-        foreach ($opf->query("//*[local-name()='metadata']/*[local-name()='creator']") ?: [] as $nodo) {
-            $autor = XhtmlAPasajes::limpiar((string) $nodo->nodeValue);
-            if ($autor !== '' && !in_array($autor, $autores, true)) {
-                $autores[] = $autor;
-            }
-        }
+        $secciones = $this->secciones($opf, $base);
+        $idioma = Libro::idiomaDe(XhtmlAPasajes::unirCortos(array_merge(...$secciones)), self::metadatos($opf, 'language')[0] ?? '');
+        return Libro::armar(
+            self::metadatos($opf, 'title')[0] ?? Libro::nombreLegible(CarpetaDeLibros::sinExtension($nombreDeArchivo), ''),
+            implode(', ', self::metadatos($opf, 'creator')),
+            XhtmlAPasajes::unirCortos(self::conCapitulo($secciones, $idioma)),
+            $idioma->codigo,
+        );
+    }
 
+    /** @return list<string> los valores de un metadato (title, creator, language), sin los vacíos ni los repetidos */
+    private static function metadatos(\DOMXPath $opf, string $nombre): array
+    {
+        $valores = [];
+        foreach ($opf->query("//*[local-name()='metadata']/*[local-name()='$nombre']") ?: [] as $nodo) {
+            $valores[] = TextoDeXhtml::limpiar((string) $nodo->nodeValue);
+        }
+        return array_values(array_unique(array_filter($valores, static fn (string $v): bool => $v !== '')));
+    }
+
+    /** @return array<string,array{ruta:?string, tipo:string, propiedades:string}> los archivos del libro, por su id */
+    private static function manifiesto(\DOMXPath $opf, string $base): array
+    {
         $manifiesto = [];
         foreach ($opf->query("//*[local-name()='manifest']/*[local-name()='item']") ?: [] as $item) {
             /** @var \DOMElement $item */
@@ -90,8 +106,14 @@ final class Epub
                 'propiedades' => ' ' . $item->getAttribute('properties') . ' ',
             ];
         }
-        $titulos = TablaDeContenido::leer($this->zip, $opf, $manifiesto);
+        return $manifiesto;
+    }
 
+    /** @return list<list<Pasaje>> los pasajes de cada archivo del libro, en el orden de lectura */
+    private function secciones(\DOMXPath $opf, string $base): array
+    {
+        $manifiesto = self::manifiesto($opf, $base);
+        $titulos = TablaDeContenido::leer($this->zip, $opf, $manifiesto);
         $secciones = [];
         foreach ($opf->query("//*[local-name()='spine']/*[local-name()='itemref']") ?: [] as $ref) {
             /** @var \DOMElement $ref */
@@ -102,39 +124,35 @@ final class Epub
                 continue;
             }
             $html = $this->zip->entrada($item['ruta']);
-            if ($html === null) {
-                continue;
+            if ($html !== null) {
+                $secciones[] = XhtmlAPasajes::pasajes($html, $titulos[$item['ruta']] ?? null);
             }
-            $secciones[] = XhtmlAPasajes::pasajes($html, $titulos[$item['ruta']] ?? null);
         }
+        return $secciones;
+    }
 
-        // El idioma que dice el EPUB (dc:language, «es» o «en-GB»); si no hay un perfil de él, se detecta por el texto.
-        $codigoDeclarado = strtolower((string) preg_replace('/[-_].*$/', '', XhtmlAPasajes::limpiar(
-            (string) $opf->evaluate("string(//*[local-name()='metadata']/*[local-name()='language'][1])"),
-        )));
-        $idioma = Libro::idiomaDe(XhtmlAPasajes::unirCortos(array_merge(...$secciones)), $codigoDeclarado);
+    /**
+     * Todos los pasajes, cada uno con su capítulo: «Sección 3» si no tiene, y «I · 2» si el nombre ya salió en otra parte.
+     *
+     * @param list<list<Pasaje>> $secciones
+     * @return list<Pasaje>
+     */
+    private static function conCapitulo(array $secciones, Idioma $idioma): array
+    {
         $pasajes = [];
         $anterior = $etiqueta = '';
         $vistos = [];
         foreach ($secciones as $i => $seccion) {
             foreach ($seccion as $pasaje) {
-                if ($pasaje['capitulo'] === '') {
-                    $pasaje['capitulo'] = $idioma->mensaje('seccion', ['n' => (string) ($i + 1)]);
-                }
-                if ($pasaje['capitulo'] !== $anterior) {
-                    $anterior = $pasaje['capitulo'];
-                    $etiqueta = Libro::numerarRepetido($anterior, $vistos);
+                $capitulo = $pasaje['capitulo'] !== '' ? $pasaje['capitulo'] : $idioma->mensaje('seccion', ['n' => (string) ($i + 1)]);
+                if ($capitulo !== $anterior) {
+                    $anterior = $capitulo;
+                    $etiqueta = Libro::numerarRepetido($capitulo, $vistos);
                 }
                 $pasajes[] = ['capitulo' => $etiqueta, 'texto' => $pasaje['texto']];
             }
         }
-        $sinTitulo = Libro::nombreLegible(CarpetaDeLibros::sinExtension($nombreDeArchivo), '');
-        return Libro::armar(
-            $titulo !== '' ? $titulo : $sinTitulo,
-            implode(', ', $autores),
-            XhtmlAPasajes::unirCortos($pasajes),
-            $idioma->codigo,
-        );
+        return $pasajes;
     }
 
     /** Resuelve un href dentro del zip (ver ZipDeEpub::resolver). */
