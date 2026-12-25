@@ -32,6 +32,12 @@ final class CacheDeTerminos
     /** Suma de comprobación rápida: descarta una copia cortada o dañada (de quien escribe en la carpeta cuida CarpetaDeCopias). */
     private const SUMA = 'xxh3';
 
+    /**
+     * El resumen con que se nombra una copia. Se calcula sobre el libro entero en cada pregunta, así que tiene que ser rápido, y no
+     * hace falta que sea criptográfico: solo distingue los libros de esta persona dentro de su carpeta.
+     */
+    private const RESUMEN = 'xxh128';
+
     /** Lo que decide cómo se lleva un texto a términos y cómo se arma el índice: si cambia, la copia ya no vale (el texto ya partido va aparte en la clave). */
     public const FUENTES = [
         'src/Texto/Idioma.php', 'src/Texto/Plegado.php', 'src/Texto/Raiz.php', 'src/Texto/Cjk.php', 'src/Texto/Lineas.php',
@@ -55,12 +61,12 @@ final class CacheDeTerminos
      */
     public function clave(Idioma $idioma, AjustesDeBusqueda $ajustes, array $unidades): string
     {
-        $h = hash_init('sha256');
+        $h = hash_init(self::RESUMEN);
         hash_update($h, self::VERSION . '|' . $idioma->codigo . '|' . $ajustes->ventana . '|' . $ajustes->solape . '|' . $ajustes->corto
             . '|' . (int) $ajustes->titulo . '|' . (int) $ajustes->dosPasos . '|' . PHP_VERSION_ID . "\n");
         $proyecto = Rutas::raiz();
         foreach (array_merge(self::FUENTES, ["datos/estaticos/idiomas/{$idioma->codigo}.tsv"]) as $fuente) {
-            hash_update($h, $fuente . ':' . (is_file("$proyecto/$fuente") ? (string) hash_file('sha256', "$proyecto/$fuente") : '-') . "\n");
+            hash_update($h, $fuente . ':' . (is_file("$proyecto/$fuente") ? (string) hash_file(self::RESUMEN, "$proyecto/$fuente") : '-') . "\n");
         }
         foreach ($unidades as $unidad) {
             hash_update($h, $unidad['capitulo'] . "\0" . $unidad['texto'] . "\0");

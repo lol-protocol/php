@@ -56,6 +56,49 @@ async function pasosPrincipales({ page }) {
     await page.waitForResponse((r) => r.url().includes("/api/notes"));
   });
 
+  await paso("con todas las alertas apagadas el panel sigue a la vista y se pueden volver a encender; el KPI acompaña", async () => {
+    const guardar = () =>
+      Promise.all([
+        page.waitForResponse((r) => r.url().endsWith("/api/alerts")),
+        page.waitForResponse((r) => r.url().endsWith("/api/kpis")),
+        page.click("#btn-guardar-config-alertas"),
+      ]);
+    const casillas = ["#config-alerta-ip_pais", "#config-alerta-cambio_pais"];
+    const configAntes = consultarSql("SELECT clave, valor FROM configuracion_alertas");
+    try {
+      const kpisAntes = await page.textContent("#kpis-dashboard");
+      await Promise.all([page.waitForResponse((r) => r.url().includes("/api/alerts-config")), page.click("#btn-config-alertas")]);
+      await page.waitForSelector("#alerts-config-panel:not([hidden])");
+      for (const c of casillas) await page.uncheck(c);
+      await guardar();
+      await page.waitForFunction(() => /apagadas/.test(document.getElementById("alerts-summary").textContent));
+      assert.equal(await page.isVisible("#btn-config-alertas"), true, "el botón ⚙ no se oculta con las alertas");
+      assert.equal(await page.locator(".alerts-item").count(), 0);
+      assert.notEqual(await page.textContent("#kpis-dashboard"), kpisAntes, "el KPI de usuarios con alertas se actualiza sin recargar");
+
+      for (const c of casillas) await page.check(c);
+      await guardar();
+      await page.waitForSelector(".alerts-item");
+      assert.equal(await page.textContent("#kpis-dashboard"), kpisAntes);
+      await page.click("#btn-config-alertas");
+    } finally {
+      for (const [clave, valor] of configAntes) ejecutarSql(`UPDATE configuracion_alertas SET valor = '${valor}' WHERE clave = '${clave}';`);
+    }
+  });
+
+  await paso("un clic en una alerta elige a ese usuario aunque el buscador no lo muestre", async () => {
+    const elegido = await page.inputValue("#user-select");
+    const nombre = (await page.locator(".alerts-button").first().textContent()).split(" (")[0];
+    const otro = (await page.locator("#user-select option").allTextContents()).map((o) => o.split(" · ")[0]).find((n) => n !== nombre);
+    const timelineDe = (n) => page.waitForResponse(async (r) => r.url().includes("/api/timeline") && (await r.json()).user.name === n);
+    await Promise.all([timelineDe(otro), page.fill("#user-search", otro)]);
+    await Promise.all([timelineDe(nombre), page.locator(".alerts-button").first().click()]);
+    assert.equal((await page.locator("#user-select option:checked").textContent()).split(" · ")[0], nombre);
+    assert.equal(await page.inputValue("#user-search"), "");
+    // Los pasos siguientes cuentan con el usuario que estaba elegido.
+    await Promise.all([page.waitForResponse((r) => r.url().includes(`user_id=${elegido}`)), page.selectOption("#user-select", elegido)]);
+  });
+
   await paso("dos guardados de nota superpuestos: gana el último texto escrito, no el que llega primero", async () => {
     const textarea = page.locator(".note-textarea").first();
     let numeroRequest = 0;

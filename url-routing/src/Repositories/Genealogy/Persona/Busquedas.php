@@ -20,7 +20,7 @@ trait Busquedas
     public function cronologia(int $id): array
     {
         return $this->db->fetchAll(
-            "SELECT s.id, s.tipo, s.fecha, s.descripcion, sp.rol, s.lugar_ruta, l.nombre AS lugar_nombre
+            "SELECT s.id, s.tipo, {$this->privacidad->sqlFecha('s.fecha')} AS fecha, s.descripcion, sp.rol, s.lugar_ruta, l.nombre AS lugar_nombre
                FROM suceso_participantes sp
                JOIN {$this->privacidad->sucesos()} s ON s.id = sp.suceso_id
                LEFT JOIN lugares l ON l.ruta = s.lugar_ruta

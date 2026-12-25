@@ -124,7 +124,7 @@ if [ "$ASSUME_YES" -ne 1 ]; then
 fi
 
 sudo mkdir -p "$SSHD_CONF_DIR"
-render_template ssh/endurecimiento.conf | sudo tee "$CONF_FILE" > /dev/null
+render_to "$CONF_FILE" ssh/endurecimiento.conf
 
 # Valida TODA la configuracion antes de recargar; si falla, quita lo nuestro.
 if ! sudo "$SSHD_BIN" -t; then

@@ -25,7 +25,7 @@ El código de salida de `pedidos-retiro.php` es 0 si nada está vencido, 1 si ha
 
 ## Cuando hay un duplicado
 
-1. `php bin/fusionar.php <duplicado> <vigente>` — **sin** `--confirmar` solo muestra qué movería (hijos, vínculos, sucesos).
+1. `php bin/fusionar.php <duplicado> <vigente>` — **sin** `--confirmar` solo muestra qué movería (hijos, vínculos, sucesos). Con `--confirmar` se niega si hay una exclusión pendiente o activa, o un pedido de retiro que lo impida (uno que oculta o retira cualquiera de las dos, o uno sin decidir sobre la que desaparece): se resuelve antes, en `/x/` o `/0/3/`.
 2. Revisa la lista. Si está bien, repite con `--confirmar`.
 3. Para un apellido duplicado, lo mismo con `grupo`: `php bin/fusionar.php grupo <duplicado> <vigente>`.
 

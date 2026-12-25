@@ -85,9 +85,9 @@ apellido, a veces su origen o su religión.
 
 ### A quién puede dañar y cómo
 
-- **Muertes recientes.** Hoy, en cuanto consta su defunción, una persona pasa a ser visible, aunque haya muerto ayer.
-  Su familia puede encontrarse la ficha en pleno duelo.
-- **Niños que murieron.** Se muestran igual que un adulto.
+- **Muertes recientes.** Su familia podría encontrarse la ficha en pleno duelo. Por eso no se muestra a quien consta que
+  murió hace menos de 50 años (§6, opción B).
+- **Niños que murieron.** Pasados esos años, se muestran igual que un adulto.
 - **Hijos y nietos vivos.** No se ve su nombre, pero el árbol muestra que existen («Persona viva»). Con los apellidos de
   los padres se puede deducir quiénes son o responder una pregunta de seguridad como «el apellido de tu madre».
 - **Origen o religión.** Un apellido, un lugar o una parroquia pueden dejar deducirlos, y son datos sensibles.
@@ -100,7 +100,7 @@ La probabilidad y el daño son una **estimación del equipo**, no una medición.
 | # | Riesgo | Probabilidad | Daño | Lo que ya existe | Lo que queda |
 |---|---|---|---|---|---|
 | 1 | La Agencia considera que publicar nombres de fallecidos exige anonimizar | Media | Alto | `/r/`, `/s/` y `/q/` para retirar, corregir, borrar o excluir | **Alto** |
-| 2 | Se publica a alguien muerto hace poco, o a un niño | Alta | Alto | La familia puede pedir que se oculte, **después** de publicado | **Alto** |
+| 2 | Se publica a alguien muerto hace poco, o a un niño | Media | Alto | No se muestra a quien consta que murió hace menos de 50 años (opción B); la familia puede pedir que se oculte a los demás, **después** de publicado | Medio: los niños que murieron antes se muestran |
 | 3 | Se deduce quién es un pariente vivo | Media | Alto | A quien se presume vivo se lo oculta en todas las páginas y en el GEDCOM | Medio |
 | 4 | Se muestra a alguien vivo por falta de fechas | Media | Alto | Se puede marcar a mano; se corrige al pedirlo | **Alto**: sin fechas, hoy se muestra |
 | 5 | Un texto o un acta revela salud, religión u origen | Media | Alto | El repositorio tiene un filtro de textos, pero los de las fichas no pasan por él | **Alto** |
@@ -115,7 +115,7 @@ La probabilidad y el daño son una **estimación del equipo**, no una medición.
 | Opción | Qué cambia | Cuánto protege | Qué se pierde | ¿Está hecho? |
 |---|---|---|---|---|
 | **A. Dejarlo como está** | Se publica a todo fallecido; se oculta a quien lo pida | Poco | Nada | Sí |
-| **B. Esperar unos años desde la muerte** | No se muestra a quien murió hace menos de [50] años | Bastante: cubre el duelo y a muchos de los hijos | Las generaciones más cercanas | No; es un cambio acotado en `Privacidad` |
+| **B. Esperar unos años desde la muerte** | No se muestra a quien murió hace menos de 50 años | Bastante: cubre el duelo y a muchos de los hijos | Las generaciones más cercanas | **Sí** (#1659 en el sitio, #1664 en las guías telefónicas). No cubre a quien nació hace más de 110 años y no tiene defunción registrada |
 | **C. Publicar menos datos** | Solo el año, sin descripciones ni actas sin revisar; quien no tiene fechas queda oculto | Bastante, sobre todo en datos sensibles y personas vivas | Detalle, y muchos antepasados sin fechas | No |
 | **D. Sacar las fichas de los buscadores** | Las fichas no salen en Google, y no se ofrece el GEDCOM a visitantes | Medio: evita encontrarlas y copiarlas por casualidad | Visitas desde buscadores | No |
 | **E. Árboles privados por defecto** | Nada se publica sin que alguien lo decida | Bastante | Un paso más al publicar | A medias: se pueden marcar privados, pero solo los ve el propietario |
@@ -126,7 +126,7 @@ La probabilidad y el daño son una **estimación del equipo**, no una medición.
 muestran que se eligió publicar lo mínimo. Los responsables **pueden** consultar a la Agencia cuando la evaluación da
 un riesgo alto (art. 15 ter), y este es el caso.
 
-- **Los 50 años de la opción B son una propuesta, no un plazo legal.** La ley no fija ninguno. Con 30 se ve más y se
+- **Los 50 años de la opción B los decidió la persona a cargo; no son un plazo legal.** La ley no fija ninguno. Con 30 se ve más y se
   protege menos; con 70, al revés.
 - **Si no se acepta el riesgo que queda, la salida es F o G.** Ninguna de las otras cumple al pie de la letra el art. 16
   quinquies.
@@ -136,7 +136,7 @@ un riesgo alto (art. 15 ter), y este es el caso.
 | Riesgo | Hoy | Con B, C, D y E |
 |---|---|---|
 | 1. Que se exija anonimizar | Alto | Medio: sigue siendo una duda de interpretación |
-| 2. Muertes recientes y niños | Alto | Bajo |
+| 2. Muertes recientes y niños | Medio (B ya está hecha) | Bajo |
 | 3. Deducir parientes vivos | Medio | Bajo |
 | 4. Vivos sin fechas | Alto | Bajo |
 | 5. Datos sensibles en textos y actas | Alto | Medio: depende de que alguien los revise |
@@ -147,8 +147,8 @@ un riesgo alto (art. 15 ter), y este es el caso.
 
 | # | Decisión | Propuesta |
 |---|---|---|
-| 1 | ¿Qué opciones de §6 se aplican? | B, C, D y E |
-| 2 | ¿Cuántos años desde la muerte? | 50 |
+| 1 | ¿Qué opciones de §6 se aplican? | **Decidido el 24 de diciembre de 2026: B, C, D y E.** B está hecha; C, D y E, por programar |
+| 2 | ¿Cuántos años desde la muerte? | **Decidido el 24 de diciembre de 2026: 50** |
 | 3 | ¿Quien no tiene fechas se oculta? **Cambia una decisión anterior de la persona a cargo** (`url-routing/docs/ACCESO.md`) | Sí, salvo que se marque como fallecido o tenga descendientes muy antiguos |
 | 4 | ¿Se consulta a la Agencia antes de abrir? | Sí |
 | 5 | ¿Se confirma el interés legítimo (art. 13, letra d) como base? | Sí, atendiendo toda oposición |

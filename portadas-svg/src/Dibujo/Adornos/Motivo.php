@@ -30,13 +30,13 @@ final class Motivo extends Trazos
         'periodismo', 'diccionarios', 'discursos',
     ];
 
-    private readonly float $grosor;
+    private readonly Pluma $pluma;
     private readonly float $r;
 
-    private function __construct(private readonly float $cx, private readonly float $cy, float $radio, private readonly string $color)
+    private function __construct(private readonly float $cx, private readonly float $cy, float $radio, string $color)
     {
-        $this->grosor = self::grosor($radio);
-        $this->r = $radio - $this->grosor;
+        $this->pluma = Pluma::paraAlto($color, $radio);
+        $this->r = $this->pluma->dentro($radio);
     }
 
     /** El dibujo de la categoría, o '' si no tiene. */

@@ -5,36 +5,37 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Adornos\Tradiciones;
 
 use PortadasSvg\Dibujo\Adornos\Adorno;
+use PortadasSvg\Dibujo\Adornos\Pluma;
 use PortadasSvg\Dibujo\Rectangulo;
 
 /** Tradición china: nubes en espiral (yun wen) en el friso, y un disco bi con su cuadrado en el emblema. */
 final class China extends Adorno
 {
-    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
+    protected function trazarFriso(Rectangulo $zona, Pluma $pluma): string
     {
         $abajo = $zona->abajo();
         $r = $zona->alto;
 
         // Cada nube son tres arcos concéntricos sobre la línea de base: una cabeza de nube con su cola.
-        return self::repetir($zona, $r * 3.2, function (float $x, float $ancho) use ($r, $abajo, $color, $grosor): string {
+        return self::repetir($zona, $r * 3.2, function (float $x, float $ancho) use ($r, $abajo, $pluma): string {
             $cx = $x + $ancho * 0.38;
             $r = min($r, $ancho * 0.38); // en una zona muy estrecha, la nube se achica en vez de salirse
 
-            return self::linea(self::arco($cx, $abajo, $r, 180, 360), $color, $grosor)
-                . self::linea(self::arco($cx, $abajo, $r * 0.62, 180, 360), $color, $grosor)
-                . self::linea(self::arco($cx, $abajo, $r * 0.28, 180, 360), $color, $grosor)
-                . self::linea([[$x, $abajo], [$cx - $r, $abajo]], $color, $grosor)
-                . self::linea([[$cx + $r, $abajo], [$x + $ancho, $abajo]], $color, $grosor);
+            return $pluma->linea(self::arco($cx, $abajo, $r, 180, 360))
+                . $pluma->linea(self::arco($cx, $abajo, $r * 0.62, 180, 360))
+                . $pluma->linea(self::arco($cx, $abajo, $r * 0.28, 180, 360))
+                . $pluma->linea([[$x, $abajo], [$cx - $r, $abajo]])
+                . $pluma->linea([[$cx + $r, $abajo], [$x + $ancho, $abajo]]);
         });
     }
 
-    public function emblema(float $cx, float $cy, float $radio, string $color, ?float $trazo = null): string
+    protected function trazarEmblema(float $cx, float $cy, float $radio, Pluma $pluma): string
     {
-        [$grosor, $r] = self::trazoYRadio($radio, $trazo);
+        $r = $pluma->dentro($radio);
 
         // Disco bi: dos círculos con un cuadrado girado entre ellos.
-        return self::circulo($cx, $cy, $r, $color, $grosor)
-            . self::linea(self::poligono($cx, $cy, $r * 0.8, 4, 45), $color, $grosor, true)
-            . self::circulo($cx, $cy, $r * 0.42, $color, $grosor);
+        return $pluma->circulo($cx, $cy, $r)
+            . $pluma->cerrada(self::poligono($cx, $cy, $r * 0.8, 4, 45))
+            . $pluma->circulo($cx, $cy, $r * 0.42);
     }
 }

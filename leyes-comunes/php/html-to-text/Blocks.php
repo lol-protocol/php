@@ -18,30 +18,19 @@ trait Blocks
             $inline = '';
         };
 
-        foreach ($node->childNodes as $child) {
-            if ($child instanceof DOMText) {
-                $inline .= self::collapse($child->nodeValue ?? '');
-                continue;
-            }
-            if (!$child instanceof DOMElement) {
-                continue;
-            }
-            $name = strtolower($child->tagName);
-            if ($this->skipped($child, $name)) {
-                continue;
-            }
-            if ($name === 'br') {
-                $inline .= "\n";
-            } elseif (($block = $this->ownBlock($child, $name)) !== null) {
+        foreach ($this->parts($node) as [$name, $part]) {
+            if (is_string($part)) {
+                $inline .= $part;
+            } elseif (($block = $this->ownBlock($part, $name)) !== null) {
                 $flush();
                 if ($block !== '') {
                     $blocks[] = $block;
                 }
             } elseif (in_array($name, self::BLOCK_TAGS, true)) {
                 $flush();
-                array_push($blocks, ...$this->blocks($child));
+                array_push($blocks, ...$this->blocks($part));
             } else {
-                $inline .= $this->inlineText($child);
+                $inline .= $this->inlineText($part);
             }
         }
         $flush();
@@ -65,23 +54,34 @@ trait Blocks
     private function inlineText(DOMNode $node): string
     {
         $out = '';
-        foreach ($node->childNodes as $child) {
-            if ($child instanceof DOMText) {
-                $out .= self::collapse($child->nodeValue ?? '');
-            } elseif ($child instanceof DOMElement) {
-                $name = strtolower($child->tagName);
-                if ($this->skipped($child, $name)) {
-                    continue;
-                }
-                if ($name === 'br') {
-                    $out .= "\n";
-                } elseif (in_array($name, self::BLOCK_TAGS, true) || in_array($name, self::SEPARATING_TAGS, true)) {
-                    $out .= ' ' . $this->inlineText($child) . ' '; // keep "Block A" and "Block B" apart
-                } else {
-                    $out .= $this->inlineText($child);
-                }
+        foreach ($this->parts($node) as [$name, $part]) {
+            if (is_string($part)) {
+                $out .= $part;
+            } elseif (in_array($name, self::BLOCK_TAGS, true) || in_array($name, self::SEPARATING_TAGS, true)) {
+                $out .= ' ' . $this->inlineText($part) . ' '; // keep "Block A" and "Block B" apart
+            } else {
+                $out .= $this->inlineText($part);
             }
         }
         return $out;
+    }
+
+    /**
+     * The children of a node that matter, as [tag name, element], or ['', text] for text and line breaks.
+     *
+     * @return iterable<array{string, string|DOMElement}>
+     */
+    private function parts(DOMNode $node): iterable
+    {
+        foreach ($node->childNodes as $child) {
+            if ($child instanceof DOMText) {
+                yield ['', self::collapse($child->nodeValue ?? '')];
+            } elseif ($child instanceof DOMElement) {
+                $name = strtolower($child->tagName);
+                if (!$this->skipped($child, $name)) {
+                    yield $name === 'br' ? ['', "\n"] : [$name, $child];
+                }
+            }
+        }
     }
 }

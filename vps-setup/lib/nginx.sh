@@ -111,6 +111,6 @@ nginx_rate_limit() {
         return 0
     fi
     sudo mkdir -p "$NGINX_DIR/conf.d"
-    render_template nginx/limite-zona.conf APP_NAME="$app" RATE_LIMIT="$RATE_LIMIT" | sudo tee "$zone_file" > /dev/null
+    render_to "$zone_file" nginx/limite-zona.conf APP_NAME="$app" RATE_LIMIT="$RATE_LIMIT"
     render_template nginx/_limite.conf APP_NAME="$app" RATE_BURST="$RATE_BURST"
 }

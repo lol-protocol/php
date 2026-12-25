@@ -60,17 +60,23 @@ abstract class Adorno extends Trazos
      */
     public function friso(Rectangulo $zona, string $color): string
     {
-        return $this->trazarFriso($zona, $color, self::grosor($zona->alto));
+        return $this->trazarFriso($zona, Pluma::paraAlto($color, $zona->alto));
     }
 
     /** El friso de cada tradición, con el grosor de línea que sale del alto de la zona. */
-    abstract protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string;
+    abstract protected function trazarFriso(Rectangulo $zona, Pluma $pluma): string;
 
     /**
      * Dibujo centrado en (cx, cy) que cabe en un cuadrado de `2 × $radio` mm de lado. El grosor de la línea
      * sale del radio; con `$trazo` se fija en mm, para un emblema grande de línea fina.
      */
-    abstract public function emblema(float $cx, float $cy, float $radio, string $color, ?float $trazo = null): string;
+    public function emblema(float $cx, float $cy, float $radio, string $color, ?float $trazo = null): string
+    {
+        return $this->trazarEmblema($cx, $cy, $radio, $trazo === null ? Pluma::paraAlto($color, $radio) : new Pluma($color, $trazo));
+    }
+
+    /** El emblema de cada tradición: el dibujo, con su trazo, no puede pasar de `$radio` (ver Pluma::dentro()). */
+    abstract protected function trazarEmblema(float $cx, float $cy, float $radio, Pluma $pluma): string;
 
     /** Qué parte del radio ocupa de verdad el emblema, para colocar lo que va a su lado. */
     public function ocupa(): float

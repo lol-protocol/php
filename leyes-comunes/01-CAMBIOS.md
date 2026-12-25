@@ -22,3 +22,8 @@
 
 - ✅ `leyes-comunes/_Garbage/` · CSS, `LEGACY_MASTER_CSVS`, `$run['problems']`, `filters-synthetic.js` y los `.gitkeep`; el detalle, en su `README.md`.
 - ✅ `database_schema.sql` de los dos módulos · 6 tablas siempre vacías, lo que las leía y los índices repetidos, a `_Garbage/`; corregida la consulta de ejemplo del promedio de años.
+
+## Estilos por responsabilidad (2026-12-25)
+
+- ✅ `leyes-comunes/web/app/styles/` · 4 hojas (una de 645 líneas) pasan a 16; los colores de cada tema se deciden solo en `tokens.css` (y los del gráfico, en `chart/frame.css`).
+- ✅ `leyes-comunes/php/html-to-text/Blocks.php` · los dos recorridos de un nodo comparten `parts()`.

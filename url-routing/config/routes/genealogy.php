@@ -12,6 +12,9 @@ use App\Support\Rutas\Router;
  *   - letters only -> place hierarchy, pais/region/ciudad (see `place`)
  *   - exact match  -> fixed system paths (see `reserved`)
  *
+ * `noindex` keeps a page out of search engines and of the sitemap: every type here names people, and so do a
+ * place's lists (its page does not). Decided on 24 December 2026: option D of EVALUACION-DE-IMPACTO.md.
+ *
  * Digit count scales with each type's expected number of records —
  * persona is the largest catalog, organizacion the smallest.
  */
@@ -21,6 +24,7 @@ return [
         10 => [
             'type' => 'persona',
             'controller' => 'Genealogy\PersonaController',
+            'noindex' => true,
             'actions' => [
                 1 => 'ascendencia',
                 2 => 'descendencia',
@@ -32,11 +36,13 @@ return [
         9 => [
             'type' => 'suceso',
             'controller' => 'Genealogy\SucesoController',
+            'noindex' => true,
             'actions' => [],
         ],
         8 => [
             'type' => 'registro',
             'controller' => 'Genealogy\RegistroController',
+            'noindex' => true,
             'actions' => [
                 1 => 'fuente',
             ],
@@ -44,6 +50,7 @@ return [
         7 => [
             'type' => 'coleccion',
             'controller' => 'Genealogy\ColeccionController',
+            'noindex' => true,
             'actions' => [
                 1 => 'vista',
                 2 => 'editar',
@@ -53,6 +60,7 @@ return [
         6 => [
             'type' => 'grupo',
             'controller' => 'Genealogy\GrupoController',
+            'noindex' => true,
             'actions' => [
                 1 => 'red',
                 2 => 'dispersion',
@@ -61,6 +69,7 @@ return [
         5 => [
             'type' => 'organizacion',
             'controller' => 'Genealogy\OrganizacionController',
+            'noindex' => true,
             'actions' => [
                 1 => 'miembros',
                 2 => 'registros',
@@ -74,6 +83,7 @@ return [
             1 => 'personas',
             2 => 'sucesos',
         ],
+        'noindex' => [1, 2],
     ],
 
     // For crawlers: what may be indexed, and every page a visitor may see.
@@ -112,6 +122,7 @@ return [
                 2 => 'aportes',
                 3 => 'retiros',
                 4 => 'solicitudes',
+                5 => 'revision',
             ],
         ],
     ],

@@ -65,8 +65,9 @@ De ahí salen tres certezas que guían todo lo demás:
 | **Nada que publique la plataforma escapa al filtro.** | `marcalibros-plataforma-pos-brand-identity/app`: el texto de cada marcalibro (se comparte por enlace) pasa por `LabelPolicy`. |
 | **Un insulto disfrazado sigue siendo un insulto.** | `EvasionCleaner`, `MaskedTerms`, letras sueltas y repetidas, signos. |
 | **Las personas vivas son privadas por defecto.** | `url-routing`: `AccessPolicy` y `Privacidad`. Sin defunción y nacida hace menos de 110 años, se muestra como «Persona viva»; quien solo figura en colecciones privadas, como «Persona privada» (ver `url-routing/docs/ACCESO.md`). |
+| **Quien murió hace poco tampoco se muestra.** | Menos de 50 años desde la muerte: `Privacidad::ANIOS_DEFUNCION` en `url-routing` y `Privacy::YEARS_SINCE_DEATH` en `phone-directory`. |
 | **Un registro que delata a un vivo tampoco se muestra.** | `url-routing`: sucesos y registros con un participante vivo dan 404. |
-| **Un teléfono de una guía reciente no se publica.** | `phone-directory`: `Privacy`. La base y el enlazador solo devuelven entradas de guías de hace más de 92 años (en 2026, hasta 1933); una guía sin año conocido se oculta, salvo la entrada de quien el propietario marca como fallecido, con su comprobante (ver `phone-directory/README.md`). |
+| **Un teléfono de una guía reciente no se publica.** | `phone-directory`: `Privacy`. La base y el enlazador solo devuelven entradas de guías de hace más de 92 años (en 2026, hasta 1933); una guía sin año conocido se oculta, salvo la entrada de quien el propietario marca como fallecido, con su comprobante, si murió hace más de 50 años (ver `phone-directory/README.md`). |
 | **El filtro propone, una persona decide.** | Las decisiones `review` necesitan una cola y alguien que la atienda. |
 | **Lo que promete el marketing se compara con lo que hace el producto.** | [`marketing/VERIFICACION.md`](marketing/VERIFICACION.md): frase por frase, qué respalda este repositorio y qué no. |
 
@@ -91,7 +92,7 @@ Están identificados y hay que resolverlos antes de abrir la plataforma al públ
    pasar por la vista de visitante**. Se puede marcar a una persona fallecida
    entrada por entrada para mostrar una guía reciente (`markDeceased`): pide el
    comprobante y un año verosímil, solo la hace quien tiene la base, y el
-   comprobante no sale con la entrada. Esa entrada no se muestra mientras
+   comprobante no sale con la entrada. Esa entrada no se muestra si murió hace menos de 50 años, ni mientras
    otra que pueda estar viva (un pariente) tenga el mismo teléfono o la misma
    dirección exacta; se muestra cuando esa otra también está marcada o es de una
    guía lo bastante antigua. No mira el apellido, y oculta de más antes que de

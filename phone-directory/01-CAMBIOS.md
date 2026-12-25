@@ -231,3 +231,8 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - 🕯️ `Privacy::YEARS_SINCE_DEATH`, el mismo plazo que `url-routing/`: marcar una defunción ya no basta para que un visitante vea la entrada. Se cuentan años completos, porque solo se guarda el año.
 - 🕯️ También oculta la entrada de una guía antigua si consta que la persona murió hace poco.
 - 💬 `phonedir deceased` dice si la entrada ya se ve o todavía no.
+
+## ⚡ Cruzar dos ediciones, sin repetir trabajo
+- ⚡ `LinkCandidate` prepara una vez los textos de cada entrada (nombre, apellido, calle y teléfono). Antes `RecordLinker` los normalizaba de nuevo en cada pareja. Con 20.000 personas inventadas por edición, de 15,5 a 2,3 s, con los mismos 343.142 enlaces en el mismo orden.
+- ⚡ El enlace que no llega al puntaje mínimo se descarta antes de crearlo y de buscar los años de sus guías.
+- 🧪 phpunit 872 → 875 OK con SQLite, PHPStan nivel 9 limpio.

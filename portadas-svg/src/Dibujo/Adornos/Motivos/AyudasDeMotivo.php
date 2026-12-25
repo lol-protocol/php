@@ -7,7 +7,7 @@ namespace PortadasSvg\Dibujo\Adornos\Motivos;
 /**
  * Las ayudas con que se dibuja un motivo: líneas, cajas, círculos, arcos, rayos, elipses y hojas en el cuadrado de -1 a 1, escalado al radio.
  *
- * Es parte de `Motivo` (se usa desde ella) y usa las ayudas de `Trazos`, su clase madre.
+ * Es parte de `Motivo` (se usa desde ella) y usa las curvas de `Trazos`, su clase madre, y su `Pluma`.
  */
 trait AyudasDeMotivo
 {
@@ -18,7 +18,9 @@ trait AyudasDeMotivo
      */
     private function lineaPor(array $puntos, bool $cerrada = false): string
     {
-        return self::linea(array_map(fn (array $p): array => [$this->cx + $p[0] * $this->r, $this->cy + $p[1] * $this->r], $puntos), $this->color, $this->grosor, $cerrada);
+        $escalados = array_map(fn (array $p): array => [$this->cx + $p[0] * $this->r, $this->cy + $p[1] * $this->r], $puntos);
+
+        return $cerrada ? $this->pluma->cerrada($escalados) : $this->pluma->linea($escalados);
     }
 
     /** Línea recta de (x1, y1) a (x2, y2). */
@@ -51,22 +53,24 @@ trait AyudasDeMotivo
 
     private function circuloEn(float $x, float $y, float $radio, bool $lleno = false): string
     {
-        return self::circulo($this->cx + $x * $this->r, $this->cy + $y * $this->r, $radio * $this->r, $this->color, $this->grosor, $lleno);
+        [$cx, $cy, $r] = [$this->cx + $x * $this->r, $this->cy + $y * $this->r, $radio * $this->r];
+
+        return $lleno ? $this->pluma->disco($cx, $cy, $r) : $this->pluma->circulo($cx, $cy, $r);
     }
 
     /** Arco de circunferencia (ángulos en grados, 0° a la derecha, crecen hacia abajo). */
     private function arcoEn(float $x, float $y, float $radio, float $desde, float $hasta): string
     {
-        return self::linea(self::arco($this->cx + $x * $this->r, $this->cy + $y * $this->r, $radio * $this->r, $desde, $hasta), $this->color, $this->grosor);
+        return $this->pluma->linea(self::arco($this->cx + $x * $this->r, $this->cy + $y * $this->r, $radio * $this->r, $desde, $hasta));
     }
 
     private function elipseEn(float $x, float $y, float $rx, float $ry, float $giro = 0.0): string
     {
-        return self::linea(self::elipse($this->cx + $x * $this->r, $this->cy + $y * $this->r, $rx * $this->r, $ry * $this->r, $giro), $this->color, $this->grosor, true);
+        return $this->pluma->cerrada(self::elipse($this->cx + $x * $this->r, $this->cy + $y * $this->r, $rx * $this->r, $ry * $this->r, $giro));
     }
 
     private function hojaEn(float $x, float $y, float $largo, float $ancho, float $giro): string
     {
-        return self::linea(self::hoja($this->cx + $x * $this->r, $this->cy + $y * $this->r, $largo * $this->r, $ancho * $this->r, $giro), $this->color, $this->grosor, true);
+        return $this->pluma->cerrada(self::hoja($this->cx + $x * $this->r, $this->cy + $y * $this->r, $largo * $this->r, $ancho * $this->r, $giro));
     }
 }

@@ -18,7 +18,7 @@ sudo apt-get install -y fail2ban unattended-upgrades python3-systemd
 
 # backend=systemd: en Ubuntu 24.04 SSH loguea en el journal, no en /var/log/auth.log.
 # jail.local (no jail.conf) para que una actualizacion del paquete no pise esto.
-render_template fail2ban/jail.local | sudo tee "$FAIL2BAN_JAIL" > /dev/null
+render_to "$FAIL2BAN_JAIL" fail2ban/jail.local
 
 # Jails de Nginx. Los logs aqui son POR DOMINIO (/var/log/nginx/<dominio>/), y los jails de fabrica
 # solo leen /var/log/nginx/{error,access}.log: el glob */ cubre todos los dominios. Esos dos archivos
@@ -27,7 +27,7 @@ render_template fail2ban/jail.local | sudo tee "$FAIL2BAN_JAIL" > /dev/null
 # (enable_nginx_site de lib.sh lo hace). Si Nginx no esta instalado, no se agregan.
 if [ -d "$NGINX_LOG_DIR" ]; then
     sudo touch "$NGINX_LOG_DIR/error.log" "$NGINX_LOG_DIR/access.log"
-    render_template fail2ban/jail-ssh-puerto.local NGINX_LOG_DIR="$NGINX_LOG_DIR" | sudo tee -a "$FAIL2BAN_JAIL" > /dev/null
+    render_to -a "$FAIL2BAN_JAIL" fail2ban/jail-ssh-puerto.local NGINX_LOG_DIR="$NGINX_LOG_DIR"
 else
     echo "AVISO: $NGINX_LOG_DIR no existe (Nginx no instalado): solo se activan los jails de SSH y reincidentes."
 fi
@@ -39,7 +39,7 @@ service_enable_restart fail2ban   # reinicia: aplica jail.local si el servicio y
 # defecto en 50unattended-upgrades. NO se reinicia el servidor solo
 # (Automatic-Reboot esta en "false" por defecto): si un parche del kernel lo
 # pide, el reinicio lo decides tu.
-render_template apt/20auto-upgrades | sudo tee "$APT_AUTO_CONF" > /dev/null
+render_to "$APT_AUTO_CONF" apt/20auto-upgrades
 
 echo ""
 echo "✓ fail2ban y actualizaciones automaticas configurados"

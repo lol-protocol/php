@@ -64,8 +64,11 @@ para quien revisa; decide una persona.
   o como privado, ni una página que se haya retirado. Tampoco ve los sucesos que tengan entre sus
   participantes a alguien oculto: de esos solo sobrevive el año, en la ficha de la persona fallecida a
   quien pertenece el suceso.
+- **Quien murió hace menos de 50 años tampoco se muestra**, por respeto a su familia: aparece como
+  «Persona privada», sin sus datos. Si se sabe que murió pero no cuándo, se oculta mientras haya nacido
+  hace menos de 110 años. Si nació antes y no consta su defunción, se muestra.
 - **De las guías telefónicas** solo se ve lo de hace más de 92 años, o lo de quien el propietario
-  marcó como fallecido con su comprobante. Los negocios que llevan un nombre de pila o un apellido
+  marcó como fallecido con su comprobante, si murió hace más de 50 años. Los negocios que llevan un nombre de pila o un apellido
   común se ocultan igual que una persona.
 - **Los pedidos de retiro, las solicitudes de datos y el correo de quien aportó** los ve solo el
   propietario del sitio. **Las solicitudes de exclusión**, con su correo, las ven el propietario y quien

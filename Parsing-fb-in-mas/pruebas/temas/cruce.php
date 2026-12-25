@@ -105,4 +105,41 @@ return [
         igual('cruce: el índice omite a los que pueden estar vivos y los cuenta', [1, 1], [count($indiceConVivo->fichas), $indiceConVivo->omitidos]);
         igual('cruce: el índice solo guarda una referencia corta, no el perfil entero', ['red', 'url', 'nombre', 'nacimiento', 'muerte'], array_keys($indiceConVivo->fichas[0]['ref']));
     },
+
+    'el índice no pierde ni repite parejas' => static function (): void {
+        // Muchas personas (inventadas) con los mismos pocos nombres: de una en una y todas juntas tienen que dar lo mismo.
+        $nombres = ['José', 'María', 'José María', 'María José', 'Juan', 'Rosa'];
+        $apellidos = ['Soto', 'Vera', 'Soto Vera', 'Vera Soto', 'de la Cruz', 'Gonzales Soto', 'González', ''];
+        $gente = static function (string $red, int $paso) use ($nombres, $apellidos): array {
+            $personas = [];
+            foreach ($nombres as $i => $nombre) {
+                foreach ($apellidos as $j => $apellido) {
+                    $personas[] = ['red' => $red, 'url' => "$red-$i-$j", 'nombre' => trim("$nombre $apellido"), 'muerte' => '1920', 'posiblemente_vivo' => false,
+                        'nacimiento' => ($i + $j) % 5 === 0 ? null : (string) (1850 + ($i * $paso + $j) % 9),
+                        'lugar_nacimiento' => $j % 2 === 0 ? 'Vera, España' : null];
+                }
+            }
+            return $personas;
+        };
+        $a = $gente('a', 2);
+        $b = $gente('b', 3);
+        $pareja = static fn (array $c): string => (string) json_encode($c);
+        foreach ([new OpcionesCruce(), new OpcionesCruce(0.2, 3, 1), new OpcionesCruce(0.9, 5, 3)] as $n => $opciones) {
+            $deUnaEnUna = [];
+            foreach ($a as $x) {
+                foreach ($b as $y) {
+                    array_push($deUnaEnUna, ...array_map($pareja, Cruce::candidatos([$x], [$y], 'spa', $opciones)['candidatos']));
+                }
+            }
+            $juntas = array_map($pareja, Cruce::candidatos($a, $b, 'spa', $opciones)['candidatos']);
+            sort($deUnaEnUna);
+            sort($juntas);
+            igual("cruce: con todas juntas salen las mismas parejas que de una en una (opciones $n)", $deUnaEnUna, $juntas);
+            igual("cruce: y hay parejas que comparar (opciones $n)", true, $juntas !== []);
+        }
+        $persona = static fn (string $url, string $nombre): array => ['red' => 'x', 'url' => $url, 'nombre' => $nombre, 'nacimiento' => '1850', 'muerte' => '1920', 'posiblemente_vivo' => false];
+        $c = Cruce::candidatos([$persona('a', 'Ana Vera Soto')], [$persona('1', 'Ana Soto'), $persona('2', 'Ana Vera'), $persona('3', 'Ana Soto Rojas'), $persona('4', 'Ana Rojas'), $persona('5', 'Ana Vera Soto')])['candidatos'];
+        igual('cruce: a igual puntaje se conserva el orden de B, y quien solo comparte el nombre de pila no sale',
+            ['5', '1', '2', '3'], array_map(static fn (array $p): mixed => $p['b']['url'], $c));
+    },
 ];

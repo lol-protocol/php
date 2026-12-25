@@ -153,4 +153,32 @@ final class AnonimizarCliTest extends TestCase
         self::assertSame(0, $r['codigo']);
         self::assertStringContainsString('--confirmar=EMAIL', $r['salida']);
     }
+
+    /** Imprimia el error de PostgreSQL entero, con el email del cliente. */
+    public function testDeshacerConElEmailYaTomadoLoDiceSinMostrarElEmail(): void
+    {
+        Comando::ejecutar('anonimizar', [(string) $this->id, '--confirmar=' . $this->email]);
+        $db = Database::connection();
+        $db->prepare(
+            "INSERT INTO clientes (nombre, email, fecha_alta, pais_codigo, ciudad, idioma, genero, rango_de_edad)
+             VALUES ('Otra Persona', :email, CURRENT_DATE, 'AR', 'Rosario', 'Espanol', 'No especifica', '25-34')"
+        )->execute([':email' => mb_strtolower($this->email)]);
+        try {
+            $r = Comando::ejecutar('anonimizar', [(string) $this->id, '--deshacer']);
+        } finally {
+            $db->prepare("DELETE FROM clientes WHERE nombre = 'Otra Persona' AND email = :email")->execute([':email' => mb_strtolower($this->email)]);
+        }
+
+        self::assertSame(1, $r['codigo']);
+        self::assertStringContainsString('ya lo usa otro cliente', $r['salida']);
+        self::assertStringNotContainsString(mb_strtolower($this->email), mb_strtolower(implode(' ', array_map('strval', $r))));
+    }
+
+    public function testLaPurgaSinBaseTerminaConUnErrorCorto(): void
+    {
+        $r = Comando::ejecutar('purgar_anonimizados', [], ['DB_PORT' => '1']);
+
+        self::assertSame(1, $r['codigo']);
+        self::assertStringNotContainsString('Stack trace', implode(' ', array_map('strval', $r)));
+    }
 }

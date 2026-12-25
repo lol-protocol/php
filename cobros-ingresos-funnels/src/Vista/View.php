@@ -31,8 +31,17 @@ final class View
     {
         extract($variables, EXTR_SKIP);
 
+        $nivel = ob_get_level();
         ob_start();
-        require dirname(__DIR__, 2) . '/views/' . $plantilla . '.php';
+        try {
+            require dirname(__DIR__, 2) . '/views/' . $plantilla . '.php';
+        } catch (\Throwable $e) {
+            // Media pantalla no se muestra: sin esto salia delante de la pagina de error.
+            while (ob_get_level() > $nivel) {
+                ob_end_clean();
+            }
+            throw $e;
+        }
 
         return (string) ob_get_clean();
     }

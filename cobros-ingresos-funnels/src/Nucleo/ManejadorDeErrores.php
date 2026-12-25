@@ -37,7 +37,7 @@ final class ManejadorDeErrores
     {
         return sprintf(
             'Excepción no capturada: %s en %s:%d',
-            $e->getMessage(),
+            Database::mensajeSinDatos($e),
             $e->getFile(),
             $e->getLine()
         );

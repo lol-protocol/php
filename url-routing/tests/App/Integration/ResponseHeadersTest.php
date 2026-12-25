@@ -53,7 +53,7 @@ final class ResponseHeadersTest extends PruebaDeCabecerasDeRespuesta
             'genealogía: pedir un retiro' => [self::GENEALOGIA, '/r/582317/', true],
             'genealogía: pedir los datos de una persona' => [self::GENEALOGIA, '/s/6128473101/', true],
             'genealogía: inicio' => [self::GENEALOGIA, '/', false],
-            'genealogía: una persona' => [self::GENEALOGIA, '/6128473101/', false],
+            'genealogía: una persona' => [self::GENEALOGIA, '/6128473101/', true],
             'genealogía: un lugar' => [self::GENEALOGIA, '/mx/jal/', false],
             'POS: carrito' => [self::POS, '/c/', true],
             'POS: pago' => [self::POS, '/p/', true],

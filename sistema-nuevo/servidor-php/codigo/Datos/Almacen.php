@@ -69,14 +69,11 @@ abstract class Almacen
      */
     protected function paginar(string $sqlTotal, string $sqlPagina, array $parametros, int $pagina, int $porPagina): array
     {
-        $total = (int) $this->ejecutar($sqlTotal, $parametros)->fetchColumn();
-        $stmt = $this->pdo->prepare($sqlPagina . ' LIMIT :limite OFFSET :offset');
-        foreach ($parametros as $nombre => $valor) {
-            $stmt->bindValue($nombre, $valor);
-        }
-        $stmt->bindValue('limite', $porPagina, PDO::PARAM_INT);
-        $stmt->bindValue('offset', ($pagina - 1) * $porPagina, PDO::PARAM_INT);
-        $stmt->execute();
-        return ['filas' => $stmt->fetchAll(), 'total' => $total];
+        $total = (int) $this->valor($sqlTotal, $parametros);
+        $filas = $this->ejecutar(
+            $sqlPagina . ' LIMIT :limite OFFSET :offset',
+            $parametros + ['limite' => $porPagina, 'offset' => ($pagina - 1) * $porPagina]
+        )->fetchAll();
+        return ['filas' => $filas, 'total' => $total];
     }
 }

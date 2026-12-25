@@ -11,7 +11,8 @@ export function makeRecorder({ dataset }) {
     const changes = loadSide(masterPath, CHANGES_FILE, CHANGE_COLUMNS);
     // Correrlo dos veces sin commitear entre medias comparaba con el mismo HEAD y anotaba todo otra vez: solo
     // se agrega lo que changes.csv todavia no tiene (y, si hay filas repetidas de antes, se quedan una).
-    const entries = diffRecords(before, after, date).filter((e) => !changes.rows.some((r) => sameRow(e, r)));
+    const differences = diffRecords(before, after, date);
+    const entries = differences.filter((e) => !changes.rows.some((r) => sameRow(e, r)));
     const sources = loadSources(masterPath);
     followRenames(entries, changes.rows);
     followRenames(entries, sources.rows);
@@ -28,7 +29,7 @@ export function makeRecorder({ dataset }) {
       recordedBefore = [];
     }
     const addedSince = changes.rows.filter((r) => !recordedBefore.some((s) => sameRow(r, s)));
-    return { entries, all, changes, sources, addedSince, masterPath };
+    return { compared: differences.length, entries, all, changes, sources, addedSince, masterPath };
   }
 
   /** Writes changes.csv and, when a law was renamed, field_sources.csv with its rows moved to the new name. */

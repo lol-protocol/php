@@ -25,7 +25,7 @@ final class PrivacidadAnoOcultoVistasTest extends PruebaDeNacimientoOculto
 
         preg_match('/^0 @I6128479200@ INDI\r\n(?:(?!^0 ).*\r\n)*/m', $gedcom, $bloque);
         $this->assertStringContainsString("1 BIRT\r\n2 DATE 1950\r\n", $bloque[0]);
-        $this->assertStringContainsString("1 DEAT\r\n2 DATE 1 JAN 1960\r\n", $bloque[0]);
+        $this->assertStringContainsString("1 DEAT\r\n2 DATE 1960\r\n", $bloque[0]);
         $this->assertStringNotContainsString('PLAC', $bloque[0], 'no place for a hidden birth');
         $this->assertStringNotContainsString('MAR', $bloque[0], 'nor a month');
     }

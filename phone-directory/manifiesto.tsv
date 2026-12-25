@@ -2,11 +2,11 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .env.ejemplo	Modelo de variables de entorno de bin/phonedir.	13	11	Otro			no	no		n/a	📄
 .gitattributes	Saltos de línea LF siempre, también al copiar desde Windows con core.autocrlf:	6	6	Otro			no	no		n/a	📄
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
-00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	56	50	Markdown			no	no		n/a	📄
+00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	57	51	Markdown			no	no		n/a	📄
 00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	228	188	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈⚠	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	238	196	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈⚠🕯💬⚡	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	60	48	Markdown			no	no	📋🔴🟠🧹🟡✅	n/a	📄🔣
-README.md	Phone Directory Parser for Genealogical Records	614	462	Markdown			no	no		n/a	📄
+README.md	Phone Directory Parser for Genealogical Records	616	464	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	97	75	PHP	PHP >=8.1	75	sí	no		no	💬
 bin/evaluate-parser.php	Measures MultiLanguagePhoneDirectoryParser against the hand-checked cases in	76	54	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 bin/generar-corpus-paridad.php	Writes tests/fixtures/parser-paridad.json: the inputs of ParityCorpus with what the PHP parser gives, which the	29	14	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
@@ -59,10 +59,10 @@ src/PhoneDirectory/Cli/Application.php	El despachador de `phonedir`: elige el co
 src/PhoneDirectory/Cli/CatalogCommand.php	phonedir catalog list|show: el catálogo de guías históricas.	53	40	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/CliError.php	Un error que el usuario del CLI puede corregir: se muestra como «Error: …» y sale con código 1.	8	4	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Cli/Databases.php	Arma las bases y el orquestador con la conexión que dan las opciones.	38	28	PHP	PHP >=8.1	65	sí	no		no	💬📏
-src/PhoneDirectory/Cli/DeceasedCommand.php	phonedir deceased: anota, o quita, que la persona de una entrada murió. Marcarla deja que un visitante la vea,	48	33	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/Cli/DeceasedCommand.php	phonedir deceased: anota, o quita, que la persona de una entrada murió. Marcarla deja que un visitante la vea,	50	35	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/EntityId.php	Lo que comparten `deceased` y `publishable`: el id de la persona o empresa y las reglas de quién puede marcar.	25	15	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Cli/Formatter.php	Cómo se imprime lo que encuentra el CLI.	44	31	PHP	PHP >=8.1	75	sí	no		no	💬
-src/PhoneDirectory/Cli/Help.php	El texto de `phonedir help`.	78	66	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/PhoneDirectory/Cli/Help.php	El texto de `phonedir help`.	79	67	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Cli/ImportCommand.php	phonedir import <archivo>: lee una guía de texto y la guarda.	56	42	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/LinkCommand.php	phonedir link: propone qué entradas de distintas ediciones son la misma persona.	58	44	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/OptionReaders.php	Lo que se lee de las opciones ya separadas: un texto, un entero, la conexión y la vista de privacidad. Lo usa	69	45	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -93,7 +93,7 @@ src/PhoneDirectory/Database/Tables/JuridicalEntitiesTable.php	La tabla de empres
 src/PhoneDirectory/Database/Tables/PhoneDirectoryTable.php	La tabla de personas (phone_directory): su nombre, sus columnas y el SQL que no cambia. Sin lógica.	64	52	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/Tables/TimestampColumns.php	Las tres columnas de fecha que llevan las dos tablas (personas y empresas), con el mismo valor por omisión. Sin lógica.	13	9	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Database/Transactions.php	Running work in one transaction: commit when it ends, roll back and say why when it throws.	37	20	PHP	PHP >=8.1	65	sí	no		no	💬📏
-src/PhoneDirectory/Database/VisibleEntries.php	Reading entries as the reader may see them (Privacy), for PhoneDirectoryPDODatabase.	103	49	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/Database/VisibleEntries.php	Reading entries as the reader may see them (Privacy), for PhoneDirectoryPDODatabase.	105	51	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/DatabaseConstants.php	(auto) define DatabaseConstants	22	16	PHP	PHP >=8.1	65	no	no		no	📏
 src/PhoneDirectory/DirectoryDatabaseInterface.php	What the database of natural persons (PhoneDirectoryDatabaseInterface) and the one of businesses	61	16	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/PhoneDirectory/Entity/DirectoryRecord.php	Lo que tiene toda fila del directorio, sea de una persona o de una empresa: su id, el teléfono, la fecha del	55	39	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -115,7 +115,8 @@ src/PhoneDirectory/GivenNameLists.php	Las listas de GivenNames: nombres de pila 
 src/PhoneDirectory/GivenNames.php	Common given names in the six languages the parser reads, to tell a business named after a person	67	32	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/JuridicalEntityDatabaseInterface.php	The database of businesses. The calls every directory database has (connect, insertBatch,	43	10	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/JuridicalEntityPDODatabase.php	Este nombre sigue funcionando como alias para no romper a quien lo use; usa el nuevo.	13	3	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
-src/PhoneDirectory/LinkScoring.php	Cómo RecordLinker puntúa a dos entradas de directorios distintos: la comparación que suma los pesos de cada	69	49	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/LinkCandidate.php	Una entrada con sus textos ya listos para comparar (LinkText). RecordLinker compara cada una con muchas otras:	33	21	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
+src/PhoneDirectory/LinkScoring.php	Cómo RecordLinker puntúa a dos entradas de directorios distintos: la comparación que suma los pesos de cada	66	45	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/LinkText.php	El texto como lo compara RecordLinker: sin tildes, mayúsculas ni signos, y la calle con sus abreviaturas.	30	21	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Manager/FileImport.php	Importar un archivo de directorio: se lee y se guarda por lotes, así la memoria no crece con el tamaño.	79	45	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Manager/JuridicalEntitiesOperations.php	Lo que el gestor hace con las empresas (jurídicas): lo mismo que NaturalPeopleOperations, para la otra tabla.	93	49	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -158,8 +159,9 @@ src/PhoneDirectory/Parser/WordListSync.php	Keeps the word lists of the three par
 src/PhoneDirectory/PhoneDirectoryCatalog.php	title: string,	107	55	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/PhoneDirectoryDatabaseInterface.php	The database of natural persons. The calls every directory database has (connect, insertBatch,	53	11	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/PhoneDirectoryPDODatabase.php	Este nombre sigue funcionando como alias para no romper a quien lo use; usa el nuevo.	13	3	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
-src/PhoneDirectory/Privacy.php	What a reader may see of the people in a directory who may still be alive.	135	60	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/PhoneDirectory/Privacy.php	What a reader may see of the people in a directory who may still be alive.	131	56	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/PrivacyCatalog.php	Lo que Privacy sabe de las guías del catálogo: cuáles son demasiado recientes para mostrar y cuáles bastante antiguas,	65	31	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/PrivacyDeaths.php	Lo que Privacy hace con una defunción registrada: quién murió hace demasiado poco y a quién muestra solo la marca.	43	22	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/PrivacyFilters.php	Filtrar lo que quien lee puede ver: una entrada, una lista de entradas o una lista de empresas, para Privacy.	57	28	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/RecordLink.php	(auto) define RecordLink	17	12	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/PhoneDirectory/RecordLinker.php	Proposes which entries in different directories are probably the same person.	80	47	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
@@ -174,7 +176,7 @@ tests/PhoneDirectory/BlockReaderTest.php	(auto) define BlockReaderTest	103	84	PH
 tests/PhoneDirectory/BusinessPrivacyTest.php	Businesses named after a person are hidden from a visitor like a person who may be alive (issue #233).	86	64	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliArgumentsTest.php	Numeric options that are not numbers.	35	23	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/CliCase.php	Runs bin/phonedir as a subprocess against a temporary database.	76	47	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/CliDeceasedTest.php	Recording and taking back a death from the command line.	72	55	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/CliDeceasedTest.php	Recording and taking back a death from the command line.	83	64	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliEntornoTest.php	La conexión de bin/phonedir puede venir del entorno (PHONEDIR_DSN, PHONEDIR_USER y PHONEDIR_PASSWORD),	78	48	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliImportTest.php	Help and importing, in batches or from the catalog.	97	72	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliLinkingTest.php	Linking directories and clearing the data before an import.	48	34	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
@@ -199,6 +201,7 @@ tests/PhoneDirectory/JuridicalEntityDatabaseCrudTest.php	Connecting, inserting a
 tests/PhoneDirectory/JuridicalEntityDatabaseFindersTest.php	The finders by business name, street, phone and type.	65	47	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/LineBlocksTest.php	(auto) define LineBlocksTest	49	37	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/LineReaderTest.php	(auto) define LineReaderTest	52	37	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/LinkCandidateTest.php	(auto) define LinkCandidateTest	47	37	PHP	PHP >=8.1	85	no	no		es prueba	🧪
 tests/PhoneDirectory/MovedDatabaseNamesTest.php	The two databases moved to PhoneDirectory\Database: the old names still work, as deprecated aliases.	29	21	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/MultiLanguagePhoneDirectoryParserBatchesTest.php	Parsing files in batches: same entries, no empty batch, flat memory.	83	62	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/MultiLanguagePhoneDirectoryParserBusinessTest.php	Businesses: type, country, source and the languages that have them.	86	64	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
@@ -247,13 +250,13 @@ tests/PhoneDirectory/PotentialErrorsDatabaseTest.php	Migration, inserts, batches
 tests/PhoneDirectory/PotentialErrorsParsingTest.php	Names, languages, phones and characters that could go wrong.	144	84	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PrivacyCase.php	Builds the entries the Privacy tests filter.	22	17	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/PrivacyDatabaseCase.php	What a reader gets out of the database, on every engine CrossDatabaseCase runs on. Today is 2026-10-20, so the limit is 1933: the 1930 Madrid directory may be s	58	42	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/PrivacyDatabaseDeathTest.php	A recorded death makes an entry visible, unless a relative who may be alive shares it.	104	79	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/PrivacyDatabaseDeathTest.php	A recorded death makes an entry visible, unless a relative who may be alive shares it.	127	99	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PrivacyDatabaseEvidenceTest.php	Only the owner records a death, with evidence and a year that fits.	80	65	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PrivacyDatabaseManagerTest.php	The default database, the manager and the linker never reveal the living.	54	43	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PrivacyDatabaseOwnerTest.php	What the owner sees, and directories outside the catalog.	58	42	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PrivacyDatabaseUpgradeTest.php	Updates leave the mark alone, the linker uses it and an old database is upgraded.	73	57	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PrivacyDatabaseVisitorTest.php	What a visitor gets from each finder, by id and by a reused phone number.	52	41	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/PrivacyFilterTest.php	The owner, filtering a list, and recorded deaths.	73	58	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/PrivacyFilterTest.php	The owner, filtering a list, and recorded deaths.	92	75	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PrivacyLimitTest.php	The year limit and which directories it hides.	68	51	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PublishableMarkCase.php	Loads the recent businesses the publishable-mark tests mark.	33	24	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/PublishableMarkOwnerTest.php	Evidence, only the owner sets the mark, edits leave it alone and old databases are upgraded.	91	71	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪

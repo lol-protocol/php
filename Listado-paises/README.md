@@ -14,8 +14,8 @@ desde la prehistoria.
 
 **Para consultarla:** abre `vista.html` en un navegador (mapa coloreado por prioridad, filtros y
 tabla ordenable), o usa `priorizacion.csv` desde otro programa. Las tablas en Markdown
-(`tabla_genealogia.md` y `tabla_pos.md`) tienen todas las columnas. En la vista se puede elegir el
-escenario de ranking (los mismos de `escenarios.md`) y ver solo los países cuyo índice se aparta
+(`informes/tabla_genealogia.md` e `informes/tabla_pos.md`) tienen todas las columnas. En la vista se puede elegir el
+escenario de ranking (los mismos de `informes/escenarios.md`) y ver solo los países cuyo índice se aparta
 de lo que predicen sus datos («≠ datos», ver «Sugerencias desde los datos»). Para usarla desde código, `exportes/paises.json` y `exportes/paises.sql`.
 
 ## Resumen
@@ -54,7 +54,8 @@ Listado-paises/
 │                                   (poblacion_larga.csv, natalidad.csv, ajuste_america.csv,
 │                                   datos_detalle.csv, poblacion_historica_detalle.csv, mapa_paises.csv)
 ├── plantillas/                     la plantilla de la vista: vista_plantilla.html (estructura),
-│                                   estilos.css y comportamiento.js
+│                                   estilos.css y el script por partes (datos.js, formato.js, modos.js,
+│                                   mapa.js, tabla.js y comportamiento.js)
 ├── informes/                       tablas y resúmenes en Markdown, generados
 │                                   (tabla_genealogia.md, tabla_pos.md, escenarios.md,
 │                                   sugerencias_indices.md)
@@ -73,7 +74,7 @@ Qué hace cada cosa:
 - `datos/estaticos/niveles_lenguas.csv`: cada lengua con sus códigos ISO 639-3, sus palabras
   anotadas, su texto web y su nivel (1 a 5). De ahí salen IP (el máximo de las lenguas de un país) e
   IP local (la primera lengua).
-- `generar_tabla.py` (con el paquete `listado/tablas/`: lectura, validación, registros, textos, vista y exportes): valida
+- `generar_tabla.py` (con el paquete `listado/tablas/`: lectura, validación, registros, textos, vista, exportes y `salidas.py`, que los junta): valida
   los CSV y genera las tablas de `informes/`, `priorizacion.csv`, `vista.html` y `exportes/`.
 - `priorizacion.csv`: una fila por país con las dos prioridades, si está excluido y por qué.
   Pensado para usarlo desde otro programa.
@@ -140,7 +141,7 @@ python3 descargar_fuentes.py --destino /tmp/fuentes --rehacer   # baja todo y re
 
 Todos los scripts usan solo la biblioteca estándar de Python 3. `generar_tabla.py` se detiene con
 un mensaje si una fila está mal: encabezado distinto, índice fuera de 1–5, código, país o lengua repetidos, código que
-no coincida entre los archivos, un número negativo, no finito o fuera de su rango (los emigrantes,
+no coincida entre los archivos, un país sin comentario, un número negativo, no finito o fuera de su rango (los emigrantes,
 como el IDH o el internet, no pasan del 100 %), nivel de una lengua que no sale de sus palabras
 anotadas, o un IL o IO por encima del tope que fijan sus datos (ver las rúbricas). Los empates de
 las tablas se ordenan por nombre sin tener en cuenta los acentos, como la búsqueda de `vista.html`.
@@ -161,13 +162,13 @@ Vaticano ni otros territorios menores.
 | `codigo` | Código ISO 3166-1 alfa-2, como en el catálogo de `cobros-ingresos-funnels/`. Kosovo usa `XK`, que no es ISO oficial. |
 | `pais` | Nombre en español. |
 | `tipo` | `estado`, `territorio` o `entidad disputada`. |
-| `region` | África, América, Asia, Europa u Oceanía. |
+| `region` | África, América, Asia, Europa u Oceanía. Georgia va en Asia, como en la ONU y en Our World in Data, y Chipre en Europa, como en Our World in Data (la ONU lo pone en Asia). |
 | `poblacion_millones` | Población de 2024, en millones (con tres decimales por debajo de un millón: 0.185), de Our World in Data (basada en ONU, *World Population Prospects 2024*). Gibraltar, Isla de Man y Puerto Rico, que esa fuente no incluye, usan la del Banco Mundial (`SP.POP.TOTL`). Guernsey, Jersey y Reunión usan la de 2023, la última de la serie histórica de Our World in Data (el año de cada dato está en `datos_detalle.csv`). |
 | `poblacion_historica_acumulada` | Personas nacidas en el territorio del país desde el 10 000 a. C., en millones. Es una estimación (ver «Población histórica acumulada»). |
 | `idh` | Índice de Desarrollo Humano de **2023**, del PNUD (*Informe sobre Desarrollo Humano 2025*), vía Gapminder. Vacía donde el PNUD no lo publica: 6 países y los 9 territorios nuevos. |
 | `pib_per_capita_usd` | PIB per cápita **nominal** de 2024 en dólares corrientes, del Banco Mundial (`NY.GDP.PCAP.CD`). Si falta 2024, el del último año desde 2021; si no, vacía (ver «Estado de los datos»). |
 | `pib_per_capita_ppa_usd` | PIB per cápita en **paridad de poder adquisitivo** de 2023, en dólares internacionales de 2021 (Gapminder, basado en el Banco Mundial). Vacía en Kosovo, Liechtenstein, Macao, Puerto Rico y los 9 territorios nuevos. |
-| `alfabetizacion_adultos` | Porcentaje de mayores de 15 años que saben leer y escribir (UNESCO, vía Gapminder), del último año desde 2010. Vacía en 73, casi todos de ingreso alto: la UNESCO no la mide donde es casi universal. |
+| `alfabetizacion_adultos` | Porcentaje de mayores de 15 años que saben leer y escribir (UNESCO, vía Gapminder), del último año desde 2010. Vacía en 73: muchos son de ingreso alto, donde la UNESCO no la mide porque es casi universal, pero también faltan otros sin dato desde 2010 (Kenia, Sudán, Yibuti…). |
 | `usuarios_internet` | Porcentaje de la población que usa internet (Banco Mundial, `IT.NET.USER.ZS`, vía Gapminder), del último año desde 2020; casi todos son de 2024. Vacía en 21. |
 | `emigrantes_pct` | Personas nacidas en el país que viven en otro, en porcentaje de la población residente, de 2024 (ONU, *International Migrant Stock*, vía Gapminder). Mide la diáspora que puede buscar sus raíces. Vacía en 12, entre ellos los territorios nuevos. |
 | `libertad_fh` | Estatus de Freedom House de 2022: `libre`, `parcial` o `no libre` (vía Gapminder). Vacía en 14. |
@@ -631,7 +632,7 @@ Léelo antes de usar la tabla para decidir.
 
 ## Sugerencias desde los datos
 
-`sugerencias_indices.md` (lo escribe `generar_tabla.py` y lo comprueba `--comprobar`) ajusta una
+`informes/sugerencias_indices.md` (lo escribe `generar_tabla.py` y lo comprueba `--comprobar`) ajusta una
 regresión lineal para cada índice, con los puntajes actuales como objetivo:
 
 - **IG** con emigrantes, IDH e internet;

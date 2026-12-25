@@ -2,6 +2,7 @@ import { postJson, deleteJson, fetchJson } from "./sesion.js";
 import { intentar, el } from "./nucleo.js";
 import { t } from "./idioma.js";
 import { mostrarError } from "./notificaciones.js";
+import { motivoDelFallo } from "./errores.js";
 import { leerFiltros, escribirFiltros, avisarCambioDeFiltros } from "./controles-filtro.js";
 import { modalPrompt, modalConfirmar } from "./modal.js";
 
@@ -45,8 +46,9 @@ export async function aplicarFiltroGuardado(filtroId) {
     // scope se guarda tal cual viene del desplegable de país (ya trae "country:XX"/"preset:XX").
     escribirFiltros({
       scope: filtro.scope === "all_countries" ? "all" : filtro.scope,
-      ageMin: filtro.age_min ?? 18,
-      ageMax: filtro.age_max ?? 65,
+      // Una edad sin guardar es "sin límite": el campo queda vacío, como estaba al guardar el filtro.
+      ageMin: filtro.age_min ?? "",
+      ageMax: filtro.age_max ?? "",
       gender: filtro.gender || "all",
       type: filtro.tipo_accion || "all",
     });
@@ -82,7 +84,7 @@ export async function guardarFiltroActual() {
       tipo_accion: tipoAccion === "all" ? null : tipoAccion,
     });
     await cargarFiltrosGuardados();
-  }, "Error guardando filtro:", () => mostrarError(t("toast_error_guardar")));
+  }, "Error guardando filtro:", (err) => mostrarError(motivoDelFallo(err, "toast_error_guardar")));
 }
 
 export async function eliminarFiltroGuardado(filtroId) {
@@ -92,5 +94,5 @@ export async function eliminarFiltroGuardado(filtroId) {
   await intentar(async () => {
     await deleteJson("/api/filtros/" + filtroId);
     await cargarFiltrosGuardados();
-  }, "Error eliminando filtro:", () => mostrarError(t("toast_error_eliminar")));
+  }, "Error eliminando filtro:", (err) => mostrarError(motivoDelFallo(err, "toast_error_eliminar")));
 }

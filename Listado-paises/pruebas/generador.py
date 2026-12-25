@@ -35,12 +35,9 @@ class GeneradorDeTablas(unittest.TestCase):
     def test_la_prioridad_y_exclusion_del_csv_final_coinciden_con_la_regla_vigente(self):
         """priorizacion.csv sale de ESCENARIOS_GEN[0]/ESCENARIOS_POS[0], no de una fórmula aparte que podría
         desincronizarse de la etiquetada «Vigente» en escenarios.md."""
-        _, puntaje_gen, excluido_gen = ESCENARIOS_GEN[0]
-        _, puntaje_pos, excluido_pos = ESCENARIOS_POS[0]
         for f in filas_csv(RUTAS.priorizacion):
             d = {"ig": int(f["indice_genealogia"]), "io": int(f["indice_operabilidad"]),
                  "il": int(f["indice_lectura"]), "ipl": int(f["indice_pos_local"])}
-            self.assertEqual(int(f["prioridad_genealogia"]), puntaje_gen(d), f["codigo"])
-            self.assertEqual(f["excluido_genealogia"] == "si", excluido_gen(d), f["codigo"])
-            self.assertEqual(int(f["prioridad_pos"]), puntaje_pos(d), f["codigo"])
-            self.assertEqual(f["excluido_pos"] == "si", excluido_pos(d), f["codigo"])
+            for sufijo, escenarios in (("genealogia", ESCENARIOS_GEN), ("pos", ESCENARIOS_POS)):
+                del_csv = [int(f[f"prioridad_{sufijo}"]), f[f"excluido_{sufijo}"] == "si"]
+                self.assertEqual(del_csv, escenarios[0].evaluar(d), (f["codigo"], sufijo))

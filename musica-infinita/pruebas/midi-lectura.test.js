@@ -9,7 +9,6 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const crypto = require('node:crypto');
 const M = require('../js/midi.js');
 const E = require('../js/ejemplos.js');
 const R = require('./ayudas/mutaciones.js');
@@ -34,14 +33,6 @@ function resumen(midi) {
   return JSON.stringify(Object.assign({}, midi, { aSegundos: TICKS.map((t) => midi.aSegundos(t)) }));
 }
 
-function leer(bytes) {
-  try {
-    return { ok: true, texto: resumen(M.leer(bytes)) };
-  } catch (e) {
-    return { ok: false, texto: e.constructor.name + ': ' + e.message };
-  }
-}
-
 function casos() {
   const out = EJEMPLOS.map((b, i) => ['ejemplo ' + i, b]);
   out.push(['RIFF', envuelto(EJEMPLOS[0])]);
@@ -51,17 +42,9 @@ function casos() {
 }
 
 test('el lector de MIDI lee y rechaza exactamente lo mismo (hash de referencia)', () => {
-  const h = crypto.createHash('sha256');
-  let leidos = 0;
-  let rotos = 0;
-  for (const [nombre, bytes] of casos()) {
-    const res = leer(bytes);
-    if (res.ok) leidos++;
-    else rotos++;
-    h.update(nombre + '\n' + res.texto + '\n');
-  }
+  const { leidos, rotos, hash } = R.huella(casos(), (bytes) => resumen(M.leer(bytes)));
   assert.ok(leidos >= 100 && rotos >= 50, 'el conjunto mezcla archivos que se leen y que no (' + leidos + ' y ' + rotos + ')');
-  assert.equal(h.digest('hex').slice(0, 16), 'cd4f0c405b70cd73');
+  assert.equal(hash, 'cd4f0c405b70cd73');
 });
 
 test('un MIDI envuelto en RIFF se lee igual que sin envolver', () => {

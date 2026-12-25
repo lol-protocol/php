@@ -73,7 +73,7 @@ final class NotasCreditoController
         $hoy = date('Y-m-d');
         $fecha = $hoy;
         $error = null;
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (Peticion::esPost()) {
             $fecha = (string) ($_POST['fecha_devolucion'] ?? '');
             $error = DevolucionDeNota::registrar($id, $fecha, $hoy);
             if ($error === null) {
