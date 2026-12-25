@@ -73,12 +73,12 @@ class PrivacyDatabaseDeathTest extends PrivacyDatabaseCase
     public function testARecordedDeathStaysHiddenWhileARelativeWhoMayBeAliveSharesItsAddressOrPhone(string $dsn, ?string $user, ?string $password): void
     {
         [$visitor, $owner, $ids] = $this->loaded($dsn, $user, $password);
-        $sameStreet = $owner->insert(new PhoneDirectoryEntry(fullName: 'MARTÍN SOTO, Luis', countryCode: 'ES', street: 'Calle Luna 3', phoneNumber: '555-0099', sourceDirectoryId: self::RECENT, language: 'es'));
+        $sameStreet = $owner->insert(new PhoneDirectoryEntry(fullName: 'MARTÍN SOTO, Luis', countryCode: 'ES', street: 'CALLE LUNA 3', phoneNumber: '555-0099', sourceDirectoryId: self::RECENT, language: 'es'));
         $samePhone = $owner->insert(new PhoneDirectoryEntry(fullName: 'SOTO PRIETO, Rosa', countryCode: 'ES', street: 'Calle Mar 8', phoneNumber: '555-0002', sourceDirectoryId: self::RECENT, language: 'es'));
 
         $owner->markDeceased($ids['recentOnly'], 1975, 'Acta de defunción n.º 5');
 
-        $this->assertNull($visitor->findById($ids['recentOnly']), 'relatives live at the same address and phone');
+        $this->assertNull($visitor->findById($ids['recentOnly']), 'relatives live at the same address, written in capitals, and phone');
         $this->assertSame([], $visitor->findByName('martin soto'));
         $this->assertNull($visitor->findByPhone('555-0002'));
         $this->assertSame([], self::names($visitor->findByStreet('calle luna')));

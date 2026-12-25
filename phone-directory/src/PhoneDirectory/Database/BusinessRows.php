@@ -3,6 +3,7 @@
 namespace PhoneDirectory\Database;
 
 use PhoneDirectory\Entity\JuridicalEntity;
+use PhoneDirectory\Validation\InputValidator;
 
 /**
  * Mapping between a JuridicalEntity and its row and SQL parameters, for JuridicalEntityPDODatabase.
@@ -12,6 +13,8 @@ use PhoneDirectory\Entity\JuridicalEntity;
  */
 trait BusinessRows
 {
+    use InputValidator;
+
     /** @param Row $row */
     protected function rowToEntity(array $row): JuridicalEntity
     {
@@ -31,9 +34,18 @@ trait BusinessRows
         return isset($row['publishable_evidence']) ? $entity->withPublishable(true) : $entity;
     }
 
-    /** @return SqlParams */
+    /**
+     * Refuses a business with no name or no street. Checked when saving, not in the entity: rows stored before this
+     * rule must still be readable.
+     *
+     * @return SqlParams
+     * @throws \InvalidArgumentException If the name or the street is empty
+     */
     private function businessParams(JuridicalEntity $entity): array
     {
+        $this->validateNotEmpty($entity->getBusinessName(), 'Business name');
+        $this->validateNotEmpty($entity->getStreet(), 'Street');
+
         return [
             ':businessName' => $entity->getBusinessName(),
             ':legalName' => $entity->getLegalName(),

@@ -28,7 +28,7 @@ trait VisibleEntries
 
     /**
      * SQL that says whether a row other than the outer one (phone_directory) may be alive and shares its phone
-     * number or street. "May be alive" is conservative: anything not recorded as dead and not in a directory
+     * number or street, also when the street is written with other capitals or accents ("CALLE MAYOR 12"). "May be alive" is conservative: anything not recorded as dead and not in a directory
      * old enough to show.
      *
      * @param SqlParams $params
@@ -40,7 +40,7 @@ trait VisibleEntries
 
         return 'EXISTS (SELECT 1 FROM phone_directory relative WHERE relative.id <> phone_directory.id AND relative.deceased_year IS NULL' . $notOld
             . ' AND ((phone_directory.phone_number IS NOT NULL AND relative.phone_number = phone_directory.phone_number)'
-            . ' OR relative.street = phone_directory.street))';
+            . ' OR relative.street = phone_directory.street OR relative.street_folded = phone_directory.street_folded))';
     }
 
     /**
