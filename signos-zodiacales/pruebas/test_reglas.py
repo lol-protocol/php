@@ -155,6 +155,11 @@ class PruebasDeLaOrden(unittest.TestCase):
         self.assertEqual((codigo, escribio), (0, True))
         self.assertIn("Escritos 0 de", salida)
 
+    def test_un_argumento_desconocido_no_escribe_nada(self):
+        for argumentos in (["--comprobrar"], ["--comprobar", "x"], ["comprobar"]):
+            with self.assertRaisesRegex(SystemExit, "Uso: "):
+                self.correr(*argumentos)
+
     def test_comprobar_falla_si_un_archivo_no_esta_al_dia(self):
         with mock.patch.object(generar, "desactualizados", return_value=[generar.GALERIA]):
             codigo, salida, _ = self.correr("--comprobar")
