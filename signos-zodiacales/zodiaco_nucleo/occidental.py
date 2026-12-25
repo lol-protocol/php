@@ -1,4 +1,5 @@
 """El signo occidental de una fecha y las cúspides."""
+import calendar
 import datetime
 
 from .calendario import _dia_de, _en_rango
@@ -42,6 +43,8 @@ def cuspide(fecha, sistema="tropical", margen=1, datos=None):
     if not _es_entero(margen) or margen < 0:
         raise ValueError(f"margen debe ser un entero mayor o igual que 0, no {margen!r}")
     dia = _dia_de(fecha)
+    # Se busca en un año del centro del calendario, tan bisiesto como el de la fecha: así date.min y date.max también tienen vecinos.
+    dia = dia.replace(year=2000 if calendar.isleap(dia.year) else 2001)
     propio = _signo_occidental(dia, sistema, datos)
     for d in range(1, margen + 1):
         antes = _signo_occidental(dia - datetime.timedelta(days=d), sistema, datos)
