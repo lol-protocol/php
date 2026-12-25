@@ -11,5 +11,5 @@
 
 ## 🟢 Baja
 
-- Archivos que siguen sobre 100 líneas: `js/texturas/ruido.js`, `relieve.js`, `tipos.js`, `formas.js` y `css/visor.css`. Son cohesivos; partirlos es opcional.
+- Archivos que siguen sobre 100 líneas: `js/visor.js`, `js/texturas/ruido.js`, `relieve.js`, `tipos.js`, `formas.js` y `css/visor.css`. Son cohesivos; partirlos es opcional.
 - Mencionar el job `navegador` en la viñeta de `pruebas-astros-3d.yml` del `README.md` raíz (PR chico y aparte).
