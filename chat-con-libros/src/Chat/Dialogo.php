@@ -33,12 +33,6 @@ final class Dialogo
     ) {
     }
 
-    /** @deprecated desde 2026-12: ni la web ni la terminal lo usan; miran si hay generador antes de armar el Dialogo. */
-    public function iaActiva(): bool
-    {
-        return $this->generador !== null;
-    }
-
     /**
      * @param list<Turno> $historial turnos anteriores, del más viejo al más nuevo
      * @return Respuesta
