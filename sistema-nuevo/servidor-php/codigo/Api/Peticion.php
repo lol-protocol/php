@@ -19,6 +19,12 @@ final class Peticion
         return false;
     }
 
+    /** Exige que el pedido sea de lectura (GET o HEAD). Si no, responde 405 y devuelve false: hay que cortar. */
+    public static function exigirLectura(): bool
+    {
+        return ($_SERVER['REQUEST_METHOD'] ?? '') === 'HEAD' || self::exigirMetodo('GET');
+    }
+
     /** Exige el token CSRF (header X-CSRF-Token). Si falta o es inválido, responde 403 y devuelve false: hay que cortar. */
     public static function exigirCsrf(): bool
     {

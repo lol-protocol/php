@@ -35,6 +35,20 @@ assert_igual(80, $almacen->obtenerUmbral(), 'config: obtenerUmbral lee el valor 
 $almacen->guardar('umbral_sensibilidad', '0');
 assert_igual(0, $almacen->obtenerUmbral(), 'config: sensibilidad guardada en 0 se lee como 0, no como el default 50');
 
-foreach ($original as $clave => $valor) {
-    $almacen->guardar($clave, $valor);
+$almacen->guardarVarias($original);
+
+// guardarVarias: todo o nada. Un valor que no entra en la columna (más de 255) no deja guardado el anterior.
+$claves = ['__test_a__', '__test_b__'];
+$almacen->guardarVarias(['__test_a__' => '1', '__test_b__' => '2']);
+assert_igual(['1', '2'], array_map($almacen->obtener(...), $claves), 'config: guardarVarias guarda todas');
+$fallo = null;
+try {
+    $almacen->guardarVarias(['__test_a__' => '9', '__test_b__' => str_repeat('x', 256)]);
+} catch (PDOException $e) {
+    $fallo = $e->getCode();
 }
+assert_igual('22001', $fallo, 'config: un valor demasiado largo falla');
+assert_igual(['1', '2'], array_map($almacen->obtener(...), $claves), 'config: si una falla no cambia ninguna');
+$almacen->guardarVarias([]);
+$pdo->prepare('DELETE FROM configuracion_alertas WHERE clave IN (?, ?)')->execute($claves);
+assert_igual($original, $almacen->obtenerTodos(), 'config: la prueba deja la configuración como estaba');
