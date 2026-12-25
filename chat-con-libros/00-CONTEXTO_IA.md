@@ -13,7 +13,7 @@ Dos modos: sin IA (BM25 ordena los pasajes, el coseno TF-IDF decide si se cita o
 ## Arquitectura (`src/`, namespace `ChatLibros\<Carpeta>\<Clase>`)
 - `Texto/` idiomas (9 perfiles en `datos/estaticos/idiomas/`), detección, raíz, CJK, intenciones.
 - `Texto/Codificacion` reconoce un `.txt` que no está en UTF-8 (ruso, chino, japonés, Windows-1252, UTF-16) o que tiene bytes dañados; igual en Java.
-- `Libros/` lectura de `.txt`, `.epub` (sin licencia, índice impreso, notas ni furigana), Gutenberg; `Busqueda/` índice y buscador; `Chat/` conversación y reglas.
+- `Libros/` lectura de `.txt`, `.epub` (sin licencia, índice impreso, notas ni furigana), `.docx`, Gutenberg; `Busqueda/` índice y buscador; `Chat/` conversación y reglas.
 - `Estilo/` paráfrasis (solo PHP); `Ia/` generador Claude; `Web/` API local; `Consola/`; `Manifiesto/`; `Vectores/`.
 - `Medicion/` lo que usan `bin/medir.php` (mide el acierto con libros reales; sus preguntas están en `pruebas/datos/real/`) y `bin/generar-preguntas.php` (preguntas armadas del propio libro, y sin respuesta con `--fuera`). Resultados y límites en `docs/medicion.md`.
 - Java: `java/src/chatlibros/` (paquete plano) con las mismas clases del núcleo (Raiz, Cjk, Intenciones, DetectorDeIdioma, TextoPlano, BuscadorDePasajes, RespuestasDeReglas…).

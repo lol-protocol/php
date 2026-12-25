@@ -209,3 +209,10 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 - 🐞 `web/app.js` · sin conexión con el servidor mostraba el mensaje del navegador, en inglés.
 - 🧩 `src/Busqueda/Reordenador.php` y su port (fuera de `Indice`, que conserva sus métodos), `src/Libros/EtiquetasDeLibro.php` (fuera de `TextoPlano`), `src/Manifiesto/NotaDeCalidad.php` (fuera de `AnalizadorDeArchivo`) y `RespuestasDeReglas::intencion` (fuera de `Conversador`).
 - ✅ `pruebas/secciones/23-saludos-y-datos-del-libro.php`, `16-generador-de-preguntas.php` y `PruebasModulos.java`.
+
+## Libros en Word y PHP 8.5
+- ➕ `src/Libros/Docx.php` y `EstilosDeDocx.php` · lee `.docx` en la terminal, la web y las colecciones: capítulos por estilo o por «Capítulo N», título y autor del texto o de las propiedades. Un `.docx` con contraseña o un `.doc` antiguo se rechazan y dicen qué hacer.
+- 🧩 `src/Libros/ZipDeEpub.php` · abrir el zip y sus topes, en un solo sitio para EPUB y Word (`leerArchivo`).
+- 🐞 `src/Libros/CarpetaDeLibros.php` · los «~$libro.docx» que Word deja con un documento abierto no son libros.
+- ✅ `.github/workflows/pruebas-chat-con-libros.yml` · las pruebas corren también en PHP 8.5.
+- ✅ `pruebas/secciones/24-word.php` y `PruebasTerminal.java`.
