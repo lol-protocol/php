@@ -846,7 +846,8 @@ src/
                         no alcanza la mayoría de edad del país
   Dominio/ReglasDePago.php,
   Dominio/ReglasDeCliente.php    las reglas del alta de un cliente (campos, país, edad, casilla de
-                        restricciones, género y segmento) como función pura, testeado
+                        restricciones, género y segmento) como función pura, testeado; el porqué de cada
+                        regla, en [`docs/REGLAS-DE-CLIENTE.md`](docs/REGLAS-DE-CLIENTE.md)
   Dominio/ReglasDeBoleta.php     las reglas de negocio de un pago y de una boleta (que el
                         monto no pase del saldo, que la fecha cuadre, los campos
                         del formulario...) como funciones puras que comparten el
