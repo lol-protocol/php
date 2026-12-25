@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Operaciones;
 
+use App\Repositories\Clientes\ClienteRepository;
 use App\Dominio\ReglasDeCliente;
 use App\Dominio\ReglasDePago;
 use App\Http\EnvioUnico;
@@ -40,6 +41,11 @@ final class RegistroDePago
             $previa = EnvioUnico::redireccionPrevia($token);
             if ($previa !== null) {
                 return ['redireccion' => $previa];
+            }
+
+            // Se relee con candado: mientras tanto pudo anonimizarse (ver porIdConCandado()).
+            if ($clienteElegido !== null) {
+                $clienteElegido = (new ClienteRepository())->porIdConCandado($clienteId);
             }
 
             // El saldo se valida en la moneda de la boleta: el pago tiene que
