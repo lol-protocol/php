@@ -21,7 +21,8 @@ En Windows, usa **WSL** (Ubuntu) o **Git Bash** para esos comandos.
 - 🌐 **Endpoint:** `POST /moderar.php` con `{"text": "…", "language": "spa"}`. En la demo de arriba la ruta es `/moderar` (con `.php` da 404).
 - 🔤 El idioma va **siempre en tres letras** (`spa`, `por`, `yue`). Con dos (`es`) responde error.
 - 🚦 Límite por IP: 30 peticiones por minuto (`MODERAR_POR_MINUTO`).
-- 🗂️ En un servidor compartido define `MODERAR_LIMITES_DIR` con una carpeta tuya.
+- 🗂️ En un servidor compartido define `MODERAR_LIMITES_DIR` con una carpeta tuya. Con PHP-FPM va en nginx, con `fastcgi_param`
+  (ejemplo en el README, «Antes de publicarlo»): exportarla en la consola no sirve.
 - 🙈 Publica **solo** la carpeta `public/`: `config/`, `src/` y `vendor/` no deben quedar visibles.
 
 ## 🖥️ De tu Windows al VPS
@@ -32,7 +33,9 @@ En Windows, usa **WSL** (Ubuntu) o **Git Bash** para esos comandos.
      `scp .\moderacion.tar.gz <COMPLETAR_USUARIO>@<COMPLETAR_IP_DEL_VPS>:/tmp/`
   2. 🔌 En el VPS: `mkdir -p /tmp/moderacion && tar -xzf /tmp/moderacion.tar.gz -C /tmp/moderacion --strip-components=1`
   3. 🔎 Simula: `cd /tmp/moderacion && bash despliegue/desplegar-vps.sh --destino=<COMPLETAR_RUTA_EN_EL_VPS>`
-  4. ✅ Aplica: el mismo comando con `--aplicar` al final. Respalda lo que había y no borra nada; al terminar dice qué sigue.
+  4. ✅ Aplica: `sudo bash despliegue/desplegar-vps.sh --destino=<COMPLETAR_RUTA_EN_EL_VPS> --aplicar`. Respalda lo que había y no
+     borra nada; al terminar dice qué sigue. Lleva `sudo` porque el respaldo va a `/var/backups/`; sin él, elige una carpeta tuya
+     con `--respaldos=RUTA`.
 - 📤 `vps-setup/remote-run.sh` sube esta carpeta al VPS solo junto con los scripts de Marcalibros (`06_E-…`).
 - ❓ **Faltante:** el script no configura nginx ni el dominio: publicar `public/moderar.php` se hace a mano.
 

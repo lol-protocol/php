@@ -883,10 +883,16 @@ limit_req_zone $binary_remote_addr zone=moderar:10m rate=10r/s;
 
 location = /moderar.php {
     limit_req zone=moderar burst=20 nodelay;
-    client_max_body_size 16k;
-    # fastcgi_pass … como el resto de PHP
+    client_max_body_size 64k;   # lo mismo que acepta el endpoint: 10.000 letras en cirílico pesan 18 KB, y hasta 50 KB escapadas
+    # include fastcgi_params; SCRIPT_FILENAME y fastcgi_pass … como el resto de PHP
+    fastcgi_param MODERAR_LIMITES_DIR /var/lib/moderacion;   # carpeta que pueda escribir el usuario de PHP-FPM
+    fastcgi_param MODERAR_POR_MINUTO 30;
 }
 ```
+
+PHP-FPM no hereda las variables del sistema (`clear_env`): exportarlas en la consola no sirve, y el
+endpoint usaría los valores por omisión sin avisar. Por eso van con `fastcgi_param`, como arriba. La carpeta
+se crea una vez: `sudo install -d -o www-data -g www-data -m 700 /var/lib/moderacion`.
 
 Si el chat tiene usuarios autenticados, conviene limitar por usuario y no por
 IP. El endpoint tampoco registra el texto revisado: si hace falta auditar,
