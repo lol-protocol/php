@@ -1,3 +1,14 @@
+# Cambios: reanudar continúa, tarjetas clicables y filtros anunciados
+
+## 🐛 Errores
+- **E y S** · «Reanudar» empezaba la secuencia de nuevo; ahora sigue donde quedó.
+- **Galería** · las tarjetas parecían clicables y no hacían nada; ahora abren su animación.
+- **Galería** · los filtros no decían cuál estaba activo a un lector de pantalla (`aria-pressed`).
+
+## 🧩 Modular y ♻️ repeticiones
+- La tarjeta sale a `gallery-card-template.js`.
+- La galería toma sus colores de `tokens.css` y las cifras de los filtros, del catálogo.
+
 # Cambios: más módulos, plantillas con las piezas comunes y una prueba inestable
 
 ## 🐛 Errores

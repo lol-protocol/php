@@ -1,7 +1,6 @@
 /* Estilos exclusivos de la galería (index.html): no los usa ninguna animacion-<id>.*. */
 
 :root {
-    --primary-gradient: linear-gradient(135deg, #4f63d2 0%, #764ba2 100%);
     --accent: #4f63d2;
     --accent-2: #764ba2;
 }
