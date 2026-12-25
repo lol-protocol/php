@@ -1,14 +1,15 @@
 """Validación de los árboles."""
-import datetime
 import re
 import zodiaco
 from generar_constantes import TERMINOS_DE_ARBOLES
-from generar_validar_base import _errores_de_ficha, _errores_de_glosario, _errores_de_terminos, _errores_de_traducciones, _fecha_valida
+from generar_exportar import publicos
+from generar_validar_base import (
+    _errores_de_cobertura, _errores_de_estructura, _errores_de_ficha, _errores_de_glosario, _errores_de_sobrantes, _errores_de_terminos,
+    _errores_de_traducciones, _fecha_valida, _revisar,
+)
 
-
-def _dias_del_anio(anio):
-    inicio = datetime.date(anio, 1, 1)
-    return [inicio + datetime.timedelta(days=n) for n in range((datetime.date(anio + 1, 1, 1) - inicio).days)]
+_ESTRUCTURA = {"terminos": dict, "rasgos": dict, "arboles": dict, "calendario_celta": dict, "horoscopo": list, "nakshatras": list}
+_DIA_SIN_ARBOL = (12, 23)
 
 
 def _errores_de_los_arboles(arb, esp):
@@ -24,71 +25,44 @@ def _errores_de_los_arboles(arb, esp):
     return errores
 
 
-def _errores_del_calendario_celta(arb, rasgos_validos, arboles_usados):
+def _errores_del_calendario_celta(arb, errores_de_entrada):
     """Problemas de los 13 meses celtas: sus árboles, sus fechas, que cubran el año sin huecos ni solapes y duren 28 días."""
-    errores = []
+    errores, rangos = [], []
     celta = arb["calendario_celta"]
     meses = celta.get("meses", [])
-    if len(meses) != 13 or celta.get("dia_sin_arbol") != [12, 23]:
+    if len(meses) != 13 or celta.get("dia_sin_arbol") != list(_DIA_SIN_ARBOL):
         errores.append("arboles/calendario_celta: tienen que ser 13 meses y el día sin árbol, el 23/12")
-    cubiertos = {}
     for m in meses:
         donde = f"arboles/calendario_celta/{m.get('id')}"
-        if m.get("arbol") not in arb["arboles"]:
-            errores.append(f"{donde}: árbol desconocido {m.get('arbol')!r}")
-        arboles_usados.add(m.get("arbol"))
-        if not _fecha_valida(m.get("desde")) or not _fecha_valida(m.get("hasta")):
+        errores += errores_de_entrada(donde, m)
+        desde, hasta = m.get("desde"), m.get("hasta")
+        if not _fecha_valida(desde) or not _fecha_valida(hasta):
             errores.append(f"{donde}: desde o hasta no son fechas [mes, día] válidas")
             continue
-        errores += rasgos_validos(donde, m.get("rasgos", []))
-        dia = datetime.date(2025, *m["desde"])
-        for _ in range(400):
-            cubiertos.setdefault((dia.month, dia.day), []).append(m["id"])
-            if [dia.month, dia.day] == m["hasta"]:
-                break
-            dia += datetime.timedelta(days=1)
-        else:
-            errores.append(f"{donde}: desde y hasta no se alcanzan")
-    for dia in _dias_del_anio(2025):
-        esperado = [] if [dia.month, dia.day] == [12, 23] else None
-        veces = cubiertos.get((dia.month, dia.day), [])
-        if (esperado == [] and veces) or (esperado is None and len(veces) != 1):
-            errores.append(f"arboles/calendario_celta: el {dia.day:02d}/{dia.month:02d} cae en {len(veces)} meses")
-            break
-    if any(sum(1 for v in cubiertos.values() if m["id"] in v) != 28 for m in meses if "id" in m):
-        errores.append("arboles/calendario_celta: cada mes dura 28 días en un año que no es bisiesto")
-    return errores
+        rangos.append((desde, hasta))
+        if (zodiaco._dia_del_anio(hasta) - zodiaco._dia_del_anio(desde)) % 365 + 1 != 28:
+            errores.append(f"{donde}: cada mes dura 28 días en un año que no es bisiesto")
+    return errores + _errores_de_cobertura("arboles/calendario_celta", rangos, "meses", sin_cubrir=(_DIA_SIN_ARBOL,))
 
 
-def _errores_del_horoscopo(arb, rasgos_validos, arboles_usados):
-    """Problemas de los 21 árboles del horóscopo: sus tramos tienen que cubrir cada día de un año bisiesto una sola vez."""
-    errores = []
+def _errores_del_horoscopo(arb, errores_de_entrada):
+    """Problemas de los 21 árboles del horóscopo: sus tramos tienen que cubrir cada día del año una sola vez."""
+    errores, rangos = [], []
     horoscopo = arb["horoscopo"]
     if len(horoscopo) != 21 or len({h.get("arbol") for h in horoscopo}) != 21:
         errores.append("arboles/horoscopo: tienen que ser 21 árboles distintos")
-    cobertura = {}
     for h in horoscopo:
         donde = f"arboles/horoscopo/{h.get('arbol')}"
-        if h.get("arbol") not in arb["arboles"]:
-            errores.append(f"{donde}: árbol desconocido")
-        arboles_usados.add(h.get("arbol"))
-        errores += rasgos_validos(donde, h.get("rasgos", []))
+        errores += errores_de_entrada(donde, h)
         for tramo in h.get("tramos", []):
             if len(tramo) != 2 or not all(_fecha_valida(p) for p in tramo):
                 errores.append(f"{donde}: tramo no válido {tramo}")
-                continue
-            for dia in _dias_del_anio(2024):
-                if zodiaco._en_rango((dia.month, dia.day), tramo[0], tramo[1]):
-                    cobertura.setdefault((dia.month, dia.day), []).append(h["arbol"])
-    for dia in _dias_del_anio(2024):
-        veces = cobertura.get((dia.month, dia.day), [])
-        if len(veces) != 1:
-            errores.append(f"arboles/horoscopo: el {dia.day:02d}/{dia.month:02d} cae en {len(veces)} árboles")
-            break
-    return errores
+            else:
+                rangos.append(tramo)
+    return errores + _errores_de_cobertura("arboles/horoscopo", rangos, "árboles")
 
 
-def _errores_de_nakshatras(arb, rasgos_validos):
+def _errores_de_nakshatras(arb, errores_de_rasgos):
     """Problemas de las 27 mansiones lunares: numeración, nombres, árbol, nombre científico, `variable` y rasgos."""
     errores = []
     naks = arb["nakshatras"]
@@ -98,30 +72,37 @@ def _errores_de_nakshatras(arb, rasgos_validos):
         donde = f"arboles/nakshatras/{n.get('numero')}"
         if not all(str(n.get(c, "")).strip() for c in ("nombre", "arbol", "cientifico")) or not isinstance(n.get("variable"), bool):
             errores.append(f"{donde}: nombre, arbol y cientifico no vacíos, y variable true o false")
-        errores += rasgos_validos(donde, n.get("rasgos", []))
+        errores += errores_de_rasgos(donde, n)
     return errores
 
 
 def validar_arboles(arb, esp):
     """Devuelve la lista de problemas de datos/arboles.json (vacía si está bien); `esp` es espiritus.json."""
-    if set(arb) != {"terminos", "rasgos", "arboles", "calendario_celta", "horoscopo", "nakshatras"}:
-        return ["arboles: tiene que tener terminos, rasgos, arboles, calendario_celta, horoscopo y nakshatras, y nada más"]
-    errores = (_errores_de_terminos("arboles/terminos", arb["terminos"], TERMINOS_DE_ARBOLES)
-               + _errores_de_glosario("arboles/rasgos", arb["rasgos"])
-               + _errores_de_los_arboles(arb, esp))
+    errores = _errores_de_estructura("arboles", arb, _ESTRUCTURA)
+    if errores:
+        return errores
+    usados, arboles_usados = set(), set()
+    glosario = {**esp["cualidades"], **arb["rasgos"]}
 
-    usadas, arboles_usados = set(), set()
-    glosario_de_rasgos = {**esp["cualidades"], **arb["rasgos"]}
+    def errores_de_rasgos(donde, entrada):
+        rasgos = entrada.get("rasgos", [])
+        usados.update(rasgos)
+        return _errores_de_ficha(donde, rasgos, glosario, "rasgos", "el rasgo", "ningún glosario")
 
-    def rasgos_validos(donde, q):
-        usadas.update(q)
-        return _errores_de_ficha(donde, q, glosario_de_rasgos, "rasgos", "el rasgo", "ningún glosario")
+    def errores_de_entrada(donde, entrada):
+        arbol = entrada.get("arbol")
+        arboles_usados.add(arbol)
+        desconocido = [] if arbol in arb["arboles"] else [f"{donde}: árbol desconocido {arbol!r}"]
+        return desconocido + errores_de_rasgos(donde, entrada)
 
-    errores += _errores_del_calendario_celta(arb, rasgos_validos, arboles_usados)
-    errores += _errores_del_horoscopo(arb, rasgos_validos, arboles_usados)
-    for sobrante in sorted(set(arb["arboles"]) - arboles_usados):
-        errores.append(f"arboles/arboles/{sobrante}: ningún sistema lo usa")
-    errores += _errores_de_nakshatras(arb, rasgos_validos)
-    for c in sorted(set(arb["rasgos"]) - usadas):
-        errores.append(f"arboles/rasgos/{c}: nadie lo usa (bórralo del glosario)")
-    return errores
+    return (_revisar("arboles/terminos", _errores_de_terminos, "arboles/terminos", arb["terminos"], TERMINOS_DE_ARBOLES)
+            + _revisar("arboles/rasgos", _errores_de_glosario, "arboles/rasgos", arb["rasgos"])
+            + _revisar("arboles/arboles", _errores_de_los_arboles, arb, esp)
+            + _revisar("arboles/calendario_celta", _errores_del_calendario_celta, arb, errores_de_entrada)
+            + _revisar("arboles/horoscopo", _errores_del_horoscopo, arb, errores_de_entrada)
+            + _revisar("arboles/nakshatras", _errores_de_nakshatras, arb, errores_de_rasgos)
+            + _errores_de_sobrantes("arboles/arboles", arb["arboles"], arboles_usados, "ningún sistema lo usa")
+            + _errores_de_sobrantes("arboles/rasgos", arb["rasgos"], usados, "nadie lo usa (bórralo del glosario)"))
+
+
+__all__ = publicos(globals())

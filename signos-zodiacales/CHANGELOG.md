@@ -4,6 +4,18 @@ Los cambios de `datos/` y de lo que se calcula con ellos, de lo más reciente a 
 
 Versionado semántico: la **mayor** cambia si se rompe el esquema de `datos/signos.json` o lo que devuelven las consultas; la **menor** cuando se agregan datos, campos o funciones; la **parche** cuando se corrige un texto, una fecha o una figura sin cambiar la forma.
 
+## [1.4.1] - 2026-12-25
+
+### Corregido
+- PHP: `mayusculaInicial()`, `nombreDelAnio()` y las frases de rasgos y cualidades salen bien aunque la aplicación haya cambiado la codificación interna de `mbstring` (con ISO-8859-1, el ruso salía «любовь» en vez de «Любовь»).
+- PHP: `tramosDeEspiritus()` ya no figura entero como obsoleto; solo lo está su parámetro `$anio`.
+- `tramos_de_decanatos()` con un sistema desconocido lanza `ValueError`, como las demás consultas y como PHP (antes, `KeyError`), y `mayuscula_inicial("")` devuelve `""` en vez de fallar.
+- La validación rechaza lo que dejaba pasar: que no haya 12 signos de cada tipo, huecos o solapes entre las fechas de los signos, un término de `datos/signos.json` que nadie usa, textos de un signo con espacios de más, un número de la numerología con dos rasgos que se dicen igual y una fecha del Año Nuevo lunar que no sea `AAAA-MM-DD` (`20260217` pasaba, y PHP la comparaba mal).
+- La validación reporta los datos mal formados (una clave que falta, un tipo inesperado) en vez de caerse con una excepción.
+- `generar.py` escribe siempre con finales de línea LF, también en Windows, y `--comprobar` avisa si un archivo generado tiene CRLF.
+
+Ningún dato ni ninguna respuesta de las consultas con entradas válidas cambia.
+
 ## [1.4.0] - 2026-11-30
 
 ### Agregado

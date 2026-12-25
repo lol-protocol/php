@@ -12,9 +12,7 @@ use SignosZodiacales\Zodiaco;
 final class Espiritus
 {
     /**
-     * Ver Zodiaco::tramosDeEspiritus().
-     *
-     * @deprecated desde 1.3.1: antes elegía el año de las fechas y ahora no cambia nada.
+     * Ver Zodiaco::tramosDeEspiritus(). El parámetro $anio está obsoleto desde 1.3.1 y no cambia nada.
      *
      * @return list<array{0: array{0: int, 1: int}, 1: array{0: int, 1: int}}>
      */
@@ -87,9 +85,7 @@ final class Espiritus
     /** Ver Zodiaco::cualidadesDe(). */
     public static function cualidadesDe(string $tipo, int $numero, string $idioma): string
     {
-        if (!in_array($tipo, Zodiaco::TIPOS_DE_ESPIRITU, true)) {
-            throw new InvalidArgumentException("tipo debe ser uno de angel, demonio, no '$tipo'");
-        }
+        Validacion::exigirUnoDe('tipo', $tipo, Zodiaco::TIPOS_DE_ESPIRITU);
         if ($numero < 1 || $numero > 72) {
             throw new InvalidArgumentException("numero debe estar entre 1 y 72, no $numero");
         }
@@ -107,7 +103,7 @@ final class Espiritus
         $signo = Occidental::signoOccidental($fecha, 'tropical');
         $tramos = Tramos::tramosDelSigno($signo, 'tropical', Tramos::largosDeTramos(...));
         $k = Tramos::tramoQueContiene($fecha, $tramos);
-        $posicion = (int) Signos::posicion('occidental', $signo['id']);
+        $posicion = Signos::exigirPosicion('occidental', $signo['id']);
         return [$posicion * 6 + $k + 1, $signo, $tramos[$k]];
     }
 }

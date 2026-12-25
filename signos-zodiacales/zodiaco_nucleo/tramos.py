@@ -1,7 +1,8 @@
 """Los tramos en que se parte un signo: los tres decanatos y los seis de los ángeles y demonios."""
 from .calendario import _dia_del_anio, _en_rango, _mes_dia
-from .datos import _copia, _posicion_de, _signos_de, cargar_datos
-from .occidental import _signo_occidental
+from .datos import _copia, _exigir_posicion, _signos_de, cargar_datos
+from .occidental import SISTEMAS, _signo_occidental
+from .validacion import _exigir_uno_de
 
 # Orden caldeo de los siete astros clásicos: regentes de los 36 decanatos, empezando por Marte en el
 # primer decanato de Aries (Marte, Sol, Venus · Mercurio, Luna, Saturno · Júpiter, Marte, Sol…).
@@ -51,7 +52,7 @@ def decanato(fecha, sistema="tropical", datos=None):
     datos = datos or cargar_datos()
     signo = _signo_occidental(fecha, sistema, datos)
     numero = _tramo_que_contiene(fecha, _tramos_del_signo(signo, sistema, _largos_de_decanatos)) + 1
-    posicion = _posicion_de(signo["id"], "occidental", datos)
+    posicion = _exigir_posicion(signo["id"], "occidental", datos)
     return _copia({
         "signo": signo,
         "numero": numero,
@@ -63,9 +64,7 @@ def decanato(fecha, sistema="tropical", datos=None):
 def regentes_de_decanatos(id_signo, datos=None):
     """Los astros regentes de los tres decanatos de un signo, en el orden caldeo."""
     datos = datos or cargar_datos()
-    posicion = _posicion_de(id_signo, "occidental", datos)
-    if posicion is None:
-        raise ValueError(f"signo occidental desconocido: {id_signo!r}")
+    posicion = _exigir_posicion(id_signo, "occidental", datos)
     return [ORDEN_CALDEO[(posicion * 3 + n) % 7] for n in range(3)]
 
 
@@ -76,4 +75,5 @@ def tramos_de_decanatos(signo, sistema="tropical", anio=None):
     antes elegía el año con que se calculaban las fechas, y ahora no cambia nada; se conserva para no romper quien
     lo pasaba.
     """
+    _exigir_uno_de("sistema", sistema, SISTEMAS)
     return [tuple(t) for t in _tramos_del_signo(signo, sistema, _largos_de_decanatos)]

@@ -244,6 +244,15 @@ $b = Zodiaco::arbolCelta(new DateTimeImmutable('2025-06-11', $utc));
 igual(false, in_array('X', $b['mes']['rasgos'], true), 'modificar el resultado no corrompe los datos');
 igual(true, count($b['arbol']['nombres']) === 30, 'los nombres siguen en los 30 idiomas');
 
+// Los textos salen igual aunque la aplicación haya cambiado la codificación interna de mbstring (y vacío sigue vacío).
+$codificacion = mb_internal_encoding();
+mb_internal_encoding('ISO-8859-1');
+igual('Любовь', Zodiaco::mayusculaInicial('любовь', 'ru'), 'mayusculaInicial con otra codificación interna');
+mb_internal_encoding($codificacion);
+igual('', Zodiaco::mayusculaInicial('', 'es'), 'mayusculaInicial de un texto vacío');
+lanza(fn () => Zodiaco::tramosDeDecanatos($piscis, 'marciano'), 'tramosDeDecanatos con un sistema desconocido');
+igual(false, str_contains((string) (new ReflectionMethod(Zodiaco::class, 'tramosDeEspiritus'))->getDocComment(), '@deprecated'), 'tramosDeEspiritus no está obsoleto, solo su $anio');
+
 // La búsqueda de ángeles y demonios por nombre o por alias.
 foreach ($vectores['espiritu_por_nombre'] as [$consulta, $tipo, $numero]) {
     $r = Zodiaco::espirituPorNombre($consulta);

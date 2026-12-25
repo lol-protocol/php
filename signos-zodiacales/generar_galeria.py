@@ -1,6 +1,7 @@
 """Galería."""
 import json
 from generar_constantes import DERECHA_A_IZQUIERDA, GRUPOS, IDIOMAS, TERMINOS_DE_INTERFAZ
+from generar_exportar import publicos
 from generar_galeria_plantilla import _PLANTILLA_GALERIA
 from generar_svg import archivo_svg
 
@@ -29,5 +30,4 @@ def galeria_de(datos):
     return _PLANTILLA_GALERIA.replace("__DATOS__", json_seguro)
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = publicos(globals())
