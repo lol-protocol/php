@@ -27,7 +27,7 @@
     "pending_date": "",
     "data_status": "researched",
     "confidence": "low",
-    "last_checked": "2026-11-13",
+    "last_checked": "2026-12-25",
     "sources": {
       "law_name": {
         "url": "https://www.dlapiperdataprotection.com/?t=law&c=TD",
@@ -37,7 +37,7 @@
       "jurisdiction": {
         "url": "https://www.clym.io/regulations/law-no-007pr2015-chad",
         "confidence": "medium",
-        "checked": "2026-10-18"
+        "checked": "2026-12-25"
       },
       "enactment_date": {
         "url": "https://www.consentstack.io/regulations/td-law007",
@@ -77,7 +77,7 @@
       "enforcement_authority": {
         "url": "https://www.clym.io/regulations/law-no-007pr2015-chad",
         "confidence": "medium",
-        "checked": "2026-10-18"
+        "checked": "2026-12-25"
       },
       "penalties_range": {
         "url": "https://caseguard.com/articles/establecer-una-norma-para-la-proteccion-de-datos-en-chad/",
