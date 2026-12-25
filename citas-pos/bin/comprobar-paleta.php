@@ -26,7 +26,7 @@ function main(array $argv): int
 {
     try {
         exigirSoloBanderas($argv, ['--lista']);
-        $paleta = leerJson(DATOS_ESTATICOS . '/paleta.json');
+        $paleta = leerPaleta();
     } catch (RuntimeException | InvalidArgumentException $error) {
         return salirConError($error);
     }

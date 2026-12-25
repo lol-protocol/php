@@ -10,7 +10,7 @@ declare(strict_types=1);
  */
 function generarPiezas(array &$pendientes): array
 {
-    $paleta = leerJson(DATOS_ESTATICOS . '/paleta.json');
+    $paleta = leerPaletaValida();
     $categorias = categoriasPorCodigo($paleta);
     $frases = frasesParaGenerar(
         leerJson(DATOS_ESTATICOS . '/ejemplos.json'),

@@ -47,6 +47,19 @@ prueba('juego: las palabras de una frase son una sola parada de tabulador', () =
   verdadero(!(await p.evaluate(() => document.activeElement.classList.contains('jw'))), 'el segundo Tab sigue dentro de las palabras de la primera frase');
 }));
 
+prueba('juego: las teclas con Alt, Ctrl o Meta no se capturan (Alt+← es «atrás» en el navegador)', () => con(URL_JUEGO, {}, async (p) => {
+  await p.evaluate(() => { window.__prevenidos = []; document.addEventListener('keydown', (e) => window.__prevenidos.push(e.defaultPrevented)); });
+  await p.keyboard.press('Tab');
+  for (const modificador of ['Alt', 'Control', 'Meta']) {
+    await p.keyboard.down(modificador);
+    await p.keyboard.press('ArrowRight');
+    await p.keyboard.up(modificador);
+  }
+  const r = await p.evaluate(() => ({ prevenidos: window.__prevenidos.filter(Boolean).length, indice: [...document.activeElement.closest('figure').querySelectorAll('.jw')].indexOf(document.activeElement) }));
+  igual(0, r.prevenidos, 'teclas con modificador que el juego impidió:');
+  igual(0, r.indice, 'el foco no debería moverse con un modificador:');
+}));
+
 prueba('juego: las flechas, Inicio y Fin mueven el foco entre las palabras', () => con(URL_JUEGO, {}, async (p) => {
   const indice = () => p.evaluate(() => { const f = document.activeElement.closest('figure'); return [...f.querySelectorAll('.jw')].indexOf(document.activeElement); });
   await p.keyboard.press('Tab');
