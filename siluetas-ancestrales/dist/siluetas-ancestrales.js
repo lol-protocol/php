@@ -1900,14 +1900,15 @@ return __e;
 
 __m['datos/catalogo/atuendos/segundos-trajes'] = (() => {
 const __e = {};
-// Segundo traje (mujer y hombre) de pueblos que solo tenían uno: el de pesca, el de fiesta o el de las islas.
+// Segundo traje (mujer y hombre) de pueblos que solo tenían uno: el de pesca, el de fiesta, el de domingo o el de las islas.
 // Confianza baja y sin fuente: son tipos conocidos armados con prendas del catálogo, sin sus bordados ni cortes propios.
 
 const { A, BL, CLAROS } = __m['datos/catalogo/constructores'];
 
 const NOTA = 'Traje genérico armado con prendas del catálogo; no reproduce bordados ni variantes locales. Revisar con fuentes antes de publicar.';
 const PIEL_GRIEGA = 'clara-calida oliva-clara oliva';
-const otro = (id, nombre, epoca, sexo, prendas, colores, extra) => A(id, nombre, 'europa-campesina', epoca, sexo, 'baja', prendas, colores, { pieles: CLAROS, conf: 'baja', nota: NOTA, ...extra });
+const PIEL_CENTRO = 'clara-calida oliva-clara oliva canela bronce';
+const otro = (id, nombre, epoca, sexo, prendas, colores, extra, region = 'europa-campesina') => A(id, nombre, region, epoca, sexo, 'baja', prendas, colores, { pieles: CLAROS, conf: 'baja', nota: NOTA, ...extra });
 
 const ATUENDOS_SEGUNDOS = [
 	otro('irlandes-pescador', 'Pescador irlandés con jersey de punto', [1900, 1960], 'm', 'sueter-lana pantalon-recto botas-cuero', { A: 'crudo lana-clara azul-marino', B: 'lana-parda lana-negra', C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'barba-corta ninguna bigote', tocados: 'gorra-plana boina' }),
@@ -1918,6 +1919,14 @@ const ATUENDOS_SEGUNDOS = [
 	otro('escandinava-fiesta', 'Escandinava de fiesta con corpiño', [1750, 1950], 'f', 'blusa-campesina corpino falda-larga delantal-blanco gargantilla zapatos-hebilla', { A: 'rojo-granza azul-marino', B: BL, C: 'lana-negra', D: 'plata' }, { peinados: 'trenzas-dos corona-trenzas', tocados: 'ninguno corona' }),
 	otro('griego-moderno-isleno', 'Isleño griego de calzón ancho', [1750, 1950], 'm', 'camisa-blanca chaleco-corto bragas-holgadas faja-huasa zapatos-cuero', { A: 'azul-marino lana-negra', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote', tocados: 'fez ninguno', pieles: PIEL_GRIEGA }),
 	otro('griego-moderno-islena', 'Isleña griega de fiesta', [1750, 1950], 'f', 'blusa-campesina chaleco-corto falda-plisada collar-cuentas zapatos-cuero', { A: 'rojo-granza azul-marino verde-botella', B: BL, C: 'rojo-granza', D: 'oro' }, { peinados: 'recogido trenza-una', tocados: 'panuelo velo', pieles: PIEL_GRIEGA }),
+	otro('polaco-fiesta', 'Polaco de fiesta con chaleco largo', [1800, 1950], 'm', 'camisa-blanca chaleco-largo pantalon-recto faja-huasa botas-altas', { A: 'azul-marino burdeos', B: 'blanco-lino', C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorro-lana sombrero-ala-ancha' }),
+	otro('polaca-fiesta', 'Polaca de fiesta con corona de flores', [1800, 1950], 'f', 'blusa-campesina corpino falda-larga delantal-blanco cuentas-largas botas-cuero', { A: 'rojo-granza verde-botella azul-marino', B: BL, C: 'lana-negra', D: 'rojo-cochinilla' }, { peinados: 'trenzas-dos corona-trenzas', tocados: 'corona-flores' }),
+	otro('ingles-domingo', 'Inglés de domingo con levita', [1840, 1910], 'm', 'camisa-blanca chaleco-corto levita pantalon-recto zapatos-cuero', { A: 'lana-negra azul-marino umbra', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'ninguna bigote barba-corta', tocados: 'bombin sombrero-copa' }),
+	otro('inglesa-domingo', 'Inglesa de domingo con vestido victoriano', [1840, 1900], 'f', 'vestido-victoriano chal-corto zapatos-cuero', { A: 'azul-marino burdeos verde-botella', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'recogido', tocados: 'sombrero-ala-ancha ninguno' }),
+	otro('luxemburgues-domingo', 'Luxemburgués de domingo', [1800, 1900], 'm', 'camisa-blanca chaleco-corto levita pantalon-recto zapatos-hebilla', { A: 'azul-marino lana-negra', B: BL, C: 'lana-negra', D: 'plata' }, { peinados: 'corto', barbas: 'ninguna bigote', tocados: 'sombrero-copa' }),
+	otro('luxemburguesa-domingo', 'Luxemburguesa de domingo', [1800, 1950], 'f', 'blusa-campesina corpino falda-larga delantal-bordado chal-corto zapatos-cuero', { A: 'lana-negra azul-marino', B: BL, C: 'rojo-granza', D: 'oro' }, { peinados: 'recogido', tocados: 'panuelo ninguno' }),
+	otro('centroam-fiesta-hombre', 'Centroamericano de fiesta con guayabera', [1900, 1960], 'm', 'guayabera pantalon-recto zapatos-cuero', { A: 'blanco-lino crudo', B: 'lana-negra umbra', C: 'blanco-lino', D: 'cobre' }, { peinados: 'corto', barbas: 'ninguna bigote', tocados: 'sombrero-ala-ancha', pieles: PIEL_CENTRO }, 'latinoamerica-moderna'),
+	otro('centroam-fiesta-mujer', 'Centroamericana de fiesta con falda de volantes', [1850, 1960], 'f', 'blusa-campesina falda-volantes collar-cuentas zapatos-cuero', { A: 'blanco-lino crudo', B: 'rojo-granza indigo', C: 'rojo-cochinilla', D: 'oro' }, { peinados: 'trenzas-dos recogido', tocados: 'corona-flores ninguno', pieles: PIEL_CENTRO }, 'latinoamerica-moderna'),
 ];
 
 Object.assign(__e, { ATUENDOS_SEGUNDOS });
