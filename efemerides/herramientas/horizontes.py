@@ -18,11 +18,11 @@ Solo hace falta cuando se quiera rehacer la referencia (necesita red, y lo corre
 """
 import json
 import random
-import re
-import subprocess
 import sys
-import urllib.parse
 from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parent))  # con `python3 -I` la carpeta del script no está puesta
+from consulta_horizons import observar  # noqa: E402
 
 SALIDA = Path(__file__).resolve().parent.parent / "datos" / "estatico" / "referencia-horizons.json"
 CUERPOS = {"sol": "10", "luna": "301", "mercurio": "199", "venus": "299", "marte": "4",
@@ -38,29 +38,18 @@ def fechas():
     return [jd for jd in sorted(set(jds)) if 2000 + (jd - J2000) / 365.25 < 3001]
 
 
-def consulta(codigo, lote, tiempo):
-    p = {"format": "json", "COMMAND": f"'{codigo}'", "OBJ_DATA": "'NO'", "MAKE_EPHEM": "'YES'",
-         "EPHEM_TYPE": "'OBSERVER'", "CENTER": "'500@399'", "TLIST": "'" + " ".join(map(str, lote)) + "'",
-         "TIME_TYPE": f"'{tiempo}'", "QUANTITIES": "'31'", "ANG_FORMAT": "'DEG'", "CSV_FORMAT": "'YES'", "TLIST_TYPE": "'JD'"}
-    url = "https://ssd.jpl.nasa.gov/api/horizons.api?" + urllib.parse.urlencode(p)
-    salida = subprocess.run(["curl", "-s", "--max-time", "90", url], capture_output=True, text=True, check=True).stdout
-    return json.loads(salida).get("result", "")
-
-
 def longitudes(jds, tiempo):
     resultado = {}
     for nombre, codigo in CUERPOS.items():
         resultado[nombre] = {}
         for i in range(0, len(jds), 40):
             lote = jds[i:i + 40]
-            texto = consulta(codigo, lote, tiempo)
-            if "$$SOE" not in texto:
-                sys.exit(f"{nombre} ({tiempo}): {texto[:300]}")
-            filas = texto.split("$$SOE")[1].split("$$EOE")[0].strip().splitlines()
+            filas = observar(codigo, f"{nombre} ({tiempo})", {
+                "CENTER": "'500@399'", "TLIST": "'" + " ".join(map(str, lote)) + "'", "TIME_TYPE": f"'{tiempo}'",
+                "QUANTITIES": "'31'", "TLIST_TYPE": "'JD'"})
             assert len(filas) == len(lote)
             for jd, fila in zip(lote, filas):
-                numeros = [x.strip() for x in fila.split(",")[1:] if re.fullmatch(r"-?\d+(\.\d+)?", x.strip())]
-                resultado[nombre][str(jd)] = float(numeros[0])
+                resultado[nombre][str(jd)] = fila[0]
     return resultado
 
 

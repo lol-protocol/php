@@ -18,7 +18,7 @@ PERF_CONF=${PERF_CONF:-/etc/nginx/conf.d/performance.conf}
 #   gzip_min_length  no comprime respuestas diminutas (el ahorro no compensa el CPU).
 #   gzip_proxied     tambien comprime las respuestas de apps detras de proxy_pass (Python/Tomcat).
 #   open_file_cache  recuerda descriptores y metadatos de archivos estaticos: menos syscalls por peticion.
-render_template nginx/rendimiento.conf | sudo tee "$PERF_CONF" > /dev/null
+render_to "$PERF_CONF" nginx/rendimiento.conf
 
 # Si el nginx.conf del servidor ya define alguna de estas directivas (alguien las descomento),
 # nginx -t falla por duplicado: se quita lo nuestro y se deja todo como estaba.

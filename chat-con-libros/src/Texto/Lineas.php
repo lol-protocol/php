@@ -24,7 +24,16 @@ final class Lineas
      */
     public static function recortar(string $texto): string
     {
+        // Casi todos los textos empiezan y terminan en una letra o un signo ASCII: no hay nada que quitar ni que recorrer.
+        if ($texto === '' || (self::esAsciiVisible($texto[0]) && self::esAsciiVisible($texto[-1]))) {
+            return $texto;
+        }
         return preg_replace('/^[\p{Z}\p{Cc}]+|[\p{Z}\p{Cc}]+$/Du', '', $texto) ?? trim($texto);
+    }
+
+    private static function esAsciiVisible(string $byte): bool
+    {
+        return $byte > ' ' && $byte < "\x7F";
     }
 
     /**

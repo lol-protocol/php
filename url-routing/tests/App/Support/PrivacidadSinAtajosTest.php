@@ -18,6 +18,7 @@ class PrivacidadSinAtajosTest extends TestCase
     /** Where the real tables are read, and why that cannot leak (file => [how many, why]). */
     private const PERMITIDAS = [
         'src/Support/Privacidad/Causas.php' => [3, 'builds the hidden/visible conditions everything else uses: it asks whether a persona has a death, and when, or a collection'],
+        'src/Support/Privacidad/SinFechas.php' => [3, 'asks whether anything dates a persona, or a descendant of hers: a condition of sqlOculta()'],
         'src/Support/Privacidad/Vistas.php' => [2, 'builds the masked view of personas that everything else reads instead of the real table'],
         'src/Support/Privacidad/VistasDeSucesos.php' => [4, 'builds the masked views of sucesos and registros that everything else reads instead of the real tables'],
         'src/Support/Privacidad/Eventos.php' => [1, 'reads the persona\'s own birth and death, cutting the date to its year when a hidden participant is in it'],

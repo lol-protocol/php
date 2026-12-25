@@ -191,3 +191,11 @@ Nueve EPUB de Project Gutenberg (en, es, fr, de, zh, ja), que no se guardan en e
 
 ## Lo que borró #1521, a `_Garbage/` (25 dic 2026)
 - 📦 `_Garbage/README.md` · los métodos, constantes y textos sin uso vuelven del historial y se guardan como referencia, a pedido de la persona. La app no cambia.
+
+## Leer más rápido un libro largo
+Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el índice ya guardado: una pregunta completa en un proceso nuevo, como en la web, baja de 87 a 44 ms. En uno de prueba en chino casi no cambia (27 ms).
+- ⚡ `src/Libros/Ventanas.php` · la abreviatura se busca solo en el final de la oración, y el corte de chino y japonés, solo si el texto trae «。», «！» o «？».
+- ⚡ `src/Texto/Lineas.php` · `recortar()` no recorre un texto que empieza y termina en un signo ASCII visible.
+- ⚡ `src/Libros/TextoPlano.php` · para saber si una línea abre un capítulo se pliega su comienzo, no el párrafo entero.
+- ⚡ `src/Busqueda/CacheDeTerminos.php` · la clave de la copia se calcula con `xxh128` en vez de SHA-256. Las copias de antes dejan de usarse y se borran solas.
+- ✅ `pruebas/secciones/22-atajos-de-lectura.php`. Java no cambia: los resultados son los mismos.

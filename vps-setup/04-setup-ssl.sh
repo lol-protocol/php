@@ -15,7 +15,7 @@ for arg in "$@"; do
     case "$arg" in
         --force) FORCE=1 ;;
         --staging) STAGING=1 ;;
-        -*) echo "Opcion desconocida: $arg"; exit 2 ;;
+        -*) usage_error "Opcion desconocida: $arg" ;;
         *) POSITIONAL+=("$arg") ;;
     esac
 done

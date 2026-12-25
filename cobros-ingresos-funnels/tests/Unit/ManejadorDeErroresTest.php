@@ -32,4 +32,16 @@ final class ManejadorDeErroresTest extends TestCase
         self::assertStringContainsString('Ocurrió un error', $salida);
         self::assertStringNotContainsString('secreta123', $salida, 'el detalle interno nunca debe llegar a la respuesta');
     }
+
+    /** PostgreSQL pone la fila en las lineas de abajo, y la palabra cambia con el idioma del servidor. */
+    public function testElLogNoLlevaLaFilaQueRechazoLaBase(): void
+    {
+        foreach (['DETAIL', 'DETALLE'] as $palabra) {
+            $log = ManejadorDeErrores::formatear(new RuntimeException(
+                "SQLSTATE[23505]: Unique violation: 7 ERROR:  llave duplicada\n{$palabra}:  Key (email)=(zoe@example.com) already exists."
+            ));
+            self::assertStringContainsString('llave duplicada', $log);
+            self::assertStringNotContainsString('zoe@example.com', $log);
+        }
+    }
 }

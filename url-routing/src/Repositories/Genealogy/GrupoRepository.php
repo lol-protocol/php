@@ -31,7 +31,7 @@ final class GrupoRepository extends Repository
     public function find(int $id): ?array
     {
         return $this->db->fetchOne(
-            "SELECT g.id, g.apellido, g.origen, g.descripcion,
+            "SELECT g.id, g.apellido, {$this->privacidad->sqlTexto('g', 'origen')} AS origen, {$this->privacidad->sqlTexto('g', 'descripcion')} AS descripcion,
                     (SELECT COUNT(*) FROM {$this->privacidad->personas()} p WHERE " . self::delGrupo('g.id') . " AND p.grupo_id = g.id) AS total_personas
                FROM grupos g WHERE g.id = ?",
             [$id]

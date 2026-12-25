@@ -11,32 +11,25 @@ use PhoneDirectory\Entity\PhoneDirectoryEntry;
  */
 trait LinkScoring
 {
-    private function compare(PhoneDirectoryEntry $a, PhoneDirectoryEntry $b): ?RecordLink
+    /** El enlace entre dos entradas, o null si no puede haberlo o no llega a $minimumScore. */
+    private function compare(LinkCandidate $a, LinkCandidate $b, float $minimumScore): ?RecordLink
     {
-        if ($a->getSourceDirectoryId() === $b->getSourceDirectoryId()) {
-            return null;
-        }
-
-        $givenA = LinkText::normalize($a->getFirstName());
-        $givenB = LinkText::normalize($b->getFirstName());
-        if ($givenA === '' || $givenB === '') {
+        if (!$a->givenNameFits($b) || $a->entry->getSourceDirectoryId() === $b->entry->getSourceDirectoryId()) {
             return null;
         }
 
         $score = 0.0;
         $evidence = [];
 
-        if ($givenA === $givenB) {
+        if ($a->givenName === $b->givenName) {
             $score += self::WEIGHT_SAME_GIVEN_NAME;
             $evidence[] = 'same given name';
-        } elseif ((strlen($givenA) === 1 || strlen($givenB) === 1) && $givenA[0] === $givenB[0]) {
+        } else {
             $score += self::WEIGHT_MATCHING_INITIAL;
             $evidence[] = 'matching initial';
-        } else {
-            return null;
         }
 
-        if (LinkText::normalize($a->getPersonName()->getSurnameRoot()) === LinkText::normalize($b->getPersonName()->getSurnameRoot())) {
+        if ($a->surname === $b->surname) {
             $score += self::WEIGHT_SAME_SURNAME;
             $evidence[] = 'same surname';
         } else {
@@ -44,20 +37,24 @@ trait LinkScoring
             $evidence[] = 'similar-sounding surname';
         }
 
-        if (LinkText::street($a->getStreet()) === LinkText::street($b->getStreet())) {
+        if ($a->street === $b->street) {
             $score += self::WEIGHT_SAME_STREET;
             $evidence[] = 'same address';
         }
 
-        $phoneA = LinkText::phone($a->getPhoneNumber());
-        if ($phoneA !== '' && $phoneA === LinkText::phone($b->getPhoneNumber())) {
+        if ($a->phone !== '' && $a->phone === $b->phone) {
             $score += self::WEIGHT_SAME_PHONE;
             $evidence[] = 'same phone number';
         }
 
-        [$earlier, $later] = $this->year($a) <= $this->year($b) ? [$a, $b] : [$b, $a];
+        $score = round($score, 2);
+        if ($score < $minimumScore) {
+            return null;
+        }
 
-        return new RecordLink($earlier, $later, round($score, 2), $evidence);
+        [$earlier, $later] = $this->year($a->entry) <= $this->year($b->entry) ? [$a->entry, $b->entry] : [$b->entry, $a->entry];
+
+        return new RecordLink($earlier, $later, $score, $evidence);
     }
 
     private function year(PhoneDirectoryEntry $entry): int

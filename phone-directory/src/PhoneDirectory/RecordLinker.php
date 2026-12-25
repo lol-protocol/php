@@ -57,7 +57,7 @@ final class RecordLinker
             // match outright, or one is an initial matching the other's first letter), so blocking on
             // that letter too splits a common-surname block into much smaller pieces without discarding
             // any pair that could have linked.
-            $blocks[$entry->getCountryCode() . ':' . $surnameKey . ':' . $givenName[0]][] = $entry;
+            $blocks[$entry->getCountryCode() . ':' . $surnameKey . ':' . $givenName[0]][] = new LinkCandidate($entry, $givenName);
         }
 
         $links = [];
@@ -65,8 +65,8 @@ final class RecordLinker
             $count = count($block);
             for ($i = 0; $i < $count; $i++) {
                 for ($j = $i + 1; $j < $count; $j++) {
-                    $link = $this->compare($block[$i], $block[$j]);
-                    if ($link !== null && $link->score >= $this->minimumScore) {
+                    $link = $this->compare($block[$i], $block[$j], $this->minimumScore);
+                    if ($link !== null) {
                         $links[] = $link;
                     }
                 }

@@ -79,7 +79,8 @@ class PrivacidadListadosTest extends PruebaDePrivacidad
         $this->assertSame(9, substr_count($gedcom, ' INDI'));
         $this->assertSame(5, substr_count($gedcom, '1 NAME ' . Privacidad::NOMBRE_OCULTO));
         $this->assertStringContainsString('1 NAME José /García Álvarez/', $gedcom);
-        $this->assertStringContainsString('2 DATE 20 JAN 1898', $gedcom);
+        $this->assertStringContainsString("2 DATE 1898\r\n", $gedcom);
+        $this->assertSame(0, preg_match('/DATE \d+ [A-Z]{3}/', $gedcom), 'only years leave the site');
 
         preg_match_all('/^\d (?:FAMS|FAMC|HUSB|WIFE|CHIL) (@\w+@)/m', $gedcom, $usados);
         preg_match_all('/^0 (@\w+@) /m', $gedcom, $definidos);

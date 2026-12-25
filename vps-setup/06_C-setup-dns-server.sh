@@ -73,7 +73,7 @@ if [ -n "$VPS_IP6" ]; then
 www     IN      AAAA    $VPS_IP6"
 fi
 
-render_template bind/zona.db DOMAIN="$DOMAIN" SERIAL="$SERIAL" OVH_SECONDARY="$OVH_SECONDARY" VPS_IP="$VPS_IP" AAAA_RECORDS="$AAAA_RECORDS" | sudo tee "/etc/bind/zones/db.$DOMAIN" > /dev/null
+render_to "/etc/bind/zones/db.$DOMAIN" bind/zona.db DOMAIN="$DOMAIN" SERIAL="$SERIAL" OVH_SECONDARY="$OVH_SECONDARY" VPS_IP="$VPS_IP" AAAA_RECORDS="$AAAA_RECORDS"
 
 # La zona se valida ANTES de registrarla: si el archivo tuviera un error, abortamos sin haber tocado
 # named.conf.local (una zona registrada con un archivo invalido haria fallar a BIND al reiniciar).
@@ -91,7 +91,7 @@ echo "[3/4] Registrando zona en BIND..."
 if sudo grep -q "zone \"$DOMAIN\"" /etc/bind/named.conf.local 2>/dev/null; then
     echo "  La zona '$DOMAIN' ya estaba registrada en named.conf.local, no se duplica."
 else
-    render_template bind/zona-declaracion.conf DOMAIN="$DOMAIN" OVH_SECONDARY_IP="$OVH_SECONDARY_IP" | sudo tee -a /etc/bind/named.conf.local > /dev/null
+    render_to -a /etc/bind/named.conf.local bind/zona-declaracion.conf DOMAIN="$DOMAIN" OVH_SECONDARY_IP="$OVH_SECONDARY_IP"
 fi
 
 # Servidor SOLO autoritativo: sin recursion no puede usarse como resolvedor abierto

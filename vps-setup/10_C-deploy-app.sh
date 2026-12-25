@@ -21,13 +21,13 @@ APP="" REPO="" BRANCH="" KEY="" DRY_RUN=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --repo|--branch|--key)
-            [ $# -ge 2 ] || { echo "Falta el valor de $1" >&2; exit 2; }
+            need_value "$1" $#
             case "$1" in --repo) REPO=$2 ;; --branch) BRANCH=$2 ;; --key) KEY=$2 ;; esac
             shift 2 ;;
         --dry-run) DRY_RUN=1; shift ;;
         -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
-        -*) echo "Opcion desconocida: $1 (usa --help)" >&2; exit 2 ;;
-        *) [ -z "$APP" ] || { echo "Solo se admite una app (sobra: $1)" >&2; exit 2; }
+        -*) usage_error "Opcion desconocida: $1 (usa --help)" ;;
+        *) [ -z "$APP" ] || usage_error "Solo se admite una app (sobra: $1)"
            APP=$1; shift ;;
     esac
 done
