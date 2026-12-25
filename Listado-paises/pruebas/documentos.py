@@ -79,7 +79,7 @@ class Documentos(unittest.TestCase):
         self.assertGreater(citas, 0)
 
     def test_la_vista_no_carga_datos_que_su_script_no_lee(self):
-        script = _de_la_plantilla("comportamiento.js")
+        script = "\n".join(p.read_text(encoding="utf-8") for p in RUTAS.plantilla_vista.parent.glob("*.js"))
         datos = re.search(r"const DATOS = (\[.*\]);\n", RUTAS.vista.read_text(encoding="utf-8")).group(1)
         for clave in json.loads(datos)[0]:
             self.assertRegex(script, rf'\bd\.{clave}\b|\["{clave}",', clave)

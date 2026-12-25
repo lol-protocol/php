@@ -1,4 +1,5 @@
 """Pruebas de la validación de los CSV, el orden y el texto de las tablas (listado/tablas/)."""
+import re
 import unittest
 from unittest import mock
 
@@ -51,7 +52,7 @@ class ValidacionDeFilas(unittest.TestCase):
     def test_el_tope_de_io_por_internet_sale_de_la_constante(self):
         # Con el tope en 2, un IO 3 con poco internet es un error; antes solo se miraban IO 4 y 5 a mano.
         rutas = self.proyecto_con(usuarios_internet="10", indice_operabilidad="3")
-        with mock.patch("listado.tablas.validacion.TOPE_IO_INTERNET", (60, 2)):
+        with mock.patch("listado.tablas.validacion_cruzada.TOPE_IO_INTERNET", (60, 2)):
             with self.assertRaises(SystemExit) as error:
                 generar_tabla.main(comprobar=True, rutas=rutas)
         self.assertIn("IO 3 supera el tope 2", str(error.exception))
@@ -134,6 +135,15 @@ class ErroresDeEdicion(unittest.TestCase):
         self.assertIn("número de columnas", self.error_al_agregar(
             "paises_pos", lambda l: [l[0], ",".join(l[1].split(",")[:5]), *l[2:]]))
 
+    def test_dos_filas_cortadas_y_un_pais_repetido_a_la_vez_no_hacen_caer_al_validador(self):
+        def descuidos(lineas):
+            repetido = lineas[10].replace(lineas[10].split(",")[1], lineas[11].split(",")[1], 1)
+            return [lineas[0], "AF", "AL", *lineas[3:10], repetido, *lineas[11:]]
+        mensaje = self.error_al_agregar("paises", descuidos)
+        self.assertIn("país repetido", mensaje)
+        self.assertEqual(mensaje.count("número de columnas"), 2)
+        self.assertNotIn("None", mensaje)
+
     def test_una_region_mal_escrita(self):
         self.assertIn("region 'Azia' no es un valor válido", self.error_al_agregar(
             "paises", lambda l: [x.replace(",Asia,", ",Azia,") for x in l]))
@@ -171,6 +181,11 @@ class OrdenYTextos(unittest.TestCase):
         self.assertIn("/*ANIOS*/null", mensaje)
         self.assertIn("/*ESCENARIOS*/null", mensaje)
         self.assertNotIn("/*DATOS*/null", mensaje)
+
+    def test_cada_script_y_estilo_de_la_plantilla_se_incluye_una_vez(self):
+        carpeta = RUTAS.plantilla_vista.parent
+        incluidos = re.findall(r"/\*ARCHIVO (\S+)\*/", RUTAS.plantilla_vista.read_text(encoding="utf-8"))
+        self.assertEqual(sorted(incluidos), sorted(p.name for p in carpeta.iterdir() if p != RUTAS.plantilla_vista))
 
     def test_si_no(self):
         self.assertEqual([si_no(True), si_no(False)], ["sí", "no"])

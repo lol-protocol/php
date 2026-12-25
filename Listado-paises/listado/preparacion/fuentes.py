@@ -54,8 +54,7 @@ def leer_fuentes(args, claves_owid):
                                                 leer_gapminder(args.poblacion_gapminder) if args.poblacion_gapminder else {})
     # Serie histórica por país de Our World in Data (HYDE 2023, Gapminder y ONU), desde el
     # 10 000 a. C. en la mayoría. Es la base de la serie larga.
-    historica = serie_por_clave(filas_csv(args.poblacion_owid), lambda f: f["code"], lambda f: f["year"],
-                                lambda f: f["population_historical"])
+    historica = serie_por_clave(filas_csv(args.poblacion_owid), "code", "year", "population_historical")
     return Fuentes(
         poblacion=poblacion, regiones=regiones, maddison=maddison, clio=clio, hyde=hyde, historica=historica,
         tasas=leer_gapminder(args.natalidad_gapminder), natalidad_bm=leer_bm_api(args.natalidad_bm),

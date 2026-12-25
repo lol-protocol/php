@@ -1,7 +1,7 @@
 """Pruebas del bloque «Resumen» del README (listado/tablas/resumen.py)."""
 import unittest
 
-from listado.tablas.resumen import FIN_RESUMEN, INICIO_RESUMEN, readme_con_resumen, resumen_md
+from listado.tablas.resumen import FIN_RESUMEN, INICIO_RESUMEN, enumeracion, readme_con_resumen, resumen_md
 from pruebas.ayudas import rutas_temporales
 
 
@@ -21,6 +21,11 @@ class ResumenDelReadme(unittest.TestCase):
         ruta.write_text("sin marcas\n", encoding="utf-8")
         with self.assertRaises(SystemExit):
             readme_con_resumen("nuevo", ruta)
+
+    def test_la_lista_de_paises_dice_e_antes_del_sonido_i(self):
+        self.assertEqual(enumeracion(["Irán", "Cuba"]), "Cuba e Irán")
+        self.assertEqual(enumeracion(["Yemen", "Irán", "Cuba"]), "Cuba, Irán y Yemen")
+        self.assertEqual((enumeracion(["Haití"]), enumeracion([])), ("Haití", ""))
 
     def test_resumen_cuenta_tipos_excluidos_y_une_los_nombres_con_y(self):
         registros = [_registro(n="Beta", xg=True), _registro(n="Alfa", xg=True, t="territorio"), _registro(n="Gamma")]

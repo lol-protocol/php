@@ -54,7 +54,8 @@ Listado-paises/
 │                                   (poblacion_larga.csv, natalidad.csv, ajuste_america.csv,
 │                                   datos_detalle.csv, poblacion_historica_detalle.csv, mapa_paises.csv)
 ├── plantillas/                     la plantilla de la vista: vista_plantilla.html (estructura),
-│                                   estilos.css y comportamiento.js
+│                                   estilos.css y el script por partes (datos.js, formato.js, modos.js,
+│                                   mapa.js, tabla.js y comportamiento.js)
 ├── informes/                       tablas y resúmenes en Markdown, generados
 │                                   (tabla_genealogia.md, tabla_pos.md, escenarios.md,
 │                                   sugerencias_indices.md)
@@ -73,7 +74,7 @@ Qué hace cada cosa:
 - `datos/estaticos/niveles_lenguas.csv`: cada lengua con sus códigos ISO 639-3, sus palabras
   anotadas, su texto web y su nivel (1 a 5). De ahí salen IP (el máximo de las lenguas de un país) e
   IP local (la primera lengua).
-- `generar_tabla.py` (con el paquete `listado/tablas/`: lectura, validación, registros, textos, vista y exportes): valida
+- `generar_tabla.py` (con el paquete `listado/tablas/`: lectura, validación, registros, textos, vista, exportes y `salidas.py`, que los junta): valida
   los CSV y genera las tablas de `informes/`, `priorizacion.csv`, `vista.html` y `exportes/`.
 - `priorizacion.csv`: una fila por país con las dos prioridades, si está excluido y por qué.
   Pensado para usarlo desde otro programa.
