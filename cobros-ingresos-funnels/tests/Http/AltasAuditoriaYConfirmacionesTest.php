@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
-use App\Http\EnvioUnico;
-
 /**
  * La auditoría de cada escritura y las confirmaciones en la pantalla de destino; ver AltasTestCase.
  */
@@ -39,8 +37,6 @@ final class AltasAuditoriaYConfirmacionesTest extends AltasTestCase
         $pagoId = $this->pagoDePrueba($boletaId);
         $formularioCliente = $this->get('page=cliente-nuevo')['cuerpo'];
         $csrf = self::campoOculto($formularioCliente, 'csrf_token');
-        $envioCliente = self::campoOculto($formularioCliente, EnvioUnico::CAMPO);
-        $this->olvidarToken($envioCliente);
         $auditorias = static fn (string $entidad, int $id): int => self::contar(
             'SELECT COUNT(*) FROM auditoria WHERE entidad = :entidad AND entidad_id = :id',
             [':entidad' => $entidad, ':id' => $id]
@@ -57,13 +53,10 @@ final class AltasAuditoriaYConfirmacionesTest extends AltasTestCase
         ]), 'editar pago');
         self::assertSame(1, $auditorias('pago', $pagoId));
 
-        $cliente = $this->post('page=cliente-nuevo', [
-            'csrf_token' => $csrf, EnvioUnico::CAMPO => $envioCliente,
-            'nombre' => 'Cliente HTTP', 'email' => 'cliente-http-' . uniqid() . '@example.com',
-            'pais_codigo' => 'AR', 'ciudad' => 'Rosario', 'idioma' => 'Espanol', 'genero' => 'No especifica',
-            'fecha_nacimiento' => '1990-05-05', 'segmento' => 'general',
-            'sin_restricciones' => '1',
-        ]);
+        $cliente = $this->post('page=cliente-nuevo', $this->altaDeCliente([
+            'nombre' => 'Cliente HTTP',
+            'email' => 'cliente-http-' . uniqid() . '@example.com',
+        ]));
         $this->assertStatus(302, $cliente, 'alta de cliente');
         $clienteId = self::idDeLaRedireccion($cliente, 'id');
         $this->alTerminar(static fn () => self::borrarEntidad('clientes', 'cliente', $clienteId));
@@ -81,15 +74,12 @@ final class AltasAuditoriaYConfirmacionesTest extends AltasTestCase
         $seguir = fn (array $respuesta): string => $this->get(substr((string) $respuesta['location'], 1))['cuerpo'];
         $formulario = $this->get('page=boleta-nueva')['cuerpo'];
         $csrf = self::campoOculto($formulario, 'csrf_token');
-        $envioBoleta = self::campoOculto($formulario, EnvioUnico::CAMPO);
-        $this->olvidarToken($envioBoleta);
 
         // Boleta: alta, edicion y anulacion.
-        $alta = $this->post('page=boleta-nueva', [
-            'csrf_token' => $csrf, EnvioUnico::CAMPO => $envioBoleta, 'cliente_id' => self::CLIENTE,
-            'concepto' => 'Boleta de confirmaciones ' . uniqid(), 'monto' => '500.00',
-            'fecha_emision' => '2020-03-01', 'fecha_vencimiento' => '2020-04-01',
-        ]);
+        $alta = $this->post('page=boleta-nueva', $this->altaDeBoleta([
+            'concepto' => 'Boleta de confirmaciones ' . uniqid(),
+            'monto' => '500.00',
+        ]));
         $this->assertStatus(302, $alta);
         $boletaId = self::idDeLaRedireccion($alta, 'creada');
         $this->alTerminar(static fn () => self::borrarBoletaConTodo($boletaId));
@@ -124,28 +114,18 @@ final class AltasAuditoriaYConfirmacionesTest extends AltasTestCase
         $seguir = fn (array $respuesta): string => $this->get(substr((string) $respuesta['location'], 1))['cuerpo'];
         $boletaId = $this->boletaDePrueba();
 
-        $formularioPago = $this->get('page=pago-nuevo&cliente_id=' . self::CLIENTE)['cuerpo'];
-        $envioPago = self::campoOculto($formularioPago, EnvioUnico::CAMPO);
-        $this->olvidarToken($envioPago);
-        $pago = $this->post('page=pago-nuevo&cliente_id=' . self::CLIENTE, [
-            'csrf_token' => self::campoOculto($formularioPago, 'csrf_token'), EnvioUnico::CAMPO => $envioPago,
-            'cliente_id' => self::CLIENTE, 'boleta_id' => $boletaId, 'monto' => '100.00',
-            'fecha_pago' => '2020-01-20', 'metodo' => 'tarjeta',
-        ]);
+        $pago = $this->post('page=pago-nuevo&cliente_id=' . self::CLIENTE, $this->altaDePago([
+            'boleta_id' => $boletaId,
+            'monto' => '100.00',
+        ]));
         $this->assertStatus(302, $pago);
         $pagoId = self::idDeLaRedireccion($pago, 'creado');
         self::assertStringContainsString("Pago #{$pagoId} registrado.", $seguir($pago));
 
-        $formularioCliente = $this->get('page=cliente-nuevo')['cuerpo'];
-        $envioCliente = self::campoOculto($formularioCliente, EnvioUnico::CAMPO);
-        $this->olvidarToken($envioCliente);
-        $cliente = $this->post('page=cliente-nuevo', [
-            'csrf_token' => self::campoOculto($formularioCliente, 'csrf_token'), EnvioUnico::CAMPO => $envioCliente,
-            'nombre' => 'Cliente confirmado', 'email' => 'cliente-confirmado-' . uniqid() . '@example.com',
-            'pais_codigo' => 'AR', 'ciudad' => 'Rosario', 'idioma' => 'Espanol', 'genero' => 'No especifica',
-            'fecha_nacimiento' => '1990-05-05', 'segmento' => 'general',
-            'sin_restricciones' => '1',
-        ]);
+        $cliente = $this->post('page=cliente-nuevo', $this->altaDeCliente([
+            'nombre' => 'Cliente confirmado',
+            'email' => 'cliente-confirmado-' . uniqid() . '@example.com',
+        ]));
         $this->assertStatus(302, $cliente);
         $clienteId = self::idDeLaRedireccion($cliente, 'id');
         $this->alTerminar(static fn () => self::borrarEntidad('clientes', 'cliente', $clienteId));

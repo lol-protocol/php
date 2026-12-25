@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
-use App\Http\EnvioUnico;
 use App\Nucleo\Database;
 use App\Repositories\Clientes\ClienteRepository;
 
@@ -20,21 +19,13 @@ final class AltasClientesTest extends AltasTestCase
      */
     public function testUnErrorEnNuevoClienteConservaGeneroYSegmento(): void
     {
-        $formulario = $this->get('page=cliente-nuevo')['cuerpo'];
-
-        $respuesta = $this->post('page=cliente-nuevo', [
-            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
-            EnvioUnico::CAMPO => self::campoOculto($formulario, EnvioUnico::CAMPO),
+        $respuesta = $this->post('page=cliente-nuevo', $this->altaDeCliente([
             'nombre' => 'Cliente con error',
             'email' => 'cliente-error-' . uniqid() . '@example.com',
-            'pais_codigo' => 'AR',
             'ciudad' => '',
-            'idioma' => 'Espanol',
             'genero' => 'Masculino',
-            'fecha_nacimiento' => '1990-05-05',
-            'sin_restricciones' => '1',
             'segmento' => 'enterprise',
-        ]);
+        ]));
 
         $this->assertStatus(200, $respuesta);
         self::assertStringContainsString('Completá todos los campos obligatorios.', $respuesta['cuerpo']);
@@ -45,27 +36,9 @@ final class AltasClientesTest extends AltasTestCase
     /** Regresion: genero y segmento solo los restringia el <select>; un POST con "Alienigena" o "vip" se guardaba. */
     public function testNuevoClienteRechazaGeneroYSegmentoFueraDeLaLista(): void
     {
-        $formulario = $this->get('page=cliente-nuevo')['cuerpo'];
         $email = 'cliente-lista-' . uniqid() . '@example.com';
-        $this->alTerminar(static function () use ($email): void {
-            $db = Database::connection();
-            $db->prepare("DELETE FROM auditoria WHERE entidad = 'cliente' AND entidad_id IN (SELECT id FROM clientes WHERE email = :e)")->execute([':e' => $email]);
-            $db->prepare('DELETE FROM clientes WHERE email = :e')->execute([':e' => $email]);
-        });
-        $datos = [
-            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
-            EnvioUnico::CAMPO => self::campoOculto($formulario, EnvioUnico::CAMPO),
-            'nombre' => 'Cliente fuera de lista',
-            'email' => $email,
-            'pais_codigo' => 'AR',
-            'ciudad' => 'Rosario',
-            'idioma' => 'Espanol',
-            'genero' => 'Alienigena',
-            'fecha_nacimiento' => '1990-05-05',
-            'sin_restricciones' => '1',
-            'segmento' => 'general',
-        ];
-        $this->olvidarToken($datos[EnvioUnico::CAMPO]);
+        $this->borrarClienteAlTerminar($email);
+        $datos = $this->altaDeCliente(['nombre' => 'Cliente fuera de lista', 'email' => $email, 'genero' => 'Alienigena']);
 
         $generoMalo = $this->post('page=cliente-nuevo', $datos);
         $this->assertStatus(200, $generoMalo);
@@ -93,27 +66,13 @@ final class AltasClientesTest extends AltasTestCase
      */
     public function testNuevoClienteRechazaUnNacimientoFuturoYAUnMenorDeEdad(): void
     {
-        $formulario = $this->get('page=cliente-nuevo')['cuerpo'];
         $email = 'cliente-nacimiento-' . uniqid() . '@example.com';
-        $this->alTerminar(static function () use ($email): void {
-            $db = Database::connection();
-            $db->prepare("DELETE FROM auditoria WHERE entidad = 'cliente' AND entidad_id IN (SELECT id FROM clientes WHERE email = :e)")->execute([':e' => $email]);
-            $db->prepare('DELETE FROM clientes WHERE email = :e')->execute([':e' => $email]);
-        });
-        $datos = [
-            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
-            EnvioUnico::CAMPO => self::campoOculto($formulario, EnvioUnico::CAMPO),
+        $this->borrarClienteAlTerminar($email);
+        $datos = $this->altaDeCliente([
             'nombre' => 'Cliente con nacimiento raro',
             'email' => $email,
-            'pais_codigo' => 'AR',
-            'ciudad' => 'Rosario',
-            'idioma' => 'Espanol',
-            'genero' => 'No especifica',
             'fecha_nacimiento' => date('Y-m-d', strtotime('+2 days')),
-            'sin_restricciones' => '1',
-            'segmento' => 'general',
-        ];
-        $this->olvidarToken($datos[EnvioUnico::CAMPO]);
+        ]);
 
         $futuro = $this->post('page=cliente-nuevo', $datos);
         $this->assertStatus(200, $futuro);
@@ -139,27 +98,16 @@ final class AltasClientesTest extends AltasTestCase
      */
     public function testNuevoClienteExigeLaEdadDelPaisElegido(): void
     {
-        $formulario = $this->get('page=cliente-nuevo')['cuerpo'];
         $email = 'cliente-por-pais-' . uniqid() . '@example.com';
-        $this->alTerminar(static function () use ($email): void {
-            $db = Database::connection();
-            $db->prepare("DELETE FROM auditoria WHERE entidad = 'cliente' AND entidad_id IN (SELECT id FROM clientes WHERE email = :e)")->execute([':e' => $email]);
-            $db->prepare('DELETE FROM clientes WHERE email = :e')->execute([':e' => $email]);
-        });
-        $datos = [
-            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
-            EnvioUnico::CAMPO => self::campoOculto($formulario, EnvioUnico::CAMPO),
+        $this->borrarClienteAlTerminar($email);
+        $datos = $this->altaDeCliente([
             'nombre' => 'Cliente de otro pais',
             'email' => $email,
             'pais_codigo' => 'TH',
             'ciudad' => 'Bangkok',
             'idioma' => 'Ingles',
-            'genero' => 'No especifica',
             'fecha_nacimiento' => date('Y-m-d', strtotime('-19 years')),
-            'sin_restricciones' => '1',
-            'segmento' => 'general',
-        ];
-        $this->olvidarToken($datos[EnvioUnico::CAMPO]);
+        ]);
 
         $tailandia = $this->post('page=cliente-nuevo', $datos);
         $this->assertStatus(200, $tailandia);
@@ -187,14 +135,8 @@ final class AltasClientesTest extends AltasTestCase
         self::assertStringContainsString('no está privada de libertad ni declarada interdicta', $formulario);
 
         $email = 'cliente-sin-restricciones-' . uniqid() . '@example.com';
-        $this->alTerminar(static function () use ($email): void {
-            $db = Database::connection();
-            $db->prepare("DELETE FROM auditoria WHERE entidad = 'cliente' AND entidad_id IN (SELECT id FROM clientes WHERE email = :e)")->execute([':e' => $email]);
-            $db->prepare('DELETE FROM clientes WHERE email = :e')->execute([':e' => $email]);
-        });
-        $datos = [
-            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
-            EnvioUnico::CAMPO => self::campoOculto($formulario, EnvioUnico::CAMPO),
+        $this->borrarClienteAlTerminar($email);
+        $datos = $this->formularioDeAlta('page=cliente-nuevo', [
             'nombre' => 'Cliente con declaracion',
             'email' => $email,
             'pais_codigo' => 'AR',
@@ -203,8 +145,7 @@ final class AltasClientesTest extends AltasTestCase
             'genero' => 'No especifica',
             'fecha_nacimiento' => '1990-05-05',
             'segmento' => 'general',
-        ];
-        $this->olvidarToken($datos[EnvioUnico::CAMPO]);
+        ]);
 
         $sin = $this->post('page=cliente-nuevo', $datos);
         $this->assertStatus(200, $sin);
@@ -292,27 +233,9 @@ final class AltasClientesTest extends AltasTestCase
     /** Un cliente de prueba valido para el formulario, con su token de envio ya olvidado al terminar. */
     private function datosDeClienteNuevo(string $email): array
     {
-        $formulario = $this->get('page=cliente-nuevo')['cuerpo'];
-        $this->olvidarToken(self::campoOculto($formulario, EnvioUnico::CAMPO));
-        $this->alTerminar(static function () use ($email): void {
-            $db = Database::connection();
-            $db->prepare("DELETE FROM auditoria WHERE entidad = 'cliente' AND entidad_id IN (SELECT id FROM clientes WHERE email = :e)")->execute([':e' => $email]);
-            $db->prepare('DELETE FROM clientes WHERE email = :e')->execute([':e' => $email]);
-        });
+        $this->borrarClienteAlTerminar($email);
 
-        return [
-            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
-            EnvioUnico::CAMPO => self::campoOculto($formulario, EnvioUnico::CAMPO),
-            'nombre' => 'Cliente con validaciones',
-            'email' => $email,
-            'pais_codigo' => 'AR',
-            'ciudad' => 'Rosario',
-            'idioma' => 'Espanol',
-            'genero' => 'No especifica',
-            'fecha_nacimiento' => '1990-05-05',
-            'sin_restricciones' => '1',
-            'segmento' => 'general',
-        ];
+        return $this->altaDeCliente(['nombre' => 'Cliente con validaciones', 'email' => $email]);
     }
 
     /**

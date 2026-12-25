@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
-use App\Http\EnvioUnico;
 use App\Nucleo\Database;
 use App\Repositories\Pagos\PagoRepository;
 
@@ -21,17 +20,10 @@ final class AltasPagosYBoletasTest extends AltasTestCase
     public function testUnErrorEnNuevoPagoConservaLoQueElUsuarioElegio(): void
     {
         $boletaId = $this->boletaDePrueba();
-        $formulario = $this->get('page=pago-nuevo&cliente_id=' . self::CLIENTE)['cuerpo'];
 
-        $respuesta = $this->post('page=pago-nuevo&cliente_id=' . self::CLIENTE, [
-            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
-            EnvioUnico::CAMPO => self::campoOculto($formulario, EnvioUnico::CAMPO),
-            'cliente_id' => self::CLIENTE,
-            'boleta_id' => $boletaId,
-            'monto' => '999999.00',
-            'fecha_pago' => '2020-03-05',
-            'metodo' => 'tarjeta',
-        ]);
+        $respuesta = $this->post('page=pago-nuevo&cliente_id=' . self::CLIENTE, $this->altaDePago([
+            'boleta_id' => $boletaId, 'monto' => '999999.00', 'fecha_pago' => '2020-03-05',
+        ]));
 
         $this->assertStatus(200, $respuesta);
         $cuerpo = $respuesta['cuerpo'];
@@ -49,9 +41,6 @@ final class AltasPagosYBoletasTest extends AltasTestCase
      */
     public function testNuevoPagoRechazaUnMetodoFueraDeLaLista(): void
     {
-        $formulario = $this->get('page=pago-nuevo&cliente_id=' . self::CLIENTE)['cuerpo'];
-        $token = self::campoOculto($formulario, EnvioUnico::CAMPO);
-        $this->olvidarToken($token);
         // Si la validacion faltara, el pago queda commiteado: se borra igual.
         $this->alTerminar(static function (): void {
             $db = Database::connection();
@@ -59,15 +48,9 @@ final class AltasPagosYBoletasTest extends AltasTestCase
             $db->exec("DELETE FROM pagos WHERE metodo = 'bitcoin'");
         });
 
-        $respuesta = $this->post('page=pago-nuevo&cliente_id=' . self::CLIENTE, [
-            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
-            EnvioUnico::CAMPO => $token,
-            'cliente_id' => self::CLIENTE,
-            'boleta_id' => '',
-            'monto' => '12.34',
-            'fecha_pago' => '2020-04-01',
-            'metodo' => 'bitcoin',
-        ]);
+        $respuesta = $this->post('page=pago-nuevo&cliente_id=' . self::CLIENTE, $this->altaDePago([
+            'boleta_id' => '', 'monto' => '12.34', 'metodo' => 'bitcoin',
+        ]));
 
         $this->assertStatus(200, $respuesta);
         self::assertStringContainsString('Elegí un método de pago válido.', $respuesta['cuerpo']);
@@ -118,30 +101,20 @@ final class AltasPagosYBoletasTest extends AltasTestCase
 
     public function testElConceptoDeUnaBoletaTieneUnLargoMaximoEnElAltaYEnLaEdicion(): void
     {
-        $formulario = $this->get('page=boleta-nueva')['cuerpo'];
-        $csrf = self::campoOculto($formulario, 'csrf_token');
-        $envio = self::campoOculto($formulario, EnvioUnico::CAMPO);
-        $this->olvidarToken($envio);
         $demasiado = str_repeat('x', 201);
         $mensaje = 'El concepto no puede superar los 200 caracteres.';
         // Si la validacion se rompiera, el alta guardaria esta boleta: que no quede para envenenar la proxima corrida.
-        $this->alTerminar(static function () use ($demasiado): void {
-            $db = Database::connection();
-            $db->prepare("DELETE FROM auditoria WHERE entidad = 'boleta' AND entidad_id IN (SELECT id FROM boletas WHERE concepto = :c)")->execute([':c' => $demasiado]);
-            $db->prepare('DELETE FROM boletas WHERE concepto = :c')->execute([':c' => $demasiado]);
-        });
+        $this->borrarBoletasAlTerminar('concepto', $demasiado);
 
-        $alta = $this->post('page=boleta-nueva', [
-            'csrf_token' => $csrf, EnvioUnico::CAMPO => $envio, 'cliente_id' => self::CLIENTE,
-            'concepto' => $demasiado, 'monto' => '500.00', 'fecha_emision' => '2020-03-01', 'fecha_vencimiento' => '2020-04-01',
-        ]);
+        $datos = $this->altaDeBoleta(['concepto' => $demasiado, 'monto' => '500.00']);
+        $alta = $this->post('page=boleta-nueva', $datos);
         $this->assertStatus(200, $alta);
         self::assertStringContainsString($mensaje, $alta['cuerpo']);
         self::assertSame(0, self::contar('SELECT COUNT(*) FROM boletas WHERE concepto = :c', [':c' => $demasiado]));
 
         $boletaId = $this->boletaDePrueba();
         $edicion = $this->post("page=boleta-editar&id={$boletaId}", [
-            'csrf_token' => $csrf, 'concepto' => $demasiado, 'monto' => '900.00',
+            'csrf_token' => $datos['csrf_token'], 'concepto' => $demasiado, 'monto' => '900.00',
             'fecha_emision' => '2020-01-01', 'fecha_vencimiento' => '2020-02-01',
         ]);
         $this->assertStatus(200, $edicion);

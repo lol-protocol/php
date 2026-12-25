@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
-use App\Http\EnvioUnico;
-use App\Nucleo\Database;
 use App\Repositories\Boletas\BoletaRepository;
 
 /**
@@ -20,33 +18,15 @@ final class AltasMontosTest extends AltasTestCase
      */
     public function testUnMontoConComaDecimalNoSeGuardaComoOtraCantidad(): void
     {
-        $formulario = $this->get('page=boleta-nueva')['cuerpo'];
         $concepto = 'Boleta con coma ' . uniqid();
-        $respuesta = $this->post('page=boleta-nueva', [
-            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
-            EnvioUnico::CAMPO => self::campoOculto($formulario, EnvioUnico::CAMPO),
-            'cliente_id' => self::CLIENTE,
-            'concepto' => $concepto,
-            'monto' => '1.500,50',
-            'fecha_emision' => '2020-03-01',
-            'fecha_vencimiento' => '2020-04-01',
-        ]);
+        $respuesta = $this->post('page=boleta-nueva', $this->altaDeBoleta(['concepto' => $concepto, 'monto' => '1.500,50']));
 
         $this->assertStatus(200, $respuesta);
         self::assertStringContainsString('Completá todos los campos con un monto válido.', $respuesta['cuerpo']);
         self::assertSame(0, self::contar('SELECT COUNT(*) FROM boletas WHERE concepto = :c', [':c' => $concepto]));
 
         $boletaId = $this->boletaDePrueba();
-        $formulario = $this->get('page=pago-nuevo&cliente_id=' . self::CLIENTE)['cuerpo'];
-        $respuesta = $this->post('page=pago-nuevo&cliente_id=' . self::CLIENTE, [
-            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
-            EnvioUnico::CAMPO => self::campoOculto($formulario, EnvioUnico::CAMPO),
-            'cliente_id' => self::CLIENTE,
-            'boleta_id' => $boletaId,
-            'monto' => '1.500,50',
-            'fecha_pago' => '2020-03-05',
-            'metodo' => 'tarjeta',
-        ]);
+        $respuesta = $this->post('page=pago-nuevo&cliente_id=' . self::CLIENTE, $this->altaDePago(['boleta_id' => $boletaId, 'monto' => '1.500,50']));
 
         $this->assertStatus(200, $respuesta);
         self::assertStringContainsString('monto válido', $respuesta['cuerpo']);
@@ -65,31 +45,13 @@ final class AltasMontosTest extends AltasTestCase
         $boletaId = $this->boletaDePrueba(); // 1000.00
         $pagoId = $this->pagoDePrueba($boletaId); // 100.00
         $concepto = 'Boleta con tres decimales justos ' . uniqid();
-        $this->alTerminar(static function () use ($concepto): void {
-            $boletas = Database::connection()->prepare('SELECT id FROM boletas WHERE concepto = :concepto');
-            $boletas->execute([':concepto' => $concepto]);
-            foreach ($boletas->fetchAll(\PDO::FETCH_COLUMN) as $id) {
-                self::borrarBoletaConTodo((int) $id);
-            }
-        });
+        $this->borrarBoletasAlTerminar('concepto', $concepto);
 
-        // Un formulario por envio, cada uno con su token, como lo haria el navegador.
-        $nuevoToken = function (string $query): array {
-            $formulario = $this->get($query)['cuerpo'];
-            $envio = self::campoOculto($formulario, EnvioUnico::CAMPO);
-            $this->olvidarToken($envio);
-
-            return [self::campoOculto($formulario, 'csrf_token'), $envio];
-        };
         $csrfBoleta = self::campoOculto($this->get("page=boleta-editar&id={$boletaId}")['cuerpo'], 'csrf_token');
         $csrfPago = self::campoOculto($this->get("page=pago-editar&id={$pagoId}")['cuerpo'], 'csrf_token');
 
         foreach (['10.005', '1.500'] as $monto) {
-            [$csrf, $envio] = $nuevoToken('page=boleta-nueva');
-            $altaDeBoleta = $this->post('page=boleta-nueva', [
-                'csrf_token' => $csrf, EnvioUnico::CAMPO => $envio, 'cliente_id' => self::CLIENTE,
-                'concepto' => $concepto, 'monto' => $monto, 'fecha_emision' => '2020-03-01', 'fecha_vencimiento' => '2020-04-01',
-            ]);
+            $altaDeBoleta = $this->post('page=boleta-nueva', $this->altaDeBoleta(['concepto' => $concepto, 'monto' => $monto]));
             $this->assertStatus(200, $altaDeBoleta, "alta de boleta con «{$monto}»");
             self::assertStringContainsString($mensaje, $altaDeBoleta['cuerpo'], "alta de boleta con «{$monto}»");
 
@@ -100,11 +62,7 @@ final class AltasMontosTest extends AltasTestCase
             $this->assertStatus(200, $edicionDeBoleta, "edicion de boleta con «{$monto}»");
             self::assertStringContainsString($mensaje, $edicionDeBoleta['cuerpo'], "edicion de boleta con «{$monto}»");
 
-            [$csrf, $envio] = $nuevoToken('page=pago-nuevo&cliente_id=' . self::CLIENTE);
-            $altaDePago = $this->post('page=pago-nuevo&cliente_id=' . self::CLIENTE, [
-                'csrf_token' => $csrf, EnvioUnico::CAMPO => $envio, 'cliente_id' => self::CLIENTE,
-                'boleta_id' => $boletaId, 'monto' => $monto, 'fecha_pago' => '2020-01-20', 'metodo' => 'tarjeta',
-            ]);
+            $altaDePago = $this->post('page=pago-nuevo&cliente_id=' . self::CLIENTE, $this->altaDePago(['boleta_id' => $boletaId, 'monto' => $monto]));
             $this->assertStatus(200, $altaDePago, "alta de pago con «{$monto}»");
             self::assertStringContainsString($mensaje, $altaDePago['cuerpo'], "alta de pago con «{$monto}»");
 
@@ -129,17 +87,11 @@ final class AltasMontosTest extends AltasTestCase
     public function testUnPagoSeAceptaPorElSaldoExactoYSeRechazaPorUnCentavoDeMas(): void
     {
         $boletaId = $this->boletaDePrueba(); // 1000.00
-        $csrf = self::campoOculto($this->get('page=pago-nuevo&cliente_id=' . self::CLIENTE)['cuerpo'], 'csrf_token');
-        $pagar = function (string $monto) use ($boletaId, $csrf): array {
-            // Un formulario por envio, cada uno con su token, como lo haria el navegador.
-            $token = self::campoOculto($this->get('page=pago-nuevo&cliente_id=' . self::CLIENTE)['cuerpo'], EnvioUnico::CAMPO);
-            $this->olvidarToken($token);
-
-            return $this->post('page=pago-nuevo&cliente_id=' . self::CLIENTE, [
-                'csrf_token' => $csrf, EnvioUnico::CAMPO => $token, 'cliente_id' => self::CLIENTE,
-                'boleta_id' => $boletaId, 'monto' => $monto, 'fecha_pago' => '2020-01-20', 'metodo' => 'tarjeta',
-            ]);
-        };
+        // Un formulario por envio, cada uno con su token, como lo haria el navegador.
+        $pagar = fn (string $monto): array => $this->post(
+            'page=pago-nuevo&cliente_id=' . self::CLIENTE,
+            $this->altaDePago(['boleta_id' => $boletaId, 'monto' => $monto])
+        );
 
         $deMas = $pagar('1000.01');
         $this->assertStatus(200, $deMas);
@@ -194,43 +146,30 @@ final class AltasMontosTest extends AltasTestCase
         self::assertSame(0.0, $boleta['saldo']);
     }
 
+    /** El id de un cliente nuevo de ese pais, que al terminar se borra con sus boletas. */
+    private function clienteDeOtroPais(string $ciudad, string $pais, string $idioma): int
+    {
+        $cliente = $this->post('page=cliente-nuevo', $this->altaDeCliente([
+            'nombre' => "Cliente de {$ciudad}", 'email' => 'cliente-' . strtolower($ciudad) . '-' . uniqid() . '@example.com',
+            'pais_codigo' => $pais, 'ciudad' => $ciudad, 'idioma' => $idioma,
+        ]));
+        $this->assertStatus(302, $cliente, "alta del cliente de {$ciudad}");
+        $id = self::idDeLaRedireccion($cliente, 'id');
+        $this->alTerminar(static fn () => self::borrarEntidad('clientes', 'cliente', $id));
+        // Corre antes que la de arriba (en orden inverso): un cliente con boletas no se puede borrar.
+        $this->borrarBoletasAlTerminar('cliente_id', $id);
+
+        return $id;
+    }
+
     /**
      * Yen: no existe «medio yen». El alta y la edicion de una boleta de un cliente de Japon rechazan
      * los centavos y aceptan los enteros; el mensaje dice la moneda.
      */
     public function testUnaBoletaEnYenesSoloAdmiteMontosEnteros(): void
     {
-        $formularioCliente = $this->get('page=cliente-nuevo')['cuerpo'];
-        $envioCliente = self::campoOculto($formularioCliente, EnvioUnico::CAMPO);
-        $this->olvidarToken($envioCliente);
-        $cliente = $this->post('page=cliente-nuevo', [
-            'csrf_token' => self::campoOculto($formularioCliente, 'csrf_token'), EnvioUnico::CAMPO => $envioCliente,
-            'nombre' => 'Cliente de Tokio', 'email' => 'cliente-tokio-' . uniqid() . '@example.com',
-            'pais_codigo' => 'JP', 'ciudad' => 'Tokio', 'idioma' => 'Japones', 'genero' => 'No especifica',
-            'fecha_nacimiento' => '1990-05-05', 'segmento' => 'general',
-            'sin_restricciones' => '1',
-        ]);
-        $this->assertStatus(302, $cliente, 'alta del cliente de Japon');
-        $clienteId = self::idDeLaRedireccion($cliente, 'id');
-        $this->alTerminar(static fn () => self::borrarEntidad('clientes', 'cliente', $clienteId));
-        // Corre antes que la de arriba (en orden inverso) y borra lo que el test haya dejado, aunque falle a mitad: un cliente con boletas no se puede borrar.
-        $this->alTerminar(static function () use ($clienteId): void {
-            $boletas = Database::connection()->prepare('SELECT id FROM boletas WHERE cliente_id = :id');
-            $boletas->execute([':id' => $clienteId]);
-            foreach ($boletas->fetchAll(\PDO::FETCH_COLUMN) as $id) {
-                self::borrarBoletaConTodo((int) $id);
-            }
-        });
-        $datosDeLaBoleta = function (string $monto) use ($clienteId): array {
-            $formulario = $this->get('page=boleta-nueva')['cuerpo'];
-            $envio = self::campoOculto($formulario, EnvioUnico::CAMPO);
-            $this->olvidarToken($envio);
-
-            return [
-                'csrf_token' => self::campoOculto($formulario, 'csrf_token'), EnvioUnico::CAMPO => $envio, 'cliente_id' => $clienteId,
-                'concepto' => 'Cuota en yenes', 'monto' => $monto, 'fecha_emision' => '2020-03-01', 'fecha_vencimiento' => '2020-04-01',
-            ];
-        };
+        $clienteId = $this->clienteDeOtroPais('Tokio', 'JP', 'Japones');
+        $datosDeLaBoleta = fn (string $monto): array => $this->altaDeBoleta(['cliente_id' => $clienteId, 'concepto' => 'Cuota en yenes', 'monto' => $monto]);
         $mensaje = 'En JPY los montos van sin decimales.';
 
         $conCentavos = $this->post('page=boleta-nueva', $datosDeLaBoleta('1500.50'));
@@ -262,36 +201,8 @@ final class AltasMontosTest extends AltasTestCase
      */
     public function testUnaBoletaEnDinaresKuwaitiesAceptaMilesimas(): void
     {
-        $formularioCliente = $this->get('page=cliente-nuevo')['cuerpo'];
-        $envioCliente = self::campoOculto($formularioCliente, EnvioUnico::CAMPO);
-        $this->olvidarToken($envioCliente);
-        $cliente = $this->post('page=cliente-nuevo', [
-            'csrf_token' => self::campoOculto($formularioCliente, 'csrf_token'), EnvioUnico::CAMPO => $envioCliente,
-            'nombre' => 'Cliente de Kuwait', 'email' => 'cliente-kuwait-' . uniqid() . '@example.com',
-            'pais_codigo' => 'KW', 'ciudad' => 'Kuwait', 'idioma' => 'Ingles', 'genero' => 'No especifica',
-            'fecha_nacimiento' => '1985-05-05', 'segmento' => 'general',
-            'sin_restricciones' => '1',
-        ]);
-        $this->assertStatus(302, $cliente, 'alta del cliente de Kuwait');
-        $clienteId = self::idDeLaRedireccion($cliente, 'id');
-        $this->alTerminar(static fn () => self::borrarEntidad('clientes', 'cliente', $clienteId));
-        $this->alTerminar(static function () use ($clienteId): void {
-            $boletas = Database::connection()->prepare('SELECT id FROM boletas WHERE cliente_id = :id');
-            $boletas->execute([':id' => $clienteId]);
-            foreach ($boletas->fetchAll(\PDO::FETCH_COLUMN) as $id) {
-                self::borrarBoletaConTodo((int) $id);
-            }
-        });
-        $datosDeLaBoleta = function (string $monto) use ($clienteId): array {
-            $formulario = $this->get('page=boleta-nueva')['cuerpo'];
-            $envio = self::campoOculto($formulario, EnvioUnico::CAMPO);
-            $this->olvidarToken($envio);
-
-            return [
-                'csrf_token' => self::campoOculto($formulario, 'csrf_token'), EnvioUnico::CAMPO => $envio, 'cliente_id' => $clienteId,
-                'concepto' => 'Cuota en dinares', 'monto' => $monto, 'fecha_emision' => '2020-03-01', 'fecha_vencimiento' => '2020-04-01',
-            ];
-        };
+        $clienteId = $this->clienteDeOtroPais('Kuwait', 'KW', 'Ingles');
+        $datosDeLaBoleta = fn (string $monto): array => $this->altaDeBoleta(['cliente_id' => $clienteId, 'concepto' => 'Cuota en dinares', 'monto' => $monto]);
 
         // Lo que ve el navegador: el campo tiene que dejar escribir milesimas, en las dos altas (un paso de 0.01
         // rechaza 1.505 antes de enviar nada).

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
+use App\Http\EnvioUnico;
 use App\Nucleo\Database;
 use App\Repositories\Boletas\BoletaRepository;
 use App\Repositories\Clientes\ClienteRepository;
@@ -86,6 +87,62 @@ abstract class AltasTestCase extends HttpTestCase
         $db = Database::connection();
         $db->prepare('DELETE FROM auditoria WHERE entidad = :entidad AND entidad_id = :id')->execute([':entidad' => $entidad, ':id' => $id]);
         $db->prepare("DELETE FROM {$tabla} WHERE id = :id")->execute([':id' => $id]);
+    }
+
+    /** Lo que se envia desde un formulario de alta recien pedido: sus dos campos ocultos (el token se olvida al terminar) y $campos. */
+    protected function formularioDeAlta(string $query, array $campos): array
+    {
+        $formulario = $this->get($query)['cuerpo'];
+        $token = self::campoOculto($formulario, EnvioUnico::CAMPO);
+        $this->olvidarToken($token);
+
+        return ['csrf_token' => self::campoOculto($formulario, 'csrf_token'), EnvioUnico::CAMPO => $token] + $campos;
+    }
+
+    /** El envio de «Nuevo cliente» con datos validos, salvo lo que cambie $campos (que trae el nombre y el email). */
+    protected function altaDeCliente(array $campos): array
+    {
+        return $this->formularioDeAlta('page=cliente-nuevo', $campos + [
+            'pais_codigo' => 'AR', 'ciudad' => 'Rosario', 'idioma' => 'Espanol', 'genero' => 'No especifica',
+            'fecha_nacimiento' => '1990-05-05', 'sin_restricciones' => '1', 'segmento' => 'general',
+        ]);
+    }
+
+    /** El envio de «Nueva boleta» del cliente 1; $campos trae el concepto y el monto. */
+    protected function altaDeBoleta(array $campos): array
+    {
+        return $this->formularioDeAlta('page=boleta-nueva', $campos + [
+            'cliente_id' => self::CLIENTE, 'fecha_emision' => '2020-03-01', 'fecha_vencimiento' => '2020-04-01',
+        ]);
+    }
+
+    /** El envio de «Nuevo pago» del cliente 1; $campos trae la boleta y el monto. */
+    protected function altaDePago(array $campos): array
+    {
+        return $this->formularioDeAlta('page=pago-nuevo&cliente_id=' . self::CLIENTE, $campos + [
+            'cliente_id' => self::CLIENTE, 'fecha_pago' => '2020-01-20', 'metodo' => 'tarjeta',
+        ]);
+    }
+
+    protected function borrarClienteAlTerminar(string $email): void
+    {
+        $this->alTerminar(static function () use ($email): void {
+            $db = Database::connection();
+            $db->prepare("DELETE FROM auditoria WHERE entidad = 'cliente' AND entidad_id IN (SELECT id FROM clientes WHERE email = :e)")->execute([':e' => $email]);
+            $db->prepare('DELETE FROM clientes WHERE email = :e')->execute([':e' => $email]);
+        });
+    }
+
+    /** Borra al terminar las boletas que el test haya dejado, aunque falle a mitad; $columna es cliente_id o concepto. */
+    protected function borrarBoletasAlTerminar(string $columna, int|string $valor): void
+    {
+        $this->alTerminar(static function () use ($columna, $valor): void {
+            $boletas = Database::connection()->prepare("SELECT id FROM boletas WHERE {$columna} = :valor");
+            $boletas->execute([':valor' => $valor]);
+            foreach ($boletas->fetchAll(\PDO::FETCH_COLUMN) as $id) {
+                self::borrarBoletaConTodo((int) $id);
+            }
+        });
     }
 
     protected function olvidarToken(string $token): void
