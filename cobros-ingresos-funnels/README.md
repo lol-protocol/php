@@ -229,7 +229,7 @@ Todo se lee de variables de entorno (con PHP-FPM, `env[...]` en el pool):
 | Variable | Obligatoria | Para qué |
 |---|---|---|
 | `DB_NAME`, `DB_USER`, `DB_PASSWORD` | sí | La conexión a Postgres. Si falta alguna, la app no arranca y el log de errores nombra todas las que faltan. Pueden salir de `DATABASE_URL` (abajo). |
-| `DATABASE_URL` | no | `postgresql://usuario:clave@host:puerto/base`: la forma en que `vps-setup/` entrega la base. Rellena `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD` que no estén definidas aparte. La clave puede ir con `%40`, `%3A`… (se decodifica). |
+| `DATABASE_URL` | no | `postgresql://usuario:clave@host:puerto/base`: la forma en que `vps-setup/` entrega la base. Rellena `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD` que no estén definidas aparte. La clave puede ir con `%40`, `%3A`… (se decodifica). Los parámetros tras `?` (p. ej. `sslmode`) **se ignoran**: para exigir TLS, definí `PGSSLMODE=require` (o `verify-full`) en el entorno. |
 | `APP_ENV_FILE` | no | La ruta de un archivo `.env` (ver «El archivo `.env`»). Si no se define, se busca `.env` en la carpeta del proyecto y en la de arriba. |
 | `DB_HOST`, `DB_PORT` | no (`127.0.0.1`, `5432`) | |
 | `DB_PERSISTENT` | no (`1` en la web) | Si la conexión a Postgres se reutiliza entre peticiones (ahorra entre 10 y 20 ms por petición; en CLI nunca es persistente). Poné `0` detrás de un pooler como PgBouncer, o si hay más procesos de PHP-FPM que `max_connections` en Postgres: cada proceso guarda su conexión abierta, así que `pm.max_children` no debería superarlo. |
