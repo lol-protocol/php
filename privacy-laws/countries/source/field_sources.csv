@@ -1427,3 +1427,6 @@ LK,,deceased_data,4999168014,high,2026-12-23
 LK,,retention_period,4999168014,high,2026-12-23
 LK,,penalties_range,4999168014,high,2026-12-23
 LK,,research_exemption,4999168014,high,2026-12-23
+UZ,Law on Personal Data (ZRU-547),retention_period,02b64ef735,low,2026-12-25
+UZ,Law on Personal Data (ZRU-547),genetic_data,1ab1e66e32,low,2026-12-25
+UZ,Law on Personal Data (ZRU-547),exemptions,9caa1dd154,low,2026-12-25
