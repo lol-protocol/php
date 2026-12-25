@@ -201,13 +201,18 @@
     AppMusica.pintarLista();
   }
 
+  /** Sale del modo «tal cual» (un MIDI sonando) y vuelve a la música infinita. */
+  function dejarModoMidi() {
+    estado.motor.modoMidi(false);
+    estado.modo = 'infinito';
+    estado.midiActual = null;
+  }
+
   function volverAInfinito() {
     // una lista de reproducción que está tocando este MIDI sigue con su siguiente elemento
     if (estado.alTerminarMidi && estado.alTerminarMidi()) return;
     estado.motor.silenciar();
-    estado.motor.modoMidi(false);
-    estado.modo = 'infinito';
-    estado.midiActual = null;
+    dejarModoMidi();
     estado.gen.saltar(estado.ctx.currentTime - estado.base + 0.12);
     AppMusica.pintarLista();
   }
@@ -222,11 +227,7 @@
   /** Empieza de nuevo desde el principio con esa semilla (y sale del modo «tal cual» si estaba). */
   function reiniciarConSemilla(semilla) {
     estado.motor.silenciar();
-    if (estado.modo === 'midi') {
-      estado.motor.modoMidi(false);
-      estado.modo = 'infinito';
-      estado.midiActual = null;
-    }
+    if (estado.modo === 'midi') dejarModoMidi();
     estado.infos = [];
     estado.semillaSesion = semilla;
     estado.gen = crearGenerador(semilla);

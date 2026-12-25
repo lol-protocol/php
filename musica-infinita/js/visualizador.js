@@ -199,6 +199,11 @@
     this.activo = false;
   };
 
+  /** El contexto 2D del lienzo y su ancho y alto en píxeles, para dibujar un cuadro. */
+  Visualizador.prototype.lienzo = function () {
+    return { c: this.c2d, W: this.canvas.width, H: this.canvas.height };
+  };
+
   /** Segundos desde el cuadro anterior; 0,1 como mucho, por si la pestaña estuvo parada. */
   Visualizador.prototype.pasoDeTiempo = function () {
     const ya = performance.now();
