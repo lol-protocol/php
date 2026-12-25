@@ -75,6 +75,6 @@ final class Anchos
 
         $kerning = TablaDeKerning::de($familia, $estilo, $peso, $unidades);
 
-        return new MedidorConFuente($anchos, $cara['promedio'], $unidades, $extras, $formas, $kerning['primero'], $kerning['segundo'], $kerning['pares']);
+        return new MedidorConFuente($anchos, $cara['promedio'], $unidades, $extras, $formas, $kerning);
     }
 }

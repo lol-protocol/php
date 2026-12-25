@@ -9,7 +9,7 @@ Los SVG llevan sus fuentes dentro, como `@font-face` con archivos `woff2` en bas
 
 Cada cara está cortada en **trozos por alfabeto**, cada uno con su `unicode-range`: las letras básicas (U+0020–007E), el resto del latín (tildes, `¿ ¡ « » · —`), el latín extendido (`ł ş č ő`…), el vietnamita, el griego, el griego politónico (solo en Inter), el cirílico y el cirílico extendido. Una pieza incrusta solo los trozos que sus textos necesitan: un texto en español lleva los dos primeros de cada cara, no la fuente entera, y el griego o el cirílico solo pesan si el título los usa. Por eso un SVG ocupa unos 20–60 KB y no más de 100.
 
-Lo que ninguna de las dos fuentes tiene (hebreo, árabe, devanagari…; el chino, japonés y coreano corrientes los traen los paquetes de [Japonés, coreano y chino incluidos](#japonés-coreano-y-chino-incluidos), solo a trazos) sale con la fuente de reserva del visor, y el generador avisa por libro qué letras faltan (`MedidaFuente::noCubiertas()`). Para algunos de esos alfabetos hay una salida: ver [Alfabetos sin fuente](#alfabetos-sin-fuente).
+Lo que ninguna de las dos fuentes tiene (hebreo, árabe, devanagari…; el chino, japonés y coreano corrientes los traen los paquetes de [Japonés, coreano y chino incluidos](#japonés-coreano-y-chino-incluidos), solo a trazos) sale con la fuente de reserva del visor, y el generador avisa por libro qué letras faltan (`LetrasSinFuente::noCubiertas()`). Para algunos de esos alfabetos hay una salida: ver [Alfabetos sin fuente](#alfabetos-sin-fuente).
 
 ## Texto a trazos (`--trazos`)
 

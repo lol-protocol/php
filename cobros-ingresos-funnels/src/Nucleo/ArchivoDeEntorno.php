@@ -17,7 +17,7 @@ final class ArchivoDeEntorno
      * convertiria produccion en desarrollo, con sus valores por defecto y el seed), y no hay razon para que el archivo toque nada mas.
      */
     public const VARIABLES = [
-        'DATABASE_URL', 'DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'DB_PERSISTENT',
+        'DATABASE_URL', 'DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'DB_SSLMODE', 'DB_PERSISTENT',
         'APP_TIMEZONE', 'TASAS_URL', 'TASAS_FUENTE', 'RESPALDOS_CARPETA',
     ];
 
