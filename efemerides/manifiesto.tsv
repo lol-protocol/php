@@ -51,9 +51,9 @@ js/nucleo/zodiaco.js	El zodiaco: el signo de una longitud (tropical, o sideral c
 js/pagina.js	La lógica de index.html sin DOM: lee y valida lo que escribió la persona, calcula y redacta títulos, avisos de cúspide y de calendario, y la casilla del estilo antiguo; se prueba en Node.	37	27	JavaScript		90	sí	no		sí	💬🧪📏
 js/pagina/avisos-de-calendario.js	Lo que la página avisa sobre el calendario elegido: la nota de la reforma de 1582 y cuándo ofrecer el estilo antiguo.	59	43	JavaScript		75	sí	no		no	💬
 js/pagina/calcular.js	Calcula las posiciones para lo que escribió la persona y redacta el resultado: título, equivalencias, una fila por astro y la Luna.	127	99	JavaScript		100	sí	no		sí	💬🧪
-js/pagina/cielo.js	Redacta lo que rodea a la fecha: las lunas nuevas y llenas cercanas, los solsticios y equinoccios del año y los ángulos.	62	50	JavaScript		100	sí	no		sí	💬🧪
-js/pagina/formato.js	Cómo se escriben los grados, las horas, los signos y las fechas en la página.	53	30	JavaScript		65	sí	no	♑♒	no	💬🔣
-js/pagina/leer-fecha.js	Lee la fecha como la entrega el formulario (texto) y la valida. Los mensajes de error están escritos para mostrarse a la	41	30	JavaScript		75	sí	no		no	💬
+js/pagina/cielo.js	Redacta lo que rodea a la fecha: las lunas nuevas y llenas cercanas, los solsticios y equinoccios del año y los ángulos.	61	49	JavaScript		100	sí	no		sí	💬🧪
+js/pagina/formato.js	Cómo se escriben los grados, las horas, los signos y las fechas en la página.	65	36	JavaScript		65	sí	no	♑♒	no	💬🔣
+js/pagina/leer-fecha.js	Lee la fecha como la entrega el formulario (texto) y la valida. Los mensajes de error están escritos para mostrarse a la	40	29	JavaScript		65	sí	no		no	💬📏
 js/pagina/lugar.js	El lugar que escribe la persona (opcional) y la salida y la puesta del Sol allí. El lugar no se guarda ni se envía.	61	48	JavaScript		100	sí	no		sí	💬🧪
 js/pagina/textos.js	Los nombres que muestra la página: meses, signos (con su símbolo), astros, fases de la Luna, movimientos, estaciones y ángulos.	35	33	JavaScript		90	sí	no	♈♉♊♋♌♍♎♏♐♑♒♓	sí	💬🧪🔣
 php/phpstan.neon.dist	Configuración de PHPStan para el port a PHP: nivel 8 sobre src y pruebas.	7	7	Otro			no	no		n/a	📄
@@ -98,7 +98,7 @@ pruebas/js/nombres.test.js	Los nombres en 30 idiomas que la página toma de astr
 pruebas/js/pagina-calcular.test.js	La lógica de index.html (js/pagina.js) sin navegador, la salida: calcular y redactar título, filas, avisos de cúspide y Luna.	126	106	JavaScript		70	sí	no	♒♈♓♑♍♎	es prueba	💬🧪📏🔣
 pruebas/js/pagina-cielo.test.js	Lo que la página redacta alrededor de la fecha (js/pagina/cielo.js): lunas, estaciones, ángulos y el movimiento de cada fila.	57	45	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/js/pagina-fecha.test.js	La lógica de index.html (js/pagina.js) sin navegador, la entrada: leer y validar la fecha, la nota del calendario, la casilla del estilo antiguo y cómo se escri	82	70	JavaScript		100	sí	no		es prueba	💬🧪
-pruebas/js/pagina-numeros.test.js	Los números escritos en la página: coma o punto, el signo «−» y lo que no es un número.	26	20	JavaScript		90	sí	no		es prueba	💬🧪📏
+pruebas/js/pagina-numeros.test.js	Los números escritos en la página: coma o punto, el signo «−» y lo que no es un número.	37	29	JavaScript		90	sí	no		es prueba	💬🧪📏
 pruebas/js/posiciones-de-una-fecha.test.js	Posiciones de una fecha de calendario: con y sin hora, zona horaria, signos del día y entradas inválidas.	77	66	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/js/salida-puesta.test.js	La salida y la puesta del Sol: el cálculo contra JPL Horizons (datos/estatico/referencia-salidas.json) y lo que la página dice.	51	43	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/js/validacion.test.js	Validación de entradas: lo que no es un número finito, el 360 exacto y los argumentos de bajo nivel.	42	37	JavaScript		100	sí	no		es prueba	💬🧪
@@ -110,6 +110,6 @@ pruebas/navegador/escenarios/cielo.js	Lo que rodea a la fecha: planetas retrógr
 pruebas/navegador/escenarios/cuspides-y-zodiacos.js	Mercurio con dos signos en un día, el aviso de cúspide (con texto, no solo color) y el zodiaco sideral.	28	19	JavaScript		80	sí	no	♑♒⚠♓	es prueba	💬🧪📏🔣
 pruebas/navegador/escenarios/errores-y-privacidad.js	Los errores (con role=alert, que esconden el resultado) y que nada salga de la máquina: sin peticiones, sin consola con errores y sin guardar nada.	41	32	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/navegador/escenarios/estilo-antiguo.js	La casilla del estilo antiguo: cuándo aparece, la doble fecha, el año calculado y la casilla marcada que ya no corresponde.	43	33	JavaScript		100	sí	no		es prueba	💬🧪
-pruebas/navegador/escenarios/lugar.js	El lugar opcional: la salida y la puesta del Sol, y que las coordenadas no acaben en la dirección ni guardadas.	34	24	JavaScript		90	sí	no		es prueba	💬🧪📏
+pruebas/navegador/escenarios/lugar.js	El lugar opcional: la salida y la puesta del Sol, y que las coordenadas no acaben en la dirección ni guardadas.	42	31	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/navegador/escenarios/nombres.js	El selector «Nombres en»: cambia la tabla sin volver a calcular, y no aparece si astros-3d/ no está al lado.	35	27	JavaScript		90	sí	no		es prueba	💬🧪📏
 pruebas/navegador/pagina.js	Corre en Chromium, con Playwright y axe-core, los escenarios de pruebas/navegador/escenarios/ sobre index.html.	59	42	JavaScript		100	sí	no		es prueba	💬🧪

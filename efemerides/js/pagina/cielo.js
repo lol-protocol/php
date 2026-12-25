@@ -48,10 +48,9 @@
   /** Las tres listas, ya redactadas, de un resultado de posicionesDeUnaFecha(). */
   function cieloDe(resultado, zona) {
     var fecha = resultado.fecha_calculada;
-    var anio = fecha.anio > 0 ? fecha.anio + ' d. C.' : (1 - fecha.anio) + ' a. C.';
     return {
       lunas: textosDeLunas(resultado.jd, fecha.calendario, zona),
-      tituloDeEstaciones: 'Solsticios y equinoccios del ' + anio + ' (' + fecha.calendario + ')',
+      tituloDeEstaciones: 'Solsticios y equinoccios del ' + F.anioTexto(fecha.anio) + ' (' + fecha.calendario + ')',
       estaciones: textosDeEstaciones(fecha.anio, fecha.calendario, zona),
       angulos: textosDeAngulos(resultado.jd),
       notaDeAngulos: resultado.preciso ? '' : 'Sin hora, los ángulos son los del mediodía; los de la Luna cambian en unas horas.'
