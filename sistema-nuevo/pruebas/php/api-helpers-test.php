@@ -87,7 +87,13 @@ assert_igual('x', Consulta::texto([], 'k', 'x'), 'query texto: si falta vale el 
 assert_igual('x', Consulta::texto(['k' => ['a']], 'k', 'x'), 'query texto: una lista (?k[]=a) vale el defecto, no un TypeError');
 assert_igual('', Consulta::texto(['k' => ['a']], 'k'), 'query texto: el defecto por omisión es el texto vacío');
 assert_igual(25, Consulta::entero(['k' => '25'], 'k', 7), 'query entero: un número escrito se convierte');
-assert_igual(0, Consulta::entero(['k' => 'abc'], 'k', 7), 'query entero: un texto no numérico da 0, como (int) \'abc\'; acotarlo es cosa del endpoint');
+foreach (['abc', '', '9223372036854775807', '-9999999999', 'NAN', "\xFF"] as $malo) {
+    assert_igual(7, Consulta::entero(['k' => $malo], 'k', 7), 'query entero: ' . var_export($malo, true) . ' vale el defecto, no 0 ni un número que desborde el OFFSET');
+}
+assert_igual(-3, Consulta::entero(['k' => '-3'], 'k', 7), 'query entero: un negativo se convierte; acotarlo es cosa del endpoint');
+assert_igual('x', Consulta::texto(['k' => "\xFF"], 'k', 'x'), 'query texto: bytes que no son UTF-8 valen el defecto (PostgreSQL los rechaza: era un 500)');
+assert_igual('ab', Consulta::texto(['k' => "a\0b"], 'k'), 'query texto: sin caracteres NUL');
+assert_igual(['n' => 'ab', 'l' => ['cd', 5, null]], Peticion::cuerpoJson('{"n":"a\u0000b","l":["c\u0000d",5,null]}'), 'cuerpo: un NUL se quita, también adentro de una lista (PDO cortaba el texto ahí)');
 assert_igual(7, Consulta::entero([], 'k', 7), 'query entero: si falta vale el defecto');
 assert_igual(7, Consulta::entero(['k' => ['1']], 'k', 7), 'query entero: una lista vale el defecto, no 1');
 

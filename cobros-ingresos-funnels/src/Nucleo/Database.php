@@ -76,4 +76,13 @@ final class Database
     {
         return $e->getCode() === '23505';
     }
+
+    /**
+     * La primera linea del mensaje de un error. En las siguientes PostgreSQL trae la fila («Key (email)=(...)», «Failing row
+     * contains ...»), y los datos de un cliente no van a la consola ni al log. No se busca «DETAIL»: cambia con el idioma.
+     */
+    public static function mensajeSinDatos(\Throwable $e): string
+    {
+        return trim((string) preg_replace('/\s+/', ' ', explode("\n", trim($e->getMessage()), 2)[0]));
+    }
 }

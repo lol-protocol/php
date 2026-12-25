@@ -17,6 +17,13 @@ use ChatLibros\Texto\Lineas;
  */
 final class Ventanas
 {
+    /** Cuántos bytes del final bastan para reconocer una abreviatura: la más larga con perfil, con su punto, ocupa bastante menos. */
+    public const BYTES_DE_ABREVIATURA = 40;
+
+    /** Dónde termina una oración en una lengua con espacios, y en chino y japonés. */
+    private const CORTE_CON_ESPACIO = '(?<=[.?!…])\s+(?=[\p{Lu}¿¡«"“‘„(—–-])|(?<=[.?!…][»"”’)\]])\s+(?=[\p{Lu}¿¡«"“‘„(—–-])';
+    private const CORTE_CJK = '(?<=[。！？]|[。！？][」』”）])(?![」』”）。！？])(?=\S)';
+
     /**
      * Las oraciones de un texto. Corta después de «. ? ! …» (y de las comillas o paréntesis de
      * cierre, que se quedan con su oración) cuando sigue un espacio y una mayúscula, un signo de apertura o una raya de diálogo; y
@@ -27,12 +34,10 @@ final class Ventanas
      */
     public static function oraciones(string $texto): array
     {
-        $partes = preg_split(
-            '/(?<=[.?!…])\s+(?=[\p{Lu}¿¡«"“‘„(—–-])|(?<=[.?!…][»"”’)\]])\s+(?=[\p{Lu}¿¡«"“‘„(—–-])|(?<=[。！？]|[。！？][」』”）])(?![」』”）。！？])(?=\S)/u',
-            Lineas::recortar($texto),
-            -1,
-            PREG_SPLIT_NO_EMPTY,
-        ) ?: [];
+        // El corte de chino y japonés obliga a mirar entre cada dos letras: solo se busca si el texto trae uno de sus signos.
+        $conCjk = str_contains($texto, '。') || str_contains($texto, '！') || str_contains($texto, '？');
+        $corte = '/' . self::CORTE_CON_ESPACIO . ($conCjk ? '|' . self::CORTE_CJK : '') . '/u';
+        $partes = preg_split($corte, Lineas::recortar($texto), -1, PREG_SPLIT_NO_EMPTY) ?: [];
         $oraciones = [];
         $sigue = false;
         foreach ($partes as $parte) {
@@ -45,9 +50,23 @@ final class Ventanas
             } else {
                 $oraciones[] = $parte;
             }
-            $sigue = preg_match(self::abreviaturaAlFinal(), $parte) === 1;
+            $sigue = self::terminaEnAbreviatura($parte);
         }
         return $oraciones;
+    }
+
+    /** Si el punto con que termina el texto es de una abreviatura (ver abreviaturaAlFinal). */
+    private static function terminaEnAbreviatura(string $texto): bool
+    {
+        if (!str_ends_with($texto, '.')) {
+            return false;
+        }
+        // Se mira solo el final, desde el comienzo de una letra (no de un byte de en medio).
+        $desde = max(0, strlen($texto) - self::BYTES_DE_ABREVIATURA);
+        while ((ord($texto[$desde]) & 0xC0) === 0x80) {
+            $desde++;
+        }
+        return preg_match(self::abreviaturaAlFinal(), $texto, $m, 0, $desde) === 1;
     }
 
     /**

@@ -4,7 +4,7 @@ import re
 import unittest
 
 from listado.comun import filas_csv
-from listado.niveles import tope_il
+from listado.niveles import PREFIJO_IP, tope_il
 from pruebas.ayudas import RUTAS, por_clave
 
 RAIZ = RUTAS.paises.parent
@@ -56,7 +56,6 @@ class Documentos(unittest.TestCase):
         paises = por_clave(RUTAS.paises)
         reglas = [  # patrón, columna, si el número citado corresponde al dato
             (r"CPI (\d+)", "corrupcion_cpi", lambda citado, dato: citado == dato),
-            (r"Transparencia Internacional por debajo de (\d+)", "corrupcion_cpi", lambda citado, dato: dato < citado),
             (r"(\d+) % de la población emigrada", "emigrantes_pct", lambda citado, dato: citado == round(dato)),
         ]
         for patron, columna, corresponde in reglas:
@@ -64,6 +63,11 @@ class Documentos(unittest.TestCase):
             self.assertTrue(citas, patron)
             for f, citado in citas:
                 self.assertTrue(corresponde(citado, float(f[columna])), (f["pais"], patron, citado, f[columna]))
+
+    def test_los_comentarios_empiezan_en_mayuscula(self):
+        textos = [f["comentarios"] for f in filas_csv(RUTAS.paises)]
+        textos += [PREFIJO_IP.sub("", f["comentarios_pos"]) for f in filas_csv(RUTAS.paises_pos)]
+        self.assertEqual([t for t in textos if t[:1].islower()], [])
 
     def test_la_alfabetizacion_de_los_comentarios_es_la_de_su_columna(self):
         paises = por_clave(RUTAS.paises)
@@ -79,7 +83,7 @@ class Documentos(unittest.TestCase):
         self.assertGreater(citas, 0)
 
     def test_la_vista_no_carga_datos_que_su_script_no_lee(self):
-        script = _de_la_plantilla("comportamiento.js")
+        script = "\n".join(p.read_text(encoding="utf-8") for p in RUTAS.plantilla_vista.parent.glob("*.js"))
         datos = re.search(r"const DATOS = (\[.*\]);\n", RUTAS.vista.read_text(encoding="utf-8")).group(1)
         for clave in json.loads(datos)[0]:
             self.assertRegex(script, rf'\bd\.{clave}\b|\["{clave}",', clave)

@@ -38,7 +38,7 @@ def pib_nominal(serie):
 def formato_millones(personas):
     """Millones con un decimal desde 10, dos desde 1 y tres por debajo: 1450.9, 67.5, 4.00, 0.185, 0.034.
 
-    La vista usa los mismos (decimalesPob en plantillas/comportamiento.js).
+    La vista usa los mismos (decimalesPob en plantillas/formato.js).
 
     Por debajo de un millón van tres decimales (con dos, 185 482 personas salían como 0,19: un 2 % de
     error); con un decimal o dos por encima, el error no pasa de un 0,5 %.

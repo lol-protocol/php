@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SistemaNuevo\Api\Endpoints;
 
+use SistemaNuevo\Api\Consulta;
 use SistemaNuevo\Api\Peticion;
 use SistemaNuevo\Api\Respuestas;
 use SistemaNuevo\Auth\Credenciales;
@@ -17,24 +18,29 @@ final class SesionEndpoint
 {
     public static function login(): void
     {
+        // Antes de contar nada: con GET, una imagen en otra página (<img src=".../api/login">) sumaba intentos fallidos y bloqueaba la IP.
+        if (!Peticion::exigirMetodo('POST')) {
+            return;
+        }
+
         $pdo = ConexionBd::obtener();
         $intentos = new AlmacenIntentosLogin($pdo);
         $ip = $_SERVER['REMOTE_ADDR'] ?? 'desconocida';
 
         $bloqueadaHasta = $intentos->bloqueadaHasta($ip);
         if ($bloqueadaHasta !== null) {
-            Respuestas::error(429, 'demasiados_intentos', 'demasiados intentos fallidos, probá de nuevo más tarde', ['retry_after' => $bloqueadaHasta]);
+            self::responderBloqueo($bloqueadaHasta);
             return;
         }
 
         $body = Peticion::cuerpoJson();
-        $username = is_string($body['username'] ?? null) ? $body['username'] : '';
-        $password = is_string($body['password'] ?? null) ? $body['password'] : '';
+        $username = Consulta::texto($body, 'username');
+        $password = Consulta::texto($body, 'password');
 
         if ($username === '' || $password === '' || !Credenciales::verificar($pdo, $username, $password)) {
             $bloqueadaAhora = $intentos->registrarFallo($ip);
             if ($bloqueadaAhora !== null) {
-                Respuestas::error(429, 'demasiados_intentos', 'demasiados intentos fallidos, probá de nuevo más tarde', ['retry_after' => $bloqueadaAhora]);
+                self::responderBloqueo($bloqueadaAhora);
                 return;
             }
             Respuestas::error(401, 'credenciales_invalidas', 'usuario o contraseña incorrectos');
@@ -50,9 +56,14 @@ final class SesionEndpoint
         ]);
     }
 
+    private static function responderBloqueo(string $hasta): void
+    {
+        Respuestas::error(429, 'demasiados_intentos', 'demasiados intentos fallidos, probá de nuevo más tarde', ['retry_after' => $hasta]);
+    }
+
     public static function logout(): void
     {
-        if (!Peticion::exigirCsrf()) {
+        if (!Peticion::exigirMutacion('POST')) {
             return;
         }
 

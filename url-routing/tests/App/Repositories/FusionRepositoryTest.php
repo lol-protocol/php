@@ -21,7 +21,8 @@ class FusionRepositoryTest extends PruebaDeFusionRepository
         $db = $this->conDuplicado($driver);
 
         $this->assertSame(
-            ['hijos' => 1, 'vinculos' => 2, 'suceso_participantes' => 1, 'organizacion_miembros' => 1, 'coleccion_personas' => 1, 'alias' => 1],
+            ['hijos' => 1, 'vinculos' => 2, 'suceso_participantes' => 1, 'organizacion_miembros' => 1, 'coleccion_personas' => 1,
+                'exclusion' => 0, 'solicitudes_persona' => 0, 'rectificaciones_persona' => 0, 'pedidos_retiro' => 0, 'alias' => 1],
             (new FusionRepository($db))->resumen(self::DUPLICADO)
         );
         $this->assertSame(1, (int)$db->fetchValue('SELECT COUNT(*) FROM personas WHERE id = ?', [self::DUPLICADO]));

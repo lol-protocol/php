@@ -9,11 +9,11 @@ Necesita red y lo corre una persona, no la CI:
     python3 -I herramientas/sucesos-horizons.py
 """
 import json
-import re
-import subprocess
 import sys
-import urllib.parse
 from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parent))  # con `python3 -I` la carpeta del script no está puesta
+from consulta_horizons import observar  # noqa: E402
 
 SALIDA = Path(__file__).resolve().parent.parent / "datos" / "estatico" / "referencia-sucesos.json"
 PLANETAS = {"mercurio": "199", "venus": "299", "marte": "4", "jupiter": "5", "saturno": "6", "urano": "7", "neptuno": "8"}
@@ -24,15 +24,10 @@ DIAS_DE_SOL_Y_LUNA = 366
 
 
 def longitudes(codigo, inicio, dias, paso):
-    p = {"format": "json", "COMMAND": f"'{codigo}'", "OBJ_DATA": "'NO'", "MAKE_EPHEM": "'YES'", "EPHEM_TYPE": "'OBSERVER'",
-         "CENTER": "'500@399'", "START_TIME": f"'JD {inicio}'", "STOP_TIME": f"'JD {inicio + dias}'", "STEP_SIZE": f"'{paso}'",
-         "TIME_TYPE": "'UT'", "QUANTITIES": "'31'", "ANG_FORMAT": "'DEG'", "CSV_FORMAT": "'YES'"}
-    url = "https://ssd.jpl.nasa.gov/api/horizons.api?" + urllib.parse.urlencode(p)
-    texto = json.loads(subprocess.run(["curl", "-s", "--max-time", "90", url], capture_output=True, text=True, check=True).stdout).get("result", "")
-    if "$$SOE" not in texto:
-        sys.exit(f"{codigo}: {texto[:300]}")
-    filas = texto.split("$$SOE")[1].split("$$EOE")[0].strip().splitlines()
-    return [float([x.strip() for x in f.split(",")[1:] if re.fullmatch(r"-?\d+(\.\d+)?", x.strip())][0]) for f in filas]
+    filas = observar(codigo, codigo, {
+        "CENTER": "'500@399'", "START_TIME": f"'JD {inicio}'", "STOP_TIME": f"'JD {inicio + dias}'", "STEP_SIZE": f"'{paso}'",
+        "TIME_TYPE": "'UT'", "QUANTITIES": "'31'"})
+    return [f[0] for f in filas]
 
 
 def giro(desde, hasta):

@@ -23,4 +23,10 @@ final class Formato
     {
         return round($monto, min($decimalesPorMoneda[$moneda] ?? 2, 3));
     }
+
+    /** Dias enteros entre dos fechas (de 24 horas: con un cambio de hora en el medio, el ultimo dia puede no contar). */
+    public static function diasEntre(DateTimeImmutable $desde, DateTimeImmutable $hasta): int
+    {
+        return intdiv($hasta->getTimestamp() - $desde->getTimestamp(), 86400);
+    }
 }

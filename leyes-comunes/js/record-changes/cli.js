@@ -10,11 +10,11 @@ export function makeMain({ dataset, recordChanges, writeRecorded }) {
     const options = parseArgs(argv);
     const gitShow = (rev, path) => execFileSync("git", ["show", `${rev}:./${path}`], { cwd: ROOT, encoding: "utf-8", maxBuffer: 64 * 1024 * 1024 });
     const recorded = recordChanges({ ...options, gitShow });
-    const { entries, addedSince } = recorded;
+    const { compared, entries, addedSince } = recorded;
     if (options.check) {
       const missing = unrecorded(entries, addedSince);
       if (!missing.length) {
-        console.log(`✔ every change since ${options.since} is in ${CHANGES_FILE} (${entries.length} compared)`);
+        console.log(`✔ every change since ${options.since} is in ${CHANGES_FILE} (${compared} compared)`);
         return 0;
       }
       console.error(`✖ ${missing.length} change(s) since ${options.since} are not in ${CHANGES_FILE}. Run: npm run changes -- --since=${options.since}`);

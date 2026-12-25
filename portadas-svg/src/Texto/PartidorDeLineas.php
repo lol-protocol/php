@@ -23,13 +23,17 @@ final class PartidorDeLineas
 
     /**
      * @param callable(string): bool $cabe si una línea cabe en el ancho disponible
+     * @param int $maximo al pasar de estas líneas deja de partir y devuelve las que lleva
      * @return list<string>
      */
-    public static function lineasDeParrafo(string $parrafo, callable $cabe): array
+    public static function lineasDeParrafo(string $parrafo, callable $cabe, int $maximo = PHP_INT_MAX): array
     {
         $lineas = [];
         $actual = '';
         foreach (preg_split('/' . self::ESPACIOS . '/u', trim($parrafo), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $palabra) {
+            if (count($lineas) > $maximo) {
+                return $lineas;
+            }
             // Una palabra más ancha que la línea se parte por letras.
             while (!$cabe($palabra)) {
                 if ($actual !== '') {

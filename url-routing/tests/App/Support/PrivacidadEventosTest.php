@@ -38,7 +38,7 @@ final class PrivacidadEventosTest extends PruebaDePrivacidadSql
         $this->assertStringNotContainsString('SUBSTR', $propietario->sqlEventoDe('p', 'nacimiento', 'fecha'));
 
         $visita = Privacidad::publica();
-        $this->assertStringContainsString('ELSE SUBSTR(CAST(s.fecha AS TEXT), 1, 4) END', $visita->sqlEventoDe('p', 'nacimiento', 'fecha'));
+        $this->assertStringContainsString('SELECT SUBSTR(CAST(s.fecha AS TEXT), 1, 4) FROM sucesos s', $visita->sqlEventoDe('p', 'nacimiento', 'fecha'));
         $this->assertStringContainsString('THEN s.lugar_ruta END', $visita->sqlEventoDe('p', 'nacimiento', 'lugar_ruta'));
         $this->assertStringContainsString('THEN l.nombre END', $visita->sqlEventoDe('p', 'nacimiento', 'lugar_nombre'));
     }

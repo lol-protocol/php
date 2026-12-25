@@ -123,3 +123,9 @@ INSERT INTO coleccion_personas (coleccion_id, persona_id) VALUES
 -- Un duplicado de Juan García Hernández que se fusionó con él: su id viejo redirige.
 INSERT INTO persona_alias (id, persona_id) VALUES
     (6128473188, 6128473105);
+
+-- Los textos de esta base son inventados y están leídos: un visitante los ve (migración 022).
+UPDATE registros SET revisado_en = CURRENT_TIMESTAMP, revisado_publico = TRUE;
+UPDATE sucesos SET revisado_en = CURRENT_TIMESTAMP, revisado_publico = TRUE;
+UPDATE colecciones SET revisado_en = CURRENT_TIMESTAMP, revisado_publico = TRUE;
+UPDATE grupos SET revisado_en = CURRENT_TIMESTAMP, revisado_publico = TRUE;

@@ -37,36 +37,9 @@ final class AlmacenKpis extends Almacen
             'total_actions' => (int) $totales['acciones'],
             'total_spend_usd' => round((float) $totales['gasto_usd'], 2),
             'last_action_at' => $totales['ultima_accion'],
-            'active_alerts_users' => $this->usuariosConAlertaActiva(),
+            'active_alerts_users' => (new AlmacenAlertas($this->pdo))->usuariosAfectados(new AlmacenConfiguracion($this->pdo)),
             'top_action_types' => array_map(fn ($f) => ['type' => $f['clave'], 'count' => (int) $f['cantidad']], $porTipo),
             'top_countries' => array_map(fn ($f) => ['country' => $f['country'], 'count' => (int) $f['cantidad']], $porPais),
         ];
-    }
-
-    /**
-     * Usuarios afectados por cualquier tipo de alerta HABILITADO (respeta
-     * configuracion_alertas). Suma el conteo de cada tipo -- no deduplica
-     * entre tipos (un usuario con ambas anomalías cuenta dos veces).
-     * Aceptable para un KPI de pantalla, no para un total exacto.
-     *
-     * Las reglas viven en AlmacenAlertas, el mismo código que arma el panel de
-     * alertas; acá solo se cuentan, sin armar el 'top' (JOIN de nombre + GROUP BY +
-     * ORDER BY + LIMIT) que un KPI no necesita.
-     */
-    private function usuariosConAlertaActiva(): int
-    {
-        $config = new AlmacenConfiguracion($this->pdo);
-        $alertas = new AlmacenAlertas($this->pdo);
-        $total = 0;
-
-        if ($config->esAlertaHabilitada('ip_pais')) {
-            $total += $alertas->usuariosConIpFueraDelPais();
-        }
-
-        if ($config->esAlertaHabilitada('cambio_pais')) {
-            $total += $alertas->usuariosConCambioPaisImposible($config->obtenerUmbral());
-        }
-
-        return $total;
     }
 }

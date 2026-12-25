@@ -40,7 +40,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 source lib.sh
 
-require_arg "$DOMAIN" "$0 <dominio> [email] [--dry-run] [--resume] [--yes]"
+require_arg "$DOMAIN" "$0 <dominio> [email] [--dry-run] [--resume] [--yes] [--with-webmin] [--skip-ssl]"
 require_valid domain "$DOMAIN" "El dominio (argumento 1)"
 require_valid email "$EMAIL" "El email (argumento 2)"
 
@@ -50,16 +50,13 @@ mark_done() {
     printf '%s\t%s\n' "$DOMAIN" "$1" >> "$STATE_FILE"
 }
 
+BANNER=("VPS Setup Completo - Ubuntu 24 LTS" "Dominio: $DOMAIN" "Email: $EMAIL")
+[ "$DRY_RUN" -eq 0 ] || BANNER+=("MODO DRY-RUN: no se ejecuta nada")
+[ "$RESUME" -eq 0 ] || BANNER+=("MODO RESUME: se omiten los pasos ya completados")
+[ "$WITH_WEBMIN" -eq 0 ] || BANNER+=("Con Webmin (02_J, solo por tunel SSH)")
+[ "$SKIP_SSL" -eq 0 ] || BANNER+=("SIN certificado SSL (04): pidelo cuando el DNS apunte al VPS")
 echo ""
-echo "╔════════════════════════════════════════════════════════════╗"
-echo "║   VPS Setup Completo - Ubuntu 24 LTS                      ║"
-echo "║   Dominio: $DOMAIN"
-echo "║   Email: $EMAIL"
-[ "$DRY_RUN" -eq 1 ] && echo "║   MODO DRY-RUN: no se ejecuta nada"
-[ "$RESUME" -eq 1 ] && echo "║   MODO RESUME: se omiten los pasos ya completados"
-[ "$WITH_WEBMIN" -eq 1 ] && echo "║   Con Webmin (02_J, solo por tunel SSH)"
-[ "$SKIP_SSL" -eq 1 ] && echo "║   SIN certificado SSL (04): pidelo cuando el DNS apunte al VPS"
-echo "╚════════════════════════════════════════════════════════════╝"
+print_box "${BANNER[@]}"
 echo ""
 
 [ "$DRY_RUN" -eq 0 ] || echo "Antes de instalar de verdad, comprueba el servidor: ./00-preflight.sh $DOMAIN"
@@ -111,8 +108,12 @@ if [ "$DRY_RUN" -eq 0 ]; then
     if [ "$RESUME" -eq 0 ] && [ -f "$STATE_FILE" ]; then
         # Coincidencia EXACTA del primer campo: con grep por subcadena, borrar el
         # estado de initech.fun tambien borraria el de www.initech.fun.
-        awk -F'\t' -v d="$DOMAIN" '$1 != d' "$STATE_FILE" > "$STATE_FILE.tmp" || true
-        mv "$STATE_FILE.tmp" "$STATE_FILE"
+        # Si awk falla no se pisa el estado con un archivo a medias (antes "|| true" y mv lo dejaban vacio).
+        if awk -F'\t' -v d="$DOMAIN" '$1 != d' "$STATE_FILE" > "$STATE_FILE.tmp"; then
+            mv "$STATE_FILE.tmp" "$STATE_FILE"
+        else
+            rm -f "$STATE_FILE.tmp"
+        fi
     fi
 fi
 
@@ -166,9 +167,7 @@ run_step() {
     # numero y el nombre en printfs separados, "[10/11]" desalinea el recuadro.
     local label="[$((i+1))/$TOTAL] $step"
     echo ""
-    echo "╔════════════════════════════════════════════════════════════╗"
-    printf "║ %-58s ║\n" "$label"
-    echo "╚════════════════════════════════════════════════════════════╝"
+    print_box "$label"
     echo ""
 
     if [ "$RESUME" -eq 1 ] && step_done "$step"; then
@@ -236,15 +235,13 @@ else
 fi
 
 echo ""
-echo "╔════════════════════════════════════════════════════════════╗"
+# Todos los pasos terminaron; si algo no responde como deberia (ej. el DNS aun propaga), decir "exitosamente" escondia
+# las [FALLA] del healthcheck, justo encima.
 if [ "$HEALTH_OK" -eq 1 ]; then
-    echo "║  ✓ SETUP COMPLETADO EXITOSAMENTE                          ║"
+    print_box "✓ SETUP COMPLETADO EXITOSAMENTE"
 else
-    # Todos los pasos terminaron, pero algo no responde como deberia (ej. el DNS aun propaga):
-    # decir "exitosamente" aqui escondia las [FALLA] del healthcheck, justo encima.
-    echo "║  ⚠ SETUP COMPLETADO CON FALLAS EN EL HEALTHCHECK           ║"
+    print_box "⚠ SETUP COMPLETADO CON FALLAS EN EL HEALTHCHECK"
 fi
-echo "╚════════════════════════════════════════════════════════════╝"
 if [ "$HEALTH_OK" -eq 0 ]; then
     echo "Revisa las lineas [FALLA] de arriba; cuando las corrijas: ./08-healthcheck.sh $DOMAIN"
 fi
@@ -262,8 +259,8 @@ else
     echo ""
 fi
 echo "Logs de Nginx:"
-echo "  Access: /var/log/nginx/$DOMAIN/access.log"
-echo "  Error:  /var/log/nginx/$DOMAIN/error.log"
+echo "  Access: $NGINX_LOG_DIR/$DOMAIN/access.log"
+echo "  Error:  $NGINX_LOG_DIR/$DOMAIN/error.log"
 echo ""
 if [ "$SKIP_SSL" -eq 1 ]; then
     echo "SSL pendiente (--skip-ssl): cuando el DNS apunte a $IP corre:"

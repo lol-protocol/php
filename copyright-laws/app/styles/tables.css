@@ -1,0 +1,89 @@
+/* What the results table and the comparison table share, and the results table itself. */
+.data-table,
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+}
+
+.data-table thead,
+.comparison-table thead {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.data-table th,
+.comparison-table th {
+  padding: var(--spacing-md);
+  text-align: left;
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.data-table td,
+.comparison-table td {
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table-container {
+  overflow-x: auto;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+}
+
+.data-table thead {
+  position: sticky;
+  top: 0;
+}
+
+.data-table tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--color-row-accent);
+}
+
+.data-table input[type="checkbox"] {
+  margin: 0;
+}
+
+.data-table a {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.data-table small {
+  color: var(--color-text-muted);
+}
+
+.data-table td .link-button {
+  font-weight: 600;
+}
+
+.data-table td.nowrap {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .data-table th,
+  .data-table td,
+  .comparison-table th,
+  .comparison-table td {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+  }
+
+  .data-table th,
+  .comparison-table th {
+    font-size: var(--font-size-xs);
+  }
+
+  /* Secondary columns give way on small screens; the key data stays visible. */
+  .data-table .col-optional {
+    display: none;
+  }
+}

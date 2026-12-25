@@ -69,8 +69,9 @@ final class Rutas
     public static function resolver(string $path): ?array
     {
         foreach (self::RUTAS as $patron => $entrada) {
+            // {id}: hasta 9 cifras, para que entre en el INTEGER de PostgreSQL (uno más largo daba un 500, no un 404).
             // La D evita que `$` acepte un salto de línea final: "/api/users\n" no es "/api/users".
-            $regex = '#^' . str_replace('\{id\}', '(\d+)', preg_quote($patron, '#')) . '$#D';
+            $regex = '#^' . str_replace('\{id\}', '(\d{1,9})', preg_quote($patron, '#')) . '$#D';
             if (preg_match($regex, $path, $coincidencias) === 1) {
                 return [
                     'handler' => $entrada[0],

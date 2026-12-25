@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SistemaNuevo\Api\Endpoints;
 
+use SistemaNuevo\Api\Consulta;
 use SistemaNuevo\Api\FiltroValidacion;
 use SistemaNuevo\Api\Peticion;
 use SistemaNuevo\Api\Respuestas;
@@ -23,7 +24,7 @@ final class FiltrosEndpoint
     private static function crear(): void
     {
         $body = Peticion::cuerpoJson();
-        $nombre = is_string($body['nombre'] ?? null) ? trim($body['nombre']) : '';
+        $nombre = trim(Consulta::texto($body, 'nombre'));
 
         if ($nombre === '') {
             Respuestas::error(400, 'filtro_nombre_requerido', 'falta nombre del filtro');

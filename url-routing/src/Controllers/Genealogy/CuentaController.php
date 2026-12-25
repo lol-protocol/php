@@ -7,6 +7,7 @@ namespace App\Controllers\Genealogy;
 use App\Controllers\BaseController;
 use App\Controllers\Genealogy\Cuenta\DecisionEnviada;
 use App\Controllers\Genealogy\Cuenta\Listados;
+use App\Controllers\Genealogy\Cuenta\Revision;
 use App\Controllers\Genealogy\Cuenta\Solicitudes;
 
 /**
@@ -19,6 +20,7 @@ class CuentaController extends BaseController
 {
     use DecisionEnviada;
     use Listados;
+    use Revision;
     use Solicitudes;
 
     /**

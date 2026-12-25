@@ -11,9 +11,9 @@ APP_NAME="" DOMAIN="" DOCROOT=${PHP_DOCROOT:-} DOCROOT_GIVEN=0
 [ -z "$DOCROOT" ] || DOCROOT_GIVEN=1
 while [ $# -gt 0 ]; do
     case "$1" in
-        --docroot) [ $# -ge 2 ] || { echo "Falta el valor de --docroot" >&2; exit 2; }; DOCROOT=$2; DOCROOT_GIVEN=1; shift 2 ;;
+        --docroot) need_value "--docroot" $#; DOCROOT=$2; DOCROOT_GIVEN=1; shift 2 ;;
         -h|--help) sed -n '2,6p' "$0"; exit 0 ;;
-        -*) echo "Opcion desconocida: $1 (usa --help)" >&2; exit 2 ;;
+        -*) usage_error "Opcion desconocida: $1 (usa --help)" ;;
         *) if [ -z "$APP_NAME" ]; then APP_NAME=$1
            elif [ -z "$DOMAIN" ]; then DOMAIN=$1
            else echo "Sobra un argumento: $1" >&2; exit 2; fi
@@ -67,7 +67,7 @@ else
     sudo mkdir -p "$WEB_ROOT"
     sudo chown "$APP_USER:www-data" "$WEB_ROOT"
     sudo chmod 750 "$WEB_ROOT"
-    render_template php/pagina-prueba.php | sudo tee "$WEB_ROOT/index.php" > /dev/null
+    render_to "$WEB_ROOT/index.php" php/pagina-prueba.php
     sudo chown "$APP_USER:www-data" "$WEB_ROOT/index.php"
     sudo chmod 644 "$WEB_ROOT/index.php"
 fi
@@ -76,7 +76,7 @@ fi
 # dominio y sus propios logs, apuntando a esta carpeta en vez de la landing page
 echo "Configurando Nginx para aplicación PHP..."
 # El vhost se llama como el DOMINIO (igual que en 03/06_B/06_D), no como la app.
-render_template nginx/app-php.conf APP_NAME="$APP_NAME" CABECERA="$(nginx_server_head "$DOMAIN")" WEB_ROOT="$WEB_ROOT" MAX_UPLOAD="$MAX_UPLOAD" OCULTOS="$(nginx_deny_hidden)" INTERNOS="$(nginx_deny_app_internals)" APP_USER="$APP_USER" | sudo tee "$NGINX_DIR/sites-available/$DOMAIN" > /dev/null
+render_to "$NGINX_DIR/sites-available/$DOMAIN" nginx/app-php.conf APP_NAME="$APP_NAME" CABECERA="$(nginx_server_head "$DOMAIN")" WEB_ROOT="$WEB_ROOT" MAX_UPLOAD="$MAX_UPLOAD" OCULTOS="$(nginx_deny_hidden)" INTERNOS="$(nginx_deny_app_internals)" APP_USER="$APP_USER"
 
 # PHP tiene sus propios limites aparte de los de Nginx (ver lib.sh).
 raise_php_upload_limit "$MAX_UPLOAD"

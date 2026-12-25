@@ -761,7 +761,8 @@ src/
                         testeado con un php -S que hace de panel; DireccionDelPanel valida la
                         dirección y PedidoSinCredenciales hace el GET, y él decide qué dice cada estado
   Desarrollo/           SOLO desarrollo: lo que usa bin/recrear_con_datos_de_ejemplo.php para
-                        inventar datos (Azar, Perfiles y Formato); todo el azar sale de mt_rand()
+                        inventar datos: ClientesDeEjemplo, CobrosDeEjemplo y AnulacionesDeEjemplo los generan,
+                        FilasDeEjemplo los inserta, y Azar, Perfiles y Formato ayudan; todo el azar sale de mt_rand()
                         para que la misma fecha dé siempre los mismos datos (SeedReproducibleTest)
   Tasas/                las tasas de cambio reales: RespuestaDeTasas lee el JSON
                         de una fuente, DescargaDeTasas lo baja (solo https, sin

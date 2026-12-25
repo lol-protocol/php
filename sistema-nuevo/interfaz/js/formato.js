@@ -1,5 +1,5 @@
-// El timestamp ya llega del backend como texto en formato Y.m.d.H.i.s
-// (ej. "2026.09.03.19.47.10"): se muestra tal cual, sin reformatear acá.
+// El timestamp ya llega del backend como texto en formato Y-m-d H:i:s
+// (ej. "2026-09-03 19:47:10"): se muestra tal cual, sin reformatear acá.
 import { state } from "./nucleo.js";
 
 export function formatDuration(ms) {

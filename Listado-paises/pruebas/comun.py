@@ -11,12 +11,12 @@ class AyudantesComunes(unittest.TestCase):
     def test_serie_por_clave_salta_claves_y_valores_vacios_y_convierte(self):
         filas = [{"c": "AA", "a": "2000", "v": "1.5"}, {"c": "AA", "a": "2001", "v": ""},
                  {"c": "", "a": "2000", "v": "9"}, {"c": "BB", "a": "1999", "v": "0"}]
-        self.assertEqual(comun.serie_por_clave(filas, lambda f: f["c"], lambda f: f["a"], lambda f: f["v"]),
-                         {"AA": {2000: 1.5}, "BB": {1999: 0.0}})
-        self.assertEqual(comun.serie_por_clave([{"c": "A", "a": 1, "v": 0}], lambda f: f["c"], lambda f: f["a"],
-                                               lambda f: f["v"]), {"A": {1: 0.0}})  # 0 numérico no es vacío
-        self.assertEqual(comun.serie_por_clave([{"c": "A", "a": 1, "v": "x"}], lambda f: f["c"], lambda f: f["a"],
-                                               lambda f: f["v"], convertir=str), {"A": {1: "x"}})
+        self.assertEqual(comun.serie_por_clave(filas, "c", "a", "v"), {"AA": {2000: 1.5}, "BB": {1999: 0.0}})
+        # Con funciones en vez de nombres; un 0 numérico no es un vacío.
+        self.assertEqual(comun.serie_por_clave([{"c": "a", "a": 1, "v": 0}], lambda f: f["c"].upper(), "a", "v"),
+                         {"A": {1: 0.0}})
+        self.assertEqual(comun.serie_por_clave([{"c": "A", "a": 1, "v": "x"}], "c", "a", "v", convertir=str),
+                         {"A": {1: "x"}})
 
     def test_lista_une_o_dice_que_no_hay(self):
         self.assertEqual(comun.lista(["AA", "BB"]), "AA, BB")

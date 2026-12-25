@@ -26,7 +26,7 @@ final class CorreccionesDeBoletaController
         }
 
         $error = null;
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (Peticion::esPost()) {
             $concepto = trim((string) ($_POST['concepto'] ?? ''));
             $monto = Peticion::monto('monto', MonedaRepository::decimales($boleta['moneda_codigo']));
             $fechaEmision = (string) ($_POST['fecha_emision'] ?? '');
@@ -62,7 +62,7 @@ final class CorreccionesDeBoletaController
             return;
         }
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (Peticion::esPost()) {
             AnulacionDeBoleta::anular($id);
             Peticion::redirigir('?page=cobros&anulada=' . $id);
         }

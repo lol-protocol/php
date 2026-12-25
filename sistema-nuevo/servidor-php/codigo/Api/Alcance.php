@@ -21,22 +21,7 @@ final class Alcance
      */
     public static function paisesDelAlcance(string $scope, array $groups): ?array
     {
-        if ($scope === '' || $scope === 'all') {
-            return null;
-        }
-        if (str_starts_with($scope, 'preset:')) {
-            $key = substr($scope, strlen('preset:'));
-            foreach ($groups['presets'] as $preset) {
-                if ($preset['key'] === $key) {
-                    return $preset['countries'];
-                }
-            }
-            return null;
-        }
-        if (str_starts_with($scope, 'country:')) {
-            return [substr($scope, strlen('country:'))];
-        }
-        return null;
+        return self::resolver($scope, $groups)['paises'] ?? null;
     }
 
     /**
@@ -50,21 +35,28 @@ final class Alcance
      */
     public static function etiqueta(string $scope, array $groups): ?string
     {
-        if (str_starts_with($scope, 'preset:')) {
-            $key = substr($scope, strlen('preset:'));
-            foreach ($groups['presets'] as $preset) {
-                if ($preset['key'] === $key) {
-                    return $preset['label'];
-                }
+        return self::resolver($scope, $groups)['etiqueta'] ?? null;
+    }
+
+    /**
+     * Qué países y qué etiqueta le tocan a un scope («preset:latam», «country:AR»), o null si no filtra por país: «all»,
+     * vacío, otro formato, sin clave o un preset desconocido (ej. borrado después de guardar un filtro con él).
+     *
+     * @param array{presets: list<array{key: string, label: string, countries: list<string>}>, countries: array<string,string>} $groups lo que devuelve AlmacenDatos::groups()
+     * @return array{paises: list<string>, etiqueta: string}|null
+     */
+    private static function resolver(string $scope, array $groups): ?array
+    {
+        [$tipo, $clave] = explode(':', $scope, 2) + [1 => ''];
+        if ($tipo === 'country' && $clave !== '') {
+            return ['paises' => [$clave], 'etiqueta' => $groups['countries'][$clave] ?? $clave];
+        }
+        foreach ($tipo === 'preset' ? $groups['presets'] : [] as $preset) {
+            if ($preset['key'] === $clave) {
+                return ['paises' => $preset['countries'], 'etiqueta' => $preset['label']];
             }
-            // Preset desconocido (ej. borrado después de guardar un filtro con él):
-            // mismo criterio que api_resolve_scope_countries, nunca el string crudo.
-            return null;
         }
-        if (str_starts_with($scope, 'country:')) {
-            $code = substr($scope, strlen('country:'));
-            return $groups['countries'][$code] ?? $code;
-        }
+
         return null;
     }
 }
