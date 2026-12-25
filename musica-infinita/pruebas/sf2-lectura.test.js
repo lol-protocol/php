@@ -8,7 +8,6 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const crypto = require('node:crypto');
 const SF = require('../js/sf2.js');
 const minima = require('./ayudas/sf2-minimo.js');
 const R = require('./ayudas/mutaciones.js');
@@ -31,14 +30,6 @@ function resumen(sf) {
   }, (k, v) => (k === 'destMod' ? (v ? { src: v.src, dest: v.dest } : null) : v));
 }
 
-function leer(bytes) {
-  try {
-    return { ok: true, texto: resumen(SF.leer(bytes)) };
-  } catch (e) {
-    return { ok: false, texto: e.constructor.name + ': ' + e.message };
-  }
-}
-
 function casos() {
   const out = BASES.map((b, i) => ['válida ' + i, b]);
   const r = R.azar(4141);
@@ -47,17 +38,9 @@ function casos() {
 }
 
 test('el lector de SoundFont lee y rechaza exactamente lo mismo (hash de referencia)', () => {
-  const h = crypto.createHash('sha256');
-  let leidas = 0;
-  let rotas = 0;
-  for (const [nombre, bytes] of casos()) {
-    const res = leer(bytes);
-    if (res.ok) leidas++;
-    else rotas++;
-    h.update(nombre + '\n' + res.texto + '\n');
-  }
-  assert.ok(leidas >= 100 && rotas >= 100, 'el conjunto mezcla archivos que se leen y que no (' + leidas + ' y ' + rotas + ')');
-  assert.equal(h.digest('hex').slice(0, 16), '0398228492578566');
+  const { leidos, rotos, hash } = R.huella(casos(), (bytes) => resumen(SF.leer(bytes)));
+  assert.ok(leidos >= 100 && rotos >= 100, 'el conjunto mezcla archivos que se leen y que no (' + leidos + ' y ' + rotos + ')');
+  assert.equal(hash, '0398228492578566');
 });
 
 test('las tres SoundFont válidas traen sus presets, sus regiones y sus muestras', () => {
