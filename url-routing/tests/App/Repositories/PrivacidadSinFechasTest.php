@@ -14,6 +14,7 @@ use App\Support\Datos\Database;
 use App\Support\Privacidad;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\PruebaDePrivacidad;
+use Tests\Support\Siembra;
 use Tests\Support\TestDatabases;
 
 /** Quien no tiene fechas se oculta salvo que algo pruebe que es antigua, y un visitante solo lee el año de una fecha. */
@@ -25,6 +26,7 @@ final class PrivacidadSinFechasTest extends PruebaDePrivacidad
         foreach ([6128479401 => null, 6128479402 => 6128479401, 6128479403 => 6128479402] as $id => $madre) {
             $db->execute('INSERT INTO personas (id, nombres, apellidos, madre_id) VALUES (?, ?, ?, ?)', [$id, 'Prueba', 'Sinfecha', $madre]);
         }
+        Siembra::enArbolPublico($db);
 
         return [6128479401, 6128479402, 6128479403];
     }

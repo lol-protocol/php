@@ -8,6 +8,7 @@ use App\Repositories\Genealogy\PersonaRepository;
 use App\Support\Privacidad;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\PruebaDePrivacidad;
+use Tests\Support\Siembra;
 use Tests\Support\TestDatabases;
 
 /**
@@ -62,6 +63,7 @@ class PrivacidadVivaTest extends PruebaDePrivacidad
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
         $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479004, 'Sin', 'Fechas')");
+        Siembra::enArbolPublico($db);
 
         $this->assertSame(Privacidad::NOMBRE_PRIVADO, (new PersonaRepository($db, self::publica()))->find(6128479004)['nombres']);
     }
@@ -75,6 +77,7 @@ class PrivacidadVivaTest extends PruebaDePrivacidad
         $db->execute('UPDATE personas SET viva = TRUE WHERE id = ?', [self::JOSE]);
         $db->execute('UPDATE personas SET viva = FALSE WHERE id = ?', [self::JUAN]);
         $db->execute("INSERT INTO personas (id, nombres, apellidos, viva) VALUES (6128479005, 'Sin', 'Fechas pero viva', TRUE)");
+        Siembra::enArbolPublico($db);
         $repo = new PersonaRepository($db, self::publica());
 
         $this->assertTrue($repo->find(self::JOSE)['oculta'], 'viva = TRUE hides someone the dates say died in 1941');

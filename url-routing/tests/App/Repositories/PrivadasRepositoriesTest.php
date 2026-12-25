@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\App\Repositories;
 
+use App\Repositories\Genealogy\ColeccionRepository;
 use App\Repositories\Genealogy\PersonaRepository;
 use App\Support\Privacidad;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\Siembra;
 use Tests\Support\TestDatabases;
 
-/** Quién cuenta como privado: solo está en colecciones privadas; basta una pública; publicar la colección lo muestra. */
+/** Quién cuenta como privado: no está en ninguna colección pública; basta una; publicar la colección lo muestra. */
 final class PrivadasRepositoriesTest extends PruebaDePrivadasRepositories
 {
 
@@ -62,15 +63,20 @@ final class PrivadasRepositoriesTest extends PruebaDePrivadasRepositories
         $this->assertSame('Antonio', $repo->find(self::ANTONIO)['nombres']);
     }
 
-    /** Nothing says she belongs to anyone, so there is nothing to keep private. */
+    /** Nobody has decided to publish her: an import that forgets the tree must not do it for them. */
     #[DataProvider('drivers')]
-    public function testAPersonaInNoCollectionIsNotPrivate(string $driver): void
+    public function testAPersonaInNoCollectionIsPrivateUntilSheIsInAPublicOne(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
         $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128473199, 'Sin', 'Colección')");
         Siembra::naceEn1850($db, 6128473199);
+        $repo = new PersonaRepository($db, self::visita());
+        $this->assertFalse($repo->find(6128473199)['oculta'], 'in a public tree');
 
-        $this->assertFalse((new PersonaRepository($db, self::visita()))->find(6128473199)['oculta']);
+        $db->execute('DELETE FROM coleccion_personas WHERE persona_id = 6128473199');
+        $this->assertTrue($repo->find(6128473199)['oculta']);
+        $this->assertSame(Privacidad::NOMBRE_PRIVADO, $repo->find(6128473199)['nombres']);
+        $this->assertSame(1, (new ColeccionRepository($db, Privacidad::propietario()))->cuantasSinArbol());
     }
 
     #[DataProvider('drivers')]
