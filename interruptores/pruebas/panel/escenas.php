@@ -30,6 +30,10 @@ comprobar('se programa una escena y queda en la lista', str_contains(aviso($p['c
 pedir($base, 'POST', $ana, ['accion' => 'agendar', 'csrf' => $tokenAna, 'escena' => 'mantenimiento', 'cuando' => 'mañana']);
 $p = pedir($base, 'GET', $ana);
 comprobar('una fecha mal escrita se rechaza', str_contains(aviso($p['cuerpo']), 'no es válida'));
+pedir($base, 'POST', $ana, ['accion' => 'agendar', 'csrf' => $tokenAna, 'escena' => 'mantenimiento', 'cuando' => (date('Y') + 1) . '-02-31T10:00']);
+$p = pedir($base, 'GET', $ana);
+comprobar('el 31 de febrero se rechaza, no pasa a marzo', str_contains(aviso($p['cuerpo']), 'no es válida'));
+comprobar('el aviso sale una sola vez, en un solo <main>', substr_count($p['cuerpo'], '<main>') === 1 && substr_count($p['cuerpo'], 'class="aviso"') === 1);
 preg_match('/name="id" value="([0-9a-f]{8})"/', $p['cuerpo'], $m);
 pedir($base, 'POST', $ana, ['accion' => 'cancelar_programado', 'csrf' => $tokenAna, 'id' => $m[1] ?? 'x']);
 $p = pedir($base, 'GET', $ana);

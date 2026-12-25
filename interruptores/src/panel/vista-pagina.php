@@ -29,10 +29,8 @@ function vistaPagina(Contexto $contexto, string $aviso): void
   <h1>Interruptores</h1>
   <span class="resumen"><?= $encendidos ?> de <?= $total ?> encendidos (funciones y opciones)</span>
   <span class="quien"><?= escapar((string) $_SESSION['usuario']) ?> · <?= escapar((string) $_SESSION['rol']) ?></span>
-  <form method="post" action="index.php"><input type="hidden" name="accion" value="salir"><input type="hidden" name="csrf" value="<?= escapar($csrf) ?>"><button type="submit">Salir</button></form>
+  <?= formulario('salir', $csrf, [], '<button type="submit">Salir</button>', '') ?>
 </header>
-<main>
-<?php if ($aviso !== ''): ?><p class="aviso"><?= escapar($aviso) ?></p><?php endif; ?>
 <main>
 <?php if ($aviso !== ''): ?><p class="aviso"><?= escapar($aviso) ?></p><?php endif; ?>
 

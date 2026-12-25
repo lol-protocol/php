@@ -35,8 +35,8 @@ Estado que usa el sitio:
 ## Probar
 
 ```bash
-php pruebas/ejecutar.php            # 172 pruebas: catálogo, dependencias, mínimos, estado, registros, usuarios, bloqueo, escenas y programados
-php pruebas/panel.php               # 50 pruebas: el panel en vivo, con php -S
+php pruebas/ejecutar.php            # 190 pruebas: catálogo, dependencias, mínimos, estado, registros, usuarios, bloqueo, escenas y programados
+php pruebas/panel.php               # 52 pruebas: el panel en vivo, con php -S
 php bin/generar.php --comprobar     # FUNCIONES.md al día
 ```
 
@@ -61,7 +61,7 @@ No necesita Composer ni base de datos. El estado se guarda en `var/estado.json`,
   - `Tiempo.php`: las horas en UTC (`iso()` y `corto()`).
   - `Consola.php`: el aviso de uso y el error con su código de salida, para los scripts de `bin/`.
   - `cargar-todo.php`: carga todo de una vez (para el panel, `bin/` y las pruebas).
-  - `panel/`: el código del panel (acciones, sesión y una vista por sección). Está fuera de `panel/` a propósito: el servidor web solo sirve esa carpeta.
+  - `panel/`: el código del panel (acciones, sesión, `formularios.php` y una vista por sección). Está fuera de `panel/` a propósito: el servidor web solo sirve esa carpeta.
 - `panel/index.php`: el panel interno; solo arranca `src/panel/`.
 - `bin/generar.php`: genera `FUNCIONES.md`.
 - `bin/estado.php`: vuelca el estado efectivo en JSON para aplicaciones que no son PHP. El contrato para quien lo consume está en [`CONTRATO.md`](CONTRATO.md).
