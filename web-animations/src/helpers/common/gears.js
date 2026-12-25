@@ -7,12 +7,10 @@ const Gears = {
         const radius = teeth * toothSize / 2;
         const toothAngle = 2 * Math.PI / teeth;
         const corners = [[-0.3, -1.1], [-0.11, 0.8], [0.11, 0.8], [0.3, -1.1]]; // [ángulo, altura] de un diente
-        const points = Array.from({ length: teeth }, (_, tooth) => corners.map(([angle, height]) => {
-            const { x, y } = Effects.polarToCartesian(radius + height * toothSize, (tooth + angle) * toothAngle);
-            return `${x.toFixed(2)},${y.toFixed(2)}`;
-        })).flat();
+        const points = Array.from({ length: teeth }, (_, tooth) => corners.map(([angle, height]) =>
+            Effects.polarToCartesian(radius + height * toothSize, (tooth + angle) * toothAngle))).flat();
         const hole = radius * 0.3;
-        return `M${points.join('L')}Z M${hole},0 A${hole},${hole} 0 1 0 ${-hole},0 A${hole},${hole} 0 1 0 ${hole},0Z`;
+        return `${Patterns.toPath(points)}Z M${hole},0 A${hole},${hole} 0 1 0 ${-hole},0 A${hole},${hole} 0 1 0 ${hole},0Z`;
     },
 
     // gears: [{ teeth, angle }]. La primera se centra en start; angle dice hacia dónde queda cada una de la anterior.

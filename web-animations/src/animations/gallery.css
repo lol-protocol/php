@@ -151,6 +151,14 @@ h1 {
     border-color: var(--accent);
 }
 
+/* Filas que se parten: las etiquetas y las técnicas de la tarjeta */
+.card-meta,
+.techniques {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
 .card-header {
     display: flex;
     justify-content: space-between;
@@ -162,12 +170,6 @@ h1 {
     font-weight: 900;
     opacity: 0.2;
     line-height: 1;
-}
-
-.card-meta {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
 }
 
 .category-tag {
@@ -199,12 +201,6 @@ h1 {
     color: #666;
     line-height: 1.6;
     flex-grow: 1;
-}
-
-.techniques {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
 }
 
 .technique-chip {
