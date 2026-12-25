@@ -1,0 +1,62 @@
+[
+    {
+        "slug": "copyright-act-2016-act-no-26-of-2016",
+        "law": "Copyright Act, 2016 (Act No. 26 of 2016)",
+        "source": "https://www.wipo.int/wipolex/en/legislation/details/17267",
+        "file": "copyright-act-2016-act-no-26-of-2016.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:46:09Z",
+        "checkedAt": "2026-12-25T19:46:09Z",
+        "etag": "W/\"909e-ZnFqemystjKuFYxJpudEFTteits\"",
+        "lastModified": null,
+        "sha256": "428fff8db042f92d765b32ae61fdf5f4d6de9b81b8a805ef1f026fc6c6d2da06",
+        "chars": 1443
+    },
+    {
+        "slug": "copyright-act-2016-act-no-26-of-2016--85ed60bd",
+        "law": "Copyright Act, 2016 (Act No. 26 of 2016) (moral_rights)",
+        "source": "https://malawilii.org/akn/mw/act/2016/26",
+        "status": "error",
+        "error": "HTTP 403",
+        "checkedAt": "2026-12-25T19:46:15Z"
+    },
+    {
+        "slug": "copyright-act-2016-act-no-26-of-2016--c82f9e6d",
+        "law": "Copyright Act, 2016 (Act No. 26 of 2016) (term_of_protection)",
+        "source": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Malawi",
+        "file": "copyright-act-2016-act-no-26-of-2016--c82f9e6d.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:46:51Z",
+        "checkedAt": "2026-12-25T19:46:51Z",
+        "etag": null,
+        "lastModified": "Fri, 25 Dec 2026 04:46:05 GMT",
+        "sha256": "453171ea4a918a5ad6e0ca11e123111184eeb3974a63669464f538a886ed08f8",
+        "chars": 12607
+    },
+    {
+        "slug": "copyright-act-2016-act-no-26-of-2016--cc75f57e",
+        "law": "Copyright Act, 2016 (Act No. 26 of 2016) (orphan_works)",
+        "source": "https://infojustice.org/archives/39003",
+        "file": "copyright-act-2016-act-no-26-of-2016--cc75f57e.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:46:17Z",
+        "checkedAt": "2026-12-25T19:46:17Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "2f8742dae89cefec040e7cc6e4cfe613d200dfa0855bd5c40a61a5fab5fbb8fe",
+        "chars": 6922
+    },
+    {
+        "slug": "copyright-act-2016-act-no-26-of-2016--e409ddb8",
+        "law": "Copyright Act, 2016 (Act No. 26 of 2016) (digital_protection, fair_use_exceptions)",
+        "source": "https://eifl.net/system/files/resources/202407/teresa_slides_malico_meeting_july_2024_ed1.pdf",
+        "file": "copyright-act-2016-act-no-26-of-2016--e409ddb8.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:46:49Z",
+        "checkedAt": "2026-12-25T19:46:49Z",
+        "etag": null,
+        "lastModified": null,
+        "sha256": "426174d9ec455de395c57411f50b240fd172990195dd73c9a2a0a96cec61a74c",
+        "chars": 7412
+    }
+]

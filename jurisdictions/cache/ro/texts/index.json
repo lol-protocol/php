@@ -1,0 +1,41 @@
+[
+    {
+        "slug": "romanian-copyright-law",
+        "law": "Romanian Copyright Law",
+        "source": "https://www.wipo.int/wipolex/en/legislation/details/22077",
+        "file": "romanian-copyright-law.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-23T15:24:15Z",
+        "checkedAt": "2026-12-23T15:24:15Z",
+        "etag": "W/\"8c94-iV/1ztZByxyi6GaW4XT8VC3fAw4\"",
+        "lastModified": null,
+        "sha256": "34e2053ddf599471f3d4b3efb3b1d6ef0c777007ef6a958df73bd4952b603f44",
+        "chars": 309
+    },
+    {
+        "slug": "romanian-copyright-law--2405cdac",
+        "law": "Romanian Copyright Law (orphan_works)",
+        "source": "https://www.wipo.int/wipolex/en/legislation/details/22202",
+        "file": "romanian-copyright-law--2405cdac.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-23T15:24:20Z",
+        "checkedAt": "2026-12-23T15:24:20Z",
+        "etag": "W/\"c1178-y4PmQ/fTrKl3rtAza3GQWvbxUyk\"",
+        "lastModified": null,
+        "sha256": "c0cf5c0b088186bba524d3afd744a23e6cdaaf7fcc95d37944bdabd8b3c6bc19",
+        "chars": 396194
+    },
+    {
+        "slug": "romanian-copyright-law--6c9edf54",
+        "law": "Romanian Copyright Law (term_of_protection)",
+        "source": "https://www.wipo.int/wipolex/es/text/129486",
+        "file": "romanian-copyright-law--6c9edf54.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-23T15:24:17Z",
+        "checkedAt": "2026-12-23T15:24:17Z",
+        "etag": "W/\"4aa19-/RiTd2yuvJGRwxx2KlY8ATZbXdY\"",
+        "lastModified": null,
+        "sha256": "b083e06dd2ce2d42344f649744a34e64c5f3362731ca7db7ad0db2ad9084e7db",
+        "chars": 106087
+    }
+]

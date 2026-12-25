@@ -1,0 +1,28 @@
+[
+    {
+        "slug": "law-no-75-of-2019-on-copyright-and-related-rights",
+        "law": "Law No. 75 of 2019 on Copyright and Related Rights",
+        "source": "https://www.wipo.int/wipolex/en/legislation/details/19908",
+        "file": "law-no-75-of-2019-on-copyright-and-related-rights.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:46:06Z",
+        "checkedAt": "2026-12-25T19:46:06Z",
+        "etag": "W/\"92b4-EpS02t2z68SEvtQwytbBsJ3CbI4\"",
+        "lastModified": null,
+        "sha256": "d3016bed27b635d532862805436916ebf3da55b231e959c8e0a23527ae81d9a6",
+        "chars": 1441
+    },
+    {
+        "slug": "law-no-75-of-2019-on-copyright-and-related-rights--f0a4a94b",
+        "law": "Law No. 75 of 2019 on Copyright and Related Rights (term_of_protection)",
+        "source": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Kuwait",
+        "file": "law-no-75-of-2019-on-copyright-and-related-rights--f0a4a94b.md",
+        "status": "ok",
+        "fetchedAt": "2026-12-25T19:46:08Z",
+        "checkedAt": "2026-12-25T19:46:08Z",
+        "etag": null,
+        "lastModified": "Fri, 25 Dec 2026 04:46:05 GMT",
+        "sha256": "68ede79f89b9e1a75ffd78fd8a6a639abc9c1061607ddd8d3a50dc180e2d508e",
+        "chars": 9508
+    }
+]
