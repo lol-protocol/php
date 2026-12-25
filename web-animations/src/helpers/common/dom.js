@@ -24,13 +24,10 @@ function createSVGElement(tag, attributes = {}) {
     return element;
 }
 
-// Animación rápida para crear múltiples elementos
-function createAnimatedElements(count, className, parentSelector, position = 'absolute') {
-    const container = document.querySelector(parentSelector);
-    if (!container) {
-        console.error('Container not found: ' + parentSelector);
-        return [];
-    }
+// Animación rápida para crear múltiples elementos. `parent` es un selector o el elemento; con position = null
+// los elementos quedan donde los ponga el CSS del contenedor (flex o grid).
+function createAnimatedElements(count, className, parent, position = 'absolute') {
+    const container = typeof parent === 'string' ? requireElement(parent) : parent;
     const elements = [];
     for (let i = 0; i < count; i++) {
         const el = createDiv(className);
@@ -41,12 +38,19 @@ function createAnimatedElements(count, className, parentSelector, position = 'ab
     return elements;
 }
 
+// Para los emisores: agrega un elemento que se borra solo al terminar su animación (en pausa no termina).
+function appendTransient(container, element) {
+    element.addEventListener('animationend', () => element.remove());
+    container.appendChild(element);
+}
+
 // Generador de delays para cascadas
 function generateCascadeDelay(index, step = 0.1) {
     return (index * step) + 's';
 }
 
 // Gestión de eventos
+/** @deprecated desde dic 2026: ninguna animación lo usa (el botón lleva onclick). */
 function onButtonClick(callback) {
     const button = document.querySelector('button');
     if (button) {
@@ -55,6 +59,7 @@ function onButtonClick(callback) {
 }
 
 // Utilidades de ventana
+/** @deprecated desde dic 2026: ninguna animación lo usa. */
 const ViewportSize = {
     getWidth: () => window.innerWidth,
     getHeight: () => window.innerHeight,

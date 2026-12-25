@@ -32,3 +32,6 @@ for (let i = 0; i < 15; i++) {
 const manager = new AnimationManager(particles);
 const toggle = new ManagerToggle(manager);
 manager.start();
+
+// Después del escucha de PhysicsObject, que ya actualizó los bordes de la ventana.
+window.addEventListener('resize', () => particles.forEach(particle => particle.keepInside()));
