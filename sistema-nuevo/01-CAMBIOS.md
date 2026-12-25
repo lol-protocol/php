@@ -52,3 +52,6 @@
 ## 🪟 Los pasos de Windows al VPS, con git
 - 📝 `00-LEEME.md` decía FALTANTE. La persona todavía no tiene servidor y eligió dejar escrito el método con git: fusionar en GitHub, entrar por `ssh` y correr `deploy/desplegar-vps.sh`.
 - 🧪 No se probó en un servidor real: queda en `02-PENDIENTES.md`. Cómo se reinician los servicios sigue como FALTANTE.
+
+## CSV sin avisos en PHP 8.4 y 8.5
+- ✅ C2 · `datos/generador/escribir-archivos.php` · `fputcsv()` recibe el escape vacío; el archivo que escribe es el mismo.
