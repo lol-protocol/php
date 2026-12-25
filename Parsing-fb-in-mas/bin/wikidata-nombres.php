@@ -56,8 +56,7 @@ try {
     $quiero = Wikidata::identificadoresPedidos($perfiles());
     $datos = Wikidata::leerNombres($archivos[0], $quiero);
 } catch (RuntimeException $e) {
-    fwrite(STDERR, $e->getMessage() . "\n");
-    exit(1);
+    Cli::fallar($e->getMessage(), 1);
 }
 $total = 0;
 $ilegibles = 0;
