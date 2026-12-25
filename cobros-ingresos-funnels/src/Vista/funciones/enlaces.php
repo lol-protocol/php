@@ -19,7 +19,7 @@ function url_con_parametro(string $clave, string|int $valor): string
  */
 function url_con_parametros(array $cambios): string
 {
-    $params = $_GET;
+    $params = \App\Vista\Avisos::sinConfirmaciones($_GET);
     foreach ($cambios as $clave => $valor) {
         if ($valor === null) {
             unset($params[$clave]);
