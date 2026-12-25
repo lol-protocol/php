@@ -184,12 +184,12 @@ tests/PhoneDirectory/CliOptionsTest.php	Opciones mal escritas: fallan con un avi
 tests/PhoneDirectory/CliPublicViewTest.php	What the owner and the public view see, and the reference date.	64	46	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliSearchTest.php	Searching, paging, the catalog and the juridical entities.	97	74	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CommonDatabaseTests.php	What the database of people and the one of businesses do the same: connecting, inserting, reading, deleting and counting.	83	60	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/CrossDatabaseCase.php	Every engine the tests run on (SQLite, and PostgreSQL, MySQL and MariaDB when the CI provides them), and what the tests of CrossDatabase share.	28	19	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
+tests/PhoneDirectory/CrossDatabaseCase.php	Every engine the tests run on (SQLite, and PostgreSQL, MySQL and MariaDB when the CI provides them), and what the tests of CrossDatabase share.	38	26	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/CrossDatabaseEntriesTest.php	Entries and juridical entities survive a round trip, historical dates included.	79	67	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CrossDatabaseMigrationTest.php	A legacy table is migrated on every engine.	47	38	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CrossDatabaseSearchTest.php	The searches give the same answer on every engine.	91	72	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/DirectoryDatabaseInterfaceTest.php	The calls the two databases have in common (DirectoryDatabaseInterface) behave the same on both, so	82	61	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/ExamplesRunTest.php	The examples are runnable documentation: if the API moves and one breaks, fail here.	31	23	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
+tests/PhoneDirectory/ExamplesRunTest.php	The examples are runnable documentation: if the API moves and one breaks, fail here.	36	26	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/ExpectedExceptions.php	Checking that a call is refused when a test has more to look at than expectException() allows: several calls, or what is left after.	26	15	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/FileSizeLimitTest.php	Regla del proyecto: ningún archivo de PHP de src/, tests/, bin/ ni examples/ supera 100 líneas de código,	41	28	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/GeoLocationCreationTest.php	Creating a location and validating the country code.	69	54	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
