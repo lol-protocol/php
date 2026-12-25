@@ -6,7 +6,7 @@ Carpeta `signos-zodiacales/` del monorepo `lol-protocol/php`. Versión de los da
 Datos y consultas sobre los 12 signos occidentales y los 12 animales chinos en 30 idiomas, con ilustraciones SVG, y extras de cultura popular (72 ángeles y 72 demonios, tres sistemas de árboles, numerología). Es referencia cultural, sin respaldo científico: las fichas lo dicen.
 
 ## Stack
-- **Python 3, solo biblioteca estándar** (probado con 3.11, 3.12 y 3.13). Playwright 1.55.0 solo para la prueba de la galería.
+- **Python 3, solo biblioteca estándar** (probado con 3.11, 3.12, 3.13 y 3.14). Playwright 1.55.0 solo para la prueba de la galería.
 - **PHP 8.1 o más**, sin Composer, con la extensión `mbstring` (obligatoria) e `intl` (opcional, para quitar acentos).
 - Sin base de datos, sin servidor y sin secretos.
 
