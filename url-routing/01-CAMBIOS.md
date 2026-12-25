@@ -375,3 +375,11 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 
 - 🔎 Toda página de genealogía que nombra personas responde `X-Robots-Tag: noindex`, y el sitemap lista solo los lugares. Se decide en `config/routes/genealogy.php` (`noindex` en un tipo o en las acciones de un lugar).
 - 📦 El GEDCOM lo baja solo el propietario: a un visitante le responde 401, y ya no ve el enlace.
+
+## 🏷️ Nombres en español en `Support/Seguridad/` (ronda 21)
+
+- ♻️ `SessionManager`: `ensureStarted` → `asegurarIniciada`, `regenerateId` → `regenerarId`, `getCsrfToken` → `tokenCsrf`, `setCsrfToken` → `crearTokenCsrf`, `validateCsrfToken` → `validarTokenCsrf` (y el de `ConFormulario`, que lo llama).
+- ♻️ `RateLimiter`: `isAllowed` → `permite`, `checkLimit` → `permiteElPedido`, `retryAfter` → `esperaEnSegundos` (método y propiedad; la cabecera `Retry-After` no cambia), `getClientIp` → `ipDelCliente`.
+- ♻️ `HttpSecurityHeaders`: `isHttps` → `esHttps`, `setSecurityHeaders` → `enviarCabeceras`.
+- ➖ No se renombran `getInstance()` (la convención del singleton, la usan todas las clases), `start()`/`resume()` ni los nombres de la API de otras carpetas (`Database::execute`, `fetchAll`…), que se hacen por carpeta en otra ronda.
+- 🧪 Mismas pruebas antes y después; PHPStan sin errores. 23 archivos, 89 cambios (código, vistas, pruebas y documentos).

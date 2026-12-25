@@ -30,7 +30,7 @@ class SessionManager
      * Resumes the session a request already has (it came with the session cookie) and does nothing for
      * a request that has none. A visitor who only reads pages must not get a cookie, nor leave a session
      * file on the server for every request: a crawler never sends the cookie back, so each of its hits
-     * would be a new file. Whatever needs to write to the session starts it then (ensureStarted()).
+     * would be a new file. Whatever needs to write to the session starts it then (asegurarIniciada()).
      */
     public function resume(): void
     {
@@ -46,7 +46,7 @@ class SessionManager
      * and the unit tests fill $_SESSION by hand and should not leave session files behind. The tests' request
      * harness is the one command-line caller that serves requests, and it sets REQUEST_METHOD like a server.
      */
-    public function ensureStarted(): void
+    public function asegurarIniciada(): void
     {
         if (session_status() !== PHP_SESSION_NONE || headers_sent()) {
             return;

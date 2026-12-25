@@ -46,7 +46,7 @@ define('DEBUG_MODE', getenv('DEBUG') === 'true');
 HealthCheck::handle();
 
 SessionManager::getInstance()->resume();
-HttpSecurityHeaders::setSecurityHeaders();
+HttpSecurityHeaders::enviarCabeceras();
 
 $container = Container::getInstance();
 
@@ -71,7 +71,7 @@ $container->singleton('url', function ($c) {
 ServiceLocator::initialize($container, $locale);
 $locator = ServiceLocator::getInstance();
 
-if (!RateLimiter::getInstance()->checkLimit(100, 60)) {
+if (!RateLimiter::getInstance()->permiteElPedido(100, 60)) {
     echo ErrorPage::cuerpo(429, 'Demasiadas solicitudes');
     exit;
 }

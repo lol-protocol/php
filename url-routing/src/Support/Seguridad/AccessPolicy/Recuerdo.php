@@ -79,12 +79,12 @@ final class Recuerdo
         }
 
         // Someone who arrives with the credentials and no cookie has no session yet: this is where it starts.
-        SessionManager::getInstance()->ensureStarted();
+        SessionManager::getInstance()->asegurarIniciada();
         if (session_status() !== PHP_SESSION_ACTIVE) {
             return;
         }
 
-        SessionManager::getInstance()->regenerateId();
+        SessionManager::getInstance()->regenerarId();
         $ahora = time();
         $_SESSION[$clave] = ['marca' => self::marca($token, $clave), 'inicio' => $ahora, 'ultima' => $ahora];
     }

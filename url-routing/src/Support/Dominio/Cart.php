@@ -37,7 +37,7 @@ final class Cart
             return false;
         }
 
-        SessionManager::getInstance()->ensureStarted();
+        SessionManager::getInstance()->asegurarIniciada();
         $_SESSION['carrito'][$sku] = min($cantidad, self::MAX_CANTIDAD);
         return true;
     }
@@ -85,13 +85,13 @@ final class Cart
 
     public function quitar(string $sku): void
     {
-        SessionManager::getInstance()->ensureStarted();
+        SessionManager::getInstance()->asegurarIniciada();
         unset($_SESSION['carrito'][$sku]);
     }
 
     public function vaciar(): void
     {
-        SessionManager::getInstance()->ensureStarted();
+        SessionManager::getInstance()->asegurarIniciada();
         $_SESSION['carrito'] = [];
     }
 }

@@ -16,7 +16,7 @@ final class RateLimiterTest extends PruebaDeRateLimiter
         $ip = $this->uniqueIp();
 
         for ($i = 0; $i < 5; $i++) {
-            $this->assertTrue($limiter->isAllowed($ip, 5, 60));
+            $this->assertTrue($limiter->permite($ip, 5, 60));
         }
     }
 
@@ -27,8 +27,8 @@ final class RateLimiterTest extends PruebaDeRateLimiter
 
         // RETIRO_MAX_POR_HORA=0 reached min([]), a ValueError: the form answered 500 instead of 429.
         foreach ([0, -1] as $maximo) {
-            $this->assertFalse($limiter->isAllowed($ip, $maximo, 3600));
-            $this->assertSame(3600, $limiter->retryAfter());
+            $this->assertFalse($limiter->permite($ip, $maximo, 3600));
+            $this->assertSame(3600, $limiter->esperaEnSegundos());
         }
     }
 
@@ -38,10 +38,10 @@ final class RateLimiterTest extends PruebaDeRateLimiter
         $ip = $this->uniqueIp();
 
         for ($i = 0; $i < 3; $i++) {
-            $this->assertTrue($limiter->isAllowed($ip, 3, 60));
+            $this->assertTrue($limiter->permite($ip, 3, 60));
         }
 
-        $this->assertFalse($limiter->isAllowed($ip, 3, 60));
+        $this->assertFalse($limiter->permite($ip, 3, 60));
     }
 
     public function testWindowResetsAfterExpiry(): void
@@ -49,12 +49,12 @@ final class RateLimiterTest extends PruebaDeRateLimiter
         $limiter = RateLimiter::getInstance();
         $ip = $this->uniqueIp();
 
-        $this->assertTrue($limiter->isAllowed($ip, 1, 60));
-        $this->assertFalse($limiter->isAllowed($ip, 1, 60));
+        $this->assertTrue($limiter->permite($ip, 1, 60));
+        $this->assertFalse($limiter->permite($ip, 1, 60));
 
         // A window that has already elapsed (0 seconds) behaves as expired,
         // so the next request should be allowed again.
-        $this->assertTrue($limiter->isAllowed($ip, 1, 0));
+        $this->assertTrue($limiter->permite($ip, 1, 0));
     }
 
     public function testDifferentIpsAreTrackedIndependently(): void
@@ -63,8 +63,8 @@ final class RateLimiterTest extends PruebaDeRateLimiter
         $ipA = $this->uniqueIp();
         $ipB = $this->uniqueIp();
 
-        $this->assertTrue($limiter->isAllowed($ipA, 1, 60));
-        $this->assertFalse($limiter->isAllowed($ipA, 1, 60));
-        $this->assertTrue($limiter->isAllowed($ipB, 1, 60));
+        $this->assertTrue($limiter->permite($ipA, 1, 60));
+        $this->assertFalse($limiter->permite($ipA, 1, 60));
+        $this->assertTrue($limiter->permite($ipB, 1, 60));
     }
 }
