@@ -301,4 +301,11 @@ final class FuncionesDeVistaTest extends TestCase
         self::assertSame('$999.9K', dinero_compacto(999_949.0));
         self::assertSame('$1.0M', dinero_compacto(999_950.0));
     }
+
+    public function testElEnlaceDeCorreoNoDejaQueElEmailAgregueDestinatarios(): void
+    {
+        self::assertSame('<a href="mailto:ana@ejemplo.com">ana@ejemplo.com</a>', enlace_de_correo('ana@ejemplo.com'));
+        self::assertSame('<a href="mailto:a%3Fbcc%3Dotro@ejemplo.com">a?bcc=otro@ejemplo.com</a>', enlace_de_correo('a?bcc=otro@ejemplo.com'));
+        self::assertStringContainsString('mailto:a%26cc%3Db%2520@ejemplo.com"', enlace_de_correo('a&cc=b%20@ejemplo.com'));
+    }
 }

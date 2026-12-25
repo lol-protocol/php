@@ -437,3 +437,8 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
   pago (error 500). Ahora no se toma ningún candado de tabla durante la carga: se confirma la tasa, se espera sin retener nada a
   quienes estaban guardando y se reexpresa otra vez.
 
+## El enlace de correo no puede agregar destinatarios (25-dic-2026)
+- 🐛 Un email como `a?bcc=otro@ejemplo.com` es válido, y el `mailto:` de Cobranza lo ponía tal cual: al escribirle al deudor se
+  mandaba copia oculta a un tercero. `enlace_de_correo()` codifica el destino.
+- 📝 README: los parámetros de `DATABASE_URL` (como `sslmode`) se ignoran; para exigir TLS, `PGSSLMODE`.
+
