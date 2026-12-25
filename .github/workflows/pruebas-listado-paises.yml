@@ -120,7 +120,7 @@ jobs:
 
   # Al lanzarlo a mano (workflow_dispatch) y una vez al mes (schedule): baja las fuentes fijadas por commit,
   # comprueba su SHA-256 contra fuentes.sha256, rehace todos los datos y falla si algún
-  # archivo del proyecto cambia. Tarda menos de un minuto y baja unos 35 MB. Si falla en la corrida
+  # archivo del proyecto cambia. Tarda menos de un minuto y baja unos 40 MB. Si falla en la corrida
   # mensual, abre un issue (uno solo mientras siga abierto) con el enlace a la corrida.
   reproducir:
     name: "Listado-paises: los datos se rehacen idénticos desde las fuentes"
