@@ -2,7 +2,7 @@
 
 Cómo poner `url-routing` en un servidor y comprobar que quedó bien. Cubre los dos sitios (genealogía y POS), que son la misma aplicación: el `Host` de cada petición decide cuál se sirve.
 
-**Qué está probado y qué no.** Todos los pasos se ejecutaron en un servidor real: **nginx 1.24 con PHP-FPM 8.3 (como `www-data`)**, PostgreSQL 16 y SQLite, también con HTTPS (ver «Cómo se probó» al final). Esa prueba ya es un script que se repite en cada cambio: [`deploy/smoke-test.sh`](../deploy/smoke-test.sh). **No** se probaron: Apache y su `.htaccess`, un certificado emitido por una autoridad (certbot), las unidades de systemd ni PHP 8.1 o 8.2. Están marcados donde aparecen.
+**Qué está probado y qué no.** Todos los pasos se ejecutaron en un servidor real: **nginx 1.24 con PHP-FPM 8.3 (como `www-data`)**, PostgreSQL 16 y SQLite, también con HTTPS (ver «Cómo se probó» al final). Esa prueba ya es un script que se repite en cada cambio: [`deploy/smoke-test.sh`](../deploy/smoke-test.sh). Apache 2.4 con su `.htaccess` se probó aparte, con `mod_php` y por HTTP (la CI no lo corre). **No** se probaron: Apache con PHP-FPM o con HTTPS, un certificado emitido por una autoridad (certbot), las unidades de systemd ni PHP 8.1 o 8.2. Están marcados donde aparecen.
 
 ## Antes de contratar nada: lo que hay que decidir
 
@@ -75,7 +75,7 @@ Qué cambiar (el resto tiene un valor razonable; cada variable está explicada e
 | `DB_DSN_GENEALOGY`, `DB_USER_GENEALOGY`, `DB_PASSWORD_GENEALOGY` | Por ejemplo `pgsql:host=127.0.0.1;port=5432;dbname=genealogia` |
 | `DB_DSN_POS` | Por ejemplo `sqlite:/var/lib/url-routing/pos.sqlite` |
 | `LOG_FILE` | Una ruta que PHP-FPM pueda escribir, por ejemplo `/var/log/app/app.log` (el directorio hay que crearlo) |
-| `TRUSTED_PROXIES` | Solo si hay un proxy inverso delante: sus IP, para que el limitador de peticiones vea la IP real |
+| `TRUSTED_PROXIES` | Solo si hay un proxy inverso delante: sus IP. A esas, y solo a esas, se les cree `X-Forwarded-For` (para que el limitador vea la IP real) y `X-Forwarded-Proto: https` (si el proxy termina el HTTPS: cookie `secure`, HSTS y enlaces `https`). El proxy tiene que mandar las dos, escribiéndolas él, no copiando las del visitante |
 | `DEBUG` | `false` |
 | `IDS_DIGITO_VERIFICADOR` | `false`, salvo que **todos** los ids de la base terminen en su dígito de verificación (`bin/id.php`). Se decide antes de abrir el sitio: ver [`URL_STRUCTURES.md`](./URL_STRUCTURES.md#dígito-verificador-opcional-se-decide-antes-de-abrir-el-sitio) |
 | `IDIOMAS_ACTIVOS` | Los subdominios de idioma que sirves (`spa,eng` por omisión). Cada idioma que agregues necesita su DNS y su certificado, y sus páginas ya escritas en ese idioma |
@@ -126,7 +126,7 @@ sudo mkdir -p /var/log/nginx/url-routing
 
 Después activa HTTPS (con certbot: `sudo certbot --nginx -d tudominio.com`). **Certbot no se probó**; sí HTTPS con un certificado autofirmado puesto en el mismo bloque `server`, que es donde certbot lo agrega. Nginx pasa la cabecera `Authorization` a PHP-FPM por sí solo; no agregues un `fastcgi_param` que la borre.
 
-**Apache** (no probado aquí): `DocumentRoot` en `public/`, `AllowOverride All`, y los módulos `rewrite` y `headers`; el `.htaccess` incluido asume que la app vive en la raíz del dominio (`RewriteBase /`). El `.htaccess` de `public/` trae la regla que entrega `Authorization` a PHP; si el paso 6 da 401 con la clave correcta, empieza por ahí.
+**Apache** (probado con Apache 2.4.58 y `mod_php`, por HTTP): `DocumentRoot` en `public/`, `AllowOverride All`, y los módulos `rewrite` y `headers`; el `.htaccess` incluido asume que la app vive en la raíz del dominio (`RewriteBase /`). El `.htaccess` de `public/` trae la regla que entrega `Authorization` a PHP; si el paso 6 da 401 con la clave correcta, empieza por ahí. La cabecera `Server` no se puede quitar desde el `.htaccess`: pon `ServerTokens Prod` en la configuración de Apache.
 
 **La hora de la sesión del propietario** (ver [`ACCESO.md`](./ACCESO.md)): en Debian y Ubuntu un cron borra las sesiones inactivas según el `php.ini`, que trae 24 minutos. Sube `session.gc_maxlifetime = 3600` en `/etc/php/<versión>/fpm/php.ini` (`8.3` en Ubuntu 24.04; `ls /etc/php/` dice la tuya); sin eso la sesión se pierde antes de la hora que dice el paso 7.
 
@@ -224,7 +224,7 @@ El listado dice el número, la persona, el derecho pedido y cuánto lleva, **nun
 
 ## 9. Actualizar
 
-O con `./deploy/desplegar-vps.sh` (sin argumentos solo simula; con `--aplicar` respalda el código y **las dos bases** (con `bin/copias.php`, en `/var/backups/url-routing/despliegues/bases-*`, sin mandarlas fuera), trae el código, instala, migra y recarga PHP-FPM con el nombre de servicio que encuentre). Si una copia falla no sigue. Borra las copias de bases de más de 30 días (`DIAS_COPIAS`), pero solo cuando se despliega; los `.tar.gz` del código no se borran solos. `git` y `composer` corren como el dueño del clon, así que puede lanzarlo `root` u otro usuario con `sudo`. A mano (sin copia de las bases: antes, `bin/copias.php`):
+O con `./deploy/desplegar-vps.sh` (sin argumentos solo simula; con `--aplicar` respalda el código y **las dos bases** (con `bin/copias.php`, en `/var/backups/url-routing/despliegues/bases-*`, sin mandarlas fuera), trae el código, instala, migra y recarga PHP-FPM con el nombre de servicio que encuentre). Si una copia falla no sigue. Borra sus copias de más de 30 días (`DIAS_COPIAS`), las de las bases y los `.tar.gz` del código, pero solo cuando se despliega. Si `/var/backups/url-routing` no existe, la crea para `www-data`, que es quien escribe ahí las copias diarias (paso 11). `git` y `composer` corren como el dueño del clon, así que puede lanzarlo `root` u otro usuario con `sudo`. A mano (sin copia de las bases: antes, `bin/copias.php`):
 
 ```bash
 cd /var/www/php && git pull
@@ -300,4 +300,6 @@ cd url-routing && ./deploy/smoke-test.sh
 
 Levanta nginx y PHP-FPM en puertos altos de `127.0.0.1` dentro de un directorio temporal (que borra al terminar), instala el código como en el paso 1 y recorre los pasos 2 a 6 con el ejemplo de nginx del repositorio. Después recorre el ciclo de un pedido de retiro de punta a punta: el formulario, la base, y `bin/pedidos-retiro.php` (que con `--solo-nuevos` avisa una sola vez de lo que llegó, que avisa, sale con 1 cuando vence y con `--ocultar` deja la página en 410). También comprueba las cabeceras de los sitemaps, que phpunit no puede ver: `ETag`, `Last-Modified`, `Cache-Control: no-cache` y el 304 a quien ya tiene la copia. Necesita `nginx`, `php-fpm` de la misma versión que `php`, `composer`, `curl` y `openssl`; con `SMOKE_PG_DSN` (y `SMOKE_PG_USER`, `SMOKE_PG_PASSWORD`) usa una base PostgreSQL vacía para genealogía. Las variables están explicadas en el encabezado del script. Lo corre el job `despliegue` de `.github/workflows/pruebas-url-routing.yml`. Se probó que **falla** cuando algo está mal: con un nginx que quita la cabecera `Authorization` fallan los seis chequeos de `/0/`, y sin las reglas del ejemplo que niegan los archivos ocultos falla `/.env`.
 
-**Lo que sigue sin probarse:** Apache y su `.htaccess` (ver [`ACCESO.md`](./ACCESO.md)), un certificado de verdad (certbot), las unidades de systemd (la recarga se probó con la señal, no con `systemctl`), PHP 8.1 y 8.2, y un proxy inverso delante con `TRUSTED_PROXIES`.
+**Apache** se probó una vez (2.4.58 con `mod_php`, por HTTP): las cabeceras, la clave con `Basic` y `Bearer`, `.htaccess` sin poder bajarse y el limitador. De ahí salió que `/health` se podía guardar 30 días en el navegador y que el `.htaccess` debilitaba `X-Frame-Options`. **Un proxy inverso** (nginx delante de ese Apache, mandando `X-Forwarded-Proto: https`) sirvió para ver que la cookie salía sin `secure`; ya no.
+
+**Lo que sigue sin probarse:** Apache con PHP-FPM o con HTTPS, un certificado de verdad (certbot), las unidades de systemd (la recarga se probó con la señal, no con `systemctl`), PHP 8.1 y 8.2, y un proxy que de verdad termine el HTTPS.
