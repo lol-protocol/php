@@ -17,9 +17,11 @@ final class Texto
      * Parte el texto en líneas que caben en `ancho` mm a ese tamaño de letra. Los párrafos van separados
      * por una línea en blanco; un salto de línea suelto dentro de un párrafo no corta la línea.
      *
+     * Con `$maximo`, deja de partir en cuanto pasa de esas líneas: quien busca un tamaño con el que quepan no necesita el resto.
+     *
      * @return list<string>
      */
-    public static function envolver(string $texto, float $ancho, float $tamano, MedidorDeTexto $medida): array
+    public static function envolver(string $texto, float $ancho, float $tamano, MedidorDeTexto $medida, int $maximo = PHP_INT_MAX): array
     {
         $cabe = static fn (string $linea): bool => $medida->em($linea) * $tamano <= $ancho + 1e-9;
         $lineas = [];
@@ -27,7 +29,10 @@ final class Texto
             if ($indice > 0) {
                 $lineas[] = '';
             }
-            array_push($lineas, ...PartidorDeLineas::lineasDeParrafo($parrafo, $cabe));
+            array_push($lineas, ...PartidorDeLineas::lineasDeParrafo($parrafo, $cabe, $maximo - count($lineas)));
+            if (count($lineas) > $maximo) {
+                break;
+            }
         }
 
         return $lineas;
@@ -50,7 +55,8 @@ final class Texto
 
         for ($paso = 0; $tamanoMax - $paso * self::PASO >= $tamanoMin - 1e-9; $paso++) {
             $tamano = $tamanoMax - $paso * self::PASO;
-            $lineas = self::envolver($texto, $ancho, $tamano, $medida);
+            // Redondeado hacia arriba: si pasa de estas líneas, seguro que no cabe; si no, decide la cuenta exacta.
+            $lineas = self::envolver($texto, $ancho, $tamano, $medida, (int) ceil($alto / ($tamano * $interlineado)));
             if (count($lineas) * $tamano * $interlineado <= $alto) {
                 return new AjusteDeParrafo($tamano, $equilibrar ? Equilibrio::de($texto, $ancho, $tamano, $medida, $lineas) : $lineas);
             }

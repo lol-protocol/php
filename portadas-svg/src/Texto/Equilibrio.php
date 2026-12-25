@@ -31,7 +31,7 @@ final class Equilibrio
         $hasta = $ancho;
         for ($vuelta = 0; $vuelta < 24 && $hasta - $desde > 1e-3; $vuelta++) {
             $medio = ($desde + $hasta) / 2;
-            $candidatas = Texto::envolver($texto, $medio, $tamano, $medida);
+            $candidatas = Texto::envolver($texto, $medio, $tamano, $medida, $cuantas);
             if (count($candidatas) <= $cuantas) {
                 $mejor = $candidatas;
                 $hasta = $medio;
