@@ -23,6 +23,13 @@
 
 ### Cambiado
 
+- **La primera línea de cada petición se revisa antes, sobre todo fuera del español.** En PHP cada petición carga el diccionario de
+  nuevo, y casi todo ese tiempo se iba en normalizar sus términos uno por uno. Ahora los corrientes se normalizan juntos
+  (`TermNormalizer`), las palabras cirílicas y griegas se reconocen como corrientes en sus idiomas (`PlainNative`), el texto ASCII se
+  salta los pasos que no le tocan y la severidad de las formas se calcula una vez por rasgo. Crear el revisor y revisar la primera
+  línea: ruso de 25 a 15 ms, ucraniano de 22 a 14, griego de 19–24 a 12–13, finés de 18 a 12, polaco de 18 a 12,5, español de 17 a 15.
+  Con el revisor ya creado, una línea en inglés baja de 1,1 a 0,6 ms; en español y ruso, entre un 5 y un 15 %. Mismas claves, hallazgos
+  y decisiones en los 33 idiomas (`TermNormalizerTest`, `PlainNativeTest`).
 - **PHPStan sube del nivel 8 al 9**, el de `phone-directory/`: los hallazgos de una línea ya no viajan como `array<string,mixed>` sino
   con la forma que tienen de verdad (`ScanEntry` y `RawMatch` en `WordListScanner`, `ChatMatch` en `ChatMatches`, `ChatPattern` en
   `ChatPatternMatcher`, `TopicEntry` en `TopicInflector`, `TopicsConfig` en `ChatTopics`, `WordListConfig` en `WordList`,

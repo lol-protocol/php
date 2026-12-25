@@ -65,12 +65,13 @@ final class TopicInflector
                 unset($base['forms'], $base['also'], $base['by']);
                 $dim = (bool) preg_grep('/^dim/', array_keys($entry['by'] ?? []));
                 $tagged = isset($entry['forms']) ? self::tagged($language, $entry['word'], $entry['forms'], $dim) : [];
+                $severities = []; // dentro de una entrada, la severidad solo cambia con el rasgo
                 foreach ($tagged ?: [$entry['word'] => ''] as $form => $tag) {
                     $own = $form === $entry['word'];
                     if (!$own && isset($written[mb_strtolower($form)])) {
                         continue; // lo escrito manda
                     }
-                    $severity = FormSeverity::of($tag, $entry['by'] ?? [], $base['severity'] ?? 'medium', $capGenerated && !$own);
+                    $severity = $severities[$tag][$own] ??= FormSeverity::of($tag, $entry['by'] ?? [], $base['severity'] ?? 'medium', $capGenerated && !$own);
                     $row = ['word' => $form] + $base;
                     $row['severity'] = $severity;
                     if (!$own) {
