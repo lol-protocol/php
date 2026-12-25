@@ -12,9 +12,7 @@
 
   const metodos = {
     dibujarLissajous3d: function () {
-      const c = this.c2d;
-      const W = this.canvas.width;
-      const H = this.canvas.height;
+      const { c, W, H } = this.lienzo();
       this.desvanecer(0.22);
       // gira despacio, y más con la energía de los graves
       this.angulo.y += (0.006 + (this.energia || 0) * 0.03 + this.pulso * 0.02) * (this.movimientoReducido ? 0.3 : 1);
@@ -64,9 +62,7 @@
     },
 
     dibujarTunel: function () {
-      const c = this.c2d;
-      const W = this.canvas.width;
-      const H = this.canvas.height;
+      const { c, W, H } = this.lienzo();
       const dt = this.pasoDeTiempo();
       const calma = this.movimientoReducido ? 0.3 : 1;
       // los graves aceleran el túnel; el bombo lo empuja un poco
