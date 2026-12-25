@@ -14,7 +14,7 @@ use DefamatoryContentReview\Loader;
  * FILTRO_DIFAMACION_DIR), igual que su endpoint de moderación: en español y en inglés a la vez
  * (elegir un idioma no sirve para colar un insulto) y por párrafos si el texto es largo.
  * Una nota habla de un usuario real: un insulto o una amenaza no se guarda, y una acusación,
- * un dato sensible o un dato personal se guarda marcado para revisar (ver api/notas.php).
+ * un dato sensible o un dato personal se guarda marcado para revisar (ver Api/Endpoints/NotasEndpoint.php).
  */
 final class FiltroNotas
 {

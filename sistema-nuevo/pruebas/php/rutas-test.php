@@ -40,7 +40,7 @@ foreach (['/api/login' => SesionEndpoint::class . '::login', '/api/logout' => Se
 // id que no sea un entero, sin nada antes ni después. Incluido el salto de línea final, que `$` de una regex deja pasar.
 $noSonRutas = [
     '', '/', '/api', '/api/', '/api/nada', '/api/users/', '/api/USERS', '/api/users/1', '/x/api/users', "/api/users\n",
-    '/api/filtros/', '/api/filtros/abc', '/api/filtros/1x', '/api/filtros/-1', '/api/filtros/1/2', '/api/filtros/1.5', "/api/filtros/5\n",
+    '/api/filtros/', '/api/filtros/abc', '/api/filtros/1x', '/api/filtros/-1', '/api/filtros/1/2', '/api/filtros/1.5', '/api/filtros/99999999999', "/api/filtros/5\n",
 ];
 foreach ($noSonRutas as $path) {
     assert_igual(null, Rutas::resolver($path), 'rutas: ' . var_export($path, true) . ' no es ninguna ruta de la API');

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SistemaNuevo\Api\Endpoints;
 
+use SistemaNuevo\Alertas\AlmacenAlertas;
 use SistemaNuevo\Api\AlertasConfigValidacion;
 use SistemaNuevo\Api\Peticion;
 use SistemaNuevo\Api\Respuestas;
@@ -12,8 +13,6 @@ use SistemaNuevo\Datos\AlmacenConfiguracion;
 /** Endpoint /api/alerts-config. */
 final class AlertasConfigEndpoint
 {
-    public const TIPOS_VALIDOS = ['ip_pais', 'cambio_pais'];
-
     public static function atender(): void
     {
         Peticion::despachar([
@@ -26,10 +25,7 @@ final class AlertasConfigEndpoint
     {
         $almacen = AlmacenConfiguracion::abrir();
         Respuestas::responder([
-            'alertas' => [
-                'ip_pais' => $almacen->esAlertaHabilitada('ip_pais'),
-                'cambio_pais' => $almacen->esAlertaHabilitada('cambio_pais'),
-            ],
+            'alertas' => array_combine(AlmacenAlertas::TIPOS, array_map($almacen->esAlertaHabilitada(...), AlmacenAlertas::TIPOS)),
             'umbral' => $almacen->obtenerUmbral(),
         ]);
     }

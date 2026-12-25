@@ -46,7 +46,14 @@ export function loadTimelineFromStart() {
 /** Selecciona un usuario desde afuera del selector (p. ej. un clic en el panel de alertas). */
 export function selectUser(userId) {
   state.selectedUserId = userId;
-  document.getElementById("user-select").value = userId;
+  const buscador = document.getElementById("user-search");
+  const select = document.getElementById("user-select");
+  // Con algo escrito en el buscador, el usuario puede no estar entre las opciones y el selector quedaba en blanco.
+  if (![...select.options].some((o) => o.value === userId) && state.users.some((u) => u.id === userId)) {
+    buscador.value = "";
+    renderUserOptions("", () => {});
+  }
+  select.value = userId;
   return loadTimelineFromStart();
 }
 
@@ -58,30 +65,36 @@ function sinFuncionApagada(peticion) {
   });
 }
 
-export async function reloadAlerts() {
-  const alerts = await sinFuncionApagada(fetchJson("/api/alerts"));
-  if (alerts === null) return;
+/** Las alertas y los KPIs: van juntos porque "usuarios con alertas" (un KPI) sale de la configuración de alertas. */
+function pedirResumen() {
+  return Promise.all([sinFuncionApagada(fetchJson("/api/alerts")), sinFuncionApagada(fetchJson("/api/kpis"))]);
+}
+
+function mostrarResumen([alerts, kpis]) {
   state.lastAlerts = alerts;
+  state.lastKpis = kpis;
   renderAlerts(alerts, selectUser);
+  if (kpis !== null) renderKpis(kpis);
+}
+
+export async function recargarResumen() {
+  mostrarResumen(await pedirResumen());
 }
 
 export async function loadAppData() {
   try {
-    const [groups, actionTypes, users, alerts, kpis] = await Promise.all([
+    const [groups, actionTypes, users, resumen] = await Promise.all([
       fetchJson("/api/groups"), fetchJson("/api/action-types"), fetchJson("/api/users?per_page=100"),
-      sinFuncionApagada(fetchJson("/api/alerts")), sinFuncionApagada(fetchJson("/api/kpis")),
+      pedirResumen(),
     ]);
     state.groups = groups;
     state.actionTypes = actionTypes;
     state.users = users.items;
-    state.lastAlerts = alerts;
-    state.lastKpis = kpis;
 
     populateScopeSelect();
     populateTypeSelect();
     renderUserOptions("", () => {}); // el bloque de abajo ya dispara la carga inicial; duplicaba el pedido
-    if (alerts !== null) renderAlerts(alerts, selectUser);
-    if (kpis !== null) renderKpis(kpis);
+    mostrarResumen(resumen);
 
     if (state.users.length > 0) {
       state.selectedUserId = document.getElementById("user-select").value || state.users[0].id;

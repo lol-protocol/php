@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace SistemaNuevo\Alertas;
 
-use PDO;
 /** Regla de alerta: el usuario aparece en otro país en menos horas de las que alcanzaría para viajar. */
-final class ReglaCambioDePais
+final class ReglaCambioDePais extends ReglaDeAlerta
 {
     /** Cada acción con país de IP, junto a la anterior del mismo usuario (LAG): de ahí salen los cambios de país. */
     private const CTE = <<<'SQL'
@@ -24,10 +23,6 @@ final class ReglaCambioDePais
         pais_anterior IS NOT NULL AND pais_anterior <> pais_actual AND (EXTRACT(EPOCH FROM (tiempo_actual - tiempo_anterior)) / 3600) < :horas
         SQL;
 
-    public function __construct(private readonly PDO $pdo)
-    {
-    }
-
     /**
      * @param int $umbral Sensibilidad 0-100: más alto = ventana de tiempo más amplia cuenta como "cambio imposible".
      * @return array{total_events: int, total_users_affected: int, top: list<array<string,mixed>>}
@@ -37,7 +32,7 @@ final class ReglaCambioDePais
         // LIMITE_USUARIOS es sobre usuarios distintos, no filas: sin el DISTINCT ON,
         // un usuario con varios pares de país "imposibles" ocuparía varios lugares
         // del LIMIT -- se queda solo con su par más frecuente (más reciente si empata).
-        $stmt = $this->pdo->prepare(
+        $filas = $this->ejecutar(
             self::CTE . ',
              por_usuario AS (
                  SELECT DISTINCT ON (usuario_id) usuario_id, nombre, pais_anterior, pais_actual, COUNT(*) AS cantidad, MAX(tiempo_actual) AS last_seen
@@ -49,30 +44,24 @@ final class ReglaCambioDePais
              SELECT usuario_id AS id, nombre, pais_anterior, pais_actual, cantidad, last_seen
              FROM por_usuario
              ORDER BY cantidad DESC, usuario_id
-             LIMIT :limite'
-        );
-        $stmt->bindValue('horas', self::ventanaHoras($umbral));
-        $stmt->bindValue('limite', FormaAlerta::LIMITE_USUARIOS, PDO::PARAM_INT);
-        $stmt->execute();
+             LIMIT :limite',
+            ['horas' => self::ventanaHoras($umbral), 'limite' => FormaAlerta::LIMITE_USUARIOS]
+        )->fetchAll();
 
         return FormaAlerta::armar(
             $this->resumen($umbral),
-            $stmt->fetchAll(),
+            $filas,
             fn (array $f) => ['previous_country' => $f['pais_anterior'], 'current_country' => $f['pais_actual']]
         );
     }
 
-    /** @return array{total:int, usuarios:int} Cambios de país imposibles con esa sensibilidad, y de cuántos usuarios distintos. */
+    /** Cambios de país imposibles con esa sensibilidad, y de cuántos usuarios distintos. */
     public function resumen(int $umbral): array
     {
-        $stmt = $this->pdo->prepare(
-            self::CTE . ' SELECT COUNT(*) AS total, COUNT(DISTINCT usuario_id) AS usuarios FROM cambios WHERE ' . self::CONDICION
+        return $this->contar(
+            self::CTE . ' SELECT COUNT(*) AS total, COUNT(DISTINCT usuario_id) AS usuarios FROM cambios WHERE ' . self::CONDICION,
+            ['horas' => self::ventanaHoras($umbral)]
         );
-        $stmt->bindValue('horas', self::ventanaHoras($umbral));
-        $stmt->execute();
-        $fila = $stmt->fetch();
-
-        return ['total' => (int) $fila['total'], 'usuarios' => (int) $fila['usuarios']];
     }
 
     /** Horas por debajo de las cuales un cambio de país es "imposible": 0.5 h con umbral 0, hasta 4 h con umbral 100. */

@@ -31,3 +31,12 @@ test("etiquetaGenero: traduce el código de género", () => {
   assert.equal(etiquetaGenero("F"), "Female");
   state.lang = "es";
 });
+
+test("un idioma guardado que no existe no rompe la página: queda el español", async () => {
+  const anterior = globalThis.localStorage.getItem;
+  globalThis.localStorage.getItem = () => "fr";
+  const otra = await import("../../interfaz/js/idioma.js?idioma-desconocido");
+  globalThis.localStorage.getItem = anterior;
+  assert.equal(state.lang, "es");
+  assert.equal(otra.t("topbar_logout"), "Cerrar sesión");
+});

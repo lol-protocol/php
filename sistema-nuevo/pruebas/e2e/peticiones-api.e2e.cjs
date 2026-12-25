@@ -14,7 +14,7 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
-const { assert, paso, resumenPasos, ejecutarSql } = require("./ayudante-e2e.cjs");
+const { assert, paso, resumenPasos, ejecutarSql, consultarSql } = require("./ayudante-e2e.cjs");
 
 const RAIZ = path.join(__dirname, "../..");
 const ARCHIVO_HTTP = path.join(RAIZ, "datos/ejemplos/peticiones-api.http");
@@ -165,14 +165,34 @@ function rutasDeLaApi() {
     assert.deepEqual(faltan, [], `rutas de Rutas.php sin ejemplo en peticiones-api.http: ${faltan.join(", ")}`);
   });
 
-  await paso("/api/alerts: cada tipo llega bajo el mismo id que en /api/alerts-config y con el mismo sobre", async () => {
+  /** Entra con el usuario demo y devuelve cómo pedir con esa sesión (cookie y token CSRF puestos). */
+  const abrirSesion = async () => {
     const sesion = {};
     const login = await pedir(
       { metodo: "POST", url: `${vars.baseUrl}/api/login`, headers: { "Content-Type": "application/json" }, cuerpo: JSON.stringify({ username: "admin", password: "admin123" }) },
       sesion
     );
     assert.equal(login.status, 200);
-    const leer = async (ruta) => (await pedir({ metodo: "GET", url: `${vars.baseUrl}${ruta}`, headers: {}, cuerpo: "" }, sesion)).json;
+    const headers = { "X-CSRF-Token": login.json.csrf_token };
+    return (metodo, ruta) => pedir({ metodo, url: vars.baseUrl + ruta, headers, cuerpo: "" }, sesion);
+  };
+
+  await paso("un parámetro mal formado no da un 500, y GET /api/login no cuenta como intento fallido", async () => {
+    const pedirConSesion = await abrirSesion();
+    const estado = async (metodo, ruta) => (await pedirConSesion(metodo, ruta)).status;
+    assert.equal(await estado("GET", "/api/users?search=%FF"), 200);
+    assert.equal(await estado("GET", "/api/users?page=9223372036854775807&per_page=100"), 200);
+    assert.equal(await estado("DELETE", "/api/filtros/99999999999"), 404);
+    const intentos = () => consultarSql("SELECT COUNT(*) FROM intentos_login")[0][0];
+    const antes = intentos();
+    for (let i = 0; i < 6; i++) assert.equal(await estado("GET", "/api/login"), 405);
+    assert.equal(intentos(), antes);
+    await pedirConSesion("POST", "/api/logout");
+  });
+
+  await paso("/api/alerts: cada tipo llega bajo el mismo id que en /api/alerts-config y con el mismo sobre", async () => {
+    const pedirConSesion = await abrirSesion();
+    const leer = async (ruta) => (await pedirConSesion("GET", ruta)).json;
     const alertas = await leer("/api/alerts");
     const habilitadas = Object.entries((await leer("/api/alerts-config")).alertas).filter(([, activa]) => activa).map(([id]) => id);
     assert.ok(habilitadas.length >= 1, "hay algún tipo de alerta habilitado");
@@ -183,7 +203,7 @@ function rutasDeLaApi() {
         assert.deepEqual(Object.keys(fila).slice(0, 4), ["user_id", "user_name", "event_count", "last_seen"], `${id}: las columnas comunes de cada fila`);
       }
     }
-    await pedir({ metodo: "POST", url: `${vars.baseUrl}/api/logout`, headers: { "X-CSRF-Token": login.json.csrf_token }, cuerpo: "" }, sesion);
+    await pedirConSesion("POST", "/api/logout");
   });
 
   // Una sesión nueva (sin cookies): la del archivo de ejemplos ya hizo login y logout.

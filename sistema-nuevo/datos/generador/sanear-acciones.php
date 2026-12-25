@@ -5,7 +5,7 @@ declare(strict_types=1);
 use SistemaNuevo\Saneador\Accion;
 
 /**
- * Pasa todas las acciones crudas por el saneador (saneador.php) y arma el
+ * Pasa todas las acciones crudas por el saneador (Saneador/Accion.php) y arma el
  * contexto de saneamiento (usuarios, monedas válidas, rutas, husos horarios).
  *
  * @return array{acciones: array, descartadas: int}
