@@ -53,7 +53,7 @@ abstract class ArchivosController extends BaseController
      */
     private function tipos(): array
     {
-        $router = ServiceLocator::getInstance()->getRouter();
+        $router = ServiceLocator::getInstance()->enrutador();
 
         return array_values(array_filter($this->repo()->tipos(), static fn(string $tipo): bool => !$router->noindexDeLargo((int)$tipo)));
     }
@@ -61,7 +61,7 @@ abstract class ArchivosController extends BaseController
     /** The page of $clave in sitemap file $tipo, relative to the site's root. */
     protected function enlaceDe(string $tipo, string $clave): string
     {
-        $nombre = ServiceLocator::getInstance()->getRouter()->typeForLength((int)$tipo);
+        $nombre = ServiceLocator::getInstance()->enrutador()->typeForLength((int)$tipo);
         return enlace((string)$nombre, $clave);
     }
 

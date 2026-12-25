@@ -39,7 +39,7 @@ final class SolicitudRepository extends Repository
     /** The months they are kept on this site: what --depurar applies and what the public forms promise. */
     public static function mesesDeConservacion(): int
     {
-        return Config::getInt('SOLICITUD_CONSERVAR_MESES', self::CONSERVAR_MESES);
+        return Config::entero('SOLICITUD_CONSERVAR_MESES', self::CONSERVAR_MESES);
     }
 
     /** How many closed solicitudes todas() lists (the pending ones are always all there). */

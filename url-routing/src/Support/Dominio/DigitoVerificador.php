@@ -34,7 +34,7 @@ final class DigitoVerificador
     /** Whether ids carry a check digit on this deployment (IDS_DIGITO_VERIFICADOR in .env; off by default). */
     public static function activo(): bool
     {
-        return Config::getBool('IDS_DIGITO_VERIFICADOR');
+        return Config::booleano('IDS_DIGITO_VERIFICADOR');
     }
 
     /** The digit that, written after $digitos, makes a valid id. @param numeric-string $digitos */

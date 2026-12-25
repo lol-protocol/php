@@ -47,7 +47,7 @@ trait ConListado
             return $redirigir;
         }
 
-        $tipo = ServiceLocator::getInstance()->getRouter()->typeForLength($digitos);
+        $tipo = ServiceLocator::getInstance()->enrutador()->typeForLength($digitos);
         if ($tipo === null || in_array($tipo, $noListables, true)) {
             return $this->handleBadRequest('Tipo de listado inválido');
         }
