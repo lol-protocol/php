@@ -68,8 +68,8 @@ Por eso está prohibido:
   bloqueado sin razón, avísanos con el formulario «Pedir el retiro de esta página» (`/r/{id}/`, motivo «Otro
   motivo»). **Hoy** esto aún no puede pasar: el sitio no tiene formularios para publicar.
 - **Las personas que podrían estar vivas se muestran como «Persona viva»**, sin
-  nombre, fechas ni lugar, y también quien sólo figura en colecciones privadas
-  («Persona privada»). Se presume viva a quien nació hace menos de 110 años y no
+  nombre, fechas ni lugar. Quien murió hace menos de 50 años y quien sólo figura
+  en colecciones privadas se muestran como «Persona privada», también sin datos. Se presume viva a quien nació hace menos de 110 años y no
   tiene defunción, o a quien la persona a cargo marca así. Es una deducción por
   fechas, no una certeza: si ves a una persona viva con su nombre, avísanos.
 - **Hoy:** el sitio de genealogía es de lectura, no tiene formularios de
