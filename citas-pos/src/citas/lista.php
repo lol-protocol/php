@@ -42,6 +42,28 @@ function erroresDeCitaEnLista(mixed $cita, int $indice, array $idiomas, array &$
 }
 
 /**
+ * Las citas de datos/dinamicos/citas.json, para quien las lee sin validarlas (el generador, el revisor, el segundo
+ * etiquetador): solo asegura que sean una lista de objetos con id, idioma y estado de texto, que es lo que esos
+ * scripts dan por hecho. Lo demás de cada ficha lo juzga bin/comprobar-citas.php.
+ *
+ * @return list<array<string, mixed>>
+ * @throws RuntimeException|JsonException si el archivo no se puede leer o no tiene esa forma
+ */
+function leerCitas(): array
+{
+    $citas = leerJson(DATOS_DINAMICOS . '/citas.json')['citas'] ?? null;
+    if (!is_array($citas) || !array_is_list($citas)) {
+        throw new RuntimeException('datos/dinamicos/citas.json: «citas» debe ser una lista de fichas.');
+    }
+    foreach ($citas as $indice => $cita) {
+        if (!is_array($cita) || !is_string($cita['id'] ?? null) || !is_string($cita['idioma'] ?? null) || !is_string($cita['estado'] ?? null)) {
+            throw new RuntimeException('datos/dinamicos/citas.json: la cita ' . ($indice + 1) . ' no es un objeto con id, idioma y estado de texto (bin/comprobar-citas.php dice qué falta).');
+        }
+    }
+    return $citas;
+}
+
+/**
  * @param array<string, mixed> $datos el contenido de citas.json
  * @param array<string, array<string, mixed>> $idiomas por código
  * @return array{list<string>, array<string, int>} los errores y cuántas citas hay por estado
@@ -51,7 +73,11 @@ function validarCitas(array $datos, array $idiomas): array
     $errores = [];
     $idsVistos = [];
     $porEstado = array_fill_keys(ESTADOS_DE_CITA, 0);
-    foreach ($datos['citas'] ?? [] as $indice => $cita) {
+    $lista = $datos['citas'] ?? null;
+    if (!is_array($lista) || !array_is_list($lista)) {
+        return [['«citas» debe ser una lista de fichas.'], $porEstado];
+    }
+    foreach ($lista as $indice => $cita) {
         array_push($errores, ...erroresDeCitaEnLista($cita, $indice, $idiomas, $idsVistos, $porEstado));
     }
     return [$errores, $porEstado];
