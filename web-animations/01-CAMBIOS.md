@@ -1,3 +1,30 @@
+# Cambios: reanudar continúa, tarjetas clicables y filtros anunciados
+
+## 🐛 Errores
+- **E y S** · «Reanudar» empezaba la secuencia de nuevo; ahora sigue donde quedó.
+- **Galería** · las tarjetas parecían clicables y no hacían nada; ahora abren su animación.
+- **Galería** · los filtros no decían cuál estaba activo a un lector de pantalla (`aria-pressed`).
+
+## 🧩 Modular y ♻️ repeticiones
+- La tarjeta sale a `gallery-card-template.js`.
+- La galería toma sus colores de `tokens.css` y las cifras de los filtros, del catálogo.
+
+# Cambios: más módulos, plantillas con las piezas comunes y una prueba inestable
+
+## 🐛 Errores
+- `adapts-to-viewer.mjs` fallaba con la máquina cargada: ahora espera a que terminen las animaciones.
+
+## 🧩 Módulos
+- `toggles.js` → `toggles.js` + `toggle-variants.js`.
+- `gallery-modal-template.js` sale de `gallery-modal.js`.
+
+## ♻️ Repeticiones
+- `BouncingBall` (B y la plantilla de física); las plantillas usan las mismas piezas que las animaciones.
+- Los engranajes usan `Patterns.toPath`, y las etiquetas de la tarjeta comparten una regla.
+
+## 🗄️ Obsoleto
+- Los campos `color` del catálogo y el `description` de cada grupo: nada los lee.
+
 # Cambios: bordes al cambiar de tamaño, búsqueda vacía y menos repetición
 
 ## 🐛 Errores

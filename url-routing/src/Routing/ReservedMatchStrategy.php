@@ -34,11 +34,7 @@ class ReservedMatchStrategy implements MatchStrategy
 
         if (isset($entry['ruta'])) {
             $resto = array_slice($segments, 1);
-            return count($resto) > $entry['ruta'] ? null : [
-                'controller' => $entry['controller'],
-                'method' => $entry['method'],
-                'params' => ['ruta' => $resto],
-            ];
+            return count($resto) > $entry['ruta'] ? null : $this->acierto($entry, null, $entry['method'], ['ruta' => $resto]);
         }
 
         if (count($segments) > 2) {

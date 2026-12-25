@@ -53,13 +53,8 @@
     }, null, 1);
   }
 
-  /**
-   * Lee una sesión exportada. Devuelve {ajustes, favoritos, listas, presets, canciones, avisos}
-   * con todo saneado (las canciones traen `bytes` si el archivo los incluía). Lanza un error
-   * claro si el texto no es una sesión de esta aplicación, es de una versión más nueva o pesa demasiado.
-   */
-  function importarSesion(textoJson, opciones) {
-    const o = opciones || {};
+  /** Abre el texto de una sesión y comprueba que es de esta aplicación y de una versión que se entiende. */
+  function abrirSesion(textoJson) {
     if (typeof textoJson !== 'string') throw new TypeError('Se esperaba el texto JSON de la sesión');
     if (textoJson.length > MAX.texto) throw new Error('El archivo es demasiado grande');
     let d;
@@ -70,51 +65,32 @@
     }
     if (!d || typeof d !== 'object' || d.formato !== FORMATO) throw new Error('El archivo no es una sesión de Música infinita');
     if (!(Number(d.version) >= 1) || Number(d.version) > VERSION_FORMATO) throw new Error('La sesión es de una versión más nueva de la aplicación');
-    const avisos = [];
-    const descartar = function (cuantos, que) {
-      if (cuantos) avisos.push(cuantos + ' ' + que + ' descartados por inválidos');
-    };
+    return d;
+  }
 
-    const favoritos = [];
+  /** Los elementos válidos de una lista, hasta `max`, sin repetir el id (se queda el primero). */
+  function validosUnicos(lista, max, validar) {
+    const out = [];
     const ids = new Set();
-    const lf = Array.isArray(d.favoritos) ? d.favoritos : [];
-    for (const f of lf.slice(0, MAX.favoritos)) {
-      const v = validarFavorito(f, o);
+    for (const x of (Array.isArray(lista) ? lista : []).slice(0, max)) {
+      const v = validar(x);
       if (v && !ids.has(v.id)) {
         ids.add(v.id);
-        favoritos.push(v);
+        out.push(v);
       }
     }
-    descartar(lf.length - favoritos.length, 'favoritos');
+    return out;
+  }
 
-    const listas = [];
-    const idl = new Set();
-    const ll = Array.isArray(d.listas) ? d.listas : [];
-    for (const l of ll.slice(0, MAX.listas)) {
-      const v = validarLista(l);
-      if (v && !idl.has(v.id)) {
-        idl.add(v.id);
-        listas.push(v);
-      }
-    }
-    descartar(ll.length - listas.length, 'listas');
-
-    const presets = [];
-    const lp = Array.isArray(d.presets) ? d.presets : [];
-    for (const p of lp.slice(0, 50)) {
-      const v = VP.validar(p);
-      if (v) presets.push(v);
-    }
-    descartar(lp.length - presets.length, 'ajustes de la MilkDrop');
-
+  /** Las canciones de la sesión; los MIDI propios traen sus bytes si caben (cada uno y todos juntos). */
+  function leerCanciones(lista) {
     const canciones = [];
-    const idc = new Set();
+    const ids = new Set();
     let total = 0;
     let sinBytes = 0;
-    const lc = Array.isArray(d.canciones) ? d.canciones : [];
-    for (const c of lc.slice(0, MAX.canciones)) {
-      if (!c || typeof c.id !== 'string' || !c.id || c.id.length > 300 || idc.has(c.id)) continue;
-      idc.add(c.id);
+    for (const c of (Array.isArray(lista) ? lista : []).slice(0, MAX.canciones)) {
+      if (!c || typeof c.id !== 'string' || !c.id || c.id.length > 300 || ids.has(c.id)) continue;
+      ids.add(c.id);
       const cancion = { id: c.id, nombre: limpiarTexto(c.nombre, 200, c.id), activo: c.activo !== false };
       if (typeof c.midi === 'string' && c.id.indexOf('propio:') === 0) {
         try {
@@ -130,7 +106,31 @@
       }
       canciones.push(cancion);
     }
-    descartar(Math.max(0, lc.length - canciones.length), 'canciones');
+    return { canciones: canciones, sinBytes: sinBytes };
+  }
+
+  /**
+   * Lee una sesión exportada. Devuelve {ajustes, favoritos, listas, presets, canciones, avisos}
+   * con todo saneado (las canciones traen `bytes` si el archivo los incluía). Lanza un error
+   * claro si el texto no es una sesión de esta aplicación, es de una versión más nueva o pesa demasiado.
+   */
+  function importarSesion(textoJson, opciones) {
+    const o = opciones || {};
+    const d = abrirSesion(textoJson);
+    const avisos = [];
+    const largo = function (lista) { return Array.isArray(lista) ? lista.length : 0; };
+    const descartar = function (cuantos, que) {
+      if (cuantos) avisos.push(cuantos + ' ' + que + ' descartados por inválidos');
+    };
+
+    const favoritos = validosUnicos(d.favoritos, MAX.favoritos, function (f) { return validarFavorito(f, o); });
+    descartar(largo(d.favoritos) - favoritos.length, 'favoritos');
+    const listas = validosUnicos(d.listas, MAX.listas, validarLista);
+    descartar(largo(d.listas) - listas.length, 'listas');
+    const presets = (Array.isArray(d.presets) ? d.presets : []).slice(0, 50).map(function (p) { return VP.validar(p); }).filter(Boolean);
+    descartar(largo(d.presets) - presets.length, 'ajustes de la MilkDrop');
+    const { canciones, sinBytes } = leerCanciones(d.canciones);
+    descartar(Math.max(0, largo(d.canciones) - canciones.length), 'canciones');
     if (sinBytes) avisos.push(sinBytes + ' MIDI no se pudieron leer o son demasiado grandes');
 
     return { ajustes: sanearAjustesApp(d.ajustes, o), favoritos: favoritos, listas: listas, presets: presets, canciones: canciones, avisos: avisos, incluyeMidi: d.incluyeMidi === true };

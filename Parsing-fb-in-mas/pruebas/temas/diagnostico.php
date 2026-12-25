@@ -6,6 +6,16 @@ use ParsingFbInMas\Diagnostico;
 
 /** Diagnóstico para validar contra páginas reales, sin mostrar datos de nadie. */
 return [
+    'diagnóstico: el dominio solo se conserva si es el de una red conocida' => static function (): void {
+        $url = static fn (string $u): ?string => Diagnostico::informe('<html><head><link rel="canonical" href="' . $u . '"></head><body><script type="application/ld+json">{"@type":"Person","name":"Ana Ejemplo"}</script></body></html>')['url'];
+        igual('diagnóstico: una página personal sale con el dominio enmascarado', 'https://xxx-xxxxxxx.xxx/xxxxx', $url('https://ana-ejemplo.com/sobre'));
+        igual('diagnóstico: un subdominio de un servicio de páginas también', 'https://xxx.xxxxxx.xx/', $url('https://ana.github.io/'));
+        igual('diagnóstico: el usuario y la clave de la dirección no salen', 'https://xxxxxxx:xxxxx@xxx-xxxxxxx.xxx/x', $url('https://usuario:clave@ana-ejemplo.com/x'));
+        igual('diagnóstico: un dominio que solo empieza como una red no cuenta', 'https://xxxxxxxx.xxx.xxx-xxxxxxx.xxx/x', $url('https://facebook.com.ana-ejemplo.com/x'));
+        igual('diagnóstico: una red conocida conserva su dominio y www', 'https://www.linkedin.com/xx/xxx', $url('https://www.linkedin.com/in/ana'));
+        igual('diagnóstico: de un subdominio de una red se enmascara el subdominio', 'https://xx-xx.facebook.com/xxx', $url('https://es-la.facebook.com/ana'));
+    },
+
     'informe y esqueleto' => static function (): void {
         $inf = Diagnostico::informe(muestra('facebook'));
         igual('diagnóstico: qué analizador y qué campos', ['facebook', true, true, false], [$inf['analizador'], $inf['campos']['nombre'], $inf['campos']['descripcion'], $inf['campos']['titular']]);

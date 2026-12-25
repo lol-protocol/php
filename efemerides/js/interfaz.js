@@ -3,6 +3,7 @@
   'use strict';
   var P = window.EfemeridesPagina;
   var CIELO = window.EfemeridesInterfazCielo;
+  var TABLA = window.EfemeridesInterfazTabla;
   var NOMBRES = window.EfemeridesInterfazNombres;
 
   function $(id) { return document.getElementById(id); }
@@ -41,56 +42,12 @@
     $('estilo-antiguo-etiqueta').hidden = !disponible;
   }
 
-  function celda(tipo, texto, clase) {
-    var td = document.createElement(tipo);
-    if (tipo === 'th') td.scope = 'row';
-    if (clase) td.className = clase;
-    td.textContent = texto;
-    return td;
-  }
-
-  /** El nombre del astro, con el enlace a su ficha en 3D. Se abre en otra pestaña para no perder la fecha escrita. */
-  function celdaDelAstro(f) {
-    var th = celda('th', '');
-    var a = document.createElement('a');
-    a.href = f.enlace;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = f.astro;
-    a.dataset.id = f.id;
-    a.dataset.espanol = f.astro;
-    th.appendChild(a);
-    th.appendChild(celda('bdi', '')); // el nombre en español, si se elige otro idioma (js/interfaz/nombres.js)
-    if (f.movimiento) {
-      th.appendChild(document.createTextNode(' '));
-      th.appendChild(celda('span', f.movimiento, 'movimiento'));
-    }
-    return th;
-  }
-
   function mostrar() {
     $('error').hidden = true;
     var r = P.calcular(valores());
     $('titulo').textContent = r.titulo;
     $('equivalente').textContent = r.equivalente;
-    var cuerpos = $('cuerpos');
-    cuerpos.textContent = '';
-    r.filas.forEach(function (f) {
-      var fila = document.createElement('tr');
-      fila.appendChild(celdaDelAstro(f));
-      var signo = celda('td', f.signos);
-      if (f.aviso) {
-        var aviso = document.createElement('span');
-        aviso.className = 'cuspide';
-        aviso.textContent = '⚠ ' + f.aviso;
-        signo.appendChild(document.createElement('br'));
-        signo.appendChild(aviso);
-      }
-      fila.appendChild(signo);
-      fila.appendChild(celda('td', f.grado, 'num'));
-      fila.appendChild(celda('td', f.longitud, 'num'));
-      cuerpos.appendChild(fila);
-    });
+    TABLA.pintar($('cuerpos'), r.filas);
     NOMBRES.nombrar();
     $('luna').textContent = r.luna;
     $('sol').textContent = r.sol;

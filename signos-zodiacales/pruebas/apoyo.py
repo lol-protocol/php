@@ -2,6 +2,7 @@
 import copy  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
 import csv  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
 import datetime  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
+import functools
 import io  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
 import json  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
 import pathlib  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
@@ -35,6 +36,17 @@ NO_LATINO = r"[Ͱ-ϿЀ-ӿ֐-׿؀-ۿऀ-৿฀-๿぀-ヿ一-鿿가-힯]"
 def cargar_datos():
     with generar.DATOS.open(encoding="utf-8") as f:
         return json.load(f)
+
+
+@functools.lru_cache(maxsize=1)
+def esperados():
+    """{ruta: texto} de lo generado, calculado una sola vez para todas las pruebas: no lo modifiques."""
+    return generar.esperados(cargar_datos())
+
+
+def datos_de_la_galeria(html):
+    """El objeto DATOS que lleva dentro galeria.html."""
+    return json.loads(re.search(r"const DATOS = (.*);\n", html).group(1).replace("<\\/", "</"))
 
 
 textos_de = generar.textos_de  # la lista de textos traducidos vive en el generador: la usan las pruebas y revision/

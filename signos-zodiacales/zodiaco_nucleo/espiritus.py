@@ -16,6 +16,9 @@ from .validacion import _exigir_entero, _exigir_uno_de
 CHOROS = ("serafines", "querubines", "tronos", "dominaciones", "virtudes", "potestades", "principados",
           "arcangeles", "angeles")
 TIPOS_DE_ESPIRITU = ("angel", "demonio")
+
+# La lista de espiritus.json donde está cada tipo.
+_LISTAS = {"angel": "angeles", "demonio": "demonios"}
 RANGOS = ("rey", "duque", "principe", "marques", "conde", "presidente", "caballero")
 
 
@@ -31,6 +34,11 @@ def tramos_de_espiritus(id_signo, anio=None, datos=None):
         _exigir_entero("anio", anio)
     datos = datos or cargar_datos()
     return _tramos_del_signo(_signo_occidental_por_id(id_signo, datos), "tropical", _largos_de_tramos)
+
+
+def _coro_de(numero):
+    """El coro del ángel de un número (1 a 72): van de ocho en ocho."""
+    return CHOROS[(numero - 1) // 8]
 
 
 def _espiritu_de_fecha(fecha, datos):
@@ -51,7 +59,7 @@ def angel_de_fecha(fecha, datos=None):
     datos = datos or cargar_datos()
     numero, signo, tramo = _espiritu_de_fecha(fecha, datos)
     return _copia({"angel": cargar_espiritus()["angeles"][numero - 1], "signo": signo,
-                   "coro": CHOROS[(numero - 1) // 8], "tramo": tramo})
+                   "coro": _coro_de(numero), "tramo": tramo})
 
 
 def demonio_de_fecha(fecha, datos=None):
@@ -87,8 +95,8 @@ def espiritu_por_nombre(nombre):
     clave = clave_de_nombre(nombre)
     if clave:
         datos = cargar_espiritus()
-        for tipo, lista in (("angel", datos["angeles"]), ("demonio", datos["demonios"])):
-            for entrada in lista:
+        for tipo, lista in _LISTAS.items():
+            for entrada in datos[lista]:
                 if clave in (clave_de_nombre(n) for n in _nombres_de(entrada)):
                     return _copia({"tipo": tipo, "entrada": entrada})
     return None
@@ -105,4 +113,4 @@ def cualidades_de(tipo, numero, idioma):
     if not 1 <= numero <= 72:
         raise ValueError(f"numero debe estar entre 1 y 72, no {numero}")
     esp = cargar_espiritus()
-    return _frase_de(esp["angeles" if tipo == "angel" else "demonios"], "numero", numero, idioma, [esp["cualidades"]], esp["terminos"], tipo)
+    return _frase_de(esp[_LISTAS[tipo]], "numero", numero, idioma, [esp["cualidades"]], esp["terminos"], tipo)

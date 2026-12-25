@@ -14,7 +14,13 @@ use App\Repositories\Pagos\PagoRepository;
  */
 abstract class AltasTestCase extends HttpTestCase
 {
+    use BorradoDeAltas;
+    use FormulariosDeAlta;
+
     protected const CLIENTE = 1;
+    protected const BOLETA_NUEVA = 'page=boleta-nueva';
+    protected const PAGO_NUEVO = 'page=pago-nuevo&cliente_id=' . self::CLIENTE;
+    protected const CLIENTE_NUEVO = 'page=cliente-nuevo';
 
     /** Una boleta de prueba del cliente 1, commiteada, que se borra (con todo lo que se le cuelgue) al final. */
     protected function boletaDePrueba(): int
@@ -66,33 +72,19 @@ abstract class AltasTestCase extends HttpTestCase
         return (float) $boleta['monto'];
     }
 
-    protected static function borrarBoletaConTodo(int $id): void
+    protected static function pagosDe(int $boletaId): int
     {
-        $db = Database::connection();
-        foreach ([
-            "DELETE FROM auditoria WHERE entidad = 'pago' AND entidad_id IN (SELECT id FROM pagos WHERE boleta_id = :id)",
-            "DELETE FROM auditoria WHERE entidad = 'nota_credito' AND entidad_id IN (SELECT id FROM notas_credito WHERE boleta_id = :id)",
-            "DELETE FROM auditoria WHERE entidad = 'boleta' AND entidad_id = :id",
-            'DELETE FROM notas_credito WHERE boleta_id = :id',
-            'DELETE FROM pagos WHERE boleta_id = :id',
-            'DELETE FROM boletas WHERE id = :id',
-        ] as $sql) {
-            $db->prepare($sql)->execute([':id' => $id]);
-        }
+        return self::contar('SELECT COUNT(*) FROM pagos WHERE boleta_id = :id', [':id' => $boletaId]);
     }
 
-    protected static function borrarEntidad(string $tabla, string $entidad, int $id): void
+    protected static function boletasCon(string $concepto): int
     {
-        $db = Database::connection();
-        $db->prepare('DELETE FROM auditoria WHERE entidad = :entidad AND entidad_id = :id')->execute([':entidad' => $entidad, ':id' => $id]);
-        $db->prepare("DELETE FROM {$tabla} WHERE id = :id")->execute([':id' => $id]);
+        return self::contar('SELECT COUNT(*) FROM boletas WHERE concepto = :c', [':c' => $concepto]);
     }
 
-    protected function olvidarToken(string $token): void
+    protected static function clientesCon(string $email): int
     {
-        $this->alTerminar(static fn () => Database::connection()
-            ->prepare('DELETE FROM envios_formulario WHERE token = :token')
-            ->execute([':token' => $token]));
+        return self::contar('SELECT COUNT(*) FROM clientes WHERE email = :e', [':e' => $email]);
     }
 
     protected static function contar(string $sql, array $parametros): int

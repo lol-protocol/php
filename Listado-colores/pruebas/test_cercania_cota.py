@@ -1,4 +1,6 @@
-"""La cota que evita calcular casi todas las distancias al buscar el color CSS más cercano."""
+"""Las cotas que evitan calcular casi todas las distancias al buscar el color CSS más cercano."""
+import math
+import random
 from .apoyo import *  # noqa: F401,F403
 
 
@@ -25,6 +27,22 @@ class CercaniaConCota(unittest.TestCase):
             s_l = 1 + 0.015 * (l_media - 50) ** 2 / (20 + (l_media - 50) ** 2) ** 0.5
             self.assertLess(s_l, cercania.COTA_SL, l_media)
 
+    def test_las_cotas_nunca_superan_la_distancia(self):
+        # Parejas de toda la gama sRGB y otras casi iguales, que es donde la cota queda más justa.
+        azar = random.Random(2000)
+        def lab_al_azar():
+            return colorimetria.hex_a_lab(f"#{azar.randrange(1 << 24):06X}")
+        for n in range(20000):
+            uno = lab_al_azar()
+            otro = lab_al_azar() if n % 2 else tuple(v + azar.gauss(0, 4) for v in uno)
+            (l1, a1, b1), (l2, a2, b2) = uno, otro
+            if not 0 <= l2 <= 100:
+                continue
+            rotacion = cercania.COTA_SIN_ROTACION if b1 >= 0 and b2 >= 0 else cercania.COTA_ROTACION
+            s_c = 1 + cercania.COTA_SC * (math.hypot(a1, b1) + math.hypot(a2, b2))
+            cota = ((l1 - l2) / cercania.COTA_SL) ** 2 + rotacion * ((a1 - a2) ** 2 + (b1 - b2) ** 2) / s_c ** 2
+            self.assertLessEqual(math.sqrt(cota), colorimetria.ciede2000(uno, otro) + 1e-9, (uno, otro))
+
     def test_da_lo_mismo_que_calcular_las_148_en_una_muestra_con_extremos(self):
         completa = REAL["completa"][::97]  # unos 330 nombres repartidos
         completa += [{"nombre_ingles": "negro", "hex": "#000000", "curada": ""}, {"nombre_ingles": "blanco", "hex": "#FFFFFF", "curada": ""},
@@ -39,7 +57,7 @@ class CercaniaConCota(unittest.TestCase):
         with mock.patch.object(colorimetria, "ciede2000", lambda a, b: llamadas.append(1) or original(a, b)):
             gt.calcular_cercanias(muestra, REAL["anotada"])
         por_nombre = len(llamadas) / len(muestra)
-        self.assertLess(por_nombre, 148 / 2, f"{por_nombre:.0f} distancias por nombre: la poda no está funcionando")
+        self.assertLess(por_nombre, 148 / 5, f"{por_nombre:.0f} distancias por nombre: la poda no está funcionando")
         self.assertGreaterEqual(por_nombre, 1)
 
     def test_con_empate_gana_el_primero_por_nombre(self):

@@ -1,8 +1,7 @@
 // Utilidades Compartidas
 // GENERADO por bin/build-common.js a partir de src/helpers/common/*.js — no editar a mano.
 
-// Alternadores de pausa/reanudación: AnimationToggle y sus tres variantes (secuencias repetidas, emisores de
-// partículas, ciclos de AnimationManager). Todas comparten el mismo botón y el mismo estado isAnimating; lo que
+// Alternadores de pausa/reanudación: AnimationToggle, la base. Sus tres variantes (toggle-variants.js) comparten el mismo botón y el mismo estado isAnimating; lo que
 // cambia es qué más hay que detener o arrancar además del CSS.
 
 class AnimationToggle {
@@ -22,7 +21,11 @@ class AnimationToggle {
     // No usa pause(): congelaría las entradas en su primer cuadro, y las que empiezan invisibles no se verían.
     _startStill() {
         this.isAnimating = false;
-        if (this.button) this.button.textContent = 'Reanudar';
+        this._setLabel('Reanudar');
+    }
+
+    _setLabel(text) {
+        if (this.button) this.button.textContent = text;
     }
 
     toggle() {
@@ -40,7 +43,7 @@ class AnimationToggle {
         // El selector no alcanza a ::before/::after ni a los elementos creados después: los congela esta clase.
         document.body.classList.add('animations-paused');
         this.isAnimating = false;
-        if (this.button) this.button.textContent = 'Reanudar';
+        this._setLabel('Reanudar');
     }
 
     resume() {
@@ -50,9 +53,11 @@ class AnimationToggle {
         document.body.classList.remove('animations-paused');
         document.documentElement.classList.add('motion-requested');
         this.isAnimating = true;
-        if (this.button) this.button.textContent = 'Pausar/Reanudar';
+        this._setLabel('Pausar/Reanudar');
     }
 }
+
+// Variantes de AnimationToggle: secuencias repetidas, emisores de partículas y ciclos de AnimationManager.
 
 // Sequence-based toggle for repeated callbacks
 class SequenceToggle extends AnimationToggle {
@@ -61,18 +66,29 @@ class SequenceToggle extends AnimationToggle {
         this.callback = callback;
         this.delay = delay;
         this.timeoutId = null;
+        this.startedAt = 0;
+        this.remaining = null; // lo que faltaba para el siguiente ciclo al pausar
     }
 
     // toggle() es el de AnimationToggle: llama a pause() o a resume() de esta clase, que ya detienen o
     // reanudan la secuencia. Antes también la reanudaba aquí, y el callback corría dos veces.
     pause() {
         super.pause();
+        if (this.timeoutId) this.remaining = Math.max(0, this.delay - (performance.now() - this.startedAt));
         this._clearTimeout();
     }
 
+    // Continúa el ciclo donde quedó (antes lo empezaba de nuevo). Sin ciclo a medias, arranca uno.
     resume() {
         super.resume();
-        this.scheduleNext();
+        if (this.remaining === null) this.scheduleNext();
+        else this._schedule(this.remaining);
+    }
+
+    _schedule(ms) {
+        this.remaining = null;
+        this.startedAt = performance.now() - (this.delay - ms);
+        this.timeoutId = setTimeout(() => this.scheduleNext(), ms);
     }
 
     _clearTimeout() {
@@ -84,10 +100,9 @@ class SequenceToggle extends AnimationToggle {
 
     scheduleNext() {
         this._clearTimeout();
+        this.remaining = null;
         this.callback();
-        if (this.isAnimating) {
-            this.timeoutId = setTimeout(() => this.scheduleNext(), this.delay);
-        }
+        if (this.isAnimating) this._schedule(this.delay);
     }
 }
 
@@ -312,6 +327,23 @@ class PhysicsObject {
     render() {
         this.element.style.left = (this.x - this.radius) + 'px';
         this.element.style.top = (this.y - this.radius) + 'px';
+    }
+}
+
+// Bola que rebota sin perder velocidad dentro de sus bordes, con posición y velocidad al azar (B y la plantilla).
+class BouncingBall extends PhysicsObject {
+    constructor(element, bounds, radius) {
+        super(element, {
+            x: Math.random() * (bounds.width - radius * 2) + radius,
+            y: Math.random() * (bounds.height - radius * 2) + radius,
+            vx: (Math.random() - 0.5) * 4,
+            vy: (Math.random() - 0.5) * 4,
+            radius,
+            bounceCoeff: 1,
+            bounceMode: 'reflect',
+            bounds
+        });
+        this.render();
     }
 }
 
@@ -557,12 +589,10 @@ const Gears = {
         const radius = teeth * toothSize / 2;
         const toothAngle = 2 * Math.PI / teeth;
         const corners = [[-0.3, -1.1], [-0.11, 0.8], [0.11, 0.8], [0.3, -1.1]]; // [ángulo, altura] de un diente
-        const points = Array.from({ length: teeth }, (_, tooth) => corners.map(([angle, height]) => {
-            const { x, y } = Effects.polarToCartesian(radius + height * toothSize, (tooth + angle) * toothAngle);
-            return `${x.toFixed(2)},${y.toFixed(2)}`;
-        })).flat();
+        const points = Array.from({ length: teeth }, (_, tooth) => corners.map(([angle, height]) =>
+            Effects.polarToCartesian(radius + height * toothSize, (tooth + angle) * toothAngle))).flat();
         const hole = radius * 0.3;
-        return `M${points.join('L')}Z M${hole},0 A${hole},${hole} 0 1 0 ${-hole},0 A${hole},${hole} 0 1 0 ${hole},0Z`;
+        return `${Patterns.toPath(points)}Z M${hole},0 A${hole},${hole} 0 1 0 ${-hole},0 A${hole},${hole} 0 1 0 ${hole},0Z`;
     },
 
     // gears: [{ teeth, angle }]. La primera se centra en start; angle dice hacia dónde queda cada una de la anterior.

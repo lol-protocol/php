@@ -6,8 +6,9 @@
 //   node bin/generar.js --listar atuendos|regiones|prendas|tintes
 
 import { readFileSync, writeFileSync } from 'node:fs';
-import { generarFamilia, generarHoja, renderizar, generarPersona, generarPersonaConRopaNueva, PEINADOS, BARBAS, TOCADOS, ATUENDOS, PRENDAS, TINTES, REGIONES, ETNIAS, listarCatalogo, distribucionColor, catalogoColores, textoDeAnio } from '../src/index.js';
+import { generarFamilia, generarHoja, renderizar, generarPersona, generarPersonaConRopaNueva } from '../src/index.js';
 import { ejecutar, leerArgumentos } from './argumentos.js';
+import { lineasDeAvisos, listar, mostrarColores } from './listados.js';
 
 const AYUDA = `Uso: node bin/generar.js [opciones]
   --semilla N        misma semilla, misma persona (por defecto 1)
@@ -25,7 +26,7 @@ const AYUDA = `Uso: node bin/generar.js [opciones]
   --vista frente|espalda   de espalda la figura sale reflejada, sin rostro ni barba y sin lo que solo se ve por delante (botones, collares, delantales…)
   --familia          árbol de ascendencia en un SVG: --generaciones 1 a 4, --linaje archivo.json ({ etnia, padre: {...}, madre: {...} }), y --etnia --anio --edad --sexo --semilla de la persona
   --hoja             hoja de contacto: varias siluetas en un SVG, cada una con su semilla (--semilla:1, --semilla:2…): --cantidad 1 a 60 (12 por defecto), --columnas 1 a 12, --agrupar region|epoca (un rótulo por grupo), y --region --anio --sexo --etnia… para todas
-  --compacto         SVG unos 7 % más liviano (coordenadas con 1 decimal)
+  --compacto         SVG un 8 % más liviano (coordenadas con 1 decimal)
   --detalle minimo|medio|alto  --rasgos  --fondo '#efe9dd'
   --vestir ID,ID,…   viste prenda por prenda (--listar prendas); los colores salen del catálogo de cada una
   --peinado ID --barba ID --tocado ID   cabeza a mano (--listar peinados|barbas|tocados)
@@ -42,48 +43,6 @@ const OPCIONES = {
 };
 /** Opciones que solo sirven con otra: sin ella se ignorarían. */
 const SOLO_CON = { agrupar: ['hoja'], cantidad: ['hoja'], columnas: ['hoja'], generaciones: ['familia'], linaje: ['familia'], esquema: ['nueva', 'estilo'] };
-
-const LISTAS = {
-  atuendos: () => ATUENDOS.map((a) => `${a.id}\t${a.sexo}\t${a.region}\t${a.epoca.join('..')}\t${a.confianza}\t${a.nombre}`),
-  etnias: () => ETNIAS.map((e) => `${e.id}\t${e.confianza}\t${e.grupo}\t${e.nombre}`),
-  auditoria: () => [...ETNIAS.filter((e) => e.confianza === 'baja').map((e) => `etnia\t${e.id}\t${e.nombre}\t${e.nota}`), ...ATUENDOS.filter((a) => a.confianza === 'baja').map((a) => `atuendo\t${a.id}\t${a.nombre}\t${a.nota}`)],
-  fuentes: () => [...ETNIAS.map((e) => ['etnia', e]), ...ATUENDOS.map((a) => ['atuendo', a])].map(([t, x]) => `${t}\t${x.id}\t${x.confianza}\t${x.fuente || '(sin fuente)'}`),
-  regiones: () => Object.entries(REGIONES).map(([k, v]) => `${k}\t${v}`),
-  prendas: () => PRENDAS.map((p) => `${p.id}\t${p.ranura}\t${p.nombre}`),
-  tintes: () => TINTES.map((t) => `${t.id}\t${t.hex}\t${t.nombre}`),
-  peinados: () => Object.keys(PEINADOS),
-  barbas: () => Object.keys(BARBAS),
-  tocados: () => Object.keys(TOCADOS),
-  colores: () => PRENDAS.map((p) => `${p.id}\t${distribucionColor(p.id, 'principal').slice(0, 3).map((x) => `${x.nombre} ${x.pct.toFixed(0)}%`).join(', ')}`),
-  resumen: () => Object.entries(listarCatalogo()).map(([k, v]) => `${k}\t${v}`),
-};
-
-/** `--listar`: imprime una de las listas del catálogo. */
-function listar(cual) {
-  if (!Object.hasOwn(LISTAS, cual)) throw new Error(`Nada que listar con el nombre ${JSON.stringify(cual)}. Listas: ${Object.keys(LISTAS).join(', ')}.`);
-  console.log(LISTAS[cual]().join('\n'));
-}
-
-/** `--colores`: los colores de una prenda, con su probabilidad. */
-function mostrarColores(prendaId, anio) {
-  const prenda = PRENDAS.find((p) => p.id === prendaId);
-  if (!prenda) throw new Error(`Prenda desconocida: ${prendaId}. Usa --listar prendas.`);
-  console.log(`${prenda.nombre} (${prenda.id})${anio === undefined ? '' : ` en el año ${textoDeAnio(anio)}`}`);
-  for (const [rol, lista] of Object.entries(catalogoColores(prendaId, { anio }))) {
-    console.log(`\n  ${rol}:`);
-    for (const x of lista) console.log(`    ${String(x.pct.toFixed(1)).padStart(5)} %  ${x.hex}  ${x.nombre}  [${x.origen}]`);
-  }
-}
-
-/** Lo que muestra `--avisos`: estimaciones, avisos y de qué color salió cada prenda. */
-function lineasDeAvisos(p) {
-  const color = (rol, x) => `${rol} ${x.nombre}${x.pct == null ? '' : ` (${x.pct} %)`}`;
-  return [
-    ...(p.estimaciones ?? []),
-    ...(p.avisos ?? []).map((a) => `Aviso: ${a}`),
-    ...(p.coloresPrendas ?? []).map((c) => `Color de ${c.nombre}: ${Object.entries(c.roles).map(([rol, x]) => color(rol, x)).join(', ')}`),
-  ];
-}
 
 /** `--linaje`: el objeto de un archivo JSON. */
 function leerLinaje(ruta) {
@@ -132,7 +91,7 @@ ejecutar(() => {
   for (const [n, otras] of Object.entries(SOLO_CON)) if (flag(n) && !otras.some(flag)) throw new Error(`--${n} solo sirve con ${otras.map((o) => `--${o}`).join(' o ')}.`);
   if (flag('hoja') && flag('familia')) throw new Error('--hoja y --familia no van juntas: elige una.');
   const lamina = ['hoja', 'familia'].find(flag);
-  for (const n of ['nueva', 'estilo', 'avisos']) if (lamina && flag(n)) throw new Error(`--${n} no funciona con --${lamina}.`);
+  if (lamina && flag('avisos')) throw new Error(`--avisos no funciona con --${lamina}.`);
 
   /** Escribe el SVG en el archivo de `-o`, o lo imprime si no se dio. */
   const escribir = (svg, extra = '') => {

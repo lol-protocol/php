@@ -4,6 +4,8 @@
 import { PRENDAS_POR_ID } from '../../datos/catalogo/prendas/index.js';
 import { coloresDePrenda, distinguirCapas, enlazarConjuntos, variarParams } from './colores-de-prenda.js';
 import { paletaDeAtuendo } from './paleta.js';
+import { listaDeVestir } from './validacion.js';
+import { propio } from '../nucleo/tablas.js';
 
 /** Devuelve { prendas, ids, vestirReal, pal, nombresPaleta, anioRopa, avisos }. `anio` es el año pedido y `epoca` la habitual de la etnia (pueden faltar). */
 export function armarVestuario(opc, atuendo, azar, { anio, epoca }) {
@@ -20,11 +22,11 @@ export function armarVestuario(opc, atuendo, azar, { anio, epoca }) {
   const variacion = opc.variacion ?? 0.5;
   // `vestir`: prendas elegidas una por una (lista de ids o { ranura: id }); los colores salen del catálogo de cada prenda.
   let ids = atuendo.prendas.slice();
-  const vestir = opc.vestir ? (Array.isArray(opc.vestir) ? opc.vestir : Object.values(opc.vestir)).filter(Boolean) : null;
+  const vestir = opc.vestir ? listaDeVestir(opc.vestir).filter(Boolean) : null;
   if (vestir && !vestir.length) avisos.push('Sin prendas elegidas: se usó el atuendo.');
   if (vestir && vestir.length) {
     ids = vestir.slice();
-    for (const id of ids) if (!PRENDAS_POR_ID[id]) throw new Error(`Prenda desconocida: ${id}`);
+    for (const id of ids) if (!propio(PRENDAS_POR_ID, id)) throw new Error(`Prenda desconocida: ${id}`);
     const porRanura = {};
     for (const id of ids) { const r = PRENDAS_POR_ID[id].ranura; (porRanura[r] ||= []).push(id); }
     for (const [r, l] of Object.entries(porRanura)) if (l.length > 1 && !['accesorio', 'cuello'].includes(r)) avisos.push(`Hay ${l.length} prendas en la ranura «${r}» (${l.join(', ')}): se dibujan superpuestas.`);
@@ -36,7 +38,7 @@ export function armarVestuario(opc, atuendo, azar, { anio, epoca }) {
   const preferidos = Object.values(atuendo.paleta).flat();
   const ctxColor = { azar: az.hijo('colores'), anio: opc.anio ?? anioPaleta, usarPerfiles, idsPaleta, preferidos, libre: vestirReal && !opc.paleta && opc.colores !== 'atuendo' };
   const prendas = opc.prendas ?? ids.map((id) => {
-    const pr = PRENDAS_POR_ID[id];
+    const pr = propio(PRENDAS_POR_ID, id);
     if (!pr) throw new Error(`Prenda desconocida en ${atuendo.id}: ${id}`);
     const { k, info } = coloresDePrenda(pr, pal, ctxColor);
     return { id, nombre: pr.nombre, ranura: pr.ranura, plantilla: pr.plantilla, params: variarParams(pr.params, az, variacion), colores: k, colorInfo: info };

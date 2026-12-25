@@ -14,6 +14,8 @@ class GalleryController {
     }
 
     init() {
+        this.showCounts();
+        this.updateActiveButton(document.querySelector('.filter-btn.active'));
         this.setupEventListeners();
         this.render();
     }
@@ -46,8 +48,20 @@ class GalleryController {
         });
     }
 
+    // Las cifras de los botones salen del catálogo, no escritas a mano en el HTML.
+    showCounts() {
+        document.querySelectorAll('[data-filter]').forEach(button => {
+            const { filter } = button.dataset;
+            const count = filter === 'all' ? getAllAnimations().length : animationsData[filter].animations.length;
+            button.textContent = `${button.dataset.label} (${count})`;
+        });
+    }
+
     updateActiveButton(target) {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === target));
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.classList.toggle('active', button === target);
+            button.setAttribute('aria-pressed', String(button === target));
+        });
     }
 
     // Sin mayúsculas ni tildes: «brujula» encuentra «Brújula».
@@ -61,30 +75,6 @@ class GalleryController {
         return matchesSearch && matchesCategory;
     }
 
-    createCard(anim) {
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.dataset.animId = anim.id;
-        const techniques = anim.techniques.map(t => `<span class="technique-chip">${t}</span>`).join('');
-
-        card.innerHTML = `
-            <div class="card-header"><div class="card-letter">${anim.id.toUpperCase()}</div></div>
-            <div class="card-meta">
-                <span class="category-tag">${anim.category}</span>
-                <span class="difficulty-tag">${anim.difficulty}</span>
-            </div>
-            <div class="card-title">${anim.title}</div>
-            <div class="card-desc">${anim.description}</div>
-            <div class="techniques">${techniques}</div>
-            <div class="card-actions">
-                <a href="animacion-${anim.id}.html" class="action-btn card-link">Abrir →</a>
-                <button class="action-btn copy-code-btn" title="Copiar código HTML" aria-label="Copiar código de ${anim.title}">📋</button>
-                <button class="action-btn view-details-btn" title="Ver detalles" aria-label="Ver detalles de ${anim.title}">ℹ️</button>
-            </div>
-        `;
-        return card;
-    }
-
     renderGroup(groupId) {
         const grid = this.gridEls[groupId];
         grid.innerHTML = '';
@@ -96,7 +86,7 @@ class GalleryController {
 
         const cards = animationsData[groupId].animations
             .filter(anim => this.matchesFilters(anim))
-            .map(anim => this.createCard(anim));
+            .map(createCard);
 
         cards.forEach(card => grid.appendChild(card));
         this.sectionEls[groupId].style.display = cards.length > 0 ? 'block' : 'none';

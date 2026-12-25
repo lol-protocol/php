@@ -17,6 +17,7 @@ Qué se hace con cada forma:
   marcas son parte de la letra (la dakuten del japonés, la «й» del ruso y del ucraniano, las vocales del tailandés,
   el hindi y el bengalí), y quitarlas daría otra palabra.
 """
+import functools
 import re
 import unicodedata
 
@@ -32,6 +33,7 @@ _SEPARADORES = re.compile(r"[\s\u2010-\u2015\u2212\-_]+")
 _PLEGADO_LATINO = str.maketrans({"ł": "l", "đ": "d", "ı": "i", "ø": "o", "æ": "ae", "œ": "oe"})
 
 
+@functools.cache  # los informes y los exportes normalizan varias veces las mismas formas
 def normalizar(forma, idioma):
     """La forma normalizada de `forma`, escrita en el idioma de código `idioma` (ver el módulo)."""
     texto = unicodedata.normalize("NFKC", unicodedata.normalize("NFKC", forma).casefold())

@@ -8,6 +8,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use InvalidArgumentException;
+use RuntimeException;
 
 /** El animal y el año del calendario chino, y su nombre en cada idioma. Uso interno: la API es Zodiaco. */
 final class Chino
@@ -81,7 +82,8 @@ final class Chino
         ]);
         if (!empty($regla['elision'])) {
             // «Rat de Eau» → «Rat d'Eau», «Topo di Acqua» → «Topo d'Acqua».
-            $nombre = preg_replace('/\b(?:de|di) (?=[AEIOUÉÈÊaeiouéèê])/u', "d'", $nombre);
+            $nombre = preg_replace('/\b(?:de|di) (?=[AEIOUÉÈÊaeiouéèê])/u', "d'", $nombre)
+                ?? throw new RuntimeException("no puedo aplicar la elisión a «{$nombre}»: " . preg_last_error_msg());
         }
         return $nombre;
     }

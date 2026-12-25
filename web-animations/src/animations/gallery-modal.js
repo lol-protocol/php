@@ -10,11 +10,6 @@ class GalleryModal {
     COPY_IFRAME_BTN: '.copy-iframe-btn',
   };
 
-  static DIFFICULTY_COLORS = {
-    'Fácil': '#2e7d32',
-    'Medio': '#b45309',
-    'Alto': '#c62828',
-  };
   static FEEDBACK_MS = 2000;
 
   constructor() {
@@ -104,43 +99,13 @@ class GalleryModal {
     }, GalleryModal.FEEDBACK_MS);
   }
 
-  createSection(title, content) {
-    return `<div class="modal-section"><h3>${title}</h3>${content}</div>`;
-  }
-
-  buildModalHtml(data, animId) {
-    const htmlPath = `src/animations/animacion-${animId}.html`;
-    const diffColor = GalleryModal.DIFFICULTY_COLORS[data.difficulty];
-    const iframeCode = this.getIframeCode(animId).replaceAll('<', '&lt;');
-
-    return `
-      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-header">
-          <h2 id="modal-title">${data.title}</h2>
-          <button type="button" class="modal-close" aria-label="Cerrar">&times;</button>
-        </div>
-        <div class="modal-body">
-          ${this.createSection('📝 Descripción', `<p>${data.description}</p>`)}
-          <div class="modal-grid">
-            ${this.createSection('📊 Dificultad', `<div class="difficulty-badge" style="background:${diffColor}">${data.difficulty}</div>`)}
-            ${this.createSection('🏷️ Categoría', `<div class="category-badge">${data.category}</div>`)}
-          </div>
-          ${this.createSection('⚙️ Técnicas Utilizadas', `<div class="techniques-list">${data.techniques.map(t => `<span class="technique-tag">${t}</span>`).join('')}</div>`)}
-          ${this.createSection('📋 Archivo HTML', `<code class="code-block">${htmlPath}</code>`)}
-          ${this.createSection('💻 Código de Inicio Rápido', `<textarea class="code-block code-textarea" readonly>${iframeCode}</textarea><button type="button" class="copy-btn copy-iframe-btn">Copiar iframe</button>`)}
-          ${this.createSection('🔗 Links', `<div class="links-grid"><a href="animacion-${animId}.html" target="_blank" class="link-btn">Ver Animación ↗</a><a href="animacion-${animId}.css" target="_blank" class="link-btn">Ver CSS ↗</a><a href="animacion-${animId}.js" target="_blank" class="link-btn">Ver JS ↗</a></div>`)}
-        </div>
-      </div>
-    `;
-  }
-
   showDetailsModal(animId) {
     const data = getAnimationById(animId);
     if (!data) return;
 
     const modal = document.createElement('div');
     modal.className = 'modal-overlay';
-    modal.innerHTML = this.buildModalHtml(data, animId);
+    modal.innerHTML = ModalTemplate.build(data, animId, this.getIframeCode(animId));
 
     this.opener = document.activeElement;
     document.body.appendChild(modal);

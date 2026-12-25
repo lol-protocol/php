@@ -1,4 +1,6 @@
 // Datos de todas las 36 animaciones
+// @deprecated desde 2026-12-25 los campos color (clases de Tailwind, que la galería no carga) y el description de cada
+// grupo: nada los lee.
 const animationsData = {
   initial: {
     title: "🎬 Iniciales (A-V)",

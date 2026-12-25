@@ -27,14 +27,16 @@ web-animations/
 │   │   ├── gallery.css                Estilos exclusivos de la galería
 │   │   ├── gallery-modal.css          Estilos del modal de detalles
 │   │   ├── clipboard.js               Copiar al portapapeles (con respaldo para páginas no seguras)
+│   │   ├── gallery-card-template.js   La tarjeta de cada animación
 │   │   ├── gallery-controller.js      Busca/filtra las 36 animaciones y arma las tarjetas
+│   │   ├── gallery-modal-template.js  El HTML del modal
 │   │   ├── gallery-modal.js           Modal de detalles y «Copiar iframe»
 │   │   └── animacion-<id>.{html,css,js}
 │   └── helpers/
 │       ├── common.css                 GENERADO (bin/build-common-css.js) — variables, clases base y keyframes
 │       ├── common.js                  GENERADO (bin/build-common.js) — AnimationToggle, AnimationManager, helpers
 │       ├── common/                    Fuente de los dos de arriba, partida por responsabilidad:
-│       │                              toggles.js, dom.js, physics.js, animation-manager.js,
+│       │                              toggles.js, toggle-variants.js, dom.js, physics.js, bouncing-ball.js, animation-manager.js,
 │       │                              visuals.js, patterns.js, svg-patterns.js, gears.js (common.js) y
 │       │                              tokens.css, accessibility.css, base.css, chrome.css,
 │       │                              gradients.css, animations.css (common.css)

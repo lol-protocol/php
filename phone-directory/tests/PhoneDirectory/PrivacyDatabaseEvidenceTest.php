@@ -17,7 +17,7 @@ class PrivacyDatabaseEvidenceTest extends PrivacyDatabaseCase
         $owner->markDeceased($ids['old'], 1935, 'Esquela');
 
         foreach ([
-            fn() => $visitor->markDeceased($ids['recent'], 1988, 'Esquela'),
+            fn() => $visitor->markDeceased($ids['recent'], 1975, 'Esquela'),
             fn() => $visitor->clearDeceased($ids['old']),
             fn() => $visitor->getDeceasedEvidence($ids['old']),
         ] as $i => $call) {
@@ -29,7 +29,7 @@ class PrivacyDatabaseEvidenceTest extends PrivacyDatabaseCase
         $this->assertSame(1935, $owner->findById($ids['old'])?->getDeceasedYear(), 'nor was the other one taken back');
         $forgetful = new PhoneDirectoryPDODatabase($dsn, $user, $password);
         $this->expectException(\LogicException::class);
-        $forgetful->markDeceased($ids['recent'], 1988, 'Esquela');
+        $forgetful->markDeceased($ids['recent'], 1975, 'Esquela');
     }
 
     #[DataProviderExternal(CrossDatabaseCase::class, 'databases')]
@@ -39,13 +39,13 @@ class PrivacyDatabaseEvidenceTest extends PrivacyDatabaseCase
         $thisYear = (int) date('Y');
 
         $refused = [
-            'empty evidence' => [$ids['recent'], 1988, '', 'Say where the death is documented'],
-            'blank evidence' => [$ids['recent'], 1988, " \n ", 'Say where the death is documented'],
-            'evidence that is a whole document' => [$ids['recent'], 1988, str_repeat('a', 1001), 'longer than 1000'],
+            'empty evidence' => [$ids['recent'], 1975, '', 'Say where the death is documented'],
+            'blank evidence' => [$ids['recent'], 1975, " \n ", 'Say where the death is documented'],
+            'evidence that is a whole document' => [$ids['recent'], 1975, str_repeat('a', 1001), 'longer than 1000'],
             'a year in the future' => [$ids['recent'], $thisYear + 1, 'Esquela', 'must be between 1800 and ' . $thisYear],
             'a year before the catalog' => [$ids['recent'], 1799, 'Esquela', 'must be between 1800'],
             'a death two years before the 1975 directory' => [$ids['recent'], 1973, 'Esquela', 'a different person'],
-            'an id of 0' => [0, 1988, 'Esquela', ''],
+            'an id of 0' => [0, 1975, 'Esquela', ''],
         ];
         foreach ($refused as $name => [$id, $year, $evidence, $message]) {
             $refusal = $this->assertThrows(\InvalidArgumentException::class, fn() => $owner->markDeceased($id, $year, $evidence), $name);
@@ -56,7 +56,7 @@ class PrivacyDatabaseEvidenceTest extends PrivacyDatabaseCase
         // The year before the directory is the earliest that fits: it lists the people alive when it was compiled.
         $this->assertTrue($owner->markDeceased($ids['recent'], 1974, 'Esquela'));
         // A well-formed mark on an entry that does not exist is not an error: there is nothing to mark.
-        $this->assertFalse($owner->markDeceased(987654, 1988, 'Esquela'));
+        $this->assertFalse($owner->markDeceased(987654, 1975, 'Esquela'));
         $this->assertFalse($owner->clearDeceased(987654));
         $visitor->disconnect();
         $owner->disconnect();
@@ -66,14 +66,14 @@ class PrivacyDatabaseEvidenceTest extends PrivacyDatabaseCase
     public function testTheEvidenceIsOnlyForTheOwnerAndNeverPartOfTheEntry(string $dsn, ?string $user, ?string $password): void
     {
         [$visitor, $owner, $ids] = $this->loaded($dsn, $user, $password);
-        $owner->markDeceased($ids['recent'], 1988, '  Esquela de su viuda Carmen, La Vanguardia  ');
+        $owner->markDeceased($ids['recent'], 1975, '  Esquela de su viuda Carmen, La Vanguardia  ');
 
         $this->assertSame('Esquela de su viuda Carmen, La Vanguardia', $owner->getDeceasedEvidence($ids['recent']));
         $this->assertNull($owner->getDeceasedEvidence($ids['old']), 'no mark, no evidence');
         $seen = $visitor->findById($ids['recent']);
         $this->assertNotNull($seen);
         $this->assertStringNotContainsString('viuda', json_encode($seen->toArray(), JSON_UNESCAPED_UNICODE));
-        $this->assertSame(1988, $seen->toArray()['deceasedYear']);
+        $this->assertSame(1975, $seen->toArray()['deceasedYear']);
         $visitor->disconnect();
         $owner->disconnect();
     }

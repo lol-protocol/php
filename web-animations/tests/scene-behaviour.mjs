@@ -23,7 +23,8 @@ const escenas = {
         await page.evaluate(() => { toggle.pause(); for (const o of manager.objects) { o.x = o.bounds.width - o.radius; o.y = o.bounds.height - o.radius; o.render(); } });
         for (const [width, height] of [[1280, 720], [390, 700]]) {
             await page.setViewportSize({ width, height });
-            await page.waitForTimeout(200);
+            // El «resize» se atiende antes del siguiente cuadro: con dos cuadros ya pasó, aunque la máquina vaya lenta.
+            await page.evaluate(() => new Promise(listo => requestAnimationFrame(() => requestAnimationFrame(listo))));
             const fuera = await page.evaluate(([caja, bolas]) => {
                 const c = document.querySelector(caja), r = c.getBoundingClientRect();
                 const [ancho, alto] = c === document.body ? [innerWidth, innerHeight] : [r.left + c.clientLeft + c.clientWidth, r.top + c.clientTop + c.clientHeight];

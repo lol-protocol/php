@@ -1,6 +1,6 @@
 # 🤖 Contexto para otra IA · signos-zodiacales
 
-Carpeta `signos-zodiacales/` del monorepo `lol-protocol/php`. Versión de los datos: la de `datos/signos.json` (hoy 1.4.1). Responde y documenta en **español**.
+Carpeta `signos-zodiacales/` del monorepo `lol-protocol/php`. Versión de los datos: la de `datos/signos.json`. Responde y documenta en **español**.
 
 ## Qué es
 Datos y consultas sobre los 12 signos occidentales y los 12 animales chinos en 30 idiomas, con ilustraciones SVG, y extras de cultura popular (72 ángeles y 72 demonios, tres sistemas de árboles, numerología). Es referencia cultural, sin respaldo científico: las fichas lo dicen.
@@ -34,7 +34,7 @@ Datos y consultas sobre los 12 signos occidentales y los 12 animales chinos en 3
 - Despliegue a un VPS: `./despliegue/desplegar-vps.sh` simula y con `--aplicar` respalda y copia por SSH + tar (nunca borra en el servidor). Los datos del servidor van en `despliegue/.env` (plantilla: `despliegue/.env.ejemplo`; el `.env` no se sube).
 
 ## Reglas del repo
-- Un PR por carpeta, **en borrador**; fusionarlo lo decide la persona.
+- Un PR por carpeta, abierto **en borrador**; cuándo se fusiona lo dice el `CLAUDE.md` de la raíz (hoy: lo fusiona quien lo abrió, cuando todos los checks están en verde).
 - Antes de empezar: `git fetch origin`, mirar los PR abiertos y trabajar contra `origin/master`.
 - Cambios en archivos compartidos (README raíz, `CLAUDE.md`…) van en un PR chico aparte.
 - Nunca fuerces un push. Rama de trabajo de esta sesión: `ccr-8804f7dd-pba2rj`.

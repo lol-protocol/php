@@ -6,13 +6,14 @@ from generar_fichas_base import anios, decanatos, rasgos, texto_de_revision
 from generar_fichas_secciones import seccion_de_arboles, seccion_de_espiritus, seccion_de_numerologia
 
 
+def _cabecera(titulo):
+    return [f"# {titulo}", "", "> Generado por `generar.py` desde `datos/signos.json`. No editar a mano.", ""]
+
+
 def ficha_de(datos, codigo):
     terminos = datos["terminos"]
     lineas = [
-        f"# {IDIOMAS[codigo]} (`{codigo}`)",
-        "",
-        "> Generado por `generar.py` desde `datos/signos.json`. No editar a mano.",
-        "",
+        *_cabecera(f"{IDIOMAS[codigo]} (`{codigo}`)"),
         f"> {texto_de_revision(datos['revision'][codigo])}",
         "",
     ]
@@ -39,10 +40,7 @@ def ficha_de(datos, codigo):
 
 def indice_de(datos):
     lineas = [
-        "# Fichas por idioma",
-        "",
-        "> Generado por `generar.py` desde `datos/signos.json`. No editar a mano.",
-        "",
+        *_cabecera("Fichas por idioma"),
         f"Versión de los datos: {datos['version']}. La columna «Revisión» sale de `revision` en `datos/signos.json`.",
         "",
         "| Idioma | Código | Ficha | Revisión |",

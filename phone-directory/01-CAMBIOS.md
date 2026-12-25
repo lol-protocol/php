@@ -226,3 +226,8 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - 🧪 `CommonDatabaseTests` (trait de pruebas): conectar, insertar por lotes, listar, borrar, contar y vaciar se prueban con el mismo código en las dos bases. Los dos `…ChangesTest` se integran en los `…CrudTest`, y la base de personas gana tres pruebas que solo tenía la de empresas.
 - ♻️ Pruebas: `onlyEntry()` (leer un texto y exigir un solo registro, 27 veces), `RecordLinkerCase::linked()` y `TestDatabases::peopleDatabase()`.
 - 🧪 phpunit 863 → 866 OK con SQLite, PHPStan nivel 9 limpio.
+
+## 🕯️ Quien murió hace menos de 50 años no se muestra
+- 🕯️ `Privacy::YEARS_SINCE_DEATH`, el mismo plazo que `url-routing/`: marcar una defunción ya no basta para que un visitante vea la entrada. Se cuentan años completos, porque solo se guarda el año.
+- 🕯️ También oculta la entrada de una guía antigua si consta que la persona murió hace poco.
+- 💬 `phonedir deceased` dice si la entrada ya se ve o todavía no.

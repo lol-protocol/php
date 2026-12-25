@@ -62,9 +62,9 @@ for (const f of filas) {
 }
 
 // ---- la dificultad: el modal de detalles le busca color en DIFFICULTY_COLORS, y sin él la insignia queda sin fondo
-const fuenteModal = readFileSync(join(ANIMACIONES, 'gallery-modal.js'), 'utf8');
-const conColor = [...(fuenteModal.match(/DIFFICULTY_COLORS\s*=\s*\{([^}]*)\}/)?.[1] ?? '').matchAll(/'([^']+)'\s*:/g)].map(m => m[1]);
-if (conColor.length === 0) informe.falla('gallery-modal.js: no se encontró DIFFICULTY_COLORS');
+const fuenteModal = readFileSync(join(ANIMACIONES, 'gallery-modal-template.js'), 'utf8');
+const conColor = [...(fuenteModal.match(/DIFFICULTY_COLORS\s*[=:]\s*\{([^}]*)\}/)?.[1] ?? '').matchAll(/'([^']+)'\s*:/g)].map(m => m[1]);
+if (conColor.length === 0) informe.falla('gallery-modal-template.js: no se encontró DIFFICULTY_COLORS');
 for (const a of entradas.filter(a => !conColor.includes(a.difficulty))) {
     informe.falla(`«${a.id}»: su dificultad «${a.difficulty}» no tiene color en DIFFICULTY_COLORS (${conColor.join(', ')})`);
 }

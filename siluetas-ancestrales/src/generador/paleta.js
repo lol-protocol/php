@@ -6,7 +6,8 @@ import { limitar } from '../nucleo/numeros.js';
 import { TINTES, TINTES_POR_ID } from '../../datos/catalogo/colores/tintes.js';
 import { disponible } from './consulta-catalogo.js';
 import { textoDeAnio } from '../nucleo/texto.js';
-import { validarOpciones } from './validacion.js';
+import { propio } from '../nucleo/tablas.js';
+import { validarNombres, validarOpciones } from './validacion.js';
 
 const distanciaColor = (a, b) => { const [r1, g1, b1] = hexARgb(a), [r2, g2, b2] = hexARgb(b); return (r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2; };
 
@@ -16,7 +17,7 @@ const distanciaColor = (a, b) => { const [r1, g1, b1] = hexARgb(a), [r2, g2, b2]
  * Devuelve { ok, sustituye }: `sustituye` es el tinte pedido al que reemplazan, o null.
  */
 export function tintesDelAnio(ids, anio) {
-  const ok = ids.filter((id) => { const t = TINTES_POR_ID[id]; return t && disponible(t, anio); });
+  const ok = ids.filter((id) => { const t = propio(TINTES_POR_ID, id); return t && disponible(t, anio); });
   if (ok.length || anio === undefined) return { ok: ok.length ? ok : ids, sustituye: null };
   const original = TINTES_POR_ID[ids[0]];
   if (!original) return { ok: ids, sustituye: null };
@@ -39,8 +40,10 @@ function tinteDe(ids, azar, anio) {
  * Paleta de cuatro colores {A, B, C, D} (principal, secundario, ribete, detalle).
  * esquema: 'analogo' | 'complementario' | 'triada' | 'monocromo' | 'tierra' | 'festivo'.
  */
-export function generarPaleta({ esquema = 'analogo', semilla = 1, base } = {}) {
-  validarOpciones({ esquema });
+export function generarPaleta(opc = {}) {
+  validarNombres(opc, ['esquema', 'semilla', 'base']);
+  const { esquema = 'analogo', semilla = 1, base } = opc;
+  validarOpciones({ esquema, semilla });
   if (base !== undefined && !esHex(base)) throw new Error(`Color base no válido: ${JSON.stringify(base)}. Debe ser #rrggbb.`);
   const azar = crearAzar(`paleta:${semilla}`);
   const h0 = base ? hexAHsl(base)[0] : azar.entre(0, 360);

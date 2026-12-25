@@ -175,3 +175,19 @@ Nueve EPUB de Project Gutenberg (en, es, fr, de, zh, ja), que no se guardan en e
 - 🐞 `src/Busqueda/CarpetaDeCopias.php` · borra los archivos que dejó a medias un pedido interrumpido.
 - 🧩 `src/Libros/TextoDeXhtml.php` · separado de `XhtmlAPasajes`; `Epub::leer`, en pasos con nombre; el número de capítulo y la marca de Gutenberg, en un solo sitio (`TextoPlano`).
 - ✅ `pruebas/secciones/20-letras-partidas-y-espacios.php` · una prueba por error; en `vectores-largo.tsv`, mismos capítulos y puntajes: solo cambia el hash de los textos citados.
+
+## Archivos que no son libros y colecciones con un libro roto
+- 🐞 `src/Libros/Libro.php`, `src/Texto/Codificacion.php` y sus ports · un PDF, un Word, un Office antiguo o un RTF se leían como un libro y el chat respondía con basura: ahora se dice qué es. En Java, el chat lo dice sin volcar la traza.
+- 🐞 `src/Libros/Biblioteca.php` · un libro roto tumbaba la colección entera: se salta, y la terminal y la lista de la web dicen cuál falta.
+- 🐞 `src/Estilo/Modernizador.php` · una tabla escrita como lista, o con un número como palabra, cortaba la conversación con un error de PHP.
+- 🐞 `src/Texto/Idioma.php`, `Idioma.java` y `web/app.js` · un título que diga «{autor}» salía cambiado en los mensajes.
+- 🐞 `src/Libros/TextoPlano.php` y su port · si el título parte en dos líneas la marca de inicio de Gutenberg, la segunda quedaba como texto del libro.
+- 🐞 `despliegue/desplegar-vps.sh` · aceptaba `/home/usuario` y `/root` (la carpeta personal, ya rechazada como `~`) y una comilla en la ruta, que rompía el comando del respaldo.
+- 🐞 `web/app.js` · sin ningún libro legible, dejaba preguntar.
+- 🐞 `src/Busqueda/CarpetaDeCopias.php` · en Windows, PHP da siempre permisos 0777 y la caché nunca se usaba (visto en el código; sin probar en un Windows).
+- 🧩 `src/Chat/TerminosDeLaPregunta.php` y su port · los términos, sinónimos y traducciones de una pregunta, fuera de `Conversador`; `src/Medicion/Medidor.php`, fuera de `bin/medir.php`; en Java, `Libro.armar`, `idiomaDe` y `numerarRepetido`, como en PHP.
+- 🧹 `datos/estaticos/idiomas/` · palabras vacías repetidas en francés, japonés y portugués.
+- ✅ `pruebas/secciones/21-entradas-que-no-son-libros.php`, `17-sangrias-y-citas.php` y `PruebasModulos.java`.
+
+## Lo que borró #1521, a `_Garbage/` (25 dic 2026)
+- 📦 `_Garbage/README.md` · los métodos, constantes y textos sin uso vuelven del historial y se guardan como referencia, a pedido de la persona. La app no cambia.

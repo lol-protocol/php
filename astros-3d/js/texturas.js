@@ -11,6 +11,7 @@
 
   const esNode = typeof module !== 'undefined' && module.exports;
   const RUIDO = esNode ? require('./texturas/ruido.js') : raiz.AstrosTexturasRuido;
+  const COLOR = esNode ? require('./texturas/color.js') : raiz.AstrosTexturasColor;
   const FORMAS = esNode ? require('./texturas/formas.js') : raiz.AstrosTexturasFormas;
   const RELIEVE = esNode ? require('./texturas/relieve.js') : raiz.AstrosTexturasRelieve;
   const GENERAR = esNode ? require('./texturas/generar.js') : raiz.AstrosTexturasGenerar;
@@ -21,9 +22,9 @@
     ruido3: RUIDO.ruido3,
     fbm: RUIDO.fbm,
     muestraEsfera: RUIDO.muestraEsfera,
-    hexARgb: RUIDO.hexARgb,
-    rampa: RUIDO.rampa,
-    temperaturaARgb: RUIDO.temperaturaARgb,
+    hexARgb: COLOR.hexARgb,
+    rampa: COLOR.rampa,
+    temperaturaARgb: COLOR.temperaturaARgb,
     generarTextura: GENERAR.generarTextura,
     formaCrater: FORMAS.formaCrater,
     perfilVolcan: FORMAS.perfilVolcan,

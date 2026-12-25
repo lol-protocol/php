@@ -14,9 +14,7 @@
   const metodos = {
     dibujarMilkdrop2d: function () {
       if (!this.c2d) this.c2d = this.canvas.getContext('2d');
-      const c = this.c2d;
-      const W = this.canvas.width;
-      const H = this.canvas.height;
+      const { c, W, H } = this.lienzo();
       const p = this.interpolarPreset();
       c.save();
       c.globalAlpha = p.decay;

@@ -7,7 +7,7 @@ from generar_exportar import publicos
 def _consultas_por_nombre():
     """[consulta, tipo, número] de cada nombre y alias (tal cual, en mayúsculas y con los guiones como espacios), y de cuatro que no existen."""
     consultas = []
-    for tipo, lista in (("angel", "angeles"), ("demonio", "demonios")):
+    for tipo, lista in zodiaco._LISTAS.items():
         for e in zodiaco.cargar_espiritus()[lista]:
             for nombre in zodiaco._nombres_de(e):
                 for consulta in dict.fromkeys([nombre, nombre.upper(), nombre.replace("-", " ")]):

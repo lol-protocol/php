@@ -9,7 +9,7 @@ const NOMBRES = {
 
 /** Nombre del lugar de la persona en el árbol. `ruta` es la cadena de p (padre) y m (madre) desde la persona. */
 export function nombreDeRuta(ruta) {
-  if (NOMBRES[ruta] !== undefined) return NOMBRES[ruta];
+  if (Object.hasOwn(NOMBRES, ruta)) return NOMBRES[ruta];
   const sexo = ruta.endsWith('p') ? 'Bisabuelo' : 'Bisabuela';
   const lado = ruta.slice(0, -1).split('').map((c) => (c === 'p' ? 'paterno' : 'materno')).join(' ');
   return `${sexo} ${lado}`.replace(/^(Bisab\w+) (\w+) (\w+)$/, (_, b, x, y) => `${b} ${x}, ${y}`);

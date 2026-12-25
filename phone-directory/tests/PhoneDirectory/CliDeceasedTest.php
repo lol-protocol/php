@@ -9,9 +9,9 @@ class CliDeceasedTest extends CliCase
 
     private function markTheRecentGarciaDead(): void
     {
-        [$exitCode, $stdout] = $this->runOnDatabase(['deceased', '2', '--year=1988', '--evidence=Esquela, La Vanguardia, 12/03/1988']);
+        [$exitCode, $stdout] = $this->runOnDatabase(['deceased', '2', '--year=1975', '--evidence=Esquela, La Vanguardia, 12/03/1975']);
         $this->assertSame(0, $exitCode);
-        $this->assertStringContainsString('murió en 1988', $stdout);
+        $this->assertStringContainsString('murió en 1975', $stdout);
     }
 
     public function testADeadPersonOfARecentDirectoryAppearsInThePublicView(): void
@@ -23,9 +23,20 @@ class CliDeceasedTest extends CliCase
 
         $this->assertStringContainsString('2 resultado(s)', $stdout);
         $this->assertStringContainsString('García Ruiz, José', $stdout);
-        $this->assertStringContainsString('† 1988', $stdout);
+        $this->assertStringContainsString('† 1975', $stdout);
         $this->assertStringNotContainsString('Esquela', $stdout, 'the evidence is for the owner');
         $this->assertStringNotContainsString('La Vanguardia', $stdout);
+    }
+
+    public function testARecentDeathIsRecordedButSaysThatAVisitorDoesNotSeeItYet(): void
+    {
+        $this->importOldAndRecent();
+        [$exitCode, $stdout] = $this->runOnDatabase(['deceased', '2', '--year=' . date('Y'), '--evidence=Esquela']);
+
+        $this->assertSame(0, $exitCode);
+        $this->assertStringContainsString('no la ve todavía: murió hace menos de 50 años', $stdout);
+        [, $search] = $this->runOnDatabase('search --name=garcia --publico');
+        $this->assertStringNotContainsString('García Ruiz', $search);
     }
 
     public function testTakingTheMarkBackHidesThePersonAgain(): void
@@ -47,18 +58,18 @@ class CliDeceasedTest extends CliCase
         $this->importOldAndRecent();
 
         $cases = [
-            'no id' => [['deceased', '--year=1988', '--evidence=x'], 'uso: phonedir deceased'],
-            'id that is not a number' => [['deceased', 'dos', '--year=1988', '--evidence=x'], 'el id debe ser un número positivo'],
-            'id 0' => [['deceased', '0', '--year=1988', '--evidence=x'], 'el id debe ser un número positivo'],
-            'unknown id' => [['deceased', '99', '--year=1988', '--evidence=x'], 'no hay ninguna entrada con id 99'],
-            'no evidence' => [['deceased', '2', '--year=1988'], 'uso: phonedir deceased'],
-            'blank evidence' => [['deceased', '2', '--year=1988', '--evidence=   '], 'Say where the death is documented'],
+            'no id' => [['deceased', '--year=1975', '--evidence=x'], 'uso: phonedir deceased'],
+            'id that is not a number' => [['deceased', 'dos', '--year=1975', '--evidence=x'], 'el id debe ser un número positivo'],
+            'id 0' => [['deceased', '0', '--year=1975', '--evidence=x'], 'el id debe ser un número positivo'],
+            'unknown id' => [['deceased', '99', '--year=1975', '--evidence=x'], 'no hay ninguna entrada con id 99'],
+            'no evidence' => [['deceased', '2', '--year=1975'], 'uso: phonedir deceased'],
+            'blank evidence' => [['deceased', '2', '--year=1975', '--evidence=   '], 'Say where the death is documented'],
             'no year' => [['deceased', '2', '--evidence=x'], 'uso: phonedir deceased'],
             'year that is not a year' => [['deceased', '2', '--year=pronto', '--evidence=x'], '--year debe ser un año'],
             'death before the directory' => [['deceased', '2', '--year=1950', '--evidence=x'], 'would be a different person'],
             'death in the future' => [['deceased', '2', '--year=' . ((int) date('Y') + 1), '--evidence=x'], 'The year of death must be between'],
-            'the public view' => [['deceased', '2', '--year=1988', '--evidence=x', '--publico'], '--publico no se usa con deceased'],
-            'clear with a year' => [['deceased', '2', '--clear', '--year=1988'], '--clear no se combina'],
+            'the public view' => [['deceased', '2', '--year=1975', '--evidence=x', '--publico'], '--publico no se usa con deceased'],
+            'clear with a year' => [['deceased', '2', '--clear', '--year=1975'], '--clear no se combina'],
         ];
 
         foreach ($cases as $name => [$args, $message]) {

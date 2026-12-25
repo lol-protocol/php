@@ -5,7 +5,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { T, ASTROS, ANCHO, ALTO } = require('./ayudas-texturas.js');
-const { transicion, hexARgb } = require('../../js/texturas/ruido.js');
+const { transicion } = require('../../js/texturas/ruido.js');
+const { hexARgb } = require('../../js/texturas/color.js');
 
 test('hexARgb convierte #rrggbb a tres canales', () => {
   assert.deepEqual(T.hexARgb('#ff8000'), [255, 128, 0]);
