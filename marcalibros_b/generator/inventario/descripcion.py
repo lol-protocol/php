@@ -18,6 +18,7 @@ POR_CARPETA = (
 POR_ARCHIVO = {
     "datos/estaticos/revision/REVISION-GUTENBERG.csv": "Lista de autores y obras para verificar a mano su id de Project Gutenberg.",
     "_Garbage/datos/estaticos/revision/REVISION-GUTENBERG.csv": "La lista anterior sin rellenar; gutenberg_manual.py lista la escribe de nuevo.",
+    "_Garbage/generator/bin/revision_web.css": "De generator/bin/revision_web.html: una variable de color que nada usaba.",
     "datos/generados/manifest.json": "Índice generado de todas las piezas del catálogo (id, archivo, paleta, región, lengua…).",
     "datos/estaticos/catalogo/motivos.yaml": "Biblioteca de motivos: qué dibuja cada uno y en qué movimientos aparece.",
     "datos/estaticos/esquemas/diseno.schema.json": "Esquema JSON de un diseño del editor.",
