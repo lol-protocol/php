@@ -1,0 +1,12 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ChatLibros\Libros;
+
+/** Una constante de Libro. */
+interface RetiradoDeLibro
+{
+    /** @deprecated desde 2026-11: el valor por defecto sale de mensaje.sin-titulo del perfil del idioma del libro. */
+    public const TITULO_POR_DEFECTO = 'Libro sin título';
+}

@@ -3,16 +3,36 @@ ruta	emoji	tipo	nombre	descripcion	lenguaje	version_minima	lineas	loc	comentario
 .gitignore	⚙️	configuracion	.gitignore	Ignora mis-libros/ (tus libros, casi siempre con derechos de autor) y los archivos locales.	texto	-	6	3	2	256	A	100	-	-	-	-	-	-	no	-	116	🏆
 00-CONTEXTO_IA.md	📝	documento	00-CONTEXTO_IA.md	Contexto para otra IA · chat-con-libros.	Markdown	-	34	29	0	3810	A	100	-	-	-	-	-	-	no	-	458	🏆
 00-LEEME.md	📝	documento	00-LEEME.md	📚 chat-con-libros · guía rápida.	Markdown	-	24	19	0	1894	A	100	-	-	-	-	-	-	si	-	324	🏆😀
-01-CAMBIOS.md	📝	documento	01-CAMBIOS.md	Cambios del pulido.	Markdown	-	190	161	0	22926	A	100	-	-	-	-	-	-	si	-	541	🏆😀
+01-CAMBIOS.md	📝	documento	01-CAMBIOS.md	Cambios del pulido.	Markdown	-	193	163	0	23146	A	100	-	-	-	-	-	-	si	-	541	🏆😀
 02-PENDIENTES.md	📝	documento	02-PENDIENTES.md	Pendientes · chat-con-libros.	Markdown	-	13	12	0	1579	A	100	-	-	-	-	-	-	si	-	351	🏆😀
 README.md	📝	documento	README.md	Guía del proyecto: qué es, formato del libro, uso en terminal y web, modo con IA, pruebas y convenciones.	Markdown	-	535	436	0	39996	A	100	-	-	-	-	-	-	si	-	772	🏆😀
-_Garbage/	🚧	carpeta	_Garbage	Material guardado como referencia (regla del repo: no se borra ni se limpia).	JSON+Markdown+PHP+TSV	-	485	435	28	22851	A	92	-	-	-	-	-	-	-	-	475	
+_Garbage/	🚧	carpeta	_Garbage	Material guardado como referencia (regla del repo: no se borra ni se limpia).	JSON+Java+Markdown+PHP+TSV	-	596	509	46	27397	A	92	-	-	-	-	-	-	-	-	475	
+_Garbage/README.md	🚧	archivo	README.md	Qué hay en _Garbage/ y por qué no se usaba.	Markdown	-	19	15	0	1547	A	100	-	-	-	-	-	-	no	-	202	🏆
+_Garbage/datos/	🚧	carpeta	datos	Lo retirado de `datos/`.	TSV	-	11	10	1	691	-	-	-	-	-	-	-	-	-	-	74	
+_Garbage/datos/estaticos/	🚧	carpeta	estaticos	Lo retirado de `datos/estaticos/`.	TSV	-	11	10	1	691	-	-	-	-	-	-	-	-	-	-	74	
+_Garbage/datos/estaticos/idiomas/	🚧	carpeta	idiomas	Lo retirado de `datos/estaticos/idiomas/`.	TSV	-	11	10	1	691	-	-	-	-	-	-	-	-	-	-	74	
+_Garbage/datos/estaticos/idiomas/error-carga.tsv	🚧	archivo	error-carga.tsv	El texto sin uso «no pude cargar los libros», en los diez perfiles.	TSV	-	11	10	1	691	A	100	-	-	-	-	-	-	no	-	74	🏆
+_Garbage/java/	🚧	carpeta	java	Lo retirado de `java/`.	Java	-	19	13	5	866	B	85	-	-	-	-	-	-	-	-	118	
+_Garbage/java/src/	🚧	carpeta	src	Lo retirado de `java/src/`.	Java	-	19	13	5	866	B	85	-	-	-	-	-	-	-	-	118	
+_Garbage/java/src/chatlibros/	🚧	carpeta	chatlibros	Lo retirado de `java/src/chatlibros/`.	Java	-	19	13	5	866	B	85	-	-	-	-	-	-	-	-	118	
+_Garbage/java/src/chatlibros/Conversador.java	🚧	archivo	Conversador.java	Un método retirado de Conversador.java.	Java	7	4	3	1	124	B	85	si	no	no	no	no	-	no	0	51	💬
+_Garbage/java/src/chatlibros/Libro.java	🚧	archivo	Libro.java	Dos constantes retiradas de Libro.java.	Java	7	7	4	3	448	B	85	si	no	si	no	no	-	no	0	118	💬⚠️
+_Garbage/java/src/chatlibros/Normalizador.java	🚧	archivo	Normalizador.java	Dos métodos retirados de Normalizador.java.	Java	7	8	6	1	294	B	85	si	no	no	no	no	-	no	0	70	💬
+_Garbage/pruebas/	🚧	carpeta	pruebas	Lo retirado de `pruebas/`.	PHP	-	14	7	4	403	A	92	-	-	-	-	-	-	-	-	151	
+_Garbage/pruebas/ejecutar.php	🐘	codigo	ejecutar.php	Una función retirada de pruebas/ejecutar.php.	PHP	8.1	14	7	4	403	A	92	si	no	si	no	no	-	no	0	151	🏆💬⚠️
 _Garbage/quijote/	🚧	carpeta	quijote	El Quijote como caso real de libro largo: script de preparación, sinónimos, modernización y preguntas.	JSON+Markdown+PHP+TSV	-	485	435	28	22851	A	92	-	-	-	-	-	-	-	-	475	
 _Garbage/quijote/README.md	🚧	archivo	README.md	Cómo preparar y probar el Quijote de Project Gutenberg con el chat.	Markdown	-	40	28	0	2711	A	100	-	-	-	-	-	-	no	-	448	🏆
 _Garbage/quijote/preguntas.tsv	🚧	archivo	preguntas.tsv	Preguntas de evaluación sobre el Quijote y el pasaje que debería salir.	TSV	-	58	53	5	5800	A	100	-	-	-	-	-	-	no	-	160	🏆
 _Garbage/quijote/preparar-quijote.php	🐘	codigo	preparar-quijote.php	Pasa el texto de Gutenberg (eBook 2000) al formato del proyecto, con sus capítulos.	PHP	8.1	134	103	21	5800	A	92	si	no	no	no	si	-	no	0	179	🏆💬📂
 _Garbage/quijote/quijote.modernizar.json	🚧	archivo	quijote.modernizar.json	Tabla de modernización del español antiguo del Quijote (grafías y formas verbales).	JSON	-	238	238	0	7924	A	100	-	-	-	-	-	-	no	-	475	🏆
 _Garbage/quijote/quijote.sinonimos.tsv	🚧	archivo	quijote.sinonimos.tsv	Grupos de sinónimos propios del Quijote (hidalgo, caballero, rocín…).	TSV	-	15	13	2	616	A	100	-	-	-	-	-	-	no	-	120	🏆
+_Garbage/src/	🚧	carpeta	src	Lo retirado de `src/`.	PHP	-	48	29	8	1039	A	100	-	-	-	-	-	-	-	-	118	
+_Garbage/src/Chat/	🚧	carpeta	Chat	Lo retirado de `src/Chat/`.	PHP	-	16	11	1	240	A	100	-	-	-	-	-	-	-	-	43	
+_Garbage/src/Chat/Dialogo.php	🐘	codigo	Dialogo.php	Un método de Dialogo.	PHP	8.1	16	11	1	240	A	100	si	no	no	no	no	-	no	0	43	🏆💬
+_Garbage/src/Libros/	🚧	carpeta	Libros	Lo retirado de `src/Libros/`.	PHP	-	12	7	2	302	A	100	-	-	-	-	-	-	-	-	118	
+_Garbage/src/Libros/Libro.php	🐘	codigo	Libro.php	Una constante de Libro.	PHP	8.1	12	7	2	302	A	100	si	no	si	no	no	-	no	0	118	🏆💬⚠️
+_Garbage/src/Vectores/	🚧	carpeta	Vectores	Lo retirado de `src/Vectores/`.	PHP	-	20	11	5	497	A	100	-	-	-	-	-	-	-	-	98	
+_Garbage/src/Vectores/GeneradorDeVectores.php	🐘	codigo	GeneradorDeVectores.php	Un método de GeneradorDeVectores.	PHP	8.1	20	11	5	497	A	100	si	no	si	no	no	-	no	0	98	🏆💬⚠️
 bin/	📁	carpeta	bin	Scripts de línea de comandos: chat, generadores, prueba del modo con IA y conversión de Gutenberg.	PHP	-	536	378	106	24055	A	94	-	-	-	-	-	-	-	-	180	
 bin/chat.php	🛠️	codigo	chat.php	Conversación con un libro o una carpeta de libros en la terminal (--ia, --estilo=, --ayuda).	PHP	8.1	137	107	17	5542	A	100	si	no	no	no	si	-	no	0	121	🏆💬📂
 bin/generar-preguntas.php	🛠️	codigo	generar-preguntas.php	Arma preguntas de prueba a partir de un libro, para medirlas con bin/medir.php.	PHP	8.1	60	45	10	3019	A	92	si	no	no	no	no	-	no	0	166	🏆💬

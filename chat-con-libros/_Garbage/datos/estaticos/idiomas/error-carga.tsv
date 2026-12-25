@@ -1,0 +1,11 @@
+# Una línea por perfil de datos/estaticos/idiomas/: idioma, clave y texto.
+de	mensaje.web.error-carga	Die Bücher konnten nicht geladen werden.
+en	mensaje.web.error-carga	I could not load the books.
+es	mensaje.web.error-carga	No pude cargar los libros.
+fr	mensaje.web.error-carga	Impossible de charger les livres.
+it	mensaje.web.error-carga	Non sono riuscito a caricare i libri.
+ja	mensaje.web.error-carga	本を読み込めませんでした。
+pt	mensaje.web.error-carga	Não consegui carregar os livros.
+ru	mensaje.web.error-carga	Не удалось загрузить книги.
+und	mensaje.web.error-carga	I could not load the books.
+zh	mensaje.web.error-carga	无法加载书籍。
