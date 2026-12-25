@@ -8,9 +8,9 @@ Carpeta del monorepo `lol-protocol/php`. Las reglas del repo están en `../CLAUD
 - Chromium solo para `bin/exportar.js` (PNG y PDF). Python 3 solo para el manifiesto, con el script común del repo.
 
 ## Arquitectura
-- `src/generador/`: de las opciones a la persona (JSON simple). `validacion.js` comprueba las opciones.
+- `src/generador/`: de las opciones a la persona (JSON simple). `validacion.js` comprueba las opciones (con `comprobaciones.js`); `persona-vestida.js` elige entre atuendo del catálogo y ropa nueva.
 - `src/dibujo/`: de la persona al SVG. `validar-persona.js` comprueba lo que se va a dibujar, colores incluidos.
-- `src/figura/` (cuerpo, cabeza, espalda), `src/ropa/` (plantillas y sus tipos), `src/nucleo/` (azar, color, números, texto).
+- `src/figura/` (cuerpo, cabeza, espalda), `src/ropa/` (plantillas y sus tipos), `src/nucleo/` (azar, color, números, texto, tablas).
 - `src/familia/` (árbol de ascendencia), `src/hoja/` (hoja de contacto), `src/cobertura.js` (cobertura por país).
 - `datos/catalogo/`: atuendos, prendas, etnias y colores. `src/index.js` es la API; `src/index.d.ts`, sus tipos a mano.
 - `dist/` y `ejemplos/` son generados: no se editan.

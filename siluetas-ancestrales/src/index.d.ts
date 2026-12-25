@@ -190,14 +190,14 @@ export function nombreDeRuta(ruta: string): string;
 export function buscarAtuendos(filtro?: Record<string, unknown>): Atuendo[];
 /** Cuántas entradas tiene cada parte del catálogo. */
 export function listarCatalogo(): Record<'perfilesDeColor' | 'atuendos' | 'prendas' | 'tintes' | 'pieles' | 'cabellos' | 'etnias' | 'peinados' | 'barbas' | 'tocados' | 'patrones', number>;
-export function listarRegiones(...args: unknown[]): unknown;
+export function listarRegiones(): Record<string, string>;
 export function edadesDe(atuendo: Atuendo): [number, number];
 export function generarPaleta(opc?: { esquema?: string; semilla?: number | string; base?: string }): Paleta;
 export function generarRopaNueva(opc?: Pick<OpcionesPersona, 'semilla' | 'sexo' | 'estilo' | 'esquema' | 'paleta'>): { prendas: PrendaVestida[]; paleta: Paleta; nombre: string };
 export function tintesDelAnio(ids: string[], anio?: number): { ok: string[]; sustituye: Tinte | null };
 export function catalogoColores(...args: unknown[]): unknown;
-export function distribucionColor(prenda: string, rol?: string, opc?: { anio?: number }): Array<{ id: string; nombre: string; hex: string; pct: number; origen: string }>;
+export function distribucionColor(prenda: string, rol?: string, opc?: { anio?: number; atuendo?: string }): Array<{ id: string; nombre: string; hex: string; pct: number; origen: string }>;
 export function muestrearColor(...args: unknown[]): unknown;
 export function muestrearColorLibre(...args: unknown[]): unknown;
-export function perfilDe(prenda: string): unknown;
+export function perfilDe(prenda: string, rol?: string): unknown;
 export function poseAleatoria(...args: unknown[]): Pose;

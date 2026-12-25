@@ -2395,117 +2395,15 @@ Object.assign(__e, { IDS_DE_GRUPOS, PERFILES, perfilDe });
 return __e;
 })();
 
-__m['datos/catalogo/colores/distribucion'] = (() => {
-const __e = {};
-// Catálogo de colores por prenda, con la probabilidad de cada color.
-//
-// Hay dos orígenes:
-//  1. PERFIL: la prenda tiene sus propios colores y pesos (los jeans solo en azules y grises; la camisa blanca casi
-//     siempre blanca; el calzado en cueros y negros). Los pesos son relativos: se normalizan a 100 %.
-//  2. ATUENDO: la prenda no tiene perfil propio y toma el color de la paleta del atuendo donde aparece (el chamal
-//     mapuche, el kimono…). Su probabilidad se calcula con lo que el generador hace de verdad: el reparto
-//     entre los atuendos que la llevan y, dentro de cada uno, entre los tintes de su letra de la paleta.
-// En los dos casos se descartan los tintes que no existían en el año pedido (el denim es posterior a 1873).
-//
-// Los pesos son una estimación razonada, no una estadística medida: sirven para que la ropa se vea verosímil y
-// para que se pueda ver y cambiar con qué frecuencia sale cada color.
-
-const { TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
-const { ATUENDOS } = __m['datos/catalogo/atuendos/index'];
-const { PRENDAS_POR_ID } = __m['datos/catalogo/prendas/index'];
-const { perfilDe } = __m['datos/catalogo/colores/perfiles'];
-
-const disponible = (tinteId, anio) => {
-  const t = TINTES_POR_ID[tinteId];
-  return !!t && (anio === undefined || anio === null || (anio >= t.desde && anio <= t.hasta));
-};
-
-function normalizar(pares, anio) {
-  let lista = pares.filter(([id]) => disponible(id, anio));
-  if (!lista.length) lista = pares.filter(([id]) => TINTES_POR_ID[id]);
-  const total = lista.reduce((s, [, w]) => s + w, 0) || 1;
-  return lista.map(([id, w]) => ({ id, nombre: TINTES_POR_ID[id].nombre, hex: TINTES_POR_ID[id].hex, pct: Math.round((w / total) * 1000) / 10 }))
-    .sort((a, b) => b.pct - a.pct);
-}
-
-const cache = new Map();
-
-/**
- * Probabilidad de cada color de una prenda para un rol ('principal', 'secundario', 'ribete', 'detalle').
- * Devuelve [{ id, nombre, hex, pct }] de mayor a menor, sumando 100. Con `anio` descarta los tintes que aún no existían;
- * con `atuendo` (id) limita el cálculo derivado a ese atuendo.
- */
-function distribucionColor(prendaId, rol = 'principal', { anio, atuendo } = {}) {
-  const clave = `${prendaId}|${rol}|${anio ?? ''}|${atuendo ?? ''}`;
-  if (cache.has(clave)) return cache.get(clave);
-  const prenda = PRENDAS_POR_ID[prendaId];
-  if (!prenda) throw new Error(`Prenda desconocida: ${prendaId}`);
-  let r;
-  const propio = perfilDe(prendaId, rol);
-  if (propio) r = normalizar(propio.pesos, anio).map((x) => ({ ...x, origen: `perfil ${propio.nombre}` }));
-  else {
-    const letra = prenda.col[rol];
-    let usos = ATUENDOS.filter((a) => a.prendas.includes(prendaId));
-    if (atuendo) usos = usos.filter((a) => a.id === atuendo);
-    else if (anio !== undefined && anio !== null) { const cerca = usos.filter((a) => anio >= a.epoca[0] && anio <= a.epoca[1]); if (cerca.length) usos = cerca; }
-    const acum = new Map();
-    for (const a of usos) {
-      const ids = (a.paleta[letra] ?? []).filter((id) => disponible(id, anio));
-      const validos = ids.length ? ids : (a.paleta[letra] ?? []);
-      for (const id of validos) acum.set(id, (acum.get(id) ?? 0) + 1 / usos.length / validos.length);
-    }
-    r = acum.size ? normalizar([...acum.entries()], anio).map((x) => ({ ...x, origen: 'atuendo' })) : [];
-  }
-  cache.set(clave, r);
-  return r;
-}
-
-/** Todos los roles de color de una prenda: { principal: [...], secundario: [...], ... } (solo los que tienen datos). */
-function catalogoColores(prendaId, opc = {}) {
-  const prenda = PRENDAS_POR_ID[prendaId];
-  if (!prenda) throw new Error(`Prenda desconocida: ${prendaId}`);
-  const out = {};
-  for (const rol of Object.keys(prenda.col)) {
-    const d = distribucionColor(prendaId, rol, opc);
-    if (d.length) out[rol] = d;
-  }
-  return out;
-}
-
-/**
- * Elige un color del perfil propio de la prenda (null si no tiene perfil para ese rol).
- * `preferidos`: ids de tintes que el atuendo ya usa; pesan `refuerzo` veces más.
- */
-function muestrearColor(prendaId, rol, azar, { anio, preferidos = [], refuerzo = 2.5 } = {}) {
-  const propio = perfilDe(prendaId, rol);
-  if (!propio) return null;
-  const base = normalizar(propio.pesos, anio);
-  const pesos = base.map((x) => [x, x.pct * (preferidos.includes(x.id) ? refuerzo : 1)]);
-  const elegido = azar.ponderado(pesos);
-  return { id: elegido.id, nombre: elegido.nombre, hex: elegido.hex, pct: elegido.pct };
-}
-
-/**
- * Elige un color para cualquier prenda: del perfil propio si lo tiene y, si no, del reparto derivado de los atuendos
- * que la llevan (para vestir una prenda suelta, sin atuendo). Devuelve null si la prenda no tiene colores para ese papel.
- */
-function muestrearColorLibre(prendaId, rol, azar, { anio, preferidos = [], refuerzo = 2.5 } = {}) {
-  const lista = distribucionColor(prendaId, rol, { anio });
-  if (!lista.length) return null;
-  const elegido = azar.ponderado(lista.map((x) => [x, x.pct * (preferidos.includes(x.id) ? refuerzo : 1)]));
-  return { id: elegido.id, nombre: elegido.nombre, hex: elegido.hex, pct: elegido.pct, origen: elegido.origen };
-}
-
-Object.assign(__e, { catalogoColores, distribucionColor, muestrearColor, muestrearColorLibre });
-return __e;
-})();
-
 __m['src/nucleo/numeros'] = (() => {
 const __e = {};
 // Números: límites, interpolación, ángulos, giros y redondeo.
 
 const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
+
+/** Si `anio` cae en la época [desde, hasta]; sin año, cualquier época vale. */
+const enEpoca = ([desde, hasta], anio) => anio === undefined || anio === null || (anio >= desde && anio <= hasta);
 
 /**
  * Valor de una tabla de puntos a la altura `v`, interpolando entre los dos vecinos; fuera de la tabla, el del extremo.
@@ -2538,7 +2436,137 @@ function num(v) {
   return Math.round(v * 100) / 100;
 }
 
-Object.assign(__e, { girarVector, interpolar, lerp, limitar, num, radianes, redondear, unitario });
+Object.assign(__e, { enEpoca, girarVector, interpolar, lerp, limitar, num, radianes, redondear, unitario });
+return __e;
+})();
+
+__m['src/nucleo/tablas'] = (() => {
+const __e = {};
+// Consultas a las tablas del catálogo (objetos { id: valor }).
+
+/** El valor propio de `tabla` con ese id, o `undefined`: `constructor` o `toString` no son ids, aunque todo objeto los herede. */
+const propio = (tabla, id) => (Object.hasOwn(tabla, id) ? tabla[id] : undefined);
+
+/** Copia profunda de datos simples (listas, objetos y valores), para no entregar los del catálogo. No usa `structuredClone`: no está en todo entorno. */
+const copiar = (v) => {
+  if (Array.isArray(v)) return v.map(copiar);
+  return v !== null && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, copiar(x)])) : v;
+};
+
+Object.assign(__e, { copiar, propio });
+return __e;
+})();
+
+__m['datos/catalogo/colores/distribucion'] = (() => {
+const __e = {};
+// Catálogo de colores por prenda, con la probabilidad de cada color.
+//
+// Hay dos orígenes:
+//  1. PERFIL: la prenda tiene sus propios colores y pesos (los jeans solo en azules y grises; la camisa blanca casi
+//     siempre blanca; el calzado en cueros y negros). Los pesos son relativos: se normalizan a 100 %.
+//  2. ATUENDO: la prenda no tiene perfil propio y toma el color de la paleta del atuendo donde aparece (el chamal
+//     mapuche, el kimono…). Su probabilidad se calcula con lo que el generador hace de verdad: el reparto
+//     entre los atuendos que la llevan y, dentro de cada uno, entre los tintes de su letra de la paleta.
+// En los dos casos se descartan los tintes que no existían en el año pedido (el denim es posterior a 1873).
+//
+// Los pesos son una estimación razonada, no una estadística medida: sirven para que la ropa se vea verosímil y
+// para que se pueda ver y cambiar con qué frecuencia sale cada color.
+
+const { TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
+const { ATUENDOS } = __m['datos/catalogo/atuendos/index'];
+const { PRENDAS_POR_ID } = __m['datos/catalogo/prendas/index'];
+const { perfilDe } = __m['datos/catalogo/colores/perfiles'];
+const { enEpoca } = __m['src/nucleo/numeros'];
+const { propio: deTabla } = __m['src/nucleo/tablas'];
+
+function prendaPorId(id) {
+  const prenda = deTabla(PRENDAS_POR_ID, id);
+  if (!prenda) throw new Error(`Prenda desconocida: ${id}`);
+  return prenda;
+}
+
+const disponible = (tinteId, anio) => {
+  const t = TINTES_POR_ID[tinteId];
+  return !!t && enEpoca([t.desde, t.hasta], anio);
+};
+
+function normalizar(pares, anio) {
+  let lista = pares.filter(([id]) => disponible(id, anio));
+  if (!lista.length) lista = pares.filter(([id]) => TINTES_POR_ID[id]);
+  const total = lista.reduce((s, [, w]) => s + w, 0) || 1;
+  return lista.map(([id, w]) => ({ id, nombre: TINTES_POR_ID[id].nombre, hex: TINTES_POR_ID[id].hex, pct: Math.round((w / total) * 1000) / 10 }))
+    .sort((a, b) => b.pct - a.pct);
+}
+
+const cache = new Map();
+
+/** Un color de la lista según su %; los `preferidos` pesan `refuerzo` veces más. */
+const sortear = (lista, azar, preferidos, refuerzo) => azar.ponderado(lista.map((x) => [x, x.pct * (preferidos.includes(x.id) ? refuerzo : 1)]));
+
+/**
+ * Probabilidad de cada color de una prenda para un rol ('principal', 'secundario', 'ribete', 'detalle').
+ * Devuelve [{ id, nombre, hex, pct }] de mayor a menor, sumando 100. Con `anio` descarta los tintes que aún no existían;
+ * con `atuendo` (id) limita el cálculo derivado a ese atuendo.
+ */
+function distribucionColor(prendaId, rol = 'principal', { anio, atuendo } = {}) {
+  const clave = `${prendaId}|${rol}|${anio ?? ''}|${atuendo ?? ''}`;
+  const copia = (lista) => lista.map((x) => ({ ...x })); // quien la ordene o la cambie no altera la caché
+  if (cache.has(clave)) return copia(cache.get(clave));
+  const prenda = prendaPorId(prendaId);
+  let r;
+  const propio = perfilDe(prendaId, rol);
+  if (propio) r = normalizar(propio.pesos, anio).map((x) => ({ ...x, origen: `perfil ${propio.nombre}` }));
+  else {
+    const letra = prenda.col[rol];
+    let usos = ATUENDOS.filter((a) => a.prendas.includes(prendaId));
+    if (atuendo) usos = usos.filter((a) => a.id === atuendo);
+    else if (anio !== undefined && anio !== null) { const cerca = usos.filter((a) => enEpoca(a.epoca, anio)); if (cerca.length) usos = cerca; }
+    const acum = new Map();
+    for (const a of usos) {
+      const ids = (a.paleta[letra] ?? []).filter((id) => disponible(id, anio));
+      const validos = ids.length ? ids : (a.paleta[letra] ?? []);
+      for (const id of validos) acum.set(id, (acum.get(id) ?? 0) + 1 / usos.length / validos.length);
+    }
+    r = acum.size ? normalizar([...acum.entries()], anio).map((x) => ({ ...x, origen: 'atuendo' })) : [];
+  }
+  cache.set(clave, r);
+  return copia(r);
+}
+
+/** Todos los roles de color de una prenda: { principal: [...], secundario: [...], ... } (solo los que tienen datos). */
+function catalogoColores(prendaId, opc = {}) {
+  const prenda = prendaPorId(prendaId);
+  const out = {};
+  for (const rol of Object.keys(prenda.col)) {
+    const d = distribucionColor(prendaId, rol, opc);
+    if (d.length) out[rol] = d;
+  }
+  return out;
+}
+
+/**
+ * Elige un color del perfil propio de la prenda (null si no tiene perfil para ese rol).
+ * `preferidos`: ids de tintes que el atuendo ya usa; pesan `refuerzo` veces más.
+ */
+function muestrearColor(prendaId, rol, azar, { anio, preferidos = [], refuerzo = 2.5 } = {}) {
+  const propio = perfilDe(prendaId, rol);
+  if (!propio) return null;
+  const elegido = sortear(normalizar(propio.pesos, anio), azar, preferidos, refuerzo);
+  return { id: elegido.id, nombre: elegido.nombre, hex: elegido.hex, pct: elegido.pct };
+}
+
+/**
+ * Elige un color para cualquier prenda: del perfil propio si lo tiene y, si no, del reparto derivado de los atuendos
+ * que la llevan (para vestir una prenda suelta, sin atuendo). Devuelve null si la prenda no tiene colores para ese papel.
+ */
+function muestrearColorLibre(prendaId, rol, azar, { anio, preferidos = [], refuerzo = 2.5 } = {}) {
+  const lista = distribucionColor(prendaId, rol, { anio });
+  if (!lista.length) return null;
+  const elegido = sortear(lista, azar, preferidos, refuerzo);
+  return { id: elegido.id, nombre: elegido.nombre, hex: elegido.hex, pct: elegido.pct, origen: elegido.origen };
+}
+
+Object.assign(__e, { catalogoColores, distribucionColor, muestrearColor, muestrearColorLibre });
 return __e;
 })();
 
@@ -5396,7 +5424,7 @@ function trazoDe(s) {
 const CAMPOS_DESCRIPTIVOS = new Set(['titulo', 'descripcion', 'estimaciones', 'avisos', 'notas', 'coloresPrendas', 'nombresPaleta', 'confianza', 'fuentes', 'anioRopa', 'fondo', 'colorInfo', 'nombre']);
 
 /**
- * Versión más liviana (unos 7 % menos): las coordenadas de las formas pasan de 2 a 1 decimal (0,1 unidad de un lienzo
+ * Versión más liviana (un 8 % menos): las coordenadas de las formas pasan de 2 a 1 decimal (0,1 unidad de un lienzo
  * de 600 de ancho). Solo toca el atributo `d`; colores, opacidades y degradados quedan igual.
  */
 function compactar(svg) {
@@ -5710,20 +5738,12 @@ Object.assign(__e, { ensamblarSvg });
 return __e;
 })();
 
-__m['src/generador/validacion'] = (() => {
+__m['src/generador/comprobaciones'] = (() => {
 const __e = {};
-// Validación de las opciones que recibe el generador. Un valor mal escrito (`sexo: 'z'`, `peinado: 'corot'`,
-// `edad: 150`) lanza un Error que dice qué valores hay, en vez de caer en silencio en uno por defecto o
-// fallar más adelante con un mensaje que no ayuda. Es la misma forma que ya usan `etnia` y `atuendo`.
+// Comprobaciones sueltas (un valor de una lista, un número en un rango, un color) con el mismo formato de error.
 
-const { PIELES, CABELLOS } = __m['datos/catalogo/colores/pieles-cabellos'];
-const { PRENDAS } = __m['datos/catalogo/prendas/index'];
-const { REGIONES } = __m['datos/catalogo/atuendos/index'];
-const { PEINADOS_ID, TOCADOS_ID } = __m['src/figura/cabeza/cabeza'];
-const { BRAZOS_LIBRES, MANOS, CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } = __m['src/figura/cuerpo/cuerpo'];
 const { esHex } = __m['src/nucleo/color'];
 const { sugerencia } = __m['src/nucleo/texto'];
-const { BARBAS_ID } = __m['src/figura/cabeza/barbas'];
 
 const lista = (v) => v.join(', ');
 // El adjetivo concuerda con el campo: «Edad no válida», «Sexo no válido», «pose.manos no válidas», «Colores no válidos».
@@ -5738,6 +5758,40 @@ const numero = (campo, valor, min, max, unidad = '') => {
   }
 };
 const hexOId = (campo, valor, ids) => { if (!esHex(valor) && !ids.includes(valor)) falla(campo, valor, [...ids, '#rrggbb']); };
+
+/** Un nombre de opción mal escrito (`sexoo`) no se ignora. */
+function validarNombres(opc, opciones) {
+  for (const k of Object.keys(opc)) if (!opciones.includes(k)) throw new Error(`Opción desconocida: «${k}»${sugerencia(k, opciones)}. Opciones: ${lista(opciones)}.`);
+}
+
+Object.assign(__e, { enLista, falla, hexOId, lista, noValido, numero, validarNombres });
+return __e;
+})();
+
+__m['src/generador/validacion'] = (() => {
+const __e = {};
+// Validación de las opciones que recibe el generador. Un valor mal escrito (`sexo: 'z'`, `peinado: 'corot'`,
+// `edad: 150`) lanza un Error que dice qué valores hay, en vez de caer en silencio en uno por defecto o
+// fallar más adelante con un mensaje que no ayuda. Es la misma forma que ya usan `etnia` y `atuendo`.
+
+const { PIELES, CABELLOS } = __m['datos/catalogo/colores/pieles-cabellos'];
+const { PRENDAS } = __m['datos/catalogo/prendas/index'];
+const { REGIONES } = __m['datos/catalogo/atuendos/index'];
+const { PEINADOS_ID, TOCADOS_ID } = __m['src/figura/cabeza/cabeza'];
+const { BRAZOS_LIBRES, MANOS, CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } = __m['src/figura/cuerpo/cuerpo'];
+const { esHex } = __m['src/nucleo/color'];
+const { enLista, falla, hexOId, noValido, numero, validarNombres } = __m['src/generador/comprobaciones'];
+const { BARBAS_ID } = __m['src/figura/cabeza/barbas'];
+
+
+const LETRAS_PALETA = ['A', 'B', 'C', 'D'];
+/** `vestir` es una lista de ids o un objeto { ranura: id }: aquí siempre como lista. */
+const listaDeVestir = (vestir) => (Array.isArray(vestir) ? vestir : Object.values(vestir));
+
+/** Un texto o un número: un objeto daría la misma figura para cualquier objeto. */
+function validarSemilla(semilla) {
+  if (semilla !== undefined && typeof semilla !== 'string' && !Number.isFinite(semilla)) throw new Error(`Semilla no válida: ${typeof semilla === 'number' ? semilla : JSON.stringify(semilla)}. Debe ser un número o un texto.`);
+}
 
 const DETALLES = ['minimo', 'medio', 'alto'];
 /** Comprueba el nivel de detalle; `campo` es el nombre con el que sale en el error. */
@@ -5781,7 +5835,8 @@ function validarCuerpo(opc) {
 }
 
 /** Detalle, vista y contorno: lo que también se le puede pedir a `renderizar`. */
-function validarDibujo({ detalle, vista, contorno }) {
+function validarDibujo({ detalle, vista, contorno, fondo }) {
+  if (fondo !== undefined && fondo !== null && !['', 'ninguno'].includes(fondo) && !esHex(fondo)) throw new Error(`Fondo no válido: ${JSON.stringify(fondo)}. Debe ser #rrggbb o 'ninguno'.`);
   if (detalle !== undefined) validarDetalle(detalle, 'Detalle');
   if (vista !== undefined) enLista('Vista', vista, ['frente', 'espalda']);
   if (contorno !== undefined) enLista('Contorno', contorno, ['ninguno', 'suave']);
@@ -5814,7 +5869,7 @@ function validarColor(opc) {
   if (opc.esquema !== undefined) enLista('Esquema', opc.esquema, ESQUEMAS);
   if (opc.paleta !== undefined) {
     if (opc.paleta === null || typeof opc.paleta !== 'object') throw new Error('La paleta debe ser un objeto {A, B, C, D} con colores #rrggbb.');
-    for (const k of Object.keys(opc.paleta)) enLista('Letra de paleta', k, ['A', 'B', 'C', 'D']);
+    for (const k of Object.keys(opc.paleta)) enLista('Letra de paleta', k, LETRAS_PALETA);
     for (const [k, v] of Object.entries(opc.paleta)) if (!esHex(v)) throw new Error(`Color de paleta no válido en ${k}: ${JSON.stringify(v)}. Debe ser #rrggbb.`);
   }
 }
@@ -5822,8 +5877,7 @@ function validarColor(opc) {
 /** `vestir`: lista de ids o un objeto { ranura: id }. */
 function validarVestir(opc) {
   if (opc.vestir !== undefined && opc.vestir !== null) {
-    const v = Array.isArray(opc.vestir) ? opc.vestir : (typeof opc.vestir === 'object' ? Object.values(opc.vestir) : null);
-    if (!v) throw new Error('`vestir` debe ser una lista de ids de prenda o un objeto { ranura: id }.');
+    if (typeof opc.vestir !== 'object') throw new Error('`vestir` debe ser una lista de ids de prenda o un objeto { ranura: id }.');
   }
 }
 
@@ -5831,15 +5885,11 @@ function validarVestir(opc) {
 const OPCIONES = ['semilla', 'sexo', 'edad', 'corpulencia', 'altura', 'postura', 'saludo', 'pose', 'atuendo', 'region', 'anio', 'clase', 'etnia', 'piel', 'cabello', 'peinado', 'barba', 'tocado', 'calzado',
   'paleta', 'variacion', 'colores', 'vestir', 'prendas', 'estilo', 'esquema', 'ropaNueva', 'detalle', 'vista', 'contorno', 'rasgos', 'fondo', 'compacto'];
 
-/** Un nombre de opción mal escrito (`sexoo`) no se ignora. */
-function validarNombres(opc, opciones = OPCIONES) {
-  for (const k of Object.keys(opc)) if (!opciones.includes(k)) throw new Error(`Opción desconocida: «${k}»${sugerencia(k, opciones)}. Opciones: ${lista(opciones)}.`);
-}
-
 /** Comprueba las opciones de `generarPersona` (y de `generarRopaNueva`); no cambia nada, solo lanza si algo no vale. */
 function validarOpciones(opc = {}) {
   if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
-  validarNombres(opc);
+  validarNombres(opc, OPCIONES);
+  validarSemilla(opc.semilla);
   validarCuerpo(opc);
   validarEscena(opc);
   validarAspecto(opc);
@@ -5847,7 +5897,7 @@ function validarOpciones(opc = {}) {
   validarVestir(opc);
 }
 
-Object.assign(__e, { validarDetalle, validarDibujo, validarNombres, validarOpciones });
+Object.assign(__e, { LETRAS_PALETA, listaDeVestir, validarDetalle, validarDibujo, validarNombres, validarOpciones, validarSemilla });
 return __e;
 })();
 
@@ -5860,6 +5910,7 @@ const __e = {};
 
 const { PATRONES_ID } = __m['src/nucleo/patrones'];
 const { sugerencia } = __m['src/nucleo/texto'];
+const { propio } = __m['src/nucleo/tablas'];
 
 const LARGOS = ['pecho', 'cintura', 'cadera', 'muslo-alto', 'muslo', 'rodilla', 'bajo-rodilla', 'pantorrilla', 'tobillo', 'suelo'];
 
@@ -5927,7 +5978,7 @@ const PARAMS_DE_PATRON = ['bandaPatron', 'bordadoPecho'];
  * parámetros que la plantilla no lee, valores fuera de las listas y patrones que no existen.
  */
 function problemasDeParams(plantilla, params = {}, ruta = plantilla) {
-  const permitidos = PARAMS[plantilla];
+  const permitidos = propio(PARAMS, plantilla);
   if (!permitidos) return [`Plantilla desconocida: ${plantilla}`];
   const out = [];
   for (const [k, v] of Object.entries(params)) {
@@ -5962,7 +6013,7 @@ const { validarPrenda } = __m['src/ropa/tipos'];
 const { esHex } = __m['src/nucleo/color'];
 
 function comprobarId(campo, id, tabla) {
-  if (id !== undefined && id !== null && !(id in tabla)) throw new Error(`${campo} desconocido: ${JSON.stringify(id)}. Disponibles: ${Object.keys(tabla).join(', ')}.`);
+  if (id !== undefined && id !== null && !Object.hasOwn(tabla, id)) throw new Error(`${campo} desconocido: ${JSON.stringify(id)}. Disponibles: ${Object.keys(tabla).join(', ')}.`);
 }
 
 /** Los colores van dentro del SVG: solo se admite #rrggbb, para que un texto cualquiera no pueda meter código en él. */
@@ -6026,6 +6077,8 @@ const { ensamblarSvg } = __m['src/dibujo/ensamblar'];
 const { CAMPOS_DESCRIPTIVOS, compactar, contexto, hashCorto } = __m['src/dibujo/elementos-svg'];
 const { dibujarConColores, validarPersona } = __m['src/dibujo/validar-persona'];
 const { rotarRuta } = __m['src/nucleo/rutas'];
+const { propio } = __m['src/nucleo/tablas'];
+const { validarNombres } = __m['src/generador/validacion'];
 
 
 /** Devuelve el SVG (texto) de la persona descrita. `opciones.compacto` da la versión liviana (ver `compactar`). */
@@ -6034,7 +6087,8 @@ function renderizar(persona, opciones = {}) {
   const contorno = opciones.contorno ?? persona.contorno ?? 'ninguno'; // 'ninguno' | 'suave'
   const fondo = opciones.fondo ?? persona.fondo ?? 'ninguno';
   const vista = opciones.vista ?? persona.vista ?? 'frente';
-  validarPersona(persona, { detalle: nivel, contorno, vista });
+  validarNombres(opciones, ['detalle', 'fondo', 'contorno', 'vista', 'compacto']);
+  validarPersona(persona, { detalle: nivel, contorno, vista, fondo });
   const M = medidas({ ...persona.cuerpo, vista });
   const G = geometriaCabeza(M, persona.rostro);
   const piel = persona.piel;
@@ -6055,7 +6109,7 @@ function renderizar(persona, opciones = {}) {
 
   // --- Prendas ---
   const prendas = (espalda ? prendasDeEspalda(persona.prendas) : persona.prendas).map((pr) => {
-    const f = PLANTILLAS[pr.plantilla];
+    const f = propio(PLANTILLAS, pr.plantilla);
     if (!f) throw new Error(`Plantilla desconocida: ${pr.plantilla}`);
     return { ...pr, r: dibujarConColores(`Prenda «${pr.id ?? pr.plantilla}»`, pr.colores, () => f(M, pr.params ?? {}, pr.colores, ctx)) };
   });
@@ -6106,9 +6160,9 @@ const { BARBAS, PEINADOS, TOCADOS } = __m['src/figura/cabeza/cabeza'];
 const { PATRONES_ID } = __m['src/nucleo/patrones'];
 const { ETNIAS } = __m['datos/catalogo/etnias/index'];
 const { PERFILES } = __m['datos/catalogo/colores/perfiles'];
+const { enEpoca } = __m['src/nucleo/numeros'];
+const { validarNombres } = __m['src/generador/validacion'];
 const { INFANCIA_MAX, VEJEZ_MIN } = __m['src/nucleo/edades'];
-
-const contiene = (epoca, anio) => anio === undefined || anio === null || (anio >= epoca[0] && anio <= epoca[1]);
 
 /** Prendas que solo se usan de adulto (armadura, toga, hábito, sotana, estola…). */
 const SOLO_ADULTO = new Set(['lorica-segmentata', 'lorica-escamas', 'pteruges', 'toga', 'toga-praetexta', 'stola', 'habito-monje', 'sotana', 'sobrepelliz', 'cuerda-franciscana', 'escapulario', 'casaca', 'frac', 'saco-terno', 'saco-cruzado', 'traje-sastre', 'vestido-novia', 'vestido-luto']);
@@ -6122,13 +6176,17 @@ function edadesDe(a) {
 const esInfantil = (a) => !!a.edades && a.edades[1] <= INFANCIA_MAX;
 const esMayor = (a) => !!a.edades && a.edades[0] >= VEJEZ_MIN;
 
+const FILTROS = ['region', 'regiones', 'prefijos', 'excluirPrefijos', 'anio', 'epoca', 'sexo', 'clase', 'edad'];
+
 /**
  * Atuendos que cumplen los filtros: { region, regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase, edad }.
  * `prefijos` deja los atuendos cuyo id empieza con alguno de ellos y `excluirPrefijos` los quita. `epoca` ([desde, hasta]) deja los que se usaron en algún momento de ella. Con `edad` no salen los de
  * adulto para un niño, ni los infantiles o los de mayores para un adulto; hasta los 12 años se prefieren los infantiles, y
  * desde los 65 los de personas mayores, si los hay.
  */
-function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase, edad } = {}) {
+function buscarAtuendos(filtro = {}) {
+  validarNombres(filtro, FILTROS);
+  const { region, regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase, edad } = filtro;
   const enRegiones = regiones ?? (region ? [region] : null);
   const conEdad = edad !== undefined && edad !== null;
   const empieza = (a, lista) => lista.some((p) => a.id.startsWith(p));
@@ -6136,7 +6194,7 @@ function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, anio, epo
   const hallados = ATUENDOS.filter((a) => (!enRegiones || enRegiones.includes(a.region))
     && (!prefijos || empieza(a, prefijos))
     && (!excluirPrefijos || !empieza(a, excluirPrefijos))
-    && contiene(a.epoca, anio)
+    && enEpoca(a.epoca, anio)
     && (!epoca || (a.epoca[0] <= epoca[1] && a.epoca[1] >= epoca[0]))
     && (!sexo || a.sexo === sexo)
     && (!clase || a.clase === clase)
@@ -6156,7 +6214,7 @@ function listarCatalogo() {
 // ---------- Paletas ----------
 
 /** Si un tinte existía en ese año (o no se pidió año). */
-const disponible = (t, anio) => contiene([t.desde, t.hasta], anio);
+const disponible = (t, anio) => enEpoca([t.desde, t.hasta], anio);
 
 Object.assign(__e, { buscarAtuendos, disponible, edadesDe, esInfantil, esMayor, listarCatalogo, listarRegiones });
 return __e;
@@ -6167,6 +6225,7 @@ const __e = {};
 // Etnia de la persona: normalización de lo pedido, pesos, estatura por época y confianza.
 
 const { ETNIAS, ETNIAS_POR_ID } = __m['datos/catalogo/etnias/index'];
+const { propio } = __m['src/nucleo/tablas'];
 
 /** Etnia como texto, lista o {id: peso}: devuelve [{ e, peso }] con los pesos sumando 1. La primera manda en la ropa. */
 function normalizarEtnia(spec) {
@@ -6176,7 +6235,7 @@ function normalizarEtnia(spec) {
   else if (Array.isArray(spec)) pares = spec.map((x) => [x, 1]);
   else pares = Object.entries(spec);
   const lista = pares.filter(([id]) => id).map(([id, peso]) => {
-    const e = ETNIAS_POR_ID[id];
+    const e = propio(ETNIAS_POR_ID, id);
     if (!e) throw new Error(`Etnia desconocida: ${id}. Disponibles: ${ETNIAS.map((x) => x.id).join(', ')}`);
     const w = Number(peso);
     if (!Number.isFinite(w) || w < 0) throw new Error(`Peso no válido para la etnia ${id}: ${JSON.stringify(peso)}. Debe ser un número mayor o igual que 0.`);
@@ -6232,6 +6291,7 @@ const { ATUENDOS_POR_ID, REGIONES } = __m['datos/catalogo/atuendos/index'];
 const { buscarAtuendos } = __m['src/generador/consulta-catalogo'];
 const { prefijosAjenos } = __m['src/generador/etnia-persona'];
 const { enumerar, textoDeEpoca } = __m['src/nucleo/texto'];
+const { propio } = __m['src/nucleo/tablas'];
 
 /** Filtros de búsqueda de más estricto a más laxo, con lo que se afloja en cada uno (null en el primero). Sin repetidos seguidos. */
 function intentosDeBusqueda(opc, { sexo, edad, anio, epoca, etnia }) {
@@ -6273,7 +6333,7 @@ function elegirAtuendo(opc, azar, { sexo, edad, anio, etnia }) {
   const estimaciones = [], avisos = [];
   let atuendo, epoca = epocaHabitual(opc, anio, etnia);
   if (opc.atuendo) {
-    atuendo = ATUENDOS_POR_ID[opc.atuendo];
+    atuendo = propio(ATUENDOS_POR_ID, opc.atuendo);
     if (!atuendo) throw new Error(`Atuendo desconocido: ${opc.atuendo}`);
   } else {
     const intentos = intentosDeBusqueda(opc, { sexo, edad, anio, epoca, etnia });
@@ -6305,6 +6365,7 @@ const __e = {};
 const { aclarar, luminancia, mezclar, oscurecer, variar } = __m['src/nucleo/color'];
 const { TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
 const { distribucionColor, muestrearColor, muestrearColorLibre } = __m['datos/catalogo/colores/distribucion'];
+const { copiar } = __m['src/nucleo/tablas'];
 
 /**
  * Colores de una prenda. Si tiene perfil propio para un rol se elige según su %, con los tintes que el atuendo ya usa
@@ -6371,7 +6432,7 @@ function distinguirCapas(prendas, pal) {
 }
 
 function variarParams(params, azar, fuerza) {
-  const p = { ...params };
+  const p = copiar(params ?? {}); // copia profunda: cambiar la prenda de una persona no toca el catálogo
   if (typeof p.holgura === 'number') p.holgura = Math.max(0.002, p.holgura * azar.entre(1 - 0.25 * fuerza, 1 + 0.3 * fuerza));
   if (typeof p.vuelo === 'number') p.vuelo = Math.max(0, p.vuelo * azar.entre(1 - 0.25 * fuerza, 1 + 0.25 * fuerza));
   if (typeof p.pliegues === 'number') p.pliegues = Math.max(0, p.pliegues + azar.int(-1, 1) * Math.round(fuerza));
@@ -6393,7 +6454,8 @@ const { limitar } = __m['src/nucleo/numeros'];
 const { TINTES, TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
 const { disponible } = __m['src/generador/consulta-catalogo'];
 const { textoDeAnio } = __m['src/nucleo/texto'];
-const { validarOpciones } = __m['src/generador/validacion'];
+const { propio } = __m['src/nucleo/tablas'];
+const { validarNombres, validarOpciones } = __m['src/generador/validacion'];
 
 const distanciaColor = (a, b) => { const [r1, g1, b1] = hexARgb(a), [r2, g2, b2] = hexARgb(b); return (r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2; };
 
@@ -6403,7 +6465,7 @@ const distanciaColor = (a, b) => { const [r1, g1, b1] = hexARgb(a), [r2, g2, b2]
  * Devuelve { ok, sustituye }: `sustituye` es el tinte pedido al que reemplazan, o null.
  */
 function tintesDelAnio(ids, anio) {
-  const ok = ids.filter((id) => { const t = TINTES_POR_ID[id]; return t && disponible(t, anio); });
+  const ok = ids.filter((id) => { const t = propio(TINTES_POR_ID, id); return t && disponible(t, anio); });
   if (ok.length || anio === undefined) return { ok: ok.length ? ok : ids, sustituye: null };
   const original = TINTES_POR_ID[ids[0]];
   if (!original) return { ok: ids, sustituye: null };
@@ -6426,8 +6488,10 @@ function tinteDe(ids, azar, anio) {
  * Paleta de cuatro colores {A, B, C, D} (principal, secundario, ribete, detalle).
  * esquema: 'analogo' | 'complementario' | 'triada' | 'monocromo' | 'tierra' | 'festivo'.
  */
-function generarPaleta({ esquema = 'analogo', semilla = 1, base } = {}) {
-  validarOpciones({ esquema });
+function generarPaleta(opc = {}) {
+  validarNombres(opc, ['esquema', 'semilla', 'base']);
+  const { esquema = 'analogo', semilla = 1, base } = opc;
+  validarOpciones({ esquema, semilla });
   if (base !== undefined && !esHex(base)) throw new Error(`Color base no válido: ${JSON.stringify(base)}. Debe ser #rrggbb.`);
   const azar = crearAzar(`paleta:${semilla}`);
   const h0 = base ? hexAHsl(base)[0] : azar.entre(0, 360);
@@ -6468,6 +6532,8 @@ const __e = {};
 const { PRENDAS_POR_ID } = __m['datos/catalogo/prendas/index'];
 const { coloresDePrenda, distinguirCapas, enlazarConjuntos, variarParams } = __m['src/generador/colores-de-prenda'];
 const { paletaDeAtuendo } = __m['src/generador/paleta'];
+const { listaDeVestir } = __m['src/generador/validacion'];
+const { propio } = __m['src/nucleo/tablas'];
 
 /** Devuelve { prendas, ids, vestirReal, pal, nombresPaleta, anioRopa, avisos }. `anio` es el año pedido y `epoca` la habitual de la etnia (pueden faltar). */
 function armarVestuario(opc, atuendo, azar, { anio, epoca }) {
@@ -6484,11 +6550,11 @@ function armarVestuario(opc, atuendo, azar, { anio, epoca }) {
   const variacion = opc.variacion ?? 0.5;
   // `vestir`: prendas elegidas una por una (lista de ids o { ranura: id }); los colores salen del catálogo de cada prenda.
   let ids = atuendo.prendas.slice();
-  const vestir = opc.vestir ? (Array.isArray(opc.vestir) ? opc.vestir : Object.values(opc.vestir)).filter(Boolean) : null;
+  const vestir = opc.vestir ? listaDeVestir(opc.vestir).filter(Boolean) : null;
   if (vestir && !vestir.length) avisos.push('Sin prendas elegidas: se usó el atuendo.');
   if (vestir && vestir.length) {
     ids = vestir.slice();
-    for (const id of ids) if (!PRENDAS_POR_ID[id]) throw new Error(`Prenda desconocida: ${id}`);
+    for (const id of ids) if (!propio(PRENDAS_POR_ID, id)) throw new Error(`Prenda desconocida: ${id}`);
     const porRanura = {};
     for (const id of ids) { const r = PRENDAS_POR_ID[id].ranura; (porRanura[r] ||= []).push(id); }
     for (const [r, l] of Object.entries(porRanura)) if (l.length > 1 && !['accesorio', 'cuello'].includes(r)) avisos.push(`Hay ${l.length} prendas en la ranura «${r}» (${l.join(', ')}): se dibujan superpuestas.`);
@@ -6500,7 +6566,7 @@ function armarVestuario(opc, atuendo, azar, { anio, epoca }) {
   const preferidos = Object.values(atuendo.paleta).flat();
   const ctxColor = { azar: az.hijo('colores'), anio: opc.anio ?? anioPaleta, usarPerfiles, idsPaleta, preferidos, libre: vestirReal && !opc.paleta && opc.colores !== 'atuendo' };
   const prendas = opc.prendas ?? ids.map((id) => {
-    const pr = PRENDAS_POR_ID[id];
+    const pr = propio(PRENDAS_POR_ID, id);
     if (!pr) throw new Error(`Prenda desconocida en ${atuendo.id}: ${id}`);
     const { k, info } = coloresDePrenda(pr, pal, ctxColor);
     return { id, nombre: pr.nombre, ranura: pr.ranura, plantilla: pr.plantilla, params: variarParams(pr.params, az, variacion), colores: k, colorInfo: info };
@@ -6561,12 +6627,13 @@ const __e = {};
 
 const { POSTURAS, POSE_FIRME, SALUDOS_ESTILO, poseAleatoria } = __m['src/figura/cuerpo/cuerpo'];
 const { etapaDeEdad } = __m['src/nucleo/edades'];
+const { copiar } = __m['src/nucleo/tablas'];
 const { ESTATURA_REF, ajusteEstaturaAnio, sumaPesos } = __m['src/generador/etnia-persona'];
 
 /** Devuelve la descripción del cuerpo que `renderizar` dibuja. */
 function armarCuerpo(opc, azar, { etnia, sexo, edad, anio }) {
   let pose;
-  if (opc.pose === 'firme') pose = POSE_FIRME;
+  if (opc.pose === 'firme') pose = copiar(POSE_FIRME);
   else {
     const etapa = opc.pose === 'segun-edad' ? etapaDeEdad(edad) : opc.pose;
     const perfilPose = etapa === 'infantil' || etapa === 'mayor' ? etapa : undefined;
@@ -6670,7 +6737,7 @@ const { crearAzar } = __m['src/nucleo/azar'];
 const { oscurecer } = __m['src/nucleo/color'];
 const { redondear } = __m['src/nucleo/numeros'];
 const { PATRONES_ID } = __m['src/nucleo/patrones'];
-const { validarOpciones } = __m['src/generador/validacion'];
+const { LETRAS_PALETA, validarNombres, validarOpciones } = __m['src/generador/validacion'];
 const { TIPOS } = __m['src/ropa/tipos'];
 const { generarPaleta } = __m['src/generador/paleta'];
 
@@ -6731,11 +6798,13 @@ function paramsManto(azar, ornato) {
  * Inventa una ropa que no está en el catálogo: combina plantillas con parámetros al azar.
  * estilo: 'sobrio' | 'trabajo' | 'festivo' | 'ceremonial'. Devuelve { prendas, paleta, nombre }.
  */
-function generarRopaNueva({ semilla = 1, sexo = 'f', estilo = 'sobrio', esquema, paleta } = {}) {
-  validarOpciones({ sexo, estilo, esquema, paleta });
+function generarRopaNueva(opc = {}) {
+  validarNombres(opc, ['semilla', 'sexo', 'estilo', 'esquema', 'paleta']);
+  const { semilla = 1, sexo = 'f', estilo = 'sobrio', esquema, paleta } = opc;
+  validarOpciones({ semilla, sexo, estilo, esquema, paleta });
   const azar = crearAzar(`ropa:${semilla}:${sexo}:${estilo}`);
   const festivo = estilo === 'festivo' || estilo === 'ceremonial';
-  const completa = paleta && ['A', 'B', 'C', 'D'].every((k) => paleta[k]);
+  const completa = paleta && LETRAS_PALETA.every((k) => paleta[k]);
   const pal = completa ? paleta : { ...generarPaleta({ semilla, esquema: esquema ?? (estilo === 'trabajo' ? 'tierra' : festivo ? 'festivo' : azar.elegir(['analogo', 'monocromo', 'complementario'])) }), ...paleta };
   const col = (r = {}) => ({ principal: pal.A, secundario: pal.B, ribete: pal.C, detalle: pal.D, ...r });
   const out = [];
@@ -6799,7 +6868,6 @@ const { armarCabeza } = __m['src/generador/cabeza-persona'];
 const { armarCuerpo } = __m['src/generador/cuerpo-persona'];
 const { edadAleatoria, elegirCabello, elegirPiel, quienEs } = __m['src/generador/rasgos-persona'];
 const { menorConfianza, normalizarEtnia } = __m['src/generador/etnia-persona'];
-const { generarRopaNueva } = __m['src/generador/ropa-nueva'];
 
 
 
@@ -6852,7 +6920,7 @@ function generarPersona(opc = {}) {
     descripcion: aMedida
       ? `${quienEs(sexo, edad)} con vestuario a medida (${prendas.map((p) => p.nombre ?? p.id ?? p.plantilla).join(', ')}).`
       : `${quienEs(sexo, edad)}; ${atuendo.nombre} (${REGIONES[atuendo.region]}, ${textoDeEpoca(atuendo.epoca)}).`,
-    sexo, edad, atuendo: atuendo.id, region: atuendo.region, epoca: atuendo.epoca, clase: atuendo.clase, anioRopa: vestuario.anioRopa,
+    sexo, edad, atuendo: atuendo.id, region: atuendo.region, epoca: [...atuendo.epoca], clase: atuendo.clase, anioRopa: vestuario.anioRopa,
     cuerpo, rostro, piel,
     cabello: { estilo, color: colorPelo }, barba: { estilo: barbaId, color: colorPelo }, tocado,
     prendas, paleta: pal, nombresPaleta,
@@ -6867,27 +6935,6 @@ function generarPersona(opc = {}) {
   };
 }
 
-// ---------- Ropa nueva ----------
-
-/** Una persona con ropa inventada en lugar de un atuendo del catálogo. */
-function generarPersonaConRopaNueva(opc = {}) {
-  validarOpciones(opc);
-  const semilla = opc.semilla ?? 1;
-  const sexo = opc.sexo ?? (crearAzar(`persona:${semilla}`).bool() ? 'f' : 'm');
-  const ropa = generarRopaNueva({ semilla, sexo, estilo: opc.estilo ?? 'sobrio', esquema: opc.esquema, paleta: opc.paleta });
-  const base = generarPersona({ ...opc, sexo, prendas: ropa.prendas, paleta: ropa.paleta });
-  base.titulo = ropa.nombre;
-  base.descripcion = `${quienEs(sexo, base.edad)} con ${ropa.nombre.toLowerCase()}.`;
-  base.atuendo = null;
-  const sinUso = ['vestir', 'calzado', 'prendas'].filter((k) => opc[k] !== undefined && opc[k] !== null);
-  if (sinUso.length) base.avisos.push(`Con ropa nueva no se usa: ${enumerar(sinUso)}.`);
-  return base;
-}
-
-function generarSVG(opc = {}) {
-  const persona = opc.ropaNueva || opc.estilo ? generarPersonaConRopaNueva(opc) : generarPersona(opc);
-  return renderizar(persona, { detalle: opc.detalle, fondo: opc.fondo, contorno: opc.contorno, compacto: opc.compacto });
-}
 
 
 
@@ -6895,8 +6942,7 @@ function generarSVG(opc = {}) {
 
 
 
-
-Object.assign(__e, { ATUENDOS, CABELLOS, CORPULENCIAS, ETNIAS, PERFILES, PIELES, POSE_FIRME, POSTURAS, PRENDAS, REGIONES, TINTES, TINTES_POR_ID, catalogoColores, distribucionColor, generarPersona, generarPersonaConRopaNueva, generarSVG, muestrearColor, muestrearColorLibre, perfilDe, poseAleatoria, renderizar, textoDeAnio });
+Object.assign(__e, { ATUENDOS, CABELLOS, CORPULENCIAS, ETNIAS, PERFILES, PIELES, POSE_FIRME, POSTURAS, PRENDAS, REGIONES, TINTES, TINTES_POR_ID, catalogoColores, distribucionColor, generarPersona, muestrearColor, muestrearColorLibre, perfilDe, poseAleatoria, renderizar, textoDeAnio });
 __e.buscarAtuendos = __m['src/generador/consulta-catalogo'].buscarAtuendos;
 __e.edadesDe = __m['src/generador/consulta-catalogo'].edadesDe;
 __e.listarCatalogo = __m['src/generador/consulta-catalogo'].listarCatalogo;
@@ -6908,6 +6954,49 @@ __e.PEINADOS = __m['src/figura/cabeza/cabeza'].PEINADOS;
 __e.BARBAS = __m['src/figura/cabeza/cabeza'].BARBAS;
 __e.TOCADOS = __m['src/figura/cabeza/cabeza'].TOCADOS;
 __e.PATRONES_ID = __m['src/nucleo/patrones'].PATRONES_ID;
+return __e;
+})();
+
+__m['src/generador/persona-vestida'] = (() => {
+const __e = {};
+// Las dos formas de vestir a una persona: con un atuendo del catálogo o con ropa inventada.
+
+const { renderizar } = __m['src/dibujo/renderizar'];
+const { crearAzar } = __m['src/nucleo/azar'];
+const { enumerar } = __m['src/nucleo/texto'];
+const { generarPersona } = __m['src/generador/generador'];
+const { generarRopaNueva } = __m['src/generador/ropa-nueva'];
+const { quienEs } = __m['src/generador/rasgos-persona'];
+const { validarOpciones } = __m['src/generador/validacion'];
+
+/** Con `ropaNueva` o `estilo` se viste ropa inventada. */
+const pideRopaNueva = (opc) => !!(opc.ropaNueva || opc.estilo);
+
+/** La persona que piden las opciones, con ropa inventada o del catálogo. */
+const personaSegun = (opc) => (pideRopaNueva(opc) ? generarPersonaConRopaNueva(opc) : generarPersona(opc));
+
+/** Una persona con ropa inventada en lugar de un atuendo del catálogo. */
+function generarPersonaConRopaNueva(opc = {}) {
+  validarOpciones(opc);
+  const semilla = opc.semilla ?? 1;
+  const sexo = opc.sexo ?? (crearAzar(`persona:${semilla}`).bool() ? 'f' : 'm');
+  const ropa = generarRopaNueva({ semilla, sexo, estilo: opc.estilo ?? 'sobrio', esquema: opc.esquema, paleta: opc.paleta });
+  // Sin `vestir` ni `calzado`: no se usan y sus avisos (prendas superpuestas) hablarían de ropa que no se dibuja.
+  const base = generarPersona({ ...opc, sexo, vestir: undefined, calzado: undefined, prendas: ropa.prendas, paleta: ropa.paleta });
+  base.titulo = ropa.nombre;
+  base.descripcion = `${quienEs(sexo, base.edad)} con ${ropa.nombre.toLowerCase()}.`;
+  base.atuendo = null;
+  const sinUso = ['vestir', 'calzado', 'prendas'].filter((k) => opc[k] !== undefined && opc[k] !== null);
+  if (sinUso.length) base.avisos.push(`Con ropa nueva no se usa: ${enumerar(sinUso)}.`);
+  return base;
+}
+
+function generarSVG(opc = {}) {
+  const persona = personaSegun(opc);
+  return renderizar(persona, { detalle: opc.detalle, fondo: opc.fondo, contorno: opc.contorno, compacto: opc.compacto });
+}
+
+Object.assign(__e, { generarPersonaConRopaNueva, generarSVG, personaSegun, pideRopaNueva });
 return __e;
 })();
 
@@ -6924,7 +7013,7 @@ const NOMBRES = {
 
 /** Nombre del lugar de la persona en el árbol. `ruta` es la cadena de p (padre) y m (madre) desde la persona. */
 function nombreDeRuta(ruta) {
-  if (NOMBRES[ruta] !== undefined) return NOMBRES[ruta];
+  if (Object.hasOwn(NOMBRES, ruta)) return NOMBRES[ruta];
   const sexo = ruta.endsWith('p') ? 'Bisabuelo' : 'Bisabuela';
   const lado = ruta.slice(0, -1).split('').map((c) => (c === 'p' ? 'paterno' : 'materno')).join(' ');
   return `${sexo} ${lado}`.replace(/^(Bisab\w+) (\w+) (\w+)$/, (_, b, x, y) => `${b} ${x}, ${y}`);
@@ -7041,8 +7130,8 @@ const __e = {};
 // y los rasgos de su pueblo y de su época. Los nacimientos son coherentes entre generaciones (el padre unos 30 años mayor
 // que el hijo y la madre unos 26, con variación) y cada ancestro se retrata a los 35 años, en su propio año.
 
-const { generarPersona, generarPersonaConRopaNueva } = __m['src/generador/generador'];
-const { validarDetalle } = __m['src/generador/validacion'];
+const { personaSegun } = __m['src/generador/persona-vestida'];
+const { validarDetalle, validarSemilla } = __m['src/generador/validacion'];
 const { GENERACIONES_MAX, GENERACIONES_MIN, nombreDeRuta, validarLinaje } = __m['src/familia/linaje'];
 const { dibujarArbol } = __m['src/familia/arbol'];
 const { crearAzar } = __m['src/nucleo/azar'];
@@ -7063,6 +7152,7 @@ const NACE_PADRE = 30, NACE_MADRE = 26; // años de diferencia con el hijo, en p
 function generarFamilia(opc = {}) {
   const { semilla = 1, generaciones = 3, anio = 1950, edad = 30, sexo, etnia, linaje, saludo, detalle = 'medio', compacto, ...resto } = opc;
   validarDetalle(detalle);
+  validarSemilla(semilla);
   if (!Number.isInteger(generaciones) || generaciones < GENERACIONES_MIN || generaciones > GENERACIONES_MAX) {
     throw new Error(`generaciones no válidas: ${JSON.stringify(generaciones)}. Debe ser un entero de ${GENERACIONES_MIN} a ${GENERACIONES_MAX}.`);
   }
@@ -7084,7 +7174,7 @@ function generarFamilia(opc = {}) {
     if (saludo !== undefined) opciones.saludo = saludo; // el mismo saludo para todos
     if (e !== undefined) opciones.etnia = e;
     let persona;
-    try { persona = opciones.ropaNueva || opciones.estilo ? generarPersonaConRopaNueva(opciones) : generarPersona(opciones); } catch (err) { throw new Error(`${nombreDeRuta(ruta)}: ${err.message}`, { cause: err }); }
+    try { persona = personaSegun(opciones); } catch (err) { throw new Error(`${nombreDeRuta(ruta)}: ${err.message}`, { cause: err }); }
     personas.push({ ruta, rol: nodo?.nombre ?? nombreDeRuta(ruta), generacion: g, sexo: sexoDe, edad: edadRetrato, anio: anioRetrato, nacimiento, etnia: persona.etnia, nombre: nodo?.nombre ?? null, persona });
     if (g < generaciones - 1) {
       recorrer(`${ruta}p`, nodo?.padre, e, nacimiento, g + 1);
@@ -7219,8 +7309,8 @@ const __e = {};
 // Hoja de contacto: varias siluetas en una rejilla dentro de un solo SVG, cada una con su atuendo, su sexo y su edad al pie.
 // Sirve para ver de un vistazo qué sale con unas mismas opciones (o con una lista de opciones distintas) y para comparar atuendos.
 
-const { generarPersona, generarPersonaConRopaNueva } = __m['src/generador/generador'];
-const { validarDetalle, validarNombres } = __m['src/generador/validacion'];
+const { personaSegun, pideRopaNueva } = __m['src/generador/persona-vestida'];
+const { validarDetalle, validarNombres, validarSemilla } = __m['src/generador/validacion'];
 const { sugerencia } = __m['src/nucleo/texto'];
 const { AGRUPAR_ID, agruparFiguras, colocarGrupos } = __m['src/hoja/grupos'];
 const { dibujarHoja } = __m['src/hoja/rejilla'];
@@ -7246,6 +7336,7 @@ function generarHoja(opc = {}) {
   const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, agrupar, detalle = 'minimo', compacto } = opc;
   validarNombres(opc, OPCIONES_HOJA);
   validarDetalle(detalle);
+  validarSemilla(semilla);
   if (typeof comun !== 'object' || comun === null || Array.isArray(comun)) throw new Error('comun debe ser un objeto con opciones de generarPersona.');
   if (titulo !== undefined && typeof titulo !== 'string') throw new Error(`titulo debe ser un texto, no ${JSON.stringify(titulo)}.`);
   if (typeof etiquetas !== 'boolean') throw new Error(`etiquetas debe ser true o false, no ${JSON.stringify(etiquetas)}.`);
@@ -7261,8 +7352,8 @@ function generarHoja(opc = {}) {
 
   const figuras = Array.from({ length: cantidad }, (_, i) => {
     const opciones = { semilla: `${semilla}:${i + 1}`, ...comun, ...(lista ? lista[i] : {}) };
-    const inventada = !!(opciones.ropaNueva || opciones.estilo);
-    try { return { indice: i + 1, persona: inventada ? generarPersonaConRopaNueva(opciones) : generarPersona(opciones), aMedida: !!(inventada || opciones.vestir || opciones.prendas), conAnio: opciones.anio !== undefined }; } catch (err) { throw new Error(`Figura ${i + 1}: ${err.message}`, { cause: err }); }
+    const inventada = pideRopaNueva(opciones);
+    try { return { indice: i + 1, persona: personaSegun(opciones), aMedida: !!(inventada || opciones.vestir || opciones.prendas), conAnio: opciones.anio !== undefined }; } catch (err) { throw new Error(`Figura ${i + 1}: ${err.message}`, { cause: err }); }
   });
   const { filas, grupos } = colocarGrupos(agrupar ? agruparFiguras(figuras, agrupar) : [{ titulo: null, figuras }], cols);
   const nombre = titulo ?? `Hoja de contacto de ${cantidad} ${cantidad === 1 ? 'silueta' : 'siluetas'}`;
@@ -7283,6 +7374,8 @@ const __e = {};
 Object.assign(__e, __m['src/generador/generador']);
 Object.assign(__e, __m['src/familia/familia']);
 Object.assign(__e, __m['src/hoja/hoja']);
+__e.generarPersonaConRopaNueva = __m['src/generador/persona-vestida'].generarPersonaConRopaNueva;
+__e.generarSVG = __m['src/generador/persona-vestida'].generarSVG;
 return __e;
 })();
 

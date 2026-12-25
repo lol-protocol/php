@@ -1,6 +1,7 @@
 // Etnia de la persona: normalización de lo pedido, pesos, estatura por época y confianza.
 
 import { ETNIAS, ETNIAS_POR_ID } from '../../datos/catalogo/etnias/index.js';
+import { propio } from '../nucleo/tablas.js';
 
 /** Etnia como texto, lista o {id: peso}: devuelve [{ e, peso }] con los pesos sumando 1. La primera manda en la ropa. */
 export function normalizarEtnia(spec) {
@@ -10,7 +11,7 @@ export function normalizarEtnia(spec) {
   else if (Array.isArray(spec)) pares = spec.map((x) => [x, 1]);
   else pares = Object.entries(spec);
   const lista = pares.filter(([id]) => id).map(([id, peso]) => {
-    const e = ETNIAS_POR_ID[id];
+    const e = propio(ETNIAS_POR_ID, id);
     if (!e) throw new Error(`Etnia desconocida: ${id}. Disponibles: ${ETNIAS.map((x) => x.id).join(', ')}`);
     const w = Number(peso);
     if (!Number.isFinite(w) || w < 0) throw new Error(`Peso no válido para la etnia ${id}: ${JSON.stringify(peso)}. Debe ser un número mayor o igual que 0.`);

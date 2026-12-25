@@ -2,12 +2,13 @@
 
 import { POSTURAS, POSE_FIRME, SALUDOS_ESTILO, poseAleatoria } from '../figura/cuerpo/cuerpo.js';
 import { etapaDeEdad } from '../nucleo/edades.js';
+import { copiar } from '../nucleo/tablas.js';
 import { ESTATURA_REF, ajusteEstaturaAnio, sumaPesos } from './etnia-persona.js';
 
 /** Devuelve la descripción del cuerpo que `renderizar` dibuja. */
 export function armarCuerpo(opc, azar, { etnia, sexo, edad, anio }) {
   let pose;
-  if (opc.pose === 'firme') pose = POSE_FIRME;
+  if (opc.pose === 'firme') pose = copiar(POSE_FIRME);
   else {
     const etapa = opc.pose === 'segun-edad' ? etapaDeEdad(edad) : opc.pose;
     const perfilPose = etapa === 'infantil' || etapa === 'mayor' ? etapa : undefined;

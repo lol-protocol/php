@@ -7,9 +7,9 @@ import { BARBAS, PEINADOS, TOCADOS } from '../figura/cabeza/cabeza.js';
 import { PATRONES_ID } from '../nucleo/patrones.js';
 import { ETNIAS } from '../../datos/catalogo/etnias/index.js';
 import { PERFILES } from '../../datos/catalogo/colores/perfiles.js';
+import { enEpoca } from '../nucleo/numeros.js';
+import { validarNombres } from './validacion.js';
 import { INFANCIA_MAX, VEJEZ_MIN } from '../nucleo/edades.js';
-
-const contiene = (epoca, anio) => anio === undefined || anio === null || (anio >= epoca[0] && anio <= epoca[1]);
 
 /** Prendas que solo se usan de adulto (armadura, toga, hábito, sotana, estola…). */
 const SOLO_ADULTO = new Set(['lorica-segmentata', 'lorica-escamas', 'pteruges', 'toga', 'toga-praetexta', 'stola', 'habito-monje', 'sotana', 'sobrepelliz', 'cuerda-franciscana', 'escapulario', 'casaca', 'frac', 'saco-terno', 'saco-cruzado', 'traje-sastre', 'vestido-novia', 'vestido-luto']);
@@ -23,13 +23,17 @@ export function edadesDe(a) {
 export const esInfantil = (a) => !!a.edades && a.edades[1] <= INFANCIA_MAX;
 export const esMayor = (a) => !!a.edades && a.edades[0] >= VEJEZ_MIN;
 
+const FILTROS = ['region', 'regiones', 'prefijos', 'excluirPrefijos', 'anio', 'epoca', 'sexo', 'clase', 'edad'];
+
 /**
  * Atuendos que cumplen los filtros: { region, regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase, edad }.
  * `prefijos` deja los atuendos cuyo id empieza con alguno de ellos y `excluirPrefijos` los quita. `epoca` ([desde, hasta]) deja los que se usaron en algún momento de ella. Con `edad` no salen los de
  * adulto para un niño, ni los infantiles o los de mayores para un adulto; hasta los 12 años se prefieren los infantiles, y
  * desde los 65 los de personas mayores, si los hay.
  */
-export function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase, edad } = {}) {
+export function buscarAtuendos(filtro = {}) {
+  validarNombres(filtro, FILTROS);
+  const { region, regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase, edad } = filtro;
   const enRegiones = regiones ?? (region ? [region] : null);
   const conEdad = edad !== undefined && edad !== null;
   const empieza = (a, lista) => lista.some((p) => a.id.startsWith(p));
@@ -37,7 +41,7 @@ export function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, an
   const hallados = ATUENDOS.filter((a) => (!enRegiones || enRegiones.includes(a.region))
     && (!prefijos || empieza(a, prefijos))
     && (!excluirPrefijos || !empieza(a, excluirPrefijos))
-    && contiene(a.epoca, anio)
+    && enEpoca(a.epoca, anio)
     && (!epoca || (a.epoca[0] <= epoca[1] && a.epoca[1] >= epoca[0]))
     && (!sexo || a.sexo === sexo)
     && (!clase || a.clase === clase)
@@ -57,4 +61,4 @@ export function listarCatalogo() {
 // ---------- Paletas ----------
 
 /** Si un tinte existía en ese año (o no se pidió año). */
-export const disponible = (t, anio) => contiene([t.desde, t.hasta], anio);
+export const disponible = (t, anio) => enEpoca([t.desde, t.hasta], anio);

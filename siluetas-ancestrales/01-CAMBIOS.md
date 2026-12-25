@@ -25,3 +25,17 @@
 - ✋ `src/figura/cuerpo/manos.js` · la mano cerrada y la que cuelga salen de `palma()`; los dedos, de `dedo()`.
 - 🙋 `src/figura/cuerpo/gestos-brazo.js` · `codoEn()` coloca el codo de diez gestos.
 - 🧪 Ningún dibujo cambia. Una prueba nueva, la de `interpolar()`.
+
+## 🩹 Errores e inconsistencias (2026-12-25)
+
+- 🐛 Un id como `constructor` o `toString` da «desconocido» en vez de un error interno (`src/nucleo/tablas.js`).
+- 🐛 Cambiar la pose, la época, los parámetros de una prenda o la lista de colores devueltos ya no altera el catálogo.
+- 🐛 `fondo` debe ser `#rrggbb` o `'ninguno'`, y `semilla` un número o un texto: antes se aceptaba cualquier cosa.
+- 🐛 `renderizar`, `generarPaleta`, `generarRopaNueva` y `buscarAtuendos` rechazan un nombre de opción mal escrito.
+- 🐛 Con ropa nueva, `vestir` ya no deja avisos de prendas superpuestas que no se dibujan.
+- 🐛 `--nueva` y `--estilo` funcionan con `--hoja` y `--familia`.
+- 🐛 La galería dice por qué no puede dibujar, y los gestos de los dos brazos solo se aplican con la pose casual.
+- 🐛 `--compacto` ahorra un 8 % (la ayuda decía 7 %); tipos de `listarRegiones`, `perfilDe` y `distribucionColor` al día.
+- 🧩 Módulos nuevos: `generador/persona-vestida.js`, `generador/comprobaciones.js`, `nucleo/tablas.js` y `bin/listados.js`.
+- ♻️ Una sola regla de «este año cae en esta época», un solo sorteo de color y una sola forma de leer `vestir`.
+- 🧪 `pruebas/tablas-y-opciones.test.js`. Los dibujos no cambian.
