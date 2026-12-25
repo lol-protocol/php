@@ -14,8 +14,8 @@ Generador en PHP, sin dependencias de Composer, de las piezas SVG de la cubierta
 ## Arquitectura de una ejecución
 1. `bin/generar.php` solo llama a `src/Cli/Cli.php` (opciones, ayuda, manifiesto, índice).
 2. `src/Libro/` lee y valida el JSON o el CSV (`Libro`, `Formato`, `Ficha`, `Catalogo`, `Isbn`…). Los límites viven aquí.
-3. `src/Texto/` mide y parte el texto (anchos reales, kerning, fuentes, `--trazos`).
-4. `src/Dibujo/` dibuja: siete plantillas (`Plantillas/`), adornos por tradición y motivos por categoría (`Adornos/`), degradado, EAN-13.
+3. `src/Texto/` mide y parte el texto (anchos reales, kerning en `ParesDeKerning`, fuentes, `--trazos`).
+4. `src/Dibujo/` dibuja: siete plantillas (`Plantillas/`), adornos por tradición (`Adornos/Tradiciones/`, registrados en su `Registro`) y motivos por categoría (`Adornos/`), degradado, EAN-13.
 5. `src/Salida/` escribe los archivos, los avisos y la huella de cada libro (`--incremental`).
 `src/Apoyo/Rutas` es el único que conoce las carpetas del proyecto.
 
