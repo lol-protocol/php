@@ -13,7 +13,7 @@ use App\Repositories\Pagos\PagoRepository;
 /**
  * El esqueleto de los listados paginados (Paginacion::consultar) y los dos listados que lo usan y no
  * tenian prueba propia: ClienteRepository::buscar() y PagoRepository::listado(). El de boletas, que
- * tambien lo usa, se prueba en BoletaRepositoryTest.
+ * tambien lo usa, se prueba en BoletaPaginacionTest.
  *
  * Corre contra la base configurada por las env vars DB_*, con los datos de ejemplo.
  */
