@@ -45,8 +45,8 @@ public final class Chat {
             fallar("Opción desconocida: " + args[0] + ". El port a Java solo acepta la ruta de un .txt (--ayuda).");
         }
         Path ruta = Path.of(args.length > 0 ? args[0] : "datos/estaticos/ejemplos/muestra.txt");
-        if (Files.isDirectory(ruta) || ruta.toString().toLowerCase(Locale.ROOT).matches("(?s).*\\.(epub|docx)")) {
-            fallar("El port a Java lee un .txt a la vez: para un EPUB, un Word o una carpeta de libros usa php bin/chat.php.");
+        if (Files.isDirectory(ruta) || ruta.toString().toLowerCase(Locale.ROOT).matches("(?s).*\\.(epub|docx|pdf)")) {
+            fallar("El port a Java lee un .txt a la vez: para un EPUB, un Word, un PDF o una carpeta de libros usa php bin/chat.php.");
         }
         if (!Files.isRegularFile(ruta)) {
             fallar("No encuentro el libro: " + ruta);

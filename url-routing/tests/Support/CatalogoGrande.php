@@ -23,5 +23,6 @@ final class CatalogoGrande
             $participa->execute([100_000_000 + $i, 1_000_000_000 + $i]);
         }
         $pdo->commit();
+        Siembra::enArbolPublico($db);
     }
 }

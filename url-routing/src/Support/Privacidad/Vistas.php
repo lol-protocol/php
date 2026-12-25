@@ -24,9 +24,9 @@ namespace App\Support\Privacidad;
  *    would point at the living person who was there. Lists of births by place
  *    leave it out altogether, since the place is what they list.
  *
- * A persona is private when she is in at least one colección and in none that is public (colecciones.publica):
- * a private tree hides its collection, and this hides the people only it holds, or anyone with a persona's id
- * could read what it was meant to keep. A persona in no colección at all is not private.
+ * A persona is private when she is in no colección that is public (colecciones.publica): a private tree hides its
+ * collection, and this hides the people only it holds, or anyone with a persona's id could read what it was meant to
+ * keep. One in no colección at all is private too (until December 2026 she was shown): nobody has decided to publish her.
  *
  * The methods return SQL table expressions that REPLACE the tables, so a query
  * cannot forget to hide something: it only ever sees the hidden version. For
@@ -40,8 +40,8 @@ trait Vistas
 {
     /**
      * personas, as this request may see them: same columns plus `oculta`
-     * (true when the persona is hidden: she may be alive, or is only in private
-     * collections). Hidden rows keep id, padre_id and madre_id so trees keep
+     * (true when the persona is hidden: she may be alive, or is in no public
+     * collection). Hidden rows keep id, padre_id and madre_id so trees keep
      * their shape; their name, sex, surname group and contributor are replaced.
      */
     public function personas(): string

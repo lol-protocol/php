@@ -32,6 +32,7 @@ abstract class PruebaDeRectificacionRepository extends TestCase
         Siembra::participa($db, self::NACIMIENTO, self::ELLA);
         Siembra::participa($db, self::MATRIMONIO, self::ELLA);
         Siembra::participa($db, self::MATRIMONIO, self::OTRA);
+        Siembra::enArbolPublico($db);
         $ahora = date('Y-m-d H:i:s');
         $db->execute("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, estado, creado_en) VALUES (1, 'persona', ?, 'me_nombra', 'x', 'a@example.com', 'pendiente', ?)", [self::ELLA, $ahora]);
         $db->execute("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, estado, creado_en) VALUES (2, 'persona', ?, 'otro', 'x', 'b@example.com', 'pendiente', ?)", [self::OTRA, $ahora]);

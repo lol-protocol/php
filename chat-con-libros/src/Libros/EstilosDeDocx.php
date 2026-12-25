@@ -9,10 +9,7 @@ namespace ChatLibros\Libros;
  */
 final class EstilosDeDocx
 {
-    public const TITULO = 'titulo';
-    public const CAPITULO = 'capitulo';
     public const INDICE = 'indice';
-    public const TEXTO = 'texto';
 
     /** Hasta qué nivel un encabezado es un capítulo, como h1 a h3 en un EPUB. */
     private const NIVELES = 3;
@@ -32,7 +29,7 @@ final class EstilosDeDocx
         }
     }
 
-    /** TITULO, CAPITULO, INDICE o TEXTO. */
+    /** INDICE o una de las clases de DocumentoATexto. */
     public function clase(\DOMElement $parrafo): string
     {
         $propiedades = self::hijo($parrafo, 'pPr');
@@ -43,14 +40,14 @@ final class EstilosDeDocx
             $vistos[$id] = true;
             $nombre = $this->estilos[$id]['nombre'] ?? '';
             if ($nombre === 'title') {
-                return self::TITULO;
+                return DocumentoATexto::TITULO;
             }
             if (preg_match('/^toc (\d|heading)/', $nombre) === 1) {
                 return self::INDICE;
             }
             $nivel = preg_match('/^heading (\d)/', $nombre, $m) === 1 ? (int) $m[1] : $this->estilos[$id]['nivel'] ?? null;
         }
-        return $nivel !== null && $nivel <= self::NIVELES ? self::CAPITULO : self::TEXTO;
+        return $nivel !== null && $nivel <= self::NIVELES ? DocumentoATexto::CAPITULO : DocumentoATexto::TEXTO;
     }
 
     /** El nivel de esquema que dicen unas propiedades de párrafo (1 es el más alto), o null; Word cuenta desde 0, y 9 es «texto». */
