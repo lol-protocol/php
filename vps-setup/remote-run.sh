@@ -3,7 +3,7 @@
 # Sube vps-setup/ y landing-page/ (con tar, sin necesitar rsync en el VPS) y corre
 # el script con ssh -t, asi los prompts interactivos funcionan. Para Marcalibros (06_E, o 10_A con
 # --type marcalibros) sube ademas el codigo de la app y de defamatory-content-review; para 05_B,
-# astros-3d/ y efemerides/.
+# astros-3d/, efemerides/ y web-animations/.
 #
 # Uso:  ./remote-run.sh [--dry-run] <script.sh> [argumentos...]
 # Ej.:  ./remote-run.sh install-all.sh initech.fun admin@initech.fun --yes
@@ -60,8 +60,9 @@ if [[ "$SCRIPT" == 06_E-* ]] || { [[ "$SCRIPT" == 10_A-* ]] && [[ " $* " == *" m
               --exclude='*/tests' --exclude='*/e2e' --exclude='defamatory-content-review/_Garbage' --exclude='*/.git')
 fi
 if [[ "$SCRIPT" == 05_B-* ]]; then
-    SUBIR+=(astros-3d efemerides)
-    EXCLUIR+=(--exclude='*/pruebas' --exclude='astros-3d/_Garbage' --exclude='efemerides/_Garbage' --exclude='*/node_modules')
+    SUBIR+=(astros-3d efemerides web-animations)
+    EXCLUIR+=(--exclude='*/pruebas' --exclude='astros-3d/_Garbage' --exclude='efemerides/_Garbage' --exclude='*/node_modules'
+              --exclude='web-animations/_Garbage' --exclude='web-animations/tests')
 fi
 
 if [ "$DRY_RUN" -eq 1 ]; then
