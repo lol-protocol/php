@@ -59,3 +59,8 @@
 - 🔒 `src/Lote.php` (`claveUrl`): una página guardada desde un subdominio de idioma con pestaña (`es-la.facebook.com/ana/about`) o con el nombre del memorial (`es.findagrave.com/memorial/123/ana`) NO coincidía con la exclusión `facebook.com/ana` ni `findagrave.com/memorial/123`: el subdominio se quitaba después de las reglas que quitan la pestaña y el nombre, que miran el dominio ya limpio. Una persona excluida podía salir al reprocesar. Ahora el subdominio se quita primero.
 - 🔒 `src/Lote.php`: `github.com/Ana.Ej/?tab=repositories` (con barra antes de `?`) no coincidía con `github.com/ana.ej`; sin la barra sí. Ahora ambas dan la misma clave.
 - ✅ Una prueba de propiedad (la clave de una clave es la misma, 162 direcciones × 2 modos) y 7 casos puntuales: 537 comprobaciones. Las pruebas nuevas fallan con el código anterior.
+
+## Undécima vuelta
+- ⚠️ `src/LinkedIn.php` + `src/Analizador.php` (gancho nuevo `avisosDeLaRed`, vacío por defecto): una dirección de `/company/`, `/school/`, `/showcase/`, `/groups/` o `/jobs/` avisa «no es una persona: no es un perfil que cruzar». Antes se procesaba como si fuera un perfil, sin aviso.
+- 🛠️ `src/Metadatos.php`: el JSON-LD envuelto en `//<![CDATA[ … //]]>` (o `/*<![CDATA[*/ … /*]]>*/`) se leía mal y la persona se perdía en silencio; ahora se quita la envoltura antes de `json_decode`.
+- ✅ 2 pruebas nuevas (547 comprobaciones); fallan con el código anterior.

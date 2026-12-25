@@ -140,7 +140,7 @@ abstract class Analizador
      */
     private function avisosDeLaPagina(?string $url, ?string $capturado, bool $publicacion, ?string $nombre, ?string $usuario): array
     {
-        $avisos = [];
+        $avisos = $this->avisosDeLaRed($url);
         if ($nombre === null && !$publicacion) {
             $avisos[] = 'sin nombre: la página no trae las etiquetas que se leen; quizá pide iniciar sesión';
         }
@@ -158,6 +158,16 @@ abstract class Analizador
             $avisos[] = 'la dirección parece una publicación u otra página, no un perfil: sin usuario';
         }
         return $avisos;
+    }
+
+    /**
+     * Avisos propios de la red, según la dirección (p. ej. que no es la página de una persona). Por defecto, ninguno.
+     *
+     * @return list<string>
+     */
+    protected function avisosDeLaRed(?string $url): array
+    {
+        return [];
     }
 
     /** La descripción, cortada con «…» si pasa del largo máximo. */
