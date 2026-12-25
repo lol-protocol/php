@@ -88,8 +88,9 @@ final class ActualizadorDeTasas
             'UPDATE monedas SET tasa_a_usd = :tasa, tasa_actualizada_en = :cuando, tasa_fuente = :fuente WHERE codigo = :codigo'
         );
 
-        $trabajo = function () use ($catalogo, $unidadesPorUsd, $rechazadas, $fuente, $simular, $forzar, $cuando, $propuestas, $guardar, &$informe): void {
-            /** @var array<string, array{anterior: string, nueva: string}> $primeras las monedas que pasan de la tasa de ejemplo a una real */
+        /** @var array<string, array{anterior: string, nueva: string}> $primeras las monedas que pasan de la tasa de ejemplo a una real */
+        $primeras = [];
+        $trabajo = function () use ($catalogo, $unidadesPorUsd, $rechazadas, $fuente, $simular, $forzar, $cuando, $propuestas, $guardar, &$informe, &$primeras): void {
             $primeras = [];
             foreach ($catalogo as $codigo) {
                 if (isset($rechazadas[$codigo])) {
@@ -138,6 +139,12 @@ final class ActualizadorDeTasas
             $trabajo();
         } else {
             Database::transaccion($trabajo);
+            foreach ((new ReexpresionDeTasas())->repasar($primeras) as $moneda => $filas) {
+                foreach ($filas as $tabla => $cantidad) {
+                    $informe['reexpresadas'][$moneda] ??= ['boletas' => 0, 'pagos' => 0, 'notas_credito' => 0];
+                    $informe['reexpresadas'][$moneda][$tabla] += $cantidad;
+                }
+            }
         }
 
         return $informe;
