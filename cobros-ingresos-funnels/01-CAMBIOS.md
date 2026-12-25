@@ -422,3 +422,8 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - ♻️ Las tres altas comparten `EnvioUnico::procesar()`; `Peticion::esPost()` reemplaza 12 comparaciones, y `comprobar_acceso` lee
 	con `Argumentos`.
 - ♻️ `recrear_con_datos_de_ejemplo` (331 → 76): el generador pasa a cuatro clases de `src/Desarrollo/`. Los datos son los mismos.
+
+## Documentación de `ReglasDeCliente` fuera del código (25-dic-2026)
+- 📝 `ReglasDeCliente` (118 → 98): el porqué de las reglas del alta (la casilla de «sin restricciones» y su constancia en la auditoría, por qué el
+	idioma se normaliza, por qué el chequeo del país va antes que el de la edad) pasa a `docs/REGLAS-DE-CLIENTE.md`, con el texto original completo.
+	En el código queda un resumen de una línea por miembro y las anotaciones de tipos de `errorDelAlta()`. El código no cambia.
