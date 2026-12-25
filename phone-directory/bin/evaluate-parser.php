@@ -12,9 +12,10 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
+use PhoneDirectory\Cli\CommandLine;
 use PhoneDirectory\Parser\ParserEvaluation;
 
-$detail = in_array('--detail', array_slice($argv, 1), true);
+$detail = in_array('--detail', array_slice(CommandLine::arguments(), 1), true);
 ['results' => $results, 'totals' => $totals] = ParserEvaluation::fromFile(__DIR__ . '/../tests/fixtures/parser-evaluation.json')->run();
 
 /** @param array{tipo: string, nombre: string, calle: string, telefono: string|null} $row */

@@ -250,4 +250,4 @@ Los cinco que estaban anotados en `02-PENDIENTES.md`, arreglados igual en PHP, P
 - 🇫🇷 `Passy 12-34` es un teléfono cuando ocupa toda la línea o el campo; `Avenue Foch 12-14` no.
 - 🔤 Letras cirílicas dentro de un teléfono (`555-12З-45б7`) se corrigen como ya se hacía con `l` y `O`.
 - 🏠 `12 Oak St; Apt 3` en una sola línea ya no pierde el departamento; tampoco con coma.
-- 🧪 La CI prueba también PHP 8.5, y falla si PHP avisa de algo obsoleto. La primera corrida dio cuatro avisos (`null` como clave de una lista en `PersonName` y `SurnameKeys`, y un `setAccessible()` en una prueba), ya corregidos. phpunit 891 → 908 OK con SQLite; el conjunto de evaluación pasa de 95 a 103 casos, todos bien.
+- 🧪 La CI prueba también PHP 8.5, y falla si PHP avisa de algo obsoleto. La primera corrida dio cuatro avisos (`null` como clave de una lista en `PersonName` y `SurnameKeys`, y un `setAccessible()` en una prueba), ya corregidos. PHPStan en 8.5 pidió además que los guiones de `bin/` no dependan de `$argv`: ahora usan `Cli\CommandLine::arguments()`. phpunit 891 → 908 OK con SQLite; el conjunto de evaluación pasa de 95 a 103 casos, todos bien.

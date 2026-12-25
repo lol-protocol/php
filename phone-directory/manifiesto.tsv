@@ -7,10 +7,10 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	253	209	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈⚠🕯💬⚡🏠	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	57	45	Markdown			no	no	📋🔴🟠🧹🟡✅	n/a	📄🔣
 README.md	Phone Directory Parser for Genealogical Records	616	464	Markdown			no	no		n/a	📄
-bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	97	75	PHP	PHP >=8.1	75	sí	no		no	💬
-bin/evaluate-parser.php	Measures MultiLanguagePhoneDirectoryParser against the hand-checked cases in	76	54	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-bin/generar-corpus-paridad.php	Writes tests/fixtures/parser-paridad.json: the inputs of ParityCorpus with what the PHP parser gives, which the	29	14	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
-bin/generar-palabras.php	Writes the word lists of the PHP, Python and Java parsers from data/palabras.json (see WordListSync).	34	17	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
+bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	98	76	PHP	PHP >=8.1	75	sí	no		no	💬
+bin/evaluate-parser.php	Measures MultiLanguagePhoneDirectoryParser against the hand-checked cases in	77	55	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+bin/generar-corpus-paridad.php	Writes tests/fixtures/parser-paridad.json: the inputs of ParityCorpus with what the PHP parser gives, which the	30	15	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
+bin/generar-palabras.php	Writes the word lists of the PHP, Python and Java parsers from data/palabras.json (see WordListSync).	35	18	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 bin/phonedir		15	3	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 composer.json		44	44	JSON			no	no		n/a	📄
 composer.lock		1720	1720	Otro			no	no		n/a	📄
@@ -58,6 +58,7 @@ src/PhoneDirectory/CatalogSummary.php	Lo que el catálogo cuenta de sí mismo: s
 src/PhoneDirectory/Cli/Application.php	El despachador de `phonedir`: elige el comando y convierte sus errores en «Error: …» con código 1.	46	34	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/CatalogCommand.php	phonedir catalog list|show: el catálogo de guías históricas.	53	40	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/CliError.php	Un error que el usuario del CLI puede corregir: se muestra como «Error: …» y sale con código 1.	8	4	PHP	PHP >=8.1	65	sí	no		no	💬📏
+src/PhoneDirectory/Cli/CommandLine.php	Los argumentos con que se llamó al script. Los guiones de bin/ los piden aquí y no usan $argv, que depende de la	18	9	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Cli/Databases.php	Arma las bases y el orquestador con la conexión que dan las opciones.	38	28	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Cli/DeceasedCommand.php	phonedir deceased: anota, o quita, que la persona de una entrada murió. Marcarla deja que un visitante la vea,	50	35	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Cli/EntityId.php	Lo que comparten `deceased` y `publishable`: el id de la persona o empresa y las reglas de quién puede marcar.	25	15	PHP	PHP >=8.1	65	sí	no		no	💬📏
@@ -145,7 +146,7 @@ src/PhoneDirectory/Parser/ParserEvaluation.php	Runs MultiLanguagePhoneDirectoryP
 src/PhoneDirectory/Parser/ParserSource.php	Lo que comparten los dos parsers: el país y el directorio de origen, la fábrica desde el catálogo y	41	27	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Parser/PhoneDirectoryParser.php	(auto) define PhoneDirectoryParser	30	18	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/PhoneDirectory/Parser/PhoneFormats.php	Los formatos de teléfono propios de cada idioma, que PhonePattern::regexFor() suma a los formatos base. Solo datos:	31	17	PHP	PHP >=8.1	65	sí	no		no	💬📏
-src/PhoneDirectory/Parser/PhonePattern.php	Phone formats recognized across both parsers: standard digit groups (555-123-4567, 5551234567) and the	134	74	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/PhoneDirectory/Parser/PhonePattern.php	Phone formats recognized across both parsers: standard digit groups (555-123-4567, 5551234567) and the	135	75	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/PhpWordLists.php	The text of the generated word-list regions in the PHP parser, from the lists of data/palabras.json	56	37	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/PythonWordLists.php	The text of the generated word-list regions in the Python parser, from the lists of data/palabras.json	55	36	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/RecordFinalizer.php	Turns one raw record (name, phone, street, type) into a natural person or a business, or into the	116	68	PHP	PHP >=8.1	75	sí	no		no	💬

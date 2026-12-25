@@ -9,12 +9,13 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
+use PhoneDirectory\Cli\CommandLine;
 use PhoneDirectory\Parser\MultiLanguagePhoneDirectoryParser;
 use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
 use PhoneDirectory\Privacy;
 
-$count = max(1, (int) ($argv[1] ?? 100000));
+$count = max(1, (int) (CommandLine::arguments()[1] ?? 100000));
 $workdir = sys_get_temp_dir() . '/phonedir_benchmark_' . getmypid();
 mkdir($workdir);
 $file = "{$workdir}/directory.txt";

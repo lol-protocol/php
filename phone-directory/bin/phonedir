@@ -12,4 +12,4 @@ require dirname(__DIR__) . '/vendor/autoload.php';
  *
  * The commands live in src/PhoneDirectory/Cli/, one class each.
  */
-exit(PhoneDirectory\Cli\Application::run($argv));
+exit(PhoneDirectory\Cli\Application::run(PhoneDirectory\Cli\CommandLine::arguments()));

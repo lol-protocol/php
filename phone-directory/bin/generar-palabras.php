@@ -10,9 +10,10 @@
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use PhoneDirectory\Cli\CommandLine;
 use PhoneDirectory\Parser\WordListSync;
 
-$check = in_array('--comprobar', $argv, true);
+$check = in_array('--comprobar', CommandLine::arguments(), true);
 $sync = new WordListSync(dirname(__DIR__));
 
 $changed = $sync->sync(write: !$check);

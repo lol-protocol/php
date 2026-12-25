@@ -52,7 +52,8 @@ final class PhonePattern
     /** The base formats plus those of $language's countries; null, or a language without its own, gives the base. */
     public static function regexFor(?string $language): string
     {
-        $formats = PhoneFormats::BY_LANGUAGE[$language ?? ''] ?? [];
+        $language ??= '';
+        $formats = PhoneFormats::BY_LANGUAGE[$language] ?? [];
         if ($formats === []) {
             return self::getValidatedRegex();
         }
