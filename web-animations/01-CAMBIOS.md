@@ -1,3 +1,7 @@
+# Cambios: notas de publicación
+
+- 📝 La galería ya se publica con `vps-setup/` (#1732): `00-LEEME.md` y `02-PENDIENTES.md` lo dicen.
+
 # Cambios: pruebas de AC, AF, AG, K y M
 
 - 🧪 `scene-behaviour.mjs` comprueba lo que dibuja cada una: estrellas, anillos y puntos, hélice, barras y la ola diagonal.
