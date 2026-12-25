@@ -47,7 +47,7 @@ El método tiene que ser uno de los que ofrece el formulario: lo valida la app y
 
 El primer error en los campos sueltos de un pago, o `null` si están bien: los chequeos que comparten el alta y la edición, con los mismos
 mensajes (antes escritos dos veces). Devuelve el mensaje y no un booleano porque el formulario lo muestra tal cual, igual que
-`Validacion::primerTextoLargo()`.
+`ValidacionDeTextos::primerTextoLargo()`.
 
 `$moneda` es la del pago: en una moneda sin decimales (yen, won) el monto tiene que ser entero. Sin ella solo se chequea el rango.
 

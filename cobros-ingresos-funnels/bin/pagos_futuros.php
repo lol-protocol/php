@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Lista los pagos con fecha posterior a hoy que ya estan en la base.
  *
  * Desde que el alta y la edicion rechazan una fecha de pago futura (ver
- * Validacion::fechaNoEsFutura()), no se pueden crear mas; pero una base que ya tenia
+ * ValidacionDeFechas::fechaNoEsFutura()), no se pueden crear mas; pero una base que ya tenia
  * datos puede traer alguno, y los reportes lo cuentan en un mes que todavia no termino.
  * Esto solo los lista: corregirlos (editar la fecha del pago, o anularlo) lo decide una persona.
  *

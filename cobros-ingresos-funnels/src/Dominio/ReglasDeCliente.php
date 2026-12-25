@@ -25,7 +25,7 @@ final class ReglasDeCliente
     /** Nadie nacio despues de hoy; las dos fechas son Y-m-d ya validadas. La mayoria de edad se revisa aparte. */
     public static function nacimientoNoEsFuturo(string $fechaNacimiento, string $hoy): bool
     {
-        return Validacion::fechaNoEsFutura($fechaNacimiento, $hoy);
+        return ValidacionDeFechas::fechaNoEsFutura($fechaNacimiento, $hoy);
     }
 
     /** Idioma sin espacios sobrantes y con cada palabra en mayuscula inicial, para que el dashboard no lo parta en filas. */
@@ -59,14 +59,14 @@ final class ReglasDeCliente
         if (Validacion::faltanCampos([$c['nombre'], $c['email'], $c['paisCodigo'], $c['ciudad'], $c['fechaNacimiento']])) {
             return 'Completá todos los campos obligatorios.';
         }
-        if (!Validacion::emailEsValido($c['email'])) {
+        if (!ValidacionDeTextos::emailEsValido($c['email'])) {
             return 'El email no es válido.';
         }
-        $largo = Validacion::primerTextoLargo([
-            ['El nombre', $c['nombre'], Validacion::MAX_NOMBRE],
-            ['El email', $c['email'], Validacion::MAX_EMAIL],
-            ['La ciudad', $c['ciudad'], Validacion::MAX_CIUDAD],
-            ['El idioma', $c['idioma'], Validacion::MAX_IDIOMA],
+        $largo = ValidacionDeTextos::primerTextoLargo([
+            ['El nombre', $c['nombre'], ValidacionDeTextos::MAX_NOMBRE],
+            ['El email', $c['email'], ValidacionDeTextos::MAX_EMAIL],
+            ['La ciudad', $c['ciudad'], ValidacionDeTextos::MAX_CIUDAD],
+            ['El idioma', $c['idioma'], ValidacionDeTextos::MAX_IDIOMA],
         ]);
         if ($largo !== null) {
             return $largo;
@@ -74,7 +74,7 @@ final class ReglasDeCliente
         if ($pais === null) {
             return 'Elegí un país válido.';
         }
-        if (!Validacion::fechaEsValida($c['fechaNacimiento'])) {
+        if (!ValidacionDeFechas::fechaEsValida($c['fechaNacimiento'])) {
             return 'La fecha de nacimiento no es válida.';
         }
         if (!self::nacimientoNoEsFuturo($c['fechaNacimiento'], $hoy->format('Y-m-d'))) {

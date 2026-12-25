@@ -40,7 +40,7 @@ final class DineroTest extends TestCase
 
     public function testElTopeDeLaColumnaCabeSinPerderPrecision(): void
     {
-        // NUMERIC(15, 3): Validacion::MONTO_MAXIMO es el mayor monto que acepta la base (aqui, el de dos decimales).
+        // NUMERIC(15, 3): ValidacionDeMontos::MONTO_MAXIMO es el mayor monto que acepta la base (aqui, el de dos decimales).
         self::assertSame(99_999_999_999_999, Dinero::centavos(999_999_999_999.99));
     }
 
