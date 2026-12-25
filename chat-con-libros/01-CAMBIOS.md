@@ -224,3 +224,12 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 
 ## Contexto al día
 - ✅ C5 · `00-CONTEXTO_IA.md` · la CI corre también PHP 8.5.
+
+## Encabezados que no lo eran
+- 🐞 `src/Libros/EtiquetasDeLibro.php` y su port · un párrafo largo que empieza por «Capítulo 3 de la ley…» se convertía entero en título y no se podía buscar; y en un `.txt` con líneas cortadas, «capítulo anterior, la casa…» a mitad de una oración abría un capítulo falso.
+- 🐞 `datos/estaticos/idiomas/ja.tsv` y `zh.tsv` · «第四回中既將…» o «第一章では…», que son texto, ya no abren capítulo.
+- 🐞 `src/Libros/DocumentoATexto.php` · en un Word o un PDF, un párrafo que empieza por «#1» es texto.
+- 🐞 `src/Libros/AdornosDePagina.php` · en un PDF, un diálogo corto («—No.») arriba de tres páginas lejanas se borraba como si fuera un encabezado; y los números de página en romanos («xii») se quedaban en el texto.
+- 🧩 `AdornosDePagina` (fuera de `ParrafosDePdf`), `src/Medicion/Azar.php` (fuera de `GeneradorDePreguntas`), `java/src/chatlibros/EtiquetasDeLibro.java` (fuera de `TextoPlano`, como en PHP) y `Docx::hijos`.
+- 🏷️ `Indice::reordenarPorCobertura` y `reordenarPorProximidad` (PHP y Java) quedan `@deprecated`: solo los usan las pruebas.
+- ✅ `pruebas/secciones/26-encabezados-que-no-lo-son.php` y `PruebasModulos.java`.

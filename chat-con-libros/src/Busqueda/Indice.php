@@ -257,7 +257,7 @@ final class Indice
     }
 
     /**
-     * Ver Reordenador::porCobertura.
+     * @deprecated desde el 25 dic 2026: la aplicación usa Reordenador::porCobertura; solo lo llaman las pruebas.
      *
      * @param list<array{pasaje:int, puntaje:float}> $resultados
      * @param list<string|list<string>> $ideas
@@ -269,7 +269,7 @@ final class Indice
     }
 
     /**
-     * Ver Reordenador::porProximidad.
+     * @deprecated desde el 25 dic 2026: la aplicación usa Reordenador::porProximidad; solo lo llaman las pruebas.
      *
      * @param list<array{pasaje:int, puntaje:float}> $resultados
      * @param list<string|list<string>> $ideas
