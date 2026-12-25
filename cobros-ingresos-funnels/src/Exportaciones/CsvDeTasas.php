@@ -19,7 +19,7 @@ final class CsvDeTasas
     public const NOMBRE_DEL_RESUMEN = 'tasas-de-cambio';
     /** El historial de una moneda se llama asi mas su codigo (una clave del catalogo, nunca texto de la URL). */
     public const NOMBRE_DEL_HISTORIAL = 'tasas-de-cambio-';
-    public const CABECERA_DEL_RESUMEN = ['Moneda', 'Nombre', 'Valor en USD', '1 USD =', 'Cotización', 'Cambio en ' . HistorialDeTasasRepository::DIAS_DEL_RESUMEN . ' días (%)'];
+    public const CABECERA_DEL_RESUMEN = ['Moneda', 'Nombre', 'Valor en USD', '1 USD =', 'Cambio en ' . HistorialDeTasasRepository::DIAS_DEL_RESUMEN . ' días (%)', 'Cotización'];
     public const CABECERA_DEL_HISTORIAL = ['Cotización', 'Valor en USD', '1 USD =', 'Cambio (%)', 'Fuente', 'Registrada'];
 
     /**

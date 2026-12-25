@@ -22,6 +22,11 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
         return JuridicalEntitiesTable::NAME;
     }
 
+    protected function nameColumn(): string
+    {
+        return 'business_name';
+    }
+
     protected function tableColumns(): array
     {
         return [JuridicalEntitiesTable::BASE_COLUMNS, JuridicalEntitiesTable::ADDED_COLUMNS, JuridicalEntitiesTable::INDEXED_COLUMNS];

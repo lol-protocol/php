@@ -6,7 +6,7 @@ The data lives in one file, `jurisdictions/source/copyright_laws_master.csv`. Th
 
 - One row per law. Fields containing a comma must be quoted. Dates are `YYYY-MM-DD`.
 - Never invent a value. If you cannot find it, leave the cell as it is (`Not specified`) or empty, and say so in `notes`.
-- Rows you did not check against the official text are `data_status=researched` with a `confidence` (`high`, `medium`, `low`) and `last_checked`. Only mark a row `verified` after reading the official text. Mark low-confidence text values with `(unconfirmed)` at the end.
+- Rows you did not check against the official text are `data_status=researched` with a `confidence` (`high`, `medium`, `low`) and `last_checked`. Only mark a row `verified` after reading the official text. Mark low-confidence text values with `(unconfirmed)` at the end (or `; unconfirmed)` when the value already closes with a note in parentheses); the validation asks for it when the source of the value is `low`.
 - A known upcoming change (bill passed, law not yet in force) goes in `pending_change`, with `pending_date` when the date is known. Do not change `law_name` or the main fields until the change is in force.
 
 ## 2. Record where a value comes from

@@ -37,8 +37,9 @@ class PrepararDatosTest(unittest.TestCase):
     def test_toda_fila_construida_es_valida(self):
         e0 = {"XX": {a: 30.0 for a in range(1900, 1910)}}
         q5 = {"XX": {a: 300.0 for a in range(1900, 1910)}}
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(validacion_base, "DATOS", Path(tmp)):
-            escribir(Path(tmp), "esperanza_vida", preparar_construir.construir(e0, q5, {}, {}))
+        tmp = carpeta_temporal(self)
+        with mock.patch.object(validacion_base, "DATOS", tmp):
+            escribir(tmp, "esperanza_vida", preparar_construir.construir(e0, q5, {}, {}))
             errores = validacion_base.Errores()
             validacion_series.validar_esperanza_vida(errores, {"XX": "América"})
             self.assertEqual(errores.lista, [])
@@ -51,16 +52,16 @@ class PrepararDatosTest(unittest.TestCase):
                             [[entidad, 1900, 30] for entidad in entidades])
 
     def test_owid_resuelve_alias_y_omite_regiones(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            ruta = self.escribir_owid(tmp, ["Russia", "Chile", "World", "Europe"])
-            self.assertEqual(sorted(preparar_lectores.leer_owid(ruta, self.CODIGOS)), ["CL", "RU"])
+        tmp = carpeta_temporal(self)
+        ruta = self.escribir_owid(tmp, ["Russia", "Chile", "World", "Europe"])
+        self.assertEqual(sorted(preparar_lectores.leer_owid(ruta, self.CODIGOS)), ["CL", "RU"])
 
     def test_owid_con_un_nombre_nuevo_falla_en_vez_de_perder_un_pais(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            ruta = self.escribir_owid(tmp, ["Chile", "Atlantis"])
-            with self.assertRaises(SystemExit) as error:
-                preparar_lectores.leer_owid(ruta, self.CODIGOS)
-            self.assertIn("Atlantis", str(error.exception))
+        tmp = carpeta_temporal(self)
+        ruta = self.escribir_owid(tmp, ["Chile", "Atlantis"])
+        with self.assertRaises(SystemExit) as error:
+            preparar_lectores.leer_owid(ruta, self.CODIGOS)
+        self.assertIn("Atlantis", str(error.exception))
 
     def test_los_alias_apuntan_a_codigos_distintos_y_no_se_pisan_con_los_omitidos(self):
         self.assertEqual(len(set(preparar_alias.ALIAS_OWID.values())), len(preparar_alias.ALIAS_OWID))

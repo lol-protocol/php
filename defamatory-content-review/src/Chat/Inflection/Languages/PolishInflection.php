@@ -3,6 +3,7 @@
 namespace DefamatoryContentReview\Chat\Inflection\Languages;
 
 use DefamatoryContentReview\Chat\Inflection\SuffixInflection;
+use DefamatoryContentReview\Chat\Inflection\Support\Endings;
 
 /** Declinación regular del polaco: sustantivos masculinos, femeninos y neutros, adjetivos en -y/-i y verbos en -ać. Ver SuffixInflection. */
 final class PolishInflection extends SuffixInflection
@@ -37,6 +38,6 @@ final class PolishInflection extends SuffixInflection
             return [$lemma];
         }
 
-        return array_map(fn(string $ending): string => $m[1] . $ending, ['ać', 'am', 'asz', 'a', 'amy', 'acie', 'ają', 'ał', 'ała', 'ało', 'ali', 'ały', 'aj', 'ajcie']);
+        return Endings::on($m[1], ['ać', 'am', 'asz', 'a', 'amy', 'acie', 'ają', 'ał', 'ała', 'ało', 'ali', 'ały', 'aj', 'ajcie']);
     }
 }

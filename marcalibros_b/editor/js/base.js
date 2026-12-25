@@ -25,3 +25,4 @@ var ultimo = { tono: "claro", contraste: 0, velo: 0, error: "", recorte: null, e
 function azarHex(n) { var a = new Uint8Array(n / 2); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 256; });
   return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
 function rng(seed) { var t = seed >>> 0; return function () { t += 0x6D2B79F5; var r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
+function muestra(p) { return "linear-gradient(" + p.a + "," + p.b + " 62%," + p.c + " 62%)"; }  // una paleta como fondo CSS: cielo y suelo

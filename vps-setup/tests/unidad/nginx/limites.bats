@@ -23,6 +23,48 @@ sudo_tmp() { make_stub sudo 'echo "$*" >> "$SUDO_LOG"; case "$1" in -u|systemctl
     grep -q -- '--timeout 300 --bind' "$SYSTEMD_DIR/blog.service"     # 5m = 300 s
 }
 
+@test "06_B: por omision limita las peticiones por IP (zona en conf.d y limit_req en el vhost)" {
+    export NOPORT=8001; sudo_tmp
+    run bash "$VPS_DIR/06_B-setup-python-app.sh" blog blog.ejemplo.com 8001
+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
+    z="$NGINX_DIR/conf.d/limite-blog.conf"; v="$NGINX_DIR/sites-available/blog.ejemplo.com"
+    grep -qx 'limit_req_zone $binary_remote_addr zone=app_blog:10m rate=10r/s;' "$z"
+    grep -q 'limit_req zone=app_blog burst=20 nodelay;' "$v"
+    grep -q 'limit_req_status 429;' "$v"
+}
+
+@test "06_B: RATE_LIMIT y RATE_BURST cambian el limite; RATE_LIMIT=0 lo quita (y borra la zona)" {
+    export NOPORT=8001; sudo_tmp
+    RATE_LIMIT=2r/s RATE_BURST=5 run bash "$VPS_DIR/06_B-setup-python-app.sh" blog blog.ejemplo.com 8001
+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
+    z="$NGINX_DIR/conf.d/limite-blog.conf"; v="$NGINX_DIR/sites-available/blog.ejemplo.com"
+    grep -q 'rate=2r/s;' "$z" && grep -q 'burst=5 nodelay;' "$v"
+    RATE_LIMIT=0 run bash "$VPS_DIR/06_B-setup-python-app.sh" blog blog.ejemplo.com 8001
+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
+    [ ! -e "$z" ]
+    ! grep -q 'limit_req' "$v"
+}
+
+@test "06_B rechaza un RATE_LIMIT, RATE_BURST o APP_MEMORY_MAX invalidos sin tocar nada" {
+    for env in 'RATE_LIMIT=10r/s;' 'RATE_BURST=x' 'APP_MEMORY_MAX=lots'; do
+        : > "$SUDO_LOG"
+        run env "$env" bash "$VPS_DIR/06_B-setup-python-app.sh" blog blog.ejemplo.com 8001
+        [ "$status" -eq 2 ] || { echo "$env: status=$status"; return 1; }
+        [ ! -s "$SUDO_LOG" ]
+    done
+}
+
+@test "06_B pone un tope de memoria (MemoryMax) en el servicio: el 75 % de la RAM o APP_MEMORY_MAX" {
+    export NOPORT=8001; sudo_tmp
+    printf 'MemTotal:       %s kB\n' "$((2000 * 1024))" > "$BATS_TEST_TMPDIR/meminfo"; export MEMINFO_FILE="$BATS_TEST_TMPDIR/meminfo"
+    run bash "$VPS_DIR/06_B-setup-python-app.sh" blog blog.ejemplo.com 8001
+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
+    grep -qx 'MemoryMax=1500M' "$SYSTEMD_DIR/blog.service"
+    APP_MEMORY_MAX=1G run bash "$VPS_DIR/06_B-setup-python-app.sh" blog blog.ejemplo.com 8001
+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
+    grep -qx 'MemoryMax=1G' "$SYSTEMD_DIR/blog.service"
+}
+
 @test "06_D: limite de subida y timeouts tambien en el proxy a Tomcat" {
     sudo_tmp; make_stub systemctl 'exit 0'
     run bash "$VPS_DIR/06_D-setup-tomcat-app.sh" java.ejemplo.com

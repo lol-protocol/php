@@ -15,15 +15,33 @@ function e(string|int|float|null $valor): string
 }
 
 /**
- * Una tarjeta de indicador (etiqueta chica arriba, valor grande abajo) de las que van en `.grid-kpis`. Las que
- * llevan algo mas (variaciones, enlaces) se escriben a mano en su vista. Los dos textos se escapan aqui.
+ * Una tarjeta de indicador (etiqueta chica arriba, valor grande abajo) de las que van en `.grid-kpis`, con una linea
+ * de $detalle si hace falta: en rojo si $alerta es true, en verde si es false y sin color si es null. Las que llevan
+ * algo mas (variaciones, enlaces) se escriben a mano en su vista. Los tres textos se escapan aqui.
  */
-function tarjeta_kpi(string $etiqueta, string|int|float $valor): string
+function tarjeta_kpi(string $etiqueta, string|int|float $valor, string $detalle = '', ?bool $alerta = null): string
 {
+    $color = match ($alerta) {
+        true => ' critical',
+        false => ' good',
+        null => '',
+    };
+
     return '<div class="panel stat-tile">'
         . '<span class="label">' . e($etiqueta) . '</span>'
         . '<span class="value">' . e($valor) . '</span>'
+        . ($detalle === '' ? '' : '<span class="delta' . $color . '">' . e($detalle) . '</span>')
         . '</div>';
+}
+
+/**
+ * La unica fila de una tabla sin resultados: $texto (se escapa aqui) a lo ancho de sus $columnas. '' si hay $filas.
+ *
+ * @param array<mixed> $filas las que muestra la tabla
+ */
+function fila_vacia(array $filas, int $columnas, string $texto): string
+{
+    return $filas !== [] ? '' : '<tr><td colspan="' . $columnas . '">' . e($texto) . "</td></tr>\n";
 }
 
 /** Convierte 'YYYY-MM' a una etiqueta corta en espanol, ej. 'mar 2026'. */

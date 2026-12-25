@@ -112,14 +112,14 @@ function palabrasDelEtiquetador(string $id, string $texto, array $oraciones): ar
  *
  * @param array<string, string> $frases id => texto
  * @return array{etiquetas: array<string, list<array{string, string}>>, contracciones: array<string, list<string>>}
- * @throws RuntimeException si el etiquetador falla o devuelve algo que no cuadra con el texto
+ * @throws RuntimeException si el etiquetador falla, tarda más de $segundosMaximos por frase o devuelve algo que no cuadra con el texto
  */
-function etiquetarFrases(array $frases, string $python, string $carpeta): array
+function etiquetarFrases(array $frases, string $python, string $carpeta, int $segundosMaximos = SEGUNDOS_MAXIMOS_DEL_ETIQUETADOR): array
 {
     $etiquetas = [];
     $contracciones = [];
     foreach ($frases as $id => $texto) {
-        $resultado = palabrasDelEtiquetador($id, $texto, correrEtiquetador($python, $carpeta, $texto));
+        $resultado = palabrasDelEtiquetador($id, $texto, correrEtiquetador($python, $carpeta, $texto, $segundosMaximos));
         $etiquetas[$id] = $resultado['palabras'];
         if ($resultado['contracciones'] !== []) {
             $contracciones[$id] = $resultado['contracciones'];

@@ -11,17 +11,9 @@ namespace ParsingFbInMas;
  */
 final class Mastodon extends Analizador
 {
+    public const string RED = 'mastodon';
+
     private const TITULO = '/\(@([\w.]+)@([\w-]+(?:\.[\w-]+)+)\)/u';
-
-    public function red(): string
-    {
-        return 'mastodon';
-    }
-
-    public function dominios(): array
-    {
-        return [];
-    }
 
     public function reconoce(array $d): bool
     {

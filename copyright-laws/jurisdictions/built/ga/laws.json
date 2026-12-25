@@ -13,20 +13,20 @@
     "fair_use_exceptions": "Not specified",
     "registration_required": "Not specified",
     "enforcement_body": "Not specified",
-    "treaties_signatory": "WCT/WPPT",
+    "treaties_signatory": "Berne/TRIPS/WCT/WPPT",
     "treaties_not_party": "",
     "linked_resources": "https://oapi.int/en/presentation/historical/",
-    "notes": "Gabon appears as WCT party from 6 Mar 2002 (WIPO document) and WPPT in force 20 May 2002 (Dutch treaty database). Berne/TRIPS not checked.",
+    "notes": "Gabon appears as WCT party from 6 Mar 2002 (WIPO document) and WPPT in force 20 May 2002 (Dutch treaty database). Berne since 26 Mar 1962 and WTO since 1 Jan 1995 per Commons.",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-10-18",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
-        "url": "https://c.enwp.org/wiki/Commons:CRT/Gabon",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Gabon",
         "confidence": "medium",
-        "checked": "2026-10-18"
+        "checked": "2026-12-24"
       },
       "protection_type": {
         "url": "https://intellectual-property-helpdesk.ec.europa.eu/system/files/2021-10/IP%20OAPI%20Fiche_0_0_0.pdf",
@@ -34,17 +34,29 @@
         "checked": "2026-10-18"
       },
       "term_of_protection": {
-        "url": "https://c.enwp.org/wiki/Commons:CRT/Gabon",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Gabon",
         "confidence": "medium",
-        "checked": "2026-10-18"
+        "checked": "2026-12-24"
       },
       "treaties_signatory": {
-        "url": "https://treatydatabase.overheid.nl/en/Treaty/Details/007931_p",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Gabon",
         "confidence": "medium",
-        "checked": "2026-10-18"
+        "checked": "2026-12-24"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "notes",
+        "from": "Gabon appears as WCT party from 6 Mar 2002 (WIPO document) and WPPT in force 20 May 2002 (Dutch treaty database). Berne/TRIPS not checked.",
+        "to": "Gabon appears as WCT party from 6 Mar 2002 (WIPO document) and WPPT in force 20 May 2002 (Dutch treaty database). Berne since 26 Mar 1962 and WTO since 1 Jan 1995 per Commons."
+      },
+      {
+        "date": "2026-12-24",
+        "field": "treaties_signatory",
+        "from": "WCT/WPPT",
+        "to": "Berne/TRIPS/WCT/WPPT"
+      },
       {
         "date": "2026-10-18",
         "field": "row",

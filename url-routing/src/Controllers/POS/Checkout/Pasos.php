@@ -49,12 +49,9 @@ trait Pasos
      */
     public function payment(array $params = []): string
     {
-        $resumen = $this->resumen();
+        $resumen = $this->resumenConDireccion();
         if (is_string($resumen)) {
             return $resumen;
-        }
-        if (self::direccion() === null) {
-            return $this->redirectConAviso('Primero indica a dónde enviamos tu compra.', '/p/1/');
         }
 
         return view('pos/checkout/payment');

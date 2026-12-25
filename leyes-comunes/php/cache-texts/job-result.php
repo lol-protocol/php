@@ -16,7 +16,7 @@ function failedEntry(array $job, string $slug, string $label, array $page, ?arra
     $run['totals'][$failed ? 'failed' : 'skipped']++;
     echo '[' . ($failed ? 'fail' : 'skip') . "] $label  $reason\n";
     return $haveFile
-        ? ['checkedAt' => $stamp, 'lastError' => $reason] + $old
+        ? ['law' => $job['name'], 'checkedAt' => $stamp, 'lastError' => $reason] + $old
         : ['slug' => $slug, 'law' => $job['name'], 'source' => $job['url'], 'status' => $failed ? 'error' : 'skipped', 'error' => $reason, 'checkedAt' => $stamp];
 }
 

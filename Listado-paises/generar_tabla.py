@@ -13,10 +13,9 @@ Etiquetador POS (paises_pos.csv): prioridad = IL x IP local;  excluido si IP loc
 Topes por datos: IL no puede superar el de su alfabetización (TOPES_IL), ni IO el de sus usuarios
 de internet (TOPE_IO_INTERNET).
 """
-import argparse
 import sys
 
-from listado.comun import texto_csv
+from listado.comun import analizador, texto_csv
 from listado.rutas import RUTAS
 from listado.sugerencias.desvios import desvios_por_pais
 from listado.sugerencias.informe import sugerencias_md
@@ -38,12 +37,16 @@ def ordenadas(filas):
     return [fila for *_, fila in sorted(filas, key=lambda x: (x[0], x[1], x[2]))]
 
 
+def por_escenario(d, escenarios):
+    """[puntaje, si está excluido] del país en cada escenario."""
+    return [[puntaje(d), excluido(d)] for _, puntaje, excluido in escenarios]
+
+
 def registros_de_la_vista(registros):
     """Los registros con el puntaje y la exclusión de cada escenario, y los índices que se apartan de los datos."""
     marcas = desvios_por_pais(registros)
     return [{**{k: v for k, v in d.items() if k not in CLAVES_SIN_USO_EN_LA_VISTA},
-             "eg": [[puntaje(d), excluido(d)] for _, puntaje, excluido in ESCENARIOS_GEN],
-             "ep": [[puntaje(d), excluido(d)] for _, puntaje, excluido in ESCENARIOS_POS],
+             "eg": por_escenario(d, ESCENARIOS_GEN), "ep": por_escenario(d, ESCENARIOS_POS),
              "sg": marcas.get(d["c"], {})} for d in registros]
 
 
@@ -85,6 +88,6 @@ def main(comprobar=False, rutas=RUTAS):
 
 if __name__ == "__main__":
     # argparse y no «in sys.argv»: con un argumento mal escrito (--comprobr) se reescribía todo sin avisar.
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = analizador(__doc__)
     ap.add_argument("--comprobar", action="store_true", help="falla si las salidas no están al día; no escribe")
     main(comprobar=ap.parse_args().comprobar)

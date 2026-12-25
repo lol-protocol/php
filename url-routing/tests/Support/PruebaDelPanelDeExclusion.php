@@ -26,7 +26,7 @@ abstract class PruebaDelPanelDeExclusion extends TestCase
     {
         $db->execute('INSERT INTO personas (id, nombres, apellidos) VALUES (?, ?, ?)', [self::PERSONA, 'Rosa', 'Excluible']);
         $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'nacimiento', '1850-05-05')", [self::PERSONA - 900_000_000]);
-        $db->execute("INSERT INTO suceso_participantes (suceso_id, persona_id, rol) VALUES (?, ?, 'principal')", [self::PERSONA - 900_000_000, self::PERSONA]);
+        Siembra::participa($db, self::PERSONA - 900_000_000, self::PERSONA);
     }
 
     protected function entornoBase(): array
@@ -34,9 +34,9 @@ abstract class PruebaDelPanelDeExclusion extends TestCase
         return ['OWNER_TOKEN' => self::OWNER, 'REVISOR_TOKEN' => self::REVISOR];
     }
 
-    protected function pedirUna(string $id, int $persona = self::PERSONA): void
+    protected function pedirUna(string $id, int $persona = self::PERSONA, ?string $contacto = null): void
     {
-        $this->repo()->solicitar($id, $persona, 'familiar_fallecido', 'asociacion_con_familiar', 'quien-pide');
+        $this->repo()->solicitar($id, $persona, 'familiar_fallecido', 'asociacion_con_familiar', 'quien-pide', contacto: $contacto);
     }
 
     /** What a visitor reads on the persona's page: the name, or the mask the site puts when it hides her. */

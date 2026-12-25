@@ -5284,5 +5284,1702 @@
    "cuerpo": "neptuno",
    "grados": 0.11
   }
- ]
+ ],
+ "cielo": {
+  "instantes": [
+   {
+    "jd": 625305.5,
+    "movimientos": {
+     "sol": {
+      "velocidad": 1.005634283,
+      "estado": "directo"
+     },
+     "luna": {
+      "velocidad": 13.667292818,
+      "estado": "directo"
+     },
+     "mercurio": {
+      "velocidad": 1.508741864,
+      "estado": "directo"
+     },
+     "venus": {
+      "velocidad": 1.230356384,
+      "estado": "directo"
+     },
+     "marte": {
+      "velocidad": 0.659111785,
+      "estado": "directo"
+     },
+     "jupiter": {
+      "velocidad": 0.028203362,
+      "estado": "directo"
+     },
+     "saturno": {
+      "velocidad": -0.077951675,
+      "estado": "retrogrado"
+     },
+     "urano": {
+      "velocidad": -0.040417511,
+      "estado": "retrogrado"
+     },
+     "neptuno": {
+      "velocidad": -0.020412208,
+      "estado": "retrogrado"
+     }
+    },
+    "lunas": {
+     "nueva": {
+      "anterior": null,
+      "siguiente": {
+       "jd": 625319.530769232,
+       "margen_horas": 2.222222222
+      }
+     },
+     "llena": {
+      "anterior": null,
+      "siguiente": {
+       "jd": 625333.493631666,
+       "margen_horas": 2.222222222
+      }
+     }
+    },
+    "angulos": [
+     {
+      "astros": [
+       "luna",
+       "marte"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 89.502236756,
+      "diferencia": 0.497763244
+     },
+     {
+      "astros": [
+       "mercurio",
+       "jupiter"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 86.889249754,
+      "diferencia": 3.110750246
+     },
+     {
+      "astros": [
+       "mercurio",
+       "urano"
+      ],
+      "angulo": "oposicion",
+      "separacion": 179.732770845,
+      "diferencia": 0.267229155
+     },
+     {
+      "astros": [
+       "mercurio",
+       "neptuno"
+      ],
+      "angulo": "trigono",
+      "separacion": 122.793835232,
+      "diferencia": 2.793835232
+     },
+     {
+      "astros": [
+       "jupiter",
+       "saturno"
+      ],
+      "angulo": "sextil",
+      "separacion": 64.687155358,
+      "diferencia": 4.687155358
+     },
+     {
+      "astros": [
+       "jupiter",
+       "urano"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 92.843521091,
+      "diferencia": 2.843521091
+     },
+     {
+      "astros": [
+       "urano",
+       "neptuno"
+      ],
+      "angulo": "sextil",
+      "separacion": 56.938935613,
+      "diferencia": 3.061064387
+     }
+    ]
+   },
+   {
+    "jd": 2817175.5,
+    "movimientos": {
+     "sol": {
+      "velocidad": 1.018536172,
+      "estado": "directo"
+     },
+     "luna": {
+      "velocidad": 12.386509076,
+      "estado": "directo"
+     },
+     "mercurio": {
+      "velocidad": 1.536853504,
+      "estado": "directo"
+     },
+     "venus": {
+      "velocidad": 1.254426801,
+      "estado": "directo"
+     },
+     "marte": {
+      "velocidad": 0.096044424,
+      "estado": "directo"
+     },
+     "jupiter": {
+      "velocidad": 0.037877029,
+      "estado": "directo"
+     },
+     "saturno": {
+      "velocidad": 0.008903248,
+      "estado": "directo"
+     },
+     "urano": {
+      "velocidad": 0.059638852,
+      "estado": "directo"
+     },
+     "neptuno": {
+      "velocidad": 0.030894228,
+      "estado": "directo"
+     }
+    },
+    "lunas": {
+     "nueva": {
+      "anterior": {
+       "jd": 2817168.136020013,
+       "margen_horas": 1.777777778
+      },
+      "siguiente": null
+     },
+     "llena": {
+      "anterior": {
+       "jd": 2817153.663740809,
+       "margen_horas": 1.777777778
+      },
+      "siguiente": null
+     }
+    },
+    "angulos": [
+     {
+      "astros": [
+       "sol",
+       "urano"
+      ],
+      "angulo": "conjuncion",
+      "separacion": 0.799585158,
+      "diferencia": 0.799585158
+     },
+     {
+      "astros": [
+       "luna",
+       "mercurio"
+      ],
+      "angulo": "sextil",
+      "separacion": 64.671209192,
+      "diferencia": 4.671209192
+     },
+     {
+      "astros": [
+       "luna",
+       "jupiter"
+      ],
+      "angulo": "oposicion",
+      "separacion": 177.00497504,
+      "diferencia": 2.99502496
+     },
+     {
+      "astros": [
+       "mercurio",
+       "jupiter"
+      ],
+      "angulo": "trigono",
+      "separacion": 118.323815768,
+      "diferencia": 1.676184232
+     },
+     {
+      "astros": [
+       "mercurio",
+       "saturno"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 87.929880372,
+      "diferencia": 2.070119628
+     },
+     {
+      "astros": [
+       "venus",
+       "jupiter"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 85.959582474,
+      "diferencia": 4.040417526
+     },
+     {
+      "astros": [
+       "venus",
+       "saturno"
+      ],
+      "angulo": "trigono",
+      "separacion": 120.294113666,
+      "diferencia": 0.294113666
+     },
+     {
+      "astros": [
+       "venus",
+       "neptuno"
+      ],
+      "angulo": "sextil",
+      "separacion": 55.977379024,
+      "diferencia": 4.022620976
+     },
+     {
+      "astros": [
+       "marte",
+       "neptuno"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 90.351065261,
+      "diferencia": 0.351065261
+     },
+     {
+      "astros": [
+       "saturno",
+       "neptuno"
+      ],
+      "angulo": "sextil",
+      "separacion": 64.316734643,
+      "diferencia": 4.316734643
+     }
+    ]
+   },
+   {
+    "jd": 2378495.2,
+    "movimientos": {
+     "sol": {
+      "velocidad": 1.019471187,
+      "estado": "directo"
+     },
+     "luna": {
+      "velocidad": 12.974415415,
+      "estado": "directo"
+     },
+     "mercurio": {
+      "velocidad": -1.008723866,
+      "estado": "retrogrado"
+     },
+     "venus": {
+      "velocidad": 1.039114594,
+      "estado": "directo"
+     },
+     "marte": {
+      "velocidad": 0.693694223,
+      "estado": "directo"
+     },
+     "jupiter": {
+      "velocidad": -0.127329668,
+      "estado": "retrogrado"
+     },
+     "saturno": {
+      "velocidad": -0.065680566,
+      "estado": "retrogrado"
+     },
+     "urano": {
+      "velocidad": 0.001306092,
+      "estado": "directo"
+     },
+     "neptuno": {
+      "velocidad": 0.02544326,
+      "estado": "directo"
+     }
+    },
+    "lunas": {
+     "nueva": {
+      "anterior": {
+       "jd": 2378491.122865331,
+       "margen_horas": 0.533333333
+      },
+      "siguiente": {
+       "jd": 2378520.640421469,
+       "margen_horas": 0.133333333
+      }
+     },
+     "llena": {
+      "anterior": {
+       "jd": 2378476.869131364,
+       "margen_horas": 0.533333333
+      },
+      "siguiente": {
+       "jd": 2378506.597869028,
+       "margen_horas": 0.133333333
+      }
+     }
+    },
+    "angulos": [
+     {
+      "astros": [
+       "luna",
+       "mercurio"
+      ],
+      "angulo": "sextil",
+      "separacion": 62.237358347,
+      "diferencia": 2.237358347
+     },
+     {
+      "astros": [
+       "luna",
+       "marte"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 88.361125941,
+      "diferencia": 1.638874059
+     },
+     {
+      "astros": [
+       "mercurio",
+       "jupiter"
+      ],
+      "angulo": "oposicion",
+      "separacion": 175.196940665,
+      "diferencia": 4.803059335
+     },
+     {
+      "astros": [
+       "mercurio",
+       "urano"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 92.4566308,
+      "diferencia": 2.4566308
+     },
+     {
+      "astros": [
+       "venus",
+       "urano"
+      ],
+      "angulo": "sextil",
+      "separacion": 55.163886229,
+      "diferencia": 4.836113771
+     },
+     {
+      "astros": [
+       "jupiter",
+       "urano"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 92.346428536,
+      "diferencia": 2.346428536
+     }
+    ]
+   },
+   {
+    "jd": 2469807.3,
+    "movimientos": {
+     "sol": {
+      "velocidad": 1.019182897,
+      "estado": "directo"
+     },
+     "luna": {
+      "velocidad": 13.650630009,
+      "estado": "directo"
+     },
+     "mercurio": {
+      "velocidad": -1.024710077,
+      "estado": "retrogrado"
+     },
+     "venus": {
+      "velocidad": 1.258453881,
+      "estado": "directo"
+     },
+     "marte": {
+      "velocidad": 0.635663563,
+      "estado": "directo"
+     },
+     "jupiter": {
+      "velocidad": -0.117345553,
+      "estado": "retrogrado"
+     },
+     "saturno": {
+      "velocidad": 0.115511356,
+      "estado": "directo"
+     },
+     "urano": {
+      "velocidad": -0.005605172,
+      "estado": "retrogrado"
+     },
+     "neptuno": {
+      "velocidad": -0.017315055,
+      "estado": "retrogrado"
+     }
+    },
+    "lunas": {
+     "nueva": {
+      "anterior": {
+       "jd": 2469800.244384795,
+       "margen_horas": 0.133333333
+      },
+      "siguiente": {
+       "jd": 2469829.705896322,
+       "margen_horas": 1.777777778
+      }
+     },
+     "llena": {
+      "anterior": {
+       "jd": 2469784.810760592,
+       "margen_horas": 0.133333333
+      },
+      "siguiente": {
+       "jd": 2469814.568766131,
+       "margen_horas": 1.777777778
+      }
+     }
+    },
+    "angulos": [
+     {
+      "astros": [
+       "sol",
+       "venus"
+      ],
+      "angulo": "conjuncion",
+      "separacion": 0.458878509,
+      "diferencia": 0.458878509
+     },
+     {
+      "astros": [
+       "luna",
+       "venus"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 94.974041157,
+      "diferencia": 4.974041157
+     },
+     {
+      "astros": [
+       "marte",
+       "urano"
+      ],
+      "angulo": "sextil",
+      "separacion": 56.896678238,
+      "diferencia": 3.103321762
+     },
+     {
+      "astros": [
+       "jupiter",
+       "saturno"
+      ],
+      "angulo": "oposicion",
+      "separacion": 175.661896955,
+      "diferencia": 4.338103045
+     },
+     {
+      "astros": [
+       "saturno",
+       "neptuno"
+      ],
+      "angulo": "trigono",
+      "separacion": 116.138635926,
+      "diferencia": 3.861364074
+     },
+     {
+      "astros": [
+       "urano",
+       "neptuno"
+      ],
+      "angulo": "trigono",
+      "separacion": 117.11404085,
+      "diferencia": 2.88595915
+     }
+    ]
+   },
+   {
+    "jd": 2451545,
+    "movimientos": {
+     "sol": {
+      "velocidad": 1.019256959,
+      "estado": "directo"
+     },
+     "luna": {
+      "velocidad": 12.025232155,
+      "estado": "directo"
+     },
+     "mercurio": {
+      "velocidad": 1.556190067,
+      "estado": "directo"
+     },
+     "venus": {
+      "velocidad": 1.208769232,
+      "estado": "directo"
+     },
+     "marte": {
+      "velocidad": 0.775818354,
+      "estado": "directo"
+     },
+     "jupiter": {
+      "velocidad": 0.040546399,
+      "estado": "directo"
+     },
+     "saturno": {
+      "velocidad": -0.01959432,
+      "estado": "retrogrado"
+     },
+     "urano": {
+      "velocidad": 0.050407574,
+      "estado": "directo"
+     },
+     "neptuno": {
+      "velocidad": 0.035612227,
+      "estado": "directo"
+     }
+    },
+    "lunas": {
+     "nueva": {
+      "anterior": {
+       "jd": 2451520.439183456,
+       "margen_horas": 0.133333333
+      },
+      "siguiente": {
+       "jd": 2451550.259854607,
+       "margen_horas": 0.133333333
+      }
+     },
+     "llena": {
+      "anterior": {
+       "jd": 2451535.230676825,
+       "margen_horas": 0.133333333
+      },
+      "siguiente": {
+       "jd": 2451564.69425485,
+       "margen_horas": 0.133333333
+      }
+     }
+    },
+    "angulos": [
+     {
+      "astros": [
+       "sol",
+       "luna"
+      ],
+      "angulo": "sextil",
+      "separacion": 57.050877916,
+      "diferencia": 2.949122084
+     },
+     {
+      "astros": [
+       "sol",
+       "saturno"
+      ],
+      "angulo": "trigono",
+      "separacion": 119.858435189,
+      "diferencia": 0.141564811
+     },
+     {
+      "astros": [
+       "luna",
+       "saturno"
+      ],
+      "angulo": "oposicion",
+      "separacion": 176.909313105,
+      "diferencia": 3.090686895
+     },
+     {
+      "astros": [
+       "luna",
+       "urano"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 91.469915351,
+      "diferencia": 1.469915351
+     },
+     {
+      "astros": [
+       "mercurio",
+       "marte"
+      ],
+      "angulo": "sextil",
+      "separacion": 56.068889726,
+      "diferencia": 3.931110274
+     },
+     {
+      "astros": [
+       "venus",
+       "marte"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 86.397353989,
+      "diferencia": 3.602646011
+     },
+     {
+      "astros": [
+       "venus",
+       "neptuno"
+      ],
+      "angulo": "sextil",
+      "separacion": 61.611665314,
+      "diferencia": 1.611665314
+     },
+     {
+      "astros": [
+       "marte",
+       "jupiter"
+      ],
+      "angulo": "sextil",
+      "separacion": 57.376480244,
+      "diferencia": 2.623519756
+     },
+     {
+      "astros": [
+       "saturno",
+       "urano"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 85.439397754,
+      "diferencia": 4.560602246
+     }
+    ]
+   },
+   {
+    "jd": 2446823,
+    "movimientos": {
+     "sol": {
+      "velocidad": 1.016333936,
+      "estado": "directo"
+     },
+     "luna": {
+      "velocidad": 15.091759911,
+      "estado": "directo"
+     },
+     "mercurio": {
+      "velocidad": 1.734614571,
+      "estado": "directo"
+     },
+     "venus": {
+      "velocidad": 1.079753617,
+      "estado": "directo"
+     },
+     "marte": {
+      "velocidad": 0.697397536,
+      "estado": "directo"
+     },
+     "jupiter": {
+      "velocidad": 0.204639483,
+      "estado": "directo"
+     },
+     "saturno": {
+      "velocidad": 0.090687447,
+      "estado": "directo"
+     },
+     "urano": {
+      "velocidad": 0.048920408,
+      "estado": "directo"
+     },
+     "neptuno": {
+      "velocidad": 0.033691291,
+      "estado": "directo"
+     }
+    },
+    "lunas": {
+     "nueva": {
+      "anterior": {
+       "jd": 2446795.632364667,
+       "margen_horas": 0.133333333
+      },
+      "siguiente": {
+       "jd": 2446825.072609114,
+       "margen_horas": 0.133333333
+      }
+     },
+     "llena": {
+      "anterior": {
+       "jd": 2446810.60518332,
+       "margen_horas": 0.133333333
+      },
+      "siguiente": {
+       "jd": 2446840.374269461,
+       "margen_horas": 0.133333333
+      }
+     }
+    },
+    "angulos": [
+     {
+      "astros": [
+       "luna",
+       "neptuno"
+      ],
+      "angulo": "conjuncion",
+      "separacion": 1.075739063,
+      "diferencia": 1.075739063
+     },
+     {
+      "astros": [
+       "mercurio",
+       "venus"
+      ],
+      "angulo": "sextil",
+      "separacion": 56.549965429,
+      "diferencia": 3.450034571
+     },
+     {
+      "astros": [
+       "mercurio",
+       "marte"
+      ],
+      "angulo": "sextil",
+      "separacion": 56.166379743,
+      "diferencia": 3.833620257
+     },
+     {
+      "astros": [
+       "mercurio",
+       "saturno"
+      ],
+      "angulo": "sextil",
+      "separacion": 59.031651892,
+      "diferencia": 0.968348108
+     },
+     {
+      "astros": [
+       "venus",
+       "jupiter"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 91.90467982,
+      "diferencia": 1.90467982
+     },
+     {
+      "astros": [
+       "venus",
+       "saturno"
+      ],
+      "angulo": "conjuncion",
+      "separacion": 2.481686463,
+      "diferencia": 2.481686463
+     },
+     {
+      "astros": [
+       "venus",
+       "urano"
+      ],
+      "angulo": "conjuncion",
+      "separacion": 4.500173849,
+      "diferencia": 4.500173849
+     },
+     {
+      "astros": [
+       "marte",
+       "saturno"
+      ],
+      "angulo": "trigono",
+      "separacion": 115.198031635,
+      "diferencia": 4.801968365
+     },
+     {
+      "astros": [
+       "jupiter",
+       "saturno"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 94.386366283,
+      "diferencia": 4.386366283
+     },
+     {
+      "astros": [
+       "jupiter",
+       "urano"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 87.404505972,
+      "diferencia": 2.595494028
+     }
+    ]
+   },
+   {
+    "jd": 2110701,
+    "movimientos": {
+     "sol": {
+      "velocidad": 1.002925163,
+      "estado": "directo"
+     },
+     "luna": {
+      "velocidad": 12.002531162,
+      "estado": "directo"
+     },
+     "mercurio": {
+      "velocidad": -1.207659562,
+      "estado": "retrogrado"
+     },
+     "venus": {
+      "velocidad": 1.255090777,
+      "estado": "directo"
+     },
+     "marte": {
+      "velocidad": 0.748972475,
+      "estado": "directo"
+     },
+     "jupiter": {
+      "velocidad": 0.164636629,
+      "estado": "directo"
+     },
+     "saturno": {
+      "velocidad": 0.101523956,
+      "estado": "directo"
+     },
+     "urano": {
+      "velocidad": 0.038219483,
+      "estado": "directo"
+     },
+     "neptuno": {
+      "velocidad": -0.024494138,
+      "estado": "retrogrado"
+     }
+    },
+    "lunas": {
+     "nueva": {
+      "anterior": {
+       "jd": 2110678.734870214,
+       "margen_horas": 0.533333333
+      },
+      "siguiente": {
+       "jd": 2110708.234921308,
+       "margen_horas": 0.533333333
+      }
+     },
+     "llena": {
+      "anterior": {
+       "jd": 2110692.718837398,
+       "margen_horas": 0.533333333
+      },
+      "siguiente": {
+       "jd": 2110722.399399296,
+       "margen_horas": 0.533333333
+      }
+     }
+    },
+    "angulos": [
+     {
+      "astros": [
+       "sol",
+       "luna"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 87.492637191,
+      "diferencia": 2.507362809
+     },
+     {
+      "astros": [
+       "sol",
+       "venus"
+      ],
+      "angulo": "conjuncion",
+      "separacion": 2.732710162,
+      "diferencia": 2.732710162
+     },
+     {
+      "astros": [
+       "sol",
+       "urano"
+      ],
+      "angulo": "sextil",
+      "separacion": 57.976276458,
+      "diferencia": 2.023723542
+     },
+     {
+      "astros": [
+       "luna",
+       "mercurio"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 93.468471383,
+      "diferencia": 3.468471383
+     },
+     {
+      "astros": [
+       "luna",
+       "venus"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 90.225347353,
+      "diferencia": 0.225347353
+     },
+     {
+      "astros": [
+       "mercurio",
+       "venus"
+      ],
+      "angulo": "conjuncion",
+      "separacion": 3.24312403,
+      "diferencia": 3.24312403
+     },
+     {
+      "astros": [
+       "mercurio",
+       "jupiter"
+      ],
+      "angulo": "sextil",
+      "separacion": 60.692645423,
+      "diferencia": 0.692645423
+     },
+     {
+      "astros": [
+       "venus",
+       "jupiter"
+      ],
+      "angulo": "sextil",
+      "separacion": 57.449521393,
+      "diferencia": 2.550478607
+     },
+     {
+      "astros": [
+       "venus",
+       "urano"
+      ],
+      "angulo": "sextil",
+      "separacion": 55.243566295,
+      "diferencia": 4.756433705
+     },
+     {
+      "astros": [
+       "marte",
+       "saturno"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 89.472139456,
+      "diferencia": 0.527860544
+     }
+    ]
+   },
+   {
+    "jd": 1705061,
+    "movimientos": {
+     "sol": {
+      "velocidad": 0.977380589,
+      "estado": "directo"
+     },
+     "luna": {
+      "velocidad": 13.330349974,
+      "estado": "directo"
+     },
+     "mercurio": {
+      "velocidad": 1.803153147,
+      "estado": "directo"
+     },
+     "venus": {
+      "velocidad": 1.107536487,
+      "estado": "directo"
+     },
+     "marte": {
+      "velocidad": 0.506784825,
+      "estado": "directo"
+     },
+     "jupiter": {
+      "velocidad": 0.097925787,
+      "estado": "directo"
+     },
+     "saturno": {
+      "velocidad": 0.007040673,
+      "estado": "directo"
+     },
+     "urano": {
+      "velocidad": -0.042909386,
+      "estado": "retrogrado"
+     },
+     "neptuno": {
+      "velocidad": -0.018680021,
+      "estado": "retrogrado"
+     }
+    },
+    "lunas": {
+     "nueva": {
+      "anterior": {
+       "jd": 1705046.860277856,
+       "margen_horas": 0.533333333
+      },
+      "siguiente": {
+       "jd": 1705076.337881381,
+       "margen_horas": 0.533333333
+      }
+     },
+     "llena": {
+      "anterior": {
+       "jd": 1705060.804799251,
+       "margen_horas": 0.533333333
+      },
+      "siguiente": {
+       "jd": 1705090.330015711,
+       "margen_horas": 0.533333333
+      }
+     }
+    },
+    "angulos": [
+     {
+      "astros": [
+       "sol",
+       "luna"
+      ],
+      "angulo": "oposicion",
+      "separacion": 177.582787607,
+      "diferencia": 2.417212393
+     },
+     {
+      "astros": [
+       "sol",
+       "jupiter"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 86.633420639,
+      "diferencia": 3.366579361
+     },
+     {
+      "astros": [
+       "sol",
+       "urano"
+      ],
+      "angulo": "oposicion",
+      "separacion": 179.339827706,
+      "diferencia": 0.660172294
+     },
+     {
+      "astros": [
+       "luna",
+       "jupiter"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 90.949366968,
+      "diferencia": 0.949366968
+     },
+     {
+      "astros": [
+       "luna",
+       "urano"
+      ],
+      "angulo": "conjuncion",
+      "separacion": 3.077384686,
+      "diferencia": 3.077384686
+     },
+     {
+      "astros": [
+       "mercurio",
+       "venus"
+      ],
+      "angulo": "sextil",
+      "separacion": 58.328750696,
+      "diferencia": 1.671249304
+     },
+     {
+      "astros": [
+       "mercurio",
+       "marte"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 93.336691392,
+      "diferencia": 3.336691392
+     },
+     {
+      "astros": [
+       "mercurio",
+       "saturno"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 89.339170487,
+      "diferencia": 0.660829513
+     },
+     {
+      "astros": [
+       "venus",
+       "neptuno"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 93.946537126,
+      "diferencia": 3.946537126
+     },
+     {
+      "astros": [
+       "marte",
+       "saturno"
+      ],
+      "angulo": "oposicion",
+      "separacion": 177.324138121,
+      "diferencia": 2.675861879
+     },
+     {
+      "astros": [
+       "marte",
+       "neptuno"
+      ],
+      "angulo": "sextil",
+      "separacion": 58.938596431,
+      "diferencia": 1.061403569
+     },
+     {
+      "astros": [
+       "jupiter",
+       "urano"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 94.026751654,
+      "diferencia": 4.026751654
+     },
+     {
+      "astros": [
+       "saturno",
+       "neptuno"
+      ],
+      "angulo": "trigono",
+      "separacion": 118.38554169,
+      "diferencia": 1.61445831
+     }
+    ]
+   },
+   {
+    "jd": 2460528,
+    "movimientos": {
+     "sol": {
+      "velocidad": 0.957802525,
+      "estado": "directo"
+     },
+     "luna": {
+      "velocidad": 12.218789471,
+      "estado": "directo"
+     },
+     "mercurio": {
+      "velocidad": -0.026678094,
+      "estado": "estacionario"
+     },
+     "venus": {
+      "velocidad": 1.227987455,
+      "estado": "directo"
+     },
+     "marte": {
+      "velocidad": 0.667821807,
+      "estado": "directo"
+     },
+     "jupiter": {
+      "velocidad": 0.170977902,
+      "estado": "directo"
+     },
+     "saturno": {
+      "velocidad": -0.055224275,
+      "estado": "retrogrado"
+     },
+     "urano": {
+      "velocidad": 0.022172167,
+      "estado": "directo"
+     },
+     "neptuno": {
+      "velocidad": -0.017076639,
+      "estado": "retrogrado"
+     }
+    },
+    "lunas": {
+     "nueva": {
+      "anterior": {
+       "jd": 2460526.967391491,
+       "margen_horas": 0.133333333
+      },
+      "siguiente": {
+       "jd": 2460556.58063766,
+       "margen_horas": 0.133333333
+      }
+     },
+     "llena": {
+      "anterior": {
+       "jd": 2460512.928093319,
+       "margen_horas": 0.133333333
+      },
+      "siguiente": {
+       "jd": 2460542.267651167,
+       "margen_horas": 0.133333333
+      }
+     }
+    },
+    "angulos": [
+     {
+      "astros": [
+       "sol",
+       "marte"
+      ],
+      "angulo": "sextil",
+      "separacion": 62.90445,
+      "diferencia": 2.90445
+     },
+     {
+      "astros": [
+       "sol",
+       "jupiter"
+      ],
+      "angulo": "sextil",
+      "separacion": 58.408456902,
+      "diferencia": 1.591543098
+     },
+     {
+      "astros": [
+       "luna",
+       "urano"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 88.329933894,
+      "diferencia": 1.670066106
+     },
+     {
+      "astros": [
+       "mercurio",
+       "venus"
+      ],
+      "angulo": "conjuncion",
+      "separacion": 3.595262687,
+      "diferencia": 3.595262687
+     },
+     {
+      "astros": [
+       "venus",
+       "urano"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 93.539488175,
+      "diferencia": 3.539488175
+     },
+     {
+      "astros": [
+       "marte",
+       "jupiter"
+      ],
+      "angulo": "conjuncion",
+      "separacion": 4.495993097,
+      "diferencia": 4.495993097
+     },
+     {
+      "astros": [
+       "jupiter",
+       "saturno"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 86.712655181,
+      "diferencia": 3.287344819
+     },
+     {
+      "astros": [
+       "urano",
+       "neptuno"
+      ],
+      "angulo": "sextil",
+      "separacion": 57.346162684,
+      "diferencia": 2.653837316
+     }
+    ]
+   },
+   {
+    "jd": 2460538,
+    "movimientos": {
+     "sol": {
+      "velocidad": 0.960918212,
+      "estado": "directo"
+     },
+     "luna": {
+      "velocidad": 13.282710462,
+      "estado": "directo"
+     },
+     "mercurio": {
+      "velocidad": -0.798951756,
+      "estado": "retrogrado"
+     },
+     "venus": {
+      "velocidad": 1.226967292,
+      "estado": "directo"
+     },
+     "marte": {
+      "velocidad": 0.64944562,
+      "estado": "directo"
+     },
+     "jupiter": {
+      "velocidad": 0.152265152,
+      "estado": "directo"
+     },
+     "saturno": {
+      "velocidad": -0.065690264,
+      "estado": "retrogrado"
+     },
+     "urano": {
+      "velocidad": 0.014209131,
+      "estado": "directo"
+     },
+     "neptuno": {
+      "velocidad": -0.020946779,
+      "estado": "retrogrado"
+     }
+    },
+    "lunas": {
+     "nueva": {
+      "anterior": {
+       "jd": 2460526.967391483,
+       "margen_horas": 0.133333333
+      },
+      "siguiente": {
+       "jd": 2460556.580637749,
+       "margen_horas": 0.133333333
+      }
+     },
+     "llena": {
+      "anterior": {
+       "jd": 2460512.928093265,
+       "margen_horas": 0.133333333
+      },
+      "siguiente": {
+       "jd": 2460542.267651293,
+       "margen_horas": 0.133333333
+      }
+     }
+    },
+    "angulos": [
+     {
+      "astros": [
+       "sol",
+       "luna"
+      ],
+      "angulo": "trigono",
+      "separacion": 123.605591477,
+      "diferencia": 3.605591477
+     },
+     {
+      "astros": [
+       "sol",
+       "urano"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 86.006605965,
+      "diferencia": 3.993394035
+     },
+     {
+      "astros": [
+       "luna",
+       "mercurio"
+      ],
+      "angulo": "trigono",
+      "separacion": 117.152489302,
+      "diferencia": 2.847510698
+     },
+     {
+      "astros": [
+       "luna",
+       "neptuno"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 92.668668987,
+      "diferencia": 2.668668987
+     },
+     {
+      "astros": [
+       "mercurio",
+       "urano"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 92.45970814,
+      "diferencia": 2.45970814
+     },
+     {
+      "astros": [
+       "venus",
+       "marte"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 85.535174034,
+      "diferencia": 4.464825966
+     },
+     {
+      "astros": [
+       "venus",
+       "jupiter"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 86.008629884,
+      "diferencia": 3.991370116
+     },
+     {
+      "astros": [
+       "marte",
+       "jupiter"
+      ],
+      "angulo": "conjuncion",
+      "separacion": 0.47345585,
+      "diferencia": 0.47345585
+     },
+     {
+      "astros": [
+       "marte",
+       "saturno"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 89.411712764,
+      "diferencia": 0.588287236
+     },
+     {
+      "astros": [
+       "jupiter",
+       "saturno"
+      ],
+      "angulo": "cuadratura",
+      "separacion": 88.938256914,
+      "diferencia": 1.061743086
+     },
+     {
+      "astros": [
+       "urano",
+       "neptuno"
+      ],
+      "angulo": "sextil",
+      "separacion": 57.719133571,
+      "diferencia": 2.280866429
+     }
+    ]
+   }
+  ],
+  "estaciones": [
+   {
+    "anio": 2024,
+    "calendario": "gregoriano",
+    "zona": 0,
+    "estaciones": [
+     {
+      "id": "equinoccio_marzo",
+      "jd": 2460389.621352948,
+      "margen_horas": 0.757894737
+     },
+     {
+      "id": "solsticio_junio",
+      "jd": 2460482.361355535,
+      "margen_horas": 0.757894737
+     },
+     {
+      "id": "equinoccio_septiembre",
+      "jd": 2460576.020441718,
+      "margen_horas": 0.757894737
+     },
+     {
+      "id": "solsticio_diciembre",
+      "jd": 2460665.880031682,
+      "margen_horas": 0.757894737
+     }
+    ]
+   },
+   {
+    "anio": 1987,
+    "calendario": "gregoriano",
+    "zona": -5,
+    "estaciones": [
+     {
+      "id": "equinoccio_marzo",
+      "jd": 2446875.653737022,
+      "margen_horas": 0.757894737
+     },
+     {
+      "id": "solsticio_junio",
+      "jd": 2446968.421509135,
+      "margen_horas": 0.757894737
+     },
+     {
+      "id": "equinoccio_septiembre",
+      "jd": 2447062.066242953,
+      "margen_horas": 0.757894737
+     },
+     {
+      "id": "solsticio_diciembre",
+      "jd": 2447151.898993572,
+      "margen_horas": 0.757894737
+     }
+    ]
+   },
+   {
+    "anio": 1800,
+    "calendario": "gregoriano",
+    "zona": 0,
+    "estaciones": [
+     {
+      "id": "equinoccio_marzo",
+      "jd": 2378575.331483259,
+      "margen_horas": 0.757894737
+     },
+     {
+      "id": "solsticio_junio",
+      "jd": 2378668.237578071,
+      "margen_horas": 0.757894737
+     },
+     {
+      "id": "equinoccio_septiembre",
+      "jd": 2378761.804862124,
+      "margen_horas": 0.757894737
+     },
+     {
+      "id": "solsticio_diciembre",
+      "jd": 2378851.504194447,
+      "margen_horas": 0.757894737
+     }
+    ]
+   },
+   {
+    "anio": 2050,
+    "calendario": "gregoriano",
+    "zona": 0,
+    "estaciones": [
+     {
+      "id": "equinoccio_marzo",
+      "jd": 2469885.917463328,
+      "margen_horas": 1.768421053
+     },
+     {
+      "id": "solsticio_junio",
+      "jd": 2469978.640322238,
+      "margen_horas": 1.768421053
+     },
+     {
+      "id": "equinoccio_septiembre",
+      "jd": 2470072.312458041,
+      "margen_horas": 1.768421053
+     },
+     {
+      "id": "solsticio_diciembre",
+      "jd": 2470162.188487795,
+      "margen_horas": 1.768421053
+     }
+    ]
+   },
+   {
+    "anio": 1066,
+    "calendario": "juliano",
+    "zona": 0,
+    "estaciones": [
+     {
+      "id": "equinoccio_marzo",
+      "jd": 2110487.455936597,
+      "margen_horas": 0.757894737
+     },
+     {
+      "id": "solsticio_junio",
+      "jd": 2110580.85686958,
+      "margen_horas": 0.757894737
+     },
+     {
+      "id": "equinoccio_septiembre",
+      "jd": 2110674.041184684,
+      "margen_horas": 0.757894737
+     },
+     {
+      "id": "solsticio_diciembre",
+      "jd": 2110763.266961666,
+      "margen_horas": 0.757894737
+     }
+    ]
+   },
+   {
+    "anio": -3000,
+    "calendario": "juliano",
+    "zona": 14,
+    "estaciones": [
+     {
+      "id": "solsticio_diciembre",
+      "jd": 625319.754145326,
+      "margen_horas": 2.273684211
+     },
+     {
+      "id": "equinoccio_marzo",
+      "jd": 625412.437808239,
+      "margen_horas": 2.273684211
+     },
+     {
+      "id": "solsticio_junio",
+      "jd": 625506.481108058,
+      "margen_horas": 2.273684211
+     },
+     {
+      "id": "equinoccio_septiembre",
+      "jd": 625596.390566174,
+      "margen_horas": 2.273684211
+     }
+    ]
+   },
+   {
+    "anio": -3000,
+    "calendario": "gregoriano",
+    "zona": 14,
+    "estaciones": [
+     {
+      "id": "equinoccio_marzo",
+      "jd": 625412.437808234,
+      "margen_horas": 2.273684211
+     },
+     {
+      "id": "solsticio_junio",
+      "jd": 625506.481108058,
+      "margen_horas": 2.273684211
+     },
+     {
+      "id": "equinoccio_septiembre",
+      "jd": 625596.390566174,
+      "margen_horas": 2.273684211
+     },
+     {
+      "id": "solsticio_diciembre",
+      "jd": 625684.997245653,
+      "margen_horas": 2.273684211
+     }
+    ]
+   },
+   {
+    "anio": 3000,
+    "calendario": "juliano",
+    "zona": -14,
+    "estaciones": [
+     {
+      "id": "equinoccio_marzo",
+      "jd": 2816866.161309621,
+      "margen_horas": 1.768421053
+     },
+     {
+      "id": "solsticio_junio",
+      "jd": 2816958.142692028,
+      "margen_horas": 1.768421053
+     },
+     {
+      "id": "equinoccio_septiembre",
+      "jd": 2817052.073910521,
+      "margen_horas": 1.768421053
+     },
+     {
+      "id": "solsticio_diciembre",
+      "jd": 2817142.673475895,
+      "margen_horas": 1.768421053
+     }
+    ]
+   },
+   {
+    "anio": 3000,
+    "calendario": "gregoriano",
+    "zona": -14,
+    "estaciones": [
+     {
+      "id": "equinoccio_marzo",
+      "jd": 2816866.161309671,
+      "margen_horas": 1.768421053
+     },
+     {
+      "id": "solsticio_junio",
+      "jd": 2816958.142692028,
+      "margen_horas": 1.768421053
+     },
+     {
+      "id": "equinoccio_septiembre",
+      "jd": 2817052.073910521,
+      "margen_horas": 1.768421053
+     },
+     {
+      "id": "solsticio_diciembre",
+      "jd": 2817142.673475895,
+      "margen_horas": 1.768421053
+     }
+    ]
+   }
+  ]
+ }
 }

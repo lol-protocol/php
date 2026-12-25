@@ -28,16 +28,14 @@
             <tbody>
             <?php foreach ($clientes as $c): ?>
                 <tr>
-                    <td><a href="?page=cliente&id=<?= (int) $c['id'] ?>"><?= e($c['nombre']) ?></a></td>
+                    <td><?= enlace_a_cliente($c['id'], $c['nombre']) ?></td>
                     <td><?= e($c['email']) ?></td>
                     <td><?= e($c['pais_nombre']) ?></td>
                     <td><?= e($c['segmento']) ?></td>
                     <td><?= e($c['fecha_alta']) ?></td>
                 </tr>
             <?php endforeach; ?>
-            <?php if (!$clientes): ?>
-                <tr><td colspan="5">No se encontraron clientes.</td></tr>
-            <?php endif; ?>
+            <?= fila_vacia($clientes, 5, 'No se encontraron clientes.') ?>
             </tbody>
         </table>
     </div>

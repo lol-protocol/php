@@ -3,6 +3,7 @@
 Todos los CSV del proyecto se escriben con el módulo csv (fines de línea \\r\\n) y se leen con
 newline="" para conservarlos tal cual. Solo biblioteca estándar.
 """
+import argparse
 import csv
 import io
 from pathlib import Path
@@ -17,6 +18,20 @@ ANIO_PIB_NOMINAL_MINIMO = 2021
 ANIO_EMIGRANTES = 2024
 
 
+def analizador(documentacion):
+    """El lector de argumentos de un script; la ayuda es la primera línea de su cabecera."""
+    return argparse.ArgumentParser(description=documentacion.split("\n")[0])
+
+
+def leer_argumentos(documentacion, obligatorios, argv, opcionales=()):
+    """Los argumentos de un script que pide una ruta por cada nombre de `obligatorios`; los `opcionales` que
+    faltan quedan en None."""
+    ap = analizador(documentacion)
+    for nombre in (*obligatorios, *opcionales):
+        ap.add_argument(f"--{nombre}", required=nombre in obligatorios)
+    return ap.parse_args(argv)
+
+
 def leer_csv(ruta):
     """(columnas, filas como dict) de un CSV."""
     with Path(ruta).open(encoding="utf-8", newline="") as f:
@@ -24,9 +39,9 @@ def leer_csv(ruta):
         return lector.fieldnames, list(lector)
 
 
-def filas_csv(ruta):
-    """Solo las filas, como dict."""
-    return leer_csv(ruta)[1]
+def filas_csv(ruta, opcional=False):
+    """Solo las filas, como dict. Con opcional=True, un archivo que no existe no tiene ninguna."""
+    return [] if opcional and not Path(ruta).exists() else leer_csv(ruta)[1]
 
 
 def serie_por_clave(filas, clave, anio, valor, convertir=float):

@@ -41,34 +41,27 @@ export function brazoLado(M, s) {
 }
 
 /**
- * Punto del brazo (x, y absolutos y semiancho) según el parámetro `uu`, que para el brazo caído es la altura y
- * y para los demás recorre los mismos tramos. Más allá de la muñeca sigue la dirección del antebrazo.
+ * Centro (x, y) y semiancho de un miembro donde `claves` (un número por punto de la línea) vale `v`. Por debajo del último
+ * punto sigue la dirección del tramo final, hasta `tope` veces su largo (1 = nada).
  */
-export function brazoEnU(M, s, uu) {
-  const { linea: L, anchos: A, u: U } = brazoLado(M, s);
-  for (let i = 0; i < L.length - 1; i++) {
-    if (uu <= U[i + 1] || i === L.length - 2) {
-      const t = limitar((uu - U[i]) / ((U[i + 1] - U[i]) || 1), 0, 1.6);
-      return { x: lerp(L[i][0], L[i + 1][0], t), y: lerp(L[i][1], L[i + 1][1], t), w: lerp(A[i], A[i + 1], t) };
-    }
-  }
-  return { x: L[0][0], y: L[0][1], w: A[0] };
+function puntoDelMiembro({ linea, anchos }, claves, v, tope) {
+  let i = 0;
+  while (i < claves.length - 2 && v > claves[i + 1]) i++;
+  const t = limitar((v - claves[i]) / ((claves[i + 1] - claves[i]) || 1), 0, tope);
+  return { x: lerp(linea[i][0], linea[i + 1][0], t), y: lerp(linea[i][1], linea[i + 1][1], t), w: lerp(anchos[i], anchos[i + 1], t) };
 }
 
 /**
- * Centro y ancho de una línea con anchos (pierna o brazo) a la altura `yy`, interpolando entre sus puntos.
- * `tope` es cuánto se deja extrapolar por debajo del último punto (1 = nada).
+ * Punto del brazo según el parámetro `uu`, que para el brazo caído es la altura y para los demás recorre los mismos tramos.
+ * Más allá de la muñeca sigue la dirección del antebrazo.
  */
-export function lineaEnY(Lg, yy, tope = 1.3) {
-  const { linea, anchos } = Lg;
-  for (let j = 0; j < linea.length - 1; j++) {
-    if (yy <= linea[j + 1][1] || j === linea.length - 2) {
-      const tt = limitar((yy - linea[j][1]) / ((linea[j + 1][1] - linea[j][1]) || 1), 0, tope);
-      return { x: lerp(linea[j][0], linea[j + 1][0], tt), w: lerp(anchos[j], anchos[j + 1], tt) };
-    }
-  }
-  return { x: linea[0][0], w: anchos[0] };
+export function brazoEnU(M, s, uu) {
+  const b = brazoLado(M, s);
+  return puntoDelMiembro(b, b.u, uu, 1.6);
 }
+
+/** Punto de una pierna (o de cualquier línea con anchos) a la altura `yy`. */
+export const lineaEnY = (Lg, yy, tope = 1.3) => puntoDelMiembro(Lg, Lg.linea.map((q) => q[1]), yy, tope);
 
 /** Línea central de la pierna del lado `s` con su pie, en coordenadas absolutas. */
 export function piernaLado(M, s) {
@@ -76,15 +69,11 @@ export function piernaLado(M, s) {
   return { linea: lado(p.linea, s, M.cx), anchos: p.anchos, pie: { ...p.pie, x: M.cx + s * p.pie.x } };
 }
 
-export function trazoBrazo(M, s, holgura = 0) {
-  const b = brazoLado(M, s);
-  return suavizar(tubo(b.linea, b.anchos.map((a) => a + holgura)));
-}
+/** Contorno de un miembro, ensanchado `holgura`. */
+const trazoMiembro = ({ linea, anchos }, holgura) => suavizar(tubo(linea, anchos.map((a) => a + holgura)));
 
-export function trazoPierna(M, s, holgura = 0) {
-  const p = piernaLado(M, s);
-  return suavizar(tubo(p.linea, p.anchos.map((a) => a + holgura)));
-}
+export const trazoBrazo = (M, s, holgura = 0) => trazoMiembro(brazoLado(M, s), holgura);
+export const trazoPierna = (M, s, holgura = 0) => trazoMiembro(piernaLado(M, s), holgura);
 
 /** Pie visto de frente; `giro` abre la punta hacia afuera. */
 export function trazoPie(M, s) {

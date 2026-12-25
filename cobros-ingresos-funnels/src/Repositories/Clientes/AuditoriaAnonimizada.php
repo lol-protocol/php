@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories\Clientes;
 
-use App\Nucleo\Database;
-use PDO;
+use App\Repositories\Consultas;
 
 /**
  * La auditoria de lo que se cargo a un cliente (sus boletas, pagos y devoluciones) dice su nombre; al anonimizarlo se lo saca de ahi y,
@@ -13,12 +12,7 @@ use PDO;
  */
 final class AuditoriaAnonimizada
 {
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
+    use Consultas;
 
     /**
      * Saca el nombre del cliente de la auditoria de sus boletas, pagos y devoluciones de notas (migracion 024), guardando el detalle original
@@ -35,17 +29,17 @@ final class AuditoriaAnonimizada
             " devueltos a {$nombre} el " => " devueltos a {$anonimo} el ",  // NotasCreditoController::devolver()
         ];
 
-        $entradas = $this->db->prepare(
+        $entradas = $this->filas(
             "SELECT a.id, a.detalle FROM auditoria a
              WHERE (a.entidad = 'boleta' AND a.entidad_id IN (SELECT id FROM boletas WHERE cliente_id = :id))
                 OR (a.entidad = 'pago' AND a.entidad_id IN (SELECT id FROM pagos WHERE cliente_id = :id))
-                OR (a.entidad = 'nota_credito' AND a.entidad_id IN (SELECT id FROM notas_credito WHERE cliente_id = :id))"
+                OR (a.entidad = 'nota_credito' AND a.entidad_id IN (SELECT id FROM notas_credito WHERE cliente_id = :id))",
+            [':id' => $id]
         );
-        $entradas->execute([':id' => $id]);
 
         $guardar = $this->db->prepare('INSERT INTO datos_anonimizados_auditoria (auditoria_id, cliente_id, detalle) VALUES (:aud, :id, :detalle)');
         $reescribir = $this->db->prepare('UPDATE auditoria SET detalle = :detalle WHERE id = :aud');
-        foreach ($entradas->fetchAll() as $entrada) {
+        foreach ($entradas as $entrada) {
             $nuevo = str_replace(array_keys($fragmentos), array_values($fragmentos), (string) $entrada['detalle']);
             if ($nuevo === $entrada['detalle']) {
                 continue;
@@ -58,11 +52,9 @@ final class AuditoriaAnonimizada
     /** Vuelve a dejar el detalle original en las entradas que ocultarNombre() reescribio, y devuelve cuantas. */
     public function restaurar(int $id): int
     {
-        $stmt = $this->db->prepare(
-            'UPDATE auditoria a SET detalle = d.detalle FROM datos_anonimizados_auditoria d WHERE d.auditoria_id = a.id AND d.cliente_id = :id'
-        );
-        $stmt->execute([':id' => $id]);
-
-        return $stmt->rowCount();
+        return $this->ejecutar(
+            'UPDATE auditoria a SET detalle = d.detalle FROM datos_anonimizados_auditoria d WHERE d.auditoria_id = a.id AND d.cliente_id = :id',
+            [':id' => $id]
+        )->rowCount();
     }
 }

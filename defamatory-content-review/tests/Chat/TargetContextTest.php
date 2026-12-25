@@ -2,11 +2,11 @@
 
 namespace Tests\Chat;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /**
  * Animales, discapacidad y las entradas `'targeted' => true` sólo cuentan
@@ -14,6 +14,8 @@ use Tests\Support\Paths;
  */
 class TargetContextTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string,string,string}> idioma, línea, decisión */
     public static function targetedLines(): array
     {
@@ -62,13 +64,13 @@ class TargetContextTest extends TestCase
     #[DataProvider('targetedLines')]
     public function testTermAimedAtSomeoneCounts(string $language, string $line, string $decision): void
     {
-        $this->assertSame($decision, ChatLineReviewer::create(Paths::config(), $language)->review($line)->getDecision(), $line);
+        $this->assertDecision($decision, $line, $language);
     }
 
     #[DataProvider('untargetedLines')]
     public function testTermNotAimedAtAnyoneIsOnlyReported(string $language, string $line): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), $language)->review($line);
+        $result = self::reviewLine($line, $language);
 
         $this->assertSame('approve', $result->getDecision(), $line);
         $this->assertContains('untargeted', array_column($result->getMatches(), 'context'), $line);
@@ -89,6 +91,6 @@ class TargetContextTest extends TestCase
     #[DataProvider('punctuatedInsults')]
     public function testPunctuationAroundAWordDoesNotHideIt(string $line): void
     {
-        $this->assertNotSame('approve', ChatLineReviewer::create(Paths::config(), 'spa')->review($line)->getDecision(), $line);
+        $this->assertNotSame('approve', self::reviewLine($line)->getDecision(), $line);
     }
 }

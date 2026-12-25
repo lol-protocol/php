@@ -11,7 +11,7 @@
     "applies_to": "Data controllers and processors; those of major importance must register with NDPC and appoint a DPO",
     "key_requirements": "Section 24 processing principles; lawful basis/consent; breach notice to NDPC within 72 hours; registration of major-importance controllers",
     "data_categories": "Personal data and sensitive personal data (extendable by NDPC directive)",
-    "retention_period": "Storage limitation principle (s.24); no fixed period found",
+    "retention_period": "Storage limitation principle (s.24); no fixed period found (unconfirmed)",
     "enforcement_authority": "Nigeria Data Protection Commission",
     "penalties_range": "Up to the higher of NGN 10M or 2% of annual gross revenue (major importance); NGN 2M or 2% for others",
     "exemptions": "Criminal investigation/prosecution, national public health emergencies, national security by competent authorities",
@@ -101,6 +101,12 @@
       }
     },
     "changes": [
+      {
+        "date": "2026-12-24",
+        "field": "retention_period",
+        "from": "Storage limitation principle (s.24); no fixed period found",
+        "to": "Storage limitation principle (s.24); no fixed period found (unconfirmed)"
+      },
       {
         "date": "2026-10-18",
         "field": "genetic_data",

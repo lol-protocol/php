@@ -2,10 +2,9 @@
 
 namespace Tests\Chat\Evasion;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /**
  * Las rachas de 3 o más letras se leen en todos los idiomas; reducir las dobles,
@@ -13,6 +12,8 @@ use Tests\Support\Paths;
  */
 class RepeatedLettersByLanguageTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string,string,string}> idioma, línea, decisión */
     public static function lines(): array
     {
@@ -33,6 +34,6 @@ class RepeatedLettersByLanguageTest extends TestCase
     #[DataProvider('lines')]
     public function testDecision(string $language, string $line, string $decision): void
     {
-        $this->assertSame($decision, ChatLineReviewer::create(Paths::config(), $language)->review($line)->getDecision(), $line);
+        $this->assertDecision($decision, $line, $language);
     }
 }

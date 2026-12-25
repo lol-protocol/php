@@ -11,15 +11,7 @@ namespace ParsingFbInMas;
  */
 final class Generico extends Analizador
 {
-    public function red(): string
-    {
-        return 'generico';
-    }
-
-    public function dominios(): array
-    {
-        return [];
-    }
+    public const string RED = 'generico';
 
     public function reconoce(array $d): bool
     {

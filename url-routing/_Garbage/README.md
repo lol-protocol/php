@@ -16,6 +16,8 @@ estructura de carpetas: para reactivar algo, se devuelve a la misma ruta fuera d
 | Su prueba | `tests/App/Support/QueryCacheTest.php` | 109 | Solo probaba `QueryCache`. |
 | `APM` | `src/Support/Operacion/APM.php` y `Apm/` | 270 | Monitoreo de transacciones, errores y métricas, con envío a un colector. Ya estaba `@deprecated`: nadie la llamaba. |
 | Su prueba | `tests/App/Support/APMTest.php` | 91 | Solo probaba `APM`. |
+| Ocho métodos sueltos | `src/Support/Nucleo/ConfigRetirado.php`, `Dominio/Compra/ConsultaRetirada.php`, `Nucleo/Registro/NivelesRetirados.php`, `Seguridad/AccessPolicy/Retirados.php` y `Seguridad/RateLimiterRetirado.php` | 39 | `Config::getArray()`, `Consulta::estaVacio()`, `Logger::debug()` y `critical()`, `AccessPolicy::marcaDeSesion()`, `sesionValida()` y `renovarRevisor()`, `RateLimiter::sweep()`. Solo las pruebas los llamaban; cada uno es un trait con su método tal como estaba. |
+| Sus pruebas | `tests/App/Support/ConfigGetArrayTest.php` | 22 | Las dos pruebas de `getArray()`. Las demás pruebas llaman ahora a lo que esos métodos envolvían (`Recuerdo`, `Revisor`, `Barrido`, `items()`). |
 | Su prueba | `tests/App/Support/RequestValidatorTest.php` | 103 | Solo probaba `RequestValidator`. |
 | Ajustes del registro | `src/Support/Nucleo/Registro/Ajustes.php` | 28 | `setBatchSize()`, `setFlushInterval()` y `getLogFile()` de `Logger`: nadie los llamaba. |
 | `setLocale()` y `getContainer()` | `src/Support/Nucleo/ServiceLocator.php` | 9 | Igual. |
@@ -28,5 +30,5 @@ estructura de carpetas: para reactivar algo, se devuelve a la misma ruta fuera d
 
 - `.env.example`: `ASSET_MINIFY=false` y `ASSET_LAZY_LOAD=true`, que solo leía `AssetOptimizer`, y el bloque `APM_*`, que solo leía `APM`.
 - `phpstan.neon.dist`: la excepción `property.onlyWritten` de `AssetOptimizer.php`.
-- `src/Support/Nucleo/Carpetas.php`: `publica()` se queda, marcada `@deprecated`, porque solo la llamaba `Assets/Versionado.php`.
+- `src/Support/Nucleo/Carpetas.php`: `publica()` (5 LOC) pasó a `_Garbage/src/Support/Nucleo/Carpetas.php`; solo la llamaba `Assets/Versionado.php`.
 - `src/Support/Seguridad/Sesion/Ciclo.php`: `start()` ya no guarda `_session_started`, que solo leía `isValid()`.

@@ -6,6 +6,7 @@ namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
 use App\Repositories\Clientes\ClienteRepository;
+use App\Tests\Apoyo\Comando;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -34,23 +35,6 @@ final class AnonimizarCliTest extends TestCase
         $db->exec("DELETE FROM clientes WHERE id = {$this->id}");   // datos_anonimizados cae en cascada
     }
 
-    /**
-     * @param list<string> $argumentos
-     * @return array{codigo: int, salida: string, errores: string}
-     */
-    private function ejecutar(array $argumentos): array
-    {
-        $raiz = dirname(__DIR__, 2);
-        $proceso = proc_open([PHP_BINARY, $raiz . '/bin/anonimizar.php', ...$argumentos], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $tuberias, $raiz, getenv());
-        self::assertIsResource($proceso);
-        $salida = (string) stream_get_contents($tuberias[1]);
-        $errores = (string) stream_get_contents($tuberias[2]);
-        fclose($tuberias[1]);
-        fclose($tuberias[2]);
-
-        return ['codigo' => proc_close($proceso), 'salida' => $salida, 'errores' => $errores];
-    }
-
     private function nombreGuardado(): string
     {
         return (string) Database::connection()->query("SELECT nombre FROM clientes WHERE id = {$this->id}")->fetchColumn();
@@ -65,7 +49,7 @@ final class AnonimizarCliTest extends TestCase
 
     public function testAnonimizaConElEmailYNoImprimeDatosPersonales(): void
     {
-        $r = $this->ejecutar([(string) $this->id, '--confirmar=' . strtoupper($this->email)]);
+        $r = Comando::ejecutar('anonimizar', [(string) $this->id, '--confirmar=' . strtoupper($this->email)]);
 
         self::assertSame(0, $r['codigo'], $r['salida'] . $r['errores']);
         self::assertStringContainsString("Cliente #{$this->id}: anonimizado", $r['salida']);
@@ -80,7 +64,7 @@ final class AnonimizarCliTest extends TestCase
 
     public function testConUnEmailEquivocadoNoAnonimiza(): void
     {
-        $r = $this->ejecutar([(string) $this->id, '--confirmar=otro@example.com']);
+        $r = Comando::ejecutar('anonimizar', [(string) $this->id, '--confirmar=otro@example.com']);
 
         self::assertSame(1, $r['codigo']);
         self::assertStringContainsString('no es el del cliente', $r['salida']);
@@ -89,7 +73,7 @@ final class AnonimizarCliTest extends TestCase
 
     public function testSimularNoCambiaNada(): void
     {
-        $r = $this->ejecutar([(string) $this->id, '--simular']);
+        $r = Comando::ejecutar('anonimizar', [(string) $this->id, '--simular']);
 
         self::assertSame(0, $r['codigo']);
         self::assertStringContainsString('se puede anonimizar', $r['salida']);
@@ -99,38 +83,38 @@ final class AnonimizarCliTest extends TestCase
 
     public function testDeshacerDevuelveLosDatosYUnSegundoDeshacerDiceQueNoHayNada(): void
     {
-        $this->ejecutar([(string) $this->id, '--confirmar=' . $this->email]);
+        Comando::ejecutar('anonimizar', [(string) $this->id, '--confirmar=' . $this->email]);
 
-        $r = $this->ejecutar([(string) $this->id, '--deshacer']);
+        $r = Comando::ejecutar('anonimizar', [(string) $this->id, '--deshacer']);
         self::assertSame(0, $r['codigo'], $r['salida']);
         self::assertSame('Zulema Delacli', $this->nombreGuardado());
 
         $audit = (string) Database::connection()->query("SELECT string_agg(detalle, ' | ') FROM auditoria WHERE entidad = 'cliente' AND entidad_id = {$this->id} AND accion = 'deshacer'")->fetchColumn();
         self::assertSame("Cliente #{$this->id}: se deshizo la anonimización, por la línea de comandos.", $audit);
 
-        $otra = $this->ejecutar([(string) $this->id, '--deshacer']);
+        $otra = Comando::ejecutar('anonimizar', [(string) $this->id, '--deshacer']);
         self::assertSame(1, $otra['codigo']);
         self::assertStringContainsString('no tiene una anonimización que deshacer', $otra['salida']);
     }
 
     public function testAnonimizarDosVecesDiceQueYaEstaYNoPisaLosOriginales(): void
     {
-        $this->ejecutar([(string) $this->id, '--confirmar=' . $this->email]);
+        Comando::ejecutar('anonimizar', [(string) $this->id, '--confirmar=' . $this->email]);
 
-        $r = $this->ejecutar([(string) $this->id, '--confirmar=' . $this->email]);
+        $r = Comando::ejecutar('anonimizar', [(string) $this->id, '--confirmar=' . $this->email]);
         self::assertSame(1, $r['codigo']);
         self::assertStringContainsString('ya está anonimizado', $r['salida']);
 
-        $this->ejecutar([(string) $this->id, '--deshacer']);
+        Comando::ejecutar('anonimizar', [(string) $this->id, '--deshacer']);
         self::assertSame('Zulema Delacli', $this->nombreGuardado(), 'los originales siguen siendo los verdaderos');
     }
 
     public function testConElPlazoVencidoNoSeDeshace(): void
     {
-        $this->ejecutar([(string) $this->id, '--confirmar=' . $this->email]);
+        Comando::ejecutar('anonimizar', [(string) $this->id, '--confirmar=' . $this->email]);
         Database::connection()->exec("UPDATE datos_anonimizados SET vence_en = now() - interval '1 minute' WHERE cliente_id = {$this->id}");
 
-        $r = $this->ejecutar([(string) $this->id, '--deshacer']);
+        $r = Comando::ejecutar('anonimizar', [(string) $this->id, '--deshacer']);
 
         self::assertSame(1, $r['codigo']);
         self::assertStringContainsString('el plazo de 7 días ya venció', $r['salida']);
@@ -140,7 +124,7 @@ final class AnonimizarCliTest extends TestCase
     public function testUnClienteQueNoExisteTerminaConUno(): void
     {
         foreach (['--simular', '--deshacer', '--confirmar=a@b.com'] as $accion) {
-            $r = $this->ejecutar(['2147483000', $accion]);
+            $r = Comando::ejecutar('anonimizar', ['2147483000', $accion]);
             self::assertSame(1, $r['codigo'], $accion);
             self::assertStringContainsString('no existe', $r['salida']);
         }
@@ -155,7 +139,7 @@ final class AnonimizarCliTest extends TestCase
             [(string) $this->id, '--que-no-existe'],
         ];
         foreach ($casos as $argumentos) {
-            $r = $this->ejecutar($argumentos);
+            $r = Comando::ejecutar('anonimizar', $argumentos);
             self::assertSame(2, $r['codigo'], implode(' ', $argumentos) . ': ' . $r['salida'] . $r['errores']);
             self::assertStringContainsString('Uso:', $r['errores']);
         }
@@ -164,7 +148,7 @@ final class AnonimizarCliTest extends TestCase
 
     public function testAyudaSaleConCeroEnLaSalidaNormal(): void
     {
-        $r = $this->ejecutar(['--ayuda']);
+        $r = Comando::ejecutar('anonimizar', ['--ayuda']);
 
         self::assertSame(0, $r['codigo']);
         self::assertStringContainsString('--confirmar=EMAIL', $r['salida']);

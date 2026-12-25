@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories\Cartera;
 
-use App\Nucleo\Database;
+use App\Repositories\Consultas;
 use PDO;
 
 /**
@@ -23,6 +23,8 @@ use PDO;
  */
 final class FlujoDeCajaRepository
 {
+    use Consultas;
+
     /** Cuantos meses hacia adelante se pueden mostrar, con el texto del selector. */
     public const HORIZONTES = [3 => 'Próximos 3 meses', 6 => 'Próximos 6 meses', 12 => 'Próximos 12 meses'];
 
@@ -43,13 +45,6 @@ final class FlujoDeCajaRepository
 
     /** El texto de esas dos cubetas, en la pantalla y en el CSV; un mes se escribe cada uno a su manera. */
     public const ETIQUETAS_FIJAS = [self::VENCIDO => 'Ya vencido', self::DESPUES => 'Más adelante'];
-
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
 
     /**
      * Las cubetas del flujo, en orden y siempre todas (una sin boletas sale en cero): lo ya vencido, cada

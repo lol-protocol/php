@@ -93,7 +93,8 @@ php bin/migrate.php pos --seed         # aplica y carga datos de demostración (
 - **Si una persona vive se deduce de esas mismas fechas** (sin defunción y
   nacida hace menos de 110 años) y `personas.viva` (nullable) lo corrige en
   cualquier sentido; se usa para ocultarla a quien no es el propietario
-  (ver [`ACCESO.md`](./ACCESO.md)). No hay una columna «vive» calculada: se
+  (ver [`ACCESO.md`](./ACCESO.md)), igual que a quien murió hace menos de
+  50 años. No hay una columna «vive» calculada: se
   decide al consultar, con las consultas de `src/Support/Privacidad.php`.
 - **Padre y madre viven en `personas`** (`padre_id`, `madre_id`), así la
   ascendencia y la descendencia son una sola consulta `WITH RECURSIVE`, con un

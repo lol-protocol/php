@@ -23,17 +23,23 @@ trait TestDatabases
     protected static function freshPeopleDatabase(string $dsn, ?string $user, ?string $password): PhoneDirectoryPDODatabase
     {
         self::emptyDatabase($dsn, $user, $password);
+        return self::peopleDatabase($dsn, $user, $password);
+    }
+
+    /** An owner's database of people with its table created or brought up to date, keeping what it holds. */
+    protected static function peopleDatabase(string $dsn, ?string $user = null, ?string $password = null): PhoneDirectoryPDODatabase
+    {
         $database = new PhoneDirectoryPDODatabase($dsn, $user, $password, Privacy::forOwner());
         $database->createTable();
 
         return $database;
     }
 
-    /** A database of businesses (as a visitor reads it), emptied and with its table created. */
-    protected static function freshBusinessDatabase(string $dsn, ?string $user, ?string $password): JuridicalEntityPDODatabase
+    /** A database of businesses, emptied and with its table created: as a visitor reads it, unless $privacy says otherwise. */
+    protected static function freshBusinessDatabase(string $dsn, ?string $user, ?string $password, ?Privacy $privacy = null): JuridicalEntityPDODatabase
     {
         self::emptyDatabase($dsn, $user, $password);
-        $database = new JuridicalEntityPDODatabase($dsn, $user, $password);
+        $database = new JuridicalEntityPDODatabase($dsn, $user, $password, $privacy);
         $database->createTable();
 
         return $database;

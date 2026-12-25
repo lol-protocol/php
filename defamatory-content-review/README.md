@@ -1166,16 +1166,17 @@ quedó desactualizado) y conserva las descripciones, que son de una persona. A g
 | Carpeta | Qué es |
 |---|---|
 | `src/` | Namespace `DefamatoryContentReview\`; cada carpeta es un subnamespace. `DefamatoryContentReviewer.php` es la fachada |
-| `src/Chat/Inflection/` | Flexión de los temas del chat: la base (`TopicInflection`, `TopicInflector`, `InflectionLanguages`, `SuffixInflection`…) en la carpeta, una clase por idioma en `Languages/` y los ayudantes de verbos, plurales y alternancias en `Support/` |
+| `src/Chat/Inflection/` | Flexión de los temas del chat: la base (`TopicInflection`, `TopicInflector`, `InflectionLanguages`, `SuffixInflection`…) en la carpeta, una clase por idioma en `Languages/` y los ayudantes de terminaciones, verbos, plurales y alternancias en `Support/` |
 | `config/` | Un diccionario por idioma (`languages/`, 33), los temas del chat (`chat-topics/`) y de biografías (`bio-topics/`), el catálogo de idiomas, las familias y los 11 tipos de riesgo |
 | `js/` | El tope de letras iguales seguidas para el front (`limit-repeated-letters.js`, sin dependencias) y su página de prueba |
 | `public/` | El endpoint JSON de moderación del chat (`moderar.php`) y la demo (`router.php`, `demo.html`) |
-| `tests/` | Misma división que `src/` (namespace `Tests\…`); `tests/Chat/` se reparte en `Topics/`, `Patterns/`, `Evasion/`, `Vocabulary/` e `Inflection/`. `tests/Support/` reúne lo que comparten: `Paths.php` (rutas de `config/` y de `fixtures/`), `WithSpanishReviewer.php` y `LongTextHelpers.php` |
+| `tests/` | Misma división que `src/` (namespace `Tests\…`); `tests/Chat/` se reparte en `Topics/`, `Patterns/`, `Evasion/`, `Vocabulary/` e `Inflection/`. `tests/Support/` reúne lo que comparten: `Paths.php` (rutas de `config/` y de `fixtures/`), `ReviewsChatLines.php` (revisar una línea de chat y comprobar la decisión o lo encontrado), `WithSpanishReviewer.php` y `LongTextHelpers.php` |
 | `examples/` | Ejecutados por `ExamplesRunTest` |
 | `bin/` | Benchmark, falsos positivos y las herramientas de revisión nativa (`review-sheets.php`, `apply-review.php`) |
 | `review/` | Las planillas generadas, una por idioma (ver `review/README.md`) |
 | `docs/` | Por qué existe la librería (`ORIGEN.md`) y qué protege, qué no y qué tiene que hacer la plataforma (`RIESGOS.md`) |
-| `00-LEEME.md`, `02-PENDIENTES.md` | La guía corta (probar, usar y llegar al VPS) y lo que queda por hacer, por prioridad |
+| `despliegue/` | `desplegar-vps.sh`: copia la librería a su carpeta en el VPS, con respaldo; sin `--aplicar` solo simula |
+| `00-LEEME.md`, `00-CONTEXTO_IA.md`, `01-CAMBIOS.md`, `02-PENDIENTES.md` | La guía corta (probar, usar y llegar al VPS), el contexto para otra IA, lo que cambió en el último pulido y lo que queda por hacer, por prioridad |
 | `_Garbage/` | Obsoleto, conservado sin borrar (ver su README) |
 
 Ningún archivo de `src/`, `tests/`, `examples/`, `bin/`, `public/` o `js/` (PHP o JS) supera 100 líneas de código
@@ -1232,7 +1233,7 @@ phpstan analyse               # análisis estático, nivel 9 (phpstan.neon.dist)
 php bin/benchmark.php 10000   # rendimiento: comparar antes/después en la misma máquina
 ```
 
-El CI corre los tres en PHP 8.1–8.4. `CommonNamesFalsePositiveTest` cruza
+El CI corre los tres en PHP 8.1–8.5. `CommonNamesFalsePositiveTest` cruza
 nombres y apellidos reales frecuentes de cada idioma con fusión (y de inglés
 y árabe, para la búsqueda literal) y exige cero detecciones: si un término o
 una regla nueva marca un linaje real, falla ahí.

@@ -294,3 +294,50 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 📦 A pedido de la persona, lo que estaba `@deprecated` pasa a `_Garbage/` con la misma estructura de carpetas: `QueryCache` (`Datos/QueryCache.php` y `Cache/`, 227 LOC) y `APM` (`Operacion/APM.php` y `Apm/`, 270 LOC), con sus pruebas (109 y 91 LOC). Total 697 LOC en 11 archivos.
 - 🧹 Se quita el bloque `APM_*` de `.env.example` (nada lo lee) y se corrigen `README.md`, `00-CONTEXTO_IA.md` y `02-PENDIENTES.md`.
 - 🔙 Para reactivarlos, se devuelven a la misma ruta fuera de `_Garbage/`.
+
+## ♻️ Checkout sin bloque repetido y `Carpetas::publica()` a `_Garbage/` (ronda 18)
+
+- ♻️ `CheckoutController::resumenConDireccion()` reúne el resumen del carrito y la dirección de envío, que `Confirmacion::confirm()` y `Pasos::payment()` repetían (6 LOC cada una). Mismo orden de comprobación y mismos avisos.
+- 📦 `Carpetas::publica()` (5 LOC, `@deprecated`) pasa a `_Garbage/src/Support/Nucleo/Carpetas.php`, como los métodos retirados de `ServiceLocator`; ya nada la llama fuera de `_Garbage/`.
+
+## 🧽 Revisión: respaldo de las bases y usuario del despliegue
+- ✅ C1 · `deploy/desplegar-vps.sh` · antes de migrar copia las dos bases con `bin/copias.php` en `bases-<fecha-hora>`, como `www-data` y sin mandarlas fuera (`COPIAS_ENVIAR` vacío); si falla no sigue. Borra sus copias de bases de más de 30 días (`DIAS_COPIAS`). Antes el respaldo solo traía la carpeta: ni PostgreSQL ni un SQLite en `/var/lib/url-routing`.
+- ✅ C2 · `deploy/desplegar-vps.sh` · `git` y `composer` corren como el dueño del clon: con otro usuario `sudo` fallaban. Las funciones comunes pasan a `deploy/ayudas-despliegue.sh`.
+- ✅ C3 · `README.md`, `docs/URL_STRUCTURES.md` · las rutas de los textos son `resources/lang/`, no `lang/`.
+- ✅ C4 · `docs/DESPLIEGUE.md` · el `php.ini` se cita por versión, no fijo en 8.3.
+- 📝 D1, D3 y D4 al día (`00-LEEME.md`, el script y `02-PENDIENTES.md`); D2 no necesitó cambios.
+- 🧪 Probado en una instalación de prueba con PostgreSQL y SQLite, con un usuario que no era dueño del clon: copias restaurables, nada enviado fuera, y con la clave de la base mal el script salió con 1 sin tocar el código. No se probó en un VPS real ni en Ubuntu 26.04.
+
+## 📦 Ocho métodos sin uso en producción a `_Garbage/` (ronda 19)
+
+- 📦 A pedido de la persona, 8 métodos públicos (39 LOC) que solo llamaban las pruebas pasan a `_Garbage/` como traits: `Config::getArray`, `Consulta::estaVacio`, `Logger::debug` y `critical`, `AccessPolicy::marcaDeSesion`, `sesionValida` y `renovarRevisor`, y `RateLimiter::sweep`.
+- 🧪 Las pruebas que los llamaban usan ahora lo que envolvían: `Recuerdo::marca` y `valido`, `Revisor::renovar`, `Barrido::barrer`, `items() === []`, y el `log()` privado del Logger por reflexión para los niveles sin método. Las dos pruebas de `getArray` se van a `_Garbage/tests/`.
+- 🔙 Para reactivarlos, se devuelve el método a su clase (o se usa el trait en ella).
+
+## 📬 Correo para responder a una solicitud de exclusión
+
+- ✉️ `/q/{id}/` pide un correo (decidido el 24 de diciembre de 2026: la ley pide responder por escrito). Va aparte, en `exclusion_contacto` (migración 019); lo ven solo el revisor y el propietario, y no pasa al historial ni al registro.
+- 🧹 `php bin/solicitudes.php --depurar` lo borra 12 meses después de verificar o rechazar la solicitud: sirve el cron que ya había.
+- 👪 El formulario dice quién puede pedir por una persona fallecida: un familiar hasta el segundo grado o cualquier heredero.
+- ♻️ El campo de correo de los tres formularios públicos sale de una sola vista (`_partials/contacto.php`) y de un solo mensaje de error (`FormularioPublico::errorDeContacto()`).
+
+## ⏸️ Bloqueo temporal de una solicitud de exclusión
+
+- ⏸️ Quien pide puede marcar que no se la muestre mientras se resuelve (art. 11 de la ley: dos días hábiles para responder). Marcarlo no oculta nada: el revisor lo aplica en `/x/` cuando comprobó quién es, y termina solo al verificar o rechazar.
+- 🗃️ Tabla `exclusion_bloqueo` (migración 020). `Privacidad::sqlExcluida()` la cuenta, así que vale en todas las consultas, el GEDCOM y el sitemap.
+- 🔔 `bin/solicitudes.php` y su `--solo-nuevas` avisan de las solicitudes de exclusión (migración 021): cuántas y cuántas piden bloqueo, nunca de quién.
+
+## ♻️ Lo que las pruebas repetían
+
+Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobaciones.
+
+- ♻️ `tests/Support/EnCadaMotor.php`: el proveedor `drivers()`, que estaba copiado en 25 clases.
+- ♻️ `tests/Support/Siembra.php`: `participa()`, la fila de `suceso_participantes` que se escribía a mano 18 veces.
+- ♻️ `tests/Support/ConCarpetaTemporal.php`: la carpeta de trabajo que cuatro clases creaban y borraban cada una.
+- ♻️ `TestDatabases::enArchivo()`: la base SQLite migrada y con datos de ejemplo que armaban por separado `ConPeticiones`, `PruebaDeSitio` y `ServidorDePrueba`.
+
+## 🕯️ Quien murió hace menos de 50 años no se muestra
+
+- 🕯️ `Privacidad::sqlReciente()` es una causa más de ocultamiento: vale en la ficha, las búsquedas, los árboles, el GEDCOM y el sitemap. Sale como «Persona privada».
+- ⚠️ La marca «Falleció» ya no basta para mostrar a alguien nacido hace menos de 110 años: hace falta una defunción con fecha.
+- 🌱 En los datos de ejemplo, la muerte de Antonio pasa de 1977 a 1971, para que las pruebas no cambien de resultado en enero de 2027.

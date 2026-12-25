@@ -23,9 +23,7 @@ Y en paises_pos.csv, que dependen de esos niveles:
 ud-stats contiene el stats.xml de cada treebank, con el nombre del treebank
 (UD_Spanish-AnCora.xml). Solo biblioteca estándar.
 """
-import argparse
-
-from listado.comun import escribir_dicts, leer_csv
+from listado.comun import escribir_dicts, leer_argumentos, leer_csv
 from listado.lenguas.medicion import medir_lenguas, poner_ip
 from listado.lenguas.recursos import CRAWL, leer_codigos_ud, paginas_web, palabras_masakhapos, palabras_ud
 from listado.niveles import reparto_por_nivel
@@ -38,11 +36,7 @@ def escribir(ruta, columnas, filas):
 
 
 def main(argv=None, rutas=RUTAS):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    for nombre in ("ud-stats", "ud-codigos", "masakhapos", "common-crawl"):
-        ap.add_argument(f"--{nombre}", required=True)
-    args = ap.parse_args(argv)
-
+    args = leer_argumentos(__doc__, ["ud-stats", "ud-codigos", "masakhapos", "common-crawl"], argv)
     ud = palabras_ud(args.ud_stats, leer_codigos_ud(args.ud_codigos))
     masakha = palabras_masakhapos(args.masakhapos)
     web = paginas_web(args.common_crawl)

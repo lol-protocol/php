@@ -21,6 +21,9 @@ ProtectSystem=full
 ProtectKernelTunables=true
 ProtectKernelModules=true
 ProtectControlGroups=true
+# Tope de memoria (APP_MEMORY_MAX; por omision el 75 % de la RAM): si la app lo pasa, el kernel mata un
+# worker de ESTA app (gunicorn lo reemplaza) en vez de dejar sin memoria al resto del VPS.
+MemoryMax=@@MEMORY_MAX@@
 StartLimitInterval=60
 StartLimitBurst=3
 

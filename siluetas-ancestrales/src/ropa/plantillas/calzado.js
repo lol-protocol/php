@@ -4,7 +4,7 @@ import { suavizar, tubo } from '../../nucleo/trazos.js';
 import { lerp, radianes } from '../../nucleo/numeros.js';
 import { oscurecer } from '../../nucleo/color.js';
 import { piernaLado, lineaEnY } from '../../figura/cuerpo/cuerpo.js';
-import { franja, linea, parte, sombraDe } from './formas.js';
+import { arco, cinta, franja, linea, parte, pieza, recta, sombraDe } from './formas.js';
 
 function calzadoChancletas({ H, k, x, aw, suelaY, zap }, partes, detalles) {
   partes.push(parte(suavizar(zap(suelaY - H * 0.012), true), k.principal, k, { plano: true, volumen: false }));
@@ -13,18 +13,18 @@ function calzadoChancletas({ H, k, x, aw, suelaY, zap }, partes, detalles) {
 
 function calzadoSandalias({ H, k, tipo, x, aw, yT, suelaY, zap, PL }, partes, detalles) {
   partes.push(parte(suavizar(zap(suelaY - H * 0.012), true), k.principal, k, { plano: true, volumen: false }));
-  for (let i = 0; i < 3; i++) detalles.push(linea(`M${x - aw * 0.95} ${suelaY - H * (0.014 + i * 0.011)}L${x + aw * 0.95} ${suelaY - H * (0.014 + i * 0.011) - 2}`, k.secundario ?? k.principal, 2, 1));
-  if (tipo === 'sandalia-romana') for (let i = 0; i < 6; i++) detalles.push(linea(`M${x - PL.anchos[4] * 1.1} ${yT - i * H * 0.018}L${x + PL.anchos[4] * 1.1} ${yT - i * H * 0.018 - 6}`, k.secundario ?? k.principal, 1.8, 0.95));
+  for (let i = 0; i < 3; i++) detalles.push(linea(recta(x, aw * 0.95, suelaY - H * (0.014 + i * 0.011), -2), k.secundario ?? k.principal, 2, 1));
+  if (tipo === 'sandalia-romana') for (let i = 0; i < 6; i++) detalles.push(linea(recta(x, PL.anchos[4] * 1.1, yT - i * H * 0.018, -6), k.secundario ?? k.principal, 1.8, 0.95));
 }
 
 function calzadoCerrado({ H, y, k, p, tipo, x, aw, yT, suelaY, zap }, partes, detalles) {
   const pts = zap(tipo === 'zapatillas' ? y.tobillo + H * 0.01 : tipo === 'tacones' ? yT + H * 0.022 : yT - H * 0.004);
   partes.push(parte(suavizar(pts, true), k.principal, k));
-  detalles.push(linea(`M${x - aw * 1.25} ${suelaY - 2}L${x + aw * 1.25} ${suelaY - 2}`, k.ribete ?? oscurecer(k.principal, 0.5), 2.4, 0.55, { cap: 'butt', suave: true }));
-  if (tipo === 'oxford') for (let i = 0; i < 3; i++) detalles.push(linea(`M${x - aw * 0.38} ${suelaY - H * (0.026 + i * 0.01)}L${x + aw * 0.38} ${suelaY - H * (0.026 + i * 0.01)}`, k.detalle ?? sombraDe(k.principal), 1.4, 0.8));
-  if (tipo === 'tacones') detalles.push(linea(`M${x - aw * 0.5} ${suelaY - H * 0.005}L${x + aw * 0.5} ${suelaY - H * 0.005}`, k.ribete ?? oscurecer(k.principal, 0.3), 3, 0.9, { cap: 'butt' }));
-  if (tipo === 'zapatos') detalles.push(linea(`M${x - aw * 0.5} ${suelaY - H * 0.026}Q${x} ${suelaY - H * 0.034} ${x + aw * 0.5} ${suelaY - H * 0.026}`, sombraDe(k.principal), 1.3, 0.7));
-  if (p.hebilla) detalles.push({ d: franja(x, 4, suelaY - H * 0.03, 4, suelaY - H * 0.018), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4), sw: 0.9 });
+  detalles.push(linea(recta(x, aw * 1.25, suelaY - 2), k.ribete ?? oscurecer(k.principal, 0.5), 2.4, 0.55, { cap: 'butt', suave: true }));
+  if (tipo === 'oxford') for (let i = 0; i < 3; i++) detalles.push(linea(recta(x, aw * 0.38, suelaY - H * (0.026 + i * 0.01)), k.detalle ?? sombraDe(k.principal), 1.4, 0.8));
+  if (tipo === 'tacones') detalles.push(linea(recta(x, aw * 0.5, suelaY - H * 0.005), k.ribete ?? oscurecer(k.principal, 0.3), 3, 0.9, { cap: 'butt' }));
+  if (tipo === 'zapatos') detalles.push(linea(arco(x, aw * 0.5, suelaY - H * 0.026, suelaY - H * 0.034), sombraDe(k.principal), 1.3, 0.7));
+  if (p.hebilla) detalles.push(pieza(franja(x, 4, suelaY - H * 0.03, 4, suelaY - H * 0.018), k.detalle, 0.9));
 }
 
 function calzadoBotas({ H, y, k, tipo, x, zap, PL }, partes, detalles) {
@@ -39,8 +39,8 @@ function calzadoBotas({ H, y, k, tipo, x, zap, PL }, partes, detalles) {
   }
   partes.push(parte(suavizar(tubo(linePts, ws, 'plana')), k.principal, k));
   partes.push(parte(suavizar(zap(y.tobillo - H * 0.02), true), k.principal, k));
-  detalles.push(linea(`M${x - ws[0] * 0.95} ${yTop + 2}L${x + ws[0] * 0.95} ${yTop + 2}`, k.ribete ?? k.secundario ?? oscurecer(k.principal, 0.4), 3.5, 1, { cap: 'butt' }));
-  if (tipo === 'polainas') for (let i = 1; i < 5; i++) detalles.push(linea(`M${x - ws[i] * 0.95} ${lerp(yTop, y.tobillo, i / 5)}L${x + ws[i] * 0.95} ${lerp(yTop, y.tobillo, i / 5) + 3}`, k.secundario ?? sombraDe(k.principal), 1.6, 0.8));
+  detalles.push(cinta(recta(x, ws[0] * 0.95, yTop + 2), k.ribete ?? k.secundario ?? oscurecer(k.principal, 0.4), 3.5));
+  if (tipo === 'polainas') for (let i = 1; i < 5; i++) detalles.push(linea(recta(x, ws[i] * 0.95, lerp(yTop, y.tobillo, i / 5), 3), k.secundario ?? sombraDe(k.principal), 1.6, 0.8));
 }
 
 const CALZADOS = {

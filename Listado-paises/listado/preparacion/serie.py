@@ -1,5 +1,5 @@
 """Series largas de población: poblamiento, América, retroproyección y empalme."""
-from listado.comun import (ANIO_POBLACION, filas_csv)
+from listado.comun import ANIO_POBLACION, filas_csv
 from listado.poblacion.nacimientos import poblacion_en
 from listado.preparacion.constantes import ANIO_CONTACTO, DENEVAN, EMPALME_MAXIMO, POBLACION_POBLAMIENTO, REGION_HYDE, SUDAMERICA
 
@@ -36,6 +36,18 @@ def empieza_poblado(historica):
     return -10000 < anio0 < 1800 and pob0 < POBLACION_POBLAMIENTO
 
 
+def al_territorio_actual(puntos, desde):
+    """Los puntos anteriores a `desde`, que cuentan un territorio mayor, llevados al actual: por la razón entre
+    la población de `desde` y la del punto anterior. Supone que ese reparto fue constante hacia atrás."""
+    antes = [p for a, p in puntos if a < desde]
+    if not antes:
+        return puntos
+    if desde not in dict(puntos):
+        raise SystemExit(f"La serie no tiene {desde}: no se puede llevar lo anterior al territorio actual")
+    factor = dict(puntos)[desde] / antes[-1]
+    return [(a, p * factor if a < desde else p) for a, p in puntos]
+
+
 def ajustar_america(series):
     """Escala los puntos de América hasta ANIO_CONTACTO para que cada región sume lo de DENEVAN.
 
@@ -67,7 +79,7 @@ def retroproyectar(conocidos, region):
 def extender(conocidos, region, hasta=ANIO_POBLACION):
     """Puntos posteriores al último año conocido, hasta `hasta`: región x cuota del país en ese año.
 
-    Así una serie que termina antes (Jersey en 2008, Reunión en 2013) sigue la evolución de su
+    Así una serie que termina antes (Guernsey, Jersey y Reunión, en 2023) sigue la evolución de su
     región en vez de quedar congelada en su último valor.
     """
     anio1, pob1 = conocidos[-1]
@@ -75,7 +87,9 @@ def extender(conocidos, region, hasta=ANIO_POBLACION):
 
 
 def empalmar(viejos, conocidos):
-    """Puntos de viejos anteriores al primer año conocido, escalados para coincidir en ese año.
+    """@deprecated desde diciembre de 2026: solo la usa Clio-Infra, que ya no se baja (ver FUENTES_RETIRADAS).
+
+    Puntos de viejos anteriores al primer año conocido, escalados para coincidir en ese año.
 
     El factor es población conocida / la de viejos interpolada en ese año. Si no está entre
     1 / EMPALME_MAXIMO y EMPALME_MAXIMO, las dos fuentes no cuentan lo mismo: devuelve [].

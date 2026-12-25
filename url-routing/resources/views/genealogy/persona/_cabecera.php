@@ -27,7 +27,7 @@ if ($activa === 0 && !$persona['oculta']) {
 <?php endif; ?>
 </p>
 <?php if ($persona['oculta']): ?>
-<p class="aviso">La información de las personas que podrían estar vivas, o que solo figuran en colecciones privadas, no se muestra.</p>
+<p class="aviso">La información de las personas que podrían estar vivas, que murieron hace pocos años o que solo figuran en colecciones privadas, no se muestra.</p>
 <?php endif; ?>
 <?php if (!es_propietario()) { unset($secciones[5]); } ?>
 <?= secciones('Secciones de la persona', [0 => 'Ficha'] + $secciones, $activa, secciones_de('persona', $persona['id'])) ?>

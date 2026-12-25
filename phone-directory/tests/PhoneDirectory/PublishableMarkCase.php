@@ -17,10 +17,7 @@ abstract class PublishableMarkCase extends TestCase
     /** @return array{JuridicalEntityPDODatabase, JuridicalEntityPDODatabase, int} [visitor, owner, the id of Farmacia Rosa] */
     protected function loaded(string $dsn, ?string $user, ?string $password): array
     {
-        self::emptyDatabase($dsn, $user, $password);
-
-        $owner = new JuridicalEntityPDODatabase($dsn, $user, $password, Privacy::forOwner());
-        $owner->createTable();
+        $owner = self::freshBusinessDatabase($dsn, $user, $password, Privacy::forOwner());
         $owner->insert(new JuridicalEntity(businessName: 'Panadería Juan Pérez', street: 'Calle Luna 1', countryCode: 'ES', sourceDirectoryId: self::RECENT));
         $id = $owner->insert(new JuridicalEntity(
             businessName: 'Farmacia Rosa',

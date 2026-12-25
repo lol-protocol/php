@@ -9,32 +9,13 @@ use PHPUnit\Framework\TestCase;
 /** Base de las pruebas con imágenes: carpeta temporal propia y ayudantes para crear archivos. */
 abstract class ImageTestCase extends TestCase
 {
+    use CarpetaTemporal;
+
     protected string $dir;
 
     protected function setUp(): void
     {
-        $this->dir = sys_get_temp_dir() . '/marcalibros-test-' . bin2hex(random_bytes(6));
-        mkdir($this->dir, 0755, true);
-    }
-
-    protected function tearDown(): void
-    {
-        $this->removeDirectory($this->dir);
-    }
-
-    private function removeDirectory(string $dir): void
-    {
-        if (!is_dir($dir)) {
-            return;
-        }
-        foreach (scandir($dir) ?: [] as $item) {
-            if ($item === '.' || $item === '..') {
-                continue;
-            }
-            $path = "$dir/$item";
-            is_dir($path) ? $this->removeDirectory($path) : unlink($path);
-        }
-        rmdir($dir);
+        $this->dir = $this->carpetaTemporal('test');
     }
 
     /** Imagen de un solo color. */
@@ -125,6 +106,13 @@ abstract class ImageTestCase extends TestCase
         foreach ($expected as $i => $channel) {
             $this->assertEqualsWithDelta($channel, $actual[$i], $tolerance, "Canal $i: se esperaba #$hex, salió " . implode(',', $actual));
         }
+    }
+
+    /** @param array<array-key, mixed>|false $info lo que devuelve getimagesize() */
+    protected function assertJpegSize(int $width, int $height, array|false $info): void
+    {
+        self::assertNotFalse($info);
+        $this->assertSame([$width, $height, IMAGETYPE_JPEG], [$info[0], $info[1], $info[2]]);
     }
 
     /** Comprueba que la función lance BookmarkRejectedException con ese motivo. */

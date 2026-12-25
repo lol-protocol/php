@@ -18,6 +18,8 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
     use ColumnBackfill;
     /** @use SearchCriteria<TEntity> */
     use SearchCriteria;
+    /** @use SharedFinders<TEntity> */
+    use SharedFinders;
     /** @use RowQueries<TEntity> */
     use RowQueries;
     use BatchInserts;
@@ -50,9 +52,6 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
      * @return list<TEntity>
      */
     abstract protected function queryShown(string $where, array $params, string $orderBy, ?int $limit = null, int $offset = 0): array;
-
-    /** @return list<TEntity> */
-    abstract public function getAll(?int $limit = null, int $offset = 0): array;
 
     /**
      * How many entries this reader can see: everything stored for the owner, only what may be shown for a

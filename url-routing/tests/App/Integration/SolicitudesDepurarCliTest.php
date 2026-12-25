@@ -51,6 +51,20 @@ final class SolicitudesDepurarCliTest extends PruebaDeSolicitudesCli
         $this->assertSame([0, '', ''], $this->correr('--depurar'), 'nothing left to erase: nothing said');
     }
 
+    public function testDepurarAlsoErasesTheEmailsOfTheExclusionsDecidedLongAgoAndPrintsOnlyACount(): void
+    {
+        $exclusiones = new \App\Repositories\Genealogy\ExclusionRepository($this->db);
+        $exclusiones->solicitar('s-vieja', 6128479601, 'persona', 'seguridad', 'formulario', time() - 800 * 86400, 'vieja@example.com');
+        $exclusiones->rechazar('s-vieja', 'no_corresponde', 'revisor', time() - 500 * 86400);
+        $exclusiones->solicitar('s-espera', 6128479601, 'persona', 'seguridad', 'formulario', time() - 800 * 86400, 'espera@example.com');
+
+        $this->assertSame([0, "Se borró el correo de 1 solicitud de exclusión decidida hace más de 12 meses.\n", ''], $this->correr('--depurar'));
+        $this->assertNull($exclusiones->contactoDe('s-vieja'));
+        $this->assertSame('rechazada', $exclusiones->find('s-vieja')['estado'], 'the request stays');
+        $this->assertSame('espera@example.com', $exclusiones->contactoDe('s-espera'), 'one that waits is never erased');
+        $this->assertSame([0, '', ''], $this->correr('--depurar'));
+    }
+
     public function testSoloNuevasIsSilentWhenNothingArrivedAndAnnouncesEachOnceWithoutWhoAsked(): void
     {
         $this->assertSame([0, '', ''], $this->correr('--solo-nuevas'), 'cron mails whatever is printed');
@@ -70,6 +84,24 @@ final class SolicitudesDepurarCliTest extends PruebaDeSolicitudesCli
         $tercera = $this->correr('--solo-nuevas')[1];
         $this->assertStringContainsString("n.º {$otra}", $tercera);
         $this->assertStringNotContainsString("n.º {$n}", $tercera, 'only the one that arrived since');
+    }
+
+    public function testTheExclusionsAreCountedOnceAndNeverSayWhose(): void
+    {
+        $exclusiones = new \App\Repositories\Genealogy\ExclusionRepository($this->db);
+        $exclusiones->solicitar('s-1', 6128479601, 'persona', 'seguridad', 'formulario', strtotime('2026-05-04 12:00:00 UTC'), 'secreto@example.com', true);
+        $exclusiones->solicitar('s-2', 6128479602, 'persona', 'otro', 'formulario');
+        $atencion = "ATENCIÓN: 1 pide un bloqueo temporal, que se responde en dos días hábiles.\nSe atienden en el panel /x/.\n";
+
+        $this->assertSame([0, "Llegaron 2 solicitudes de exclusión.\n{$atencion}", ''], $this->correr('--solo-nuevas'));
+        $this->assertSame([0, '', ''], $this->correr('--solo-nuevas'), 'each one is announced once');
+        $this->assertSame([0, "2 solicitudes de exclusión esperan decisión; la más antigua, desde el 2026-05-04.\n{$atencion}", ''], $this->correr());
+
+        $exclusiones->bloquear('s-1', 'Cédula vista.', 'revisor');
+        $this->assertStringNotContainsString('ATENCIÓN', $this->correr()[1], 'the block was answered');
+        $exclusiones->rechazar('s-1', 'no_corresponde', 'revisor');
+        $exclusiones->rechazar('s-2', 'no_corresponde', 'revisor');
+        $this->assertSame([0, '', ''], $this->correr());
     }
 
     public function testSoloNuevasChangesNothingElseAndGoesAlone(): void

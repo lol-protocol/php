@@ -1,8 +1,8 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 00-CONTEXTO_IA.md	Contexto para otra IA: stack, arquitectura, decisiones, comandos y reglas del repo.	44	36	Markdown			no	no	🤖	n/a	📄🔣
 00-LEEME.md	Léeme corto con emojis: qué necesitas, los pasos para comprobar y regenerar, y qué falta (el despliegue a un VPS).	39	32	Markdown			no	no	🔭🌙🧰🐍🐘🌐️✅🧪📖🖼✏📚🤖📝🗂🖥🪟🔎🚀👀🚧📦	n/a	📄🔣
-01-CAMBIOS.md	Qué cambió en el pulido: el hallazgo C1, los opcionales aplicados y lo que no se pudo verificar.	28	23	Markdown			no	no	🧾✅🧪🚧	n/a	📄🔣
-02-PENDIENTES.md	Lo que queda por hacer, con prioridad: contrastes sin fuente, verificaciones y faltantes.	21	16	Markdown			no	no	📝🔴🌙🌳🗣️🟡🗂🧪🐧🏷📌⚪🖥🧹🌿	n/a	📄🔣
+01-CAMBIOS.md	Qué cambió en el pulido: el hallazgo C1, los opcionales aplicados y lo que no se pudo verificar.	34	28	Markdown			no	no	🧾✅🧪🚧	n/a	📄🔣
+02-PENDIENTES.md	Lo que queda por hacer, con prioridad: contrastes sin fuente, verificaciones y faltantes.	22	17	Markdown			no	no	📝🔴🌙🌳🗣️🟡🗂🛡🧪🐧🏷📌⚪🖥🧹🌿	n/a	📄🔣
 CHANGELOG.md	Historial de cambios de los datos; su primera entrada coincide con la versión de signos.json.	98	70	Markdown			no	no		n/a	📄
 README.md	Instalación, uso, esquemas de los datos y decisiones del proyecto.	390	286	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
 constelaciones-sin-fondo/acuario.svg	Las mismas ilustraciones, transparentes y en currentColor.	31	31	SVG			no	no		n/a	📄
@@ -73,11 +73,11 @@ generar_galeria.py	Arma galeria.html con los datos de cada idioma.	33	27	Python	
 generar_galeria_plantilla.py	La plantilla HTML de la galería, con su CSS y su JavaScript.	108	100	Python		65	sí	no	♈	no	💬🔣
 generar_rutas.py	Las rutas del proyecto: datos, salidas y changelog.	30	11	Python		65	sí	no		no	💬📏
 generar_svg.py	Dibuja la figura y las estrellas de cada signo (los animales chinos también) como SVG, con y sin fondo.	134	109	Python		55	sí	no		no	💬📏
-generar_validar.py	Validación general de signos.json y de las figuras.	117	103	Python		55	sí	no		no	💬📏
-generar_validar_arboles.py	Validación de los árboles: meses, tramos, nakshatras y rasgos.	106	93	Python		75	sí	no		no	💬
+generar_validar.py	Validación general de signos.json y de las figuras.	139	120	Python		55	sí	no		no	💬📏
+generar_validar_arboles.py	Validación de los árboles: meses, tramos, nakshatras y rasgos.	127	112	Python		40	no	no		no	📏
 generar_validar_base.py	Validaciones comunes: traducciones, glosarios, fechas y palabras repetidas.	103	83	Python		75	sí	no		no	💬
 generar_validar_espiritus.py	Validación de los 72, la numerología y el Año Nuevo lunar.	97	87	Python		75	sí	no		no	💬
-generar_vectores.py	Arma datos/vectores.json: las respuestas que comparten Python y PHP.	154	138	Python		55	sí	no		no	💬📏
+generar_vectores.py	Arma datos/vectores.json: las respuestas que comparten Python y PHP.	182	152	Python		55	sí	no		no	💬📏
 generar_vectores_casos.py	Las entradas fijas de los vectores: fechas, instantes, nombres y casos de error.	100	74	Python		75	sí	no		no	💬
 php/pruebas/ejecutar.php	Pruebas del port a PHP contra los vectores, los ejemplos del README y los casos de error.	314	244	PHP		80	sí	no		es prueba	💬🧪📏
 php/src/Nucleo/Arboles.php	Los árboles: el calendario celta, el horóscopo de los árboles y los de los 27 nakshatras. Los dos primeros no son antiguos (ver el README). Uso interno: la API 	73	52	PHP		75	sí	no		no	💬

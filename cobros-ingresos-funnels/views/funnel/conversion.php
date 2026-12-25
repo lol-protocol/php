@@ -44,11 +44,7 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
 <div class="grid grid-kpis">
     <?= tarjeta_kpi('Visitantes (período)', $resumen['visitantes']) ?>
     <?= tarjeta_kpi('Clientes nuevos', $resumen['clientes']) ?>
-    <div class="panel stat-tile">
-        <span class="label">Conversión global</span>
-        <span class="value"><?= porcentaje($tasaGlobal) ?></span>
-        <span class="delta">Visitante &rarr; cliente</span>
-    </div>
+    <?= tarjeta_kpi('Conversión global', porcentaje($tasaGlobal), 'Visitante → cliente') ?>
     <?= tarjeta_kpi('Tiempo promedio de conversión (período)', number_format($tiempoPromedioConversion, 1) . ' días') ?>
 </div>
 
@@ -110,9 +106,7 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
                         <td class="num"><?= porcentaje($tasa) ?></td>
                     </tr>
                 <?php endforeach; ?>
-                <?php if (!$porCanal): ?>
-                    <tr><td colspan="6">Sin datos para este período.</td></tr>
-                <?php endif; ?>
+                <?= fila_vacia($porCanal, 6, 'Sin datos para este período.') ?>
                 </tbody>
             </table>
         </div>

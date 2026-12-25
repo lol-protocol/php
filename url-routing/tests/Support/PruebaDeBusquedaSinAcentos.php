@@ -6,13 +6,14 @@ namespace Tests\Support;
 
 use App\Repositories\Repository;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\TestDatabases;
 
 /**
  * Lo común de las pruebas de BusquedaSinAcentos: las constantes y los ayudantes que comparten.
  */
 abstract class PruebaDeBusquedaSinAcentos extends TestCase
 {
+    use EnCadaMotor;
+
     /** Stored surnames, by id (grupos.id is six digits). */
     protected const APELLIDOS = [
         100001 => 'Åberg',
@@ -36,11 +37,6 @@ abstract class PruebaDeBusquedaSinAcentos extends TestCase
         100019 => 'Žilinskįs',
         100020 => 'Ġużeppi',
     ];
-
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
 
     /** @return array<string, array{string, list<int>}> what is typed => the ids it must find */
     public static function busquedas(): array

@@ -7,15 +7,8 @@ namespace ParsingFbInMas;
 /** Perfil colaborativo de WikiTree. Lee los microdatos de schema.org: ver «Fuentes de personas fallecidas» en el README. */
 final class WikiTree extends Analizador
 {
-    public function red(): string
-    {
-        return 'wikitree';
-    }
-
-    public function dominios(): array
-    {
-        return ['wikitree.com'];
-    }
+    public const string RED = 'wikitree';
+    public const array DOMINIOS = ['wikitree.com'];
 
     protected function extraer(array $d, ?string $url): array
     {

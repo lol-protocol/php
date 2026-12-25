@@ -23,14 +23,10 @@ use App\Support\Seguridad\AccessPolicy;
  * A persona with no birth date and no death date is NOT presumed alive: nothing says so, and hiding every undated
  * ancestor would hollow out the catalog (mark the rare living one with personas.viva instead).
  *
- * A persona is excluded when she has an exclusion in estado 'activa' (see Ocultas::sqlExcluida()): it hides her
- * like the other causes, with the same mask.
+ * A persona who died less than ANIOS_DEFUNCION years ago is hidden too, for her family's sake: see Causas::sqlReciente(),
+ * which also says what counts as recent when it is not known when she died.
  *
- * A persona is private when she is in at least one colección and in none that is public (colecciones.publica):
- * a private tree hides its collection, and this hides the people only it holds, or anyone with a persona's id
- * could read what it was meant to keep. A persona in no colección at all is not private.
- *
- * Only the owner (see AccessPolicy) sees everything; what anyone else sees is described in Privacidad\Vistas.
+ * Only the owner (see AccessPolicy) sees everything; what anyone else sees, and who counts as private, is in Privacidad\Vistas.
  */
 final class Privacidad
 {
@@ -43,10 +39,13 @@ final class Privacidad
     /** A persona born less than this many years ago, with no death recorded, is presumed alive. */
     public const ANIOS_VIVA = 110;
 
+    /** A persona who died less than this many years ago is not shown. The law sets no number: it was decided on 24 December 2026. */
+    public const ANIOS_DEFUNCION = 50;
+
     /** What a living persona's name reads as. */
     public const NOMBRE_OCULTO = 'Persona viva';
 
-    /** What the name of a persona who is only in private collections reads as. */
+    /** What the name of any other hidden persona reads as: only in private collections, died recently, withdrawn or excluded. */
     public const NOMBRE_PRIVADO = 'Persona privada';
 
     /** The role of the persona an event is about: the one who is born or who dies, not a parent, a witness or a declarant. */
@@ -55,6 +54,7 @@ final class Privacidad
     private function __construct(
         private readonly bool $ocultaVivas,
         private readonly string $umbral,
+        private readonly string $umbralDefuncion,
         private readonly bool $porFila = false,
     ) {
     }
@@ -63,14 +63,14 @@ final class Privacidad
     public static function publica(?\DateTimeImmutable $hoy = null): self
     {
         $hoy ??= new \DateTimeImmutable('today');
-
-        return new self(true, $hoy->modify('-' . self::ANIOS_VIVA . ' years')->format('Y-m-d'));
+        $hace = static fn(int $anios): string => $hoy->modify("-{$anios} years")->format('Y-m-d');
+        return new self(true, $hace(self::ANIOS_VIVA), $hace(self::ANIOS_DEFUNCION));
     }
 
     /** What the owner sees: everything. */
     public static function propietario(): self
     {
-        return new self(false, '');
+        return new self(false, '', '');
     }
 
     public static function paraSolicitud(): self
@@ -84,7 +84,7 @@ final class Privacidad
      */
     public function porFila(): self
     {
-        return new self($this->ocultaVivas, $this->umbral, true);
+        return new self($this->ocultaVivas, $this->umbral, $this->umbralDefuncion, true);
     }
 
     public function ocultaVivas(): bool

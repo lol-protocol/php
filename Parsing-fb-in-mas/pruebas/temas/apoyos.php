@@ -43,7 +43,7 @@ return [
     'ninguna variable lleva pegada una letra no ASCII' => static function (): void {
         // Una comilla angular pegada a una variable en un texto con comillas dobles hace que PHP la lea como parte del nombre (pasó cuatro veces)
         $conVariableMal = [];
-        foreach (glob(__DIR__ . '/../../{src,bin,pruebas,pruebas/ayudas,pruebas/temas}/*.php', GLOB_BRACE) ?: [] as $archivoRevisado) {
+        foreach (glob(__DIR__ . '/../../{src,src/Analizador,bin,pruebas,pruebas/ayudas,pruebas/temas}/*.php', GLOB_BRACE) ?: [] as $archivoRevisado) {
             if (preg_match('/\$[A-Za-z_]\w*[\x80-\xFF]/', (string) file_get_contents($archivoRevisado)) === 1) {
                 $conVariableMal[] = basename($archivoRevisado);
             }

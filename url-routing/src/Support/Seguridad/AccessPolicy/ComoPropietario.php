@@ -13,22 +13,6 @@ use App\Support\Nucleo\Config;
  */
 trait ComoPropietario
 {
-    /** What the session stores to remember the owner; derived from the token, so rotating it ends every session. */
-    public static function marcaDeSesion(string $token): string
-    {
-        return Recuerdo::marca($token);
-    }
-
-    /**
-     * Pure check of a session's contents, for the same reason as autoriza().
-     *
-     * @param array<string, mixed> $sesion
-     */
-    public static function sesionValida(array $sesion, ?string $token, int $ahora): bool
-    {
-        return Recuerdo::valido($sesion, $token, $ahora);
-    }
-
     private static function token(): ?string
     {
         $token = Config::get('OWNER_TOKEN');

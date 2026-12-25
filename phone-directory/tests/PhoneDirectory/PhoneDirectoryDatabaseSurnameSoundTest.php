@@ -3,13 +3,12 @@
 namespace Tests\PhoneDirectory;
 
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
-use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
-use PhoneDirectory\Privacy;
 
 /** Search by the sound of the surname, and the keys it relies on. */
 class PhoneDirectoryDatabaseSurnameSoundTest extends PhoneDirectoryDatabaseCase
 {
     use TestDatabases;
+    use TemporaryFiles;
 
     private function surnames(array $entries): array
     {
@@ -54,18 +53,13 @@ class PhoneDirectoryDatabaseSurnameSoundTest extends PhoneDirectoryDatabaseCase
 
     public function testSurnameKeysAreBackfilledForExistingRows(): void
     {
-        $file = tempnam(sys_get_temp_dir(), 'phonedir_');
-        try {
-            self::createLegacyDatabase($file, 'John Smyth');
+        $file = $this->temporaryFile();
+        self::createLegacyDatabase($file, 'John Smyth');
 
-            $database = new PhoneDirectoryPDODatabase("sqlite:{$file}", privacy: Privacy::forOwner());
-            $database->createTable();
+        $database = self::peopleDatabase("sqlite:{$file}");
 
-            $this->assertEquals(['Smyth, John'], $this->surnames($database->findBySurnameSound('Smith')));
-            $database->disconnect();
-        } finally {
-            unlink($file);
-        }
+        $this->assertEquals(['Smyth, John'], $this->surnames($database->findBySurnameSound('Smith')));
+        $database->disconnect();
     }
 
     public function testUpdateRecomputesSurnameKeys(): void

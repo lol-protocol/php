@@ -5,12 +5,23 @@ namespace Tests\PhoneDirectory;
 use PhoneDirectory\Entity\JuridicalEntity;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
 
-/** Connecting, inserting and reading entities. */
+/** What each entity keeps when it is inserted, read and updated; the rest is CommonDatabaseTests. */
 class JuridicalEntityDatabaseCrudTest extends JuridicalEntityDatabaseCase
 {
-    public function testDatabaseConnection(): void
+    use CommonDatabaseTests;
+
+    protected static function threeEntities(): array
     {
-        $this->assertTrue($this->database->isConnected());
+        return [
+            new JuridicalEntity(businessName: 'Alpha Corp', street: '1 A St'),
+            new JuridicalEntity(businessName: 'Beta Corp', street: '2 B St'),
+            new JuridicalEntity(businessName: 'Gamma Corp', street: '3 C St'),
+        ];
+    }
+
+    protected static function foreignEntity(): object
+    {
+        return new PhoneDirectoryEntry('SMITH, John', 'US', '2 B St');
     }
 
     public function testInsertEntity(): void
@@ -45,46 +56,23 @@ class JuridicalEntityDatabaseCrudTest extends JuridicalEntityDatabaseCase
         $this->assertEquals('456 Oak Avenue', $found->getStreet());
     }
 
-    public function testFindByIdReturnsNullWhenMissing(): void
+    public function testUpdateEntity(): void
     {
-        $this->assertNull($this->database->findById(999));
-    }
+        $entity = new JuridicalEntity(businessName: 'Old Name', street: '1 A St');
+        $id = $this->database->insert($entity);
 
-    public function testGetAll(): void
-    {
-        $this->database->insert(new JuridicalEntity(businessName: 'Alpha Corp', street: '1 A St'));
-        $this->database->insert(new JuridicalEntity(businessName: 'Beta Corp', street: '2 B St'));
-        $this->database->insert(new JuridicalEntity(businessName: 'Gamma Corp', street: '3 C St'));
+        $updated = new JuridicalEntity(
+            businessName: 'New Name',
+            street: '1 A St, Unit B',
+            phoneNumber: '555-999-0000',
+            id: $id
+        );
 
-        $this->assertCount(3, $this->database->getAll());
-    }
+        $result = $this->database->update($updated);
 
-    public function testInsertBatch(): void
-    {
-        $entities = [
-            new JuridicalEntity(businessName: 'Alpha Corp', street: '1 A St'),
-            new JuridicalEntity(businessName: 'Beta Corp', street: '2 B St'),
-            new JuridicalEntity(businessName: 'Gamma Corp', street: '3 C St'),
-        ];
-
-        $count = $this->database->insertBatch($entities);
-
-        $this->assertEquals(3, $count);
-        $this->assertEquals(3, $this->database->count());
-    }
-
-    public function testInsertBatchCountReflectsOnlyMatchingEntityType(): void
-    {
-        // A mistakenly mixed-type array must not be counted as if every row were inserted.
-        $entities = [
-            new JuridicalEntity(businessName: 'Alpha Corp', street: '1 A St'),
-            new PhoneDirectoryEntry('SMITH, John', 'US', '2 B St'),
-            new JuridicalEntity(businessName: 'Gamma Corp', street: '3 C St'),
-        ];
-
-        $count = $this->database->insertBatch($entities);
-
-        $this->assertEquals(2, $count);
-        $this->assertEquals(2, $this->database->count());
+        $this->assertTrue($result);
+        $found = $this->database->findById($id);
+        $this->assertEquals('New Name', $found->getBusinessName());
+        $this->assertEquals('555-999-0000', $found->getPhoneNumber());
     }
 }

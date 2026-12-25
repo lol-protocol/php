@@ -2,8 +2,8 @@
 #
 # - Cada variante de un autor es una obra o tema suyo (`obras`): la variante N usa
 #   la obra N. Un autor sin `obras` aún no se genera (pendiente de rellenar).
-# - `animo` (catalog/animos.yaml) decide la paleta; `escena` (opcional) fija la composición.
-# - `motivo` sale de la biblioteca catalog/motivos.yaml (solo los `implementado: true`).
+# - `animo` (animos.yaml) decide la paleta; `escena` (opcional) fija la composición.
+# - `motivo` sale de la biblioteca motivos.yaml (solo los `implementado: true`).
 # - Gutenberg: `gutenberg.estado` es sin_verificar | verificado. Solo se marca
 #   `verificado` con id real, comprobado con generator/bin/verificar_gutenberg.py.
 # - Los 6 autores de Romanticismo tras Poe/Byron y las obras de todos salvo Bécquer son borrador (de memoria, sin verificar).
@@ -18,19 +18,6 @@ variante_jpg: 1
 movimientos:
 - id: romanticismo
   nombre: Romanticismo
-  paletas:
-  - atardecer
-  - amanecer
-  - noche
-  - niebla
-  - otono
-  - tormenta
-  - rosa
-  - esmeralda
-  - medianoche
-  - ceniza
-  - dorada
-  - tempestad
   autores:
   - id: becquer
     nombre: Gustavo Adolfo Bécquer
@@ -1430,17 +1417,6 @@ movimientos:
         estado: sin_verificar
 - id: gotico
   nombre: Gótico
-  paletas:
-  - cripta
-  - sangre
-  - lunafria
-  - noche
-  - medianoche
-  - tormenta
-  - tempestad
-  - niebla
-  - ceniza
-  - otono
   autores:
   - id: shelley-mary
     nombre: Mary Shelley
@@ -2840,17 +2816,6 @@ movimientos:
         estado: sin_verificar
 - id: realismo-magico
   nombre: Realismo mágico
-  paletas:
-  - tropico
-  - cobre
-  - polvo
-  - aguamarina
-  - esmeralda
-  - dorada
-  - rosa
-  - atardecer
-  - amanecer
-  - niebla
   nota: 'Autores bajo derechos de autor en su mayoría: previsiblemente sin texto en Gutenberg (estado
     no_disponible, a comprobar).'
   autores:
@@ -4210,15 +4175,6 @@ movimientos:
         estado: sin_verificar
 - id: realismo
   nombre: Realismo
-  paletas:
-  - hollin
-  - papel
-  - ceniza
-  - niebla
-  - otono
-  - polvo
-  - atardecer
-  - amanecer
   autores:
   - id: blest-gana
     nombre: Alberto Blest Gana
@@ -5563,15 +5519,6 @@ movimientos:
         estado: sin_verificar
 - id: naturalismo
   nombre: Naturalismo
-  paletas:
-  - barro
-  - sulfuro
-  - fango
-  - hollin
-  - polvo
-  - tempestad
-  - otono
-  - ceniza
   autores:
   - id: zola
     nombre: Émile Zola
@@ -6922,15 +6869,6 @@ movimientos:
         estado: sin_verificar
 - id: modernismo
   nombre: Modernismo
-  paletas:
-  - jade
-  - malva
-  - pavo
-  - aguamarina
-  - lunafria
-  - rosa
-  - dorada
-  - esmeralda
   autores:
   - id: dario
     nombre: Rubén Darío
@@ -8262,13 +8200,6 @@ movimientos:
         estado: sin_verificar
 - id: vanguardias
   nombre: Vanguardias
-  paletas:
-  - primarios
-  - rojonegro
-  - dada
-  - tropico
-  - noche
-  - tormenta
   autores:
   - id: huidobro
     nombre: Vicente Huidobro
@@ -9598,13 +9529,6 @@ movimientos:
         estado: sin_verificar
 - id: barroco
   nombre: Barroco
-  paletas:
-  - orooscuro
-  - carmesi
-  - azulreal
-  - cripta
-  - ceniza
-  - noche
   autores:
   - id: sor-juana
     nombre: Sor Juana Inés de la Cruz
@@ -10945,16 +10869,6 @@ movimientos:
         estado: sin_verificar
 - id: clasicismo
   nombre: Clasicismo
-  paletas:
-  - marmol
-  - terracota
-  - laurel
-  - egeo
-  - dorada
-  - atardecer
-  - amanecer
-  - tempestad
-  - sangre
   autores:
   - id: homero
     nombre: Homero
@@ -12317,14 +12231,6 @@ movimientos:
         estado: sin_verificar
 - id: simbolismo
   nombre: Simbolismo
-  paletas:
-  - mistico
-  - ambar
-  - opalo
-  - lunafria
-  - malva
-  - cripta
-  - tormenta
   autores:
   - id: baudelaire
     nombre: Charles Baudelaire
@@ -13666,13 +13572,6 @@ movimientos:
         estado: sin_verificar
 - id: renacimiento
   nombre: Renacimiento
-  paletas:
-  - toscana
-  - lapislazuli
-  - fresco
-  - amanecer
-  - dorada
-  - laurel
   autores:
   - id: petrarca
     nombre: Francesco Petrarca
@@ -14593,12 +14492,6 @@ movimientos:
         estado: sin_verificar
 - id: ilustracion
   nombre: Ilustración
-  paletas:
-  - razon
-  - peluca
-  - salon
-  - niebla
-  - rosa
   autores:
   - id: voltaire
     nombre: Voltaire
@@ -15501,12 +15394,6 @@ movimientos:
         estado: sin_verificar
 - id: expresionismo
   nombre: Expresionismo
-  paletas:
-  - grito
-  - bilis
-  - brasa
-  - sangre
-  - tormenta
   autores:
   - id: trakl
     nombre: Georg Trakl
@@ -16394,12 +16281,6 @@ movimientos:
         estado: sin_verificar
 - id: surrealismo
   nombre: Surrealismo
-  paletas:
-  - delirio
-  - vigilia
-  - metamorfosis
-  - tropico
-  - aguamarina
   autores:
   - id: aragon
     nombre: Louis Aragon
@@ -17291,13 +17172,6 @@ movimientos:
         estado: sin_verificar
 - id: oriente
   nombre: Literaturas de Oriente
-  paletas:
-  - sumi
-  - bermellon
-  - celadon
-  - indigo
-  - jade
-  - niebla
   autores:
   - id: basho
     nombre: Matsuo Bashō

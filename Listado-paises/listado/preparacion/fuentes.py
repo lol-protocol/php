@@ -13,7 +13,7 @@ class Fuentes:
     poblacion: dict
     regiones: dict
     maddison: dict
-    clio: dict
+    clio: dict  # retirada, como con_poblacion_gapminder: vacías si no se pasan (ver FUENTES_RETIRADAS)
     hyde: dict
     historica: dict
     tasas: dict
@@ -32,7 +32,7 @@ class Fuentes:
 
 def completar_poblacion(poblacion, claves, poblacion_bm, poblacion_gapminder):
     """Sin población de OWID, la del Banco Mundial hasta el mismo año. Sin esa, la de Gapminder hasta
-    ANIO_MAXIMO_GAPMINDER, que solo sirve para la serie larga (no tiene ANIO_POBLACION).
+    ANIO_MAXIMO_GAPMINDER, que solo sirve para la serie larga (no tiene ANIO_POBLACION) y está retirada.
     Devuelve (los que usan el Banco Mundial, los que usan Gapminder)."""
     con_bm, con_gapminder = [], []
     for clave in claves:
@@ -51,7 +51,7 @@ def leer_fuentes(args, claves_owid):
     maddison, clio, hyde = leer_series_por_nombre(args, nombre_a_codigo)
     poblacion_bm = leer_bm(args.poblacion_bm)
     con_bm, con_gapminder = completar_poblacion(poblacion, claves_owid, poblacion_bm,
-                                                leer_gapminder(args.poblacion_gapminder))
+                                                leer_gapminder(args.poblacion_gapminder) if args.poblacion_gapminder else {})
     # Serie histórica por país de Our World in Data (HYDE 2023, Gapminder y ONU), desde el
     # 10 000 a. C. en la mayoría. Es la base de la serie larga.
     historica = serie_por_clave(filas_csv(args.poblacion_owid), lambda f: f["code"], lambda f: f["year"],

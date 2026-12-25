@@ -35,6 +35,16 @@ final class TextoPlano
         foreach (Lineas::de($texto) as $linea) {
             $l = Lineas::recortar($linea);
 
+            $marca = self::marcaDeGutenberg($l);
+            if ($marca === 'END') {
+                break; // lo que sigue es la licencia
+            }
+            if ($marca === 'START') {
+                // Lo de antes es el encabezado: de él solo valen el título, el autor y el idioma, ya leídos.
+                [$pasajes, $capitulo, $parrafo, $vistos] = [[], '', [], []];
+                continue;
+            }
+
             if ($l === '') {
                 self::cerrarParrafo($parrafo, $pasajes, $capitulo);
             } elseif (($meta = self::metadato($l, $etiquetas)) !== null) {
@@ -56,15 +66,22 @@ final class TextoPlano
         return Libro::armar($titulo, $autor, $pasajes, $codigo);
     }
 
+    /** «START» o «END» si la línea es una de las que encierran el texto en un .txt de Project Gutenberg; null si no. */
+    private static function marcaDeGutenberg(string $linea): ?string
+    {
+        return preg_match('/^\*{3}\s*(START|END) OF (?:THE|THIS) PROJECT GUTENBERG EBOOK/i', $linea, $m) === 1 ? strtoupper($m[1]) : null;
+    }
+
     /**
      * Quita las marcas de Aozora Bunko, de donde salen casi todos los libros libres en japonés: la lectura de los ideogramas
      * («漢字《かんじ》», «｜山田《やまだ》») y las notas de composición («［＃７字下げ］»), que partirían las palabras. Solo si lo
      * que va entre 《》 es kana y sigue a un ideograma, o si ｜ marca dónde empieza: en chino 《》 encierra títulos.
+     * Los ideogramas van por rango: en las versiones nuevas de PCRE, \p{Han} incluye también signos como «《».
      */
     private static function sinFurigana(string $texto): string
     {
         return (string) preg_replace(
-            ['/［＃[^］\n]*］/u', '/｜([^《》｜\n]+)《[^》\n]+》/u', '/(?<=\p{Han})《[ぁ-ゟァ-ヿ]+》/u'],
+            ['/［＃[^］\n]*］/u', '/｜([^《》｜\n]+)《[^》\n]+》/u', '/(?<=[々〆ヶ\x{3400}-\x{9FFF}\x{F900}-\x{FAFF}\x{20000}-\x{3FFFF}])《[ぁ-ゟァ-ヿ]+》/u'],
             ['', '$1', ''],
             $texto,
         );

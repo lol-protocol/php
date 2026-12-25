@@ -2,10 +2,10 @@
 
 namespace Tests\Chat\Vocabulary;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /**
  * Las frases corrientes de tests/fixtures/safe-phrases.php no se marcan, en su idioma: cada falso positivo
@@ -14,6 +14,8 @@ use Tests\Support\Paths;
  */
 class SafePhrasesTest extends TestCase
 {
+    use ReviewsChatLines;
+
     /** @return array<string,array{string,string}> idioma, frase */
     private static function casos(string $grupo): array
     {
@@ -42,7 +44,7 @@ class SafePhrasesTest extends TestCase
     #[DataProvider('safe')]
     public function testAnOrdinaryPhraseIsApproved(string $language, string $phrase): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), $language)->review($phrase);
+        $result = self::reviewLine($phrase, $language);
 
         $this->assertSame('approve', $result->getDecision(), $phrase . ' => ' . json_encode(array_column($result->getMatches(), 'original'), JSON_UNESCAPED_UNICODE));
     }
@@ -50,7 +52,7 @@ class SafePhrasesTest extends TestCase
     #[DataProvider('still')]
     public function testWhatMustBeFlaggedStillIs(string $language, string $phrase): void
     {
-        $this->assertNotSame('approve', ChatLineReviewer::create(Paths::config(), $language)->review($phrase)->getDecision(), $phrase);
+        $this->assertNotSame('approve', self::reviewLine($phrase, $language)->getDecision(), $phrase);
     }
 
     public function testBothListsHaveContent(): void

@@ -5,6 +5,13 @@ carries the details. Dates are those of the merge.
 
 ## Unreleased
 
+- Fix: the paper of seven countries follows Unicode CLDR 49: Chile, Costa Rica, El Salvador, Guatemala, Nicaragua and
+  Panama use Carta (they said A4), and Brazil A4 (it said Carta). Canada and the Philippines are metric, and Bouvet Island
+  is not in Oceania. `country_compatibility_guide.csv` said Letter for Australia, Brazil and India, against
+  `regional_compatibility.csv`; it says A4 now, and a test keeps the guide and the country table in agreement.
+- Added: 29 countries and territories that `countries_200_complete.csv` lacked, among them Serbia, Estonia, Latvia,
+  Lithuania, Mongolia and Sierra Leone; it has 226 now. Their paper size, measurement system, currency and language
+  come from Unicode CLDR 49. The file keeps its name, since the library, the importer and the docs cite it.
 - Fix: in `countries_200_complete.csv`, Qatar had the code of Antarctica (`AQ`) and Sri Lanka the one of Sierra Leone
   (`SL`); they are `QA` and `LK`. Six currencies no longer in use are up to date: Bulgaria and Croatia (`EUR`), El Salvador
   (`USD`), Curaçao and Sint Maarten (`XCG`) and Zimbabwe (`ZWG`). Importing again corrects the codes of a database

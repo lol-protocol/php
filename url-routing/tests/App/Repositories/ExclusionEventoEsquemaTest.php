@@ -7,6 +7,7 @@ namespace Tests\App\Repositories;
 use App\Support\Datos\Database;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\EnCadaMotor;
 use Tests\Support\TestDatabases;
 
 /**
@@ -16,12 +17,9 @@ use Tests\Support\TestDatabases;
  */
 class ExclusionEventoEsquemaTest extends TestCase
 {
-    private const HORA = '2026-01-10 10:00:00';
+    use EnCadaMotor;
 
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
+    private const HORA = '2026-01-10 10:00:00';
 
     private function conSolicitud(string $driver): Database
     {

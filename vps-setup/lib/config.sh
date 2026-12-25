@@ -6,6 +6,15 @@
 # Carpeta de las plantillas de configuracion (ver lib/plantillas.sh). Esta junto a lib/ y lib.sh.
 TEMPLATES_DIR=${TEMPLATES_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/plantillas}
 
+# Raiz de los sitios web (cada app en <WWW_DIR>/<app>, cada landing en <WWW_DIR>/landing-page/<dominio>).
+# Reemplazable en los tests. Es el UNICO lugar donde se fija (antes lo repetian 8 scripts, y 03 y 05 lo tenian fijo).
+WWW_DIR=${WWW_DIR:-/var/www}
+
+# Carpetas del sistema que los tests reemplazan (unico lugar donde se fijan sus valores por defecto).
+SYSTEMD_DIR=${SYSTEMD_DIR:-/etc/systemd/system}
+NGINX_LOG_DIR=${NGINX_LOG_DIR:-/var/log/nginx}
+CRON_DIR=${CRON_DIR:-/etc/cron.d}
+
 # Raiz de la configuracion de Nginx (reemplazable en los tests).
 NGINX_DIR=${NGINX_DIR:-/etc/nginx}
 
@@ -25,6 +34,12 @@ MAX_UPLOAD=${MAX_UPLOAD:-20M}
 # Cuanto espera Nginx a una app (Python/Tomcat) antes de cortar con 504; el default (60 s) no se
 # eligio para nada en particular. Formato Nginx: 120s, 5m...
 PROXY_TIMEOUT=${PROXY_TIMEOUT:-120s}
+
+# Limite de peticiones por IP en las apps Python (06_B), con limit_req de Nginx: sin esto, unas pocas
+# peticiones pesadas seguidas ocupan todos los workers de gunicorn. RATE_LIMIT=0 lo quita.
+# Lo que pasa de RATE_LIMIT y de la rafaga (RATE_BURST) recibe un 429.
+RATE_LIMIT=${RATE_LIMIT:-10r/s}
+RATE_BURST=${RATE_BURST:-20}
 
 # Aislamiento por app: cada app tiene su usuario de sistema "app-<nombre>", sus archivos son
 # suyos (750) y, si hay PostgreSQL, su propia base y su propio usuario de BD. Asi una app

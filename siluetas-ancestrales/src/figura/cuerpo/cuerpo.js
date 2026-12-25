@@ -1,8 +1,8 @@
 // Cuerpo de frente: proporciones según edad, sexo y corpulencia, y las piezas de piel.
 // Todo se mide en píxeles del lienzo (600 × 1000), con el eje en x = 300 y los pies en y = 980.
 
-import { limitar, lerp } from '../../nucleo/numeros.js';
-import { ALTURA, ALTURA_MAX, ALTURA_MIN, CABEZAS, CORPULENCIAS, EDAD_MAX, EDAD_MIN, LIENZO, NIVELES, POSTURAS, porTabla } from './medidas-base.js';
+import { interpolar, lerp, limitar } from '../../nucleo/numeros.js';
+import { ALTURA, ALTURA_MAX, ALTURA_MIN, CABEZAS, CORPULENCIAS, EDAD_MAX, EDAD_MIN, LIENZO, NIVELES, POSTURAS } from './medidas-base.js';
 import { normalizarPose } from './pose.js';
 import { anchosDelCuerpo } from './anchos.js';
 import { armarBrazos } from './brazos.js';
@@ -23,9 +23,9 @@ export function medidas(opc = {}) {
   const edad = limitar(Number(opc.edad ?? 30), EDAD_MIN, EDAD_MAX);
   const corp = typeof opc.corpulencia === 'number' ? opc.corpulencia : (CORPULENCIAS[opc.corpulencia] ?? 1);
   const escalaAltura = limitar(Number(opc.escalaAltura ?? 1), 0.8, 1.2);
-  const cm = limitar(Number(opc.altura ?? porTabla(ALTURA[sexo], Math.min(edad, 20)) * escalaAltura * (edad > 60 ? 1 - (edad - 60) * 0.0009 : 1)), ALTURA_MIN, ALTURA_MAX);
+  const cm = limitar(Number(opc.altura ?? interpolar(ALTURA[sexo], Math.min(edad, 20)) * escalaAltura * (edad > 60 ? 1 - (edad - 60) * 0.0009 : 1)), ALTURA_MIN, ALTURA_MAX);
   const H = cm * 4.9;
-  const cabezas = porTabla(CABEZAS, Math.min(edad, 18));
+  const cabezas = interpolar(CABEZAS, Math.min(edad, 18));
   // u = 0 niño pequeño, 1 adulto (según proporción de la cabeza)
   const u = limitar((cabezas - 4.5) / 3, 0, 1);
   const { cx, suelo } = LIENZO;

@@ -4,7 +4,8 @@
 /** @var string|null $masAntiguas */
 /** @var string|null $masRecientes */
 
-$accionLabel = ['crear' => 'Creó', 'editar' => 'Editó', 'anular' => 'Anuló', 'activar' => 'Reactivó', 'devolver' => 'Devolvió'];
+$accionLabel = ['crear' => 'Creó', 'editar' => 'Editó', 'anular' => 'Anuló', 'activar' => 'Reactivó', 'devolver' => 'Devolvió',
+    'anonimizar' => 'Anonimizó', 'deshacer' => 'Deshizo la anonimización:'];
 $entidadLabel = ['boleta' => 'Boleta', 'pago' => 'Pago', 'cliente' => 'Cliente', 'nota_credito' => 'Nota de crédito', 'usuario' => 'Usuario', 'monedas' => 'Tasas de cambio'];
 ?>
 
@@ -29,9 +30,7 @@ $entidadLabel = ['boleta' => 'Boleta', 'pago' => 'Pago', 'cliente' => 'Cliente',
                     <td><?= e($r['detalle']) ?></td>
                 </tr>
             <?php endforeach; ?>
-            <?php if (!$registros): ?>
-                <tr><td colspan="4">Todavía no hay movimientos registrados.</td></tr>
-            <?php endif; ?>
+            <?= fila_vacia($registros, 4, 'Todavía no hay movimientos registrados.') ?>
             </tbody>
         </table>
     </div>

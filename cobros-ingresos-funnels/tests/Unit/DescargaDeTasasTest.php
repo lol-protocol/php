@@ -7,9 +7,9 @@ namespace App\Tests\Unit;
 use App\Tasas\DescargaDeTasas;
 use App\Tasas\RespuestaDeTasas;
 use App\Tasas\TasasInvalidas;
+use App\Tests\Apoyo\ServidorPhp;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use RuntimeException;
 
 /**
  * La descarga de las tasas, contra un servidor de mentira en la propia maquina
@@ -18,23 +18,13 @@ use RuntimeException;
  */
 final class DescargaDeTasasTest extends TestCase
 {
-    /** @var resource|null */
-    private static $servidor = null;
+    private static ?ServidorPhp $servidor = null;
+
     private static string $base = '';
-    private static string $carpeta = '';
 
     public static function setUpBeforeClass(): void
     {
-        $socket = stream_socket_server('tcp://127.0.0.1:0');
-        if ($socket === false) {
-            throw new RuntimeException('No se pudo reservar un puerto para el servidor de prueba.');
-        }
-        $puerto = (int) substr((string) strrchr((string) stream_socket_get_name($socket, false), ':'), 1);
-        fclose($socket);
-
-        self::$carpeta = sys_get_temp_dir() . '/tasas-' . bin2hex(random_bytes(4));
-        mkdir(self::$carpeta);
-        file_put_contents(self::$carpeta . '/router.php', <<<'PHP'
+        self::$servidor = ServidorPhp::conRouter(<<<'PHP'
             <?php
             switch (parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)) {
                 case '/ok':
@@ -57,38 +47,13 @@ final class DescargaDeTasasTest extends TestCase
                     echo 'no existe';
             }
             PHP);
-
-        $servidor = proc_open(
-            [PHP_BINARY, '-S', "127.0.0.1:{$puerto}", self::$carpeta . '/router.php'],
-            [0 => ['file', '/dev/null', 'r'], 1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']],
-            $tuberias
-        );
-        if ($servidor === false) {
-            throw new RuntimeException('No se pudo lanzar php -S.');
-        }
-        self::$servidor = $servidor;
-        self::$base = "http://127.0.0.1:{$puerto}";
-
-        for ($intento = 0; $intento < 100; $intento++) {
-            $conexion = @fsockopen('127.0.0.1', $puerto);
-            if ($conexion !== false) {
-                fclose($conexion);
-                return;
-            }
-            usleep(50_000);
-        }
-        throw new RuntimeException('El servidor de prueba no arranco.');
+        self::$base = self::$servidor->base;
     }
 
     public static function tearDownAfterClass(): void
     {
-        if (is_resource(self::$servidor)) {
-            proc_terminate(self::$servidor);
-            proc_close(self::$servidor);
-        }
+        self::$servidor?->detener();
         self::$servidor = null;
-        @unlink(self::$carpeta . '/router.php');
-        @rmdir(self::$carpeta);
     }
 
     public function testBajaElJsonYSePuedeLeerComoRespuestaDeTasas(): void
@@ -136,11 +101,7 @@ final class DescargaDeTasasTest extends TestCase
         $this->expectException(TasasInvalidas::class);
         $this->expectExceptionMessage('No se pudo descargar');
 
-        // Un puerto en el que no escucha nadie: se reserva uno y se lo suelta.
-        $socket = stream_socket_server('tcp://127.0.0.1:0');
-        self::assertNotFalse($socket);
-        $puerto = (int) substr((string) strrchr((string) stream_socket_get_name($socket, false), ':'), 1);
-        fclose($socket);
+        $puerto = ServidorPhp::puertoLibre();
 
         DescargaDeTasas::leer("http://127.0.0.1:{$puerto}/ok", 2);
     }
@@ -171,10 +132,7 @@ final class DescargaDeTasasTest extends TestCase
 
     public function testSiNadieContestaElErrorNoMuestraLaClave(): void
     {
-        $socket = stream_socket_server('tcp://127.0.0.1:0');
-        self::assertNotFalse($socket);
-        $puerto = (int) substr((string) strrchr((string) stream_socket_get_name($socket, false), ':'), 1);
-        fclose($socket);
+        $puerto = ServidorPhp::puertoLibre();
 
         $mensaje = $this->mensajeDe("http://127.0.0.1:{$puerto}/ok?app_id=SECRETO", 2);
 

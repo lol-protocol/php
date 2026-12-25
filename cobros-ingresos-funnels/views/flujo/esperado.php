@@ -44,21 +44,18 @@ $conAtraso = $supuesto === FlujoDeCajaRepository::SUPUESTO_ATRASO;
 <?php include __DIR__ . '/../_avisos.php'; ?>
 
 <div class="grid grid-kpis">
-    <div class="panel stat-tile">
-        <span class="label">Por cobrar (USD)</span>
-        <span class="value"><?= Config::dinero($totales['total_usd']) ?></span>
-        <span class="delta"><?= $totales['boletas'] ?> boletas abiertas</span>
-    </div>
-    <div class="panel stat-tile">
-        <span class="label">Ya vencido (USD)</span>
-        <span class="value"><?= Config::dinero($totales['vencido_usd']) ?></span>
-        <span class="delta <?= $totales['vencido_usd'] > 0 ? 'critical' : 'good' ?>"><?= $totales['vencido_usd'] > 0 ? 'Debía estar cobrado' : 'Nada vencido' ?></span>
-    </div>
-    <div class="panel stat-tile">
-        <span class="label"><?= $conAtraso ? 'Se espera este mes (USD)' : 'Vence este mes (USD)' ?></span>
-        <span class="value"><?= Config::dinero($totales['este_mes_usd']) ?></span>
-        <span class="delta">Lo que queda de este mes, hoy incluido</span>
-    </div>
+    <?= tarjeta_kpi('Por cobrar (USD)', Config::dinero($totales['total_usd']), $totales['boletas'] === 1 ? '1 boleta abierta' : "{$totales['boletas']} boletas abiertas") ?>
+    <?= tarjeta_kpi(
+        'Ya vencido (USD)',
+        Config::dinero($totales['vencido_usd']),
+        $totales['vencido_usd'] > 0 ? 'Debía estar cobrado' : 'Nada vencido',
+        alerta: $totales['vencido_usd'] > 0
+    ) ?>
+    <?= tarjeta_kpi(
+        $conAtraso ? 'Se espera este mes (USD)' : 'Vence este mes (USD)',
+        Config::dinero($totales['este_mes_usd']),
+        'Lo que queda de este mes, hoy incluido'
+    ) ?>
 </div>
 
 <div class="panel">

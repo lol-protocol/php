@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Repositories\Cartera;
 
-use App\Nucleo\Database;
+use App\Repositories\Consultas;
 use App\Vista\Paginacion;
 use Generator;
-use PDO;
 
 /**
  * El listado de la pantalla de Cobranza y su descarga CSV: los dos salen de la misma consulta, armada una sola vez, para que lo
@@ -19,12 +18,7 @@ use PDO;
  */
 final class ListadoDeCobranza
 {
-    private PDO $db;
-
-    public function __construct()
-    {
-        $this->db = Database::connection();
-    }
+    use Consultas;
 
     /**
      * Una pagina de clientes con saldo abierto. Cada fila: el cliente (con su email
@@ -82,7 +76,7 @@ final class ListadoDeCobranza
 
     private static function porClienteSql(): string
     {
-        return 'SELECT c.id AS cliente_id, c.nombre, c.email, c.ciudad, p.nombre AS pais,
+        return 'SELECT c.id AS cliente_id, c.nombre, c.email, c.ciudad, c.anonimizado_en, p.nombre AS pais,
                        COUNT(*) AS boletas,
                        SUM(s.saldo_usd) AS saldo_usd,
                        COALESCE(SUM(s.saldo_usd) FILTER (WHERE s.dias_vencido > 0), 0) AS vencido_usd,
@@ -90,6 +84,6 @@ final class ListadoDeCobranza
                 FROM (' . CarteraAbierta::saldosAbiertosSql() . ') s
                 JOIN clientes c ON c.id = s.cliente_id
                 JOIN paises p ON p.codigo = c.pais_codigo
-                GROUP BY c.id, c.nombre, c.email, c.ciudad, p.nombre';
+                GROUP BY c.id, c.nombre, c.email, c.ciudad, c.anonimizado_en, p.nombre';
     }
 }

@@ -18,25 +18,26 @@ class LeerRdaTest(unittest.TestCase):
         return gzip.compress(cabecera + cuerpo)
 
     def test_lee_un_vector_con_nombre(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            ruta = Path(tmp) / "a.rda"
-            ruta.write_bytes(self.rda())
-            self.assertEqual(leer_rda.aplanar(leer_rda.cargar(ruta)), {"x": [1.5, -2.0]})
+        tmp = carpeta_temporal(self)
+        ruta = tmp / "a.rda"
+        ruta.write_bytes(self.rda())
+        self.assertEqual(leer_rda.aplanar(leer_rda.cargar(ruta)), {"x": [1.5, -2.0]})
 
     def test_un_tipo_que_no_conoce_falla_en_vez_de_adivinar(self):
         import gzip
         import struct
         malo = gzip.compress(b"RDX3\nX\n" + struct.pack(">iii", 3, 0, 0) + struct.pack(">i", 5) + b"UTF-8" + struct.pack(">i", 3))
-        with tempfile.TemporaryDirectory() as tmp:
-            ruta = Path(tmp) / "b.rda"
-            ruta.write_bytes(malo)
-            with self.assertRaisesRegex(ValueError, "tipo no soportado 3"):
-                leer_rda.cargar(ruta)
+        tmp = carpeta_temporal(self)
+        ruta = tmp / "b.rda"
+        ruta.write_bytes(malo)
+        with self.assertRaisesRegex(ValueError, "tipo no soportado 3"):
+            leer_rda.cargar(ruta)
 
     def test_un_archivo_que_no_es_rda_o_no_es_xdr_falla_con_un_error_claro(self):
         for contenido, mensaje in ((b"no es de R", "no es un .rda"), (b"RDX3\nA\n", "no está en formato XDR")):
-            with self.subTest(contenido), tempfile.TemporaryDirectory() as tmp:
-                ruta = Path(tmp) / "c.rda"
+            with self.subTest(contenido):
+                tmp = carpeta_temporal(self)
+                ruta = tmp / "c.rda"
                 ruta.write_bytes(contenido)
                 with self.assertRaisesRegex(ValueError, mensaje):
                     leer_rda.cargar(ruta)

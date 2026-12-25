@@ -1,6 +1,6 @@
 // The change history (changes.csv): checking it, and working it out from two versions of the master CSV.
 import { CHANGES_FILE, CHANGE_COLUMNS, ROW_CHANGE, isContentField } from "./names.js";
-import { headerProblem, isRealDate } from "./checks.js";
+import { headerProblem, isRealDate, todayIso } from "./checks.js";
 
 export function makeChanges({ columns, metaFields }) {
   function validateChanges(changes, header = CHANGE_COLUMNS) {
@@ -10,6 +10,7 @@ export function makeChanges({ columns, metaFields }) {
     changes.forEach((c, index) => {
       const fail = (message) => errors.push(`${CHANGES_FILE} line ${index + 2}: ${message}`);
       if (!isRealDate(c.date)) fail(`date must be a real YYYY-MM-DD date, got ${JSON.stringify(c.date)}`);
+      else if (c.date > todayIso()) fail(`date is in the future (${c.date})`);
       if (!/^[A-Z]{2}$/.test(c.country_code)) fail(`country_code must be 2 uppercase letters, got ${JSON.stringify(c.country_code)}`);
       if (!c.law_name) fail("law_name is required");
       if (c.field !== ROW_CHANGE && !columns.includes(c.field)) fail(`field must be a column or "${ROW_CHANGE}", got ${JSON.stringify(c.field)}`);

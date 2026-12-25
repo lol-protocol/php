@@ -1,7 +1,8 @@
 """La serie larga de población de un país: sus fuentes empalmadas, con lo que falta retroproyectado."""
 from listado.comun import ANIO_POBLACION
-from listado.preparacion.constantes import REGION_OWID, SIN_GENTE_ANTES
-from listado.preparacion.serie import empalmar, empieza_poblado, extender, region_hyde, retroproyectar
+from listado.preparacion.constantes import REGION_OWID, SIN_GENTE_ANTES, TERRITORIO_ACTUAL_DESDE
+from listado.preparacion.serie import (al_territorio_actual, empalmar, empieza_poblado, extender, region_hyde,
+                                       retroproyectar)
 
 
 def puntos_modernos(clave, fuentes):
@@ -13,7 +14,7 @@ def puntos_modernos(clave, fuentes):
 
 
 def puntos_conocidos(clave, fuentes, modernos, poblado):
-    """Los puntos de la serie sin retroproyectar: Maddison, Clio-Infra (empalmada) y los modernos.
+    """Los puntos de la serie sin retroproyectar: Maddison, Clio-Infra (empalmada; retirada) y los modernos.
 
     Devuelve (puntos, qué hizo Clio-Infra: "usada", "descartada" o None).
     """
@@ -47,6 +48,8 @@ def serie_del_pais(fila, clave, fuentes, avisos):
     if not conocidos:
         avisos["sin_serie"].append(codigo)
         return None
+    if codigo in TERRITORIO_ACTUAL_DESDE:
+        conocidos = al_territorio_actual(conocidos, TERRITORIO_ACTUAL_DESDE[codigo])
     region = region_hyde(fila)
     despues = []
     if conocidos[-1][0] < ANIO_POBLACION:

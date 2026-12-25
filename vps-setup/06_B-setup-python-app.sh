@@ -15,10 +15,19 @@ require_valid port "$PORT" "El puerto (argumento 3)"
 require_valid size "$MAX_UPLOAD" "MAX_UPLOAD"
 require_valid duration "$PROXY_TIMEOUT" "PROXY_TIMEOUT"
 [ -z "${GUNICORN_WORKERS:-}" ] || require_valid workers "$GUNICORN_WORKERS" "GUNICORN_WORKERS"
+require_valid rate "$RATE_LIMIT" "RATE_LIMIT"
+require_valid burst "$RATE_BURST" "RATE_BURST"
+[ -z "${APP_MEMORY_MAX:-}" ] || require_valid memory "$APP_MEMORY_MAX" "APP_MEMORY_MAX"
+# Versiones fijas de lo que se instala en el entorno virtual: el mismo script instala lo mismo hoy y en
+# un ano. Para cambiarlas: PYTHON_APP_PACKAGES="flask==X gunicorn==Y" (separadas por espacios).
+PYTHON_APP_PACKAGES=${PYTHON_APP_PACKAGES:-flask==3.1.3 gunicorn==27.0.1}
+if ! [[ "$PYTHON_APP_PACKAGES" =~ ^[A-Za-z0-9._=\<\>\ -]+$ ]]; then
+    echo "ERROR: PYTHON_APP_PACKAGES solo admite nombres y versiones de paquetes separados por espacios." >&2
+    exit 2
+fi
+read -r -a PYTHON_PACKAGES <<< "$PYTHON_APP_PACKAGES"
 require_valid appuser "$APP_NAME" "El nombre de la app (argumento 1)"
 APP_USER=$(app_user_name "$APP_NAME")
-SYSTEMD_DIR=${SYSTEMD_DIR:-/etc/systemd/system}
-WWW_DIR=${WWW_DIR:-/var/www}   # reemplazable en los tests (igual que en 10_B)
 APP_PATH="$WWW_DIR/$APP_NAME"
 VENV_PATH="$APP_PATH/venv"
 
@@ -67,7 +76,7 @@ fi
 # gunicorn: servidor WSGI de produccion para apps Flask/Django -- el
 # "app.run()" de arriba es solo para desarrollo, no se usa en produccion
 echo "Instalando Flask..."
-sudo -u "$APP_USER" env -C "$APP_PATH" "$VENV_PATH/bin/pip" install --no-cache-dir flask gunicorn
+sudo -u "$APP_USER" env -C "$APP_PATH" "$VENV_PATH/bin/pip" install --no-cache-dir "${PYTHON_PACKAGES[@]}"
 
 # Base de datos propia de la app (rol y base "app_<nombre>") y su DATABASE_URL en el .env de la app.
 # Se crea AQUI, antes de arrancar el servicio, que lee ese .env.
@@ -78,11 +87,12 @@ setup_app_database "$APP_NAME" "$APP_PATH/.env" "$APP_USER"
 # Workers: (CPU cores * 2) + 1 (recomendado por Gunicorn), pero acotados por la RAM de cada app
 # (ver gunicorn_workers en lib.sh): en un VPS de 1-2 GB, 5 workers por app agotarian la memoria.
 WORKERS=$(gunicorn_workers)
+MEMORY_MAX=$(app_memory_max)
 # gunicorn mata un worker que tarda mas de --timeout (30 s por defecto): se alinea con el de Nginx.
 case "$PROXY_TIMEOUT" in *m) GUNICORN_TIMEOUT=$(( ${PROXY_TIMEOUT%m} * 60 )) ;; *) GUNICORN_TIMEOUT=${PROXY_TIMEOUT%s} ;; esac
 
 echo "Creando servicio systemd..."
-render_template systemd/app-python.service APP_NAME="$APP_NAME" APP_USER="$APP_USER" APP_PATH="$APP_PATH" VENV_PATH="$VENV_PATH" WORKERS="$WORKERS" GUNICORN_TIMEOUT="$GUNICORN_TIMEOUT" PORT="$PORT" | sudo tee "$SYSTEMD_DIR/$APP_NAME.service" > /dev/null
+render_template systemd/app-python.service APP_NAME="$APP_NAME" APP_USER="$APP_USER" APP_PATH="$APP_PATH" VENV_PATH="$VENV_PATH" WORKERS="$WORKERS" GUNICORN_TIMEOUT="$GUNICORN_TIMEOUT" PORT="$PORT" MEMORY_MAX="$MEMORY_MAX" | sudo tee "$SYSTEMD_DIR/$APP_NAME.service" > /dev/null
 
 echo "Iniciando servicio..."
 sudo systemctl daemon-reload   # necesario cada vez que se crea/modifica un archivo .service
@@ -94,14 +104,15 @@ service_enable_restart "$APP_NAME"
 # dominio publico hacia el puerto local $PORT donde escucha gunicorn
 echo "Configurando Nginx (proxy)..."
 # El vhost se llama como el DOMINIO (igual que en 03/06_A/06_D), no como la app.
-render_template nginx/app-python.conf APP_NAME="$APP_NAME" CABECERA="$(nginx_server_head "$DOMAIN")" MAX_UPLOAD="$MAX_UPLOAD" PROXY="$(nginx_proxy_location "http://127.0.0.1:$PORT")" | sudo tee "$NGINX_DIR/sites-available/$DOMAIN" > /dev/null
+LIMITE=$(nginx_rate_limit "$APP_NAME")
+render_template nginx/app-python.conf APP_NAME="$APP_NAME" CABECERA="$(nginx_server_head "$DOMAIN")" MAX_UPLOAD="$MAX_UPLOAD" LIMITE="$LIMITE" PROXY="$(nginx_proxy_location "http://127.0.0.1:$PORT")" | sudo tee "$NGINX_DIR/sites-available/$DOMAIN" > /dev/null
 
 # Activa el sitio, lo valida con nginx -t (si falla, lo desactiva) y recarga Nginx
 enable_nginx_site "$DOMAIN"
 
 echo ""
 echo "✓ Aplicación Python configurada"
-echo "Status: $(sudo systemctl is-active $APP_NAME)"
+echo "Status: $(sudo systemctl is-active "$APP_NAME")"
 echo ""
 echo "Accede a http://$DOMAIN"
 echo ""

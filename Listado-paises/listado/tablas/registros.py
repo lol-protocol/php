@@ -1,17 +1,17 @@
 """De los CSV a las filas de cada tabla: genealogía, POS, priorizacion.csv y los registros de la vista."""
 from listado.niveles import lenguas_de
-from listado.tablas.columnas import UMBRAL_GENEALOGIA, UMBRAL_POS
+from listado.tablas.columnas import NUMERICAS_PAISES, UMBRAL_GENEALOGIA, UMBRAL_POS
 from listado.tablas.escenarios import ESCENARIOS_GEN, ESCENARIOS_POS
 from listado.tablas.formato import celda, clave_nombre, numero, si_no
 
-# Columnas numéricas de paises.csv que van a la vista, con la clave corta que usa su JavaScript.
-CLAVES_DE_LA_VISTA = (
-    ("pob", "poblacion_millones"), ("nac", "poblacion_historica_acumulada"), ("idh", "idh"),
-    ("pib", "pib_per_capita_usd"), ("ppa", "pib_per_capita_ppa_usd"), ("alf", "alfabetizacion_adultos"),
-    ("net", "usuarios_internet"), ("emi", "emigrantes_pct"), ("eiu", "democracia_eiu"), ("cpi", "corrupcion_cpi"))
 # Claves de los registros que la página no lee: no se incrustan en vista.html. La prioridad y la exclusión
 # (pg, xg, pp, xp) le llegan por escenario, en eg y ep.
 CLAVES_SIN_USO_EN_LA_VISTA = {"pib", "ppa", "pg", "xg", "pp", "xp"}
+
+# Columnas de datos de tabla_genealogia.md, en el orden de sus encabezados (textos.py).
+DATOS_DE_GENEALOGIA = ("poblacion_millones", "poblacion_historica_acumulada", "idh", "pib_per_capita_usd",
+                       "pib_per_capita_ppa_usd", "usuarios_internet", "emigrantes_pct", "libertad_fh",
+                       "democracia_eiu", "corrupcion_cpi")
 
 
 class Pais:
@@ -35,11 +35,7 @@ class Pais:
 def fila_genealogia(c):
     f = c.f
     return (c.excluido_gen, -c.prioridad_gen, clave_nombre(f["pais"]), [
-        f["pais"], f["tipo"], f["region"], celda(f["poblacion_millones"]),
-        celda(f["poblacion_historica_acumulada"]),
-        celda(f["idh"]), celda(f["pib_per_capita_usd"]),
-        celda(f["pib_per_capita_ppa_usd"]), celda(f["usuarios_internet"]), celda(f["emigrantes_pct"]),
-        celda(f["libertad_fh"]), celda(f["democracia_eiu"]), celda(f["corrupcion_cpi"]),
+        f["pais"], f["tipo"], f["region"], *(celda(f[columna]) for columna in DATOS_DE_GENEALOGIA),
         str(c.ig), str(c.io), str(c.prioridad_gen), si_no(c.excluido_gen), f["comentarios"]])
 
 
@@ -57,7 +53,7 @@ def registro_de_la_vista(c, banda):
     minimo, maximo = banda.get(f["codigo"], (None, None))
     return {
         "c": f["codigo"], "n": f["pais"], "t": f["tipo"], "r": f["region"],
-        **{clave: numero(f[columna]) for clave, columna in CLAVES_DE_LA_VISTA},
+        **{clave: numero(f[columna]) for columna, clave in NUMERICAS_PAISES.items()},
         "fh": f["libertad_fh"], "nmin": minimo, "nmax": maximo,
         "ig": c.ig, "io": c.io, "pg": c.prioridad_gen, "xg": c.excluido_gen, "cg": f["comentarios"],
         "lenguas": p["idioma_principal"], "local": local["lengua"], "il": c.il, "ip": c.ip, "ipl": c.ipl,

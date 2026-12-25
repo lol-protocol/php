@@ -497,7 +497,9 @@ phpstan analyse --no-progress
   `ClienteEstadisticas` (`statsVarios()`, su único método de pedido: servicio caído
   devuelve `null` sin lanzar excepción y sin tardar segundos; pide varios tipos en
   paralelo, y con el servicio colgado el lote entero paga un solo timeout, no uno por
-  tipo, y los pedidos siguientes de la misma instancia ni lo intentan) y
+  tipo, y los pedidos siguientes de la misma instancia ni lo intentan;
+  `cliente-estadisticas-reintento-test.php`, sin base de datos, comprueba que una respuesta
+  cortada a la mitad se reintenta y que un tipo que agotó el timeout no) y
   `AlmacenAdministradores`/`Credenciales::verificar` (un admin que solo existe
   en la tabla, no en `credenciales.php`, autentica igual -- prueba que el login lee
   de la BD, no del archivo). Además, `esquema-datos-ejemplo.sql` se carga (junto

@@ -18,6 +18,12 @@ final class Matematicas
         return $resto >= 360.0 ? 0.0 : $resto;
     }
 
+    /** Lo que hay que girar para ir de `$desde` a `$hasta` por el camino corto, en [-180, 180). */
+    public static function giroCorto(float $desde, float $hasta): float
+    {
+        return self::normalizarGrados($hasta - $desde + 180) - 180;
+    }
+
     /**
      * Evalúa un polinomio por Horner; `$coeficientes[$i]` multiplica a t elevado a i.
      *

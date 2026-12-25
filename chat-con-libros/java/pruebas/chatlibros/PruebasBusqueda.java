@@ -49,6 +49,22 @@ final class PruebasBusqueda {
                             && leido.pasajes().get(0).texto().contains("La señora cantó una canción en la montaña"),
                     leido.titulo() + " | " + leido.autor());
     }
+    String[][] viejas = {{"windows-1251", "ru"}, {"KOI8-R", "ru"}, {"IBM866", "ru"}, {"GB18030", "zh"}, {"x-windows-950", ""}, {"windows-31j", "ja"}, {"EUC-JP", "ja"}, {"windows-1252", "it"}};
+    for (String[] v : viejas) {
+        Charset charset = Charset.forName(v[0]);
+        String texto = v[1].isEmpty() ? "他們在這個城裏住了十年，從來沒有見過那樣的大雪。她說：「我們的鐘不走了。」"
+                : Normalizador.leer(Path.of("datos/estaticos/ejemplos/muestra-" + v[1] + ".txt"));
+        byte[] viejo = texto.getBytes(charset);
+        comprobar("un .txt viejo en " + v[0] + " se reconoce por sus letras",
+                Codificacion.detectar(viejo).equals(charset) && Normalizador.aUtf8(viejo).equals(new String(viejo, charset).replace(v[0].equals("EUC-JP") ? '\u2014' : '\u2015', '\u2015')), Codificacion.detectar(viejo).name());
+    }
+    String sano = "El niño soñó. ".repeat(10);
+    comprobar("un byte dañado no estropea un .txt en UTF-8, ni que esté cortado al final",
+            Normalizador.aUtf8(unir(sano.getBytes(StandardCharsets.UTF_8), new byte[] {'a', (byte) 0xE9, (byte) 0xE9, ' ', 'b', (byte) 0xC3})).equals(sano + "a\uFFFD b\uFFFD"));
+    comprobar("un .txt en UTF-16 sin marca se lee igual, y un nulo suelto no lo confunde",
+            Normalizador.aUtf8("Привет, мир. El año".getBytes(StandardCharsets.UTF_16LE)).equals("Привет, мир. El año")
+                    && Normalizador.aUtf8(original.getBytes(StandardCharsets.UTF_16BE)).equals(original)
+                    && Normalizador.aUtf8((original + "\0").getBytes(StandardCharsets.UTF_8)).equals(original + "\0"));
     comprobar("Normalizador.aUtf8 no convierte dos veces un UTF-8 válido",
             Normalizador.aUtf8("año señor".getBytes(StandardCharsets.UTF_8)).equals("año señor") && Normalizador.aUtf8(new byte[0]).isEmpty());
     Path sinTsv = tmp.resolve("sin.tsv");

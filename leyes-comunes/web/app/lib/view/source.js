@@ -54,7 +54,7 @@ export function exportExtras(row) {
     .map(([field, source]) => `${field}: ${source.url}${source.checked ? ` (${source.checked})` : ""}`)
     .join(" | ");
   const history = row.changes
-    .map((change) => (change.field === "row" ? `${change.date} ${change.to}` : `${change.date} ${change.field}: ${change.from || "(empty)"} -> ${change.to}`))
+    .map((change) => (change.field === "row" ? `${change.date} ${change.to}` : `${change.date} ${change.field}: ${change.from || "(empty)"} -> ${change.to || "(empty)"}`))
     .join(" | ");
   return { field_sources: sources, change_history: history };
 }

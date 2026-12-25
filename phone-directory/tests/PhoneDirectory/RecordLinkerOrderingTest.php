@@ -2,9 +2,6 @@
 
 namespace Tests\PhoneDirectory;
 
-use PhoneDirectory\RecordLinker;
-use PhoneDirectory\Privacy;
-
 /** Blocking by initial, and the order of directories by catalog year or year in the id. */
 class RecordLinkerOrderingTest extends RecordLinkerCase
 {
@@ -20,7 +17,7 @@ class RecordLinkerOrderingTest extends RecordLinkerCase
             $this->entry('SMITH, Robert', '8 Pine Road', 'us_1878_ny'),
         ];
 
-        $links = (new RecordLinker(privacy: Privacy::forOwner()))->link($entries);
+        $links = self::linked($entries);
         $pairs = array_map(
             fn($l) => $l->earlier->getFirstName() . '-' . $l->later->getFirstName(),
             $links
@@ -33,7 +30,7 @@ class RecordLinkerOrderingTest extends RecordLinkerCase
 
     public function testUncatalogedDirectoriesOrderByYearEmbeddedInTheId(): void
     {
-        $links = (new RecordLinker(privacy: Privacy::forOwner()))->link([
+        $links = self::linked([
             $this->entry('SMITH, John', '12 Oak Street', 'custom_2020_springfield'),
             $this->entry('SMITH, John', '12 Oak Street', 'custom_1990_springfield'),
         ]);
@@ -45,7 +42,7 @@ class RecordLinkerOrderingTest extends RecordLinkerCase
 
     public function testUncatalogedDirectoriesWithNoYearFallBackToInputOrder(): void
     {
-        $links = (new RecordLinker(privacy: Privacy::forOwner()))->link([
+        $links = self::linked([
             $this->entry('SMITH, John', '12 Oak Street', 'my_directory_a'),
             $this->entry('SMITH, John', '12 Oak Street', 'my_directory_b'),
         ]);

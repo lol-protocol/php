@@ -24,5 +24,10 @@
     return -20 + 32 * siglosDesde1820 * siglosDesde1820;
   }
 
-  return { anioDecimal: anioDecimal, deltaT: deltaT };
+  /** Los siglos TT desde J2000 de un día juliano en UT: el tiempo con que se evalúan los planetas y la Luna. */
+  function siglosDesdeJ2000(jdUT) {
+    return (jdUT + deltaT(jdUT) / 86400 - C.J2000) / C.DIAS_POR_SIGLO;
+  }
+
+  return { anioDecimal: anioDecimal, deltaT: deltaT, siglosDesdeJ2000: siglosDesdeJ2000 };
 }));

@@ -5,7 +5,7 @@ namespace PhoneDirectory\Database;
 use PhoneDirectory\Entity\JuridicalEntity;
 
 /**
- * Las búsquedas de empresas en JuridicalEntityPDODatabase: por nombre, calle, teléfono, tipo, todas y por criterios.
+ * Las búsquedas de empresas en JuridicalEntityPDODatabase: por nombre, tipo y criterios (por calle y todas: SharedFinders).
  * Todas devuelven solo lo que quien lee puede ver (queryShown).
  */
 trait BusinessFinders
@@ -17,21 +17,9 @@ trait BusinessFinders
     }
 
     /** @return list<JuridicalEntity> */
-    public function findByStreet(string $street, ?int $limit = null, int $offset = 0): array
-    {
-        return $this->queryContaining('street_folded', $street, 'street, business_name', $limit, $offset);
-    }
-
-    /** @return list<JuridicalEntity> */
     public function findByBusinessType(string $type, ?int $limit = null, int $offset = 0): array
     {
         return $this->queryContaining('business_type', $type, 'business_name', $limit, $offset, false);
-    }
-
-    /** @return list<JuridicalEntity> */
-    public function getAll(?int $limit = null, int $offset = 0): array
-    {
-        return $this->queryShown('1 = 1', [], 'business_name', $limit, $offset);
     }
 
     /**

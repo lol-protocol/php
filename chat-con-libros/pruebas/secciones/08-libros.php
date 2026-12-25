@@ -12,6 +12,7 @@ use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Libros\Epub;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Libros\XhtmlAPasajes;
+use ChatLibros\Texto\Codificacion;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Normalizador;
 use ChatLibros\Texto\Sinonimos;
@@ -249,6 +250,24 @@ foreach ($codificaciones as $nombre => $bytes) {
     $leido = Libro::desdeArchivo("$tmp3/libro.txt");
     comprobar("un .txt en $nombre se lee bien (título, autor y texto con ñ y acentos)", $leido->titulo === 'El año del señor' && $leido->autor === 'José Ñandú'
         && count($leido->pasajes) === 1 && str_contains($leido->pasajes[0]['texto'], 'La señora cantó una canción en la montaña'), $leido->titulo . ' | ' . $leido->autor);
+}
+$chinoTradicional = '他們在這個城裏住了十年，從來沒有見過那樣的大雪。她說：「我們的鐘不走了。」';
+foreach (['Windows-1251' => 'ru', 'KOI8-R' => 'ru', 'CP866' => 'ru', 'GB18030' => 'zh', 'CP950' => '', 'SJIS-win' => 'ja', 'EUC-JP' => 'ja'] as $codificacion => $codigo) {
+    $texto = $codigo === '' ? $chinoTradicional : (string) file_get_contents("$raiz/datos/estaticos/ejemplos/muestra-$codigo.txt");
+    $viejo = mb_convert_encoding($texto, $codificacion, 'UTF-8');
+    comprobar("un .txt viejo en $codificacion se reconoce por sus letras", Codificacion::detectar($viejo) === $codificacion && Normalizador::aUtf8($viejo) === mb_convert_encoding($viejo, 'UTF-8', $codificacion), Codificacion::detectar($viejo));
+}
+foreach (['es' => '', 'fr' => '-fr', 'pt' => '-pt', 'it' => '-it', 'de' => '-de', 'en' => '-en'] as $codigo => $sufijo) {
+    $viejo = mb_convert_encoding((string) file_get_contents("$raiz/datos/estaticos/ejemplos/muestra$sufijo.txt"), 'Windows-1252', 'UTF-8');
+    comprobar("un .txt en Windows-1252 ($codigo) no se confunde con uno ruso, chino o japonés", Codificacion::detectar($viejo) === 'Windows-1252');
+}
+comprobar('unos pocos signos seguidos no son otra escritura', Codificacion::detectar("\x97\xBFQu\xE9 \xAB\x85\xBB, \xC9l?") === 'Windows-1252' && Codificacion::detectar('') === 'Windows-1252');
+$sano = str_repeat('El niño soñó. ', 10);
+comprobar('un byte dañado no estropea un .txt en UTF-8, ni que esté cortado al final', Normalizador::aUtf8($sano . "a\xE9\xE9 b\xC3") === $sano . "a\u{FFFD} b\u{FFFD}");
+comprobar('un .txt en UTF-16 sin marca se lee igual, y un nulo suelto no lo confunde', Normalizador::aUtf8(mb_convert_encoding('Привет, мир. El año', 'UTF-16LE', 'UTF-8')) === 'Привет, мир. El año'
+    && Normalizador::aUtf8(mb_convert_encoding($original, 'UTF-16BE', 'UTF-8')) === $original && Normalizador::aUtf8($original . "\0") === $original . "\0");
+if (trim((string) shell_exec(escapeshellarg(PHP_BINARY) . ' -n -r "echo (int) extension_loaded(\'mbstring\');"')) === '0') {
+    comprobar('sin mbstring, el chat dice qué instalar en vez de fallar', str_starts_with((string) shell_exec(escapeshellarg(PHP_BINARY) . ' -n ' . escapeshellarg("$raiz/bin/chat.php") . ' 2>&1'), 'Falta la extensión mbstring'));
 }
 comprobar('Normalizador::aUtf8 no convierte dos veces un UTF-8 válido', Normalizador::aUtf8('año señor') === 'año señor' && Normalizador::aUtf8('') === '');
 file_put_contents("$tmp3/sin.tsv", mb_convert_encoding("épocas, tiempos\n", 'Windows-1252', 'UTF-8'));

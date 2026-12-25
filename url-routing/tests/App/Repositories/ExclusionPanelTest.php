@@ -8,6 +8,7 @@ use App\Repositories\Genealogy\ExclusionPanel;
 use App\Repositories\Genealogy\ExclusionRepository;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\EnCadaMotor;
 use Tests\Support\TestDatabases;
 
 /**
@@ -16,12 +17,9 @@ use Tests\Support\TestDatabases;
  */
 class ExclusionPanelTest extends TestCase
 {
-    private const T0 = 1_768_000_000;
+    use EnCadaMotor;
 
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
+    private const T0 = 1_768_000_000;
 
     #[DataProvider('drivers')]
     public function testListsThePendingAndTheOnesInForceAndNothingElse(string $driver): void
@@ -63,7 +61,7 @@ class ExclusionPanelTest extends TestCase
         foreach ([...$cola['pendientes'], ...$cola['activas']] as $fila) {
             $this->assertArrayNotHasKey('prueba', $fila);
             $this->assertArrayNotHasKey('razon', $fila);
-            $this->assertSame(['id', 'persona_id', 'solicitante', 'motivo', 'creada_en', 'eventos'], array_keys($fila));
+            $this->assertSame(['id', 'persona_id', 'solicitante', 'motivo', 'creada_en', 'eventos', 'contacto', 'bloqueo'], array_keys($fila));
         }
     }
 

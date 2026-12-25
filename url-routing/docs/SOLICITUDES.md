@@ -15,7 +15,7 @@ de demostración.
 | # | Qué pasa | Dónde |
 |---|---|---|
 | 1 | **Llega la solicitud.** Por el formulario de `/s/{id}/` (enlazado al pie de la página de cada persona). [`TERMINOS-DE-USO.md`](../../TERMINOS-DE-USO.md) ya no ofrece un correo: el sitio **no tiene correo de contacto** (decidido el 30 de noviembre de 2026), así que el formulario es la única vía. El formulario no entrega, cambia ni borra nada: la solicitud espera. Léela en el panel (`/0/4/`, entrando como propietario: el mismo menú que los pedidos de retiro) o con `php bin/solicitudes.php` (lo que espera) y `--ver=N` (quién y qué). (`/r/{id}/` sirve para pedir el retiro o la oposición; si pide además borrar, se atiende aquí.) **Anota la fecha y la hora en que llegó**: de ahí corre el plazo ⚖️ (pregunta 7 de la sección 7 de `CUMPLIMIENTO-LEY-21719.md`). | `/s/{id}/` |
-| 2 | **Comprobar que quien pide es la persona** (o, si ya falleció, un familiar) antes de mandar o cambiar nada. **⚖️ Sin decidir**: ver la sección siguiente. | — |
+| 2 | **Comprobar que quien pide es la persona** (o, si ya falleció, un heredero) antes de mandar o cambiar nada. Decidido el 11 de noviembre de 2026: ver la sección siguiente. | — |
 | 3 | **Encontrar el id.** Busca por nombre en `/b/10/{texto}/` **entrando como propietario** ([`ACCESO.md`](ACCESO.md), «Entrar como propietario»): un visitante no ve a una persona que puede estar viva, y es justo quien suele pedir. Con homónimos, confirma por fechas y lugares, no solo por el nombre. | `/b/10/…` |
 | 4 | **Acceso.** `php bin/persona.php acceso <id>` (JSON). Mira abajo qué contiene y qué no. | servidor |
 | 5 | **Rectificación.** En el panel (`/0/4/`), «Simular una corrección» dice qué haría `php bin/persona.php rectificar` (y si cambia lo que ve un visitante) sin cambiar nada; hacerla es el comando con `--confirmar`. A mano, en una transacción y con un respaldo antes, y después `php bin/persona.php rectificacion <id> <tabla.columna> [--pedido=N]`: sección «Rectificar». | base de datos |
@@ -37,7 +37,7 @@ de un registro, la nota de una colección). Para verlos, corre la simulación `p
 **sin** `--confirmar`: imprime esa lista (tabla, columna e ids) y termina con «Nada cambió». Esos textos hay que
 leerlos a mano, y la búsqueda que los encuentra es una red con agujeros (un apodo, una falta de ortografía).
 
-## Comprobar quién pide ⚖️
+## Comprobar quién pide
 
 `acceso` imprime también lo que un visitante **no** ve. Una solicitud falsa podría usarse para sacar esos datos,
 sobre todo los de una persona viva, que es justo lo que el sitio oculta. **Decidido el 11 de noviembre de 2026:** pedir un dato que solo la persona sabría y que **no esté en lo que se
@@ -51,7 +51,7 @@ cuestan, para tenerlas delante:
 | Pedir un dato que solo la persona sabría **y que no esté en lo que se muestra** | Quien solo copió lo público | Hay que tener ese dato en la ficha; y pedirlo puede revelar el dato |
 | Pedir copia de un documento de identidad | Casi todo, si se revisa | Se recogen datos **nuevos** (lo contrario de guardar lo mínimo) y hay que decidir dónde se guardan y cuándo se borran |
 | Responder con lo que cualquier visitante ya ve, y confirmar si hay algo más | Filtrar lo oculto | La persona no recibe todo lo que pidió |
-| Si ya falleció: pedir el parentesco | Un tercero que se hace pasar por familiar | Qué prueba basta ⚖️ |
+| Si ya falleció: pedir el parentesco | Un tercero que se hace pasar por familiar | La ley da estos derechos a los herederos (art. 4) y no nombra documentos: decide quien revisa, y anota solo qué vio |
 
 Pedir el dato puede revelarlo: no lo nombres en la pregunta («dime una fecha o un lugar de la ficha que no sea
 pública», no «¿naciste en X?»). Si no responde bien, o la ficha no tiene un dato así, **la salida de `acceso` no se
@@ -125,15 +125,16 @@ que no puede dar por descuido algo que el sitio oculta. Léelo, ponle el saludo 
 que debe, no lo mandes. **Lo que el sitio oculta no se manda por correo.** Si la persona
 necesita verlo, hay una **entrega con clave** (sección siguiente), que es una decisión tuya en cada caso, no el camino
 por omisión.
-Estos textos son un punto de partida; **el plazo de respuesta es provisional ⚖️**: 30 días corridos, un plazo interno que fijó la persona a cargo el 30 de noviembre de 2026 (no es el legal: compruébalo con el texto de la ley antes de firmarlo). Puedes prometerlo como «hasta [30] días corridos»:
+Estos textos son un punto de partida; el plazo para responder es de **30 días corridos**, que se pueden prorrogar una vez por hasta otros 30 (art. 11 de la ley, leído en una copia no oficial). Si piden un bloqueo temporal fundado, 2 días hábiles. Guarda la respuesta que mandaste y su fecha:
 
 - **Acceso.** «Recibimos tu solicitud el [FECHA]. Comprobamos [lo decidido en la sección anterior]. Esto es lo que
   tenemos de [NOMBRE]: [resumen]. Si algo no es correcto, dínoslo y lo corregimos.»
 - **Rectificación.** «Recibimos tu solicitud el [FECHA]. Corregimos [qué dato] el [FECHA]. Puedes verlo en [enlace].»
 - **Supresión.** «Recibimos tu solicitud el [FECHA]. Borramos la ficha de [NOMBRE]. Los sucesos que comparte con
   otras personas **se conservan** sin ella, porque también son datos de las otras. Una copia de seguridad puede
-  guardarla hasta [PLAZO: 30 días, aprobado el 22 de noviembre de 2026 en `DESPLIEGUE.md`, sección 11 ⚖️].»
-- **Si no se puede atender** (no se comprobó quién pide, o no hay nada de esa persona): dilo, con la razón.
+  guardarla hasta [PLAZO: 30 días, aprobado el 22 de noviembre de 2026 en `DESPLIEGUE.md`, sección 11].»
+- **Si no se puede atender** (no se comprobó quién pide, o no hay nada de esa persona): dilo, con la razón, y que puede reclamar ante la
+  Agencia de Protección de Datos Personales dentro de 30 días hábiles (art. 11).
 
 Los textos tipo en 16 idiomas de [`respuestas-tipo/`](respuestas-tipo/README.md) son solo para **retiros**; para
 estas solicitudes todavía no hay.
@@ -165,9 +166,7 @@ php bin/persona.php entrega <id> --revocar       # termina las que siguen vigent
 ## Lo que falta
 
 - **Poner en práctica la comprobación de quién pide** (sección anterior) y ensayarla.
-- **Comprobar ⚖️ si basta un formulario como medio de contacto**: el sitio no tiene correo (decidido el 30 de noviembre de 2026) y
-  la pregunta 11 de la sección 7 de `CUMPLIMIENTO-LEY-21719.md` dice qué falta cotejar con el texto de la ley.
-- **Los plazos.** El de respuesta es provisional (30 días corridos, ⚖️ por confirmar); falta el de conservación de la nota de cada solicitud. El de las copias de seguridad ya está decidido:
+- **Un plazo:** falta el de conservación de la nota de cada solicitud. El de las copias de seguridad ya está decidido:
   30 días, aprobados el 22 de noviembre de 2026 en [`DESPLIEGUE.md`](DESPLIEGUE.md) (sección 11), sin puesta en práctica todavía.
 - Ensayar todo con **datos reales**, no con la base de demostración: la guía está en
   [`ENSAYO-SOLICITUDES.md`](ENSAYO-SOLICITUDES.md).

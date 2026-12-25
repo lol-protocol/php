@@ -12,17 +12,13 @@ use PHPUnit\Framework\TestCase;
  */
 abstract class PruebaDeSitemapEstado extends TestCase
 {
-    protected string $dir;
+    use ConCarpetaTemporal;
+
     protected int $ahora = 1_760_000_000;
 
     protected function setUp(): void
     {
-        $this->dir = sys_get_temp_dir() . '/sitemap-estado-' . getmypid() . '-' . bin2hex(random_bytes(4));
-    }
-
-    protected function tearDown(): void
-    {
-        exec('rm -rf ' . escapeshellarg($this->dir));
+        $this->elegirCarpeta('sitemap-estado');
     }
 
     protected function estado(): SitemapEstado

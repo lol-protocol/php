@@ -10,7 +10,8 @@ $seleccion = $marca === true ? 'si' : ($marca === false ? 'no' : 'deducir');
 <?php ob_start(); $activa = 5; include __DIR__ . '/_cabecera.php'; ?>
 <p>Una persona viva es privada: quien no es el propietario solo ve «<?= esc(\App\Support\Privacidad::NOMBRE_OCULTO) ?>». Por omisión se
 decide por las fechas (nacida hace menos de <?= (int)\App\Support\Privacidad::ANIOS_VIVA ?> años y sin defunción propia); aquí
-puedes corregirlo cuando las fechas no lo dicen.</p>
+puedes corregirlo cuando las fechas no lo dicen. Quien murió hace menos de <?= (int)\App\Support\Privacidad::ANIOS_DEFUNCION ?> años tampoco se
+muestra: aparece como «<?= esc(\App\Support\Privacidad::NOMBRE_PRIVADO) ?>».</p>
 <dl class="ficha">
     <dt>Marca actual</dt><dd><?= esc($descripcion) ?></dd>
     <dt>Lo que ve un visitante</dt>
@@ -26,7 +27,7 @@ puedes corregirlo cuando las fechas no lo dicen.</p>
         <p><label><input type="radio" name="viva" value="si"<?= $seleccion === 'si' ? ' checked' : '' ?>>
             Vive. Se oculta aunque tenga una defunción registrada o haya nacido hace más de <?= (int)\App\Support\Privacidad::ANIOS_VIVA ?> años.</label></p>
         <p><label><input type="radio" name="viva" value="no"<?= $seleccion === 'no' ? ' checked' : '' ?>>
-            Falleció. Se muestra aunque nazca reciente o no conste su defunción.</label></p>
+            Falleció. Se muestra si murió hace <?= (int)\App\Support\Privacidad::ANIOS_DEFUNCION ?> años o más; si no consta cuándo, solo si nació hace más de <?= (int)\App\Support\Privacidad::ANIOS_VIVA ?>.</label></p>
         <p><label><input type="radio" name="viva" value="deducir"<?= $seleccion === 'deducir' ? ' checked' : '' ?>>
             Deducirlo de las fechas.</label></p>
     </fieldset>

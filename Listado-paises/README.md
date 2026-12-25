@@ -391,7 +391,7 @@ Sudamérica, que tuvieron poblaciones muy pequeñas durante casi toda la histori
   El total mundial va de 60 000 a 99 700 millones (central, 88 600). La banda es ancha a
   propósito: muestra cuánto dependen las cifras de supuestos que no se pueden verificar. Por
   ejemplo, México va de 1 700 a 3 930 millones y Brasil de 1 030 a 3 100, mientras que India
-  (16 000 a 26 500) y China (11 400 a 17 700) mantienen su lugar en cualquier escenario.
+  (16 000 a 26 500) y China (11 300 a 17 600) mantienen su lugar en cualquier escenario.
 
 **Serie larga de cada país** (`preparar_datos.py`, decidido). La base es la población por país
 de Our World in Data, y las demás fuentes solo cubren los años anteriores a su primer dato:
@@ -405,28 +405,32 @@ de Our World in Data, y las demás fuentes solo cubren los años anteriores a su
   A esos no se les agrega nada antes: la cuota de su región inventaría gente donde no la había.
 - **Los demás que empiezan tarde** (17 micro-estados y territorios desde 1800, Irlanda y Curazao
   desde 1950, y Sudán del Sur, con 859 000 personas en 1600) se completan hacia atrás:
-  - **Maddison 2020:** sus puntos anteriores (años 1, 1000, 1500, 1600, 1700, 1820…), si los hay.
-  - **Clio-Infra (2016):** puntos cada 50 años desde 1500, empalmados: se escalan para coincidir
-    con la fuente de arriba en su primer año, y se descartan si difieren más de un 50 %. Con la
-    serie de Our World in Data ya no aporta en ningún país.
+  - **Maddison 2020:** sus puntos anteriores (años 1, 1000, 1500, 1600, 1700, 1820…), si los hay. Los de
+    **Irlanda** hasta 1920 son de toda la isla, y desde 1921 no cuentan Irlanda del Norte: lo anterior se
+    multiplica por la razón entre los dos años (0,71), que supone constante el reparto entre norte y sur
+    (`al_territorio_actual`).
   - **Antes del primer año conocido:** la población de la región del país según HYDE (seis
     regiones), multiplicada por la cuota del país en esa región en su primer año conocido. Supone
     que esa cuota fue constante hacia atrás.
 
 **Natalidad desde 1800** (`natalidad.csv`):
 
-- **1800 a 2015:** la tasa bruta de natalidad de Gapminder, año por año. Desde 1950 se basa en la
+- **1800 a 1959:** la tasa bruta de natalidad de Gapminder, año por año. Desde 1950 se basa en la
   ONU (*World Population Prospects*); antes, en las series históricas que compila Gapminder.
-- **2016 a 2024:** la tasa bruta del Banco Mundial (`SP.DYN.CBRT.IN`, basada en la ONU). Si
-  falta algún año entre dos tasas, se interpola.
+- **1960 a 2024:** la tasa bruta del Banco Mundial (`SP.DYN.CBRT.IN`, basada en la ONU). Si
+  falta algún año entre dos tasas, se interpola. Hasta diciembre de 2026 entraba solo desde 2016, y en
+  15 países las dos fuentes diferían más de un 20 % en el empalme; en 1960 son dos: China, donde el Banco
+  Mundial recoge la gran hambruna (20,9 por mil contra 37,7), y Uzbekistán.
+- **Palestina:** el Banco Mundial empieza en 1990; hasta 1989, la de Gapminder.
+- **Groenlandia y Taiwán:** Gapminder termina en 1949. En Groenlandia se interpola hasta 1960; Taiwán, que
+  el Banco Mundial no publica, sigue con la última tasa escalada por la fecundidad, como en 2025.
 - **2025:** la última tasa escalada por la fecundidad de Gapminder:
   `tasa(t) = tasa(u) × fecundidad(t) / fecundidad(u)`, o constante si falta la fecundidad.
 - **Sin tasa de Gapminder** (Andorra, Dominica, Islas Marshall, Liechtenstein, Mónaco, Nauru,
   Palaos, San Cristóbal y Nieves, San Marino y Tuvalu): 7 × su fecundidad hasta 1959, una
   aproximación de la tasa bruta, y desde 1960 la del Banco Mundial. Kosovo, Bermudas, Curazao,
   Islas Feroe, Gibraltar e Isla de Man tienen solo la del Banco Mundial, desde 1960: antes, la de
-  su época. Guernsey y Jersey no tienen ninguna y usan la de su época. Sin tasa de Gapminder, la del
-  Banco Mundial entra completa; con ella, solo desde 2016.
+  su época. Guernsey y Jersey no tienen ninguna y usan la de su época.
 
 **Natalidad antes de 1800, por épocas** (decidido), como el Population Reference Bureau en *How
 Many People Have Ever Lived on Earth?*: 80 por mil antes del año 1, 60 hasta 1650, 50 hasta 1750 y
@@ -441,14 +445,14 @@ coinciden.
 - Si una serie termina antes del año 2000, el país se salta y queda vacío. No se extiende la
   última población hasta 2025, ni se conserva un valor de un cálculo anterior.
 
-**Resultados y comprobación de cordura.** El total mundial da unos **88 590 millones** de
-personas nacidas desde el 10 000 a. C. Los mayores son India (24 100 millones) y China (16 100
-millones). Irán (1 330), Egipto (1 170) y Japón (1 100) suman muchas veces su población actual, y
+**Resultados y comprobación de cordura.** El total mundial da unos **88 550 millones** de
+personas nacidas desde el 10 000 a. C. Los mayores son India (24 100 millones) y China (16 000
+millones). Irán (1 330), Egipto (1 180) y Japón (1 100) suman muchas veces su población actual, y
 Australia (315) casi toda en su población aborigen. El Population Reference Bureau estima unos
 117 000 millones desde la aparición del ser humano moderno (190 000 a. C.), y unos 108 000
 millones desde el 8000 a. C., con las mismas natalidades por época; la diferencia viene sobre
 todo de sus propias estimaciones de la población mundial antigua, más altas que las de HYDE. Con
-una natalidad fija de 40 por mil, el total daría 60 800 millones. **Las cifras sirven para
+una natalidad fija de 40 por mil, el total daría 60 700 millones. **Las cifras sirven para
 comparar países entre sí, no como conteo exacto.**
 
 **Limitaciones que hay que conocer:**
@@ -464,6 +468,12 @@ comparar países entre sí, no como conteo exacto.**
   Catar, Gambia, Mauricio y Samoa. En otros trece, entre dos y tres veces. Se dejó como viene, porque no se puede saber cuál de los
   dos lados es el correcto. Pesa poco: en esos nueve países, esos diez años suman unos 3 millones de nacidos de los
   88 600 millones del total.
+- **Arabia Saudita, entre 1949 y 1950,** tiene otro salto de la misma fuente: baja de 3,05 a 1,70 millones. Es
+  el único país con uno así en ese año. Se dejó como viene, por la misma razón.
+- **El Reino Unido cuenta también a toda Irlanda** en parte de la serie: sube de 12,3 millones en 1810 a 20,7 en
+  1820, y desde ahí coincide con Maddison, que hasta 1920 incluye la isla. Son unos 14 millones de nacidos
+  contados dos veces, de los 516 del Reino Unido. No se restan, porque la fuente no baja en 1921 y no se sabe
+  hasta cuándo los incluye.
 - Antes de 1500, casi todo viene de las estimaciones de HYDE por país, que son gruesas.
 - **América precolombina, ajustada a Denevan** (`ajustar_america`). HYDE da unos 60 millones para
   América en 1500, parecido a los 54 de Denevan (*The Native Population of the Americas in 1492*,
@@ -520,21 +530,23 @@ Banco Mundial. `ourworldindata.org`, `www.prb.org` y `api.worldbank.org` se habi
 - [`owid/co2-data`](https://github.com/owid/co2-data), commit `382ee6c` (2 de junio de 2026),
   archivo `owid-co2-data.csv`: población por país hasta 2024.
 - [`owid/owid-datasets`](https://github.com/owid/owid-datasets), commit `6155d4c` (14 de abril de
-  2025): *Maddison Project Database 2020*, *Global Population by Region (HYDE 2016 & UN 2017)* y
-  *Population (Clio-infra (2016)), with Island of Ireland (Rep. + Northern)*.
+  2025): *Maddison Project Database 2020* y *Global Population by Region (HYDE 2016 & UN 2017)*.
 - [`open-numbers/ddf--gapminder--systema_globalis`](https://github.com/open-numbers/ddf--gapminder--systema_globalis),
   commit `ee19060` (7 de mayo de 2026): tasa bruta de natalidad por país de 1800 a 2015
   (`crude_birth_rate_births_per_1000_population`) e IDH del PNUD de 1990 a 2023
   (`hdi_human_development_index`), alfabetización de adultos de la UNESCO
   (`literacy_rate_adult_total_percent_of_people_ages_15_and_above`), usuarios de internet del
-  Banco Mundial (`internet_users`) y población histórica (`total_population_with_projections`, solo
-  para la serie larga de Jersey y Reunión).
+  Banco Mundial (`internet_users`).
 - [`open-numbers/ddf--gapminder--fasttrack`](https://github.com/open-numbers/ddf--gapminder--fasttrack),
   commit `dee8978` (15 de octubre de 2026): fecundidad por país de 1800 a 2100
   (`children_per_woman_total_fertility`), PIB per cápita PPA en dólares internacionales de 2021
   (`gdp_pcap`, versión 32, basado en el Banco Mundial), emigrantes por país de origen
   (`emigrant_n`, de la ONU), estatus de libertad de Freedom House (`freedstatus_fh`), índice de
   democracia de la EIU (`demox_eiu`).
+- **Retiradas en diciembre de 2026:** la población de Clio-Infra (2016, de `owid/owid-datasets`) y la de Gapminder
+  (`total_population_with_projections`). Con la serie histórica de Our World in Data ya no cambiaban ningún dato, así
+  que no se bajan. `preparar_datos.py` las acepta todavía como argumentos opcionales; sus URL están en
+  `FUENTES_RETIRADAS` de `listado/descarga/catalogo.py`.
 - [`datasets/world-development-indicators`](https://github.com/datasets/world-development-indicators),
   commit `4ebec5a` (1 de julio de 2026), archivo `indicators/ny.gdp.pcap.cd/data.csv`: PIB per
   cápita en dólares corrientes del Banco Mundial (`NY.GDP.PCAP.CD`), hasta 2025.
@@ -562,7 +574,7 @@ Para los recursos de las lenguas y el mapa:
   Natural Earth (dominio público), escala 1:50 millones.
 
 **Para reproducir todo de una vez:** `python3 descargar_fuentes.py --destino /tmp/fuentes --rehacer`
-baja las 436 fuentes (unos 35 MB) desde sus commits fijos, compara cada una (salvo la de la API del Banco Mundial) con su SHA-256 en
+baja las 434 fuentes (unos 35 MB) desde sus commits fijos, compara cada una (salvo la de la API del Banco Mundial) con su SHA-256 en
 `fuentes.sha256` y corre todos los scripts. Si las fuentes no cambiaron, el proyecto queda
 idéntico. El job `reproducir` de `pruebas-listado-paises.yml` lo hace en la CI cuando se lanza a
 mano (*Run workflow*) y el día 3 de cada mes, y falla si algún archivo cambia; la corrida mensual, si falla, abre un issue (uno solo mientras siga abierto) con el enlace y los pasos para rehacer el manifiesto. Como el grapher de

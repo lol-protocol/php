@@ -109,6 +109,7 @@ curl http://initech.fun                     # Prueba SIN SSL primero
 
 # --- 05: (re)despliegue de la landing page ---
 ./05-deploy-landing-page.sh initech.fun
+./05_B-deploy-paginas-astros.sh initech.fun   # opcional: /astros-3d/ y /efemerides/
 
 # --- 07: endurecimiento y operación (independientes entre sí) ---
 ./07_A-install-fail2ban-autoupdates.sh
@@ -178,6 +179,7 @@ Todo lo que hagas ahí se refleja en los mismos archivos que tocan estos scripts
 | 03 | `03-configure-nginx-site.sh <dominio>` | Crea el virtual host de Nginx (estático, sin PHP) y copia la landing page |
 | 04 | `04-setup-ssl.sh <dominio> [email] [--force] [--staging]` | Obtiene certificado SSL. Verifica antes que el DNS apunte al VPS; sin terminal y con el DNS mal, **aborta** para no gastar un intento de Let's Encrypt (`--force` lo salta). `--staging` pide un certificado de prueba sin límite semanal |
 | 05 | `05-deploy-landing-page.sh` | (Re)copia los archivos de la landing page |
+| 05_B | `05_B-deploy-paginas-astros.sh <dominio>` | *(Opcional)* Publica `astros-3d/` y `efemerides/` en `/astros-3d/` y `/efemerides/` del dominio de la landing. Copia solo lo que las páginas cargan. Requiere `03`; para actualizarlas, se corre otra vez |
 | 07_A | `07_A-install-fail2ban-autoupdates.sh` | Instala fail2ban y actualizaciones automáticas de seguridad (sin reinicio automático). Jails: SSH, Nginx (bots que barren rutas como `wp-login.php`, fuerza bruta a `auth_basic` y peticiones malformadas, en los logs de **todos** los dominios) y `recidive` (una semana fuera a quien reincide) |
 | 07_B | `07_B-nginx-security-headers.sh` | Agrega HSTS, X-Frame-Options, X-Content-Type-Options y Referrer-Policy a todos los dominios, oculta la versión de Nginx (`server_tokens off`) y define un vhost por defecto que corta el tráfico por IP o con un Host ajeno (archivos en `conf.d/`) |
 | 07_C | `07_C-harden-ssh.sh` | *(Opcional, requiere tu llave pública)* Autoriza tu llave y desactiva login por contraseña y de root. Exige confirmar que ya probaste la llave; `--revert` lo deshace |
@@ -278,6 +280,10 @@ sin argumentos muestran el uso y salen con código 2.
 | `JOURNAL_MAX_USE` | `200M` | Tope del journal de systemd (`07_D`): evita que los logs llenen un disco chico. Se ve con `journalctl --disk-usage` |
 | `WHISPER_VERSION` / `WHISPER_MIN_GB` | `20250625` / `8` | Versión fija de `openai-whisper` y GB libres mínimos para instalar (`02_I`); `WHISPER_FORCE=1` salta la comprobación de disco |
 | `GUNICORN_WORKERS` | según CPU y RAM | Workers de gunicorn por app Python (`06_B`). Por defecto 2×CPU+1, acotado a RAM÷512 MB (mínimo 2): 1 GB → 2, 2 GB → 3 |
+| `RATE_LIMIT` | `10r/s` | Peticiones por segundo (`r/s`) o por minuto (`r/m`) que acepta cada IP en una app Python (`06_B`, con `limit_req` de Nginx); lo que pasa recibe un 429. `0` quita el limite |
+| `RATE_BURST` | `20` | Cuantas peticiones de mas acepta Nginx de golpe antes de aplicar `RATE_LIMIT` (`06_B`) |
+| `APP_MEMORY_MAX` | 75 % de la RAM | Tope de memoria (`MemoryMax` de systemd) de cada app Python (`06_B`): si lo pasa, el kernel mata un worker de esa app y no el resto del VPS. `infinity` lo quita |
+| `PYTHON_APP_PACKAGES` | `flask==3.1.3 gunicorn==27.0.1` | Lo que `06_B` instala en el entorno virtual, con versiones fijas |
 | `PHP_WWW_MAX_CHILDREN` | `2` | Procesos máximos del pool `www` por defecto de PHP-FPM, que `02_B` deja en `ondemand` (las apps llevan su propio pool) |
 | `PHP_MAX_CHILDREN` | `5` | Procesos máximos del pool PHP-FPM de cada app PHP (`06_A`) y de Marcalibros (`06_E`); `ondemand` |
 | `PHP_DOCROOT` | vacío | Igual que `06_A --docroot`: subcarpeta de la app que Nginx sirve como raíz web |
@@ -300,11 +306,12 @@ Límites conocidos (decisiones de diseño, no bugs):
   propia. Lo que sigue compartido: Nginx (`www-data`) y el servidor PostgreSQL (un rol por app).
 - `remote-run.sh` usa `StrictHostKeyChecking=accept-new`: confía en la huella del VPS en la primera conexión. Verifícala
   con la consola del proveedor si te preocupa un MITM en esa primera vez.
-- Webmin (02_J) escucha solo en localhost. Para agregar su repositorio se ejecuta como root `setup-repos.sh`, que descarga
-  de `raw.githubusercontent.com/.../master` **otro** script (`webmin-setup-repo.sh`) y lo ejecuta, sin checksum: es el método
-  oficial de Webmin. No lo fijo a un commit porque no serviría (el envoltorio vuelve a bajar `master`) y el paquete `webmin`
-  que se instala después corre como root desde el repositorio del propio proyecto: instalar Webmin es confiar en Webmin
-  (el paquete sí lo verifica `apt` con la firma del repositorio). Las librerías de `02_I`/`06_B` se instalan con `pip` sin fijar versiones.
+- Webmin (02_J) escucha solo en localhost. Para agregar su repositorio se ejecuta como root `webmin-setup-repo.sh`, el
+  instalador oficial de Webmin, bajado de un **commit fijo** y comparado con su SHA-256 antes de correrlo (si no coincide,
+  no se ejecuta). Para subir de version, revisa el script del commit nuevo y cambia `WEBMIN_SETUP_COMMIT` y
+  `WEBMIN_SETUP_SHA256` en `02_J` (o pasalos por el entorno). El paquete `webmin` que se instala despues lo verifica `apt`
+  con la firma del repositorio. `06_B` instala Flask y gunicorn en versiones fijas (`PYTHON_APP_PACKAGES`); las librerias
+  de `02_I` se instalan con `pip` sin fijar versiones.
 - Las apps ven los procesos de las demás (`/proc` sin `hidepid`): por eso ningún script pasa secretos por la línea de comandos
   (contraseñas de bases por stdin, la URL del webhook del monitor por stdin de curl). Un `hidepid=2` en `/proc` lo cerraría del todo,
   pero no está probado en Ubuntu 24.04 y puede afectar a systemd, así que no se activa por defecto.

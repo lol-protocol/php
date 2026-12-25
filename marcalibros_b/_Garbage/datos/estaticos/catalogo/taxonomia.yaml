@@ -1,0 +1,144 @@
+# De datos/estaticos/catalogo/taxonomia.yaml: la lista `paletas` de cada movimiento.
+# Nadie la usaba para dibujar: la paleta de una pieza sale del ánimo de su obra (animos.yaml). Solo se validaba en qa/datos.py.
+movimientos:
+- id: romanticismo
+  paletas:
+  - atardecer
+  - amanecer
+  - noche
+  - niebla
+  - otono
+  - tormenta
+  - rosa
+  - esmeralda
+  - medianoche
+  - ceniza
+  - dorada
+  - tempestad
+- id: gotico
+  paletas:
+  - cripta
+  - sangre
+  - lunafria
+  - noche
+  - medianoche
+  - tormenta
+  - tempestad
+  - niebla
+  - ceniza
+  - otono
+- id: realismo-magico
+  paletas:
+  - tropico
+  - cobre
+  - polvo
+  - aguamarina
+  - esmeralda
+  - dorada
+  - rosa
+  - atardecer
+  - amanecer
+  - niebla
+- id: realismo
+  paletas:
+  - hollin
+  - papel
+  - ceniza
+  - niebla
+  - otono
+  - polvo
+  - atardecer
+  - amanecer
+- id: naturalismo
+  paletas:
+  - barro
+  - sulfuro
+  - fango
+  - hollin
+  - polvo
+  - tempestad
+  - otono
+  - ceniza
+- id: modernismo
+  paletas:
+  - jade
+  - malva
+  - pavo
+  - aguamarina
+  - lunafria
+  - rosa
+  - dorada
+  - esmeralda
+- id: vanguardias
+  paletas:
+  - primarios
+  - rojonegro
+  - dada
+  - tropico
+  - noche
+  - tormenta
+- id: barroco
+  paletas:
+  - orooscuro
+  - carmesi
+  - azulreal
+  - cripta
+  - ceniza
+  - noche
+- id: clasicismo
+  paletas:
+  - marmol
+  - terracota
+  - laurel
+  - egeo
+  - dorada
+  - atardecer
+  - amanecer
+  - tempestad
+  - sangre
+- id: simbolismo
+  paletas:
+  - mistico
+  - ambar
+  - opalo
+  - lunafria
+  - malva
+  - cripta
+  - tormenta
+- id: renacimiento
+  paletas:
+  - toscana
+  - lapislazuli
+  - fresco
+  - amanecer
+  - dorada
+  - laurel
+- id: ilustracion
+  paletas:
+  - razon
+  - peluca
+  - salon
+  - niebla
+  - rosa
+- id: expresionismo
+  paletas:
+  - grito
+  - bilis
+  - brasa
+  - sangre
+  - tormenta
+- id: surrealismo
+  paletas:
+  - delirio
+  - vigilia
+  - metamorfosis
+  - tropico
+  - aguamarina
+- id: oriente
+  paletas:
+  - sumi
+  - bermellon
+  - celadon
+  - indigo
+  - jade
+  - niebla

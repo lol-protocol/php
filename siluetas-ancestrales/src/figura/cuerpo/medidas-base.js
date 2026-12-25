@@ -1,7 +1,5 @@
 // Constantes y tablas del cuerpo: el lienzo, la altura por edad, las proporciones y los rangos que se aceptan.
 
-import { lerp } from '../../nucleo/numeros.js';
-
 export const LIENZO = { ancho: 600, alto: 1000, cx: 300, suelo: 980 };
 
 // Altura media (cm) por edad, para mujer y hombre.
@@ -12,14 +10,6 @@ export const ALTURA = {
 
 // Cuántas cabezas mide el cuerpo, según la edad.
 export const CABEZAS = [[2, 4.5], [5, 5.7], [8, 6.4], [11, 6.9], [14, 7.2], [18, 7.5]];
-
-export function porTabla(tabla, x) {
-  if (x <= tabla[0][0]) return tabla[0][1];
-  for (let i = 1; i < tabla.length; i++) {
-    if (x <= tabla[i][0]) return lerp(tabla[i - 1][1], tabla[i][1], (x - tabla[i - 1][0]) / (tabla[i][0] - tabla[i - 1][0]));
-  }
-  return tabla[tabla.length - 1][1];
-}
 
 // Niveles: puntos de referencia verticales (fracción de la altura desde la coronilla): [niño de 2 años, adulto].
 export const NIVELES = {

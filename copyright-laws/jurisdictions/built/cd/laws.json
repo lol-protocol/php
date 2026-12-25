@@ -21,7 +21,7 @@
     "pending_date": "",
     "data_status": "researched",
     "confidence": "low",
-    "last_checked": "2026-11-26",
+    "last_checked": "2026-12-24",
     "sources": {
       "law_name": {
         "url": "https://wipo.int/wipolex/en/details.jsp?id=7511",
@@ -34,9 +34,9 @@
         "checked": "2026-10-16"
       },
       "term_of_protection": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Democratic_Republic_of_the_Congo.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Democratic_Republic_of_the_Congo",
         "confidence": "medium",
-        "checked": "2026-10-16"
+        "checked": "2026-12-24"
       },
       "author_rights": {
         "url": "https://wipo.int/wipolex/en/details.jsp?id=7511",
@@ -49,9 +49,9 @@
         "checked": "2026-11-26"
       },
       "treaties_signatory": {
-        "url": "https://blogs.ashmolean.org/commons.wikimedia.org/wiki/Commons_Copyright_rules_by_territory/Democratic_Republic_of_the_Congo.html",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Democratic_Republic_of_the_Congo",
         "confidence": "medium",
-        "checked": "2026-10-16"
+        "checked": "2026-12-24"
       }
     },
     "changes": [

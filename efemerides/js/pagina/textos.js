@@ -1,4 +1,4 @@
-/* Los nombres que muestra la página: meses, signos (con su símbolo), astros y fases de la Luna. */
+/* Los nombres que muestra la página: meses, signos (con su símbolo), astros, fases de la Luna, movimientos, estaciones y ángulos. */
 (function (raiz, fabrica) {
   if (typeof module === 'object' && module.exports) {
     module.exports = fabrica();
@@ -22,6 +22,14 @@
     FASES: {
       nueva: 'luna nueva', creciente: 'creciente', cuarto_creciente: 'cuarto creciente', gibosa_creciente: 'gibosa creciente',
       llena: 'luna llena', gibosa_menguante: 'gibosa menguante', cuarto_menguante: 'cuarto menguante', menguante: 'menguante'
+    },
+    MOVIMIENTOS: { directo: '', retrogrado: 'retrógrado', estacionario: 'casi detenido' },
+    ESTACIONES: {
+      equinoccio_marzo: 'Equinoccio de marzo', solsticio_junio: 'Solsticio de junio',
+      equinoccio_septiembre: 'Equinoccio de septiembre', solsticio_diciembre: 'Solsticio de diciembre'
+    },
+    ANGULOS: {
+      conjuncion: 'conjunción (0°)', sextil: 'sextil (60°)', cuadratura: 'cuadratura (90°)', trigono: 'trígono (120°)', oposicion: 'oposición (180°)'
     }
   };
 }));

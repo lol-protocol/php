@@ -39,8 +39,7 @@ pageTest(app, "opening a country from the table moves the focus to its card", as
 pageTest(app, "languages: Portuguese plurals and German labels", async ({ page, summary }) => {
   await settle(page, url());
   await page.selectOption("#languageSelect", "por");
-  await page.waitForTimeout(150);
-  assert.equal(await page.locator(".viz-title").textContent(), "Leis por prazo de proteção");
+  await page.locator(".viz-title", { hasText: "Leis por prazo de proteção" }).waitFor(); // drawn once the translations arrive
   assert.equal((await page.locator("#facets legend").allTextContents()).join("|"), `Região|Tratados|Prazo de proteção|Situação dos dados|Requer atenção${PTYPES > 1 ? "|Tipo de proteção" : ""}`);
   assert.equal(await page.locator('label.check:has(input[value="Berne"])').getAttribute("title"), "Convenção de Berna");
   assert.equal(await summary(), `${N} de ${N} leis · ${J} jurisdições`);

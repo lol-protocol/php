@@ -13,7 +13,8 @@ paso, cuando alguien reclama), [`PREGUNTAS-PARA-ABOGADO.md`](PREGUNTAS-PARA-ABOG
 el equipo no puede decidir solo), [`CUMPLIMIENTO-LEY-21719.md`](CUMPLIMIENTO-LEY-21719.md) (qué
 hace el sitio frente a la ley chilena de datos y qué falta antes del 1 de diciembre de 2026),
 [`POLITICA-DE-PRIVACIDAD.md`](POLITICA-DE-PRIVACIDAD.md) (el borrador de la política de privacidad,
-con huecos), [`SI-HAY-UNA-FUGA.md`](SI-HAY-UNA-FUGA.md) (qué hacer el día que haya una fuga de datos),
+con huecos), [`EVALUACION-DE-IMPACTO.md`](EVALUACION-DE-IMPACTO.md) (el borrador de la evaluación de
+impacto: los riesgos de publicar una genealogía y qué decidir), [`SI-HAY-UNA-FUGA.md`](SI-HAY-UNA-FUGA.md) (qué hacer el día que haya una fuga de datos),
 [`CONTRIBUTING.md`](CONTRIBUTING.md) (cómo abrir un PR a mano)
 y [`SECURITY.md`](SECURITY.md) (cómo avisar de una fuga de datos sin publicarla).
 
@@ -99,9 +100,9 @@ al monorepo. No sustituye al `composer install` de cada carpeta (Composer no ins
 
 ## Carpetas `_Garbage/`
 
-Diecisiete proyectos (`Listado-colores/`, `Parsing-fb-in-mas/`, `astros-3d/`, `chat-con-libros/`, `cobros-ingresos-funnels/`,
-`defamatory-content-review/`, `etiquetador-pos/`, `iconos-tools/`, `leyes-comunes/`, `marcalibros_b/`, `newsletter-plugin/`,
-`phone-directory/`, `signos-zodiacales/`, `siluetas-ancestrales/`, `url-routing/`, `vps-setup/` y `web-animations/`) tienen una carpeta `_Garbage/` con material obsoleto: código que se sacó de uso,
+Diecinueve proyectos (`Listado-colores/`, `Parsing-fb-in-mas/`, `astros-3d/`, `chat-con-libros/`, `cobros-ingresos-funnels/`,
+`defamatory-content-review/`, `document-formats/`, `etiquetador-pos/`, `iconos-tools/`, `leyes-comunes/`, `marcalibros_b/`, `newsletter-plugin/`,
+`phone-directory/`, `portadas-svg/`, `signos-zodiacales/`, `siluetas-ancestrales/`, `url-routing/`, `vps-setup/` y `web-animations/`) tienen una carpeta `_Garbage/` con material obsoleto: código que se sacó de uso,
 versiones viejas y restos de iteraciones tempranas. **Se conserva a propósito**: la decisión del
 repositorio es guardar lo obsoleto como referencia en vez de borrarlo (la de
 `defamatory-content-review/` se restauró en #23 después de que #14 la borrara como "peso muerto").
@@ -117,7 +118,7 @@ Cada proyecto tiene su workflow en `.github/workflows/` y solo corre cuando camb
 
 - `estructura.yml`: siete jobs sobre la estructura del repo. `readme-projects` comprueba que la tabla de proyectos de este README liste todas las carpetas de la raíz; `readme-workflows`, que este apartado nombre todos los archivos de `.github/workflows/` (y ninguno que no exista); `workflows-listado`, que `.github/WORKFLOWS.md` (la tabla de nombre, disparadores y jobs de cada workflow) esté al día con ellos (`python3 .github/scripts/listar-workflows.py --comprobar`); `claude-md-rutas`, que las rutas que cita `CLAUDE.md` existan (`python3 .github/scripts/comprobar-rutas-de-claude-md.py`); `enlaces-md`, que los enlaces relativos de los `.md` apunten a algo que exista (`python3 .github/scripts/comprobar-enlaces-md.py`); `composer-validate`, `composer validate` en cada `composer.json` (estricto, salvo el de la raíz); y `landing-page`, que esa carpeta no tenga documentación, scripts ni archivos ocultos, porque `vps-setup/` la copia entera a la raíz del servidor web.
 - `pruebas-interruptores.yml`: pruebas de `interruptores/` (`php pruebas/ejecutar.php`: catálogo, dependencias, opciones, mínimos, estado, registro y usuarios; y `php pruebas/panel.php`, el panel en vivo con `php -S`), que `FUNCIONES.md` esté al día con `catalogo.json` (`php bin/generar.php --comprobar`) y PHPStan 2.1 (nivel 8, `phpstan.neon.dist`).
-- `pruebas-newsletter-plugin.yml`: comprobador de coherencia de los documentos de `newsletter-plugin/` (`php pruebas/ejecutar.php`, con documentos de ejemplo, y `php bin/comprobar-docs.php`: numeración sin huecos, referencias cruzadas, tablas del modelo, términos reemplazados y filas abiertas de `docs/00`) en PHP 8.3 y 8.4, y PHPStan 2.1 (nivel `max`, `newsletter-plugin/phpstan.neon.dist`). Las pruebas cubren también el perfil de frecuencia de Conce (`newsletter-plugin/plugin/`), el único código del plugin por ahora.
+- `pruebas-newsletter-plugin.yml`: comprobador de coherencia de los documentos de `newsletter-plugin/` (`php pruebas/ejecutar.php`, con documentos de ejemplo, y `php bin/comprobar-docs.php`: numeración sin huecos, referencias cruzadas, tablas del modelo, términos reemplazados y filas abiertas de `docs/00`) en PHP 8.3, 8.4 y 8.5, y PHPStan 2.1 (nivel `max`, `newsletter-plugin/phpstan.neon.dist`). Las pruebas cubren también el perfil de frecuencia de Conce (`newsletter-plugin/plugin/`), el único código del plugin por ahora.
 - `pruebas-defamatory-content-review.yml`: `phpunit` (tests, PHPStan y benchmark de `defamatory-content-review/`) y `chat-front-guard` (tests en Node del tope de letras repetidas para el front, `defamatory-content-review/js/`).
 - `pruebas-personas-especiales.yml`: pruebas de `personas-especiales/` (`./vendor/bin/phpunit --fail-on-skipped`) en PHP 8.1 a 8.4 contra PostgreSQL (una omisión de las pruebas de base de datos es un fallo), `migraciones`: que `bin/migrar.php` aplique `database/migraciones/` dos veces en PostgreSQL que la base rechace una exclusión activa sin prueba, un estado sin lo que le corresponde (p. ej. una rechazada sin razón), un motivo de texto libre y cualquier edición de la auditoría, y que editar una migración ya aplicada detenga a `bin/migrar.php`, y `analisis-estatico`: PHPStan 2.1 en nivel `max` sobre `src/`.
 - `pruebas-phone-directory.yml` (también corre si cambia `defamatory-content-review/`, que `phone-directory/` usa como dependencia): `phone-directory` (tests de `phone-directory/`, incluidos los ejemplos, contra SQLite y PostgreSQL, y el benchmark) y `phone-directory-ports` (tests de sus ports a Python y Java).

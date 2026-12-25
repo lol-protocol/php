@@ -47,6 +47,9 @@ salida/jpg/             salida del generador (JPG con grano)
 datos/generados/manifest.json    índice generado
 salida/revision/        hojas de contacto para revisión humana
 generator/nucleo/escena.py       modelo de escena compartido (degradado, círculo, polígono)
+generator/nucleo/piezas.py       id de cada pieza y recorrido de la taxonomía
+generator/nucleo/archivos.py     escritura atómica y sha256 de archivos
+generator/nucleo/rejilla.py      hojas de sprites y filas de una rejilla
 generator/plantillas/    paquete: paletas, motivos, adornos, arquetipos y paisaje por movimiento
 generator/nucleo/render_svg.py  escena → SVG determinista
 generator/nucleo/render_raster.py  escena → imagen (2× supersampling, grano opcional)
@@ -330,7 +333,7 @@ El check del catálogo llegó a tardar 21–30 min (casi todo, el build de las 2
 1. `python generator/bin/verificar_gutenberg.py --csv` escribe `salida/revision/gutenberg-prellenado.csv` (con los ids que Gutendex da sin ambigüedad y una `nota` de dónde sale cada fila).
 2. Revisar ese CSV a mano (las filas con duda) y aplicarlo: `python generator/bin/gutenberg_manual.py aplicar salida/revision/gutenberg-prellenado.csv`. Edita solo los bloques `gutenberg` de `taxonomia.yaml` y la valida antes de escribir.
 3. Regenerar y probar: `python generator/bin/construir_paralelo.py` (o `construir.py --all`) y `python -m pytest -q tests`; commitear taxonomía y manifest. El `gutenberg` no entra en el hash de las piezas, así que no deberían cambiar los hashes de referencia.
-4. `datos/estaticos/revision/REVISION-GUTENBERG.csv` es la alternativa a mano: 2200 filas, todas sin rellenar.
+4. `datos/estaticos/revision/REVISION-GUTENBERG.csv` es la alternativa a mano: 2200 filas. No se versiona sin rellenar (la vacía está en `_Garbage/`): la escribe `gutenberg_manual.py lista`.
 
 **Pendiente, contenido sin verificar** (no depende de red, sí de una persona que lo lea): títulos, tipos y atribuciones de las obras de las fases 2 y 4 y las frases de memoria (`REVISION-DUDAS.md`, secciones 3, 6 y 7; todo marcado `sin_verificar`), los títulos originales de `datos/estaticos/catalogo/titulos-originales.yaml` (67 obras) y la fecha de muerte de Murasaki Shikibu en su frase retirada. Las frases en árabe, persa, hindi, de *Genji* y de Lu Xun se retiraron hasta tener texto verificado; la composición de esas escrituras sigue lista (muestras en `datos/estaticos/catalogo/escrituras.yaml`).
 
@@ -403,7 +406,7 @@ Cosas a tener en cuenta:
 
 ### Datos separados del código (diciembre)
 Antes, `catalog/` mezclaba tres cosas: los YAML que escribe una persona, lo que genera el build y se versiona (`manifest.json`, `muestras/`) y la salida pesada que no se versiona (`svg/`, `jpg/`…). Ahora cada una tiene su carpeta, y las fuentes y los esquemas, que eran datos escondidos entre el código, también:
-- `datos/estaticos/`: `catalogo/` (los 9 YAML), `esquemas/` (los dos JSON Schema), `ejemplos/`, `fuentes/` (antes `generator/fuentes/`) y `revision/` (`REVISION-GUTENBERG.csv`, antes en la raíz).
+- `datos/estaticos/`: `catalogo/` (los 9 YAML), `esquemas/` (los dos JSON Schema), `ejemplos/`, `fuentes/` (antes `generator/fuentes/`) y `revision/` (`REVISION-GUTENBERG.csv`; solo existe cuando `gutenberg_manual.py lista` la escribe).
 - `datos/generados/`: `manifest.json`, `muestras/` y `hashes_referencia.json` (antes en `tests/catalogo/`). Los escribe el generador o `test_generador.py --actualizar`; no se editan a mano.
 - `salida/`: `svg/`, `jpg/`, `jpg2x/`, `revision/` y `.cache/`; todo ignorado por git y publicado por la CI. Una sola carpeta en el `.gitignore` y en la caché de CI.
 - `docs/`: `PLAN.md` y `REVISION-DUDAS.md`. En la raíz de `marcalibros_b/` quedan solo `README.md`, `CLAUDE.md`, `manifiesto.tsv`, `pytest.ini` y `.gitignore`.
@@ -420,3 +423,12 @@ Con una prueba por cada error corregido, salvo el límite de lado, las subidas s
 - **CSV de Gutenberg:** el error dice la fila real del CSV y se acepta el BOM con el que guarda Excel.
 - **`manifiesto.tsv`:** `loc` restaba una línea de más por archivo, y las vacías de cada docstring dos veces. Los módulos de `editor/js/` traen su propia descripción, y los `.js` y `.css` cuentan comentarios.
 - **DRY y nombres:** los mínimos 50×350 y el lado máximo viajan en `editor-datos.js`; `MUERTE_MAXIMA` se define solo en `qa`; las pruebas importan de `datos_editor`, no del script `editor_datos.py`.
+
+### Tercera pasada DRY (diciembre)
+La salida no cambia: las piezas de referencia, `marca/` y `editor-datos.js` salen idénticos. Sí cambia el código de `MODULOS_DE_RENDER`, así que la primera ejecución de la CI rehace la caché.
+- **`nucleo/piezas.py`:** `id_de_pieza`, `recorrer_autores` y `recorrer`. El id se escribía a mano en ocho archivos.
+- **`nucleo/archivos.py`:** `escribir_atomico` (antes en `construccion/cache.py`) sirve también a las subidas y a los almacenes JSON; `sha256_de_archivo`.
+- **`nucleo/rejilla.py`:** `guardar_sprites` la comparten el editor y la página de revisión.
+- **`nucleo/color.py`:** `a_hex` y `degradado`, que `muestreo` y `render_raster` calculaban cada uno por su lado. `nucleo/escena.py`: `es_uno_a_siete`.
+- **`qa.color_contrario`**, **`identidad.rect_svg`**, **`editor.subidas.a_jpeg`** y **`csv_gutenberg.escribir_csv`**: un solo sitio cada una. La moderación arma los campos de estado en `_estado`.
+- `qa.huella_visual` y `qa.revisar_duplicados`, que no llamaba nadie, están en `_Garbage/`. También `recorte_franja` y `manifiesto_del_editor`, que solo llamaban a otra función. Y los parámetros `vb` de `documento_svg` y `ancla` de `texto_svg`, que nadie pasaba. Y los datos sin uso: la lista vacía `REVISION-GUTENBERG.csv` y las `paletas` de cada movimiento en `taxonomia.yaml` (la paleta sale del ánimo).

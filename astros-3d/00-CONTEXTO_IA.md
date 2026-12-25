@@ -16,7 +16,8 @@ Visor WebGL2 de 52 astros: 12 planetas (con 4 enanos), 21 lunas y 19 soles. Cada
 ## Arquitectura
 
 - `datos/estatico/astros.json`: la fuente de verdad.
-- `herramientas/generar.js` (piezas en `herramientas/generar/`): genera `datos/generado/astros.js` (para el visor) y `datos/generado/caracteristicas.md`. No se editan a mano.
+- `datos/estatico/nombres.json`: los nombres en 30 idiomas, de Wikidata (`herramientas/nombres-wikidata.js` los baja; `herramientas/nombres/limpiar.js` los limpia).
+- `herramientas/generar.js` (piezas en `herramientas/generar/`): genera `datos/generado/astros.js` y `datos/generado/nombres.js` (para el visor) y `datos/generado/caracteristicas.md`. No se editan a mano.
 - `js/nucleo/`: lógica pura probada en Node (cámara, caché LRU, ajustes, sombras de anillos, sentido de giro).
 - `js/texturas.js` (fachada) y `js/texturas/`: ruido, formas, relieve, color por tipo (`tipos.js`) y recorrido (`generar.js`).
 - `js/visor.js` (entrada) y `js/visor/`: matrices, geometría, shaders, GPU, recursos, astros en GPU, pasos de dibujo, entrada y ficha.
@@ -28,7 +29,7 @@ Visor WebGL2 de 52 astros: 12 planetas (con 4 enanos), 21 lunas y 19 soles. Cada
 - El relieve de cráteres es plano a propósito (tripofobia): ver el README.
 - El astro empieza quieto; la velocidad se limita a un rango lento.
 - No se borra código sin uso: se marca `@deprecated`.
-- Un PR por carpeta; los PR van en borrador y los fusiona la persona.
+- Un PR por carpeta; los PR van en borrador y cada sesión fusiona los suyos en verde (ver el `CLAUDE.md` raíz).
 
 ## Comandos
 

@@ -2,14 +2,14 @@
 
 namespace Tests\Chat\Inflection;
 
-use DefamatoryContentReview\Chat\ChatLineReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\Paths;
+use Tests\Support\ReviewsChatLines;
 
 /** Finés, árabe, hindi y tagalo (FinnishInflection, ArabicInflection, HindiInflection, TagalogInflection). */
 class FinnishArabicHindiTagalogTest extends TestCase
 {
+    use ReviewsChatLines;
     use AssertsInflectedForms;
 
     /** @return array<string,array{string,string,string,list<string>}> idioma, lema, tipo, formas que deben estar */
@@ -72,7 +72,7 @@ class FinnishArabicHindiTagalogTest extends TestCase
     #[DataProvider('lines')]
     public function testGeneratedFormsAreFoundButNeverBlock(string $language, string $line): void
     {
-        $result = ChatLineReviewer::create(Paths::config(), $language)->review($line);
+        $result = self::reviewLine($line, $language);
 
         $this->assertContains($result->getDecision(), ['review', 'reject'], $line);
     }

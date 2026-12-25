@@ -7,6 +7,29 @@ from textos import normalizar
 _ORDEN_CONFIANZA = {confianza: orden for orden, confianza in enumerate(CONFIANZAS)}   # de la más segura a la menos
 
 
+@functools.cache
+def _causas_por_termino(idioma):
+    """{término normalizado: sus causas modernas, de más a menos segura} de un idioma del glosario.
+
+    Va por idioma, y no de todo el glosario, para que la primera consulta normalice solo los términos del suyo.
+    """
+    modernas = {c["id"]: c for c in filas_csv("causas_modernas")}
+    causas = {}
+    for fila in filas_csv("causas_historicas"):
+        if fila["idioma"] == idioma:
+            moderna = modernas[fila["causa_id"]]
+            causas.setdefault(normalizar(fila["termino"]), []).append({
+                "causa_id": fila["causa_id"],
+                "nombre": moderna["nombre_spa"],
+                "cie10": moderna["cie10"].split(";"),
+                "confianza": fila["confianza"],
+                "nota": fila["nota"],
+            })
+    for encontradas in causas.values():
+        encontradas.sort(key=lambda r: (_ORDEN_CONFIANZA[r["confianza"]], r["nombre"]))
+    return causas
+
+
 def causa_moderna(termino, idioma):
     """Causas modernas a las que puede corresponder un término histórico, de más a menos segura.
 
@@ -16,20 +39,8 @@ def causa_moderna(termino, idioma):
     """
     if idioma not in IDIOMAS:
         raise ValueError(f"idioma «{idioma}»: debe ser un código ISO 639-3 de {sorted(IDIOMAS)}")
-    modernas = {c["id"]: c for c in filas_csv("causas_modernas")}
-    clave = normalizar(termino)
-    encontradas = [
-        {
-            "causa_id": fila["causa_id"],
-            "nombre": modernas[fila["causa_id"]]["nombre_spa"],
-            "cie10": modernas[fila["causa_id"]]["cie10"].split(";"),
-            "confianza": fila["confianza"],
-            "nota": fila["nota"],
-        }
-        for fila in filas_csv("causas_historicas")
-        if fila["idioma"] == idioma and normalizar(fila["termino"]) == clave
-    ]
-    return sorted(encontradas, key=lambda r: (_ORDEN_CONFIANZA[r["confianza"]], r["nombre"]))
+    # Copias: quien llama puede cambiar lo que recibe sin tocar el índice.
+    return [{**causa, "cie10": list(causa["cie10"])} for causa in _causas_por_termino(idioma).get(normalizar(termino), [])]
 
 
 @functools.cache

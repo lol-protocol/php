@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace ChatLibros\Libros;
 
+use ChatLibros\Texto\Normalizador;
+
 /**
  * Del XHTML de un capítulo EPUB a pasajes: un pasaje por párrafo (los muy cortos se unen), cada uno con
  * el capítulo en que está. Epub abre el zip y resuelve las rutas; este archivo solo sabe leer el HTML.
@@ -258,8 +260,27 @@ final class XhtmlAPasajes
     public static function htmlADom(string $html): \DOMDocument
     {
         $doc = new \DOMDocument();
+        // Ya es UTF-8: si un <meta> dice otra cosa, libxml le haría caso y lo leería mal.
+        $html = (string) preg_replace('/(<meta\b[^>]*\bcharset\s*=\s*["\']?)[\w.:-]+/i', '$1utf-8', self::aUtf8($html));
         ZipDeEpub::sinAvisosDeXml(static fn (): bool => $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_COMPACT));
         return $doc;
+    }
+
+    /**
+     * El XHTML de un EPUB tendría que venir en UTF-8, pero los hay en UTF-16 y, en EPUB viejos, en la codificación que dice su
+     * primera línea («encoding="windows-1251"»). Si no la dice, o no existe, se adivina como en un .txt.
+     */
+    private static function aUtf8(string $html): string
+    {
+        if (!mb_check_encoding($html, 'UTF-8') && preg_match('/^\s*<\?xml[^>]*\bencoding\s*=\s*["\']([\w.:-]+)/i', $html, $m) === 1
+            && preg_match('/^(?:utf|iso-8859-1$|us-ascii$)/i', $m[1]) !== 1) {
+            try {
+                return mb_convert_encoding($html, 'UTF-8', $m[1]);
+            } catch (\ValueError) {
+                // una codificación que PHP no conoce
+            }
+        }
+        return Normalizador::aUtf8($html);
     }
 
     /** Espacios (también el que no parte) y saltos de línea a un solo espacio, y sin guiones opcionales («caza&shy;dor»). */

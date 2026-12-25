@@ -11,3 +11,19 @@
 - ✅ D3 · `despliegue/.env.ejemplo` y `despliegue/.gitignore` · variables del VPS con `<<COMPLETAR_...>>`; el `.env` no se sube.
 - ✅ D1 · `00-LEEME.md` · pasos cortos de Windows al VPS.
 - ✅ `02-PENDIENTES.md` · agrega probar el despliegue real.
+
+## Tercera vuelta
+- ✅ C1 · `despliegue/.gitattributes` · fuerza fin de línea LF en `*.sh` y `.env.ejemplo` (con CRLF, bash fallaba con `set: pipefail: invalid option name`).
+- ✅ C2 · `despliegue/desplegar-vps.sh` · el `.env` se carga quitando los `\r` (con CRLF, cada valor quedaba con un `\r` pegado).
+- ✅ `00-LEEME.md` · una línea sobre qué hacer si el script falla en Windows.
+
+## Cuarta vuelta
+- ✅ C1 · `despliegue/desplegar-vps.sh` · `VPS_RUTA` debe ser absoluta (empezar por `/`); con `~` el shell lo expandía en el equipo de la persona y entre comillas se creaba una carpeta llamada `~`. Si la ruta empieza por la carpeta personal local, avisa.
+- ✅ C2 · `despliegue/desplegar-vps.sh` · `VPS_PUERTO` debe ser un número (antes el fallo aparecía recién en `--aplicar`).
+- ✅ `despliegue/.env.ejemplo` y `00-LEEME.md` · aclaran que la ruta del VPS es absoluta y sin `~`.
+
+## Analizadores más cortos
+- ♻️ Cada red dice sus datos en constantes (`RED`, `DOMINIOS`, `RESERVADOS`, `PUBLICACIONES`, `DOMINIOS_DE_PUBLICACION`) en vez de repetir hasta cinco métodos que solo devolvían un valor.
+- ♻️ `src/Analizador.php` (de 351 a 179 líneas) deja en `src/Analizador/Direccion.php` lo que se lee de la dirección y en `src/Analizador/Campos.php` lo que se lee del título, Open Graph y schema.org.
+- ♻️ `deLaDireccion()`: el identificador que lleva la dirección, que buscaban por separado LinkedIn, Bluesky y las páginas de fallecidos.
+- ✅ Dos comprobaciones nuevas: todo analizador pone su `RED`, sin repetirla, y solo Mastodon y el genérico van sin dominio.

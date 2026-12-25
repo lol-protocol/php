@@ -1,5 +1,4 @@
 """Pruebas de la validación de los CSV, el orden y el texto de las tablas (listado/tablas/)."""
-import shutil
 import unittest
 from unittest import mock
 
@@ -46,9 +45,8 @@ class ValidacionDeFilas(unittest.TestCase):
 
     def test_los_emigrantes_no_pasan_del_100_por_ciento(self):
         self.assertIn("emigrantes_pct", RANGOS)
-        with self.assertRaises(SystemExit) as error:
+        with self.assertRaisesRegex(SystemExit, "emigrantes_pct fuera de 0–100: 250"):
             generar_tabla.main(comprobar=True, rutas=self.proyecto_con(emigrantes_pct="250"))
-        self.assertIn("emigrantes_pct fuera de 0–100: 250", str(error.exception))
 
     def test_el_tope_de_io_por_internet_sale_de_la_constante(self):
         # Con el tope en 2, un IO 3 con poco internet es un error; antes solo se miraban IO 4 y 5 a mano.
@@ -101,9 +99,8 @@ class ReglasEntreArchivos(unittest.TestCase):
                 self.assertIn(mensaje, self.error_al_cambiar(archivo, clave, **cambios))
 
     def test_un_encabezado_distinto_se_rechaza(self):
-        with self.assertRaises(SystemExit) as error:
+        with self.assertRaisesRegex(SystemExit, "Encabezado inesperado en paises.csv"):
             leer(RUTAS.paises, COLUMNAS_PAISES[::-1])
-        self.assertIn("Encabezado inesperado en paises.csv", str(error.exception))
 
     def test_comprobar_nombra_lo_que_no_esta_al_dia_y_no_lo_escribe(self):
         carpeta = rutas_temporales(self).raiz
@@ -163,11 +160,10 @@ class OrdenYTextos(unittest.TestCase):
         self.assertIn("| uno \\| dos | tres cuatro |", tabla)
 
     def test_una_plantilla_sin_marcas_falla_con_un_mensaje_en_vez_de_dejar_la_vista_sin_datos(self):
-        rutas = rutas_temporales(self)
+        rutas = rutas_temporales(self, "mapa")
         plantilla = rutas.plantilla_vista
         plantilla.write_text('<script>const D = /*DATOS*/null; const M = /*MAPA*/null;</script>\n<div class="pagina"></div>',
                              encoding="utf-8")
-        shutil.copy(RUTAS.mapa, rutas.mapa)
         with self.assertRaises(SystemExit) as error:
             vista.vista_html([], {}, rutas=rutas)
         mensaje = str(error.exception)

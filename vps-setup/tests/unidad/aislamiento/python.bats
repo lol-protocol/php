@@ -45,7 +45,7 @@ py() { run bash "$VPS_DIR/06_B-setup-python-app.sh" "$@"; }
     grep -q "chown -R app-blog:app-blog $WWW_DIR/blog" "$SUDO_LOG"
     grep -q "chmod 750 $WWW_DIR/blog" "$SUDO_LOG"
     grep -q "^-u app-blog env -C $WWW_DIR/blog python3 -m venv" "$SUDO_LOG"
-    grep -q "^-u app-blog env -C $WWW_DIR/blog .*pip install --no-cache-dir flask gunicorn" "$SUDO_LOG"
+    grep -q "^-u app-blog env -C $WWW_DIR/blog .*pip install --no-cache-dir flask==[0-9.]* gunicorn==[0-9.]*$" "$SUDO_LOG"   # versiones fijas
     u="$SYSTEMD_DIR/blog.service"
     grep -qx "User=app-blog" "$u" && grep -qx "Group=app-blog" "$u"
     grep -qx "EnvironmentFile=-$WWW_DIR/blog/.env" "$u"

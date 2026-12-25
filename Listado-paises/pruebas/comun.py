@@ -1,5 +1,6 @@
 """Pruebas de los ayudantes comunes (listado/comun.py y listado/preparacion/valores_por_anio.py)."""
 import unittest
+from collections import defaultdict
 
 from listado import comun
 from listado.preparacion.valores_por_anio import en_anio, poner_dato
@@ -23,11 +24,11 @@ class AyudantesComunes(unittest.TestCase):
         self.assertEqual(comun.lista([], "ninguna"), "ninguna")
 
     def test_poner_dato_escribe_y_anota_o_deja_vacio_y_anota_la_falta(self):
-        fila, faltan, detalle = {"codigo": "AA", "idh": "x"}, [], []
+        fila, faltan, detalle = {"codigo": "AA", "idh": "x"}, defaultdict(list), []
         poner_dato(fila, "idh", (2023, 0.5), "{:.3f}".format, "PNUD", faltan, detalle)
-        self.assertEqual((fila["idh"], faltan, detalle), ("0.500", [], [("AA", "idh", 2023, "PNUD")]))
+        self.assertEqual((fila["idh"], faltan, detalle), ("0.500", {}, [("AA", "idh", 2023, "PNUD")]))
         poner_dato(fila, "idh", None, "{:.3f}".format, "PNUD", faltan, detalle)
-        self.assertEqual((fila["idh"], faltan, len(detalle)), ("", ["AA"], 1))
+        self.assertEqual((fila["idh"], faltan, len(detalle)), ("", {"idh": ["AA"]}, 1))
         self.assertEqual(en_anio({2020: 1.0}, 2020), (2020, 1.0))
         self.assertIsNone(en_anio({2020: 1.0}, 2021))
 

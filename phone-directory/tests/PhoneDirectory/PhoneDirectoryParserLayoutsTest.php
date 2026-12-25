@@ -10,9 +10,8 @@ class PhoneDirectoryParserLayoutsTest extends PhoneDirectoryParserCase
         $this->parser->parseContent("SMITH, John\n123 Main Street\n555-123-4567\n\nNO STREET HERE");
         $firstErrors = $this->parser->getErrorsCount();
 
-        $entries = $this->parser->parseContent("SMITH, John\n123 Main Street\n555-123-4567");
+        $this->onlyEntry("SMITH, John\n123 Main Street\n555-123-4567");
 
-        $this->assertCount(1, $entries);
         $this->assertSame(1, $this->parser->getEntriesCount());
         $this->assertSame(0, $this->parser->getErrorsCount(), "the {$firstErrors} error(s) of the first text are gone");
     }
@@ -25,11 +24,10 @@ class PhoneDirectoryParserLayoutsTest extends PhoneDirectoryParserCase
         555-123-4567
         TXT;
 
-        $entries = $this->parser->parseContent($content);
+        $entry = $this->onlyEntry($content);
 
-        $this->assertCount(1, $entries);
-        $this->assertEquals('Smith, John', $entries[0]->getFormattedName());
-        $this->assertStringContainsString('Main Street', $entries[0]->getStreet());
+        $this->assertEquals('Smith, John', $entry->getFormattedName());
+        $this->assertStringContainsString('Main Street', $entry->getStreet());
     }
 
     public function testRecordsWithoutBlankLineBetweenThem(): void
@@ -46,26 +44,19 @@ class PhoneDirectoryParserLayoutsTest extends PhoneDirectoryParserCase
 
     public function testDwellingLineIsTheStreetAfterTheName(): void
     {
-        $entries = $this->parser->parseContent("TAYLOR, Jim\nApt 4 Building 7\n555-123-4567");
-
-        $this->assertCount(1, $entries);
-        $this->assertSame('Apt 4 Building 7', $entries[0]->getStreet());
+        $this->assertSame('Apt 4 Building 7', $this->onlyEntry("TAYLOR, Jim\nApt 4 Building 7\n555-123-4567")->getStreet());
     }
 
     public function testPhoneOnTheNameLineAndMisreadDigits(): void
     {
-        $entries = $this->parser->parseContent("SMITH, John ........ 555-l23-4567\n12 Oak Street");
+        $entry = $this->onlyEntry("SMITH, John ........ 555-l23-4567\n12 Oak Street");
 
-        $this->assertCount(1, $entries);
-        $this->assertSame('Smith, John', $entries[0]->getFormattedName());
-        $this->assertSame('555-123-4567', $entries[0]->getPhoneNumber());
+        $this->assertSame('Smith, John', $entry->getFormattedName());
+        $this->assertSame('555-123-4567', $entry->getPhoneNumber());
     }
 
     public function testCityLineStaysInItsRecord(): void
     {
-        $entries = $this->parser->parseContent("SMITH, John\n12 Oak Street\nSpringfield\n555-123-4567");
-
-        $this->assertCount(1, $entries);
-        $this->assertSame('555-123-4567', $entries[0]->getPhoneNumber());
+        $this->assertSame('555-123-4567', $this->onlyEntry("SMITH, John\n12 Oak Street\nSpringfield\n555-123-4567")->getPhoneNumber());
     }
 }

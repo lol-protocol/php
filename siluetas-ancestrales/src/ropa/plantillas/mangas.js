@@ -3,7 +3,7 @@
 import { suavizar, tubo } from '../../nucleo/trazos.js';
 import { lerp } from '../../nucleo/numeros.js';
 import { brazoEnU } from '../../figura/cuerpo/cuerpo.js';
-import { parte, linea } from './formas.js';
+import { cinta, parte, recta } from './formas.js';
 
 export function finManga(M, tipo) {
   const { y, H } = M;
@@ -53,7 +53,7 @@ export function mangas(M, tipo, d, k, F, vuelo, puño) {
     fins.push({ s, ...m.fin });
     if (puño) {
       const { x, y, w } = m.fin;
-      detalles.push(linea(`M${x - w * 0.97} ${y - 1.5}L${x + w * 0.97} ${y - 1.5}`, k.ribete, Math.max(3, M.H * 0.011), 1, { cap: 'butt' }));
+      detalles.push(cinta(recta(x, w * 0.97, y - 1.5), k.ribete, Math.max(3, M.H * 0.011)));
     }
   }
   return { partes, detalles, fins };

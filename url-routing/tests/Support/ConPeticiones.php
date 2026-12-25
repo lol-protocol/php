@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Support;
 
 use App\Support\Datos\Database;
-use App\Support\Datos\Migrator;
 
 /**
  * Para las pruebas de extremo a extremo que quieren su propia base de datos en lugar de la compartida de
@@ -21,11 +20,7 @@ trait ConPeticiones
     {
         self::$dir = sys_get_temp_dir() . '/' . self::PREFIJO_DE_LA_BASE . '-' . getmypid();
         @mkdir(self::$dir, 0777, true);
-        $db = new Database('sqlite:' . self::$dir . '/genealogy.sqlite');
-        $migrator = Migrator::forSite($db, 'genealogy');
-        $migrator->migrate();
-        $migrator->seed();
-        self::sembrar($db);
+        self::sembrar(TestDatabases::enArchivo(self::$dir . '/genealogy.sqlite', 'genealogy'));
     }
 
     public static function tearDownAfterClass(): void

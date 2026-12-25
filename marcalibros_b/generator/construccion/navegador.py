@@ -8,7 +8,6 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from nucleo import muestreo
 from nucleo.render_raster import a_imagen
 from nucleo.escena import ALTO, ANCHO
 
@@ -59,8 +58,3 @@ def imagen_para_revision(entrada, esc, ruta):
     if dif > MAX_DIF_CHROMIUM:
         raise RuntimeError(f"{entrada['id']}: SVG y renderer raster difieren {dif:.1f}/255")
     return img, f"svg vía Chromium (dif. {dif:.1f})"
-
-
-def recorte_franja(esc):
-    """Colores de la franja de texto, muestreados sin rasterizar (ver muestreo.py)."""
-    return muestreo.franja_colores(esc)

@@ -6,20 +6,9 @@ namespace ParsingFbInMas;
 
 final class Threads extends Analizador
 {
-    public function red(): string
-    {
-        return 'threads';
-    }
-
-    public function dominios(): array
-    {
-        return ['threads.net', 'threads.com'];
-    }
-
-    protected function patronesDePublicacion(): array
-    {
-        return ['/post/'];
-    }
+    public const string RED = 'threads';
+    public const array DOMINIOS = ['threads.net', 'threads.com'];
+    protected const array PUBLICACIONES = ['/post/'];
 
     protected function extraer(array $d, ?string $url): array
     {

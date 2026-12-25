@@ -75,6 +75,18 @@ try {
     $vacio = true;
 }
 comprobar('una respuesta sin texto se avisa', $vacio);
+comprobar('una respuesta que llegó al largo máximo dice que quedó cortada',
+    (new GeneradorClaude($crearCliente($respuestaFalsa('Era de su', 'max_tokens')), 'm'))->generar('T', 'A', 'p', $pasajesIa) === 'Era de su' . GeneradorClaude::NOTA_CORTADA);
+/** Un cliente que falla con un error que no es del SDK, como cuando la red devuelve una página web en vez de la respuesta. */
+$clienteRoto = (object) ['messages' => new class {
+    public function create(mixed ...$argumentos): object
+    {
+        throw new \TypeError('detalle interno con la clave');
+    }
+}];
+$r = (new Dialogo($conversador, new GeneradorClaude($clienteRoto, 'm')))->responder('¿qué pasa con la carta de la hermana?');
+comprobar('un error inesperado del SDK cae a la búsqueda con un aviso, sin mostrar su detalle', $r['modo'] === 'busqueda'
+    && str_contains($r['texto'], 'Esto dice el libro') && str_contains($r['aviso'] ?? '', 'TypeError') && !str_contains($r['aviso'] ?? '', 'detalle interno'));
 
 echo "Dialogo\n";
 /** Un Generador falso: anota lo que recibe y devuelve un texto fijo, o falla si se le pide. */

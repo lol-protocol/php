@@ -174,7 +174,18 @@ class Etiquetar(unittest.TestCase):
         api = API()
         pedir_json(api, {"texto": "Uno."})
         pedir_json(api, {"texto": "Dos."})
-        self.assertEqual(list(api._modelos), [("spa", True)])
+        self.assertEqual(list(api._modelos), ["spa"])
+
+    def test_sin_lexico_no_carga_otro_modelo(self):
+        api = API()
+        pedir_json(api, {"texto": "La falda naranja."})
+        pedir_json(api, {"texto": "La falda naranja.", "lexico": False})
+        self.assertEqual(list(api._modelos), ["spa"])
+        con, sin = api.etiquetador("spa"), api.etiquetador("spa", lexico=False)
+        self.assertIs(con.modelo, sin.modelo)
+        self.assertIs(con.tokenizador, sin.tokenizador)
+        self.assertTrue(con.lexico)
+        self.assertFalse(sin.lexico)
 
 
 class PeticionesMalas(unittest.TestCase):
@@ -204,6 +215,15 @@ class PeticionesMalas(unittest.TestCase):
         self.assertIn("UTF-8", self.error(r, 400))
         r = pedir(self.api, "POST", "/etiquetar", b"{}", "application/json", consulta="idioma=spa")
         self.assertIn("en el cuerpo", self.error(r, 400))
+
+    def test_json_muy_anidado(self):
+        # Hasta Python 3.13, json agota la pila con miles de niveles y la API respondía 500 «error interno».
+        # Desde 3.14 json los lee sin recursión, y el error es otro: en las dos, tiene que ser un 400.
+        api = API()  # con el máximo por omisión: el de esta clase (50 bytes) lo cortaría antes
+        anidado = b"[" * 40000 + b"]" * 40000
+        for cuerpo in (anidado, b'{"texto": ' + anidado + b"}", b"[" * 50000):
+            r = pedir(api, "POST", "/etiquetar", cuerpo, "application/json")
+            self.assertNotEqual(self.error(r, 400), "error interno")
 
     def test_tipo_de_contenido(self):
         r = pedir(self.api, "POST", "/etiquetar", b"texto=hola", "application/x-www-form-urlencoded")

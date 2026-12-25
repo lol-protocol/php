@@ -14,7 +14,8 @@ API de WikiTree y de volcados de Wikidata, para un proyecto de genealogía. Nada
 - PHPStan 2.1.x más reciente, nivel `max` (`phpstan.neon.dist`).
 
 ## Arquitectura (`src/`)
-- `Detector` elige el `Analizador` por dominio; cada red es una subclase (`Twitter`, `WikiTree`…) con `extraer()`.
+- `Detector` elige el `Analizador` por dominio; cada red es una subclase (`Twitter`, `WikiTree`…) con sus constantes
+  (`RED`, `DOMINIOS`…) y `extraer()`. Lo común está en `Analizador` y sus rasgos `Analizador/Campos` y `Analizador/Direccion`.
 - `Metadatos` lee HTML (Open Graph, JSON-LD, microdatos) y `Fechas::normalizar` reduce las fechas.
 - `Perfil` es el resultado y **el único sitio** donde se aplica la regla de privacidad: fechas, lugares y parientes solo
   salen si consta una muerte; si no, `posiblemente_vivo` es verdadero. `revision_humana` siempre es verdadero.

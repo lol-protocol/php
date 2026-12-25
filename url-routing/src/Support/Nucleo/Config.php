@@ -64,22 +64,6 @@ class Config
     }
 
     /**
-     * @param array<array-key, mixed> $default
-     * @return array<array-key, mixed>
-     */
-    public static function getArray(string $key, array $default = []): array
-    {
-        $value = self::get($key, null);
-        if ($value === null) {
-            return $default;
-        }
-        if (is_array($value)) {
-            return $value;
-        }
-        return self::lista((string)$value);
-    }
-
-    /**
      * «a, b ,,c» → ['a', 'b', 'c']: the items of a comma-separated setting or option. An empty one («a,») is not an item.
      *
      * @return list<string>
