@@ -32,10 +32,7 @@ class MultiLanguagePhoneDirectoryParserFilesTest extends MultiLanguagePhoneDirec
 
     public function testInvalidUtf8LineIsAParseErrorNotAnEntry(): void
     {
-        $entries = $this->parser->parseContent("Juan Mu\xF1oz\nCalle Mayor 12\n\nAna Pérez\nCalle Sol 5", 'es');
-
-        $this->assertCount(1, $entries);
-        $this->assertEquals('Pérez, Ana', $entries[0]['entity']->getFormattedName());
+        $this->assertEquals('Pérez, Ana', $this->onlyEntry("Juan Mu\xF1oz\nCalle Mayor 12\n\nAna Pérez\nCalle Sol 5", 'es')['entity']->getFormattedName());
         $this->assertCount(1, $this->parser->getErrors());
         $this->assertEquals('Invalid UTF-8 encoding', $this->parser->getErrors()[0]['reason']);
     }

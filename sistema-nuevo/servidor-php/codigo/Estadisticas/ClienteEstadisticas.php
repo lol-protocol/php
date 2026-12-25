@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 namespace SistemaNuevo\Estadisticas;
+
 /**
  * Cliente HTTP hacia el microservicio de estadísticas en Java (servicio-estadisticas-java).
  */
@@ -53,16 +54,17 @@ final class ClienteEstadisticas
             $urls[$type] = $this->baseUrl . '/stats?' . http_build_query(['type' => $type] + $universo->aQuery());
         }
 
-        [$cuerpos, $huboRespuesta] = PedidoParalelo::pedir($urls);
+        [$cuerpos, $huboRespuesta, $agotados] = PedidoParalelo::pedir($urls);
 
-        $fallidos = array_keys(array_filter($cuerpos, fn ($body) => $body === null));
+        $fallidos = array_diff(array_keys($cuerpos, null, true), $agotados);
         if ($fallidos !== [] && $huboRespuesta) {
             // Al menos un tipo respondió (el servicio no está caído del todo): vale la
             // pena reintentar una vez los que fallaron. Pensado para el caso real de
             // que el servicio Java esté a mitad de recargar el CSV en caliente
             // (CargadorAcciones.iniciarWatcher, cada 5s) y momentáneamente no acepte
             // alguna conexión -- no para esperar a un servicio caído de verdad. Un
-            // solo reintento para todo el lote, no uno por tipo.
+            // solo reintento para todo el lote, no uno por tipo. Los que agotaron el
+            // timeout no se reintentan: harían esperar otro timeout entero.
             usleep(self::ESPERA_ENTRE_INTENTOS_MS * 1000);
             [$reintento] = PedidoParalelo::pedir(array_intersect_key($urls, array_flip($fallidos)));
             foreach ($reintento as $type => $body) {

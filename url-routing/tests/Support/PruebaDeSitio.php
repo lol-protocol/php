@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Support;
 
-use App\Support\Datos\Database;
-use App\Support\Datos\Migrator;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -30,9 +28,7 @@ abstract class PruebaDeSitio extends TestCase
         foreach (['genealogy', 'pos'] as $site) {
             $file = self::$dir . "/{$site}.sqlite";
             @unlink($file);
-            $migrator = Migrator::forSite(new Database("sqlite:{$file}"), $site);
-            $migrator->migrate();
-            $migrator->seed();
+            TestDatabases::enArchivo($file, $site);
         }
     }
 

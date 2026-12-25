@@ -14,6 +14,8 @@ import { ensamblarSvg } from './ensamblar.js';
 import { CAMPOS_DESCRIPTIVOS, compactar, contexto, hashCorto } from './elementos-svg.js';
 import { dibujarConColores, validarPersona } from './validar-persona.js';
 import { rotarRuta } from '../nucleo/rutas.js';
+import { propio } from '../nucleo/tablas.js';
+import { validarNombres } from '../generador/validacion.js';
 export { compactar } from './elementos-svg.js';
 
 /** Devuelve el SVG (texto) de la persona descrita. `opciones.compacto` da la versión liviana (ver `compactar`). */
@@ -22,7 +24,8 @@ export function renderizar(persona, opciones = {}) {
   const contorno = opciones.contorno ?? persona.contorno ?? 'ninguno'; // 'ninguno' | 'suave'
   const fondo = opciones.fondo ?? persona.fondo ?? 'ninguno';
   const vista = opciones.vista ?? persona.vista ?? 'frente';
-  validarPersona(persona, { detalle: nivel, contorno, vista });
+  validarNombres(opciones, ['detalle', 'fondo', 'contorno', 'vista', 'compacto']);
+  validarPersona(persona, { detalle: nivel, contorno, vista, fondo });
   const M = medidas({ ...persona.cuerpo, vista });
   const G = geometriaCabeza(M, persona.rostro);
   const piel = persona.piel;
@@ -43,7 +46,7 @@ export function renderizar(persona, opciones = {}) {
 
   // --- Prendas ---
   const prendas = (espalda ? prendasDeEspalda(persona.prendas) : persona.prendas).map((pr) => {
-    const f = PLANTILLAS[pr.plantilla];
+    const f = propio(PLANTILLAS, pr.plantilla);
     if (!f) throw new Error(`Plantilla desconocida: ${pr.plantilla}`);
     return { ...pr, r: dibujarConColores(`Prenda «${pr.id ?? pr.plantilla}»`, pr.colores, () => f(M, pr.params ?? {}, pr.colores, ctx)) };
   });

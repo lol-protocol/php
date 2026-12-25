@@ -11,10 +11,11 @@ use SignosZodiacales\Zodiaco;
 /** Los 72 ángeles del Shem ha-Mephorash y los 72 demonios de la Goetia. Cada uno se atribuye a un tramo de 5° del zodiaco tropical: seis por signo, desde Aries; cada signo se parte en seis tramos de fechas casi iguales (los primeros se llevan el día que sobre en los signos de 31 o 32 días), los mismos todos los años. Un ángel y el demonio del mismo número comparten tramo. Uso interno: la API es Zodiaco. */
 final class Espiritus
 {
+    /** La lista de espiritus.json donde está cada tipo. */
+    private const LISTAS = ['angel' => 'angeles', 'demonio' => 'demonios'];
+
     /**
-     * Ver Zodiaco::tramosDeEspiritus().
-     *
-     * @deprecated desde 1.3.1: antes elegía el año de las fechas y ahora no cambia nada.
+     * Ver Zodiaco::tramosDeEspiritus(). El parámetro $anio está obsoleto desde 1.3.1 y no cambia nada.
      *
      * @return list<array{0: array{0: int, 1: int}, 1: array{0: int, 1: int}}>
      */
@@ -61,8 +62,8 @@ final class Espiritus
             return null;
         }
         $datos = Datos::cargarEspiritus();
-        foreach (['angel' => $datos['angeles'], 'demonio' => $datos['demonios']] as $tipo => $lista) {
-            foreach ($lista as $entrada) {
+        foreach (self::LISTAS as $tipo => $lista) {
+            foreach ($datos[$lista] as $entrada) {
                 foreach ([$entrada['nombre'], ...($entrada['alias'] ?? [])] as $candidato) {
                     if (self::claveDeNombre($candidato) === $clave) {
                         return ['tipo' => $tipo, 'entrada' => $entrada];
@@ -87,14 +88,12 @@ final class Espiritus
     /** Ver Zodiaco::cualidadesDe(). */
     public static function cualidadesDe(string $tipo, int $numero, string $idioma): string
     {
-        if (!in_array($tipo, Zodiaco::TIPOS_DE_ESPIRITU, true)) {
-            throw new InvalidArgumentException("tipo debe ser uno de angel, demonio, no '$tipo'");
-        }
+        Validacion::exigirUnoDe('tipo', $tipo, Zodiaco::TIPOS_DE_ESPIRITU);
         if ($numero < 1 || $numero > 72) {
             throw new InvalidArgumentException("numero debe estar entre 1 y 72, no $numero");
         }
         $esp = Datos::cargarEspiritus();
-        return Frases::fraseDe($esp[$tipo === 'angel' ? 'angeles' : 'demonios'], 'numero', $numero, $idioma, [$esp['cualidades']], $esp['terminos'], $tipo);
+        return Frases::fraseDe($esp[self::LISTAS[$tipo]], 'numero', $numero, $idioma, [$esp['cualidades']], $esp['terminos'], $tipo);
     }
 
     /**
@@ -107,7 +106,7 @@ final class Espiritus
         $signo = Occidental::signoOccidental($fecha, 'tropical');
         $tramos = Tramos::tramosDelSigno($signo, 'tropical', Tramos::largosDeTramos(...));
         $k = Tramos::tramoQueContiene($fecha, $tramos);
-        $posicion = (int) Signos::posicion('occidental', $signo['id']);
+        $posicion = Signos::exigirPosicion('occidental', $signo['id']);
         return [$posicion * 6 + $k + 1, $signo, $tramos[$k]];
     }
 }

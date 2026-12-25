@@ -22,6 +22,8 @@ const medido = await page.evaluate(async () => {
 
     let llamadas = 0;
     const secuencia = new SequenceToggle(() => llamadas++, 1e6);
+    secuencia.scheduleNext();                 // como en las páginas: el ciclo ya está en marcha
+    llamadas = 0;
     secuencia.toggle();                       // pausa
     r.alPausar = llamadas;
     secuencia.toggle();                       // reanuda
@@ -32,6 +34,19 @@ const medido = await page.evaluate(async () => {
     r.conResume = llamadas;
     secuencia.pause();
     r.temporizadorTrasPausa = secuencia.timeoutId;
+
+    // Pausada a mitad de ciclo: el siguiente llega con lo que faltaba, ni antes ni desde cero.
+    let ciclos = 0;
+    const espera = (ms) => new Promise(listo => setTimeout(listo, ms));
+    const corta = new SequenceToggle(() => ciclos++, 600);
+    corta.scheduleNext();
+    await espera(400); corta.pause(); await espera(300); corta.resume();
+    ciclos = 0;
+    await espera(50);
+    const antes = ciclos;
+    await espera(350);
+    r.continua = [antes, ciclos];
+    corta.pause();
 
     // Un emisor: se cuentan los setInterval que abre toggle().
     const abiertos = [];
@@ -70,6 +85,18 @@ const medido = await page.evaluate(async () => {
     r.gestor = [];
     for (const accion of ['toggle', 'toggle', 'pause', 'resume']) { conGestor[accion](); r.gestor.push(gestionado.isRunning); }
 
+    // Las plantillas de elementos y de física generan código que corre sobre un contenedor.
+    r.plantillas = [['cajas', AnimationTemplate.jsCreateElements(3, 'caja', 'cajas')],
+        ['bolas', AnimationTemplate.jsPhysicsObjects(2, 5, 'bolas')]].map(([id, js]) => {
+        const contenedor = createDiv('');
+        contenedor.id = id;
+        contenedor.style.cssText = 'position:relative;width:100px;height:100px';
+        document.body.appendChild(contenedor);
+        new Function(`${js}\ntoggle.pause();`)();
+        return contenedor.children.length;
+    });
+    try { createAnimatedElements(1, 'x', '#no-existe'); } catch (error) { r.sinContenedor = true; }
+
     r.cascada = [generateCascadeDelay(0), generateCascadeDelay(2), generateCascadeDelay(2, 0.5)];
     r.requerido = requireElement('#web') === svg;
     try { requireElement('#no-existe'); } catch (error) { r.faltante = error.message; }
@@ -107,8 +134,9 @@ const medido = await page.evaluate(async () => {
 await browser.close();
 
 informe.igual('callback al pausar', medido.alPausar, 0);
-informe.igual('callback al reanudar con toggle()', medido.alReanudar, 1);
-informe.igual('callback al reanudar con resume()', medido.conResume, 1);
+informe.igual('reanudar a mitad de ciclo no repite el callback', medido.alReanudar, 0);
+informe.igual('resume() tampoco', medido.conResume, 0);
+informe.igual('el ciclo pausado termina cuando le tocaba', medido.continua, [0, 1]);
 informe.igual('temporizador tras pausar', medido.temporizadorTrasPausa, null);
 informe.igual('emisores al reanudar con toggle()', medido.emisoresAlReanudar, 1);
 informe.igual('líneas de 3 capas de 6 puntos', medido.lineas, 18 + 2 * 6);
@@ -117,6 +145,8 @@ informe.igual('la plantilla no declara SequenceToggle', medido.plantilla.declara
 informe.igual('la plantilla corre su función una vez al cargarse', medido.plantilla.construyo, 1);
 informe.igual('enlaces rotos en la página de htmlBase', medido.enlaces.filter(e => !existsSync(join(ANIMACIONES, e))), []);
 informe.igual('ManagerToggle pausa y reanuda su AnimationManager', medido.gestor, [false, true, false, true]);
+informe.igual('elementos que crean las plantillas', medido.plantillas, [3, 2]);
+informe.igual('createAnimatedElements avisa del contenedor que falta', medido.sinContenedor, true);
 informe.igual('generateCascadeDelay', medido.cascada, ['0s', '0.2s', '1s']);
 informe.igual('requireElement encuentra el elemento', medido.requerido, true);
 informe.igual('requireElement avisa del que falta', medido.faltante, 'Animation setup failed: #no-existe not found');

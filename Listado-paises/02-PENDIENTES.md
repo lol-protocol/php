@@ -8,7 +8,7 @@ Todo lo que queda depende de datos o decisiones de fuera. El código y la reorga
 
 ## 🟡 Media
 3. **Huecos de `paises.csv`**: IDH, alfabetización y democracia EIU (cuántos faltan está en «Estado de los datos» del `README.md`). No hay una fuente abierta que los llene.
-4. **Lenguas en nivel 1**: sin corpus anotado (UD o MasakhaPOS) ni texto web medido; conteo en el «Resumen» del `README.md`.
+4. **Lenguas en nivel 1**: sin corpus anotado (UD o MasakhaPOS), aunque varias sí tienen texto web medido; conteo en el «Resumen» del `README.md`.
 
 ## 🟢 Baja
 5. **Cambios de IL**: los siete cambios aceptados se pueden revertir si se prefiere.

@@ -15,9 +15,7 @@
 
   const metodos = {
     dibujarNotas: function () {
-      const c = this.c2d;
-      const W = this.canvas.width;
-      const H = this.canvas.height;
+      const { c, W, H } = this.lienzo();
       const ahora = this.motor.ctx.currentTime;
       c.fillStyle = 'rgba(4,4,12,0.28)';
       c.fillRect(0, 0, W, H);
@@ -53,9 +51,7 @@
     },
 
     dibujarParticulas: function () {
-      const c = this.c2d;
-      const W = this.canvas.width;
-      const H = this.canvas.height;
+      const { c, W, H } = this.lienzo();
       const ahora = this.motor.ctx.currentTime;
       const dt = this.pasoDeTiempo();
       const s = this.particulas;

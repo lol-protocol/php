@@ -7,15 +7,13 @@ namespace Tests\App\Repositories;
 use App\Repositories\Genealogy\ExclusionRepository;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\EnCadaMotor;
 use Tests\Support\TestDatabases;
 
 /** What the public form asks the repository: how many requests wait, and whether a persona already has one open. */
 class ExclusionAbiertaTest extends TestCase
 {
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
+    use EnCadaMotor;
 
     #[DataProvider('drivers')]
     public function testOnlyThePendingCountTowardsTheQueue(string $driver): void

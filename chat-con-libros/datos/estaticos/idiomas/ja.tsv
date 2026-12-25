@@ -16,7 +16,7 @@ codigo	ja
 nombre	日本語
 escritura	cjk
 cortar-hiragana	si
-vacias	こ|れ|そ|れ|あ|れ|こ|の
+vacias	こ|れ|そ|あ|の
 etiqueta.titulo	タイトル|題名|書名|title
 etiqueta.autor	著者|作者
 etiqueta.idioma	言語

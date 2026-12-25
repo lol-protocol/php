@@ -29,7 +29,7 @@ Opcionales: `bz2` (volcados de Wikidata `.json.bz2`) e `intl` (normalización Un
   publicaciones ni contadores de seguidores. **Fechas de nacimiento y de muerte, lugares de
   vida y parientes se guardan solo si la fuente da una fecha de muerte**; si una página trae
   `birthDate` de alguien sin `deathDate`, esa fecha se descarta (hay pruebas). Una fecha de muerte de relleno (`0000`,
-  `0000-00-00`) o imposible (`1850-13-45`) no cuenta como muerte, en schema.org igual que en WikiTree (`Fechas::normalizar`).
+  `0000-00-00`) o imposible (`1850-13-45`) no cuenta como muerte, en schema.org, en WikiTree y en Wikidata (`Fechas::normalizar`).
 - **El texto que escribió la persona (titular y descripción) se marca, no se borra.** Tres revisiones que se
   complementan (`src/Revision.php`), y las etiquetas salen en `marcas` con un aviso «leer el texto con cuidado»:
   1. El filtro de `../defamatory-content-review/` en su modo normal: datos personales como el RUT o un teléfono,
@@ -160,7 +160,7 @@ pierde en silencio porque el programa tomó la opción por un archivo). `-h` y `
 
 Es lo que más falta: los formatos están escritos de memoria. `bin/diagnostico.php` ayuda sin pedirte que copies
 HTML a mano. Sin opciones dice qué analizador reconoció la página y qué campos le sacó (sí o no, con la ruta de la
-URL enmascarada). Con `--esqueleto` escribe la estructura que ve el analizador (etiquetas, forma de sus valores) con
+URL enmascarada, y el dominio también si no es el de una red conocida: el de una página personal identifica a alguien). Con `--esqueleto` escribe la estructura que ve el analizador (etiquetas, forma de sus valores) con
 las letras cambiadas por `x` y los dígitos por `9`, conservando el largo y la puntuación: se puede compartir en un
 PR o un mensaje sin compartir el nombre, el usuario ni la biografía de nadie. Con eso se ajusta el analizador y se
 agrega una muestra **inventada** con esa misma forma a `pruebas/muestras/`. Las páginas reales no se suben al repo.
@@ -183,13 +183,14 @@ perfil de red social no se empareja con registros de fallecidos ni con nada.
 
 ## Cómo agregar una red
 
-Una clase en `src/` que extienda `Analizador` (`red()`, `dominios()` y `extraer()`),
+Una clase en `src/` que extienda `Analizador` (las constantes `RED` y `DOMINIOS`, y `extraer()`),
 registrada en `Detector::analizadores()` y en `src/cargar.php`, con su muestra en
 `pruebas/muestras/` y sus comprobaciones en `pruebas/temas/redes.php`. Cualquier otra que
 ponga Open Graph (Pleroma, Misskey…) se hace igual que `Twitter.php`; Mastodon, que no tiene un dominio fijo,
 se reconoce por la forma del título (`Mastodon::reconoce()`).
 
-Tres ganchos opcionales, que por defecto no hacen nada: `reservados()` (primeros tramos de la ruta que no son un
-usuario, como `home` o `p`), `patronesDePublicacion()` (expresiones contra la ruta que dicen que la página es una
-publicación: su texto no se guarda) y `dominiosDePublicacion()` (dominios donde toda página lo es, como `youtu.be`).
-`nombreYUsuario()` y `usuarioConArroba()` de `Analizador` resuelven los títulos «Nombre (@usuario)».
+Tres constantes opcionales, vacías por defecto: `RESERVADOS` (primeros tramos de la ruta que no son un
+usuario, como `home` o `p`), `PUBLICACIONES` (expresiones contra la ruta que dicen que la página es una
+publicación: su texto no se guarda) y `DOMINIOS_DE_PUBLICACION` (dominios donde toda página lo es, como `youtu.be`).
+`nombreYUsuario()` (en `src/Analizador/Campos.php`) resuelve los títulos «Nombre (@usuario)», y `usuarioConArroba()` y
+`deLaDireccion()` (en `src/Analizador/Direccion.php`) sacan el usuario de la dirección.

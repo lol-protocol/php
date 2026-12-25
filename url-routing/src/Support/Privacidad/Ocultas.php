@@ -7,7 +7,7 @@ namespace App\Support\Privacidad;
 use App\Support\Datos\Identificador;
 
 /**
- * Hidden or visible, as SQL booleans: every cause together (alive, private, withdrawn, excluded) and its negation.
+ * Hidden or visible, as SQL booleans: every cause together (alive, died recently, private, withdrawn, excluded) and its negation.
  *
  * A persona is excluded when she, a direct relative if she has died, or her apoderado asked not to be connected or
  * shown and the request is 'activa', or 'pendiente' with its temporary block applied (see Exclusion\Bloqueo); any other
@@ -19,12 +19,12 @@ use App\Support\Datos\Identificador;
 trait Ocultas
 {
     /**
-     * SQL boolean: the persona aliased $q is hidden from a visitor, whether she may be alive, is only
+     * SQL boolean: the persona aliased $q is hidden from a visitor, whether she may be alive, died recently, is only
      * private, was withdrawn after a pedido de retiro (see sqlRetirada()), or has an active exclusion (see sqlExcluida()).
      */
     public function sqlOculta(string $q): string
     {
-        return '(' . $this->sqlViva($q) . ' OR ' . $this->sqlPrivada($q) . ' OR ' . self::sqlRetirada($q) . ' OR ' . self::sqlExcluida($q) . ')';
+        return '(' . $this->sqlViva($q) . ' OR ' . $this->sqlReciente($q) . ' OR ' . $this->sqlPrivada($q) . ' OR ' . self::sqlRetirada($q) . ' OR ' . self::sqlExcluida($q) . ')';
     }
 
     /**

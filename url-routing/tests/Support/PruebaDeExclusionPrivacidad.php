@@ -13,16 +13,12 @@ use PHPUnit\Framework\TestCase;
  */
 abstract class PruebaDeExclusionPrivacidad extends TestCase
 {
+    use EnCadaMotor;
     use ConExclusiones;
 
     protected const PADRE = 1_000_000_001;
     protected const HIJA = 1_000_000_002;
     protected const SIN_EXCLUSION = 1_000_000_003;
-
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
 
     protected static function hoy(): \DateTimeImmutable
     {
@@ -35,7 +31,7 @@ abstract class PruebaDeExclusionPrivacidad extends TestCase
         foreach ([self::PADRE => 'Padre', self::HIJA => 'Hija', self::SIN_EXCLUSION => 'Libre'] as $id => $nombre) {
             $db->execute('INSERT INTO personas (id, nombres, apellidos, padre_id) VALUES (?, ?, ?, ?)', [$id, $nombre, 'Excluible', $id === self::HIJA ? self::PADRE : null]);
             $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'nacimiento', '1850-05-05')", [$id - 900_000_000]);
-            $db->execute("INSERT INTO suceso_participantes (suceso_id, persona_id, rol) VALUES (?, ?, 'principal')", [$id - 900_000_000, $id]);
+            Siembra::participa($db, $id - 900_000_000, $id);
         }
 
         return $db;

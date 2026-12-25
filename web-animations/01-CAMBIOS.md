@@ -1,3 +1,48 @@
+# Cambios: reanudar continúa, tarjetas clicables y filtros anunciados
+
+## 🐛 Errores
+- **E y S** · «Reanudar» empezaba la secuencia de nuevo; ahora sigue donde quedó.
+- **Galería** · las tarjetas parecían clicables y no hacían nada; ahora abren su animación.
+- **Galería** · los filtros no decían cuál estaba activo a un lector de pantalla (`aria-pressed`).
+
+## 🧩 Modular y ♻️ repeticiones
+- La tarjeta sale a `gallery-card-template.js`.
+- La galería toma sus colores de `tokens.css` y las cifras de los filtros, del catálogo.
+
+# Cambios: más módulos, plantillas con las piezas comunes y una prueba inestable
+
+## 🐛 Errores
+- `adapts-to-viewer.mjs` fallaba con la máquina cargada: ahora espera a que terminen las animaciones.
+
+## 🧩 Módulos
+- `toggles.js` → `toggles.js` + `toggle-variants.js`.
+- `gallery-modal-template.js` sale de `gallery-modal.js`.
+
+## ♻️ Repeticiones
+- `BouncingBall` (B y la plantilla de física); las plantillas usan las mismas piezas que las animaciones.
+- Los engranajes usan `Patterns.toPath`, y las etiquetas de la tarjeta comparten una regla.
+
+## 🗄️ Obsoleto
+- Los campos `color` del catálogo y el `description` de cada grupo: nada los lee.
+
+# Cambios: bordes al cambiar de tamaño, búsqueda vacía y menos repetición
+
+## 🐛 Errores
+- **B** · las bolas pisaban 3 px el borde del rectángulo.
+- **B y G** · en pausa (o con «reducir movimiento»), al achicar la pantalla las bolas quedaban fuera.
+- **Galería** · una búsqueda sin resultados dejaba la página vacía; ahora lo dice, y el contador se anuncia.
+
+## 🧩 Modular
+- `gallery-modal.css` sale de `gallery.css`, y `clipboard.js` de `gallery-modal.js`.
+
+## ♻️ Repeticiones
+- `appendTransient()` (W, AH, AJ), `createAnimatedElements()` (K, M, S), `Patterns.toPath()` (F, N),
+  `Patterns.createRadial()` (telaraña de AI) y `Effects.randomBetween()`.
+
+## 🗄️ Obsoleto
+- Marcados `@deprecated`: `randomDelay`, `randomDuration`, `Transform`, `ViewportSize`, `onButtonClick`,
+  `createGrid` y `createStarPattern`.
+
 # Cambios: despliegue, rectángulo áureo, red de nodos y documentación
 
 ## 🐛 Errores

@@ -35,6 +35,12 @@ MAX_UPLOAD=${MAX_UPLOAD:-20M}
 # eligio para nada en particular. Formato Nginx: 120s, 5m...
 PROXY_TIMEOUT=${PROXY_TIMEOUT:-120s}
 
+# Limite de peticiones por IP en las apps Python (06_B), con limit_req de Nginx: sin esto, unas pocas
+# peticiones pesadas seguidas ocupan todos los workers de gunicorn. RATE_LIMIT=0 lo quita.
+# Lo que pasa de RATE_LIMIT y de la rafaga (RATE_BURST) recibe un 429.
+RATE_LIMIT=${RATE_LIMIT:-10r/s}
+RATE_BURST=${RATE_BURST:-20}
+
 # Aislamiento por app: cada app tiene su usuario de sistema "app-<nombre>", sus archivos son
 # suyos (750) y, si hay PostgreSQL, su propia base y su propio usuario de BD. Asi una app
 # comprometida no lee el codigo, el .env ni la base de las demas.

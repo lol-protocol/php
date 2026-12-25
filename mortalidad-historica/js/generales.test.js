@@ -13,6 +13,16 @@ test('los ejemplos del README', () => {
   assert.deepEqual(m.epidemiasEn(1348, null, 'CL'), []);
 });
 
+test('cambiar un resultado de causaModerna no cambia la consulta siguiente', () => {
+  const antes = m.causaModerna('tisis', 'spa');
+  const recibido = m.causaModerna('tisis', 'spa');
+  recibido[0].cie10.push('X');
+  recibido[0].nombre = 'otro';
+  recibido.length = 0;
+  assert.deepEqual(m.causaModerna('tisis', 'spa'), antes);
+  assert.equal(antes[0].causa_id, 'tuberculosis');
+});
+
 test('normalizar', () => {
   assert.equal(Mortalidad.normalizar('  Schlagfluß '), 'schlagfluss');
   assert.equal(Mortalidad.normalizar('CÓLERA   morbo'), 'colera morbo');

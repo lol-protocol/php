@@ -30,13 +30,15 @@ class ColumnasPreparadas(unittest.TestCase):
                         encoding="utf-8")
         self.assertEqual(leer_bm_api(ruta), {"AAA": {2020: 1.5}})
 
-    def test_natalidad_del_banco_mundial_solo_despues_de_gapminder_o_completa_sin_el(self):
+    def test_la_natalidad_del_banco_mundial_manda_en_los_anios_que_tiene(self):
         bm = {2000: 20.0, 2015: 18.0, 2016: 10.0}
-        con_gapminder = natalidad_pais({2000: 30.0, 2015: 25.0}, {}, bm)
-        self.assertEqual((con_gapminder[2000], con_gapminder[2015], con_gapminder[2016]), (30.0, 25.0, 10.0))
+        serie = natalidad_pais({1999: 31.0, 2000: 30.0, 2015: 25.0}, {}, bm)
+        self.assertEqual([serie[a] for a in (1999, 2000, 2015, 2016)], [31.0, 20.0, 18.0, 10.0])
+        self.assertEqual(serie[2008], 20.0 + (18.0 - 20.0) * 8 / 15)  # hueco: interpolación
         sin_gapminder = natalidad_pais({}, {1990: 2.0}, bm)
-        self.assertEqual((sin_gapminder[1990], sin_gapminder[2000], sin_gapminder[2015]), (14.0, 20.0, 18.0))
-        self.assertEqual(sin_gapminder[2008], 20.0 + (18.0 - 20.0) * 8 / 15)  # hueco: interpolación
+        self.assertEqual([sin_gapminder[a] for a in (1990, 2000, 2015)], [14.0, 20.0, 18.0])
+        cortada = natalidad_pais({1949: 42.0}, {}, bm)  # Gapminder termina antes: sigue el Banco Mundial
+        self.assertEqual([cortada[a] for a in (1949, 2000, 2015)], [42.0, 20.0, 18.0])
 
     def test_natalidad_sin_tasa_usa_la_fecundidad_y_sin_nada_queda_vacia(self):
         self.assertEqual(natalidad_pais({}, {1900: 6.0}), {1900: FACTOR_NATALIDAD * 6.0})

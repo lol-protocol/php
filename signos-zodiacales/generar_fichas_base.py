@@ -1,6 +1,7 @@
 """Auxiliares de las fichas."""
 import zodiaco
 from generar_constantes import ANIOS_FICHA, SISTEMAS_LOCALES
+from generar_exportar import publicos
 
 
 def _dia(par):
@@ -8,8 +9,12 @@ def _dia(par):
     return f"{dia:02d}/{mes:02d}"
 
 
+def _fechas(desde, hasta):
+    return f"{_dia(desde)} – {_dia(hasta)}"
+
+
 def _rango(signo, sistema):
-    return f"{_dia(signo[sistema]['desde'])} – {_dia(signo[sistema]['hasta'])}"
+    return _fechas(signo[sistema]["desde"], signo[sistema]["hasta"])
 
 
 def rasgos(signo, terminos, codigo):
@@ -40,7 +45,7 @@ def decanatos(signo, datos, codigo):
     terminos = datos["terminos"]
     tramos = zodiaco.tramos_de_decanatos(signo)
     regentes = zodiaco.regentes_de_decanatos(signo["id"], datos)
-    partes = [f"{_dia(a)} – {_dia(b)} {terminos[r][codigo]}" for (a, b), r in zip(tramos, regentes)]
+    partes = [f"{_fechas(*tramo)} {terminos[r][codigo]}" for tramo, r in zip(tramos, regentes)]
     return f"{terminos['decanatos'][codigo]}: " + " · ".join(partes)
 
 
@@ -54,5 +59,4 @@ def texto_de_revision(estado):
     return "Traducción sin revisar por una persona nativa."
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = publicos(globals())

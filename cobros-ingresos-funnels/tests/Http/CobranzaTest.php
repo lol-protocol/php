@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
+use App\Repositories\Clientes\AnonimizacionRepository;
 use App\Nucleo\Database;
 use App\Repositories\Boletas\BoletaRepository;
 use App\Repositories\Clientes\ClienteRepository;
@@ -100,5 +101,41 @@ final class CobranzaTest extends HttpTestCase
 
         self::assertStringContainsString('<a href="?page=cobranza">Cobranza</a>', str_replace(' class=""', '', $dashboard), 'esta en el menu');
         self::assertStringContainsString('Ver quién debe', $dashboard, 'la tarjeta de cartera lleva a la lista');
+    }
+
+    /** A un cliente anonimizado no se le puede cargar un pago ni escribir: la lista ofrecia las dos cosas. */
+    public function testAUnClienteAnonimizadoNoSeLeOfreceEscribirleNiRegistrarleUnPago(): void
+    {
+        $cliente = $this->clienteConDeuda(-45);
+        $this->alTerminar(static fn () => Database::connection()->exec("DELETE FROM auditoria WHERE entidad = 'cliente' AND entidad_id = {$cliente['id']}"));
+        (new AnonimizacionRepository())->anonimizarYAuditar($cliente['id'], 'prueba');
+
+        $lista = $this->get('page=cobranza')['cuerpo'];
+
+        self::assertStringContainsString("Cliente anonimizado #{$cliente['id']}", $lista, 'su deuda se sigue viendo');
+        self::assertStringNotContainsString("mailto:anonimizado-{$cliente['id']}@", $lista);
+        self::assertStringNotContainsString("page=pago-nuevo&amp;cliente_id={$cliente['id']}\"", $lista);
+        self::assertStringContainsString('Anonimizó', $this->get('page=auditoria')['cuerpo'], 'la accion se muestra en palabras');
+        $csv = $this->get('page=cobranza-csv&alcance=todos')['cuerpo'];
+        self::assertStringContainsString("Cliente anonimizado #{$cliente['id']}", $csv);
+        self::assertStringNotContainsString('@anonimizado.invalid', $csv, 'ese email no existe: tampoco va en el CSV');
+    }
+
+    public function testElCsvNoCuentaDiasNegativosSiNadaVencio(): void
+    {
+        $cliente = $this->clienteConDeuda(20);
+        $csv = $this->get('page=cobranza-csv&alcance=todos')['cuerpo'];
+
+        self::assertSame(1, preg_match('/^' . $cliente['id'] . ',.*$/m', $csv, $fila));
+        self::assertStringEndsWith(',0', trim($fila[0]));
+    }
+
+    /** Sin nada facturado antes, "+84 pp" no era una mejora: era comparar contra una tasa que no existe. */
+    public function testElTableroNoComparaLaTasaDeCobranzaConUnPeriodoSinFacturacion(): void
+    {
+        $tablero = $this->get('page=dashboard&desde=1990-01-01&hasta=' . date('Y-m-d'))['cuerpo'];
+
+        self::assertStringNotContainsString(' pp vs. período anterior', $tablero);
+        self::assertStringContainsString('Sin datos para comparar (vs. período anterior)', $tablero);
     }
 }

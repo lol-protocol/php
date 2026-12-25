@@ -6,20 +6,9 @@ namespace ParsingFbInMas;
 
 final class TikTok extends Analizador
 {
-    public function red(): string
-    {
-        return 'tiktok';
-    }
-
-    public function dominios(): array
-    {
-        return ['tiktok.com'];
-    }
-
-    protected function patronesDePublicacion(): array
-    {
-        return ['/(video|photo)/\\d+'];
-    }
+    public const string RED = 'tiktok';
+    public const array DOMINIOS = ['tiktok.com'];
+    protected const array PUBLICACIONES = ['/(video|photo)/\\d+'];
 
     protected function extraer(array $d, ?string $url): array
     {

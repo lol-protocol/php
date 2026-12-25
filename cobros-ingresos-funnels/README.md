@@ -715,7 +715,8 @@ src/
                       y la fila de cada registro; el controlador solo lee los filtros y llama a `Descarga::csv`.
   Repositories/       las consultas a la base, en una carpeta por entidad:
                         Boletas/    BoletaRepository (guardar, leer, anular) y ListadoDeBoletas (el listado de
-                                    Cobros y su CSV)
+                                    Cobros y su CSV; el porqué de sus reglas, en
+                                    [`docs/LISTADO-DE-BOLETAS.md`](docs/LISTADO-DE-BOLETAS.md))
                         Pagos/      PagoRepository y ListadoDePagos (el listado por período y cliente y su CSV)
                         Notas/      NotaCreditoRepository (las devoluciones que se emiten al anular una boleta ya
                                     cobrada; anotar que se devolvió es un UPDATE que solo pasa si seguía
@@ -735,9 +736,9 @@ src/
                                     ConversionPorDimension (por canal, país, género y edad), CohortesDeConversion e
                                     IngresosPorCanal
                         Reportes/   IngresosYCobrosRepository (kpis, por mes, por método de pago),
-                                    DevolucionesEnReportes (lo que se resta por notas de crédito) y
-                                    SegmentacionRepository (top país/ciudad/idioma/género/edad, LTV por cohorte; su
-                                    `cobradoNetoPorClienteSql()` es la única definición de «cobrado» de un cliente)
+                                    DevolucionesEnReportes (lo que se resta por notas de crédito),
+                                    SegmentacionRepository (top país/ciudad/idioma/género/edad) y LtvRepository (LTV por
+                                    cohorte; su `cobradoNetoPorClienteSql()` es la única definición de «cobrado» de un cliente)
                         Catalogos/  MonedaRepository, PaisRepository y HistorialDeTasasRepository (el porqué
                                     de sus reglas, en [`docs/HISTORIAL-DE-TASAS.md`](docs/HISTORIAL-DE-TASAS.md))
                         Auditoria/  AuditoriaRepository (el `auditar()` que usan todos) e HistorialDeAuditoria (la
@@ -916,7 +917,7 @@ views/                  plantillas PHP: una carpeta por sección o entidad (dash
                         listado, alta, edicion y anulacion (boletas y pagos; los
                         clientes tienen listado, alta, ficha, anonimizar y rango; las notas, listado
                         y devolucion). Con partials
-                        compartidos: _filtro_fechas.php (el período y el rango
+                        compartidos: _filtro_de_periodo.php (el formulario de tablero, funnel y cohortes), _filtro_fechas.php (el período y el rango
                         Desde/Hasta de las cinco pantallas con filtro),
                         _avisos.php (los avisos de arriba de la pantalla),
                         _paginacion.php (Anterior/Siguiente con número de
@@ -1101,7 +1102,7 @@ servidor lo vuelve a validar con la moneda ya conocida.
   cuenta «Conversión por canal», con el mismo orden) y el ingreso es lo que sus clientes **llevan cobrado
   hasta hoy**, no lo cobrado dentro del período: pagos vigentes menos notas de crédito, cada uno en USD a
   la tasa que guardó al crearse (la misma definición del LTV por cohorte de alta, en
-  `SegmentacionRepository::cobradoNetoPorClienteSql()`, para que dos pantallas no den cifras distintas del
+  `LtvRepository::cobradoNetoPorClienteSql()`, para que dos pantallas no den cifras distintas del
   mismo cliente). **LTV por cliente** = cobrado entre los convertidos que tienen un cliente enlazado
   (`usuarios_funnel.cliente_id`); **Por visitante** = cobrado entre todos los visitantes, hayan comprado o
   no. Un convertido sin cliente enlazado cuenta como cliente en la conversión pero no tiene ingreso que

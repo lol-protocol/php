@@ -41,9 +41,9 @@
     };
   }
 
-  function tituloDe(fecha, anioDesdeMarzo, resultado, valores) {
+  function tituloDe(fecha, anioDesdeMarzo, resultado, hora) {
     var titulo = F.fechaTexto(fecha) + ' (' + fecha.calendario + (anioDesdeMarzo ? ', estilo antiguo' : '') + ')';
-    if (resultado.preciso) titulo += ', a las ' + String(valores.hora).trim().replace('.', ',') + ' h';
+    if (resultado.preciso) titulo += ', a las ' + F.conComa(hora) + ' h';
     return titulo;
   }
 
@@ -111,7 +111,7 @@
     var resultado = E.posicionesDeUnaFecha(fecha.anio, fecha.mes, fecha.dia, fecha.calendario, opciones);
     var dobleFecha = AVISOS.enEpocaDeEstiloAntiguo(fecha) ? E.dobleFecha(fecha.anio, fecha.mes, fecha.dia) : null;
     return {
-      titulo: tituloDe(fecha, anioDesdeMarzo, resultado, valores),
+      titulo: tituloDe(fecha, anioDesdeMarzo, resultado, opciones.hora),
       equivalente: equivalenteDe(fecha, anioDesdeMarzo, resultado, dobleFecha),
       filas: filasDe(resultado),
       luna: textoDeLaLuna(resultado),

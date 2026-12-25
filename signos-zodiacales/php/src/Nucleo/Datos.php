@@ -4,59 +4,53 @@ declare(strict_types=1);
 
 namespace SignosZodiacales\Nucleo;
 
-use InvalidArgumentException;
 use RuntimeException;
 
 /** Los JSON de datos/, leídos una sola vez cada uno, y la versión y la revisión de las traducciones. Uso interno: la API es Zodiaco. */
 final class Datos
 {
-    /** @var array<string, mixed>|null */
-    private static ?array $datos = null;
+    /** @var array<string, array<string, mixed>> Lo ya leído, por nombre de archivo. */
+    private static array $leidos = [];
 
-    /** @var array<int, string>|null */
+    /** @var non-empty-array<int, string>|null */
     private static ?array $anioNuevo = null;
-
-    /** @var array<string, mixed>|null */
-    private static ?array $espiritus = null;
-
-    /** @var array<string, mixed>|null */
-    private static ?array $arboles = null;
-
-    /** @var array<string, mixed>|null */
-    private static ?array $numerologia = null;
 
     /** @return array<string, mixed> Lee datos/signos.json una sola vez. */
     public static function cargarDatos(): array
     {
-        return self::$datos ??= self::leerJson(__DIR__ . '/../../../datos/signos.json');
+        return self::leerJson('signos');
     }
 
     /** @return array<string, mixed> Lee datos/espiritus.json una sola vez: los 72 ángeles y los 72 demonios. */
     public static function cargarEspiritus(): array
     {
-        return self::$espiritus ??= self::leerJson(__DIR__ . '/../../../datos/espiritus.json');
+        return self::leerJson('espiritus');
     }
 
     /** @return array<string, mixed> Lee datos/arboles.json una sola vez: el calendario celta, el horóscopo y los nakshatras. */
     public static function cargarArboles(): array
     {
-        return self::$arboles ??= self::leerJson(__DIR__ . '/../../../datos/arboles.json');
+        return self::leerJson('arboles');
     }
 
     /** @return array<string, mixed> Lee datos/numerologia.json una sola vez: los 12 números del camino de vida y sus rasgos. */
     public static function cargarNumerologia(): array
     {
-        return self::$numerologia ??= self::leerJson(__DIR__ . '/../../../datos/numerologia.json');
+        return self::leerJson('numerologia');
     }
 
-    /** @return array<int, string> {año: fecha ISO del Año Nuevo lunar}, de 1900 a 2099. */
+    /** @return non-empty-array<int, string> {año: fecha ISO del Año Nuevo lunar}, de 1900 a 2099. */
     public static function fechasAnioNuevo(): array
     {
         if (self::$anioNuevo === null) {
-            self::$anioNuevo = [];
-            foreach (self::leerJson(__DIR__ . '/../../../datos/anio-nuevo-lunar.json')['fechas'] as $anio => $fecha) {
-                self::$anioNuevo[(int) $anio] = $fecha;
+            $fechas = [];
+            foreach (self::leerJson('anio-nuevo-lunar')['fechas'] as $anio => $fecha) {
+                $fechas[(int) $anio] = $fecha;
             }
+            if ($fechas === []) {
+                throw new RuntimeException('datos/anio-nuevo-lunar.json no trae ninguna fecha');
+            }
+            self::$anioNuevo = $fechas;
         }
         return self::$anioNuevo;
     }
@@ -75,19 +69,21 @@ final class Datos
     public static function revision(string $idioma): array
     {
         $revision = self::cargarDatos()['revision'];
-        if (!isset($revision[$idioma])) {
-            throw new InvalidArgumentException("idioma desconocido: '$idioma'");
-        }
+        Validacion::exigirIdioma($idioma, $revision);
         return $revision[$idioma];
     }
 
-    /** @return array<string, mixed> */
-    private static function leerJson(string $ruta): array
+    /** @return array<string, mixed> Lee datos/$nombre.json una sola vez. */
+    private static function leerJson(string $nombre): array
     {
-        $texto = file_get_contents($ruta);
-        if ($texto === false) {
-            throw new RuntimeException("no puedo leer $ruta");
+        if (!isset(self::$leidos[$nombre])) {
+            $ruta = __DIR__ . "/../../../datos/$nombre.json";
+            $texto = file_get_contents($ruta);
+            if ($texto === false) {
+                throw new RuntimeException("no puedo leer $ruta");
+            }
+            self::$leidos[$nombre] = json_decode($texto, true, 512, JSON_THROW_ON_ERROR);
         }
-        return json_decode($texto, true, 512, JSON_THROW_ON_ERROR);
+        return self::$leidos[$nombre];
     }
 }

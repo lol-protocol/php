@@ -5,6 +5,7 @@ import { ATUENDOS_POR_ID, REGIONES } from '../../datos/catalogo/atuendos/index.j
 import { buscarAtuendos } from './consulta-catalogo.js';
 import { prefijosAjenos } from './etnia-persona.js';
 import { enumerar, textoDeEpoca } from '../nucleo/texto.js';
+import { propio } from '../nucleo/tablas.js';
 
 /** Filtros de búsqueda de más estricto a más laxo, con lo que se afloja en cada uno (null en el primero). Sin repetidos seguidos. */
 function intentosDeBusqueda(opc, { sexo, edad, anio, epoca, etnia }) {
@@ -46,7 +47,7 @@ export function elegirAtuendo(opc, azar, { sexo, edad, anio, etnia }) {
   const estimaciones = [], avisos = [];
   let atuendo, epoca = epocaHabitual(opc, anio, etnia);
   if (opc.atuendo) {
-    atuendo = ATUENDOS_POR_ID[opc.atuendo];
+    atuendo = propio(ATUENDOS_POR_ID, opc.atuendo);
     if (!atuendo) throw new Error(`Atuendo desconocido: ${opc.atuendo}`);
   } else {
     const intentos = intentosDeBusqueda(opc, { sexo, edad, anio, epoca, etnia });

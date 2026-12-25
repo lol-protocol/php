@@ -34,11 +34,11 @@ final class PrivacidadAnoOcultoTest extends PruebaDeNacimientoOculto
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
         $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479301, 'Hija', 'Declarante')");
         $this->suceso($db, 412999302, 'nacimiento', '1970-05-05', [6128479301]);
-        $this->participa($db, 412000013, 6128479301, 'declarante'); // Antonio's death, 1977-01-18
+        $this->participa($db, 412000013, 6128479301, 'declarante'); // Antonio's death, 1971-01-18
 
         $antonio = (new PersonaRepository($db, self::publica()))->find(self::ANTONIO);
 
-        $this->assertSame('1977', $antonio['defuncion']);
+        $this->assertSame('1971', $antonio['defuncion']);
         $this->assertSame('1898-01-20', $antonio['nacimiento'], 'his birth has nobody who lives');
     }
 

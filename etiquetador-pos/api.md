@@ -87,7 +87,7 @@ Variables de entorno, todas opcionales:
 | `ETIQUETADOR_MAX_BYTES` | `100000` | Tamaño máximo del cuerpo de una petición. |
 | `ETIQUETADOR_ORIGENES` | ninguno | Sitios que pueden llamarla desde el navegador (CORS), separados por comas (`https://contrastocolor.cl`), o `*` para cualquiera. Sin esto, solo se puede llamar desde el servidor o desde el mismo dominio. |
 
-Cada modelo se carga la primera vez que se pide y queda en memoria: unos 70 MB el español y hasta unos 50 MB cada uno de los otros, por cada proceso de gunicorn. Con los cinco idiomas, un proceso llega a unos 200 MB. En un VPS de 1 o 2 GB, deja solo los idiomas que uses con `ETIQUETADOR_IDIOMAS` o baja los procesos con `GUNICORN_WORKERS=2` al correr `06_B`.
+Cada modelo se carga la primera vez que se pide y queda en memoria, una sola vez por idioma (con `"lexico": false` se usa el mismo modelo): unos 70 MB el español y hasta unos 50 MB cada uno de los otros, por cada proceso de gunicorn. Con los cinco idiomas, un proceso llega a unos 280 MB. En un VPS de 1 o 2 GB, deja solo los idiomas que uses con `ETIQUETADOR_IDIOMAS` o baja los procesos con `GUNICORN_WORKERS=2` al correr `06_B`.
 
 ## Servirla en el VPS
 

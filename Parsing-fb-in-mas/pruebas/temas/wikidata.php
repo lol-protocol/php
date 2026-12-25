@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use ParsingFbInMas\Perfil;
 use ParsingFbInMas\Wikidata;
+use ParsingFbInMas\WikidataEntidad;
 
 /** Lectura de un volcado de Wikidata. */
 return [
@@ -119,8 +120,23 @@ return [
             ],
         ];
         foreach ([[9, '1800'], [8, null], [7, null], [6, null]] as [$precision, $esperado]) {
-            igual("wikidata: precisión {$precision} da el nacimiento " . json_encode($esperado), $esperado, Wikidata::persona($conPrecision($precision))?->aArreglo()['nacimiento'] ?? null);
+            igual("wikidata: precisión {$precision} da el nacimiento " . json_encode($esperado), $esperado, WikidataEntidad::persona($conPrecision($precision))?->aArreglo()['nacimiento'] ?? null);
         }
+    },
+
+    'una fecha de muerte de relleno no prueba que la persona murió' => static function (): void {
+        $conMuerte = static fn (string $hora): array => [
+            'id' => 'Q1', 'labels' => ['es' => ['value' => 'Fulana']],
+            'claims' => [
+                'P31' => [['mainsnak' => ['datavalue' => ['value' => ['id' => 'Q5']]]]],
+                'P570' => [['mainsnak' => ['datavalue' => ['value' => ['time' => $hora, 'precision' => 11]]]]],
+            ],
+        ];
+        foreach (['+0000-00-00T00:00:00Z', '+0000-01-01T00:00:00Z', '+1850-13-45T00:00:00Z', '+12345-01-01T00:00:00Z'] as $hora) {
+            igual("wikidata: la muerte «{$hora}» no hace fallecida a nadie", null, WikidataEntidad::persona($conMuerte($hora)));
+        }
+        igual('wikidata: una fecha de muerte real se conserva', '1850-03-02', WikidataEntidad::persona($conMuerte('+1850-03-02T00:00:00Z'))?->aArreglo()['muerte'] ?? null);
+        igual('wikidata: un año antes de nuestra era se conserva con su signo', '-0500', WikidataEntidad::persona($conMuerte('-0500-00-00T00:00:00Z'))?->aArreglo()['muerte'] ?? null);
     },
 
     'rango de las declaraciones: con dos fechas de muerte, vale la «preferred» aunque no sea la primera' => static function (): void {
@@ -134,9 +150,9 @@ return [
                 ],
             ],
         ];
-        igual('wikidata: dos muertes normales, vale la primera', '1900', Wikidata::persona($conRango('normal', 'normal'))?->aArreglo()['muerte'] ?? null);
-        igual('wikidata: dos muertes, vale la «preferred» aunque sea la segunda', '1901', Wikidata::persona($conRango('normal', 'preferred'))?->aArreglo()['muerte'] ?? null);
-        igual('wikidata: una «deprecated» no cuenta aunque sea la primera', '1901', Wikidata::persona($conRango('deprecated', 'normal'))?->aArreglo()['muerte'] ?? null);
+        igual('wikidata: dos muertes normales, vale la primera', '1900', WikidataEntidad::persona($conRango('normal', 'normal'))?->aArreglo()['muerte'] ?? null);
+        igual('wikidata: dos muertes, vale la «preferred» aunque sea la segunda', '1901', WikidataEntidad::persona($conRango('normal', 'preferred'))?->aArreglo()['muerte'] ?? null);
+        igual('wikidata: una «deprecated» no cuenta aunque sea la primera', '1901', WikidataEntidad::persona($conRango('deprecated', 'normal'))?->aArreglo()['muerte'] ?? null);
     },
 
     'la etiqueta universal es «mul», no «la primera que haya»' => static function (): void {
@@ -150,13 +166,13 @@ return [
                 'P570' => [['mainsnak' => ['datavalue' => ['value' => ['time' => '+1900-05-05T00:00:00Z', 'precision' => 11]]], 'rank' => 'normal']],
             ],
         ];
-        $perfilMul = Wikidata::persona($conMul);
+        $perfilMul = WikidataEntidad::persona($conMul);
         igual('wikidata: sin etiqueta es ni en, usa mul y no la primera (árabe)', ['Maria Ficticia', 'invented person'], [$perfilMul?->nombre, $perfilMul?->descripcion]);
         $conEs = $conMul;
         $conEs['labels']['es'] = ['language' => 'es', 'value' => 'María Ficticia'];
-        igual('wikidata: si hay etiqueta en español, esa gana sobre mul', 'María Ficticia', Wikidata::persona($conEs)?->nombre);
+        igual('wikidata: si hay etiqueta en español, esa gana sobre mul', 'María Ficticia', WikidataEntidad::persona($conEs)?->nombre);
         $soloOtras = $conMul;
         unset($soloOtras['labels']['mul']);
-        igual('wikidata: sin es, en ni mul, cae a la primera que haya', 'ماريا فيكتيسيا', Wikidata::persona($soloOtras)?->nombre);
+        igual('wikidata: sin es, en ni mul, cae a la primera que haya', 'ماريا فيكتيسيا', WikidataEntidad::persona($soloOtras)?->nombre);
     },
 ];

@@ -6,6 +6,7 @@ newline="" para conservarlos tal cual. Solo biblioteca estándar.
 import argparse
 import csv
 import io
+from operator import itemgetter
 from pathlib import Path
 
 # Año de cada dato de paises.csv. Los demás (alfabetización, internet, libertad, democracia y
@@ -45,11 +46,12 @@ def filas_csv(ruta, opcional=False):
 
 
 def serie_por_clave(filas, clave, anio, valor, convertir=float):
-    """{clave: {año: valor}} de las filas, con clave, anio y valor como funciones de la fila.
+    """{clave: {año: valor}} de las filas. clave, anio y valor son el nombre de su columna o una función de la fila.
 
     Salta las filas sin clave o con el valor vacío: es lo que hacían, cada uno por su lado, los
     lectores de preparar_datos.py.
     """
+    clave, anio, valor = (itemgetter(c) if isinstance(c, str) else c for c in (clave, anio, valor))
     datos = {}
     for f in filas:
         k, v = clave(f), valor(f)
@@ -72,14 +74,18 @@ def texto_csv(columnas, filas):
     return salida.getvalue()
 
 
-def escribir_texto(ruta, texto):
+def escribir_bytes(ruta, contenido):
     """Escribe a un archivo aparte y lo renombra al final: si algo falla a la mitad, `ruta` queda como
     estaba. paises.csv y paises_pos.csv tienen juicio propio escrito a mano, que no se puede rehacer."""
     ruta = Path(ruta)
     parcial = ruta.with_name(ruta.name + ".parcial")
-    with parcial.open("w", encoding="utf-8", newline="") as f:
-        f.write(texto)
+    parcial.write_bytes(contenido)
     parcial.replace(ruta)
+
+
+def escribir_texto(ruta, texto):
+    """El texto en UTF-8, con sus fines de línea tal cual."""
+    escribir_bytes(ruta, texto.encode("utf-8"))
 
 
 def escribir_dicts(ruta, columnas, filas):

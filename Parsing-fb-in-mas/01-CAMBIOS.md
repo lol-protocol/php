@@ -21,3 +21,24 @@
 - ✅ C1 · `despliegue/desplegar-vps.sh` · `VPS_RUTA` debe ser absoluta (empezar por `/`); con `~` el shell lo expandía en el equipo de la persona y entre comillas se creaba una carpeta llamada `~`. Si la ruta empieza por la carpeta personal local, avisa.
 - ✅ C2 · `despliegue/desplegar-vps.sh` · `VPS_PUERTO` debe ser un número (antes el fallo aparecía recién en `--aplicar`).
 - ✅ `despliegue/.env.ejemplo` y `00-LEEME.md` · aclaran que la ruta del VPS es absoluta y sin `~`.
+
+## Analizadores más cortos
+- ♻️ Cada red dice sus datos en constantes (`RED`, `DOMINIOS`, `RESERVADOS`, `PUBLICACIONES`, `DOMINIOS_DE_PUBLICACION`) en vez de repetir hasta cinco métodos que solo devolvían un valor.
+- ♻️ `src/Analizador.php` (de 351 a 179 líneas) deja en `src/Analizador/Direccion.php` lo que se lee de la dirección y en `src/Analizador/Campos.php` lo que se lee del título, Open Graph y schema.org.
+- ♻️ `deLaDireccion()`: el identificador que lleva la dirección, que buscaban por separado LinkedIn, Bluesky y las páginas de fallecidos.
+- ✅ Dos comprobaciones nuevas: todo analizador pone su `RED`, sin repetirla, y solo Mastodon y el genérico van sin dominio.
+
+## Errores y módulos (quinta vuelta)
+- 🔒 `src/WikidataEntidad.php`: una fecha de muerte de relleno en Wikidata (`+0000-00-00`, `+1850-13-45`, un año de más de cuatro cifras) hacía fallecida a la persona, igual que el fallo ya corregido en schema.org y WikiTree. Ahora se valida con `Fechas::normalizar` (el año a. C. válido se conserva).
+- 🛟 `bin/purgar.php`: con `--en-sitio` no revisaba si la escritura falló (disco lleno) y reemplazaba el archivo con una salida cortada. Ahora sale con 1 y deja el original intacto; el archivo nuevo conserva los permisos del original.
+- ♻️ `Lote::lineas()` reemplaza el bucle de leer JSONL que estaba copiado en `purgar.php`, `cruzar.php` y `wikidata-nombres.php`; `Purga::flujo()` saca de `purgar.php` el recorrido, para probarlo.
+- ♻️ `src/Wikidata.php` (de 400 a 261 líneas) deja en `src/WikidataEntidad.php` (151) lo que se lee de una entidad.
+- ✅ 13 comprobaciones nuevas (501 en total) y el ayudante `memoria()` de las pruebas.
+
+## Sexta vuelta
+- 🐞 `src/Metadatos.php`: el JSON-LD con `@type` escrito como `"schema:Person"` o `"https://schema.org/Person"` (el mismo tipo con prefijo o dirección completa, solo o en una lista) no se reconocía como persona, y se perdían sus datos, la fecha de muerte incluida. Ahora lo reconoce `esPersona()` (`PersonalAssistant` y `MyPerson` siguen sin serlo).
+- ✅ 7 comprobaciones nuevas (508 en total).
+
+## Séptima vuelta
+- 🔒 `src/Diagnostico.php`: `bin/diagnostico.php` (con o sin `--esqueleto`) dejaba el dominio de la URL tal cual, y el de una página personal (`ana-perez.com`, `ana.github.io`) o el usuario y la clave dentro de la dirección identifican a alguien: la salida no se podía compartir «sin datos de nadie». Ahora el dominio solo se conserva si es el de una red conocida (`DOMINIOS` de los analizadores), con `www.` o sin él; cualquier otro subdominio y cualquier otro dominio salen enmascarados.
+- ✅ 6 comprobaciones nuevas (514 en total).

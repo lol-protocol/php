@@ -1,12 +1,12 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 00-CONTEXTO_IA.md	🤖 Contexto para otra IA: `interruptores/`	42	35	Markdown			no	no	🤖	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido	64	54	Markdown			no	no	🧽✅➖🧪🔍🧹➕🧩🖥️🔎📈	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido	69	58	Markdown			no	no	🧽✅➖🧪🔍🧹➕🧩🖥️🔎📈🔤	n/a	📄🔣
 02-PENDIENTES.md	📌 Pendientes de `interruptores/`	15	12	Markdown			no	no	📌🔴🟡🟢	n/a	📄🔣
 CONTRATO.md	Contrato para quien consume los interruptores	45	32	Markdown			no	no		n/a	📄
 FUNCIONES.md	Listado de funciones por plataforma	951	699	Markdown			no	no		n/a	📄
 README.md	Interruptores	179	133	Markdown			no	no		n/a	📄
 bin/estado.php	Vuelca el estado efectivo de todos los interruptores en JSON, para que una aplicación en cualquier lenguaje lo lea	49	37	PHP		100	sí	no		sí	💬🧪
-bin/generar.php	Genera FUNCIONES.md desde catalogo.json.	34	21	PHP		90	sí	no		sí	💬🧪📏
+bin/generar.php	Genera FUNCIONES.md desde catalogo.json.	35	22	PHP		90	sí	no		sí	💬🧪📏
 bin/programados.php	Cambios programados de interruptores (las horas son UTC).	92	70	PHP		100	sí	no		sí	💬🧪
 bin/registro.php	Muestra los últimos registros del panel, sin abrirlo.	37	25	PHP		90	sí	no		sí	💬🧪📏
 bin/usuarios.php	Gestiona los usuarios del panel.	99	73	PHP		100	sí	no		sí	💬🧪
@@ -15,7 +15,7 @@ escenas.json		73	73	JSON			no	no		n/a	📄
 panel/index.php	Panel interno de interruptores. NO se publica: ver interruptores/README.md.	11	4	PHP		90	sí	no		sí	💬🧪📏
 phpstan.neon.dist		7	7	Otro			no	no		n/a	📄
 pruebas/casos/aplicar.php	aplicar(): varios cambios a la vez, validando el estado final (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	29	21	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/casos/archivos.php	Archivos: lo que comparten todos los archivos de var/ (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	47	39	PHP		100	sí	no		es prueba	💬🧪
+pruebas/casos/archivos.php	Archivos: lo que comparten todos los archivos de var/ (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	50	42	PHP		100	sí	no		es prueba	💬🧪
 pruebas/casos/bin-estado.php	bin/estado.php: el estado efectivo para quien no es PHP (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	27	21	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/bloqueo.php	Bloqueo por usuario y origen, con ventana (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	32	23	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/catalogo-roto.php	Catálogo roto (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	34	26	PHP		90	sí	no		es prueba	💬🧪📏
@@ -46,7 +46,7 @@ pruebas/panel/lector.php	Pruebas del panel, por HTTP: lector (las carga pruebas/
 pruebas/panel/servidor.php	Arranca `php -S` sobre panel/ con la carpeta de datos temporal. Deja $listo, $proc y $base para las pruebas.	29	23	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/panel/sesion.php	Pruebas del panel, por HTTP: sesion (las carga pruebas/panel.php, que pone el servidor y las variables).	43	31	PHP		100	sí	no		es prueba	💬🧪
 src/AccionProgramada.php	Lo que `Programados` sabe de una acción programada y de la lista: normalizarla y quitar los terminados más viejos.	39	25	PHP		65	sí	no		no	💬📏
-src/Archivos.php	Lo que comparten todos los archivos de var/: crear la carpeta, escribir de forma atómica y trabajar con el archivo	122	76	PHP		100	sí	no		sí	💬🧪
+src/Archivos.php	Lo que comparten todos los archivos de var/: crear la carpeta, escribir de forma atómica y trabajar con el archivo	126	77	PHP		100	sí	no		sí	💬🧪
 src/CargadorCatalogo.php	Lee catalogo.json y lo deja normalizado y comprobado: ids únicos, plataformas que existen, políticas válidas y	68	52	PHP		75	sí	no		no	💬
 src/CargadorEscenas.php	Lee escenas.json y comprueba que cada escena nombre refs y tipos que existen en el catálogo.	50	41	PHP		75	sí	no		no	💬
 src/ConReloj.php	La hora de la clase, que las pruebas pueden fijar: sin reloj propio se usa `time()`.	17	10	PHP		65	sí	no		no	💬📏
@@ -61,7 +61,7 @@ src/InterruptoresCambios.php	Los dos cambios que escriben el estado: `cambiar()`
 src/InterruptoresCatalogo.php	Lo que `Interruptores` sabe del catálogo: qué existe, valores por defecto y cómo se leen las referencias.	48	28	PHP		65	sí	no		no	💬📏
 src/InterruptoresDependencias.php	Las consultas de dependencia: qué falta para encender algo y qué se rompe al apagarlo.	59	35	PHP		75	sí	no		no	💬
 src/InterruptoresEstado.php	Lectura y escritura de var/estado.json, y las consultas que salen de él (propio, efectivo).	99	65	PHP		75	sí	no		no	💬
-src/InterruptoresRefs.php	Las referencias («funcion» o «funcion:opcion»): listarlas, partirlas y buscar su definición en el catálogo.	73	51	PHP		75	sí	no		no	💬
+src/InterruptoresRefs.php	Las referencias («funcion» o «funcion:opcion»): listarlas, partirlas y buscar su definición en el catálogo.	77	53	PHP		75	sí	no		no	💬
 src/InterruptoresRegistro.php	El registro de cambios (var/cambios.jsonl): quién cambió qué y cuándo.	46	33	PHP		75	sí	no		no	💬
 src/InterruptoresValidacion.php	Lo que impide un cambio: dependencias sin cubrir y mínimos de opciones, de un cambio o de un estado completo.	93	68	PHP		75	sí	no		no	💬
 src/Ip.php	Dirección IP guardada de forma parcial: lo que sirve para auditar sin	31	20	PHP		65	sí	no		no	💬📏

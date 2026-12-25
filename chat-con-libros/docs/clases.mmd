@@ -230,7 +230,9 @@ classDiagram
     Conversador ..> Parafraseador : libro largo
     Conversador --> Libro : lee
     Conversador --> Indice : consulta
-    Conversador --> Sinonimos : amplía la pregunta
+    Conversador --> TerminosDeLaPregunta : con qué se busca
+    TerminosDeLaPregunta --> Sinonimos : amplía la pregunta
+    TerminosDeLaPregunta ..> Equivalencias : pregunta en otro idioma
     Conversador --> Idioma : habla el del libro
     Libro ..> Idioma : lo declara o lo detecta
     Sinonimos --> Idioma : normaliza con él

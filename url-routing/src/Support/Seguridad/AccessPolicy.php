@@ -8,7 +8,6 @@ use App\Support\Seguridad\AccessPolicy\Credenciales;
 use App\Support\Seguridad\AccessPolicy\Negativas;
 use App\Support\Seguridad\AccessPolicy\ComoPropietario;
 use App\Support\Seguridad\AccessPolicy\ComoRevisor;
-use App\Support\Web\ErrorPage;
 
 /**
  * Who may see what is private.

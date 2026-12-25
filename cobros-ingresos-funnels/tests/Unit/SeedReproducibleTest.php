@@ -66,4 +66,15 @@ final class SeedReproducibleTest extends TestCase
     {
         self::assertSame(1, preg_match_all('/\bmt_srand\(\s*\d+\s*\)/', self::codigoDelSeed()['bin/recrear_con_datos_de_ejemplo.php']));
     }
+
+    /** Cobranza enlaza cada email con mailto:. Los dominios de ejemplo van bajo .example, que nadie puede registrar (RFC 2606). */
+    public function testLosEmailsDeEjemploNoPuedenSerDeNadie(): void
+    {
+        $datos = require dirname(__DIR__, 2) . '/datos/estaticos/datos-de-ejemplo.php';
+
+        self::assertNotEmpty($datos['dominios']);
+        foreach ($datos['dominios'] as $dominio) {
+            self::assertStringEndsWith('.example', $dominio);
+        }
+    }
 }

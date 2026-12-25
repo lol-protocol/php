@@ -1,8 +1,7 @@
 // Utilidades Compartidas
 // GENERADO por bin/build-common.js a partir de src/helpers/common/*.js — no editar a mano.
 
-// Alternadores de pausa/reanudación: AnimationToggle y sus tres variantes (secuencias repetidas, emisores de
-// partículas, ciclos de AnimationManager). Todas comparten el mismo botón y el mismo estado isAnimating; lo que
+// Alternadores de pausa/reanudación: AnimationToggle, la base. Sus tres variantes (toggle-variants.js) comparten el mismo botón y el mismo estado isAnimating; lo que
 // cambia es qué más hay que detener o arrancar además del CSS.
 
 class AnimationToggle {
@@ -22,7 +21,11 @@ class AnimationToggle {
     // No usa pause(): congelaría las entradas en su primer cuadro, y las que empiezan invisibles no se verían.
     _startStill() {
         this.isAnimating = false;
-        if (this.button) this.button.textContent = 'Reanudar';
+        this._setLabel('Reanudar');
+    }
+
+    _setLabel(text) {
+        if (this.button) this.button.textContent = text;
     }
 
     toggle() {
@@ -40,7 +43,7 @@ class AnimationToggle {
         // El selector no alcanza a ::before/::after ni a los elementos creados después: los congela esta clase.
         document.body.classList.add('animations-paused');
         this.isAnimating = false;
-        if (this.button) this.button.textContent = 'Reanudar';
+        this._setLabel('Reanudar');
     }
 
     resume() {
@@ -50,9 +53,11 @@ class AnimationToggle {
         document.body.classList.remove('animations-paused');
         document.documentElement.classList.add('motion-requested');
         this.isAnimating = true;
-        if (this.button) this.button.textContent = 'Pausar/Reanudar';
+        this._setLabel('Pausar/Reanudar');
     }
 }
+
+// Variantes de AnimationToggle: secuencias repetidas, emisores de partículas y ciclos de AnimationManager.
 
 // Sequence-based toggle for repeated callbacks
 class SequenceToggle extends AnimationToggle {
@@ -61,18 +66,29 @@ class SequenceToggle extends AnimationToggle {
         this.callback = callback;
         this.delay = delay;
         this.timeoutId = null;
+        this.startedAt = 0;
+        this.remaining = null; // lo que faltaba para el siguiente ciclo al pausar
     }
 
     // toggle() es el de AnimationToggle: llama a pause() o a resume() de esta clase, que ya detienen o
     // reanudan la secuencia. Antes también la reanudaba aquí, y el callback corría dos veces.
     pause() {
         super.pause();
+        if (this.timeoutId) this.remaining = Math.max(0, this.delay - (performance.now() - this.startedAt));
         this._clearTimeout();
     }
 
+    // Continúa el ciclo donde quedó (antes lo empezaba de nuevo). Sin ciclo a medias, arranca uno.
     resume() {
         super.resume();
-        this.scheduleNext();
+        if (this.remaining === null) this.scheduleNext();
+        else this._schedule(this.remaining);
+    }
+
+    _schedule(ms) {
+        this.remaining = null;
+        this.startedAt = performance.now() - (this.delay - ms);
+        this.timeoutId = setTimeout(() => this.scheduleNext(), ms);
     }
 
     _clearTimeout() {
@@ -84,10 +100,9 @@ class SequenceToggle extends AnimationToggle {
 
     scheduleNext() {
         this._clearTimeout();
+        this.remaining = null;
         this.callback();
-        if (this.isAnimating) {
-            this.timeoutId = setTimeout(() => this.scheduleNext(), this.delay);
-        }
+        if (this.isAnimating) this._schedule(this.delay);
     }
 }
 
@@ -175,13 +190,10 @@ function createSVGElement(tag, attributes = {}) {
     return element;
 }
 
-// Animación rápida para crear múltiples elementos
-function createAnimatedElements(count, className, parentSelector, position = 'absolute') {
-    const container = document.querySelector(parentSelector);
-    if (!container) {
-        console.error('Container not found: ' + parentSelector);
-        return [];
-    }
+// Animación rápida para crear múltiples elementos. `parent` es un selector o el elemento; con position = null
+// los elementos quedan donde los ponga el CSS del contenedor (flex o grid).
+function createAnimatedElements(count, className, parent, position = 'absolute') {
+    const container = typeof parent === 'string' ? requireElement(parent) : parent;
     const elements = [];
     for (let i = 0; i < count; i++) {
         const el = createDiv(className);
@@ -192,12 +204,19 @@ function createAnimatedElements(count, className, parentSelector, position = 'ab
     return elements;
 }
 
+// Para los emisores: agrega un elemento que se borra solo al terminar su animación (en pausa no termina).
+function appendTransient(container, element) {
+    element.addEventListener('animationend', () => element.remove());
+    container.appendChild(element);
+}
+
 // Generador de delays para cascadas
 function generateCascadeDelay(index, step = 0.1) {
     return (index * step) + 's';
 }
 
 // Gestión de eventos
+/** @deprecated desde dic 2026: ninguna animación lo usa (el botón lleva onclick). */
 function onButtonClick(callback) {
     const button = document.querySelector('button');
     if (button) {
@@ -206,6 +225,7 @@ function onButtonClick(callback) {
 }
 
 // Utilidades de ventana
+/** @deprecated desde dic 2026: ninguna animación lo usa. */
 const ViewportSize = {
     getWidth: () => window.innerWidth,
     getHeight: () => window.innerHeight,
@@ -297,9 +317,33 @@ class PhysicsObject {
         }
     }
 
+    // Vuelve a meter el objeto en sus bordes y lo dibuja: en pausa no hay cuadros que lo hagan al cambiar el tamaño.
+    keepInside() {
+        this.x = Math.max(this.radius, Math.min(this.bounds.width - this.radius, this.x));
+        this.y = Math.max(this.radius, Math.min(this.bounds.height - this.radius, this.y));
+        this.render();
+    }
+
     render() {
         this.element.style.left = (this.x - this.radius) + 'px';
         this.element.style.top = (this.y - this.radius) + 'px';
+    }
+}
+
+// Bola que rebota sin perder velocidad dentro de sus bordes, con posición y velocidad al azar (B y la plantilla).
+class BouncingBall extends PhysicsObject {
+    constructor(element, bounds, radius) {
+        super(element, {
+            x: Math.random() * (bounds.width - radius * 2) + radius,
+            y: Math.random() * (bounds.height - radius * 2) + radius,
+            vx: (Math.random() - 0.5) * 4,
+            vy: (Math.random() - 0.5) * 4,
+            radius,
+            bounceCoeff: 1,
+            bounceMode: 'reflect',
+            bounds
+        });
+        this.render();
     }
 }
 
@@ -390,6 +434,7 @@ const Colors = {
 };
 
 // Helpers para posicionamiento y transformaciones
+/** @deprecated desde dic 2026: las animaciones escriben sus transform en CSS. */
 const Transform = {
     rotate: (angle) => `rotate(${angle}deg)`,
     scale: (factor) => `scale(${factor})`,
@@ -408,8 +453,11 @@ const Effects = {
         x: Math.random() * maxX,
         y: Math.random() * maxY
     }),
-    randomDelay: (min = 0, max = 1) => Math.random() * (max - min) + min,
-    randomDuration: (min = 1, max = 3) => Math.random() * (max - min) + min,
+    randomBetween: (min, max) => Math.random() * (max - min) + min,
+    /** @deprecated desde dic 2026: era igual a randomDuration; usa randomBetween. */
+    randomDelay: (min = 0, max = 1) => Effects.randomBetween(min, max),
+    /** @deprecated desde dic 2026: era igual a randomDelay; usa randomBetween. */
+    randomDuration: (min = 1, max = 3) => Effects.randomBetween(min, max),
     polarToCartesian: (radius, angle) => ({
         x: Math.cos(angle) * radius,
         y: Math.sin(angle) * radius
@@ -421,6 +469,7 @@ const Effects = {
 
 // Helpers para crear grillas y patrones
 const Patterns = {
+    /** @deprecated desde dic 2026: ninguna animación lo usa. */
     createGrid: (rows, cols, width, height) => {
         const cells = [];
         const cellWidth = width / cols;
@@ -438,15 +487,15 @@ const Patterns = {
         return cells;
     },
 
+    // El atributo `d` de un camino SVG que une los puntos {x, y}, corridos en (centerX, centerY).
+    toPath: (points, centerX = 0, centerY = 0) =>
+        'M' + points.map(({ x, y }) => `${(centerX + x).toFixed(2)},${(centerY + y).toFixed(2)}`).join('L'),
+
     createRadial: (count, radius) => {
         const points = [];
         for (let i = 0; i < count; i++) {
             const angle = (i / count) * Math.PI * 2;
-            points.push({
-                angle,
-                x: Math.cos(angle) * radius,
-                y: Math.sin(angle) * radius
-            });
+            points.push({ angle, ...Effects.polarToCartesian(radius, angle) });
         }
         return points;
     }
@@ -469,10 +518,11 @@ const SVGPatterns = {
             const radius = (layer / layers) * 100;
             const layerPoints = [];
 
+            const ring = Patterns.createRadial(pointsPerLayer, radius);
             for (let i = 0; i < pointsPerLayer; i++) {
-                const angle = (i / pointsPerLayer) * Math.PI * 2;
-                const x = centerX + Math.cos(angle) * radius;
-                const y = centerY + Math.sin(angle) * radius;
+                const { angle } = ring[i];
+                const x = centerX + ring[i].x;
+                const y = centerY + ring[i].y;
                 layerPoints.push({ x, y, angle, radius });
 
                 if (i > 0) {
@@ -515,6 +565,7 @@ const SVGPatterns = {
         return points;
     },
 
+    /** @deprecated desde dic 2026: ninguna animación lo usa. */
     createStarPattern: (container, count, radius, color = '#fff') => {
         const points = Patterns.createRadial(count, radius);
         points.forEach(p => {
@@ -538,12 +589,10 @@ const Gears = {
         const radius = teeth * toothSize / 2;
         const toothAngle = 2 * Math.PI / teeth;
         const corners = [[-0.3, -1.1], [-0.11, 0.8], [0.11, 0.8], [0.3, -1.1]]; // [ángulo, altura] de un diente
-        const points = Array.from({ length: teeth }, (_, tooth) => corners.map(([angle, height]) => {
-            const { x, y } = Effects.polarToCartesian(radius + height * toothSize, (tooth + angle) * toothAngle);
-            return `${x.toFixed(2)},${y.toFixed(2)}`;
-        })).flat();
+        const points = Array.from({ length: teeth }, (_, tooth) => corners.map(([angle, height]) =>
+            Effects.polarToCartesian(radius + height * toothSize, (tooth + angle) * toothAngle))).flat();
         const hole = radius * 0.3;
-        return `M${points.join('L')}Z M${hole},0 A${hole},${hole} 0 1 0 ${-hole},0 A${hole},${hole} 0 1 0 ${hole},0Z`;
+        return `${Patterns.toPath(points)}Z M${hole},0 A${hole},${hole} 0 1 0 ${-hole},0 A${hole},${hole} 0 1 0 ${hole},0Z`;
     },
 
     // gears: [{ teeth, angle }]. La primera se centra en start; angle dice hacia dónde queda cada una de la anterior.

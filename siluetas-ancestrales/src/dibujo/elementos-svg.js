@@ -46,7 +46,7 @@ export function trazoDe(s) {
 export const CAMPOS_DESCRIPTIVOS = new Set(['titulo', 'descripcion', 'estimaciones', 'avisos', 'notas', 'coloresPrendas', 'nombresPaleta', 'confianza', 'fuentes', 'anioRopa', 'fondo', 'colorInfo', 'nombre']);
 
 /**
- * Versión más liviana (unos 7 % menos): las coordenadas de las formas pasan de 2 a 1 decimal (0,1 unidad de un lienzo
+ * Versión más liviana (un 8 % menos): las coordenadas de las formas pasan de 2 a 1 decimal (0,1 unidad de un lienzo
  * de 600 de ancho). Solo toca el atributo `d`; colores, opacidades y degradados quedan igual.
  */
 export function compactar(svg) {

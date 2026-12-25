@@ -1,8 +1,8 @@
 // Hoja de contacto: varias siluetas en una rejilla dentro de un solo SVG, cada una con su atuendo, su sexo y su edad al pie.
 // Sirve para ver de un vistazo qué sale con unas mismas opciones (o con una lista de opciones distintas) y para comparar atuendos.
 
-import { generarPersona, generarPersonaConRopaNueva } from '../generador/generador.js';
-import { validarDetalle, validarNombres } from '../generador/validacion.js';
+import { personaSegun, pideRopaNueva } from '../generador/persona-vestida.js';
+import { validarDetalle, validarNombres, validarSemilla } from '../generador/validacion.js';
 import { sugerencia } from '../nucleo/texto.js';
 import { AGRUPAR_ID, agruparFiguras, colocarGrupos } from './grupos.js';
 import { dibujarHoja } from './rejilla.js';
@@ -28,6 +28,7 @@ export function generarHoja(opc = {}) {
   const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, agrupar, detalle = 'minimo', compacto } = opc;
   validarNombres(opc, OPCIONES_HOJA);
   validarDetalle(detalle);
+  validarSemilla(semilla);
   if (typeof comun !== 'object' || comun === null || Array.isArray(comun)) throw new Error('comun debe ser un objeto con opciones de generarPersona.');
   if (titulo !== undefined && typeof titulo !== 'string') throw new Error(`titulo debe ser un texto, no ${JSON.stringify(titulo)}.`);
   if (typeof etiquetas !== 'boolean') throw new Error(`etiquetas debe ser true o false, no ${JSON.stringify(etiquetas)}.`);
@@ -43,8 +44,8 @@ export function generarHoja(opc = {}) {
 
   const figuras = Array.from({ length: cantidad }, (_, i) => {
     const opciones = { semilla: `${semilla}:${i + 1}`, ...comun, ...(lista ? lista[i] : {}) };
-    const inventada = !!(opciones.ropaNueva || opciones.estilo);
-    try { return { indice: i + 1, persona: inventada ? generarPersonaConRopaNueva(opciones) : generarPersona(opciones), aMedida: !!(inventada || opciones.vestir || opciones.prendas), conAnio: opciones.anio !== undefined }; } catch (err) { throw new Error(`Figura ${i + 1}: ${err.message}`, { cause: err }); }
+    const inventada = pideRopaNueva(opciones);
+    try { return { indice: i + 1, persona: personaSegun(opciones), aMedida: !!(inventada || opciones.vestir || opciones.prendas), conAnio: opciones.anio !== undefined }; } catch (err) { throw new Error(`Figura ${i + 1}: ${err.message}`, { cause: err }); }
   });
   const { filas, grupos } = colocarGrupos(agrupar ? agruparFiguras(figuras, agrupar) : [{ titulo: null, figuras }], cols);
   const nombre = titulo ?? `Hoja de contacto de ${cantidad} ${cantidad === 1 ? 'silueta' : 'siluetas'}`;

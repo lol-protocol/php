@@ -90,7 +90,7 @@ final class Ventanas {
                 continue;
             }
             for (int k = 0; k < o.size(); k += paso) {
-                ventanas.add(new Pasaje(p.capitulo(), String.join(" ", o.subList(k, Math.min(o.size(), k + tamano)))));
+                ventanas.add(new Pasaje(p.capitulo(), Lineas.unir(o.subList(k, Math.min(o.size(), k + tamano)))));
                 if (k + tamano >= o.size()) {
                     break;
                 }

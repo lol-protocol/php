@@ -325,4 +325,37 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 
 - ⏸️ Quien pide puede marcar que no se la muestre mientras se resuelve (art. 11 de la ley: dos días hábiles para responder). Marcarlo no oculta nada: el revisor lo aplica en `/x/` cuando comprobó quién es, y termina solo al verificar o rechazar.
 - 🗃️ Tabla `exclusion_bloqueo` (migración 020). `Privacidad::sqlExcluida()` la cuenta, así que vale en todas las consultas, el GEDCOM y el sitemap.
-- ⚠️ Falta un aviso cuando llega una solicitud: ver `02-PENDIENTES.md`.
+- 🔔 `bin/solicitudes.php` y su `--solo-nuevas` avisan de las solicitudes de exclusión (migración 021): cuántas y cuántas piden bloqueo, nunca de quién.
+
+## ♻️ Lo que las pruebas repetían
+
+Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobaciones.
+
+- ♻️ `tests/Support/EnCadaMotor.php`: el proveedor `drivers()`, que estaba copiado en 25 clases.
+- ♻️ `tests/Support/Siembra.php`: `participa()`, la fila de `suceso_participantes` que se escribía a mano 18 veces.
+- ♻️ `tests/Support/ConCarpetaTemporal.php`: la carpeta de trabajo que cuatro clases creaban y borraban cada una.
+- ♻️ `TestDatabases::enArchivo()`: la base SQLite migrada y con datos de ejemplo que armaban por separado `ConPeticiones`, `PruebaDeSitio` y `ServidorDePrueba`.
+
+## 🕯️ Quien murió hace menos de 50 años no se muestra
+
+- 🕯️ `Privacidad::sqlReciente()` es una causa más de ocultamiento: vale en la ficha, las búsquedas, los árboles, el GEDCOM y el sitemap. Sale como «Persona privada».
+- ⚠️ La marca «Falleció» ya no basta para mostrar a alguien nacido hace menos de 110 años: hace falta una defunción con fecha.
+- 🌱 En los datos de ejemplo, la muerte de Antonio pasa de 1977 a 1971, para que las pruebas no cambien de resultado en enero de 2027.
+
+## 🔍 Revisión de errores, módulos y repeticiones (ronda 20)
+
+- 🐞 Se buscaron errores y descuidos en `src/`, `public/` y `bin/` (`$_SERVER` sin `??`, `json_decode` sin validar, `file_put_contents` sin bloqueo, `unserialize`/`eval`/`md5`/`rand`, comparaciones laxas, fechas sin zona, bloques repetidos de 3 y 5 líneas entre archivos): no apareció ningún error.
+- 🧹 `AccessPolicy`: se quita un `use App\Support\Web\ErrorPage;` sin uso (quedó de cuando `CUERPO_404` pasó a `_Garbage/`). PHPStan no lo avisa.
+- 🧩 `ExclusionRepository` (105 → 67 líneas, el único archivo de `src/` que pasaba de 100): `solicitar()` pasa al trait `Exclusion/Solicitud.php` (55 líneas), como las demás operaciones de esa clase. La API no cambia.
+- ♻️ `ArchivoMatchStrategy` y `ReservedMatchStrategy` armaban a mano el mismo acierto `controller/method/params` que ya hace `ResolvesActions::acierto()`; ahora lo llaman (−8 LOC).
+- 🧪 Mismas pruebas antes y después; PHPStan sin errores.
+
+## 🔒 Fusiones, exclusiones y plazos (ronda 21)
+
+- 🐞 Fusionar una persona con un pedido de retiro que la ocultaba **la volvía a mostrar**: su id pasaba a redirigir y sus datos salían en la que quedaba. Ahora las dos fusiones (personas y apellidos) se niegan, y también si hay un pedido sin decidir sobre la que desaparece (antes quedaba apuntando a nada). El control es uno solo, en `Fusion/Traspaso::sinPedidosDeRetiro()`.
+- 🐞 La fusión dejaba las solicitudes de datos, las correcciones y los pedidos rechazados en el id borrado: no salían en el acceso de la persona que quedaba. Ahora pasan con ella, y el resumen previo los cuenta.
+- 🐞 `/q/{id}/` con un id ya fusionado contestaba «Recibimos la solicitud» y la descartaba. Ahora se guarda sobre la persona que quedó.
+- 🐞 El formulario de exclusión prometía borrar el correo a los 12 meses aunque `SOLICITUD_CONSERVAR_MESES` dijera otra cosa: ahora muestra el plazo que se aplica.
+- ♻️ `bin/solicitudes.php --depurar` usa `Consola::cuantos()` para sus tres plurales (mismos textos). Las pruebas de retiros al fusionar apellidos van a su archivo, con `PruebaDeFusionGrupoRepository`.
+- 📝 Faltaba anotar #1666: las tres rutas `lang/` que quedaban en `docs/URL_STRUCTURES.md`.
+- 🧪 1.702 pruebas (1 omitida) en SQLite y PostgreSQL, y PHPStan sin errores.

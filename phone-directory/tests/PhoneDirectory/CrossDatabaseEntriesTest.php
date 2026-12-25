@@ -4,10 +4,7 @@ namespace Tests\PhoneDirectory;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PhoneDirectory\Entity\JuridicalEntity;
-use PhoneDirectory\Database\JuridicalEntityPDODatabase;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
-use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
-use PhoneDirectory\Privacy;
 
 /** Entries and juridical entities survive a round trip, historical dates included. */
 class CrossDatabaseEntriesTest extends CrossDatabaseCase
@@ -15,9 +12,7 @@ class CrossDatabaseEntriesTest extends CrossDatabaseCase
     #[DataProvider('databases')]
     public function testEntryRoundTripWithHistoricalDate(string $dsn, ?string $user, ?string $password): void
     {
-        self::emptyDatabase($dsn, $user, $password);
-        $database = new PhoneDirectoryPDODatabase($dsn, $user, $password, Privacy::forOwner());
-        $database->createTable();
+        $database = self::freshPeopleDatabase($dsn, $user, $password);
         $database->createTable();
 
         $entry = new PhoneDirectoryEntry(
@@ -56,9 +51,7 @@ class CrossDatabaseEntriesTest extends CrossDatabaseCase
     #[DataProvider('databases')]
     public function testJuridicalEntityRoundTrip(string $dsn, ?string $user, ?string $password): void
     {
-        self::emptyDatabase($dsn, $user, $password);
-        $database = new JuridicalEntityPDODatabase($dsn, $user, $password);
-        $database->createTable();
+        $database = self::freshBusinessDatabase($dsn, $user, $password);
         $database->createTable();
 
         $id = $database->insert(new JuridicalEntity(

@@ -43,6 +43,8 @@ trait Validacion
             throw new \DomainException('Una de las dos tiene una exclusión pendiente o activa: resuélvela antes de fusionar.');
         }
 
+        $this->sinPedidosDeRetiro('persona', $duplicado, $vigente);
+
         $vinculadas = $this->contar(
             'FROM vinculos WHERE (persona_a = ? AND persona_b = ?) OR (persona_a = ? AND persona_b = ?)',
             [$duplicado, $vigente, $vigente, $duplicado]

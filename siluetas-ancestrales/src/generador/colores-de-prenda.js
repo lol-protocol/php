@@ -4,6 +4,7 @@
 import { aclarar, luminancia, mezclar, oscurecer, variar } from '../nucleo/color.js';
 import { TINTES_POR_ID } from '../../datos/catalogo/colores/tintes.js';
 import { distribucionColor, muestrearColor, muestrearColorLibre } from '../../datos/catalogo/colores/distribucion.js';
+import { copiar } from '../nucleo/tablas.js';
 
 /**
  * Colores de una prenda. Si tiene perfil propio para un rol se elige según su %, con los tintes que el atuendo ya usa
@@ -70,7 +71,7 @@ export function distinguirCapas(prendas, pal) {
 }
 
 export function variarParams(params, azar, fuerza) {
-  const p = { ...params };
+  const p = copiar(params ?? {}); // copia profunda: cambiar la prenda de una persona no toca el catálogo
   if (typeof p.holgura === 'number') p.holgura = Math.max(0.002, p.holgura * azar.entre(1 - 0.25 * fuerza, 1 + 0.3 * fuerza));
   if (typeof p.vuelo === 'number') p.vuelo = Math.max(0, p.vuelo * azar.entre(1 - 0.25 * fuerza, 1 + 0.25 * fuerza));
   if (typeof p.pliegues === 'number') p.pliegues = Math.max(0, p.pliegues + azar.int(-1, 1) * Math.round(fuerza));

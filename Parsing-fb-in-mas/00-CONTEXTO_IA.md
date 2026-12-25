@@ -14,13 +14,14 @@ API de WikiTree y de volcados de Wikidata, para un proyecto de genealogía. Nada
 - PHPStan 2.1.x más reciente, nivel `max` (`phpstan.neon.dist`).
 
 ## Arquitectura (`src/`)
-- `Detector` elige el `Analizador` por dominio; cada red es una subclase (`Twitter`, `WikiTree`…) con `extraer()`.
+- `Detector` elige el `Analizador` por dominio; cada red es una subclase (`Twitter`, `WikiTree`…) con sus constantes
+  (`RED`, `DOMINIOS`…) y `extraer()`. Lo común está en `Analizador` y sus rasgos `Analizador/Campos` y `Analizador/Direccion`.
 - `Metadatos` lee HTML (Open Graph, JSON-LD, microdatos) y `Fechas::normalizar` reduce las fechas.
 - `Perfil` es el resultado y **el único sitio** donde se aplica la regla de privacidad: fechas, lugares y parientes solo
   salen si consta una muerte; si no, `posiblemente_vivo` es verdadero. `revision_humana` siempre es verdadero.
 - `Revision` marca (no borra) el texto con 3 fuentes: filtro de difamación en modo normal, en modo biografía, y `Sensibles`.
-- `Lote` (archivos, claves de URL, repetidos), `Exclusiones` (lista de personas excluidas), `Purga` (quita excluidos de un JSONL).
-- `Wikidata` y `bin/wikidata*.php` leen volcados en streaming; `Cruce` e `IndiceCruce` empareja fallecidas entre dos JSONL.
+- `Lote` (archivos, líneas de un JSONL, claves de URL, repetidos), `Exclusiones` (lista de personas excluidas), `Purga` (`linea()` y `flujo()`: quita excluidos de un JSONL).
+- `Wikidata` recorre el volcado en streaming y resuelve nombres (`bin/wikidata*.php`); `WikidataEntidad` lee UNA entidad (persona, fechas, textos); `Cruce` e `IndiceCruce` empareja fallecidas entre dos JSONL.
 - `Cli` reúne los ayudantes de `bin/*.php` (opciones, salida de error, códigos 1 y 2).
 
 ## Decisiones que no se cambian sin preguntar

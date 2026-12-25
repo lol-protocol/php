@@ -7,11 +7,15 @@ namespace Tests\App\Repositories;
 use App\Repositories\Genealogy\EntregaRepository;
 use App\Support\Datos\Database;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\EnCadaMotor;
+use Tests\Support\Siembra;
 use Tests\Support\TestDatabases;
 
 /** Lo común de las pruebas de la supresión: una persona con su hijo, su cónyuge y otra con pedido de retiro, en cada motor. */
 abstract class PruebaDeSupresionRepository extends TestCase
 {
+    use EnCadaMotor;
+
     protected const ELLA = 6128479601;      // the persona who is erased
     protected const HIJO = 6128479602;      // her child
     protected const CONYUGE = 6128479603;   // her spouse
@@ -20,11 +24,6 @@ abstract class PruebaDeSupresionRepository extends TestCase
     protected const NACIMIENTO = 412979601;     // only hers
     protected const MATRIMONIO = 412979602;     // shared with her spouse
     protected const REGISTRO = 97960101;
-
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
 
     /**
      * Ella, with a child, a spouse and everything that can hang from a persona: an event of her own (with a record
@@ -43,9 +42,9 @@ abstract class PruebaDeSupresionRepository extends TestCase
 
         $db->execute("INSERT INTO sucesos (id, tipo, fecha, lugar_ruta, descripcion) VALUES (?, 'nacimiento', '1850-03-04', 'mx', 'Nació en casa')", [self::NACIMIENTO]);
         $db->execute("INSERT INTO sucesos (id, tipo, fecha, lugar_ruta, descripcion) VALUES (?, 'matrimonio', '1870-06-01', 'mx', NULL)", [self::MATRIMONIO]);
-        $db->execute("INSERT INTO suceso_participantes (suceso_id, persona_id, rol) VALUES (?, ?, 'principal')", [self::NACIMIENTO, self::ELLA]);
-        $db->execute("INSERT INTO suceso_participantes (suceso_id, persona_id, rol) VALUES (?, ?, 'principal')", [self::MATRIMONIO, self::ELLA]);
-        $db->execute("INSERT INTO suceso_participantes (suceso_id, persona_id, rol) VALUES (?, ?, 'principal')", [self::MATRIMONIO, self::CONYUGE]);
+        Siembra::participa($db, self::NACIMIENTO, self::ELLA);
+        Siembra::participa($db, self::MATRIMONIO, self::ELLA);
+        Siembra::participa($db, self::MATRIMONIO, self::CONYUGE);
 
         $db->execute("INSERT INTO registros (id, titulo, tipo, fecha, fuente) VALUES (?, 'Acta de bautismo', 'acta', '1850-03-10', 'Parroquia')", [self::REGISTRO]);
         $db->execute('INSERT INTO registro_sucesos (registro_id, suceso_id) VALUES (?, ?)', [self::REGISTRO, self::NACIMIENTO]);

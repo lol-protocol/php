@@ -377,3 +377,36 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - 📝 `HistorialDeTasasRepository` (130 → 96): el porqué del historial de tasas (tasas de ejemplo que no se comparan, por qué el resumen mide hasta
 	la última cotización de cada moneda y no hasta hoy, por qué se pagina con `LIMIT`/`OFFSET`) pasa a `docs/HISTORIAL-DE-TASAS.md`, con el texto
 	original completo. En el código queda un resumen donde hace falta; las anotaciones de tipos (`@return`) se quedan. El código no cambia.
+
+## Datos cruzados y cifras engañosas (24-dic-2026)
+- 🐛 El CSV del resumen de tasas tenía cruzados los títulos «Cotización» y «Cambio en 30 días (%)».
+- 🐛 Lo cobrado y devuelto entero en un período dejaba un resto de la coma flotante: se veía «-$0.00», podía marcar el mes en negativo y,
+	como base de comparación, daba variaciones de miles de millones por ciento. Ahora da cero.
+- 🐛 El tablero comparaba la tasa de cobranza con períodos sin nada facturado («+84.5 pp»). Dice «Sin datos para comparar», como las demás.
+- 🐛 Cobranza ofrecía escribir y registrar un pago a clientes anonimizados, que no lo admiten.
+- 🐛 El CSV de cobranza traía días negativos si nada había vencido; es `0`.
+- 🔒 Los correos de ejemplo usaban dominios reales (`gmail.com`) y Cobranza los enlaza con `mailto:`: pasan a `.example`.
+- 📝 Auditoría muestra en palabras las anonimizaciones, «$1,000.0K» se ve «$1.0M», «1 boleta abierta», y el plazo para deshacer del
+	aviso sale de `AnonimizacionRepository::PLAZO_DIAS`.
+
+## Documentación de `ListadoDeBoletas` fuera del código (24-dic-2026)
+- 📝 `ListadoDeBoletas` (110 → 87): el porqué del listado (la regla de estado escrita dos veces, en PHP y en SQL, y el test que las compara; por qué
+	se filtra por estado en la base y no en PHP —con 120 mil boletas la pantalla salía en blanco—; por qué el orden lleva desempate por `id`) pasa a
+	`docs/LISTADO-DE-BOLETAS.md`, con el texto original completo. En el código queda un resumen por método; las anotaciones de tipos se quedan.
+	El código no cambia. En el documento, la referencia vieja a `listado()` pasó a `pagina()`, que es como se llama hoy el método.
+
+## Email falso en el CSV, LTV aparte y menos repetición en las vistas (25-dic-2026)
+- 🐛 El CSV de Cobranza exportaba el email `…@anonimizado.invalid` de un cliente anonimizado, que la pantalla ya ocultaba.
+- ♻️ El LTV (`cobradoNetoPorClienteSql()` y `ltvPorCohorte()`) pasa de `SegmentacionRepository` a `Reportes/LtvRepository`.
+- ♻️ `views/_filtro_de_periodo.php` reemplaza tres copias del formulario, y `comparaciones()` tres pares de insignias.
+
+## Fechas límite y zonas horarias (25-dic-2026)
+- 🐛 La ficha del cliente avisaba «de hace más de un año» el mismo día del aniversario: comparaba con la hora actual.
+- 🧪 La suite fallaba con `APP_TIMEZONE` distinto de UTC (daba las horas por UTC) y un 29 de febrero (restaba años con
+  `modify()`, que se pasa a marzo). La app estaba bien en los dos casos.
+
+## Pruebas de las altas y de las tasas sin repetición (25-dic-2026)
+- ♻️ `tests/Http/FormulariosDeAlta.php`: los tres formularios de alta (boleta, pago y cliente) llenos y con sus tokens; cada prueba dice solo el campo que
+	cambia. Las limpiezas pasan a `BorradoDeAltas.php`. `RangoDeEdadPantallaTest` y `DevolucionDeNotasTest` heredan de `AltasTestCase` en vez de copiarlo.
+- ♻️ `ActualizadorDeTasasTestCase::actualizar()` reemplaza la misma llamada larga en tres clases.
+- Solo cambian pruebas: son las mismas 1.107, con las mismas aserciones en cada una.

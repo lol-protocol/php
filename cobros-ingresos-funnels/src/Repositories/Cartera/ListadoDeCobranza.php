@@ -76,7 +76,7 @@ final class ListadoDeCobranza
 
     private static function porClienteSql(): string
     {
-        return 'SELECT c.id AS cliente_id, c.nombre, c.email, c.ciudad, p.nombre AS pais,
+        return 'SELECT c.id AS cliente_id, c.nombre, c.email, c.ciudad, c.anonimizado_en, p.nombre AS pais,
                        COUNT(*) AS boletas,
                        SUM(s.saldo_usd) AS saldo_usd,
                        COALESCE(SUM(s.saldo_usd) FILTER (WHERE s.dias_vencido > 0), 0) AS vencido_usd,
@@ -84,6 +84,6 @@ final class ListadoDeCobranza
                 FROM (' . CarteraAbierta::saldosAbiertosSql() . ') s
                 JOIN clientes c ON c.id = s.cliente_id
                 JOIN paises p ON p.codigo = c.pais_codigo
-                GROUP BY c.id, c.nombre, c.email, c.ciudad, p.nombre';
+                GROUP BY c.id, c.nombre, c.email, c.ciudad, c.anonimizado_en, p.nombre';
     }
 }

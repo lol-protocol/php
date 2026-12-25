@@ -30,6 +30,7 @@
 - **A un visitante no se le muestra a nadie que pueda estar vivo.** Se oculta a
   quien nació hace menos de 110 años y no tiene defunción, y a quien el
   propietario marca como vivo (`url-routing/src/Support/Privacidad.php`).
+  **Tampoco a quien murió hace menos de 50 años.**
 - **Hay una salida para quien reclama**: el formulario `/r/{id}/`, una cola con
   historial que solo se agrega, y ocultamiento automático a las 24 horas
   ([`RECLAMOS.md`](RECLAMOS.md), [`url-routing/docs/ACCESO.md`](url-routing/docs/ACCESO.md));
@@ -71,8 +72,8 @@
    de quién pide está decidida (11 de noviembre) y no se ha usado todavía. «Retirar» solo oculta.
 4. Hay un **borrador** de qué hacer si hay una fuga de datos ([`SI-HAY-UNA-FUGA.md`](SI-HAY-UNA-FUGA.md)), sin ensayar y
    con lo que la ley pide (art. 14 sexies) ya anotado.
-5. Nadie ha decidido en qué país vive el servidor ni quién es el responsable ante
-   la ley.
+5. Falta poner el nombre del responsable ante la ley y elegir el proveedor del servidor (en Chile, decidido el
+   24 de diciembre).
 
 **Lo que se supo al leer la ley** (§7): los herederos de una persona fallecida pueden ejercer sus
 derechos; la regla para fines históricos deja guardar los datos, pero pide anonimizar lo que se
@@ -82,15 +83,16 @@ publica; y hay 30 días corridos para responder y 2 días hábiles para un bloqu
 
 ## Decisiones de la persona a cargo (24 de diciembre de 2026)
 
-Sin abogado y con el texto de la ley leído en una copia (§7), la persona a cargo aprobó estas cinco.
+Sin abogado y con el texto de la ley leído en una copia (§7), la persona a cargo aprobó estas seis.
 **Decidido no es hecho:** la última columna dice qué falta.
 
 | Qué | Decisión | Qué falta |
 |---|---|---|
-| **Contacto en la solicitud de exclusión** (`/q/{id}/`) | Se pide un correo para responder, se guarda aparte y se borra 12 meses después de cerrarla. El art. 11 exige que la solicitud traiga dónde responder y que se conserve el respaldo de la respuesta | Programarlo en `url-routing/` |
+| **Contacto en la solicitud de exclusión** (`/q/{id}/`) | Se pide un correo para responder, se guarda aparte y se borra 12 meses después de cerrarla. El art. 11 exige que la solicitud traiga dónde responder y que se conserve el respaldo de la respuesta | Hecho (#1626). Instalar en el servidor el cron que lo borra (`solicitudes.php --depurar`) |
 | **Prueba de quien pide** | No se guardan documentos: solo se anota qué se vio | Nada en el formulario, que no la recibe; decirlo en las guías |
-| **Solicitud pendiente** | La persona sigue visible, pero se oculta si quien pide acredita quién es y pide un bloqueo temporal fundado, hasta que se resuelva (art. 11: 2 días hábiles para responder al bloqueo) | Programar el bloqueo en `personas-especiales/` y `url-routing/` |
-| **Quién pide por una persona fallecida** | Un familiar hasta el segundo grado **o cualquier heredero** (art. 4) | Decirlo en el formulario y en las guías |
+| **Solicitud pendiente** | La persona sigue visible, pero se oculta si quien pide acredita quién es y pide un bloqueo temporal fundado, hasta que se resuelva (art. 11: 2 días hábiles para responder al bloqueo) | Hecho en el sitio (#1633): se pide con una casilla de `/q/{id}/` y lo aplica quien revisa, en `/x/`. Si se niega, hay que decir por qué y comunicarlo a la Agencia, a mano |
+| **Quién pide por una persona fallecida** | Un familiar hasta el segundo grado **o cualquier heredero** (art. 4) | Hecho (#1626) |
+| **Muertes recientes** ([`EVALUACION-DE-IMPACTO.md`](EVALUACION-DE-IMPACTO.md), opción B) | No se muestra a quien murió hace menos de **50 años**. La ley no fija un plazo | Hecho en el sitio (#1659) y en las guías telefónicas (#1664) |
 | **País del servidor** | **Chile**, para no hacer una transferencia internacional (arts. 27 y 28) | Elegir el proveedor. Comprobar también dónde quedan las copias |
 
 ---
@@ -169,7 +171,7 @@ privacidad. Cada fila se comprobó en el código.
 Nombre, dirección y teléfono de personas, de guías de hasta 1975
 ([`phone-directory/README.md`](phone-directory/README.md)). Un visitante solo ve lo
 de hace más de 92 años o lo de quien el propietario marca como fallecido con su
-comprobante. Las razones sociales que llevan un nombre de pila («Panadería Juan
+comprobante, si murió hace más de 50 años. Las razones sociales que llevan un nombre de pila («Panadería Juan
 Pérez») se ocultan igual que una persona (#233, resuelto); se escapa la empresa con
 solo el apellido y se oculta de más la que tiene una palabra que también es nombre.
 
@@ -186,7 +188,7 @@ solo el apellido y se oculta de más la que tiene una palabra que también es no
 | 5 | **Supresión** | «Retirar» **oculta**. Borrar de verdad: `php bin/persona.php suprimir <id> [--pedido=N] --confirmar`, en una transacción, con un registro sin el nombre y `reaplicar` si se restaura una copia vieja. Lista los textos libres que nombran a la persona **para leerlos a mano** (no los toca) | ◐ | Ensayarla con datos reales (sobre una copia restaurada, no sobre producción). Leer esos textos. Confirmar tres decisiones que tomé yo: se **borra** (no se anonimiza), los **registros** se conservan, los **sucesos compartidos** se conservan con ella fuera |
 | 6 | **Oposición** | El formulario `/r/{id}/` con el motivo «habla de mí» o «de un familiar fallecido» | ✅ | Solo atender dentro del plazo |
 | 7 | **Portabilidad** | Exporta a GEDCOM una colección (`/{id}/3/`) | ◐ | Nada para las fichas: solo aplica a datos que la propia persona entregó y que se tratan con su consentimiento (art. 9) |
-| 8 | **Bloqueo temporal** mientras se revisa | El estado «oculto» hace justo eso. A las 24 horas se aplica solo, **cuando el cron del servidor lleve `--ocultar`** (decidido; falta instalarlo) | ✅ | La ley lo llama bloqueo (arts. 8 ter y 11): hay 2 días hábiles para responder si es fundado, y mientras tanto no se usan los datos. Falta instalar el cron, y atender a mano el que llegue por `/s/{id}/` |
+| 8 | **Bloqueo temporal** mientras se revisa | El estado «oculto» hace justo eso. A las 24 horas se aplica solo, **cuando el cron del servidor lleve `--ocultar`** (decidido; falta instalarlo) | ✅ | La ley lo llama bloqueo (arts. 8 ter y 11): hay 2 días hábiles para responder si es fundado, y mientras tanto no se usan los datos. Falta instalar el cron, y atender a mano el que llegue por `/s/{id}/`. En `/q/{id}/` se pide con una casilla (#1633) |
 | 9 | **Plazo de respuesta** | Los términos prometen [30] días corridos para responder a una solicitud de datos (plazo interno **provisional**, fijado el 30 de noviembre de 2026) y [10] días hábiles para un pedido de retiro | ◐ | Los 30 días coinciden con el art. 11, que además pide **acusar recibo**, responder por escrito, guardar el respaldo y, si se niega, dar la razón y decir que hay 30 días hábiles para reclamar ante la Agencia |
 | 10 | **Decisiones automatizadas** sobre personas | Ninguna. El filtro de difamación solo marca para quien revisa; decide una persona | ✅ | — |
 | 11 | **Seguridad** | HTTPS obligatorio, un solo secreto que se rota, cabeceras, limitador, sin contraseñas de visitantes, sin pagos. **Sin cifrado de la base en reposo** (depende del servidor); las copias sí pueden cifrarse con age. Las entregas con clave guardan solo hashes y limitan intentos, aperturas y vigencia | ◐ | La política de copias está aprobada (paso 11 de [`DESPLIEGUE.md`](url-routing/docs/DESPLIEGUE.md): 30 días, fuera del servidor, sin cifrar por ahora); falta programar `bin/copias.php` y `--vigilar` en el cron. Si algún día se cifran, decidir dónde vive la clave privada |
@@ -279,7 +281,8 @@ con <https://www.bcn.cl/leychile/navegar?idLey=21719>. Cada respuesta cambia una
     (art. 14 ter, letra c). Lo que sí hay que publicar es quién es el responsable (letra b). (Fila 1.)
 12. **Evaluación de impacto.** Es obligatoria, antes de empezar, si el tratamiento es masivo o a gran escala
     (art. 15 ter), y no hacerla es una infracción gravísima (art. 34 quáter, letra k). **Abierto:** la copia no
-    dice desde cuántas personas; la Agencia debe publicar una lista orientativa.
+    dice desde cuántas personas; la Agencia debe publicar una lista orientativa. Hay un **borrador** con las decisiones por tomar:
+    [`EVALUACION-DE-IMPACTO.md`](EVALUACION-DE-IMPACTO.md).
 
 ---
 

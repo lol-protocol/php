@@ -39,7 +39,9 @@ test('las opciones buenas siguen funcionando: SVG, familia, listados y ayuda', (
   assert.equal(hoja.status, 0, hoja.stderr);
   assert.match(hoja.stdout, /Hoja de contacto de 3 siluetas/);
   assert.match(correr('--hoja', '--cantidad', '99').stderr, /personas no válidas/);
-  assert.match(correr('--hoja', '--nueva').stderr, /--nueva no funciona con --hoja/);
+  assert.match(correr('--hoja', '--cantidad', '2', '--nueva').stdout, /Ropa nueva/);
+  assert.match(correr('--familia', '--generaciones', '2', '--estilo', 'festivo').stdout, /Ropa nueva \(festivo\)/);
+  assert.match(correr('--hoja', '--avisos').stderr, /--avisos no funciona con --hoja/);
   assert.match(correr('--hoja', '--familia').stderr, /no van juntas/);
   for (const modo of ['--hoja', '--familia']) assert.ok(correr(modo, '--compacto').stdout.length < correr(modo).stdout.length, `${modo} ignora --compacto`);
   assert.match(correr('--listar', 'resumen').stdout, /^perfilesDeColor\t/);

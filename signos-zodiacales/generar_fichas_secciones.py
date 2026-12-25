@@ -1,77 +1,72 @@
 """Secciones de las fichas."""
 import zodiaco
-from generar_fichas_base import _dia, _fila
+from generar_exportar import publicos
+from generar_fichas_base import _fechas, _fila
+
+
+def _terminos_en(terminos, codigo):
+    """{clave: texto} de un bloque de términos, en un idioma."""
+    return {clave: por_idioma[codigo] for clave, por_idioma in terminos.items()}
+
+
+def _seccion(titulo, nota, columnas, filas):
+    """Una sección de la ficha: título, nota y una tabla de Markdown."""
+    return [f"## {titulo}", "", nota, "", _fila(*columnas), _fila(*["---"] * len(columnas)), *(_fila(*f) for f in filas), ""]
 
 
 def seccion_de_espiritus(codigo):
     """Las dos tablas al final de cada ficha: los 72 ángeles y los 72 demonios, en el idioma de la ficha."""
     esp = zodiaco.cargar_espiritus()
-    t = {k: v[codigo] for k, v in esp["terminos"].items()}
-    occidentales = [s["id"] for s in zodiaco.cargar_datos()["signos"] if s["tipo"] == "occidental"]
-    tramos = [t_ for i in occidentales for t_ in zodiaco.tramos_de_espiritus(i)]
-
-    def fechas(numero):
-        desde, hasta = tramos[numero - 1]
-        return f"{_dia(desde)} – {_dia(hasta)}"
-
-    lineas = [f"## {t['angeles_titulo']}", "", t["angeles_nota"], "",
-              _fila("#", t["col_nombre"], t["col_coro"], t["col_tramo"], t["col_cualidades"]), "| --- | --- | --- | --- | --- |"]
-    for a in esp["angeles"]:
-        coro = t[f"coro_{zodiaco.CHOROS[(a['numero'] - 1) // 8]}"]
-        lineas.append(_fila(a["numero"], a["nombre"], coro, fechas(a["numero"]), zodiaco.cualidades_de("angel", a["numero"], codigo)))
-    lineas += ["", f"## {t['demonios_titulo']}", "", t["demonios_nota"], "",
-               _fila("#", t["col_nombre"], t["col_rango"], t["col_legiones"], t["col_tramo"], t["col_cualidades"]),
-               "| --- | --- | --- | --- | --- | --- |"]
-    for d in esp["demonios"]:
-        rangos = " / ".join(t[f"rango_{r}"] for r in d["rangos"])
-        legiones = "—" if d["legiones"] is None else d["legiones"]
-        lineas.append(_fila(d["numero"], d["nombre"], rangos, legiones, fechas(d["numero"]), zodiaco.cualidades_de("demonio", d["numero"], codigo)))
-    return lineas + [""]
+    t = _terminos_en(esp["terminos"], codigo)
+    tramos = [_fechas(*tramo) for s in zodiaco._signos_de("occidental", zodiaco.cargar_datos())
+              for tramo in zodiaco.tramos_de_espiritus(s["id"])]
+    angeles = [
+        (n, a["nombre"], t[f"coro_{zodiaco._coro_de(n)}"], tramos[n - 1], zodiaco.cualidades_de("angel", n, codigo))
+        for a in esp["angeles"] for n in [a["numero"]]
+    ]
+    demonios = [
+        (n, d["nombre"], " / ".join(t[f"rango_{r}"] for r in d["rangos"]), "—" if d["legiones"] is None else d["legiones"],
+         tramos[n - 1], zodiaco.cualidades_de("demonio", n, codigo))
+        for d in esp["demonios"] for n in [d["numero"]]
+    ]
+    return (_seccion(t["angeles_titulo"], t["angeles_nota"],
+                     ("#", t["col_nombre"], t["col_coro"], t["col_tramo"], t["col_cualidades"]), angeles)
+            + _seccion(t["demonios_titulo"], t["demonios_nota"],
+                       ("#", t["col_nombre"], t["col_rango"], t["col_legiones"], t["col_tramo"], t["col_cualidades"]), demonios))
 
 
 def seccion_de_arboles(codigo):
     """Las tres tablas de árboles al final de cada ficha: el calendario celta, el horóscopo y los nakshatras."""
     arb = zodiaco.cargar_arboles()
-    t = {k: v[codigo] for k, v in arb["terminos"].items()}
+    t = _terminos_en(arb["terminos"], codigo)
 
-    def nombre(id_arbol):
-        return zodiaco.mayuscula_inicial(arb["arboles"][id_arbol]["nombres"][codigo], codigo)
+    def arbol(id_arbol):
+        """El nombre del árbol en el idioma de la ficha y su nombre científico."""
+        a = arb["arboles"][id_arbol]
+        return zodiaco.mayuscula_inicial(a["nombres"][codigo], codigo), f"*{a['cientifico']}*"
 
-    def cientifico(texto):
-        return f"*{texto}*"
-
-    def rango(desde, hasta):
-        return f"{_dia(desde)} – {_dia(hasta)}"
-
-    lineas = [f"## {t['celta_titulo']}", "", t["celta_nota"], "",
-              _fila("#", t["col_arbol"], t["col_cientifico"], t["col_ogham"], t["col_fechas"], t["col_rasgos"]),
-              "| --- | --- | --- | --- | --- | --- |"]
-    for n, m in enumerate(arb["calendario_celta"]["meses"], 1):
-        lineas.append(_fila(n, nombre(m["arbol"]), cientifico(arb["arboles"][m["arbol"]]["cientifico"]), m["ogham"],
-                            rango(m["desde"], m["hasta"]), zodiaco.rasgos_de("celta", m["id"], codigo)))
-    lineas += ["", t["dia_nota"], "",
-               f"## {t['horoscopo_titulo']}", "", t["horoscopo_nota"], "",
-               _fila(t["col_arbol"], t["col_cientifico"], t["col_fechas"], t["col_rasgos"]), "| --- | --- | --- | --- |"]
-    for h in arb["horoscopo"]:
-        lineas.append(_fila(nombre(h["arbol"]), cientifico(arb["arboles"][h["arbol"]]["cientifico"]),
-                            " · ".join(rango(d, f) for d, f in h["tramos"]), zodiaco.rasgos_de("horoscopo", h["arbol"], codigo)))
-    lineas += ["", f"## {t['nakshatra_titulo']}", "", t["nakshatra_nota"], "",
-               _fila("#", t["col_nakshatra"], t["col_arbol"], t["col_cientifico"], t["col_rasgos"]), "| --- | --- | --- | --- | --- |"]
-    for n in arb["nakshatras"]:
-        lineas.append(_fila(n["numero"], n["nombre"], n["arbol"] + (" \\*" if n["variable"] else ""), cientifico(n["cientifico"]),
-                            zodiaco.rasgos_de("nakshatra", n["id"], codigo)))
-    return lineas + ["", t["variable_nota"].replace("*", "\\*", 1), ""]
+    celta = [(n, *arbol(m["arbol"]), m["ogham"], _fechas(m["desde"], m["hasta"]), zodiaco.rasgos_de("celta", m["id"], codigo))
+             for n, m in enumerate(arb["calendario_celta"]["meses"], 1)]
+    horoscopo = [(*arbol(h["arbol"]), " · ".join(_fechas(*tramo) for tramo in h["tramos"]), zodiaco.rasgos_de("horoscopo", h["arbol"], codigo))
+                 for h in arb["horoscopo"]]
+    nakshatras = [(n["numero"], n["nombre"], n["arbol"] + (" \\*" if n["variable"] else ""), f"*{n['cientifico']}*",
+                   zodiaco.rasgos_de("nakshatra", n["id"], codigo)) for n in arb["nakshatras"]]
+    return (_seccion(t["celta_titulo"], t["celta_nota"],
+                     ("#", t["col_arbol"], t["col_cientifico"], t["col_ogham"], t["col_fechas"], t["col_rasgos"]), celta)
+            + [t["dia_nota"], ""]
+            + _seccion(t["horoscopo_titulo"], t["horoscopo_nota"],
+                       (t["col_arbol"], t["col_cientifico"], t["col_fechas"], t["col_rasgos"]), horoscopo)
+            + _seccion(t["nakshatra_titulo"], t["nakshatra_nota"],
+                       ("#", t["col_nakshatra"], t["col_arbol"], t["col_cientifico"], t["col_rasgos"]), nakshatras)
+            + [t["variable_nota"].replace("*", "\\*", 1), ""])
 
 
 def seccion_de_numerologia(codigo):
     """La tabla de numerología al final de cada ficha: los 12 números del camino de vida y sus rasgos."""
     num = zodiaco.cargar_numerologia()
-    t = {k: v[codigo] for k, v in num["terminos"].items()}
-    lineas = [f"## {t['titulo']}", "", t["nota"], "", _fila(t["col_numero"], t["col_rasgos"]), "| --- | --- |"]
-    for n in num["numeros"]:
-        lineas.append(_fila(n["numero"], zodiaco.rasgos_de_numero(n["numero"], codigo)))
-    return lineas + [""]
+    t = _terminos_en(num["terminos"], codigo)
+    return _seccion(t["titulo"], t["nota"], (t["col_numero"], t["col_rasgos"]),
+                    [(n["numero"], zodiaco.rasgos_de_numero(n["numero"], codigo)) for n in num["numeros"]])
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = publicos(globals())

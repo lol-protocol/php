@@ -1,5 +1,6 @@
 """Lo que se comprueba en vista.html, por tema. Cada función recibe la página, el manejador y lo esperado."""
 from listado.sugerencias.modelos import PUNTAJE_LIBERTAD
+from listado.tablas.escenarios import ESCENARIOS_POS, sin_corpus
 from pruebas.navegador.esperados import plano
 
 
@@ -37,18 +38,18 @@ def comprobar_orden(pagina, v, e, exigir):
     prioridades = [int(t) if t.isdigit() else -1 for t in v.columna(-2)]
     exigir(prioridades == sorted(prioridades, reverse=True), "la tabla no empieza ordenada por prioridad")
     # Orden por país: alfabético sin tener en cuenta los acentos; un segundo clic lo invierte.
-    pagina.click('#tabla thead button[data-clave="pais"]')
+    v.ordenar_por("pais")
     nombres = v.nombres()
     exigir(nombres == sorted(nombres, key=plano), f"orden por país: {nombres[:5]}…")
-    pagina.click('#tabla thead button[data-clave="pais"]')
+    v.ordenar_por("pais")
     exigir(v.nombres() == list(reversed(nombres)), "el segundo clic en «País» no invierte el orden")
     # Con teclado: al ordenar se rehace el encabezado, y el foco debe seguir en el mismo botón.
-    pagina.focus('#tabla thead button[data-clave="idh"]')
+    pagina.focus(v.boton("idh"))
     pagina.keyboard.press("Enter")
     foco = pagina.evaluate("document.activeElement.dataset.clave || document.activeElement.tagName")
     exigir(foco == "idh", f"tras ordenar con el teclado, el foco queda en {foco}")
     # Libertad: por su escala, no por el alfabeto; los países sin dato, al final.
-    pagina.click('#tabla thead button[data-clave="fh"]')
+    v.ordenar_por("fh")
     columna = v.titulos().index("Libertad (FH)")
     estatus = list(dict.fromkeys(v.columna(columna)))
     escala = sorted(PUNTAJE_LIBERTAD, key=PUNTAJE_LIBERTAD.get, reverse=True)
@@ -56,7 +57,7 @@ def comprobar_orden(pagina, v, e, exigir):
     # Las celdas vacías («—»), al final en los dos sentidos de cualquier columna; en Prioridad son los excluidos.
     for i, clave in enumerate(pagina.eval_on_selector_all("#tabla thead button", "bs => bs.map(b => b.dataset.clave)")):
         for sentido in ("primer", "segundo"):
-            pagina.click(f'#tabla thead button[data-clave="{clave}"]')
+            v.ordenar_por(clave)
             vacias = [t == "—" for t in v.columna(i)]
             exigir(vacias == sorted(vacias), f"{sentido} clic en «{clave}»: hay celdas vacías antes que datos")
 
@@ -68,6 +69,12 @@ def comprobar_busqueda_y_region(pagina, v, e, exigir):
     exigir("PE" in v.codigos(), "buscar «PERU» no encuentra Perú")
     v.escribir("#buscar", "catalan")
     exigir("AD" in v.codigos(), "buscar «catalan» no encuentra Andorra (por su lengua)")
+    for modo in ("pos", "gen"):  # solo en lo que se ve: el comentario del otro índice no cuenta
+        v.modo(modo)
+        v.escribir("#buscar", "alfabetizacion")
+        notas = pagina.locator("#tabla tbody .nota").all_text_contents()
+        exigir(v.filas() == sum("alfabetizacion" in plano(t) for t in notas),
+               f"[{modo}] buscar «alfabetizacion» da {v.filas()} países que no la muestran")
     v.escribir("#buscar", "zzzz")
     exigir(v.filas() == 0, "una búsqueda sin resultados deja filas")
     exigir(pagina.is_visible("#sin-resultados"), "una búsqueda sin resultados no lo dice")
@@ -78,6 +85,11 @@ def comprobar_busqueda_y_region(pagina, v, e, exigir):
     v.region("Europa")
     regiones_filas = v.columna(1)
     exigir(regiones_filas and set(regiones_filas) == {"Europa"}, f"filtro de región: {set(regiones_filas)}")
+    pagina.wait_for_timeout(300)  # la transición de la opacidad
+    vivos = set(pagina.eval_on_selector_all(
+        "svg [data-codigo]", "els => els.filter(e => getComputedStyle(e).opacity === '1').map(e => e.dataset.codigo)"))
+    sobran = sorted(vivos - set(v.codigos()))
+    exigir(not sobran, f"el mapa no apaga países fuera del filtro: {sobran[:5]}")
     v.region("")
 
 
@@ -117,29 +129,58 @@ def comprobar_textos_del_escenario(pagina, v, e, exigir):
             bajada = pagina.inner_text("#bajada")
             exigir(("Se excluye" in bajada) == (i == 0), f"[{modo}] escenario {i}: regla de la bajada: {bajada!r}")
             exigir(i == 0 or nombre in bajada, f"[{modo}] escenario {i}: la bajada no lo nombra: {bajada!r}")
-            pagina.locator('svg [data-codigo="ES"]').first.dispatch_event("click")
+            v.tocar("ES")
             indice = pagina.locator("#tip dd").first.text_content()
             exigir(("×" in indice) == (i == 0), f"[{modo}] escenario {i}: fórmula del tooltip: {indice!r}")
             pagina.click("h1")
+
+
+def comprobar_motivo(pagina, v, e, exigir):
+    """El motivo de exclusión de POS nombra el IO solo en los escenarios que lo miran."""
+    v.restablecer()
+    v.modo("pos")
+    for i, regla in enumerate(ESCENARIOS_POS):
+        v.escenario(i)
+        motivos = pagina.locator("#tabla .excl").all_text_contents()
+        con_io = [" e IO " in t for t in motivos]
+        exigir(motivos and set(con_io) == {regla.excluido is not sin_corpus}, f"escenario {i}: motivos {set(motivos)}")
+
+
+def comprobar_encabezado_fijo(pagina, v, e, exigir):
+    """Al bajar por la tabla, el encabezado sigue a la vista; al ordenar, se vuelve al principio."""
+    v.restablecer()
+    caja = pagina.locator(".tabla")
+    caja.evaluate("c => { c.scrollTop = 3000; }")
+    bajado, distancia = caja.evaluate("c => [c.scrollTop, c.querySelector('th').getBoundingClientRect().top "
+                                      "- c.getBoundingClientRect().top]")
+    exigir(bajado > 0 and abs(distancia) <= 2, f"el encabezado no queda fijo: bajó {bajado} px y está a {distancia}")
+    v.ordenar_por("pais")
+    exigir(caja.evaluate("c => c.scrollTop") == 0, "al ordenar, la tabla no vuelve al principio")
 
 
 def comprobar_tooltip(pagina, v, e, exigir):
     """El tooltip del mapa y que la página no se desplace a lo ancho."""
     # Tooltip: al tocar un país en el mapa se fija y muestra la banda de nacidos; un clic afuera lo cierra.
     v.restablecer()
-    pagina.locator('svg [data-codigo="MX"]').first.dispatch_event("click")
+    v.tocar("MX")
     texto = pagina.inner_text("#tip") if pagina.is_visible("#tip") else ""
     exigir("México" in texto, "el tooltip no se abre al tocar México en el mapa")
     exigir("Nacidos en la historia" in texto and "–" in texto, f"el tooltip no muestra la banda: {texto!r}")
     pagina.click("h1")
     exigir(not pagina.is_visible("#tip"), "el tooltip no se cierra con un clic afuera")
-    pagina.locator('svg [data-codigo="MX"]').first.dispatch_event("click")
+    v.tocar("MX")
     pagina.keyboard.press("Escape")
     exigir(not pagina.is_visible("#tip"), "el tooltip no se cierra con Escape")
 
     # Sin desplazamiento horizontal de la página (la tabla se desplaza dentro de su caja).
-    ancho = pagina.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
-    exigir(ancho <= 0, f"la página se desplaza {ancho} px a lo ancho")
+    # Al tamaño de la ventana y a 320 px, el móvil más angosto.
+    ventana = pagina.viewport_size
+    for modo in ("pos", "gen"):
+        v.modo(modo)
+        for px in (320, ventana["width"]):
+            pagina.set_viewport_size({**ventana, "width": px})
+            ancho = pagina.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            exigir(ancho <= 0, f"[{modo}] a {px} px, la página se desplaza {ancho} px a lo ancho")
 
 
 def comprobar_volver_atras(pagina, v, e, exigir):

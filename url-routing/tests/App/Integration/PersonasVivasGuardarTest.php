@@ -18,14 +18,14 @@ final class PersonasVivasGuardarTest extends PruebaDePersonasOcultas
             preg_match('/name="csrf_token" value="([0-9a-f]+)"/', $pagina, $m);
             $token = $m[1];
 
-            // Falleció: the visitor now sees the whole ficha.
+            // Falleció: he is no longer said to be alive, but nothing says when he died, so he is still not shown.
             $this->assertSame(303, $conectar('POST', http_build_query(['csrf_token' => $token, 'viva' => 'no']), $sid)[0]);
             $this->assertEquals(0, $this->marcaVivaDeCarlos());
             $this->assertNotNull($this->marcaVivaDeCarlos());
             [$codigo, $visto] = $this->get(self::GENEALOGIA, self::CARLOS);
             $this->assertSame(200, $codigo);
-            $this->assertStringContainsString('Carlos', $visto);
-            $this->assertStringNotContainsString('podrían estar vivas', $visto);
+            $this->assertStringContainsString('Persona privada', $visto);
+            $this->assertStringNotContainsString('Carlos', $visto);
             $this->assertStringContainsString('Marcada como fallecida', $conectar('GET', '', $sid)[1]);
 
             // Vive: hidden again, whatever the dates say.

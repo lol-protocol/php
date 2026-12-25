@@ -4,7 +4,7 @@ Módulo `phone-directory/` del monorepo `lol-protocol/php`. Lee directorios tele
 y los guarda como registros genealógicos. Escrito en español; responde y documenta en español.
 
 ## Stack
-- PHP >= 8.1 (la CI prueba 8.1 a 8.4 en ubuntu-24.04), PHPUnit ^10, PHPStan 2.1 más reciente (nivel 9, también sobre `examples/` y `bin/`; las pruebas no entran). Hoy 861 pruebas.
+- PHP >= 8.1 (la CI prueba 8.1 a 8.4 en ubuntu-24.04), PHPUnit ^10, PHPStan 2.1 más reciente (nivel 9, también sobre `examples/` y `bin/`; las pruebas no entran). Hoy 866 pruebas.
 - PDO con SQLite, MySQL o PostgreSQL. Extensiones: `mbstring` y `pdo` (las dos las exige `composer.json`) y la del motor: `pdo_sqlite`, `pdo_mysql` o `pdo_pgsql`.
 - Dependencia local `../defamatory-content-review` (^6.0, repositorio `path` con symlink): debe estar al lado.
 - Puertos sin dependencias: Python (`ports/python/phone_directory_parser/`, un paquete con un módulo por pieza; CI con 3.12) y Java (`ports/java`, un archivo por clase en el paquete por omisión; CI con 21).
@@ -17,7 +17,7 @@ y los guarda como registros genealógicos. Escrito en español; responde y docum
 - Modelo: `Entity/PhoneDirectoryEntry` (persona), `JuridicalEntity` (empresa), `PersonName`, `GeoLocation`.
 - Base de datos: `Database/AbstractPDODatabase`, `EntityPDODatabase`, `PhoneDirectoryPDODatabase`,
 `JuridicalEntityPDODatabase` (las tres en `PhoneDirectory\Database`; los nombres viejos en `PhoneDirectory\` siguen como alias `@deprecated`), `SqlDialect`. Los traits `DeathMarks`, `VisibleEntries` y `EntryRows` reparten `PhoneDirectoryPDODatabase`;
-`PagedQueries`, `ColumnBackfill` y `SearchCriteria` reparten `EntityPDODatabase`. Búsquedas con `limit` y `offset`.
+`PagedQueries`, `ColumnBackfill`, `SearchCriteria`, `EvidenceMarks` y `SharedFinders` (lo que personas y empresas buscan igual) reparten `EntityPDODatabase`. Búsquedas con `limit` y `offset`.
 - Varios archivos se partieron en traits para no pasar de unas 100 líneas: `Parser/ParseResults` (entradas y errores de los dos parsers, genérico), `FieldRepairs`, `CatalogSummary`, `SchemaBuilding` (de `SqlDialect`), `LinkScoring` (de `RecordLinker`) y `Cli/OptionReaders`. Un trait no lleva constantes (piden PHP 8.2 y el piso es 8.1): se quedan en la clase. Ayudantes pequeños: `Database/RowValues` (lee las filas de PDO con tipo), `Parser/RegexAlternation`, `Parser/PhoneFormats` y `Database/Tables/TimestampColumns`.
 - Orquesta: `Manager/PhoneDirectoryManagerV2` (`processFile`, por lotes de 5000). Enlaza registros: `RecordLinker`.
 - Catálogo: `PhoneDirectoryCatalog` lee la tabla de directorios históricos de `data/directorios.php` (dato, no código).
@@ -28,7 +28,8 @@ y los guarda como registros genealógicos. Escrito en español; responde y docum
 ## Decisiones que no se cambian sin preguntar
 - Un visitante solo ve guías con más de 92 años (en 2026, hasta 1933): se supone un suscriptor adulto de 18 años y
 que vive hasta los 110. El propietario puede marcar una defunción con comprobante (`markDeceased`); aun así, esa
-entrada no se muestra mientras otra que pueda estar viva comparta teléfono o dirección exacta.
+entrada no se muestra si murió hace menos de 50 años (`Privacy::YEARS_SINCE_DEATH`) ni mientras otra que pueda estar
+viva comparta teléfono o dirección exacta.
 - Una empresa con un nombre de pila en su nombre se oculta como una persona; el propietario puede marcarla
 publicable, con comprobante (`markPublishable`).
 - Las listas de palabras salen de `data/palabras.json` (`bin/generar-palabras.php`) y se escriben en `StreetRules`, `LanguageDetector`,

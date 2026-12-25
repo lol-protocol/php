@@ -16,10 +16,10 @@ class PrivacyDatabaseDeathTest extends PrivacyDatabaseCase
         [$visitor, $owner, $ids] = $this->loaded($dsn, $user, $password);
         $this->assertNull($visitor->findById($ids['recent']));
 
-        $this->assertTrue($owner->markDeceased($ids['recent'], 1988, 'Esquela, La Vanguardia, 12/03/1988'));
+        $this->assertTrue($owner->markDeceased($ids['recent'], 1975, 'Esquela, La Vanguardia, 12/03/1975'));
 
         $this->assertSame('GARCÍA RUIZ, José', $visitor->findById($ids['recent'])?->getRawName());
-        $this->assertSame(1988, $visitor->findById($ids['recent'])?->getDeceasedYear());
+        $this->assertSame(1975, $visitor->findById($ids['recent'])?->getDeceasedYear());
         $this->assertSame(['GARCÍA LÓPEZ, José', 'GARCÍA RUIZ, José'], self::names($visitor->findByName('garcia')));
         $this->assertSame(['GARCÍA RUIZ, José'], self::names($visitor->findBySourceDirectory(self::RECENT)));
         $this->assertSame(['GARCÍA LÓPEZ, José', 'GARCÍA RUIZ, José'], self::names($visitor->findBySurnameSound('Garcia', 'es')));
@@ -32,12 +32,35 @@ class PrivacyDatabaseDeathTest extends PrivacyDatabaseCase
         $owner->disconnect();
     }
 
+    /** Neither a recent directory nor an old one shows someone who died less than Privacy::YEARS_SINCE_DEATH years ago. */
+    #[DataProviderExternal(CrossDatabaseCase::class, 'databases')]
+    public function testARecentDeathHidesTheEntryFromEveryFinder(string $dsn, ?string $user, ?string $password): void
+    {
+        [$visitor, $owner, $ids] = $this->loaded($dsn, $user, $password);
+        $this->assertNotNull($visitor->findById($ids['old']));
+        $owner->markDeceased($ids['old'], 1976, 'Esquela');
+        $owner->markDeceased($ids['recentOnly'], 1988, 'Esquela');
+
+        foreach (['old', 'recentOnly'] as $key) {
+            $this->assertNull($visitor->findById($ids[$key]));
+        }
+        $this->assertSame([], $visitor->findByName('garcia'));
+        $this->assertSame([], $visitor->findBySourceDirectory(self::OLD));
+        $this->assertSame([], $visitor->findBySurnameSound('Garcia', 'es'));
+        $this->assertNull($visitor->findByPhone('555-0001'));
+        $this->assertSame([], $visitor->getAll());
+        $this->assertSame([], $visitor->search(['street' => 'calle mayor 12']));
+        $this->assertCount(4, $owner->getAll(), 'the owner sees it all');
+        $visitor->disconnect();
+        $owner->disconnect();
+    }
+
     /** The first row for a number is the recent García, now visible; the old one must not be lost behind it. */
     #[DataProviderExternal(CrossDatabaseCase::class, 'databases')]
     public function testAMarkedEntryDoesNotHideTheOtherOneThatSharesItsPhoneNumber(string $dsn, ?string $user, ?string $password): void
     {
         [$visitor, $owner, $ids] = $this->loaded($dsn, $user, $password);
-        $owner->markDeceased($ids['recentOnly'], 1990, 'Acta de defunción n.º 5, Registro Civil de Madrid');
+        $owner->markDeceased($ids['recentOnly'], 1975, 'Acta de defunción n.º 5, Registro Civil de Madrid');
 
         $this->assertSame('MARTÍN SOTO, Ana', $visitor->findByPhone('555-0002')?->getRawName());
         $this->assertNotNull($visitor->findByPhone('555-0001'));
@@ -53,7 +76,7 @@ class PrivacyDatabaseDeathTest extends PrivacyDatabaseCase
         $sameStreet = $owner->insert(new PhoneDirectoryEntry(fullName: 'MARTÍN SOTO, Luis', countryCode: 'ES', street: 'Calle Luna 3', phoneNumber: '555-0099', sourceDirectoryId: self::RECENT, language: 'es'));
         $samePhone = $owner->insert(new PhoneDirectoryEntry(fullName: 'SOTO PRIETO, Rosa', countryCode: 'ES', street: 'Calle Mar 8', phoneNumber: '555-0002', sourceDirectoryId: self::RECENT, language: 'es'));
 
-        $owner->markDeceased($ids['recentOnly'], 1990, 'Acta de defunción n.º 5');
+        $owner->markDeceased($ids['recentOnly'], 1975, 'Acta de defunción n.º 5');
 
         $this->assertNull($visitor->findById($ids['recentOnly']), 'relatives live at the same address and phone');
         $this->assertSame([], $visitor->findByName('martin soto'));
@@ -64,9 +87,9 @@ class PrivacyDatabaseDeathTest extends PrivacyDatabaseCase
         $this->assertSame('MARTÍN SOTO, Ana', $owner->findById($ids['recentOnly'])?->getRawName(), 'the owner sees it all');
 
         // Once the relatives are recorded as dead too, nobody who may be alive is left at that address or phone.
-        $owner->markDeceased($sameStreet, 1992, 'Esquela');
+        $owner->markDeceased($sameStreet, 1975, 'Esquela');
         $this->assertNull($visitor->findById($ids['recentOnly']), 'the phone is still shared with Rosa');
-        $owner->markDeceased($samePhone, 1995, 'Esquela');
+        $owner->markDeceased($samePhone, 1975, 'Esquela');
         $this->assertSame('MARTÍN SOTO, Ana', $visitor->findById($ids['recentOnly'])?->getRawName());
         $this->assertCount(4, $visitor->getAll());
         $visitor->disconnect();
@@ -90,7 +113,7 @@ class PrivacyDatabaseDeathTest extends PrivacyDatabaseCase
     public function testTakingTheMarkBackHidesTheEntryAgain(string $dsn, ?string $user, ?string $password): void
     {
         [$visitor, $owner, $ids] = $this->loaded($dsn, $user, $password);
-        $owner->markDeceased($ids['recent'], 1988, 'Esquela');
+        $owner->markDeceased($ids['recent'], 1975, 'Esquela');
         $this->assertNotNull($visitor->findById($ids['recent']));
 
         $this->assertTrue($owner->clearDeceased($ids['recent']));

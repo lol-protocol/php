@@ -16,11 +16,13 @@ use DOMXPath;
  *
  * Del JSON-LD devuelve una lista blanca de campos. El correo y el teléfono, aunque
  * vengan, no salen de aquí.
+ *
+ * @phpstan-type Pagina array{meta: array<string, string>, canonica: ?string, titulo: ?string, persona: ?array<string, string>}
  */
 final class Metadatos
 {
     /**
-     * @return array{meta: array<string, string>, canonica: ?string, titulo: ?string, persona: ?array<string, string>}
+     * @return Pagina
      */
     public static function leer(string $html): array
     {
@@ -92,13 +94,26 @@ final class Metadatos
     }
 
     /**
+     * Si el `@type` de JSON-LD es una persona: `Person`, pero también `schema:Person` y `https://schema.org/Person`, que
+     * son el mismo tipo escrito con su prefijo o su dirección completa, solo o dentro de una lista.
+     */
+    private static function esPersona(mixed $tipo): bool
+    {
+        foreach (is_array($tipo) ? $tipo : [$tipo] as $t) {
+            if (is_string($t) && preg_match('~(?:^|[/:#])Person$~', $t) === 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * @param array<mixed> $nodo
      * @return ?array<mixed>
      */
     private static function buscarPersona(array $nodo): ?array
     {
-        $tipo = $nodo['@type'] ?? null;
-        if ($tipo === 'Person' || (is_array($tipo) && in_array('Person', $tipo, true))) {
+        if (self::esPersona($nodo['@type'] ?? null)) {
             return $nodo;
         }
         foreach ($nodo as $hijo) {

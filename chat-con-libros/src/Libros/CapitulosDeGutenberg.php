@@ -27,7 +27,7 @@ final class CapitulosDeGutenberg
         $parrafo = [];
         $cerrar = static function () use (&$parrafo, &$capitulos): void {
             if ($parrafo !== []) {
-                $capitulos[count($capitulos) - 1]['parrafos'][] = implode(' ', $parrafo);
+                $capitulos[count($capitulos) - 1]['parrafos'][] = Lineas::unir($parrafo);
                 $parrafo = [];
             }
         };
@@ -39,7 +39,7 @@ final class CapitulosDeGutenberg
                 continue;
             }
             $anteriorVacia = $i === 0 || Lineas::recortar($lineas[$i - 1]) === '';
-            $esNumero = $anteriorVacia && preg_match('/^(?:[IVXLCDM]+|\d{1,3})\.?$/', $l) === 1;
+            $esNumero = $anteriorVacia && TextoPlano::esNumeroDeCapitulo($l);
             // En chino, «第三回» puede venir pegado a la línea de arriba, sin línea en blanco.
             $etiquetaHan = preg_match('/\p{Han}/u', $l) === 1 && mb_strlen($l) <= self::LARGO_ENCABEZADO_HAN && Libro::esEncabezadoDeCapitulo($l);
             if (($parrafo === [] || $etiquetaHan) && ($esNumero || Libro::esEncabezadoDeCapitulo($l))) {

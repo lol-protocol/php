@@ -8,6 +8,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use InvalidArgumentException;
+use RuntimeException;
 
 /** El animal y el año del calendario chino, y su nombre en cada idioma. Uso interno: la API es Zodiaco. */
 final class Chino
@@ -69,9 +70,7 @@ final class Chino
     public static function nombreDelAnio(int $anioLunar, string $idioma): string
     {
         $datos = Datos::cargarDatos();
-        if (!isset($datos['nombres_del_ciclo'][$idioma])) {
-            throw new InvalidArgumentException("idioma desconocido: '$idioma'");
-        }
+        Validacion::exigirIdioma($idioma, $datos['nombres_del_ciclo']);
         $regla = $datos['nombres_del_ciclo'][$idioma];
         $anio = self::animalChino($anioLunar);
         $elemento = $regla['elementos'][$anio['elemento_del_anio']] ?? $datos['terminos'][$anio['elemento_del_anio']][$idioma];
@@ -79,11 +78,12 @@ final class Chino
         $nombre = strtr($regla['plantilla'], [
             '{elemento}' => $elemento,
             '{animal}' => $animal,
-            '{animal_minusculas}' => mb_strtolower($animal),
+            '{animal_minusculas}' => mb_strtolower($animal, 'UTF-8'),
         ]);
         if (!empty($regla['elision'])) {
             // «Rat de Eau» → «Rat d'Eau», «Topo di Acqua» → «Topo d'Acqua».
-            $nombre = preg_replace('/\b(?:de|di) (?=[AEIOUÉÈÊaeiouéèê])/u', "d'", $nombre);
+            $nombre = preg_replace('/\b(?:de|di) (?=[AEIOUÉÈÊaeiouéèê])/u', "d'", $nombre)
+                ?? throw new RuntimeException("no puedo aplicar la elisión a «{$nombre}»: " . preg_last_error_msg());
         }
         return $nombre;
     }
@@ -97,10 +97,7 @@ final class Chino
     /** @return list<int> Los años lunares entre $desde y $hasta (inclusive) que corresponden a un animal. */
     public static function aniosDelAnimal(string $idAnimal, int $desde, int $hasta): array
     {
-        $indice = Signos::posicion('chino', $idAnimal);
-        if ($indice === null) {
-            throw new InvalidArgumentException("animal desconocido: '$idAnimal'");
-        }
+        $indice = Signos::exigirPosicion('chino', $idAnimal);
         $anios = [];
         for ($a = $desde; $a <= $hasta; $a++) {
             if (self::posicionEnElCiclo($a, 12) === $indice) {

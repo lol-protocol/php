@@ -51,7 +51,12 @@ public final class Chat {
         if (!Files.isRegularFile(ruta)) {
             fallar("No encuentro el libro: " + ruta);
         }
-        Libro libro = Libro.desdeArchivo(ruta);
+        Libro libro = null;
+        try {
+            libro = Libro.desdeArchivo(ruta);
+        } catch (IOException e) {
+            fallar("No se pudo leer el libro: " + e.getMessage());
+        }
         if (libro.pasajes().isEmpty()) {
             fallar("El archivo no tiene texto que leer: " + ruta);
         }

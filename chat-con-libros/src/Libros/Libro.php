@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace ChatLibros\Libros;
 
+use ChatLibros\Texto\Codificacion;
 use ChatLibros\Texto\DetectorDeIdioma;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Mayusculas;
@@ -48,7 +49,7 @@ final class Libro
      * texto; y, donde falte el título, el autor o el capítulo de un pasaje, el valor genérico de ese idioma.
      *
      * @param list<Pasaje> $pasajes con el capítulo vacío en los que no tienen
-     * @param string $codigoDeclarado el código que dice el libro («es», «fr»…), o vacío
+     * @param string $codigoDeclarado el código que dice el libro («es», «en-GB»…), o vacío
      */
     public static function armar(string $titulo, string $autor, array $pasajes, string $codigoDeclarado = ''): self
     {
@@ -74,13 +75,13 @@ final class Libro
     }
 
     /**
-     * El idioma que declara un libro, si hay un perfil de él; si no, el que se detecta por sus primeros pasajes.
+     * El idioma que declara un libro («es», y también «en-GB» o «pt_BR»), si hay un perfil de él; si no, el que se detecta por sus primeros pasajes.
      *
      * @param list<Pasaje> $pasajes
      */
     public static function idiomaDe(array $pasajes, string $codigoDeclarado): Idioma
     {
-        return Idioma::porCodigo(strtolower($codigoDeclarado))
+        return Idioma::porCodigo(strtolower((string) preg_replace('/[-_].*$/', '', $codigoDeclarado)))
             ?? DetectorDeIdioma::detectar(implode(' ', array_column(array_slice($pasajes, 0, 60), 'texto')));
     }
 
@@ -136,11 +137,15 @@ final class Libro
         return $nombre === '' ? $porDefecto : Mayusculas::inicial($nombre);
     }
 
-    /** Un .epub se lee con Epub; todo lo demás, como texto plano. */
+    /** Un .epub se lee con Epub; todo lo demás, como texto plano, salvo lo que se ve que no lo es (un PDF, un Word…). */
     public static function desdeArchivo(string $ruta): self
     {
         if (preg_match('/\.epub$/i', $ruta)) {
             return Epub::desdeArchivo($ruta);
+        }
+        $formato = is_file($ruta) ? Codificacion::formatoAjeno((string) @file_get_contents($ruta, false, null, 0, 8)) : null;
+        if ($formato !== null) {
+            throw new \RuntimeException(basename($ruta) . " no es un libro en texto: es $formato. Guárdalo como texto (.txt) o como EPUB.");
         }
         return self::desdeTexto(Normalizador::leer($ruta) ?? throw new \RuntimeException("No se pudo leer el libro: $ruta"));
     }

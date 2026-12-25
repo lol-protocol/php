@@ -38,11 +38,10 @@ function leerPerfiles(string $ruta, Exclusiones $exclusiones, array &$cuenta): G
         throw new RuntimeException("$ruta: no se pudo leer");
     }
     try {
-        while (($linea = fgets($f)) !== false) {
-            $texto = rtrim($linea, "\r\n");
+        foreach (Lote::lineas($f) as $texto) {
             $perfil = Json::objeto($texto);
             if ($perfil === null) {
-                $cuenta['ilegibles'] += $texto === '' ? 0 : 1;
+                $cuenta['ilegibles']++;
                 continue;
             }
             if ($exclusiones->contiene($perfil)) {

@@ -7,6 +7,7 @@ namespace App\Repositories\Genealogy;
 use App\Repositories\Genealogy\Solicitud\Gestion;
 use App\Repositories\Genealogy\Solicitud\Listados;
 use App\Repositories\Repository;
+use App\Support\Nucleo\Config;
 use App\Support\Nucleo\Tiempo;
 
 /**
@@ -34,6 +35,12 @@ final class SolicitudRepository extends Repository
 
     /** How many months a closed solicitud keeps the requester's e-mail and text before depurar() erases them. */
     public const CONSERVAR_MESES = 12;
+
+    /** The months they are kept on this site: what --depurar applies and what the public forms promise. */
+    public static function mesesDeConservacion(): int
+    {
+        return Config::getInt('SOLICITUD_CONSERVAR_MESES', self::CONSERVAR_MESES);
+    }
 
     /** How many closed solicitudes todas() lists (the pending ones are always all there). */
     public const CERRADAS_VISIBLES = 100;

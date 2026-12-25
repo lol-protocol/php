@@ -6,44 +6,19 @@ namespace Tests\App\Repositories;
 
 use App\Repositories\Genealogy\FusionGrupoRepository;
 use App\Repositories\Genealogy\GrupoRepository;
-use App\Repositories\Genealogy\RetiroRepository;
-use App\Support\Datos\Database;
 use App\Support\Privacidad;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
-use Tests\Support\TestDatabases;
+use Tests\Support\PruebaDeFusionGrupoRepository;
 
-/** Merges write, so each test gets its own seeded database. */
-class FusionGrupoRepositoryTest extends TestCase
+/** What a merge of two grupos moves, and what it refuses. */
+class FusionGrupoRepositoryTest extends PruebaDeFusionGrupoRepository
 {
-    private const GARCIA = 582317;
-    private const HERNANDEZ = 582318;
-    private const DUPLICADO = 582399;
-    private const ALIAS_VIEJO = 582398;
-    private const PERSONA_DEL_DUPLICADO = 6128473191;
-
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
-
-    /** The demo plus a second «Garcia» (no accent) that has a person, an origin and an older alias. */
-    private function conDuplicado(string $driver): Database
-    {
-        $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute("INSERT INTO grupos (id, apellido, origen, descripcion) VALUES (?, 'Garcia', 'mx', 'Escrito sin tilde.')", [self::DUPLICADO]);
-        $db->execute("INSERT INTO personas (id, nombres, apellidos, grupo_id) VALUES (?, 'Ana', 'Garcia', ?)", [self::PERSONA_DEL_DUPLICADO, self::DUPLICADO]);
-        $db->execute('INSERT INTO grupo_alias (id, grupo_id) VALUES (?, ?)', [self::ALIAS_VIEJO, self::DUPLICADO]);
-
-        return $db;
-    }
-
     #[DataProvider('drivers')]
     public function testResumenCountsWhatWouldMoveWithoutChangingAnything(string $driver): void
     {
         $db = $this->conDuplicado($driver);
 
-        $this->assertSame(['personas' => 1, 'alias' => 1], (new FusionGrupoRepository($db))->resumen(self::DUPLICADO));
+        $this->assertSame(['personas' => 1, 'alias' => 1, 'pedidos_retiro' => 0], (new FusionGrupoRepository($db))->resumen(self::DUPLICADO));
         $this->assertSame(1, (int)$db->fetchValue('SELECT COUNT(*) FROM grupos WHERE id = ?', [self::DUPLICADO]));
     }
 
@@ -98,23 +73,6 @@ class FusionGrupoRepositoryTest extends TestCase
         } catch (\DomainException) {
             $this->assertSame(1, (int)$db->fetchValue('SELECT COUNT(*) FROM grupos WHERE id = ?', [self::DUPLICADO]));
             $this->assertSame(self::DUPLICADO, (int)$db->fetchValue('SELECT grupo_id FROM personas WHERE id = ?', [self::PERSONA_DEL_DUPLICADO]));
-        }
-    }
-
-    /** A page the owner hid keeps answering 410 on its old id: merging it away would bury that decision. */
-    #[DataProvider('drivers')]
-    public function testAGroupWithAWithdrawalPedidoIsNotMerged(string $driver): void
-    {
-        $db = $this->conDuplicado($driver);
-        $pedidos = new RetiroRepository($db);
-        $pedidos->decidir($pedidos->crear('grupo', self::DUPLICADO, 'otro', 'x', 'c@example.com'), 'ocultar', null);
-
-        try {
-            (new FusionGrupoRepository($db))->fusionar(self::DUPLICADO, self::GARCIA);
-            $this->fail('A hidden grupo was merged away');
-        } catch (\DomainException $e) {
-            $this->assertStringContainsString('pedido de retiro', $e->getMessage());
-            $this->assertSame(1, (int)$db->fetchValue('SELECT COUNT(*) FROM grupos WHERE id = ?', [self::DUPLICADO]));
         }
     }
 }

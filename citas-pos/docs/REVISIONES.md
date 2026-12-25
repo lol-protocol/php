@@ -53,6 +53,7 @@ Hoy hay cinco citas verificadas (`spa-c1`, `spa-c3`, `spa-c4`, `spa-c5` y `spa-c
 php citas-pos/bin/segundo-etiquetador.php                # etiqueta y reescribe el archivo
 php citas-pos/bin/segundo-etiquetador.php --comprobar    # sale con 1 si el archivo guardado no es el que sale (lo corre la CI)
 php citas-pos/bin/segundo-etiquetador.php --etiquetador=<carpeta> --python=<ejecutable>   # por omisión, ../etiquetador-pos y python3
+php citas-pos/bin/segundo-etiquetador.php --segundos=<n>   # cuánto se espera al etiquetador por frase antes de pararlo (120)
 ```
 
 - **Qué etiqueta:** las citas en `spa` que tienen texto, en cualquier estado, y las frases de prueba en `spa` del prototipo. Solo español, porque es lo único que el etiquetador sabe hoy; las citas y frases de otros idiomas no salen, y el revisor automático no pone fila de etiquetas para ellas.

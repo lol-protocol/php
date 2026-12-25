@@ -25,13 +25,13 @@ final class CsvDeCobranza
             yield [
                 (int) $c['cliente_id'],
                 $c['nombre'],
-                $c['email'],
+                $c['anonimizado_en'] === null ? $c['email'] : '',   // como la pantalla: el de un anonimizado no existe
                 $c['pais'],
                 $c['ciudad'],
                 (int) $c['boletas'],
                 (float) $c['saldo_usd'],
                 (float) $c['vencido_usd'],
-                (int) $c['dias_mayor_vencimiento'],
+                max(0, (int) $c['dias_mayor_vencimiento']),   // sin nada vencido es 0 («Al día» en la pantalla), no un negativo
             ];
         }
     }

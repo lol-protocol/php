@@ -3,6 +3,7 @@
 
 // Helpers para crear grillas y patrones
 const Patterns = {
+    /** @deprecated desde dic 2026: ninguna animación lo usa. */
     createGrid: (rows, cols, width, height) => {
         const cells = [];
         const cellWidth = width / cols;
@@ -20,15 +21,15 @@ const Patterns = {
         return cells;
     },
 
+    // El atributo `d` de un camino SVG que une los puntos {x, y}, corridos en (centerX, centerY).
+    toPath: (points, centerX = 0, centerY = 0) =>
+        'M' + points.map(({ x, y }) => `${(centerX + x).toFixed(2)},${(centerY + y).toFixed(2)}`).join('L'),
+
     createRadial: (count, radius) => {
         const points = [];
         for (let i = 0; i < count; i++) {
             const angle = (i / count) * Math.PI * 2;
-            points.push({
-                angle,
-                x: Math.cos(angle) * radius,
-                y: Math.sin(angle) * radius
-            });
+            points.push({ angle, ...Effects.polarToCartesian(radius, angle) });
         }
         return points;
     }

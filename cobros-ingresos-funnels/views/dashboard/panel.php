@@ -26,6 +26,11 @@ $etapasFunnel = [
 $maxEtapa = max(1, ...array_values($etapasFunnel));
 $rampaFunnel = ['var(--seq-250)', 'var(--seq-350)', 'var(--seq-450)', 'var(--seq-600)'];
 
+// En puntos porcentuales. Un periodo sin nada facturado no tiene tasa de cobranza: no hay con que comparar.
+$variacionDeLaTasa = static fn (array $antes): ?float => $kpis['facturado'] > 0 && $antes['facturado'] > 0
+    ? ($kpis['tasa_cobranza'] - $antes['tasa_cobranza']) * 100
+    : null;
+
 $coloresSegmento = [
     'País' => 'var(--accent-pais)',
     'Ciudad' => 'var(--accent-ciudad)',
@@ -39,32 +44,24 @@ $coloresSegmento = [
 <p class="subtitulo">Vista general de ingresos, cobros y conversión de usuarios a clientes.</p>
 <?php include __DIR__ . '/../_tasas_de_cambio.php'; ?>
 
-<form class="filtros" method="get">
-    <input type="hidden" name="page" value="dashboard">
-    <?php include __DIR__ . '/../_filtro_fechas.php'; ?>
-    <button type="submit">Aplicar</button>
-</form>
-<?php include __DIR__ . '/../_avisos.php'; ?>
+<?php $pagina = 'dashboard'; include __DIR__ . '/../_filtro_de_periodo.php'; ?>
 <p class="subtitulo">Si completás "Desde" y "Hasta" se usa ese rango exacto en vez del período de arriba.</p>
 
 <div class="grid grid-kpis">
     <div class="panel stat-tile">
         <span class="label">Facturado (período)</span>
         <span class="value"><?= Config::dinero($kpis['facturado']) ?></span>
-        <?= insignia_de_variacion(variacion_pct($kpis['facturado'], $kpisAnterior['facturado'])) ?>
-        <?= insignia_de_variacion(variacion_pct($kpis['facturado'], $kpisAnioAnterior['facturado']), etiqueta: 'vs. año anterior') ?>
+        <?= comparaciones(variacion_pct($kpis['facturado'], $kpisAnterior['facturado']), variacion_pct($kpis['facturado'], $kpisAnioAnterior['facturado'])) ?>
     </div>
     <div class="panel stat-tile">
         <span class="label">Cobrado (período)</span>
         <span class="value"><?= Config::dinero($kpis['cobrado']) ?></span>
-        <?= insignia_de_variacion(variacion_pct($kpis['cobrado'], $kpisAnterior['cobrado'])) ?>
-        <?= insignia_de_variacion(variacion_pct($kpis['cobrado'], $kpisAnioAnterior['cobrado']), etiqueta: 'vs. año anterior') ?>
+        <?= comparaciones(variacion_pct($kpis['cobrado'], $kpisAnterior['cobrado']), variacion_pct($kpis['cobrado'], $kpisAnioAnterior['cobrado'])) ?>
     </div>
     <div class="panel stat-tile">
         <span class="label">Tasa de cobranza</span>
         <span class="value"><?= porcentaje($kpis['tasa_cobranza'] * 100) ?></span>
-        <?= insignia_de_variacion(($kpis['tasa_cobranza'] - $kpisAnterior['tasa_cobranza']) * 100, unidad: ' pp') ?>
-        <?= insignia_de_variacion(($kpis['tasa_cobranza'] - $kpisAnioAnterior['tasa_cobranza']) * 100, etiqueta: 'vs. año anterior', unidad: ' pp') ?>
+        <?= comparaciones($variacionDeLaTasa($kpisAnterior), $variacionDeLaTasa($kpisAnioAnterior), ' pp') ?>
     </div>
     <div class="panel stat-tile">
         <span class="label">Cartera pendiente</span>

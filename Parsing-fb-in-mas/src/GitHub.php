@@ -6,20 +6,9 @@ namespace ParsingFbInMas;
 
 final class GitHub extends Analizador
 {
-    public function red(): string
-    {
-        return 'github';
-    }
-
-    public function dominios(): array
-    {
-        return ['github.com'];
-    }
-
-    protected function reservados(): array
-    {
-        return ['orgs', 'settings', 'topics', 'marketplace', 'explore', 'features', 'pricing', 'login', 'search', 'sponsors', 'notifications', 'pulls', 'issues', 'collections', 'trending', 'about', 'new', 'enterprise', 'apps'];
-    }
+    public const string RED = 'github';
+    public const array DOMINIOS = ['github.com'];
+    protected const array RESERVADOS = ['orgs', 'settings', 'topics', 'marketplace', 'explore', 'features', 'pricing', 'login', 'search', 'sponsors', 'notifications', 'pulls', 'issues', 'collections', 'trending', 'about', 'new', 'enterprise', 'apps'];
 
     protected function extraer(array $d, ?string $url): array
     {

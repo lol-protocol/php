@@ -6,7 +6,6 @@ namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
 use App\Repositories\Catalogos\MonedaRepository;
-use App\Tasas\ActualizadorDeTasas;
 use App\Tasas\RespuestaDeTasas;
 use App\Tasas\TasasInvalidas;
 use DateTimeImmutable;
@@ -24,7 +23,7 @@ final class ActualizadorDeTasasReemplazadasTest extends ActualizadorDeTasasTestC
     public function testUnaMonedaReemplazadaVaLoQueSuReemplazoPorLaEquivalenciaFija(): void
     {
         // 1 USD = 0.8 EUR, y 1 EUR = 1.95583 BGN: 1 USD = 1.564664 BGN, o sea 1 BGN = 0.63911600 USD.
-        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente(['EUR' => 0.8, 'BGN' => null]), 'fuente-de-prueba', ahora: $this->ahora);
+        $informe = $this->actualizar($this->fuente(['EUR' => 0.8, 'BGN' => null]));
 
         $bgn = $this->moneda('BGN');
         self::assertEqualsWithDelta(1 / (0.8 * 1.95583), (float) $bgn['tasa_a_usd'], 1e-8);
@@ -37,7 +36,7 @@ final class ActualizadorDeTasasReemplazadasTest extends ActualizadorDeTasasTestC
     public function testLoQueLaFuenteDiceDeUnaMonedaReemplazadaSeDescarta(): void
     {
         // La fuente trae un BGN que no es el del euro (3 por USD) y un ZWL que ni se puede leer (0): manda la equivalencia.
-        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente(['EUR' => 0.8, 'BGN' => 3, 'ZWG' => 25, 'ZWL' => 0]), 'fuente-de-prueba', ahora: $this->ahora);
+        $informe = $this->actualizar($this->fuente(['EUR' => 0.8, 'BGN' => 3, 'ZWG' => 25, 'ZWL' => 0]));
 
         self::assertEqualsWithDelta(1 / (0.8 * 1.95583), (float) $this->moneda('BGN')['tasa_a_usd'], 1e-8);
         // 1 USD = 25 ZWG = 25 x 2498.7242 = 62468.105 ZWL, o sea 1 ZWL = 0.00001601 USD.
@@ -49,7 +48,7 @@ final class ActualizadorDeTasasReemplazadasTest extends ActualizadorDeTasasTestC
     {
         $antes = $this->moneda('ZWL');
 
-        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente(['ZWG' => null, 'ZWL' => null]), 'fuente-de-prueba', ahora: $this->ahora);
+        $informe = $this->actualizar($this->fuente(['ZWG' => null, 'ZWL' => null]));
 
         self::assertContains('ZWG', $informe['sinDato']);
         self::assertContains('ZWL', $informe['sinDato']);
@@ -61,12 +60,12 @@ final class ActualizadorDeTasasReemplazadasTest extends ActualizadorDeTasasTestC
         // Una BGN que ya tenia una tasa real (5 USD por unidad, muy lejos de la del euro): la derivada salta mas del 50 %.
         Database::connection()->exec("UPDATE monedas SET tasa_a_usd = 5, tasa_actualizada_en = '2026-10-01 00:00:00+00', tasa_fuente = 'vieja' WHERE codigo = 'BGN'");
 
-        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente(['EUR' => 0.8, 'BGN' => null]), 'fuente-de-prueba', ahora: $this->ahora);
+        $informe = $this->actualizar($this->fuente(['EUR' => 0.8, 'BGN' => null]));
 
         self::assertArrayHasKey('BGN', $informe['sospechosas']);
         self::assertSame('vieja', $this->moneda('BGN')['tasa_fuente'], 'sin --forzar queda como estaba');
 
-        (new ActualizadorDeTasas())->aplicar($this->fuente(['EUR' => 0.8, 'BGN' => null]), 'fuente-de-prueba', forzar: true, ahora: $this->ahora);
+        $this->actualizar($this->fuente(['EUR' => 0.8, 'BGN' => null]), forzar: true);
         self::assertSame('fuente-de-prueba', $this->moneda('BGN')['tasa_fuente'], 'con --forzar se acepta');
     }
 
@@ -74,7 +73,7 @@ final class ActualizadorDeTasasReemplazadasTest extends ActualizadorDeTasasTestC
     {
         $ids = $this->movimientosEn('BGN');
 
-        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente(['EUR' => 0.8, 'BGN' => null]), 'fuente-de-prueba', ahora: $this->ahora);
+        $informe = $this->actualizar($this->fuente(['EUR' => 0.8, 'BGN' => null]));
 
         $derivada = $this->moneda('BGN')['tasa_a_usd'];
         self::assertSame($derivada, $this->tasaDe('boletas', $ids['boleta']));
@@ -87,7 +86,7 @@ final class ActualizadorDeTasasReemplazadasTest extends ActualizadorDeTasasTestC
     {
         $this->movimientosEn('BGN');
 
-        (new ActualizadorDeTasas())->aplicar($this->fuente(['EUR' => 0.8, 'BGN' => null]), 'fuente-de-prueba', ahora: new DateTimeImmutable('now', new DateTimeZone('UTC')));
+        $this->actualizar($this->fuente(['EUR' => 0.8, 'BGN' => null]), ahora: new DateTimeImmutable('now', new DateTimeZone('UTC')));
 
         self::assertSame([], MonedaRepository::estadoDeLasTasas()['pendientes']);
     }
@@ -99,7 +98,7 @@ final class ActualizadorDeTasasReemplazadasTest extends ActualizadorDeTasasTestC
 
         $this->expectException(TasasInvalidas::class);
         $this->expectExceptionMessageMatches('/solo trae 4 de las \d+ monedas/');
-        (new ActualizadorDeTasas())->aplicar(RespuestaDeTasas::desdeJson((string) json_encode(['base_code' => 'USD', 'rates' => $rates])), 'fuente-de-prueba', ahora: $this->ahora);
+        $this->actualizar(RespuestaDeTasas::desdeJson((string) json_encode(['base_code' => 'USD', 'rates' => $rates])));
     }
 
     public function testUnaMonedaNoPuedeReemplazarseASiMismaNiQuedarseConLaEquivalenciaAMedias(): void

@@ -20,6 +20,13 @@ final class Causas
 
     private const ORDEN_CONFIANZA = ['alta' => 0, 'media' => 1, 'baja' => 2];
 
+    /**
+     * Las causas de cada término normalizado, por idioma: se arma la de un idioma la primera vez que se consulta.
+     *
+     * @var array<string, array<string, list<array{causa_id: string, nombre: string, cie10: list<string>, confianza: string, nota: string}>>>
+     */
+    private array $porTermino = [];
+
     public function __construct(private readonly Tablas $tablas)
     {
     }
@@ -52,13 +59,20 @@ final class Causas
         if (!in_array($idioma, self::IDIOMAS, true)) {
             throw new InvalidArgumentException("idioma «{$idioma}»: debe ser un código ISO 639-3 de " . implode(', ', self::IDIOMAS));
         }
+        $this->porTermino[$idioma] ??= $this->causasPorTermino($idioma);
+
+        return $this->porTermino[$idioma][self::normalizar($termino)] ?? [];
+    }
+
+    /** @return array<string, list<array{causa_id: string, nombre: string, cie10: list<string>, confianza: string, nota: string}>> */
+    private function causasPorTermino(string $idioma): array
+    {
         $modernas = $this->tablas->causasModernasPorId();
-        $clave = self::normalizar($termino);
-        $encontradas = [];
+        $causas = [];
         foreach ($this->tablas->filas('causas_historicas') as $fila) {
-            if ($fila['idioma'] === $idioma && self::normalizar($fila['termino']) === $clave) {
+            if ($fila['idioma'] === $idioma) {
                 $moderna = $modernas[$fila['causa_id']];
-                $encontradas[] = [
+                $causas[self::normalizar($fila['termino'])][] = [
                     'causa_id' => $fila['causa_id'],
                     'nombre' => $moderna['nombre_spa'],
                     'cie10' => explode(';', $moderna['cie10']),
@@ -67,8 +81,10 @@ final class Causas
                 ];
             }
         }
-        usort($encontradas, fn (array $a, array $b): int => [self::ORDEN_CONFIANZA[$a['confianza']], $a['nombre']] <=> [self::ORDEN_CONFIANZA[$b['confianza']], $b['nombre']]);
+        foreach ($causas as &$encontradas) {
+            usort($encontradas, fn (array $a, array $b): int => [self::ORDEN_CONFIANZA[$a['confianza']], $a['nombre']] <=> [self::ORDEN_CONFIANZA[$b['confianza']], $b['nombre']]);
+        }
 
-        return $encontradas;
+        return $causas;
     }
 }

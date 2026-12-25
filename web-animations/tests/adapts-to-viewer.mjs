@@ -25,6 +25,9 @@ const _seMueve = async (page, veces = 8) => {
 const _probarMovimientoReducido = async (archivo) => {
 	const page = await browser.newPage({ reducedMotion: 'reduce' });
 	await page.goto(urlDe(ANIMACIONES, archivo), { waitUntil: 'load' });
+	// Con «reducir movimiento» el CSS dura 0,01 ms, pero con la máquina cargada el primer cuadro tarda: se espera a
+	// que terminen en vez de un tiempo fijo (daba falsos «se mueve»).
+	await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running'));
 	await page.waitForTimeout(200);
 	if (await _seMueve(page)) informe.falla(`${archivo}: se mueve con «reducir movimiento»`);
 	informe.igual(`${archivo}: botón al empezar quieta`, await page.textContent('.control-btn'), 'Reanudar');

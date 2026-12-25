@@ -27,10 +27,22 @@
     return /^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(limpio) ? Number(limpio) : NaN;
   }
 
-  /** Un número de horas con su signo y coma decimal: «−5», «+5,5», «0». */
-  function conSigno(horas) { return (horas > 0 ? '+' : horas < 0 ? '−' : '') + String(Math.abs(horas)).replace('.', ','); }
+  /** El entero escrito solo con dígitos; NaN si no lo es («2,7», «1.987», «0x10», «1e3»). */
+  function entero(texto) {
+    var limpio = String(texto).trim();
+    return /^\d+$/.test(limpio) ? Number(limpio) : NaN;
+  }
 
-  function grados(x) { return x.toFixed(2).replace('.', ',') + '°'; }
+  /** El número con coma decimal, como se escribe en español. */
+  function conComa(x) { return String(x).replace('.', ','); }
+
+  /** «1987 d. C.», o «44 a. C.» desde el año astronómico (el 0 es el 1 a. C.). */
+  function anioTexto(anio) { return anio > 0 ? anio + ' d. C.' : (1 - anio) + ' a. C.'; }
+
+  /** Un número de horas con su signo y coma decimal: «−5», «+5,5», «0». */
+  function conSigno(horas) { return (horas > 0 ? '+' : horas < 0 ? '−' : '') + conComa(Math.abs(horas)); }
+
+  function grados(x) { return conComa(x.toFixed(2)) + '°'; }
 
   /**
    * Un grado dentro de su signo (0 a 30) o una longitud (0 a 360), con dos decimales. Redondear 29,996° da «30,00°» y 359,996°
@@ -43,11 +55,11 @@
 
   /** «27 de enero de 1987 d. C.» (el año astronómico 0 o negativo se escribe como «a. C.»). */
   function fechaTexto(fecha) {
-    return fecha.dia + ' de ' + TEXTOS.MESES[fecha.mes - 1] + ' de ' + (fecha.anio > 0 ? fecha.anio + ' d. C.' : (1 - fecha.anio) + ' a. C.');
+    return fecha.dia + ' de ' + TEXTOS.MESES[fecha.mes - 1] + ' de ' + anioTexto(fecha.anio);
   }
 
   return {
-    estaVacio: estaVacio, numero: numero, conSigno: conSigno, nombresDeSignos: nombresDeSignos, nombreSinSimbolo: nombreSinSimbolo,
+    estaVacio: estaVacio, numero: numero, entero: entero, conComa: conComa, anioTexto: anioTexto, conSigno: conSigno, nombresDeSignos: nombresDeSignos, nombreSinSimbolo: nombreSinSimbolo,
     grados: grados, gradosHasta: gradosHasta, fechaTexto: fechaTexto
   };
 }));

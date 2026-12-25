@@ -18,6 +18,21 @@ const escenas = {
             if (Math.abs(proporcion - 1.618) > 0.02) informe.falla(`B a ${width}×${height}: el rectángulo mide ${proporcion.toFixed(2)}:1`);
         }
     },
+    // B y G: en pausa, al achicar la pantalla las bolas siguen dentro (y en B, sin pisar el borde).
+    ...Object.fromEntries([['b', '.golden-rectangle', '.ball'], ['g', 'body', '.particle']].map(([id, caja, bolas]) => [`${id} en pausa`, async (page) => {
+        await page.evaluate(() => { toggle.pause(); for (const o of manager.objects) { o.x = o.bounds.width - o.radius; o.y = o.bounds.height - o.radius; o.render(); } });
+        for (const [width, height] of [[1280, 720], [390, 700]]) {
+            await page.setViewportSize({ width, height });
+            // El «resize» se atiende antes del siguiente cuadro: con dos cuadros ya pasó, aunque la máquina vaya lenta.
+            await page.evaluate(() => new Promise(listo => requestAnimationFrame(() => requestAnimationFrame(listo))));
+            const fuera = await page.evaluate(([caja, bolas]) => {
+                const c = document.querySelector(caja), r = c.getBoundingClientRect();
+                const [ancho, alto] = c === document.body ? [innerWidth, innerHeight] : [r.left + c.clientLeft + c.clientWidth, r.top + c.clientTop + c.clientHeight];
+                return Math.max(...[...document.querySelectorAll(bolas)].map(e => e.getBoundingClientRect()).map(b => Math.max(b.right - ancho, b.bottom - alto)));
+            }, [caja, bolas]);
+            if (fuera > 0.5) informe.falla(`${id.toUpperCase()} en pausa a ${width}×${height}: una bola se sale ${fuera.toFixed(0)} px`);
+        }
+    }])),
     // C: cada cara se lee del derecho y se ve cuando le toca (la 2 tapaba siempre a la 1).
     async c(page) {
         for (const [ms, texto] of [[0, 'Página 1'], [2000, 'Página 2']]) {
@@ -96,7 +111,7 @@ const EMISORES = { w: ['.wave', 6], ah: ['.falling-star', 27], aj: ['.sand-grain
 
 await Promise.all([
     enParalelo(Object.keys(escenas), async (id) => {
-        const page = await abrirAnimacion(browser, id);
+        const page = await abrirAnimacion(browser, id.split(' ')[0]);
         await informe.probar(id.toUpperCase(), () => escenas[id](page));
         await page.close();
     }),

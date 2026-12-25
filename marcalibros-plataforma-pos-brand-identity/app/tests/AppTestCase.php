@@ -3,22 +3,18 @@
 namespace MarcalibrosApp\Tests;
 
 use MarcalibrosApp\Application;
-use MarcalibrosApp\BookmarkStore;
 use MarcalibrosApp\Config;
 use MarcalibrosApp\FuncionesApagables;
-use MarcalibrosApp\RateLimiter;
 use MarcalibrosApp\Request;
 use MarcalibrosApp\Response;
-use MarcalibrosApp\View;
-use Marcalibros\BookmarkMaker;
-use Marcalibros\Catalog;
-use Marcalibros\LandscapeLibrary;
-use Marcalibros\Limits;
 use PHPUnit\Framework\TestCase;
+use Tests\CarpetaTemporal;
 
 /** Base de las pruebas: una carpeta temporal para el almacén y una aplicación armada con el catálogo real. */
 abstract class AppTestCase extends TestCase
 {
+    use CarpetaTemporal;
+
     protected string $dir;
     protected int $now = 1_800_000_000;
     /** @var array<string, bool> Rutas que el servidor "recibió como subida". */
@@ -26,29 +22,8 @@ abstract class AppTestCase extends TestCase
 
     protected function setUp(): void
     {
-        $this->dir = sys_get_temp_dir() . '/marcalibros-app-test-' . bin2hex(random_bytes(6));
-        mkdir($this->dir, 0755, true);
+        $this->dir = $this->carpetaTemporal('app');
         $this->uploaded = [];
-    }
-
-    protected function tearDown(): void
-    {
-        $this->removeDirectory($this->dir);
-    }
-
-    private function removeDirectory(string $dir): void
-    {
-        if (!is_dir($dir)) {
-            return;
-        }
-        foreach (scandir($dir) ?: [] as $item) {
-            if ($item === '.' || $item === '..') {
-                continue;
-            }
-            $path = "$dir/$item";
-            is_dir($path) && !is_link($path) ? $this->removeDirectory($path) : unlink($path);
-        }
-        rmdir($dir);
     }
 
     protected function projectRoot(): string
@@ -85,24 +60,13 @@ abstract class AppTestCase extends TestCase
 
     protected function app(?Config $config = null, int $serverUploadLimit = PHP_INT_MAX, ?FuncionesApagables $funciones = null): Application
     {
-        $config ??= $this->config();
-        $limits = new Limits();
-        $bookmarks = $config->storageDirectory . '/marcalibros';
-        $library = new LandscapeLibrary($config->projectRoot . '/images');
-
-        return new Application(
-            $config,
-            new Catalog($config->projectRoot . '/catalog/manifest.json', $funciones === null ? null : $funciones->categoryAllowed(...)),
-            $library,
-            new BookmarkMaker($bookmarks, $library, $limits),
-            new BookmarkStore($bookmarks),
-            new RateLimiter($config->storageDirectory . '/intentos'),
-            new View(dirname(__DIR__) . '/templates', ['retentionDays' => $config->retentionDays, 'publicUrl' => $config->publicUrl]),
-            $limits,
+        return Application::create(
+            $config ?? $this->config(),
+            dirname(__DIR__),
+            $funciones,
             fn (): int => $this->now,
             fn (string $path): bool => $this->uploaded[$path] ?? false,
             $serverUploadLimit,
-            funciones: $funciones,
         );
     }
 

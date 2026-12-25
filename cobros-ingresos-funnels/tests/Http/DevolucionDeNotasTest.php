@@ -6,18 +6,15 @@ namespace App\Tests\Http;
 
 use App\Nucleo\Database;
 use App\Repositories\Boletas\BoletaRepository;
-use App\Repositories\Clientes\ClienteRepository;
 use App\Repositories\Notas\NotaCreditoRepository;
-use App\Repositories\Pagos\PagoRepository;
 
 /**
  * La pantalla de Notas de credito y el registro de cuando se devolvio la plata,
  * contra la app levantada. Todo lo que crean (el servidor commitea) se borra al
  * terminar.
  */
-final class DevolucionDeNotasTest extends HttpTestCase
+final class DevolucionDeNotasTest extends AltasTestCase
 {
-    private const CLIENTE = 1;
     private const FECHA_DE_LA_NOTA = '2020-03-01';
 
     /**
@@ -43,39 +40,6 @@ final class DevolucionDeNotasTest extends HttpTestCase
         ]);
 
         return ['id' => $id, 'boletaId' => $boletaId, 'motivo' => $motivo];
-    }
-
-    private function boletaDePrueba(): int
-    {
-        $cliente = (new ClienteRepository())->porId(self::CLIENTE);
-        self::assertNotNull($cliente, 'estos tests asumen que el cliente #1 existe (lo trae el seed)');
-
-        $id = (new BoletaRepository())->crear([
-            'cliente_id' => self::CLIENTE,
-            'concepto' => 'Boleta de prueba de notas ' . uniqid(),
-            'monto' => 1000,
-            'moneda_codigo' => $cliente['moneda_codigo'],
-            'fecha_emision' => '2020-01-01',
-            'fecha_vencimiento' => '2020-02-01',
-        ]);
-        $this->alTerminar(static fn () => self::borrarBoletaConTodo($id));
-
-        return $id;
-    }
-
-    private static function borrarBoletaConTodo(int $id): void
-    {
-        $db = Database::connection();
-        foreach ([
-            "DELETE FROM auditoria WHERE entidad = 'nota_credito' AND entidad_id IN (SELECT id FROM notas_credito WHERE boleta_id = :id)",
-            "DELETE FROM auditoria WHERE entidad = 'pago' AND entidad_id IN (SELECT id FROM pagos WHERE boleta_id = :id)",
-            "DELETE FROM auditoria WHERE entidad = 'boleta' AND entidad_id = :id",
-            'DELETE FROM notas_credito WHERE boleta_id = :id',
-            'DELETE FROM pagos WHERE boleta_id = :id',
-            'DELETE FROM boletas WHERE id = :id',
-        ] as $sql) {
-            $db->prepare($sql)->execute([':id' => $id]);
-        }
     }
 
     private static function fechaDeDevolucion(int $notaId): ?string
@@ -105,12 +69,7 @@ final class DevolucionDeNotasTest extends HttpTestCase
     public function testLaNotaQueSeEmiteAlAnularUnaBoletaAparecePendienteEnLaPantalla(): void
     {
         $boletaId = $this->boletaDePrueba();
-        $boleta = (new BoletaRepository())->porId($boletaId);
-        self::assertNotNull($boleta);
-        (new PagoRepository())->crear([
-            'boleta_id' => $boletaId, 'cliente_id' => self::CLIENTE, 'monto' => 100,
-            'moneda_codigo' => $boleta['moneda_codigo'], 'fecha_pago' => '2020-01-15', 'metodo' => 'tarjeta',
-        ]);
+        $this->pagoDePrueba($boletaId);
         $csrf = self::campoOculto($this->get("page=boleta-anular&id={$boletaId}")['cuerpo'], 'csrf_token');
 
         $this->assertStatus(302, $this->post("page=boleta-anular&id={$boletaId}", ['csrf_token' => $csrf]));

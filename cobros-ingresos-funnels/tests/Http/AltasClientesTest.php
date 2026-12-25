@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
-use App\Http\EnvioUnico;
 use App\Nucleo\Database;
 use App\Repositories\Clientes\ClienteRepository;
 
@@ -20,24 +19,9 @@ final class AltasClientesTest extends AltasTestCase
      */
     public function testUnErrorEnNuevoClienteConservaGeneroYSegmento(): void
     {
-        $formulario = $this->get('page=cliente-nuevo')['cuerpo'];
+        $respuesta = $this->post(self::CLIENTE_NUEVO, $this->datosDeCliente(self::emailNuevo('cliente-error'), ['ciudad' => '', 'genero' => 'Masculino', 'segmento' => 'enterprise']));
 
-        $respuesta = $this->post('page=cliente-nuevo', [
-            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
-            EnvioUnico::CAMPO => self::campoOculto($formulario, EnvioUnico::CAMPO),
-            'nombre' => 'Cliente con error',
-            'email' => 'cliente-error-' . uniqid() . '@example.com',
-            'pais_codigo' => 'AR',
-            'ciudad' => '',
-            'idioma' => 'Espanol',
-            'genero' => 'Masculino',
-            'fecha_nacimiento' => '1990-05-05',
-            'sin_restricciones' => '1',
-            'segmento' => 'enterprise',
-        ]);
-
-        $this->assertStatus(200, $respuesta);
-        self::assertStringContainsString('Completá todos los campos obligatorios.', $respuesta['cuerpo']);
+        $this->assertRechazado('Completá todos los campos obligatorios.', $respuesta);
         self::assertMatchesRegularExpression('/<option value="Masculino"\s+selected/', $respuesta['cuerpo']);
         self::assertMatchesRegularExpression('/<option value="enterprise"\s+selected/', $respuesta['cuerpo']);
     }
@@ -45,42 +29,20 @@ final class AltasClientesTest extends AltasTestCase
     /** Regresion: genero y segmento solo los restringia el <select>; un POST con "Alienigena" o "vip" se guardaba. */
     public function testNuevoClienteRechazaGeneroYSegmentoFueraDeLaLista(): void
     {
-        $formulario = $this->get('page=cliente-nuevo')['cuerpo'];
-        $email = 'cliente-lista-' . uniqid() . '@example.com';
-        $this->alTerminar(static function () use ($email): void {
-            $db = Database::connection();
-            $db->prepare("DELETE FROM auditoria WHERE entidad = 'cliente' AND entidad_id IN (SELECT id FROM clientes WHERE email = :e)")->execute([':e' => $email]);
-            $db->prepare('DELETE FROM clientes WHERE email = :e')->execute([':e' => $email]);
-        });
-        $datos = [
-            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
-            EnvioUnico::CAMPO => self::campoOculto($formulario, EnvioUnico::CAMPO),
-            'nombre' => 'Cliente fuera de lista',
-            'email' => $email,
-            'pais_codigo' => 'AR',
-            'ciudad' => 'Rosario',
-            'idioma' => 'Espanol',
-            'genero' => 'Alienigena',
-            'fecha_nacimiento' => '1990-05-05',
-            'sin_restricciones' => '1',
-            'segmento' => 'general',
-        ];
-        $this->olvidarToken($datos[EnvioUnico::CAMPO]);
+        $email = self::emailNuevo('cliente-lista');
+        $datos = $this->datosDeCliente($email, ['genero' => 'Alienigena']);
 
-        $generoMalo = $this->post('page=cliente-nuevo', $datos);
-        $this->assertStatus(200, $generoMalo);
-        self::assertStringContainsString('Elegí un género válido.', $generoMalo['cuerpo']);
+        $generoMalo = $this->post(self::CLIENTE_NUEVO, $datos);
+        $this->assertRechazado('Elegí un género válido.', $generoMalo);
 
         // "0" es falso en PHP: tampoco puede colarse como "no eligio" y quedar con el valor por defecto.
-        $generoCero = $this->post('page=cliente-nuevo', ['genero' => '0'] + $datos);
-        $this->assertStatus(200, $generoCero);
-        self::assertStringContainsString('Elegí un género válido.', $generoCero['cuerpo']);
+        $generoCero = $this->post(self::CLIENTE_NUEVO, ['genero' => '0'] + $datos);
+        $this->assertRechazado('Elegí un género válido.', $generoCero);
 
-        $segmentoMalo = $this->post('page=cliente-nuevo', ['genero' => 'Masculino', 'segmento' => 'vip'] + $datos);
-        $this->assertStatus(200, $segmentoMalo);
-        self::assertStringContainsString('Elegí un segmento válido.', $segmentoMalo['cuerpo']);
+        $segmentoMalo = $this->post(self::CLIENTE_NUEVO, ['genero' => 'Masculino', 'segmento' => 'vip'] + $datos);
+        $this->assertRechazado('Elegí un segmento válido.', $segmentoMalo);
 
-        self::assertSame(0, self::contar('SELECT COUNT(*) FROM clientes WHERE email = :e', [':e' => $email]));
+        self::assertSame(0, self::clientesCon($email));
     }
 
     /**
@@ -93,41 +55,20 @@ final class AltasClientesTest extends AltasTestCase
      */
     public function testNuevoClienteRechazaUnNacimientoFuturoYAUnMenorDeEdad(): void
     {
-        $formulario = $this->get('page=cliente-nuevo')['cuerpo'];
-        $email = 'cliente-nacimiento-' . uniqid() . '@example.com';
-        $this->alTerminar(static function () use ($email): void {
-            $db = Database::connection();
-            $db->prepare("DELETE FROM auditoria WHERE entidad = 'cliente' AND entidad_id IN (SELECT id FROM clientes WHERE email = :e)")->execute([':e' => $email]);
-            $db->prepare('DELETE FROM clientes WHERE email = :e')->execute([':e' => $email]);
-        });
-        $datos = [
-            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
-            EnvioUnico::CAMPO => self::campoOculto($formulario, EnvioUnico::CAMPO),
-            'nombre' => 'Cliente con nacimiento raro',
-            'email' => $email,
-            'pais_codigo' => 'AR',
-            'ciudad' => 'Rosario',
-            'idioma' => 'Espanol',
-            'genero' => 'No especifica',
-            'fecha_nacimiento' => date('Y-m-d', strtotime('+2 days')),
-            'sin_restricciones' => '1',
-            'segmento' => 'general',
-        ];
-        $this->olvidarToken($datos[EnvioUnico::CAMPO]);
+        $email = self::emailNuevo('cliente-nacimiento');
+        $datos = $this->datosDeCliente($email, ['fecha_nacimiento' => date('Y-m-d', strtotime('+2 days'))]);
 
-        $futuro = $this->post('page=cliente-nuevo', $datos);
-        $this->assertStatus(200, $futuro);
-        self::assertStringContainsString('La fecha de nacimiento no puede ser posterior a hoy.', $futuro['cuerpo']);
-        self::assertSame(0, self::contar('SELECT COUNT(*) FROM clientes WHERE email = :e', [':e' => $email]));
+        $futuro = $this->post(self::CLIENTE_NUEVO, $datos);
+        $this->assertRechazado('La fecha de nacimiento no puede ser posterior a hoy.', $futuro);
+        self::assertSame(0, self::clientesCon($email));
 
-        $menor = $this->post('page=cliente-nuevo', ['fecha_nacimiento' => date('Y-m-d', strtotime('-17 years'))] + $datos);
-        $this->assertStatus(200, $menor);
-        self::assertStringContainsString('Solo se admiten clientes mayores de edad (18 años cumplidos).', $menor['cuerpo']);
-        self::assertSame(0, self::contar('SELECT COUNT(*) FROM clientes WHERE email = :e', [':e' => $email]));
+        $menor = $this->post(self::CLIENTE_NUEVO, ['fecha_nacimiento' => date('Y-m-d', strtotime('-17 years'))] + $datos);
+        $this->assertRechazado('Solo se admiten clientes mayores de edad (18 años cumplidos).', $menor);
+        self::assertSame(0, self::clientesCon($email));
 
-        $mayor = $this->post('page=cliente-nuevo', ['fecha_nacimiento' => date('Y-m-d', strtotime('-19 years'))] + $datos);
+        $mayor = $this->post(self::CLIENTE_NUEVO, ['fecha_nacimiento' => date('Y-m-d', strtotime('-19 years'))] + $datos);
         $this->assertStatus(302, $mayor);
-        self::assertSame(1, self::contar('SELECT COUNT(*) FROM clientes WHERE email = :e', [':e' => $email]));
+        self::assertSame(1, self::clientesCon($email));
     }
 
     /**
@@ -139,40 +80,19 @@ final class AltasClientesTest extends AltasTestCase
      */
     public function testNuevoClienteExigeLaEdadDelPaisElegido(): void
     {
-        $formulario = $this->get('page=cliente-nuevo')['cuerpo'];
-        $email = 'cliente-por-pais-' . uniqid() . '@example.com';
-        $this->alTerminar(static function () use ($email): void {
-            $db = Database::connection();
-            $db->prepare("DELETE FROM auditoria WHERE entidad = 'cliente' AND entidad_id IN (SELECT id FROM clientes WHERE email = :e)")->execute([':e' => $email]);
-            $db->prepare('DELETE FROM clientes WHERE email = :e')->execute([':e' => $email]);
-        });
-        $datos = [
-            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
-            EnvioUnico::CAMPO => self::campoOculto($formulario, EnvioUnico::CAMPO),
-            'nombre' => 'Cliente de otro pais',
-            'email' => $email,
-            'pais_codigo' => 'TH',
-            'ciudad' => 'Bangkok',
-            'idioma' => 'Ingles',
-            'genero' => 'No especifica',
-            'fecha_nacimiento' => date('Y-m-d', strtotime('-19 years')),
-            'sin_restricciones' => '1',
-            'segmento' => 'general',
-        ];
-        $this->olvidarToken($datos[EnvioUnico::CAMPO]);
+        $email = self::emailNuevo('cliente-por-pais');
+        $datos = $this->datosDeCliente($email, ['pais_codigo' => 'TH', 'ciudad' => 'Bangkok', 'idioma' => 'Ingles', 'fecha_nacimiento' => date('Y-m-d', strtotime('-19 years'))]);
 
-        $tailandia = $this->post('page=cliente-nuevo', $datos);
-        $this->assertStatus(200, $tailandia);
-        self::assertStringContainsString('Solo se admiten clientes mayores de edad (en Tailandia, 20 años cumplidos).', $tailandia['cuerpo']);
-        self::assertSame(0, self::contar('SELECT COUNT(*) FROM clientes WHERE email = :e', [':e' => $email]));
+        $tailandia = $this->post(self::CLIENTE_NUEVO, $datos);
+        $this->assertRechazado('Solo se admiten clientes mayores de edad (en Tailandia, 20 años cumplidos).', $tailandia);
+        self::assertSame(0, self::clientesCon($email));
 
-        $sinPais = $this->post('page=cliente-nuevo', ['pais_codigo' => 'ZZ', 'fecha_nacimiento' => date('Y-m-d', strtotime('-10 years'))] + $datos);
-        $this->assertStatus(200, $sinPais);
-        self::assertStringContainsString('Elegí un país válido.', $sinPais['cuerpo']);
+        $sinPais = $this->post(self::CLIENTE_NUEVO, ['pais_codigo' => 'ZZ', 'fecha_nacimiento' => date('Y-m-d', strtotime('-10 years'))] + $datos);
+        $this->assertRechazado('Elegí un país válido.', $sinPais);
 
-        $argentina = $this->post('page=cliente-nuevo', ['pais_codigo' => 'AR', 'ciudad' => 'Rosario'] + $datos);
+        $argentina = $this->post(self::CLIENTE_NUEVO, ['pais_codigo' => 'AR', 'ciudad' => 'Rosario'] + $datos);
         $this->assertStatus(302, $argentina);
-        self::assertSame(1, self::contar('SELECT COUNT(*) FROM clientes WHERE email = :e', [':e' => $email]));
+        self::assertSame(1, self::clientesCon($email));
     }
 
     /**
@@ -186,47 +106,29 @@ final class AltasClientesTest extends AltasTestCase
         self::assertMatchesRegularExpression('/<input type="checkbox" name="sin_restricciones"[^>]*\srequired/', $formulario, 'el navegador tambien la exige');
         self::assertStringContainsString('no está privada de libertad ni declarada interdicta', $formulario);
 
-        $email = 'cliente-sin-restricciones-' . uniqid() . '@example.com';
-        $this->alTerminar(static function () use ($email): void {
-            $db = Database::connection();
-            $db->prepare("DELETE FROM auditoria WHERE entidad = 'cliente' AND entidad_id IN (SELECT id FROM clientes WHERE email = :e)")->execute([':e' => $email]);
-            $db->prepare('DELETE FROM clientes WHERE email = :e')->execute([':e' => $email]);
-        });
-        $datos = [
-            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
-            EnvioUnico::CAMPO => self::campoOculto($formulario, EnvioUnico::CAMPO),
-            'nombre' => 'Cliente con declaracion',
-            'email' => $email,
-            'pais_codigo' => 'AR',
-            'ciudad' => 'Rosario',
-            'idioma' => 'Espanol',
-            'genero' => 'No especifica',
-            'fecha_nacimiento' => '1990-05-05',
-            'segmento' => 'general',
-        ];
-        $this->olvidarToken($datos[EnvioUnico::CAMPO]);
+        $email = self::emailNuevo('cliente-sin-restricciones');
+        $datos = array_diff_key($this->datosDeCliente($email), ['sin_restricciones' => true]);
 
-        $sin = $this->post('page=cliente-nuevo', $datos);
-        $this->assertStatus(200, $sin);
-        self::assertStringContainsString('Confirmá que la persona no está privada de libertad ni interdicta.', $sin['cuerpo']);
-        self::assertSame(0, self::contar('SELECT COUNT(*) FROM clientes WHERE email = :e', [':e' => $email]));
+        $sin = $this->post(self::CLIENTE_NUEVO, $datos);
+        $this->assertRechazado('Confirmá que la persona no está privada de libertad ni interdicta.', $sin);
+        self::assertSame(0, self::clientesCon($email));
 
         // Cualquier otro valor tampoco cuenta como confirmar.
         foreach (['', '0', 'on', 'si'] as $valor) {
-            $otro = $this->post('page=cliente-nuevo', ['sin_restricciones' => $valor] + $datos);
+            $otro = $this->post(self::CLIENTE_NUEVO, ['sin_restricciones' => $valor] + $datos);
             $this->assertStatus(200, $otro);
             self::assertStringContainsString('Confirmá que la persona', $otro['cuerpo'], "valor '{$valor}'");
         }
-        self::assertSame(0, self::contar('SELECT COUNT(*) FROM clientes WHERE email = :e', [':e' => $email]));
+        self::assertSame(0, self::clientesCon($email));
 
         // Con un error de otro campo, la casilla marcada se conserva.
-        $otroError = $this->post('page=cliente-nuevo', ['sin_restricciones' => '1', 'email' => 'no-es-un-email'] + $datos);
+        $otroError = $this->post(self::CLIENTE_NUEVO, ['sin_restricciones' => '1', 'email' => 'no-es-un-email'] + $datos);
         $this->assertStatus(200, $otroError);
         self::assertMatchesRegularExpression('/name="sin_restricciones"[^>]*\schecked/', $otroError['cuerpo']);
 
-        $con = $this->post('page=cliente-nuevo', ['sin_restricciones' => '1'] + $datos);
+        $con = $this->post(self::CLIENTE_NUEVO, ['sin_restricciones' => '1'] + $datos);
         $this->assertStatus(302, $con);
-        self::assertSame(1, self::contar('SELECT COUNT(*) FROM clientes WHERE email = :e', [':e' => $email]));
+        self::assertSame(1, self::clientesCon($email));
         $detalle = Database::connection()->prepare(
             "SELECT a.detalle FROM auditoria a JOIN clientes c ON c.id = a.entidad_id
              WHERE a.entidad = 'cliente' AND a.accion = 'crear' AND c.email = :e"
@@ -289,32 +191,6 @@ final class AltasClientesTest extends AltasTestCase
         self::assertDoesNotMatchRegularExpression('/<option value="' . $ultimo . '"[\s>]/', $this->get('page=boleta-nueva')['cuerpo'], 'sin elegirlo, queda afuera');
     }
 
-    /** Un cliente de prueba valido para el formulario, con su token de envio ya olvidado al terminar. */
-    private function datosDeClienteNuevo(string $email): array
-    {
-        $formulario = $this->get('page=cliente-nuevo')['cuerpo'];
-        $this->olvidarToken(self::campoOculto($formulario, EnvioUnico::CAMPO));
-        $this->alTerminar(static function () use ($email): void {
-            $db = Database::connection();
-            $db->prepare("DELETE FROM auditoria WHERE entidad = 'cliente' AND entidad_id IN (SELECT id FROM clientes WHERE email = :e)")->execute([':e' => $email]);
-            $db->prepare('DELETE FROM clientes WHERE email = :e')->execute([':e' => $email]);
-        });
-
-        return [
-            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
-            EnvioUnico::CAMPO => self::campoOculto($formulario, EnvioUnico::CAMPO),
-            'nombre' => 'Cliente con validaciones',
-            'email' => $email,
-            'pais_codigo' => 'AR',
-            'ciudad' => 'Rosario',
-            'idioma' => 'Espanol',
-            'genero' => 'No especifica',
-            'fecha_nacimiento' => '1990-05-05',
-            'sin_restricciones' => '1',
-            'segmento' => 'general',
-        ];
-    }
-
     /**
      * Regresion: un pais que no existe llegaba hasta la base y volvia como "No
      * se pudo crear el cliente."; el email solo lo revisaba el navegador; y un
@@ -322,8 +198,8 @@ final class AltasClientesTest extends AltasTestCase
      */
     public function testNuevoClienteValidaPaisEmailYLargosDeLosTextos(): void
     {
-        $email = 'cliente-validaciones-' . uniqid() . '@example.com';
-        $datos = $this->datosDeClienteNuevo($email);
+        $email = self::emailNuevo('cliente-validaciones');
+        $datos = $this->datosDeCliente($email);
         // Si una validacion se rompiera, el caso del email sin formato guardaria un cliente con ese email: que no quede.
         $this->alTerminar(static fn () => Database::connection()->exec("DELETE FROM clientes WHERE email = 'no-es-un-email'"));
 
@@ -336,10 +212,9 @@ final class AltasClientesTest extends AltasTestCase
             'idioma larguisimo' => [['idioma' => str_repeat('I', 41)], 'El idioma no puede superar los 40 caracteres.'],
         ];
         foreach ($casos as $nombre => [$cambio, $mensaje]) {
-            $respuesta = $this->post('page=cliente-nuevo', $cambio + $datos);
+            $respuesta = $this->post(self::CLIENTE_NUEVO, $cambio + $datos);
 
-            $this->assertStatus(200, $respuesta, $nombre);
-            self::assertStringContainsString($mensaje, $respuesta['cuerpo'], $nombre);
+            $this->assertRechazado($mensaje, $respuesta, $nombre);
         }
         self::assertSame(0, self::contar('SELECT COUNT(*) FROM clientes WHERE email IN (:a, :b)', [':a' => $email, ':b' => 'no-es-un-email']));
     }
@@ -348,10 +223,10 @@ final class AltasClientesTest extends AltasTestCase
     public function testElIdiomaDeUnClienteNuevoSeGuardaNormalizado(): void
     {
         foreach (['  INGLES  ' => 'Ingles', '' => 'Espanol'] as $tipeado => $guardado) {
-            $email = 'cliente-idioma-' . uniqid() . '@example.com';
-            $datos = $this->datosDeClienteNuevo($email);
+            $email = self::emailNuevo('cliente-idioma');
+            $datos = $this->datosDeCliente($email);
 
-            $respuesta = $this->post('page=cliente-nuevo', ['idioma' => $tipeado] + $datos);
+            $respuesta = $this->post(self::CLIENTE_NUEVO, ['idioma' => $tipeado] + $datos);
 
             $this->assertStatus(302, $respuesta, "idioma '{$tipeado}'");
             $stmt = Database::connection()->prepare('SELECT idioma FROM clientes WHERE email = :e');
