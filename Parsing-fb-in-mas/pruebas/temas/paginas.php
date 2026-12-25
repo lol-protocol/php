@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use ParsingFbInMas\Detector;
+use ParsingFbInMas\Metadatos;
 
 /** Páginas sin datos, demasiado largas o mal formadas. */
 return [
@@ -15,6 +16,17 @@ return [
             igual('página desconocida: lanza', true, false);
         } catch (RuntimeException) {
             igual('página desconocida: lanza', true, true);
+        }
+    },
+
+    'JSON-LD: el tipo «Person» también se reconoce con su prefijo o su dirección completa' => static function (): void {
+        foreach (['"Person"', '"schema:Person"', '"https://schema.org/Person"', '["Thing","http://schema.org/Person"]'] as $tipo) {
+            $html = '<script type="application/ld+json">{"@context":"https://schema.org","@type":' . $tipo . ',"name":"Ana Ejemplo","deathDate":"1900-01-02"}</script>';
+            igual("JSON-LD: el tipo $tipo es una persona", 'Ana Ejemplo', Metadatos::leer($html)['persona']['nombre'] ?? null);
+        }
+        foreach (['"PersonalAssistant"', '"Organization"', '"MyPerson"'] as $tipo) {
+            $html = '<script type="application/ld+json">{"@type":' . $tipo . ',"name":"Otra cosa","deathDate":"1900-01-02"}</script>';
+            igual("JSON-LD: el tipo $tipo no es una persona", null, Metadatos::leer($html)['persona']);
         }
     },
 

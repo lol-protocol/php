@@ -77,6 +77,13 @@ class PruebasDeEntradasDeLasConsultas(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sistema debe ser uno de"):
             zodiaco.tramos_de_decanatos(zodiaco.cargar_datos()["signos"][0], "marciano")
 
+    def test_la_cuspide_en_los_extremos_del_calendario(self):
+        # 9999-12-31 se usa a menudo como «sin fecha»: buscar el día siguiente daba OverflowError.
+        for dia in (datetime.date.min, datetime.date.max):
+            self.assertIsNone(zodiaco.cuspide(dia))
+            self.assertEqual([s["id"] for s in zodiaco.cuspide(dia, margen=15)],
+                             [s["id"] for s in zodiaco.cuspide(dia.replace(year=2001), margen=15)])
+
     def test_mayuscula_inicial_de_un_texto_vacio(self):
         self.assertEqual(zodiaco.mayuscula_inicial("", "es"), "")
         self.assertEqual(zodiaco.mayuscula_inicial("irade", "tr"), "İrade")

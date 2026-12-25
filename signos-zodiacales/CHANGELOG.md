@@ -4,6 +4,11 @@ Los cambios de `datos/` y de lo que se calcula con ellos, de lo más reciente a 
 
 Versionado semántico: la **mayor** cambia si se rompe el esquema de `datos/signos.json` o lo que devuelven las consultas; la **menor** cuando se agregan datos, campos o funciones; la **parche** cuando se corrige un texto, una fecha o una figura sin cambiar la forma.
 
+## [1.4.2] - 2026-12-25
+
+### Corregido
+- `cuspide()` y `es_cuspide()` ya no lanzan `OverflowError` con el primer o el último día del calendario (`9999-12-31` se usa a menudo como «sin fecha»). El port a PHP no fallaba. Las demás respuestas no cambian.
+
 ## [1.4.1] - 2026-12-25
 
 ### Corregido

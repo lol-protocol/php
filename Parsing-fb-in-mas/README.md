@@ -160,7 +160,7 @@ pierde en silencio porque el programa tomó la opción por un archivo). `-h` y `
 
 Es lo que más falta: los formatos están escritos de memoria. `bin/diagnostico.php` ayuda sin pedirte que copies
 HTML a mano. Sin opciones dice qué analizador reconoció la página y qué campos le sacó (sí o no, con la ruta de la
-URL enmascarada). Con `--esqueleto` escribe la estructura que ve el analizador (etiquetas, forma de sus valores) con
+URL enmascarada, y el dominio también si no es el de una red conocida: el de una página personal identifica a alguien). Con `--esqueleto` escribe la estructura que ve el analizador (etiquetas, forma de sus valores) con
 las letras cambiadas por `x` y los dígitos por `9`, conservando el largo y la puntuación: se puede compartir en un
 PR o un mensaje sin compartir el nombre, el usuario ni la biografía de nadie. Con eso se ajusta el analizador y se
 agrega una muestra **inventada** con esa misma forma a `pruebas/muestras/`. Las páginas reales no se suben al repo.

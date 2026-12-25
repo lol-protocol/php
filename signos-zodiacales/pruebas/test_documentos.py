@@ -32,6 +32,27 @@ class PruebasDelReadme(unittest.TestCase):
         self.assertEqual(self.cifra(r"Son (\d+) textos por idioma"), textos_en_espanol)
 
 
+class PruebasDeLosEjemplosDelReadme(unittest.TestCase):
+    """Cada línea de los bloques de Python del README que termina en `# valor` da ese valor."""
+
+    def test_los_ejemplos_de_python_dan_lo_que_dice_su_comentario(self):
+        readme = (generar.RAIZ / "README.md").read_text(encoding="utf-8")
+        espacio, comprobados = {}, 0
+        for bloque in re.findall(r"^```python\n(.*?)^```", readme, re.MULTILINE | re.DOTALL):
+            for linea in bloque.splitlines():
+                partes = re.fullmatch(r"(\S.*?)\s+# (.+)", linea)
+                if not partes:
+                    exec(linea, espacio)
+                    continue
+                obtenido = repr(eval(partes[1], espacio))
+                if "…" in partes[2]:  # un valor largo, recortado en el README: solo se compara el principio
+                    self.assertTrue(obtenido.startswith(partes[2].split("…")[0].rstrip(", ")), f"{linea}\nda {obtenido}")
+                else:  # después del valor puede ir una explicación
+                    self.assertTrue(partes[2].startswith(obtenido), f"{linea}\nda {obtenido}")
+                comprobados += 1
+        self.assertGreater(comprobados, 25)
+
+
 class PruebasDelManifiesto(unittest.TestCase):
     """manifiesto.tsv lo escribe .github/scripts/manifiesto.py: aquí solo se vigila que nombre cada archivo del proyecto."""
 

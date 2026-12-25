@@ -6,7 +6,7 @@ class PruebasDeSalidas(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.datos = cargar_datos()
-        cls.archivos = generar.esperados(cls.datos)
+        cls.archivos = esperados()
         cls.svgs = {ruta: texto for ruta, texto in cls.archivos.items() if ruta.suffix == ".svg"}
 
     def test_hay_un_svg_por_signo_y_por_variante_de_idioma(self):
@@ -99,8 +99,8 @@ class PruebasDeGaleria(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.datos = cargar_datos()
-        cls.html = generar.esperados(cls.datos)[generar.GALERIA]
-        cls.contenido = json.loads(re.search(r"const DATOS = (.*);\n", cls.html).group(1).replace("<\\/", "</"))
+        cls.html = esperados()[generar.GALERIA]
+        cls.contenido = datos_de_la_galeria(cls.html)
 
     def test_trae_los_30_idiomas_y_los_24_signos(self):
         self.assertEqual([c for c, _ in self.contenido["idiomas"]], list(generar.IDIOMAS))

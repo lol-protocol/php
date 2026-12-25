@@ -69,7 +69,8 @@ _respaldar() {
 _copiar() {
 	echo "📤 Copiando a $VPS_RUTA..."
 	_ssh "mkdir -p '$VPS_RUTA'" < /dev/null
-	_empaquetar | _ssh "tar -xzf - -C '$VPS_RUTA'"
+	# Sin esto, entrando como root los archivos quedarían del usuario de este equipo, y tar cambiaría dueño y permisos de la carpeta.
+	_empaquetar | _ssh "tar --no-same-owner --no-overwrite-dir -xzf - -C '$VPS_RUTA'"
 }
 
 case "${1:-}" in
