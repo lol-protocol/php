@@ -17,7 +17,7 @@ final class RateLimiterIpTest extends PruebaDeRateLimiter
         $_SERVER = $server;
 
         try {
-            return RateLimiter::getInstance()->getClientIp();
+            return RateLimiter::getInstance()->ipDelCliente();
         } finally {
             $_SERVER = $original;
             putenv('TRUSTED_PROXIES');

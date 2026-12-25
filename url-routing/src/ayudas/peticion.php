@@ -20,7 +20,7 @@ function get_locale(): string
 
 function get_csrf_token(): string
 {
-    return ServiceLocator::getInstance()->getSessionManager()->setCsrfToken();
+    return ServiceLocator::getInstance()->getSessionManager()->crearTokenCsrf();
 }
 
 /**

@@ -15,6 +15,7 @@
   window.EfemeridesInterfazCielo = {
     pintar: function (cielo) {
       pintarLista('lunas', cielo.lunas);
+      pintarLista('eclipses', cielo.eclipses);
       $('titulo-estaciones').textContent = cielo.tituloDeEstaciones;
       pintarLista('estaciones', cielo.estaciones);
       pintarLista('angulos', cielo.angulos.length ? cielo.angulos : ['Ninguna pareja.']);

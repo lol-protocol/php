@@ -27,6 +27,8 @@ final class PhoneDirectoryTable
         'surname_phonetic' => ['string'],
         'full_name_folded' => ['string'],
         'street_folded' => ['string'],
+        // LinkText::street(): "C/ Luna 3" y «Calle Luna 3» dan lo mismo; '' si la calle no tiene ninguna letra latina.
+        'street_key' => ['string'],
         'deceased_year' => ['int'],
         'deceased_evidence' => ['text'],
     ];
@@ -34,23 +36,24 @@ final class PhoneDirectoryTable
     public const INDEXED_COLUMNS = [
         'full_name', 'country_code', 'street', 'phone_number', 'source_directory_id',
         'surname_soundex', 'surname_phonetic', 'full_name_folded', 'street_folded',
+        'street_key',
     ];
 
     // raw_name: full_name ("Juan García López") ya no dice cuál es el primer apellido.
-    public const BACKFILL_SELECT = 'SELECT id, raw_name, full_name, street, language FROM phone_directory WHERE surname_soundex IS NULL OR full_name_folded IS NULL';
+    public const BACKFILL_SELECT = 'SELECT id, raw_name, full_name, street, language FROM phone_directory WHERE surname_soundex IS NULL OR full_name_folded IS NULL OR street_key IS NULL';
 
     public const BACKFILL_UPDATE = <<<'SQL'
         UPDATE phone_directory
         SET surname_soundex = :surnameSoundex, surname_phonetic = :surnamePhonetic,
-            full_name_folded = :fullNameFolded, street_folded = :streetFolded
+            full_name_folded = :fullNameFolded, street_folded = :streetFolded, street_key = :streetKey
         WHERE id = :id
         SQL;
 
     public const INSERT = <<<'SQL'
         INSERT INTO phone_directory (full_name, raw_name, language, country_code, zone, city, street, phone_number,
-            source_directory_id, source_line, surname_soundex, surname_phonetic, full_name_folded, street_folded, record_date)
+            source_directory_id, source_line, surname_soundex, surname_phonetic, full_name_folded, street_folded, street_key, record_date)
         VALUES (:fullName, :rawName, :language, :countryCode, :zone, :city, :street, :phoneNumber,
-            :sourceDirectoryId, :sourceLine, :surnameSoundex, :surnamePhonetic, :fullNameFolded, :streetFolded, :recordDate)
+            :sourceDirectoryId, :sourceLine, :surnameSoundex, :surnamePhonetic, :fullNameFolded, :streetFolded, :streetKey, :recordDate)
         SQL;
 
     public const UPDATE = <<<'SQL'
@@ -58,7 +61,8 @@ final class PhoneDirectoryTable
         SET full_name = :fullName, raw_name = :rawName, language = :language, country_code = :countryCode, zone = :zone, city = :city,
             street = :street, phone_number = :phoneNumber, source_directory_id = :sourceDirectoryId, source_line = :sourceLine,
             surname_soundex = :surnameSoundex, surname_phonetic = :surnamePhonetic,
-            full_name_folded = :fullNameFolded, street_folded = :streetFolded, updated_at = CURRENT_TIMESTAMP
+            full_name_folded = :fullNameFolded, street_folded = :streetFolded, street_key = :streetKey,
+            updated_at = CURRENT_TIMESTAMP
         WHERE id = :id
         SQL;
 }

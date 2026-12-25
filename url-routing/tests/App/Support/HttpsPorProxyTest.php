@@ -46,6 +46,6 @@ final class HttpsPorProxyTest extends TestCase
         $_SERVER['REMOTE_ADDR'] = $quien;
         $_SERVER['HTTP_X_FORWARDED_PROTO'] = $proto;
 
-        $this->assertSame($esHttps, HttpSecurityHeaders::isHttps());
+        $this->assertSame($esHttps, HttpSecurityHeaders::esHttps());
     }
 }

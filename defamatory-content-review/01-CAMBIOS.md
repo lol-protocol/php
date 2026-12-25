@@ -2,6 +2,9 @@
 
 La historia completa de la librería está en [`CHANGELOG.md`](CHANGELOG.md).
 
+## Segunda pasada del 25-dic-2026
+- ✅ **C1** · `bin/review-sheets.php` y `bin/false-positives.php` · `fputcsv()` recibe el escape vacío, que PHP 8.4 y 8.5 piden: sin él, el aviso podía mezclarse con el CSV. Los datos son los mismos; solo cambian las comillas de las celdas con `\`.
+
 ## Pasada del 25-dic-2026
 - ✅ **C1** · `README.md` · el nginx de ejemplo acepta 64 KB, como el endpoint. Con 16 KB rechazaba textos válidos (probado: 413).
 - ✅ **C2** · `README.md` · cómo pasar las variables `MODERAR_*` a PHP-FPM, que ignora las del sistema (probado con nginx y FPM 8.3).

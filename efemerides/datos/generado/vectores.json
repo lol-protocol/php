@@ -5407,7 +5407,33 @@
       "separacion": 56.938935613,
       "diferencia": 3.061064387
      }
-    ]
+    ],
+    "eclipses": {
+     "sol": {
+      "anterior": null,
+      "siguiente": {
+       "astro": "sol",
+       "clase": "total",
+       "jd": 625407.805016131,
+       "jd_tt": 625408.665132803,
+       "gamma": 0.419735215,
+       "magnitud": null,
+       "margen_horas": 2.599691166
+      }
+     },
+     "luna": {
+      "anterior": null,
+      "siguiente": {
+       "astro": "luna",
+       "clase": "parcial",
+       "jd": 625392.645965947,
+       "jd_tt": 625393.506097436,
+       "gamma": 0.986942335,
+       "magnitud": 0.01838107,
+       "margen_horas": 2.599732667
+      }
+     }
+    }
    },
    {
     "jd": 2817175.5,
@@ -5556,7 +5582,33 @@
       "separacion": 64.316734643,
       "diferencia": 4.316734643
      }
-    ]
+    ],
+    "eclipses": {
+     "sol": {
+      "anterior": {
+       "astro": "sol",
+       "clase": "hibrido",
+       "jd": 2817079.121861919,
+       "jd_tt": 2817079.173268835,
+       "gamma": -0.23194803,
+       "magnitud": null,
+       "margen_horas": 0.200155637
+      },
+      "siguiente": null
+     },
+     "luna": {
+      "anterior": {
+       "astro": "luna",
+       "clase": "penumbral",
+       "jd": 2817094.687861031,
+       "jd_tt": 2817094.739271675,
+       "gamma": -1.220985236,
+       "magnitud": 0.625536087,
+       "margen_horas": 0.200164167
+      },
+      "siguiente": null
+     }
+    }
    },
    {
     "jd": 2378495.2,
@@ -5675,7 +5727,49 @@
       "separacion": 92.346428536,
       "diferencia": 2.346428536
      }
-    ]
+    ],
+    "eclipses": {
+     "sol": {
+      "anterior": {
+       "astro": "sol",
+       "clase": "total",
+       "jd": 2378432.223578938,
+       "jd_tt": 2378432.223362527,
+       "gamma": 0.127937753,
+       "magnitud": null,
+       "margen_horas": 0.104006878
+      },
+      "siguiente": {
+       "astro": "sol",
+       "clase": "anular",
+       "jd": 2378609.516864965,
+       "jd_tt": 2378609.516647837,
+       "gamma": 0.6123268,
+       "magnitud": null,
+       "margen_horas": 0.103987469
+      }
+     },
+     "luna": {
+      "anterior": {
+       "astro": "luna",
+       "clase": "penumbral",
+       "jd": 2378447.068772913,
+       "jd_tt": 2378447.068556441,
+       "gamma": 1.366344635,
+       "magnitud": 0.401011037,
+       "margen_horas": 0.104005251
+      },
+      "siguiente": {
+       "astro": "luna",
+       "clase": "parcial",
+       "jd": 2378595.184984651,
+       "jd_tt": 2378595.184767581,
+       "gamma": 0.72418778,
+       "magnitud": 0.546117051,
+       "margen_horas": 0.103989036
+      }
+     }
+    }
    },
    {
     "jd": 2469807.3,
@@ -5794,7 +5888,49 @@
       "separacion": 117.11404085,
       "diferencia": 2.88595915
      }
-    ]
+    ],
+    "eclipses": {
+     "sol": {
+      "anterior": {
+       "astro": "sol",
+       "clase": "hibrido",
+       "jd": 2469770.730133313,
+       "jd_tt": 2469770.731859376,
+       "gamma": 0.294391079,
+       "magnitud": null,
+       "margen_horas": 0.100248994
+      },
+      "siguiente": {
+       "astro": "sol",
+       "clase": "hibrido",
+       "jd": 2469947.361686414,
+       "jd_tt": 2469947.363420721,
+       "gamma": -0.869096239,
+       "magnitud": null,
+       "margen_horas": 0.100253844
+      }
+     },
+     "luna": {
+      "anterior": {
+       "astro": "luna",
+       "clase": "penumbral",
+       "jd": 2469755.15967393,
+       "jd_tt": 2469755.161399267,
+       "gamma": 1.201631319,
+       "magnitud": 0.671492465,
+       "margen_horas": 0.100248569
+      },
+      "siguiente": {
+       "astro": "luna",
+       "clase": "total",
+       "jd": 2469933.437885514,
+       "jd_tt": 2469933.43961917,
+       "gamma": -0.415721239,
+       "magnitud": 1.080542179,
+       "margen_horas": 0.10025346
+      }
+     }
+    }
    },
    {
     "jd": 2451545,
@@ -5940,7 +6076,49 @@
       "separacion": 85.439397754,
       "diferencia": 4.560602246
      }
-    ]
+    ],
+    "eclipses": {
+     "sol": {
+      "anterior": {
+       "astro": "sol",
+       "clase": "total",
+       "jd": 2451401.960412227,
+       "jd_tt": 2451401.96137553,
+       "gamma": 0.505754892,
+       "magnitud": null,
+       "margen_horas": 0.100000015
+      },
+      "siguiente": {
+       "astro": "sol",
+       "clase": "parcial",
+       "jd": 2451580.034260592,
+       "jd_tt": 2451580.03523039,
+       "gamma": -1.223228843,
+       "magnitud": 0.579629166,
+       "margen_horas": 0.100000001
+      }
+     },
+     "luna": {
+      "anterior": {
+       "astro": "luna",
+       "clase": "parcial",
+       "jd": 2451387.981604573,
+       "jd_tt": 2451387.982567366,
+       "gamma": 0.786443688,
+       "magnitud": 0.395877575,
+       "margen_horas": 0.100000018
+      },
+      "siguiente": {
+       "astro": "luna",
+       "clase": "total",
+       "jd": 2451564.696985913,
+       "jd_tt": 2451564.69795515,
+       "gamma": -0.296113596,
+       "magnitud": 1.323964983,
+       "margen_horas": 0.1
+      }
+     }
+    }
    },
    {
     "jd": 2446823,
@@ -6095,7 +6273,49 @@
       "separacion": 87.404505972,
       "diferencia": 2.595494028
      }
-    ]
+    ],
+    "eclipses": {
+     "sol": {
+      "anterior": {
+       "astro": "sol",
+       "clase": "hibrido",
+       "jd": 2446707.295387017,
+       "jd_tt": 2446707.296185434,
+       "gamma": 0.994211898,
+       "magnitud": null,
+       "margen_horas": 0.100017543
+      },
+      "siguiente": {
+       "astro": "sol",
+       "clase": "hibrido",
+       "jd": 2446884.033654982,
+       "jd_tt": 2446884.034459385,
+       "gamma": -0.305718024,
+       "magnitud": null,
+       "margen_horas": 0.100016284
+      }
+     },
+     "luna": {
+      "anterior": {
+       "astro": "luna",
+       "clase": "total",
+       "jd": 2446721.303969403,
+       "jd_tt": 2446721.304768293,
+       "gamma": 0.318211245,
+       "magnitud": 1.245696667,
+       "margen_horas": 0.100017441
+      },
+      "siguiente": {
+       "astro": "luna",
+       "clase": "penumbral",
+       "jd": 2446899.596101939,
+       "jd_tt": 2446899.596906869,
+       "gamma": -1.14272354,
+       "magnitud": 0.765521601,
+       "margen_horas": 0.100016176
+      }
+     }
+    }
    },
    {
     "jd": 2110701,
@@ -6250,7 +6470,49 @@
       "separacion": 89.472139456,
       "diferencia": 0.527860544
      }
-    ]
+    ],
+    "eclipses": {
+     "sol": {
+      "anterior": {
+       "astro": "sol",
+       "clase": "anular",
+       "jd": 2110678.728427597,
+       "jd_tt": 2110678.74920989,
+       "gamma": 0.817008944,
+       "magnitud": null,
+       "margen_horas": 0.187093875
+      },
+      "siguiente": {
+       "astro": "sol",
+       "clase": "parcial",
+       "jd": 2110826.032524795,
+       "jd_tt": 2110826.053284592,
+       "gamma": 1.190827291,
+       "magnitud": 0.64783521,
+       "margen_horas": 0.187018616
+      }
+     },
+     "luna": {
+      "anterior": {
+       "astro": "luna",
+       "clase": "parcial",
+       "jd": 2110663.163737831,
+       "jd_tt": 2110663.184522502,
+       "gamma": 0.639354238,
+       "magnitud": 0.679877314,
+       "margen_horas": 0.187101828
+      },
+      "siguiente": {
+       "astro": "luna",
+       "clase": "total",
+       "jd": 2110841.466904974,
+       "jd_tt": 2110841.487662414,
+       "gamma": 0.225185612,
+       "magnitud": 1.416917452,
+       "margen_horas": 0.187010733
+      }
+     }
+    }
    },
    {
     "jd": 1705061,
@@ -6432,7 +6694,49 @@
       "separacion": 118.38554169,
       "diferencia": 1.61445831
      }
-    ]
+    ],
+    "eclipses": {
+     "sol": {
+      "anterior": {
+       "astro": "sol",
+       "clase": "anular",
+       "jd": 1704957.703801403,
+       "jd_tt": 1704957.83226107,
+       "gamma": -0.814654798,
+       "magnitud": null,
+       "margen_horas": 0.517811839
+      },
+      "siguiente": {
+       "astro": "sol",
+       "clase": "parcial",
+       "jd": 1705105.730730648,
+       "jd_tt": 1705105.859134362,
+       "gamma": -1.445134481,
+       "magnitud": 0.167446194,
+       "margen_horas": 0.517646176
+      }
+     },
+     "luna": {
+      "anterior": {
+       "astro": "luna",
+       "clase": "parcial",
+       "jd": 1704942.952704548,
+       "jd_tt": 1704943.081169792,
+       "gamma": -0.637337737,
+       "magnitud": 0.702460721,
+       "margen_horas": 0.51782835
+      },
+      "siguiente": {
+       "astro": "luna",
+       "clase": "total",
+       "jd": 1705119.912913388,
+       "jd_tt": 1705120.041311742,
+       "gamma": 0.241344869,
+       "magnitud": 1.386275058,
+       "margen_horas": 0.517630305
+      }
+     }
+    }
    },
    {
     "jd": 2460528,
@@ -6569,7 +6873,49 @@
       "separacion": 57.346162684,
       "diferencia": 2.653837316
      }
-    ]
+    ],
+    "eclipses": {
+     "sol": {
+      "anterior": {
+       "astro": "sol",
+       "clase": "total",
+       "jd": 2460409.261824912,
+       "jd_tt": 2460409.263138832,
+       "gamma": 0.343749986,
+       "magnitud": null,
+       "margen_horas": 0.100058899
+      },
+      "siguiente": {
+       "astro": "sol",
+       "clase": "anular",
+       "jd": 2460586.281162897,
+       "jd_tt": 2460586.282484159,
+       "gamma": -0.351447294,
+       "magnitud": null,
+       "margen_horas": 0.100061274
+      }
+     },
+     "luna": {
+      "anterior": {
+       "astro": "luna",
+       "clase": "penumbral",
+       "jd": 2460394.800371369,
+       "jd_tt": 2460394.801684689,
+       "gamma": 1.064910646,
+       "magnitud": 0.948850907,
+       "margen_horas": 0.100058707
+      },
+      "siguiente": {
+       "astro": "luna",
+       "clase": "parcial",
+       "jd": 2460571.613895919,
+       "jd_tt": 2460571.615216572,
+       "gamma": -0.9827928,
+       "magnitud": 0.078169355,
+       "margen_horas": 0.100061076
+      }
+     }
+    }
    },
    {
     "jd": 2460538,
@@ -6733,7 +7079,49 @@
       "separacion": 57.719133571,
       "diferencia": 2.280866429
      }
-    ]
+    ],
+    "eclipses": {
+     "sol": {
+      "anterior": {
+       "astro": "sol",
+       "clase": "total",
+       "jd": 2460409.261824912,
+       "jd_tt": 2460409.263138832,
+       "gamma": 0.343749986,
+       "magnitud": null,
+       "margen_horas": 0.100058899
+      },
+      "siguiente": {
+       "astro": "sol",
+       "clase": "anular",
+       "jd": 2460586.281162897,
+       "jd_tt": 2460586.282484159,
+       "gamma": -0.351447294,
+       "magnitud": null,
+       "margen_horas": 0.100061274
+      }
+     },
+     "luna": {
+      "anterior": {
+       "astro": "luna",
+       "clase": "penumbral",
+       "jd": 2460394.800371369,
+       "jd_tt": 2460394.801684689,
+       "gamma": 1.064910646,
+       "magnitud": 0.948850907,
+       "margen_horas": 0.100058707
+      },
+      "siguiente": {
+       "astro": "luna",
+       "clase": "parcial",
+       "jd": 2460571.613895919,
+       "jd_tt": 2460571.615216572,
+       "gamma": -0.9827928,
+       "magnitud": 0.078169355,
+       "margen_horas": 0.100061076
+      }
+     }
+    }
    }
   ],
   "estaciones": [

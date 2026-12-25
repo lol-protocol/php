@@ -22,11 +22,11 @@ trait ConLimites
     protected function sinCupoPorHora(string $clave, string $variable, int $porDefecto, string $mensaje, string $titulo = 'Demasiadas solicitudes'): ?string
     {
         $limitador = RateLimiter::getInstance();
-        if ($limitador->isAllowed("{$clave}:" . $limitador->getClientIp(), Config::getInt($variable, $porDefecto), RateLimiter::VENTANA_MAXIMA)) {
+        if ($limitador->permite("{$clave}:" . $limitador->ipDelCliente(), Config::getInt($variable, $porDefecto), RateLimiter::VENTANA_MAXIMA)) {
             return null;
         }
 
-        return $this->demasiados($mensaje, $limitador->retryAfter(), $titulo);
+        return $this->demasiados($mensaje, $limitador->esperaEnSegundos(), $titulo);
     }
 
     /**

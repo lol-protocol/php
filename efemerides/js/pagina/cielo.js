@@ -1,4 +1,4 @@
-/* Redacta lo que rodea a la fecha: las lunas nuevas y llenas cercanas, los solsticios y equinoccios del año y los ángulos. */
+/* Redacta lo que rodea a la fecha: las lunas nuevas y llenas cercanas, los eclipses, los solsticios y equinoccios del año y los ángulos. */
 (function (raiz, fabrica) {
   if (typeof module === 'object' && module.exports) {
     module.exports = fabrica(require('../efemerides.js'), require('./textos.js'), require('./formato.js'));
@@ -33,6 +33,21 @@
       .map(function (c) { return c[0] + ': ' + cuando(c[1], calendario, zona) + '.'; });
   }
 
+  function textosDeEclipses(jd, calendario, zona) {
+    var eclipses = E.eclipsesCercanos(jd);
+    var candidatos = [
+      ['anterior', eclipses.sol.anterior], ['anterior', eclipses.luna.anterior],
+      ['siguiente', eclipses.sol.siguiente], ['siguiente', eclipses.luna.siguiente]
+    ];
+    return candidatos
+      .filter(function (c) { return c[1] !== null; })
+      .sort(function (a, b) { return a[1].jd - b[1].jd; })
+      .map(function (c) {
+        var e = c[1];
+        return 'Eclipse de ' + TEXTOS.ASTROS[e.astro] + ' ' + c[0] + ', ' + TEXTOS.ECLIPSES[e.astro][e.clase] + ': ' + cuando(e, calendario, zona) + '.';
+      });
+  }
+
   function textosDeEstaciones(anio, calendario, zona) {
     return E.estacionesDelAnio(anio, calendario, zona).map(function (s) {
       return TEXTOS.ESTACIONES[s.id] + ': ' + cuando(s, calendario, zona) + '.';
@@ -45,11 +60,12 @@
     });
   }
 
-  /** Las tres listas, ya redactadas, de un resultado de posicionesDeUnaFecha(). */
+  /** Las listas, ya redactadas, de un resultado de posicionesDeUnaFecha(). */
   function cieloDe(resultado, zona) {
     var fecha = resultado.fecha_calculada;
     return {
       lunas: textosDeLunas(resultado.jd, fecha.calendario, zona),
+      eclipses: textosDeEclipses(resultado.jd, fecha.calendario, zona),
       tituloDeEstaciones: 'Solsticios y equinoccios del ' + F.anioTexto(fecha.anio) + ' (' + fecha.calendario + ')',
       estaciones: textosDeEstaciones(fecha.anio, fecha.calendario, zona),
       angulos: textosDeAngulos(resultado.jd),
