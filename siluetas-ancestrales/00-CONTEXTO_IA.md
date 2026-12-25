@@ -5,6 +5,7 @@ Carpeta del monorepo `lol-protocol/php`. Las reglas del repo están en `../CLAUD
 ## Stack
 - JavaScript puro en módulos ES, Node 22 o más, **sin dependencias** de npm. Salida: SVG (texto).
 - Páginas estáticas `galeria.html` y `prendas.html`, que cargan `dist/siluetas-ancestrales.js` (`window.SiluetasAncestrales`).
+- Los scripts de la galería están en `galeria/`: clásicos y no módulos ES, porque un `import` no funciona al abrir la página desde el disco.
 - Chromium solo para `bin/exportar.js` (PNG y PDF). Python 3 solo para el manifiesto, con el script común del repo.
 
 ## Arquitectura

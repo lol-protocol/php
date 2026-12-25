@@ -7,8 +7,9 @@ set -euo pipefail
 
 _aqui="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 _raiz="$(cd "$_aqui/.." && pwd)"
-# Lo único que necesitan las páginas: ellas mismas y el paquete que cargan.
-_publicar=(galeria.html prendas.html dist/siluetas-ancestrales.js)
+# Lo único que necesitan las páginas: ellas mismas y los scripts que cargan. El cd hace que el comodín se expanda aquí.
+cd "$_raiz"
+_publicar=(galeria.html prendas.html dist/siluetas-ancestrales.js galeria/*.js)
 _aplicar=0
 
 _error() { echo "ERROR: $*" >&2; exit 1; }
