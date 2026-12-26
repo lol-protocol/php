@@ -139,7 +139,8 @@ class ParticleEmitterToggle extends AnimationToggle {
         this._stopEmitting();
         if (!this.isAnimating) return;
         this.emitterIntervalId = setInterval(() => {
-            if (this.isAnimating) this.emitFn();
+            // Oculta, la página no avanza sus animaciones: lo emitido se amontonaría sin borrarse.
+            if (this.isAnimating && !document.hidden) this.emitFn();
         }, this.emitInterval);
     }
 }
@@ -315,14 +316,19 @@ class PhysicsObject {
         }
         if (this.x < this.radius || this.x + this.radius > this.bounds.width) {
             this.vx *= -1;
-            this.x = Math.max(this.radius, Math.min(this.bounds.width - this.radius, this.x));
+            this.x = this._clamp(this.x, this.bounds.width);
         }
+    }
+
+    // La posición más cercana a `value` en la que el objeto entero cabe en un lado de largo `size`.
+    _clamp(value, size) {
+        return Math.max(this.radius, Math.min(size - this.radius, value));
     }
 
     // Vuelve a meter el objeto en sus bordes y lo dibuja: en pausa no hay cuadros que lo hagan al cambiar el tamaño.
     keepInside() {
-        this.x = Math.max(this.radius, Math.min(this.bounds.width - this.radius, this.x));
-        this.y = Math.max(this.radius, Math.min(this.bounds.height - this.radius, this.y));
+        this.x = this._clamp(this.x, this.bounds.width);
+        this.y = this._clamp(this.y, this.bounds.height);
         this.render();
     }
 
@@ -513,55 +519,30 @@ const SVGPatterns = {
             console.error('SVG container is null');
             return [];
         }
-        const svg = container;
         const points = [];
+        const link = (from, to) => container.appendChild(createSVGElement('line', {
+            x1: from.x, y1: from.y, x2: to.x, y2: to.y, class: 'web-line'
+        }));
 
         for (let layer = 1; layer <= layers; layer++) {
             const radius = (layer / layers) * 100;
             const layerPoints = [];
 
-            const ring = Patterns.createRadial(pointsPerLayer, radius);
-            for (let i = 0; i < pointsPerLayer; i++) {
-                const { angle } = ring[i];
-                const x = centerX + ring[i].x;
-                const y = centerY + ring[i].y;
-                layerPoints.push({ x, y, angle, radius });
+            Patterns.createRadial(pointsPerLayer, radius).forEach(({ angle, x, y }, i) => {
+                const point = { x: centerX + x, y: centerY + y, angle, radius };
+                layerPoints.push(point);
 
-                if (i > 0) {
-                    const prev = layerPoints[i - 1];
-                    const line = createSVGElement('line', {
-                        x1: prev.x, y1: prev.y, x2: x, y2: y,
-                        class: 'web-line'
-                    });
-                    svg.appendChild(line);
-                }
-
-                if (i === pointsPerLayer - 1 && pointsPerLayer > 2) {
-                    // Cierra el anillo: del último punto al primero.
-                    const first = layerPoints[0];
-                    svg.appendChild(createSVGElement('line', {
-                        x1: x, y1: y, x2: first.x, y2: first.y,
-                        class: 'web-line'
-                    }));
-                }
-
+                if (i > 0) link(layerPoints[i - 1], point);
+                // Cierra el anillo: del último punto al primero.
+                if (i === pointsPerLayer - 1 && pointsPerLayer > 2) link(point, layerPoints[0]);
+                // El radio: desde el mismo ángulo del anillo anterior.
                 if (layer > 1) {
-                    const prevRadius = ((layer - 1) / layers) * 100;
-                    const radialX = centerX + Math.cos(angle) * prevRadius;
-                    const radialY = centerY + Math.sin(angle) * prevRadius;
-                    const radial = createSVGElement('line', {
-                        x1: radialX, y1: radialY, x2: x, y2: y,
-                        class: 'web-line'
-                    });
-                    svg.appendChild(radial);
+                    const inner = Effects.polarToCartesian(((layer - 1) / layers) * 100, angle);
+                    link({ x: centerX + inner.x, y: centerY + inner.y }, point);
                 }
 
-                const node = createSVGElement('circle', {
-                    cx: x, cy: y, r: 4,
-                    class: 'web-node'
-                });
-                svg.appendChild(node);
-            }
+                container.appendChild(createSVGElement('circle', { cx: point.x, cy: point.y, r: 4, class: 'web-node' }));
+            });
             points.push(...layerPoints);
         }
         return points;

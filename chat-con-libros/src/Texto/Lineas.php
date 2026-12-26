@@ -31,6 +31,15 @@ final class Lineas
         return preg_replace('/^[\p{Z}\p{Cc}]+|[\p{Z}\p{Cc}]+$/Du', '', $texto) ?? trim($texto);
     }
 
+    /**
+     * Si un texto es solo un adorno que separa escenas («* * *», «# # #», «———», «◆»): no es un título ni algo que citar.
+     * Java: Lineas.esAdorno.
+     */
+    public static function esAdorno(string $texto): bool
+    {
+        return preg_match('/^[\p{Z}\t\x{2060}*＊#=＝_~•·⁂※❦❧✻✽◆◇■□●○★☆×\-–—―─━]+$/Du', $texto) === 1;
+    }
+
     private static function esAsciiVisible(string $byte): bool
     {
         return $byte > ' ' && $byte < "\x7F";

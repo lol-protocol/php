@@ -40,7 +40,7 @@ final class CacheDeTerminos
 
     /** Lo que decide cómo se lleva un texto a términos y cómo se arma el índice: si cambia, la copia ya no vale (el texto ya partido va aparte en la clave). */
     public const FUENTES = [
-        'src/Texto/Idioma.php', 'src/Texto/Plegado.php', 'src/Texto/Raiz.php', 'src/Texto/Cjk.php', 'src/Texto/Lineas.php',
+        'src/Texto/Idioma.php', 'src/Texto/PalabrasDeIdioma.php', 'src/Texto/Plegado.php', 'src/Texto/Raiz.php', 'src/Texto/Cjk.php', 'src/Texto/Lineas.php',
         'src/Texto/Normalizador.php', 'src/Busqueda/PreparadorDeTerminos.php', 'src/Busqueda/Indice.php', 'src/Busqueda/IndiceCompacto.php',
         'datos/estaticos/plegado.tsv',
     ];

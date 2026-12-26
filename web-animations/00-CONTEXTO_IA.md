@@ -63,6 +63,6 @@ servidor, sin build de producción: lo que está en `src/` es exactamente lo que
 
 ## CI
 `.github/workflows/pruebas-web-animations.yml`: `ubuntu-24.04`, Node 22 (el mínimo de `package.json`), instala Chromium con
-`npx playwright install --with-deps` y corre `npm test`. Solo corre si cambia esta carpeta o ese
+la acción `.github/actions/instalar-chromium` y corre `npm test`. Solo corre si cambia esta carpeta o ese
 workflow. Los PR van en borrador y los fusiona la sesión que los abrió cuando terminan todos
 los checks en verde y sin conflictos, sin preguntar (regla de la persona, en el `CLAUDE.md` raíz).

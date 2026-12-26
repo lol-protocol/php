@@ -39,7 +39,7 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 - `composer audit` **no** está en la CI a propósito. No se borra código sin uso: se marca `@deprecated`.
 
 ## Configuración (variables de entorno)
-- Obligatorias fuera de desarrollo: `DB_NAME`, `DB_USER`, `DB_PASSWORD`. También `DATABASE_URL`, `DB_HOST`, `DB_PORT`.
+- Obligatorias fuera de desarrollo: `DB_NAME`, `DB_USER`, `DB_PASSWORD`. También `DATABASE_URL`, `DB_HOST`, `DB_PORT`, `DB_SSLMODE`.
 - `APP_TIMEZONE` (zona del negocio), `RESPALDOS_CARPETA`, `TASAS_FUENTE`/`TASAS_URL`. **No** definir `APP_ENV` en
 	producción; con `APP_ENV=dev` valen los datos por defecto de desarrollo.
 

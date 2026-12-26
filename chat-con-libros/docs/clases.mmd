@@ -102,6 +102,10 @@ classDiagram
         +leer(html) list
         +esCapitulo(texto) bool
     }
+    class PalabrasDeIdioma {
+        +formas(texto) list
+        +raiz(palabra) string
+    }
     class RespuestasDeReglas {
         +intencion(pregunta, idioma) string?
         +responder(idioma, clave) string
@@ -215,6 +219,7 @@ classDiagram
     Reordenador --> Indice : cobertura y proximidad
     Epub ..> XhtmlAPasajes : lee cada capítulo
     XhtmlAPasajes ..> BloquesDeXhtml : encabezados y párrafos
+    Idioma --> PalabrasDeIdioma : palabras y raíces
     Gutenberg ..> CapitulosDeGutenberg : parte el cuerpo
     CacheDeTerminos --> CarpetaDeCopias : guarda con cuidado
     Api ..> ListaDeLibros : la lista de la página

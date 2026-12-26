@@ -23,7 +23,7 @@ web-animations/
 │                                      más allá de 2 getters)
 ├── src/
 │   ├── animations/
-│   │   ├── index.html                 Galería (marcado nada más: ~80 líneas)
+│   │   ├── index.html                 Galería (marcado nada más)
 │   │   ├── gallery.css                Estilos exclusivos de la galería
 │   │   ├── gallery-modal.css          Estilos del modal de detalles
 │   │   ├── clipboard.js               Copiar al portapapeles (con respaldo para páginas no seguras)
