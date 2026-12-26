@@ -77,13 +77,15 @@ De ahí salen tres certezas que guían todo lo demás:
 
 Están identificados y hay que resolverlos antes de abrir la plataforma al público:
 
-1. **`url-routing` todavía no pasa ningún texto por el filtro.** Hoy no hace
-   falta, porque no tiene formularios: sus datos entran por semillas e
-   importaciones, y las descripciones y actas esperan a que el propietario las lea. Pero el día que se pueda escribir (descripciones, notas,
-   biografías, pies de foto, nombres de colecciones), **todo** texto libre tiene
-   que pasar por `ChatLineReviewer` antes de publicarse, y lo que quede en
-   `review` no se muestra hasta que alguien lo apruebe. Lo importado (GEDCOM,
-   registros) debería pasar por el mismo filtro.
+1. **En `url-routing` solo pasa por el filtro lo que se escribe en el sitio.** Son los
+   pedidos de retiro y el nombre y la descripción de una colección, que solo cambia el
+   propietario: un nombre marcado no se guarda hasta que confirma que lo leyó, y una
+   descripción no se muestra hasta que la publica (#1801). **Falta lo importado**: entra
+   por semillas e importaciones sin pasar por el filtro. Un visitante no ve sus actas ni sus
+   descripciones hasta que el propietario las lee, pero los nombres de colecciones,
+   organizaciones y lugares se ven sin revisión. Si algún día escribe alguien más
+   (notas, biografías, pies de foto), **todo** texto libre tiene que pasar por
+   `ChatLineReviewer`, y lo que quede en `review` no se muestra hasta que alguien lo apruebe.
 2. **`phone-directory` guarda nombre, dirección y teléfono de guías de hasta
    1975.** Muchas de esas personas viven. Resuelto en la librería: la base y el
    enlazador solo devuelven entradas de guías de hace más de 92 años (quien
