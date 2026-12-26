@@ -15,7 +15,7 @@ foreach ([
     'base/json', 'base/consola', 'base/texto', 'base/fechas', 'base/idiomas',
     'fuentes/dominios', 'fuentes/urls', 'fuentes/descarga',
     'revisiones/filas', 'revisiones/registro', 'revisiones/validacion',
-    'revisiones/extractos', 'revisiones/etiquetas', 'revisiones/automatica', 'revisiones/etiquetador-externo', 'revisiones/segundo',
+    'revisiones/extractos', 'revisiones/etiquetas', 'revisiones/automatica', 'revisiones/etiquetador-externo', 'revisiones/segundo', 'revisiones/segundo-archivo',
     'paleta/categorias', 'paleta/css', 'paleta/colorimetria', 'paleta/comparacion', 'paleta/validacion', 'frases/palabras', 'frases/ejemplos',
     'render/frases', 'render/hoja', 'render/piezas', 'render/juego', 'render/canales', 'render/generar', 'render/archivos',
     'prototipo/plantilla', 'prototipo/pagina',
