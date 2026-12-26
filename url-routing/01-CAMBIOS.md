@@ -459,3 +459,9 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 - 🧭 `01-CAMBIOS.md` (más de 400 líneas) abre ahora con un índice por tema, con un enlace a cada sección.
 - 🔢 Los números de «ronda» estaban repetidos porque varias sesiones numeraron a la vez: la 11, la 16, la 17 y la 21. Se deja el primero de cada uno y el repetido lleva una letra (`11b`, `16b`, `17b`, `21b`). Una sección que decía «ronda 17» entre la 11 y la 13 era un 12 mal escrito, y ahora dice 12. Ningún otro documento cita esos números.
 - 🔍 Revisión de los documentos largos: ningún documento cita una clase, método o constante que ya no exista, y los comandos, rutas y migraciones que citan existen.
+
+## 🔍 Revisión de errores y repeticiones (ronda 27)
+
+- 🐞 Se buscaron errores y descuidos otra vez, ahora también en las pruebas y en los scripts de `deploy/` (ShellCheck 0.11 a nivel `style`): ningún error. No hay bloques repetidos de 6 líneas en `src/`, `tests/`, `bin/` ni `public/`, ni pruebas sin aserciones (las que «no deben lanzar» usan `addToAssertionCount`).
+- 🧹 `deploy/desplegar-vps.sh`: `[ ... ] && A || B` (el aviso SC2015: B correría también si A fallara) pasa a un `if`/`else`. El comportamiento es el mismo.
+- ➖ Quedan dos avisos informativos de ShellCheck que no se tocan: SC1091 (no sigue el `source` de `ayudas-despliegue.sh` sin `-x`) y SC2016 (el `php -r '...'` de `smoke-test.sh` lleva comillas simples a propósito).
