@@ -151,3 +151,21 @@ $pruebas['un ejemplos.json mal formado se rechaza con su ruta, sin avisos de PHP
         }
     }
 };
+
+$pruebas['un idiomas.json mal formado se rechaza con su ruta, sin avisos de PHP, en los scripts que lo leen'] = function (): void {
+    $cambios = [
+        'idiomas que no es una lista' => static function (array &$d): void { $d['idiomas'] = 'x'; },
+        'un idioma sin codigo' => static function (array &$d): void { unset($d['idiomas'][0]['codigo']); },
+        'un codigo que es una lista' => static function (array &$d): void { $d['idiomas'][0]['codigo'] = ['spa']; },
+        'un codigo2 que no es texto' => static function (array &$d): void { $d['idiomas'][0]['codigo2'] = 5; },
+    ];
+    foreach ($cambios as $cambio) {
+        $dir = proyecto();
+        $datos = leerJson($dir . '/datos/estaticos/idiomas.json');
+        $cambio($datos);
+        escribirJson($dir . '/datos/estaticos/idiomas.json', $datos);
+        foreach ([['render.php', ['--comprobar']], ['comprobar-citas.php', []], ['comprobar-revisiones.php', []]] as [$script, $argumentos]) {
+            rechaza(correr($dir . '/bin/' . $script, $argumentos), 'datos/estaticos/idiomas.json:');
+        }
+    }
+};
