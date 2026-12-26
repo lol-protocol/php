@@ -47,3 +47,10 @@ comprobar('los dos leen datos/estaticos/plegado.tsv y datos/estaticos/idiomas/',
 preg_match('/double UMBRAL = ([0-9.]+);/', (string) file_get_contents("$raiz/java/src/chatlibros/Conversador.java"), $umbralJava);
 preg_match('/int MAX_CITAS = (\d+);/', (string) file_get_contents("$raiz/java/src/chatlibros/Conversador.java"), $citasJava);
 comprobar('el umbral y el máximo de citas de PHP y de Java son los mismos', (float) ($umbralJava[1] ?? -1) === Conversador::UMBRAL && (int) ($citasJava[1] ?? -1) === Conversador::MAX_CITAS);
+
+$numeros = array_map(static fn (string $seccion): string => substr(basename($seccion), 0, 2), glob("$raiz/pruebas/secciones/*.php") ?: []);
+comprobar('cada sección de pruebas tiene su propio número', $numeros === array_values(array_unique($numeros)), implode(' ', array_diff_assoc($numeros, array_unique($numeros))));
+
+// Si una clase que decide el texto de un PDF no está en Pdf::FUENTES, al cambiarla se seguirían usando las copias viejas.
+$fuentesDePdf = array_map(basename(...), (new \ReflectionClassConstant(\ChatLibros\Libros\Pdf::class, 'FUENTES'))->getValue());
+comprobar('las copias de un PDF dejan de valer si cambian las líneas o las etiquetas', array_diff(['Lineas.php', 'EtiquetasDeLibro.php', 'Pdf.php'], $fuentesDePdf) === []);

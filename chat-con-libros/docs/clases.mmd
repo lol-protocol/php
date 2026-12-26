@@ -1,4 +1,4 @@
-%% Modelo de clases (PHP). Java tiene Plegado, Idioma, Normalizador, Sinonimos, Libro, Pasaje, Indice y Conversador (sin EPUB, colecciones ni modo largo).
+%% Modelo de clases (PHP). Java tiene Plegado, Idioma, Normalizador, Sinonimos, Libro, Pasaje, Indice y Conversador y las del libro largo (sin EPUB, Word, PDF, colecciones ni paráfrasis).
 classDiagram
     class Libro {
         +string titulo
@@ -125,10 +125,28 @@ classDiagram
         +librosDe(carpeta) list~string~
         +junto(ruta, nombre) string
     }
-    class ZipDeEpub {
+    class ZipDeLibro {
         +MAX_ENTRADA
         +entrada(nombre) string?
         +resolver(carpeta, href) string?
+    }
+    class Docx {
+        +desdeArchivo(ruta) Libro
+    }
+    class EstilosDeDocx {
+        +clase(parrafo) string
+    }
+    class Pdf {
+        +desdeArchivo(ruta) Libro
+    }
+    class PaginasDePdf {
+        +leer(archivo) PaginasDePdf
+    }
+    class ParrafosDePdf {
+        +armar(paginas) list
+    }
+    class DocumentoATexto {
+        +armar(parrafos, titulo, autor, nombre) string
     }
     class TablaDeContenido {
         +leer(zip, opf, manifiesto) array
@@ -224,6 +242,15 @@ classDiagram
     Libro "1" *-- "many" Pasaje
     Libro ..> Epub : si es .epub
     Libro ..> TextoPlano : si es texto
+    Libro ..> Docx : si es .docx
+    Libro ..> Pdf : si es .pdf
+    Docx ..> ZipDeLibro : lee el zip con topes
+    Docx ..> EstilosDeDocx : qué es un capítulo
+    Docx ..> DocumentoATexto : como un .txt
+    Pdf ..> PaginasDePdf : lo que saca pdftotext
+    Pdf ..> ParrafosDePdf : de renglones a párrafos
+    Pdf ..> DocumentoATexto : como un .txt
+    Pdf ..> CarpetaDeCopias : no convertirlo dos veces
     TextoPlano ..> EtiquetasDeLibro : título, autor, capítulos
     Reordenador --> Indice : cobertura y proximidad
     Epub ..> XhtmlAPasajes : lee cada capítulo
@@ -232,7 +259,7 @@ classDiagram
     Gutenberg ..> CapitulosDeGutenberg : parte el cuerpo
     CacheDeTerminos --> CarpetaDeCopias : guarda con cuidado
     Api ..> ListaDeLibros : la lista de la página
-    Epub ..> ZipDeEpub : lee el zip con topes
+    Epub ..> ZipDeLibro : lee el zip con topes
     Epub ..> TablaDeContenido : títulos de capítulo
     Biblioteca ..> CarpetaDeLibros : qué libros hay
     Idioma ..> Raiz : raíz de las palabras

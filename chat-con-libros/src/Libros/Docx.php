@@ -8,7 +8,7 @@ namespace ChatLibros\Libros;
  * empiezan por «Capítulo N»; cada párrafo es un pasaje. El título y el autor son los que diga el texto («Título: …»); si no, el
  * párrafo con estilo «Título» y las propiedades del documento.
  *
- * Un .docx es un zip de otra persona: se abre con los mismos cuidados que un EPUB (ver ZipDeEpub). Solo PHP, y necesita zip y dom.
+ * Un .docx es un zip de otra persona: se abre con los mismos cuidados que un EPUB (ver ZipDeLibro). Solo PHP, y necesita zip y dom.
  * Lo que no lee: imágenes, notas al pie, encabezados y pies de página, comentarios, lo borrado con control de cambios ni el índice.
  */
 final class Docx
@@ -16,26 +16,26 @@ final class Docx
     /** Elementos cuyo texto no es del libro: lo borrado o movido con control de cambios, y la copia de un cuadro de texto para Word viejos. */
     private const OMITIR = ['del', 'moveFrom', 'Fallback'];
 
-    private function __construct(private readonly ZipDeEpub $zip)
+    private function __construct(private readonly ZipDeLibro $zip)
     {
     }
 
     /** @throws \RuntimeException si no se puede leer (no es un .docx, tiene contraseña, es enorme…) */
     public static function desdeArchivo(string $ruta): Libro
     {
-        return ZipDeEpub::leerArchivo($ruta, 'Word', static fn (ZipDeEpub $zip): Libro => (new self($zip))->leer(basename($ruta)));
+        return ZipDeLibro::leerArchivo($ruta, 'Word', static fn (ZipDeLibro $zip): Libro => (new self($zip))->leer(basename($ruta)));
     }
 
     private function leer(string $nombreDeArchivo): Libro
     {
         $relaciones = $this->zip->xpathDe('_rels/.rels');
         $principal = $relaciones?->evaluate("string(//*[local-name()='Relationship'][contains(@Type, '/relationships/officeDocument')]/@Target)");
-        $rutaDelTexto = ZipDeEpub::resolver('', is_string($principal) && $principal !== '' ? $principal : 'word/document.xml') ?? '';
+        $rutaDelTexto = ZipDeLibro::resolver('', is_string($principal) && $principal !== '' ? $principal : 'word/document.xml') ?? '';
         $cuerpo = ($this->zip->xpathDe($rutaDelTexto)?->query("/*[local-name()='document']/*[local-name()='body']") ?: null)?->item(0);
         if (!$cuerpo instanceof \DOMElement) {
             throw new \RuntimeException("No encontré el texto dentro del Word (¿es un .docx válido?): $nombreDeArchivo");
         }
-        $estilos = new EstilosDeDocx($this->zip->xpathDe(ZipDeEpub::carpetaDe($rutaDelTexto) . '/styles.xml'));
+        $estilos = new EstilosDeDocx($this->zip->xpathDe((string) ZipDeLibro::resolver(ZipDeLibro::carpetaDe($rutaDelTexto), 'styles.xml')));
         $parrafos = [];
         self::recorrer($cuerpo, $estilos, $parrafos);
         return TextoPlano::leer(DocumentoATexto::armar($parrafos, $this->propiedad('title'), $this->propiedad('creator'), $nombreDeArchivo));

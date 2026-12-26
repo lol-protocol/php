@@ -39,8 +39,8 @@ final class ListaDeLibros
         $motivo = $hayGenerador ? null : GeneradorClaude::motivoNoDisponible();
         // Los textos de la página, en cada idioma que aparece (y en español, que es el de respaldo).
         $textos = [Idioma::PREDETERMINADO => Idioma::predeterminado()->textosWeb()];
-        foreach ($libros as $l) {
-            $textos[$l['idioma']] ??= Idioma::cargar($l['idioma'])->textosWeb();
+        foreach ($libros as $entrada) {
+            $textos[$entrada['idioma']] ??= Idioma::cargar($entrada['idioma'])->textosWeb();
         }
         return [
             'libros' => $libros,

@@ -42,17 +42,17 @@ public final class DetectorDeIdioma {
     }
 
     /** Los idiomas que dice la escritura por sí sola; ninguno sin letras, y null en alfabeto latino (ver DetectorDeIdioma.php). */
-    private static List<String> porEscritura(Analisis a) {
-        if (a.letras == 0) {
+    private static List<String> porEscritura(Analisis analisis) {
+        if (analisis.letras == 0) {
             return List.of();
         }
-        if (a.kana * 20 >= a.letras) {
+        if (analisis.kana * 20 >= analisis.letras) {
             return List.of("ja");
         }
-        if (a.han * 5 >= a.letras) {
+        if (analisis.han * 5 >= analisis.letras) {
             return List.of("zh", "ja");
         }
-        return a.cirilico * 5 >= a.letras * 2 ? List.of("ru") : null;
+        return analisis.cirilico * 5 >= analisis.letras * 2 ? List.of("ru") : null;
     }
 
     private record Puntajes(Map<String, Integer> aciertos, int terminos) {
@@ -88,8 +88,8 @@ public final class DetectorDeIdioma {
 
     /** Con un idioma preferido (el del libro), un empate lo gana ese; unos ideogramas solos, si es chino o japonés, también. */
     public static Idioma detectar(String texto, Idioma preferido) {
-        Analisis a = analizar(texto);
-        List<String> codigos = porEscritura(a);
+        Analisis analisis = analizar(texto);
+        List<String> codigos = porEscritura(analisis);
         if (codigos != null) {
             // Un texto de solo ideogramas es igual de chino que de japonés: gana el idioma preferido si es uno de los dos.
             return preferido != null && codigos.contains(preferido.codigo())
@@ -97,19 +97,19 @@ public final class DetectorDeIdioma {
                     : Idioma.cargar(codigos.isEmpty() ? Idioma.GENERICO : codigos.get(0));
         }
 
-        Puntajes p = puntajesLatinos(a.muestra);
+        Puntajes puntajes = puntajesLatinos(analisis.muestra);
         Idioma mejor = null;
         int mejorAciertos = 0;
-        for (Map.Entry<String, Integer> e : p.aciertos.entrySet()) {
+        for (Map.Entry<String, Integer> e : puntajes.aciertos.entrySet()) {
             if (e.getValue() > mejorAciertos) {
                 mejor = Idioma.cargar(e.getKey());
                 mejorAciertos = e.getValue();
             }
         }
-        if (preferido != null && mejorAciertos > 0 && p.aciertos.getOrDefault(preferido.codigo(), -1) == mejorAciertos) {
+        if (preferido != null && mejorAciertos > 0 && puntajes.aciertos.getOrDefault(preferido.codigo(), -1) == mejorAciertos) {
             mejor = preferido;
         }
-        if (mejor == null || p.terminos == 0 || (long) mejorAciertos * 100 < (long) p.terminos * MINIMO_VACIAS_POR_CIEN) {
+        if (mejor == null || puntajes.terminos == 0 || (long) mejorAciertos * 100 < (long) puntajes.terminos * MINIMO_VACIAS_POR_CIEN) {
             return Idioma.generico();
         }
         return mejor;
@@ -126,18 +126,18 @@ public final class DetectorDeIdioma {
      * de equivalencias desde cada uno (ver Idioma.php): vacía si parece estar en el idioma del libro.
      */
     public static List<Idioma> candidatas(String texto, Idioma libro) {
-        Analisis a = analizar(texto);
-        List<String> codigos = porEscritura(a);
+        Analisis analisis = analizar(texto);
+        List<String> codigos = porEscritura(analisis);
         if (codigos != null) {
             return codigos.stream().filter(c -> !c.equals(libro.codigo())).map(Idioma::cargar).toList();
         }
 
-        Puntajes p = puntajesLatinos(a.muestra);
-        int delLibro = p.aciertos.getOrDefault(libro.codigo(), 0);
+        Puntajes puntajes = puntajesLatinos(analisis.muestra);
+        int delLibro = puntajes.aciertos.getOrDefault(libro.codigo(), 0);
         List<Map.Entry<String, Integer>> candidatas = new ArrayList<>();
-        for (Map.Entry<String, Integer> e : p.aciertos.entrySet()) {
+        for (Map.Entry<String, Integer> e : puntajes.aciertos.entrySet()) {
             if (!e.getKey().equals(libro.codigo()) && e.getValue() > 0 && e.getValue() >= delLibro
-                    && (long) e.getValue() * 100 >= (long) p.terminos * MINIMO_VACIAS_POR_CIEN) {
+                    && (long) e.getValue() * 100 >= (long) puntajes.terminos * MINIMO_VACIAS_POR_CIEN) {
                 candidatas.add(e);
             }
         }

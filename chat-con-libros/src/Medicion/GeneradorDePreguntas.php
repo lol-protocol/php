@@ -84,8 +84,8 @@ final class GeneradorDePreguntas
     private function palabrasCorrientes(): array
     {
         $corrientes = [];
-        foreach ($this->capitulosPorPalabra as $palabra => $en) {
-            if ($en >= self::MIN_CAPITULOS_DEL_RUIDO && mb_strlen((string) $palabra) >= self::minimoDeLetras($this->idioma)) {
+        foreach ($this->capitulosPorPalabra as $palabra => $enCuantos) {
+            if ($enCuantos >= self::MIN_CAPITULOS_DEL_RUIDO && mb_strlen((string) $palabra) >= self::minimoDeLetras($this->idioma)) {
                 $corrientes[] = (string) $palabra;
             }
         }
@@ -170,12 +170,12 @@ final class GeneradorDePreguntas
         $mejor = null;
         $minimo = self::minimoDeLetras($this->idioma);
         foreach ($palabras as $palabra => $escrita) {
-            $en = $this->capitulosPorPalabra[(string) $palabra] ?? 0;
-            if ($en < 1 || $en > self::MAX_CAPITULOS_DE_LA_CLAVE || mb_strlen($escrita) < $minimo) {
+            $enCuantos = $this->capitulosPorPalabra[(string) $palabra] ?? 0;
+            if ($enCuantos < 1 || $enCuantos > self::MAX_CAPITULOS_DE_LA_CLAVE || mb_strlen($escrita) < $minimo) {
                 continue;
             }
-            if ($mejor === null || $en < $mejor[1] || ($en === $mejor[1] && mb_strlen($escrita) > mb_strlen($palabras[$mejor[0]]))) {
-                $mejor = [(string) $palabra, $en];
+            if ($mejor === null || $enCuantos < $mejor[1] || ($enCuantos === $mejor[1] && mb_strlen($escrita) > mb_strlen($palabras[$mejor[0]]))) {
+                $mejor = [(string) $palabra, $enCuantos];
             }
         }
         return $mejor[0] ?? null;

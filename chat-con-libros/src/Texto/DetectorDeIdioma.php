@@ -25,8 +25,8 @@ final class DetectorDeIdioma
      */
     public static function detectar(string $texto, ?Idioma $preferido = null): Idioma
     {
-        $a = self::analizar($texto);
-        $codigos = self::porEscritura($a);
+        $analisis = self::analizar($texto);
+        $codigos = self::porEscritura($analisis);
         if ($codigos !== null) {
             // Un texto de solo ideogramas es igual de chino que de japonés: gana el idioma preferido si es uno de los dos.
             return $preferido !== null && in_array($preferido->codigo, $codigos, true)
@@ -34,7 +34,7 @@ final class DetectorDeIdioma
                 : Idioma::cargar($codigos[0] ?? Idioma::GENERICO);
         }
 
-        $puntajes = self::puntajesLatinos($a['muestra']);
+        $puntajes = self::puntajesLatinos($analisis['muestra']);
         $mejor = null;
         $mejorAciertos = 0;
         foreach ($puntajes['aciertos'] as $codigo => $aciertos) {
@@ -69,13 +69,13 @@ final class DetectorDeIdioma
      */
     public static function candidatas(string $texto, Idioma $libro): array
     {
-        $a = self::analizar($texto);
-        $codigos = self::porEscritura($a);
+        $analisis = self::analizar($texto);
+        $codigos = self::porEscritura($analisis);
         if ($codigos !== null) {
             return array_map(Idioma::cargar(...), array_values(array_diff($codigos, [$libro->codigo])));
         }
 
-        $puntajes = self::puntajesLatinos($a['muestra']);
+        $puntajes = self::puntajesLatinos($analisis['muestra']);
         $delLibro = $puntajes['aciertos'][$libro->codigo] ?? 0;
         $candidatas = [];
         foreach ($puntajes['aciertos'] as $codigo => $aciertos) {
@@ -92,16 +92,16 @@ final class DetectorDeIdioma
      * Los idiomas que dice la escritura por sí sola, del más probable al menos; ninguno si el texto no tiene letras, y null si
      * está en alfabeto latino y hay que mirar las palabras.
      *
-     * @param array{letras:int, kana:int, han:int, cirilico:int, muestra:string} $a
+     * @param array{letras:int, kana:int, han:int, cirilico:int, muestra:string} $analisis
      * @return list<string>|null
      */
-    private static function porEscritura(array $a): ?array
+    private static function porEscritura(array $analisis): ?array
     {
         return match (true) {
-            $a['letras'] === 0 => [],
-            $a['kana'] * 20 >= $a['letras'] => ['ja'],
-            $a['han'] * 5 >= $a['letras'] => ['zh', 'ja'],
-            $a['cirilico'] * 5 >= $a['letras'] * 2 => ['ru'],
+            $analisis['letras'] === 0 => [],
+            $analisis['kana'] * 20 >= $analisis['letras'] => ['ja'],
+            $analisis['han'] * 5 >= $analisis['letras'] => ['zh', 'ja'],
+            $analisis['cirilico'] * 5 >= $analisis['letras'] * 2 => ['ru'],
             default => null,
         };
     }

@@ -42,20 +42,20 @@ final class Raiz
 
     public function de(string $palabra): string
     {
-        $p = $palabra;
+        $resto = $palabra;
         foreach ($this->plural as [$sufijo, $desde]) {
-            if (mb_strlen($p) > $desde && str_ends_with($p, $sufijo)) {
-                $p = substr($p, 0, -strlen($sufijo));
+            if (mb_strlen($resto) > $desde && str_ends_with($resto, $sufijo)) {
+                $resto = substr($resto, 0, -strlen($sufijo));
                 break;
             }
         }
         foreach ($this->sufijos as [$sufijo, $por]) {
-            if (str_ends_with($p, $sufijo) && mb_strlen($p) - mb_strlen($sufijo) >= $this->raizMinima) {
-                $raiz = substr($p, 0, -strlen($sufijo)) . $por;
+            if (str_ends_with($resto, $sufijo) && mb_strlen($resto) - mb_strlen($sufijo) >= $this->raizMinima) {
+                $raiz = substr($resto, 0, -strlen($sufijo)) . $por;
                 return $this->dobleConsonante ? self::sinConsonanteDoble($raiz) : $raiz;
             }
         }
-        return $p;
+        return $resto;
     }
 
     /** «stopp» → «stop», pero «ball» y «pass» se quedan como están (ll, ss y zz son normales). */

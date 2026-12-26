@@ -34,34 +34,34 @@ final class TextoPlano
         $vistos = [];
         $enMarca = false; // dentro de una marca de inicio que el título parte en varias líneas
 
-        foreach (Lineas::de($texto) as $linea) {
-            $l = Lineas::recortar($linea);
+        foreach (Lineas::de($texto) as $cruda) {
+            $linea = Lineas::recortar($cruda);
 
             if ($enMarca) {
-                $enMarca = $l !== '' && !str_ends_with($l, '***');
+                $enMarca = $linea !== '' && !str_ends_with($linea, '***');
                 continue;
             }
-            $marca = self::marcaDeGutenberg($l);
+            $marca = self::marcaDeGutenberg($linea);
             if ($marca === 'END') {
                 break; // lo que sigue es la licencia
             }
             if ($marca === 'START') {
                 // Lo de antes es el encabezado: de él solo valen el título, el autor y el idioma, ya leídos.
                 [$pasajes, $capitulo, $parrafo, $vistos] = [[], '', [], []];
-                $enMarca = !str_ends_with($l, '***');
+                $enMarca = !str_ends_with($linea, '***');
                 continue;
             }
 
-            if ($l === '' || Lineas::esAdorno($l)) { // «* * *» o «# # #» separan escenas del mismo capítulo
+            if ($linea === '' || Lineas::esAdorno($linea)) { // «* * *» o «# # #» separan escenas del mismo capítulo
                 self::cerrarParrafo($parrafo, $pasajes, $capitulo);
-            } elseif (($meta = self::metadatoDelEncabezado($l, $datos, $pasajes, $capitulo)) !== null) {
+            } elseif (($meta = self::metadatoDelEncabezado($linea, $datos, $pasajes, $capitulo)) !== null) {
                 [$clave, $valor] = $meta;
                 $datos[$clave] = $valor;
-            } elseif (str_starts_with($l, '#') || EtiquetasDeLibro::abreCapitulo($l, $parrafo !== [])) {
+            } elseif (str_starts_with($linea, '#') || EtiquetasDeLibro::abreCapitulo($linea, $parrafo !== [])) {
                 self::cerrarParrafo($parrafo, $pasajes, $capitulo);
-                $capitulo = Libro::numerarRepetido(Lineas::recortar(ltrim($l, '# ')), $vistos);
+                $capitulo = Libro::numerarRepetido(Lineas::recortar(ltrim($linea, '# ')), $vistos);
             } else {
-                $parrafo[] = $l;
+                $parrafo[] = $linea;
             }
         }
         self::cerrarParrafo($parrafo, $pasajes, $capitulo);

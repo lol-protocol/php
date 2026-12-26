@@ -48,6 +48,18 @@ final class Cjk
     }
 
     /**
+     * De unos términos en chino o japonés, solo los pares: los caracteres sueltos se cuelan en todas partes. Si no hay ningún par, todos.
+     *
+     * @param list<string> $terminos
+     * @return list<string>
+     */
+    public static function preferirPares(array $terminos): array
+    {
+        $pares = array_values(array_filter($terminos, static fn (string $termino): bool => mb_strlen($termino) >= 2));
+        return $pares !== [] ? $pares : $terminos;
+    }
+
+    /**
      * Los caracteres para los que $corta da true cortan el texto; de cada trozo que
      * queda, por cada carácter: el carácter y, si hay otro detrás en el mismo trozo, el par.
      *

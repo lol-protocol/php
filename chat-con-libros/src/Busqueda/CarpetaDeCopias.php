@@ -13,6 +13,12 @@ final class CarpetaDeCopias
     {
     }
 
+    /** La carpeta de copias de un proyecto dentro de la temporal del sistema: una por raíz, para que dos instalaciones no se mezclen. */
+    public static function temporal(string $nombre, string $raiz): string
+    {
+        return sys_get_temp_dir() . "/$nombre-" . hash('crc32b', $raiz);
+    }
+
     /** El contenido de la copia; null si no hay o si la carpeta no es segura. */
     public function leer(string $clave): ?string
     {
