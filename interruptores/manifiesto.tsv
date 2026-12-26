@@ -1,17 +1,21 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 00-CONTEXTO_IA.md	🤖 Contexto para otra IA: `interruptores/`	42	35	Markdown			no	no	🤖	n/a	📄🔣
-00-LEEME.md	🎛️ interruptores · guía rápida	24	18	Markdown			no	no	🎛️🪟🐘👤🌐🎚👀🖥❌🔒📂🧪📚	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido	90	72	Markdown			no	no	🧽✅➖🧪🔍🧹➕🧩🖥️🔎📈🔤🪞♻📚	n/a	📄🔣
+00-LEEME.md	🎛️ interruptores · guía rápida	28	22	Markdown			no	no	🎛️🪟🐘👤🌐🎚👀🖥🧾🚀❌🔒📂🧪📚	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido	96	77	Markdown			no	no	🧽✅➖🧪🔍🧹➕🧩🖥️🔎📈🔤🪞♻📚	n/a	📄🔣
 02-PENDIENTES.md	📌 Pendientes de `interruptores/`	14	11	Markdown			no	no	📌🔴🟡🟢	n/a	📄🔣
 CONTRATO.md	Contrato para quien consume los interruptores	45	32	Markdown			no	no		n/a	📄
 FUNCIONES.md	Listado de funciones por plataforma	951	699	Markdown			no	no		n/a	📄
-README.md	Interruptores	179	133	Markdown			no	no		n/a	📄
+README.md	Interruptores	180	134	Markdown			no	no		n/a	📄
 bin/estado.php	Vuelca el estado efectivo de todos los interruptores en JSON, para que una aplicación en cualquier lenguaje lo lea	49	37	PHP		100	sí	no		sí	💬🧪
 bin/generar.php	Genera FUNCIONES.md desde catalogo.json.	35	22	PHP		90	sí	no		sí	💬🧪📏
 bin/programados.php	Cambios programados de interruptores (las horas son UTC).	89	67	PHP		100	sí	no		sí	💬🧪
 bin/registro.php	Muestra los últimos registros del panel, sin abrirlo.	37	25	PHP		90	sí	no		sí	💬🧪📏
 bin/usuarios.php	Gestiona los usuarios del panel.	99	73	PHP		100	sí	no		sí	💬🧪
 catalogo.json		2393	2393	JSON			no	no		n/a	📄
+despliegue/.env.ejemplo	Copia este archivo como despliegue/.env y completa los valores. NO subas el .env a git.	6	6	Otro			no	no		n/a	📄
+despliegue/.gitattributes	El script y el .env.ejemplo quedan con fin de línea LF aunque Git para Windows convierta a CRLF (si no, bash falla).	3	3	Otro			no	no		n/a	📄
+despliegue/.gitignore		1	1	Otro			no	no		n/a	📄
+despliegue/desplegar-vps.sh	Copia interruptores/ a un VPS Ubuntu.	54	38	Shell	bash	75	sí	no		no	💬
 escenas.json		73	73	JSON			no	no		n/a	📄
 panel/index.php	Panel interno de interruptores. NO se publica: ver interruptores/README.md.	11	4	PHP		90	sí	no		sí	💬🧪📏
 phpstan.neon.dist		7	7	Otro			no	no		n/a	📄
@@ -35,8 +39,9 @@ pruebas/casos/privacidad.php	Privacidad: lo que busca, deduce, infiere o estima 
 pruebas/casos/programados.php	Cambios programados (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	59	50	PHP		100	sí	no		es prueba	💬🧪
 pruebas/casos/registro-de-cambios.php	Registro de cambios (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	40	28	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/registro-jsonl.php	Registro JSON Lines: rotación y lectura desde el final (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	32	23	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/requisitos.php	Sin mbstring no se arranca. `php -n` quita las extensiones compartidas; si aquí mbstring va compilada dentro, carga normal.	9	5	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/usuarios.php	Usuarios (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	61	51	PHP		100	sí	no		es prueba	💬🧪
-pruebas/ejecutar.php	Pruebas de interruptores/. Sin framework: php pruebas/ejecutar.php	77	60	PHP		100	sí	no		es prueba	💬🧪
+pruebas/ejecutar.php	Pruebas de interruptores/. Sin framework: php pruebas/ejecutar.php	78	61	PHP		100	sí	no		es prueba	💬🧪
 pruebas/panel.php	Prueba en vivo del panel: arranca `php -S` sobre panel/ con una carpeta de datos temporal	57	37	PHP		100	sí	no		es prueba	💬🧪
 pruebas/panel/accesos.php	Pruebas del panel, por HTTP: accesos (las carga pruebas/panel.php, que pone el servidor y las variables).	19	11	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/panel/ayudas.php	Lo que comparten las pruebas del panel: comprobar, pedir por HTTP y leer el aviso y el token de la página.	102	70	PHP		100	sí	no		es prueba	💬🧪
@@ -79,7 +84,7 @@ src/Usuarios.php	Usuarios del panel: contraseña hasheada y un rol.	102	55	PHP		
 src/UsuariosAcceso.php	Entrar: comprobar la clave, contar los fallos por origen y bloquear al llegar al máximo.	66	50	PHP		75	sí	no		no	💬
 src/UsuariosAdministracion.php	Altas, cambios y bajas de usuarios (lo que hace `bin/usuarios.php`). Siempre queda al menos un editor.	64	56	PHP		75	sí	no		no	💬
 src/UsuariosValidacion.php	Lo que `Usuarios` exige antes de tocar el archivo: nombre, rol y clave válidos, y que quede un editor.	50	39	PHP		75	sí	no		no	💬
-src/cargar-todo.php	Carga todo el código de interruptores de una vez, para el panel, bin/ y las pruebas. Los consumidores del repositorio	10	4	PHP		90	sí	no		sí	💬🧪📏
+src/cargar-todo.php	Carga todo el código de interruptores de una vez, para el panel, bin/ y las pruebas. Los consumidores del repositorio	15	7	PHP		90	sí	no		sí	💬🧪📏
 src/panel/Contexto.php	Rutas y objetos que usa el panel en cada petición, para pasarlos juntos en vez de como variables sueltas.	66	54	PHP		75	sí	no		no	💬
 src/panel/acceso.php	Se revisa en cada petición: una sesión caducada o de un usuario borrado se cierra aquí,	57	44	PHP		75	sí	no		no	💬
 src/panel/acciones.php	(auto) define accionCambiar, accionEscenas, mensajeEscena, mensajeDeshacer y más	76	64	PHP		75	sí	no		no	💬
