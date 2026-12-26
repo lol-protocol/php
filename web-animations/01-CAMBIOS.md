@@ -1,3 +1,9 @@
+# Cambios: lo que dicen las tarjetas
+
+- 🐛 **AH** · se anunciaba con «brillo intermitente» y «Parpadeo», y las estrellas solo se apagaban: ahora parpadean.
+- 📝 **K y L** · técnicas en inglés («Cascade», «Timing», «Scaling») pasan a español.
+- 📝 **O** · los `@keyframes` `inkDissole` pasan a llamarse `inkDissolve`.
+
 # Cambios: la galería respeta «reducir movimiento»
 
 - 🐛 Con esa preferencia, las tarjetas y el modal de la galería seguían deslizándose: ahora carga `accessibility.css`, como las animaciones.

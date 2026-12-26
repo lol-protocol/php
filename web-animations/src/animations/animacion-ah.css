@@ -14,13 +14,11 @@
     text-shadow: 0 0 10px var(--color-5);
 }
 
+/* La opacidad sube y baja mientras cae: el brillo intermitente. El recorrido va de una sola vez. */
 @keyframes fallStar {
-    0% {
-        opacity: 1;
-        transform: translateY(0) rotate(0deg);
-    }
-    100% {
-        opacity: 0;
-        transform: translateY(var(--scene-size)) rotate(360deg);
-    }
+    0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+    20%, 60% { opacity: 0.3; }
+    40% { opacity: 1; }
+    80% { opacity: 0.8; }
+    100% { opacity: 0; transform: translateY(var(--scene-size)) rotate(360deg); }
 }
