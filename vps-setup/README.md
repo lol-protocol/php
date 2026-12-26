@@ -69,8 +69,10 @@ El texto de cada archivo de configuración que generan los scripts (vhosts de Ng
 systemd, pool de PHP-FPM, `sshd`, `fail2ban`, logrotate, cron, zona de BIND…) vive en
 `plantillas/<servicio>/`, no dentro del código. `render_template <ruta> NOMBRE=valor …`
 cambia solo los marcadores `@@NOMBRE@@` que se le pasan, así que los `$uri` y `$host` de
-Nginx quedan intactos, y falla sin escribir nada si queda un marcador sin valor. Para
-cambiar un timeout, un header o una directiva basta editar el archivo de la plantilla.
+Nginx quedan intactos, y falla sin escribir nada si queda un marcador sin valor. Los scripts
+escriben con `render_to [-a] <destino> <plantilla> …`, que renderiza primero y solo toca el
+destino si salió bien (nunca deja un archivo vacío). Para cambiar un timeout, un header o una
+directiva basta editar el archivo de la plantilla.
 
 ## 🚀 Uso Rápido
 
