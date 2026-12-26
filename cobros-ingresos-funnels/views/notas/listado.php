@@ -37,10 +37,10 @@ use App\Repositories\Notas\NotaCreditoRepository;
 <div class="panel">
     <h2><?= e(NotaCreditoRepository::ESTADOS[$estado]) ?> (<?= $totalNotas ?>)</h2>
     <?= enlace_csv('notas-csv', 'todas las notas de este estado, no solo esta página') ?>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Emitida</th><th>Cliente</th><th>Boleta</th><th>Motivo</th><th class="num">Monto</th><th>Devolución</th><th>&nbsp;</th></tr>
+            <tr><th>Emitida</th><th>Cliente</th><th>Boleta</th><th>Motivo</th><th class="num">Monto</th><th>Devolución</th><th><span class="solo-lectores">Acciones</span></th></tr>
             </thead>
             <tbody>
             <?php foreach ($notas as $n): ?>

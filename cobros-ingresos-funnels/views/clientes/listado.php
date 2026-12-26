@@ -20,7 +20,7 @@
 
 <div class="panel">
     <h2>Resultado (<?= $totalClientes ?>)</h2>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
             <tr><th>Nombre</th><th>Email</th><th>País</th><th>Segmento</th><th>Cliente desde</th></tr>

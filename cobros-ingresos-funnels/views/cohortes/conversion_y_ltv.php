@@ -19,7 +19,7 @@
 <div class="panel">
     <h2>Conversión acumulada por cohorte</h2>
     <?= enlace_csv('cohortes-csv', 'la conversión por cohorte, con el período elegido (conteos, no porcentajes)') ?>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
             <tr>
@@ -56,7 +56,7 @@
 <div class="panel">
     <h2>LTV promedio por cohorte de cliente</h2>
     <p class="subtitulo">Valor de vida (histórico, todos los pagos a la fecha) promedio por cliente, agrupado por el mes en que se dio de alta. No se filtra por el período elegido arriba: mezclar cohortes viejas con pocos meses de historia distorsionaría la comparación.</p>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
             <tr><th>Cohorte (alta)</th><th class="num">Clientes</th><th class="num">LTV promedio (USD)</th></tr>

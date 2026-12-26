@@ -18,8 +18,9 @@ function color_celda_cohorte(float $pct): array
 {
     return match (true) {
         $pct <= 0 => ['var(--gridline)', 'var(--text-muted)'],
-        $pct < 25 => ['var(--seq-250)', 'var(--text-primary)'],
-        $pct < 50 => ['var(--seq-350)', '#fff'],
+        // En los dos tonos claros el texto es oscuro en ambos temas: en blanco no llegaba al contraste minimo.
+        $pct < 25 => ['var(--seq-250)', '#0b0b0b'],
+        $pct < 50 => ['var(--seq-350)', '#0b0b0b'],
         $pct < 75 => ['var(--seq-450)', '#fff'],
         default => ['var(--seq-600)', '#fff'],
     };
