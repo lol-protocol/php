@@ -108,9 +108,15 @@ jobs:
           php-version: ${{ matrix.php-version }}
           extensions: mbstring
           coverage: none
+          tools: phpstan:2.1
 
       # Compara el port con datos/vectores.json, las respuestas que genera zodiaco.py (Python): cada día del
       # año, cada año de 1900 a 2099, cada par de signos, el nombre del año en 30 idiomas, los casos de error.
       - name: Pruebas del port a PHP
         working-directory: signos-zodiacales/php
         run: php pruebas/ejecutar.php
+
+      # Nivel 8 sobre src/ (ver php/phpstan.neon.dist).
+      - name: Analisis estatico (PHPStan)
+        working-directory: signos-zodiacales/php
+        run: phpstan analyse --no-progress
