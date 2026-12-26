@@ -20,9 +20,6 @@ final class XhtmlAPasajes
     /** Una unión no pasa de tantos caracteres. */
     public const PASAJE_MAXIMO = 900;
 
-    /** Un encabezado más largo que esto no se toma como título de capítulo (los del Quijote pasan de 200 caracteres). */
-    private const TITULO_MAXIMO = 400;
-
     /**
      * Los párrafos de un archivo XHTML, cada uno con el capítulo en que está. Un encabezado h1–h3 (o uno menor que diga
      * «IV» o «Capítulo 4») abre capítulo, y no es un pasaje; el título de la tabla de contenido manda sobre el primer
@@ -75,7 +72,7 @@ final class XhtmlAPasajes
     /** Un archivo mal cerrado puede traer el capítulo entero dentro de un encabezado o de la tabla de contenido: eso no es un título. */
     private static function cabeComoTitulo(string $texto): bool
     {
-        return mb_strlen($texto) <= self::TITULO_MAXIMO;
+        return mb_strlen($texto) <= EtiquetasDeLibro::LARGO_MAXIMO;
     }
 
     /** Si un título trae a otro como palabra entera: «Capítulo 1: El relojero» trae «Capítulo 1», y «PRIMERA PARTE» no trae «I». */

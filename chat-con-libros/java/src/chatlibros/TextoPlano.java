@@ -26,11 +26,7 @@ final class TextoPlano {
     }
 
     static Libro leer(String texto) {
-        if (texto.startsWith("﻿")) {
-            texto = texto.substring(1);
-        }
-
-        texto = sinFurigana(texto);
+        texto = sinFurigana(Lineas.sinInvisibles(texto));
         Map<String, String> datos = new HashMap<>();
         List<Pasaje> pasajes = new ArrayList<>();
         String capitulo = ""; // abajo se le pone nombre en el idioma del libro

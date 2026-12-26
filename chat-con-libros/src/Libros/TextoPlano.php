@@ -21,12 +21,7 @@ final class TextoPlano
 
     public static function leer(string $texto): Libro
     {
-        // Quita el BOM de UTF-8 si el archivo lo trae.
-        if (str_starts_with($texto, "\xEF\xBB\xBF")) {
-            $texto = substr($texto, 3);
-        }
-
-        $texto = self::sinFurigana($texto);
+        $texto = self::sinFurigana(Lineas::sinInvisibles($texto)); // también el BOM de UTF-8, si el archivo lo trae
         $datos = ['titulo' => '', 'autor' => '', 'idioma' => ''];
         $pasajes = [];
         $capitulo = ''; // Libro::armar le pone nombre en el idioma del libro

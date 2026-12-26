@@ -15,7 +15,7 @@ final class EtiquetasDeLibro
 
     /** Hasta cuántas letras una línea es un encabezado sin mirar más, y hasta cuántas puede serlo (los del Quijote pasan de 200). */
     private const LARGO_NORMAL = 120;
-    private const LARGO_MAXIMO = 400;
+    public const LARGO_MAXIMO = 400;
 
     /** Un encabezado largo separa su número del título («Capítulo XX. De la jamás vista…»); «Capítulo 3 de la ley dice que…» es un párrafo. */
     private const NUMERO_Y_TITULO = '/^\S+ +\S*[.:,：，] /u';
