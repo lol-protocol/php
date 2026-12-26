@@ -15,7 +15,7 @@
 <?php include __DIR__ . '/../_avisos.php'; ?>
 
 <div class="panel">
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
             <tr><th>Moneda</th><th class="num">1 USD =</th><th class="num">Valor en USD</th><th class="num">Cambio en <?= $dias ?> días</th><th>Cotización</th></tr>
@@ -23,7 +23,7 @@
             <tbody>
             <?php foreach ($filas as $f): ?>
                 <tr>
-                    <td><a href="<?= e(url_con_parametro('moneda', $f['codigo'])) ?>"><?= e($f['codigo']) ?></a> <span class="atenuado"><?= e($f['nombre']) ?></span></td>
+                    <td><a class="subrayado" href="<?= e(url_con_parametro('moneda', $f['codigo'])) ?>"><?= e($f['codigo']) ?></a> <span class="atenuado"><?= e($f['nombre']) ?></span></td>
                     <td class="num"><?= e(unidades_por_usd($f['tasa_a_usd'])) ?></td>
                     <td class="num"><?= e(tasa_en_usd($f['tasa_a_usd'])) ?></td>
                     <td class="num"><?= e(cambio_de_tasa($f['tasa_a_usd'], $f['tasa_antes'])) ?></td>

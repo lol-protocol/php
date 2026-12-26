@@ -226,6 +226,7 @@ body {
     50% { transform: rotate(2deg); }
 }
 
+/* @deprecated desde 2026-12-26: ninguna animación ni plantilla lo usa */
 @keyframes fadeOut {
     from { opacity: 1; }
     to { opacity: 0; }

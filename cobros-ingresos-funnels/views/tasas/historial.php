@@ -17,7 +17,7 @@
 <?php include __DIR__ . '/../_avisos.php'; ?>
 
 <div class="panel">
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
             <tr><th>Cotización</th><th class="num">1 USD =</th><th class="num">Valor en USD</th><th class="num">Cambio</th><th>Fuente</th><th>Registrada</th></tr>

@@ -50,10 +50,10 @@ $claseDelTramo = ['Al día' => 'pagada', '1-30 días' => 'pendiente', '31-60 dí
 <div class="panel">
     <h2><?= e(CobranzaRepository::ALCANCES[$alcance]) ?> (<?= $totalClientes ?>)</h2>
     <?= enlace_csv('cobranza-csv', 'todas las filas con estos filtros, no solo esta página') ?>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Cliente</th><th>Email</th><th>País</th><th class="num">Boletas</th><th class="num">Saldo</th><th class="num">Vencido</th><th>Más vencida</th><th>&nbsp;</th></tr>
+            <tr><th>Cliente</th><th>Email</th><th>País</th><th class="num">Boletas</th><th class="num">Saldo</th><th class="num">Vencido</th><th>Más vencida</th><th><span class="solo-lectores">Acciones</span></th></tr>
             </thead>
             <tbody>
             <?php foreach ($clientes as $c): ?>

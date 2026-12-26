@@ -1,3 +1,8 @@
+# Cambios: la galería respeta «reducir movimiento»
+
+- 🐛 Con esa preferencia, las tarjetas y el modal de la galería seguían deslizándose: ahora carga `accessibility.css`, como las animaciones.
+- ♻️ `@keyframes fadeOut`, sin uso, queda marcado `@deprecated`.
+
 # Cambios: foco al copiar, pestaña oculta y documentación al día
 
 ## 🐛 Errores
