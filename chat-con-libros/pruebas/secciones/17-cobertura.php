@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /*
- * Parte de pruebas/ejecutar.php: el reordenamiento por cobertura de la búsqueda de libro largo (Indice::reordenarPorCobertura).
+ * Parte de pruebas/ejecutar.php: el reordenamiento por cobertura de la búsqueda de libro largo (Reordenador::porCobertura).
  * Se carga con require desde ejecutar.php, así que comparte sus variables y sus ayudantes.
  */
 

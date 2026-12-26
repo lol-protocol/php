@@ -41,13 +41,13 @@ final class DocumentoATexto
         if (!in_array('autor', $dichos, true) && $autor !== '') {
             $lineas[] = "Author: $autor";
         }
-        foreach ($parrafos as $i => $p) {
+        foreach ($parrafos as $i => $parrafo) {
             // El título y el nombre del autor en la portada no son texto del libro.
-            if ($i === $portada || ($i < self::PARRAFOS_CON_DATOS && in_array(self::enUnaLinea($p['texto']), [$titulo, $autor], true))) {
+            if ($i === $portada || ($i < self::PARRAFOS_CON_DATOS && in_array(self::enUnaLinea($parrafo['texto']), [$titulo, $autor], true))) {
                 continue;
             }
             $lineas[] = '';
-            $lineas[] = $p['clase'] === self::CAPITULO ? '# ' . self::enUnaLinea($p['texto']) : self::sinAlmohadilla($p['texto']);
+            $lineas[] = $parrafo['clase'] === self::CAPITULO ? '# ' . self::enUnaLinea($parrafo['texto']) : self::sinAlmohadilla($parrafo['texto']);
         }
         return implode("\n", $lineas) . "\n";
     }

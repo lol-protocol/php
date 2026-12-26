@@ -53,7 +53,7 @@ final class CacheDeTerminos
     /** La carpeta de la caché de este proyecto: una por raíz, dentro de la temporal del sistema. */
     public static function paraRaiz(string $raiz): self
     {
-        return new self(sys_get_temp_dir() . '/chat-con-libros-' . hash('crc32b', $raiz));
+        return new self(CarpetaDeCopias::temporal('chat-con-libros', $raiz));
     }
 
     /**

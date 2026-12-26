@@ -13,22 +13,22 @@ final class TablaDeContenido
      * @param array<string,array{ruta:?string, tipo:string, propiedades:string}> $manifiesto
      * @return array<string,string> ruta del archivo dentro del zip → título
      */
-    public static function leer(ZipDeEpub $zip, \DOMXPath $opf, array $manifiesto): array
+    public static function leer(ZipDeLibro $zip, \DOMXPath $opf, array $manifiesto): array
     {
         $titulos = [];
         foreach ($manifiesto as $item) {
             if ($item['ruta'] !== null && str_contains($item['propiedades'], ' nav ')) {
                 $doc = TextoDeXhtml::documento($zip->entrada($item['ruta']) ?? '');
-                $carpeta = ZipDeEpub::carpetaDe($item['ruta']);
+                $carpeta = ZipDeLibro::carpetaDe($item['ruta']);
                 $xpath = new \DOMXPath($doc);
                 // Un nav puede traer además la lista de páginas y los «landmarks»: sus enlaces («27») no son títulos.
                 $enlaces = $xpath->query("//nav[contains(concat(' ', @*[name()='epub:type'], ' '), ' toc ')]//a[@href]") ?: null;
                 if ($enlaces === null || $enlaces->length === 0) {
                     $enlaces = $xpath->query('//nav//a[@href]') ?: [];
                 }
-                foreach ($enlaces as $a) {
-                    /** @var \DOMElement $a */
-                    self::anotar($titulos, $carpeta, $a->getAttribute('href'), TextoDeXhtml::de($a));
+                foreach ($enlaces as $enlace) {
+                    /** @var \DOMElement $enlace */
+                    self::anotar($titulos, $carpeta, $enlace->getAttribute('href'), TextoDeXhtml::de($enlace));
                 }
             }
         }
@@ -40,18 +40,18 @@ final class TablaDeContenido
         // Hay libros que no dicen en el spine cuál es su NCX: se busca por su tipo.
         $porTipo = array_filter($manifiesto, static fn (array $item): bool => $item['tipo'] === 'application/x-dtbncx+xml');
         $ncx = $manifiesto[$idNcx] ?? (array_values($porTipo)[0] ?? null);
-        $xp = $ncx !== null && $ncx['ruta'] !== null ? $zip->xpathDe($ncx['ruta']) : null;
-        if ($ncx !== null && $ncx['ruta'] !== null && $xp !== null) {
-            $carpeta = ZipDeEpub::carpetaDe($ncx['ruta']);
-            foreach ($xp->query("//*[local-name()='navPoint']") ?: [] as $punto) {
+        $xpathDelNcx = $ncx !== null && $ncx['ruta'] !== null ? $zip->xpathDe($ncx['ruta']) : null;
+        if ($ncx !== null && $ncx['ruta'] !== null && $xpathDelNcx !== null) {
+            $carpeta = ZipDeLibro::carpetaDe($ncx['ruta']);
+            foreach ($xpathDelNcx->query("//*[local-name()='navPoint']") ?: [] as $punto) {
                 if (!$punto instanceof \DOMElement) {
                     continue;
                 }
                 self::anotar(
                     $titulos,
                     $carpeta,
-                    (string) $xp->evaluate("string(*[local-name()='content']/@src)", $punto),
-                    (string) $xp->evaluate("string(*[local-name()='navLabel']/*[local-name()='text'])", $punto),
+                    (string) $xpathDelNcx->evaluate("string(*[local-name()='content']/@src)", $punto),
+                    (string) $xpathDelNcx->evaluate("string(*[local-name()='navLabel']/*[local-name()='text'])", $punto),
                 );
             }
         }
@@ -65,7 +65,7 @@ final class TablaDeContenido
      */
     private static function anotar(array &$titulos, string $carpeta, string $enlace, string $texto): void
     {
-        $ruta = ZipDeEpub::resolver($carpeta, $enlace);
+        $ruta = ZipDeLibro::resolver($carpeta, $enlace);
         $titulo = TextoDeXhtml::limpiar($texto);
         if ($ruta !== null && $titulo !== '') {
             $titulos[$ruta] ??= $titulo;

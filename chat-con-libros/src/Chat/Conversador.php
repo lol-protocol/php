@@ -164,16 +164,16 @@ final class Conversador
      */
     public function intencion(string $pregunta): ?string
     {
-        $i = $this->idioma;
+        $idioma = $this->idioma;
         if (Lineas::recortar($pregunta) === '') {
-            return $i->mensaje('vacia');
+            return $idioma->mensaje('vacia');
         }
         if (preg_match('/^\/(original|moderno)$/i', Lineas::recortar($pregunta), $m) === 1) {
             if (!$this->tieneEstilos()) {
-                return $i->mensaje('estilo.no-disponible');
+                return $idioma->mensaje('estilo.no-disponible');
             }
             $this->estilo = strtolower($m[1]);
-            return $i->mensaje('estilo.' . $this->estilo);
+            return $idioma->mensaje('estilo.' . $this->estilo);
         }
         return $this->reglas->intencion($pregunta, $this->idiomaDeLaPregunta($pregunta));
     }
@@ -204,8 +204,7 @@ final class Conversador
 
     /**
      * Si el libro no conoce casi ninguna de las palabras de la pregunta, que parece estar en su idioma, o conoce la mitad y
-     * solo las dice de paso. Se miran solo las
-     * palabras propias de la pregunta: cada una cuenta como conocida si el libro tiene ella o algún sinónimo suyo, y una
+     * solo las dice de paso. Se miran solo las palabras propias de la pregunta: cada una cuenta como conocida si el libro tiene ella o algún sinónimo suyo, y una
      * pregunta en otro idioma no se juzga por las palabras que el libro no puede tener.
      */
     private function ignoraLoQueSePregunta(string $pregunta): bool
@@ -248,8 +247,8 @@ final class Conversador
     /** El mensaje de «no encuentro eso», que también usan el modo con IA y la web. */
     public function noEncuentro(string $pregunta = ''): string
     {
-        $i = $pregunta === '' ? $this->idioma : $this->idiomaDeLaPregunta($pregunta);
-        return $i->mensaje('no-encuentro', ['titulo' => $this->libro->titulo]);
+        $idioma = $pregunta === '' ? $this->idioma : $this->idiomaDeLaPregunta($pregunta);
+        return $idioma->mensaje('no-encuentro', ['titulo' => $this->libro->titulo]);
     }
 
     /** El aviso de que la IA falló y se responde con la búsqueda normal, en el idioma de la pregunta. */

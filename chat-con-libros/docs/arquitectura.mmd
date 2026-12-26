@@ -1,5 +1,5 @@
 %% Arquitectura por capas. La búsqueda es equivalente en PHP y Java y se comprueba con
-%% pruebas/datos/vectores.tsv. El modo largo también se comprueba (vectores-largo.tsv). Los EPUB, las colecciones, la paráfrasis, la web y el modo con IA son solo PHP.
+%% pruebas/datos/vectores.tsv. El modo largo también se comprueba (vectores-largo.tsv). Los EPUB, los Word, los PDF, las colecciones, la paráfrasis, la web y el modo con IA son solo PHP.
 flowchart TB
     subgraph interfaz["Capa de interfaz"]
         paginaweb["web/index.html + app.js<br/>(sin scripts en línea, CSP estricta)"]
@@ -14,17 +14,21 @@ flowchart TB
         direction TB
         api["Api (+ SoloLocal, HistorialDelCliente)<br/>Host/Origin, JSON, límites,<br/>libros de una lista fija"]
         dialogo["Dialogo<br/>reglas, búsqueda o IA"]
-        conv_php["Conversador<br/>intención + pasajesPara<br/>(+ BuscadorDePasajes, RespuestasDeReglas,<br/>PreparadorDeTerminos)"]
-        ind_php["Indice<br/>TF-IDF + coseno"]
+        conv_php["Conversador<br/>intención + pasajesPara<br/>(+ BuscadorDePasajes, RespuestasDeReglas,<br/>TerminosDeLaPregunta, PreparadorDeTerminos)"]
+        sigue["Seguimiento<br/>«¿Y la hermana?»: la pregunta<br/>junto con la anterior"]
+        redactor["RedactorDeCitas<br/>de los pasajes al texto de la respuesta"]
+        ind_php["Indice (+ IndiceCompacto, Reordenador)<br/>BM25 ordena, el coseno decide si se cita"]
         sin_php["Sinonimos"]
         libro_php["Libro (+ TextoPlano)<br/>título, autor, capítulos, pasajes,<br/>idioma (declarado o detectado)"]
-        idioma_php["Idioma<br/>palabras, raíz, preguntas,<br/>mensajes (+ DetectorDeIdioma, Cjk,<br/>Raiz e Intenciones)"]
+        idioma_php["Idioma<br/>palabras, raíz, preguntas,<br/>mensajes (+ DetectorDeIdioma, Cjk,<br/>Raiz, PalabrasDeIdioma e Intenciones)"]
         eq_php["Equivalencias<br/>términos comunes entre idiomas"]
         norm_php["Normalizador / Plegado<br/>minúsculas y letras sin marcas"]
-        bib["Biblioteca (+ CarpetaDeLibros)<br/>.txt, .epub y carpetas (colecciones);<br/>conversadorDeRuta lo arma todo"]
-        cache["CacheDeTerminos<br/>términos de un libro largo, en JSON,<br/>entre pedidos de la web"]
+        bib["Biblioteca (+ CarpetaDeLibros)<br/>.txt, .epub, .docx, .pdf y carpetas (colecciones);<br/>conversadorDeRuta lo arma todo"]
+        cache["CacheDeTerminos + CarpetaDeCopias<br/>los índices de un libro largo,<br/>entre pedidos de la web"]
         lineas["Lineas<br/>líneas y filas TSV de datos/"]
-        epub["Epub + ZipDeEpub + XhtmlAPasajes<br/>zip + DOM, con topes y sin red"]
+        epub["Epub + ZipDeLibro + XhtmlAPasajes<br/>zip + DOM, con topes y sin red"]
+        word["Docx + ZipDeLibro + EstilosDeDocx<br/>capítulos por los estilos de Word"]
+        pdf["Pdf + PaginasDePdf + ParrafosDePdf<br/>con el programa pdftotext"]
         ajustes["AjustesDeBusqueda<br/>párrafos, o libro largo (1000+ pasajes)"]
         ventanas["Ventanas<br/>de 3 oraciones, con solape"]
         parafrasea["Parafraseador<br/>moderno u original, sin inventar"]
@@ -36,10 +40,16 @@ flowchart TB
         bib --> cache
         bib --> epub
         epub --> libro_php
+        bib --> word
+        word --> libro_php
+        bib --> pdf
+        pdf --> libro_php
         conv_php --> ajustes
         conv_php -.-> cache
         ajustes --> ventanas
-        conv_php -. "libro largo" .-> parafrasea
+        conv_php --> sigue
+        conv_php --> redactor
+        redactor -. "libro largo" .-> parafrasea
         dialogo --> conv_php
         dialogo -. "solo con IA" .-> gen
         gen --> claude
@@ -57,7 +67,7 @@ flowchart TB
 
     subgraph java["Núcleo Java (java/src/chatlibros/)"]
         direction TB
-        conv_java["Conversador"]
+        conv_java["Conversador (+ Seguimiento)"]
         ind_java["Indice"]
         sin_java["Sinonimos"]
         libro_java["Libro + Pasaje"]

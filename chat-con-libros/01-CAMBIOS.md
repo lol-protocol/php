@@ -115,7 +115,7 @@
 - ✅ `src/Texto/Idioma.php` (`esCjk`, `espacio`) y `src/Libros/Libro.php` (`perfil`) · «¿es chino o japonés?», «¿espacio o nada?» y «el idioma de este libro» se preguntan en un solo sitio; en Java, `Idioma.esCjk` y `espacio`.
 - ✅ `src/Texto/DetectorDeIdioma.php` (`porEscritura`) y su port · los umbrales de kana, ideogramas y cirílico, que estaban dos veces.
 - ✅ `src/Chat/Conversador.php` (`traducciones`, `cita`) y su port · la traducción de la pregunta y la forma de citar; sin sinónimos se usa una lista vacía en vez de preguntar cada vez si la hay.
-- ✅ `src/Medicion/Aciertos.php` (`contieneAlguna`), `src/Manifiesto/ClasificadorDeArchivos.php` (`extensionDe`, `esCodigo`), `src/Libros/ZipDeEpub.php` (`sinAvisosDeXml`), `java/src/chatlibros/Indice.java` (`idf`) y `web/app.js` (`ponerTextos`, `mostrarMensaje`) · lo mismo, en su módulo.
+- ✅ `src/Medicion/Aciertos.php` (`contieneAlguna`), `src/Manifiesto/ClasificadorDeArchivos.php` (`extensionDe`, `esCodigo`), `src/Libros/ZipDeLibro.php` (`sinAvisosDeXml`), `java/src/chatlibros/Indice.java` (`idf`) y `web/app.js` (`ponerTextos`, `mostrarMensaje`) · lo mismo, en su módulo.
 
 ## Menos repetición, segunda pasada (sin cambiar resultados)
 - ✅ `src/Texto/DetectorDeIdioma.php` (`deLaPregunta`) y su port · en qué idioma se contesta: estaba en `Conversador` y en la web.
@@ -148,7 +148,7 @@ Nueve EPUB de Project Gutenberg (en, es, fr, de, zh, ja), que no se guardan en e
 - ✅ C3 · `despliegue/desplegar-vps.sh` · rechaza `~`, `/` y `.` como `VPS_RUTA`: con `~` copiaba sobre la carpeta personal sin respaldo.
 - ✅ C4 y D4 · `02-PENDIENTES.md` · Ubuntu 24.04 y 26.04 ya probados; quitada una afirmación sin probar sobre el modo con IA.
 - ✅ D2 · `00-CONTEXTO_IA.md` · la regla para callar, qué pasa si falla la IA y las versiones probadas.
-- ✅ Pruebas · `pruebas/secciones/02-ia.php` (C1 y C2) y `17-sangrias-y-citas.php` (C3).
+- ✅ Pruebas · `pruebas/secciones/02-ia.php` (C1 y C2) y `31-sangrias-y-citas.php` (C3).
 - ➖ D1 y D3 · ya existían y estaban al día (D3 solo cambia por C3).
 
 ## Libros viejos que no están en UTF-8
@@ -187,7 +187,7 @@ Nueve EPUB de Project Gutenberg (en, es, fr, de, zh, ja), que no se guardan en e
 - 🐞 `src/Busqueda/CarpetaDeCopias.php` · en Windows, PHP da siempre permisos 0777 y la caché nunca se usaba (visto en el código; sin probar en un Windows).
 - 🧩 `src/Chat/TerminosDeLaPregunta.php` y su port · los términos, sinónimos y traducciones de una pregunta, fuera de `Conversador`; `src/Medicion/Medidor.php`, fuera de `bin/medir.php`; en Java, `Libro.armar`, `idiomaDe` y `numerarRepetido`, como en PHP.
 - 🧹 `datos/estaticos/idiomas/` · palabras vacías repetidas en francés, japonés y portugués.
-- ✅ `pruebas/secciones/21-entradas-que-no-son-libros.php`, `17-sangrias-y-citas.php` y `PruebasModulos.java`.
+- ✅ `pruebas/secciones/21-entradas-que-no-son-libros.php`, `31-sangrias-y-citas.php` y `PruebasModulos.java`.
 
 ## Lo que borró #1521, a `_Garbage/` (25 dic 2026)
 - 📦 `_Garbage/README.md` · los métodos, constantes y textos sin uso vuelven del historial y se guardan como referencia, a pedido de la persona. La app no cambia.
@@ -212,7 +212,7 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 
 ## Libros en Word y PHP 8.5
 - ➕ `src/Libros/Docx.php` y `EstilosDeDocx.php` · lee `.docx` en la terminal, la web y las colecciones: capítulos por estilo o por «Capítulo N», título y autor del texto o de las propiedades. Un `.docx` con contraseña o un `.doc` antiguo se rechazan y dicen qué hacer.
-- 🧩 `src/Libros/ZipDeEpub.php` · abrir el zip y sus topes, en un solo sitio para EPUB y Word (`leerArchivo`).
+- 🧩 `src/Libros/ZipDeLibro.php` · abrir el zip y sus topes, en un solo sitio para EPUB y Word (`leerArchivo`).
 - 🐞 `src/Libros/CarpetaDeLibros.php` · los «~$libro.docx» que Word deja con un documento abierto no son libros.
 - ✅ `.github/workflows/pruebas-chat-con-libros.yml` · las pruebas corren también en PHP 8.5.
 - ✅ `pruebas/secciones/24-word.php` y `PruebasTerminal.java`.
@@ -262,3 +262,11 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 - 🐞 `Seguimiento` (PHP y Java) · el «allora» de «Allora la sorella?» contaba como lo nuevo de la pregunta, y valía un pasaje que solo dijera «allora»; y «Allora?» no encontraba nada.
 - 🧩 `src/Chat/RedactorDeCitas.php` (fuera de `Conversador`) · de los pasajes al texto de la respuesta.
 - ✅ `pruebas/secciones/30-encabezados-enormes-y-resumenes.php` y tres parejas más en `seguimientos.tsv`.
+
+## Nombres que dicen lo que son
+- 🐞 `src/Libros/Docx.php` · un Word con el documento en la raíz del zip se leía sin sus estilos: ningún «Título 1» abría capítulo.
+- 🐞 `src/Libros/Pdf.php` · la copia de un PDF ya convertido no se rehacía al cambiar `Lineas` o `EtiquetasDeLibro`, que también deciden su texto.
+- 🏷️ `ZipDeEpub` → `ZipDeLibro` (también abre los Word) y `17-sangrias-y-citas.php` → `31-sangrias-y-citas.php` (había dos secciones 17). Una prueba revisa que no se repita un número.
+- 🏷️ Variables de una letra con su nombre en 18 archivos de `src/`, 2 de `bin/` y 2 de Java (`$i` → `$idioma`, `$p` → `$parrafo`, `a` → `analisis`…).
+- 🧩 `Cjk::preferirPares` (PHP y Java), `Codificacion::primerosBytes` y `CarpetaDeCopias::temporal` · tres cosas que se hacían por duplicado.
+- 📝 `README.md`, `00-CONTEXTO_IA.md` y `docs/*.mmd` · ya hablan de Word, PDF, BM25 y las preguntas de seguimiento.

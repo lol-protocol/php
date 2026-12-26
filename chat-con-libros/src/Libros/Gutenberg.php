@@ -34,12 +34,12 @@ final class Gutenberg
         $titulo = $autor = $codigo = '';
 
         // Un título largo puede partir la marca en varias líneas.
-        $inicio = preg_match('/' . sprintf(TextoPlano::MARCA_DE_GUTENBERG, 'START') . '(?:[^*\n]|\*(?!\*\*)|\n(?!\s*\n)){0,600}\*{3}[ \t]*$/mi', $texto, $m, PREG_OFFSET_CAPTURE);
-        $fin = preg_match('/' . sprintf(TextoPlano::MARCA_DE_GUTENBERG, 'END') . '/mi', $texto, $f, PREG_OFFSET_CAPTURE);
-        if ($inicio === 1 && $fin === 1 && $f[0][1] > $m[0][1]) {
-            $encabezado = substr($texto, 0, $m[0][1]);
-            $desde = $m[0][1] + strlen($m[0][0]);
-            $cuerpo = substr($texto, $desde, $f[0][1] - $desde);
+        $inicio = preg_match('/' . sprintf(TextoPlano::MARCA_DE_GUTENBERG, 'START') . '(?:[^*\n]|\*(?!\*\*)|\n(?!\s*\n)){0,600}\*{3}[ \t]*$/mi', $texto, $marcaInicial, PREG_OFFSET_CAPTURE);
+        $fin = preg_match('/' . sprintf(TextoPlano::MARCA_DE_GUTENBERG, 'END') . '/mi', $texto, $marcaFinal, PREG_OFFSET_CAPTURE);
+        if ($inicio === 1 && $fin === 1 && $marcaFinal[0][1] > $marcaInicial[0][1]) {
+            $encabezado = substr($texto, 0, $marcaInicial[0][1]);
+            $desde = $marcaInicial[0][1] + strlen($marcaInicial[0][0]);
+            $cuerpo = substr($texto, $desde, $marcaFinal[0][1] - $desde);
             $titulo = self::campo($encabezado, 'Title');
             $autor = self::campo($encabezado, 'Author');
             $codigo = self::IDIOMAS[strtolower(trim(explode(',', self::campo($encabezado, 'Language'))[0]))] ?? '';
@@ -49,7 +49,7 @@ final class Gutenberg
         }
 
         $capitulos = CapitulosDeGutenberg::partir(explode("\n", $cuerpo));
-        $conTexto = array_values(array_filter($capitulos, static fn (array $c): bool => $c['parrafos'] !== []));
+        $conTexto = array_values(array_filter($capitulos, static fn (array $capitulo): bool => $capitulo['parrafos'] !== []));
         $delante = $conTexto !== [] && $conTexto[0]['titulo'] === '' ? array_shift($conTexto) : null;
         if (count($conTexto) < 3 && $delante !== null) {
             array_unshift($conTexto, $delante);       // casi sin capítulos: se conserva todo, el principio también
@@ -68,14 +68,14 @@ final class Gutenberg
         }
         $n = 0;
         $hayTexto = false;
-        foreach ($conTexto as $c) {
+        foreach ($conTexto as $capitulo) {
             $salida[] = '';
-            if ($c['titulo'] !== '') {
+            if ($capitulo['titulo'] !== '') {
                 $n++;
-                $salida[] = '# ' . $c['titulo'];
+                $salida[] = '# ' . $capitulo['titulo'];
                 $salida[] = '';
             }
-            foreach ($c['parrafos'] as $parrafo) {
+            foreach ($capitulo['parrafos'] as $parrafo) {
                 $parrafo = self::sinMarcas($parrafo);
                 if (TextoPlano::seLeeComoEncabezado($parrafo, $hayTexto)) {
                     $avisos[] = 'una línea del cuerpo parece un encabezado y se leerá como tal: ' . mb_substr($parrafo, 0, 60);

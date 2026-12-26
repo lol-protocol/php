@@ -32,13 +32,13 @@ final class PaginasDePdf
         $pagina = $palabras = [];
         $caja = null;
         $bloque = 0;
-        while (($l = fgets($entrada)) !== false) {
-            if (preg_match('/<word [^>]*>(.*)<\/word>/', $l, $m) === 1) {
+        while (($linea = fgets($entrada)) !== false) {
+            if (preg_match('/<word [^>]*>(.*)<\/word>/', $linea, $m) === 1) {
                 $palabras[] = self::limpio($m[1]);
-            } elseif (preg_match('/<line xMin="([\d.-]+)" yMin="([\d.-]+)" xMax="([\d.-]+)" yMax="([\d.-]+)"/', $l, $m) === 1) {
+            } elseif (preg_match('/<line xMin="([\d.-]+)" yMin="([\d.-]+)" xMax="([\d.-]+)" yMax="([\d.-]+)"/', $linea, $m) === 1) {
                 $caja = [(float) $m[1], (float) $m[2], (float) $m[3], (float) $m[4]];
                 $palabras = [];
-            } elseif (str_contains($l, '</line>') && $caja !== null) {
+            } elseif (str_contains($linea, '</line>') && $caja !== null) {
                 $texto = Lineas::unir($palabras);
                 $previa = $pagina === [] ? null : $pagina[count($pagina) - 1];
                 $renglon = ['texto' => $texto, 'x' => $caja[0], 'y' => $caja[1], 'hasta' => $caja[2], 'alto' => $caja[3] - $caja[1], 'bloque' => $bloque];
@@ -50,14 +50,14 @@ final class PaginasDePdf
                     $pagina[] = $renglon;
                 }
                 $caja = null;
-            } elseif (str_contains($l, '<block ')) {
+            } elseif (str_contains($linea, '<block ')) {
                 $bloque++;
-            } elseif (str_contains($l, '</page>')) {
+            } elseif (str_contains($linea, '</page>')) {
                 $paginas[] = $pagina;
                 $pagina = [];
-            } elseif (preg_match('/<title>(.*)<\/title>/', $l, $m) === 1) {
+            } elseif (preg_match('/<title>(.*)<\/title>/', $linea, $m) === 1) {
                 $titulo = self::titulo(self::limpio($m[1]));
-            } elseif (preg_match('/<meta name="Author" content="(.*)"\/>/', $l, $m) === 1) {
+            } elseif (preg_match('/<meta name="Author" content="(.*)"\/>/', $linea, $m) === 1) {
                 $autor = self::limpio($m[1]);
             }
         }

@@ -37,7 +37,7 @@ final class Libro
         public readonly string $autor,
         public readonly array $pasajes,
         public readonly array $obras = [],
-        public readonly string $idioma = 'es',
+        public readonly string $idioma = Idioma::PREDETERMINADO,
     ) {
     }
 
@@ -139,7 +139,7 @@ final class Libro
     /** @throws \RuntimeException si por sus primeros bytes se ve que el archivo no es texto (un PDF con otra extensión, un Word antiguo…) */
     public static function exigirTexto(string $ruta): void
     {
-        $formato = is_file($ruta) ? Codificacion::formatoAjeno((string) @file_get_contents($ruta, false, null, 0, 8)) : null;
+        $formato = Codificacion::formatoAjeno(Codificacion::primerosBytes($ruta));
         if ($formato !== null) {
             throw new \RuntimeException(basename($ruta) . " no es un libro en texto: es $formato. Guárdalo como texto (.txt), EPUB o Word (.docx); si es un PDF, ponle la extensión .pdf.");
         }

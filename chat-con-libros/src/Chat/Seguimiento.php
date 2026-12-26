@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace ChatLibros\Chat;
 
+use ChatLibros\Texto\Cjk;
 use ChatLibros\Texto\DetectorDeIdioma;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Intenciones;
@@ -22,8 +23,11 @@ final class Seguimiento
     /** Entre cuántos pasajes de las dos preguntas juntas se buscan los que hablan de lo nuevo. */
     private const CANDIDATOS = 10;
 
+    private readonly Idioma $delLibro;
+
     public function __construct(private readonly Conversador $conversador)
     {
+        $this->delLibro = $conversador->libro()->perfil();
     }
 
     /** Si una pregunta tiene tan pocas palabras que sola puede no alcanzar para encontrar nada. */
@@ -63,8 +67,8 @@ final class Seguimiento
         $pasajes = $this->conversador->pasajesPara(self::juntas($anterior, $pregunta), self::CANDIDATOS);
         $nuevos = $this->loNuevo($pregunta);
         if ($nuevos !== []) {
-            $idioma = $this->conversador->libro()->perfil();
-            $pasajes = array_filter($pasajes, static fn (array $p): bool => array_intersect($nuevos, $idioma->terminos($p['texto'])) !== []);
+            $delLibro = $this->delLibro;
+            $pasajes = array_filter($pasajes, static fn (array $pasaje): bool => array_intersect($nuevos, $delLibro->terminos($pasaje['texto'])) !== []);
         }
         return array_slice(array_values($pasajes), 0, Conversador::MAX_CITAS);
     }
@@ -80,10 +84,7 @@ final class Seguimiento
     {
         $idioma = $this->idiomaDe($pregunta);
         $terminos = $this->conversador->terminosParaBuscar(Intenciones::sinSeguimiento($idioma, Intenciones::sinSaludo($idioma, $pregunta)));
-        $pares = $this->conversador->libro()->perfil()->esCjk()
-            ? array_values(array_filter($terminos, static fn (string $t): bool => mb_strlen($t) >= 2))
-            : [];
-        return $pares !== [] ? $pares : $terminos;
+        return $this->delLibro->esCjk() ? Cjk::preferirPares($terminos) : $terminos;
     }
 
     private function cuantos(string $pregunta): int
@@ -94,6 +95,6 @@ final class Seguimiento
 
     private function idiomaDe(string $pregunta): Idioma
     {
-        return DetectorDeIdioma::deLaPregunta($pregunta, $this->conversador->libro()->perfil());
+        return DetectorDeIdioma::deLaPregunta($pregunta, $this->delLibro);
     }
 }

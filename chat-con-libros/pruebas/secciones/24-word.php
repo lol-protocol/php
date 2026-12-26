@@ -51,6 +51,15 @@ if (!Epub::disponible()) {
     $cuadro = $p('Uno') . '<w:p><w:r><mc:AlternateContent><mc:Choice>' . $p('En un cuadro') . '</mc:Choice><mc:Fallback>' . $p('En un cuadro') . '</mc:Fallback></mc:AlternateContent></w:r></w:p>';
     comprobar('Word: un cuadro de texto se lee una vez', $textos(Libro::desdeArchivo($word('cuadro.docx', $cuadro))) === ['Uno', 'En un cuadro']);
 
+    $alRaiz = "$carpetaWord/raiz.docx";
+    $zip = new \ZipArchive();
+    $zip->open($alRaiz, \ZipArchive::CREATE);
+    $zip->addFromString('_rels/.rels', "<Relationships><Relationship Type=\"$tipoRel/officeDocument\" Target=\"document.xml\"/></Relationships>");
+    $zip->addFromString('document.xml', "<w:document $espacio><w:body>" . $p('El relojero', 'T1') . $p('El barco salió del puerto.') . '</w:body></w:document>');
+    $zip->addFromString('styles.xml', "<w:styles $espacio><w:style w:styleId=\"T1\"><w:name w:val=\"heading 1\"/></w:style></w:styles>");
+    $zip->close();
+    comprobar('Word: con el documento en la raíz del zip, también se leen sus estilos', $capitulos(Libro::desdeArchivo($alRaiz)) === ['El relojero']);
+
     $motivoDelWord = static function (string $ruta): string {
         try {
             Libro::desdeArchivo($ruta);

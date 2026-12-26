@@ -49,8 +49,7 @@ final class Seguimiento {
     private Set<String> loNuevo(String pregunta) {
         Idioma i = idiomaDe(pregunta);
         List<String> terminos = conversador.terminosParaBuscar(Intenciones.sinSeguimiento(i, Intenciones.sinSaludo(i, pregunta)));
-        List<String> pares = delLibro.esCjk() ? terminos.stream().filter(t -> Idioma.largo(t) >= 2).toList() : List.of();
-        return new HashSet<>(pares.isEmpty() ? terminos : pares);
+        return new HashSet<>(delLibro.esCjk() ? Cjk.preferirPares(terminos) : terminos);
     }
 
     private int cuantos(String pregunta) {
