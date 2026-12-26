@@ -14,7 +14,7 @@ final class LinkCandidateTest extends TestCase
     {
         $candidate = new LinkCandidate(new PhoneDirectoryEntry('DE LA PEÑA, José', 'US', '12 Oak Avenue', '555 12-34'), 'jose');
 
-        $this->assertSame(['pena', '12 oak ave', '5551234'], [$candidate->surname, $candidate->street, $candidate->phone]);
+        $this->assertSame(['pena', '12 oak av', '5551234'], [$candidate->surname, $candidate->street, $candidate->phone]);
     }
 
     public function testAGivenNameFitsItselfAndItsInitialOnly(): void

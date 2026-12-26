@@ -52,15 +52,15 @@ class PrivacyDatabaseUpgradeTest extends PrivacyDatabaseCase
         $owner->disconnect();
     }
 
-    /** The addresses stored before street_key existed get it too, or a relative at "C/ Luna 3" would not be noticed. */
+    /** A database from before phone_key gets both keys rebuilt, or a relative written another way would go unnoticed. */
     #[DataProviderExternal(CrossDatabaseCase::class, 'databases')]
     public function testTheStreetKeyIsFilledInAnOldDatabase(string $dsn, ?string $user, ?string $password): void
     {
         [$visitor, $owner, $ids] = $this->loaded($dsn, $user, $password);
-        $owner->insert(new PhoneDirectoryEntry(fullName: 'MARTÍN SOTO, Luis', countryCode: 'ES', street: 'C/ LUNA, 3', sourceDirectoryId: self::RECENT, language: 'es'));
+        $owner->insert(new PhoneDirectoryEntry(fullName: 'MARTÍN SOTO, Luis', countryCode: 'ES', street: 'C/ Otra 9', phoneNumber: '+34 555 0002', sourceDirectoryId: self::RECENT, language: 'es'));
         $owner->markDeceased($ids['recentOnly'], 1975, 'Esquela');
         $pdo = new \PDO($dsn, $user, $password, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
-        $pdo->exec('UPDATE phone_directory SET street_key = NULL');
+        $pdo->exec('UPDATE phone_directory SET phone_key = NULL');
         $this->assertNotNull($visitor->findById($ids['recentOnly']), 'without the key the relative goes unnoticed');
 
         $owner->createTable();
