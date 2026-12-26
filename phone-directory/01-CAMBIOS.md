@@ -263,3 +263,7 @@ Los cinco que estaban anotados en `02-PENDIENTES.md`, arreglados igual en PHP, P
 ## 🏠 `C/ Luna 3` y `Calle Luna 3` son la misma dirección
 - 🔒 La regla de los parientes de un fallecido compara la calle con sus abreviaturas unificadas (`LinkText::streetKey()`), guardada en la columna nueva `street_key`. Una base vieja la recibe sola la próxima vez que corre `createTable()`.
 - 🔗 `LinkText` conoce además `Avda.`, `Pza.`, `R.` (rua) y `bd`, también al cruzar guías.
+
+## 📏 Una aclaración sobre «más de 100 líneas» (ronda 29)
+- 🔍 La regla del módulo (ronda 6, vigilada por `FileSizeLimitTest`) es de **100 líneas de código**, sin vacías ni comentarios. Las rondas 26 y 27 contaron líneas crudas (con documentación) y partieron `PhoneDirectoryCatalog`, `SqlDialect`, `PhonePattern`, `Options`, `FieldSplitter` y `RecordLinker` sin que la regla lo pidiera. No hizo daño (son movimientos puros, con las pruebas en verde), pero los pendientes decían «siguen sobre 100 líneas» de archivos que ya cumplían.
+- 📝 `02-PENDIENTES.md` y `00-CONTEXTO_IA.md` dicen ahora lo cierto: todos los archivos de PHP cumplen; el mayor es `StreetRules` con 95 líneas de código. No se parte nada más.
