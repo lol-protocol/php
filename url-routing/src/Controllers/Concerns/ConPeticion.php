@@ -12,7 +12,7 @@ use App\Support\Nucleo\Textos;
 /** What a request carries: ids, POST fields, the HTTP method, flash messages (the forms are ConFormulario's). */
 trait ConPeticion
 {
-    protected function validateId(mixed $id): string|null
+    protected function validarId(mixed $id): string|null
     {
         if (!isset($id) || !ctype_digit((string)$id)) {
             http_response_code(400);
@@ -38,7 +38,7 @@ trait ConPeticion
     }
 
     /** A POST field as a string; '' (or $default) when missing or sent as an array ("sku[]=x"). */
-    protected function postString(string $name, string $default = ''): string
+    protected function textoPost(string $name, string $default = ''): string
     {
         $value = $_POST[$name] ?? $default;
         return is_string($value) ? $value : $default;
@@ -72,7 +72,7 @@ trait ConPeticion
     }
 
     /** A text of the query string, cut to 255 characters; '' when missing or sent as an array, null when it is not UTF-8. */
-    protected function getString(string $name): ?string
+    protected function textoGet(string $name): ?string
     {
         $valor = is_string($_GET[$name] ?? null) ? mb_substr($_GET[$name], 0, 255) : '';
 

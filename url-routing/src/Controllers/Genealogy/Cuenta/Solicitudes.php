@@ -33,22 +33,22 @@ trait Solicitudes
             return $respuesta;
         }
 
-        $accion = $this->postString('accion', 'cerrar');
+        $accion = $this->textoPost('accion', 'cerrar');
         if ($accion === 'entrega' || $accion === 'simular') {
             return $this->accionSobreLaPersona($repo, $accion);
         }
 
         $enviada = $this->decisionEnviada('solicitud', SolicitudRepository::CIERRES);
         if ($enviada === null) {
-            return $this->handleBadRequest('Solicitud o decisión inválidas');
+            return $this->peticionIncorrecta('Solicitud o decisión inválidas');
         }
         [$numero, $decision, $nota] = $enviada;
         if (!$repo->cerrar($numero, $decision, $nota)) {
-            return $this->handleNotFound('No hay una solicitud pendiente con ese número');
+            return $this->noEncontrado('No hay una solicitud pendiente con ese número');
         }
 
         // The number and the decision only: never who asked nor what they wrote.
         log_info('solicitud de datos cerrada', ['solicitud' => $numero, 'decision' => $decision]);
-        return $this->redirectConAviso("Solicitud n.º {$numero}: " . SolicitudRepository::CIERRES[$decision] . '.', cuenta(4));
+        return $this->redirigirConAviso("Solicitud n.º {$numero}: " . SolicitudRepository::CIERRES[$decision] . '.', cuenta(4));
     }
 }

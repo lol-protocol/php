@@ -42,7 +42,7 @@ trait ConPestana
     }
 
     /**
-     * One of the persona's pages: the standard read action (see renderFound()) with what $datos lists about
+     * One of the persona's pages: the standard read action (see mostrarSiExiste()) with what $datos lists about
      * her ($vacio, with the same keys, when she is hidden). $accion is the name of the page's action in
      * config/routes, null for the persona's own page: a merged-away id leads to the same page of the persona
      * it was merged into.
@@ -55,7 +55,7 @@ trait ConPestana
     {
         $repo = $this->repo();
 
-        return $this->renderFound(
+        return $this->mostrarSiExiste(
             $params,
             $repo->find(...),
             "genealogy/persona/{$vista}",

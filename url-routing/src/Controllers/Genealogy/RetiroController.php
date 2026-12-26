@@ -42,10 +42,10 @@ class RetiroController extends BaseController
         $tipo = self::tipoDeId($id);
         $repo = new RetiroRepository($this->db());
         if ($tipo === null || !$repo->existe($tipo, (int)$id)) {
-            return $this->handleNotFound();
+            return $this->noEncontrado();
         }
 
-        $valores = ['motivo' => $this->postString('motivo')] + $this->detalleYContacto();
+        $valores = ['motivo' => $this->textoPost('motivo')] + $this->detalleYContacto();
 
         return $this->responderFormulario(
             'genealogy/retiro/pedir',
@@ -54,7 +54,7 @@ class RetiroController extends BaseController
             self::errores(...),
             descartar: function () use ($tipo, $id): string {
                 log_info('pedido de retiro descartado: campo trampa', ['tipo' => $tipo, 'id' => (int)$id]);
-                return $this->redirectConAviso(Textos::t('retiro.flash.trampa'), enlace($tipo, $id));
+                return $this->redirigirConAviso(Textos::t('retiro.flash.trampa'), enlace($tipo, $id));
             },
             recibir: fn(): string => $this->recibir($repo, $tipo, $id, $valores),
         );
@@ -73,6 +73,6 @@ class RetiroController extends BaseController
         $numero = $repo->crear($tipo, (int)$id, $valores['motivo'], $valores['detalle'], $valores['contacto'], FiltroPedidos::marcas($valores['detalle']));
         // The number and the page only: never who asked nor what they wrote.
         log_info('pedido de retiro recibido', ['pedido' => $numero, 'tipo' => $tipo, 'id' => (int)$id]);
-        return $this->redirectConAviso(Textos::t('retiro.flash.ok', ['numero' => $numero, 'correo' => $valores['contacto']]), enlace($tipo, $id));
+        return $this->redirigirConAviso(Textos::t('retiro.flash.ok', ['numero' => $numero, 'correo' => $valores['contacto']]), enlace($tipo, $id));
     }
 }

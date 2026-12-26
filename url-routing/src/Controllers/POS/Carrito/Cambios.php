@@ -20,13 +20,13 @@ trait Cambios
     public function agregar(array $params = []): string
     {
         return $this->conPost(function (): string {
-            $sku = $this->postString('sku');
-            $cantidad = max(1, (int)$this->postString('cantidad', '1'));
+            $sku = $this->textoPost('sku');
+            $cantidad = max(1, (int)$this->textoPost('cantidad', '1'));
 
             $repo = new ProductoRepository($this->db());
             $variante = $this->variante($repo, $sku);
             if ($variante === null || $variante['stock'] < 1) {
-                return $this->handleBadRequest('Variante no disponible');
+                return $this->peticionIncorrecta('Variante no disponible');
             }
 
             return $this->ponerCantidad($sku, $this->carrito()->cantidadDe($sku) + $cantidad, (int)$variante['stock']);
@@ -39,10 +39,10 @@ trait Cambios
     public function actualizar(array $params = []): string
     {
         return $this->conPost(function (): string {
-            $sku = $this->postString('sku');
-            $cantidad = $this->postString('cantidad');
+            $sku = $this->textoPost('sku');
+            $cantidad = $this->textoPost('cantidad');
             if (!ctype_digit($cantidad)) {
-                return $this->handleBadRequest('Cantidad inválida');
+                return $this->peticionIncorrecta('Cantidad inválida');
             }
 
             $repo = new ProductoRepository($this->db());
@@ -50,7 +50,7 @@ trait Cambios
             if ($variante === null) {
                 // Removed or deactivated since it was added; drop the line instead of erroring.
                 $this->carrito()->quitar($sku);
-                return $this->redirect('/c/');
+                return $this->redirigir('/c/');
             }
 
             return $this->ponerCantidad($sku, (int)$cantidad, (int)$variante['stock']);
@@ -66,7 +66,7 @@ trait Cambios
     {
         $carrito = $this->carrito();
         if (!$carrito->actualizar($sku, (int)min($deseado, $stock))) {
-            return $this->handleBadRequest('El carrito ya tiene demasiados productos distintos');
+            return $this->peticionIncorrecta('El carrito ya tiene demasiados productos distintos');
         }
         $queda = $carrito->cantidadDe($sku);
         if ($queda < $deseado) {
@@ -74,6 +74,6 @@ trait Cambios
                 . ($queda < $stock ? 'el máximo por producto es ' . Cart::MAX_CANTIDAD . '.' : 'no hay suficiente stock.'));
         }
 
-        return $this->redirect('/c/');
+        return $this->redirigir('/c/');
     }
 }

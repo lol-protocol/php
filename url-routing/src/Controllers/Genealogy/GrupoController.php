@@ -16,7 +16,7 @@ class GrupoController extends BaseController
     }
 
     /**
-     * One of the grupo's pages: the standard read action (see renderFound()) with what $datos lists about it. A grupo that
+     * One of the grupo's pages: the standard read action (see mostrarSiExiste()) with what $datos lists about it. A grupo that
      * was merged into another leads to the same page of the one that stays ($accion is that page's code, null for its own).
      *
      * @param array<string, mixed> $params
@@ -26,7 +26,7 @@ class GrupoController extends BaseController
     {
         $repo = $this->repo();
 
-        return $this->renderFound($params, $repo->find(...), "genealogy/grupo/{$vista}", 'grupo',
+        return $this->mostrarSiExiste($params, $repo->find(...), "genealogy/grupo/{$vista}", 'grupo',
             static fn(int $id): array => $datos($repo, $id), self::movida('grupo', $repo->aliasDe(...), $accion));
     }
 

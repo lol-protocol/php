@@ -21,7 +21,7 @@ class EtiquetaController extends BaseController
     public function show(array $params = []): string
     {
         $repo = $this->repo();
-        return $this->renderFound($params, $repo->etiqueta(...), 'pos/etiqueta/show', 'etiqueta');
+        return $this->mostrarSiExiste($params, $repo->etiqueta(...), 'pos/etiqueta/show', 'etiqueta');
     }
 
     /**
@@ -30,7 +30,7 @@ class EtiquetaController extends BaseController
     public function productos(array $params = []): string
     {
         $repo = $this->repo();
-        return $this->renderFound($params, $repo->etiqueta(...), 'pos/etiqueta/productos', 'etiqueta',
+        return $this->mostrarSiExiste($params, $repo->etiqueta(...), 'pos/etiqueta/productos', 'etiqueta',
             fn(int $id) => ['productos' => $repo->productosConEtiqueta($id)]);
     }
 }

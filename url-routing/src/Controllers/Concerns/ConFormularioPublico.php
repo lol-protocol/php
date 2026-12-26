@@ -21,7 +21,7 @@ trait ConFormularioPublico
      */
     protected function detalleYContacto(): array
     {
-        return ['detalle' => trim($this->postString('detalle')), 'contacto' => trim($this->postString('contacto'))];
+        return ['detalle' => trim($this->textoPost('detalle')), 'contacto' => trim($this->textoPost('contacto'))];
     }
 
     /**
@@ -38,7 +38,7 @@ trait ConFormularioPublico
         if ($sinEnviar !== null) {
             return $sinEnviar;
         }
-        if ($this->postString(FormularioPublico::CAMPO_TRAMPA) !== '') {
+        if ($this->textoPost(FormularioPublico::CAMPO_TRAMPA) !== '') {
             return $descartar();
         }
 

@@ -93,7 +93,7 @@ El largo debe ser único dentro del mismo sitio (mismo dominio); no hace falta q
 1. Una migración nueva `database/<sitio>/migrations/NNN_nuevo_tipo.sql` con la
    tabla (llave primaria = id de la URL, con `CHECK` del ancho de dígitos).
 2. Un repositorio en `src/Repositories/<Sitio>/` con `find()` y una consulta por acción.
-3. El controlador, con `renderFound()`: valida el id (400), carga el registro
+3. El controlador, con `mostrarSiExiste()`: valida el id (400), carga el registro
    (404 si no existe) y renderiza la vista.
 
 ```php
@@ -111,14 +111,14 @@ class NuevoTipoController extends BaseController
     public function show(array $params = []): string
     {
         $repo = new NuevoTipoRepository($this->db());
-        return $this->renderFound($params, $repo->find(...), 'genealogy/nuevo_tipo/show', 'nuevo_tipo');
+        return $this->mostrarSiExiste($params, $repo->find(...), 'genealogy/nuevo_tipo/show', 'nuevo_tipo');
     }
 
     public function accion_uno(array $params = []): string
     {
         // llamado en /{id-de-N-digitos}/1/
         $repo = new NuevoTipoRepository($this->db());
-        return $this->renderFound($params, $repo->find(...), 'genealogy/nuevo_tipo/accion_uno', 'nuevo_tipo',
+        return $this->mostrarSiExiste($params, $repo->find(...), 'genealogy/nuevo_tipo/accion_uno', 'nuevo_tipo',
             fn(int $id) => ['detalle' => $repo->detalle($id)]);
     }
 }
@@ -140,7 +140,7 @@ class NuevoTipoController extends BaseController
 
 ### Validar el id antes de consultar la base de datos
 
-`renderFound()` (en `BaseController`) ya lo hace: responde 400 si el id no es
+`mostrarSiExiste()` (en `BaseController`) ya lo hace: responde 400 si el id no es
 numérico y 404 si no existe. Las consultas usan siempre parámetros enlazados;
 los nombres de tabla y columna que no pueden enlazarse se validan en
 `Database::insert/update/delete`.

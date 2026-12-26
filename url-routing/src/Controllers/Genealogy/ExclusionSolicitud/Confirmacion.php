@@ -17,6 +17,6 @@ trait Confirmacion
      */
     private function confirmar(string $id): string
     {
-        return $this->redirectConAviso('Recibimos la solicitud y una persona la revisará. Si hace falta algo más, te escribirá al correo que dejaste.', '/q/' . $id . '/');
+        return $this->redirigirConAviso('Recibimos la solicitud y una persona la revisará. Si hace falta algo más, te escribirá al correo que dejaste.', '/q/' . $id . '/');
     }
 }

@@ -23,5 +23,5 @@ Lo que queda, por prioridad. Lo que no depende de código está marcado 🧑 (lo
 - 🔎 Ningún archivo activo de `src/` pasa de 100 líneas: `QueryCache` y `PersonaCli`, que estaban `@deprecated`, ahora están en `_Garbage/`. Un archivo nuevo que pase de 100 se parte por su división natural.
 
 ## 🟢 Baja
-- 🔎 Los nombres de `Support/` ya están en español (`Web/`, `Seguridad/`, `Nucleo/`, `Datos/` y `Rutas/Router.php`). Quedan los de otras carpetas (por ejemplo `Controllers/`: `handleNotFound`, `getString`), que se hacen igual, por carpeta y con la CI en verde.
+- 🔎 Los nombres de `Support/` ya están en español (`Web/`, `Seguridad/`, `Nucleo/`, `Datos/` y `Rutas/Router.php`). También los de `Controllers/Concerns/`. Sin renombrar quedan las acciones de los controladores que salen de `config/routes/` (`shipping`, `payment`, `invoice`, `track`…): cambiarlas toca la configuración de rutas.
 - 🔎 Regenerar `manifiesto.tsv` de la raíz tras los movimientos de carpetas (PR aparte).

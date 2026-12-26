@@ -22,12 +22,12 @@ class LugarController extends BaseController
     {
         $codes = $params['codes'] ?? null;
         if (!is_array($codes) || $codes === [] || count($codes) > 3) {
-            return [null, $this->handleBadRequest('Código de lugar inválido')];
+            return [null, $this->peticionIncorrecta('Código de lugar inválido')];
         }
         $validos = [];
         foreach ($codes as $code) {
             if (!is_string($code) || !ctype_alpha($code)) {
-                return [null, $this->handleBadRequest('Código de lugar inválido')];
+                return [null, $this->peticionIncorrecta('Código de lugar inválido')];
             }
             $validos[] = $code;
         }
@@ -41,13 +41,13 @@ class LugarController extends BaseController
     {
         [$ruta, $error] = $this->ruta($params);
         if ($error !== null || $ruta === null) {
-            return $error ?? $this->handleNotFound();
+            return $error ?? $this->noEncontrado();
         }
 
         $repo = new LugarRepository($this->db(), $this->privacidad());
         $lugar = $repo->find($ruta);
         if ($lugar === null) {
-            return $this->handleNotFound();
+            return $this->noEncontrado();
         }
 
         return view($view, ['lugar' => $lugar, 'jerarquia' => $repo->jerarquia($ruta)] + $extra($repo, $ruta));

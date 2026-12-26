@@ -32,16 +32,16 @@ trait Pasos
             return $sinEnviar;
         }
 
-        $direccion = trim((string)preg_replace('/\s+/u', ' ', $this->postString('direccion')));
+        $direccion = trim((string)preg_replace('/\s+/u', ' ', $this->textoPost('direccion')));
         $largo = mb_strlen($direccion);
         if (!mb_check_encoding($direccion, 'UTF-8') || $largo < self::DIRECCION_MIN || $largo > self::DIRECCION_MAX) {
-            return $this->handleBadRequest('La dirección debe tener entre ' . self::DIRECCION_MIN . ' y ' . self::DIRECCION_MAX . ' caracteres');
+            return $this->peticionIncorrecta('La dirección debe tener entre ' . self::DIRECCION_MIN . ' y ' . self::DIRECCION_MAX . ' caracteres');
         }
 
         SessionManager::getInstance()->asegurarIniciada();
         $_SESSION['envio'] = $direccion;
 
-        return $this->redirect('/p/2/');
+        return $this->redirigir('/p/2/');
     }
 
     /**
