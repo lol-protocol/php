@@ -249,6 +249,25 @@ async function principal() {
   await pagina.evaluate(function (v) { const el = document.getElementById('volumen'); el.value = v; el.dispatchEvent(new Event('input')); }, v0);
   paso('atajos de volumen: ↑ ↓ de 5 en 5 %, M silencia sin tocar el ajuste, ? lista los atajos');
 
+  // lo que no es un atajo: Ctrl, Cmd y Alt son del navegador, y el espacio sobre un botón lo pulsa
+  const foto = function () {
+    return pagina.evaluate(function () {
+      const s = window.MusicaInfinita.estado;
+      return [s.tocando, !!s.silenciado, !!s.grabacion, document.getElementById('panel').className].join(' ');
+    });
+  };
+  await pagina.evaluate(function () { document.activeElement.blur(); });
+  const antesDeCombinar = await foto();
+  for (const combinacion of ['Control+r', 'Control+m', 'Meta+h', 'Alt+n']) await pagina.keyboard.press(combinacion);
+  assert.equal(await foto(), antesDeCombinar, 'una combinación con Ctrl, Cmd o Alt actuó como atajo');
+  await pagina.focus('#ver-ajustes');
+  const ajustesOcultos = await pagina.evaluate(function () { return document.getElementById('ajustes').hidden; });
+  await pagina.keyboard.press(' ');
+  assert.equal(await pagina.evaluate(function () { return document.getElementById('ajustes').hidden; }), !ajustesOcultos, 'el espacio no pulsó el botón con el foco');
+  assert.equal(await foto(), antesDeCombinar, 'el espacio sobre un botón también pausó la música');
+  await pagina.keyboard.press(' ');
+  paso('Ctrl, Cmd y Alt no son atajos, y el espacio pulsa el botón que tiene el foco');
+
   // el motor de SoundFont: vibrato, LFO, envolvente de modulación y moduladores, sin errores y sonando
   const modulado = await pagina.evaluate(async function (datos) {
     const SF = window.SoundFont;

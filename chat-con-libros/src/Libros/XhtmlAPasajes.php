@@ -33,7 +33,7 @@ final class XhtmlAPasajes
      */
     public static function pasajes(string $html, ?string $tituloToc): array
     {
-        $tituloToc = $tituloToc !== null ? self::sinPieDeIlustracion($tituloToc) : null;
+        $tituloToc = $tituloToc !== null && self::cabeComoTitulo($tituloToc) ? self::sinPieDeIlustracion($tituloToc) : null;
         $capitulo = $tituloToc ?? '';
         $repiteToc = $tituloToc !== null; // mientras los encabezados del principio digan lo que ya dice la tabla de contenido
         $trasEncabezado = false;
@@ -54,8 +54,8 @@ final class XhtmlAPasajes
             if ($texto === '') {
                 continue; // un encabezado que es solo una imagen
             }
-            $repiteToc = $repiteToc && self::contiene((string) $tituloToc, $texto);
-            if (!$repiteToc && mb_strlen($texto) <= self::TITULO_MAXIMO) {
+            $repiteToc = $repiteToc && self::cabeComoTitulo($texto) && self::contiene((string) $tituloToc, $texto);
+            if (!$repiteToc && self::cabeComoTitulo($texto)) {
                 $capitulo = $trasEncabezado && self::esSoloNumero($capitulo) && !BloquesDeXhtml::esCapitulo($texto)
                     ? rtrim($capitulo, '.') . ": $texto"
                     : $texto;
@@ -70,6 +70,12 @@ final class XhtmlAPasajes
     {
         return preg_match('/^(?:第\S+|(?!第)\S+(?: \S+)?)$/Du', $titulo) === 1
             && preg_match('/[:：]/u', $titulo) !== 1 && BloquesDeXhtml::esCapitulo($titulo);
+    }
+
+    /** Un archivo mal cerrado puede traer el capítulo entero dentro de un encabezado o de la tabla de contenido: eso no es un título. */
+    private static function cabeComoTitulo(string $texto): bool
+    {
+        return mb_strlen($texto) <= self::TITULO_MAXIMO;
     }
 
     /** Si un título trae a otro como palabra entera: «Capítulo 1: El relojero» trae «Capítulo 1», y «PRIMERA PARTE» no trae «I». */

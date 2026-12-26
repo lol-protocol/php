@@ -4,6 +4,7 @@
 
 import { mostrar } from '../nucleo/texto.js';
 import { personaSegun } from '../generador/persona-vestida.js';
+import { validarObjeto } from '../generador/comprobaciones.js';
 import { validarAnio, validarDetalle, validarSemilla } from '../generador/validacion.js';
 import { GENERACIONES_MAX, GENERACIONES_MIN, nombreDeRuta, validarLinaje } from './linaje.js';
 import { dibujarArbol } from './arbol.js';
@@ -23,7 +24,7 @@ const NACE_PADRE = 30, NACE_MADRE = 26; // años de diferencia con el hijo, en p
  * Devuelve { svg, personas: [{ ruta, rol, generacion, sexo, edad, anio, nacimiento, etnia, nombre, persona }], titulo }.
  */
 export function generarFamilia(opc = {}) {
-  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
+  validarObjeto(opc);
   const { semilla = 1, generaciones = 3, anio = 1950, edad = 30, sexo, etnia, linaje, saludo, detalle = 'medio', compacto, ...resto } = opc;
   validarDetalle(detalle);
   validarSemilla(semilla);

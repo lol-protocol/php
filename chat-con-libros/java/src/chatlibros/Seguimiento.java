@@ -38,16 +38,17 @@ final class Seguimiento {
             return List.of();
         }
         List<Conversador.Cita> citas = conversador.pasajesPara(anterior + " " + pregunta, CANDIDATOS);
-        Set<String> nuevos = cuantos(pregunta) > 0 ? loNuevo(pregunta) : null;
+        Set<String> nuevos = loNuevo(pregunta);
         return citas.stream()
-                .filter(c -> nuevos == null || delLibro.terminos(c.texto()).stream().anyMatch(nuevos::contains))
+                .filter(c -> nuevos.isEmpty() || delLibro.terminos(c.texto()).stream().anyMatch(nuevos::contains))
                 .limit(Conversador.MAX_CITAS)
                 .toList();
     }
 
-    /** Los términos de la pregunta; en chino y japonés, si hay pares, sin los caracteres sueltos. */
+    /** Los términos de la pregunta, sin el «allora» o el «entonces» con que empieza; en chino y japonés, si hay pares, sin los caracteres sueltos. */
     private Set<String> loNuevo(String pregunta) {
-        List<String> terminos = conversador.terminosParaBuscar(pregunta);
+        Idioma i = idiomaDe(pregunta);
+        List<String> terminos = conversador.terminosParaBuscar(Intenciones.sinSeguimiento(i, Intenciones.sinSaludo(i, pregunta)));
         List<String> pares = delLibro.esCjk() ? terminos.stream().filter(t -> Idioma.largo(t) >= 2).toList() : List.of();
         return new HashSet<>(pares.isEmpty() ? terminos : pares);
     }

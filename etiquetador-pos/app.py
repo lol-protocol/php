@@ -30,7 +30,6 @@ Se configura con variables de entorno (todas opcionales):
 No guarda ni registra el texto que recibe.
 """
 import argparse
-import json
 import sys
 import threading
 import traceback
@@ -48,6 +47,10 @@ from etiquetador.idiomas import IDIOMAS, PREDETERMINADO  # noqa: E402
 # importando para no romper a quien los tome de app (MAX_BYTES sí lo usan las pruebas).
 from etiquetador.peticion import (  # noqa: E402,F401
     CAMPOS, FORMATOS, MAX_BYTES, ErrorPeticion, leer_cuerpo, leer_peticion,
+)
+from etiquetador.respuesta import (  # noqa: E402
+    a_bytes_json as _json, cabeceras_cors, cabeceras_de_respuesta, descripcion_idioma,
+    respuesta_json as _respuesta_json,
 )
 
 VERSION_API = "1"
@@ -76,17 +79,7 @@ class API:
         return et if lexico else et.sin_lexico()
 
     def descripcion_idioma(self, codigo):
-        i = IDIOMAS[codigo]
-        return {
-            "codigo": i.codigo,
-            "nombre": i.nombre,
-            "corpus": i.corpus,
-            "version_corpus": i.version,
-            "licencia": i.licencia,
-            "url_licencia": i.url_licencia,
-            "atribucion": i.cita,
-            "lexico_colores": bool(i.lexico),
-        }
+        return descripcion_idioma(codigo)
 
     # --- WSGI ---
 
@@ -130,24 +123,11 @@ class API:
         return self._responder(responder, estado, cuerpo, tipo, cabeceras_cors)
 
     def _responder(self, responder, estado, cuerpo, tipo, extra, largo=None):
-        cabeceras = []
-        if tipo:
-            cabeceras.append(("Content-Type", f"{tipo}; charset=utf-8"))
-        cabeceras.append(("Content-Length", str(len(cuerpo) if largo is None else largo)))
-        cabeceras.append(("Cache-Control", "no-store"))
-        cabeceras.append(("X-Content-Type-Options", "nosniff"))
-        cabeceras.extend(extra)
-        responder(f"{estado.value} {estado.phrase}", cabeceras)
+        responder(f"{estado.value} {estado.phrase}", cabeceras_de_respuesta(cuerpo, tipo, extra, largo))
         return [cuerpo]
 
     def cabeceras_cors(self, origen):
-        if not origen or not self.config.origenes:
-            return []
-        if "*" in self.config.origenes:
-            return [("Access-Control-Allow-Origin", "*")]
-        if origen in self.config.origenes:
-            return [("Access-Control-Allow-Origin", origen), ("Vary", "Origin")]
-        return [("Vary", "Origin")]
+        return cabeceras_cors(self.config.origenes, origen)
 
     # --- rutas ---
 
@@ -205,16 +185,6 @@ class API:
 
     def leer_peticion(self, entorno):
         return leer_peticion(entorno, self.config.max_bytes, self.config.idiomas, self.predeterminado)
-
-
-def _json(datos):
-    return json.dumps(datos, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-
-
-def _respuesta_json(datos, estado=HTTPStatus.OK):
-    """(estado, cuerpo, tipo) de una respuesta JSON, como las que devuelven las rutas."""
-    return estado, _json(datos), "application/json"
-
 
 
 def crear_app(entorno=None):

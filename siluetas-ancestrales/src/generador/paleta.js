@@ -17,6 +17,7 @@ const distanciaColor = (a, b) => { const [r1, g1, b1] = hexARgb(a), [r2, g2, b2]
  * Devuelve { ok, sustituye }: `sustituye` es el tinte pedido al que reemplazan, o null.
  */
 export function tintesDelAnio(ids, anio) {
+  if (!Array.isArray(ids)) throw new Error('tintesDelAnio necesita una lista de ids de tinte.');
   const ok = ids.filter((id) => { const t = propio(TINTES_POR_ID, id); return t && disponible(t, anio); });
   if (ok.length || anio === undefined) return { ok: ok.length ? ok : ids, sustituye: null };
   const original = TINTES_POR_ID[ids[0]];

@@ -37,7 +37,7 @@ function recorrer() {
     prompt: function (t, v) { r.push('prompt(' + t + ',' + v + ')'); return respuestas.prompt.length ? respuestas.prompt.shift() : null; },
     confirm: function (t) { r.push('confirm(' + t + ')'); return respuestas.confirm.shift(); },
   };
-  cargar(ventana, ['panel-sesiones-ayudas', 'panel-sesiones-listas']);
+  cargar(ventana, ['dom', 'panel-sesiones-ayudas', 'panel-sesiones-listas']);
 
   const AJ = { fidelidad: 0.7, variacion: 0.4, estilo: 'pop' };
   const fav = (nombre, semilla) => S.crearFavorito({ nombre: nombre, semilla: semilla, ajustes: AJ, canciones: [], generador: 1, ahora: 1000 });

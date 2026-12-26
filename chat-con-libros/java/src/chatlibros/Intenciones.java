@@ -24,6 +24,9 @@ final class Intenciones {
     static String de(Idioma idioma, String pregunta, String nombres) {
         String resto = sinSaludo(idioma, pregunta);
         String clave = deReglas(idioma, resto, nombres); // «Hola, ¿quién es el autor?» pregunta por el autor
+        if (clave == null) {
+            clave = deReglas(idioma, sinSeguimiento(idioma, resto), nombres); // «¿Y un resumen?»
+        }
         return clave == null && !resto.equals(pregunta) && esSoloSaludo(idioma, resto) ? "saludo" : clave;
     }
 
@@ -58,13 +61,19 @@ final class Intenciones {
     /** Lo que hay que buscar: la pregunta sin saludo ni «resumen de…», que no son palabras del libro. */
     static String loQueSeBusca(Idioma idioma, String pregunta) {
         String sin = sinSaludo(idioma, pregunta);
-        String tema = sinComienzo(idioma, sin, "intencion.resumen.inicio");
-        return idioma.terminos(tema).isEmpty() ? sin : tema;
+        String peticion = sinSeguimiento(idioma, sin); // «¿Y un resumen de la carta?»
+        String tema = sinComienzo(idioma, peticion, "intencion.resumen.inicio");
+        return tema.equals(peticion) || idioma.terminos(tema).isEmpty() ? sin : tema;
     }
 
     /** Si empieza como quien sigue con lo anterior: «¿Y la hermana?» (ver Intenciones.php). */
     static boolean sigueLaAnterior(Idioma idioma, String pregunta) {
-        return !sinComienzo(idioma, pregunta, "intencion.seguimiento.inicio").equals(pregunta);
+        return !sinSeguimiento(idioma, pregunta).equals(pregunta);
+    }
+
+    /** La pregunta sin el «y», «entonces»… con que sigue a la anterior (ver Intenciones.php). */
+    static String sinSeguimiento(Idioma idioma, String pregunta) {
+        return sinComienzo(idioma, pregunta, "intencion.seguimiento.inicio");
     }
 
     /** «Resumen» o «¿De qué trata esta novela?», pero no «resumen de la carta» (ver Intenciones.php). */

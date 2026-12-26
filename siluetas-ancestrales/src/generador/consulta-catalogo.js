@@ -8,7 +8,7 @@ import { PATRONES_ID } from '../nucleo/patrones.js';
 import { ETNIAS } from '../../datos/catalogo/etnias/index.js';
 import { PERFILES } from '../../datos/catalogo/colores/perfiles.js';
 import { enEpoca } from '../nucleo/numeros.js';
-import { validarNombres } from './validacion.js';
+import { validarFiltro } from './validacion.js';
 import { INFANCIA_MAX, VEJEZ_MIN } from '../nucleo/edades.js';
 
 /** Prendas que solo se usan de adulto (armadura, toga, hábito, sotana, estola…). */
@@ -23,8 +23,6 @@ export function edadesDe(a) {
 export const esInfantil = (a) => !!a.edades && a.edades[1] <= INFANCIA_MAX;
 export const esMayor = (a) => !!a.edades && a.edades[0] >= VEJEZ_MIN;
 
-const FILTROS = ['region', 'regiones', 'prefijos', 'excluirPrefijos', 'anio', 'epoca', 'sexo', 'clase', 'edad'];
-
 /**
  * Atuendos que cumplen los filtros: { region, regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase, edad }.
  * `prefijos` deja los atuendos cuyo id empieza con alguno de ellos y `excluirPrefijos` los quita. `epoca` ([desde, hasta]) deja los que se usaron en algún momento de ella. Con `edad` no salen los de
@@ -32,7 +30,7 @@ const FILTROS = ['region', 'regiones', 'prefijos', 'excluirPrefijos', 'anio', 'e
  * desde los 65 los de personas mayores, si los hay.
  */
 export function buscarAtuendos(filtro = {}) {
-  validarNombres(filtro, FILTROS);
+  validarFiltro(filtro);
   const { region, regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase, edad } = filtro;
   const enRegiones = regiones ?? (region ? [region] : null);
   const conEdad = edad !== undefined && edad !== null;

@@ -8,7 +8,7 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { acotar, limpiarTexto } = enNode ? require('./comun.js') : raiz.Comun;
+  const { acotar, limpiarTexto, esClaveDePista } = enNode ? require('./comun.js') : raiz.Comun;
 
   const VERSION_FORMATO = 1;
   const FORMATO = 'musica-infinita-sesion';
@@ -116,11 +116,9 @@
     let n = 0;
     for (const id of Object.keys(p)) {
       if (n >= MAX.canciones) break;
-      if (id.length > 300 || typeof p[id] !== 'string') continue;
-      if (p[id] === 'todas' || /^\d{1,4}:\d{1,2}$/.test(p[id])) {
-        out[id] = p[id];
-        n++;
-      }
+      if (id.length > 300 || !esClaveDePista(p[id])) continue;
+      out[id] = p[id];
+      n++;
     }
     return out;
   }

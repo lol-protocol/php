@@ -470,7 +470,7 @@ regéneralos con `php bin/vectores.php --escribir`):
 - `pruebas/datos/vectores-largo.tsv`: la búsqueda de libro largo, forzada sobre los cuentos de muestra (un párrafo por
   capítulo, para que haya ventanas): cómo se parten las oraciones de `pruebas/datos/frases-oraciones.txt`, cuántas
   unidades salen de cada libro y, de cada pregunta de `evaluacion-idiomas.tsv`, sus dos citas (capítulo, puntaje y huella del texto).
-- `pruebas/datos/vectores-seguimiento.tsv`: de cada pareja de `pruebas/datos/seguimientos.tsv` (19, en los 9 idiomas), si la
+- `pruebas/datos/vectores-seguimiento.tsv`: de cada pareja de `pruebas/datos/seguimientos.tsv` (22, en los 9 idiomas), si la
   segunda pregunta sigue a la primera y qué pasajes responden a las dos juntas.
 
 El port de Java lee los mismos archivos y debe dar lo mismo:

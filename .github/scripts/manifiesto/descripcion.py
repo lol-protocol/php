@@ -31,7 +31,7 @@ def _cabecera(texto, lenguaje):
         return m.group(1).strip() if m else ''
     if lenguaje == 'Python':
         m = re.search(r'^(?:#!.*\n)?\s*(?:"""|\'\'\')\s*(.+)', texto)
-        return _limpia(m.group(1)) if m else ''
+        return _limpia(re.sub(r'(?:"""|\'\'\').*$', '', m.group(1))) if m else ''  # docstring de una línea: sin las comillas de cierre
     for linea in texto.split('\n')[:40]:
         s = linea.strip()
         if not s or s in ('<?php', '?>') or s.startswith(('#!', 'declare(', 'namespace ', 'use ', 'import ', 'package ', '"use strict"', "'use strict'")):

@@ -1,5 +1,5 @@
 /*
- * La interfaz: engancha los controles, el teclado y el arrastre de archivos, y arranca la grabación y la exportación.
+ * La interfaz: engancha los controles y arranca la grabación y la exportación.
  *
  * Solo navegador. Parte de la aplicación (ver app.js): se carga antes de app.js.
  */
@@ -20,12 +20,7 @@
 
   /** Rellena un selector con una opción por elemento de `pares` ([valor, texto]) y lo deja en `valor`. */
   function llenarSelector(sel, pares, valor) {
-    for (const [v, texto] of pares) {
-      const o = document.createElement('option');
-      o.value = v;
-      o.textContent = texto;
-      sel.append(o);
-    }
+    window.Dom.agregarOpciones(sel, pares, function (p) { return p[0]; }, function (p) { return p[1]; });
     sel.value = valor;
   }
 
@@ -136,62 +131,6 @@
     $('ninguno').addEventListener('click', function () { AppMusica.marcarTodas(false); });
   }
 
-  function ligarArrastre() {
-    let profundidad = 0;
-    window.addEventListener('dragenter', function (e) { e.preventDefault(); profundidad++; document.body.classList.add('arrastrando'); });
-    window.addEventListener('dragleave', function () { if (--profundidad <= 0) { profundidad = 0; document.body.classList.remove('arrastrando'); } });
-    window.addEventListener('dragover', function (e) { e.preventDefault(); });
-    window.addEventListener('drop', function (e) {
-      e.preventDefault();
-      profundidad = 0;
-      document.body.classList.remove('arrastrando');
-      AppMusica.cargarArchivos(Array.from(e.dataTransfer.files));
-    });
-  }
-
-  /** Teclado, como en Winamp: una tecla, una acción. No se mete con lo que se escribe en un campo. */
-  function alPulsarTecla(e) {
-    if (e.target.matches('input[type="text"], input[type="number"], select')) return;
-    const k = e.key.toLowerCase();
-    if (k === ' ') { e.preventDefault(); AppMusica.alternar(); }
-    else if (k === 'n') AppMusica.siguienteSeccion();
-    else if (k === 'v' && estado.vis) AppMusica.cambiarVisual(estado.vis.siguienteModo());
-    else if (k === 'p' && estado.vis) AppMusica.avisar('Ajuste visual: ' + estado.vis.siguientePreset());
-    else if (k === 'f') AppMusica.pantallaCompleta();
-    else if (k === 'r') alternarGrabacion();
-    else if (k === 'h') AppMusica.ocultarPanel();
-    else if (k === 'm') AppMusica.alternarSilencio();
-    else if ((k === 'arrowup' || k === 'arrowdown') && !e.target.matches('input[type="range"]')) {
-      e.preventDefault();
-      AppMusica.cambiarVolumen(k === 'arrowup' ? 0.05 : -0.05);
-    } else if (k === '?' || k === '/') AppMusica.avisar(AppMusica.ATAJOS);
-  }
-
-  /** El panel y la pantallita se esconden solos al no mover el ratón. */
-  function ligarPanelQuieto() {
-    let quieto = null;
-    const despertar = function () {
-      $('panel').classList.remove('oculto');
-      $('pantallita').classList.remove('oculto');
-      clearTimeout(quieto);
-      quieto = setTimeout(function () {
-        if (estado.tocando && $('ajustes').hidden && !estado.panelFijo) $('panel').classList.add('oculto');
-      }, 4000);
-    };
-    window.addEventListener('mousemove', despertar);
-    window.addEventListener('touchstart', despertar, { passive: true });
-  }
-
-  /** Los controles de medios del sistema (teclas multimedia, pantalla de bloqueo). */
-  function ligarControlesDelSistema() {
-    if (!('mediaSession' in navigator)) return;
-    try {
-      navigator.mediaSession.setActionHandler('play', function () { if (!estado.tocando) AppMusica.alternar(); });
-      navigator.mediaSession.setActionHandler('pause', function () { if (estado.tocando) AppMusica.alternar(); });
-      navigator.mediaSession.setActionHandler('nexttrack', AppMusica.siguienteSeccion);
-    } catch (e) { /* sin controles del sistema */ }
-  }
-
   function crearPanelSesiones() {
     estado.panelSesiones = window.PanelSesiones.crear({
       estado: estado,
@@ -221,10 +160,7 @@
     ligarRangos();
     ligarCampos();
     ligarBotones();
-    ligarArrastre();
-    window.addEventListener('keydown', alPulsarTecla);
-    ligarPanelQuieto();
-    ligarControlesDelSistema();
+    AppMusica.ligarGestos();
     crearPanelSesiones();
     AppMusica.cargarBiblioteca();
   }
@@ -232,6 +168,7 @@
   function exportarAudio() { return exportador.exportarAudio.apply(null, arguments); }
 
   Object.assign(AppMusica, {
+    alternarGrabacion: alternarGrabacion,
     exportarAudio: exportarAudio,
     iniciarInterfaz: iniciarInterfaz,
   });
