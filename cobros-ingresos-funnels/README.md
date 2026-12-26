@@ -928,7 +928,7 @@ views/                  plantillas PHP: una carpeta por sección o entidad (dash
                         listado, alta, edicion y anulacion (boletas y pagos; los
                         clientes tienen listado, alta, ficha, anonimizar y rango; las notas, listado
                         y devolucion). Con partials
-                        compartidos: _filtro_de_periodo.php (el formulario de tablero, funnel y cohortes), _filtro_fechas.php (el período y el rango
+                        compartidos: _formulario_de_periodo.php (el formulario de tablero, funnel y cohortes), _campos_de_periodo.php (el período y el rango
                         Desde/Hasta de las cinco pantallas con filtro),
                         _avisos.php (los avisos de arriba de la pantalla),
                         _paginacion.php (Anterior/Siguiente con número de
@@ -939,7 +939,7 @@ views/                  plantillas PHP: una carpeta por sección o entidad (dash
                         confirmar anulación), _grafico_antiguedad_de_cartera.php y
                         _grafico_serie_mensual.php (los dos graficos de barras
                         que se repetian en dashboard, cobros, pagos y funnel),
-                        _celdas_de_boleta.php y _celdas_de_pago.php (las celdas
+                        _campo_cliente.php, _celdas_de_boleta.php y _celdas_de_pago.php (las celdas
                         que comparten el listado y la ficha del cliente) y la
                         función tarjeta_kpi() (el indicador simple de arriba de
                         una pantalla);

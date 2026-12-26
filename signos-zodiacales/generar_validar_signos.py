@@ -4,12 +4,10 @@ import zodiaco
 from generar_constantes import ELEMENTOS_CHINOS, ELEMENTOS_OCCIDENTALES, ESTADOS_DE_REVISION, IDIOMAS, MODALIDADES, POLARIDADES, TERMINOS_DE_INTERFAZ
 from generar_exportar import publicos
 from generar_validar_base import (
-    _errores_de_campos, _errores_de_cobertura, _errores_de_terminos, _errores_de_traducciones, _fecha_iso_valida, _fecha_valida, _revisar,
+    _errores_de_campos, _errores_de_cobertura, _errores_de_idiomas, _errores_de_terminos, _errores_de_traducciones, _fecha_iso_valida,
+    _fecha_valida, _revisar,
 )
 from generar_validar_figuras import _errores_de_figura
-
-_CODIGOS = set(IDIOMAS)
-
 
 _TERMINOS = ELEMENTOS_OCCIDENTALES | ELEMENTOS_CHINOS | MODALIDADES | POLARIDADES | TERMINOS_DE_INTERFAZ | set(zodiaco.ORDEN_CALDEO)
 
@@ -26,8 +24,7 @@ def _errores_de_version_y_revision(datos):
         errores.append("version: tiene que ser X.Y.Z (versionado semántico)")
 
     revision = datos.get("revision", {})
-    if set(revision) != _CODIGOS:
-        errores.append(f"revision: no tiene exactamente los {len(IDIOMAS)} idiomas")
+    errores += _errores_de_idiomas("revision", revision)
     for codigo, estado in revision.items():
         if estado.get("estado") not in ESTADOS_DE_REVISION:
             errores.append(f"revision/{codigo}: estado tiene que ser uno de {ESTADOS_DE_REVISION}")
@@ -42,10 +39,8 @@ def _errores_de_version_y_revision(datos):
 
 def _errores_del_ciclo(datos):
     """Problemas de las reglas de `nombres_del_ciclo`."""
-    errores = []
     ciclo = datos.get("nombres_del_ciclo", {})
-    if set(ciclo) != _CODIGOS:
-        errores.append(f"nombres_del_ciclo: no tiene exactamente los {len(IDIOMAS)} idiomas")
+    errores = _errores_de_idiomas("nombres_del_ciclo", ciclo)
     for codigo, regla in ciclo.items():
         errores += _errores_de_campos(f"nombres_del_ciclo/{codigo}", regla, ("plantilla", "idiomatica"), ("elision", "elementos"))
         plantilla = regla.get("plantilla", "")
@@ -147,7 +142,7 @@ def _errores_del_conjunto(signos):
     return errores
 
 
-def validar(datos):
+def validar_signos(datos):
     """Devuelve la lista de problemas de datos/signos.json (vacía si está bien)."""
     if not isinstance(datos, dict) or not isinstance(datos.get("signos"), list):
         return ["signos: el archivo tiene que ser un objeto con la lista «signos»"]

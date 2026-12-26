@@ -98,7 +98,7 @@ class PruebasDeLasReglas(unittest.TestCase):
     def test_cada_dato_roto_da_su_aviso(self):
         esp, arb = zodiaco.cargar_espiritus(), zodiaco.cargar_arboles()
         validadores = {
-            "signos": (cargar_datos(), generar.validar),
+            "signos": (cargar_datos(), generar.validar_signos),
             "espiritus": (esp, generar.validar_espiritus),
             "arboles": (arb, lambda a: generar.validar_arboles(a, esp)),
             "numerologia": (zodiaco.cargar_numerologia(), lambda n: generar.validar_numerologia(n, arb, esp)),
@@ -114,7 +114,7 @@ class PruebasDeLasReglas(unittest.TestCase):
 
     def test_los_valores_justo_en_el_limite_valen(self):
         for ruta, valor in (((*CIELO, "estrellas", 0), [0, 0]), ((*CIELO, "estrellas", 0), [200, 200])):
-            self.assertEqual(generar.validar(romper(cargar_datos(), ruta, valor)), [])
+            self.assertEqual(generar.validar_signos(romper(cargar_datos(), ruta, valor)), [])
         for ruta, valor in (((*BAEL, "legiones"), 1), ((*BAEL, "legiones"), None), ((*BAEL, "rangos"), list(zodiaco.RANGOS))):
             self.assertEqual(generar.validar_espiritus(romper(zodiaco.cargar_espiritus(), ruta, valor)), [])
 

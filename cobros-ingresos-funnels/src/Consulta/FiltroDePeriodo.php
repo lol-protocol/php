@@ -10,7 +10,7 @@ final class FiltroDePeriodo
 {
     /**
      * Los periodos que ofrece el selector, con el texto que se muestra: la unica
-     * lista, la que lee meses() para validar y la que dibuja views/_filtro_fechas.php
+     * lista, la que lee meses() para validar y la que dibuja views/_campos_de_periodo.php
      * (el <select> estaba copiado en cinco vistas, y los valores validos aparte).
      */
     public const OPCIONES_MESES = [3 => 'Últimos 3 meses', 6 => 'Últimos 6 meses', 12 => 'Últimos 12 meses'];
@@ -70,7 +70,7 @@ final class FiltroDePeriodo
      * meses + el rango activo (personalizado si esta presente y es valido,
      * si no el de meses) + si ese rango activo es el personalizado: el combo
      * que Dashboard/Cobros/Pagos/Funnel/Cohortes repetian cada uno por su
-     * cuenta en 3 lineas. Ademas, lo que necesita views/_filtro_fechas.php
+     * cuenta en 3 lineas. Ademas, lo que necesita views/_campos_de_periodo.php
      * (lo tipeado en Desde/Hasta) y los avisos de lo que se ignoro.
      * @return array{meses: int, desde: string, hasta: string, personalizado: bool, desdeIngresado: string, hastaIngresado: string, avisos: list<array{tipo: string, texto: string}>}
      */

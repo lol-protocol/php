@@ -4,6 +4,9 @@ import math
 
 from .datos import _copia, cargar_arboles
 
+# El día juliano de J2000.0 (1/01/2000 a las 12:00), desde donde cuentan las dos series.
+_J2000 = 2451545.0
+
 # Ayanamsa de Lahiri (la distancia entre el zodiaco tropical y el sideral): 23°51′11″ en J2000.0 y unos 50,29″ al año.
 _AYANAMSA_J2000 = 23.85306
 _AYANAMSA_POR_ANIO = 50.29 / 3600
@@ -39,6 +42,12 @@ def _dia_juliano(instante):
     return instante.timestamp() / 86400 + 2440587.5
 
 
+def _posicion_del_nakshatra(sideral):
+    """La posición (0 a 26) del nakshatra de una longitud sideral. Se multiplica antes de dividir: con `// (360 / 27)`,
+    una longitud justo en el límite (240°) daba el nakshatra anterior por redondeo."""
+    return int(sideral * 27 / 360)
+
+
 def longitud_de_la_luna(instante):
     """La longitud eclíptica tropical de la Luna, en grados (0 a 360), en un instante.
 
@@ -46,7 +55,7 @@ def longitud_de_la_luna(instante):
     aleja más de 0,05° (unos 4 minutos de movimiento de la Luna). Un `date` se toma a las 12:00 UTC y un
     `datetime` sin huso, como UTC. No corrige la diferencia entre el tiempo universal y el terrestre (≈ 1 minuto).
     """
-    t = (_dia_juliano(instante) - 2451545.0) / 36525.0
+    t = (_dia_juliano(instante) - _J2000) / 36525.0
     media = 218.3164477 + 481267.88123421 * t - 0.0015786 * t * t
     d = math.radians(297.8501921 + 445267.1114034 * t - 0.0018819 * t * t)
     m = math.radians(357.5291092 + 35999.0502909 * t - 0.0001536 * t * t)
@@ -68,5 +77,5 @@ def nakshatra_de_instante(instante):
     del siguiente. Para una persona, hace falta el instante del nacimiento (con su huso horario).
     """
     jd = _dia_juliano(instante)
-    sideral = _modulo_360(longitud_de_la_luna(instante) - (_AYANAMSA_J2000 + (jd - 2451545.0) / 365.25 * _AYANAMSA_POR_ANIO))
-    return _copia({"nakshatra": cargar_arboles()["nakshatras"][int(sideral // (360 / 27))], "longitud_sideral": sideral})
+    sideral = _modulo_360(longitud_de_la_luna(instante) - (_AYANAMSA_J2000 + (jd - _J2000) / 365.25 * _AYANAMSA_POR_ANIO))
+    return _copia({"nakshatra": cargar_arboles()["nakshatras"][_posicion_del_nakshatra(sideral)], "longitud_sideral": sideral})

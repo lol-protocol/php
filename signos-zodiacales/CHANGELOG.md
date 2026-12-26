@@ -4,6 +4,17 @@ Los cambios de `datos/` y de lo que se calcula con ellos, de lo más reciente a 
 
 Versionado semántico: la **mayor** cambia si se rompe el esquema de `datos/signos.json` o lo que devuelven las consultas; la **menor** cuando se agregan datos, campos o funciones; la **parche** cuando se corrige un texto, una fecha o una figura sin cambiar la forma.
 
+## [1.5.0] - 2026-12-26
+
+### Agregado
+- `COROS`, en Python y en PHP: los nueve coros de los ángeles. Reemplaza a `CHOROS`, que estaba mal escrito y queda como `@deprecated` con el mismo valor.
+
+### Corregido
+- `nakshatra_de_instante` en Python: una longitud justo en el límite de dos nakshatras (40°, 80°, 240°…) daba el anterior por redondeo; ahora da el que empieza, como el port a PHP.
+
+### Cambiado
+- Nombres internos que se confundían: `generar_validar.py` pasa a `generar_validar_signos.py` (`validar()` es `validar_signos()`), y los largos de los seis tramos dicen que son de los espíritus. La API no cambia.
+
 ## [1.4.9] - 2026-12-26
 
 ### Corregido

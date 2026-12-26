@@ -502,3 +502,10 @@ Se pasó axe-core por todas las pantallas, en tema claro (1280 px) y oscuro (360
 - 🧩 Lo tipeado en Desde/Hasta, su validación y el motivo por el que se ignora pasan de `FiltroDePeriodo` a
   `Consulta/RangoPersonalizado`, sin cambiar lo que hacen. `FiltroDePeriodo` baja de 141 a unas 100 líneas.
 
+## Nombres más claros y menos repetición en las vistas (26-dic-2026)
+- 🏷️ `_filtro_de_periodo.php` → `_formulario_de_periodo.php` (el formulario entero) y `_filtro_fechas.php` →
+  `_campos_de_periodo.php` (solo los campos). En ese formulario `$pagina` era el `?page=`, cuando en los listados es el número
+  de página: ahora es `$ruta`. En Clientes, `$q` y `$query` pasan a `$busqueda` (el `?q=` de la URL no cambia).
+- ♻️ El buscador por cliente de Cobros y Pagos es `_campo_cliente.php`; los estilos en línea repetidos son `.a-la-derecha` y
+  `.nota-al-pie`.
+

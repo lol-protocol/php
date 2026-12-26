@@ -2,7 +2,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Ignora /node_modules/	1	1	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto para otra IA: web-animations/	68	61	Markdown			no	no		n/a	📄
 00-LEEME.md	🎬 Web animations: guía corta	56	38	Markdown			no	no	🎬💻🚀🌐📦⚠️🧪📚	n/a	📄🔣
-01-CAMBIOS.md	Cambios de las últimas revisiones: despliegue, animaciones, contraste, nombres, DRY y pruebas	205	157	Markdown			no	no	🐛♻️🧪📝🧩🗄🎨🏷	n/a	📄🔣
+01-CAMBIOS.md	Cambios de las últimas revisiones: despliegue, animaciones, contraste, nombres, DRY y pruebas	211	161	Markdown			no	no	🐛📝♻️🧪🧩🗄🎨🏷	n/a	📄🔣
 02-PENDIENTES.md	Pendientes de web-animations/	12	9	Markdown			no	no	🔴🟡🟢	n/a	📄🔣
 README.md	Animaciones Web	222	197	Markdown			no	no	📋	n/a	📄🔣
 bin/armar-comun.js	Lo que comparten build-common.js y build-common-css.js: unir los módulos y --comprobar	27	20	JavaScript	Node >=22	65	sí	no		no	💬📏
@@ -43,7 +43,7 @@ src/animations/animacion-af.js	Genera 6 anillos concéntricos y 12 puntos radial
 src/animations/animacion-ag.css	Estilos y @keyframes de «ADN Helicoidal»	33	29	CSS		65	no	no		no	📏
 src/animations/animacion-ag.html	Página de la animación AG) ADN Helicoidal: Doble hélice de ADN girando lentamente	25	22	HTML		65	no	no		no	📏
 src/animations/animacion-ag.js	Crea los 14 pares de la doble hélice en `#dnaContainer` con delay en cascada; AnimationToggle los pausa	9	6	JavaScript	Node >=22	65	sí	no		no	💬📏
-src/animations/animacion-ah.css	Estilos y @keyframes de «Lluvia de Estrellas»	26	24	CSS		65	no	no		no	📏
+src/animations/animacion-ah.css	Estilos y @keyframes de «Lluvia de Estrellas»	24	21	CSS		65	sí	no		no	💬📏
 src/animations/animacion-ah.html	Página de la animación AH) Lluvia de Estrellas: Estrellas cayendo con brillo intermitente	25	22	HTML		65	no	no		no	📏
 src/animations/animacion-ah.js	ParticleEmitterToggle: genera estrellas cayendo cada 200ms, cada una se autoelimina tras 5s (createFallingStar)	12	10	JavaScript	Node >=22	55	no	no	★	no	📏🔣
 src/animations/animacion-ai.css	Estilos y @keyframes de «Telaraña Oscilante»	16	14	CSS		65	no	no		no	📏
@@ -173,7 +173,7 @@ tests/matrix-rain.mjs	La lluvia de código (animación R) tiene que llover: colu
 tests/particles-in-bounds.mjs	Test automático: las partículas de G no se hunden en el piso ni salen por una pared, tampoco al redimensionar la ventana	94	67	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 tests/performance-tests.js	Suite manual: FPS, carga, respuesta al botón y memoria en el equipo donde se abre	85	70	JavaScript	Node >=22	90	sí	no	🚀	es prueba	💬🧪🔣
 tests/physics-object.mjs	Test automático: PhysicsObject (ceros, modos clamp y reflect, bordes de la ventana)	73	49	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-tests/scene-behaviour.mjs	Test automático: lo que hace cada escena con lógica propia y que las 36 caben en un teléfono	180	158	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+tests/scene-behaviour.mjs	Test automático: lo que hace cada escena con lógica propia y que las 36 caben en un teléfono	187	164	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 tests/scene-geometry.mjs	Test automático: el dibujo de J, N, T, X, Y, AA, AB, AD, AE y AI es el que dice su nombre	117	101	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 tests/smoke.mjs	Test automático: las 37 páginas abren sin errores y su botón de pausa responde	40	30	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 tests/suite-base.js	SuiteBase: base de las suites manuales (resultados, iframes, impresión y exportación)	107	88	JavaScript	Node >=22	90	sí	no	✅❌⚠️📊✨	es prueba	💬🧪🔣

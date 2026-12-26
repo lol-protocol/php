@@ -55,3 +55,52 @@ function correrComprobarRevisiones(string $filas, string $cabecera = 'idioma,alc
     file_put_contents($archivo, $cabecera . "\n" . $filas);
     return correr(($proyecto ?? RAIZ) . '/bin/comprobar-revisiones.php', [$archivo], $hoy);
 }
+
+// --- revisor automático ------------------------------------------------------------------------------------------
+
+/**
+ * Una copia del proyecto con estas citas y estos extractos (ruta bajo datos/ => contenido).
+ *
+ * @param list<array<string, mixed>> $citas
+ * @param array<string, string> $extractos
+ */
+function proyectoConCitas(array $citas, array $extractos = []): string
+{
+    $dir = proyecto();
+    escribirJson($dir . '/datos/dinamicos/citas.json', ['citas' => $citas]);
+    foreach ($extractos as $ruta => $contenido) {
+        @mkdir(dirname($dir . '/datos/dinamicos/' . $ruta), 0775, true);
+        file_put_contents($dir . '/datos/dinamicos/' . $ruta, $contenido);
+    }
+    return $dir;
+}
+
+/** @return array<string, string|bool> */
+function fuenteConExtracto(string $sitio, string $extracto): array
+{
+    return fuente($sitio) + ['extracto' => $extracto];
+}
+
+const TEXTO_DE_PRUEBA = 'Una frase de prueba con seis palabras';
+
+/** @return array<string, mixed> una cita verificada con dos extractos de sitios distintos */
+function citaConExtractos(array $cambios = []): array
+{
+    return verificada('spa-t1', array_merge([
+        'fuentes' => [fuenteConExtracto('a.org', 'extractos/a.txt'), fuenteConExtracto('b.org', 'extractos/b.txt')],
+    ], $cambios));
+}
+
+const EXTRACTOS_BUENOS = ['extractos/a.txt' => "Prólogo.\nUna frase de prueba\ncon seis   palabras\nFin.", 'extractos/b.txt' => 'Otro libro: Una frase de prueba con seis palabras. Fin.'];
+
+/** Una copia del proyecto con una cita verificada, con etiquetas y con sus dos extractos buenos: lo que el revisor da por correcto. */
+function proyectoConCitaRevisable(): string
+{
+    return proyectoConCitas([citaConExtractos(['etiquetas' => ETIQUETAS_DE_PRUEBA])], EXTRACTOS_BUENOS);
+}
+
+/** El texto de docs/CRITERIOS.md. */
+function textoDeCriterios(): string
+{
+    return (string) file_get_contents(RAIZ . '/docs/CRITERIOS.md');
+}

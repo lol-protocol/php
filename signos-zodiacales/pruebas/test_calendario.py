@@ -127,7 +127,7 @@ class PruebasDeNombresDelCiclo(unittest.TestCase):
     def test_la_validacion_detecta_una_plantilla_rota(self):
         datos = copy.deepcopy(cargar_datos())
         datos["nombres_del_ciclo"]["es"]["plantilla"] = "{animal}"
-        self.assertTrue(any("nombres_del_ciclo/es" in e for e in generar.validar(datos)))
+        self.assertTrue(any("nombres_del_ciclo/es" in e for e in generar.validar_signos(datos)))
 
 
 class PruebasDeCompatibilidad(unittest.TestCase):

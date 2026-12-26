@@ -20,6 +20,19 @@ return [
         }
     },
 
+    'claveUrl: los parámetros de «desde dónde» de YouTube y Threads no cambian la página' => static function (): void {
+        foreach ([
+            ['https://www.youtube.com/watch?v=AbC123&t=5s', 'https://youtube.com/watch?v=AbC123'],
+            ['https://www.youtube.com/watch?v=AbC123&feature=share&pp=x&ab_channel=Ana', 'https://youtube.com/watch?v=AbC123'],
+            ['https://youtu.be/AbC123?t=30&si=x', 'https://youtu.be/AbC123'],
+            ['https://www.threads.net/@ana?xmt=AQ&slof=1', 'https://threads.com/@ana'],
+            ['https://www.youtube.com/watch?v=AbC123&list=PL1', 'https://youtube.com/watch?v=AbC123&list=PL1'],
+        ] as [$con, $sin]) {
+            igual("claveUrl: {$con}", Lote::claveUrl($sin), Lote::claveUrl($con));
+        }
+        igual('claveUrl: otro video sigue siendo otro', true, Lote::claveUrl('https://youtube.com/watch?v=AAA') !== Lote::claveUrl('https://youtube.com/watch?v=BBB'));
+    },
+
     'claveUrl: la clave de una clave es la misma (una exclusión no depende de cuántas veces se normalice)' => static function (): void {
         $sitios = ['facebook.com', 'es-la.facebook.com', 'x.com', 'cl.linkedin.com', 'es.findagrave.com', 'github.com', 'wikidata.org', 'youtube.com', 'example.com'];
         $rutas = ['', '/', '/Ana.Ej/', '/ana/about', '/in/ana/es', '/memorial/123/ana', '/wiki/Special:EntityData/Q42.json', '/@ana', '/ana/photos'];

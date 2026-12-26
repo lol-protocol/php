@@ -75,8 +75,9 @@ class PruebasDeEspiritus(unittest.TestCase):
     def test_el_coro_va_de_ocho_en_ocho(self):
         self.assertEqual(zodiaco.angel_de_fecha(datetime.date(2025, 3, 21))["coro"], "serafines")
         self.assertEqual(zodiaco.angel_de_fecha(datetime.date(2025, 3, 20))["coro"], "angeles")
-        coros = [zodiaco.CHOROS[(n - 1) // 8] for n in range(1, 73)]
-        self.assertEqual([coros.count(c) for c in zodiaco.CHOROS], [8] * 9)
+        self.assertIs(zodiaco.CHOROS, zodiaco.COROS)  # el nombre viejo, mal escrito, sigue valiendo
+        coros = [zodiaco.COROS[(n - 1) // 8] for n in range(1, 73)]
+        self.assertEqual([coros.count(c) for c in zodiaco.COROS], [8] * 9)
 
     def test_las_consultas_por_fecha_rechazan_lo_que_no_es_una_fecha(self):
         for funcion in (zodiaco.angel_de_fecha, zodiaco.demonio_de_fecha):

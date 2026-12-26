@@ -97,10 +97,10 @@ final class Chino
     /** @return list<int> Los años lunares entre $desde y $hasta (inclusive) que corresponden a un animal. */
     public static function aniosDelAnimal(string $idAnimal, int $desde, int $hasta): array
     {
-        $indice = Signos::exigirPosicion('chino', $idAnimal);
+        $posicion = Signos::exigirPosicion('chino', $idAnimal);
         $anios = [];
         for ($a = $desde; $a <= $hasta; $a++) {
-            if (self::posicionEnElCiclo($a, 12) === $indice) {
+            if (self::posicionEnElCiclo($a, 12) === $posicion) {
                 $anios[] = $a;
             }
         }

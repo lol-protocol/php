@@ -102,7 +102,7 @@ const animationsData = {
         title: 'Barras Ecualizador',
         category: 'Patrones',
         difficulty: 'Fácil',
-        techniques: ['Barras', 'Cascade', 'Timing'],
+        techniques: ['Barras', 'Cascada', 'Retardos'],
         description: 'Barras que suben y bajan en patrón de cascada como un ecualizador de música',
         color: 'from-rose-400 to-red-500'
       },
@@ -111,7 +111,7 @@ const animationsData = {
         title: 'Círculos Concéntricos',
         category: 'Patrones',
         difficulty: 'Fácil',
-        techniques: ['Círculos', 'Expansión', 'Scaling'],
+        techniques: ['Círculos', 'Expansión', 'Escala'],
         description: 'Anillos concéntricos que se expanden y contraen desde el centro',
         color: 'from-violet-400 to-purple-500'
       },

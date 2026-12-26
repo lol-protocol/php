@@ -11,6 +11,12 @@ function esLangValido(string $lang): bool
     return preg_match('/^[a-z]{2,3}(-[A-Z][a-z]{3})?\z/', $lang) === 1;
 }
 
+/** El aviso de un código de idioma que no está en idiomas.json: lo dan igual el validador de citas y el del registro. */
+function mensajeDeIdiomaDesconocido(mixed $idioma): string
+{
+    return 'idioma desconocido «' . valorEnMensaje($idioma) . '» (código de 3 letras, ver datos/estaticos/idiomas.json).';
+}
+
 /**
  * Los idiomas de datos/estaticos/idiomas.json, por su código de 3 letras.
  *

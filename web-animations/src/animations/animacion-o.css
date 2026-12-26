@@ -15,11 +15,11 @@
     background: radial-gradient(circle at 40% 40%, var(--color-1), var(--color-2));
     border-radius: 50%;
     filter: blur(8px);
-    animation: inkDissole 3s ease-in-out infinite;
+    animation: inkDissolve 3s ease-in-out infinite;
     box-shadow: 0 10px 40px rgba(255, 107, 107, 0.5);
 }
 
-@keyframes inkDissole {
+@keyframes inkDissolve {
     0% {
         transform: scale(0.5);
         opacity: 1;

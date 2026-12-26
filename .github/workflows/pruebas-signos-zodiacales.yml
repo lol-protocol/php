@@ -49,7 +49,7 @@ jobs:
         run: python3 generar.py --comprobar
 
       # Coherencia de los datos (fechas sin huecos ni solapes, ciclo de anos chino, elementos),
-      # que validar() atrape datos rotos y que los SVG sean validos y sin scripts.
+      # que los validadores atrapen datos rotos y que los SVG sean validos y sin scripts.
       - name: Pruebas
         working-directory: signos-zodiacales
         run: python3 -m unittest -v pruebas

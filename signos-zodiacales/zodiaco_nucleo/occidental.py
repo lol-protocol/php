@@ -2,7 +2,7 @@
 import calendar
 import datetime
 
-from .calendario import _dia_de, _el_que_cubre
+from .calendario import _dia_de, _el_que_cubre, _mes_dia
 from .datos import _copia, _exigir_posicion, _signos_de, cargar_datos
 from .validacion import _es_entero, _exigir_fecha, _exigir_uno_de
 
@@ -24,7 +24,7 @@ def _signo_occidental(fecha, sistema, datos):
     _exigir_uno_de("sistema", sistema, SISTEMAS)
     datos = datos or cargar_datos()
     rangos = ((s[sistema]["desde"], s[sistema]["hasta"], s) for s in _signos_de("occidental", datos))
-    return _el_que_cubre((fecha.month, fecha.day), rangos, f"ningún signo {sistema}")
+    return _el_que_cubre(_mes_dia(fecha), rangos, f"ningún signo {sistema}")
 
 
 def _signo_occidental_por_id(id_signo, datos):

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /** Lo que no está en los vectores: años bisiestos, piezas internas y robustez. Lo carga ejecutar.php. */
 
-use SignosZodiacales\Nucleo\{Calendario, Frases, Signos};
+use SignosZodiacales\Nucleo\{Calendario, Frases, Luna, Signos};
 use SignosZodiacales\Zodiaco;
 
 // Los tramos no dependen del año: el decanato y los 72 son los mismos en un bisiesto (2024) y en un año normal (2025),
@@ -62,4 +62,8 @@ lanza(fn () => Zodiaco::tramosDeDecanatos($piscis, 'marciano'), 'tramosDeDecanat
 igual(false, str_contains((string) (new ReflectionMethod(Zodiaco::class, 'tramosDeEspiritus'))->getDocComment(), '@deprecated'), 'tramosDeEspiritus no está obsoleto, solo su $anio');
 
 // -1e-17 llevado a [0, 360) daba 360.0 justo, y de ahí salía el nakshatra 27, que no existe (van de 0 a 26).
-igual([0.0, 0.0, 0.0, 270.0, 5.0], array_map(Calendario::modulo360(...), [-1e-17, 0.0, 360.0, -90.0, 725.0]), 'modulo360 nunca llega a 360');
+igual([0.0, 0.0, 0.0, 270.0, 5.0], array_map(Luna::modulo360(...), [-1e-17, 0.0, 360.0, -90.0, 725.0]), 'modulo360 nunca llega a 360');
+// Una longitud justo en el límite (40°, 80°…) es del nakshatra que empieza, y la última antes de 360 es del 27.
+igual([0, 3, 6, 9, 12, 15, 18, 21, 24, 26], array_map(Luna::posicionDelNakshatra(...), [0.0, 40.0, 80.0, 120.0, 160.0, 200.0, 240.0, 280.0, 320.0, 359.99999999999994]), 'posicionDelNakshatra en los límites');
+
+igual(Zodiaco::COROS, Zodiaco::CHOROS, 'CHOROS, el nombre viejo mal escrito, sigue valiendo');
