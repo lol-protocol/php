@@ -74,6 +74,13 @@ return [
         igual('instagram: los contadores no salen', false, str_contains((string) json_encode($i), 'Followers'));
     },
 
+    'github: sin og:title, el nombre sale de <title> como en las demás redes' => static function (): void {
+        $g = Detector::analizar('<html><head><link rel="canonical" href="https://github.com/octocat"><title>octocat (Ana Ejemplo) · GitHub</title></head></html>', '2026-12-26', false)->aArreglo();
+        igual('github <title>: usuario y nombre', ['octocat', 'Ana Ejemplo'], [$g['usuario'], $g['nombre']]);
+        $g = Detector::analizar('<html><head><link rel="canonical" href="https://github.com/octocat"><title>octocat</title></head></html>', '2026-12-26', false)->aArreglo();
+        igual('github <title> solo con el usuario: sin nombre', ['octocat', null], [$g['usuario'], $g['nombre']]);
+    },
+
     'youtube, tiktok, github y pinterest' => static function (): void {
         $y = Detector::analizar(muestra('youtube'))->aArreglo();
         igual('youtube: usuario sin @', 'anaejemplo', $y['usuario']);

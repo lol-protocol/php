@@ -15,7 +15,7 @@ final class GitHub extends Analizador
         // «octocat (Ana Ejemplo)» o solo «octocat»
         $nombre = null;
         $usuario = $this->usuarioDeRuta($url);
-        $titulo = $d['meta']['og:title'] ?? null;
+        $titulo = self::titulo($d);
         if ($titulo !== null) {
             $titulo = (string) preg_replace('/\s*[·|]\s*GitHub\s*$/u', '', $titulo);
             if (preg_match('/^(\S+)\s+\((.+)\)$/u', $titulo, $m) === 1) {
