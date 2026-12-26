@@ -11,7 +11,7 @@ class PruebasDeDatos(unittest.TestCase):
         cls.chinos = signos_de("chino", cls.datos)
 
     def test_los_datos_pasan_la_validacion(self):
-        self.assertEqual(generar.validar(self.datos), [])
+        self.assertEqual(generar.validar_signos(self.datos), [])
 
     def test_hay_doce_signos_de_cada_tipo(self):
         self.assertEqual(len(self.occidentales), 12)
@@ -24,7 +24,7 @@ class PruebasDeDatos(unittest.TestCase):
         # Se recorre 2024, que es bisiesto: el 29 de febrero también tiene que caer en un signo.
         for sistema in zodiaco.SISTEMAS:
             for dia in dias_del_anio_bisiesto():
-                clave = (dia.month, dia.day)
+                clave = zodiaco._mes_dia(dia)
                 donde = [s["id"] for s in self.occidentales
                          if zodiaco._en_rango(clave, s[sistema]["desde"], s[sistema]["hasta"])]
                 self.assertEqual(len(donde), 1, f"{sistema} {dia:%d/%m}: {donde or 'ningún signo'}")
@@ -159,13 +159,13 @@ class PruebasDeConsultas(unittest.TestCase):
 
 
 class PruebasDeValidacion(unittest.TestCase):
-    """validar() tiene que atrapar datos rotos, no solo aprobar los buenos."""
+    """validar_signos() tiene que atrapar datos rotos, no solo aprobar los buenos."""
 
     def setUp(self):
         self.datos = copy.deepcopy(cargar_datos())
 
     def errores_con(self, texto):
-        return [e for e in generar.validar(self.datos) if texto in e]
+        return [e for e in generar.validar_signos(self.datos) if texto in e]
 
     def test_detecta_un_idioma_que_falta(self):
         del self.datos["signos"][0]["nombres"]["da"]
@@ -245,7 +245,7 @@ class PruebasDeValidacion(unittest.TestCase):
 
     def test_un_idioma_revisado_completo_es_valido(self):
         self.datos["revision"]["es"] = {"estado": "revisado", "por": "Ana", "fecha": "2026-10-26"}
-        self.assertEqual(generar.validar(self.datos), [])
+        self.assertEqual(generar.validar_signos(self.datos), [])
         self.assertIn("Revisada por Ana (2026-10-26)", generar.indice_de(self.datos))
         self.assertIn("Traducción revisada por Ana el 2026-10-26.", generar.ficha_de(self.datos, "es"))
 
@@ -253,7 +253,7 @@ class PruebasDeValidacion(unittest.TestCase):
         self.datos["revision"]["es"] = {"estado": "revisado", "por": "Ana | Luz", "fecha": "2026-10-26"}
         self.assertIn("Revisada por Ana \\| Luz (2026-10-26)", generar.indice_de(self.datos))
         self.datos["revision"]["es"]["nota"] = "x"
-        self.assertTrue(any("['nota']" in e for e in generar.validar(self.datos)))
+        self.assertTrue(any("['nota']" in e for e in generar.validar_signos(self.datos)))
 
     def test_sin_revisar_no_lleva_mas_campos(self):
         self.datos["revision"]["es"] = {"estado": "sin_revisar", "por": "Ana"}

@@ -4,13 +4,8 @@ from generar_constantes import ANIOS_FICHA, SISTEMAS_LOCALES
 from generar_exportar import publicos
 
 
-def _dia(par):
-    mes, dia = par
-    return f"{dia:02d}/{mes:02d}"
-
-
 def _fechas(desde, hasta):
-    return f"{_dia(desde)} – {_dia(hasta)}"
+    return f"{zodiaco._dd_mm(desde)} – {zodiaco._dd_mm(hasta)}"
 
 
 def _rango(signo, sistema):

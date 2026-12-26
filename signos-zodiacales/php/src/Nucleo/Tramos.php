@@ -44,8 +44,8 @@ final class Tramos
         return Calendario::elQueCubre($clave, $candidatos, 'ningún tramo del signo');
     }
 
-    /** @return list<int> Los días de cada uno de los seis tramos de un signo de $dias días: los primeros se llevan el sobrante. */
-    public static function largosDeTramos(int $dias): array
+    /** @return list<int> Los días de los seis tramos (ángeles y demonios) de un signo de $dias días: los primeros se llevan el sobrante. */
+    public static function largosDeEspiritus(int $dias): array
     {
         $sobra = $dias % 6;
         return array_merge(array_fill(0, $sobra, intdiv($dias, 6) + 1), array_fill(0, 6 - $sobra, intdiv($dias, 6)));

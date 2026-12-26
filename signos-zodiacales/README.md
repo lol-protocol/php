@@ -363,7 +363,7 @@ Los rasgos son claves de los glosarios de `arboles.json` y `espiritus.json`; `va
 }
 ```
 
-Los signos chinos van en el orden del ciclo (Rata primero) y `zodiaco.py` depende de ese orden; lo comprueban las pruebas. Los campos se validan en `generar.validar()`, que también exige 12 signos de cada tipo y que los occidentales cubran el año sin huecos ni solapes. Cualquier cambio de esquema debe tocar ahí, en las pruebas y en este README.
+Los signos chinos van en el orden del ciclo (Rata primero) y `zodiaco.py` depende de ese orden; lo comprueban las pruebas. Los campos se validan en `generar.validar_signos()`, que también exige 12 signos de cada tipo y que los occidentales cubran el año sin huecos ni solapes. Cualquier cambio de esquema debe tocar ahí, en las pruebas y en este README.
 
 ## Las ilustraciones
 

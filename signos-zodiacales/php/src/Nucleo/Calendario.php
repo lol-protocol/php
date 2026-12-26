@@ -9,7 +9,7 @@ use DateTimeInterface;
 use DateTimeZone;
 use LogicException;
 
-/** Aritmética de fechas sin huso ni año bisiesto, y los días julianos. Uso interno: la API es Zodiaco. */
+/** Aritmética de fechas sin huso ni año bisiesto. Uso interno: la API es Zodiaco. */
 final class Calendario
 {
     // Para repartir un signo en tramos (decanatos, los 72) se usa un año de 365 días: el 29/02 cuenta como el 28/02. Así
@@ -100,18 +100,5 @@ final class Calendario
             $n -= $dias;
         }
         throw new LogicException('un día del año tiene que estar entre 1 y 365');
-    }
-
-    /** El día juliano de un instante, con sus fracciones de segundo (getTimestamp() las descarta), como en Python. */
-    public static function diaJuliano(DateTimeInterface $instante): float
-    {
-        return ($instante->getTimestamp() + (int) $instante->format('u') / 1e6) / 86400 + 2440587.5;
-    }
-
-    /** Los grados llevados a [0, 360). Con un negativo diminuto, la resta da 360.0 justo por redondeo: es 0. */
-    public static function modulo360(float $grados): float
-    {
-        $resto = $grados - 360.0 * floor($grados / 360.0);
-        return $resto >= 360.0 ? 0.0 : $resto;
     }
 }

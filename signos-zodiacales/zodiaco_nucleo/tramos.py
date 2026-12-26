@@ -1,5 +1,5 @@
 """Los tramos en que se parte un signo: los tres decanatos y los seis de los ángeles y demonios."""
-from .calendario import _dia_del_anio, _el_que_cubre, _mes_dia
+from .calendario import _dia_del_anio, _el_que_cubre, _mes_dia, _mes_dia_del_dia
 from .datos import _copia, _exigir_posicion, _signos_de, cargar_datos
 from .occidental import SISTEMAS, _signo_occidental
 from .validacion import _exigir_uno_de
@@ -15,14 +15,14 @@ def _tramos_del_signo(signo, sistema, largos):
     dias = (_dia_del_anio(signo[sistema]["hasta"]) - inicio) % 365 + 1
     tramos, acumulado = [], 0
     for n in largos(dias):
-        tramos.append([_mes_dia(inicio + acumulado), _mes_dia(inicio + acumulado + n - 1)])
+        tramos.append([_mes_dia_del_dia(inicio + acumulado), _mes_dia_del_dia(inicio + acumulado + n - 1)])
         acumulado += n
     return tramos
 
 
 def _tramo_que_contiene(fecha, tramos):
     """La posición (desde 0) del tramo que contiene el día de `fecha`; el 29/02 cuenta como el 28/02."""
-    clave = tuple(_mes_dia(_dia_del_anio((fecha.month, fecha.day))))
+    clave = tuple(_mes_dia_del_dia(_dia_del_anio(_mes_dia(fecha))))
     return _el_que_cubre(clave, ((*tramo, k) for k, tramo in enumerate(tramos)), "ningún tramo del signo")
 
 
@@ -31,8 +31,8 @@ def _largos_de_decanatos(dias):
     return [10, 10, dias - 20]
 
 
-def _largos_de_tramos(dias):
-    """Los días de cada uno de los seis tramos de un signo de `dias` días: los primeros se llevan el sobrante."""
+def _largos_de_espiritus(dias):
+    """Los días de los seis tramos (ángeles y demonios) de un signo de `dias` días: los primeros se llevan el sobrante."""
     base, sobra = divmod(dias, 6)
     return [base + 1] * sobra + [base] * (6 - sobra)
 

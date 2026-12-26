@@ -68,10 +68,10 @@ def _dias_del_anio(anio):
 def _errores_de_cobertura(donde, rangos, que, sin_cubrir=()):
     """El primer día de un año bisiesto que no cae exactamente en uno de los `rangos` (o que cae en alguno, si está en `sin_cubrir`)."""
     for dia in _dias_del_anio(2024):
-        clave = (dia.month, dia.day)
+        clave = zodiaco._mes_dia(dia)
         veces = sum(zodiaco._en_rango(clave, desde, hasta) for desde, hasta in rangos)
         if veces != (0 if clave in sin_cubrir else 1):
-            return [f"{donde}: el {dia.day:02d}/{dia.month:02d} cae en {veces} {que}"]
+            return [f"{donde}: el {zodiaco._dd_mm(clave)} cae en {veces} {que}"]
     return []
 
 
@@ -117,11 +117,14 @@ def validar_changelog(texto, version):
     return errores
 
 
+def _errores_de_idiomas(donde, por_idioma):
+    """Que un bloque tenga una entrada por cada uno de los 30 idiomas, y ninguna más."""
+    return [] if set(por_idioma) == set(IDIOMAS) else [f"{donde}: no tiene exactamente los {len(IDIOMAS)} idiomas"]
+
+
 def _errores_de_traducciones(donde, por_idioma, permite_espacios=False):
     """Problemas de un texto traducido: tiene que estar en los 30 idiomas, sin textos vacíos (ni con espacios de más)."""
-    errores = []
-    if set(por_idioma) != set(IDIOMAS):
-        errores.append(f"{donde}: no tiene exactamente los {len(IDIOMAS)} idiomas")
+    errores = _errores_de_idiomas(donde, por_idioma)
     for codigo, texto in por_idioma.items():
         if not isinstance(texto, str) or not texto.strip() or (texto != texto.strip() and not permite_espacios):
             errores.append(f"{donde}/{codigo}: texto vacío o con espacios de más")

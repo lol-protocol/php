@@ -6,7 +6,7 @@ Uso:
                                   galeria.html y datos/vectores.json (solo los archivos que cambian)
   python3 generar.py --comprobar  falla si lo committeado no está al día
 
-Es también la fachada de los módulos generar_*.py: las pruebas leen todo desde aquí (generar.validar, generar.ficha_de…).
+Es también la fachada de los módulos generar_*.py: las pruebas leen todo desde aquí (generar.validar_signos, generar.ficha_de…).
 """
 import sys
 from xml.etree import ElementTree
@@ -18,7 +18,7 @@ from generar_validar_arboles import *  # noqa: F401,F403
 from generar_validar_numerologia import *  # noqa: F401,F403
 from generar_validar_anio_nuevo import *  # noqa: F401,F403
 from generar_validar_figuras import *  # noqa: F401,F403
-from generar_validar import *  # noqa: F401,F403
+from generar_validar_signos import *  # noqa: F401,F403
 from generar_cargar import *  # noqa: F401,F403
 from generar_textos import *  # noqa: F401,F403
 from generar_svg import *  # noqa: F401,F403
