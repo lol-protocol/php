@@ -250,7 +250,7 @@ Cömertlik ve hayattan zevk almayla ilişkilendirilir: gelenek onu samimi, cana 
 
 ## 72 melek
 
-Kabala'nın Çıkış 14:19-21'den çıkardığı "72 harfli isim" olan Şem ha-Mephorash'tan. Her melek zodyağın yaklaşık 5 günlük bir bölümüne hükmeder. Yalnızca kültürel bilgi.
+Kabala'nın Çıkış 14:19-21'den çıkardığı “72 harfli isim” olan Şem ha-Mephorash'tan. Her melek zodyağın yaklaşık 5 günlük bir bölümüne hükmeder. Yalnızca kültürel bilgi.
 
 | # | Ad | Koro | Tarihler | Nitelikler |
 | --- | --- | --- | --- | --- |
@@ -426,7 +426,7 @@ Her biri bir ağaca ait 28 günlük 13 aydan oluşan bir takvim (23 Aralık ayr�
 | 12 | Kamış | *Phragmites australis* | Ngetal | 28/10 – 24/11 | Hakikat, düzen, irade |
 | 13 | Mürver | *Sambucus nigra* | Ruis | 25/11 – 22/12 | Dönüşüm, olgunlaşma, yeniden doğuş |
 
-23 Aralık 13 ayın dışında kalır: ağacı olmayan «yılın günü»dür.
+23 Aralık 13 ayın dışında kalır: ağacı olmayan “yılın günü”dür.
 
 ## Ağaç burcu
 
@@ -494,7 +494,7 @@ Vedik astrolojide 27 ay konağının (nakshatra) her birinin bir ağacı vardır
 
 ## Numeroloji: yaşam yolu
 
-Doğum tarihindeki tüm rakamlar tek bir rakam kalana kadar defalarca toplanır; 11, 22 ve 33 («usta sayılar») daha fazla indirgenmez. Pisagor'a atfedilir, ancak bugünkü numeroloji 20. yüzyıla aittir ve bilimsel dayanağı yoktur. Yalnızca kültürel bilgi.
+Doğum tarihindeki tüm rakamlar tek bir rakam kalana kadar defalarca toplanır; 11, 22 ve 33 (“usta sayılar”) daha fazla indirgenmez. Pisagor'a atfedilir, ancak bugünkü numeroloji 20. yüzyıla aittir ve bilimsel dayanağı yoktur. Yalnızca kültürel bilgi.
 
 | Sayı | Özellikler |
 | --- | --- |

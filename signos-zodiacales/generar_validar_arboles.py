@@ -14,8 +14,19 @@ _CAMPOS_DE_MES = ("id", "arbol", "ogham", "desde", "hasta", "rasgos")
 _CAMPOS_DE_NAKSHATRA = ("numero", "id", "nombre", "arbol", "cientifico", "variable", "rasgos")
 
 
+def _errores_de_nombres_repetidos(arboles):
+    """Dos árboles distintos con el mismo nombre en un idioma: quien lee no sabe de cuál se habla."""
+    errores, vistos = [], {}
+    for clave, a in arboles.items():
+        for codigo, nombre in a.get("nombres", {}).items():
+            otro = vistos.setdefault((codigo, str(nombre).strip().lower()), clave)
+            if otro != clave:
+                errores.append(f"arboles/arboles: {otro!r} y {clave!r} se dicen igual en {codigo}")
+    return errores
+
+
 def _errores_de_los_arboles(arb, esp):
-    """Problemas del glosario de rasgos frente al de espiritus.json y de la lista de árboles (id y nombre científico)."""
+    """Problemas del glosario de rasgos frente al de espiritus.json y de la lista de árboles (id, nombre científico y nombres repetidos)."""
     errores = []
     for clave in arb["rasgos"]:
         if clave in esp["cualidades"]:
@@ -25,7 +36,7 @@ def _errores_de_los_arboles(arb, esp):
         if not re.fullmatch(r"[a-z_]+", clave) or not str(a.get("cientifico", "")).strip():
             errores.append(f"arboles/arboles/{clave}: id (minúsculas) o nombre científico no válidos")
         errores += _errores_de_traducciones(f"arboles/arboles/{clave}/nombres", a.get("nombres", {}))
-    return errores
+    return errores + _errores_de_nombres_repetidos(arb["arboles"])
 
 
 def _errores_del_calendario_celta(arb, errores_de_entrada):

@@ -4,6 +4,17 @@ Los cambios de `datos/` y de lo que se calcula con ellos, de lo más reciente a 
 
 Versionado semántico: la **mayor** cambia si se rompe el esquema de `datos/signos.json` o lo que devuelven las consultas; la **menor** cuando se agregan datos, campos o funciones; la **parche** cuando se corrige un texto, una fecha o una figura sin cambiar la forma.
 
+## [1.4.9] - 2026-12-26
+
+### Corregido
+- Nombres de árboles que eran de otra planta o se repetían: el acebo, el carpe y el saúco en finés; el castaño en polaco (decía «castaño de Indias»); el cedro y la hiedra en japonés; la hiedra en coreano; el aliso en árabe y en urdu (se llamaba igual que el saúco); el serbal en indonesio (decía «higuera»). El serbal en tailandés y dos árboles en árabe siguen ahora la forma de los demás.
+- Diez cualidades de los 72 y un rasgo de los árboles con una palabra de otro sentido: los espíritus familiares en alemán, polaco y sueco; los fugitivos en finés y sueco (decía «refugiados»); el ingenio en alemán y polaco (decía «chiste»); la nobleza en neerlandés; el consejo en chino; la quiromancia en indonesio; la independencia en bengalí.
+- Cada idioma usa un solo estilo de comillas: 13 tenían comillas rectas, « » ajenas o las dos.
+- `galeria.html`: en modo oscuro, los selectores y las barras de desplazamiento también se ven oscuros.
+
+### Cambiado
+- `generar.py` avisa si dos árboles se llaman igual en un idioma.
+
 ## [1.4.8] - 2026-12-26
 
 ### Corregido

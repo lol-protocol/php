@@ -250,7 +250,7 @@ Linked to generosity and enjoyment: tradition describes it as sincere, affable a
 
 ## The 72 angels
 
-From the Shem ha-Mephorash, the "72-letter name" that Kabbalah derives from Exodus 14:19-21. Each angel rules a span of about 5 days of the zodiac. Cultural reference only.
+From the Shem ha-Mephorash, the “72-letter name” that Kabbalah derives from Exodus 14:19-21. Each angel rules a span of about 5 days of the zodiac. Cultural reference only.
 
 | # | Name | Choir | Dates | Qualities |
 | --- | --- | --- | --- | --- |
@@ -426,7 +426,7 @@ A calendar of 13 months of 28 days, one per tree (with 23 December set apart). T
 | 12 | Reed | *Phragmites australis* | Ngetal | 28/10 – 24/11 | Truth, order, will |
 | 13 | Elder | *Sambucus nigra* | Ruis | 25/11 – 22/12 | Transformation, culmination, rebirth |
 
-23 December falls outside the 13 months: it is the "day of the year", with no tree.
+23 December falls outside the 13 months: it is the “day of the year”, with no tree.
 
 ## Tree horoscope
 
@@ -494,7 +494,7 @@ In Vedic astrology each of the 27 lunar mansions (nakshatras) has its own tree. 
 
 ## Numerology: the life path
 
-All the digits of the birth date are added, again and again, until one digit is left; 11, 22 and 33 ("master numbers") are not reduced further. It is attributed to Pythagoras, but today's numerology dates from the 20th century and has no scientific basis. Cultural reference only.
+All the digits of the birth date are added, again and again, until one digit is left; 11, 22 and 33 (“master numbers”) are not reduced further. It is attributed to Pythagoras, but today's numerology dates from the 20th century and has no scientific basis. Cultural reference only.
 
 | Number | Traits |
 | --- | --- |

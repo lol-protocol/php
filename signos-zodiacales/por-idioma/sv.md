@@ -334,15 +334,15 @@ Ur Goetia (1600-talet), en trollbok som inte ingår i Bibeln. Varje ande delar p
 | # | Namn | Rang | Legioner | Period | Egenskaper |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Bael | Kung | 66 | 21/03 – 25/03 | Osynlighet, vishet |
-| 2 | Agares | Hertig | 31 | 26/03 – 30/03 | Språk, flyktingar, jordbävningar |
+| 2 | Agares | Hertig | 31 | 26/03 – 30/03 | Språk, rymlingar, jordbävningar |
 | 3 | Vassago | Prins | 26 | 31/03 – 04/04 | Det förflutna och framtiden, förlorade föremål |
 | 4 | Samigina | Markis | 30 | 05/04 – 09/04 | De fria konsterna, de dödas själar |
 | 5 | Marbas | President | 36 | 10/04 – 14/04 | Hemligheter, sjukdomar, helande, mekaniska konster |
-| 6 | Valefor | Hertig | 10 | 15/04 – 19/04 | Följeslagare av andar, stöld |
+| 6 | Valefor | Hertig | 10 | 15/04 – 19/04 | Hjälpandar, stöld |
 | 7 | Amon | Markis | 40 | 20/04 – 25/04 | Det förflutna och framtiden, försoning, fiendskap |
 | 8 | Barbatos | Hertig | 30 | 26/04 – 30/04 | Djurens språk, skatter, försoning |
 | 9 | Paimon | Kung | 200 | 01/05 – 05/05 | Vetenskaper, konster, hemligheter, värdigheter |
-| 10 | Buer | President | 50 | 06/05 – 10/05 | Filosofi, växter, helande, följeslagare av andar |
+| 10 | Buer | President | 50 | 06/05 – 10/05 | Filosofi, växter, helande, hjälpandar |
 | 11 | Gusion | Hertig | 40 | 11/05 – 15/05 | Det förflutna och framtiden, försoning, hedersbetygelser |
 | 12 | Sitri | Prins | 60 | 16/05 – 20/05 | Kärlek, begär, hemligheter |
 | 13 | Beleth | Kung | 85 | 21/05 – 26/05 | Kärlek, begär |
@@ -352,7 +352,7 @@ Ur Goetia (1600-talet), en trollbok som inte ingår i Bibeln. Varje ande delar p
 | 17 | Botis | President / Greve | 60 | 11/06 – 15/06 | Det förflutna och framtiden, försoning |
 | 18 | Bathin | Hertig | 30 | 16/06 – 20/06 | Växter, ädelstenar, snabba förflyttningar |
 | 19 | Sallos | Hertig | 30 | 21/06 – 26/06 | Kärlek |
-| 20 | Purson | Kung | 22 | 27/06 – 02/07 | Skatter, det förflutna och framtiden, följeslagare av andar |
+| 20 | Purson | Kung | 22 | 27/06 – 02/07 | Skatter, det förflutna och framtiden, hjälpandar |
 | 21 | Marax | President / Greve | 36 | 03/07 – 07/07 | Astronomi, de fria konsterna, växter |
 | 22 | Ipos | Greve / Prins | 36 | 08/07 – 12/07 | Det förflutna och framtiden, mod, kvickhet |
 | 23 | Aim | Hertig | 26 | 13/07 – 17/07 | Bränder, kvickhet, hemligheter |
@@ -375,7 +375,7 @@ Ur Goetia (1600-talet), en trollbok som inte ingår i Bibeln. Varje ande delar p
 | 40 | Raum | Greve | 30 | 08/10 – 12/10 | Stöld, förstörelse, det förflutna och framtiden |
 | 41 | Focalor | Hertig | 30 | 13/10 – 17/10 | Hav, vindar, skeppsbrott |
 | 42 | Vepar | Hertig | 29 | 18/10 – 22/10 | Hav, stormar, sår |
-| 43 | Sabnock | Markis | 50 | 23/10 – 27/10 | Fästningar, sår, följeslagare av andar |
+| 43 | Sabnock | Markis | 50 | 23/10 – 27/10 | Fästningar, sår, hjälpandar |
 | 44 | Shax | Markis | 30 | 28/10 – 01/11 | Blindhet, dövhet, stöld |
 | 45 | Vine | Kung / Greve | 36 | 02/11 – 06/11 | Häxkonst, stormar, fästningar |
 | 46 | Bifrons | Greve | 6 | 07/11 – 11/11 | Astrologi, matematik, växter, döda |
@@ -400,7 +400,7 @@ Ur Goetia (1600-talet), en trollbok som inte ingår i Bibeln. Varje ande delar p
 | 65 | Andrealphus | Markis | 30 | 09/02 – 13/02 | Matematik, astronomi, förvandling |
 | 66 | Kimaris | Markis | 20 | 14/02 – 18/02 | Retorik, logik, förlorade föremål |
 | 67 | Amdusias | Hertig | 29 | 19/02 – 23/02 | Musik, träd |
-| 68 | Belial | Kung | 80 | 24/02 – 28/02 | Ynnest, värdigheter, följeslagare av andar |
+| 68 | Belial | Kung | 80 | 24/02 – 28/02 | Ynnest, värdigheter, hjälpandar |
 | 69 | Decarabia | Markis | 30 | 01/03 – 05/03 | Fåglar, ädelstenar, växter |
 | 70 | Seere | Prins | 26 | 06/03 – 10/03 | Snabba förflyttningar, stöld, förlorade föremål |
 | 71 | Dantalion | Hertig | 36 | 11/03 – 15/03 | Tankar, vetenskaper, kärlek |

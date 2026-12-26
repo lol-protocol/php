@@ -7,8 +7,8 @@ class PruebasDeDatos(unittest.TestCase):
     def setUpClass(cls):
         cls.datos = cargar_datos()
         cls.signos = cls.datos["signos"]
-        cls.occidentales = [s for s in cls.signos if s["tipo"] == "occidental"]
-        cls.chinos = [s for s in cls.signos if s["tipo"] == "chino"]
+        cls.occidentales = signos_de("occidental", cls.datos)
+        cls.chinos = signos_de("chino", cls.datos)
 
     def test_los_datos_pasan_la_validacion(self):
         self.assertEqual(generar.validar(self.datos), [])
@@ -188,7 +188,7 @@ class PruebasDeValidacion(unittest.TestCase):
         self.assertTrue(self.errores_con("simbolo"))
 
     def test_detecta_una_rama_sin_hanzi(self):
-        chino = next(s for s in self.datos["signos"] if s["tipo"] == "chino")
+        chino = signos_de("chino", self.datos)[0]
         chino["rama"] = {"pinyin": "Zi"}
         self.assertTrue(self.errores_con("rama"))
 
