@@ -141,3 +141,21 @@ $pruebas['filtrarPorCanales: un archivo que no es de ningún canal es un error']
     verdadero($lanzo, 'tenía que lanzar RuntimeException');
     igual(['a.sitio.html' => '1', 'citas-pos.css' => '2'], filtrarPorCanales(['a.sitio.html' => '1', 'b.correo.html' => '3', 'citas-pos.css' => '2'], ['sitio']));
 };
+
+$pruebas['render: con un destino que no se puede escribir falla con un error, no con avisos de PHP y «Escritos»'] = function (): void {
+    $archivo = temporal() . '/archivo';
+    file_put_contents($archivo, 'x');
+    $r = correr(RAIZ . '/bin/render.php', ['--destino=' . $archivo]);
+    rechaza($r, 'no se pudo');
+    verdadero(!str_contains($r[1], 'Escritos'), 'dijo que escribió: ' . $r[1]);
+};
+
+$pruebas['render --destino: no borra lo que no es una pieza'] = function (): void {
+    $out = temporal() . '/salida';
+    mkdir($out);
+    file_put_contents($out . '/notas.txt', 'mías');
+    file_put_contents($out . '/vieja.sitio.html', 'sobra');
+    pasa(correr(RAIZ . '/bin/render.php', ['--destino=' . $out]), 'Escritos');
+    igual('mías', (string) file_get_contents($out . '/notas.txt'));
+    verdadero(!is_file($out . '/vieja.sitio.html'), 'una pieza que ya no se genera debía borrarse');
+};

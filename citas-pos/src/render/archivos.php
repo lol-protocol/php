@@ -41,21 +41,34 @@ function diferenciasConLoGuardado(array $archivos, string $carpeta = CARPETA_PIE
     return $diferencias;
 }
 
+/** ¿Tiene el nombre de algo que render.php genera (hoja, script, demo o una pieza por canal)? */
+function esNombreDePieza(string $ruta): bool
+{
+    return preg_match('/(?:^|\/)(?:citas-pos[a-z-]*\.(?:css|js)|demo-juego\.html|[^\/]+\.(?:sitio|correo|juego)\.html)\z/', $ruta) === 1;
+}
+
 /**
- * Deja la carpeta igual a $archivos: borra lo que ya no se genera y escribe el resto.
+ * Deja la carpeta igual a $archivos: borra lo que ya no se genera y escribe el resto. En generado/piezas/ borra todo lo que sobra; en
+ * otra carpeta (--destino), solo lo que tiene nombre de pieza (esNombreDePieza()): si apunta a una carpeta con otras
+ * cosas, esas se quedan.
  *
  * @param array<string, string> $archivos
+ * @throws RuntimeException si no se puede borrar, crear o escribir algo
  */
 function escribirPiezas(string $carpeta, array $archivos): void
 {
     foreach (array_diff(archivosExistentes($carpeta), array_keys($archivos)) as $sobra) {
-        unlink($carpeta . '/' . $sobra);
+        if (($carpeta === CARPETA_PIEZAS || esNombreDePieza($sobra)) && !@unlink($carpeta . '/' . $sobra)) {
+            throw new RuntimeException("no se pudo borrar $carpeta/$sobra");
+        }
     }
     foreach ($archivos as $ruta => $contenido) {
         $destino = $carpeta . '/' . $ruta;
-        if (!is_dir(dirname($destino))) {
-            mkdir(dirname($destino), 0775, true);
+        if (!is_dir(dirname($destino)) && !@mkdir(dirname($destino), 0775, true) && !is_dir(dirname($destino))) {
+            throw new RuntimeException('no se pudo crear la carpeta ' . dirname($destino));
         }
-        file_put_contents($destino, $contenido);
+        if (@file_put_contents($destino, $contenido) === false) {
+            throw new RuntimeException("no se pudo escribir $destino");
+        }
     }
 }
