@@ -11,9 +11,9 @@ import java.util.regex.Pattern;
  * solapan. Cada ventana conserva el capítulo de su párrafo.
  */
 final class Ventanas {
-    /** Corta después de «. ? ! …» (y del cierre de comillas o paréntesis) si sigue una mayúscula o un signo de apertura; y en chino y japonés, después de «。！？». */
+    /** Corta después de «. ? ! …» (y del cierre de comillas o paréntesis, también los del alemán y el francés: ver Ventanas.php) si sigue una mayúscula o un signo de apertura; y en chino y japonés, después de «。！？». */
     private static final Pattern ORACIONES = Pattern.compile(
-            "(?<=[.?!…])\\s+(?=[\\p{Lu}¿¡«\"“‘„(—–-])|(?<=[.?!…][»\"”’)\\]])\\s+(?=[\\p{Lu}¿¡«\"“‘„(—–-])|(?<=[。！？]|[。！？][」』”）])(?![」』”）。！？])(?=\\S)",
+            "(?<=[.?!…]|[.?!…][»«\"”“’‘)\\]]|[.?!…]\\s»)\\s+(?=[\\p{Lu}¿¡«\"“‘„‚(—–-]|»\\p{L})|(?<=[。！？]|[。！？][」』”）])(?![」』”）。！？])(?=\\S)",
             Pattern.UNICODE_CHARACTER_CLASS);
 
     private Ventanas() {

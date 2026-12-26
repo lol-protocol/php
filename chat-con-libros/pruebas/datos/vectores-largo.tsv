@@ -5,7 +5,7 @@
 @oraciones	Esperó una hora… Nada. Se levantó (era tarde). Se fue.	Esperó una hora…‖Nada.‖Se levantó (era tarde).‖Se fue.
 @oraciones	It was late. "Where are you going?" she asked. He did not answer. Dr. Smith left at 5 p.m. and never came back.	It was late.‖"Where are you going?" she asked.‖He did not answer.‖Dr. Smith left at 5 p.m. and never came back.
 @oraciones	Il arriva tard. « Où vas-tu ? » demanda-t-elle. Il ne répondit pas.	Il arriva tard.‖« Où vas-tu ? » demanda-t-elle.‖Il ne répondit pas.
-@oraciones	Sie kam spät. »Wohin gehst du?«, fragte er. Keine Antwort.	Sie kam spät. »Wohin gehst du?«, fragte er.‖Keine Antwort.
+@oraciones	Sie kam spät. »Wohin gehst du?«, fragte er. Keine Antwort.	Sie kam spät.‖»Wohin gehst du?«, fragte er.‖Keine Antwort.
 @oraciones	Он пришёл поздно. «Куда ты?» — спросила она. Он не ответил. Вечером шёл дождь.	Он пришёл поздно.‖«Куда ты?»‖— спросила она.‖Он не ответил.‖Вечером шёл дождь.
 @oraciones	他来得很晚。「你去哪里？」她问。他没有回答！天黑了。	他来得很晚。‖「你去哪里？」‖她问。‖他没有回答！‖天黑了。
 @oraciones	彼は遅く来た。「どこへ行くの？」と彼女は聞いた。彼は答えなかった。	彼は遅く来た。‖「どこへ行くの？」‖と彼女は聞いた。‖彼は答えなかった。
@@ -14,7 +14,12 @@
 @oraciones	“Come here.” “I will not.” She left. ‘Why?’ He sat.	“Come here.”‖“I will not.”‖She left.‖‘Why?’‖He sat.
 @oraciones	She saw Mr. Darcy. E. Gardiner came. It was I. He left.	She saw Mr. Darcy.‖E. Gardiner came.‖It was I.‖He left.
 @oraciones	Llegó la Sra. Pérez con D. Juan. Se fue.	Llegó la Sra. Pérez con D. Juan.‖Se fue.
-@libro	datos/estaticos/ejemplos/muestra-de.txt	9	fcf9610ed959c72d18c4bc067500ceb8
+@oraciones	„Er kam.“ Sie ging. „Wohin?“ Niemand wusste es.	„Er kam.“‖Sie ging.‖„Wohin?“‖Niemand wusste es.
+@oraciones	»Er kam.« Sie ging. »Ja!« »Nein.« Dann schwieg er.	»Er kam.«‖Sie ging.‖»Ja!«‖»Nein.«‖Dann schwieg er.
+@oraciones	« Il vient. » Il part. « Oui ! » Elle rit. « Non ? » dit-il.	« Il vient. »‖Il part.‖« Oui ! »‖Elle rit.‖« Non ? » dit-il.
+@oraciones	« Il vient. » Il part.	« Il vient. »‖Il part.
+@oraciones	Dijo: «Ya voy. »Espérame allí.» Y salió.	Dijo: «Ya voy.‖»Espérame allí.»‖Y salió.
+@libro	datos/estaticos/ejemplos/muestra-de.txt	10	bd603ecfe20448c21d3d7e730831b676
 @libro	datos/estaticos/ejemplos/muestra-en.txt	10	30bbb845e9a2c12cadb88a4e74998242
 @libro	datos/estaticos/ejemplos/muestra-fr.txt	10	24837866f2810a43dd4ec937786602fc
 @libro	datos/estaticos/ejemplos/muestra-it.txt	10	260bd04c1bfd921295032f74fda0bdca
@@ -55,14 +60,14 @@ pregunta	datos/estaticos/ejemplos/muestra-it.txt	Cosa sentì Tomás guardando l'
 pregunta	datos/estaticos/ejemplos/muestra-it.txt	Chi aspettava Tomás nel caffè?	2	Capitolo 3: Il porto	167.368554	dda037343d682d5c3431e2851a75742c	Capitolo 1: L'orologiaio	1.678934	3e6c85ca02eb0380134dcfa4d7a5d98a
 pregunta	datos/estaticos/ejemplos/muestra-it.txt	Com'è stato il viaggio?	1	Capitolo 3: Il porto	24.104295	cd5fd0d114a000014914fc8c5124566e
 pregunta	datos/estaticos/ejemplos/muestra-it.txt	Chi era malata?	1	Capitolo 2: La lettera	16.969619	91ea1220636cfe34f2a71b002fa2d46a
-pregunta	datos/estaticos/ejemplos/muestra-de.txt	Was stand in dem Brief?	1	Kapitel 2: Der Brief	20.235743	b54ffcc4eaf80dd23d6c64939d942736
-pregunta	datos/estaticos/ejemplos/muestra-de.txt	Warum blieb die Uhr stehen?	2	Kapitel 1: Der Uhrmacher	47.492524	ae0693f5335bb575b189d68497d51139	Kapitel 3: Der Hafen	10.317331	20d5e15bc189427fc67ee9ecbc61a9d0
-pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wie war der Regen?	2	Kapitel 3: Der Hafen	14.147113	b5b8c2bc4bb9dda372c85ac8ee566129	Kapitel 2: Der Brief	12.046655	a91bb40d04530be10974e7e9f95f25a1
-pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wo war der Kai?	1	Kapitel 3: Der Hafen	25.565064	b5b8c2bc4bb9dda372c85ac8ee566129
-pregunta	datos/estaticos/ejemplos/muestra-de.txt	Was fühlte Tomás, als er auf das Wasser sah?	2	Kapitel 3: Der Hafen	132.101132	20d5e15bc189427fc67ee9ecbc61a9d0	Kapitel 1: Der Uhrmacher	2.004468	16dc95ebe9cb05a81d65a67f5da5808c
-pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wer wartete im Café auf Tomás?	2	Kapitel 3: Der Hafen	165.569530	b5b8c2bc4bb9dda372c85ac8ee566129	Kapitel 1: Der Uhrmacher	2.004468	16dc95ebe9cb05a81d65a67f5da5808c
-pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wie war die Reise?	1	Kapitel 3: Der Hafen	24.611452	097db9687bb3b2aa6fe96cc31fe7c9d5
-pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wer war krank?	1	Kapitel 2: Der Brief	16.174487	b54ffcc4eaf80dd23d6c64939d942736
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Was stand in dem Brief?	1	Kapitel 2: Der Brief	21.576229	b54ffcc4eaf80dd23d6c64939d942736
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Warum blieb die Uhr stehen?	2	Kapitel 1: Der Uhrmacher	49.574509	ae0693f5335bb575b189d68497d51139	Kapitel 3: Der Hafen	12.508545	576064e57e02fbef028d1f12d53abbac
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wie war der Regen?	2	Kapitel 3: Der Hafen	14.917080	b5b8c2bc4bb9dda372c85ac8ee566129	Kapitel 2: Der Brief	12.603691	a91bb40d04530be10974e7e9f95f25a1
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wo war der Kai?	1	Kapitel 3: Der Hafen	25.954417	b5b8c2bc4bb9dda372c85ac8ee566129
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Was fühlte Tomás, als er auf das Wasser sah?	2	Kapitel 3: Der Hafen	165.933369	9eb243b51fe20ba5ed0c75e4006b10a4	Kapitel 1: Der Uhrmacher	1.673667	16dc95ebe9cb05a81d65a67f5da5808c
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wer wartete im Café auf Tomás?	2	Kapitel 3: Der Hafen	170.075704	b5b8c2bc4bb9dda372c85ac8ee566129	Kapitel 1: Der Uhrmacher	1.673667	16dc95ebe9cb05a81d65a67f5da5808c
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wie war die Reise?	1	Kapitel 3: Der Hafen	24.937261	097db9687bb3b2aa6fe96cc31fe7c9d5
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wer war krank?	1	Kapitel 2: Der Brief	16.592932	b54ffcc4eaf80dd23d6c64939d942736
 pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Что говорилось в письме?	1	Глава 2: Письмо	21.893127	c84c20b63302fc1a6b6ed8688570b1b0
 pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Почему часы останавливались?	2	Глава 1: Часовщик	61.944908	d7b2c9c1a525471708dc1d5b71278d39	Глава 3: Порт	59.158084	58e58bda24f858d2a21336d2d1ab2cf3
 pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Какой был дождь?	2	Глава 3: Порт	14.495404	c9d13662645a202d06a8f3dba721fdc4	Глава 2: Письмо	13.666394	715ee2f8579102ea98e0bfa5eba1e42e

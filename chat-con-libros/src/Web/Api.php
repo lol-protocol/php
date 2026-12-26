@@ -3,13 +3,11 @@ declare(strict_types=1);
 
 namespace ChatLibros\Web;
 
+use ChatLibros\Chat\Conversador;
 use ChatLibros\Chat\Dialogo;
-use ChatLibros\Estilo\Parafraseador;
 use ChatLibros\Ia\Generador;
 use ChatLibros\Ia\GeneradorClaude;
 use ChatLibros\Libros\Biblioteca;
-use ChatLibros\Texto\DetectorDeIdioma;
-use ChatLibros\Texto\Idioma;
 
 /**
  * La API JSON de la página web (web/api.php es una envoltura fina de esta clase, para poder
@@ -27,7 +25,6 @@ use ChatLibros\Texto\Idioma;
  *  - El libro (o la colección) se elige de una lista (datos/estaticos/ejemplos/ y datos/dinamicos/mis-libros/), nunca por una ruta que mande el cliente.
  *  - Todo tiene tope de tamaño: el modo con IA gasta saldo de tu clave.
  *
- * @phpstan-import-type Turno from Dialogo
  * @phpstan-type RespuestaHttp array{codigo:int, cuerpo:array<string,mixed>}
  */
 final class Api
@@ -85,73 +82,40 @@ final class Api
      */
     private function preguntar(array $cabeceras, string $cuerpo): array
     {
-        if (!str_starts_with(strtolower($cabeceras['content-type'] ?? ''), 'application/json')) {
-            return self::error(415, 'El cuerpo debe ser application/json.');
-        }
-        if (strlen($cuerpo) > self::MAX_CUERPO) {
-            return self::error(413, 'El pedido es demasiado grande.');
-        }
-        $datos = json_decode($cuerpo, true);
-        if (!is_array($datos)) {
-            return self::error(400, 'El cuerpo no es un JSON válido.');
-        }
-
-        $id = $datos['libro'] ?? null;
-        if (!is_string($id) || !in_array($id, $this->idsDeLibros(), true)) {
-            return self::error(404, self::idiomaDe($datos['pregunta'] ?? null)->mensaje('error.libro'));
-        }
-        $pregunta = $datos['pregunta'] ?? null;
-        if (!is_string($pregunta) || preg_match('/[^\s\0]/u', $pregunta) !== 1) {
-            return self::error(400, Idioma::predeterminado()->mensaje('vacia'));
-        }
-        if (mb_strlen($pregunta) > self::MAX_PREGUNTA) {
-            return self::error(400, self::idiomaDe($pregunta)->mensaje('error.larga', ['max' => (string) self::MAX_PREGUNTA]));
-        }
-        $modo = $datos['modo'] ?? 'sin-ia';
-        if ($modo !== 'sin-ia' && $modo !== 'ia') {
-            return self::error(400, 'El modo debe ser «sin-ia» o «ia».');
-        }
-        $estilo = $datos['estilo'] ?? Parafraseador::MODERNO;
-        if (!Parafraseador::esEstilo($estilo)) {
-            return self::error(400, 'El estilo debe ser «moderno» o «original».');
-        }
-        $historial = HistorialDelCliente::validar($datos['historial'] ?? []);
-        if ($historial === null) {
-            return self::error(400, 'El historial no tiene el formato esperado.');
-        }
-
-        $generador = null;
-        if ($modo === 'ia') {
-            $generador = $this->generador;
-            if ($generador === null) {
-                $motivo = GeneradorClaude::motivoNoDisponible();
-                if ($motivo !== null) {
-                    return self::error(409, self::idiomaDe($pregunta)->mensaje('error.ia', ['motivo' => $motivo]));
-                }
-                $generador = new GeneradorClaude();
-            }
-        }
-
         try {
-            $conversador = $this->biblioteca()->conversador($id);
-        } catch (\RuntimeException $e) {
-            return self::error(422, self::idiomaDe($pregunta)->mensaje('error.ilegible', ['motivo' => $e->getMessage()]));
+            $pedido = PedidoDePregunta::leer($cabeceras, $cuerpo, $this->idsDeLibros());
+            $generador = $pedido->conIa ? $this->generadorPara($pedido) : null;
+            $dialogo = new Dialogo($this->conversadorPara($pedido), $generador);
+            return ['codigo' => 200, 'cuerpo' => $dialogo->responder($pedido->pregunta, $pedido->historial)];
+        } catch (PedidoRechazado $rechazo) {
+            return self::error($rechazo->codigo, $rechazo->getMessage());
         }
-        $libro = $conversador->libro();
-        // Desde aquí el libro está cargado: sus errores van en el idioma de la pregunta, y si no se distingue, en el del libro.
-        $idioma = self::idiomaDe($pregunta, $libro->perfil());
-        if ($libro->pasajes === []) {
-            return self::error(422, $idioma->mensaje('error.sin-texto'));
-        }
-        $conversador->conEstilo($estilo);
-        $dialogo = new Dialogo($conversador, $generador);
-        return ['codigo' => 200, 'cuerpo' => $dialogo->responder(trim($pregunta), $historial)];
     }
 
-    /** El idioma de los errores: el de la pregunta si se distingue (con $preferido, el del libro, en los empates); si no se distingue, $preferido o español. */
-    private static function idiomaDe(mixed $pregunta, ?Idioma $preferido = null): Idioma
+    /** @throws PedidoRechazado si no hay IA que usar */
+    private function generadorPara(PedidoDePregunta $pedido): Generador
     {
-        return DetectorDeIdioma::deLaPregunta(is_string($pregunta) ? $pregunta : '', $preferido ?? Idioma::predeterminado());
+        $motivo = $this->generador === null ? GeneradorClaude::motivoNoDisponible() : null;
+        if ($motivo !== null) {
+            throw $pedido->rechazo(409, 'error.ia', $motivo);
+        }
+        return $this->generador ?? new GeneradorClaude();
+    }
+
+    /** @throws PedidoRechazado si el libro no se puede leer o no tiene texto */
+    private function conversadorPara(PedidoDePregunta $pedido): Conversador
+    {
+        try {
+            $conversador = $this->biblioteca()->conversador($pedido->libro);
+        } catch (\RuntimeException $e) {
+            throw $pedido->rechazo(422, 'error.ilegible', $e->getMessage());
+        }
+        $libro = $conversador->libro();
+        if ($libro->pasajes === []) {
+            throw $pedido->rechazo(422, 'error.sin-texto', delLibro: $libro->perfil());
+        }
+        $conversador->conEstilo($pedido->estilo);
+        return $conversador;
     }
 
     /** @return RespuestaHttp */

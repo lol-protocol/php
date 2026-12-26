@@ -5,6 +5,7 @@ namespace ChatLibros\Chat;
 
 use ChatLibros\Estilo\Parafraseador;
 use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Lineas;
 
 /**
  * De los pasajes encontrados al texto de la respuesta: en un libro corto, los cita con su capítulo; en uno largo, presenta la
@@ -55,6 +56,6 @@ final class RedactorDeCitas
         if ($espacio !== false && $espacio > $max * 0.6) {
             $corte = mb_substr($corte, 0, $espacio);
         }
-        return rtrim($corte, ' ,;:') . '…';
+        return Lineas::sinPausaFinal($corte) . '…';
     }
 }

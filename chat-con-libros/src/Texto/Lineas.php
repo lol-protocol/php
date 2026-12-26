@@ -31,6 +31,12 @@ final class Lineas
         return preg_replace('/^[\p{Z}\p{Cc}]+|[\p{Z}\p{Cc}]+$/Du', '', $texto) ?? trim($texto);
     }
 
+    /** El texto sin la coma, el punto y coma o los dos puntos en que quedó al cortarlo (rtrim quitaría bytes, y una «ь» quedaría partida). */
+    public static function sinPausaFinal(string $texto): string
+    {
+        return preg_replace('/[;:,；：，、\p{Z}\p{Cc}]+$/Du', '', $texto) ?? $texto;
+    }
+
     /**
      * Si un texto es solo un adorno que separa escenas («* * *», «# # #», «———», «◆»): no es un título ni algo que citar.
      * Java: Lineas.esAdorno.

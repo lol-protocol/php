@@ -35,7 +35,7 @@ public final class Chat {
         if (args.length > 0 && List.of("-h", "--help", "--ayuda").contains(args[0])) {
             System.out.println("Uso: java -cp <carpeta> chatlibros.Chat [libro.txt]");
             System.out.println("Sin argumento usa datos/estaticos/ejemplos/muestra.txt. El port a Java lee un .txt a la vez y sin IA:");
-            System.out.println("para EPUB, Word, carpetas de libros, --ia o --estilo usa php bin/chat.php.");
+            System.out.println("para EPUB, Word, PDF, carpetas de libros, --ia o --estilo usa php bin/chat.php.");
             return;
         }
         if (args.length > 1) {
@@ -64,9 +64,10 @@ public final class Chat {
         Sinonimos sinonimos = Sinonimos.paraLibro(libro, ruta);
         Conversador conversador = new Conversador(libro, sinonimos);
 
-        System.out.println("«" + libro.titulo() + "», " + libro.autor() + " — " + libro.pasajes().size()
-                + " pasajes (" + libro.idioma() + ").");
-        System.out.println("Escribe tu pregunta (o «salir»).");
+        // Los textos de arranque van en el idioma del libro, como en PHP.
+        System.out.println(libro.perfil().mensaje("cli.cabecera", "titulo", libro.titulo(), "autor", libro.autor(),
+                "n", String.valueOf(libro.pasajes().size()), "idioma", libro.idioma()));
+        System.out.println(libro.perfil().mensaje("cli.escribe"));
 
         // Se leen los bytes tal cual (Latin-1 no pierde ninguno) y aUtf8 decide: una terminal vieja puede escribir en Windows-1252.
         BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.ISO_8859_1));
@@ -83,7 +84,7 @@ public final class Chat {
                 break;
             }
             System.out.println(conversador.responder(pregunta, anterior));
-            if (conversador.cantidadDeTerminos(pregunta) > 0 && conversador.intencion(pregunta) == null) {
+            if (conversador.tieneTema(pregunta)) {
                 anterior = pregunta;
             }
         }

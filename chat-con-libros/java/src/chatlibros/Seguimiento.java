@@ -6,8 +6,6 @@ import java.util.Set;
 
 /** Port de src/Chat/Seguimiento.php: las preguntas que siguen a otra («¿Y la hermana?», «¿Por qué?»). */
 final class Seguimiento {
-    private static final int TERMINOS = 3;
-    private static final int TERMINOS_CJK = 9;
     private static final int CANDIDATOS = 10;
 
     private final Conversador conversador;
@@ -21,7 +19,7 @@ final class Seguimiento {
     /** Si una pregunta corta sigue a la anterior: empieza como tal, en cualquier idioma, o no dice nada por sí sola. */
     boolean sigue(String pregunta) {
         int cuantos = cuantos(pregunta);
-        if (cuantos >= (idiomaDe(pregunta).esCjk() ? TERMINOS_CJK : TERMINOS)) {
+        if (!Intenciones.esCorta(idiomaDe(pregunta), cuantos)) {
             return false;
         }
         for (Idioma i : Idioma.todos()) {
@@ -29,7 +27,7 @@ final class Seguimiento {
                 return true;
             }
         }
-        return cuantos == 0 && (pregunta.contains("?") || pregunta.contains("？"));
+        return cuantos == 0 && Intenciones.esPregunta(pregunta);
     }
 
     /** Los pasajes de las dos preguntas juntas que hablan de lo nuevo; ninguno si no sigue a la anterior o no hay nada. */
