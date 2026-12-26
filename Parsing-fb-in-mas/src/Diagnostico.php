@@ -76,10 +76,13 @@ final class Diagnostico
         return implode("\n", $lineas) . "\n";
     }
 
-    /** Letras por «x» y dígitos por «9»; todo lo demás, igual. */
+    /**
+     * Letras por «x» y dígitos por «9»; todo lo demás, igual. Las marcas combinables (las vocales y el virama del hindi,
+     * las vocales y tildes del tailandés, los acentos sueltos) cuentan como letras: dejarlas filtraría media palabra.
+     */
     public static function enmascarar(string $texto): string
     {
-        return (string) preg_replace(['/\p{L}/u', '/\p{N}/u'], ['x', '9'], $texto);
+        return (string) preg_replace(['/[\p{L}\p{M}]/u', '/\p{N}/u'], ['x', '9'], $texto);
     }
 
     /**
