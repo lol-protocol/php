@@ -59,9 +59,9 @@ final class PhonePattern {
     // The last six are Cyrillic, look-alikes of 0, 1, 3 and 6; READ_AS has the digit of each letter.
     private static final String MISREAD = "OolIОоІЗзб";
     private static final String READ_AS = "0011001336";
-    private static final Pattern OCR_CHEAP_TEST = Pattern.compile("\\d[ .\\-]?[" + MISREAD + "]|[" + MISREAD + "][ .\\-]?\\d");
+    private static final Pattern OCR_CHEAP_TEST = Pattern.compile("\\d[ .\\-]?[" + MISREAD + "]|[" + MISREAD + "][ .\\-]?\\d", Pattern.UNICODE_CHARACTER_CLASS);
     private static final Pattern OCR_RUN =
-        Pattern.compile("(?<![\\p{L}\\d])[\\d" + MISREAD + "](?:[ .\\-]?[\\d" + MISREAD + "])+(?![\\p{L}\\d])");
+        Pattern.compile("(?<![\\p{L}\\d])[\\d" + MISREAD + "](?:[ .\\-]?[\\d" + MISREAD + "])+(?![\\p{L}\\d])", Pattern.UNICODE_CHARACTER_CLASS);
 
     /**
      * "l" or "I" for 1 and "O" or "o" for 0 inside what looks like a phone number ("555-l23-4567" gives
@@ -102,8 +102,8 @@ final class PhonePattern {
         return LETTER.matcher(rest).find() && !DIGIT.matcher(rest).find() ? rest : null;
     }
 
-    static final Pattern LETTER = Pattern.compile("\\p{L}");
-    static final Pattern DIGIT = Pattern.compile("\\d");
+    static final Pattern LETTER = Pattern.compile("\\p{L}", Pattern.UNICODE_CHARACTER_CLASS);
+    static final Pattern DIGIT = Pattern.compile("[0-9]"); // solo ASCII, como PhonePattern.php
 
     /** True when {@code text}, trimmed, is nothing but a single phone match (so it is not also a street). */
     static boolean isOnlyAPhone(String text, String language) {

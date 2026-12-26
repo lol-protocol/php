@@ -95,3 +95,8 @@
 ## Decimoctava vuelta
 - 🛠️ `src/Metadatos.php` (`filtrarPersona`, `cadena`): una `Person` de JSON-LD que da el nombre como `givenName` + `familyName` (muy común) salía sin nombre y con el aviso «sin nombre»; y un `name` que fuera una lista (`["Ana", "Anita"]`) o un objeto de valor (`{"@value": "Ana"}`) se ignoraba. Ahora se arma el nombre con `givenName`, `additionalName` y `familyName` si no hay `name` (que sigue teniendo prioridad), y `name`, `jobTitle`, `description` y `url` aceptan esas formas.
 - ✅ 8 comprobaciones nuevas (577 en total); 4 fallan con el código anterior.
+
+## Decimonovena vuelta
+- ⚠️ `src/Sensibles.php`: la lista de religión no tenía «cristiano/a» (ni en portugués, francés y alemán) ni hinduismo y sijismo: «Soy cristiana y madre» no marcaba nada. Se agregan `cristiano`, `cristiana`, `cristianos`, `cristianas`, `cristao`, `chretien*`, `christlich*`, `hindu`, `hinduista` y `sikh`. No se usa la raíz `cristian*` para que el nombre «Cristian» no dé falsas alarmas. Solo suma marcas para que una persona lea el texto con más cuidado; no cambia qué se guarda.
+- 🔎 Revisé también, sin hallar fallos: el cruce es simétrico (60 rondas de 25×25 perfiles al azar dan las mismas parejas y puntajes al cruzar A con B que B con A).
+- ✅ 6 comprobaciones nuevas (583 en total).

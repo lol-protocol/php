@@ -1,7 +1,7 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 00-CONTEXTO_IA.md	Contexto para otra IA: siluetas-ancestrales	35	29	Markdown			no	no		n/a	📄
 00-LEEME.md	👤 siluetas-ancestrales · guía corta (Windows → VPS)	23	19	Markdown			no	no	👤🪟🖼️🏞🚀🧰📝👀✅🌐⚠🔐🛠📚	n/a	📄🔣
-01-CAMBIOS.md	📝 Cambios del pulido (2026-12-23)	102	77	Markdown			no	no	📝✅🧪🔁♻️✏📐💪✋🙋🩹🐛🧩🌐🗂👗🔧🧹🏷👘➕🎨	n/a	📄🔣
+01-CAMBIOS.md	📝 Cambios del pulido (2026-12-23)	106	79	Markdown			no	no	📝✅🧪🔁♻️✏📐💪✋🙋🩹🐛🧩🌐🗂👗🔧🧹🏷👘➕🎨	n/a	📄🔣
 02-PENDIENTES.md	Pendientes de siluetas-ancestrales	12	9	Markdown			no	no		n/a	📄
 README.md	Guía del proyecto: uso, opciones de la API, catálogo, colores, cobertura por país y cómo se prueba	340	250	Markdown			no	no	🟢🟡🔴	n/a	📄🔣
 bin/archivos.js	Lectura y escritura de archivos de los programas de bin/, con el mismo mensaje cuando fallan	15	9	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
@@ -10,7 +10,7 @@ bin/cobertura.js	Informe de cobertura del catálogo por país, ordenado por la p
 bin/construir.js	Genera dist/ y ejemplos/ (derivados del código) o los comprueba con --comprobar	103	82	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 bin/ejemplos.js	Cómo se dibuja cada entrada de datos/ejemplos.json. Lo usan construir.js y la prueba que compara los SVG commiteados.	10	6	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 bin/exportar.js	Convierte un SVG de siluetas-ancestrales a PNG o PDF con Chromium sin interfaz (sin dependencias de npm).	81	61	JavaScript	Node >=22	100	sí	no		sí	💬🧪
-bin/generar.js	CLI: genera una silueta y la escribe en un archivo SVG o la imprime.	117	95	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+bin/generar.js	CLI: genera una silueta y la escribe en un archivo SVG o la imprime.	125	102	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 bin/listados.js	Lo que bin/generar.js imprime en vez de dibujar o además: las listas del catálogo, los colores de una prenda y los avisos.	45	36	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 datos/catalogo/atuendos/abrigo-gala-oficios.js	Más atuendos: invierno y abrigo, gala, viaje, oficios y ceremonias, de la Antigüedad a 1985. Misma forma que atuendos/base.js.	64	56	JavaScript	Node >=22	75	sí	no		no	💬
 datos/catalogo/atuendos/ampliacion.js	Atuendos de la ampliación. Misma forma que atuendos/base.js. El campo `conf` marca cuán específica y respaldada es la	175	155	JavaScript	Node >=22	55	sí	no		no	💬📏
@@ -143,7 +143,7 @@ pruebas/dibujo/poncho.test.js	Los flecos del poncho: solo salen si se piden y cu
 pruebas/dibujo/prendas-sobre-cuerpos.test.js	Cada prenda del catálogo, sola, sobre un niño, un adulto y un anciano corpulento, de mujer y de hombre: la misma	31	27	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
 pruebas/dibujo/svg.test.js	Pruebas del SVG: cada atuendo se dibuja a varias edades y complexiones; niveles de detalle, fondo y título	130	115	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/dibujo/xml.test.js	Un .svg suelto lo lee un analizador XML, más exigente que el HTML de una página: un atributo sin valor (`<g data-x>`) o un id	53	45	JavaScript	Node >=22	90	sí	no	👩	es prueba	💬🧪🔣
-pruebas/entrega/cli.test.js	La línea de comandos: una opción mal escrita o sin valor es un error claro (antes se ignoraba y salía otra persona).	101	89	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/entrega/cli.test.js	La línea de comandos: una opción mal escrita o sin valor es un error claro (antes se ignoraba y salía otra persona).	110	97	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/entrega/cobertura.test.js	Informe de cobertura por país: lector de CSV, mapeo país→región→etnia y semáforo.	138	122	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/entrega/documentacion.test.js	El README de la carpeta no debe quedarse atrás del código: las cifras del catálogo y los archivos que describe.	40	34	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/entrega/ejemplos.test.js	Los ejemplos commiteados deben ser lo que el código genera hoy. `node bin/construir.js --comprobar` lo mira en la CI;	32	26	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏

@@ -9,7 +9,8 @@ final class StreetFallback {
     }
 
     private static final String WORD = "\\p{L}[\\p{L}\\p{M}'’.\\-]*";
-    private static final int FLAGS = Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE;
+    private static final int FLAGS =
+        Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.UNICODE_CHARACTER_CLASS;
     private static final Pattern NUMBER_FIRST = Pattern.compile("\\d{1,5}[a-z]?\\s+" + WORD + "(?:\\s+" + WORD + ")*", FLAGS);
     private static final Pattern NUMBER_LAST = Pattern.compile(WORD + "(?:\\s+" + WORD + ")*\\s+\\d{1,5}[a-z]?", FLAGS);
     private static final Pattern DWELLING = Pattern.compile(

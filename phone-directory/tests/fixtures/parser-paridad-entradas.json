@@ -176,5 +176,15 @@
     ["fr","DUPONT, Jean\nAvenue Foch 12-14"],
     ["fr","DUPONT, Jean\n8 rue de la Paix\nBâtiment 12-14"],
     ["es","PÉREZ, Ana\nCalle Mayor 12\n91 2З4 5б 78"],
-    ["en","SMITH, John\n12 Oak Street\nЗЗЗ-12З-4567"]
+    ["en","SMITH, John\n12 Oak Street\nЗЗЗ-12З-4567"],
+["en", "SMITH, John \n12 Oak Street \n555-123-4567"],
+["es", "﻿GARCÍA, Juan \nCalle Mayor 12\n91 234 56 78"],
+["fr", "DUPONT Émile　\nrue des Écoles 4"],
+["es", "PÉREZ José\nCalle Alcalá 7 bis\n91 234 56 78"],
+["it", "ROSSI Mario\nPiazza Garibaldi 3²\n02 1234567"],
+["de", "MÜLLER Jürgen\nÄußere Straße 5½\n030 123456"],
+["en", "SMITH John\n4½ Elm Street\n555-123-4567"],
+["es", "ÁLVAREZ Ana\nAvda. ½ Legua 3\n91 234 56 78"],
+["pt", "SILVA João\nRua ²º Visconde 10"],
+["it", "BIANCHI Luca\nVia Roma 12\n١٢ 34567"]
 ]

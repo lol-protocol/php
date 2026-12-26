@@ -112,7 +112,7 @@ class StreetRules:
         matches = list(abbreviation.finditer(line)) if abbreviation else []
         if not matches:
             return False
-        if re.search(r'\d', line):
+        if re.search(r'[0-9]', line):  # only ASCII digits, as AbbreviationStreets.php
             return True
         # Not first, and not inside a bracket either: "John (Dr.)" is a title after a name, not a street.
         return any(line[:m.start()].strip() != '' and not re.search(r'[(\[]$', line[:m.start()]) for m in matches)

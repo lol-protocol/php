@@ -280,3 +280,14 @@ Los cinco que estaban anotados en `02-PENDIENTES.md`, arreglados igual en PHP, P
 - 🔍 Busqué errores con pruebas de azar y no encontré ninguno: el parser con 4.500 textos y 1.500 bytes inválidos, el CLI con 72 combinaciones de argumentos (ningún aviso, traza ni código raro), 19 entradas patológicas de hasta 60 000 bytes (ninguna tarda más de un segundo: no hay retroceso catastrófico en las expresiones regulares), la paridad de PHP con Python y Java en 3.000 casos nuevos (0 diferencias) y la privacidad con 14 semillas.
 - 🧪 `PrivacyInvariantTest` (3 pruebas con semilla fija) deja esa última comprobación como guarda: con datos al azar, nada de lo que un visitante lee, por `getAll()`, cada buscador, `findById()` o teléfono, sale como una entrada que pueda ser de una persona viva, y `count()` coincide con `getAll()`. Si el lector fuera el propietario, la prueba falla (comprobado a mano).
 - 🧽 Sin cambios en `src/`. phpunit 948 → 952 OK (3 pruebas nuevas y una más de `FileSizeLimitTest` por el archivo nuevo), PHPStan nivel 9 limpio.
+
+## Las tres versiones del parser dan lo mismo con texto pegado de la web (26-dic-2026)
+Encontrado comparando PHP, Python y Java con 60.000 entradas al azar:
+- 🐛 PHP dejaba el espacio duro (y otros espacios de Unicode) pegado a nombres y calles, y `parseContent()` dejaba la marca BOM
+  en el primer nombre (al leer un archivo ya se quitaba). `Parser/LineSpaces` los trata como lo que son, igual en los puertos.
+- 🐛 Python contaba superíndices y fracciones (`²`, `½`) como letras, y usaba dígitos de Unicode donde PHP usa solo ASCII.
+- 🐛 Java trataba las letras acentuadas y los dígitos de Unicode como si no fueran letras ni dígitos (`\b`, `\d`).
+- 🧪 10 casos nuevos en `tests/fixtures/parser-paridad-entradas.json` y `LineSpacesTest`.
+- ❓ Quedan diferencias solo con texto que no aparece en una guía (fracciones o acentos sueltos pegados a una palabra, `İ`):
+  unas 3 de 20.000 entradas al azar en Python y unas 110 en Java.
+
