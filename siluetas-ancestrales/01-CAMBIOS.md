@@ -56,3 +56,9 @@
 - 👗 Atuendos: ocho más para irlandeses, neerlandeses, escandinavos y griegos, y otros ocho para polacos, ingleses, luxemburgueses y centroamericanos (`datos/catalogo/atuendos/segundos-trajes.js`): pesca, fiesta, domingo e islas. Confianza baja y sin fuente.
 - 👗 Ocho más para franceses, fineses, bálticos y ucranianos (domingo y fiesta).
 - 👗 Diez más para andaluces, caucásicos, romaníes, moldavos y malteses.
+
+## 🔧 Revisión (2026-12-26)
+
+- 🐛 Sin pedir un año, los trajes con un tinte ya en desuso dejaban siempre el aviso «no existía en el año…», sobre un año que nadie eligió. Ahora solo avisa si se pide el año.
+- 🧹 `galeria/listas.js` arma todas las listas con las mismas funciones.
+- ✏️ Las constantes de piel de `segundos-trajes.js` se llaman por el tono y no por un pueblo.
