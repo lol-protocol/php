@@ -270,3 +270,15 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 - 🏷️ Variables de una letra con su nombre en 18 archivos de `src/`, 2 de `bin/` y 2 de Java (`$i` → `$idioma`, `$p` → `$parrafo`, `a` → `analisis`…).
 - 🧩 `Cjk::preferirPares` (PHP y Java), `Codificacion::primerosBytes` y `CarpetaDeCopias::temporal` · tres cosas que se hacían por duplicado.
 - 📝 `README.md`, `00-CONTEXTO_IA.md` y `docs/*.mmd` · ya hablan de Word, PDF, BM25 y las preguntas de seguimiento.
+
+## Comillas de cierre y turnos anteriores
+- 🐞 `Ventanas` (PHP y Java) · una oración que cierra con comillas alemanas («“» o ««») o con el «»» francés tras un espacio se pegaba a la que sigue: en *Buddenbrooks* salen 880 oraciones más, y las citas son más cortas. El acierto no cambia (265 de 300 preguntas; antes 266).
+- 🐞 `java/src/chatlibros/Chat.java` · presentaba en español un libro de cualquier idioma; ahora usa los mismos textos que PHP.
+- 🐞 `src/Chat/Conversador.php` · un «/original» en el historial cambiaba el estilo de la pregunta de ahora (`tieneTema`, también en Java).
+- 🐞 `src/Chat/Dialogo.php` · si fallaba la IA, la respuesta se presentaba según las dos preguntas juntas y no según la de ahora.
+- 🐞 `src/Estilo/Modernizador.php` y `Parafraseador.php` · las palabras que la garantía permite se acumulaban de una respuesta a otra.
+- 🐞 `extracto` (PHP y Java) · en chino y japonés una cita cortada terminaba en «，…».
+- 🐞 `src/Web/PedidoDePregunta.php` · la web no quitaba de la pregunta los espacios de Unicode; la terminal, sí. Y `--estilo=` sin valor dice que falta el valor.
+- 🧩 `PedidoDePregunta` y `PedidoRechazado` (fuera de `Api`), `src/Consola/ArgumentosDeChat.php` (fuera de `bin/chat.php`), y en piezas con nombre `ParrafosDePdf::armar` y `AnalizadorDeArchivo::analiza`.
+- 🧩 `Intenciones::esCorta` y `esPregunta`, `Lineas::sinPausaFinal` y `tieneTema` (PHP y Java) · reglas que estaban escritas dos o tres veces. `Intenciones::coincide` pierde un parámetro que siempre valía `false` y se llama `contiene`.
+- ✅ `pruebas/secciones/32-comillas-de-cierre-y-turnos.php`, `PruebasTerminal.java`, `PruebasIdiomas.java` y cinco textos más en `frases-oraciones.txt`.

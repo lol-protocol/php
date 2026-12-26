@@ -20,8 +20,14 @@ final class Ventanas
     /** Cuántos bytes del final bastan para reconocer una abreviatura: la más larga con perfil, con su punto, ocupa bastante menos. */
     public const BYTES_DE_ABREVIATURA = 40;
 
+    /**
+     * Lo que puede cerrar una oración tras su punto. «“», «‘» y ««» también: en alemán cierran („Er kam.“ y »Er kam.«), y pegados
+     * a un punto no pueden abrir nada. El francés deja un espacio antes de su «»».
+     */
+    private const CIERRES = '»«"”“’‘)\]';
+
     /** Dónde termina una oración en una lengua con espacios, y en chino y japonés. */
-    private const CORTE_CON_ESPACIO = '(?<=[.?!…])\s+(?=[\p{Lu}¿¡«"“‘„(—–-])|(?<=[.?!…][»"”’)\]])\s+(?=[\p{Lu}¿¡«"“‘„(—–-])';
+    private const CORTE_CON_ESPACIO = '(?<=[.?!…]|[.?!…][' . self::CIERRES . ']|[.?!…]\s»)\s+(?=[\p{Lu}¿¡«"“‘„‚(—–-]|»\p{L})';
     private const CORTE_CJK = '(?<=[。！？]|[。！？][」』”）])(?![」』”）。！？])(?=\S)';
 
     /**

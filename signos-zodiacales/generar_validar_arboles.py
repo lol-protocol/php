@@ -4,8 +4,11 @@ import zodiaco
 from generar_constantes import TERMINOS_DE_ARBOLES
 from generar_exportar import publicos
 from generar_validar_base import (
-    _errores_de_campos, _errores_de_cobertura, _errores_de_estructura, _errores_de_ficha, _errores_de_glosario, _errores_de_ids,
-    _errores_de_numeracion, _errores_de_sobrantes, _errores_de_terminos, _errores_de_traducciones, _fecha_valida, _revisar, _revisar_en,
+    _errores_de_campos, _errores_de_cobertura, _errores_de_estructura, _errores_de_ids, _errores_de_numeracion, _fecha_valida,
+    _revisar, _revisar_en,
+)
+from generar_validar_textos import (
+    _errores_de_ficha, _errores_de_glosario, _errores_de_sobrantes, _errores_de_terminos, _errores_de_traducciones,
 )
 
 _ESTRUCTURA = {"terminos": dict, "rasgos": dict, "arboles": dict, "calendario_celta": dict, "horoscopo": list, "nakshatras": list}

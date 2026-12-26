@@ -6,7 +6,7 @@ namespace ChatLibros\Texto;
 /** Qué se le está diciendo al libro, según las frases del perfil del idioma: un saludo, pedir ayuda, preguntar el autor… */
 final class Intenciones
 {
-    /** Sin signo de pregunta, desde cuántos términos lo que sigue a un saludo es una consulta (en chino y japonés, caracteres y pares). */
+    /** Desde cuántos términos una pregunta dice por sí sola qué buscar (en chino y japonés se cuentan caracteres y pares). */
     private const TERMINOS = 3;
     private const TERMINOS_CJK = 9;
 
@@ -29,12 +29,12 @@ final class Intenciones
     private static function deReglas(Idioma $idioma, string $pregunta, string $nombres): ?string
     {
         $texto = self::comparable($idioma, self::soloPalabras($idioma, $pregunta));
-        $coincide = static fn (string $clave, bool $alInicio): bool => self::coincide($idioma, $clave, $texto, $alInicio);
+        $contiene = static fn (string $clave): bool => self::contiene($idioma, "intencion.$clave.contiene", $texto);
         return match (true) {
-            $coincide('intencion.ayuda.contiene', false) => 'ayuda',
-            $coincide('intencion.autor.contiene', false) => 'autor',
-            $coincide('intencion.titulo.contiene', false) => 'titulo',
-            self::pideResumenDelLibro($idioma, $pregunta, $nombres), $coincide('intencion.resumen.contiene', false) => 'resumen',
+            $contiene('ayuda') => 'ayuda',
+            $contiene('autor') => 'autor',
+            $contiene('titulo') => 'titulo',
+            self::pideResumenDelLibro($idioma, $pregunta, $nombres), $contiene('resumen') => 'resumen',
             default => null,
         };
     }
@@ -115,8 +115,19 @@ final class Intenciones
     private static function esSoloSaludo(Idioma $idioma, string $resto): bool
     {
         $terminos = count($idioma->terminos($resto));
-        $pregunta = preg_match('/[?¿？]/u', $resto) === 1;
-        return $terminos < ($pregunta ? 1 : ($idioma->esCjk() ? self::TERMINOS_CJK : self::TERMINOS));
+        return self::esPregunta($resto) ? $terminos === 0 : self::esCorta($idioma, $terminos);
+    }
+
+    /** Si esa cantidad de términos es tan poca que sola puede no alcanzar para encontrar nada. */
+    public static function esCorta(Idioma $idioma, int $terminos): bool
+    {
+        return $terminos < ($idioma->esCjk() ? self::TERMINOS_CJK : self::TERMINOS);
+    }
+
+    /** Si el texto trae un signo de pregunta. */
+    public static function esPregunta(string $texto): bool
+    {
+        return preg_match('/[?¿？]/u', $texto) === 1;
     }
 
     /**
@@ -127,19 +138,18 @@ final class Intenciones
     {
         $texto = self::comparable($idioma, self::soloPalabras($idioma, $pregunta));
         foreach (['por-que', 'quien', 'donde'] as $tipo) {
-            if (self::coincide($idioma, "intencion.$tipo.contiene", $texto, false)) {
+            if (self::contiene($idioma, "intencion.$tipo.contiene", $texto)) {
                 return $tipo;
             }
         }
         return 'defecto';
     }
 
-    /** Si el texto (ver comparable) empieza por alguna de las frases de la clave, o la contiene. */
-    private static function coincide(Idioma $idioma, string $clave, string $texto, bool $alInicio): bool
+    /** Si el texto (ver comparable) contiene alguna de las frases de la clave. */
+    private static function contiene(Idioma $idioma, string $clave, string $texto): bool
     {
         foreach ($idioma->frases($clave) as $frase) {
-            $buscada = self::comparable($idioma, $frase);
-            if ($alInicio ? str_starts_with($texto, $buscada) : str_contains($texto, $buscada)) {
+            if (str_contains($texto, self::comparable($idioma, $frase))) {
                 return true;
             }
         }

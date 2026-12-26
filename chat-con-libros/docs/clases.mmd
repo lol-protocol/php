@@ -116,6 +116,13 @@ classDiagram
     class SoloLocal {
         +rechazo(cabeceras) string?
     }
+    class PedidoDePregunta {
+        +leer(cabeceras, cuerpo, libros) PedidoDePregunta
+        +rechazo(codigo, clave, motivo) PedidoRechazado
+    }
+    class ArgumentosDeChat {
+        +leer(argumentos) ArgumentosDeChat
+    }
     class HistorialDelCliente {
         +MAX_TURNO = 2000
         +validar(crudo) list~Turno~?
@@ -306,4 +313,5 @@ classDiagram
     Api --> Dialogo : arma uno por pedido
     Api --> Biblioteca : lista y carga
     Api ..> SoloLocal : Host y Origin
-    Api ..> HistorialDelCliente : valida el historial
+    Api ..> PedidoDePregunta : revisa el pedido
+    PedidoDePregunta ..> HistorialDelCliente : valida el historial

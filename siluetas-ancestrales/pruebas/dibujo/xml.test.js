@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
-import { generarSVG, generarFamilia, ATUENDOS } from '../../src/index.js';
+import { generarSVG, generarFamilia, generarHoja, ATUENDOS } from '../../src/index.js';
 import { comprobarXml } from '../ayuda.js';
 
 const DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'ejemplos');
@@ -40,4 +40,14 @@ test('el SVG de cada combinación de vista, pose y manos es XML válido', () => 
 test('el SVG de cada atuendo del catálogo (de frente y de espalda) y el árbol de ascendencia son XML válido', () => {
   for (const a of ATUENDOS) for (const vista of ['frente', 'espalda']) comprobarXml(generarSVG({ atuendo: a.id, vista, semilla: 3, detalle: 'minimo', sexo: a.sexo }), `${a.id}/${vista}`);
   comprobarXml(generarFamilia({ semilla: 2, generaciones: 3, detalle: 'minimo' }).svg, 'familia');
+});
+
+test('el texto de quien usa la biblioteca no rompe el SVG: controles, medios emojis y nombres vacíos', () => {
+  const raro = '<a>&"\u0000\u0007\uD800 Ana 👩';
+  for (const svg of [generarHoja({ personas: 1, titulo: raro }).svg, generarFamilia({ generaciones: 2, linaje: { nombre: raro } }).svg]) {
+    comprobarXml(svg);
+    assert.doesNotMatch(svg, /[\u0000-\u0008\u000B\u000C\u000E-\u001F]|\p{Cs}/u);
+    assert.match(svg, /Ana 👩/);
+  }
+  assert.equal(generarFamilia({ generaciones: 2, linaje: { nombre: '' } }).personas[0].rol, 'Persona');
 });

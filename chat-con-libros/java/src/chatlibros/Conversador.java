@@ -119,6 +119,11 @@ public final class Conversador {
         return terminos.cuantos(pregunta);
     }
 
+    /** Si una pregunta habla de algo del libro: no lo hacen «hola», «¿quién lo escribió?» ni «¿por qué?». Es la que completa a la que la sigue. */
+    public boolean tieneTema(String pregunta) {
+        return cantidadDeTerminos(pregunta) > 0 && intencion(pregunta) == null;
+    }
+
     /** El mensaje de «no encuentro eso», en el idioma de la pregunta (o del libro, si no se dice la pregunta). */
     public String noEncuentro(String pregunta) {
         Idioma i = pregunta.isEmpty() ? idioma : reglas.idiomaDeLaPregunta(pregunta);
@@ -152,10 +157,6 @@ public final class Conversador {
         if (espacio >= 0 && corte.codePointCount(0, espacio) > max * 0.6) {
             corte = corte.substring(0, espacio);
         }
-        int fin = corte.length();
-        while (fin > 0 && " ,;:".indexOf(corte.charAt(fin - 1)) >= 0) {
-            fin--;
-        }
-        return corte.substring(0, fin) + "…";
+        return Lineas.sinPausaFinal(corte) + "…";
     }
 }

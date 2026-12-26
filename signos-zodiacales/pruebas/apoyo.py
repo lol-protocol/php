@@ -79,5 +79,17 @@ def dias_en_anio_normal_y_bisiesto():
     return [(dia, dia.replace(year=2024)) for dia in _dias_del_anio(2025)]
 
 
+class PruebasDeUnValidador(unittest.TestCase):
+    """Base de las pruebas que estropean unos datos: cada clase dice en validar() qué validador los revisa."""
+
+    def validar(self):
+        raise NotImplementedError
+
+    def assertDetecta(self, texto, msg=None):
+        """Que alguno de los avisos contenga `texto`; si no, el fallo enseña los avisos que sí salieron."""
+        errores = self.validar()
+        self.assertTrue(any(texto in e for e in errores), f"{texto!r} no está en {errores}" + (f" ({msg})" if msg is not None else ""))
+
+
 # SHA-256 de "aries:fondo:0", ":1" y ":2", primeros 8 bytes / 2**64 (calculado aparte con sha256sum).
 PRIMEROS_NUMEROS = [0.255966, 0.36027, 0.556261]

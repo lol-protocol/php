@@ -21,11 +21,20 @@ function mensajeDeIdiomaDesconocido(mixed $idioma): string
  * Los idiomas de datos/estaticos/idiomas.json, por su código de 3 letras.
  *
  * @return array<string, array<string, mixed>>
- * @throws RuntimeException|JsonException si el archivo no se puede leer
+ * @throws RuntimeException|JsonException si el archivo no se puede leer o no tiene esa forma
  */
 function leerIdiomas(): array
 {
-    return array_column(leerJson(DATOS_ESTATICOS . '/idiomas.json')['idiomas'], null, 'codigo');
+    $lista = leerJson(DATOS_ESTATICOS . '/idiomas.json')['idiomas'] ?? null;
+    if (!is_array($lista) || !array_is_list($lista)) {
+        throw new RuntimeException('datos/estaticos/idiomas.json: «idiomas» debe ser una lista.');
+    }
+    foreach ($lista as $i => $idioma) {
+        if (!is_array($idioma) || !esTextoNoVacio($idioma['codigo'] ?? null) || !esTextoNoVacio($idioma['codigo2'] ?? null)) {
+            throw new RuntimeException('datos/estaticos/idiomas.json: el idioma ' . ($i + 1) . ' necesita codigo y codigo2 (texto).');
+        }
+    }
+    return array_column($lista, null, 'codigo');
 }
 
 /**

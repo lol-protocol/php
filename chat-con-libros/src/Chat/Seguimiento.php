@@ -16,10 +16,6 @@ use ChatLibros\Texto\Intenciones;
  */
 final class Seguimiento
 {
-    /** Con menos términos que estos una pregunta es corta (en chino y japonés se cuentan caracteres y pares). */
-    private const TERMINOS = 3;
-    private const TERMINOS_CJK = 9;
-
     /** Entre cuántos pasajes de las dos preguntas juntas se buscan los que hablan de lo nuevo. */
     private const CANDIDATOS = 10;
 
@@ -33,7 +29,7 @@ final class Seguimiento
     /** Si una pregunta tiene tan pocas palabras que sola puede no alcanzar para encontrar nada. */
     public function esCorta(string $pregunta): bool
     {
-        return $this->cuantos($pregunta) < ($this->idiomaDe($pregunta)->esCjk() ? self::TERMINOS_CJK : self::TERMINOS);
+        return Intenciones::esCorta($this->idiomaDe($pregunta), $this->cuantos($pregunta));
     }
 
     /**
@@ -50,7 +46,7 @@ final class Seguimiento
                 return true;
             }
         }
-        return $this->cuantos($pregunta) === 0 && preg_match('/[?？]/u', $pregunta) === 1;
+        return $this->cuantos($pregunta) === 0 && Intenciones::esPregunta($pregunta);
     }
 
     /**

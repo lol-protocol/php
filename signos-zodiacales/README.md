@@ -170,7 +170,7 @@ Zodiaco::compatibilidad('rata', 'dragon')['afinidad'];                          
 
 Los nombres pasan a camelCase (`signo_occidental` → `signoOccidental`, `anios_del_animal` → `aniosDelAnimal`) y hay una diferencia a propósito: Python distingue un `date` de un `datetime` con huso horario, y PHP no distingue una fecha «sin huso» de otra con huso. Por eso `animalChinoDeFecha()` toma el día de la fecha en su propio huso, y **`animalChinoDeInstante()`** la pasa antes a la hora de China, como hace Python con un `datetime` con huso. Las entradas no válidas lanzan `InvalidArgumentException` (o `TypeError`, por los tipos estrictos).
 
-**Los dos se prueban contra los mismos vectores.** `generar.py` calcula con `zodiaco.py` las respuestas a miles de entradas y las guarda en `datos/vectores.json`; `python3 generar.py --comprobar` falla si el archivo no está al día, y `php php/pruebas/ejecutar.php` falla si PHP da una sola respuesta distinta. Si cambias una consulta de Python, regenera los vectores y el port tiene que seguirla (el diff de `vectores.json` dice qué cambió). El primer día que se probó, los vectores atraparon un fallo del port: dos signos del mismo elemento contaban también como «elementos complementarios».
+**Los dos se prueban contra los mismos vectores.** `generar.py` calcula con `zodiaco.py` las respuestas a miles de entradas y las guarda en `datos/vectores.json`; `python3 generar.py --comprobar` falla si el archivo no está al día, y `php php/pruebas/ejecutar.php` falla si PHP da una sola respuesta distinta. La CI corre además PHPStan 2.1 sobre `php/src` (desde `php/`, `phpstan analyse`; nivel y alcance en `php/phpstan.neon.dist`). Si cambias una consulta de Python, regenera los vectores y el port tiene que seguirla (el diff de `vectores.json` dice qué cambió). El primer día que se probó, los vectores atraparon un fallo del port: dos signos del mismo elemento contaban también como «elementos complementarios».
 
 ### Los 72 ángeles y los 72 demonios
 
@@ -283,7 +283,7 @@ Están repartidas por el texto; aquí van juntas, con dónde se explica cada una
 | Legiones de los demonios | Se siguen las cifras de Wikipedia (Belial 80, Vassago 26, Morax 36, Ose 30), aunque las ediciones de la *Goetia* y de Weyer no coinciden. | «Los 72 ángeles y los 72 demonios» |
 | Revisión de los idiomas | No habrá revisión con personas nativas: los 30 idiomas siguen en `sin_revisar` y las fichas lo avisan. Los paquetes de `revision/` se conservan como referencia. | «Versión y revisión» |
 | Árboles y nakshatras | Las fuentes dan variantes y no hay una lista «correcta»: se dejan como están, y los 12 nakshatras en que no coinciden llevan `"variable": true`. | «Los árboles» |
-| Palabras repetidas | Una ficha no puede decir dos veces la misma palabra en un idioma: lo comprueba `generar.py --comprobar`. | `_errores_de_ficha()` en `generar_validar_base.py` |
+| Palabras repetidas | Una ficha no puede decir dos veces la misma palabra en un idioma: lo comprueba `generar.py --comprobar`. | `_errores_de_ficha()` en `generar_validar_textos.py` |
 | Todo es referencia cultural | Nada de esto tiene respaldo científico; las fichas lo dicen en cada tabla. | todo el README |
 
 ## Esquema de `datos/espiritus.json`

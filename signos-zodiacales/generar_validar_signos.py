@@ -3,11 +3,9 @@ import re
 import zodiaco
 from generar_constantes import ELEMENTOS_CHINOS, ELEMENTOS_OCCIDENTALES, ESTADOS_DE_REVISION, IDIOMAS, MODALIDADES, POLARIDADES, TERMINOS_DE_INTERFAZ
 from generar_exportar import publicos
-from generar_validar_base import (
-    _errores_de_campos, _errores_de_cobertura, _errores_de_idiomas, _errores_de_terminos, _errores_de_traducciones, _fecha_iso_valida,
-    _fecha_valida, _revisar,
-)
+from generar_validar_base import _errores_de_campos, _errores_de_cobertura, _fecha_iso_valida, _fecha_valida, _revisar
 from generar_validar_figuras import _errores_de_figura
+from generar_validar_textos import _errores_de_idiomas, _errores_de_terminos, _errores_de_traducciones
 
 _TERMINOS = ELEMENTOS_OCCIDENTALES | ELEMENTOS_CHINOS | MODALIDADES | POLARIDADES | TERMINOS_DE_INTERFAZ | set(zodiaco.ORDEN_CALDEO)
 

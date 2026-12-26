@@ -44,3 +44,6 @@ Solo se agregaron archivos nuevos; no se tocó ningún archivo existente.
 - 🐞 B11 · `js/app-lista.js` · el botón ✕ se anunciaba como «✕»; ahora dice qué canción quita.
 - 🧩 M · `app-lista.js`, `app-soundfont.js`, `app-info.js` y `app-gestos.js` (nuevos) salen de `app-biblioteca.js`, `app-sonido.js` y `app-interfaz.js`, sin cambiar lo que hacen (las pruebas de huella dieron igual antes de los arreglos).
 - 🧩 D · `dom.js` (nuevo) arma las opciones de desplegable que se escribían en 5 sitios; `comun.js` gana `copiaBuffer` (estaba 3 veces) y `esClaveDePista` (2); `almacen-local.js` lee y guarda con dos funciones en vez de diez `try`; el tope de la semilla guardada es el mismo que el de las sesiones.
+- 🧩 D · `js/app-biblioteca.js` · `pintarLista` (76 líneas) en `casillaDeUso`, `datosDeCancion`, `selectorDePista`, `botonDeQuitar` y `filaDeCancion`, con una prueba nueva y el hash de su registro (#1759).
+- 🧩 D · `js/visual-notas.js` y `js/visual-milkdrop-gl.js` · `dibujarParticulas` (68 líneas) y `dibujarGl` (65) en piezas con nombre, con pruebas nuevas (lienzo y WebGL falsos que anotan cada llamada) y el mismo hash antes y después (#1878).
+

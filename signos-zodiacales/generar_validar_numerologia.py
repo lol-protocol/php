@@ -2,7 +2,8 @@
 import zodiaco
 from generar_constantes import TERMINOS_DE_NUMEROLOGIA
 from generar_exportar import publicos
-from generar_validar_base import _errores_de_campos, _errores_de_estructura, _errores_de_ficha, _errores_de_terminos, _revisar, _revisar_en
+from generar_validar_base import _errores_de_campos, _errores_de_estructura, _revisar, _revisar_en
+from generar_validar_textos import _errores_de_ficha, _errores_de_terminos
 
 _NUMEROS = [*range(1, 10), *zodiaco.NUMEROS_MAESTROS]
 

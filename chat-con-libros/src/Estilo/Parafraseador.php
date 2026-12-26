@@ -34,9 +34,6 @@ final class Parafraseador
         return in_array($estilo, [self::MODERNO, self::ORIGINAL], true);
     }
 
-    /** @var array<string,true> palabras de las frases de presentación, que pueden salir sin estar en el pasaje */
-    private array $permitidas = [];
-
     private ElectorDeOracion $elector;
 
     /**
@@ -99,11 +96,7 @@ final class Parafraseador
     /** «Según «Chapter 2»:», «La razón está en «Capítulo 3»:»…, según qué se pregunta, en el idioma $idiomaDeLaPregunta. */
     public function presentacion(string $pregunta, string $capitulo, Idioma $idiomaDeLaPregunta): string
     {
-        $intro = $idiomaDeLaPregunta->mensaje('presentacion.' . $idiomaDeLaPregunta->tipoDePregunta($pregunta), ['donde' => $this->idioma->citar(self::etiqueta($capitulo))]);
-        foreach (preg_split('/[^\p{L}\p{M}\p{N}]+/u', mb_strtolower($intro), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $palabra) {
-            $this->permitidas[$palabra] = true;
-        }
-        return $intro;
+        return $idiomaDeLaPregunta->mensaje('presentacion.' . $idiomaDeLaPregunta->tipoDePregunta($pregunta), ['donde' => $this->idioma->citar(self::etiqueta($capitulo))]);
     }
 
     /** «Parte I, cap. VIII: Del buen suceso…» → «Parte I, cap. VIII»: lo que hay antes de los dos puntos, si es corto. */
@@ -117,13 +110,13 @@ final class Parafraseador
 
     // ---- garantía -------------------------------------------------------------------------
 
-    /** Cada palabra del resultado tiene que estar en el origen o venir de la modernización o de la presentación. */
+    /** Cada palabra del resultado tiene que estar en el origen o venir de la modernización (la presentación va en los dos). */
     public function comprobar(string $resultado, string $origen): bool
     {
         if (!mb_check_encoding($resultado, 'UTF-8')) {
             return false;
         }
-        $base = array_fill_keys(Normalizador::palabrasTalCual($origen), true) + $this->permitidas + ($this->modernizador?->permitidas() ?? []);
+        $base = array_fill_keys(Normalizador::palabrasTalCual($origen), true) + ($this->modernizador?->permitidas() ?? []);
         foreach (Normalizador::palabrasTalCual($resultado) as $palabra) {
             if (!isset($base[$palabra])) {
                 return false;
