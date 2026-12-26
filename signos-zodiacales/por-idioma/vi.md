@@ -286,22 +286,22 @@ Lấy từ Shem ha-Mephorash, “danh 72 chữ” mà Kabbalah suy ra từ sách
 | 30 | Omael | Chủ thần | 18/08 – 22/08 | Sự sinh sôi, sự kiên nhẫn, sự dồi dào |
 | 31 | Lecabel | Chủ thần | 23/08 – 28/08 | Tài năng, nông nghiệp, trí tuệ |
 | 32 | Vasariah | Chủ thần | 29/08 – 02/09 | Lòng khoan dung, công lý, trí nhớ |
-| 33 | Yehuiah | Dũng lực | 03/09 – 07/09 | Sự chung thủy, lòng trung thành, sự sáng suốt |
-| 34 | Lehahiah | Dũng lực | 08/09 – 12/09 | Sự vâng lời, vận may, hòa bình |
-| 35 | Chavakiah | Dũng lực | 13/09 – 17/09 | Sự hòa giải, di sản thừa kế, sự hòa hợp |
-| 36 | Menadel | Dũng lực | 18/09 – 22/09 | Công việc, sự chung thủy, sự giải thoát |
-| 37 | Aniel | Dũng lực | 23/09 – 27/09 | Khoa học, chiến thắng, trí tuệ |
-| 38 | Haamiah | Dũng lực | 28/09 – 02/10 | Sự thật, sự bảo hộ, đức tin |
-| 39 | Rehael | Dũng lực | 03/10 – 07/10 | Sức khỏe, trường thọ, sự vâng lời |
-| 40 | Ieiazel | Dũng lực | 08/10 – 12/10 | Sự an ủi, sự giải thoát, nghệ thuật |
-| 41 | Hahahel | Quyền năng | 13/10 – 17/10 | Đức tin, ơn gọi, sự bảo hộ |
-| 42 | Mikael | Quyền năng | 18/10 – 22/10 | Trật tự, chuyến đi, sự bảo hộ |
-| 43 | Veuliah | Quyền năng | 23/10 – 27/10 | Sự thịnh vượng, hòa bình, sự dồi dào |
-| 44 | Yelahiah | Quyền năng | 28/10 – 01/11 | Công lý, lòng dũng cảm, sự bảo hộ |
-| 45 | Sealiah | Quyền năng | 02/11 – 06/11 | Tinh thần, năng lượng, ý chí |
-| 46 | Ariel | Quyền năng | 07/11 – 11/11 | Nhận thức, sự mặc khải, trực giác |
-| 47 | Asaliah | Quyền năng | 12/11 – 16/11 | Sự chiêm nghiệm, sự thật, công lý |
-| 48 | Mihael | Quyền năng | 17/11 – 21/11 | Sự sinh sôi, tình yêu, sự hòa hợp |
+| 33 | Yehuiah | Quyền năng | 03/09 – 07/09 | Sự chung thủy, lòng trung thành, sự sáng suốt |
+| 34 | Lehahiah | Quyền năng | 08/09 – 12/09 | Sự vâng lời, vận may, hòa bình |
+| 35 | Chavakiah | Quyền năng | 13/09 – 17/09 | Sự hòa giải, di sản thừa kế, sự hòa hợp |
+| 36 | Menadel | Quyền năng | 18/09 – 22/09 | Công việc, sự chung thủy, sự giải thoát |
+| 37 | Aniel | Quyền năng | 23/09 – 27/09 | Khoa học, chiến thắng, trí tuệ |
+| 38 | Haamiah | Quyền năng | 28/09 – 02/10 | Sự thật, sự bảo hộ, đức tin |
+| 39 | Rehael | Quyền năng | 03/10 – 07/10 | Sức khỏe, trường thọ, sự vâng lời |
+| 40 | Ieiazel | Quyền năng | 08/10 – 12/10 | Sự an ủi, sự giải thoát, nghệ thuật |
+| 41 | Hahahel | Dũng lực | 13/10 – 17/10 | Đức tin, ơn gọi, sự bảo hộ |
+| 42 | Mikael | Dũng lực | 18/10 – 22/10 | Trật tự, chuyến đi, sự bảo hộ |
+| 43 | Veuliah | Dũng lực | 23/10 – 27/10 | Sự thịnh vượng, hòa bình, sự dồi dào |
+| 44 | Yelahiah | Dũng lực | 28/10 – 01/11 | Công lý, lòng dũng cảm, sự bảo hộ |
+| 45 | Sealiah | Dũng lực | 02/11 – 06/11 | Tinh thần, năng lượng, ý chí |
+| 46 | Ariel | Dũng lực | 07/11 – 11/11 | Nhận thức, sự mặc khải, trực giác |
+| 47 | Asaliah | Dũng lực | 12/11 – 16/11 | Sự chiêm nghiệm, sự thật, công lý |
+| 48 | Mihael | Dũng lực | 17/11 – 21/11 | Sự sinh sôi, tình yêu, sự hòa hợp |
 | 49 | Vehuel | Quyền thần | 22/11 – 26/11 | Sự vĩ đại, sự ngưỡng mộ, sự nâng cao |
 | 50 | Daniel | Quyền thần | 27/11 – 01/12 | Tài hùng biện, công lý, lời khuyên |
 | 51 | Hahasiah | Quyền thần | 02/12 – 06/12 | Trí tuệ, sự chữa lành, bí mật |

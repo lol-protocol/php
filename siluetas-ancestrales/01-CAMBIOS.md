@@ -95,3 +95,8 @@
 ## 🔧 Sexta revisión (2026-12-26)
 
 - 🐛 `src/index.d.ts` decía que `Tinte.costo` es un texto (es un número, de 1 a 5) y no declaraba `colorInfo` en las prendas vestidas ni `prenda` en `coloresPrendas`. Una prueba compara ahora esos tipos con los objetos reales.
+
+## 👘 Trajes chimú y tongano (2026-12-26)
+
+- ➕ `chimu-hombre`, `chimu-mujer` (900–1470), `tongano-hombre` y `tongana-mujer` (1850–1960): hasta ahora esos pueblos solo se vestían de moche y de samoano. Son genéricos, con confianza baja, nota y sin `fuente`.
+- 🎨 El ta‘ovala toma colores de fibra trenzada (perfil `FIBRA_TRENZADA`), no el color de la tela; también en `samoano-hombre`.

@@ -59,6 +59,12 @@ final class PruebasIdiomas {
         Libro libroZh = Libro.desdeTexto("标题：钟\n作者：李\n\n第一章：商店\n\n老钟表匠每天早上六点开门。孩子们嘲笑他，因为他会对着钟说话。\n\n第2章 信\n\n一个冬天的日子，港口寄来一封信。");
         comprobar("zh: dos puntos de ancho completo y «第一章»", libroZh.titulo().equals("钟") && libroZh.autor().equals("李") && libroZh.idioma().equals("zh")
                 && libroZh.pasajes().stream().map(Pasaje::capitulo).toList().equals(List.of("第一章：商店", "第2章 信")));
+        Libro conInvisibles = Libro.desdeTexto("\uFEFFTítulo: X\n\n# Uno\n\nEl ca\u00ADmi\u00ADno y Tomás lo re\u200Bcorrió.\n\n\uFEFF# Dos\n\nFin.\n");
+        comprobar("un signo que no se ve no parte palabras ni esconde un capítulo", conInvisibles.titulo().equals("X")
+                && conInvisibles.pasajes().equals(List.of(new Pasaje("Uno", "El camino y Tomás lo recorrió."), new Pasaje("Dos", "Fin."))));
+        comprobar("«ﬁn» se pliega como «fin», «ＡＢ１» como «ab1», y la extensión G es china",
+                Plegado.plegar("ﬁn oﬃcio").equals("fin officio") && Plegado.plegar("ＡＢ１").equals("ab1") && Cjk.esCjk(0x30EDE));
+        comprobar("los sinónimos se separan también con «，» y «、»", Sinonimos.desdeTexto("錶，鐘、鈴\n", Idioma.cargar("zh")).expandir(List.of("錶")).contains("鐘"));
         comprobar("«Idioma:» manda sobre la detección, y uno que no existe se ignora", Libro.desdeTexto("Idioma: fr\n\nThe old man walked slowly.").idioma().equals("fr")
                 && Libro.desdeTexto("Language: klingon\n\nThe old man walked slowly to the harbour and the children laughed at him.").idioma().equals("en"));
         comprobar("sin título ni autor, los valores por defecto son del idioma del libro",

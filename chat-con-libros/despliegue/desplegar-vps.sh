@@ -32,8 +32,8 @@ _cargar_env() {
 }
 
 _cargar_env
-# Sin la barra final: con ella, el respaldo caería dentro de la propia carpeta y cada uno copiaría los anteriores.
-VPS_RUTA="${VPS_RUTA%/}"
+# Sin barras al final: con una, el respaldo caería dentro de la propia carpeta y cada uno copiaría los anteriores.
+while [[ "$VPS_RUTA" == ?*/ ]]; do VPS_RUTA="${VPS_RUTA%/}"; done
 # «~/chat» es la carpeta personal del VPS; una ruta sin «/» delante parte de ahí, y entre comillas «~» no se expandiría.
 VPS_RUTA="${VPS_RUTA#\~/}"
 # Tiene que ser una carpeta propia: en la personal o en la raíz se mezclaría con lo demás, y el respaldo no la cubriría.

@@ -7,6 +7,21 @@ use ParsingFbInMas\Metadatos;
 
 /** Páginas sin datos, demasiado largas o mal formadas. */
 return [
+    'json-ld: el nombre en sus formas habituales' => static function (): void {
+        $nombre = static function (array $persona): ?string {
+            $json = json_encode(['@context' => 'https://schema.org', '@type' => 'Person'] + $persona);
+            return Detector::analizar('<html><head><link rel="canonical" href="https://ejemplo.org/x"><script type="application/ld+json">' . $json . '</script></head></html>', '2026-12-26', false)->nombre;
+        };
+        igual('json-ld: name', 'Ana Uno', $nombre(['name' => 'Ana Uno']));
+        igual('json-ld: givenName y familyName sin name', 'Ana Dos', $nombre(['givenName' => 'Ana', 'familyName' => 'Dos']));
+        igual('json-ld: con additionalName', 'Ana María Tres', $nombre(['givenName' => 'Ana', 'additionalName' => 'María', 'familyName' => 'Tres']));
+        igual('json-ld: name tiene prioridad sobre givenName', 'Ana Cuatro', $nombre(['name' => 'Ana Cuatro', 'givenName' => 'Otra']));
+        igual('json-ld: name como lista', 'Ana Cinco', $nombre(['name' => ['Ana Cinco', 'Anita']]));
+        igual('json-ld: name como {"@value"}', 'Ana Seis', $nombre(['name' => ['@value' => 'Ana Seis', '@language' => 'es']]));
+        igual('json-ld: name vacío y sin otros datos', null, $nombre(['name' => '   ']));
+        igual('json-ld: name con un objeto adentro no rompe', null, $nombre(['name' => [['x' => 1]]]));
+    },
+
     'codificaciones: una página que no es UTF-8 no se lee con las letras rotas' => static function (): void {
         $pagina = static fn (string $cabeza, string $titulo): string => '<html><head>' . $cabeza . '<link rel="canonical" href="https://www.facebook.com/ana.ej"><meta property="og:title" content="' . $titulo . '"></head></html>';
         $nombre = static fn (string $html): ?string => Detector::analizar($html, '2026-12-26', false)->nombre;
