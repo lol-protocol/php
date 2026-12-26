@@ -64,9 +64,9 @@
 
 Cada punto sale de un documento del repositorio, que se cita.
 
-- **No se puede escribir.** El sitio de genealogía es de solo lectura: los datos
-  entran por semillas e importaciones, no hay cuentas por persona ni formularios
-  de contenido ([`marketing/VERIFICACION.md`](marketing/VERIFICACION.md)). Los
+- **Solo escribe el propietario.** Quien visita el sitio de genealogía no puede
+  publicar nada: los datos entran por semillas e importaciones y no hay cuentas por persona.
+  El propietario puede cambiar el nombre, la descripción y las personas de una colección ([`marketing/VERIFICACION.md`](marketing/VERIFICACION.md)). Los
   términos de uso, en cambio, hablan de usuarios que suben textos y fotos: son
   para la plataforma que se quiere abrir, no para lo que hay.
 - **Un solo propietario**, identificado con un secreto, que lo ve todo
@@ -98,8 +98,8 @@ Cada punto sale de un documento del repositorio, que se cita.
   como propietario. Además, un archivo por IP (guardado con un hash, no la IP) en el directorio temporal
   para el limitador de peticiones, y el log de la aplicación (que anota el número de un
   pedido de retiro y la página, nunca quién lo pidió).
-- **El filtro de insultos y acusaciones existe, pero el sitio no lo usa** todavía,
-  porque no tiene dónde escribir texto
+- **El filtro de insultos y acusaciones** revisa los pedidos de retiro y lo que el
+  propietario escribe en una colección. No revisa lo que se importa
   ([`PRIVACIDAD-Y-HONRA.md`](PRIVACIDAD-Y-HONRA.md), cabo suelto 1).
 - **El marketing** está escrito en español y en 15 idiomas más, como borrador sin
   revisión nativa ([`marketing/`](marketing/)).
@@ -156,8 +156,9 @@ Estas son las marcas **⚖️** del borrador, por sección.
     firme: se puede publicar con fuente, y quién lo decide?
 14. **§4, el filtro.** Se promete que todo texto libre pasa por un filtro
     automático y lo dudoso por una persona. ¿Es prudente prometer eso, o crea
-    una obligación que después no se cumpla (hoy el filtro sólo revisa las notas
-    internas del panel; el sitio de genealogía no tiene dónde escribir)?
+    una obligación que después no se cumpla (hoy el filtro revisa las notas
+    internas del panel, los pedidos de retiro y lo que el propietario escribe en una
+    colección, pero no lo que se importa)?
 15. **§5, plazos del retiro.** El borrador dice «24 horas» para ocultar y «10 días
     hábiles» para responder. ¿Son plazos que se pueden comprometer? ¿Qué pasa si
     no se cumplen? ¿Es correcto ocultar sin haber revisado? **Decidido el 26 de octubre de
@@ -297,8 +298,8 @@ Sin esto el abogado no puede cerrar los textos:
   activa, con el plazo de 24 horas.
 - Qué mercados e idiomas se van a usar de verdad, y en cuáles se va a mandar
   correo.
-- Si habrá cuentas y contenido subido por usuarios, o si el sitio seguirá siendo
-  de solo lectura. Los términos de uso cambian mucho según la respuesta.
+- Si habrá cuentas y contenido subido por usuarios, o si solo seguirá
+  escribiendo el propietario. Los términos de uso cambian mucho según la respuesta.
 - ~~Quién puede pedir una exclusión.~~ **Decidido el 9 de diciembre de 2026:** la persona
   viva, un familiar directo de una persona fallecida o un apoderado, con prueba escrita.
   Desde el 24 de diciembre: hasta el segundo grado **o cualquier heredero** (pregunta 33).
