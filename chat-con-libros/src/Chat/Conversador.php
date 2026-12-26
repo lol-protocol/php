@@ -70,6 +70,9 @@ final class Conversador
     /** El idioma del libro: con él se normaliza y se busca. */
     private Idioma $idioma;
 
+    /** Escribe la respuesta con los pasajes encontrados. */
+    private RedactorDeCitas $redactor;
+
     /** De una pregunta a los términos con que se busca. */
     private TerminosDeLaPregunta $terminos;
 
@@ -111,6 +114,7 @@ final class Conversador
         $this->parafrasea = $parafrasea ?? ($ajustes->dosPasos
             ? new Parafraseador($this->idioma, $indiceTexto, self::admiteEstilos($libro, $ajustes) ? $modernizador : null)
             : null);
+        $this->redactor = new RedactorDeCitas($this->idioma, $this->parafrasea);
     }
 
     public function libro(): Libro
@@ -271,44 +275,12 @@ final class Conversador
         if ($pasajes === []) {
             return $this->noEncuentro($pregunta);
         }
-        if ($this->parafrasea !== null) {
-            $iq = $this->idiomaDeLaPregunta($pregunta);
-            $r = $this->parafrasea->responder($terminos, $pregunta, $pasajes[0]['capitulo'], $pasajes[0]['texto'], $this->estilo, $iq);
-            $lineas = [$r['texto']];
-            if (isset($pasajes[1])) {
-                $lineas[] = $iq->mensaje('tambien') . ' ' . $this->cita($pasajes[1]);
-            }
-            return implode("\n\n", $lineas);
-        }
-
-        $lineas = [$this->idiomaDeLaPregunta($pregunta)->mensaje('cita.cabecera')];
-        foreach ($pasajes as $pasaje) {
-            $lineas[] = '— ' . $this->cita($pasaje);
-        }
-        return implode("\n\n", $lineas);
-    }
-
-    /**
-     * Un pasaje como se cita: el capítulo entre corchetes y su extracto entre comillas.
-     *
-     * @param Cita $pasaje
-     */
-    private function cita(array $pasaje): string
-    {
-        return '[' . $pasaje['capitulo'] . '] ' . $this->idioma->citarPasaje(self::extracto($pasaje['texto']));
+        return $this->redactor->redactar($pasajes, $terminos, $pregunta, $this->idiomaDeLaPregunta($pregunta), $this->estilo);
     }
 
     /** Corta un texto en el último espacio antes de $max caracteres y agrega «…». */
     public static function extracto(string $texto, int $max = 350): string
     {
-        if (mb_strlen($texto) <= $max) {
-            return $texto;
-        }
-        $corte = mb_substr($texto, 0, $max);
-        $espacio = mb_strrpos($corte, ' ');
-        if ($espacio !== false && $espacio > $max * 0.6) {
-            $corte = mb_substr($corte, 0, $espacio);
-        }
-        return rtrim($corte, ' ,;:') . '…';
+        return RedactorDeCitas::extracto($texto, $max);
     }
 }

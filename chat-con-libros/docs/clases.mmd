@@ -193,6 +193,10 @@ classDiagram
         +responder(pregunta) string
         +noEncuentro() string
     }
+    class RedactorDeCitas {
+        +redactar(pasajes, terminos, pregunta, idioma, estilo) string
+        +extracto(texto, max)$ string
+    }
     class Seguimiento {
         +esCorta(pregunta) bool
         +sigue(pregunta) bool
@@ -254,7 +258,8 @@ classDiagram
     Sinonimos ..> Lineas : lee sus grupos
     Conversador --> AjustesDeBusqueda : cómo se busca
     Conversador ..> Ventanas : libro largo
-    Conversador ..> Parafraseador : libro largo
+    Conversador --> RedactorDeCitas : escribe la respuesta
+    RedactorDeCitas --> Parafraseador : libro largo
     Conversador --> Libro : lee
     Conversador --> Indice : consulta
     Conversador --> TerminosDeLaPregunta : con qué se busca

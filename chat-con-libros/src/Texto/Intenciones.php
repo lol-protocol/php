@@ -19,8 +19,10 @@ final class Intenciones
     public static function de(Idioma $idioma, string $pregunta, string $nombres = ''): ?string
     {
         $resto = self::sinSaludo($idioma, $pregunta);
-        // «Hola, ¿quién es el autor?» pregunta por el autor
-        return self::deReglas($idioma, $resto, $nombres) ?? ($resto !== $pregunta && self::esSoloSaludo($idioma, $resto) ? 'saludo' : null);
+        // «Hola, ¿quién es el autor?» pregunta por el autor, y «¿Y un resumen?», por el resumen
+        return self::deReglas($idioma, $resto, $nombres)
+            ?? self::deReglas($idioma, self::sinSeguimiento($idioma, $resto), $nombres)
+            ?? ($resto !== $pregunta && self::esSoloSaludo($idioma, $resto) ? 'saludo' : null);
     }
 
     /** Como «de», con la pregunta ya sin saludo. */
@@ -47,14 +49,21 @@ final class Intenciones
     public static function loQueSeBusca(Idioma $idioma, string $pregunta): string
     {
         $pregunta = self::sinSaludo($idioma, $pregunta);
-        $tema = self::sinComienzo($idioma, $pregunta, 'intencion.resumen.inicio');
-        return $idioma->terminos($tema) === [] ? $pregunta : $tema;
+        $peticion = self::sinSeguimiento($idioma, $pregunta); // «¿Y un resumen de la carta?»
+        $tema = self::sinComienzo($idioma, $peticion, 'intencion.resumen.inicio');
+        return $tema === $peticion || $idioma->terminos($tema) === [] ? $pregunta : $tema;
     }
 
     /** Si empieza como quien sigue con lo anterior: «¿Y la hermana?», «And the letter?» (intencion.seguimiento.inicio). */
     public static function sigueLaAnterior(Idioma $idioma, string $pregunta): bool
     {
-        return self::sinComienzo($idioma, $pregunta, 'intencion.seguimiento.inicio') !== $pregunta;
+        return self::sinSeguimiento($idioma, $pregunta) !== $pregunta;
+    }
+
+    /** La pregunta sin el «y», «entonces»… con que sigue a la anterior; igual si no empieza así. */
+    public static function sinSeguimiento(Idioma $idioma, string $pregunta): string
+    {
+        return self::sinComienzo($idioma, $pregunta, 'intencion.seguimiento.inicio');
     }
 
     /**

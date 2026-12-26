@@ -255,3 +255,10 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 - ✅ `datos/estaticos/idiomas/*.tsv` · `intencion.seguimiento.inicio`: con qué empieza una pregunta así en cada idioma.
 - ✅ `Dialogo` · la pregunta anterior es la última con tema: un saludo, «¿quién lo escribió?» o «¿por qué?» no cuentan, tampoco con IA.
 - ✅ `pruebas/datos/seguimientos.tsv` y `vectores-seguimiento.tsv` · 19 parejas en los 9 idiomas, iguales en PHP y Java; pruebas en `pruebas/secciones/29-preguntas-de-seguimiento.php`.
+
+## Encabezados enormes y resúmenes que siguen a otra pregunta
+- 🐞 `src/Libros/XhtmlAPasajes.php` · un EPUB mal cerrado, con el capítulo entero dentro de un encabezado, rompía una expresión regular con un aviso de PHP; y un título así en la tabla de contenido pasaba a ser el nombre del capítulo.
+- 🐞 `Intenciones` (PHP y Java) · «¿Y un resumen?» respondía «No encuentro eso», y «¿Y un resumen de la carta?» buscaba también la palabra «resumen».
+- 🐞 `Seguimiento` (PHP y Java) · el «allora» de «Allora la sorella?» contaba como lo nuevo de la pregunta, y valía un pasaje que solo dijera «allora»; y «Allora?» no encontraba nada.
+- 🧩 `src/Chat/RedactorDeCitas.php` (fuera de `Conversador`) · de los pasajes al texto de la respuesta.
+- ✅ `pruebas/secciones/30-encabezados-enormes-y-resumenes.php` y tres parejas más en `seguimientos.tsv`.
