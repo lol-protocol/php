@@ -59,10 +59,10 @@ $conAtraso = $supuesto === FlujoDeCajaRepository::SUPUESTO_ATRASO;
 
 <div class="panel">
     <h2><?= $conAtraso ? 'Por mes de cobro esperado' : 'Por mes de vencimiento' ?></h2>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th><?= $conAtraso ? 'Cobro esperado' : 'Vencimiento' ?></th><th class="num">Saldo (USD)</th><th class="num">Boletas</th><th class="num">Clientes</th><th>&nbsp;</th></tr>
+            <tr><th><?= $conAtraso ? 'Cobro esperado' : 'Vencimiento' ?></th><th class="num">Saldo (USD)</th><th class="num">Boletas</th><th class="num">Clientes</th><th><span class="solo-lectores">Acciones</span></th></tr>
             </thead>
             <tbody>
             <?php foreach ($cubetas as $c): ?>

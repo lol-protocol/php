@@ -84,7 +84,7 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
 
     <div class="panel">
         <h2>Conversión por canal de adquisición</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0">
             <table>
                 <thead>
                 <tr><th>Canal</th><th class="num">Visitantes</th><th class="num">Registrados</th><th class="num">Leads</th><th class="num">Clientes</th><th class="num">Conversión</th></tr>
@@ -115,7 +115,7 @@ $usd = static fn (?float $monto): string => $monto === null ? '—' : dinero_usd
     <h2>Ingresos por canal de adquisición</h2>
     <?= enlace_csv('funnel-csv', 'estos ingresos por canal, con el período elegido') ?>
     <p class="subtitulo">Lo que ya cobraron los clientes que llegaron en el período, por el canal por el que llegaron: pagos menos notas de crédito, en USD, <strong>hasta hoy</strong>. No es lo cobrado dentro del período sino lo que vale esa cohorte. «Por visitante» reparte ese cobrado entre todos los que visitaron, hayan comprado o no; los visitantes y los clientes de cada canal son los de la tabla de conversión.</p>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
             <tr><th>Canal</th><th class="num">Cobrado (USD)</th><th class="num">LTV por cliente</th><th class="num">Por visitante</th><th class="num">Clientes</th><th class="num">Visitantes</th></tr>

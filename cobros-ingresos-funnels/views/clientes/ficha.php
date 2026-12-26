@@ -86,7 +86,7 @@ $totalCobrado = array_sum(array_column($pagosVigentes, 'monto')) - $totalDevuelt
 
 <div class="panel">
     <h2>Boletas</h2>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
             <tr><th>Concepto</th><th>Emisión</th><th>Vencimiento</th><th class="num">Monto</th><th class="num">Saldo</th><th>Estado</th></tr>
@@ -105,7 +105,7 @@ $totalCobrado = array_sum(array_column($pagosVigentes, 'monto')) - $totalDevuelt
 
 <div class="panel">
     <h2>Pagos</h2>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
             <tr><th>Fecha</th><th>Método</th><th>Origen</th><th class="num">Monto</th><th>Estado</th></tr>
@@ -133,7 +133,7 @@ $totalCobrado = array_sum(array_column($pagosVigentes, 'monto')) - $totalDevuelt
 <div class="panel">
     <h2>Notas de crédito (devoluciones)</h2>
     <p class="subtitulo">Emitidas al anular boletas que ya estaban cobradas. Los pagos originales siguen en el historial de arriba; estas notas son lo que hay que devolverle al cliente, y cada una dice si ya se le devolvió.</p>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
             <tr><th>Fecha</th><th>Boleta</th><th>Motivo</th><th class="num">Monto</th><th>Devolución</th></tr>

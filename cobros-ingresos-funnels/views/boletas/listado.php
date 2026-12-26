@@ -65,12 +65,12 @@ use App\Vista\Etiquetas;
 <div class="panel">
     <h2>Boletas (<?= $totalBoletas ?>)</h2>
     <?= enlace_csv('cobros-csv', 'todas las filas con estos filtros, no solo esta página') ?>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
             <tr>
                 <th>Cliente</th><th>Concepto</th><th>Emisión</th><th>Vencimiento</th>
-                <th class="num">Monto</th><th class="num">Saldo</th><th>Estado</th><th>&nbsp;</th>
+                <th class="num">Monto</th><th class="num">Saldo</th><th>Estado</th><th><span class="solo-lectores">Acciones</span></th>
             </tr>
             </thead>
             <tbody>

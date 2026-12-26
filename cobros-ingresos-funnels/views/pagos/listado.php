@@ -87,10 +87,10 @@ $cobradoNeto = $cobradoBruto - $devoluciones;
 <div class="panel">
     <h2>Detalle de pagos (<?= $totalPagos ?>)</h2>
     <?= enlace_csv('pagos-csv', 'todas las filas con estos filtros, no solo esta página') ?>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Cliente</th><th>Fecha</th><th>Método</th><th>Origen</th><th class="num">Monto</th><th>&nbsp;</th></tr>
+            <tr><th>Cliente</th><th>Fecha</th><th>Método</th><th>Origen</th><th class="num">Monto</th><th><span class="solo-lectores">Acciones</span></th></tr>
             </thead>
             <tbody>
             <?php foreach ($pagos as $p): ?>

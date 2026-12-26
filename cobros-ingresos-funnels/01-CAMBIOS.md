@@ -491,3 +491,10 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
   `Vista/funciones/tasas.php`, sin cambiar. Al actualizar una copia instalada hay que correr `composer install` (o `dump-autoload`).
 - 📝 `README.md` y `00-CONTEXTO_IA.md` nombran `DB_SSLMODE` junto a las otras `DB_*`.
 
+## Accesibilidad: contraste, enlaces, encabezados y tablas (26-dic-2026)
+Se pasó axe-core por todas las pantallas, en tema claro (1280 px) y oscuro (360 px):
+- 🎨 Textos, insignias, avisos y botones llegan a un contraste de 4,5. Los colores de los gráficos no cambian, salvo el tono
+  `--seq-450`, apenas más oscuro, y el texto de las dos celdas claras de cohortes, que pasa a ser oscuro.
+- 🔗 Los enlaces dentro de un texto van subrayados.
+- ♿ Las columnas sin título tienen uno para lectores de pantalla, y las tablas anchas se pueden desplazar con el teclado.
+
