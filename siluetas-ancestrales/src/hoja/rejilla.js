@@ -14,7 +14,11 @@ const QUIEN = { infantil: { f: 'Niña', m: 'Niño' }, adulta: { f: 'Mujer', m: '
 /** Cómo se rotula a la persona al pie: niño o niña hasta los 12 años, anciano o anciana desde los 65. */
 const rotuloDe = ({ sexo, edad }) => `${QUIEN[etapaDeEdad(edad)][sexo]}, ${edad} años`;
 
-const acortar = (texto, max = MAX_ROTULO) => (texto.length > max ? `${texto.slice(0, max - 1)}…` : texto);
+/** Acorta por caracteres y no por unidades UTF-16, para no partir un emoji. */
+const acortar = (texto, max = MAX_ROTULO) => {
+  const letras = [...texto];
+  return letras.length > max ? `${letras.slice(0, max - 1).join('')}…` : texto;
+};
 
 /** El nombre del grupo con una línea debajo, a lo ancho de sus columnas. Si no cabe se acorta, y el nombre entero queda en su <title>. */
 function rotuloDeGrupo({ titulo, ancho }, x, y) {

@@ -30,7 +30,7 @@ export function dibujarArbol(personas, { generaciones, titulo, detalle, compacto
       lineas += `<path d="M${padre.x} ${yPies}V${yBarra}H${madre.x}V${yPies}M${x} ${yBarra}V${y - 2}" fill="none" stroke="${LINEA}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
     }
   }
-  const nombresGen = Array.from({ length: generaciones }, (_, g) => GENERACION[g]).reverse();
+  const nombresGen = GENERACION.slice(0, generaciones).reverse(); // la fila de arriba es la más antigua
   const etiquetas = nombresGen.map((n, i) => `<text x="8" y="${ALTO_TITULO + i * altoFila + 14}" font-size="11" fill="${LINEA}" font-weight="600">${escapar(n)}</text>`).join('');
   return armarLamina({ ancho: W, alto: H, titulo, cuerpo: `${lineas}${etiquetas}${figuras}${pies}` });
 }
