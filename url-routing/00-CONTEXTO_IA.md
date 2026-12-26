@@ -34,4 +34,4 @@ php bin/rutas.php                     # regenera docs/RUTAS.md
 ```
 
 ## Reglas del repositorio
-Ver `CLAUDE.md` de la raíz: un PR por carpeta, borradores, no fusionar sin que lo pida la persona, y responder y documentar en español.
+Ver `CLAUDE.md` de la raíz: un PR por carpeta, borradores que cada sesión fusiona cuando estén en verde (solo los suyos), y responder y documentar en español.
