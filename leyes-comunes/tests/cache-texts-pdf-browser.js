@@ -24,6 +24,17 @@ export function defineCacheTextsPdfBrowser({ php, skip, live, P }) {
     }
   });
 
+  test("the address of a PDF that answers with a web page is skipped, not stored as the law", { skip }, () => {
+    const iso = isolatedCache("laws-record-", P, { xr: [["Law record", `${live.server.url}/record.pdf`]] });
+    try {
+      const { stdout } = php(["--delay=0", "--timeout=5", "--allow-private-hosts"], { env: iso.env });
+      assert.match(stdout, /\[skip\] xr\/law-record {2}the PDF address answered with a web page/);
+      assert.ok(!existsSync(iso.textPath("xr", "law-record.md")));
+    } finally {
+      iso.remove();
+    }
+  });
+
   // The same search as findBrowser() in leyes-comunes/php/cache-texts/browser.php; with none installed the test is skipped.
   const shells = ["/opt/pw-browsers"].flatMap((root) => (existsSync(root) ? readdirSync(root).filter((name) => name.startsWith("chromium_headless_shell-")).map((name) => join(root, name, "chrome-headless-shell-linux64", "chrome-headless-shell")) : []));
   const browserCandidates = [process.env.CHROMIUM, ...shells, "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/opt/pw-browsers/chromium"].filter(Boolean);

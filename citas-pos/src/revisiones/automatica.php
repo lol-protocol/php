@@ -25,7 +25,11 @@ function bloqueadosPorPersona(array $filas): array
     return $bloqueados;
 }
 
-/** Posición de la fila del revisor automático para esa clave, o null. @param list<list<string>> $filas */
+/**
+ * Posición de la fila del revisor automático para esa clave, o null.
+ *
+ * @param list<list<string>> $filas
+ */
 function posicionDeFilaAutomatica(array $filas, string $clave): ?int
 {
     $donde = null;

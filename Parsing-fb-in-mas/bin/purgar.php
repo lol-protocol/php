@@ -36,8 +36,7 @@ $origen = Cli::abrirLectura($entrada);
 $temporal = $enSitio ? $entrada . '.purga-' . getmypid() . '.tmp' : null;
 $destino = $temporal !== null ? @fopen($temporal, 'wb') : STDOUT;
 if ($destino === false) {
-    fwrite(STDERR, "No se pudo escribir $temporal\n");
-    exit(1);
+    Cli::fallar("No se pudo escribir $temporal", 1);
 }
 
 try {
@@ -55,8 +54,7 @@ try {
     if ($temporal !== null) {
         @unlink($temporal);
     }
-    fwrite(STDERR, $e->getMessage() . ($temporal !== null ? ": $entrada queda como estaba" : '') . "\n");
-    exit(1);
+    Cli::fallar($e->getMessage() . ($temporal !== null ? ": $entrada queda como estaba" : ''), 1);
 }
 
 fwrite(STDERR, "{$c['leidas']} líneas, {$c['quitadas']} personas quitadas, {$c['parientes']} parientes quitados" . ($c['ilegibles'] > 0 ? ", {$c['ilegibles']} líneas ilegibles conservadas sin revisar" : '') . "\n");

@@ -102,9 +102,10 @@ final class Calendario
         throw new LogicException('un día del año tiene que estar entre 1 y 365');
     }
 
+    /** El día juliano de un instante, con sus fracciones de segundo (getTimestamp() las descarta), como en Python. */
     public static function diaJuliano(DateTimeInterface $instante): float
     {
-        return $instante->getTimestamp() / 86400 + 2440587.5;
+        return ($instante->getTimestamp() + (int) $instante->format('u') / 1e6) / 86400 + 2440587.5;
     }
 
     /** Los grados llevados a [0, 360). Con un negativo diminuto, la resta da 360.0 justo por redondeo: es 0. */

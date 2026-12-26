@@ -15,6 +15,9 @@ from generar_constantes import *  # noqa: F401,F403
 from generar_validar_base import *  # noqa: F401,F403
 from generar_validar_espiritus import *  # noqa: F401,F403
 from generar_validar_arboles import *  # noqa: F401,F403
+from generar_validar_numerologia import *  # noqa: F401,F403
+from generar_validar_anio_nuevo import *  # noqa: F401,F403
+from generar_validar_figuras import *  # noqa: F401,F403
 from generar_validar import *  # noqa: F401,F403
 from generar_cargar import *  # noqa: F401,F403
 from generar_textos import *  # noqa: F401,F403

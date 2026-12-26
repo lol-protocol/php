@@ -7,7 +7,7 @@ use ChatLibros\Texto\Lineas;
 
 /**
  * De las líneas sueltas de un PDF a párrafos y capítulos, por dónde están y cómo son de altas:
- *  - fuera lo que se repite arriba y abajo de las páginas, los números de página y las líneas del índice («Capítulo 1 ….. 5»);
+ *  - fuera los encabezados, los pies, los números de página y las líneas del índice (ver AdornosDePagina);
  *  - un párrafo empieza con sangría, tras un espacio más alto que el normal o cuando la línea de antes terminó corta y con punto;
  *  - una línea corta con letra más grande que la del texto es el título de un capítulo;
  *  - un párrafo que sigue en la página siguiente se une, y también la palabra cortada con guion al final de una línea.
@@ -17,9 +17,6 @@ use ChatLibros\Texto\Lineas;
  */
 final class ParrafosDePdf
 {
-    /** En cuántas páginas, al menos, se repite una línea para ser un encabezado o un pie. */
-    private const REPETIDA = 3;
-
     /** Cuántas veces más alta que la del texto es la letra de un título, y cuántas letras tiene como mucho. */
     private const LETRA_DE_TITULO = 1.15;
     private const LARGO_DE_TITULO = 120;
@@ -33,7 +30,7 @@ final class ParrafosDePdf
      */
     public static function armar(array $paginas): array
     {
-        $paginas = self::sinEncabezadosNiPies($paginas);
+        $paginas = AdornosDePagina::quitar($paginas);
         $todas = array_merge(...$paginas);
         if ($todas === []) {
             return [];
@@ -108,57 +105,6 @@ final class ParrafosDePdf
             $margenes[$bloque] = $dentro ? ['desde' => $desdePagina, 'hasta' => $hastaPagina] : ['desde' => $desde, 'hasta' => $hasta];
         }
         return $margenes;
-    }
-
-    /**
-     * @param list<list<Renglon>> $paginas
-     * @return list<list<Renglon>>
-     */
-    private static function sinEncabezadosNiPies(array $paginas): array
-    {
-        $veces = [];
-        foreach ($paginas as $lineas) {
-            foreach (array_unique(array_map(self::sinNumeros(...), array_column(self::orillas($lineas), 'texto'))) as $texto) {
-                $veces[$texto] = ($veces[$texto] ?? 0) + 1;
-            }
-        }
-        $limpias = [];
-        foreach ($paginas as $lineas) {
-            $orillas = array_keys(self::orillas($lineas));
-            $quedan = [];
-            foreach ($lineas as $i => $l) {
-                $enOrilla = in_array($i, $orillas, true);
-                $patron = self::sinNumeros($l['texto']);
-                // «Capítulo 3» arriba de una página es un título, aunque «Capítulo #» se repita.
-                $repetida = $enOrilla && $veces[$patron] >= self::REPETIDA && !EtiquetasDeLibro::abreCapitulo($l['texto']);
-                $numero = $enOrilla && preg_match('/^\P{L}*\d+\P{L}*$/u', $l['texto']) === 1;
-                if (!$repetida && !$numero && preg_match('/(?:\.\s?){4,}\s*[\divxlc]+$/iu', $l['texto']) !== 1) {
-                    $quedan[] = $l;
-                }
-            }
-            $limpias[] = $quedan;
-        }
-        return $limpias;
-    }
-
-    /**
-     * La línea de más arriba y la de más abajo de una página, por su índice.
-     *
-     * @param list<Renglon> $lineas
-     * @return array<int,Renglon>
-     */
-    private static function orillas(array $lineas): array
-    {
-        if ($lineas === []) {
-            return [];
-        }
-        $alturas = array_column($lineas, 'y');
-        return array_filter($lineas, static fn (array $l): bool => abs($l['y'] - min($alturas)) < 2.0 || abs($l['y'] - max($alturas)) < 2.0);
-    }
-
-    private static function sinNumeros(string $texto): string
-    {
-        return (string) preg_replace('/\d+/', '#', $texto);
     }
 
     /** Une dos líneas: «cami-» y «no» son «camino». */

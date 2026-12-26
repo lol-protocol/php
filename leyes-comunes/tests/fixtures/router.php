@@ -50,6 +50,9 @@ switch ($path) {
         header('Content-Type: application/pdf');
         echo '%PDF-1.4 binary';
         break;
+    case '/record.pdf': // like WIPO Lex: the address of a PDF that leads to the page of its record
+        header('Location: /law.html', true, 302);
+        break;
     case '/js.html':
         header('Content-Type: text/html; charset=utf-8');
         echo '<html><head><title>Ley con JavaScript</title></head><body><main id="app"></main><script>'

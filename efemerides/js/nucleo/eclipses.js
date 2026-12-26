@@ -5,21 +5,21 @@
  */
 (function (raiz, fabrica) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = fabrica(require('./matematicas.js'), require('./calendario.js'), require('./tiempo.js'));
+    module.exports = fabrica(require('./constantes.js'), require('./matematicas.js'), require('./calendario.js'), require('./tiempo.js'));
   } else {
     raiz.EfemeridesNucleo = raiz.EfemeridesNucleo || {};
     var n = raiz.EfemeridesNucleo;
-    n.eclipses = fabrica(n.matematicas, n.calendario, n.tiempo);
+    n.eclipses = fabrica(n.constantes, n.matematicas, n.calendario, n.tiempo);
   }
-}(typeof self !== 'undefined' ? self : this, function (M, Cal, T) {
+}(typeof self !== 'undefined' ? self : this, function (C, M, Cal, T) {
   'use strict';
 
   var LUNA_NUEVA_CERO = 2451550.09766;   // la luna nueva media de enero de 2000 (TT)
   var MES_SINODICO = 29.530588861;
   var LUNACIONES_A_MIRAR = 24;            // siempre hay al menos dos de Sol y dos de Luna (con penumbrales) al año
 
-  function sen(grados) { return Math.sin(M.normalizarGrados(grados) * Math.PI / 180); }
-  function cos(grados) { return Math.cos(M.normalizarGrados(grados) * Math.PI / 180); }
+  function sen(grados) { return Math.sin(M.normalizarGrados(grados) * C.RADIANES_POR_GRADO); }
+  function cos(grados) { return Math.cos(M.normalizarGrados(grados) * C.RADIANES_POR_GRADO); }
 
   /** Los argumentos de la lunación k (entera: luna nueva; con medio: llena). */
   function argumentos(k) {

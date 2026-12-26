@@ -110,7 +110,7 @@ final class Zodiaco
      */
     public static function cuspide(DateTimeInterface $fecha, string $sistema = 'tropical', int $margen = 1): ?array { return Occidental::cuspide($fecha, $sistema, $margen); }
 
-
+    /** Si la fecha está a $margen días o menos de un cambio de signo. */
     public static function esCuspide(DateTimeInterface $fecha, string $sistema = 'tropical', int $margen = 1): bool { return Occidental::esCuspide($fecha, $sistema, $margen); }
 
     /**

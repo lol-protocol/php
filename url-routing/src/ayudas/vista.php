@@ -21,7 +21,7 @@ function view(string $name, array $data = []): string
     $file = Carpetas::vistas() . '/' . preg_replace('/\.\./', '', $name) . '.php';
 
     if (!file_exists($file)) {
-        ServiceLocator::getInstance()->getLogger()->warning('View not found', ['view' => $name]);
+        ServiceLocator::getInstance()->registro()->warning('View not found', ['view' => $name]);
 
         return vista_con_error500();
     }
@@ -29,7 +29,7 @@ function view(string $name, array $data = []): string
     try {
         return Vista::dibujar($file, $data);
     } catch (\Throwable $e) {
-        ServiceLocator::getInstance()->getLogger()->error('View error', ['view' => $name, 'error' => ResumenDeError::de($e)]);
+        ServiceLocator::getInstance()->registro()->error('View error', ['view' => $name, 'error' => ResumenDeError::de($e)]);
 
         return vista_con_error500();
     }

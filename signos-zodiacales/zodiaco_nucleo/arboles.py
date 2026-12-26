@@ -12,6 +12,18 @@ def _arbol(id_arbol):
     return {"id": id_arbol, **cargar_arboles()["arboles"][id_arbol]}
 
 
+def _entradas_de(sistema, arb):
+    """Las entradas de un sistema de árboles: los 13 meses celtas, los 21 árboles del horóscopo o los 27 nakshatras."""
+    if sistema == "celta":
+        return arb["calendario_celta"]["meses"]
+    return arb["horoscopo" if sistema == "horoscopo" else "nakshatras"]
+
+
+def _campo_clave_de(sistema):
+    """El campo que identifica una entrada: el árbol en el horóscopo y el id en los otros dos."""
+    return "arbol" if sistema == "horoscopo" else "id"
+
+
 def arbol_celta(fecha):
     """El mes del calendario celta de los árboles (el de Robert Graves, 1948) al que pertenece una fecha.
 
@@ -48,6 +60,4 @@ def rasgos_de(sistema, clave, idioma):
     """
     _exigir_uno_de("sistema", sistema, SISTEMAS_DE_ARBOLES)
     arb = cargar_arboles()
-    entradas = (arb["calendario_celta"]["meses"] if sistema == "celta" else arb["horoscopo"] if sistema == "horoscopo"
-                else arb["nakshatras"])
-    return _frase_de(entradas, "arbol" if sistema == "horoscopo" else "id", clave, idioma, _glosarios(), arb["terminos"], sistema)
+    return _frase_de(_entradas_de(sistema, arb), _campo_clave_de(sistema), clave, idioma, _glosarios(), arb["terminos"], sistema)

@@ -13,6 +13,13 @@ final class EtiquetasDeLibro
     /** Cuántas letras del comienzo de una línea se miran para saber si abre un capítulo (la palabra más larga tiene 8). */
     public const LETRAS_DE_ENCABEZADO = 60;
 
+    /** Hasta cuántas letras una línea es un encabezado sin mirar más, y hasta cuántas puede serlo (los del Quijote pasan de 200). */
+    private const LARGO_NORMAL = 120;
+    private const LARGO_MAXIMO = 400;
+
+    /** Un encabezado largo separa su número del título («Capítulo XX. De la jamás vista…»); «Capítulo 3 de la ley dice que…» es un párrafo. */
+    private const NUMERO_Y_TITULO = '/^\S+ +\S*[.:,：，] /u';
+
     /**
      * «Título: X» → ['titulo', 'X']; null si la línea no es un metadato. La etiqueta es lo que
      * hay antes de los dos puntos (de ancho normal o completo), sin importar mayúsculas ni
@@ -37,9 +44,16 @@ final class EtiquetasDeLibro
     /**
      * Si la línea abre un capítulo: empieza con la palabra «capítulo» de algún idioma seguida de
      * un espacio, una cifra o dos puntos, o con una forma como «第一章».
+     *
+     * @param bool $enParrafo si viene pegada debajo de otra: «…como vimos en el» / «capítulo anterior, la casa…» es una oración cortada
      */
-    public static function abreCapitulo(string $linea): bool
+    public static function abreCapitulo(string $linea, bool $enParrafo = false): bool
     {
+        $largo = mb_strlen($linea);
+        if ($largo > self::LARGO_MAXIMO || ($largo > self::LARGO_NORMAL && preg_match(self::NUMERO_Y_TITULO, $linea) !== 1)
+            || ($enParrafo && preg_match('/^\p{Ll}/u', $linea) === 1)) {
+            return false;
+        }
         $etiquetas = self::deTodosLosIdiomas();
         // Solo importa el comienzo: plegar un párrafo entero para mirar sus primeras letras era lo más caro de leer un libro.
         $plano = Plegado::plegar(mb_substr($linea, 0, self::LETRAS_DE_ENCABEZADO));

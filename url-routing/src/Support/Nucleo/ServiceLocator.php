@@ -36,32 +36,32 @@ class ServiceLocator
         return self::$instance;
     }
 
-    public function getRouter(): Router
+    public function enrutador(): Router
     {
         return $this->container->get('router');
     }
 
-    public function getDatabase(): Database
+    public function baseDeDatos(): Database
     {
         return $this->container->get('db');
     }
 
-    public function getUrlHelper(): UrlHelper
+    public function ayudaDeUrl(): UrlHelper
     {
         return $this->container->get('url');
     }
 
-    public function getLogger(): Logger
+    public function registro(): Logger
     {
         return Logger::getInstance();
     }
 
-    public function getSessionManager(): SessionManager
+    public function sesiones(): SessionManager
     {
         return SessionManager::getInstance();
     }
 
-    public function getLocale(): string
+    public function idioma(): string
     {
         return $this->locale;
     }

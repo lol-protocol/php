@@ -11,7 +11,7 @@ final class AlmacenFiltros extends Almacen
     /** @return list<array<string,mixed>> */
     public function obtenerTodos(): array
     {
-        $stmt = $this->pdo->query('SELECT * FROM filtros_guardados ORDER BY nombre');
+        $stmt = $this->ejecutar('SELECT * FROM filtros_guardados ORDER BY nombre');
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 

@@ -5,7 +5,7 @@
 (function (raiz) {
   'use strict';
 
-  const { mult, rotX, rotY, trasladar, perspectiva } = raiz.AstrosVisor.matrices;
+  const { mult, rotX, rotY, inclinadoYGirado, trasladar, perspectiva } = raiz.AstrosVisor.matrices;
   const { pasoCuerpo, pasoNubes, pasoAnillos, pasoHalo } = raiz.AstrosVisor.pasos;
   const ORIENTACION = raiz.AstrosOrientacion;
 
@@ -42,7 +42,7 @@
       const V = mult(trasladar(-estado.distancia), R);
       const inclinacion = ((a.inclinacion_eje_grados || 0) * Math.PI) / 180;
       const sentido = ORIENTACION.sentidoDeGiro(a.periodo_rotacion_h, a.inclinacion_eje_grados);
-      const M = mult(rotX(inclinacion), rotY(estado.giro * sentido));
+      const M = inclinadoYGirado(inclinacion, estado.giro * sentido);
 
       const c = { gl: gl, gpu: gpu, recursos: recursos, a: a, prep: prep, P: P, V: V, M: M, R: R,
         inclinacion: inclinacion, sentido: sentido, giro: estado.giro };

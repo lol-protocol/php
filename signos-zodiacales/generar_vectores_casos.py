@@ -15,6 +15,11 @@ def _consultas_por_nombre():
     return consultas + [[c, None, None] for c in ("Nadie", "", "  ", "Jeliell")]
 
 
+# Las consultas cuyo primer argumento es una fecha: en «errores» va como texto, y cada lenguaje la convierte antes de llamar.
+FUNCIONES_CON_FECHA = ("signo_occidental", "cuspide", "animal_chino_de_fecha", "angel_de_fecha", "demonio_de_fecha", "arbol_celta",
+                       "arbol_de_fecha", "camino_de_vida", "anio_personal")
+
+
 # Casos que tienen que fallar, para que cualquier port compruebe que también lanza excepción. «args» usa
 # fechas como texto AAAA-MM-DD; el tipo de error es el de Python (TypeError o ValueError) y en un port
 # basta con que lance cualquier excepción.
@@ -62,11 +67,12 @@ FECHAS_NUMEROLOGICAS = tuple(
 ) + ("1980-01-03", "1980-01-19", "1980-04-29", "1999-12-31", "2000-01-01", "2024-02-29")
 
 
-# Instantes para nakshatra_de_instante: uno cada 243 días y 7 horas a partir de 1900, de 1900 a 2099.
+# Instantes para nakshatra_de_instante: uno cada 243 días y 7 horas a partir de 1900, de 1900 a 2099, y uno que cambia de
+# nakshatra dentro de su segundo (en el 36,27): un port que descarte las fracciones da el anterior.
 INSTANTES_LUNARES = tuple(
     (datetime.datetime(1900, 1, 1, tzinfo=datetime.timezone.utc) + datetime.timedelta(days=243 * k, hours=7 * k)).isoformat()
     for k in range(300)
-)
+) + ("2026-01-01T17:18:36.900000+00:00",)
 
 
 # Entradas de cualidades_de que se prueban en los 30 idiomas (en español se prueban las 144).
@@ -88,8 +94,7 @@ INSTANTES = (
 def _claves_de_arboles():
     """[(sistema, clave)] de los 13 meses celtas, los 21 árboles del horóscopo y los 27 nakshatras."""
     arb = zodiaco.cargar_arboles()
-    return ([("celta", m["id"]) for m in arb["calendario_celta"]["meses"]] + [("horoscopo", h["arbol"]) for h in arb["horoscopo"]]
-            + [("nakshatra", n["id"]) for n in arb["nakshatras"]])
+    return [(sistema, e[zodiaco._campo_clave_de(sistema)]) for sistema in zodiaco.SISTEMAS_DE_ARBOLES for e in zodiaco._entradas_de(sistema, arb)]
 
 
 __all__ = publicos(globals())

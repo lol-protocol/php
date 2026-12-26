@@ -24,7 +24,7 @@ final class Pdf
     private const MAX_COPIAS = 12;
 
     /** Lo que decide el texto que sale de un PDF: si cambia, las copias de antes ya no valen. */
-    private const FUENTES = ['Pdf.php', 'PaginasDePdf.php', 'ParrafosDePdf.php'];
+    private const FUENTES = ['Pdf.php', 'PaginasDePdf.php', 'AdornosDePagina.php', 'ParrafosDePdf.php', 'DocumentoATexto.php'];
 
     /** @throws \RuntimeException si falta el programa o no se puede leer (tiene contraseña, es una foto de las páginas…) */
     public static function desdeArchivo(string $ruta): Libro

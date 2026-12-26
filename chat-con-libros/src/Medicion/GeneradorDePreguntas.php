@@ -34,7 +34,7 @@ final class GeneradorDePreguntas
     /** Una oración tiene que traer al menos tantas palabras con contenido (la clave y las de la pregunta). */
     private const MIN_PALABRAS_DE_LA_ORACION = 4;
 
-    private int $estado;
+    private Azar $azar;
 
     private Idioma $idioma;
 
@@ -43,7 +43,7 @@ final class GeneradorDePreguntas
 
     public function __construct(private readonly Libro $libro, int $semilla = 1)
     {
-        $this->estado = ($semilla & 0x7FFFFFFF) ?: 0x9E3779B9; // con estado 0, xorshift da siempre 0
+        $this->azar = new Azar($semilla);
         $this->idioma = $libro->perfil();
         $capitulos = [];
         foreach ($libro->pasajes as $pasaje) {
@@ -63,34 +63,44 @@ final class GeneradorDePreguntas
      */
     public function conRespuesta(int $cantidad, int $ruido = 0): array
     {
-        $comunes = [];
-        if ($ruido > 0) {
-            foreach ($this->capitulosPorPalabra as $palabra => $en) {
-                if ($en >= self::MIN_CAPITULOS_DEL_RUIDO && mb_strlen((string) $palabra) >= self::minimoDeLetras($this->idioma)) {
-                    $comunes[] = (string) $palabra;
-                }
-            }
-            sort($comunes);
-        }
-        $orden = $this->barajar(array_keys($this->libro->pasajes));
+        $corrientes = $ruido > 0 ? $this->palabrasCorrientes() : [];
         $preguntas = [];
-        foreach ($orden as $i) {
+        foreach ($this->azar->barajar(array_keys($this->libro->pasajes)) as $i) {
             if (count($preguntas) >= $cantidad) {
                 break;
             }
             $pregunta = $this->deUnPasaje($this->libro->pasajes[$i]['texto']);
             if ($pregunta !== null) {
-                if ($comunes !== []) {
-                    $palabras = explode(' ', $pregunta['pregunta']);
-                    for ($k = 0; $k < $ruido; $k++) {
-                        $palabras[] = $comunes[$this->siguiente(count($comunes))];
-                    }
-                    $pregunta['pregunta'] = implode(' ', $this->barajar($palabras));
+                if ($corrientes !== []) {
+                    $pregunta['pregunta'] = $this->conRuido($pregunta['pregunta'], $corrientes, $ruido);
                 }
                 $preguntas[] = $pregunta;
             }
         }
         return $preguntas;
+    }
+
+    /** @return list<string> las que están en MIN_CAPITULOS_DEL_RUIDO capítulos o más, en orden alfabético */
+    private function palabrasCorrientes(): array
+    {
+        $corrientes = [];
+        foreach ($this->capitulosPorPalabra as $palabra => $en) {
+            if ($en >= self::MIN_CAPITULOS_DEL_RUIDO && mb_strlen((string) $palabra) >= self::minimoDeLetras($this->idioma)) {
+                $corrientes[] = (string) $palabra;
+            }
+        }
+        sort($corrientes);
+        return $corrientes;
+    }
+
+    /** @param non-empty-list<string> $corrientes */
+    private function conRuido(string $pregunta, array $corrientes, int $cuantas): string
+    {
+        $palabras = explode(' ', $pregunta);
+        for ($k = 0; $k < $cuantas; $k++) {
+            $palabras[] = $corrientes[$this->azar->siguiente(count($corrientes))];
+        }
+        return implode(' ', $this->azar->barajar($palabras));
     }
 
     /**
@@ -107,7 +117,7 @@ final class GeneradorDePreguntas
                 }
             }
         }
-        $ajenas = $this->barajar(array_values($ajenas));
+        $ajenas = $this->azar->barajar(array_values($ajenas));
         $preguntas = [];
         foreach (array_chunk($ajenas, 3) as $trozo) {
             if (count($preguntas) >= $cantidad || count($trozo) < 3) {
@@ -123,7 +133,7 @@ final class GeneradorDePreguntas
      */
     private function deUnPasaje(string $texto): ?array
     {
-        $oraciones = $this->barajar(preg_split('/(?<=[.!?;。！？；])\s*/u', $texto, -1, PREG_SPLIT_NO_EMPTY) ?: []);
+        $oraciones = $this->azar->barajar(preg_split('/(?<=[.!?;。！？；])\s*/u', $texto, -1, PREG_SPLIT_NO_EMPTY) ?: []);
         foreach ($oraciones as $oracion) {
             $palabras = [];
             foreach ($this->idioma->formas($oracion) as [$palabra, $escrita]) {
@@ -138,7 +148,7 @@ final class GeneradorDePreguntas
             }
             $otras = $palabras;
             unset($otras[$clave]);
-            $otras = $this->barajar(array_values($otras));
+            $otras = $this->azar->barajar(array_values($otras));
             $cuantas = min(self::MAX_PALABRAS_DE_LA_PREGUNTA, max(self::MIN_PALABRAS_DE_LA_PREGUNTA, intdiv(count($otras), 2)));
             $elegidas = array_slice($otras, 0, $cuantas);
             if (count($elegidas) < self::MIN_PALABRAS_DE_LA_PREGUNTA) {
@@ -175,32 +185,5 @@ final class GeneradorDePreguntas
     private static function minimoDeLetras(Idioma $idioma): int
     {
         return $idioma->esCjk() ? 2 : 4;
-    }
-
-    /**
-     * Fisher-Yates con el generador propio.
-     *
-     * @template T
-     * @param list<T> $lista
-     * @return list<T>
-     */
-    private function barajar(array $lista): array
-    {
-        for ($i = count($lista) - 1; $i > 0; $i--) {
-            $j = $this->siguiente($i + 1);
-            [$lista[$i], $lista[$j]] = [$lista[$j], $lista[$i]];
-        }
-        return array_values($lista);
-    }
-
-    /** Un entero de 0 a $tope - 1 (xorshift de 32 bits: igual en toda versión de PHP de 64 bits). */
-    private function siguiente(int $tope): int
-    {
-        $x = $this->estado;
-        $x ^= ($x << 13) & 0xFFFFFFFF;
-        $x ^= $x >> 17;
-        $x ^= ($x << 5) & 0xFFFFFFFF;
-        $this->estado = $x & 0xFFFFFFFF;
-        return $this->estado % $tope;
     }
 }

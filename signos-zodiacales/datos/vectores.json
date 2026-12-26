@@ -1,5 +1,5 @@
 {
-  "version": "1.4.6",
+  "version": "1.4.8",
   "signo_occidental": {
     "tropical": [
       ["01-01","capricornio"],
@@ -4439,7 +4439,8 @@
     ["2097-03-02T08:00:00+00:00",14,185.637484],
     ["2097-10-31T15:00:00+00:00",12,152.204946],
     ["2098-07-01T22:00:00+00:00",9,115.303286],
-    ["2099-03-02T05:00:00+00:00",6,71.022746]
+    ["2099-03-02T05:00:00+00:00",6,71.022746],
+    ["2026-01-01T17:18:36.900000+00:00",5,53.333442]
   ],
   "rasgos_de": {
     "es": [
@@ -6844,6 +6845,17 @@
     ["",null,null],
     ["  ",null,null],
     ["Jeliell",null,null]
+  ],
+  "funciones_con_fecha": [
+    "signo_occidental",
+    "cuspide",
+    "animal_chino_de_fecha",
+    "angel_de_fecha",
+    "demonio_de_fecha",
+    "arbol_celta",
+    "arbol_de_fecha",
+    "camino_de_vida",
+    "anio_personal"
   ],
   "errores": [
     {"funcion":"signo_occidental","args":["1990-04-03","marciano"]},

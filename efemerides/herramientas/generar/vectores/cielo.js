@@ -11,32 +11,31 @@ function instantesDePrueba(E) {
   ];
 }
 
-function lunaRedondeada(luna) {
-  return luna && { jd: ayudas.redondear(luna.jd), margen_horas: ayudas.redondear(luna.margen_horas) };
+/** Una copia del objeto con sus números redondeados (lo demás, igual y en el mismo orden); null se queda en null. */
+function redondeado(objeto) {
+  if (!objeto) return objeto;
+  var copia = {};
+  Object.keys(objeto).forEach(function (k) { copia[k] = typeof objeto[k] === 'number' ? ayudas.redondear(objeto[k]) : objeto[k]; });
+  return copia;
 }
 
-function eclipseRedondeado(e) {
-  return e && {
-    astro: e.astro, clase: e.clase, jd: ayudas.redondear(e.jd), jd_tt: ayudas.redondear(e.jd_tt), gamma: ayudas.redondear(e.gamma),
-    magnitud: e.magnitud === null ? null : ayudas.redondear(e.magnitud), margen_horas: ayudas.redondear(e.margen_horas)
-  };
+/** Las parejas anterior/siguiente de cada clave (lunas por fase, eclipses por astro), redondeadas. */
+function ladosRedondeados(sucesos) {
+  var copia = {};
+  Object.keys(sucesos).forEach(function (k) { copia[k] = { anterior: redondeado(sucesos[k].anterior), siguiente: redondeado(sucesos[k].siguiente) }; });
+  return copia;
 }
 
 function vectorDeInstante(E, jd) {
   var movimientos = E.movimientos(jd);
-  var lunas = E.lunasCercanas(jd);
-  E.CUERPOS.forEach(function (c) { movimientos[c].velocidad = ayudas.redondear(movimientos[c].velocidad); });
-  Object.keys(lunas).forEach(function (fase) {
-    lunas[fase] = { anterior: lunaRedondeada(lunas[fase].anterior), siguiente: lunaRedondeada(lunas[fase].siguiente) };
-  });
-  var angulos = E.angulosEntreAstros(E.longitudes(jd)).map(function (a) {
-    return { astros: a.astros, angulo: a.angulo, separacion: ayudas.redondear(a.separacion), diferencia: ayudas.redondear(a.diferencia) };
-  });
-  var eclipses = E.eclipsesCercanos(jd);
-  Object.keys(eclipses).forEach(function (astro) {
-    eclipses[astro] = { anterior: eclipseRedondeado(eclipses[astro].anterior), siguiente: eclipseRedondeado(eclipses[astro].siguiente) };
-  });
-  return { jd: jd, movimientos: movimientos, lunas: lunas, angulos: angulos, eclipses: eclipses };
+  E.CUERPOS.forEach(function (c) { movimientos[c] = redondeado(movimientos[c]); });
+  return {
+    jd: jd,
+    movimientos: movimientos,
+    lunas: ladosRedondeados(E.lunasCercanas(jd)),
+    angulos: E.angulosEntreAstros(E.longitudes(jd)).map(redondeado),
+    eclipses: ladosRedondeados(E.eclipsesCercanos(jd))
+  };
 }
 
 /** Movimientos, lunas y ángulos de cada instante, y las estaciones de varios años (con el primero, el último y uno de tres). */
@@ -48,9 +47,7 @@ function vectoresDelCielo(E) {
   return {
     instantes: instantesDePrueba(E).map(function (jd) { return vectorDeInstante(E, jd); }),
     estaciones: anios.map(function (a) {
-      var estaciones = E.estacionesDelAnio(a[0], a[1], a[2]).map(function (s) {
-        return { id: s.id, jd: ayudas.redondear(s.jd), margen_horas: ayudas.redondear(s.margen_horas) };
-      });
+      var estaciones = E.estacionesDelAnio(a[0], a[1], a[2]).map(redondeado);
       return { anio: a[0], calendario: a[1], zona: a[2], estaciones: estaciones };
     })
   };

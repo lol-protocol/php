@@ -11,7 +11,12 @@
     z-index: 10;
 }
 
-.info-panel h2 {
+/* <main> solo dice a los lectores de pantalla qué es el contenido: no cambia la disposición. */
+.animation-main {
+    display: contents;
+}
+
+.info-panel h1 {
     margin-bottom: 10px;
     font-size: 18px;
 }

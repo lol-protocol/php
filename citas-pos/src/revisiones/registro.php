@@ -11,7 +11,11 @@ const VEREDICTOS_QUE_APRUEBAN = ['correcto', 'corregido'];
 /** Mientras una fila diga esto, el elemento no se da por bueno aunque otro revisor haya puesto «correcto». */
 const VEREDICTOS_QUE_BLOQUEAN = ['corregir', 'dudoso'];
 
-/** ¿Tiene la fila todas las columnas del registro (COLUMNAS_DE_REVISION)? Las demás se ignoran al leer y se avisan al validar. */
+/**
+ * ¿Tiene la fila todas las columnas del registro (COLUMNAS_DE_REVISION)? Las demás se ignoran al leer y se avisan al validar.
+ *
+ * @param array<int, string|null> $fila
+ */
 function esFilaDeRevisionCompleta(array $fila): bool
 {
     return count($fila) === count(COLUMNAS_DE_REVISION);
@@ -23,7 +27,11 @@ function claveDeElemento(string $idioma, string $alcance, string $elemento): str
     return "$idioma|$alcance|$elemento";
 }
 
-/** La clave del elemento al que se refiere una fila del registro (sus tres primeras columnas). @param list<string|null> $fila */
+/**
+ * La clave del elemento al que se refiere una fila del registro (sus tres primeras columnas).
+ *
+ * @param list<string|null> $fila
+ */
 function claveDeFila(array $fila): string
 {
     return claveDeElemento((string) $fila[0], (string) $fila[1], (string) $fila[2]);

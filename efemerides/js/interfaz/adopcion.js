@@ -5,21 +5,15 @@
   var seccion = document.getElementById('adopcion');
   if (!datos || !seccion) return;
 
-  function agregar(padre, etiqueta, texto) {
-    var elemento = document.createElement(etiqueta);
-    elemento.textContent = texto;
-    padre.appendChild(elemento);
-    return elemento;
-  }
+  var E = window.EfemeridesInterfazElementos;
 
   var cuerpo = document.getElementById('adopcion-filas');
   window.EfemeridesPaginaModulos.adopcion.filasDeAdopcion(datos).forEach(function (f) {
-    var fila = agregar(cuerpo, 'tr', '');
-    var lugar = agregar(fila, 'th', f.lugar);
-    lugar.scope = 'row';
-    if (f.nota) agregar(lugar, 'span', f.nota).className = 'nota-lugar';
-    agregar(fila, 'td', f.antes);
-    agregar(fila, 'td', f.primero);
+    var lugar = E.encabezadoDeFila(f.lugar);
+    if (f.nota) lugar.appendChild(E.crear('span', f.nota, 'nota-lugar'));
+    var fila = E.crear('tr', '');
+    fila.append(lugar, E.crear('td', f.antes), E.crear('td', f.primero));
+    cuerpo.appendChild(fila);
   });
   document.getElementById('adopcion-aviso').textContent = datos.aviso;
   seccion.hidden = false;
