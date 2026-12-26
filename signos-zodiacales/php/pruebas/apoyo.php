@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 /** Lo que comparten las pruebas: las comprobaciones, el recuento y las fechas. Lo carga ejecutar.php. */
 
+// Un aviso de PHP (un índice que no existe…) corta las pruebas: sin esto pasaría inadvertido.
+set_error_handler(function (int $nivel, string $mensaje, string $archivo, int $linea): never {
+    throw new ErrorException($mensaje, 0, $nivel, $archivo, $linea);
+});
+
 $fallos = [];
 $comprobaciones = 0;
 

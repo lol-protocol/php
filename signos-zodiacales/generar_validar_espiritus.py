@@ -2,10 +2,8 @@
 import zodiaco
 from generar_constantes import TERMINOS_DE_ESPIRITUS
 from generar_exportar import publicos
-from generar_validar_base import (
-    _errores_de_campos, _errores_de_estructura, _errores_de_ficha, _errores_de_glosario, _errores_de_ids, _errores_de_numeracion,
-    _errores_de_sobrantes, _errores_de_terminos, _revisar_en,
-)
+from generar_validar_base import _errores_de_campos, _errores_de_estructura, _errores_de_ids, _errores_de_numeracion, _revisar_en
+from generar_validar_textos import _errores_de_ficha, _errores_de_glosario, _errores_de_sobrantes, _errores_de_terminos
 
 _CAMPOS_COMUNES = ("numero", "id", "nombre", "cualidades")
 _CAMPOS = {"angeles": _CAMPOS_COMUNES, "demonios": (*_CAMPOS_COMUNES, "rangos", "legiones")}

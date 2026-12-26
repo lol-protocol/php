@@ -283,7 +283,7 @@ Están repartidas por el texto; aquí van juntas, con dónde se explica cada una
 | Legiones de los demonios | Se siguen las cifras de Wikipedia (Belial 80, Vassago 26, Morax 36, Ose 30), aunque las ediciones de la *Goetia* y de Weyer no coinciden. | «Los 72 ángeles y los 72 demonios» |
 | Revisión de los idiomas | No habrá revisión con personas nativas: los 30 idiomas siguen en `sin_revisar` y las fichas lo avisan. Los paquetes de `revision/` se conservan como referencia. | «Versión y revisión» |
 | Árboles y nakshatras | Las fuentes dan variantes y no hay una lista «correcta»: se dejan como están, y los 12 nakshatras en que no coinciden llevan `"variable": true`. | «Los árboles» |
-| Palabras repetidas | Una ficha no puede decir dos veces la misma palabra en un idioma: lo comprueba `generar.py --comprobar`. | `_errores_de_ficha()` en `generar_validar_base.py` |
+| Palabras repetidas | Una ficha no puede decir dos veces la misma palabra en un idioma: lo comprueba `generar.py --comprobar`. | `_errores_de_ficha()` en `generar_validar_textos.py` |
 | Todo es referencia cultural | Nada de esto tiene respaldo científico; las fichas lo dicen en cada tabla. | todo el README |
 
 ## Esquema de `datos/espiritus.json`

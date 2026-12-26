@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.5.1",
   "signo_occidental": {
     "tropical": [
       ["01-01","capricornio"],
@@ -6868,6 +6868,7 @@
     {"funcion":"compatibilidad","args":["rata","aries"]},
     {"funcion":"compatibilidad","args":["rata","no-existe"]},
     {"funcion":"regentes_de_decanatos","args":["rata"]},
+    {"funcion":"tramos_de_decanatos","args":[{"id":"rata","tipo":"chino"}]},
     {"funcion":"anios_del_animal","args":["aries",2000,2030]},
     {"funcion":"revision","args":["xx"]},
     {"funcion":"espiritu_por_nombre","args":[1]},

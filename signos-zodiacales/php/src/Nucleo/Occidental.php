@@ -89,6 +89,9 @@ final class Occidental
     public static function tramosDeDecanatos(array $signo, string $sistema = 'tropical', ?int $anio = null): array
     {
         Validacion::exigirUnoDe('sistema', $sistema, Zodiaco::SISTEMAS);
+        if (!isset($signo[$sistema])) {
+            throw new InvalidArgumentException("solo los signos occidentales tienen decanatos, no '" . ($signo['id'] ?? '') . "'");
+        }
         return Tramos::tramosDelSigno($signo, $sistema, Tramos::largosDeDecanatos(...));
     }
 }

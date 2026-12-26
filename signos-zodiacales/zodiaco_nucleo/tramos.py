@@ -76,4 +76,6 @@ def tramos_de_decanatos(signo, sistema="tropical", anio=None):
     lo pasaba.
     """
     _exigir_uno_de("sistema", sistema, SISTEMAS)
+    if sistema not in signo:
+        raise ValueError(f"solo los signos occidentales tienen decanatos, no {signo.get('id')!r}")
     return [tuple(t) for t in _tramos_del_signo(signo, sistema, _largos_de_decanatos)]
