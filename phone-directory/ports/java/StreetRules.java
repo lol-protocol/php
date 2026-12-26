@@ -35,7 +35,8 @@ final class StreetRules {
     );
     // END generated: palabras/calles
 
-    private static final int FLAGS = Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE;
+    private static final int FLAGS =
+        Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.UNICODE_CHARACTER_CLASS;
     private static final String BEFORE = "(?<![\\p{L}\\d])";
     private static final String AFTER = "(?![\\p{L}\\d])";
     private static final Map<String, Pattern> PATTERNS = new HashMap<>();
@@ -138,8 +139,8 @@ final class StreetRules {
         return NUMBER_LAST_LANGUAGES.contains(language) ? StreetFallback.numberLast(line) : null;
     }
 
-    private static final Pattern WORD_TAIL = Pattern.compile("[\\p{L}\\p{M}'’.\\-]*$");
-    private static final Pattern NON_SPACE = Pattern.compile("\\S+");
+    private static final Pattern WORD_TAIL = Pattern.compile("[\\p{L}\\p{M}'’.\\-]*$", Pattern.UNICODE_CHARACTER_CLASS);
+    private static final Pattern NON_SPACE = Pattern.compile("\\S+", Pattern.UNICODE_CHARACTER_CLASS);
 
     /**
      * Where the street starts in the text before a number-last house number ("GARCÍA Juan Calle Mayor" gives

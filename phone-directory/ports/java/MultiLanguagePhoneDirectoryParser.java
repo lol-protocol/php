@@ -37,8 +37,8 @@ class MultiLanguagePhoneDirectoryParser {
     );
     // END generated: palabras/empresas
 
-    private static final Pattern SEPARATOR = Pattern.compile("^(?:[-=_*]\\s*){2,}$");
-    private static final Pattern GIVEN_NAME = Pattern.compile("^\\p{L}[\\p{L}'. -]*$");
+    private static final Pattern SEPARATOR = Pattern.compile("^(?:[-=_*]\\s*){2,}$", Pattern.UNICODE_CHARACTER_CLASS);
+    private static final Pattern GIVEN_NAME = Pattern.compile("^\\p{L}[\\p{L}'. -]*$", Pattern.UNICODE_CHARACTER_CLASS);
     private static final Map<String, Pattern> ENTITY_PATTERNS = new HashMap<>();
 
     private final String countryCode;
@@ -76,7 +76,7 @@ class MultiLanguagePhoneDirectoryParser {
         "it", Pattern.compile(
             "^[ \\t]*via\\s+\\p{L}[\\p{L}\\p{M}'’.\\-]*(?:\\s+\\p{L}[\\p{L}\\p{M}'’.\\-]*)*,?\\s+\\d{1,5}[a-z]?\\b",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.MULTILINE
-        )
+         | Pattern.UNICODE_CHARACTER_CLASS)
     );
 
     public String detectLanguage(String content) {
@@ -99,6 +99,15 @@ class MultiLanguagePhoneDirectoryParser {
         }
 
         return best;
+    }
+
+    // Igual que LineSpaces.php: los separadores de Unicode valen un espacio y la marca BOM no es texto.
+    private static final Pattern UNICODE_SPACES = Pattern.compile("[\\x85\\p{Z}]", Pattern.UNICODE_CHARACTER_CLASS);
+    private static final Pattern LINE_EDGES = Pattern.compile("^[ \\t\\n\\r\\x00\\x0B]+|[ \\t\\n\\r\\x00\\x0B]+$", Pattern.UNICODE_CHARACTER_CLASS);
+
+    static String trimLine(String line) {
+        String plain = UNICODE_SPACES.matcher(line.replace("\uFEFF", "")).replaceAll(" ");
+        return LINE_EDGES.matcher(plain).replaceAll("");
     }
 
     public List<Map<String, Object>> parseContent(String content, String language) {
@@ -124,7 +133,7 @@ class MultiLanguagePhoneDirectoryParser {
 
         // Line numbers are 1-based positions in the original content, so errors point at the real line.
         for (int i = 0; i < lines.length; i++) {
-            String line = lines[i].trim();
+            String line = trimLine(lines[i]);
 
             if (line.isEmpty() || SEPARATOR.matcher(line).matches()) {
                 processBuffer(buffer, bufferStart, lang, phoneRegex);
