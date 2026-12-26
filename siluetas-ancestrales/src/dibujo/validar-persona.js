@@ -1,17 +1,19 @@
 // Lo que `renderizar` comprueba antes de dibujar: las opciones de dibujo y que cada peinado, barba, tocado y prenda exista.
 
+import { validarObjetoPrenda } from '../generador/comprobaciones.js';
+import { mostrar } from '../nucleo/texto.js';
 import { BARBAS, PEINADOS, TOCADOS } from '../figura/cabeza/cabeza.js';
 import { validarDibujo } from '../generador/validacion.js';
 import { validarPrenda } from '../ropa/tipos.js';
 import { esHex } from '../nucleo/color.js';
 
 function comprobarId(campo, id, tabla) {
-  if (id !== undefined && id !== null && !Object.hasOwn(tabla, id)) throw new Error(`${campo} desconocido: ${JSON.stringify(id)}. Disponibles: ${Object.keys(tabla).join(', ')}.`);
+  if (id !== undefined && id !== null && !Object.hasOwn(tabla, id)) throw new Error(`${campo} desconocido: ${mostrar(id)}. Disponibles: ${Object.keys(tabla).join(', ')}.`);
 }
 
 /** Los colores van dentro del SVG: solo se admite #rrggbb, para que un texto cualquiera no pueda meter código en él. */
 function comprobarColor(campo, valor) {
-  if (valor !== undefined && valor !== null && !esHex(valor)) throw new Error(`${campo} no válido: ${JSON.stringify(valor)}. Debe ser #rrggbb.`);
+  if (valor !== undefined && valor !== null && !esHex(valor)) throw new Error(`${campo} no válido: ${mostrar(valor)}. Debe ser #rrggbb.`);
 }
 
 /** `colores` de una prenda o de un tocado: un objeto con al menos `principal`. */
@@ -42,7 +44,7 @@ export function validarPersona(persona, opciones) {
   if (persona.tocado) comprobarColores(`Tocado «${persona.tocado.id}»`, persona.tocado.colores);
   if (!Array.isArray(persona.prendas)) throw new Error('La persona no trae «prendas»: debe ser una lista (puede estar vacía).');
   persona.prendas.forEach((prenda, i) => {
-    if (prenda === null || typeof prenda !== 'object') throw new Error(`La prenda ${i + 1} debe ser un objeto { plantilla, params, colores }.`);
+    validarObjetoPrenda(prenda, i);
     validarPrenda(prenda);
     comprobarColores(`Prenda «${prenda.id ?? prenda.plantilla}»`, prenda.colores);
   });
