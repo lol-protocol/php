@@ -42,16 +42,16 @@ ports/java/SingleLineEntrySplitter.java	"Splits a single ""NAME ... STREET ... P
 ports/java/StreetFallback.java	"A street with no street-type word (""9 Wexford Close"", ""8 Clos Saint-Éloi""): the whole line is a house number"	53	37	Java		100	sí	no		sí	💬🧪
 ports/java/StreetRules.java	What counts as a street, per language (same rules as the PHP StreetRules): strong (a street word, or a house	165	126	Java		80	sí	no		sí	💬🧪📏
 ports/python/phone_directory_parser/__init__.py	Phone Directory Parser - Python implementation.	20	17	Python		65	no	no		no	📏
-ports/python/phone_directory_parser/__main__.py	"Example: `python -m phone_directory_parser` parses a small sample directory into a temporary database."""""""	43	29	Python		90	sí	no		sí	💬🧪📏
-ports/python/phone_directory_parser/catalog.py	"PhoneDirectoryCatalog: the historical directories the project knows about."""""""	81	73	Python		70	no	sí		sí	🗃️🧪
-ports/python/phone_directory_parser/database.py	"PhoneDirectoryDatabase: the SQLite store of parsed entries."""""""	104	85	Python		85	no	no		sí	🧪
-ports/python/phone_directory_parser/entities.py	"The people and places of an entry: PersonName and GeoLocation."""""""	121	92	Python		100	sí	no		sí	💬🧪
-ports/python/phone_directory_parser/line_reading.py	"LineFacts, BlockReader and SingleLineEntrySplitter: from lines of text to records."""""""	230	175	Python		55	sí	no		no	💬📏
-ports/python/phone_directory_parser/manager.py	"PhoneDirectoryManager: parses a file and stores its entries."""""""	54	43	Python		85	no	no		sí	🧪
-ports/python/phone_directory_parser/parser.py	"MultiLanguagePhoneDirectoryParser: detects the language of a directory and parses it (the detection and business words are generated from data/palabras.json)."""""""	205	158	Python		80	sí	no		sí	💬🧪📏
-ports/python/phone_directory_parser/patterns.py	"Regex pieces shared by the line readers: letters, combining marks and words (Python has no \\p{L})."""""""	22	14	Python		65	sí	no		no	💬📏
-ports/python/phone_directory_parser/phone_pattern.py	"PhonePattern: finds the phone number of a line, with the OCR digit repairs."""""""	88	70	Python		75	sí	no		no	💬
-ports/python/phone_directory_parser/street_rules.py	"StreetFallback and StreetRules: street words by language (the word lists are generated from data/palabras.json)."""""""	148	119	Python		80	sí	no		sí	💬🧪📏
+ports/python/phone_directory_parser/__main__.py	Example: `python -m phone_directory_parser` parses a small sample directory into a temporary database.	43	29	Python		90	sí	no		sí	💬🧪📏
+ports/python/phone_directory_parser/catalog.py	PhoneDirectoryCatalog: the historical directories the project knows about.	81	73	Python		70	no	sí		sí	🗃️🧪
+ports/python/phone_directory_parser/database.py	PhoneDirectoryDatabase: the SQLite store of parsed entries.	104	85	Python		85	no	no		sí	🧪
+ports/python/phone_directory_parser/entities.py	The people and places of an entry: PersonName and GeoLocation.	121	92	Python		100	sí	no		sí	💬🧪
+ports/python/phone_directory_parser/line_reading.py	LineFacts, BlockReader and SingleLineEntrySplitter: from lines of text to records.	230	175	Python		55	sí	no		no	💬📏
+ports/python/phone_directory_parser/manager.py	PhoneDirectoryManager: parses a file and stores its entries.	54	43	Python		85	no	no		sí	🧪
+ports/python/phone_directory_parser/parser.py	MultiLanguagePhoneDirectoryParser: detects the language of a directory and parses it (the detection and business words are generated from data/palabras.json).	205	158	Python		80	sí	no		sí	💬🧪📏
+ports/python/phone_directory_parser/patterns.py	Regex pieces shared by the line readers: letters, combining marks and words (Python has no \\p{L}).	22	14	Python		65	sí	no		no	💬📏
+ports/python/phone_directory_parser/phone_pattern.py	PhonePattern: finds the phone number of a line, with the OCR digit repairs.	88	70	Python		75	sí	no		no	💬
+ports/python/phone_directory_parser/street_rules.py	StreetFallback and StreetRules: street words by language (the word lists are generated from data/palabras.json).	148	119	Python		80	sí	no		sí	💬🧪📏
 ports/python/test_evaluation_set.py	Runs the PHP parser's evaluation set (../../tests/fixtures/parser-evaluation.json) through this port.	68	48	Python		85	no	no		es prueba	🧪
 ports/python/test_phone_directory_parser.py	(auto) define PersonNameTest, test_comma_format_puts_surname_before_the_comma, test_last_word_is_the_surname_by_default, test_spanish_takes_two_surnames y más	223	153	Python		80	sí	no		es prueba	💬🧪📏
 src/PhoneDirectory/CatalogSummary.php	Lo que el catálogo cuenta de sí mismo: sus estadísticas y las listas de países y años. Lo usa PhoneDirectoryCatalog,	62	36	PHP	PHP >=8.1	75	sí	no		no	💬
