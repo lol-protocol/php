@@ -4,7 +4,7 @@ Módulo `phone-directory/` del monorepo `lol-protocol/php`. Lee directorios tele
 y los guarda como registros genealógicos. Escrito en español; responde y documenta en español.
 
 ## Stack
-- PHP >= 8.1 (la CI prueba 8.1 a 8.5 en ubuntu-24.04), PHPUnit ^10, PHPStan 2.1 más reciente (nivel 9, también sobre `examples/` y `bin/`; las pruebas no entran). Hoy 914 pruebas con SQLite.
+- PHP >= 8.1 (la CI prueba 8.1 a 8.5 en ubuntu-24.04), PHPUnit ^10, PHPStan 2.1 más reciente (nivel 9, también sobre `examples/` y `bin/`; las pruebas no entran). Las pruebas usan SQLite.
 - PDO con SQLite, MySQL o PostgreSQL. Extensiones: `mbstring` y `pdo` (las dos las exige `composer.json`) y la del motor: `pdo_sqlite`, `pdo_mysql` o `pdo_pgsql`.
 - Dependencia local `../defamatory-content-review` (^6.0, repositorio `path` con symlink): debe estar al lado.
 - Puertos sin dependencias: Python (`ports/python/phone_directory_parser/`, un paquete con un módulo por pieza; CI con 3.12) y Java (`ports/java`, un archivo por clase en el paquete por omisión; CI con 21).
@@ -29,7 +29,7 @@ y los guarda como registros genealógicos. Escrito en español; responde y docum
 - Un visitante solo ve guías con más de 92 años (en 2026, hasta 1933): se supone un suscriptor adulto de 18 años y
 que vive hasta los 110. El propietario puede marcar una defunción con comprobante (`markDeceased`); aun así, esa
 entrada no se muestra si murió hace menos de 50 años (`Privacy::YEARS_SINCE_DEATH`) ni mientras otra que pueda estar
-viva comparta teléfono o dirección, sin distinguir mayúsculas ni tildes.
+viva comparta teléfono o dirección, sin distinguir mayúsculas, tildes ni abreviaturas de calle (`street_key`).
 - Una empresa sin nombre o sin calle no se guarda; si una base vieja ya tiene una, se sigue leyendo.
 - Una empresa con un nombre de pila en su nombre se oculta como una persona; el propietario puede marcarla
 publicable, con comprobante (`markPublishable`).

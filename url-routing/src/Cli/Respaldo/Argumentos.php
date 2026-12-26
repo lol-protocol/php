@@ -40,7 +40,7 @@ final class Argumentos
     public static function leer(array $argv): self|string
     {
         $destino = (string)Config::get('COPIAS_DESTINO', '');
-        $dias = Config::getInt('COPIAS_DIAS', 30);
+        $dias = Config::entero('COPIAS_DIAS', 30);
         $enviar = (string)Config::get('COPIAS_ENVIAR', '');
         $cifrarPara = (string)Config::get('COPIAS_CIFRAR_PARA', '');
         $sitios = ['genealogy', 'pos'];

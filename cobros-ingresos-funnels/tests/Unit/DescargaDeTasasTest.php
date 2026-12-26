@@ -140,6 +140,17 @@ final class DescargaDeTasasTest extends TestCase
         self::assertStringNotContainsString('SECRETO', $mensaje, 'ni en el aviso de PHP, que repite la URL entera');
     }
 
+    /** Con usuario en la URL, PHP reescribe la clave por «...» en su aviso: comparar la URL entera dejaba pasar la clave de la ruta. */
+    public function testConUsuarioEnLaUrlElErrorTampocoMuestraLaClaveDeLaRuta(): void
+    {
+        $puerto = ServidorPhp::puertoLibre();
+
+        $mensaje = $this->mensajeDe("http://usuario:SECRETO1@127.0.0.1:{$puerto}/v6/SECRETO2/latest?k=SECRETO3", 2);
+
+        self::assertStringContainsString("fopen(http://127.0.0.1:{$puerto}): ", $mensaje);
+        self::assertStringNotContainsString('SECRETO', $mensaje);
+    }
+
     public function testUnaUrlQueNoSeAceptaTampocoMuestraLaClave(): void
     {
         foreach (['http://ejemplo.com/tasas?app_id=SECRETO', 'ftp://usuario:SECRETO@ejemplo.com/tasas', 'app_id=SECRETO'] as $url) {

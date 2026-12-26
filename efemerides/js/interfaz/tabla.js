@@ -2,18 +2,12 @@
 (function () {
   'use strict';
 
-  /** Un elemento con su texto y, si se da, su clase; una celda `th` es el encabezado de su fila. */
-  function celda(tipo, texto, clase) {
-    var td = document.createElement(tipo);
-    if (tipo === 'th') td.scope = 'row';
-    if (clase) td.className = clase;
-    td.textContent = texto;
-    return td;
-  }
+  var E = window.EfemeridesInterfazElementos;
+  var celda = E.crear;
 
   /** El nombre del astro, con el enlace a su ficha en 3D. Se abre en otra pestaña para no perder la fecha escrita. */
   function celdaDelAstro(f) {
-    var th = celda('th', '');
+    var th = E.encabezadoDeFila('');
     var a = celda('a', f.astro);
     a.href = f.enlace;
     a.target = '_blank';

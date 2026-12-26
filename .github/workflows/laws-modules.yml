@@ -65,7 +65,7 @@ jobs:
       fail-fast: false
       matrix:
         module: [privacy-laws, copyright-laws]
-        php-version: ['8.1', '8.4']
+        php-version: ['8.1', '8.3', '8.4', '8.5'] # 8.3 es el de Ubuntu 24.04; 8.5, el de 26.04
 
     steps:
       - name: Checkout

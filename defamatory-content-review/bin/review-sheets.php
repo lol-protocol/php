@@ -33,7 +33,7 @@ $chat = ChatLineReviewer::create($config, $language);
 $ranks = $list === '' ? [] : FrequencyList::ranks($list, (int) ($argv[3] ?? FrequencyList::DEFAULT_LIMIT));
 
 $out = STDOUT;
-fputcsv($out, ['seccion', 'termino', 'origen', 'categoria', 'riskType', 'severidad', 'marcas', 'rango', 'decision_chat', 'correcto', 'comentario']);
+fputcsv($out, ['seccion', 'termino', 'origen', 'categoria', 'riskType', 'severidad', 'marcas', 'rango', 'decision_chat', 'correcto', 'comentario'], ',', '"', '');
 $sources = ['diccionario' => "$config/languages/$language.php", 'temas' => "$config/chat-topics/$language.php"];
 [$topics, $listed] = [[], []];
 foreach ($sources as $source => $file) {
@@ -49,7 +49,7 @@ foreach ($sources as $source => $file) {
             $word = $entry['word'];
             $listed[mb_strtolower($word)] = true;
             fputcsv($out, ['término', $word, $source, $category, $entry['riskType'], $entry['severity'],
-                implode(' ', $marks), $ranks[mb_strtolower($word)] ?? '', $chat->review($word)->getDecision(), '', '']);
+                implode(' ', $marks), $ranks[mb_strtolower($word)] ?? '', $chat->review($word)->getDecision(), '', ''], ',', '"', '');
             // «forma»: cada plural/femenino (y diminutivo, si `by` lo pide) generado con su severidad efectiva;
             // la respuesta va al `by` de la entrada. Las que `by` deja en `none` se listan igual, para poder deshacerlo.
             $dim = (bool) preg_grep('/^dim/', array_keys($entry['by'] ?? []));
@@ -58,18 +58,18 @@ foreach ($sources as $source => $file) {
                 if ($form !== $word && !isset($written[mb_strtolower($form)])) {
                     $listed[mb_strtolower($form)] = true;
                     fputcsv($out, ['forma', $form, $source, $category, $entry['riskType'], $severity,
-                        "forma:{$tag} de:{$word}", $ranks[mb_strtolower($form)] ?? '', $chat->review($form)->getDecision(), '', '']);
+                        "forma:{$tag} de:{$word}", $ranks[mb_strtolower($form)] ?? '', $chat->review($form)->getDecision(), '', ''], ',', '"', '');
                 }
             }
         }
     }
 }
 foreach ($topics['patterns'] ?? [] as $pattern) {
-    fputcsv($out, ['patrón', $pattern['label'] ?? '', $pattern['pattern'], 'patterns', $pattern['riskType'], $pattern['severity'], ($pattern['enabled'] ?? true) === false ? 'desactivado' : '', '', '', '', '']);
+    fputcsv($out, ['patrón', $pattern['label'] ?? '', $pattern['pattern'], 'patterns', $pattern['riskType'], $pattern['severity'], ($pattern['enabled'] ?? true) === false ? 'desactivado' : '', '', '', '', ''], ',', '"', '');
 }
 foreach (['everyday' => 'no se busca en el chat', 'legit' => 'no se lee sin letras repetidas'] as $key => $meaning) {
     foreach ($topics[$key] ?? [] as $word) {
-        fputcsv($out, ['excepción', $word, 'temas', $key, '', '', $meaning, $ranks[$word] ?? '', $chat->review($word)->getDecision(), '', '']);
+        fputcsv($out, ['excepción', $word, 'temas', $key, '', '', $meaning, $ranks[$word] ?? '', $chat->review($word)->getDecision(), '', ''], ',', '"', '');
     }
 }
 
@@ -81,7 +81,7 @@ foreach ($ranks as $word => $position) {
     $result = $chat->review((string) $word);
     if ($result->shouldCensor()) {
         $terms = array_unique(array_map(fn(array $m): string => (string) $m['original'], $result->getMatches()));
-        fputcsv($out, ['frecuente', $word, implode(' ', $terms), implode(' ', $result->getContentTypes()), '', '', '', $position, $result->getDecision(), '', '']);
+        fputcsv($out, ['frecuente', $word, implode(' ', $terms), implode(' ', $result->getContentTypes()), '', '', '', $position, $result->getDecision(), '', ''], ',', '"', '');
         $flagged++;
     }
 }

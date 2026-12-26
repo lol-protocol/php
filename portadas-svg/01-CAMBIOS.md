@@ -26,3 +26,10 @@ Una línea por ítem. Diagnóstico hecho sobre el repositorio, solo de lectura, 
 - `src/Dibujo/Adornos/Pluma.php` lleva el color y el grosor de la línea, que antes se pasaban a mano en cada trazo de las 16 tradiciones y de los motivos. Sus trazos vienen de `Trazos`, que queda solo con los puntos de las curvas y las siluetas.
 - `Adorno::emblema()` prepara la pluma una sola vez; cada tradición escribe `trazarEmblema()`.
 - Los dibujos no cambian: se compararon todos los frisos, emblemas y motivos en varios tamaños y grosores, letra por letra.
+
+## 🛡️ Datos raros y dos módulos más (25-dic-2026)
+- `src/Libro/LecturasTipadas.php`: un texto en UTF-8 inválido y un `NAN` en `solapas_mm` o `paginas` ya no se cuelan; dan un `InvalidArgumentException` que nombra el campo, en vez de un `TypeError` o un lomo en `NAN`.
+- `docs/fuentes.md` citaba `MedidaFuente::noCubiertas()`; el método está en `LetrasSinFuente`.
+- `src/Texto/ParesDeKerning.php`: el kerning (`primero`, `segundo`, `pares`) viaja como un objeto, no como un arreglo desarmado en tres parámetros de `MedidorConFuente`.
+- `src/Dibujo/Adornos/Tradiciones/Registro.php`: las 16 tradiciones y su clase en un solo lugar, igual que `Plantillas/Registro.php`; `Adorno::de()` solo lo consulta. Una prueba comprueba catálogo y registro en los dos sentidos.
+- Los SVG no cambian: ejemplos, huellas y regresión visual sin diferencias.

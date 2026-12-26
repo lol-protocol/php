@@ -31,5 +31,9 @@ Lee primero `CLAUDE.md` de la raíz (reglas de PR, pruebas y qué no tocar).
 `node leyes-comunes/copiar-web.js --comprobar` y `node --test 'leyes-comunes/*.test.js'` · importador: `php import_database.php --all --yes` y `php tests/database_check.php`
 (con `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`).
 
+## Despliegue
+`leyes-comunes/despliegue/desplegar-vps.sh` (simula; `--aplicar` ejecuta) copia por SSH solo `app/`, `api/`, `api.php` y `built/`
+de cada módulo; la configuración va en `despliegue/.env` (ver `.env.ejemplo`). Lo prueba `leyes-comunes/desplegar-vps.test.js`.
+
 ## Límites de lo que sé
 No hay secretos en estas carpetas. Los enlaces externos dependen de la red de la CI (`laws-links.yml`).

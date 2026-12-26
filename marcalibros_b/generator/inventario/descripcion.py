@@ -27,7 +27,9 @@ POR_ARCHIVO = {
     "editor/editor.css": "Estilo del editor web (tokens de la marca de Plataforma POS).",
     "datos/generados/editor-datos.js": "Los datos del generador que usa el editor (franja, tonos, paletas, límites y catálogo), generados por editor_datos.py.",
     "generator/requirements-dev.txt": "Dependencias de desarrollo y de las pruebas del generador.",
-    "generator/bin/revision_web.html": "Página de revisión del catálogo generada por revision_web.py.",
+    "generator/pagina_revision/web/index.html": "La página de revisión del catálogo; revision_web.py le incrusta los datos, los estilos y los scripts.",
+    "generator/pagina_revision/web/revision.css": "Estilo de la página de revisión: colores, base, cabecera y progreso.",
+    "generator/pagina_revision/web/fichas.css": "Estilo de la página de revisión: filtros, autor y fichas.",
     "marca/brand-tokens.yaml": "Tokens de la marca (colores, tipografías, medidas), generados por marca.py.",
     "datos/generados/hashes_referencia.json": "Hash de cada una de las 2000 piezas; detecta cualquier cambio de render (--actualizar).",
     "pytest.ini": "Configuración de pytest y la marca `lento`.",
@@ -58,7 +60,7 @@ def de_texto(ruta, texto):
         for linea in texto.split("\n")[:6]:
             if linea.startswith("#"):
                 return linea.lstrip("# ").strip()
-    if ruta.startswith("editor/") and ruta.endswith(".js") and texto.startswith("//"):
+    if ruta.startswith(("editor/", "generator/pagina_revision/")) and ruta.endswith(".js") and texto.startswith("//"):
         return primera_linea(texto).lstrip("/ ")
     return ""
 

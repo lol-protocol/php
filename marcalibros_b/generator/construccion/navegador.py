@@ -51,10 +51,10 @@ def imagen_para_revision(entrada, esc, ruta):
     Si Chromium no está, el build falla: el renderer raster ya no sirve de respaldo
     silencioso porque no verifica el archivo SVG real."""
     if entrada["formato"] == "jpg":
-        return Image.open(ruta).convert("RGB"), "archivo"
+        return Image.open(ruta).convert("RGB")
     img = rasterizar_svg(ruta)
     # El SVG real debe parecerse al renderer raster; si no, algo diverge.
     dif = float(np.abs(np.asarray(img, float) - np.asarray(a_imagen(esc).convert("RGB"), float)).mean())
     if dif > MAX_DIF_CHROMIUM:
         raise RuntimeError(f"{entrada['id']}: SVG y renderer raster difieren {dif:.1f}/255")
-    return img, f"svg vía Chromium (dif. {dif:.1f})"
+    return img

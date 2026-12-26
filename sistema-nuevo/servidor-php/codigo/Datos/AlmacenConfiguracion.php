@@ -42,7 +42,7 @@ final class AlmacenConfiguracion extends Almacen
     /** @return array<string,string> clave => valor de cada configuración guardada */
     public function obtenerTodos(): array
     {
-        $stmt = $this->pdo->query('SELECT clave, valor FROM configuracion_alertas ORDER BY clave');
+        $stmt = $this->ejecutar('SELECT clave, valor FROM configuracion_alertas ORDER BY clave');
         return $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
     }
 

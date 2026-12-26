@@ -8,15 +8,15 @@ use App\Repositories\Genealogy\ColeccionRepository;
 use App\Support\Privacidad;
 
 /**
- * The edit page of a collection, where the owner publishes it or makes it private again.
+ * The edit page of a collection, where the owner publishes it or makes it private again, and changes who is in it (Composicion).
  *
  * Part of App\Controllers\Genealogy\ColeccionController (its constants and state): it only holds the methods.
  */
 trait Visibilidad
 {
     /**
-     * /{id}/2/ — a tree is private until the owner says otherwise (migration 023). The form posts to this same URL, with
-     * `publica` = "si" or "no".
+     * /{id}/2/ — a tree is private until the owner says otherwise (migration 023). Its forms post to this same URL:
+     * `publica` = "si" or "no", or `cambio` (see guardarPersonas()).
      *
      * @param array<string, mixed> $params
      */
@@ -37,7 +37,7 @@ trait Visibilidad
                 (new ColeccionRepository($this->db(), Privacidad::publica()))->personas($id),
                 static fn(array $persona): bool => !$persona['oculta']
             )),
-        ])) ?? $this->guardarVisibilidad($id);
+        ] + $this->candidatas($id))) ?? (isset($_POST['cambio']) ? $this->guardarPersonas($id) : $this->guardarVisibilidad($id));
     }
 
     private function guardarVisibilidad(int $id): string

@@ -64,3 +64,10 @@
 - ⚠️ `src/LinkedIn.php` + `src/Analizador.php` (gancho nuevo `avisosDeLaRed`, vacío por defecto): una dirección de `/company/`, `/school/`, `/showcase/`, `/groups/` o `/jobs/` avisa «no es una persona: no es un perfil que cruzar». Antes se procesaba como si fuera un perfil, sin aviso.
 - 🛠️ `src/Metadatos.php`: el JSON-LD envuelto en `//<![CDATA[ … //]]>` (o `/*<![CDATA[*/ … /*]]>*/`) se leía mal y la persona se perdía en silencio; ahora se quita la envoltura antes de `json_decode`.
 - ✅ 2 pruebas nuevas (547 comprobaciones); fallan con el código anterior.
+
+## Pasada del 25-dic-2026
+- ✅ C6 · `02-PENDIENTES.md` · quita «Acelerar `WordListScanner`»: ya se hizo en `../defamatory-content-review/` (#1769).
+
+## Duodécima vuelta
+- ♻️ `src/Cli.php`: `Cli::fallar($mensaje, $codigo = 2)` escribe en la salida de errores y termina; sustituye 15 pares `fwrite(STDERR, …); exit(N);` repetidos en `Cli`, `cruzar.php`, `purgar.php`, `wikidata.php` y `wikidata-nombres.php` (el 2 es error de uso; el 1, trabajo fallido). `usoIncorrecto()` y `noSePudoLeer()` lo usan. Mismos mensajes y mismos códigos de salida (lo cubren las pruebas de los programas).
+- 🔎 Revisé además cada programa de `bin/` con archivos vacíos, carpetas, rutas que no existen, BOM, líneas en blanco y JSON que no son objetos: ningún fallo nuevo.

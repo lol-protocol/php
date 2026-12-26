@@ -16,6 +16,5 @@ Solo lo que consta como pendiente. Orden: prioridad.
 
 ## Baja
 6. `Exclusiones::cantidad()` quedó `@deprecated` (solo la usan pruebas): decidir si se conserva.
-7. Acelerar `WordListScanner` en `../defamatory-content-review/` (otra carpeta, otro PR).
-8. Probar en Ubuntu 26.04 (PHP más nuevo): no se ha podido verificar.
-9. Probar `despliegue/desplegar-vps.sh --aplicar` contra un VPS real: solo se probó la simulación (sin `ssh` en el entorno de desarrollo).
+7. Probar en Ubuntu 26.04 (PHP más nuevo): no se ha podido verificar.
+8. Probar `despliegue/desplegar-vps.sh --aplicar` contra un VPS real: solo se probó la simulación (sin `ssh` en el entorno de desarrollo).

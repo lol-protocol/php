@@ -27,3 +27,14 @@ function pdfToText(string $pdf): ?string
         @unlink($file);
     }
 }
+
+/**
+ * Some sites (WIPO Lex) answer the address of a PDF with the web page of its record: that is not the law's text.
+ *
+ * @param array<string, mixed> $response what fetchUrl returned
+ */
+function pdfAnsweredWithPage(string $url, array $response): bool
+{
+    return preg_match('/\.pdf$/i', (string) parse_url($url, PHP_URL_PATH)) === 1
+        && str_contains(strtolower($response['headers']['content-type'] ?? ''), 'html');
+}

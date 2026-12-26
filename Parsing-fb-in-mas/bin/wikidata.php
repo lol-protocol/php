@@ -27,8 +27,7 @@ foreach (array_slice($argv, 1) as $arg) {
     if (($valor = Cli::valor($arg, '--pais')) !== null) {
         $pais = $valor;
         if (!Wikidata::esId($pais)) {
-            fwrite(STDERR, "--pais pide un identificador de Wikidata, como Q298 (Chile)\n");
-            exit(2);
+            Cli::fallar("--pais pide un identificador de Wikidata, como Q298 (Chile)");
         }
     } elseif (($valor = Cli::valor($arg, '--max')) !== null) {
         $maximo = Cli::entero('--max', $valor, 1);
@@ -60,7 +59,6 @@ try {
         fwrite(STDERR, number_format($lineas) . " líneas leídas, $aceptadas personas\n");
     } : null);
 } catch (RuntimeException $e) {
-    fwrite(STDERR, $e->getMessage() . "\n");
-    exit(1);
+    Cli::fallar($e->getMessage(), 1);
 }
 fwrite(STDERR, "{$r['lineas']} líneas, {$r['leidas']} con fecha de muerte, {$r['decodificadas']} decodificadas" . ($r['corruptas'] > 0 ? " ({$r['corruptas']} corruptas, saltadas)" : '') . ", {$r['aceptadas']} personas, " . ($r['aceptadas'] - $excluidos) . " escritas ($excluidos excluidas)\n");

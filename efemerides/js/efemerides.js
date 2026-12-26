@@ -13,6 +13,7 @@
  *   posiciones, posiciones-de-una-fecha   todo junto, para un instante y para una fecha de calendario
  *   movimiento, angulos                   qué planetas retroceden y qué ángulos forman los cuerpos entre sí
  *   lunas-cercanas, estaciones            lunas nuevas y llenas, y solsticios y equinoccios (con busqueda)
+ *   eclipses                              eclipses de Sol y de Luna cercanos (Meeus, cap. 54)
  *   salida-puesta                         salida y puesta del Sol en un lugar (solo en JS, sin port a PHP)
  *
  * Los planetas usan los elementos keplerianos aproximados del JPL (Standish y Williams): la Tabla 1 entre
@@ -40,6 +41,7 @@
       lunasCercanas: require('./nucleo/lunas-cercanas.js'),
       estaciones: require('./nucleo/estaciones.js'),
       angulos: require('./nucleo/angulos.js'),
+      eclipses: require('./nucleo/eclipses.js'),
       salidaPuesta: require('./nucleo/salida-puesta.js')
     });
   } else {
@@ -80,6 +82,7 @@
     posicionesDeUnaFecha: nucleo.posicionesDeUnaFecha.posicionesDeUnaFecha,
     movimientos: nucleo.movimiento.movimientos,
     lunasCercanas: nucleo.lunasCercanas.lunasCercanas,
+    eclipsesCercanos: nucleo.eclipses.eclipsesCercanos,
     estacionesDelAnio: nucleo.estaciones.estacionesDelAnio,
     angulosEntreAstros: nucleo.angulos.angulosEntreAstros,
     salidaYPuesta: nucleo.salidaPuesta.salidaYPuesta

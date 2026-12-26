@@ -85,6 +85,9 @@
       palabra.addEventListener('click', function () { activar(palabra); alternar(palabra); });
       palabra.addEventListener('focus', function () { activar(palabra); });
       palabra.addEventListener('keydown', function (evento) {
+        if (evento.altKey || evento.ctrlKey || evento.metaKey) {
+          return; // Alt+← (atrás), Ctrl+Inicio, etc.: son del navegador, no del juego
+        }
         var k = evento.key;
         if (k === 'Enter' || k === ' ') {
           evento.preventDefault();

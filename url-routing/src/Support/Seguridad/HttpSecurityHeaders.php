@@ -8,7 +8,7 @@ use App\Support\Seguridad\RateLimiter\IpCliente;
 
 class HttpSecurityHeaders
 {
-    public static function setSecurityHeaders(): void
+    public static function enviarCabeceras(): void
     {
         self::enableCompression();
         self::setSecurityPolicies();
@@ -26,7 +26,7 @@ class HttpSecurityHeaders
         }
     }
 
-    public static function isHttps(): bool
+    public static function esHttps(): bool
     {
         // SERVER_PORT arrives as a string, so it must be cast before comparing. A proxy that ends the TLS talks plain
         // HTTP to PHP and says so in X-Forwarded-Proto, which only counts when the proxy is one of TRUSTED_PROXIES.
@@ -37,7 +37,7 @@ class HttpSecurityHeaders
 
     private static function setSecurityPolicies(): void
     {
-        $isSecure = self::isHttps();
+        $isSecure = self::esHttps();
 
         // What PHP's session cache limiter used to send, and only on requests that started a session. Now it
         // is sent on all of them: pages are not cacheable, so a withdrawal takes effect at once, and a page

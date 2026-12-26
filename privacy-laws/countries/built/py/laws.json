@@ -31,7 +31,7 @@
     "sources": {
       "enactment_date": {
         "url": "https://www.clym.io/regulations/law-no-7593-paraguay",
-        "confidence": "high",
+        "confidence": "medium",
         "checked": "2026-10-15"
       },
       "retention_period": {

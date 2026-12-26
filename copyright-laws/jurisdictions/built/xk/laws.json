@@ -15,13 +15,13 @@
     "enforcement_body": "Office on the Copyright and Related Rights, under the Ministry of Culture, Youth and Sports",
     "treaties_signatory": "",
     "treaties_not_party": "",
-    "linked_resources": "https://cps.rks-gov.net/wp-content/uploads/2020/09/LAW_NO._04_L-065_ON_COPYRIGHT_AND_RELATED_RIGHTS.pdf",
-    "notes": "Link is the repealed 2011 law; the 2023 text was not seen. No confirmed Berne/TRIPS/WCT/WPPT membership found (a 2011 paper says WIPO admission is tied to UN membership). Body source predates the 2023 law. Anti-Piracy Task Force created by the 2023 law.",
+    "linked_resources": "https://www.aippi.org/news/new-law-on-copyright-entered-into-force-in-kosovo/",
+    "notes": "Link is a news item on the 2023 law; its text (Official Gazette No. 22 of 12 October 2023) was not read: the site of the Ministry of Culture refuses automated access. No confirmed Berne/TRIPS/WCT/WPPT membership found (a 2011 paper says WIPO admission is tied to UN membership). Body source predates the 2023 law. Anti-Piracy Task Force created by the 2023 law.",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "low",
-    "last_checked": "2026-12-24",
+    "last_checked": "2026-12-25",
     "sources": {
       "law_name": {
         "url": "https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/Kosovo",
@@ -65,6 +65,18 @@
       }
     },
     "changes": [
+      {
+        "date": "2026-12-25",
+        "field": "notes",
+        "from": "Link is the repealed 2011 law; the 2023 text was not seen. No confirmed Berne/TRIPS/WCT/WPPT membership found (a 2011 paper says WIPO admission is tied to UN membership). Body source predates the 2023 law. Anti-Piracy Task Force created by the 2023 law.",
+        "to": "Link is a news item on the 2023 law; its text (Official Gazette No. 22 of 12 October 2023) was not read: the site of the Ministry of Culture refuses automated access. No confirmed Berne/TRIPS/WCT/WPPT membership found (a 2011 paper says WIPO admission is tied to UN membership). Body source predates the 2023 law. Anti-Piracy Task Force created by the 2023 law."
+      },
+      {
+        "date": "2026-12-25",
+        "field": "linked_resources",
+        "from": "https://cps.rks-gov.net/wp-content/uploads/2020/09/LAW_NO._04_L-065_ON_COPYRIGHT_AND_RELATED_RIGHTS.pdf",
+        "to": "https://www.aippi.org/news/new-law-on-copyright-entered-into-force-in-kosovo/"
+      },
       {
         "date": "2026-11-25",
         "field": "enforcement_body",

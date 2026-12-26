@@ -51,13 +51,13 @@ class Config
         return self::$config[$key] ?? $default;
     }
 
-    public static function getInt(string $key, int $default = 0): int
+    public static function entero(string $key, int $default = 0): int
     {
         $value = self::get($key, $default);
         return is_numeric($value) ? (int)$value : $default;
     }
 
-    public static function getBool(string $key, bool $default = false): bool
+    public static function booleano(string $key, bool $default = false): bool
     {
         $value = strtolower((string)self::get($key, $default ? 'true' : 'false'));
         return $value === 'true' || $value === '1' || $value === 'yes';

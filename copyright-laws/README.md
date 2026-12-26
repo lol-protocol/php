@@ -138,7 +138,7 @@ npm run check:links                # does every reference URL still answer? (--o
 
 The browser tests skip themselves when PHP, Playwright or Chromium is missing; set `E2E_REQUIRED=1` to make that an error. `check:links` exits with 1 on broken links (404/410, a host that no longer exists, a bad certificate); 401/403/429, a 5xx that persists after one retry, timeouts, temporary DNS failures and redirect loops (cookie walls) are only warnings, because many official sites block or throttle automated requests.
 
-CI (`.github/workflows/laws-modules.yml`) runs validation, `build:check`, `npm test` on PHP 8.1 and 8.4, the browser tests, and the database import (MySQL 8.0 and MariaDB 10.11, compared column by column with the CSV), on every push that touches either module. `.github/workflows/laws-links.yml` checks the reference links of both datasets every Monday (and on demand) and lists the problems in the run summary.
+CI (`.github/workflows/laws-modules.yml`) runs validation, `build:check`, `npm test` on PHP 8.1, 8.3, 8.4 and 8.5, the browser tests, and the database import (MySQL 8.0 and MariaDB 10.11, compared column by column with the CSV), on every push that touches either module. `.github/workflows/laws-links.yml` checks the reference links of both datasets every Monday (and on demand) and lists the problems in the run summary.
 
 ## Data provenance
 

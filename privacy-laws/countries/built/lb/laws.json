@@ -61,7 +61,7 @@
       },
       "applies_to": {
         "url": "https://www.consentstack.io/regulations/lb-law81",
-        "confidence": "high",
+        "confidence": "medium",
         "checked": "2026-11-13"
       },
       "key_requirements": {
@@ -76,7 +76,7 @@
       },
       "retention_period": {
         "url": "https://www.consentstack.io/regulations/lb-law81",
-        "confidence": "high",
+        "confidence": "medium",
         "checked": "2026-11-13"
       },
       "enforcement_authority": {

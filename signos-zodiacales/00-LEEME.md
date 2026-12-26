@@ -15,7 +15,7 @@ Los 12 signos del zodiaco occidental y los 12 animales del horóscopo chino en *
 5. 🖼️ Ver las ilustraciones: abre `galeria.html` en el navegador.
 
 ## ✏️ Si cambias algo
-- Los textos y las fechas están en `datos/*.json`. **No edites** lo generado (`constelaciones/`, `por-idioma/`, `revision/`, `galeria.html`, `datos/vectores.json`).
+- Los textos y las fechas están en `datos/*.json`. **No edites** lo generado (`constelaciones/`, `constelaciones-sin-fondo/`, `por-idioma/`, `revision/`, `galeria.html`, `datos/vectores.json`).
 - Después de cambiar un dato: `python3 generar.py` y sube también lo que cambie.
 - Si cambias una consulta de `zodiaco_nucleo/` (la fachada es `zodiaco.py`), sigue el cambio en la clase de `php/src/Nucleo/` que le corresponde (y en `php/src/Zodiaco.php` si cambia la API).
 - Apunta el cambio en `CHANGELOG.md` y sube `version` en `datos/signos.json` (tienen que coincidir).
@@ -35,5 +35,5 @@ Los 12 signos del zodiaco occidental y los 12 animales del horóscopo chino en *
 5. 👀 Revisa en el servidor. Los respaldos quedan como `<ruta>.respaldo-<fecha>`.
 
 ## 🚧 Supuestos y faltante del despliegue
-- 📦 Copia **todo** el proyecto salvo `.git`, cachés de Python y los `.env`. No sé qué quieres publicar ni qué servidor web lo sirve: dime qué archivos van y lo ajusto.
+- 📦 Copia **todo** el proyecto salvo `.git`, cachés de Python y los `.env` con sus copias (`.env.bak`…). No sé qué quieres publicar ni qué servidor web lo sirve: dime qué archivos van y lo ajusto.
 - 🧪 Probé la simulación y el orden de las órdenes con un `ssh` de mentira; **no lo probé contra un servidor real**.

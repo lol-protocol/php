@@ -140,12 +140,14 @@ public final class Indice {
         return primeros(resultados, k);
     }
 
-    /** Ver Reordenador.porCobertura. */
+    /** @deprecated desde el 25 dic 2026: la aplicación usa Reordenador.porCobertura; solo lo llaman las pruebas. */
+    @Deprecated
     public List<Resultado> reordenarPorCobertura(List<Resultado> resultados, List<List<String>> ideas, double peso) {
         return new Reordenador(this).porCobertura(resultados, ideas, peso);
     }
 
-    /** Ver Reordenador.porProximidad. */
+    /** @deprecated desde el 25 dic 2026: la aplicación usa Reordenador.porProximidad; solo lo llaman las pruebas. */
+    @Deprecated
     public List<Resultado> reordenarPorProximidad(List<Resultado> resultados, List<List<String>> ideas, double peso) {
         return new Reordenador(this).porProximidad(resultados, ideas, peso);
     }

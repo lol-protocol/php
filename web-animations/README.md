@@ -113,6 +113,9 @@ Una página nueva enlaza los helpers con rutas relativas a
 <script src="animacion-ak.js"></script>
 ```
 
+El título va en un `<h1>` dentro de `.info-panel`, y todo el contenido dentro de
+`<main class="animation-main">`, para los lectores de pantalla.
+
 Y en su `.js`, un `AnimationToggle` con el selector de los elementos
 animados por CSS:
 

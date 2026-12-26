@@ -41,6 +41,7 @@ medido.dialogo = await page.$eval('.modal-content', m => ({
 }));
 medido.focoAlAbrir = await page.evaluate(() => document.activeElement.className);
 medido.etiquetaDeLaX = await page.$eval('.modal-close', b => b.getAttribute('aria-label'));
+medido.etiquetaDelCodigo = await page.$eval('.modal-content textarea', t => Boolean(t.getAttribute('aria-label')));
 const total = await page.$$eval('.modal-content button, .modal-content a[href], .modal-content textarea', e => e.length);
 let salioDelModal = false;
 for (let i = 0; i < total + 2; i++) {
@@ -90,6 +91,7 @@ informe.igual('Escape cierra el reabierto', medido.cierraElReabierto, true);
 informe.igual('es un diálogo modal con nombre', medido.dialogo, { role: 'dialog', modal: 'true', nombre: true });
 informe.igual('el foco entra en el modal', medido.focoAlAbrir, 'modal-close');
 informe.igual('la × tiene nombre accesible', medido.etiquetaDeLaX, 'Cerrar');
+informe.igual('el cuadro del código tiene nombre accesible', medido.etiquetaDelCodigo, true);
 informe.igual('Tab no sale del modal', medido.tabSeQuedaDentro, true);
 informe.igual('Mayús+Tab no sale del modal', medido.mayusTabSeQuedaDentro, true);
 informe.igual('Copiar iframe avisa', medido.copiarIframe, '✅ Copiado!');

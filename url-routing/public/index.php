@@ -46,7 +46,7 @@ define('DEBUG_MODE', getenv('DEBUG') === 'true');
 HealthCheck::handle();
 
 SessionManager::getInstance()->resume();
-HttpSecurityHeaders::setSecurityHeaders();
+HttpSecurityHeaders::enviarCabeceras();
 
 $container = Container::getInstance();
 
@@ -71,14 +71,14 @@ $container->singleton('url', function ($c) {
 ServiceLocator::initialize($container, $locale);
 $locator = ServiceLocator::getInstance();
 
-if (!RateLimiter::getInstance()->checkLimit(100, 60)) {
+if (!RateLimiter::getInstance()->permiteElPedido(100, 60)) {
     echo ErrorPage::cuerpo(429, 'Demasiadas solicitudes');
     exit;
 }
 
 // After the limiter, because this one does reach the database.
-HealthCheck::handleReady($container->get('db'), Migrator::forSite($container->get('db'), $site), $locator->getLogger());
+HealthCheck::handleReady($container->get('db'), Migrator::forSite($container->get('db'), $site), $locator->registro());
 
-$response = $locator->getRouter()->dispatch();
-RegistroDeRespuesta::registrar($locator->getRouter());
+$response = $locator->enrutador()->dispatch();
+RegistroDeRespuesta::registrar($locator->enrutador());
 echo $response;
