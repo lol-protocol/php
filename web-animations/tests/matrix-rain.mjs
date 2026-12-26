@@ -6,9 +6,12 @@ import { ANIMACIONES, Informe, abrirNavegador, urlDe } from './support.mjs';
 const informe = new Informe();
 const browser = await abrirNavegador();
 
-for (const width of [390, 1280]) {
-    const page = await browser.newPage({ viewport: { width, height: 700 } });
+// Cada caso abre la página con un ancho y la lleva a otro (o lo deja igual): como al girar un teléfono.
+for (const [alAbrir, width] of [[390, 390], [1280, 1280], [844, 390], [390, 844]]) {
+    const page = await browser.newPage({ viewport: { width: alAbrir, height: 700 } });
     await page.goto(urlDe(ANIMACIONES, 'animacion-r.html'), { waitUntil: 'load' });
+    await page.setViewportSize({ width, height: 700 });
+    await page.waitForTimeout(100);
     const columnas = () => page.evaluate(() => [...document.querySelectorAll('.matrix-char')].map(el => {
         const { left, width, top } = el.getBoundingClientRect();
         return { left, ancho: width, top, texto: el.textContent.trim() };
