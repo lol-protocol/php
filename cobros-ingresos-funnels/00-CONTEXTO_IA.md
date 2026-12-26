@@ -14,9 +14,11 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 	alta de cliente, corrección de rango y devolución de notas).
 - `src/` por tema: `Nucleo/` (Config, Database, Migrador, errores), `Http/` (Router, Peticion, Csrf, EnvioUnico, Descarga, CSV),
 	`Vista/` (View, `funciones_de_vista.php` y `funciones/`, etiquetas, paginación), `Dominio/` (Dinero, reglas de boleta, pago y cliente,
-	mayoría de edad) y `Consulta/` (filtros y períodos). `Respaldo/`, `Tasas/`, `Estado/` y `Acceso/` son de un solo tema;
+	mayoría de edad y las validaciones: `Validacion`, `ValidacionDeMontos`, `ValidacionDeTextos` y `ValidacionDeFechas`) y `Consulta/` (filtros y períodos). `Respaldo/`, `Tasas/`, `Estado/` y `Acceso/` son de un solo tema;
 	`Desarrollo/` es solo para `bin/recrear_con_datos_de_ejemplo.php`. Los namespaces siguen las carpetas (`App\Nucleo\Config`).
 - `datos/estaticos/` (migraciones y `datos-de-ejemplo.php`) va con el código; `datos/dinamicos/` (respaldos) lo genera la app y git lo ignora.
+- `docs/`: el porqué largo de las reglas (dinero, cartera, listado de boletas, historial de tasas, reglas de pago y de cliente,
+	conexión a la base). El código lleva una línea por método y apunta al documento: leelo antes de cambiar esas reglas.
 - `src/Repositories/`: acceso a datos, una carpeta por entidad (`Boletas/`, `Pagos/`, `Clientes/`, `Cartera/`…; el árbol está en el
 	README). Leen con el trait `Consultas` (`filas()`, `fila()`, `valor()`, `ejecutar()`). SQL con parámetros; lo que se
 	interpola sale de constantes del código.
