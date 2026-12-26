@@ -5,15 +5,13 @@
 (function (raiz) {
   'use strict';
 
-  const RUIDO = typeof module !== 'undefined' && module.exports
-    ? require('./ruido.js') : raiz.AstrosTexturasRuido;
+  const esNode = typeof module !== 'undefined' && module.exports;
+  const RUIDO = esNode ? require('./ruido.js') : raiz.AstrosTexturasRuido;
   const { clamp, semillaDe, fbm, muestraEsfera, recorrerPixeles } = RUIDO;
-  const COLOR = typeof module !== 'undefined' && module.exports
-    ? require('./color.js') : raiz.AstrosTexturasColor;
+  const COLOR = esNode ? require('./color.js') : raiz.AstrosTexturasColor;
   const { hexARgb, rampa } = COLOR;
 
-  const FORMAS = typeof module !== 'undefined' && module.exports
-    ? require('./formas.js') : raiz.AstrosTexturasFormas;
+  const FORMAS = esNode ? require('./formas.js') : raiz.AstrosTexturasFormas;
   const { formaCrater, mapaCrateres, coberturaDeNubes } = FORMAS;
 
   // Relieve: la misma forma que el color, con más ganancia para que se note al sombrearla con la luz.
@@ -130,7 +128,7 @@
     generarAnillo: generarAnillo
   };
 
-  if (typeof module !== 'undefined' && module.exports) {
+  if (esNode) {
     module.exports = API;
   } else {
     raiz.AstrosTexturasRelieve = API;
