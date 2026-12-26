@@ -98,7 +98,7 @@ No depende de ningún proyecto en tiempo de ejecución: `render.php` y `revisar-
 
 ## Cómo probar esta carpeta
 
-Desde la raíz del repositorio, con PHP 8.3 y sin instalar nada:
+Desde la raíz del repositorio, con PHP 8.3 (la CI también prueba 8.4) y sin instalar nada:
 
 ```bash
 php citas-pos/pruebas/ejecutar.php            # las pruebas: lo que cada comprobador debe aceptar y, sobre todo, rechazar (unos 3 s; fijan «hoy» con `CITAS_POS_HOY=AAAA-MM-DD`, que también sirve para probar a mano las fechas y el año de corte de los derechos)

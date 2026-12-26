@@ -7,6 +7,7 @@ declare(strict_types=1);
  *
  * @param array<string, string> $partes fondoClaro, fondoOscuro, tintaClara, tintaSuaveClara, tintaOscura, tintaSuaveOscura, aviso, variablesClaro, variablesOscuro, colores,
  *        marcas, filtros, leyenda y frases (todo ya escapado)
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function plantillaDelPrototipo(array $partes): string
 {
