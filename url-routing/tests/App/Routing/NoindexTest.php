@@ -22,7 +22,7 @@ class NoindexTest extends TestCase
     {
         $_SERVER['REQUEST_URI'] = $uri;
         $router = new Router();
-        $router->loadConfig(self::RUTAS . "/{$sitio}.php");
+        $router->cargarConfig(self::RUTAS . "/{$sitio}.php");
 
         return $router;
     }

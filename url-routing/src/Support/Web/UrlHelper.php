@@ -26,7 +26,7 @@ class UrlHelper
             throw new \InvalidArgumentException("Id no numerico para {$tipo}: {$id}");
         }
 
-        $largo = $this->router->typeLength($tipo);
+        $largo = $this->router->largoDelTipo($tipo);
 
         if ($largo === null) {
             throw new \InvalidArgumentException("Tipo desconocido: {$tipo}");

@@ -419,3 +419,11 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 - ♻️ `Migrator`: `migrate` → `migrar`, `pending` → `pendientes`, `seed` → `sembrar`; `Scripts::statements` → `sentencias`.
 - ➖ Las llamadas al `PDOStatement` de PHP (`execute`, `fetchAll`) no cambian: son de PDO, no del proyecto. Tampoco los nombres de archivo (`bin/migrate.php`).
 - 🧪 Mismas pruebas antes y después; PHPStan sin errores. 196 archivos, 715 cambios (código, pruebas, scripts de despliegue y documentos).
+
+## 🏷️ Nombres en español en `Support/Rutas/Router.php` (ronda 24)
+
+- ♻️ `Router`: `loadConfig` → `cargarConfig`, `dispatch` → `despachar`, `typeLength` → `largoDelTipo`, `typeForLength` → `tipoPorLargo`, `typeForId` → `tipoDeId`, `actionCode` → `codigoDeAccion`, `ACCOUNT_SEGMENT` → `SEGMENTO_DE_CUENTA`.
+- ♻️ Los métodos internos de `Router`: `parseSegments` → `leerSegmentos`, `initializeStrategies` → `iniciarEstrategias`, `callController` → `llamarControlador`, `handleError` → `responderError` y `handleNotFound` → `responderNoEncontrada` (solo el de `Despacho`; el de los controladores es de `Controllers/` y no cambia).
+- ➖ Se quedan `MatchStrategy::matches()`/`resolve()` y `ConfigValidator::validate()` (los usan 17 y 7 archivos y siguen el patrón de estrategia).
+- 🩹 Con el renombrado de `Support/Datos/` (ronda 23), el PR #1801 (cambiar el nombre y la descripción de un árbol) se fusionó después con los nombres viejos: `ColeccionRepository::fijarTextos()` llamaba a `Database::execute()`, que ya no existe, y su prueba también. Se corrigen aquí (`ejecutar`, `fila`).
+- 🧪 PHPStan sin errores. 21 archivos, 56 cambios, más esas 3 líneas.

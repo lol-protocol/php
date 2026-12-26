@@ -75,7 +75,7 @@ return [
         '' => ['controller' => 'POS\HomeController', 'method' => 'index'],
         // Search: /b/{digit width of the type}/[{text}/][{page}/].
         'b' => ['controller' => 'POS\HomeController', 'method' => 'buscar', 'ruta' => 3, 'noindex' => true],
-        Router::ACCOUNT_SEGMENT => [
+        Router::SEGMENTO_DE_CUENTA => [
             'controller' => 'POS\CuentaController',
             'method' => 'index',
             'noindex' => true,

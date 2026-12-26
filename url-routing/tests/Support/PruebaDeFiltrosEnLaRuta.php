@@ -28,7 +28,7 @@ abstract class PruebaDeFiltrosEnLaRuta extends TestCase
     {
         $_SERVER['REQUEST_URI'] = '/';
         $router = new Router();
-        $router->loadConfig(__DIR__ . '/../../config/routes/pos.php');
+        $router->cargarConfig(__DIR__ . '/../../config/routes/pos.php');
 
         return new UrlHelper($router);
     }
