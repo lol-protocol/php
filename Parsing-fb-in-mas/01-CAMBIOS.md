@@ -71,3 +71,7 @@
 ## Duodécima vuelta
 - ♻️ `src/Cli.php`: `Cli::fallar($mensaje, $codigo = 2)` escribe en la salida de errores y termina; sustituye 15 pares `fwrite(STDERR, …); exit(N);` repetidos en `Cli`, `cruzar.php`, `purgar.php`, `wikidata.php` y `wikidata-nombres.php` (el 2 es error de uso; el 1, trabajo fallido). `usoIncorrecto()` y `noSePudoLeer()` lo usan. Mismos mensajes y mismos códigos de salida (lo cubren las pruebas de los programas).
 - 🔎 Revisé además cada programa de `bin/` con archivos vacíos, carpetas, rutas que no existen, BOM, líneas en blanco y JSON que no son objetos: ningún fallo nuevo.
+
+## Decimotercera vuelta
+- 🔒 `src/Lote.php` (`claveUrl`): una exclusión por dirección de un video de YouTube no coincidía con el mismo video con `&t=5s` (desde qué segundo), `feature`, `pp` o `ab_channel`, ni con `youtu.be/…?t=30`; y una de Threads no coincidía con el enlace de compartir (`?xmt=…&slof=1`). Esos parámetros solo dicen desde dónde se llegó o dónde empieza el video, así que ahora se quitan de la clave. `list=` sigue contando (otra lista, otra página) y el id del video sigue distinguiendo mayúsculas en `repetida`.
+- ✅ 1 prueba nueva (553 comprobaciones).
