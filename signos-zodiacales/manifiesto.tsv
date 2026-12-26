@@ -87,6 +87,7 @@ generar_validar_signos.py	Validación de datos/signos.json.	157	132	Python		55	s
 generar_validar_textos.py	Validación de los textos traducidos y de los glosarios de rasgos y cualidades.	73	56	Python		60	no	no		no	
 generar_vectores.py	Arma datos/vectores.json: las respuestas que comparten Python y PHP.	201	156	Python		40	no	no		no	📏
 generar_vectores_casos.py	Las entradas fijas de los vectores: fechas, instantes, nombres y casos de error.	101	74	Python		75	sí	no		no	💬
+php/phpstan.neon.dist	Configuración de PHPStan para el port a PHP: nivel 8 sobre src/.	7	7	Otro			no	no		n/a	📄
 php/pruebas/apoyo.php	Lo que comparten las pruebas: las comprobaciones, el recuento y las fechas. Lo carga ejecutar.php.	79	52	PHP		100	sí	no		es prueba	💬🧪
 php/pruebas/ejecutar.php	Pruebas del port a PHP contra los vectores, los ejemplos del README y los casos de error.	28	17	PHP		90	sí	no		es prueba	💬🧪📏
 php/pruebas/ejemplos.php	Los ejemplos del README, a mano. Lo carga ejecutar.php.	46	34	PHP		100	sí	no		es prueba	💬🧪
