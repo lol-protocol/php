@@ -485,3 +485,9 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - 📝 El README decía que la cookie `Secure` pedía agregar una cabecera en nginx: el `fastcgi_params` de Ubuntu ya alcanza.
 - ♻️ `Config` (164 → 98) queda solo con las variables de entorno: las credenciales pasan a `Nucleo/CredencialesDeLaBase`, la lectura de
 	`DATABASE_URL` a `UrlDeLaBase::variable()` y `Config::dinero()` a la función de vistas `dinero_usd()`.
+
+## Las tasas de cambio tienen su archivo de helpers, y la documentación nombra `DB_SSLMODE` (26-dic-2026)
+- 🧩 `tasa_en_usd()`, `unidades_por_usd()`, `cambio_de_tasa()` y `cotizacion_de_tasa()` pasan de `dinero.php` a
+  `Vista/funciones/tasas.php`, sin cambiar. Al actualizar una copia instalada hay que correr `composer install` (o `dump-autoload`).
+- 📝 `README.md` y `00-CONTEXTO_IA.md` nombran `DB_SSLMODE` junto a las otras `DB_*`.
+

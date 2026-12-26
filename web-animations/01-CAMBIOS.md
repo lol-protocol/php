@@ -1,3 +1,13 @@
+# Cambios: foco al copiar, pestaña oculta y documentación al día
+
+## 🐛 Errores
+- **Galería** · copiar en una página sin la API del portapapeles (un servidor sin HTTPS) dejaba el teclado sin foco.
+- **W, AH y AJ** · con la pestaña oculta seguían creando ondas, estrellas y arena que no se borraban hasta volver.
+- **Guías** · recomendaban funciones `@deprecated`, un `tabindex` que no conviene y una clase de B que ya no existe.
+
+## ♻️ Repeticiones
+- `physics.js` (meter el objeto en sus bordes), `svg-patterns.js` (líneas de la telaraña) y `animacion-b.js` (medir el contenedor).
+
 # Cambios: accesibilidad para lectores de pantalla
 
 ## 🐛 Errores (hallados con axe-core)

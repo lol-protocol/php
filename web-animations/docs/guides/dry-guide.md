@@ -60,23 +60,11 @@ for (let i = 0; i < 30; i++) {
 const stars = createAnimatedElements(30, 'star', '#container');
 ```
 
-#### Transform - Helpers de Transformación
-```javascript
-// Calcular transformaciones complejas fácilmente
-element.style.transform = Transform.rotate(45);
-element.style.transform = Transform.scale(1.5);
-element.style.transform = Transform.translate(100, 50);
-
-// 3D
-element.style.transform = Transform.rotateX(45) + ' ' + Transform.rotateY(45);
-```
-
 #### Effects - Helpers de Efectos
 ```javascript
 // Posición aleatoria
-const pos = Effects.randomPosition(400, 400);
-element.style.left = pos.x + 'px';
-element.style.top = pos.y + 'px';
+element.style.left = Effects.randomBetween(0, 400) + 'px';
+element.style.top = Effects.randomBetween(0, 400) + 'px';
 
 // Delays aleatorios
 element.style.animationDelay = Effects.randomBetween(0, 1) + 's';
@@ -90,16 +78,6 @@ const point = Effects.polarToCartesian(100, Math.PI / 4);
 
 #### Patterns - Generador de Patrones
 ```javascript
-// Crear grilla automáticamente
-const grid = Patterns.createGrid(5, 5, 400, 400);
-grid.forEach((cell, i) => {
-    const el = createDiv('cell');
-    el.style.left = cell.x + 'px';
-    el.style.top = cell.y + 'px';
-    el.style.width = cell.width + 'px';
-    el.style.height = cell.height + 'px';
-});
-
 // Crear patrón radial
 const points = Patterns.createRadial(8, 100);
 points.forEach((p, i) => {
@@ -201,7 +179,7 @@ const toggle = new AnimationToggle('.element');
 
 1. **Reutiliza variables CSS** - No escribas valores hardcoded
 2. **Usa clases de utilidad** - `.animate-*` en lugar de crear nuevos @keyframes
-3. **Aprovecha helpers** - Transform, Effects, Patterns hacen la lógica más simple
+3. **Aprovecha helpers** - Effects y Patterns hacen la lógica más simple
 4. **Genera elementos dinámicamente** - Usa `createAnimatedElements()` y `Patterns.create*()`
 5. **Template literals** - Usa AnimationTemplate para nuevas animaciones
 
@@ -214,21 +192,11 @@ const toggle = new AnimationToggle('.element');
 ### 1. Clases Base para Física
 
 #### PhysicsObject
+La bola que rebota sin perder velocidad ya está en `common.js` (`BouncingBall`, usada por B):
 ```javascript
-class Ball extends PhysicsObject {
-    constructor(element, bounds, radius) {
-        super(element, {
-            x: Math.random() * (bounds.width - radius * 2) + radius,
-            y: Math.random() * (bounds.height - radius * 2) + radius,
-            vx: (Math.random() - 0.5) * 4,
-            vy: (Math.random() - 0.5) * 4,
-            radius: radius,
-            bounceCoeff: 1,
-            bounds: bounds
-        });
-    }
-}
+const ball = new BouncingBall(element, { width: 400, height: 300 }, 20);
 ```
+Para otro comportamiento, hereda de `PhysicsObject` como hace `Particle` en `animacion-g.js`.
 
 **Ventajas:**
 - Elimina duplicación de código de física
@@ -309,17 +277,7 @@ const toggle = new AnimationToggle('.element');
 ## Refactorización de Animaciones Existentes
 
 ### Animacion B (DVD bouncing)
-```javascript
-// Antes: Custom Ball class con lógica duplicada
-class Ball { /* 30 líneas */ }
-
-// Después: Ball extends PhysicsObject
-class Ball extends PhysicsObject {
-    constructor(element, bounds, radius) {
-        super(element, { /* configuración */ });
-    }
-}
-```
+La clase `Ball` propia pasó a `common.js` como `BouncingBall`, sobre `PhysicsObject`.
 
 ### Animacion G (Particles)
 ```javascript

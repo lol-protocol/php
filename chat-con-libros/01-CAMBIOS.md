@@ -242,3 +242,10 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 - 🐞 `src/Libros/Ventanas.php` y su port, y `XhtmlAPasajes::unirCortos` · dos párrafos cortos en chino o japonés se unen sin espacio.
 - 🧩 `src/Libros/BloquesDeXhtml.php` (fuera de `XhtmlAPasajes`) y `src/Manifiesto/VersionMinima.php` (fuera de `ClasificadorDeArchivos`).
 - ✅ `pruebas/secciones/27-citas-sin-retoques.php`, `PruebasModulos.java` y una frase más en `pruebas/datos/frases-idiomas.tsv`.
+
+## Separadores de escena y colecciones
+- 🐞 `src/Texto/Lineas.php` (`esAdorno`) y su port · «# # #» entre dos escenas abría un capítulo sin nombre y el texto que seguía perdía el suyo; y «* * *» era un pasaje, o salía dentro de una cita. Ahora solo separan párrafos, en un texto, un Word, un PDF y un EPUB.
+- 🐞 `src/Libros/Libro.php` (`coleccion`) · dos tomos con el mismo título en una carpeta se fundían en uno: el segundo es ahora «Obras · 2».
+- 🐞 `src/Libros/Biblioteca.php` · un libro sin texto de una carpeta se saltaba sin avisar; y con `php bin/chat.php .` la colección se llamaba «.».
+- 🧩 `src/Texto/PalabrasDeIdioma.php` (fuera de `Idioma`).
+- ✅ `pruebas/secciones/28-separadores-y-colecciones.php` y `PruebasModulos.java`.

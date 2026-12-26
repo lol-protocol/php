@@ -5835,7 +5835,7 @@ const { REGIONES } = __m['datos/catalogo/atuendos/index'];
 const { PEINADOS_ID, TOCADOS_ID } = __m['src/figura/cabeza/cabeza'];
 const { BRAZOS_LIBRES, MANOS, CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } = __m['src/figura/cuerpo/cuerpo'];
 const { esHex } = __m['src/nucleo/color'];
-const { enLista, falla, hexOId, noValido, numero, validarNombres } = __m['src/generador/comprobaciones'];
+const { enLista, hexOId, noValido, numero, validarNombres } = __m['src/generador/comprobaciones'];
 const { BARBAS_ID } = __m['src/figura/cabeza/barbas'];
 
 

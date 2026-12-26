@@ -78,7 +78,7 @@ final class CarpetaDeCopias
         if (count($archivos) < $this->maxCopias) {
             return;
         }
-        usort($archivos, static fn (string $a, string $b): int => (int) filemtime($a) <=> (int) filemtime($b));
+        usort($archivos, static fn (string $a, string $b): int => (int) @filemtime($a) <=> (int) @filemtime($b));
         foreach (array_slice($archivos, 0, count($archivos) - $this->maxCopias + 1) as $viejo) {
             @unlink($viejo);
         }
