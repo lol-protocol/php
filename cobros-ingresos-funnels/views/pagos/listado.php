@@ -32,11 +32,10 @@ $cobradoNeto = $cobradoBruto - $devoluciones;
 
 <form class="filtros" method="get">
     <input type="hidden" name="page" value="pagos">
-    <?php include __DIR__ . '/../_filtro_fechas.php'; ?>
-    <label for="cliente">Cliente</label>
-    <input type="search" name="cliente" id="cliente" placeholder="Buscar por nombre..." value="<?= e($cliente) ?>">
+    <?php include __DIR__ . '/../_campos_de_periodo.php'; ?>
+    <?php include __DIR__ . '/../_campo_cliente.php'; ?>
     <button type="submit">Aplicar</button>
-    <a href="?page=pago-nuevo" style="margin-left:auto;">+ Nuevo pago</a>
+    <a href="?page=pago-nuevo" class="a-la-derecha">+ Nuevo pago</a>
 </form>
 <?php include __DIR__ . '/../_avisos.php'; ?>
 

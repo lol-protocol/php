@@ -25,16 +25,15 @@ use App\Vista\Etiquetas;
 
 <form class="filtros" method="get">
     <input type="hidden" name="page" value="cobros">
-    <?php include __DIR__ . '/../_filtro_fechas.php'; ?>
+    <?php include __DIR__ . '/../_campos_de_periodo.php'; ?>
     <label for="estado">Estado</label>
     <select name="estado" id="estado">
         <option value="">Todos</option>
         <?= opciones(Etiquetas::estadosBoleta(), $estado) ?>
     </select>
-    <label for="cliente">Cliente</label>
-    <input type="search" name="cliente" id="cliente" placeholder="Buscar por nombre..." value="<?= e($cliente) ?>">
+    <?php include __DIR__ . '/../_campo_cliente.php'; ?>
     <button type="submit">Aplicar</button>
-    <a href="?page=boleta-nueva" style="margin-left:auto;">+ Nueva boleta</a>
+    <a href="?page=boleta-nueva" class="a-la-derecha">+ Nueva boleta</a>
 </form>
 <?php include __DIR__ . '/../_avisos.php'; ?>
 

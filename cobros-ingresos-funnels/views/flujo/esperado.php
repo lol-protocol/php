@@ -88,8 +88,8 @@ $conAtraso = $supuesto === FlujoDeCajaRepository::SUPUESTO_ATRASO;
         </table>
     </div>
     <?php if ($conAtraso && $totales['por_vencer_usd'] > 0): ?>
-        <p class="subtitulo" style="margin-top:14px;">De los <?= dinero_usd($totales['por_vencer_usd']) ?> que todavía no vencen, <?= dinero_usd($totales['con_historial_usd']) ?> (<?= number_format($totales['con_historial_usd'] / $totales['por_vencer_usd'] * 100, 0) ?>&nbsp;%) son de clientes con historial de pagos y se movieron según su atraso habitual; el resto, de clientes con menos de <?= AtrasoHabitual::BOLETAS_MINIMAS_DE_HISTORIAL ?> boletas pagadas, se espera el día del vencimiento.</p>
+        <p class="subtitulo nota-al-pie">De los <?= dinero_usd($totales['por_vencer_usd']) ?> que todavía no vencen, <?= dinero_usd($totales['con_historial_usd']) ?> (<?= number_format($totales['con_historial_usd'] / $totales['por_vencer_usd'] * 100, 0) ?>&nbsp;%) son de clientes con historial de pagos y se movieron según su atraso habitual; el resto, de clientes con menos de <?= AtrasoHabitual::BOLETAS_MINIMAS_DE_HISTORIAL ?> boletas pagadas, se espera el día del vencimiento.</p>
     <?php endif; ?>
-    <p class="subtitulo" style="margin-top:14px;">Los clientes de cada fila son los distintos de esa fila: uno con boletas en dos meses aparece en las dos.</p>
+    <p class="subtitulo nota-al-pie">Los clientes de cada fila son los distintos de esa fila: uno con boletas en dos meses aparece en las dos.</p>
     <?= enlace_csv('flujo-csv', 'las mismas filas, con el horizonte y el supuesto elegidos') ?>
 </div>
