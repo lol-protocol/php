@@ -33,6 +33,19 @@ $error = en_schema_descartable($pdo, 'siembra_prueba', function () use ($pdo, $d
     // Un esquema de una versión anterior: le falta una tabla que el código de hoy necesita.
     $pdo->exec('DROP TABLE intentos_login');
     $motivos['esquema_viejo'] = motivo_para_sembrar($pdo, $datos);
+
+    // Con algo guardado desde el panel, no siembra por su cuenta: falla y no toca nada.
+    assert_igual([], datos_del_usuario($pdo), 'siembra: los datos de ejemplo no cuentan como trabajo del usuario');
+    $pdo->exec("INSERT INTO filtros_guardados (nombre, scope) VALUES ('mío', 'all_countries')");
+    $pdo->exec("UPDATE configuracion_alertas SET valor = '70' WHERE clave = 'umbral_sensibilidad'");
+    assert_igual(['filtros_guardados', 'configuracion_alertas'], datos_del_usuario($pdo), 'siembra: nombra dónde hay datos del usuario');
+    $fallo = '';
+    try {
+        hay_que_sembrar($pdo, $datos);
+    } catch (RuntimeException $e) {
+        $fallo = $e->getMessage();
+    }
+    assert_verdadero(str_contains($fallo, '--regenerar'), 'siembra: con datos del usuario falla y dice cómo recrear a propósito');
 });
 assert_igual(null, $error, 'siembra: los esquemas cargan sin error en el schema descartable');
 assert_verdadero(str_contains((string) $motivos['vacia'], 'vacía'), 'siembra: sin tablas, el motivo es que la base está vacía');
