@@ -29,14 +29,14 @@ trait Acceso
      */
     private function accesible(array $params, bool $soloPropietario = false): array|string
     {
-        $id = $this->validateId($params['id'] ?? null);
+        $id = $this->validarId($params['id'] ?? null);
         if ($id === null) {
-            return $this->handleBadRequest('Identificador inválido');
+            return $this->peticionIncorrecta('Identificador inválido');
         }
 
         $coleccion = $this->repo()->find((int)$id);
         if ($coleccion === null) {
-            return $this->handleNotFound();
+            return $this->noEncontrado();
         }
 
         if ($soloPropietario || !$coleccion['publica']) {

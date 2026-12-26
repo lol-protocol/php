@@ -21,7 +21,7 @@ class ProductoController extends BaseController
     public function show(array $params = []): string
     {
         $repo = $this->repo();
-        return $this->renderFound($params, $repo->find(...), 'pos/producto/show', 'producto',
+        return $this->mostrarSiExiste($params, $repo->find(...), 'pos/producto/show', 'producto',
             fn(int $id) => ['variantes' => $repo->variantes($id), 'etiquetas' => $repo->etiquetas($id)]);
     }
 
@@ -31,7 +31,7 @@ class ProductoController extends BaseController
     public function variantes(array $params = []): string
     {
         $repo = $this->repo();
-        return $this->renderFound($params, $repo->find(...), 'pos/producto/variantes', 'producto',
+        return $this->mostrarSiExiste($params, $repo->find(...), 'pos/producto/variantes', 'producto',
             fn(int $id) => ['variantes' => $repo->variantes($id)]);
     }
 
@@ -41,7 +41,7 @@ class ProductoController extends BaseController
     public function atributos(array $params = []): string
     {
         $repo = $this->repo();
-        return $this->renderFound($params, $repo->find(...), 'pos/producto/atributos', 'producto',
+        return $this->mostrarSiExiste($params, $repo->find(...), 'pos/producto/atributos', 'producto',
             fn(int $id) => ['atributos' => $repo->atributos($id)]);
     }
 }

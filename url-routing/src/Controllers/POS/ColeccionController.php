@@ -16,7 +16,7 @@ class ColeccionController extends BaseController
     public function show(array $params = []): string
     {
         $repo = new CatalogoRepository($this->db());
-        return $this->renderFound($params, $repo->coleccion(...), 'pos/coleccion/show', 'coleccion',
+        return $this->mostrarSiExiste($params, $repo->coleccion(...), 'pos/coleccion/show', 'coleccion',
             fn(int $id) => ['productos' => $repo->productosDeColeccion($id)]);
     }
 }

@@ -21,7 +21,7 @@ class RegistroController extends BaseController
     public function show(array $params = []): string
     {
         $repo = $this->repo();
-        return $this->renderFound($params, $repo->find(...), 'genealogy/registro/show', 'registro',
+        return $this->mostrarSiExiste($params, $repo->find(...), 'genealogy/registro/show', 'registro',
             fn(int $id) => ['sucesos' => $repo->sucesos($id)]);
     }
 
@@ -31,6 +31,6 @@ class RegistroController extends BaseController
     public function fuente(array $params = []): string
     {
         $repo = $this->repo();
-        return $this->renderFound($params, $repo->find(...), 'genealogy/registro/fuente', 'registro');
+        return $this->mostrarSiExiste($params, $repo->find(...), 'genealogy/registro/fuente', 'registro');
     }
 }

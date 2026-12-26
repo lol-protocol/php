@@ -17,9 +17,9 @@ trait Quitados
     public function quitar(array $params = []): string
     {
         return $this->conPost(function (): string {
-            $this->carrito()->quitar($this->postString('sku'));
+            $this->carrito()->quitar($this->textoPost('sku'));
 
-            return $this->redirect('/c/');
+            return $this->redirigir('/c/');
         });
     }
 
@@ -31,7 +31,7 @@ trait Quitados
         return $this->conPost(function (): string {
             $this->carrito()->vaciar();
 
-            return $this->redirect('/c/');
+            return $this->redirigir('/c/');
         });
     }
 }

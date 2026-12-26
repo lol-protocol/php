@@ -34,7 +34,7 @@ class EntregaController extends BaseController
         $token = self::primerSegmento($params);
         $repo = new EntregaRepository($this->db());
         if (strlen($token) !== 64 || !ctype_xdigit($token) || !$repo->vigente($token)) {
-            return $this->handleNotFound();
+            return $this->noEncontrado();
         }
         header('Referrer-Policy: no-referrer');
 
@@ -45,9 +45,9 @@ class EntregaController extends BaseController
             return $respuesta;
         }
 
-        $persona = $repo->abrir($token, $this->postString('clave'));
+        $persona = $repo->abrir($token, $this->textoPost('clave'));
         if ($persona === null) {
-            return $this->handleNotFound();
+            return $this->noEncontrado();
         }
         if ($persona === 'clave') {
             http_response_code(422);
@@ -57,7 +57,7 @@ class EntregaController extends BaseController
 
         $contenido = $repo->contenido($persona);
         if ($contenido === null) {
-            return $this->handleNotFound();
+            return $this->noEncontrado();
         }
         // That a delivery was opened, and for which persona: never what it showed.
         log_info('entrega abierta', ['id' => $persona]);

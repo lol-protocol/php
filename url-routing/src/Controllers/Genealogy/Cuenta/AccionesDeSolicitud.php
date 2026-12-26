@@ -24,17 +24,17 @@ trait AccionesDeSolicitud
      */
     private function accionSobreLaPersona(SolicitudRepository $repo, string $accion): string
     {
-        $numero = $this->postString('solicitud');
+        $numero = $this->textoPost('solicitud');
         $solicitud = ctype_digit($numero) ? $repo->ver((int)$numero) : null;
         if ($solicitud === null || $solicitud['estado'] !== 'pendiente') {
-            return $this->handleNotFound('No hay una solicitud pendiente con ese número');
+            return $this->noEncontrado('No hay una solicitud pendiente con ese número');
         }
         $persona = (int)$solicitud['persona_id'];
         $datos = ['solicitud' => (int)$numero, 'persona' => $persona, 'accion' => $accion, 'error' => null];
 
         try {
             if ($accion === 'entrega') {
-                $dias = $this->postString('dias', (string)EntregaRepository::VIGENCIA_DIAS);
+                $dias = $this->textoPost('dias', (string)EntregaRepository::VIGENCIA_DIAS);
                 if (!ctype_digit($dias)) {
                     throw new \DomainException('La vigencia es un número de días, de 1 a 90.');
                 }
@@ -44,13 +44,13 @@ trait AccionesDeSolicitud
                 log_info('entrega con clave creada desde el panel', ['solicitud' => (int)$numero, 'entrega' => $entrega['id'], 'persona' => $persona]);
                 $datos['entrega'] = $entrega + ['enlace' => "{$base}/e/{$entrega['token']}/"];
             } else {
-                $suceso = $this->postString('suceso');
+                $suceso = $this->textoPost('suceso');
                 if ($suceso !== '' && !ctype_digit($suceso)) {
                     throw new \DomainException('El suceso es un número.');
                 }
-                $campo = $this->postString('campo');
+                $campo = $this->textoPost('campo');
                 $datos['campo'] = $campo;
-                $datos['simulacion'] = (new RectificacionRepository($this->db()))->rectificar($persona, $campo, $this->postString('valor'), $suceso === '' ? null : (int)$suceso, null, false);
+                $datos['simulacion'] = (new RectificacionRepository($this->db()))->rectificar($persona, $campo, $this->textoPost('valor'), $suceso === '' ? null : (int)$suceso, null, false);
                 $datos['frase'] = RectificacionRepository::loQueVeUnVisitante($datos['simulacion']);
             }
         } catch (\DomainException $e) {

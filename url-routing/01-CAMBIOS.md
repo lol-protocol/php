@@ -430,3 +430,10 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 
 ## 🔎 Revisión del 26-dic-2026
 - ✅ C3 · `00-CONTEXTO_IA.md` · la regla de fusionar coincide con el `CLAUDE.md` de la raíz.
+
+## 🏷️ Nombres en español en `Controllers/Concerns/` (ronda 25)
+
+- ♻️ `ConRespuestas`: `handleNotFound` → `noEncontrado`, `handleBadRequest` → `peticionIncorrecta`, `handleForbidden` → `prohibido`, `redirect` → `redirigir`, `redirectConAviso` → `redirigirConAviso`, `renderFound` → `mostrarSiExiste`.
+- ♻️ `ConPeticion`: `validateId` → `validarId`, `postString` → `textoPost`, `getString` → `textoGet`.
+- ➖ Se quedan los nombres de las acciones de los controladores que salen de `config/routes/` (`shipping`, `payment`, `invoice`, `track`…): cambiarlos es cambiar la configuración de rutas y el comportamiento, no solo el nombre. Y los `render()` privados de dos controladores.
+- 🧪 Mismas pruebas antes y después; PHPStan sin errores. 45 archivos, 156 cambios.

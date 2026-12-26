@@ -29,7 +29,7 @@ class OrderController extends BaseController
         $mostrar = function () use ($params, $view, $extra): string {
             $repo = $this->repo();
             // $extra gets the row id: items and events hang off it, not off the code.
-            return $this->renderFound($params, $repo->porCodigo(...), $view, 'orden',
+            return $this->mostrarSiExiste($params, $repo->porCodigo(...), $view, 'orden',
                 static fn(int $codigo, array $orden): array => $extra((int)$orden['id']));
         };
 
