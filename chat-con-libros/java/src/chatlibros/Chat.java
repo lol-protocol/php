@@ -70,6 +70,7 @@ public final class Chat {
 
         // Se leen los bytes tal cual (Latin-1 no pierde ninguno) y aUtf8 decide: una terminal vieja puede escribir en Windows-1252.
         BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.ISO_8859_1));
+        String anterior = ""; // la última pregunta con tema, para «¿Y la hermana?» (ver Dialogo.php)
         while (true) {
             System.out.print("\n> ");
             String linea = entrada.readLine();
@@ -81,7 +82,10 @@ public final class Chat {
             if (List.of("salir", "exit", "chao").contains(pregunta.toLowerCase(Locale.ROOT))) {
                 break;
             }
-            System.out.println(conversador.responder(pregunta));
+            System.out.println(conversador.responder(pregunta, anterior));
+            if (conversador.cantidadDeTerminos(pregunta) > 0 && conversador.intencion(pregunta) == null) {
+                anterior = pregunta;
+            }
         }
     }
 }

@@ -13,9 +13,11 @@ declare(strict_types=1);
  *                                  salen de cada libro y las dos citas de cada pregunta de pruebas/datos/evaluacion-idiomas.tsv
  *   pruebas/datos/vectores-libros.tsv    de cada cuento de datos/estaticos/ejemplos/: su idioma, título, autor y pasajes; y para cada pregunta de
  *                                  pruebas/datos/evaluacion-idiomas.tsv, el pasaje que queda primero y su puntaje
+ *   pruebas/datos/vectores-seguimiento.tsv  para cada pareja de pruebas/datos/seguimientos.tsv («¿Qué decía la carta?», «¿Y la hermana?»), si
+ *                                  la segunda sigue a la primera y qué pasajes responden a las dos juntas
  *
  *   php bin/vectores.php > pruebas/datos/vectores.tsv     # solo el primero, por la salida estándar
- *   php bin/vectores.php --escribir                 # regenera los cinco
+ *   php bin/vectores.php --escribir                 # regenera los seis
  *   php bin/vectores.php --comprobar                # sale con 1 si alguno no coincide
  */
 

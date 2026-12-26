@@ -249,3 +249,9 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 - 🐞 `src/Libros/Biblioteca.php` · un libro sin texto de una carpeta se saltaba sin avisar; y con `php bin/chat.php .` la colección se llamaba «.».
 - 🧩 `src/Texto/PalabrasDeIdioma.php` (fuera de `Idioma`).
 - ✅ `pruebas/secciones/28-separadores-y-colecciones.php` y `PruebasModulos.java`.
+
+## Preguntas de seguimiento sin IA
+- ✅ `Seguimiento` (PHP y Java) · «¿Y la hermana?» o «¿Por qué?» se buscan junto con la pregunta anterior, también sin IA: terminal, página web y Java. Solo se citan pasajes que hablen de lo nuevo; si no hay, se busca la pregunta sola.
+- ✅ `datos/estaticos/idiomas/*.tsv` · `intencion.seguimiento.inicio`: con qué empieza una pregunta así en cada idioma.
+- ✅ `Dialogo` · la pregunta anterior es la última con tema: un saludo, «¿quién lo escribió?» o «¿por qué?» no cuentan, tampoco con IA.
+- ✅ `pruebas/datos/seguimientos.tsv` y `vectores-seguimiento.tsv` · 19 parejas en los 9 idiomas, iguales en PHP y Java; pruebas en `pruebas/secciones/29-preguntas-de-seguimiento.php`.

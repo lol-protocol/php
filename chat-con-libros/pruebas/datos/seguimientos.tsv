@@ -1,0 +1,21 @@
+# libro	pregunta anterior	pregunta
+# Preguntas cortas hechas después de otra. bin/vectores.php saca de aquí pruebas/datos/vectores-seguimiento.tsv, que leen PHP y Java.
+datos/estaticos/ejemplos/muestra.txt	¿Qué decía la carta?	¿Y la hermana?
+datos/estaticos/ejemplos/muestra.txt	¿Por qué se detenía el reloj?	¿Y los niños?
+datos/estaticos/ejemplos/muestra.txt	¿Qué decía la carta?	¿Por qué?
+datos/estaticos/ejemplos/muestra.txt	¿Qué decía la carta?	Hola, ¿y la llave?
+datos/estaticos/ejemplos/muestra.txt	¿Qué decía la carta?	¿Y los dragones?
+datos/estaticos/ejemplos/muestra.txt	¿Qué decía la carta?	¿Quién es Lucía?
+datos/estaticos/ejemplos/muestra.txt	¿Qué decía la carta?	¿Y qué pasó en el café del muelle con Lucía?
+datos/estaticos/ejemplos/muestra.txt	¿Qué decía la carta?	And the key?
+datos/estaticos/ejemplos/muestra-en.txt	What did the letter say?	And the sister?
+datos/estaticos/ejemplos/muestra-en.txt	What did the letter say?	Why?
+datos/estaticos/ejemplos/muestra-fr.txt	Que disait la lettre ?	Et la sœur ?
+datos/estaticos/ejemplos/muestra-pt.txt	O que dizia a carta?	E a irmã?
+datos/estaticos/ejemplos/muestra-it.txt	Che cosa diceva la lettera?	E la sorella?
+datos/estaticos/ejemplos/muestra-de.txt	Was stand im Brief?	Und die Schwester?
+datos/estaticos/ejemplos/muestra-ru.txt	Что было в письме?	А сестра?
+datos/estaticos/ejemplos/muestra-zh.txt	信上写了什么？	那妹妹呢？
+datos/estaticos/ejemplos/muestra-zh.txt	信上写了什么？	那么钥匙呢？
+datos/estaticos/ejemplos/muestra-ja.txt	手紙には何と書いてあった？	じゃあ、妹は？
+datos/estaticos/ejemplos/muestra-ja.txt	手紙には何と書いてあった？	それで鍵は？

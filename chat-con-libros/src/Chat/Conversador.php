@@ -235,7 +235,7 @@ final class Conversador
         return $this->terminos->ideas($pregunta);
     }
 
-    /** Cuántos términos de búsqueda tiene una pregunta (una muy corta se completa con la anterior: ver Dialogo). */
+    /** Cuántos términos de búsqueda tiene una pregunta (ver también Seguimiento::esCorta). */
     public function cantidadDeTerminos(string $pregunta): int
     {
         return $this->terminos->cuantos($pregunta);
@@ -254,16 +254,26 @@ final class Conversador
         return $this->idiomaDeLaPregunta($pregunta)->mensaje('error.ia-fallo', ['motivo' => $motivo]);
     }
 
-    /** Lo que dice el libro sobre una pregunta, sin mirar si es un saludo u otra de las que se contestan con reglas. */
-    public function citar(string $pregunta): string
+    /**
+     * Lo que dice el libro sobre una pregunta, sin mirar si es un saludo u otra de las que se contestan con reglas.
+     *
+     * @param string $anterior la pregunta de antes, o vacío: si esta la sigue («¿Y la hermana?»), se buscan juntas (ver Seguimiento)
+     */
+    public function citar(string $pregunta, string $anterior = ''): string
     {
-        $pasajes = $this->pasajesPara($pregunta);
+        $pasajes = $anterior === '' ? [] : (new Seguimiento($this))->pasajes($pregunta, $anterior);
+        $terminos = $this->terminosParaBuscar($pregunta);
+        if ($pasajes === []) {
+            $pasajes = $this->pasajesPara($pregunta);
+        } elseif ($terminos === []) {
+            $terminos = $this->terminosParaBuscar($anterior); // «¿Por qué?» no trae con qué elegir la oración
+        }
         if ($pasajes === []) {
             return $this->noEncuentro($pregunta);
         }
         if ($this->parafrasea !== null) {
             $iq = $this->idiomaDeLaPregunta($pregunta);
-            $r = $this->parafrasea->responder($this->terminosParaBuscar($pregunta), $pregunta, $pasajes[0]['capitulo'], $pasajes[0]['texto'], $this->estilo, $iq);
+            $r = $this->parafrasea->responder($terminos, $pregunta, $pasajes[0]['capitulo'], $pasajes[0]['texto'], $this->estilo, $iq);
             $lineas = [$r['texto']];
             if (isset($pasajes[1])) {
                 $lineas[] = $iq->mensaje('tambien') . ' ' . $this->cita($pasajes[1]);

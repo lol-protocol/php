@@ -10,6 +10,7 @@
 #   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
 #   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#                   seguimiento: con qué empieza una pregunta que sigue a la anterior («¿Y la hermana?»)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
 #   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
 codigo	en
@@ -31,6 +32,7 @@ intencion.titulo.contiene	what is the book called|what is it called|title of the
 intencion.resumen.inicio	what is it about|what is this book about|what is the book about|summary|summarize|give me a summary|a summary
 intencion.resumen.contiene	what is the book about|what is this book about
 intencion.resumen.libro	book|novel|story|tale|work|text|plot|please|short|brief|quick|whole|entire|general|exactly|thanks
+intencion.seguimiento.inicio	and|then|but
 mensaje.vacia	Write a question about the book.
 mensaje.saludo	Hello. I am the assistant for “{titulo}”, by {autor}. Ask me something about the book: I answer by quoting its passages.
 mensaje.ayuda	I answer by quoting passages from the book. Ask about a topic, a character or an object (for example, “what happens with the clock?”), or ask for “a summary”, “who wrote it” or “what is it called”. If the book does not talk about something, I will tell you.

@@ -193,6 +193,11 @@ classDiagram
         +responder(pregunta) string
         +noEncuentro() string
     }
+    class Seguimiento {
+        +esCorta(pregunta) bool
+        +sigue(pregunta) bool
+        +pasajes(pregunta, anterior) list
+    }
     class Dialogo {
         +MAX_PASAJES_IA = 4
         +MAX_HISTORIAL = 3
@@ -233,6 +238,7 @@ classDiagram
     Modernizador ..> Enclitico : díjole → le dijo
     Modernizador ..> RayasDeDialogo : rayas a comillas
     GeneradorClaude ..> Instrucciones : lo que se le dice al modelo
+    Conversador ..> Seguimiento : «¿Y la hermana?»
     Conversador --> RespuestasDeReglas : saludo, autor, resumen
     Conversador ..> PreparadorDeTerminos : términos y temas
     PreparadorDeTerminos ..> CacheDeTerminos : opcional
