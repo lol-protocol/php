@@ -1,5 +1,5 @@
 {
-  "version": "1.4.7",
+  "version": "1.4.8",
   "signo_occidental": {
     "tropical": [
       ["01-01","capricornio"],
@@ -6845,6 +6845,17 @@
     ["",null,null],
     ["  ",null,null],
     ["Jeliell",null,null]
+  ],
+  "funciones_con_fecha": [
+    "signo_occidental",
+    "cuspide",
+    "animal_chino_de_fecha",
+    "angel_de_fecha",
+    "demonio_de_fecha",
+    "arbol_celta",
+    "arbol_de_fecha",
+    "camino_de_vida",
+    "anio_personal"
   ],
   "errores": [
     {"funcion":"signo_occidental","args":["1990-04-03","marciano"]},
