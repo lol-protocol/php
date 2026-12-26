@@ -50,6 +50,9 @@ final class Sensibles
             'muculmano', 'judeu', 'ateu', 'testemunha de jeova',
             'cattolic*', 'ebreo', 'ebrea', 'buddista', 'testimone di geova',
             'katholisch*', 'evangelisch*', 'muslim*', 'judisch*', 'buddhist*', 'atheist*', 'zeuge jehovas', 'pfarrer',
+            // No se usa la raíz «cristian*»: Cristian es un nombre muy común y marcaría falsas alarmas.
+            'cristiano', 'cristiana', 'cristianos', 'cristianas', 'cristao', 'cristaos', 'chretien*', 'christlich*',
+            'hindu', 'hinduista', 'sikh',
         ],
         'política o sindical' => [
             'militante', 'sindicato', 'sindical', 'partido comunista', 'partido socialista',
