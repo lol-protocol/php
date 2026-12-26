@@ -22,12 +22,12 @@ trait Partes
         $ruta = $params['ruta'] ?? [];
         if (count($ruta) !== 2 || !in_array($ruta[0], $this->tipos(), true)
             || preg_match('/^([1-9]\d{0,5})\.xml$/', $ruta[1], $m) !== 1) {
-            return $this->handleNotFound();
+            return $this->noEncontrado();
         }
 
         $entradas = $repo->entradas($ruta[0], (int)$m[1]);
         if ($entradas === []) {
-            return $this->handleNotFound();
+            return $this->noEncontrado();
         }
 
         $base = $this->base();

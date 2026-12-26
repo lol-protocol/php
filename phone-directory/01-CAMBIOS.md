@@ -275,3 +275,8 @@ Los cinco que estaban anotados en `02-PENDIENTES.md`, arreglados igual en PHP, P
 - ✅ C4 · «n.º», «núm.» y «de la» no cuentan al comparar direcciones.
 - 🗄️ Una base anterior rehace sus claves sola la próxima vez que corre `createTable()`.
 - 🧪 phpunit 926 → 948 OK con SQLite.
+
+## 🛡️ Una guarda contra fugas de privacidad por cualquier vía (ronda 30)
+- 🔍 Busqué errores con pruebas de azar y no encontré ninguno: el parser con 4.500 textos y 1.500 bytes inválidos, el CLI con 72 combinaciones de argumentos (ningún aviso, traza ni código raro), 19 entradas patológicas de hasta 60 000 bytes (ninguna tarda más de un segundo: no hay retroceso catastrófico en las expresiones regulares), la paridad de PHP con Python y Java en 3.000 casos nuevos (0 diferencias) y la privacidad con 14 semillas.
+- 🧪 `PrivacyInvariantTest` (3 pruebas con semilla fija) deja esa última comprobación como guarda: con datos al azar, nada de lo que un visitante lee, por `getAll()`, cada buscador, `findById()` o teléfono, sale como una entrada que pueda ser de una persona viva, y `count()` coincide con `getAll()`. Si el lector fuera el propietario, la prueba falla (comprobado a mano).
+- 🧽 Sin cambios en `src/`. phpunit 948 → 952 OK (3 pruebas nuevas y una más de `FileSizeLimitTest` por el archivo nuevo), PHPStan nivel 9 limpio.

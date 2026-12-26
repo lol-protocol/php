@@ -21,7 +21,7 @@ trait Composicion
      */
     private function candidatas(int $id): array
     {
-        $buscada = trim($this->getString('persona') ?? '');
+        $buscada = trim($this->textoGet('persona') ?? '');
         $filas = (new PersonaRepository($this->db(), $this->privacidad()))->paraAgregar($id, $buscada, self::CANDIDATAS + 1);
 
         return ['buscada' => $buscada, 'candidatas' => array_slice($filas, 0, self::CANDIDATAS), 'hayMas' => count($filas) > self::CANDIDATAS];
@@ -30,9 +30,9 @@ trait Composicion
     /** The form posts `cambio` = "agregar" or "quitar" and the ticked `personas[]`. */
     private function guardarPersonas(int $id): string
     {
-        $cambio = $this->postString('cambio');
+        $cambio = $this->textoPost('cambio');
         if (!in_array($cambio, ['agregar', 'quitar'], true)) {
-            return $this->handleBadRequest('Valor inválido');
+            return $this->peticionIncorrecta('Valor inválido');
         }
 
         $marcadas = $this->postIds('personas');
@@ -40,7 +40,7 @@ trait Composicion
         // The tree's id and how many: never who.
         log_info('coleccion_personas changed', ['coleccion_id' => $id, 'cambio' => $cambio, 'personas' => $cuantas]);
 
-        return $this->redirectConAviso(match (true) {
+        return $this->redirigirConAviso(match (true) {
             $marcadas === [] => 'No marcaste a nadie.',
             $cambio === 'agregar' => "Personas agregadas: {$cuantas}.",
             default => "Personas quitadas: {$cuantas}.",

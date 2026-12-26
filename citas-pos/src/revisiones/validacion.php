@@ -33,7 +33,7 @@ function elementosRevisables(): array
         }
     }
     $frasesDePrueba = [];
-    foreach (leerJson(DATOS_ESTATICOS . '/ejemplos.json')['ejemplos'] as $ejemplo) {
+    foreach (leerEjemplos()['ejemplos'] as $ejemplo) {
         foreach ($ejemplo['frases'] as $frase) {
             $frasesDePrueba[(string) $frase['id']] = true;
         }

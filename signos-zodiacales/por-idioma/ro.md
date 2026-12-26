@@ -426,7 +426,7 @@ Un calendar cu 13 luni de 28 de zile, câte un copac pentru fiecare (23 decembri
 | 12 | Stuf | *Phragmites australis* | Ngetal | 28/10 – 24/11 | Adevăr, ordine, voință |
 | 13 | Soc | *Sambucus nigra* | Ruis | 25/11 – 22/12 | Transformare, împlinire, renaștere |
 
-23 decembrie rămâne în afara celor 13 luni: este «ziua anului», fără copac.
+23 decembrie rămâne în afara celor 13 luni: este „ziua anului”, fără copac.
 
 ## Horoscopul copacilor
 
@@ -494,7 +494,7 @@ Un horoscop popular cu 21 de copaci, prezentat ca druidic sau galic, dar de crea
 
 ## Numerologie: calea vieții
 
-Se adună toate cifrele datei de naștere, din nou și din nou, până rămâne una singură; 11, 22 și 33 («numere maestre») nu se mai reduc. I se atribuie lui Pitagora, dar numerologia de azi este din secolul XX și nu are bază științifică. Doar referință culturală.
+Se adună toate cifrele datei de naștere, din nou și din nou, până rămâne una singură; 11, 22 și 33 („numere maestre”) nu se mai reduc. I se atribuie lui Pitagora, dar numerologia de azi este din secolul XX și nu are bază științifică. Doar referință culturală.
 
 | Număr | Trăsături |
 | --- | --- |

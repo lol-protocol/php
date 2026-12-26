@@ -40,6 +40,21 @@ def cargar_datos():
         return json.load(f)
 
 
+def cargar_anio_nuevo():
+    """anio-nuevo-lunar.json tal cual está en el disco, sin convertir las fechas."""
+    return json.loads(zodiaco.ANIO_NUEVO.read_text(encoding="utf-8"))
+
+
+def signo_con_id(ident, datos=None):
+    """El signo `ident` de `datos`, o de signos.json si no se pasan."""
+    return next(s for s in (datos or cargar_datos())["signos"] if s["id"] == ident)
+
+
+def signos_de(tipo, datos=None):
+    """Los signos de un tipo («occidental» o «chino»), en su orden."""
+    return [s for s in (datos or cargar_datos())["signos"] if s["tipo"] == tipo]
+
+
 @functools.lru_cache(maxsize=1)
 def esperados():
     """{ruta: texto} de lo generado, calculado una sola vez para todas las pruebas: no lo modifiques."""
@@ -56,6 +71,11 @@ textos_de = generar.textos_de  # la lista de textos traducidos vive en el genera
 
 def dias_del_anio_bisiesto():
     return _dias_del_anio(2024)
+
+
+def dias_en_anio_normal_y_bisiesto():
+    """Los 365 días de 2025, cada uno con el mismo día de 2024: [(normal, bisiesto), ...]."""
+    return [(dia, dia.replace(year=2024)) for dia in _dias_del_anio(2025)]
 
 
 # SHA-256 de "aries:fondo:0", ":1" y ":2", primeros 8 bytes / 2**64 (calculado aparte con sha256sum).

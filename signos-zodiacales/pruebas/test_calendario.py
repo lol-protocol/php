@@ -5,8 +5,7 @@ from .apoyo import *  # noqa: F401,F403
 class PruebasDeAnioNuevo(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with zodiaco.ANIO_NUEVO.open(encoding="utf-8") as f:
-            cls.crudas = json.load(f)["fechas"]
+        cls.crudas = cargar_anio_nuevo()["fechas"]
 
     def test_la_tabla_pasa_la_validacion_y_cubre_1900_a_2099(self):
         self.assertEqual(generar.validar_anio_nuevo(self.crudas), [])
@@ -134,9 +133,8 @@ class PruebasDeNombresDelCiclo(unittest.TestCase):
 class PruebasDeCompatibilidad(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        datos = cargar_datos()
-        cls.occidentales = [s["id"] for s in datos["signos"] if s["tipo"] == "occidental"]
-        cls.chinos = [s["id"] for s in datos["signos"] if s["tipo"] == "chino"]
+        cls.occidentales = [s["id"] for s in signos_de("occidental")]
+        cls.chinos = [s["id"] for s in signos_de("chino")]
 
     def test_es_simetrica(self):
         for grupo in (self.occidentales, self.chinos):
@@ -191,16 +189,12 @@ class PruebasDeDecanatos(unittest.TestCase):
         self.assertEqual(zodiaco.decanato(datetime.date(2026, 1, 19))["numero"], 3)
 
     def test_cada_dia_del_anio_tiene_un_decanato_del_1_al_3(self):
-        dia = datetime.date(2024, 1, 1)
-        while dia.year == 2024:
+        for dia in dias_del_anio_bisiesto():
             for sistema in zodiaco.SISTEMAS:
                 self.assertIn(zodiaco.decanato(dia, sistema)["numero"], (1, 2, 3), (dia, sistema))
-            dia += datetime.timedelta(days=1)
 
     def test_los_tramos_cubren_el_signo_sin_huecos(self):
-        for s in cargar_datos()["signos"]:
-            if s["tipo"] != "occidental":
-                continue
+        for s in signos_de("occidental"):
             tramos = zodiaco.tramos_de_decanatos(s)
             self.assertEqual(tramos[0][0], s["tropical"]["desde"], s["id"])
             self.assertEqual(tramos[-1][1], s["tropical"]["hasta"], s["id"])

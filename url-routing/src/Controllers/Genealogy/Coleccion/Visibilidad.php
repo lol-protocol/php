@@ -61,15 +61,15 @@ trait Visibilidad
 
     private function guardarVisibilidad(int $id): string
     {
-        $valor = $this->postString('publica');
+        $valor = $this->textoPost('publica');
         if (!in_array($valor, ['si', 'no'], true)) {
-            return $this->handleBadRequest('Valor inválido');
+            return $this->peticionIncorrecta('Valor inválido');
         }
 
         $this->repo()->fijarPublica($id, $valor === 'si');
         // The id and the new value only: never the tree's name.
         log_info('colecciones.publica changed', ['coleccion_id' => $id, 'publica' => $valor]);
 
-        return $this->redirectConAviso($valor === 'si' ? 'La colección ya es pública.' : 'La colección ya es privada.', accion('coleccion', $id, 2));
+        return $this->redirigirConAviso($valor === 'si' ? 'La colección ya es pública.' : 'La colección ya es privada.', accion('coleccion', $id, 2));
     }
 }

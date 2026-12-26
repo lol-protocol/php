@@ -426,7 +426,7 @@ Kalendář o 13 měsících po 28 dnech, každý patří jednomu stromu (23. pro
 | 12 | Rákos | *Phragmites australis* | Ngetal | 28/10 – 24/11 | Pravda, pořádek, vůle |
 | 13 | Bez | *Sambucus nigra* | Ruis | 25/11 – 22/12 | Proměna, završení, znovuzrození |
 
-23. prosinec leží mimo 13 měsíců: je to «den roku», bez stromu.
+23. prosinec leží mimo 13 měsíců: je to „den roku“, bez stromu.
 
 ## Horoskop stromů
 
@@ -494,7 +494,7 @@ Ve védské astrologii má každý z 27 měsíčních domů (nakšater) svůj st
 
 ## Numerologie: životní cesta
 
-Sčítají se všechny číslice data narození, znovu a znovu, dokud nezbyde jediná; 11, 22 a 33 («mistrovská čísla») se dále nezkracují. Připisuje se Pythagorovi, ale dnešní numerologie pochází z 20. století a nemá vědecký základ. Pouze kulturní odkaz.
+Sčítají se všechny číslice data narození, znovu a znovu, dokud nezbyde jediná; 11, 22 a 33 („mistrovská čísla“) se dále nezkracují. Připisuje se Pythagorovi, ale dnešní numerologie pochází z 20. století a nemá vědecký základ. Pouze kulturní odkaz.
 
 | Číslo | Rysy |
 | --- | --- |

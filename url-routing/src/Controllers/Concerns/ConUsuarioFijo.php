@@ -34,7 +34,7 @@ trait ConUsuarioFijo
     {
         $usuario = $this->usuario();
         if ($usuario === null) {
-            return $this->handleNotFound($this->sinUsuario());
+            return $this->noEncontrado($this->sinUsuario());
         }
 
         return view($view, ['usuario' => $usuario]);

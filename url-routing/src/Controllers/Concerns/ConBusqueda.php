@@ -57,22 +57,22 @@ trait ConBusqueda
         }
         $t = self::entero($_GET['t'], 2);
         if ($t === null) {
-            return $this->handleBadRequest('Tipo de listado inválido');
+            return $this->peticionIncorrecta('Tipo de listado inválido');
         }
 
-        $q = $this->getString('q');
+        $q = $this->textoGet('q');
         $p = max(1, self::entero($_GET['p'] ?? null, 6) ?? 1);
         if ($q === null) {
-            return $this->handleBadRequest('Texto inválido');
+            return $this->peticionIncorrecta('Texto inválido');
         }
 
-        return $this->redirect(busqueda($t, $q, $p), 301);
+        return $this->redirigir(busqueda($t, $q, $p), 301);
     }
 
     /** A 301 to the canonical spelling of this search, when the request used another one. */
     protected function busquedaNoCanonica(int $digitos, string $texto, int $pagina): ?string
     {
         $canonica = busqueda($digitos, $texto, $pagina);
-        return $canonica === $this->rutaPedida() ? null : $this->redirect($canonica, 301);
+        return $canonica === $this->rutaPedida() ? null : $this->redirigir($canonica, 301);
     }
 }

@@ -102,6 +102,10 @@ classDiagram
         +leer(html) list
         +esCapitulo(texto) bool
     }
+    class PalabrasDeIdioma {
+        +formas(texto) list
+        +raiz(palabra) string
+    }
     class RespuestasDeReglas {
         +intencion(pregunta, idioma) string?
         +responder(idioma, clave) string
@@ -189,6 +193,11 @@ classDiagram
         +responder(pregunta) string
         +noEncuentro() string
     }
+    class Seguimiento {
+        +esCorta(pregunta) bool
+        +sigue(pregunta) bool
+        +pasajes(pregunta, anterior) list
+    }
     class Dialogo {
         +MAX_PASAJES_IA = 4
         +MAX_HISTORIAL = 3
@@ -215,6 +224,7 @@ classDiagram
     Reordenador --> Indice : cobertura y proximidad
     Epub ..> XhtmlAPasajes : lee cada capítulo
     XhtmlAPasajes ..> BloquesDeXhtml : encabezados y párrafos
+    Idioma --> PalabrasDeIdioma : palabras y raíces
     Gutenberg ..> CapitulosDeGutenberg : parte el cuerpo
     CacheDeTerminos --> CarpetaDeCopias : guarda con cuidado
     Api ..> ListaDeLibros : la lista de la página
@@ -228,6 +238,7 @@ classDiagram
     Modernizador ..> Enclitico : díjole → le dijo
     Modernizador ..> RayasDeDialogo : rayas a comillas
     GeneradorClaude ..> Instrucciones : lo que se le dice al modelo
+    Conversador ..> Seguimiento : «¿Y la hermana?»
     Conversador --> RespuestasDeReglas : saludo, autor, resumen
     Conversador ..> PreparadorDeTerminos : términos y temas
     PreparadorDeTerminos ..> CacheDeTerminos : opcional

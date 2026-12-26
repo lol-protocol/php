@@ -45,7 +45,7 @@ final class Dialogo
             return self::respuesta($regla, 'reglas');
         }
         if ($this->generador === null) {
-            return self::respuesta($this->conversador->responder($pregunta), 'busqueda');
+            return self::respuesta($this->conversador->citar($pregunta, $this->anterior($historial)), 'busqueda');
         }
 
         $historial = array_slice($historial, -self::MAX_HISTORIAL);
@@ -85,16 +85,25 @@ final class Dialogo
     }
 
     /**
-     * Qué buscar en el libro: una pregunta corta («¿y la hermana?») se completa con la anterior,
+     * Qué buscar en el libro para el modelo, que ve los dos turnos: una pregunta corta («¿y la hermana?») se completa con la anterior,
      * porque sola no alcanza para encontrar nada.
      *
      * @param list<Turno> $historial
      */
     private function consulta(string $pregunta, array $historial): string
     {
-        if ($historial !== [] && $this->conversador->cantidadDeTerminos($pregunta) < 3) {
-            return $historial[array_key_last($historial)]['pregunta'] . ' ' . $pregunta;
+        $anterior = $this->anterior($historial);
+        return $anterior !== '' && (new Seguimiento($this->conversador))->esCorta($pregunta) ? Seguimiento::juntas($anterior, $pregunta) : $pregunta;
+    }
+
+    /** @param list<Turno> $historial; da la última pregunta con tema (no lo tienen «hola», «¿quién lo escribió?» ni «¿por qué?»), o vacío */
+    private function anterior(array $historial): string
+    {
+        foreach (array_reverse($historial) as $turno) {
+            if ($this->conversador->cantidadDeTerminos($turno['pregunta']) > 0 && $this->conversador->intencion($turno['pregunta']) === null) {
+                return $turno['pregunta'];
+            }
         }
-        return $pregunta;
+        return '';
     }
 }

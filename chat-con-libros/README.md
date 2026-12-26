@@ -194,7 +194,9 @@ php bin/chat.php --ayuda               # todas las opciones
 ```
 
 Escribe una pregunta y Enter; `salir` termina. En la terminal, una pregunta corta como «¿y la
-hermana?» se completa con la anterior (solo con IA).
+hermana?» o «¿por qué?» se busca junto con la anterior, con IA o sin ella y también en la página web y
+en Java. Sin IA solo se citan pasajes que hablen de lo nuevo («¿y los dragones?» no repite la respuesta
+anterior), y una pregunta que se entiende sola, como «¿quién es Lucía?», no se mezcla.
 
 En Java 16 o superior (solo la versión sin IA, y solo un `.txt` a la vez: ni EPUB, ni Word, ni carpetas):
 
@@ -468,6 +470,8 @@ regéneralos con `php bin/vectores.php --escribir`):
 - `pruebas/datos/vectores-largo.tsv`: la búsqueda de libro largo, forzada sobre los cuentos de muestra (un párrafo por
   capítulo, para que haya ventanas): cómo se parten las oraciones de `pruebas/datos/frases-oraciones.txt`, cuántas
   unidades salen de cada libro y, de cada pregunta de `evaluacion-idiomas.tsv`, sus dos citas (capítulo, puntaje y huella del texto).
+- `pruebas/datos/vectores-seguimiento.tsv`: de cada pareja de `pruebas/datos/seguimientos.tsv` (19, en los 9 idiomas), si la
+  segunda pregunta sigue a la primera y qué pasajes responden a las dos juntas.
 
 El port de Java lee los mismos archivos y debe dar lo mismo:
 

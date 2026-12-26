@@ -21,12 +21,12 @@ trait Textos
     private function guardarTextos(array $coleccion): string
     {
         $antes = self::textos((string)$coleccion['nombre'], (string)$coleccion['descripcion']);
-        $valores = self::textos($this->postString('nombre'), $this->postString('descripcion'));
+        $valores = self::textos($this->textoPost('nombre'), $this->textoPost('descripcion'));
         $cambios = array_diff_assoc($valores, $antes);
         $errores = array_intersect_key(self::erroresDeTextos($valores), $cambios);
         $marcas = $errores === [] ? array_filter(array_map(FiltroPedidos::marcas(...), $cambios)) : [];
         // The checkbox carries the name it was shown for: it does not confirm another one.
-        $porConfirmar = isset($marcas['nombre']) && $this->postString('nombre_leido') !== $valores['nombre'];
+        $porConfirmar = isset($marcas['nombre']) && $this->textoPost('nombre_leido') !== $valores['nombre'];
         if ($porConfirmar) {
             $errores['nombre'] = "El filtro marcó este nombre ({$marcas['nombre']}). Un visitante lo leería en cuanto la colección sea pública.";
         }
@@ -36,7 +36,7 @@ trait Textos
             return $this->paginaDeEdicion($coleccion, $valores, $errores, $porConfirmar);
         }
 
-        return $this->redirectConAviso($this->aplicarTextos((int)$coleccion['id'], $valores, $cambios, $marcas), accion('coleccion', $coleccion['id'], 2));
+        return $this->redirigirConAviso($this->aplicarTextos((int)$coleccion['id'], $valores, $cambios, $marcas), accion('coleccion', $coleccion['id'], 2));
     }
 
     /**

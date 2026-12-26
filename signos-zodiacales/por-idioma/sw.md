@@ -250,7 +250,7 @@ Huhusishwa na ukarimu na kufurahia maisha: mapokeo humwelezea kuwa mkweli, mchan
 
 ## Malaika 72
 
-Kutoka Shem ha-Mephorash, "jina la herufi 72" ambalo Kabbala huliandaa kutoka Kutoka 14:19-21. Kila malaika hutawala kipindi cha takriban siku 5 za zodiaki. Rejeleo la kitamaduni tu.
+Kutoka Shem ha-Mephorash, “jina la herufi 72” ambalo Kabbala huliandaa kutoka Kutoka 14:19-21. Kila malaika hutawala kipindi cha takriban siku 5 za zodiaki. Rejeleo la kitamaduni tu.
 
 | # | Jina | Daraja | Tarehe | Sifa |
 | --- | --- | --- | --- | --- |
@@ -426,7 +426,7 @@ Kalenda ya miezi 13 yenye siku 28 kila moja, kila mwezi na mti wake (tarehe 23 D
 | 12 | Mwanzi | *Phragmites australis* | Ngetal | 28/10 – 24/11 | Ukweli, utaratibu, nia |
 | 13 | Elder | *Sambucus nigra* | Ruis | 25/11 – 22/12 | Mabadiliko, kilele, kuzaliwa upya |
 
-Tarehe 23 Desemba iko nje ya miezi 13: ni «siku ya mwaka», bila mti.
+Tarehe 23 Desemba iko nje ya miezi 13: ni “siku ya mwaka”, bila mti.
 
 ## Nyota ya miti
 
@@ -494,7 +494,7 @@ Katika nyota ya Kivedi, kila moja ya makazi 27 ya mwezi (nakshatra) ina mti wake
 
 ## Numerolojia: njia ya maisha
 
-Tarakimu zote za tarehe ya kuzaliwa hujumlishwa tena na tena hadi ibaki moja; 11, 22 na 33 («nambari kuu») hazipunguzwi zaidi. Inahusishwa na Pythagoras, lakini numerolojia ya leo ni ya karne ya 20 na haina msingi wa kisayansi. Rejeleo la kitamaduni tu.
+Tarakimu zote za tarehe ya kuzaliwa hujumlishwa tena na tena hadi ibaki moja; 11, 22 na 33 (“nambari kuu”) hazipunguzwi zaidi. Inahusishwa na Pythagoras, lakini numerolojia ya leo ni ya karne ya 20 na haina msingi wa kisayansi. Rejeleo la kitamaduni tu.
 
 | Nambari | Sifa |
 | --- | --- |

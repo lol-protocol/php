@@ -29,16 +29,16 @@ trait MarcaViva
             return $denegado;
         }
 
-        $id = $this->validateId($params['id'] ?? null);
+        $id = $this->validarId($params['id'] ?? null);
         if ($id === null) {
-            return $this->handleBadRequest('Identificador inválido');
+            return $this->peticionIncorrecta('Identificador inválido');
         }
 
         $repo = $this->repo();
         $persona = $repo->find((int)$id);
         if ($persona === null) {
             $destino = self::movida('persona', $repo->aliasDe(...), self::codigoDe('viva'))((int)$id);
-            return $destino === null ? $this->handleNotFound() : $this->redirect($destino, 301);
+            return $destino === null ? $this->noEncontrado() : $this->redirigir($destino, 301);
         }
 
         if ($this->esPost()) {
@@ -56,17 +56,17 @@ trait MarcaViva
     private function guardarMarcaViva(PersonaRepository $repo, int $id): string
     {
         if (!$this->validarTokenCsrf()) {
-            return $this->handleForbidden();
+            return $this->prohibido();
         }
 
-        $valor = $this->postString('viva');
+        $valor = $this->textoPost('viva');
         if (!array_key_exists($valor, self::MARCAS)) {
-            return $this->handleBadRequest('Valor inválido');
+            return $this->peticionIncorrecta('Valor inválido');
         }
 
         $repo->fijarViva($id, self::MARCAS[$valor]);
         // The id and the new value only: never a name.
         log_info('personas.viva changed', ['persona_id' => $id, 'viva' => $valor]);
-        return $this->redirectConAviso('Guardado.', accion('persona', $id, 5));
+        return $this->redirigirConAviso('Guardado.', accion('persona', $id, 5));
     }
 }

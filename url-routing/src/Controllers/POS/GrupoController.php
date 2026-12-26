@@ -23,19 +23,19 @@ class GrupoController extends BaseController
         /** @var array<string, string> $filtros */
         $filtros = $params['filtros'] ?? [];
 
-        $id = $this->validateId($params['id'] ?? null);
+        $id = $this->validarId($params['id'] ?? null);
         if ($id === null) {
-            return $this->handleBadRequest('Identificador inválido');
+            return $this->peticionIncorrecta('Identificador inválido');
         }
         $grupo = $repo->grupo((int)$id);
         if ($grupo === null) {
-            return $this->handleNotFound();
+            return $this->noEncontrado();
         }
         $aplicados = [];
         foreach ($filtros as $tipo => $filtro) {
             $fila = $tipo === 'atributo' ? $repo->atributo((int)$filtro) : $repo->etiqueta((int)$filtro);
             if ($fila === null) {
-                return $this->handleNotFound();
+                return $this->noEncontrado();
             }
             $aplicados[$tipo] = $fila;
         }
@@ -43,7 +43,7 @@ class GrupoController extends BaseController
         if ($filtros !== []) {
             $canonica = filtrado('grupo', $id, $filtros);
             if ($canonica !== $this->rutaPedida()) {
-                return $this->redirect($canonica, 301);
+                return $this->redirigir($canonica, 301);
             }
         }
 

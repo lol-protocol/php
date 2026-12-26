@@ -10,6 +10,7 @@
 #   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
 #   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#                   seguimiento: con qué empieza una pregunta que sigue a la anterior («¿Y la hermana?»)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
 #   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
 codigo	pt
@@ -30,6 +31,7 @@ intencion.titulo.contiene	como se chama|titulo do livro|nome do livro|qual e o t
 intencion.resumen.inicio	do que trata|sobre o que e|sobre o que fala|resumo|resuma|me de um resumo|faca um resumo|faz um resumo|um resumo
 intencion.resumen.contiene	do que trata o livro|sobre o que e o livro
 intencion.resumen.libro	livro|obra|romance|conto|historia|texto|enredo|favor|breve|curto|rapido|completo|inteiro|geral|exatamente|obrigado|obrigada
+intencion.seguimiento.inicio	e|entao|mas
 mensaje.vacia	Escreva uma pergunta sobre o livro.
 mensaje.saludo	Olá. Sou o assistente de «{titulo}», de {autor}. Pergunte-me algo sobre o livro: respondo citando as suas passagens.
 mensaje.ayuda	Respondo citando passagens do livro. Pergunte por um tema, um personagem ou um objeto (por exemplo, «o que acontece com o relógio?»), ou peça «um resumo», «quem o escreveu» ou «como se chama». Se o livro não fala de algo, eu digo.

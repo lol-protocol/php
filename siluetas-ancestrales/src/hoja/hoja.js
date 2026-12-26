@@ -3,7 +3,7 @@
 
 import { personaSegun, pideRopaNueva } from '../generador/persona-vestida.js';
 import { validarDetalle, validarNombres, validarSemilla } from '../generador/validacion.js';
-import { sugerencia } from '../nucleo/texto.js';
+import { sugerencia, mostrar } from '../nucleo/texto.js';
 import { AGRUPAR_ID, agruparFiguras, colocarGrupos } from './grupos.js';
 import { dibujarHoja } from './rejilla.js';
 
@@ -25,22 +25,22 @@ const columnasDe = (n) => Math.min(n, Math.ceil(Math.sqrt(n * 1.5)));
  * Devuelve { svg, personas: [{ indice, persona }], grupos: [{ titulo, indices }] (vacío sin `agrupar`), titulo, columnas, filas }.
  */
 export function generarHoja(opc = {}) {
-  const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, agrupar, detalle = 'minimo', compacto } = opc;
   validarNombres(opc, OPCIONES_HOJA);
+  const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, agrupar, detalle = 'minimo', compacto } = opc;
   validarDetalle(detalle);
   validarSemilla(semilla);
   if (typeof comun !== 'object' || comun === null || Array.isArray(comun)) throw new Error('comun debe ser un objeto con opciones de generarPersona.');
-  if (titulo !== undefined && typeof titulo !== 'string') throw new Error(`titulo debe ser un texto, no ${JSON.stringify(titulo)}.`);
-  if (typeof etiquetas !== 'boolean') throw new Error(`etiquetas debe ser true o false, no ${JSON.stringify(etiquetas)}.`);
-  if (agrupar !== undefined && !AGRUPAR_ID.includes(agrupar)) throw new Error(`agrupar no válido: ${JSON.stringify(agrupar)}${sugerencia(agrupar, AGRUPAR_ID)}. Valores posibles: ${AGRUPAR_ID.join(', ')}.`);
+  if (titulo !== undefined && typeof titulo !== 'string') throw new Error(`titulo debe ser un texto, no ${mostrar(titulo)}.`);
+  if (typeof etiquetas !== 'boolean') throw new Error(`etiquetas debe ser true o false, no ${mostrar(etiquetas)}.`);
+  if (agrupar !== undefined && !AGRUPAR_ID.includes(agrupar)) throw new Error(`agrupar no válido: ${mostrar(agrupar)}${sugerencia(agrupar, AGRUPAR_ID)}. Valores posibles: ${AGRUPAR_ID.join(', ')}.`);
   const lista = Array.isArray(personas) ? personas : null;
   const cantidad = lista ? lista.length : personas;
   if (!Number.isInteger(cantidad) || cantidad < PERSONAS_MIN || cantidad > PERSONAS_MAX) {
-    throw new Error(`personas no válidas: ${lista ? `una lista de ${cantidad}` : JSON.stringify(personas)}. Debe ser un entero o una lista de ${PERSONAS_MIN} a ${PERSONAS_MAX}.`);
+    throw new Error(`personas no válidas: ${lista ? `una lista de ${cantidad}` : mostrar(personas)}. Debe ser un entero o una lista de ${PERSONAS_MIN} a ${PERSONAS_MAX}.`);
   }
   if (lista) lista.forEach((o, i) => { if (typeof o !== 'object' || o === null || Array.isArray(o)) throw new Error(`personas[${i}] debe ser un objeto con opciones de generarPersona.`); });
   const cols = columnas ?? columnasDe(cantidad);
-  if (!Number.isInteger(cols) || cols < COLUMNAS_MIN || cols > COLUMNAS_MAX) throw new Error(`columnas no válidas: ${JSON.stringify(columnas)}. Debe ser un entero de ${COLUMNAS_MIN} a ${COLUMNAS_MAX}.`);
+  if (!Number.isInteger(cols) || cols < COLUMNAS_MIN || cols > COLUMNAS_MAX) throw new Error(`columnas no válidas: ${mostrar(columnas)}. Debe ser un entero de ${COLUMNAS_MIN} a ${COLUMNAS_MAX}.`);
 
   const figuras = Array.from({ length: cantidad }, (_, i) => {
     const opciones = { semilla: `${semilla}:${i + 1}`, ...comun, ...(lista ? lista[i] : {}) };

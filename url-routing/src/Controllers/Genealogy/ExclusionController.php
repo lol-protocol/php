@@ -33,26 +33,26 @@ class ExclusionController extends BaseController
 
     private function decidir(ExclusionRepository $repo): string
     {
-        $accion = $this->postString('accion');
-        $id = $this->postString('exclusion');
+        $accion = $this->textoPost('accion');
+        $id = $this->textoPost('exclusion');
         if (!in_array($accion, self::ACCIONES, true) || $id === '' || strlen($id) > ExclusionRepository::ID_MAX) {
-            return $this->handleBadRequest('Solicitud o acción inválidas');
+            return $this->peticionIncorrecta('Solicitud o acción inválidas');
         }
 
         $actor = AccessPolicy::esPropietario() ? 'propietario' : 'revisor';
         try {
             $cambio = match ($accion) {
-                'bloquear' => $repo->bloquear($id, $this->postString('prueba'), $actor),
-                'verificar' => $repo->verificar($id, $this->postString('prueba'), $actor),
-                'rechazar' => $repo->rechazar($id, $this->postString('razon'), $actor),
+                'bloquear' => $repo->bloquear($id, $this->textoPost('prueba'), $actor),
+                'verificar' => $repo->verificar($id, $this->textoPost('prueba'), $actor),
+                'rechazar' => $repo->rechazar($id, $this->textoPost('razon'), $actor),
                 default => $repo->revocar($id, $actor),
             };
         } catch (\InvalidArgumentException $e) {
             // The message names a field and why; it never holds what was typed.
-            return $this->handleBadRequest($e->getMessage());
+            return $this->peticionIncorrecta($e->getMessage());
         }
         if (!$cambio) {
-            return $this->handleNotFound('Esa solicitud no existe o ya no está en el estado que pide esa acción');
+            return $this->noEncontrado('Esa solicitud no existe o ya no está en el estado que pide esa acción');
         }
 
         // The action and who did it only: never the proof, the reason nor the person.
@@ -66,7 +66,7 @@ class ExclusionController extends BaseController
         // A rejected one leaves the queue: this notice is the last place that shows whom to answer.
         $contacto = $repo->contactoDe($id);
 
-        return $this->redirectConAviso($hecho . ($contacto === null ? '' : " Respóndele a {$contacto}."), '/x/');
+        return $this->redirigirConAviso($hecho . ($contacto === null ? '' : " Respóndele a {$contacto}."), '/x/');
     }
 
     /**

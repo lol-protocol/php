@@ -39,7 +39,7 @@ trait ConListado
     {
         $pedida = $this->busquedaPedida($params['ruta'] ?? []);
         if ($pedida === null) {
-            return $this->handleNotFound();
+            return $this->noEncontrado();
         }
         [$digitos, $query, $pagina] = $pedida;
         $redirigir = $this->busquedaNoCanonica($digitos, $query, $pagina);
@@ -49,12 +49,12 @@ trait ConListado
 
         $tipo = ServiceLocator::getInstance()->enrutador()->tipoPorLargo($digitos);
         if ($tipo === null || in_array($tipo, $noListables, true)) {
-            return $this->handleBadRequest('Tipo de listado inválido');
+            return $this->peticionIncorrecta('Tipo de listado inválido');
         }
 
         $resultados = $buscar($tipo, $query, self::POR_PAGINA + 1, ($pagina - 1) * self::POR_PAGINA);
         if ($resultados === null) {
-            return $this->handleNotFound('Este tipo no tiene listado');
+            return $this->noEncontrado('Este tipo no tiene listado');
         }
 
         // The same URL answers two ways, so the answer depends on a request header: a cache must know it.

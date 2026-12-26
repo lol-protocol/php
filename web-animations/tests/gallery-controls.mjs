@@ -75,6 +75,11 @@ for (const { id } of catalogo) {
     const funciona = marco ? await marco.evaluate(() => typeof AnimationToggle === 'function' && !!document.querySelector('.control-btn')).catch(() => false) : false;
     if (!funciona) informe.falla(`el código copiado de ${id} no muestra la animación`);
 }
+
+// Con «reducir movimiento», las tarjetas de la galería no se deslizan.
+await page.emulateMedia({ reducedMotion: 'reduce' });
+informe.igual('con «reducir movimiento» las tarjetas no se deslizan',
+    await page.$eval('.card', c => parseFloat(getComputedStyle(c).transitionDuration) < 0.001), true);
 await browser.close();
 
 informe.terminar('controles de la galería', 'filtros, categorías, búsqueda sin tildes, enlaces y código copiado');

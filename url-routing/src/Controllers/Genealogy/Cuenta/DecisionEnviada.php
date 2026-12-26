@@ -21,9 +21,9 @@ trait DecisionEnviada
      */
     private function decisionEnviada(string $campo, array $decisiones): ?array
     {
-        $numero = $this->postString($campo);
-        $decision = $this->postString('decision');
-        $nota = trim($this->postString('nota'));
+        $numero = $this->textoPost($campo);
+        $decision = $this->textoPost('decision');
+        $nota = trim($this->textoPost('nota'));
         if (!ctype_digit($numero) || !isset($decisiones[$decision]) || mb_strlen($nota) > 2000) {
             return null;
         }

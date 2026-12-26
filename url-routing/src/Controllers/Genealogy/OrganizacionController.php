@@ -21,7 +21,7 @@ class OrganizacionController extends BaseController
     public function show(array $params = []): string
     {
         $repo = $this->repo();
-        return $this->renderFound($params, $repo->find(...), 'genealogy/organizacion/show', 'organizacion');
+        return $this->mostrarSiExiste($params, $repo->find(...), 'genealogy/organizacion/show', 'organizacion');
     }
 
     /**
@@ -30,7 +30,7 @@ class OrganizacionController extends BaseController
     public function miembros(array $params = []): string
     {
         $repo = $this->repo();
-        return $this->renderFound($params, $repo->find(...), 'genealogy/organizacion/miembros', 'organizacion',
+        return $this->mostrarSiExiste($params, $repo->find(...), 'genealogy/organizacion/miembros', 'organizacion',
             fn(int $id) => ['miembros' => $repo->miembros($id)]);
     }
 
@@ -40,7 +40,7 @@ class OrganizacionController extends BaseController
     public function registros(array $params = []): string
     {
         $repo = $this->repo();
-        return $this->renderFound($params, $repo->find(...), 'genealogy/organizacion/registros', 'organizacion',
+        return $this->mostrarSiExiste($params, $repo->find(...), 'genealogy/organizacion/registros', 'organizacion',
             fn(int $id) => ['registros' => $repo->registros($id)]);
     }
 }

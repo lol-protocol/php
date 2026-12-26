@@ -12,12 +12,12 @@ final class TestableBaseController extends BaseController
 {
     public function callValidateId(mixed $id): string|null
     {
-        return $this->validateId($id);
+        return $this->validarId($id);
     }
 
     public function callHandleBadRequest(string $message = 'Bad Request'): string
     {
-        return $this->handleBadRequest($message);
+        return $this->peticionIncorrecta($message);
     }
 }
 

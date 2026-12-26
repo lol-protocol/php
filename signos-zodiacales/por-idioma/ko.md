@@ -422,7 +422,7 @@
 | 8 | 호랑가시나무 | *Ilex aquifolium* | Tinne | 08/07 – 04/08 | 균형, 용기, 정의 |
 | 9 | 개암나무 | *Corylus avellana* | Coll | 05/08 – 01/09 | 지혜, 영감, 학업 |
 | 10 | 포도나무 | *Vitis vinifera* | Muin | 02/09 – 29/09 | 기쁨, 풍요, 영감 |
-| 11 | 담쟁이덩굴 | *Hedera helix* | Gort | 30/09 – 27/10 | 충실, 끈기, 보호 |
+| 11 | 송악 | *Hedera helix* | Gort | 30/09 – 27/10 | 충실, 끈기, 보호 |
 | 12 | 갈대 | *Phragmites australis* | Ngetal | 28/10 – 24/11 | 진실, 질서, 의지 |
 | 13 | 딱총나무 | *Sambucus nigra* | Ruis | 25/11 – 22/12 | 변모, 완성, 부활 |
 

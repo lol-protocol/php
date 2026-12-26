@@ -101,6 +101,9 @@ final class PruebasTerminal {
                 conversacion.codigo() == 0 && conversacion.salida().contains("«Las horas de Tomás», Elena Varela")
                         && conversacion.salida().contains("Escribe tu pregunta") && conversacion.salida().contains("lo escribió Elena Varela")
                         && !conversacion.errores().contains("Exception"), conversacion.toString());
+        Salida seguida = correrChat("¿Qué decía la carta?\n¿Quién escribió el libro?\n¿Por qué?\nsalir\n");
+        comprobar("Chat completa «¿Por qué?» con la última pregunta sobre el contenido",
+                seguida.codigo() == 0 && !seguida.salida().contains("No encuentro eso"), seguida.toString());
         Salida sinEntrada = correrChat("");
         comprobar("Chat termina bien cuando se acaba la entrada (Ctrl-D)",
                 sinEntrada.codigo() == 0 && sinEntrada.salida().contains("Escribe tu pregunta"), sinEntrada.toString());

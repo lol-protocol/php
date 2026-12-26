@@ -42,10 +42,10 @@ class CheckoutController extends BaseController
         );
 
         if ($lineas === []) {
-            return $this->redirectConAviso('Tu carrito está vacío.', '/c/');
+            return $this->redirigirConAviso('Tu carrito está vacío.', '/c/');
         }
         if (count($totales) > 1) {
-            return $this->redirectConAviso('Tu carrito tiene productos en distintas monedas: paga cada moneda por separado.', '/c/');
+            return $this->redirigirConAviso('Tu carrito tiene productos en distintas monedas: paga cada moneda por separado.', '/c/');
         }
 
         return [$lineas, (string)array_key_first($totales), (int)reset($totales)];
@@ -65,7 +65,7 @@ class CheckoutController extends BaseController
         }
         $direccion = self::direccion();
         if ($direccion === null) {
-            return $this->redirectConAviso('Primero indica a dónde enviamos tu compra.', '/p/1/');
+            return $this->redirigirConAviso('Primero indica a dónde enviamos tu compra.', '/p/1/');
         }
 
         return [...$resumen, $direccion];
