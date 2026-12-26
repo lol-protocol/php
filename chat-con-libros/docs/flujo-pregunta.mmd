@@ -12,7 +12,7 @@ sequenceDiagram
     U->>D: responder(pregunta, historial)
     D->>V: intencion(pregunta)
 
-    alt vacía, saludo, ayuda, autor, título o resumen
+    alt vacía, saludo, gracias, despedida, ayuda, autor, título o resumen
         V-->>D: respuesta por reglas
         D-->>U: modo «reglas» (sin llamadas)
     else pregunta sobre el contenido, sin IA

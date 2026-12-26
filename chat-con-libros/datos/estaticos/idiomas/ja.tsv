@@ -8,8 +8,9 @@
 #                   raiz-minima letras o más; «ies>y» las cambia por otra cosa en vez de quitarlas
 #   vacias          palabras que no sirven para buscar; en cjk, caracteres sueltos que cortan el texto
 #   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
-#   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
+#   intencion.*     frases con las que se pregunta por el saludo, las gracias, la despedida, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#                   gracias y despedida: el mensaje entero tiene que serlo; cortesia: lo que puede acompañarlas («por todo», «ok»)
 #                   seguimiento: con qué empieza una pregunta que sigue a la anterior («¿Y la hermana?»)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
 #   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
@@ -24,6 +25,9 @@ etiqueta.idioma	言語
 etiqueta.capitulo	chapter
 capitulo-regex	^第[0-9０-９零〇一二三四五六七八九十百千]+[章節話回幕](?:(?![\x{4E00}-\x{9FFF}ぁ-ゟ])|.{0,12}$)
 intencion.saludo.inicio	こんにちは|こんばんは|おはよう|やあ|はじめまして|お元気ですか|元気ですか
+intencion.gracias.inicio	ありがとう|ありがとうございます|ありがとうございました|どうもありがとう|どうもありがとうございます|どうもありがとうございました|どうも|感謝します
+intencion.despedida.inicio	さようなら|さよなら|バイバイ|じゃあね|じゃあまた|またね|また明日|また今度|それではまた|ではまた|失礼します|おやすみ|おやすみなさい
+intencion.cortesia.inicio	はい|とても|本当に|助かりました|わかりました|分かりました|よくわかりました|いろいろ|色々|教えてくれて|答えてくれて|では|それでは|じゃあ
 intencion.ayuda.contiene	ヘルプ|使い方|何を聞け|何が聞け
 intencion.autor.contiene	誰が書|作者は誰|著者は誰|作者は|著者は|誰の作品
 intencion.titulo.contiene	タイトル|題名|本の名前|書名
@@ -33,6 +37,8 @@ intencion.resumen.libro	この本|本|物語|小説|作品|話|内容|全体|教
 intencion.seguimiento.inicio	じゃあ|では|それで|そして
 mensaje.vacia	この本についての質問を書いてください。
 mensaje.saludo	こんにちは。『{titulo}』（{autor}）のアシスタントです。本について質問してください。本文の一節を引用してお答えします。
+mensaje.gracias	どういたしまして。『{titulo}』についてほかに知りたいことがあれば、聞いてください。
+mensaje.despedida	さようなら。『{titulo}』の話をまたしたくなったら、いつでもどうぞ。
 mensaje.ayuda	本文の一節を引用してお答えします。話題・登場人物・物の名前などを聞いてください（例：「時計はどうなりますか？」）。「要約」「誰が書いたか」「タイトルは何か」も聞けます。本に書かれていないことは、そうお伝えします。
 mensaje.autor	『{titulo}』の著者は{autor}です。
 mensaje.titulo	この本は『{titulo}』です。
