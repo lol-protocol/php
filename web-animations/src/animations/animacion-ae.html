@@ -8,14 +8,17 @@
     <link rel="stylesheet" href="animacion-ae.css">
 </head>
 <body class="fullscreen-container">
-    <div class="info-panel">
-        <h2>AE) Nodo de Red</h2>
-        <p>Nodos conectados pulsando al transferir datos.</p>
-    </div>
+    <main class="animation-main">
+        <div class="info-panel">
+            <h1>AE) Nodo de Red</h1>
+            <p>Nodos conectados pulsando al transferir datos.</p>
+        </div>
 
-    <svg class="network-svg" viewBox="0 0 400 400" id="networkSvg"></svg>
+        <svg class="network-svg" viewBox="0 0 400 400" id="networkSvg"></svg>
 
-    <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+        <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+    </main>
+
     <script src="../helpers/common.js"></script>
     <script src="animacion-ae.js"></script>
 </body>
