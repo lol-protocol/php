@@ -51,7 +51,7 @@ cuántas líneas ocupa, qué lo sostiene y qué se pierde si se quita. Cifras to
 
 ## ✅ Decidido (no tocar sin preguntar)
 - Parientes de un fallecido: la entrada no se muestra al visitante mientras otra que pueda estar viva comparta
-teléfono o dirección, sin distinguir mayúsculas, tildes ni abreviaturas de calle (decidido el 2026-12-25).
+teléfono o dirección, sin distinguir mayúsculas, tildes, abreviaturas de calle ni la forma de escribir el teléfono (decidido el 2026-12-26).
 - Una empresa sin nombre o sin calle no se guarda (decidido el 2026-12-25).
 - `manifiesto.tsv` de la raíz no va en la CI de los PR, a propósito.
 - Código sin uso se marca `@deprecated` y se deja donde está (regla del repositorio).
