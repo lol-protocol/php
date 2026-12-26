@@ -59,6 +59,18 @@ const medido = await page.evaluate(async () => {
     emisor.pause();
     window.setInterval = original;
 
+    // Con la pestaña oculta no se emite: las animaciones no avanzan y lo emitido no se borraría.
+    let emitidos = 0;
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    const oculto = new ParticleEmitterToggle(() => emitidos++, 10);
+    oculto.startEmitting();
+    await new Promise(resolve => setTimeout(resolve, 80));
+    r.emitidosOculta = emitidos;
+    delete document.hidden;
+    await new Promise(resolve => setTimeout(resolve, 80));
+    r.emiteAlVolver = emitidos > 0;
+    oculto.pause();
+
     const svg = document.getElementById('web');
     SVGPatterns.createRadialWeb(svg, 0, 0, 3, 6);
     const lineas = [...svg.querySelectorAll('line')];
@@ -139,6 +151,8 @@ informe.igual('resume() tampoco', medido.conResume, 0);
 informe.igual('el ciclo pausado termina cuando le tocaba', medido.continua, [0, 1]);
 informe.igual('temporizador tras pausar', medido.temporizadorTrasPausa, null);
 informe.igual('emisores al reanudar con toggle()', medido.emisoresAlReanudar, 1);
+informe.igual('con la pestaña oculta no se emite', medido.emitidosOculta, 0);
+informe.igual('al volver a verla se emite', medido.emiteAlVolver, true);
 informe.igual('líneas de 3 capas de 6 puntos', medido.lineas, 18 + 2 * 6);
 informe.igual('el anillo se cierra', medido.cierraElAnillo, true);
 informe.igual('la plantilla no declara SequenceToggle', medido.plantilla.declaraLaClase, false);
