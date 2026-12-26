@@ -1,3 +1,7 @@
+# Cambios: la lluvia de código al cambiar el ancho
+
+- 🐛 **R** · al girar el teléfono o cambiar el ancho de la ventana, las columnas se pisaban o quedaban ralas: ahora se rehacen.
+
 # Cambios: descripciones y código sin uso
 
 - 📝 `manifiesto.tsv`: diez descripciones decían lo que el código ya no hace (la clase `Ball` de B, los 5 s de AH, funciones `@deprecated`).
