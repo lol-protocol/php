@@ -427,3 +427,6 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 - ➖ Se quedan `MatchStrategy::matches()`/`resolve()` y `ConfigValidator::validate()` (los usan 17 y 7 archivos y siguen el patrón de estrategia).
 - 🩹 Con el renombrado de `Support/Datos/` (ronda 23), el PR #1801 (cambiar el nombre y la descripción de un árbol) se fusionó después con los nombres viejos: `ColeccionRepository::fijarTextos()` llamaba a `Database::execute()`, que ya no existe, y su prueba también. Se corrigen aquí (`ejecutar`, `fila`).
 - 🧪 PHPStan sin errores. 21 archivos, 56 cambios, más esas 3 líneas.
+
+## 🔎 Revisión del 26-dic-2026
+- ✅ C3 · `00-CONTEXTO_IA.md` · la regla de fusionar coincide con el `CLAUDE.md` de la raíz.
