@@ -90,4 +90,4 @@
 
 ## Decimoséptima vuelta
 - 🛠️ `src/Metadatos.php` (`aUtf8`): una página guardada en Latin-1, Windows-1252 o Windows-1251 (un blog viejo con `schema.org/Person`) se leía forzada como UTF-8: sin `<meta charset>` salía «JosÃ Muñoz» (se perdía una letra), y con él, el nombre quedaba doblemente decodificado. Ahora una página que no es UTF-8 válido se pasa desde la codificación que declara (o Windows-1252 si no declara ninguna), y el `<meta charset>` se reescribe a UTF-8 para que libxml no decodifique dos veces; una página UTF-8 que declara otra cosa por error se lee como UTF-8. Si declara UTF-8 y trae un byte malo, solo se sustituye ese byte.
-- ✅ 7 comprobaciones nuevas (569 en total); 4 de ellas fallan con el código anterior.
+- ✅ 7 comprobaciones nuevas (569 en total); 3 de ellas fallan con el código anterior.
