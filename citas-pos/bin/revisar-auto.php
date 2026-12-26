@@ -58,7 +58,9 @@ function leerEntradas(string $rutaSegundo): array
     if ($segundo !== null && (!esTextoNoVacio($segundo['herramienta'] ?? null) || !is_array($segundo['etiquetas'] ?? null))) {
         throw new RuntimeException("$rutaSegundo debe tener «herramienta» y «etiquetas».");
     }
-    return [$citas, $segundo, leerRevisiones(ARCHIVO_REVISIONES)];
+    $registro = leerRevisiones(ARCHIVO_REVISIONES);
+    exigirCabeceraDeRevisiones($registro);
+    return [$citas, $segundo, $registro];
 }
 
 /** @param list<string> $argv */

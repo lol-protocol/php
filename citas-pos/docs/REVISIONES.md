@@ -66,6 +66,7 @@ php citas-pos/bin/segundo-etiquetador.php --segundos=<n>   # cuánto se espera a
 ## Cómo añadir una revisión
 
 1. Añade tus filas al final de `datos/dinamicos/revisiones.csv`, en un PR o pasándoselas a quien mantiene el proyecto.
+   Si lo editas en Windows, vale guardarlo con BOM o con saltos de línea CRLF: se leen igual (al escribirlo, `revisar-auto.php` lo deja sin BOM y con LF).
 2. Comprueba el registro:
 
    ```bash
