@@ -15,7 +15,7 @@ final class Requisitos extends Repository
     /** @throws \DomainException when there is no such persona */
     public function exigirPersona(int $id): void
     {
-        if ($this->db->fetchValue('SELECT 1 FROM personas WHERE id = ?', [$id]) === null) {
+        if ($this->db->valor('SELECT 1 FROM personas WHERE id = ?', [$id]) === null) {
             throw new \DomainException("No existe la persona {$id}.");
         }
     }
@@ -26,7 +26,7 @@ final class Requisitos extends Repository
         if ($pedido === null) {
             return;
         }
-        $fila = $this->db->fetchOne('SELECT tipo, recurso_id FROM pedidos_retiro WHERE id = ?', [$pedido]);
+        $fila = $this->db->fila('SELECT tipo, recurso_id FROM pedidos_retiro WHERE id = ?', [$pedido]);
         if ($fila === null) {
             throw new \DomainException("No existe el pedido de retiro {$pedido}.");
         }

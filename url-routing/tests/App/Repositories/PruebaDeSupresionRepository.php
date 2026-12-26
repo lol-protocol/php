@@ -33,32 +33,32 @@ abstract class PruebaDeSupresionRepository extends TestCase
     protected function mundo(string $driver): Database
     {
         $db = TestDatabases::fresh($driver, 'genealogy');
-        $db->execute("INSERT INTO usuarios (id, email, nombre) VALUES (1, 'u@example.com', 'U')");
-        $db->execute("INSERT INTO lugares (ruta, padre_ruta, codigo, nombre, nivel) VALUES ('mx', NULL, 'mx', 'México', 1)");
-        $db->execute("INSERT INTO personas (id, nombres, apellidos, sexo) VALUES (?, 'Rosa Elena', 'Quintana Soto', 'F')", [self::ELLA]);
-        $db->execute("INSERT INTO personas (id, nombres, apellidos, padre_id, madre_id) VALUES (?, 'Hijo', 'Prueba', NULL, ?)", [self::HIJO, self::ELLA]);
-        $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Cónyuge', 'Prueba')", [self::CONYUGE]);
-        $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Otra', 'Persona')", [self::OTRA]);
+        $db->ejecutar("INSERT INTO usuarios (id, email, nombre) VALUES (1, 'u@example.com', 'U')");
+        $db->ejecutar("INSERT INTO lugares (ruta, padre_ruta, codigo, nombre, nivel) VALUES ('mx', NULL, 'mx', 'México', 1)");
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos, sexo) VALUES (?, 'Rosa Elena', 'Quintana Soto', 'F')", [self::ELLA]);
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos, padre_id, madre_id) VALUES (?, 'Hijo', 'Prueba', NULL, ?)", [self::HIJO, self::ELLA]);
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Cónyuge', 'Prueba')", [self::CONYUGE]);
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Otra', 'Persona')", [self::OTRA]);
 
-        $db->execute("INSERT INTO sucesos (id, tipo, fecha, lugar_ruta, descripcion) VALUES (?, 'nacimiento', '1850-03-04', 'mx', 'Nació en casa')", [self::NACIMIENTO]);
-        $db->execute("INSERT INTO sucesos (id, tipo, fecha, lugar_ruta, descripcion) VALUES (?, 'matrimonio', '1870-06-01', 'mx', NULL)", [self::MATRIMONIO]);
+        $db->ejecutar("INSERT INTO sucesos (id, tipo, fecha, lugar_ruta, descripcion) VALUES (?, 'nacimiento', '1850-03-04', 'mx', 'Nació en casa')", [self::NACIMIENTO]);
+        $db->ejecutar("INSERT INTO sucesos (id, tipo, fecha, lugar_ruta, descripcion) VALUES (?, 'matrimonio', '1870-06-01', 'mx', NULL)", [self::MATRIMONIO]);
         Siembra::participa($db, self::NACIMIENTO, self::ELLA);
         Siembra::participa($db, self::MATRIMONIO, self::ELLA);
         Siembra::participa($db, self::MATRIMONIO, self::CONYUGE);
 
-        $db->execute("INSERT INTO registros (id, titulo, tipo, fecha, fuente) VALUES (?, 'Acta de bautismo', 'acta', '1850-03-10', 'Parroquia')", [self::REGISTRO]);
-        $db->execute('INSERT INTO registro_sucesos (registro_id, suceso_id) VALUES (?, ?)', [self::REGISTRO, self::NACIMIENTO]);
+        $db->ejecutar("INSERT INTO registros (id, titulo, tipo, fecha, fuente) VALUES (?, 'Acta de bautismo', 'acta', '1850-03-10', 'Parroquia')", [self::REGISTRO]);
+        $db->ejecutar('INSERT INTO registro_sucesos (registro_id, suceso_id) VALUES (?, ?)', [self::REGISTRO, self::NACIMIENTO]);
 
-        $db->execute("INSERT INTO vinculos (persona_a, persona_b, tipo) VALUES (?, ?, 'conyuge')", [self::ELLA, self::CONYUGE]);
-        $db->execute("INSERT INTO colecciones (id, nombre, usuario_id, publica) VALUES (1000999, 'Familia', 1, TRUE)");
-        $db->execute('INSERT INTO coleccion_personas (coleccion_id, persona_id) VALUES (1000999, ?)', [self::ELLA]);
-        $db->execute("INSERT INTO organizaciones (id, nombre, tipo) VALUES (10999, 'Parroquia', 'parroquia')");
-        $db->execute("INSERT INTO organizacion_miembros (organizacion_id, persona_id, rol) VALUES (10999, ?, 'feligresa')", [self::ELLA]);
-        $db->execute('INSERT INTO persona_alias (id, persona_id) VALUES (6128479699, ?)', [self::ELLA]);
+        $db->ejecutar("INSERT INTO vinculos (persona_a, persona_b, tipo) VALUES (?, ?, 'conyuge')", [self::ELLA, self::CONYUGE]);
+        $db->ejecutar("INSERT INTO colecciones (id, nombre, usuario_id, publica) VALUES (1000999, 'Familia', 1, TRUE)");
+        $db->ejecutar('INSERT INTO coleccion_personas (coleccion_id, persona_id) VALUES (1000999, ?)', [self::ELLA]);
+        $db->ejecutar("INSERT INTO organizaciones (id, nombre, tipo) VALUES (10999, 'Parroquia', 'parroquia')");
+        $db->ejecutar("INSERT INTO organizacion_miembros (organizacion_id, persona_id, rol) VALUES (10999, ?, 'feligresa')", [self::ELLA]);
+        $db->ejecutar('INSERT INTO persona_alias (id, persona_id) VALUES (6128479699, ?)', [self::ELLA]);
 
         $ahora = date('Y-m-d H:i:s');
-        $db->execute("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, estado, creado_en) VALUES (1, 'persona', ?, 'me_nombra', 'Soy yo', 'ella@example.com', 'oculto', ?)", [self::ELLA, $ahora]);
-        $db->execute("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, estado, creado_en) VALUES (2, 'persona', ?, 'otro', 'Otra', 'otra@example.com', 'pendiente', ?)", [self::OTRA, $ahora]);
+        $db->ejecutar("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, estado, creado_en) VALUES (1, 'persona', ?, 'me_nombra', 'Soy yo', 'ella@example.com', 'oculto', ?)", [self::ELLA, $ahora]);
+        $db->ejecutar("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, estado, creado_en) VALUES (2, 'persona', ?, 'otro', 'Otra', 'otra@example.com', 'pendiente', ?)", [self::OTRA, $ahora]);
 
         // a delivery with a key for her and one for someone else
         $entregas = new EntregaRepository($db);
@@ -70,7 +70,7 @@ abstract class PruebaDeSupresionRepository extends TestCase
 
     protected static function cuantas(Database $db, string $sql, array $params = []): int
     {
-        return (int)$db->fetchValue($sql, $params);
+        return (int)$db->valor($sql, $params);
     }
 
     // --- acceso ----------------------------------------------------------------------

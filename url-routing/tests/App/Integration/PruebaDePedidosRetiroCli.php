@@ -30,7 +30,7 @@ abstract class PruebaDePedidosRetiroCli extends TestCase
     protected function pedido(int $horas, string $detalle = 'Es falso.', string $contacto = 'quien@example.com'): int
     {
         $numero = $this->repo->crear('persona', 6128473105, 'me_nombra', $detalle, $contacto);
-        $this->db->execute('UPDATE pedidos_retiro SET creado_en = ? WHERE id = ?', [date('Y-m-d H:i:s', time() - $horas * 3600), $numero]);
+        $this->db->ejecutar('UPDATE pedidos_retiro SET creado_en = ? WHERE id = ?', [date('Y-m-d H:i:s', time() - $horas * 3600), $numero]);
 
         return $numero;
     }
@@ -41,7 +41,7 @@ abstract class PruebaDePedidosRetiroCli extends TestCase
         $numero = $this->pedido(1, 'Mi dirección es Calle Falsa 123.', 'secreto@example.com');
         $this->repo->decidir($numero, $decision, 'Listo.');
         $fecha = date('Y-m-d H:i:s', strtotime("-{$meses} months"));
-        $this->db->execute('UPDATE pedido_retiro_eventos SET ocurrido_en = ? WHERE pedido_id = ?', [$fecha, $numero]);
+        $this->db->ejecutar('UPDATE pedido_retiro_eventos SET ocurrido_en = ? WHERE pedido_id = ?', [$fecha, $numero]);
 
         return $numero;
     }

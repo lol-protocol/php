@@ -24,7 +24,7 @@ trait Listados
     public function pendientes(?int $ahora = null): array
     {
         $ahora ??= time();
-        $filas = $this->db->fetchAll(
+        $filas = $this->db->filas(
             "SELECT id, tipo, recurso_id, motivo, creado_en FROM pedidos_retiro WHERE estado = 'pendiente' ORDER BY creado_en, id"
         );
 
@@ -45,7 +45,7 @@ trait Listados
     public function ocultosSinDecidir(?int $ahora = null): array
     {
         $ahora ??= time();
-        $filas = $this->db->fetchAll(
+        $filas = $this->db->filas(
             "SELECT p.id, p.tipo, p.recurso_id, p.motivo,
                     (SELECT MAX(e.ocurrido_en) FROM pedido_retiro_eventos e WHERE e.pedido_id = p.id AND e.estado = 'oculto') AS desde
                FROM pedidos_retiro p WHERE p.estado = 'oculto' ORDER BY desde, p.id"
@@ -68,8 +68,8 @@ trait Listados
     {
         $columnas = 'id, tipo, recurso_id, motivo, detalle, contacto, estado, creado_en, marcas, depurado_en';
         $pedidos = [
-            ...$this->db->fetchAll("SELECT {$columnas} FROM pedidos_retiro WHERE estado = 'pendiente' ORDER BY creado_en DESC, id DESC"),
-            ...$this->db->fetchAll(
+            ...$this->db->filas("SELECT {$columnas} FROM pedidos_retiro WHERE estado = 'pendiente' ORDER BY creado_en DESC, id DESC"),
+            ...$this->db->filas(
                 "SELECT {$columnas} FROM pedidos_retiro WHERE estado <> 'pendiente' ORDER BY creado_en DESC, id DESC LIMIT " . max(0, $resueltos)
             ),
         ];
@@ -77,7 +77,7 @@ trait Listados
         $eventos = [];
         foreach (array_chunk(array_column($pedidos, 'id'), 500) as $ids) {
             $interrogantes = self::interrogantes(count($ids));
-            foreach ($this->db->fetchAll(
+            foreach ($this->db->filas(
                 "SELECT pedido_id, ocurrido_en, estado, nota FROM pedido_retiro_eventos WHERE pedido_id IN ({$interrogantes}) ORDER BY pedido_id, orden",
                 $ids
             ) as $e) {

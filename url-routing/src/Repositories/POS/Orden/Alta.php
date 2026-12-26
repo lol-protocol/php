@@ -30,7 +30,7 @@ trait Alta
             $sku = (string)$sku;
             $variante = $variantes[$sku] ?? null;
             $nombre = $variante === null ? $sku : $variante['producto_nombre'] . ' — ' . $variante['variante_nombre'];
-            $vendida = $variante !== null && $variante['activo'] && $this->db->execute(
+            $vendida = $variante !== null && $variante['activo'] && $this->db->ejecutar(
                 'UPDATE variantes SET stock = stock - ? WHERE sku = ? AND stock >= ?',
                 [$cantidad, $sku, $cantidad]
             ) === 1;
@@ -48,13 +48,13 @@ trait Alta
 
         $id = $this->db->siguienteNumero('ordenes', 'id');
         $codigo = random_int(1000000000000000, 9999999999999999);
-        $this->db->execute(
+        $this->db->ejecutar(
             "INSERT INTO ordenes (id, codigo, usuario_id, estado, total_centavos, moneda, direccion_envio)
              VALUES (?, ?, ?, 'pendiente', ?, ?, ?)",
             [$id, $codigo, $usuarioId, $total, $moneda, $direccion]
         );
         foreach ($lineas as [$sku, $productoId, $nombre, $cantidad, $precio]) {
-            $this->db->execute(
+            $this->db->ejecutar(
                 'INSERT INTO orden_items (orden_id, sku, producto_id, nombre, cantidad, precio_unitario_centavos) VALUES (?, ?, ?, ?, ?, ?)',
                 [$id, $sku, $productoId, $nombre, $cantidad, $precio]
             );

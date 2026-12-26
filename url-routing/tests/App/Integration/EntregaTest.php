@@ -134,9 +134,9 @@ class EntregaTest extends TestCase
     public function testAnErasedPersonaLeavesALinkThatShowsNothing(): void
     {
         $db = $this->db();
-        $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479999, 'Efímera', 'Persona')");
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479999, 'Efímera', 'Persona')");
         [$uri, $sid, $token, $clave] = $this->nueva(6128479999);
-        $db->execute('DELETE FROM personas WHERE id = 6128479999');
+        $db->ejecutar('DELETE FROM personas WHERE id = 6128479999');
 
         $this->assertSame(404, $this->pedir($uri, 'POST', ['csrf_token' => $token, 'clave' => $clave], $sid)[0]);
     }

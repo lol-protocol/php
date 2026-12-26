@@ -15,6 +15,6 @@ abstract class PruebaDeRetiroRepository extends TestCase
     /** Moves a pedido's arrival back in time, so a test does not have to wait for a deadline. */
     protected static function llegoHace(\App\Support\Datos\Database $db, int $numero, int $horas, int $ahora): void
     {
-        $db->execute('UPDATE pedidos_retiro SET creado_en = ? WHERE id = ?', [date('Y-m-d H:i:s', $ahora - $horas * 3600), $numero]);
+        $db->ejecutar('UPDATE pedidos_retiro SET creado_en = ? WHERE id = ?', [date('Y-m-d H:i:s', $ahora - $horas * 3600), $numero]);
     }
 }

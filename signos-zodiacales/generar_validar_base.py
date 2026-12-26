@@ -6,12 +6,36 @@ from generar_constantes import IDIOMAS
 from generar_exportar import publicos
 
 
+# Lo que lanza una revisión cuando los datos no tienen la forma que espera.
+_DATOS_ROTOS = (ArithmeticError, AttributeError, LookupError, TypeError, ValueError)
+
+
 def _revisar(donde, revision, *argumentos):
     """Los problemas que devuelve `revision(*argumentos)`; si los datos tienen una forma que la hace caerse, eso es el problema."""
     try:
         return revision(*argumentos)
-    except (ArithmeticError, AttributeError, LookupError, TypeError, ValueError) as e:
+    except _DATOS_ROTOS as e:
         return [f"{donde}: los datos no tienen la forma esperada ({type(e).__name__}: {e})"]
+
+
+def _revisar_en(donde, revision, *argumentos):
+    """_revisar() de una revisión que recibe el mismo `donde` como primer argumento."""
+    return _revisar(donde, revision, donde, *argumentos)
+
+
+def _claves_usadas(entradas_de, campo="rasgos"):
+    """Las claves de glosario que usan las entradas que devuelve `entradas_de()`; ninguna si esos datos están rotos (lo dice su validador)."""
+    try:
+        return {clave for entrada in entradas_de() for clave in entrada[campo]}
+    except _DATOS_ROTOS:
+        return set()
+
+
+def _errores_de_numeracion(donde, entradas, cuantos):
+    """Que las entradas sean `cuantos` y lleven los números del 1 en adelante, en orden."""
+    if [e.get("numero") for e in entradas] == list(range(1, cuantos + 1)):
+        return []
+    return [f"{donde}: tienen que ser {cuantos}, numerados del 1 al {cuantos} en orden"]
 
 
 def _errores_de_estructura(donde, datos, tipos):

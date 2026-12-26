@@ -12,11 +12,11 @@ abstract class PruebaDeTransacciones extends PruebaDeDatabase
 {
     protected function grupos(Database $db): array
     {
-        return array_map('intval', array_column($db->fetchAll('SELECT id FROM grupos ORDER BY id'), 'id'));
+        return array_map('intval', array_column($db->filas('SELECT id FROM grupos ORDER BY id'), 'id'));
     }
 
     protected function grupo(Database $db, int $id): void
     {
-        $db->execute('INSERT INTO grupos (id, apellido) VALUES (?, ?)', [$id, "Apellido {$id}"]);
+        $db->ejecutar('INSERT INTO grupos (id, apellido) VALUES (?, ?)', [$id, "Apellido {$id}"]);
     }
 }

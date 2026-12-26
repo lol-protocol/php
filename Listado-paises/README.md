@@ -165,7 +165,7 @@ Vaticano ni otros territorios menores.
 | `region` | África, América, Asia, Europa u Oceanía. Georgia va en Asia, como en la ONU y en Our World in Data, y Chipre en Europa, como en Our World in Data (la ONU lo pone en Asia). |
 | `poblacion_millones` | Población de 2024, en millones (con tres decimales por debajo de un millón: 0.185), de Our World in Data (basada en ONU, *World Population Prospects 2024*). Gibraltar, Isla de Man y Puerto Rico, que esa fuente no incluye, usan la del Banco Mundial (`SP.POP.TOTL`). Guernsey, Jersey y Reunión usan la de 2023, la última de la serie histórica de Our World in Data (el año de cada dato está en `datos_detalle.csv`). |
 | `poblacion_historica_acumulada` | Personas nacidas en el territorio del país desde el 10 000 a. C., en millones. Es una estimación (ver «Población histórica acumulada»). |
-| `idh` | Índice de Desarrollo Humano de **2023**, del PNUD (*Informe sobre Desarrollo Humano 2025*), vía Gapminder. Vacía donde el PNUD no lo publica: 6 países y los 9 territorios nuevos. |
+| `idh` | Índice de Desarrollo Humano de **2025**, del PNUD (*Informe sobre Desarrollo Humano 2026*), vía Our World in Data. Vacía donde el PNUD no lo publica: 6 países y los 9 territorios nuevos. |
 | `pib_per_capita_usd` | PIB per cápita **nominal** de 2024 en dólares corrientes, del Banco Mundial (`NY.GDP.PCAP.CD`). Si falta 2024, el del último año desde 2021; si no, vacía (ver «Estado de los datos»). |
 | `pib_per_capita_ppa_usd` | PIB per cápita en **paridad de poder adquisitivo** de 2023, en dólares internacionales de 2021 (Gapminder, basado en el Banco Mundial). Vacía en Kosovo, Liechtenstein, Macao, Puerto Rico y los 9 territorios nuevos. |
 | `alfabetizacion_adultos` | Porcentaje de mayores de 15 años que saben leer y escribir (UNESCO, vía Gapminder), del último año desde 2010. Los 8 que Gapminder no trae (Chequia, Croacia, Guinea Ecuatorial, Hong Kong, Hungría, Kazajistán, Santa Lucía y Tayikistán) usan la que copia el Banco Mundial (`SE.ADT.LITR.ZS`), también de la UNESCO. Vacía en 65: muchos son de ingreso alto, donde la UNESCO no la mide porque es casi universal, pero también faltan otros sin dato desde 2010 (Kenia, Sudán, Yibuti…). |
@@ -512,6 +512,8 @@ Banco Mundial. `ourworldindata.org`, `www.prb.org` y `api.worldbank.org` se habi
   (`corrupcion-owid.csv`, columna `cpi_score`): índice de percepción de la corrupción de
   Transparencia Internacional hasta 2024. Tampoco tiene versiones fijas: `fuentes.sha256` guarda el
   SHA-256 del archivo usado.
+- [Our World in Data, *Human Development Index*](https://ourworldindata.org/grapher/human-development-index)
+  (PNUD, *Informe sobre Desarrollo Humano 2026*), bajado el 25 de diciembre de 2026: IDH de 1990 a 2025.
 - [Our World in Data, *Population*](https://ourworldindata.org/grapher/population)
   (`poblacion-owid.csv`, columna `population_historical`; datos actualizados el 15 de julio de 2024):
   población por país desde el 10 000 a. C. hasta 2023 (HYDE 2023, Gapminder y ONU WPP 2024). El
@@ -536,8 +538,7 @@ Banco Mundial. `ourworldindata.org`, `www.prb.org` y `api.worldbank.org` se habi
   2025): *Maddison Project Database 2020* y *Global Population by Region (HYDE 2016 & UN 2017)*.
 - [`open-numbers/ddf--gapminder--systema_globalis`](https://github.com/open-numbers/ddf--gapminder--systema_globalis),
   commit `ee19060` (7 de mayo de 2026): tasa bruta de natalidad por país de 1800 a 2015
-  (`crude_birth_rate_births_per_1000_population`) e IDH del PNUD de 1990 a 2023
-  (`hdi_human_development_index`), alfabetización de adultos de la UNESCO
+  (`crude_birth_rate_births_per_1000_population`), alfabetización de adultos de la UNESCO
   (`literacy_rate_adult_total_percent_of_people_ages_15_and_above`), usuarios de internet del
   Banco Mundial (`internet_users`).
 - [`open-numbers/ddf--gapminder--fasttrack`](https://github.com/open-numbers/ddf--gapminder--fasttrack),
@@ -596,8 +597,9 @@ Léelo antes de usar la tabla para decidir.
 
 - **Población 2024: de fuente.** Our World in Data (ONU, WPP 2024) en 202; Gibraltar, Isla de Man
   y Puerto Rico, del Banco Mundial. Guernsey, Jersey y Reunión, de la serie histórica de Our World in Data, de 2023.
-- **IDH: de fuente**, de 2023 (PNUD, *Informe 2025*, vía Gapminder). Coincide con valores
-  conocidos de ese informe (Islandia 0,972; Noruega y Suiza 0,970; Sudán del Sur 0,388). Vacío
+- **IDH: de fuente**, de 2025 (PNUD, *Informe 2026*, vía Our World in Data). Antes se usaba el de 2023 del
+  *Informe 2025*, vía Gapminder. El informe nuevo revisa también los años viejos (Namibia 2023 pasó de
+  0,665 a 0,735), así que las cifras de los dos no se comparan entre sí. Vacío
   donde el PNUD no publica IDH: Corea del Norte, Kosovo, Macao, Mónaco, Puerto Rico, Taiwán y los
   nueve territorios nuevos.
 - **PIB per cápita nominal: de fuente** (Banco Mundial, `NY.GDP.PCAP.CD`), de 2024. Usan 2023

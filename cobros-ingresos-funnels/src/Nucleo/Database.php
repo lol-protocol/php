@@ -32,7 +32,7 @@ final class Database
         $zona = Config::zonaHoraria();
         date_default_timezone_set($zona);
 
-        $base = Config::credencialesDeLaBase();
+        $base = CredencialesDeLaBase::leer();
         ['usuario' => $usuario, 'clave' => $clave] = $base;
 
         $dsn = sprintf('pgsql:host=%s;port=%s;dbname=%s', $base['host'], $base['port'], $base['nombre']);

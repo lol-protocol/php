@@ -19,7 +19,7 @@ trait Busquedas
      */
     public function cronologia(int $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             "SELECT s.id, s.tipo, {$this->privacidad->sqlFecha('s.fecha')} AS fecha, s.descripcion, sp.rol, s.lugar_ruta, l.nombre AS lugar_nombre
                FROM suceso_participantes sp
                JOIN {$this->privacidad->sucesos()} s ON s.id = sp.suceso_id
@@ -47,7 +47,7 @@ trait Busquedas
         // and the ones that are have the same names the real table has.
         $privacidad = $this->privacidad->porFila();
 
-        return array_map(self::conBooleano('oculta'), $this->db->fetchAll(
+        return array_map(self::conBooleano('oculta'), $this->db->filas(
             'SELECT ' . $this->resumen() . "
                FROM {$privacidad->personas()} p
               WHERE p.id IN (SELECT q.id FROM personas q
@@ -62,7 +62,7 @@ trait Busquedas
     /** @return list<array> personas contributed by a user */
     public function aportadasPor(int $usuarioId): array
     {
-        return array_map(self::conBooleano('oculta'), $this->db->fetchAll(
+        return array_map(self::conBooleano('oculta'), $this->db->filas(
             'SELECT ' . $this->resumen() . "
                FROM {$this->privacidad->personas()} p
               WHERE p.aportado_por = ? ORDER BY p.creado_en DESC, p.id",

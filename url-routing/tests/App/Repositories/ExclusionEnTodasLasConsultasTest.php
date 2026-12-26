@@ -85,7 +85,7 @@ class ExclusionEnTodasLasConsultasTest extends TestCase
         $antes = $this->foto(TestDatabases::fresh($driver, 'genealogy', seed: true));
 
         $porMarca = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $porMarca->execute('UPDATE personas SET viva = TRUE WHERE id = ?', [self::JOSE]);
+        $porMarca->ejecutar('UPDATE personas SET viva = TRUE WHERE id = ?', [self::JOSE]);
 
         $excluida = TestDatabases::fresh($driver, 'genealogy', seed: true);
         $this->excluir($excluida, self::JOSE);

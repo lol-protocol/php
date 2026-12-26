@@ -95,8 +95,12 @@ classDiagram
     class XhtmlAPasajes {
         +PASAJE_MINIMO = 200
         +PASAJE_MAXIMO = 900
-        +pasajes(html, tituloToc, n) list~Pasaje~
+        +pasajes(html, tituloToc) list~Pasaje~
         +unirCortos(pasajes) list~Pasaje~
+    }
+    class BloquesDeXhtml {
+        +leer(html) list
+        +esCapitulo(texto) bool
     }
     class RespuestasDeReglas {
         +intencion(pregunta, idioma) string?
@@ -210,6 +214,7 @@ classDiagram
     TextoPlano ..> EtiquetasDeLibro : título, autor, capítulos
     Reordenador --> Indice : cobertura y proximidad
     Epub ..> XhtmlAPasajes : lee cada capítulo
+    XhtmlAPasajes ..> BloquesDeXhtml : encabezados y párrafos
     Gutenberg ..> CapitulosDeGutenberg : parte el cuerpo
     CacheDeTerminos --> CarpetaDeCopias : guarda con cuidado
     Api ..> ListaDeLibros : la lista de la página

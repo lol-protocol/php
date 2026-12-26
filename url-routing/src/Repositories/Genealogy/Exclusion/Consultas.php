@@ -14,7 +14,7 @@ trait Consultas
     /** @return array<string, mixed>|null the whole row (with the proof: for whoever reviews it), or null */
     public function find(string $id): ?array
     {
-        return $this->db->fetchOne('SELECT * FROM exclusion WHERE id = ?', [$id]);
+        return $this->db->fila('SELECT * FROM exclusion WHERE id = ?', [$id]);
     }
 
     /**
@@ -25,7 +25,7 @@ trait Consultas
      */
     public function pendientes(): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             "SELECT id, persona_id, solicitante, motivo, creada_en FROM exclusion WHERE estado = 'pendiente' ORDER BY creada_en, id"
         );
     }
@@ -37,7 +37,7 @@ trait Consultas
      */
     public function eventos(string $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             'SELECT orden, tipo, actor, ocurrido_en FROM exclusion_evento WHERE exclusion_id = ? ORDER BY orden',
             [$id]
         );
@@ -52,7 +52,7 @@ trait Consultas
     /** Whether a request on this persona is already waiting or in force: asking again adds nothing. */
     public function abiertaPara(int $persona): bool
     {
-        return $this->db->fetchValue("SELECT 1 FROM exclusion WHERE persona_id = ? AND estado IN ('pendiente', 'activa')", [$persona]) !== null;
+        return $this->db->valor("SELECT 1 FROM exclusion WHERE persona_id = ? AND estado IN ('pendiente', 'activa')", [$persona]) !== null;
     }
 
     /**
@@ -61,6 +61,6 @@ trait Consultas
      */
     public function personaExiste(int $persona): bool
     {
-        return $this->db->fetchValue('SELECT 1 FROM personas WHERE id = ?', [$persona]) !== null;
+        return $this->db->valor('SELECT 1 FROM personas WHERE id = ?', [$persona]) !== null;
     }
 }

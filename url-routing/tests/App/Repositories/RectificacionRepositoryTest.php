@@ -37,9 +37,9 @@ final class RectificacionRepositoryTest extends PruebaDeRectificacionRepository
         $this->assertSame(1, $r['correccion']);
         $this->assertSame('García Quintana', self::valor($db, 'SELECT apellidos FROM personas WHERE id = ?', [self::ELLA]));
         $this->assertNotNull(self::valor($db, 'SELECT actualizado_en FROM personas WHERE id = ?', [self::ELLA]), 'the page changed: its lastmod moves');
-        $fila = $db->fetchOne('SELECT persona_id, que, pedido_id FROM rectificaciones_persona');
+        $fila = $db->fila('SELECT persona_id, que, pedido_id FROM rectificaciones_persona');
         $this->assertSame([self::ELLA, 'personas.apellidos', 1], [(int)$fila['persona_id'], $fila['que'], (int)$fila['pedido_id']]);
-        $this->assertStringNotContainsString('Quintana', json_encode($db->fetchAll('SELECT * FROM rectificaciones_persona'), JSON_THROW_ON_ERROR));
+        $this->assertStringNotContainsString('Quintana', json_encode($db->filas('SELECT * FROM rectificaciones_persona'), JSON_THROW_ON_ERROR));
         $this->assertSame('Esposo', self::valor($db, 'SELECT apellidos FROM personas WHERE id = ?', [self::OTRA]), 'nobody else changed');
     }
 

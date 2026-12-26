@@ -51,12 +51,17 @@
     ]);
   }
 
+  // El modelo de un astro: girado `giro` radianes sobre su eje y, después, con el eje inclinado `inclinacion`.
+  function inclinadoYGirado(inclinacion, giro) {
+    return mult(rotX(inclinacion), rotY(giro));
+  }
+
   // Parte de rotación 3x3 de una 4x4, en el orden que pide uniform mat3.
   function rotacion3(m) {
     return new Float32Array([m[0], m[1], m[2], m[4], m[5], m[6], m[8], m[9], m[10]]);
   }
 
-  const API = { identidad: identidad, mult: mult, rotX: rotX, rotY: rotY, escalar: escalar, trasladar: trasladar, perspectiva: perspectiva, rotacion3: rotacion3 };
+  const API = { identidad: identidad, mult: mult, rotX: rotX, rotY: rotY, escalar: escalar, inclinadoYGirado: inclinadoYGirado, trasladar: trasladar, perspectiva: perspectiva, rotacion3: rotacion3 };
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = API;

@@ -27,15 +27,15 @@ final class Migrator
     ) {
     }
 
-    public static function forSite(Database $db, string $site): self
+    public static function delSitio(Database $db, string $site): self
     {
         return new self($db, Carpetas::migraciones($site), $site);
     }
 
     /** @return list<string> versions applied by this call */
-    public function migrate(): array
+    public function migrar(): array
     {
-        $this->db->execute(
+        $this->db->ejecutar(
             'CREATE TABLE IF NOT EXISTS schema_migrations (
                 version TEXT PRIMARY KEY,
                 aplicada_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -44,9 +44,9 @@ final class Migrator
 
         $hechas = [];
         foreach ($this->sinAplicar($this->aplicadas()) as $version => $archivo) {
-            $this->db->transaction(function (Database $db) use ($version, $archivo): void {
+            $this->db->transaccion(function (Database $db) use ($version, $archivo): void {
                 $this->runFile($archivo);
-                $db->execute('INSERT INTO schema_migrations (version) VALUES (?)', [$version]);
+                $db->ejecutar('INSERT INTO schema_migrations (version) VALUES (?)', [$version]);
             });
             $hechas[] = $version;
         }
@@ -60,7 +60,7 @@ final class Migrator
      *
      * @return list<string>
      */
-    public function pending(): array
+    public function pendientes(): array
     {
         try {
             $aplicadas = $this->aplicadas();
@@ -74,13 +74,13 @@ final class Migrator
     /** @return list<string> the versions schema_migrations records */
     private function aplicadas(): array
     {
-        return array_map('strval', array_column($this->db->fetchAll('SELECT version FROM schema_migrations'), 'version'));
+        return array_map('strval', array_column($this->db->filas('SELECT version FROM schema_migrations'), 'version'));
     }
 
     /** Loads the demo data set (development and tests only). */
-    public function seed(): void
+    public function sembrar(): void
     {
-        $this->db->transaction(function (): void {
+        $this->db->transaccion(function (): void {
             foreach ($this->files('seeds') as $file) {
                 $this->runFile($file);
             }

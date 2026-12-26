@@ -430,6 +430,7 @@ CREATE INDEX idx_phone_directory_surname_phonetic ON phone_directory(surname_pho
 CREATE INDEX idx_phone_directory_full_name_folded ON phone_directory(full_name_folded);
 CREATE INDEX idx_phone_directory_street_folded ON phone_directory(street_folded);
 CREATE INDEX idx_phone_directory_street_key ON phone_directory(street_key);
+CREATE INDEX idx_phone_directory_phone_key ON phone_directory(phone_key);
 
 -- Personas Jurídicas
 CREATE INDEX idx_juridical_entities_business_name ON juridical_entities(business_name);

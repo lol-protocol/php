@@ -8,20 +8,23 @@
     <link rel="stylesheet" href="animacion-z.css">
 </head>
 <body class="fullscreen-container">
-    <div class="info-panel">
-        <h2>Z) Zoom Infinito</h2>
-        <p>Efecto de zoom infinito con capas anidadas.</p>
-    </div>
+    <main class="animation-main">
+        <div class="info-panel">
+            <h1>Z) Zoom Infinito</h1>
+            <p>Efecto de zoom infinito con capas anidadas.</p>
+        </div>
 
-    <div class="zoom-container">
-        <div class="zoom-layer layer-0"></div>
-        <div class="zoom-layer layer-1"></div>
-        <div class="zoom-layer layer-2"></div>
-        <div class="zoom-layer layer-3"></div>
-        <div class="zoom-layer layer-4"></div>
-    </div>
+        <div class="zoom-container">
+            <div class="zoom-layer layer-0"></div>
+            <div class="zoom-layer layer-1"></div>
+            <div class="zoom-layer layer-2"></div>
+            <div class="zoom-layer layer-3"></div>
+            <div class="zoom-layer layer-4"></div>
+        </div>
 
-    <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+        <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+    </main>
+
     <script src="../helpers/common.js"></script>
     <script src="animacion-z.js"></script>
 </body>

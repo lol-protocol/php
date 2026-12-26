@@ -28,7 +28,7 @@ const SALIDA_BLOQUEO = 2;
  * @return array{url: string, destino: string, intentos: int, espera: int, buscar: string|null}
  * @throws InvalidArgumentException con el mensaje de uso o del argumento que no vale (la salida es 1)
  */
-function leerArgumentos(array $argv): array
+function leerArgumentosDeBajarFuente(array $argv): array
 {
     $url = null;
     $opciones = ['destino' => null, 'intentos' => '4', 'espera' => '20', 'buscar' => null];
@@ -72,13 +72,15 @@ function mostrarBusqueda(string $cuerpo, string $texto): void
 function main(array $argv): int
 {
     try {
-        $opciones = leerArgumentos($argv);
+        $opciones = leerArgumentosDeBajarFuente($argv);
     } catch (InvalidArgumentException $e) {
         return salirConError($e);
     }
 
     try {
-        [$estado, $cuerpo] = descargarConReintentos($opciones['url'], $opciones['intentos'], $opciones['espera'], static fn (string $aviso) => fwrite(STDERR, "$aviso\n"));
+        [$estado, $cuerpo] = descargarConReintentos($opciones['url'], $opciones['intentos'], $opciones['espera'], static function (string $aviso): void {
+            fwrite(STDERR, "$aviso\n");
+        });
     } catch (BloqueoAntibotsException $e) {
         fwrite(STDERR, 'BLOQUEO  ' . $e->getMessage() . "\n");
         return SALIDA_BLOQUEO;

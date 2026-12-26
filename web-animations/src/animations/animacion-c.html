@@ -8,19 +8,22 @@
     <link rel="stylesheet" href="animacion-c.css">
 </head>
 <body class="fullscreen-container">
-    <div class="info-panel">
-        <h2>C) Página Volteándose</h2>
-        <p>Un libro/página se voltea en 3D mostrando ambos lados.</p>
-    </div>
-
-    <div class="page-container">
-        <div class="page">
-            <div class="page-front">Página 1</div>
-            <div class="page-back">Página 2</div>
+    <main class="animation-main">
+        <div class="info-panel">
+            <h1>C) Página Volteándose</h1>
+            <p>Un libro/página se voltea en 3D mostrando ambos lados.</p>
         </div>
-    </div>
 
-    <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+        <div class="page-container">
+            <div class="page">
+                <div class="page-front">Página 1</div>
+                <div class="page-back">Página 2</div>
+            </div>
+        </div>
+
+        <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+    </main>
+
     <script src="../helpers/common.js"></script>
     <script src="animacion-c.js"></script>
 </body>

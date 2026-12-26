@@ -188,7 +188,7 @@ $pruebas['revisar-auto: fuentes en forma de objeto, etiquetas torcidas o un id q
     foreach ($casos as $cambios) {
         $dir = proyectoConCitas([citaConExtractos($cambios)], EXTRACTOS_BUENOS);
         $r = correr($dir . '/bin/revisar-auto.php');
-        verdadero(!preg_match('/Warning|Notice|Deprecated|Fatal|Stack trace/', $r[1]), json_encode($cambios) . ': avisos de PHP: ' . $r[1]);
+        sinAvisosDePhp($r);
         verdadero($r[0] === 0 || $r[0] === 1, json_encode($cambios) . ': salió con ' . $r[0]);
     }
     $dir = proyectoConCitas([citaConExtractos(['etiquetas' => [['uno']]])], EXTRACTOS_BUENOS);
@@ -204,9 +204,7 @@ $pruebas['citas.json que no es una lista de fichas con id, idioma y estado: los 
     foreach ($malas as $citas) {
         $dir = proyectoConCitas($citas);
         foreach ([['revisar-auto.php', []], ['comprobar-revisiones.php', []], ['render.php', ['--comprobar']], ['segundo-etiquetador.php', ['--comprobar']]] as [$script, $argumentos]) {
-            $r = correr($dir . '/bin/' . $script, $argumentos);
-            rechaza($r, 'datos/dinamicos/citas.json:');
-            verdadero(!preg_match('/PHP (Fatal|Warning|Notice|Deprecated)|Stack trace/', $r[1]), "$script: avisos de PHP: " . $r[1]);
+            rechaza(correr($dir . '/bin/' . $script, $argumentos), 'datos/dinamicos/citas.json:');
         }
     }
 };

@@ -67,7 +67,7 @@ $argumentos = Consola::oUso(Argumentos::leer(
 ));
 
 try {
-    $repo = new RetiroRepository(Database::forSite('genealogy'));
+    $repo = new RetiroRepository(Database::delSitio('genealogy'));
     if ($argumentos->soloNuevos) {
         exit(AvisoDeNuevos::ejecutar($repo));
     }

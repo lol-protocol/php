@@ -49,7 +49,7 @@ trait Busqueda
      */
     protected function filasQueContienen(string $select, string $columna, string $texto, string $y, string $orden, int $limit, int $offset): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             "{$select} WHERE " . self::contiene($columna) . "{$y} ORDER BY {$orden}" . self::page($limit, $offset),
             [self::patron($texto)]
         );

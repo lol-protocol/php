@@ -29,13 +29,13 @@ trait Listo
     public static function readiness(Database $db, Migrator $migrator): array
     {
         try {
-            $db->fetchOne('SELECT 1 AS ok');
+            $db->fila('SELECT 1 AS ok');
         } catch (\Throwable $e) {
             return self::noListo('down', 'unknown', 'database: ' . $e->getMessage());
         }
 
         try {
-            $pending = $migrator->pending();
+            $pending = $migrator->pendientes();
         } catch (\Throwable $e) {
             return self::noListo('ok', 'unknown', 'migrations: ' . $e->getMessage());
         }

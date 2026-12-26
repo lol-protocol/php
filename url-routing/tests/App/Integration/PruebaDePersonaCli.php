@@ -20,13 +20,13 @@ abstract class PruebaDePersonaCli extends TestCase
     {
         $this->crearBase('persona_cli_');
 
-        $this->db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Rosa Elena', 'Quintana Soto')", [self::ELLA]);
-        $this->db->execute("INSERT INTO personas (id, nombres, apellidos, madre_id) VALUES (?, 'Hijo', 'Prueba', ?)", [self::HIJO, self::ELLA]);
-        $this->db->execute("INSERT INTO sucesos (id, tipo, fecha, descripcion) VALUES (412979601, 'nacimiento', '1850-03-04', 'Hija de Rosa Elena Quintana')");
+        $this->db->ejecutar("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Rosa Elena', 'Quintana Soto')", [self::ELLA]);
+        $this->db->ejecutar("INSERT INTO personas (id, nombres, apellidos, madre_id) VALUES (?, 'Hijo', 'Prueba', ?)", [self::HIJO, self::ELLA]);
+        $this->db->ejecutar("INSERT INTO sucesos (id, tipo, fecha, descripcion) VALUES (412979601, 'nacimiento', '1850-03-04', 'Hija de Rosa Elena Quintana')");
         Siembra::participa($this->db, 412979601, self::ELLA);
         Siembra::enArbolPublico($this->db);
-        $this->db->execute("INSERT INTO registros (id, titulo, tipo, fecha, fuente) VALUES (97960101, 'Acta de bautismo de Rosa Elena Quintana', 'acta', '1850-03-10', 'Parroquia')");
-        $this->db->execute(
+        $this->db->ejecutar("INSERT INTO registros (id, titulo, tipo, fecha, fuente) VALUES (97960101, 'Acta de bautismo de Rosa Elena Quintana', 'acta', '1850-03-10', 'Parroquia')");
+        $this->db->ejecutar(
             "INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, estado, creado_en) VALUES (7, 'persona', ?, 'me_nombra', 'Soy yo', 'ella@example.com', 'pendiente', ?)",
             [self::ELLA, date('Y-m-d H:i:s')]
         );
@@ -40,6 +40,6 @@ abstract class PruebaDePersonaCli extends TestCase
 
     protected function existe(int $id): bool
     {
-        return $this->db->fetchValue('SELECT 1 FROM personas WHERE id = ?', [$id]) !== null;
+        return $this->db->valor('SELECT 1 FROM personas WHERE id = ?', [$id]) !== null;
     }
 }

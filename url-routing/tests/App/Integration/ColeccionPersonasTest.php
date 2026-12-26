@@ -27,14 +27,14 @@ final class ColeccionPersonasTest extends TestCase
 
     private function siembraSuelta(): void
     {
-        $this->db()->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Suelta', '<b>Prueba</b>')", [self::SUELTA]);
+        $this->db()->ejecutar("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Suelta', '<b>Prueba</b>')", [self::SUELTA]);
         Siembra::naceEn1850($this->db(), self::SUELTA);
-        $this->db()->execute('DELETE FROM coleccion_personas WHERE persona_id = ?', [self::SUELTA]);
+        $this->db()->ejecutar('DELETE FROM coleccion_personas WHERE persona_id = ?', [self::SUELTA]);
     }
 
     private function cuantas(): int
     {
-        return (int)$this->db()->fetchValue('SELECT COUNT(*) FROM coleccion_personas');
+        return (int)$this->db()->valor('SELECT COUNT(*) FROM coleccion_personas');
     }
 
     public function testTheOwnerAddsALoosePersonaToAPublicTreeAndRemovesHer(): void
@@ -55,10 +55,10 @@ final class ColeccionPersonasTest extends TestCase
         $this->assertStringContainsString('Personas agregadas: 1.', $this->pedir(self::PUBLICA, sid: $sid, secreto: self::TOKEN)[1]);
         $this->assertSame(303, $enviar('agregar', [self::SUELTA]), 'twice changes nothing');
 
-        $this->assertNull($this->db()->fetchValue('SELECT actualizado_en FROM colecciones WHERE id = 1048293'), 'the description keeps its review');
+        $this->assertNull($this->db()->valor('SELECT actualizado_en FROM colecciones WHERE id = 1048293'), 'the description keeps its review');
         $this->assertSame(303, $enviar('quitar', [self::SUELTA]));
         $this->assertStringNotContainsString('Suelta', $this->pedir($ficha)[1]);
-        $this->assertSame(1, (int)$this->db()->fetchValue('SELECT COUNT(*) FROM personas WHERE id = ?', [self::SUELTA]), 'her page is not erased');
+        $this->assertSame(1, (int)$this->db()->valor('SELECT COUNT(*) FROM personas WHERE id = ?', [self::SUELTA]), 'her page is not erased');
         $this->assertStringNotContainsString('Suelta', $this->registro());
         $this->assertStringNotContainsString((string)self::SUELTA, $this->registro());
     }

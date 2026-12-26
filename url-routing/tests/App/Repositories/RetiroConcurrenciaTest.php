@@ -79,20 +79,20 @@ class RetiroConcurrenciaTest extends TestCase
     {
         $db = TestDatabases::fresh('pgsql', 'genealogy', seed: true);
         $repo = new RetiroRepository($db);
-        [$proceso, $pipes] = $this->otraPersona((string)$db->fetchValue('SELECT current_schema()'), 1, 1000);
+        [$proceso, $pipes] = $this->otraPersona((string)$db->valor('SELECT current_schema()'), 1, 1000);
 
         // The other person has number 1 but has not committed: this one reads MAX(id) = 0 and tries 1 too.
         $numero = $repo->crear('persona', 6128473105, 'me_nombra', 'Es falso.', 'a@example.com');
         $this->terminar($proceso, $pipes);
 
         $this->assertSame(2, $numero, 'it asked again and got the next number');
-        $this->assertSame([1, 2], array_map('intval', array_column($db->fetchAll('SELECT id FROM pedidos_retiro ORDER BY id'), 'id')), 'both complaints are there');
+        $this->assertSame([1, 2], array_map('intval', array_column($db->filas('SELECT id FROM pedidos_retiro ORDER BY id'), 'id')), 'both complaints are there');
         $this->assertSame(
             ['recibido'],
-            array_column($db->fetchAll('SELECT estado FROM pedido_retiro_eventos WHERE pedido_id = 2'), 'estado'),
+            array_column($db->filas('SELECT estado FROM pedido_retiro_eventos WHERE pedido_id = 2'), 'estado'),
             'and the second has its record'
         );
-        $this->assertSame(6128473105, (int)$db->fetchValue('SELECT recurso_id FROM pedidos_retiro WHERE id = 2'), 'about its own page');
+        $this->assertSame(6128473105, (int)$db->valor('SELECT recurso_id FROM pedidos_retiro WHERE id = 2'), 'about its own page');
     }
 
     public function testAnErrorThatIsNotARaceIsNotRetried(): void
@@ -108,6 +108,6 @@ class RetiroConcurrenciaTest extends TestCase
             $this->assertStringContainsString('check', strtolower($e->getMessage()));
         }
 
-        $this->assertSame(0, (int)$db->fetchValue('SELECT COUNT(*) FROM pedidos_retiro'), 'nothing was stored');
+        $this->assertSame(0, (int)$db->valor('SELECT COUNT(*) FROM pedidos_retiro'), 'nothing was stored');
     }
 }

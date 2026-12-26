@@ -1,6 +1,5 @@
 <?php
 
-use App\Nucleo\Config;
 use App\Vista\Etiquetas;
 
 /** @var array $resumen */
@@ -110,7 +109,7 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
 
 <?php
 $sinEnlace = $ingresosPorCanal['total']['clientes'] - $ingresosPorCanal['total']['con_cliente'];
-$usd = static fn (?float $monto): string => $monto === null ? '—' : Config::dinero($monto);
+$usd = static fn (?float $monto): string => $monto === null ? '—' : dinero_usd($monto);
 ?>
 <div class="panel">
     <h2>Ingresos por canal de adquisición</h2>

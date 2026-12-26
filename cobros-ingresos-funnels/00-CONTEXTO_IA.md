@@ -14,9 +14,11 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 	alta de cliente, corrección de rango y devolución de notas).
 - `src/` por tema: `Nucleo/` (Config, Database, Migrador, errores), `Http/` (Router, Peticion, Csrf, EnvioUnico, Descarga, CSV),
 	`Vista/` (View, `funciones_de_vista.php` y `funciones/`, etiquetas, paginación), `Dominio/` (Dinero, reglas de boleta, pago y cliente,
-	mayoría de edad) y `Consulta/` (filtros y períodos). `Respaldo/`, `Tasas/`, `Estado/` y `Acceso/` son de un solo tema;
+	mayoría de edad y las validaciones: `Validacion`, `ValidacionDeMontos`, `ValidacionDeTextos` y `ValidacionDeFechas`) y `Consulta/` (filtros y períodos). `Respaldo/`, `Tasas/`, `Estado/` y `Acceso/` son de un solo tema;
 	`Desarrollo/` es solo para `bin/recrear_con_datos_de_ejemplo.php`. Los namespaces siguen las carpetas (`App\Nucleo\Config`).
 - `datos/estaticos/` (migraciones y `datos-de-ejemplo.php`) va con el código; `datos/dinamicos/` (respaldos) lo genera la app y git lo ignora.
+- `docs/`: el porqué largo de las reglas (dinero, cartera, listado de boletas, historial de tasas, reglas de pago y de cliente,
+	conexión a la base). El código lleva una línea por método y apunta al documento: leelo antes de cambiar esas reglas.
 - `src/Repositories/`: acceso a datos, una carpeta por entidad (`Boletas/`, `Pagos/`, `Clientes/`, `Cartera/`…; el árbol está en el
 	README). Leen con el trait `Consultas` (`filas()`, `fila()`, `valor()`, `ejecutar()`). SQL con parámetros; lo que se
 	interpola sale de constantes del código.
@@ -48,7 +50,7 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 - Rol y base de desarrollo: `cobros_app` / `cobros_ingresos_funnels` (receta en el README, «Instalación»).
 
 ## Trampas conocidas
-- Ubuntu 24.04 con PHP 8.3 es el entorno de siempre; PHP 8.4 y 8.5 también pasan las pruebas y la CI las corre. Ubuntu 26.04 **no se probó**. `$http_response_header` está deprecada en 8.5: se usa `fopen` + `stream_get_meta_data()`.
+- Ubuntu 24.04 con PHP 8.3 es el entorno de siempre; PHP 8.4 y 8.5 también pasan las pruebas y la CI las corre. Ubuntu 26.04 (PHP 8.5, PostgreSQL 18) también se probó, sin `vps-setup/`, que no corre ahí. `$http_response_header` está deprecada en 8.5: se usa `fopen` + `stream_get_meta_data()`.
 - `README.md` debe nombrar cada archivo de `src/Nucleo/`, `Http/`, `Vista/`, `Dominio/` y `Consulta/`, cada carpeta de
 	`src/`, cada comando de `bin/` y cada migración: lo comprueba
 	`tests/Unit/ReadmeNombraLoQueHayTest.php`.

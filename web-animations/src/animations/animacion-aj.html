@@ -8,26 +8,29 @@
     <link rel="stylesheet" href="animacion-aj.css">
 </head>
 <body class="fullscreen-container">
-    <div class="info-panel">
-        <h2>AJ) Reloj de Arena</h2>
-        <p>Arena fluyendo entre dos compartimientos.</p>
-    </div>
+    <main class="animation-main">
+        <div class="info-panel">
+            <h1>AJ) Reloj de Arena</h1>
+            <p>Arena fluyendo entre dos compartimientos.</p>
+        </div>
 
-    <svg class="hourglass" viewBox="-60 -110 120 220">
-        <defs>
-            <clipPath id="topBulb"><path d="M-45,-95 H45 C45,-40 3,-25 3,0 H-3 C-3,-25 -45,-40 -45,-95 Z"/></clipPath>
-            <clipPath id="bottomBulb"><path d="M-3,0 H3 C3,25 45,40 45,95 H-45 C-45,40 -3,25 -3,0 Z"/></clipPath>
-        </defs>
-        <g clip-path="url(#topBulb)"><rect class="sand sand-top" x="-50" y="-95" width="100" height="95"/></g>
-        <g clip-path="url(#bottomBulb)">
-            <g id="sandContainer" class="grains"></g>
-            <rect class="sand sand-bottom" x="-50" y="0" width="100" height="95"/>
-        </g>
-        <path class="glass" d="M-45,-95 C-45,-40 -3,-25 -3,0 C-3,25 -45,40 -45,95 M45,-95 C45,-40 3,-25 3,0 C3,25 45,40 45,95"/>
-        <path class="frame" d="M-52,-98 H52 M-52,98 H52"/>
-    </svg>
+        <svg class="hourglass" viewBox="-60 -110 120 220">
+            <defs>
+                <clipPath id="topBulb"><path d="M-45,-95 H45 C45,-40 3,-25 3,0 H-3 C-3,-25 -45,-40 -45,-95 Z"/></clipPath>
+                <clipPath id="bottomBulb"><path d="M-3,0 H3 C3,25 45,40 45,95 H-45 C-45,40 -3,25 -3,0 Z"/></clipPath>
+            </defs>
+            <g clip-path="url(#topBulb)"><rect class="sand sand-top" x="-50" y="-95" width="100" height="95"/></g>
+            <g clip-path="url(#bottomBulb)">
+                <g id="sandContainer" class="grains"></g>
+                <rect class="sand sand-bottom" x="-50" y="0" width="100" height="95"/>
+            </g>
+            <path class="glass" d="M-45,-95 C-45,-40 -3,-25 -3,0 C-3,25 -45,40 -45,95 M45,-95 C45,-40 3,-25 3,0 C3,25 45,40 45,95"/>
+            <path class="frame" d="M-52,-98 H52 M-52,98 H52"/>
+        </svg>
 
-    <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+        <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+    </main>
+
     <script src="../helpers/common.js"></script>
     <script src="animacion-aj.js"></script>
 </body>

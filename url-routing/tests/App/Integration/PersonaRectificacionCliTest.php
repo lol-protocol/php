@@ -14,7 +14,7 @@ final class PersonaRectificacionCliTest extends PruebaDePersonaCli
 
         $this->assertSame([0, ''], [$codigo, $error]);
         $this->assertStringContainsString('Anotada la corrección 1: personas.apellidos de la persona ' . self::ELLA, $salida);
-        $fila = $this->db->fetchOne('SELECT persona_id, que, pedido_id FROM rectificaciones_persona');
+        $fila = $this->db->fila('SELECT persona_id, que, pedido_id FROM rectificaciones_persona');
         $this->assertSame([self::ELLA, 'personas.apellidos', 7], [(int)$fila['persona_id'], $fila['que'], (int)$fila['pedido_id']]);
         $this->assertTrue($this->existe(self::ELLA), 'recording a correction changes nothing else');
         $this->assertStringContainsString('personas.apellidos', $this->correr('acceso', (string)self::ELLA)[1]);
@@ -26,7 +26,7 @@ final class PersonaRectificacionCliTest extends PruebaDePersonaCli
             ['rectificacion', (string)self::ELLA, 'personas.apellidos', '--confirmar'], ['acceso', (string)self::ELLA, 'personas.apellidos']] as $args) {
             $this->assertSame(2, $this->correr(...$args)[0], implode(' ', $args));
         }
-        $this->assertSame(0, (int)$this->db->fetchValue('SELECT COUNT(*) FROM rectificaciones_persona'));
+        $this->assertSame(0, (int)$this->db->valor('SELECT COUNT(*) FROM rectificaciones_persona'));
     }
 
     public function testRectificacionOfAnUnknownPersonaOrFieldExitsWithOne(): void
@@ -46,8 +46,8 @@ final class PersonaRectificacionCliTest extends PruebaDePersonaCli
         $this->assertStringContainsString('Se corregiría personas.apellidos de la persona ' . self::ELLA, $salida);
         $this->assertStringContainsString('No cambia lo que ve un visitante', $salida);
         $this->assertStringContainsString('Nada cambió', $salida);
-        $this->assertSame('Quintana Soto', $this->db->fetchValue('SELECT apellidos FROM personas WHERE id = ?', [self::ELLA]), 'the setUp surname');
-        $this->assertSame(0, (int)$this->db->fetchValue('SELECT COUNT(*) FROM rectificaciones_persona'));
+        $this->assertSame('Quintana Soto', $this->db->valor('SELECT apellidos FROM personas WHERE id = ?', [self::ELLA]), 'the setUp surname');
+        $this->assertSame(0, (int)$this->db->valor('SELECT COUNT(*) FROM rectificaciones_persona'));
     }
 
     public function testRectificarConfirmarChangesRecordsAndSaysWhoSeesHer(): void
@@ -59,7 +59,7 @@ final class PersonaRectificacionCliTest extends PruebaDePersonaCli
         $this->assertStringContainsString('CAMBIA lo que ve un visitante: la ve visible y ahora oculta', $salida);
         $this->assertStringContainsString('Mira la página como visitante y como propietario.', $salida);
         $this->assertStringNotContainsString(date('Y', strtotime('-20 years')), $salida, 'the value is not echoed');
-        $fila = $this->db->fetchOne('SELECT persona_id, que, pedido_id FROM rectificaciones_persona');
+        $fila = $this->db->fila('SELECT persona_id, que, pedido_id FROM rectificaciones_persona');
         $this->assertSame([self::ELLA, 'sucesos.fecha', 7], [(int)$fila['persona_id'], $fila['que'], (int)$fila['pedido_id']]);
     }
 
@@ -67,7 +67,7 @@ final class PersonaRectificacionCliTest extends PruebaDePersonaCli
     {
         $this->assertSame(0, $this->correr('rectificar', (string)self::ELLA, 'personas.nombres=Rosa = Elena', '--confirmar')[0]);
 
-        $this->assertSame('Rosa = Elena', $this->db->fetchValue('SELECT nombres FROM personas WHERE id = ?', [self::ELLA]));
+        $this->assertSame('Rosa = Elena', $this->db->valor('SELECT nombres FROM personas WHERE id = ?', [self::ELLA]));
     }
 
     public function testRectificarErrorsExitWithOneOrTwo(): void
@@ -86,7 +86,7 @@ final class PersonaRectificacionCliTest extends PruebaDePersonaCli
         foreach ([['rectificar'], ['rectificar', (string)self::ELLA], ['rectificar', 'personas.nombres=X'], ['rectificar', (string)self::ELLA, 'sin-igual'], ['rectificar', (string)self::ELLA, 'a=b', '--suceso=x']] as $args) {
             $this->assertSame(2, $this->correr(...$args)[0], implode(' ', $args));
         }
-        $this->assertSame(0, (int)$this->db->fetchValue('SELECT COUNT(*) FROM rectificaciones_persona'));
-        $this->assertSame('Rosa Elena', $this->db->fetchValue('SELECT nombres FROM personas WHERE id = ?', [self::ELLA]));
+        $this->assertSame(0, (int)$this->db->valor('SELECT COUNT(*) FROM rectificaciones_persona'));
+        $this->assertSame('Rosa Elena', $this->db->valor('SELECT nombres FROM personas WHERE id = ?', [self::ELLA]));
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Respaldo;
 
 use App\Nucleo\Config;
+use App\Nucleo\CredencialesDeLaBase;
 use DateTimeImmutable;
 use DateTimeZone;
 use InvalidArgumentException;
@@ -74,7 +75,7 @@ final class RespaldoDeLaBase
     public static function desdeElEntorno(string $carpeta, int $diasAConservar = self::DIAS_POR_DEFECTO): self
     {
         return new self(
-            Config::credencialesDeLaBase(),
+            CredencialesDeLaBase::leer(),
             $carpeta,
             $diasAConservar,
             Config::variable('PG_DUMP', 'pg_dump'),

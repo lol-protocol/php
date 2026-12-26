@@ -20,7 +20,7 @@ final class ColeccionesPrivadasPorOmisionTest extends PruebaDeGenealogyRepositor
     public function testATreeSavedWithoutSayingSoIsPrivate(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute("INSERT INTO colecciones (id, nombre, usuario_id) VALUES (1048295, 'Importada', 1)");
+        $db->ejecutar("INSERT INTO colecciones (id, nombre, usuario_id) VALUES (1048295, 'Importada', 1)");
         $repo = new ColeccionRepository($db, Privacidad::propietario());
 
         $this->assertFalse($repo->find(1048295)['publica']);
@@ -34,11 +34,11 @@ final class ColeccionesPrivadasPorOmisionTest extends PruebaDeGenealogyRepositor
     public function testTheTreesThatWereThereStayAsTheyWere(): void
     {
         $db = $this->baseAntesYDespuesDe('023_colecciones_privadas.sql', static function (Database $db): void {
-            $db->execute("INSERT INTO usuarios (id, email, nombre) VALUES (1, 'ana@example.com', 'Ana')");
-            $db->execute("INSERT INTO colecciones (id, nombre, usuario_id) VALUES (1048291, 'Sin decir nada', 1)");
-            $db->execute("INSERT INTO colecciones (id, nombre, usuario_id, publica) VALUES (1048292, 'Privada', 1, FALSE)");
+            $db->ejecutar("INSERT INTO usuarios (id, email, nombre) VALUES (1, 'ana@example.com', 'Ana')");
+            $db->ejecutar("INSERT INTO colecciones (id, nombre, usuario_id) VALUES (1048291, 'Sin decir nada', 1)");
+            $db->ejecutar("INSERT INTO colecciones (id, nombre, usuario_id, publica) VALUES (1048292, 'Privada', 1, FALSE)");
         });
 
-        $this->assertSame([1048291 => 1, 1048292 => 0], array_map('intval', array_column($db->fetchAll('SELECT id, publica FROM colecciones ORDER BY id'), 'publica', 'id')));
+        $this->assertSame([1048291 => 1, 1048292 => 0], array_map('intval', array_column($db->filas('SELECT id, publica FROM colecciones ORDER BY id'), 'publica', 'id')));
     }
 }

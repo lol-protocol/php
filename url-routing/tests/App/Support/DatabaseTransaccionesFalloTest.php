@@ -20,9 +20,9 @@ final class DatabaseTransaccionesFalloTest extends PruebaDeTransacciones
 
         $pdo->beginTransaction();
         $this->grupo($db, 100001);
-        $db->transaction(fn(Database $db) => $this->grupo($db, 100002));
+        $db->transaccion(fn(Database $db) => $this->grupo($db, 100002));
         try {
-            $db->transaction(function (Database $db): void {
+            $db->transaccion(function (Database $db): void {
                 $this->grupo($db, 100003);
                 throw new \RuntimeException('x');
             });
@@ -42,7 +42,7 @@ final class DatabaseTransaccionesFalloTest extends PruebaDeTransacciones
         // $work that ends the transaction itself and then fails: rollBack() would throw "no active
         // transaction" and bury the real error.
         try {
-            $db->transaction(function (Database $db): void {
+            $db->transaccion(function (Database $db): void {
                 $db->pdo()->rollBack();
                 throw new \RuntimeException('el error de verdad');
             });
@@ -59,15 +59,15 @@ final class DatabaseTransaccionesFalloTest extends PruebaDeTransacciones
 
         foreach ([1, 2, 3] as $vuelta) {
             try {
-                $db->transaction(function (Database $db): void {
-                    $db->transaction(function (): void {
+                $db->transaccion(function (Database $db): void {
+                    $db->transaccion(function (): void {
                         throw new \RuntimeException('x');
                     });
                 });
             } catch (\RuntimeException) {
             }
         }
-        $db->transaction(fn(Database $db) => $db->transaction(fn(Database $db) => $this->grupo($db, 100001)));
+        $db->transaccion(fn(Database $db) => $db->transaccion(fn(Database $db) => $this->grupo($db, 100001)));
 
         $this->assertSame([100001], $this->grupos($db), "{$driver}: the depth went back to zero each time");
     }
@@ -85,7 +85,7 @@ final class DatabaseTransaccionesFalloTest extends PruebaDeTransacciones
         $this->grupo($db, 100001);
         $intentos = 0;
 
-        $db->transaction(function (Database $db) use (&$intentos): void {
+        $db->transaccion(function (Database $db) use (&$intentos): void {
             $this->grupo($db, 100002);
             $db->transaccionConReintento(function (Database $db) use (&$intentos): void {
                 $intentos++;

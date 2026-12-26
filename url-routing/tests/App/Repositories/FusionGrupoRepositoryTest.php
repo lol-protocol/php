@@ -19,7 +19,7 @@ class FusionGrupoRepositoryTest extends PruebaDeFusionGrupoRepository
         $db = $this->conDuplicado($driver);
 
         $this->assertSame(['personas' => 1, 'alias' => 1, 'pedidos_retiro' => 0], (new FusionGrupoRepository($db))->resumen(self::DUPLICADO));
-        $this->assertSame(1, (int)$db->fetchValue('SELECT COUNT(*) FROM grupos WHERE id = ?', [self::DUPLICADO]));
+        $this->assertSame(1, (int)$db->valor('SELECT COUNT(*) FROM grupos WHERE id = ?', [self::DUPLICADO]));
     }
 
     #[DataProvider('drivers')]
@@ -29,8 +29,8 @@ class FusionGrupoRepositoryTest extends PruebaDeFusionGrupoRepository
 
         (new FusionGrupoRepository($db))->fusionar(self::DUPLICADO, self::GARCIA);
 
-        $this->assertSame(0, (int)$db->fetchValue('SELECT COUNT(*) FROM grupos WHERE id = ?', [self::DUPLICADO]));
-        $this->assertSame(self::GARCIA, (int)$db->fetchValue('SELECT grupo_id FROM personas WHERE id = ?', [self::PERSONA_DEL_DUPLICADO]));
+        $this->assertSame(0, (int)$db->valor('SELECT COUNT(*) FROM grupos WHERE id = ?', [self::DUPLICADO]));
+        $this->assertSame(self::GARCIA, (int)$db->valor('SELECT grupo_id FROM personas WHERE id = ?', [self::PERSONA_DEL_DUPLICADO]));
 
         $grupos = new GrupoRepository($db, Privacidad::propietario());
         $this->assertSame(self::GARCIA, $grupos->aliasDe(self::DUPLICADO), 'the merged id points to the one that stays');
@@ -43,12 +43,12 @@ class FusionGrupoRepositoryTest extends PruebaDeFusionGrupoRepository
     public function testTheOneThatStaysKeepsWhatItHasAndTakesWhatItLacks(string $driver): void
     {
         $db = $this->conDuplicado($driver);
-        $db->execute('UPDATE grupos SET origen = NULL, descripcion = NULL WHERE id = ?', [self::HERNANDEZ]);
-        $db->execute("UPDATE grupos SET descripcion = 'La mía.' WHERE id = ?", [self::HERNANDEZ]);
+        $db->ejecutar('UPDATE grupos SET origen = NULL, descripcion = NULL WHERE id = ?', [self::HERNANDEZ]);
+        $db->ejecutar("UPDATE grupos SET descripcion = 'La mía.' WHERE id = ?", [self::HERNANDEZ]);
 
         (new FusionGrupoRepository($db))->fusionar(self::DUPLICADO, self::HERNANDEZ);
 
-        $fila = $db->fetchOne('SELECT origen, descripcion FROM grupos WHERE id = ?', [self::HERNANDEZ]);
+        $fila = $db->fila('SELECT origen, descripcion FROM grupos WHERE id = ?', [self::HERNANDEZ]);
         $this->assertSame('mx', $fila['origen'], 'a gap is filled from the duplicate');
         $this->assertSame('La mía.', $fila['descripcion'], 'what it had stays');
     }
@@ -71,8 +71,8 @@ class FusionGrupoRepositoryTest extends PruebaDeFusionGrupoRepository
             (new FusionGrupoRepository($db))->fusionar(self::DUPLICADO, 111111);
             $this->fail('A merge into a grupo that does not exist went through');
         } catch (\DomainException) {
-            $this->assertSame(1, (int)$db->fetchValue('SELECT COUNT(*) FROM grupos WHERE id = ?', [self::DUPLICADO]));
-            $this->assertSame(self::DUPLICADO, (int)$db->fetchValue('SELECT grupo_id FROM personas WHERE id = ?', [self::PERSONA_DEL_DUPLICADO]));
+            $this->assertSame(1, (int)$db->valor('SELECT COUNT(*) FROM grupos WHERE id = ?', [self::DUPLICADO]));
+            $this->assertSame(self::DUPLICADO, (int)$db->valor('SELECT grupo_id FROM personas WHERE id = ?', [self::PERSONA_DEL_DUPLICADO]));
         }
     }
 }

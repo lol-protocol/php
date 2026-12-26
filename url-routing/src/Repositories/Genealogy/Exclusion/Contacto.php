@@ -18,7 +18,7 @@ trait Contacto
     /** El correo que dejó quien pidió; null si no dejó (una solicitud anterior a la migración 019) o ya se borró. */
     public function contactoDe(string $id): ?string
     {
-        $correo = $this->db->fetchValue('SELECT correo FROM exclusion_contacto WHERE exclusion_id = ?', [$id]);
+        $correo = $this->db->valor('SELECT correo FROM exclusion_contacto WHERE exclusion_id = ?', [$id]);
 
         return $correo === null ? null : (string)$correo;
     }
@@ -31,7 +31,7 @@ trait Contacto
      */
     public function depurarContactos(int $meses, ?int $ahora = null): int
     {
-        return $this->db->execute(
+        return $this->db->ejecutar(
             "DELETE FROM exclusion_contacto WHERE exclusion_id IN (
                 SELECT exclusion_id FROM exclusion_evento WHERE tipo IN ('verificada', 'rechazada') AND ocurrido_en < ?)",
             [Tiempo::marca(Tiempo::haceMeses($meses, $ahora ?? time()))]

@@ -1,6 +1,5 @@
 <?php
 
-use App\Nucleo\Config;
 use App\Repositories\Notas\NotaCreditoRepository;
 
 /** @var list<array{tipo: string, texto: string}> $avisos */
@@ -32,7 +31,7 @@ use App\Repositories\Notas\NotaCreditoRepository;
         $resumen['cantidad'] > 0 ? 'Plata de clientes que todavía no volvió' : 'No se debe ninguna devolución',
         alerta: $resumen['cantidad'] > 0
     ) ?>
-    <?= tarjeta_kpi('Total pendiente (USD)', Config::dinero($resumen['total_usd']), 'A la tasa de hoy, como la cartera pendiente') ?>
+    <?= tarjeta_kpi('Total pendiente (USD)', dinero_usd($resumen['total_usd']), 'A la tasa de hoy, como la cartera pendiente') ?>
 </div>
 
 <div class="panel">

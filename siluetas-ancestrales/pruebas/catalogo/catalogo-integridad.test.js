@@ -33,6 +33,8 @@ test('si el tinte pedido no existía ese año se usa el más parecido de su fami
   for (const id of t.ok) assert.equal(TINTES_POR_ID[id].familia, 'rojo');
   const p = generarPersona({ atuendo: 'huaso', anio: 1950, semilla: 3 });
   assert.ok(p.avisos.some((a) => /rojo de granza/i.test(a) && /1950/.test(a)), p.avisos.join(' | '));
+  // Sin año pedido se sustituye igual, pero no se avisa de un año que nadie eligió.
+  assert.deepEqual(generarPersona({ atuendo: 'huaso', semilla: 3 }).avisos.filter((a) => /no existía/.test(a)), []);
   // Cuando el tinte sí existía no hay aviso ni sustitución.
   assert.equal(tintesDelAnio(['rojo-granza'], 1800).sustituye, null);
 });

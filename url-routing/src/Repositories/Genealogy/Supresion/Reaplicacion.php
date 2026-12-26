@@ -18,7 +18,7 @@ final class Reaplicacion extends Repository
      */
     public function volvieron(): array
     {
-        $filas = $this->db->fetchAll('SELECT s.id FROM supresiones_persona s JOIN personas p ON p.id = s.id ORDER BY s.id');
+        $filas = $this->db->filas('SELECT s.id FROM supresiones_persona s JOIN personas p ON p.id = s.id ORDER BY s.id');
 
         return array_map('intval', array_column($filas, 'id'));
     }
@@ -32,7 +32,7 @@ final class Reaplicacion extends Repository
     {
         $ids = $this->volvieron();
         foreach ($ids as $id) {
-            $this->db->transaction(function () use ($borrado, $id): void {
+            $this->db->transaccion(function () use ($borrado, $id): void {
                 $borrado->borrar($id);
             });
         }

@@ -17,7 +17,8 @@ export function armarVestuario(opc, atuendo, azar, { anio, epoca }) {
   const pal = opc.paleta ? { ...paletaAtuendo.colores, ...opc.paleta } : paletaAtuendo.colores; // lo que falte sale del atuendo
   const nombresPaleta = opc.paleta ? null : paletaAtuendo.nombres;
   const paletaIds = paletaAtuendo.ids;
-  if (!opc.paleta && !opc.prendas) avisos.push(...paletaAtuendo.avisos);
+  // Solo si se pidió un año: sin él se usa el punto medio de la época, y avisar de ese año, que nadie eligió, es ruido.
+  if (anio !== undefined && !opc.paleta && !opc.prendas) avisos.push(...paletaAtuendo.avisos);
   const az = azar.hijo('prendas');
   const variacion = opc.variacion ?? 0.5;
   // `vestir`: prendas elegidas una por una (lista de ids o { ranura: id }); los colores salen del catálogo de cada prenda.

@@ -47,7 +47,7 @@ final class ExclusionSolicitudLimitesTest extends PruebaDelFormularioDeExclusion
         $uri = '/q/' . self::PERSONA . '/';
         [$sid, $token] = $this->formulario($uri);
         $this->assertSame(303, $this->pedir($uri, 'POST', $this->valido($token), $sid)[0]);
-        $id = $this->db()->fetchValue('SELECT id FROM exclusion');
+        $id = $this->db()->valor('SELECT id FROM exclusion');
 
         $this->assertSame('pendiente', $this->repo()->find($id)['estado']);
         $this->assertTrue($this->repo()->verificar($id, 'acta vista', 'revisor'));

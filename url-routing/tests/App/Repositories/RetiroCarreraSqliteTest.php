@@ -46,8 +46,8 @@ class RetiroCarreraSqliteTest extends TestCase
 
         $this->assertSame(1, $numero);
         $this->assertSame(2, $this->intentos, 'the first attempt failed and the second was the one that stayed');
-        $this->assertSame(1, (int)$db->fetchValue('SELECT COUNT(*) FROM pedidos_retiro'), 'one pedido, not one per attempt');
-        $this->assertSame(1, (int)$db->fetchValue("SELECT COUNT(*) FROM pedido_retiro_eventos WHERE pedido_id = 1 AND estado = 'recibido'"), 'its event with it');
+        $this->assertSame(1, (int)$db->valor('SELECT COUNT(*) FROM pedidos_retiro'), 'one pedido, not one per attempt');
+        $this->assertSame(1, (int)$db->valor("SELECT COUNT(*) FROM pedido_retiro_eventos WHERE pedido_id = 1 AND estado = 'recibido'"), 'its event with it');
     }
 
     public function testSiElChoqueNoCesaSeRindeAlAgotarLosIntentos(): void
@@ -63,7 +63,7 @@ class RetiroCarreraSqliteTest extends TestCase
 
         $this->assertGreaterThan(1, $this->intentos, 'it did try again');
         $this->assertLessThan(10, $this->intentos, 'and it did not try forever');
-        $this->assertSame(0, (int)$db->fetchValue('SELECT COUNT(*) FROM pedidos_retiro'), 'nothing half-written');
+        $this->assertSame(0, (int)$db->valor('SELECT COUNT(*) FROM pedidos_retiro'), 'nothing half-written');
     }
 
     public function testOtroErrorNoSeReintenta(): void

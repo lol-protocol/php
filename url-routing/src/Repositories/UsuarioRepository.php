@@ -12,7 +12,7 @@ final class UsuarioRepository extends Repository
      */
     public function find(int $id): ?array
     {
-        return $this->db->fetchOne('SELECT id, email, nombre, creado_en FROM usuarios WHERE id = ?', [$id]);
+        return $this->db->fila('SELECT id, email, nombre, creado_en FROM usuarios WHERE id = ?', [$id]);
     }
 
     /**
@@ -22,7 +22,7 @@ final class UsuarioRepository extends Repository
      */
     public function deseos(int $usuarioId): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             'SELECT p.id, p.nombre, p.precio_centavos, p.moneda, p.activo
                FROM deseos d JOIN productos p ON p.id = d.producto_id
               WHERE d.usuario_id = ?
@@ -38,7 +38,7 @@ final class UsuarioRepository extends Repository
      */
     public function direcciones(int $usuarioId): array
     {
-        $rows = $this->db->fetchAll(
+        $rows = $this->db->filas(
             'SELECT alias, destinatario, calle, ciudad, codigo_postal, pais, principal
                FROM direcciones WHERE usuario_id = ?
               ORDER BY principal DESC, alias',

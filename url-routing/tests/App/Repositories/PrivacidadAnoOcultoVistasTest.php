@@ -51,12 +51,12 @@ final class PrivacidadAnoOcultoVistasTest extends PruebaDeNacimientoOculto
     public function testAPlacePageIsFilledWithVisiblePeopleEvenWhenHiddenOnesComeFirst(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute("INSERT INTO lugares (ruta, padre_ruta, codigo, nombre, nivel) VALUES ('pe', NULL, 'pe', 'Perú', 1)");
+        $db->ejecutar("INSERT INTO lugares (ruta, padre_ruta, codigo, nombre, nivel) VALUES ('pe', NULL, 'pe', 'Perú', 1)");
         foreach ([[6128479401, '1801-01-01'], [6128479402, '1802-01-01'], [6128479403, '1803-01-01']] as [$id, $fecha]) {
             $this->nacida($db, $id, $fecha);
-            $db->execute("UPDATE sucesos SET lugar_ruta = 'pe' WHERE id IN (SELECT suceso_id FROM suceso_participantes WHERE persona_id = ?)", [$id]);
+            $db->ejecutar("UPDATE sucesos SET lugar_ruta = 'pe' WHERE id IN (SELECT suceso_id FROM suceso_participantes WHERE persona_id = ?)", [$id]);
         }
-        $db->execute('UPDATE personas SET viva = TRUE WHERE id = ?', [6128479401]); // the earliest, hidden by the owner's mark
+        $db->ejecutar('UPDATE personas SET viva = TRUE WHERE id = ?', [6128479401]); // the earliest, hidden by the owner's mark
 
         $this->assertSame(
             [6128479402, 6128479403],
@@ -82,7 +82,7 @@ final class PrivacidadAnoOcultoVistasTest extends PruebaDeNacimientoOculto
         ];
         $this->assertContains(self::JOSE, $antes['red']);
 
-        $db->execute('UPDATE personas SET viva = TRUE WHERE id = ?', [self::JOSE]); // born in 1868, hidden by the mark
+        $db->ejecutar('UPDATE personas SET viva = TRUE WHERE id = ?', [self::JOSE]); // born in 1868, hidden by the mark
 
         $this->assertSame($antes['total'] - 1, (int)$repo->find(582317)['total_personas']);
         $this->assertNotContains(self::JOSE, self::ids($repo->red(582317)));

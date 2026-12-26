@@ -67,7 +67,7 @@ function salidaDelEtiquetador(string $python, string $carpeta, string $texto, in
         if (@stream_select($leer, $escribir, $excepto, $segundos, (int) (($restante - $segundos) * 1_000_000)) === false) {
             continue; // una señal interrumpió la espera: se vuelve a mirar el tiempo y a esperar
         }
-        if ($escribir !== [] && $entrada !== null) {
+        if ($escribir !== []) { // stream_select() deja en $escribir solo lo que se puede escribir ahora: la entrada, si sigue abierta
             $escritos = @fwrite($entrada, $porEscribir);
             $porEscribir = $escritos === false ? '' : substr($porEscribir, $escritos); // false: el proceso ya cerró su entrada
             if ($porEscribir === '') {

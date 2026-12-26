@@ -31,10 +31,10 @@ trait ConMigracionPendiente
                     copy($archivo, $dir . '/' . basename($archivo));
                 }
             }
-            $migrador()->migrate();
+            $migrador()->migrar();
             $sembrar($db);
             copy($origen . $migracion, $dir . '/' . $migracion);
-            $migrador()->migrate();
+            $migrador()->migrar();
         } finally {
             array_map('unlink', glob($dir . '/*') ?: []);
             @rmdir($dir);

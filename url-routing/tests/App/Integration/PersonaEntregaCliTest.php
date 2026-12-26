@@ -20,7 +20,7 @@ final class PersonaEntregaCliTest extends PruebaDePersonaCli
         preg_match('#/e/([0-9a-f]{64})/#', $salida, $token);
         preg_match('/\b([A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4})\b/', $salida, $clave);
         $this->assertSame(self::ELLA, (new \App\Repositories\Genealogy\EntregaRepository($this->db))->abrir($token[1], $clave[1]), 'what it printed opens it');
-        $guardado = json_encode($this->db->fetchAll('SELECT * FROM entregas_persona'), JSON_THROW_ON_ERROR);
+        $guardado = json_encode($this->db->filas('SELECT * FROM entregas_persona'), JSON_THROW_ON_ERROR);
         $this->assertStringNotContainsString($token[1], $guardado);
         $this->assertStringNotContainsString($clave[1], $guardado);
     }
@@ -40,7 +40,7 @@ final class PersonaEntregaCliTest extends PruebaDePersonaCli
         foreach ([['entrega'], ['entrega', (string)self::ELLA, '--confirmar'], ['entrega', (string)self::ELLA, '--dias=2', '--revocar'], ['acceso', (string)self::ELLA, '--revocar'], ['entrega', (string)self::ELLA, '--dias=x']] as $args) {
             $this->assertSame(2, $this->correr(...$args)[0], implode(' ', $args));
         }
-        $this->assertSame(3, (int)$this->db->fetchValue('SELECT COUNT(*) FROM entregas_persona'), 'only the three of before; the rest changed nothing');
+        $this->assertSame(3, (int)$this->db->valor('SELECT COUNT(*) FROM entregas_persona'), 'only the three of before; the rest changed nothing');
     }
 
     public function testResumenPrintsTheDraftAloneOnStdoutAndTheAdviceOnStderr(): void

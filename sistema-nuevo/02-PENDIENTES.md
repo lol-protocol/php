@@ -7,6 +7,7 @@ Lo que queda, por prioridad. 🧑 = lo decide o lo hace una persona.
 - 🧑 Poner `BACKOFFICE_BD_CLAVE` propia en cada servidor (`.env.ejemplo`): la de desarrollo está en el código.
 
 ## 🟡 Media
+- 🧑 Dar al proxy web su archivo de nginx completo (dominio y certificado) y probarlo en el servidor: `00-LEEME.md` trae solo los bloques `location`.
 - 🧑 Un solo usuario admin demo: para un despliegue real hay que sacarlo del código y permitir más de uno.
 - 🧑 Probar en un servidor real los pasos de Windows al VPS (`00-LEEME.md`): están escritos con git, pero todavía no hay servidor.
 

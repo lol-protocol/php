@@ -26,7 +26,7 @@ class SolicitudTest extends TestCase
 
     private function cuantas(): int
     {
-        return (int)$this->db()->fetchValue('SELECT COUNT(*) FROM solicitudes_persona');
+        return (int)$this->db()->valor('SELECT COUNT(*) FROM solicitudes_persona');
     }
 
     public function testOnlyAPersonasPageLinksToTheForm(): void
@@ -57,7 +57,7 @@ class SolicitudTest extends TestCase
     public function testASentSolicitudWaitsForTheOwnerAndDoesNothingElse(): void
     {
         [$sid, $token] = $this->formulario(self::PEDIR);
-        $personas = (int)$this->db()->fetchValue('SELECT COUNT(*) FROM personas');
+        $personas = (int)$this->db()->valor('SELECT COUNT(*) FROM personas');
 
         $this->assertSame(403, $this->pedir(self::PEDIR, 'POST', ['csrf_token' => 'x'] + $this->valida($token), $sid)[0], 'wrong token');
         foreach (['derecho' => 'borrar_todo', 'detalle' => '   ', 'contacto' => 'no-es-un-correo'] as $campo => $malo) {
@@ -69,9 +69,9 @@ class SolicitudTest extends TestCase
         $this->assertSame(0, $this->cuantas(), 'none of them was stored');
 
         $this->assertSame(303, $this->pedir(self::PEDIR, 'POST', $this->valida($token), $sid)[0]);
-        $fila = $this->db()->fetchOne('SELECT * FROM solicitudes_persona');
+        $fila = $this->db()->fila('SELECT * FROM solicitudes_persona');
         $this->assertSame([6128473105, 'acceso', 'pendiente', 'juan@example.com'], [(int)$fila['persona_id'], $fila['derecho'], $fila['estado'], $fila['contacto']]);
-        $this->assertSame($personas, (int)$this->db()->fetchValue('SELECT COUNT(*) FROM personas'), 'it erased nobody');
+        $this->assertSame($personas, (int)$this->db()->valor('SELECT COUNT(*) FROM personas'), 'it erased nobody');
         $this->assertSame(200, $this->pedir('/6128473105/')[0], 'and hid nothing');
         $this->assertStringNotContainsString('juan@example.com', $this->registro(), 'the log never names who asked');
         $this->assertStringNotContainsString('quiero ver qué datos', $this->registro());

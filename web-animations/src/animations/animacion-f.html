@@ -8,24 +8,27 @@
     <link rel="stylesheet" href="animacion-f.css">
 </head>
 <body class="fullscreen-container">
-    <div class="info-panel">
-        <h2>F) Polígono Morphing</h2>
-        <p>Una forma se transforma entre círculo, cuadrado, triángulo y hexágono.</p>
-    </div>
+    <main class="animation-main">
+        <div class="info-panel">
+            <h1>F) Polígono Morphing</h1>
+            <p>Una forma se transforma entre círculo, cuadrado, triángulo y hexágono.</p>
+        </div>
 
-    <div class="morph-container">
-        <svg viewBox="0 0 200 200" class="morph-shape">
-            <defs>
-                <linearGradient id="gradientMorph" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="var(--color-3)" />
-                    <stop offset="100%" stop-color="var(--color-4)" />
-                </linearGradient>
-            </defs>
-            <path d="M100,100 m-80,0 a80,80 0 1,0 160,0 a80,80 0 1,0 -160,0"/>
-        </svg>
-    </div>
+        <div class="morph-container">
+            <svg viewBox="0 0 200 200" class="morph-shape">
+                <defs>
+                    <linearGradient id="gradientMorph" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="var(--color-3)" />
+                        <stop offset="100%" stop-color="var(--color-4)" />
+                    </linearGradient>
+                </defs>
+                <path d="M100,100 m-80,0 a80,80 0 1,0 160,0 a80,80 0 1,0 -160,0"/>
+            </svg>
+        </div>
 
-    <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+        <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+    </main>
+
     <script src="../helpers/common.js"></script>
     <script src="animacion-f.js"></script>
 </body>

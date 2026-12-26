@@ -12,6 +12,17 @@ function esLangValido(string $lang): bool
 }
 
 /**
+ * Los idiomas de datos/estaticos/idiomas.json, por su código de 3 letras.
+ *
+ * @return array<string, array<string, mixed>>
+ * @throws RuntimeException|JsonException si el archivo no se puede leer
+ */
+function leerIdiomas(): array
+{
+    return array_column(leerJson(DATOS_ESTATICOS . '/idiomas.json')['idiomas'], null, 'codigo');
+}
+
+/**
  * El valor de lang= de un grupo de ejemplos.json (su campo «html»), ya comprobado.
  *
  * @param array<string, mixed> $grupoDeEjemplos

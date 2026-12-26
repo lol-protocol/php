@@ -63,6 +63,34 @@ $pruebas['comprobar-revisiones rechaza una cabecera incorrecta'] = function (): 
 };
 
 // Los documentos repiten datos y reglas del código: que no se desalineen sin que nada falle.
+$pruebas['comprobar-revisiones acepta un registro guardado con BOM (Excel y el Bloc de notas de Windows lo ponen)'] = function (): void {
+    pasa(correrComprobarRevisiones("spa,cita,spa-c1,correcto,Ana,2026-10-26,\n", "\xEF\xBB\xBFidioma,alcance,elemento,veredicto,revisor,fecha,nota", '2026-12-01'), '1 fila(s)');
+};
+$pruebas['revisar-auto: sin la cabecera del registro (archivo vacío) se niega a escribir, y no toca el archivo'] = function (): void {
+    $dir = proyectoConCitas([citaConExtractos()], EXTRACTOS_BUENOS);
+    file_put_contents($dir . '/datos/dinamicos/revisiones.csv', '');
+    rechaza(correr($dir . '/bin/revisar-auto.php', ['--escribir']), 'Cabecera incorrecta');
+    igual('', (string) file_get_contents($dir . '/datos/dinamicos/revisiones.csv'), 'el archivo debía quedar como estaba:');
+};
+$pruebas['escribirRevisiones: escribe entero y sin dejar el temporal; si no puede, deja el registro como estaba'] = function (): void {
+    $ruta = temporal() . '/revisiones.csv';
+    $filas = [filaDeRevision('spa', 'cita', 'spa-c1', 'correcto', 'Ana', '2026-10-26', 'con, coma y "comillas"')];
+    escribirRevisiones($ruta, COLUMNAS_DE_REVISION, $filas);
+    $leido = leerRevisiones($ruta);
+    igual(COLUMNAS_DE_REVISION, $leido['cabecera'], 'cabecera:');
+    igual($filas, array_map(static fn (array $f): array => $f[1], $leido['filas']), 'filas:');
+    verdadero(!file_exists($ruta . '.tmp'), 'no debía quedar el archivo temporal');
+    $antes = (string) file_get_contents($ruta);
+    mkdir($ruta . '.tmp'); // el temporal no se puede abrir: la escritura falla antes de tocar el registro
+    try {
+        escribirRevisiones($ruta, COLUMNAS_DE_REVISION, []);
+        verdadero(false, 'debía lanzar una excepción');
+    } catch (RuntimeException $error) {
+        verdadero(str_contains($error->getMessage(), 'no se pudo escribir'), 'mensaje: ' . $error->getMessage());
+    }
+    igual($antes, (string) file_get_contents($ruta), 'el registro anterior debía quedar como estaba:');
+};
+
 $pruebas['CRITERIOS.md: la tabla de idiomas coincide con datos/estaticos/idiomas.json'] = function (): void {
     $doc = (string) file_get_contents(RAIZ . '/docs/CRITERIOS.md');
     preg_match_all('/`([a-z]{3})` · `([a-z]{2})` \| ([^|]+?) \|/u', $doc . ' |', $m, PREG_SET_ORDER);

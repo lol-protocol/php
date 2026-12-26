@@ -12,7 +12,7 @@ from pathlib import Path
 # Año de cada dato de paises.csv. Los demás (alfabetización, internet, libertad, democracia y
 # corrupción) varían por país: datos_detalle.csv guarda el año de cada uno.
 ANIO_POBLACION = 2024
-ANIO_IDH = 2023
+ANIO_IDH = 2025
 ANIO_PIB_PPA = 2023
 ANIO_PIB_NOMINAL = 2024  # si falta, el último año con dato desde ANIO_PIB_NOMINAL_MINIMO
 ANIO_PIB_NOMINAL_MINIMO = 2021

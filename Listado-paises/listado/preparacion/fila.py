@@ -57,7 +57,7 @@ def completar_fila(fila, clave, fuentes, faltan, detalle):
     poner("pib_per_capita_usd", nominal, entero, "Banco Mundial")
     if nominal and nominal[0] != ANIO_PIB_NOMINAL:
         faltan["nominal_anterior"].append(f"{fila['codigo']} {nominal[0]}")
-    poner("idh", en_anio(fuentes.idh.get(clave, {}), ANIO_IDH), "{:.3f}".format, "PNUD vía Gapminder")
+    poner("idh", en_anio(fuentes.idh.get(clave, {}), ANIO_IDH), "{:.3f}".format, "PNUD vía Our World in Data")
     alfabetizacion, fuente = alfabetizacion_actual(clave, fuentes)
     poner("alfabetizacion_adultos", alfabetizacion, UN_DECIMAL, fuente)
     poner("usuarios_internet", ultimo_dato(fuentes.internet.get(clave, {}), ANIO_MINIMO_INTERNET),

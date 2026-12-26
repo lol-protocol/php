@@ -142,7 +142,7 @@ foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/vectores-idiomas.tsv", 3) 
     $obtenidos = implode(' ', Idioma::cargar($codigo)->terminos($frase));
     comprobar("$codigo: «" . mb_substr($frase, 0, 30) . '…»', $obtenidos === $esperados, "obtuve «{$obtenidos}»");
 }
-comprobar('el archivo de frases tiene 28 filas', $filas === 28, (string) $filas);
+comprobar('el archivo de frases tiene 29 filas', $filas === 29, (string) $filas);
 $filasLibros = 0;
 $filasSilencio = 0;
 $conversadoresSilencio = [];

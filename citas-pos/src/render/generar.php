@@ -15,7 +15,7 @@ function generarPiezas(array &$pendientes): array
     $frases = frasesParaGenerar(
         leerJson(DATOS_ESTATICOS . '/ejemplos.json'),
         ['citas' => leerCitas()],
-        leerJson(DATOS_ESTATICOS . '/idiomas.json'),
+        leerIdiomas(),
         elementosAprobados(ARCHIVO_REVISIONES),
         $pendientes
     );

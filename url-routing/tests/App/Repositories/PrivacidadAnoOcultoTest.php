@@ -33,7 +33,7 @@ final class PrivacidadAnoOcultoTest extends PruebaDeNacimientoOculto
     public function testAHiddenDeathLeavesOnlyItsYear(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479301, 'Hija', 'Declarante')");
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479301, 'Hija', 'Declarante')");
         Siembra::enArbolPublico($db);
         $this->suceso($db, 412999302, 'nacimiento', '1970-05-05', [6128479301]);
         $this->participa($db, 412000013, 6128479301, 'declarante'); // Antonio's death, 1971-01-18
@@ -48,9 +48,9 @@ final class PrivacidadAnoOcultoTest extends PruebaDeNacimientoOculto
     public function testAHiddenEventWithoutADateStaysWithoutOne(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479330, 'Sin', 'Fecha')");
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479330, 'Sin', 'Fecha')");
         Siembra::enArbolPublico($db);
-        $db->execute("INSERT INTO sucesos (id, tipo) VALUES (412999330, 'defuncion')");
+        $db->ejecutar("INSERT INTO sucesos (id, tipo) VALUES (412999330, 'defuncion')");
         $this->participa($db, 412999330, 6128479330, 'principal');
         $this->participa($db, 412999330, self::ROSA, 'declarante');
 

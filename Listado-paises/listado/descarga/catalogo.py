@@ -15,10 +15,10 @@ MASAKHAPOS_LENGUAS = ["bam", "bbj", "ewe", "fon", "hau", "ibo", "kin", "lug", "l
                       "nya", "pcm", "sna", "swa", "tsn", "twi", "wol", "xho", "yor", "zul"]
 COMMON_CRAWL = f"{RAW}/commoncrawl/cc-crawl-statistics/ea9a79ea09b492cd2a0afcafbe93daf8fee45564/plots/languages.csv"
 # El grapher de Our World in Data no tiene versiones fijas: fuentes.sha256 guarda la que se usó.
-POBLACION_OWID = ("https://ourworldindata.org/grapher/population.csv"
-                  "?v=1&csvType=full&useColumnShortNames=true")
-CORRUPCION_OWID = ("https://ourworldindata.org/grapher/ti-corruption-perception-index.csv"
-                   "?v=1&csvType=full&useColumnShortNames=true")
+GRAPHER = "https://ourworldindata.org/grapher/{}.csv?v=1&csvType=full&useColumnShortNames=true"
+POBLACION_OWID = GRAPHER.format("population")
+CORRUPCION_OWID = GRAPHER.format("ti-corruption-perception-index")
+IDH_OWID = GRAPHER.format("human-development-index")
 NATURAL_EARTH = (f"{RAW}/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19"
                  "/geojson/ne_50m_admin_0_countries.geojson")
 
@@ -49,7 +49,7 @@ FUENTES_DE_DATOS = {
     "hyde": ("hyde-regiones.csv", owid("Global Population by Region with projections - HYDE (2016) & UN (2017)")),
     "natalidad-gapminder": ("natalidad-gapminder.csv",
                             gapminder(SYSTEMA_GLOBALIS, "crude_birth_rate_births_per_1000_population", "geo")),
-    "idh": ("idh-gapminder.csv", gapminder(SYSTEMA_GLOBALIS, "hdi_human_development_index", "geo")),
+    "idh": ("idh-owid.csv", IDH_OWID),
     "alfabetizacion": ("alfabetizacion-gapminder.csv",
                        gapminder(SYSTEMA_GLOBALIS, "literacy_rate_adult_total_percent_of_people_ages_15_and_above", "geo")),
     "internet": ("internet-gapminder.csv", gapminder(SYSTEMA_GLOBALIS, "internet_users", "geo")),

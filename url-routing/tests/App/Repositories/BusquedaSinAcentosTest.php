@@ -20,7 +20,7 @@ class BusquedaSinAcentosTest extends PruebaDeBusquedaSinAcentos
     {
         $db = TestDatabases::fresh($driver, 'genealogy');
         foreach (self::APELLIDOS as $id => $apellido) {
-            $db->execute('INSERT INTO grupos (id, apellido) VALUES (?, ?)', [$id, $apellido]);
+            $db->ejecutar('INSERT INTO grupos (id, apellido) VALUES (?, ?)', [$id, $apellido]);
         }
         $repo = new GrupoRepository($db);
 
@@ -37,10 +37,10 @@ class BusquedaSinAcentosTest extends PruebaDeBusquedaSinAcentos
     public function testUnTextoASCIIQuedaIgualEnLaBaseDeDatos(): void
     {
         $db = TestDatabases::fresh('sqlite', 'genealogy');
-        $db->execute('INSERT INTO grupos (id, apellido) VALUES (100001, ?)', ['Kowalski Smith-Jones']);
+        $db->ejecutar('INSERT INTO grupos (id, apellido) VALUES (100001, ?)', ['Kowalski Smith-Jones']);
 
         $expresion = (new \ReflectionMethod(Repository::class, 'sinAcentos'))->invoke(null, 'apellido');
 
-        $this->assertSame('kowalski smith-jones', $db->fetchValue("SELECT {$expresion} FROM grupos WHERE id = 100001"));
+        $this->assertSame('kowalski smith-jones', $db->valor("SELECT {$expresion} FROM grupos WHERE id = 100001"));
     }
 }

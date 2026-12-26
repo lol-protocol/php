@@ -5,7 +5,8 @@ hasta que el servidor lo proteja (paso 10), no cargues datos reales.
 
 ## 🚀 De Windows al VPS, paso a paso
 
-Hace falta Windows 10 u 11 (ya traen `ssh` y `scp` en PowerShell) y un VPS con **Ubuntu 24.04** (los scripts de `vps-setup/` no corren en otra versión: se niegan en la 26.04).
+Hace falta Windows 10 u 11 (ya traen `ssh` y `scp` en PowerShell) y un VPS con **Ubuntu 24.04**. Con **26.04** estos pasos también
+funcionan, cambiando `php8.3` por `php8.5` en el paso 4 y en el nginx del paso 10; lo que no corre ahí son los scripts de `vps-setup/`, que se niegan.
 Lo que está entre `<COMPLETAR_...>` lo ponés vos. En el servidor entrás con un usuario que pueda usar `sudo`; `<COMPLETAR_USUARIO_DE_LA_APP>`
 es otro: con el que corre PHP (`www-data` en el PHP-FPM que instala Ubuntu).
 
@@ -20,7 +21,7 @@ es otro: con el que corre PHP (`www-data` en el PHP-FPM que instala Ubuntu).
 4. 🧰 **Solo la primera vez:** instalá lo que hace falta (PHP 8.3 con sus extensiones, PostgreSQL, nginx, Composer y `rsync`):
 	`sudo apt update`
 	`sudo apt install php8.3-fpm php8.3-cli php8.3-pgsql php8.3-mbstring postgresql nginx apache2-utils composer rsync`
-	(`apache2-utils` trae `htpasswd`, para la clave del paso 10)
+	(en Ubuntu 26.04 los `php8.3-*` no existen: son `php8.5-*`. `apache2-utils` trae `htpasswd`, para la clave del paso 10)
 5. 🔎 **Simulá** (no escribe nada):
 	`cd /tmp/cobros-nuevo && bash deploy/desplegar-vps.sh --destino=<COMPLETAR_RUTA_EN_EL_VPS>`
 	(con `bash` porque Windows no guarda el permiso de ejecución; si dice `\r: command not found`, corré antes

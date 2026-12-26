@@ -401,9 +401,32 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 - ➖ No se renombran `getInstance()` (la convención del singleton, la usan todas las clases), `start()`/`resume()` ni los nombres de la API de otras carpetas (`Database::execute`, `fetchAll`…), que se hacen por carpeta en otra ronda.
 - 🧪 Mismas pruebas antes y después; PHPStan sin errores. 23 archivos, 89 cambios (código, vistas, pruebas y documentos).
 
+## ✏️ Cambiar el nombre y la descripción de un árbol
+
+- ✏️ Se cambian en `/{id}/2/`, solo el propietario. Una descripción nueva no se ve hasta publicarla en `/0/5/`; el nombre se ve enseguida.
+- 🚦 Los dos pasan por el filtro de difamación. Un nombre marcado pide confirmar que se leyó; una descripción marcada lo dice en el aviso.
+
 ## 🏷️ Nombres en español en `Support/Nucleo/` (ronda 22)
 
 - ♻️ `ServiceLocator`: `getRouter` → `enrutador`, `getDatabase` → `baseDeDatos`, `getUrlHelper` → `ayudaDeUrl`, `getLogger` → `registro`, `getSessionManager` → `sesiones`, `getLocale` → `idioma`.
 - ♻️ `Config`: `getInt` → `entero` y `getBool` → `booleano`.
 - ➖ Se quedan `Config::get()` y `Container::get()` (61 y varios llamadores, y el nombre es el de cualquier contenedor), `getInstance()` (la convención del singleton), `ConPeticion::getString()` (es de `Controllers/`, otra carpeta) y los de `Logger` (`info`, `warning`, `error`).
 - 🧪 Mismas pruebas antes y después; PHPStan sin errores. 24 archivos, 54 cambios.
+
+## 🏷️ Nombres en español en `Support/Datos/` (ronda 23)
+
+- ♻️ `Database`: `execute` → `ejecutar`, `fetchAll` → `filas`, `fetchOne` → `fila`, `fetchValue` → `valor`, `transaction` → `transaccion`, `insert` → `insertar`, `update` → `actualizar`, `delete` → `borrar`, `forSite` → `delSitio` (también en `Migrator`). Lo mismo en `Sentencias` (`insertar`, `actualizar`, `borrar`).
+- ♻️ `Migrator`: `migrate` → `migrar`, `pending` → `pendientes`, `seed` → `sembrar`; `Scripts::statements` → `sentencias`.
+- ➖ Las llamadas al `PDOStatement` de PHP (`execute`, `fetchAll`) no cambian: son de PDO, no del proyecto. Tampoco los nombres de archivo (`bin/migrate.php`).
+- 🧪 Mismas pruebas antes y después; PHPStan sin errores. 196 archivos, 715 cambios (código, pruebas, scripts de despliegue y documentos).
+
+## 🏷️ Nombres en español en `Support/Rutas/Router.php` (ronda 24)
+
+- ♻️ `Router`: `loadConfig` → `cargarConfig`, `dispatch` → `despachar`, `typeLength` → `largoDelTipo`, `typeForLength` → `tipoPorLargo`, `typeForId` → `tipoDeId`, `actionCode` → `codigoDeAccion`, `ACCOUNT_SEGMENT` → `SEGMENTO_DE_CUENTA`.
+- ♻️ Los métodos internos de `Router`: `parseSegments` → `leerSegmentos`, `initializeStrategies` → `iniciarEstrategias`, `callController` → `llamarControlador`, `handleError` → `responderError` y `handleNotFound` → `responderNoEncontrada` (solo el de `Despacho`; el de los controladores es de `Controllers/` y no cambia).
+- ➖ Se quedan `MatchStrategy::matches()`/`resolve()` y `ConfigValidator::validate()` (los usan 17 y 7 archivos y siguen el patrón de estrategia).
+- 🩹 Con el renombrado de `Support/Datos/` (ronda 23), el PR #1801 (cambiar el nombre y la descripción de un árbol) se fusionó después con los nombres viejos: `ColeccionRepository::fijarTextos()` llamaba a `Database::execute()`, que ya no existe, y su prueba también. Se corrigen aquí (`ejecutar`, `fila`).
+- 🧪 PHPStan sin errores. 21 archivos, 56 cambios, más esas 3 líneas.
+
+## 🔎 Revisión del 26-dic-2026
+- ✅ C3 · `00-CONTEXTO_IA.md` · la regla de fusionar coincide con el `CLAUDE.md` de la raíz.

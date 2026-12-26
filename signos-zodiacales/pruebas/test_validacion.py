@@ -1,6 +1,7 @@
 """Los validadores: lo que dejaban pasar hasta la 1.4.1 y los datos mal formados, que se reportan en vez de tumbarlos."""
 import random
 
+from generar_cargar import _leer_json
 from zodiaco_nucleo.calendario import _el_que_cubre
 from zodiaco_nucleo.luna import _modulo_360
 
@@ -41,6 +42,36 @@ class PruebasDeLosHuecosDeLaValidacion(unittest.TestCase):
         fechas = json.loads(zodiaco.ANIO_NUEVO.read_text(encoding="utf-8"))["fechas"]
         for mala in ("20260217", "2026-W08-2", None):  # date.fromisoformat() admite las dos primeras
             self.assertDetecta("anio-nuevo-lunar/2026: la fecha no es AAAA-MM-DD", generar.validar_anio_nuevo({**fechas, "2026": mala}))
+
+
+class PruebasDeLosGlosariosCompartidos(unittest.TestCase):
+    """Los tres archivos comparten glosarios: una clave solo sobra si no la usa ninguno."""
+
+    def setUp(self):
+        self.archivos = [cargar_datos(), json.loads(zodiaco.ANIO_NUEVO.read_text(encoding="utf-8")),
+                         *map(copy.deepcopy, (zodiaco.cargar_espiritus(), zodiaco.cargar_arboles(), zodiaco.cargar_numerologia()))]
+        self.esp, self.arb, self.num = self.archivos[2:]
+
+    def errores(self):
+        return generar.errores_de_los_datos(*self.archivos, generar.CHANGELOG.read_text(encoding="utf-8"))
+
+    def test_una_clave_que_solo_usa_otro_archivo_no_sobra(self):
+        self.esp["cualidades"]["nueva"] = {c: f"nueva {c}" for c in generar.IDIOMAS}
+        self.arb["rasgos"]["otra"] = {c: f"otra {c}" for c in generar.IDIOMAS}
+        self.assertEqual(self.errores(), ["espiritus/cualidades/nueva: nadie la usa (bórrala del glosario)",
+                                          "arboles/rasgos/otra: nadie lo usa (bórralo del glosario)"])
+        self.num["numeros"][0]["rasgos"] = ["nueva", "otra"]
+        self.assertEqual(self.errores(), [])
+
+
+class PruebasDeLaLecturaDelJson(unittest.TestCase):
+    def test_un_json_con_claves_repetidas_o_mal_escrito_se_dice_y_termina(self):
+        with tempfile.TemporaryDirectory() as carpeta:
+            ruta = pathlib.Path(carpeta) / "malo.json"
+            for texto, aviso in (('{"a": {"b": 1, "b": 2}}', r"malo\.json: claves repetidas en un mismo objeto: \['b'\]"), ('{"a": 1,}', r"malo\.json: ")):
+                ruta.write_text(texto, encoding="utf-8")
+                with self.assertRaisesRegex(SystemExit, aviso):
+                    _leer_json(ruta)
 
 
 class PruebasDeDatosMalFormados(unittest.TestCase):

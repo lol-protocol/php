@@ -12,14 +12,17 @@ const AnimationTemplate = {
     <link rel="stylesheet" href="animacion-${id}.css">
 </head>
 <body class="fullscreen-container">
-    <div class="info-panel">
-        <h2>${id}) ${title}</h2>
-        <p>${description}</p>
-    </div>
+    <main class="animation-main">
+        <div class="info-panel">
+            <h1>${id}) ${title}</h1>
+            <p>${description}</p>
+        </div>
 
-    ${contentHTML}
+        ${contentHTML}
 
-    <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+        <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+    </main>
+
     <script src="../helpers/common.js"></script>
     <script src="animacion-${id}.js"></script>
 </body>

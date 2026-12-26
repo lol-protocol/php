@@ -31,7 +31,7 @@ final class RetiroAvisosRepositoryTest extends PruebaDeRetiroRepository
         $this->assertSame([$primero, $oculto], array_column($nuevos, 'id'), 'oldest first; one already decided needs no alert');
         $this->assertSame(['pendiente', 'oculto'], array_column($nuevos, 'estado'));
         $this->assertSame([], $repo->avisarNuevos(), 'each pedido is announced once');
-        $this->assertSame('2026-05-02 08:00:00', (string)$db->fetchValue('SELECT avisado_en FROM pedidos_retiro WHERE id = ?', [$primero]));
+        $this->assertSame('2026-05-02 08:00:00', (string)$db->valor('SELECT avisado_en FROM pedidos_retiro WHERE id = ?', [$primero]));
 
         $despues = $repo->crear('persona', 6128473101, 'familiar', 'Cuatro.', 'd@example.com');
         $this->assertSame([$despues], array_column($repo->avisarNuevos(), 'id'), 'only what arrived since');
@@ -41,10 +41,10 @@ final class RetiroAvisosRepositoryTest extends PruebaDeRetiroRepository
     public function testThePedidosThatWereThereBeforeTheMigrationAreNotAnnouncedAsNew(): void
     {
         $db = $this->baseAntesYDespuesDe('012_pedidos_retiro_avisados.sql', static function (Database $db): void {
-            $db->execute("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, creado_en) VALUES (1, 'persona', 6128473105, 'otro', 'x', 'a@example.com', '2026-01-02 03:04:05')");
+            $db->ejecutar("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, creado_en) VALUES (1, 'persona', 6128473105, 'otro', 'x', 'a@example.com', '2026-01-02 03:04:05')");
         });
 
-        $this->assertSame('2026-01-02 03:04:05', (string)$db->fetchValue('SELECT avisado_en FROM pedidos_retiro WHERE id = 1'), 'stamped with its arrival');
+        $this->assertSame('2026-01-02 03:04:05', (string)$db->valor('SELECT avisado_en FROM pedidos_retiro WHERE id = 1'), 'stamped with its arrival');
         $this->assertSame([], (new RetiroRepository($db))->avisarNuevos(), 'the daily reminder already covers the old ones');
     }
 
@@ -60,8 +60,8 @@ final class RetiroAvisosRepositoryTest extends PruebaDeRetiroRepository
         $repo->decidir($viejo, 'ocultar', null);
         $repo->decidir($nuevo, 'ocultar', null);
         $repo->decidir($retirado, 'retirar', null);
-        $db->execute('UPDATE pedido_retiro_eventos SET ocurrido_en = ? WHERE pedido_id = ? AND estado = ?', ['2026-01-05 00:00:00', $viejo, 'oculto']);
-        $db->execute('UPDATE pedido_retiro_eventos SET ocurrido_en = ? WHERE pedido_id = ? AND estado = ?', ['2026-01-20 00:00:00', $nuevo, 'oculto']);
+        $db->ejecutar('UPDATE pedido_retiro_eventos SET ocurrido_en = ? WHERE pedido_id = ? AND estado = ?', ['2026-01-05 00:00:00', $viejo, 'oculto']);
+        $db->ejecutar('UPDATE pedido_retiro_eventos SET ocurrido_en = ? WHERE pedido_id = ? AND estado = ?', ['2026-01-20 00:00:00', $nuevo, 'oculto']);
 
         $ocultos = $repo->ocultosSinDecidir(strtotime('2026-02-04 00:00:00'));
 

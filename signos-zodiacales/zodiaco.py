@@ -48,7 +48,9 @@ Hay un port a PHP en php/, con los mismos temas, que da las mismas respuestas (d
 Las funciones devuelven copias de los diccionarios de los datos (con nombres y descripciones en los
 30 idiomas), así que puedes modificarlas, y lanzan excepción ante una entrada no válida. Solo usa la biblioteca estándar.
 """
-from zodiaco_nucleo.arboles import SISTEMAS_DE_ARBOLES, arbol_celta, arbol_de_fecha, rasgos_de  # noqa: F401
+from zodiaco_nucleo.arboles import (  # noqa: F401
+    SISTEMAS_DE_ARBOLES, _campo_clave_de, _entradas_de, arbol_celta, arbol_de_fecha, rasgos_de,
+)
 from zodiaco_nucleo.calendario import HORA_DE_CHINA, _dia_de, _dia_del_anio, _en_rango, _mes_dia  # noqa: F401
 from zodiaco_nucleo.chino import (  # noqa: F401
     _animal_chino, animal_chino, animal_chino_de_fecha, anios_del_animal, nombre_del_anio,

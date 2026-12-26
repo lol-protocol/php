@@ -22,7 +22,7 @@ trait Normalizacion
         if ($grupoId === null) {
             return null;
         }
-        $grupo = (string)$this->db->fetchValue('SELECT apellido FROM grupos WHERE id = ?', [(int)$grupoId]);
+        $grupo = (string)$this->db->valor('SELECT apellido FROM grupos WHERE id = ?', [(int)$grupoId]);
         $palabras = preg_split('/\s+/u', mb_strtolower($apellidos), -1, PREG_SPLIT_NO_EMPTY) ?: [];
 
         return $grupo !== '' && !in_array(mb_strtolower($grupo), $palabras, true)

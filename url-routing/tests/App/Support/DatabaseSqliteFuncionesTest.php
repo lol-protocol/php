@@ -48,10 +48,10 @@ class DatabaseSqliteFuncionesTest extends PruebaDeDatabase
     {
         $db = $this->db();
 
-        $this->assertSame('garcia', $db->fetchValue("SELECT translate('garcía', 'í', 'i')"));
-        $this->assertSame(2, (int)$db->fetchValue("SELECT octet_length('é')"));
-        $this->assertSame(1, (int)$db->fetchValue("SELECT length('é')"));
-        $this->assertNull($db->fetchValue('SELECT octet_length(NULL)'));
+        $this->assertSame('garcia', $db->valor("SELECT translate('garcía', 'í', 'i')"));
+        $this->assertSame(2, (int)$db->valor("SELECT octet_length('é')"));
+        $this->assertSame(1, (int)$db->valor("SELECT length('é')"));
+        $this->assertNull($db->valor('SELECT octet_length(NULL)'));
     }
 
     public function testBytesCuentaBytesNoCaracteres(): void

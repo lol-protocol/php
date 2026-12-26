@@ -66,3 +66,9 @@ test('rotacion3 toma la parte 3x3 de rotación en el orden de uniform mat3', () 
   const m = M.mult(M.rotX(0.5), M.rotY(0.2));
   assert.deepEqual(Array.from(r), [m[0], m[1], m[2], m[4], m[5], m[6], m[8], m[9], m[10]]);
 });
+
+test('inclinadoYGirado gira sobre el eje Y y luego inclina ese eje sobre X', () => {
+  // El polo norte (0, 1, 0) no se mueve al girar, y con 90° de inclinación queda mirando a la cámara (+z).
+  const m = M.inclinadoYGirado(Math.PI / 2, 1.3);
+  [0, 0, 1].forEach((esperado, fila) => assert.ok(Math.abs(m[4 + fila] - esperado) < 1e-6, `componente ${fila}: ${m[4 + fila]}`));
+});

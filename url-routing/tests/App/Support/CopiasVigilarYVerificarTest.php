@@ -62,7 +62,7 @@ class CopiasVigilarYVerificarTest extends PruebaDeCopias
     public function testVerificarOpensASqliteCopyAndCountsTheRowsOfEveryTable(): void
     {
         [$db, $ruta] = $this->baseSqlite();
-        $db->execute('CREATE TABLE vacia (id INTEGER)');
+        $db->ejecutar('CREATE TABLE vacia (id INTEGER)');
         $archivo = (new Copias($this->dir . '/copias'))->respaldar('genealogy', 'sqlite:' . $ruta);
 
         $this->assertSame(['personas' => 1, 'vacia' => 0], (new Copias(''))->verificar($archivo));

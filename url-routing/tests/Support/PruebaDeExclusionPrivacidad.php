@@ -29,8 +29,8 @@ abstract class PruebaDeExclusionPrivacidad extends TestCase
     {
         $db = TestDatabases::fresh($driver, 'genealogy');
         foreach ([self::PADRE => 'Padre', self::HIJA => 'Hija', self::SIN_EXCLUSION => 'Libre'] as $id => $nombre) {
-            $db->execute('INSERT INTO personas (id, nombres, apellidos, padre_id) VALUES (?, ?, ?, ?)', [$id, $nombre, 'Excluible', $id === self::HIJA ? self::PADRE : null]);
-            $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'nacimiento', '1850-05-05')", [$id - 900_000_000]);
+            $db->ejecutar('INSERT INTO personas (id, nombres, apellidos, padre_id) VALUES (?, ?, ?, ?)', [$id, $nombre, 'Excluible', $id === self::HIJA ? self::PADRE : null]);
+            $db->ejecutar("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'nacimiento', '1850-05-05')", [$id - 900_000_000]);
             Siembra::participa($db, $id - 900_000_000, $id);
         }
         Siembra::enArbolPublico($db);

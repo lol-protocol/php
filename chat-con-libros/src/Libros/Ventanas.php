@@ -100,7 +100,7 @@ final class Ventanas
         $pendiente = null;
         foreach ($parrafos as $p) {
             if ($pendiente !== null && $pendiente['capitulo'] === $p['capitulo']) {
-                $p = ['capitulo' => $p['capitulo'], 'texto' => $pendiente['texto'] . ' ' . $p['texto']];
+                $p = ['capitulo' => $p['capitulo'], 'texto' => Lineas::unir([$pendiente['texto'], $p['texto']])];
             } elseif ($pendiente !== null) {
                 $salida[] = $pendiente;
             }

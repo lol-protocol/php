@@ -279,6 +279,7 @@ window.ASTROS_DATOS = {
           "interior": 1.6,
           "exterior": 2,
           "opacidad": 0.5,
+          "brillo": 0.7,
           "colores": [
             "#3b4f57",
             "#6f8a92",

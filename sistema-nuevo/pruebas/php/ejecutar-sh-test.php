@@ -11,7 +11,7 @@ declare(strict_types=1);
 $raiz = realpath(__DIR__ . '/../..');
 
 /** @return array{salida: string, codigo: int, llamadas: list<string>} */
-function correr_ejecutar_sh(string $raiz, array $args): array
+function correr_ejecutar_sh(string $raiz, array $args, string $esperar = '0'): array
 {
     $tmp = sys_get_temp_dir() . '/ejecutar-sh-prueba-' . bin2hex(random_bytes(4));
     mkdir("$tmp/bin", 0755, true);
@@ -31,7 +31,7 @@ function correr_ejecutar_sh(string $raiz, array $args): array
     $corrida = ejecutar_proceso(
         array_merge(['timeout', '30', 'bash', "$tmp/ejecutar.sh"], $args),
         $tmp,
-        ['PATH' => "$tmp/bin:" . getenv('PATH'), 'LLAMADAS' => "$tmp/llamadas.log", 'ESPERAR_SERVICIOS' => '0']
+        ['PATH' => "$tmp/bin:" . getenv('PATH'), 'LLAMADAS' => "$tmp/llamadas.log", 'ESPERAR_SERVICIOS' => $esperar]
     );
 
     $llamadas = is_file("$tmp/llamadas.log") ? file("$tmp/llamadas.log", FILE_IGNORE_NEW_LINES) : [];
@@ -66,3 +66,13 @@ assert_verdadero(str_contains($regenerar['salida'], 'se borran'), 'ejecutar.sh -
 $invalida = correr_ejecutar_sh($raiz, ['--borrar-todo']);
 assert_igual(2, $invalida['codigo'], 'ejecutar.sh: una opción desconocida es un error de uso (código 2), no se ignora');
 assert_igual([], $invalida['llamadas'], 'ejecutar.sh: una opción desconocida no hace nada (ni prepara la base ni levanta servicios)');
+
+// Con un puerto ocupado no arranca nada: antes decía "Listo" respondiendo el otro programa.
+$ocupante = @stream_socket_server('tcp://127.0.0.1:8081'); // si ya lo tiene otro, también sirve
+$ocupado = correr_ejecutar_sh($raiz, [], '1');
+assert_igual(1, $ocupado['codigo'], 'ejecutar.sh: con un puerto ocupado termina con error');
+assert_verdadero(str_contains($ocupado['salida'], 'ya está ocupado'), 'ejecutar.sh: dice qué puerto está ocupado');
+assert_igual([], $ocupado['llamadas'], 'ejecutar.sh: con un puerto ocupado no prepara la base ni levanta servicios');
+if (is_resource($ocupante)) {
+	fclose($ocupante);
+}

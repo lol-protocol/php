@@ -11,7 +11,7 @@ final class Sentencias
      * @param array<string, mixed> $data
      * @return array{0: string, 1: list<mixed>} SQL and the values to bind
      */
-    public static function insert(string $table, array $data): array
+    public static function insertar(string $table, array $data): array
     {
         self::identificadores($table, $data);
         if ($data === []) {
@@ -28,7 +28,7 @@ final class Sentencias
      * @param array<string, mixed> $where
      * @return array{0: string, 1: list<mixed>}
      */
-    public static function update(string $table, array $data, array $where): array
+    public static function actualizar(string $table, array $data, array $where): array
     {
         self::identificadores($table, $data, $where);
         if ($data === [] || $where === []) {
@@ -43,7 +43,7 @@ final class Sentencias
      * @param array<string, mixed> $where
      * @return array{0: string, 1: list<mixed>}
      */
-    public static function delete(string $table, array $where): array
+    public static function borrar(string $table, array $where): array
     {
         self::identificadores($table, $where);
         if ($where === []) {

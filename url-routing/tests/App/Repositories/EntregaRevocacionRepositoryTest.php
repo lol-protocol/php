@@ -60,10 +60,10 @@ final class EntregaRevocacionRepositoryTest extends PruebaDeEntregaRepository
         $this->assertSame(2, $repo->depurar(12, $ahora), 'the two that expired more than 12 months ago');
         $this->assertSame(0, $repo->depurar(12, $ahora), 'once');
 
-        $restan = array_map('intval', array_column($db->fetchAll('SELECT id FROM entregas_persona ORDER BY id'), 'id'));
+        $restan = array_map('intval', array_column($db->filas('SELECT id FROM entregas_persona ORDER BY id'), 'id'));
         $this->assertSame([$reciente['id'], $viva['id']], $restan);
         $this->assertSame(1, $repo->depurar(1, $ahora), 'a shorter retention reaches the recent one');
-        $this->assertSame([$viva['id']], array_map('intval', array_column($db->fetchAll('SELECT id FROM entregas_persona'), 'id')), 'one that still works is never touched, however old');
+        $this->assertSame([$viva['id']], array_map('intval', array_column($db->filas('SELECT id FROM entregas_persona'), 'id')), 'one that still works is never touched, however old');
         $this->assertNotSame($vieja['id'], $otra['id']);
     }
 }

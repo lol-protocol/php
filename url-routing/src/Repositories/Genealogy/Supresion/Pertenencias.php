@@ -21,7 +21,7 @@ final class Pertenencias extends Repository
                 'nombre' => $coleccion['nombre'],
                 'publica' => (bool)$coleccion['publica'],
             ],
-            $this->db->fetchAll(
+            $this->db->filas(
                 'SELECT c.id, c.nombre, c.publica FROM coleccion_personas cp JOIN colecciones c ON c.id = cp.coleccion_id
                   WHERE cp.persona_id = ? ORDER BY c.id',
                 [$id]
@@ -32,7 +32,7 @@ final class Pertenencias extends Repository
     /** @return list<array<string, mixed>> */
     public function organizaciones(int $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             'SELECT o.id, o.nombre, m.rol, m.desde, m.hasta
                FROM organizacion_miembros m JOIN organizaciones o ON o.id = m.organizacion_id
               WHERE m.persona_id = ? ORDER BY o.id, m.rol',
@@ -45,7 +45,7 @@ final class Pertenencias extends Repository
     {
         return array_map(
             'intval',
-            array_column($this->db->fetchAll('SELECT id FROM persona_alias WHERE persona_id = ? ORDER BY id', [$id]), 'id')
+            array_column($this->db->filas('SELECT id FROM persona_alias WHERE persona_id = ? ORDER BY id', [$id]), 'id')
         );
     }
 }

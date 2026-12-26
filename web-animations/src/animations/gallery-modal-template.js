@@ -31,7 +31,7 @@ const ModalTemplate = {
           </div>
           ${this.section('⚙️ Técnicas Utilizadas', `<div class="techniques-list">${techniques}</div>`)}
           ${this.section('📋 Archivo HTML', `<code class="code-block">src/animations/${page}.html</code>`)}
-          ${this.section('💻 Código de Inicio Rápido', `<textarea class="code-block code-textarea" readonly>${iframeCode}</textarea><button type="button" class="copy-btn copy-iframe-btn">Copiar iframe</button>`)}
+          ${this.section('💻 Código de Inicio Rápido', `<textarea class="code-block code-textarea" aria-label="Código para insertar la animación" readonly>${iframeCode}</textarea><button type="button" class="copy-btn copy-iframe-btn">Copiar iframe</button>`)}
           ${this.section('🔗 Links', `<div class="links-grid">${links}</div>`)}
         </div>
       </div>

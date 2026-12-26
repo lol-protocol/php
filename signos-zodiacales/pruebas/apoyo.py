@@ -1,19 +1,20 @@
 """Lo que comparten los módulos de pruebas: imports, constantes y ayudantes."""
-import copy  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
-import csv  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
-import datetime  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
+# flake8: noqa: F401  (los imports los usan los test_*.py con `from .apoyo import *`)
+import copy
+import csv
+import datetime
 import functools
-import io  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
-import json  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
-import pathlib  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
-import re  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
-import subprocess  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
-import sys  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
-import tempfile  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
-import unittest  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
-from xml.etree import ElementTree  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
-import generar  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
-import zodiaco  # noqa: F401  (las usan los test_*.py con `from .apoyo import *`)
+import io
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from xml.etree import ElementTree
+import generar
+import zodiaco
 from generar_validar_base import _dias_del_anio
 
 

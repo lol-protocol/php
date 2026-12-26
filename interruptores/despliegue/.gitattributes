@@ -1,0 +1,3 @@
+# El script y el .env.ejemplo quedan con fin de línea LF aunque Git para Windows convierta a CRLF (si no, bash falla).
+*.sh text eol=lf
+.env.ejemplo text eol=lf

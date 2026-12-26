@@ -5,7 +5,7 @@ from generar_constantes import TERMINOS_DE_ARBOLES
 from generar_exportar import publicos
 from generar_validar_base import (
     _errores_de_campos, _errores_de_cobertura, _errores_de_estructura, _errores_de_ficha, _errores_de_glosario, _errores_de_ids,
-    _errores_de_sobrantes, _errores_de_terminos, _errores_de_traducciones, _fecha_valida, _revisar,
+    _errores_de_numeracion, _errores_de_sobrantes, _errores_de_terminos, _errores_de_traducciones, _fecha_valida, _revisar, _revisar_en,
 )
 
 _ESTRUCTURA = {"terminos": dict, "rasgos": dict, "arboles": dict, "calendario_celta": dict, "horoscopo": list, "nakshatras": list}
@@ -72,9 +72,7 @@ def _errores_del_horoscopo(arb, errores_de_entrada):
 def _errores_de_nakshatras(arb, errores_de_rasgos):
     """Problemas de las 27 mansiones lunares: numeración, nombres, árbol, nombre científico, `variable` y rasgos."""
     naks = arb["nakshatras"]
-    errores = _errores_de_ids("arboles/nakshatras", naks)
-    if [n.get("numero") for n in naks] != list(range(1, 28)):
-        errores.append("arboles/nakshatras: tienen que ser 27, numerados del 1 al 27 en orden")
+    errores = _errores_de_ids("arboles/nakshatras", naks) + _errores_de_numeracion("arboles/nakshatras", naks, 27)
     for n in naks:
         donde = f"arboles/nakshatras/{n.get('numero')}"
         errores += _errores_de_campos(donde, n, _CAMPOS_DE_NAKSHATRA)
@@ -84,12 +82,15 @@ def _errores_de_nakshatras(arb, errores_de_rasgos):
     return errores
 
 
-def validar_arboles(arb, esp):
-    """Devuelve la lista de problemas de datos/arboles.json (vacía si está bien); `esp` es espiritus.json."""
+def validar_arboles(arb, esp, usados_fuera=()):
+    """Devuelve la lista de problemas de datos/arboles.json (vacía si está bien); `esp` es espiritus.json.
+
+    `usados_fuera` son las claves que usan los demás archivos: un rasgo que solo usa un número no sobra.
+    """
     errores = _errores_de_estructura("arboles", arb, _ESTRUCTURA)
     if errores:
         return errores
-    usados, arboles_usados = set(), set()
+    usados, arboles_usados = set(usados_fuera), set()
     glosario = {**esp["cualidades"], **arb["rasgos"]}
 
     def errores_de_rasgos(donde, entrada):
@@ -103,8 +104,8 @@ def validar_arboles(arb, esp):
         desconocido = [] if arbol in arb["arboles"] else [f"{donde}: árbol desconocido {arbol!r}"]
         return desconocido + errores_de_rasgos(donde, entrada)
 
-    return (_revisar("arboles/terminos", _errores_de_terminos, "arboles/terminos", arb["terminos"], TERMINOS_DE_ARBOLES)
-            + _revisar("arboles/rasgos", _errores_de_glosario, "arboles/rasgos", arb["rasgos"])
+    return (_revisar_en("arboles/terminos", _errores_de_terminos, arb["terminos"], TERMINOS_DE_ARBOLES)
+            + _revisar_en("arboles/rasgos", _errores_de_glosario, arb["rasgos"])
             + _revisar("arboles/arboles", _errores_de_los_arboles, arb, esp)
             + _revisar("arboles/calendario_celta", _errores_del_calendario_celta, arb, errores_de_entrada)
             + _revisar("arboles/horoscopo", _errores_del_horoscopo, arb, errores_de_entrada)

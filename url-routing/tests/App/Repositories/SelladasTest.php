@@ -17,8 +17,8 @@ final class SelladasTest extends TestCase
     public function testARowAnotherRunStampedAfterItWasReadIsNotCountedAgain(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy');
-        $db->execute('CREATE TABLE sellos (id INTEGER PRIMARY KEY, sello VARCHAR(19))');
-        $db->execute("INSERT INTO sellos (id, sello) VALUES (1, NULL), (2, '2026-01-01 00:00:00'), (3, NULL)");
+        $db->ejecutar('CREATE TABLE sellos (id INTEGER PRIMARY KEY, sello VARCHAR(19))');
+        $db->ejecutar("INSERT INTO sellos (id, sello) VALUES (1, NULL), (2, '2026-01-01 00:00:00'), (3, NULL)");
         $repo = new class ($db) extends Repository {
             use AvisoUnico;
 
@@ -32,8 +32,8 @@ final class SelladasTest extends TestCase
         $leidas = [['id' => 1, 'x' => 'a'], ['id' => 2, 'x' => 'b'], ['id' => 3, 'x' => 'c']];
 
         $this->assertSame([$leidas[0], $leidas[2]], $repo->sellar($leidas, strtotime('2026-05-02 08:00:00')));
-        $this->assertSame('2026-01-01 00:00:00', $db->fetchValue('SELECT sello FROM sellos WHERE id = 2'), 'the first stamp stays');
-        $this->assertSame('2026-05-02 08:00:00', $db->fetchValue('SELECT sello FROM sellos WHERE id = 3'));
+        $this->assertSame('2026-01-01 00:00:00', $db->valor('SELECT sello FROM sellos WHERE id = 2'), 'the first stamp stays');
+        $this->assertSame('2026-05-02 08:00:00', $db->valor('SELECT sello FROM sellos WHERE id = 3'));
         $this->assertSame([], $repo->sellar($leidas, time()), 'once');
     }
 }

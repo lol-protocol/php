@@ -34,7 +34,7 @@ trait Avisos
      */
     public function enEspera(): array
     {
-        return self::cuenta($this->db->fetchAll(self::EN_ESPERA . ' ORDER BY e.creada_en, e.id'));
+        return self::cuenta($this->db->filas(self::EN_ESPERA . ' ORDER BY e.creada_en, e.id'));
     }
 
     /**

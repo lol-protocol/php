@@ -12,7 +12,7 @@ final class PedidosRetiroRecordatoriosCliTest extends PruebaDePedidosRetiroCli
     {
         $numero = $this->pedido(1, 'Mi dirección es Calle Falsa 123.', 'secreto@example.com');
         $this->repo->decidir($numero, 'ocultar', 'Lo reviso.');
-        $this->db->execute('UPDATE pedido_retiro_eventos SET ocurrido_en = ? WHERE pedido_id = ? AND estado = ?', [date('Y-m-d H:i:s', strtotime('-40 days')), $numero, 'oculto']);
+        $this->db->ejecutar('UPDATE pedido_retiro_eventos SET ocurrido_en = ? WHERE pedido_id = ? AND estado = ?', [date('Y-m-d H:i:s', strtotime('-40 days')), $numero, 'oculto']);
 
         [$codigo, $salida] = $this->correr();
 
@@ -28,7 +28,7 @@ final class PedidosRetiroRecordatoriosCliTest extends PruebaDePedidosRetiroCli
     {
         $numero = $this->pedido(1);
         $this->repo->decidir($numero, 'ocultar', null);
-        $this->db->execute('UPDATE pedido_retiro_eventos SET ocurrido_en = ? WHERE pedido_id = ?', [date('Y-m-d H:i:s', strtotime('-14 months')), $numero]);
+        $this->db->ejecutar('UPDATE pedido_retiro_eventos SET ocurrido_en = ? WHERE pedido_id = ?', [date('Y-m-d H:i:s', strtotime('-14 months')), $numero]);
 
         [, $salida] = $this->correr();
         $this->assertStringContainsString('más de 12 meses: sus datos personales siguen guardados hasta que lo decidas', $salida);

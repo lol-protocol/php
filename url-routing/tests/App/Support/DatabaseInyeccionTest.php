@@ -15,48 +15,48 @@ final class DatabaseInyeccionTest extends PruebaDeDatabase
     {
         $this->expectException(\InvalidArgumentException::class);
 
-        $this->db()->insert('personas', ['nombre) VALUES (1); DROP TABLE personas; --' => 'x']);
+        $this->db()->insertar('personas', ['nombre) VALUES (1); DROP TABLE personas; --' => 'x']);
     }
 
     public function testInsertRejectsAColumnNameWithATrailingNewline(): void
     {
         $this->expectException(\InvalidArgumentException::class);
 
-        $this->db()->insert('personas', ["nombre\n" => 'x']);
+        $this->db()->insertar('personas', ["nombre\n" => 'x']);
     }
 
     public function testInsertRejectsInjectedTableName(): void
     {
         $this->expectException(\InvalidArgumentException::class);
 
-        $this->db()->insert('personas; DROP TABLE personas', ['nombre' => 'x']);
+        $this->db()->insertar('personas; DROP TABLE personas', ['nombre' => 'x']);
     }
 
     public function testUpdateRejectsInjectedWhereColumn(): void
     {
         $this->expectException(\InvalidArgumentException::class);
 
-        $this->db()->update('personas', ['nombre' => 'x'], ['1=1 OR id' => 1]);
+        $this->db()->actualizar('personas', ['nombre' => 'x'], ['1=1 OR id' => 1]);
     }
 
     public function testDeleteRejectsInjectedWhereColumn(): void
     {
         $this->expectException(\InvalidArgumentException::class);
 
-        $this->db()->delete('personas', ['id = id OR 1' => 1]);
+        $this->db()->borrar('personas', ['id = id OR 1' => 1]);
     }
 
     public function testListArrayKeysAreNotValidColumns(): void
     {
         $this->expectException(\InvalidArgumentException::class);
 
-        $this->db()->insert('personas', ['x', 'y']);
+        $this->db()->insertar('personas', ['x', 'y']);
     }
 
     public function testDeleteWithoutWhereIsRefused(): void
     {
         $this->expectException(\InvalidArgumentException::class);
 
-        $this->db()->delete('personas', []);
+        $this->db()->borrar('personas', []);
     }
 }

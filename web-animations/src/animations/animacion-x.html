@@ -8,14 +8,17 @@
     <link rel="stylesheet" href="animacion-x.css">
 </head>
 <body class="fullscreen-container">
-    <div class="info-panel">
-        <h2>X) Rayos Fractal</h2>
-        <p>Ramificaciones fractales que crecen dinámicamente desde el centro.</p>
-    </div>
+    <main class="animation-main">
+        <div class="info-panel">
+            <h1>X) Rayos Fractal</h1>
+            <p>Ramificaciones fractales que crecen dinámicamente desde el centro.</p>
+        </div>
 
-    <svg class="fractal-svg" viewBox="-200 -200 400 400"></svg>
+        <svg class="fractal-svg" viewBox="-200 -200 400 400"></svg>
 
-    <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+        <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+    </main>
+
     <script src="../helpers/common.js"></script>
     <script src="animacion-x.js"></script>
 </body>

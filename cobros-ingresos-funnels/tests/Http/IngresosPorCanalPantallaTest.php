@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
-use App\Nucleo\Config;
 use App\Nucleo\Database;
 use App\Vista\Etiquetas;
 use App\Repositories\Funnel\FunnelRepository;
@@ -35,9 +34,9 @@ final class IngresosPorCanalPantallaTest extends HttpTestCase
         foreach ($ingresos['filas'] as $fila) {
             $celdas = [
                 '<td>' . e(Etiquetas::canal((string) $fila['etiqueta'])) . '</td>',
-                '<td class="num">' . Config::dinero($fila['cobrado_usd']) . '</td>',
-                '<td class="num">' . Config::dinero((float) $fila['ltv_usd']) . '</td>',
-                '<td class="num">' . Config::dinero((float) $fila['por_visitante_usd']) . '</td>',
+                '<td class="num">' . dinero_usd($fila['cobrado_usd']) . '</td>',
+                '<td class="num">' . dinero_usd((float) $fila['ltv_usd']) . '</td>',
+                '<td class="num">' . dinero_usd((float) $fila['por_visitante_usd']) . '</td>',
                 '<td class="num">' . $fila['clientes'] . '</td>',
                 '<td class="num">' . $fila['visitantes'] . '</td>',
             ];
@@ -49,8 +48,8 @@ final class IngresosPorCanalPantallaTest extends HttpTestCase
         }
         $total = $ingresos['total'];
         self::assertStringContainsString('<td><strong>Todos los canales</strong></td>', $cuerpo);
-        self::assertStringContainsString('<td class="num"><strong>' . Config::dinero($total['cobrado_usd']) . '</strong></td>', $cuerpo);
-        self::assertStringContainsString('<td class="num"><strong>' . Config::dinero((float) $total['ltv_usd']) . '</strong></td>', $cuerpo);
+        self::assertStringContainsString('<td class="num"><strong>' . dinero_usd($total['cobrado_usd']) . '</strong></td>', $cuerpo);
+        self::assertStringContainsString('<td class="num"><strong>' . dinero_usd((float) $total['ltv_usd']) . '</strong></td>', $cuerpo);
     }
 
     public function testDiceCuantosClientesNoTienenRecorridoEnElFunnel(): void

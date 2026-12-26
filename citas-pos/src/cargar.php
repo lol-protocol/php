@@ -13,13 +13,13 @@ declare(strict_types=1);
 foreach ([
     'rutas',
     'base/json', 'base/consola', 'base/texto', 'base/fechas', 'base/idiomas',
-    'fuentes/dominios', 'fuentes/descarga',
-    'revisiones/registro', 'revisiones/validacion',
+    'fuentes/dominios', 'fuentes/urls', 'fuentes/descarga',
+    'revisiones/filas', 'revisiones/registro', 'revisiones/validacion',
     'revisiones/extractos', 'revisiones/etiquetas', 'revisiones/automatica', 'revisiones/etiquetador-externo', 'revisiones/segundo',
-    'paleta/categorias', 'paleta/css', 'paleta/colorimetria', 'paleta/validacion', 'frases/palabras',
+    'paleta/categorias', 'paleta/css', 'paleta/colorimetria', 'paleta/comparacion', 'paleta/validacion', 'frases/palabras',
     'render/frases', 'render/hoja', 'render/piezas', 'render/juego', 'render/canales', 'render/generar', 'render/archivos',
     'prototipo/plantilla', 'prototipo/pagina',
-    'citas/reglas', 'citas/validacion', 'citas/lista',
+    'citas/reglas', 'citas/verificada', 'citas/validacion', 'citas/lista',
 ] as $modulo) {
     require_once __DIR__ . '/' . $modulo . '.php';
 }

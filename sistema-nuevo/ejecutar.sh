@@ -17,6 +17,19 @@ case "${1:-}" in
     *) echo "Uso: $0 [--regenerar]" >&2; exit 2 ;;
 esac
 
+# Un puerto ocupado por otro programa haría que el "Listo" de más abajo respondiera por él.
+_exigir_puerto_libre() {
+    if (exec 3<>"/dev/tcp/localhost/$1") 2>/dev/null; then
+        echo "El puerto $1 ($2) ya está ocupado: cierra ese programa y vuelve a probar." >&2
+        exit 1
+    fi
+}
+if [ "${ESPERAR_SERVICIOS:-1}" != 0 ]; then
+    _exigir_puerto_libre 8081 "estadísticas (Java)"
+    _exigir_puerto_libre 8000 "la API (PHP)"
+    _exigir_puerto_libre 8082 "el panel"
+fi
+
 ./preparar-postgres.sh
 
 if [ "$regenerar" = 1 ]; then
@@ -59,7 +72,7 @@ _esperar_puerto() {
     echo "El servicio de $2 no respondió en el puerto $1 tras 20 segundos." >&2
     exit 1
 }
-# ESPERAR_SERVICIOS=0 se salta la espera (la prueba de este script corre con servicios falsos).
+# ESPERAR_SERVICIOS=0 se salta esta espera y la de puertos libres (la prueba de este script corre con servicios falsos).
 if [ "${ESPERAR_SERVICIOS:-1}" != 0 ]; then
     _esperar_puerto 8081 "estadísticas (Java)"
     _esperar_puerto 8000 "la API (PHP)"

@@ -42,10 +42,10 @@ class ExclusionRepositoryListasTest extends PruebaDeExclusionRepository
         $definiciones = $driver === 'sqlite'
             // El CHECK de una columna está en el SQL de la tabla, en la línea de esa columna.
             ? array_filter(
-                explode("\n", (string)$db->fetchValue('SELECT sql FROM sqlite_master WHERE name = ?', [$tabla])),
+                explode("\n", (string)$db->valor('SELECT sql FROM sqlite_master WHERE name = ?', [$tabla])),
                 static fn(string $linea): bool => preg_match('/^\s*' . $columna . '\s+TEXT.*CHECK/', $linea) === 1
             )
-            : array_column($db->fetchAll(
+            : array_column($db->filas(
                 "SELECT pg_get_constraintdef(c.oid) AS def FROM pg_constraint c
                    JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = c.conkey[1]
                   WHERE c.conrelid = ?::regclass AND c.contype = 'c' AND array_length(c.conkey, 1) = 1 AND a.attname = ?",

@@ -14,7 +14,7 @@ final class PersonasVivasRastreoTest extends PruebaDePersonasOcultas
     private function urlsDeLaDemo(): array
     {
         $db = new Database('sqlite:' . self::$dir . '/genealogy.sqlite');
-        $ids = static fn(string $sql): array => array_column($db->fetchAll($sql), 'id');
+        $ids = static fn(string $sql): array => array_column($db->filas($sql), 'id');
         $urls = ['/'];
 
         foreach ($ids('SELECT id FROM personas') as $id) {
@@ -35,7 +35,7 @@ final class PersonasVivasRastreoTest extends PruebaDePersonasOcultas
         foreach ($ids('SELECT id FROM organizaciones') as $id) {
             array_push($urls, "/{$id}/", "/{$id}/1/", "/{$id}/2/");
         }
-        foreach (array_column($db->fetchAll('SELECT ruta FROM lugares'), 'ruta') as $ruta) {
+        foreach (array_column($db->filas('SELECT ruta FROM lugares'), 'ruta') as $ruta) {
             array_push($urls, "/{$ruta}/", "/{$ruta}/1/", "/{$ruta}/2/");
         }
         foreach ([10, 9, 8, 7, 6, 5] as $tipo) {

@@ -22,7 +22,7 @@ class CopiasTest extends PruebaDeCopias
 
         $this->assertSame($this->dir . '/copias/genealogy-' . date('Y-m-d') . '.sqlite', $archivo);
         $copia = new Database('sqlite:' . $archivo);
-        $this->assertSame('Rosa Elena', $copia->fetchValue('SELECT nombres FROM personas WHERE id = 1'), 'the row was still in the WAL of the source');
+        $this->assertSame('Rosa Elena', $copia->valor('SELECT nombres FROM personas WHERE id = 1'), 'the row was still in the WAL of the source');
         $this->assertSame([], glob($this->dir . '/copias/*.parcial'), 'no half-written file is left');
         unset($db);
     }
@@ -43,11 +43,11 @@ class CopiasTest extends PruebaDeCopias
         [$db, $ruta] = $this->baseSqlite();
         $copias = new Copias($this->dir . '/copias');
         $copias->respaldar('genealogy', 'sqlite:' . $ruta);
-        $db->execute("INSERT INTO personas (id, nombres) VALUES (2, 'Otra')");
+        $db->ejecutar("INSERT INTO personas (id, nombres) VALUES (2, 'Otra')");
 
         $archivo = $copias->respaldar('genealogy', 'sqlite:' . $ruta);
 
-        $this->assertSame(2, (int)(new Database('sqlite:' . $archivo))->fetchValue('SELECT COUNT(*) FROM personas'));
+        $this->assertSame(2, (int)(new Database('sqlite:' . $archivo))->valor('SELECT COUNT(*) FROM personas'));
         unset($db);
     }
 

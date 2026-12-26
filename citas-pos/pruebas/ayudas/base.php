@@ -112,13 +112,25 @@ function correrNode(string $archivo): array
 /** @param array{int, string} $r */
 function pasa(array $r, string $trozo = ''): void
 {
+    sinAvisosDePhp($r);
     verdadero($r[0] === 0, 'debía pasar y salió con código ' . $r[0] . ': ' . $r[1]);
     verdadero($trozo === '' || str_contains($r[1], $trozo), 'no dice «' . $trozo . '»: ' . $r[1]);
+}
+
+/**
+ * Una salida de script sin avisos ni trazas de PHP: un script que se tropieza no cuenta como «rechazar con un mensaje».
+ *
+ * @param array{int, string} $r
+ */
+function sinAvisosDePhp(array $r): void
+{
+    verdadero(preg_match('/(?:PHP )?(?:Fatal error|Warning|Notice|Deprecated):|Stack trace/', $r[1]) !== 1, 'avisos de PHP: ' . $r[1]);
 }
 
 /** @param array{int, string} $r */
 function rechaza(array $r, string $trozo): void
 {
+    sinAvisosDePhp($r);
     verdadero($r[0] === 1, 'debía fallar con código 1 y salió con ' . $r[0] . ': ' . $r[1]);
     verdadero(str_contains($r[1], $trozo), 'no dice «' . $trozo . '»: ' . $r[1]);
 }

@@ -24,8 +24,8 @@ abstract class PruebaDeExclusionRepository extends TestCase
     protected function sitio(string $driver): Database
     {
         $db = TestDatabases::fresh($driver, 'genealogy');
-        $db->execute('INSERT INTO personas (id, nombres, apellidos) VALUES (?, ?, ?)', [self::PERSONA, 'Rosa', 'Excluible']);
-        $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'nacimiento', '1850-05-05')", [self::PERSONA - 900_000_000]);
+        $db->ejecutar('INSERT INTO personas (id, nombres, apellidos) VALUES (?, ?, ?)', [self::PERSONA, 'Rosa', 'Excluible']);
+        $db->ejecutar("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'nacimiento', '1850-05-05')", [self::PERSONA - 900_000_000]);
         Siembra::participa($db, self::PERSONA - 900_000_000, self::PERSONA);
         Siembra::enArbolPublico($db);
 

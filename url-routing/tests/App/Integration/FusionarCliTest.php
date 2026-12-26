@@ -16,8 +16,8 @@ class FusionarCliTest extends TestCase
     {
         $this->crearBase('fusionar_cli_');
 
-        $this->db->execute("INSERT INTO grupos (id, apellido, origen) VALUES (582317, 'García', 'es'), (582399, 'Garcia', NULL)");
-        $this->db->execute("INSERT INTO personas (id, nombres, apellidos, grupo_id) VALUES (6128479701, 'Ana', 'García', 582399), (6128479702, 'Luis', 'García', 582317), (6128479703, 'Ana María', 'García', NULL)");
+        $this->db->ejecutar("INSERT INTO grupos (id, apellido, origen) VALUES (582317, 'García', 'es'), (582399, 'Garcia', NULL)");
+        $this->db->ejecutar("INSERT INTO personas (id, nombres, apellidos, grupo_id) VALUES (6128479701, 'Ana', 'García', 582399), (6128479702, 'Luis', 'García', 582317), (6128479703, 'Ana María', 'García', NULL)");
     }
 
     /** @return array{0: int, 1: string, 2: string} exit code, stdout, stderr */
@@ -35,7 +35,7 @@ class FusionarCliTest extends TestCase
         $this->assertStringContainsString('Queda: 582317 García', $salida);
         $this->assertStringContainsString('personas: 1', $salida);
         $this->assertStringContainsString('Nada cambió', $salida);
-        $this->assertSame(1, (int)$this->db->fetchValue('SELECT COUNT(*) FROM grupos WHERE id = 582399'));
+        $this->assertSame(1, (int)$this->db->valor('SELECT COUNT(*) FROM grupos WHERE id = 582399'));
     }
 
     public function testGrupoConfirmarMergesAndLeavesTheAlias(): void
@@ -44,9 +44,9 @@ class FusionarCliTest extends TestCase
 
         $this->assertSame(0, $codigo, $salida);
         $this->assertStringContainsString('/582399/ redirige ahora a /582317/', $salida);
-        $this->assertSame(0, (int)$this->db->fetchValue('SELECT COUNT(*) FROM grupos WHERE id = 582399'));
-        $this->assertSame(582317, (int)$this->db->fetchValue('SELECT grupo_id FROM personas WHERE id = 6128479701'));
-        $this->assertSame(582317, (int)$this->db->fetchValue('SELECT grupo_id FROM grupo_alias WHERE id = 582399'));
+        $this->assertSame(0, (int)$this->db->valor('SELECT COUNT(*) FROM grupos WHERE id = 582399'));
+        $this->assertSame(582317, (int)$this->db->valor('SELECT grupo_id FROM personas WHERE id = 6128479701'));
+        $this->assertSame(582317, (int)$this->db->valor('SELECT grupo_id FROM grupo_alias WHERE id = 582399'));
     }
 
     public function testTheConfirmationCanComeFirst(): void
@@ -54,7 +54,7 @@ class FusionarCliTest extends TestCase
         [$codigo] = $this->correr('--confirmar', 'grupo', '582399', '582317');
 
         $this->assertSame(0, $codigo);
-        $this->assertSame(1, (int)$this->db->fetchValue('SELECT COUNT(*) FROM grupo_alias'));
+        $this->assertSame(1, (int)$this->db->valor('SELECT COUNT(*) FROM grupo_alias'));
     }
 
     public function testAGrupoThatDoesNotExistIsAnError(): void
@@ -79,8 +79,8 @@ class FusionarCliTest extends TestCase
         [$codigo, $salida] = $this->correr('6128479703', '6128479701', '--confirmar');
 
         $this->assertSame(0, $codigo, $salida);
-        $this->assertSame(0, (int)$this->db->fetchValue('SELECT COUNT(*) FROM personas WHERE id = 6128479703'));
-        $this->assertSame(6128479701, (int)$this->db->fetchValue('SELECT persona_id FROM persona_alias WHERE id = 6128479703'));
+        $this->assertSame(0, (int)$this->db->valor('SELECT COUNT(*) FROM personas WHERE id = 6128479703'));
+        $this->assertSame(6128479701, (int)$this->db->valor('SELECT persona_id FROM persona_alias WHERE id = 6128479703'));
     }
 
     public function testBadUsageExitsWithTwo(): void

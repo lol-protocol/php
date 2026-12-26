@@ -263,3 +263,15 @@ Los cinco que estaban anotados en `02-PENDIENTES.md`, arreglados igual en PHP, P
 ## 🏠 `C/ Luna 3` y `Calle Luna 3` son la misma dirección
 - 🔒 La regla de los parientes de un fallecido compara la calle con sus abreviaturas unificadas (`LinkText::streetKey()`), guardada en la columna nueva `street_key`. Una base vieja la recibe sola la próxima vez que corre `createTable()`.
 - 🔗 `LinkText` conoce además `Avda.`, `Pza.`, `R.` (rua) y `bd`, también al cruzar guías.
+
+## 📏 Una aclaración sobre «más de 100 líneas» (ronda 29)
+- 🔍 La regla del módulo (ronda 6, vigilada por `FileSizeLimitTest`) es de **100 líneas de código**, sin vacías ni comentarios. Las rondas 26 y 27 contaron líneas crudas (con documentación) y partieron `PhoneDirectoryCatalog`, `SqlDialect`, `PhonePattern`, `Options`, `FieldSplitter` y `RecordLinker` sin que la regla lo pidiera. No hizo daño (son movimientos puros, con las pruebas en verde), pero los pendientes decían «siguen sobre 100 líneas» de archivos que ya cumplían.
+- 📝 `02-PENDIENTES.md` y `00-CONTEXTO_IA.md` dicen ahora lo cierto: todos los archivos de PHP cumplen; el mayor es `StreetRules` con 95 líneas de código. No se parte nada más.
+
+## 🔒 El mismo teléfono o la misma casa, escritos de otra forma
+- ✅ C1 · El teléfono se compara sin signos ni prefijo internacional (`PhoneKey`, columna `phone_key`).
+- ✅ C2 · `Av.`, `Ave` y `Avenue` son la misma vía.
+- ✅ C3 · También `Hauptstr.`/`Hauptstraße`, `V.`/`Via`, `P.za`/`Piazza`, `Pl.`/`Plaza` y `Cl.`/`Calle`.
+- ✅ C4 · «n.º», «núm.» y «de la» no cuentan al comparar direcciones.
+- 🗄️ Una base anterior rehace sus claves sola la próxima vez que corre `createTable()`.
+- 🧪 phpunit 926 → 948 OK con SQLite.

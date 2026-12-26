@@ -27,12 +27,12 @@ final class CarritoTest extends PruebaDeCarrito
 
             $this->assertSame(303, $this->post(self::POS, '/p/3/', [], $sid, $token)[0]);
 
-            $orden = $db->fetchOne('SELECT id, codigo, estado FROM ordenes WHERE direccion_envio = ?', [$direccion]);
+            $orden = $db->fila('SELECT id, codigo, estado FROM ordenes WHERE direccion_envio = ?', [$direccion]);
             $this->assertNotNull($orden);
             $this->assertSame('pendiente', $orden['estado']);
             $this->assertMatchesRegularExpression('/^[1-9]\d{15}$/', (string)$orden['codigo']);
-            $this->assertSame(6, (int)$db->fetchValue("SELECT stock FROM variantes WHERE sku = 'SUD-RO-M'"), '8 - 2');
-            $this->assertSame(2, (int)$db->fetchValue('SELECT cantidad FROM orden_items WHERE orden_id = ?', [$orden['id']]));
+            $this->assertSame(6, (int)$db->valor("SELECT stock FROM variantes WHERE sku = 'SUD-RO-M'"), '8 - 2');
+            $this->assertSame(2, (int)$db->valor('SELECT cantidad FROM orden_items WHERE orden_id = ?', [$orden['id']]));
 
             [$codigo, $pagina] = $this->get(self::POS, "/{$orden['codigo']}/", 'GET', '', $sid);
             $this->assertSame(200, $codigo, 'the session that placed it');
@@ -41,11 +41,11 @@ final class CarritoTest extends PruebaDeCarrito
             $this->assertStringContainsString('El carrito está vacío.', $this->verCarrito($sid));
             $this->assertSame(404, $this->get(self::POS, "/{$orden['codigo']}/")[0], 'anyone else');
         } finally {
-            $db->execute("UPDATE variantes SET stock = 8 WHERE sku = 'SUD-RO-M'");
+            $db->ejecutar("UPDATE variantes SET stock = 8 WHERE sku = 'SUD-RO-M'");
             $ids = 'SELECT id FROM ordenes WHERE direccion_envio = ?';
-            $db->execute("DELETE FROM orden_eventos WHERE orden_id IN ({$ids})", [$direccion]);
-            $db->execute("DELETE FROM orden_items WHERE orden_id IN ({$ids})", [$direccion]);
-            $db->execute('DELETE FROM ordenes WHERE direccion_envio = ?', [$direccion]);
+            $db->ejecutar("DELETE FROM orden_eventos WHERE orden_id IN ({$ids})", [$direccion]);
+            $db->ejecutar("DELETE FROM orden_items WHERE orden_id IN ({$ids})", [$direccion]);
+            $db->ejecutar('DELETE FROM ordenes WHERE direccion_envio = ?', [$direccion]);
         }
     }
 

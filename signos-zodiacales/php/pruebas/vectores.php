@@ -91,20 +91,14 @@ foreach ($vectores['tramos_de_espiritus'] as $id => $tramos) {
 }
 
 // Las cualidades: las muestras de cada idioma, las 144 en español y la huella de las 144 de cada idioma.
-foreach ($vectores['cualidades_de'] as $idioma => $filas) {
-    foreach ($filas as [$tipo, $numero, $texto]) {
-        igual($texto, Zodiaco::cualidadesDe($tipo, $numero, $idioma), "cualidades_de $tipo $numero $idioma");
+frases($vectores['cualidades_de'], Zodiaco::cualidadesDe(...), 'cualidades_de');
+$los144 = [];
+foreach (Zodiaco::TIPOS_DE_ESPIRITU as $tipo) {
+    foreach (range(1, 72) as $n) {
+        $los144[] = [$tipo, $n];
     }
 }
-foreach ($vectores['cualidades_de_sha256'] as $idioma => $huella) {
-    $frases = [];
-    foreach (Zodiaco::TIPOS_DE_ESPIRITU as $tipo) {
-        for ($n = 1; $n <= 72; $n++) {
-            $frases[] = Zodiaco::cualidadesDe($tipo, $n, $idioma);
-        }
-    }
-    igual($huella, hash('sha256', implode("\n", $frases)), "cualidades_de (las 144) $idioma");
-}
+huellas($vectores['cualidades_de_sha256'], $los144, Zodiaco::cualidadesDe(...), 'cualidades_de');
 
 // Los árboles: el mes celta y el árbol del horóscopo de cada día del año bisiesto.
 igual(366, count($vectores['arbol_celta']), 'arbol_celta: días');
@@ -117,8 +111,8 @@ foreach ($vectores['arbol_de_fecha'] as [$mesDia, $idArbol, $tramo]) {
     igual([$idArbol, $tramo], [$h['arbol']['id'], $h['tramo']], "arbol_de_fecha $mesDia");
 }
 
-// La Luna: el nakshatra de 300 instantes entre 1900 y 2099 y su longitud sideral (las dos lenguas calculan en coma flotante,
-// por eso la longitud se compara con una tolerancia de una millonésima de grado y el número, exacto).
+// La Luna: el nakshatra de 301 instantes entre 1900 y 2099 y su longitud sideral (las dos lenguas calculan en coma flotante,
+// por eso la longitud se compara con una tolerancia de una cienmilésima de grado y el número, exacto).
 foreach ($vectores['nakshatra_de_instante'] as [$texto, $numero, $longitud]) {
     $n = Zodiaco::nakshatraDeInstante(new DateTimeImmutable($texto));
     igual($numero, $n['nakshatra']['numero'], "nakshatra_de_instante $texto");
@@ -129,17 +123,10 @@ foreach ($vectores['nakshatra_de_instante'] as [$texto, $numero, $longitud]) {
 }
 
 // Los rasgos: las muestras de cada idioma, los 61 en español y la huella de los 61 de cada idioma.
-foreach ($vectores['rasgos_de'] as $idioma => $filas) {
-    foreach ($filas as [$sistema, $clave, $texto]) {
-        igual($texto, Zodiaco::rasgosDe($sistema, $clave, $idioma), "rasgos_de $sistema $clave $idioma");
-    }
-}
+frases($vectores['rasgos_de'], Zodiaco::rasgosDe(...), 'rasgos_de');
 $claves = $vectores['claves_de_arboles']; // las 61, tal como las enumera generar.py: el port no las reconstruye
 igual(13 + 21 + 27, count($claves), 'claves_de_arboles: son 61');
-foreach ($vectores['rasgos_de_sha256'] as $idioma => $huella) {
-    $frases = array_map(fn (array $k): string => Zodiaco::rasgosDe($k[0], $k[1], $idioma), $claves);
-    igual($huella, hash('sha256', implode("\n", $frases)), "rasgos_de (los 61) $idioma");
-}
+huellas($vectores['rasgos_de_sha256'], $claves, Zodiaco::rasgosDe(...), 'rasgos_de');
 
 // La numerología: el camino de vida de 1 377 fechas, el año personal, la reducción y los rasgos de los 12 números.
 foreach ($vectores['camino_de_vida'] as [$fecha, $esperado]) {
@@ -151,11 +138,7 @@ foreach ($vectores['anio_personal'] as [$fecha, $anio, $esperado]) {
 foreach ($vectores['reducir_numero'] as [$n, $conMaestros, $sinMaestros]) {
     igual([$conMaestros, $sinMaestros], [Zodiaco::reducirNumero($n), Zodiaco::reducirNumero($n, false)], "reducir_numero $n");
 }
-foreach ($vectores['rasgos_de_numero'] as $idioma => $filas) {
-    foreach ($filas as [$numero, $texto]) {
-        igual($texto, Zodiaco::rasgosDeNumero($numero, $idioma), "rasgos_de_numero $numero $idioma");
-    }
-}
+frases($vectores['rasgos_de_numero'], Zodiaco::rasgosDeNumero(...), 'rasgos_de_numero');
 
 // La búsqueda de ángeles y demonios por nombre o por alias.
 foreach ($vectores['espiritu_por_nombre'] as [$consulta, $tipo, $numero]) {
@@ -164,10 +147,9 @@ foreach ($vectores['espiritu_por_nombre'] as [$consulta, $tipo, $numero]) {
 }
 
 // Los casos que tienen que fallar, los mismos que prueba Python.
-$conFecha = ['signo_occidental', 'cuspide', 'animal_chino_de_fecha', 'angel_de_fecha', 'demonio_de_fecha', 'arbol_celta', 'arbol_de_fecha', 'camino_de_vida', 'anio_personal'];
 foreach ($vectores['errores'] as $caso) {
     $args = $caso['args'];
-    if (in_array($caso['funcion'], $conFecha, true)) {
+    if (in_array($caso['funcion'], $vectores['funciones_con_fecha'], true)) {
         $args[0] = utc($args[0]);
     }
     $metodo = lcfirst(str_replace('_', '', ucwords($caso['funcion'], '_')));

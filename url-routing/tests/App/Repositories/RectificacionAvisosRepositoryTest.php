@@ -63,8 +63,8 @@ final class RectificacionAvisosRepositoryTest extends PruebaDeRectificacionRepos
         foreach (self::drivers() as [$driver]) {
             $db = $this->mundo($driver);
             $antes = [
-                $db->fetchAll('SELECT id, nombres, apellidos, sexo, grupo_id, actualizado_en FROM personas ORDER BY id'),
-                $db->fetchAll('SELECT id, fecha, descripcion, actualizado_en FROM sucesos ORDER BY id'),
+                $db->filas('SELECT id, nombres, apellidos, sexo, grupo_id, actualizado_en FROM personas ORDER BY id'),
+                $db->filas('SELECT id, fecha, descripcion, actualizado_en FROM sucesos ORDER BY id'),
             ];
 
             // with the confirmation on: a bad pedido is only found after the UPDATE, and must still undo it
@@ -77,9 +77,9 @@ final class RectificacionAvisosRepositoryTest extends PruebaDeRectificacionRepos
                 }
             }
 
-            $this->assertSame($antes[0], $db->fetchAll('SELECT id, nombres, apellidos, sexo, grupo_id, actualizado_en FROM personas ORDER BY id'), "{$driver}: personas untouched");
-            $this->assertSame($antes[1], $db->fetchAll('SELECT id, fecha, descripcion, actualizado_en FROM sucesos ORDER BY id'), "{$driver}: sucesos untouched");
-            $this->assertSame(0, (int)$db->fetchValue('SELECT COUNT(*) FROM rectificaciones_persona'), "{$driver}: nothing recorded");
+            $this->assertSame($antes[0], $db->filas('SELECT id, nombres, apellidos, sexo, grupo_id, actualizado_en FROM personas ORDER BY id'), "{$driver}: personas untouched");
+            $this->assertSame($antes[1], $db->filas('SELECT id, fecha, descripcion, actualizado_en FROM sucesos ORDER BY id'), "{$driver}: sucesos untouched");
+            $this->assertSame(0, (int)$db->valor('SELECT COUNT(*) FROM rectificaciones_persona'), "{$driver}: nothing recorded");
         }
     }
 }

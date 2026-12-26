@@ -157,11 +157,9 @@ class PruebasDeVectores(unittest.TestCase):
         self.assertEqual(generar.VECTORES.read_text(encoding="utf-8"), generar.vectores_de(self.datos))
 
     def test_cada_caso_de_error_lanza_excepcion_en_python(self):
-        con_fecha = {"signo_occidental", "cuspide", "animal_chino_de_fecha", "angel_de_fecha", "demonio_de_fecha",
-                     "arbol_celta", "arbol_de_fecha", "camino_de_vida", "anio_personal"}
         for caso in self.vectores["errores"]:
             args = list(caso["args"])
-            if caso["funcion"] in con_fecha:
+            if caso["funcion"] in self.vectores["funciones_con_fecha"]:
                 args[0] = datetime.date.fromisoformat(args[0])
             with self.subTest(caso=caso), self.assertRaises((TypeError, ValueError, LookupError)):
                 getattr(zodiaco, caso["funcion"])(*args)

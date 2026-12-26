@@ -49,6 +49,16 @@
 - 🐞 E9 · `Datos/AlmacenConfiguracion.php` · la configuración de alertas se guardaba en varias sentencias y un fallo a la mitad la dejaba a medias; `guardarVarias()` la guarda en una sola: todo o nada.
 - 🐞 E10 · `Api/Rutas.php` · las siete rutas de solo lectura aceptaban POST como si fuera GET; ahora llevan la marca `lectura` y `publico/index.php` responde 405.
 
+## 🧽 Pulido para el servidor
+- ✅ C1 · `datos/generador/base-sembrada.php` · una actualización con una tabla nueva borraba notas y filtros al arrancar; con datos guardados ahora no siembra.
+- ✅ C2 · `interfaz/js/nucleo.js` · la API estaba fija en `http://…:8000`; fuera del puerto 8082 usa la dirección del panel.
+- ✅ C3 y C4 · `Auth/Proxy.php` (nueva) · detrás de un proxy la cookie salía sin `Secure` y todos compartían el bloqueo de login.
+- ✅ C5 · `deploy/desplegar-vps.sh` · el respaldo usa `BACKOFFICE_BD_CLAVE` y no deja un volcado a medias.
+- ✅ C6 y C8 · `preparar-postgres.sh` · comprueba que la clave sirve y respeta host y puerto.
+- ✅ C7 · `ejecutar.sh` · con un puerto ocupado ya no dice «Listo».
+- ✅ C9 · `.env.ejemplo` · se puede cargar sin error de sintaxis.
+- ✅ C10 · `00-CONTEXTO_IA.md` · quién fusiona los PR.
+
 ## 🪟 Los pasos de Windows al VPS, con git
 - 📝 `00-LEEME.md` decía FALTANTE. La persona todavía no tiene servidor y eligió dejar escrito el método con git: fusionar en GitHub, entrar por `ssh` y correr `deploy/desplegar-vps.sh`.
 - 🧪 No se probó en un servidor real: queda en `02-PENDIENTES.md`. Cómo se reinician los servicios sigue como FALTANTE.

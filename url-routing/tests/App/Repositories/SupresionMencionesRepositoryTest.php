@@ -46,9 +46,9 @@ final class SupresionMencionesRepositoryTest extends PruebaDeSupresionRepository
     public function testMentionsFindTheNameInFreeTextIgnoringCaseAndAccents(string $driver): void
     {
         $db = $this->mundo($driver);
-        $db->execute("UPDATE sucesos SET descripcion = 'Padrino: rosa ELENA quintana soto' WHERE id = ?", [self::MATRIMONIO]);
-        $db->execute("UPDATE registros SET titulo = 'Bautizo de Rosa Quintana' WHERE id = ?", [self::REGISTRO]);
-        $db->execute("UPDATE colecciones SET descripcion = 'Los Quintana de Oaxaca' WHERE id = 1000999");
+        $db->ejecutar("UPDATE sucesos SET descripcion = 'Padrino: rosa ELENA quintana soto' WHERE id = ?", [self::MATRIMONIO]);
+        $db->ejecutar("UPDATE registros SET titulo = 'Bautizo de Rosa Quintana' WHERE id = ?", [self::REGISTRO]);
+        $db->ejecutar("UPDATE colecciones SET descripcion = 'Los Quintana de Oaxaca' WHERE id = 1000999");
         $repo = new SupresionRepository($db);
 
         $menciones = $repo->menciones('Rosa Elena', 'Quintana Soto');
@@ -77,14 +77,14 @@ final class SupresionMencionesRepositoryTest extends PruebaDeSupresionRepository
         $this->assertSame([], $repo->volvieron(), 'and she is not back');
 
         // The backup brings her back, with an event and a membership.
-        $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Rosa Elena', 'Quintana Soto')", [self::ELLA]);
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Rosa Elena', 'Quintana Soto')", [self::ELLA]);
         Siembra::participa($db, self::MATRIMONIO, self::ELLA);
-        $db->execute('INSERT INTO coleccion_personas (coleccion_id, persona_id) VALUES (1000999, ?)', [self::ELLA]);
+        $db->ejecutar('INSERT INTO coleccion_personas (coleccion_id, persona_id) VALUES (1000999, ?)', [self::ELLA]);
         $this->assertSame([self::ELLA], $repo->volvieron());
 
         $this->assertSame([self::ELLA], $repo->reaplicar());
 
-        $this->assertNull($db->fetchOne('SELECT id FROM personas WHERE id = ?', [self::ELLA]));
+        $this->assertNull($db->fila('SELECT id FROM personas WHERE id = ?', [self::ELLA]));
         $this->assertSame(0, self::cuantas($db, 'SELECT COUNT(*) FROM coleccion_personas'));
         $this->assertSame([], $repo->volvieron());
         $this->assertSame(1, self::cuantas($db, 'SELECT COUNT(*) FROM supresiones_persona'), 'one record, not two');

@@ -36,7 +36,7 @@ final class PersonaCliTest extends PruebaDePersonaCli
         $this->assertStringContainsString('registros.titulo: 1 (ids 97960101)', $salida);
         $this->assertStringContainsString('Nada cambió', $salida);
         $this->assertTrue($this->existe(self::ELLA));
-        $this->assertSame(0, (int)$this->db->fetchValue('SELECT COUNT(*) FROM supresiones_persona'));
+        $this->assertSame(0, (int)$this->db->valor('SELECT COUNT(*) FROM supresiones_persona'));
     }
 
     public function testConfirmarErasesHerRecordsItAndClosesThePedido(): void
@@ -49,11 +49,11 @@ final class PersonaCliTest extends PruebaDePersonaCli
         $this->assertStringContainsString('php bin/persona.php reaplicar --confirmar', $salida, 'how to redo it after restoring a backup');
         $this->assertFalse($this->existe(self::ELLA));
         $this->assertTrue($this->existe(self::HIJO));
-        $this->assertSame(7, (int)$this->db->fetchValue('SELECT pedido_id FROM supresiones_persona WHERE id = ?', [self::ELLA]));
+        $this->assertSame(7, (int)$this->db->valor('SELECT pedido_id FROM supresiones_persona WHERE id = ?', [self::ELLA]));
 
-        $pedido = $this->db->fetchOne('SELECT estado FROM pedidos_retiro WHERE id = 7');
+        $pedido = $this->db->fila('SELECT estado FROM pedidos_retiro WHERE id = 7');
         $this->assertSame('retirado', $pedido['estado']);
-        $evento = $this->db->fetchOne("SELECT estado, nota FROM pedido_retiro_eventos WHERE pedido_id = 7 AND estado = 'retirado'");
+        $evento = $this->db->fila("SELECT estado, nota FROM pedido_retiro_eventos WHERE pedido_id = 7 AND estado = 'retirado'");
         $this->assertStringContainsString('Datos de la persona suprimidos el ' . date('Y-m-d'), (string)$evento['nota']);
         $this->assertStringContainsString('registros.titulo: 1 (ids 97960101)', $salida, 'the record that still names her is listed: it stays');
         $this->assertStringNotContainsString('sucesos.descripcion', $salida, 'the event that named her was only hers and went with her');
@@ -72,7 +72,7 @@ final class PersonaCliTest extends PruebaDePersonaCli
 
     public function testAPedidoAboutSomeoneElseIsRefusedAndNothingChanges(): void
     {
-        $this->db->execute("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, estado, creado_en) VALUES (8, 'suceso', 412979601, 'otro', 'x', 'x@example.com', 'pendiente', ?)", [date('Y-m-d H:i:s')]);
+        $this->db->ejecutar("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, estado, creado_en) VALUES (8, 'suceso', 412979601, 'otro', 'x', 'x@example.com', 'pendiente', ?)", [date('Y-m-d H:i:s')]);
 
         [$codigo, , $error] = $this->correr('suprimir', (string)self::ELLA, '--pedido=8', '--confirmar');
 

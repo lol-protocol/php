@@ -20,8 +20,8 @@ class ActualizadoEnFusionesTest extends PruebaDeActualizadoEn
     public function testMergingPersonasMovesTheDateOfTheOneThatStaysAndOfTheChildren(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute("INSERT INTO personas (id, nombres, apellidos, sexo) VALUES (?, 'Juan', 'García', 'M')", [self::DUPLICADO]);
-        $db->execute("INSERT INTO personas (id, nombres, apellidos, padre_id) VALUES (?, 'Pedro', 'García', ?)", [self::HIJO_DEL_DUPLICADO, self::DUPLICADO]);
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos, sexo) VALUES (?, 'Juan', 'García', 'M')", [self::DUPLICADO]);
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos, padre_id) VALUES (?, 'Pedro', 'García', ?)", [self::HIJO_DEL_DUPLICADO, self::DUPLICADO]);
 
         (new FusionRepository($db))->fusionar(self::DUPLICADO, self::JUAN);
 
@@ -34,8 +34,8 @@ class ActualizadoEnFusionesTest extends PruebaDeActualizadoEn
     public function testMergingGroupsMovesTheDateOfTheOneThatStaysAndOfItsNewMembers(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute("INSERT INTO grupos (id, apellido) VALUES (?, 'Garcia')", [self::GARCIA_SIN_TILDE]);
-        $db->execute("INSERT INTO personas (id, nombres, apellidos, grupo_id) VALUES (6128473192, 'Ana', 'Garcia', ?)", [self::GARCIA_SIN_TILDE]);
+        $db->ejecutar("INSERT INTO grupos (id, apellido) VALUES (?, 'Garcia')", [self::GARCIA_SIN_TILDE]);
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos, grupo_id) VALUES (6128473192, 'Ana', 'Garcia', ?)", [self::GARCIA_SIN_TILDE]);
 
         (new FusionGrupoRepository($db))->fusionar(self::GARCIA_SIN_TILDE, self::GARCIA);
 
@@ -50,11 +50,11 @@ class ActualizadoEnFusionesTest extends PruebaDeActualizadoEn
     public function testErasingAPersonaMovesTheDateOfThePagesThatLoseSomething(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479801, 'Ella', 'Prueba'), (6128479802, 'Cónyuge', 'Prueba'), (6128479803, 'Ajena', 'Prueba')");
-        $db->execute("INSERT INTO personas (id, nombres, apellidos, madre_id) VALUES (6128479804, 'Hijo', 'Prueba', 6128479801)");
-        $db->execute("INSERT INTO vinculos (persona_a, persona_b, tipo) VALUES (6128479801, 6128479802, 'conyuge')");
-        $db->execute("INSERT INTO organizaciones (id, nombre, tipo) VALUES (10998, 'Parroquia', 'parroquia'), (10997, 'Otra', 'parroquia')");
-        $db->execute("INSERT INTO organizacion_miembros (organizacion_id, persona_id, rol) VALUES (10998, 6128479801, 'feligresa')");
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479801, 'Ella', 'Prueba'), (6128479802, 'Cónyuge', 'Prueba'), (6128479803, 'Ajena', 'Prueba')");
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos, madre_id) VALUES (6128479804, 'Hijo', 'Prueba', 6128479801)");
+        $db->ejecutar("INSERT INTO vinculos (persona_a, persona_b, tipo) VALUES (6128479801, 6128479802, 'conyuge')");
+        $db->ejecutar("INSERT INTO organizaciones (id, nombre, tipo) VALUES (10998, 'Parroquia', 'parroquia'), (10997, 'Otra', 'parroquia')");
+        $db->ejecutar("INSERT INTO organizacion_miembros (organizacion_id, persona_id, rol) VALUES (10998, 6128479801, 'feligresa')");
 
         (new SupresionRepository($db))->suprimir(6128479801);
 

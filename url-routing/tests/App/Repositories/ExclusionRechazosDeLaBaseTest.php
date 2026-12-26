@@ -15,7 +15,7 @@ final class ExclusionRechazosDeLaBaseTest extends PruebaDeExclusionPrivacidad
     public function testLaBaseRechazaLoQueElEsquemaProhibe(string $driver): void
     {
         $db = $this->catalogo($driver);
-        $insertar = static fn(string $persona, string $motivo, ?string $prueba, ?string $razon, string $estado): int => $db->execute(
+        $insertar = static fn(string $persona, string $motivo, ?string $prueba, ?string $razon, string $estado): int => $db->ejecutar(
             'INSERT INTO exclusion (id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)'
             . " VALUES ('x', {$persona}, 'persona', ?, ?, ?, ?, '2026-01-10 10:00:00', '2026-01-10 10:00:00')",
             [$motivo, $prueba, $razon, $estado]
@@ -38,8 +38,8 @@ final class ExclusionRechazosDeLaBaseTest extends PruebaDeExclusionPrivacidad
                 // esperado
             }
             $insertar(...$bueno);
-            $this->assertSame(1, (int)$db->fetchValue("SELECT COUNT(*) FROM exclusion WHERE id = 'x'"), "{$caso}: con el control positivo entra");
-            $db->execute("DELETE FROM exclusion WHERE id = 'x'");
+            $this->assertSame(1, (int)$db->valor("SELECT COUNT(*) FROM exclusion WHERE id = 'x'"), "{$caso}: con el control positivo entra");
+            $db->ejecutar("DELETE FROM exclusion WHERE id = 'x'");
         }
     }
 

@@ -19,14 +19,14 @@ trait MarcaDePaginas
     private function marcarCambiadas(int $id): void
     {
         $ahora = 'actualizado_en = CURRENT_TIMESTAMP';
-        $this->db->execute("UPDATE personas SET {$ahora} WHERE padre_id = ? OR madre_id = ?", [$id, $id]);
-        $this->db->execute(
+        $this->db->ejecutar("UPDATE personas SET {$ahora} WHERE padre_id = ? OR madre_id = ?", [$id, $id]);
+        $this->db->ejecutar(
             "UPDATE personas SET {$ahora} WHERE id IN (SELECT persona_b FROM vinculos WHERE persona_a = ?
                                                        UNION SELECT persona_a FROM vinculos WHERE persona_b = ?)",
             [$id, $id]
         );
-        $this->db->execute("UPDATE organizaciones SET {$ahora} WHERE id IN (SELECT organizacion_id FROM organizacion_miembros WHERE persona_id = ?)", [$id]);
-        $this->db->execute("UPDATE colecciones SET {$ahora} WHERE id IN (SELECT coleccion_id FROM coleccion_personas WHERE persona_id = ?)", [$id]);
-        $this->db->execute("UPDATE sucesos SET {$ahora} WHERE id IN (SELECT suceso_id FROM suceso_participantes WHERE persona_id = ?)", [$id]);
+        $this->db->ejecutar("UPDATE organizaciones SET {$ahora} WHERE id IN (SELECT organizacion_id FROM organizacion_miembros WHERE persona_id = ?)", [$id]);
+        $this->db->ejecutar("UPDATE colecciones SET {$ahora} WHERE id IN (SELECT coleccion_id FROM coleccion_personas WHERE persona_id = ?)", [$id]);
+        $this->db->ejecutar("UPDATE sucesos SET {$ahora} WHERE id IN (SELECT suceso_id FROM suceso_participantes WHERE persona_id = ?)", [$id]);
     }
 }

@@ -35,10 +35,10 @@ class PlaceMatchStrategy implements MatchStrategy
     {
         $entry = $config['place'];
         $codes = $segments;
-        $actionCode = null;
+        $codigoDeAccion = null;
 
         if (ctype_digit(end($codes))) {
-            $actionCode = array_pop($codes);
+            $codigoDeAccion = array_pop($codes);
         }
 
         if (empty($codes) || count($codes) > 3) {
@@ -51,6 +51,6 @@ class PlaceMatchStrategy implements MatchStrategy
             }
         }
 
-        return $this->acierto($entry, $actionCode, 'show', ['codes' => $codes]);
+        return $this->acierto($entry, $codigoDeAccion, 'show', ['codes' => $codes]);
     }
 }

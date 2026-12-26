@@ -26,8 +26,8 @@ trait AvisoUnico
      */
     private function reclamarSinAvisar(string $tabla, string $marca, string $filas, ?int $ahora): array
     {
-        return $this->db->transaction(fn(): array => $this->selladas(
-            $this->db->fetchAll($filas),
+        return $this->db->transaccion(fn(): array => $this->selladas(
+            $this->db->filas($filas),
             "UPDATE {$tabla} SET {$marca} = ? WHERE id = ? AND {$marca} IS NULL",
             $ahora
         ));
@@ -45,7 +45,7 @@ trait AvisoUnico
     {
         return array_values(array_filter(
             $filas,
-            fn(array $fila): bool => $this->db->execute($update, [Tiempo::marca($ahora), $fila['id']]) === 1
+            fn(array $fila): bool => $this->db->ejecutar($update, [Tiempo::marca($ahora), $fila['id']]) === 1
         ));
     }
 }

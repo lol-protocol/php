@@ -19,7 +19,7 @@ trait Cambios
      */
     private function cambiar(int $id, string $campo, string $nuevo, ?int $suceso, ?int $pedido, bool $aplicar): array
     {
-        $fila = $this->db->fetchOne('SELECT apellidos, grupo_id FROM personas WHERE id = ?', [$id]);
+        $fila = $this->db->fila('SELECT apellidos, grupo_id FROM personas WHERE id = ?', [$id]);
         if ($fila === null) {
             throw new \DomainException("No existe la persona {$id}.");
         }
@@ -38,14 +38,14 @@ trait Cambios
             $donde = $id;
         }
 
-        $actual = $this->db->fetchValue("SELECT {$columna} FROM {$tabla} WHERE id = ?", [$donde]);
+        $actual = $this->db->valor("SELECT {$columna} FROM {$tabla} WHERE id = ?", [$donde]);
         if ((string)$actual === $nuevo) {
             throw new \DomainException("{$campo} ya tiene ese valor: no hay nada que corregir.");
         }
 
         $supresion = new SupresionRepository($this->db, $this->privacidad);
         $antes = $supresion->oculta($id);
-        if ($this->db->execute("UPDATE {$tabla} SET {$columna} = ?, actualizado_en = CURRENT_TIMESTAMP WHERE id = ?", [$nuevo, $donde]) !== 1) {
+        if ($this->db->ejecutar("UPDATE {$tabla} SET {$columna} = ?, actualizado_en = CURRENT_TIMESTAMP WHERE id = ?", [$nuevo, $donde]) !== 1) {
             throw new \DomainException("El cambio no tocó exactamente una fila: no se hizo nada.");
         }
         $despues = $supresion->oculta($id);
@@ -66,10 +66,10 @@ trait Cambios
     /** @throws \DomainException unless $suceso is an event this persona is the only subject of */
     private function comprobarSuceso(int $id, int $suceso): void
     {
-        if ($this->db->fetchValue('SELECT 1 FROM sucesos WHERE id = ?', [$suceso]) === null) {
+        if ($this->db->valor('SELECT 1 FROM sucesos WHERE id = ?', [$suceso]) === null) {
             throw new \DomainException("No existe el suceso {$suceso}.");
         }
-        $principales = array_map('intval', array_column($this->db->fetchAll(
+        $principales = array_map('intval', array_column($this->db->filas(
             'SELECT persona_id FROM suceso_participantes WHERE suceso_id = ? AND rol = ?',
             [$suceso, Privacidad::ROL_PRINCIPAL]
         ), 'persona_id'));

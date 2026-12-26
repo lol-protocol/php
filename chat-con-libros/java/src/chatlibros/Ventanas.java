@@ -61,7 +61,7 @@ final class Ventanas {
         Pasaje pendiente = null;
         for (Pasaje p : parrafos) {
             if (pendiente != null && pendiente.capitulo().equals(p.capitulo())) {
-                p = new Pasaje(p.capitulo(), pendiente.texto() + " " + p.texto());
+                p = new Pasaje(p.capitulo(), Lineas.unir(List.of(pendiente.texto(), p.texto())));
             } else if (pendiente != null) {
                 salida.add(pendiente);
             }

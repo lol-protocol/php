@@ -6,7 +6,10 @@ import zodiaco
 from generar_constantes import IDIOMAS
 from generar_exportar import publicos
 from generar_validar_base import _dias_del_anio
-from generar_vectores_casos import CASOS_DE_ERROR, FECHAS_NUMEROLOGICAS, INSTANTES, INSTANTES_LUNARES, MUESTRA_DE_CUALIDADES, _claves_de_arboles, _consultas_por_nombre
+from generar_vectores_casos import (
+    CASOS_DE_ERROR, FECHAS_NUMEROLOGICAS, FUNCIONES_CON_FECHA, INSTANTES, INSTANTES_LUNARES, MUESTRA_DE_CUALIDADES, _claves_de_arboles,
+    _consultas_por_nombre,
+)
 
 
 def _compacto(valor):
@@ -169,6 +172,7 @@ def _armar_cuerpo(datos):
         **_vectores_de_arboles(dias),
         **_vectores_de_numerologia(),
         "espiritu_por_nombre": _consultas_por_nombre(),
+        "funciones_con_fecha": list(FUNCIONES_CON_FECHA),
         "errores": [{"funcion": f, "args": a} for f, a in CASOS_DE_ERROR],
     }
 

@@ -58,18 +58,18 @@ final class Borrado extends Repository
         $exclusivos = $this->sucesosExclusivos($id);
         $this->marcarCambiadas($id);
 
-        $this->db->execute('DELETE FROM suceso_participantes WHERE persona_id = ?', [$id]);
+        $this->db->ejecutar('DELETE FROM suceso_participantes WHERE persona_id = ?', [$id]);
         foreach ($exclusivos as $suceso) {
-            $this->db->execute('DELETE FROM registro_sucesos WHERE suceso_id = ?', [$suceso]);
-            $this->db->execute('DELETE FROM sucesos WHERE id = ?', [$suceso]);
+            $this->db->ejecutar('DELETE FROM registro_sucesos WHERE suceso_id = ?', [$suceso]);
+            $this->db->ejecutar('DELETE FROM sucesos WHERE id = ?', [$suceso]);
         }
-        $this->db->execute('DELETE FROM vinculos WHERE persona_a = ? OR persona_b = ?', [$id, $id]);
+        $this->db->ejecutar('DELETE FROM vinculos WHERE persona_a = ? OR persona_b = ?', [$id, $id]);
         foreach (self::RELACIONES as $tabla) {
-            $this->db->execute("DELETE FROM {$tabla} WHERE persona_id = ?", [$id]);
+            $this->db->ejecutar("DELETE FROM {$tabla} WHERE persona_id = ?", [$id]);
         }
-        $this->db->execute('UPDATE personas SET padre_id = NULL WHERE padre_id = ?', [$id]);
-        $this->db->execute('UPDATE personas SET madre_id = NULL WHERE madre_id = ?', [$id]);
-        $this->db->execute('DELETE FROM personas WHERE id = ?', [$id]);
+        $this->db->ejecutar('UPDATE personas SET padre_id = NULL WHERE padre_id = ?', [$id]);
+        $this->db->ejecutar('UPDATE personas SET madre_id = NULL WHERE madre_id = ?', [$id]);
+        $this->db->ejecutar('DELETE FROM personas WHERE id = ?', [$id]);
 
         return $resumen;
     }
@@ -77,7 +77,7 @@ final class Borrado extends Repository
     /** @return list<int> events whose only participant is the persona */
     private function sucesosExclusivos(int $id): array
     {
-        $filas = $this->db->fetchAll(
+        $filas = $this->db->filas(
             'SELECT DISTINCT sp.suceso_id AS id FROM suceso_participantes sp
               WHERE sp.persona_id = ?
                 AND NOT EXISTS (SELECT 1 FROM suceso_participantes o WHERE o.suceso_id = sp.suceso_id AND o.persona_id <> ?)

@@ -543,7 +543,7 @@ su comentario de cabecera; retócala. El manifiesto no se lista a sí mismo.
 | `ruta`, `nombre`, `tipo` | dónde está, cómo se llama y qué es: `codigo`, `prueba`, `dato`, `documento`, `diagrama`, `web`, `ejemplo`, `configuracion`, `archivo` (lo de `_Garbage/`) o `carpeta` |
 | `emoji` | de un vistazo: 🐘 PHP, ☕ Java, 🛠️ script de `bin/`, 🧪 prueba, 🗂️ dato, 📖 ejemplo, 🧭 diagrama, 🌐 web, 📝 documento, ⚙️ configuración, 🚧 `_Garbage/`, 📁 carpeta |
 | `descripcion` | qué hace (la única columna que se escribe a mano) |
-| `lenguaje`, `version_minima` | PHP, Java, JavaScript, TSV…; en PHP, la mayor entre 8.1 (lo que pide `composer.json` y prueban la CI en 8.1, 8.3 y 8.4) y la que piden sus rasgos (`match`, `readonly`, enums…); en Java, la que piden sus rasgos (`record`, `instanceof` con variable…: en conjunto, 16; `javac --release 16` compila todo y `--release 15`, no); en JavaScript, ES2015 o ES2020. Es una detección por patrones, no un compilador |
+| `lenguaje`, `version_minima` | PHP, Java, JavaScript, TSV…; en PHP, la mayor entre 8.1 (lo que pide `composer.json` y prueba la CI, de 8.1 a 8.5) y la que piden sus rasgos (`match`, `readonly`, enums…); en Java, la que piden sus rasgos (`record`, `instanceof` con variable…: en conjunto, 16; `javac --release 16` compila todo y `--release 15`, no); en JavaScript, ES2015 o ES2020. Es una detección por patrones, no un compilador |
 | `lineas`, `loc`, `comentarios`, `bytes` | líneas totales; líneas de código (sin vacías ni comentarios); líneas de comentario; tamaño. En una carpeta, la suma de lo que contiene |
 | `calidad`, `puntaje` | letra y nota de 0 a 100 (A ≥ 90, B ≥ 75, C ≥ 60, D); ver abajo. En una carpeta, el promedio de su código |
 | `tiene_comentarios` | 💬 si el código trae comentarios |

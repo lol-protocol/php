@@ -19,7 +19,7 @@ class ExclusionRepositoryAtomicidadTest extends PruebaDeExclusionTransiciones
         $db = $this->sitio($driver);
         $repo = new ExclusionRepository($db);
         $this->pedir($repo);
-        $db->execute('DROP TABLE exclusion_evento');
+        $db->ejecutar('DROP TABLE exclusion_evento');
 
         try {
             $repo->verificar('s-1', 'Cédula.', 'revisor-1', self::T0 + 60);

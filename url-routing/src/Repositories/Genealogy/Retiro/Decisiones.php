@@ -28,7 +28,7 @@ trait Decisiones
 
         return $this->db->transaccionConReintento(function () use ($tipo, $id, $motivo, $detalle, $contacto, $marcas, $cuando): int {
             $numero = $this->db->siguienteNumero('pedidos_retiro', 'id');
-            $this->db->execute(
+            $this->db->ejecutar(
                 'INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, creado_en, marcas) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
                 [$numero, $tipo, $id, $motivo, $detalle, $contacto, $cuando, $marcas]
             );
@@ -51,10 +51,10 @@ trait Decisiones
      */
     private function cambiarEstado(int $numero, string $estado, ?string $nota, int $ahora, ?string $solo = null): bool
     {
-        return $this->db->transaction(function () use ($numero, $estado, $nota, $ahora, $solo): bool {
+        return $this->db->transaccion(function () use ($numero, $estado, $nota, $ahora, $solo): bool {
             $cambiados = $solo === null
-                ? $this->db->execute('UPDATE pedidos_retiro SET estado = ? WHERE id = ?', [$estado, $numero])
-                : $this->db->execute('UPDATE pedidos_retiro SET estado = ? WHERE id = ? AND estado = ?', [$estado, $numero, $solo]);
+                ? $this->db->ejecutar('UPDATE pedidos_retiro SET estado = ? WHERE id = ?', [$estado, $numero])
+                : $this->db->ejecutar('UPDATE pedidos_retiro SET estado = ? WHERE id = ? AND estado = ?', [$estado, $numero, $solo]);
             if ($cambiados !== 1) {
                 return false;
             }
@@ -67,7 +67,7 @@ trait Decisiones
     private function evento(int $numero, string $estado, ?string $nota, string $cuando): void
     {
         $orden = $this->db->siguienteNumero('pedido_retiro_eventos', 'orden', ['pedido_id' => $numero]);
-        $this->db->execute(
+        $this->db->ejecutar(
             'INSERT INTO pedido_retiro_eventos (pedido_id, orden, ocurrido_en, estado, nota) VALUES (?, ?, ?, ?, ?)',
             [$numero, $orden, $cuando, $estado, $nota]
         );

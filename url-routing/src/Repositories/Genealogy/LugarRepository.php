@@ -27,7 +27,7 @@ final class LugarRepository extends Repository
      */
     public function find(string $ruta): ?array
     {
-        return $this->db->fetchOne(
+        return $this->db->fila(
             'SELECT ruta, padre_ruta, codigo, nombre, nivel FROM lugares WHERE ruta = ?',
             [$ruta]
         );
@@ -42,7 +42,7 @@ final class LugarRepository extends Repository
             $prefijos[] = implode('/', array_slice($partes, 0, $i));
         }
 
-        return $this->db->fetchAll(
+        return $this->db->filas(
             'SELECT ruta, nombre, nivel FROM lugares WHERE ruta IN (' . self::interrogantes(count($prefijos)) . ') ORDER BY nivel',
             $prefijos
         );
@@ -51,7 +51,7 @@ final class LugarRepository extends Repository
     /** @return list<array> */
     public function hijos(string $ruta): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             'SELECT ruta, nombre FROM lugares WHERE padre_ruta = ? ORDER BY nombre',
             [$ruta]
         );

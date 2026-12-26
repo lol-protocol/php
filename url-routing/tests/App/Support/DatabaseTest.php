@@ -14,10 +14,10 @@ final class DatabaseTest extends PruebaDeDatabase
     public function testSiguienteNumeroEmpiezaEnUnoYSigueAlMayorDeSuGrupo(): void
     {
         $db = $this->db();
-        $db->execute('CREATE TABLE t (grupo INTEGER NOT NULL, n INTEGER NOT NULL)');
+        $db->ejecutar('CREATE TABLE t (grupo INTEGER NOT NULL, n INTEGER NOT NULL)');
 
         $this->assertSame(1, $db->siguienteNumero('t', 'n'));
-        $db->execute('INSERT INTO t (grupo, n) VALUES (1, 1), (1, 2), (2, 7)');
+        $db->ejecutar('INSERT INTO t (grupo, n) VALUES (1, 1), (1, 2), (2, 7)');
         $this->assertSame(8, $db->siguienteNumero('t', 'n'));
         $this->assertSame(3, $db->siguienteNumero('t', 'n', ['grupo' => 1]));
         $this->assertSame(1, $db->siguienteNumero('t', 'n', ['grupo' => 9]));
@@ -33,15 +33,15 @@ final class DatabaseTest extends PruebaDeDatabase
     public function testSoloUnChoqueDeUnicidadSeReintenta(): void
     {
         $db = $this->db();
-        $db->execute('CREATE TABLE u (id INTEGER PRIMARY KEY, n INTEGER NOT NULL CHECK (n > 0))');
-        $db->execute('INSERT INTO u (id, n) VALUES (1, 1)');
+        $db->ejecutar('CREATE TABLE u (id INTEGER PRIMARY KEY, n INTEGER NOT NULL CHECK (n > 0))');
+        $db->ejecutar('INSERT INTO u (id, n) VALUES (1, 1)');
 
         // Pierde la carrera por el 1 la primera vez; la segunda lee el máximo que dejó el ganador.
         $intentos = 0;
         $id = $db->transaccionConReintento(function (Database $db) use (&$intentos): int {
             $intentos++;
             $id = $intentos === 1 ? 1 : $db->siguienteNumero('u', 'id');
-            $db->execute('INSERT INTO u (id, n) VALUES (?, 1)', [$id]);
+            $db->ejecutar('INSERT INTO u (id, n) VALUES (?, 1)', [$id]);
 
             return $id;
         });
@@ -52,7 +52,7 @@ final class DatabaseTest extends PruebaDeDatabase
         try {
             $db->transaccionConReintento(function (Database $db) use (&$intentos): void {
                 $intentos++;
-                $db->execute('INSERT INTO u (id, n) VALUES (9, 0)');
+                $db->ejecutar('INSERT INTO u (id, n) VALUES (9, 0)');
             });
             $this->fail('El CHECK debió fallar');
         } catch (\PDOException $e) {
@@ -65,7 +65,7 @@ final class DatabaseTest extends PruebaDeDatabase
         try {
             $db->transaccionConReintento(function (Database $db) use (&$intentos): void {
                 $intentos++;
-                $db->execute('INSERT INTO u (id, n) VALUES (1, 1)');
+                $db->ejecutar('INSERT INTO u (id, n) VALUES (1, 1)');
             }, 2);
             $this->fail('El choque debió lanzarse');
         } catch (\PDOException $e) {

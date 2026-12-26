@@ -13,7 +13,7 @@ final class OrganizacionRepository extends Repository
      */
     public function find(int $id): ?array
     {
-        return $this->db->fetchOne(
+        return $this->db->fila(
             'SELECT o.id, o.nombre, o.tipo, o.lugar_ruta, l.nombre AS lugar_nombre
                FROM organizaciones o LEFT JOIN lugares l ON l.ruta = o.lugar_ruta
               WHERE o.id = ?',
@@ -29,7 +29,7 @@ final class OrganizacionRepository extends Repository
      */
     public function miembros(int $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             "SELECT m.rol, {$this->privacidad->sqlFecha('m.desde')} AS desde, {$this->privacidad->sqlFecha('m.hasta')} AS hasta, p.id, p.nombres, p.apellidos
                FROM organizacion_miembros m JOIN {$this->privacidad->personas()} p ON p.id = m.persona_id
               WHERE m.organizacion_id = ? AND NOT p.oculta
@@ -46,7 +46,7 @@ final class OrganizacionRepository extends Repository
      */
     public function registros(int $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             "SELECT r.id, r.titulo, r.tipo, {$this->privacidad->sqlFecha('r.fecha')} AS fecha FROM {$this->privacidad->registros()} r
               WHERE r.organizacion_id = ? ORDER BY r.fecha, r.id",
             [$id]

@@ -20,6 +20,11 @@ await enParalelo(paginas, async (archivo) => {
         }));
         propio.igual('common.css y common.js aplicados', cargado, { css: true, js: true });
 
+        // Para un lector de pantalla: un contenido principal con todo dentro y un solo título de primer nivel.
+        const estructura = await page.evaluate(() => [document.querySelectorAll('main').length, document.querySelectorAll('h1').length,
+            [...document.body.children].filter(e => !e.matches('main, script')).length]);
+        propio.igual('main, h1 y contenido fuera de main', estructura, [1, 1, 0]);
+
         const boton = page.locator('.control-btn');
         const antes = await boton.textContent();
         await boton.click();

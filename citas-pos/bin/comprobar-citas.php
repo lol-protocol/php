@@ -23,8 +23,7 @@ function main(array $argv): int
 {
     try {
         fechaDeHoy(); // una CITAS_POS_HOY inválida se avisa aunque no haya ninguna fecha que comprobar
-        $idiomas = array_column(leerJson(DATOS_ESTATICOS . '/idiomas.json')['idiomas'], null, 'codigo');
-        [$errores, $porEstado] = validarCitas(leerJson($argv[1] ?? DATOS_DINAMICOS . '/citas.json'), $idiomas);
+        [$errores, $porEstado] = validarCitas(leerJson($argv[1] ?? DATOS_DINAMICOS . '/citas.json'), leerIdiomas());
     } catch (RuntimeException $error) {
         return salirConError($error);
     }

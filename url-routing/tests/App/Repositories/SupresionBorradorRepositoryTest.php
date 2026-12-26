@@ -49,13 +49,13 @@ final class SupresionBorradorRepositoryTest extends PruebaDeSupresionRepository
         $db = $this->mundo($driver);
         // a living persona: born 20 years ago, no death, with an event whose text and place would give her away, a record, and a child
         $viva = 6128479650;
-        $db->execute("INSERT INTO personas (id, nombres, apellidos, sexo) VALUES (?, 'Marina', 'Secretísima', 'F')", [$viva]);
-        $db->execute("INSERT INTO personas (id, nombres, apellidos, madre_id) VALUES (6128479651, 'Hija', 'Reservada', ?)", [$viva]);
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos, sexo) VALUES (?, 'Marina', 'Secretísima', 'F')", [$viva]);
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos, madre_id) VALUES (6128479651, 'Hija', 'Reservada', ?)", [$viva]);
         $nacio = date('Y-m-d', strtotime('-20 years'));
-        $db->execute("INSERT INTO sucesos (id, tipo, fecha, lugar_ruta, descripcion) VALUES (412979650, 'nacimiento', ?, 'mx', 'Nació en la clínica Santa Rita')", [$nacio]);
+        $db->ejecutar("INSERT INTO sucesos (id, tipo, fecha, lugar_ruta, descripcion) VALUES (412979650, 'nacimiento', ?, 'mx', 'Nació en la clínica Santa Rita')", [$nacio]);
         Siembra::participa($db, 412979650, $viva);
-        $db->execute("INSERT INTO registros (id, titulo, tipo, fecha, fuente) VALUES (97960150, 'Acta de nacimiento de Marina Secretísima', 'acta', ?, 'Registro Civil de Tlajomulco')", [$nacio]);
-        $db->execute('INSERT INTO registro_sucesos (registro_id, suceso_id) VALUES (97960150, 412979650)');
+        $db->ejecutar("INSERT INTO registros (id, titulo, tipo, fecha, fuente) VALUES (97960150, 'Acta de nacimiento de Marina Secretísima', 'acta', ?, 'Registro Civil de Tlajomulco')", [$nacio]);
+        $db->ejecutar('INSERT INTO registro_sucesos (registro_id, suceso_id) VALUES (97960150, 412979650)');
         $repo = new SupresionRepository($db);
 
         $texto = $repo->resumenLegible($viva);
@@ -72,7 +72,7 @@ final class SupresionBorradorRepositoryTest extends PruebaDeSupresionRepository
     public function testTheDraftUsesTheSingularAndSaysWhenThereIsNothing(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy');
-        $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479660, 'Sola', 'Sin Nada')");
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479660, 'Sola', 'Sin Nada')");
 
         $texto = (new SupresionRepository($db))->resumenLegible(6128479660);
 

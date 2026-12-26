@@ -233,3 +233,12 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 - 🧩 `AdornosDePagina` (fuera de `ParrafosDePdf`), `src/Medicion/Azar.php` (fuera de `GeneradorDePreguntas`), `java/src/chatlibros/EtiquetasDeLibro.java` (fuera de `TextoPlano`, como en PHP) y `Docx::hijos`.
 - 🏷️ `Indice::reordenarPorCobertura` y `reordenarPorProximidad` (PHP y Java) quedan `@deprecated`: solo los usan las pruebas.
 - ✅ `pruebas/secciones/26-encabezados-que-no-lo-son.php` y `PruebasModulos.java`.
+
+## Citas sin retoques
+- 🐞 `src/Estilo/ElectorDeOracion.php` · al recortar una oración larga, «Juan 3:16» quedaba en «Juan 3: (…)» y «las 12:30», en «las 12 (…)»; y en chino se colaba un espacio entre dos cláusulas.
+- 🐞 `src/Estilo/RayasDeDialogo.php` · «—¿Vienes? —preguntó Ana—. Es tarde.» salía como «¿Vienes?. Es tarde.».
+- 🐞 `src/Libros/XhtmlAPasajes.php` · en un EPUB con el número y el nombre del capítulo en dos encabezados se perdía el número: se citaba «El relojero» y ahora «Capítulo 1: El relojero».
+- 🐞 `src/Texto/Cjk.php` y su port · «々» y «〇» se buscan como los demás ideogramas: «佐々木» era «佐» y «木» sueltos.
+- 🐞 `src/Libros/Ventanas.php` y su port, y `XhtmlAPasajes::unirCortos` · dos párrafos cortos en chino o japonés se unen sin espacio.
+- 🧩 `src/Libros/BloquesDeXhtml.php` (fuera de `XhtmlAPasajes`) y `src/Manifiesto/VersionMinima.php` (fuera de `ClasificadorDeArchivos`).
+- ✅ `pruebas/secciones/27-citas-sin-retoques.php`, `PruebasModulos.java` y una frase más en `pruebas/datos/frases-idiomas.tsv`.

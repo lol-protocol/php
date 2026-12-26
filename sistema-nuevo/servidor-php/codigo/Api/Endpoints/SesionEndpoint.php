@@ -9,6 +9,7 @@ use SistemaNuevo\Api\Peticion;
 use SistemaNuevo\Api\Respuestas;
 use SistemaNuevo\Auth\Credenciales;
 use SistemaNuevo\Auth\Csrf;
+use SistemaNuevo\Auth\Proxy;
 use SistemaNuevo\Auth\Sesion;
 use SistemaNuevo\Datos\AlmacenIntentosLogin;
 use SistemaNuevo\Datos\ConexionBd;
@@ -25,7 +26,7 @@ final class SesionEndpoint
 
         $pdo = ConexionBd::obtener();
         $intentos = new AlmacenIntentosLogin($pdo);
-        $ip = $_SERVER['REMOTE_ADDR'] ?? 'desconocida';
+        $ip = Proxy::ipCliente();
 
         $bloqueadaHasta = $intentos->bloqueadaHasta($ip);
         if ($bloqueadaHasta !== null) {

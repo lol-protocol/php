@@ -14,7 +14,7 @@ use App\Support\Datos\Database;
 
 require __DIR__ . '/../../vendor/autoload.php';
 
-$repo = new RetiroRepository(Database::forSite('genealogy'));
+$repo = new RetiroRepository(Database::delSitio('genealogy'));
 
 $repo->crear('persona', 6128473105, 'me_nombra', "Dice que estafó a mi familia: es falso.\nPido que lo retiren.", 'ana@example.com', 'acusación de delito');
 
@@ -26,13 +26,13 @@ $repo->decidir($depurado, 'rechazar', 'El acta es pública.');
 $repo->depurar(12, strtotime('+13 months'));
 
 // Una entrega con clave (/e/{token}/): su enlace y su clave los lee ejecutar.mjs desde ENTREGA_SALIDA.
-$entrega = (new \App\Repositories\Genealogy\EntregaRepository(Database::forSite('genealogy')))->crear(6128473105);
+$entrega = (new \App\Repositories\Genealogy\EntregaRepository(Database::delSitio('genealogy')))->crear(6128473105);
 if (($salida = getenv('ENTREGA_SALIDA')) !== false && $salida !== '') {
     file_put_contents($salida, json_encode(['token' => $entrega['token'], 'clave' => $entrega['clave']], JSON_THROW_ON_ERROR));
 }
 
 // Dos solicitudes de datos para el panel del propietario (/0/4/): una esperando y una ya cerrada.
-$solicitudes = new \App\Repositories\Genealogy\SolicitudRepository(Database::forSite('genealogy'));
+$solicitudes = new \App\Repositories\Genealogy\SolicitudRepository(Database::delSitio('genealogy'));
 $solicitudes->crear(6128473105, 'supresion', "Pido que se borren mis datos.\nGracias.", 'dana@example.com');
 $cerrada = $solicitudes->crear(6128473106, 'acceso', 'Quiero ver qué tienen de mí.', 'eva@example.com');
 $solicitudes->cerrar($cerrada, 'atender', 'Resumen mandado.');

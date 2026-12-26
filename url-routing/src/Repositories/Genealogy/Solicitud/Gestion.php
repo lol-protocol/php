@@ -46,7 +46,7 @@ trait Gestion
             throw new \InvalidArgumentException("«{$cierre}» no es un cierre.");
         }
 
-        return $this->db->execute(
+        return $this->db->ejecutar(
             "UPDATE solicitudes_persona SET estado = ?, cerrada_en = ?, nota = ? WHERE id = ? AND estado = 'pendiente'",
             [self::CIERRES[$cierre], Tiempo::marca($ahora), $nota, $numero]
         ) === 1;
@@ -65,7 +65,7 @@ trait Gestion
         $limite = Tiempo::marca(Tiempo::haceMeses($meses, $ahora));
 
         return array_map('intval', array_column($this->selladas(
-            $this->db->fetchAll(
+            $this->db->filas(
                 "SELECT id FROM solicitudes_persona WHERE estado <> 'pendiente' AND depurado_en IS NULL AND cerrada_en < ? ORDER BY id",
                 [$limite]
             ),

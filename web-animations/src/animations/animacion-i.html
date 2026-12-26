@@ -8,19 +8,22 @@
     <link rel="stylesheet" href="animacion-i.css">
 </head>
 <body class="fullscreen-container">
-    <div class="info-panel">
-        <h2>I) Péndulo</h2>
-        <p>Un péndulo oscila con movimiento natural.</p>
-    </div>
-
-    <div class="pendulum-container">
-        <div class="pivot"></div>
-        <div class="rod">
-            <div class="bob"></div>
+    <main class="animation-main">
+        <div class="info-panel">
+            <h1>I) Péndulo</h1>
+            <p>Un péndulo oscila con movimiento natural.</p>
         </div>
-    </div>
 
-    <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+        <div class="pendulum-container">
+            <div class="pivot"></div>
+            <div class="rod">
+                <div class="bob"></div>
+            </div>
+        </div>
+
+        <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+    </main>
+
     <script src="../helpers/common.js"></script>
     <script src="animacion-i.js"></script>
 </body>

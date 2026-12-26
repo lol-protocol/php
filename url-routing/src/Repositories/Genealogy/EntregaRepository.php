@@ -65,7 +65,7 @@ final class EntregaRepository extends Repository
         $numero = $this->db->transaccionConReintento(function () use ($personaId, $token, $hash, $ahora, $vence): int {
             (new Requisitos($this->db, $this->privacidad))->exigirPersona($personaId);
             $numero = $this->db->siguienteNumero('entregas_persona', 'id');
-            $this->db->execute(
+            $this->db->ejecutar(
                 'INSERT INTO entregas_persona (id, persona_id, token_hash, clave_hash, creada_en, vence_en) VALUES (?, ?, ?, ?, ?, ?)',
                 [$numero, $personaId, hash('sha256', $token), $hash, Tiempo::marca($ahora), $vence]
             );

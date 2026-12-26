@@ -56,7 +56,7 @@ final class PrivadasRepositoriesTest extends PruebaDePrivadasRepositories
     public function testOneOfSeveralCollectionsBeingPublicIsEnough(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute('INSERT INTO coleccion_personas (coleccion_id, persona_id) VALUES (?, ?)', [self::PRIVADA, self::ANTONIO]);
+        $db->ejecutar('INSERT INTO coleccion_personas (coleccion_id, persona_id) VALUES (?, ?)', [self::PRIVADA, self::ANTONIO]);
         $repo = new PersonaRepository($db, self::visita());
 
         $this->assertFalse($repo->find(self::ANTONIO)['oculta'], 'Antonio is in both');
@@ -68,12 +68,12 @@ final class PrivadasRepositoriesTest extends PruebaDePrivadasRepositories
     public function testAPersonaInNoCollectionIsPrivateUntilSheIsInAPublicOne(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128473199, 'Sin', 'Colección')");
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos) VALUES (6128473199, 'Sin', 'Colección')");
         Siembra::naceEn1850($db, 6128473199);
         $repo = new PersonaRepository($db, self::visita());
         $this->assertFalse($repo->find(6128473199)['oculta'], 'in a public tree');
 
-        $db->execute('DELETE FROM coleccion_personas WHERE persona_id = 6128473199');
+        $db->ejecutar('DELETE FROM coleccion_personas WHERE persona_id = 6128473199');
         $this->assertTrue($repo->find(6128473199)['oculta']);
         $this->assertSame(Privacidad::NOMBRE_PRIVADO, $repo->find(6128473199)['nombres']);
         $this->assertSame(1, (new ColeccionRepository($db, Privacidad::propietario()))->cuantasSinArbol());
@@ -83,7 +83,7 @@ final class PrivadasRepositoriesTest extends PruebaDePrivadasRepositories
     public function testPublishingTheCollectionShowsHim(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute('UPDATE colecciones SET publica = ? WHERE id = ?', [true, self::PRIVADA]);
+        $db->ejecutar('UPDATE colecciones SET publica = ? WHERE id = ?', [true, self::PRIVADA]);
 
         $manuel = (new PersonaRepository($db, self::visita()))->find(self::MANUEL);
 
@@ -96,7 +96,7 @@ final class PrivadasRepositoriesTest extends PruebaDePrivadasRepositories
     public function testMakingTheOnlyPublicCollectionPrivateHidesItsPeople(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute('UPDATE colecciones SET publica = ? WHERE id = ?', [false, self::PUBLICA]);
+        $db->ejecutar('UPDATE colecciones SET publica = ? WHERE id = ?', [false, self::PUBLICA]);
         $repo = new PersonaRepository($db, self::visita());
 
         $this->assertTrue($repo->find(self::JOSE)['oculta']);

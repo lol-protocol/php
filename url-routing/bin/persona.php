@@ -46,7 +46,7 @@ Config::load();
 $argumentos = Consola::oUso(Argumentos::leer($argv));
 
 try {
-    $db = Database::forSite('genealogy');
+    $db = Database::delSitio('genealogy');
     $repo = new SupresionRepository($db);
 
     exit(match ($argumentos->orden) {

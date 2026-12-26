@@ -13,27 +13,27 @@ use App\Routing\{Palabras, Tipos};
  */
 trait Tablas
 {
-    public function typeLength(string $type): int|null
+    public function largoDelTipo(string $type): int|null
     {
         return Tipos::largo($this->config, $type);
     }
 
     /** The digit after the id that a type's action has in the routes config; null when there is none (see Tipos). */
-    public function actionCode(string $type, string $method): int|null
+    public function codigoDeAccion(string $type, string $method): int|null
     {
         return Tipos::codigoDeAccion($this->config, $type, $method);
     }
 
-    /** Reverse of typeLength(): the type a digit count selects, if any. */
-    public function typeForLength(int $length): string|null
+    /** Reverse of largoDelTipo(): the type a digit count selects, if any. */
+    public function tipoPorLargo(int $length): string|null
     {
         return Tipos::paraLargo($this->config, $length);
     }
 
     /** The type of a numeric id (its digit count selects it); null when it is not all digits or no type has that length. */
-    public function typeForId(string $id): string|null
+    public function tipoDeId(string $id): string|null
     {
-        return ctype_digit($id) ? $this->typeForLength(strlen($id)) : null;
+        return ctype_digit($id) ? $this->tipoPorLargo(strlen($id)) : null;
     }
 
     /**

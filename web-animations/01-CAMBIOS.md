@@ -1,3 +1,13 @@
+# Cambios: accesibilidad para lectores de pantalla
+
+## 🐛 Errores (hallados con axe-core)
+- **Ventana de detalles** · el cuadro con el código no tenía nombre.
+- **Las 36 animaciones** · no tenían contenido principal (`<main>`) ni título de primer nivel.
+- **Galería** · el lector de pantalla leía la letra grande de cada tarjeta, que es un adorno.
+
+## 🧪 Pruebas
+- `smoke.mjs` y `gallery-modal.mjs` comprueban los tres casos.
+
 # Cambios: notas de publicación
 
 - 📝 La galería ya se publica con `vps-setup/` (#1732): `00-LEEME.md` y `02-PENDIENTES.md` lo dicen.

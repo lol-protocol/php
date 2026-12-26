@@ -20,7 +20,7 @@ trait ComandoConBase
     {
         $this->archivo = tempnam(sys_get_temp_dir(), $prefijo) . '.sqlite';
         $this->db = new Database('sqlite:' . $this->archivo);
-        (new Migrator($this->db, dirname(__DIR__, 2) . '/database/genealogy', 'genealogy'))->migrate();
+        (new Migrator($this->db, dirname(__DIR__, 2) . '/database/genealogy', 'genealogy'))->migrar();
     }
 
     protected function tearDown(): void

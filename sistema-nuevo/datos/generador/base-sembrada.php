@@ -50,7 +50,38 @@ function motivo_para_sembrar(PDO $pdo, string $dirDatos): ?string
     return null;
 }
 
-/** Avisa por STDERR qué va a pasar y devuelve si hay que sembrar. */
+/**
+ * Las tablas donde el panel ya guardó algo que la siembra borraría. La configuración de alertas viene sembrada: solo
+ * cuenta si alguien la cambió.
+ *
+ * @return list<string>
+ */
+function datos_del_usuario(PDO $pdo): array
+{
+    $consultas = [
+        'notas_acciones' => 'SELECT 1 FROM notas_acciones LIMIT 1',
+        'registro_notas' => 'SELECT 1 FROM registro_notas LIMIT 1',
+        'filtros_guardados' => 'SELECT 1 FROM filtros_guardados LIMIT 1',
+        'configuracion_alertas' => "SELECT 1 FROM configuracion_alertas
+            WHERE valor <> CASE clave WHEN 'umbral_sensibilidad' THEN '50' ELSE 'true' END LIMIT 1",
+    ];
+    $existe = $pdo->prepare('SELECT to_regclass(?)');
+    $conDatos = [];
+    foreach ($consultas as $tabla => $consulta) {
+        $existe->execute([$tabla]);
+        if ($existe->fetchColumn() !== null && $pdo->query($consulta)->fetchColumn() !== false) {
+            $conDatos[] = $tabla;
+        }
+    }
+    return $conDatos;
+}
+
+/**
+ * Avisa por STDERR qué va a pasar y devuelve si hay que sembrar. Si habría que sembrar pero eso borraría lo que se
+ * guardó desde el panel, no decide solo: falla y deja la base como está.
+ *
+ * @throws RuntimeException
+ */
 function hay_que_sembrar(PDO $pdo, string $dirDatos): bool
 {
     $motivo = motivo_para_sembrar($pdo, $dirDatos);
@@ -58,6 +89,11 @@ function hay_que_sembrar(PDO $pdo, string $dirDatos): bool
         fwrite(STDERR, "Los datos semilla ya están en PostgreSQL: no se vuelven a sembrar, así se conservan las notas, "
             . "el registro de notas, los filtros guardados y la configuración de alertas. Para recrearlos desde cero: ./ejecutar.sh --regenerar\n");
         return false;
+    }
+    $conDatos = datos_del_usuario($pdo);
+    if ($conDatos !== []) {
+        throw new RuntimeException("No se sembró: $motivo. Eso borraría lo guardado en " . implode(', ', $conDatos)
+            . '. Respalda la base (pg_dump) y, para recrearla, corre ./ejecutar.sh --regenerar');
     }
     fwrite(STDERR, "Sembrando los datos: $motivo.\n");
     return true;

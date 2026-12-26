@@ -36,7 +36,7 @@ if (!ctype_digit($duplicado) || !ctype_digit($vigente) || count($argumentos) !==
     Consola::salir("Uso: php bin/fusionar.php [persona|grupo] <id duplicado> <id que queda> [--confirmar]\n", Consola::USO);
 }
 
-$db = Database::forSite('genealogy');
+$db = Database::delSitio('genealogy');
 $privacidad = Privacidad::propietario();
 $etiqueta = static function (int $id) use ($tipo, $db, $privacidad): ?string {
     if ($tipo === 'grupo') {

@@ -164,7 +164,7 @@ final class PruebasIdiomas {
             String obtenidos = String.join(" ", Idioma.cargar(campos[0]).terminos(campos[1]));
             comprobar(campos[0] + ": «" + campos[1].substring(0, Math.min(30, campos[1].length())) + "…»", obtenidos.equals(campos[2]), "obtuve «" + obtenidos + "»");
     }
-    comprobar("el archivo de frases tiene 28 filas", frases == 28, String.valueOf(frases));
+    comprobar("el archivo de frases tiene 29 filas", frases == 29, String.valueOf(frases));
     int preguntasLibros = 0;
     int filasSilencio = 0;
     Map<String, Conversador> conversadoresSilencio = new LinkedHashMap<>();

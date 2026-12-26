@@ -26,12 +26,12 @@ trait Consultas
             default => isset(self::TABLAS[$tipo]) ? self::TABLAS[$tipo] . ' x WHERE TRUE' : null,
         };
 
-        return $desde !== null && $this->db->fetchValue("SELECT 1 FROM {$desde} AND x.id = ?", [$id]) !== null;
+        return $desde !== null && $this->db->valor("SELECT 1 FROM {$desde} AND x.id = ?", [$id]) !== null;
     }
 
     public function retirado(string $tipo, int $id): bool
     {
-        return $this->db->fetchValue(
+        return $this->db->valor(
             'SELECT 1 FROM pedidos_retiro WHERE tipo = ? AND recurso_id = ? AND estado IN ' . self::QUE_OCULTAN,
             [$tipo, $id]
         ) !== null;

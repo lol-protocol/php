@@ -88,3 +88,14 @@ Todo es de la carpeta `interruptores/`.
 
 ## 📚 Guía rápida
 - ✅ D1 · `00-LEEME.md` · guía corta para la persona. El despliegue del panel queda como FALTANTE.
+
+## 🔎 Revisión del 26-dic-2026
+- ✅ C1 · `src/cargar-todo.php` · sin `mbstring` no se arranca: antes un cambio se guardaba y fallaba al anotarlo en el registro. Prueba nueva (`pruebas/casos/requisitos.php`, 193).
+- ✅ C3 · `00-CONTEXTO_IA.md` · la regla de fusionar coincide con el `CLAUDE.md` de la raíz, y se nombran `json` y `mbstring`.
+- ✅ C4 · `02-PENDIENTES.md` · `newsletter-plugin/` ya tiene cálculos puros.
+- ✅ D3 · `despliegue/desplegar-vps.sh` y `.env.ejemplo` · simula sin argumentos, respalda, copia sin borrar ni tocar `var/`. Probado con un `ssh` de mentira, no en un VPS real. Falta decidir cómo se llega al panel.
+
+## 🧽 Pulido pedido: extensiones en la CI
+- ✅ C2 · `.github/workflows/pruebas-interruptores.yml` · `setup-php` pide `json` y `mbstring` de forma explícita, en vez de depender de los valores por omisión.
+- ✅ C1 · `00-CONTEXTO_IA.md` · ya mencionaba `mbstring`: sin cambios.
+- ➖ D1 y D3 sin hacer: faltan datos del despliegue (servidor web, ruta de destino, usuario).

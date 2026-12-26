@@ -15,7 +15,7 @@ trait Lecturas
      * @return list<array<string, mixed>>
      * @param array<int|string, mixed> $params
      */
-    public function fetchAll(string $sql, array $params = []): array
+    public function filas(string $sql, array $params = []): array
     {
         /** @var list<array<string, mixed>> $filas */
         $filas = $this->run($sql, $params)->fetchAll();
@@ -27,7 +27,7 @@ trait Lecturas
      * @return array<string, mixed>|null
      * @param array<int|string, mixed> $params
      */
-    public function fetchOne(string $sql, array $params = []): ?array
+    public function fila(string $sql, array $params = []): ?array
     {
         $row = $this->run($sql, $params)->fetch();
         return $row === false ? null : $row;
@@ -36,7 +36,7 @@ trait Lecturas
     /**
      * @param array<int|string, mixed> $params
      */
-    public function fetchValue(string $sql, array $params = []): mixed
+    public function valor(string $sql, array $params = []): mixed
     {
         $value = $this->run($sql, $params)->fetchColumn();
         return $value === false ? null : $value;
@@ -47,7 +47,7 @@ trait Lecturas
      *
      * @param array<int|string, mixed> $params
      */
-    public function execute(string $sql, array $params = []): int
+    public function ejecutar(string $sql, array $params = []): int
     {
         return $this->run($sql, $params)->rowCount();
     }

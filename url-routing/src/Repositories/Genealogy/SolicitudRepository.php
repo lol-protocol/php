@@ -58,7 +58,7 @@ final class SolicitudRepository extends Repository
 
         return $this->db->transaccionConReintento(function () use ($personaId, $derecho, $detalle, $contacto, $cuando): int {
             $numero = $this->db->siguienteNumero('solicitudes_persona', 'id');
-            $this->db->execute(
+            $this->db->ejecutar(
                 'INSERT INTO solicitudes_persona (id, persona_id, derecho, detalle, contacto, creado_en) VALUES (?, ?, ?, ?, ?, ?)',
                 [$numero, $personaId, $derecho, $detalle, $contacto, $cuando]
             );

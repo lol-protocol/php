@@ -24,7 +24,7 @@ class ExclusionEventoEsquemaTest extends TestCase
     private function conSolicitud(string $driver): Database
     {
         $db = TestDatabases::fresh($driver, 'genealogy');
-        $db->execute(
+        $db->ejecutar(
             "INSERT INTO exclusion (id, persona_id, solicitante, motivo, estado, creada_en, cambiada_en)
              VALUES ('s-1', 1000000001, 'persona', 'otro', 'pendiente', ?, ?)",
             [self::HORA, self::HORA]
@@ -35,7 +35,7 @@ class ExclusionEventoEsquemaTest extends TestCase
 
     private function evento(Database $db, string $exclusion = 's-1', int $orden = 1, string $tipo = 'solicitada', string $actor = 'a-1'): void
     {
-        $db->execute(
+        $db->ejecutar(
             'INSERT INTO exclusion_evento (exclusion_id, orden, tipo, actor, ocurrido_en) VALUES (?, ?, ?, ?, ?)',
             [$exclusion, $orden, $tipo, $actor, self::HORA]
         );
@@ -52,7 +52,7 @@ class ExclusionEventoEsquemaTest extends TestCase
 
         $this->assertSame(
             ['solicitada', 'verificada', 'revocada', 'rechazada'],
-            array_column($db->fetchAll('SELECT tipo FROM exclusion_evento WHERE exclusion_id = ? ORDER BY orden', ['s-1']), 'tipo')
+            array_column($db->filas('SELECT tipo FROM exclusion_evento WHERE exclusion_id = ? ORDER BY orden', ['s-1']), 'tipo')
         );
     }
 
@@ -65,8 +65,8 @@ class ExclusionEventoEsquemaTest extends TestCase
     {
         $db = $this->conSolicitud($driver);
         $definiciones = $driver === 'sqlite'
-            ? array_column($db->fetchAll("SELECT sql FROM sqlite_master WHERE name = 'exclusion_evento'"), 'sql')
-            : array_column($db->fetchAll(
+            ? array_column($db->filas("SELECT sql FROM sqlite_master WHERE name = 'exclusion_evento'"), 'sql')
+            : array_column($db->filas(
                 "SELECT pg_get_constraintdef(oid) AS def FROM pg_constraint
                   WHERE conrelid = 'exclusion_evento'::regclass AND contype = 'c' AND pg_get_constraintdef(oid) LIKE '%tipo%'"
             ), 'def');
@@ -103,7 +103,7 @@ class ExclusionEventoEsquemaTest extends TestCase
                 $this->evento($db, (string)($cambios['exclusion'] ?? 's-1'), (int)($cambios['orden'] ?? 1), (string)($cambios['tipo'] ?? 'solicitada'), (string)($cambios['actor'] ?? 'a-1'));
                 $this->fail("{$driver}: la base aceptó una fila que debía rechazar.");
             } catch (\PDOException) {
-                $this->assertSame(0, (int)$db->fetchAll('SELECT COUNT(*) AS n FROM exclusion_evento')[0]['n'], $driver);
+                $this->assertSame(0, (int)$db->filas('SELECT COUNT(*) AS n FROM exclusion_evento')[0]['n'], $driver);
             }
         }
     }
@@ -112,7 +112,7 @@ class ExclusionEventoEsquemaTest extends TestCase
     public function testElMismoOrdenDosVecesEnUnaSolicitudSeRechazaPeroEnOtraSolicitudNo(string $driver): void
     {
         $db = $this->conSolicitud($driver);
-        $db->execute(
+        $db->ejecutar(
             "INSERT INTO exclusion (id, persona_id, solicitante, motivo, estado, creada_en, cambiada_en)
              VALUES ('s-2', 1000000002, 'persona', 'otro', 'pendiente', ?, ?)",
             [self::HORA, self::HORA]
@@ -131,12 +131,12 @@ class ExclusionEventoEsquemaTest extends TestCase
         $this->evento($db, 's-1', 1, 'verificada');
 
         // Un evento «verificada» no es una exclusión activa: la visibilidad la decide exclusion.estado, no el historial.
-        $this->assertSame(0, (int)$db->fetchAll("SELECT COUNT(*) AS n FROM exclusion WHERE estado = 'activa'")[0]['n']);
+        $this->assertSame(0, (int)$db->filas("SELECT COUNT(*) AS n FROM exclusion WHERE estado = 'activa'")[0]['n']);
         try {
-            $db->execute("DELETE FROM exclusion WHERE id = 's-1'");
+            $db->ejecutar("DELETE FROM exclusion WHERE id = 's-1'");
             $this->fail('Borrar una solicitud con historial debía fallar.');
         } catch (\PDOException) {
-            $this->assertSame(1, (int)$db->fetchAll('SELECT COUNT(*) AS n FROM exclusion_evento')[0]['n']);
+            $this->assertSame(1, (int)$db->filas('SELECT COUNT(*) AS n FROM exclusion_evento')[0]['n']);
         }
     }
 }

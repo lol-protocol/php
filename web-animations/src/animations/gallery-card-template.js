@@ -11,7 +11,7 @@ function createCard(anim) {
     const techniques = techniqueTags(anim.techniques, 'technique-chip');
 
     card.innerHTML = `
-        <div class="card-header"><div class="card-letter">${anim.id.toUpperCase()}</div></div>
+        <div class="card-header"><div class="card-letter" aria-hidden="true">${anim.id.toUpperCase()}</div></div>
         <div class="card-meta">
             <span class="category-tag">${anim.category}</span>
             <span class="difficulty-tag">${anim.difficulty}</span>

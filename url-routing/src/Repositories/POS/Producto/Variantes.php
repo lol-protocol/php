@@ -33,7 +33,7 @@ trait Variantes
             return [];
         }
 
-        $rows = $this->db->fetchAll(
+        $rows = $this->db->filas(
             'SELECT v.sku, v.nombre AS variante_nombre, v.stock,
                     COALESCE(v.precio_centavos, p.precio_centavos) AS precio_centavos, p.moneda,
                     p.id AS producto_id, p.nombre AS producto_nombre, p.activo
@@ -55,7 +55,7 @@ trait Variantes
     {
         $atributos = $this->atributosDeVariantes($id);
 
-        return array_map(static fn(array $v): array => $v + ['atributos' => $atributos[$v['sku']] ?? []], $this->db->fetchAll(
+        return array_map(static fn(array $v): array => $v + ['atributos' => $atributos[$v['sku']] ?? []], $this->db->filas(
             'SELECT v.sku, v.nombre, v.stock,
                     COALESCE(v.precio_centavos, p.precio_centavos) AS precio_centavos, p.moneda
                FROM variantes v JOIN productos p ON p.id = v.producto_id
@@ -73,7 +73,7 @@ trait Variantes
     private function atributosDeVariantes(int $id): array
     {
         $porSku = [];
-        foreach ($this->db->fetchAll(
+        foreach ($this->db->filas(
             'SELECT va.sku, a.id, a.tipo, a.nombre, a.valor
                FROM variantes v JOIN variante_atributos va ON va.sku = v.sku JOIN atributos a ON a.id = va.atributo_id
               WHERE v.producto_id = ?

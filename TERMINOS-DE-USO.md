@@ -66,15 +66,16 @@ Por eso está prohibido:
   que queda en revisión no se muestra hasta que una persona lo apruebe.
 - El filtro se equivoca a veces, en los dos sentidos. Si algo tuyo quedó
   bloqueado sin razón, avísanos con el formulario «Pedir el retiro de esta página» (`/r/{id}/`, motivo «Otro
-  motivo»). **Hoy** esto aún no puede pasar: el sitio no tiene formularios para publicar.
+  motivo»). **Hoy** esto aún no puede pasar: solo el propietario puede escribir en el sitio.
 - **Las personas que podrían estar vivas se muestran como «Persona viva»**, sin
   nombre, fechas ni lugar. Quien murió hace menos de 50 años, quien no tiene fechas y quien no está
   en ninguna colección pública se muestran como «Persona privada», también sin datos. Se presume viva a quien nació hace menos de 110 años y no
   tiene defunción, o a quien la persona a cargo marca así. Es una deducción por
   fechas, no una certeza: si ves a una persona viva con su nombre, avísanos.
-- **Hoy:** el sitio de genealogía es de lectura, no tiene formularios de
-  contenido, así que el filtro revisa las **notas internas del panel de
-  administración**: no se guarda una con insultos o amenazas, y una con una
+- **Hoy:** en el sitio de genealogía solo escribe el propietario: el nombre y la
+  descripción de una colección, que pasan por el filtro. Este revisa además los pedidos de
+  retiro y las **notas internas del panel de
+  administración**. De esas notas, no se guarda una con insultos o amenazas, y una con una
   acusación o un dato sensible o personal se guarda marcada para releerla. El día
   que los usuarios puedan escribir, todo texto libre pasará por él antes de
   publicarse. **⚖️** ¿Conviene prometerlo así? (pregunta 14 de
@@ -192,4 +193,4 @@ los tribunales de [CIUDAD]. **⚖️**
 | Política de privacidad | Hay un borrador: [`POLITICA-DE-PRIVACIDAD.md`](POLITICA-DE-PRIVACIDAD.md) |
 | El botón «Pedir retiro», su cola y el registro | Hecho en `url-routing/` (`/r/{id}/` y `/0/3/`, ver su `docs/ACCESO.md`). Para cumplir el plazo de la sección 5, `bin/pedidos-retiro.php` (cron) avisa de los pedidos que esperan y, con `--ocultar`, oculta los vencidos; el propietario decidió activarlo (26 de octubre de 2026); falta instalarlo en el servidor (⚖️ queda por decidir si se promete: pregunta 15 de [`PREGUNTAS-PARA-ABOGADO.md`](PREGUNTAS-PARA-ABOGADO.md)) |
 | Que el propietario reciba un aviso de cada pedido nuevo | Poner `bin/pedidos-retiro.php` en cron con `MAILTO` (ver `url-routing/docs/DESPLIEGUE.md`) |
-| Que todo texto libre pase por el filtro | Hecho para las notas del panel (`sistema-nuevo/`, con su registro). Falta para el sitio de genealogía y lo que se importe, que hoy no tienen dónde escribir: cabo suelto 1 de `PRIVACIDAD-Y-HONRA.md` |
+| Que todo texto libre pase por el filtro | Hecho para las notas del panel (`sistema-nuevo/`, con su registro). En el sitio de genealogía, hecho para los pedidos de retiro y para el nombre y la descripción de una colección (#1801). Falta lo que se importe: cabo suelto 1 de `PRIVACIDAD-Y-HONRA.md` |

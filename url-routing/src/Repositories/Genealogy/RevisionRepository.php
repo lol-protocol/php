@@ -34,7 +34,7 @@ final class RevisionRepository extends Repository
         foreach (array_keys(self::TIPOS) as $tipo) {
             $faltan = self::POR_PAGINA - count($filas);
             if ($faltan > 0) {
-                array_push($filas, ...array_map(self::presentar($tipo), $this->db->fetchAll(
+                array_push($filas, ...array_map(self::presentar($tipo), $this->db->filas(
                     self::leer($tipo) . ' WHERE ' . self::espera($tipo) . ' ORDER BY t.id' . self::page($faltan)
                 )));
             }
@@ -46,7 +46,7 @@ final class RevisionRepository extends Repository
     public function cuantasEsperan(): int
     {
         return array_sum(array_map(
-            fn(string $tipo): int => (int)$this->db->fetchValue('SELECT COUNT(*) FROM ' . self::TIPOS[$tipo][0] . ' t WHERE ' . self::espera($tipo)),
+            fn(string $tipo): int => (int)$this->db->valor('SELECT COUNT(*) FROM ' . self::TIPOS[$tipo][0] . ' t WHERE ' . self::espera($tipo)),
             array_keys(self::TIPOS)
         ));
     }
@@ -62,7 +62,7 @@ final class RevisionRepository extends Repository
 
         return array_map(static fn(array $f): array => [
             'tipo' => (string)$f['tipo'], 'id' => (int)$f['id'], 'publico' => (bool)$f['publico'], 'revisado_en' => (string)$f['revisado_en'],
-        ], $this->db->fetchAll('SELECT * FROM (' . implode(' UNION ALL ', $partes) . ') d ORDER BY revisado_en DESC, tipo, id' . self::page(self::POR_PAGINA)));
+        ], $this->db->filas('SELECT * FROM (' . implode(' UNION ALL ', $partes) . ') d ORDER BY revisado_en DESC, tipo, id' . self::page(self::POR_PAGINA)));
     }
 
     /**
@@ -71,13 +71,13 @@ final class RevisionRepository extends Repository
      */
     public function decidir(string $tipo, int $id, string $huella, string $decision): bool
     {
-        return $this->db->transaction(function () use ($tipo, $id, $huella, $decision): bool {
-            $fila = $this->db->fetchOne(self::leer($tipo) . ' WHERE t.id = ?', [$id]);
+        return $this->db->transaccion(function () use ($tipo, $id, $huella, $decision): bool {
+            $fila = $this->db->fila(self::leer($tipo) . ' WHERE t.id = ?', [$id]);
             if ($fila === null || !hash_equals(self::presentar($tipo)($fila)['huella'], $huella)) {
                 return false;
             }
 
-            return $this->db->execute('UPDATE ' . self::TIPOS[$tipo][0] . ' SET revisado_en = CURRENT_TIMESTAMP, revisado_publico = '
+            return $this->db->ejecutar('UPDATE ' . self::TIPOS[$tipo][0] . ' SET revisado_en = CURRENT_TIMESTAMP, revisado_publico = '
                 . (self::DECISIONES[$decision] ? 'TRUE' : 'FALSE') . ' WHERE id = ?', [$id]) === 1;
         });
     }
@@ -85,7 +85,7 @@ final class RevisionRepository extends Repository
     /** Takes a decision back: the text is hidden and waits again. */
     public function reabrir(string $tipo, int $id): bool
     {
-        return $this->db->execute('UPDATE ' . self::TIPOS[$tipo][0] . ' SET revisado_en = NULL, revisado_publico = FALSE WHERE id = ?', [$id]) === 1;
+        return $this->db->ejecutar('UPDATE ' . self::TIPOS[$tipo][0] . ' SET revisado_en = NULL, revisado_publico = FALSE WHERE id = ?', [$id]) === 1;
     }
 
     private static function leer(string $tipo): string

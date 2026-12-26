@@ -14,7 +14,7 @@ final class SolicitudesPanelSimulacionTest extends PruebaDelPanelDeSolicitudes
         $n = $this->repo()->crear($persona, 'rectificacion', 'x', 'pide@example.com');
         [$sid, $token] = $this->formulario(self::PANEL, self::TOKEN);
         $db = $this->db();
-        $correcciones = (int)$db->fetchValue('SELECT COUNT(*) FROM rectificaciones_persona');
+        $correcciones = (int)$db->valor('SELECT COUNT(*) FROM rectificaciones_persona');
         $post = ['csrf_token' => $token, 'accion' => 'simular', 'solicitud' => (string)$n, 'campo' => 'personas.apellidos', 'valor' => 'Apellido Nuevo Simulado'];
 
         $this->assertSame(401, $this->pedir(self::PANEL, 'POST', $post)[0]);
@@ -26,8 +26,8 @@ final class SolicitudesPanelSimulacionTest extends PruebaDelPanelDeSolicitudes
         $this->assertMatchesRegularExpression('/(No cambia|CAMBIA) lo que ve un visitante/', $cuerpo, 'what a visitor would see');
         $this->assertStringContainsString('Nada cambió', $cuerpo);
         $this->assertStringContainsString('--confirmar', $cuerpo, 'doing it is the command, not this page');
-        $this->assertSame($apellidos, (string)$db->fetchValue('SELECT apellidos FROM personas WHERE id = ?', [$persona]), 'the persona was not touched');
-        $this->assertSame($correcciones, (int)$db->fetchValue('SELECT COUNT(*) FROM rectificaciones_persona'), 'and no correction was recorded');
+        $this->assertSame($apellidos, (string)$db->valor('SELECT apellidos FROM personas WHERE id = ?', [$persona]), 'the persona was not touched');
+        $this->assertSame($correcciones, (int)$db->valor('SELECT COUNT(*) FROM rectificaciones_persona'), 'and no correction was recorded');
         $this->assertSame('pendiente', $this->repo()->ver($n)['estado'], 'the solicitud is still open');
     }
 
@@ -51,6 +51,6 @@ final class SolicitudesPanelSimulacionTest extends PruebaDelPanelDeSolicitudes
             $this->assertStringContainsString($dice, $cuerpo);
             $this->assertStringNotContainsString('<script>alert(1)</script>', $cuerpo, 'what was typed is escaped');
         }
-        $this->assertSame($apellidos, (string)($this->db())->fetchValue('SELECT apellidos FROM personas WHERE id = ?', [$persona]));
+        $this->assertSame($apellidos, (string)($this->db())->valor('SELECT apellidos FROM personas WHERE id = ?', [$persona]));
     }
 }
