@@ -111,6 +111,11 @@ class PruebasDeEntradasDeLasConsultas(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sistema debe ser uno de"):
             zodiaco.tramos_de_decanatos(zodiaco.cargar_datos()["signos"][0], "marciano")
 
+    def test_un_animal_chino_no_tiene_decanatos(self):
+        # Daba un KeyError: 'tropical' sin explicación.
+        with self.assertRaisesRegex(ValueError, "solo los signos occidentales tienen decanatos, no 'rata'"):
+            zodiaco.tramos_de_decanatos(signo_con_id("rata"))
+
     def test_la_cuspide_en_los_extremos_del_calendario(self):
         # 9999-12-31 se usa a menudo como «sin fecha»: buscar el día siguiente daba OverflowError.
         for dia in (datetime.date.min, datetime.date.max):

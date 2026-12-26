@@ -1,3 +1,9 @@
+# Cambios: descripciones y código sin uso
+
+- 📝 `manifiesto.tsv`: diez descripciones decían lo que el código ya no hace (la clase `Ball` de B, los 5 s de AH, funciones `@deprecated`).
+- ♻️ `PhysicsObject` usa `Physics.applyGravity` en vez de repetirlo.
+- 📝 `applyBounce`, `randomPosition` y `.radial-gradient-3d-red`, sin uso, quedan marcados `@deprecated`.
+
 # Cambios: lo que dicen las tarjetas
 
 - 🐛 **AH** · se anunciaba con «brillo intermitente» y «Parpadeo», y las estrellas solo se apagaban: ahora parpadean.

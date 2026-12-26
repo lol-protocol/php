@@ -251,6 +251,7 @@ class Physics {
         return velocity + this.gravity;
     }
 
+    /** @deprecated desde dic 2026: cada objeto rebota con su bounceCoeff (ver checkBounds). */
     static applyBounce(velocity) {
         return -velocity * this.bounce;
     }
@@ -297,7 +298,7 @@ class PhysicsObject {
     }
 
     update() {
-        this.vy += Physics.gravity;
+        this.vy = Physics.applyGravity(this.vy);
         this.x += this.vx;
         this.y += this.vy;
         this.checkBounds();
@@ -457,6 +458,7 @@ const Transform = {
 
 // Helpers para crear efectos comunes
 const Effects = {
+    /** @deprecated desde dic 2026: ninguna animación lo usa; usa randomBetween. */
     randomPosition: (maxX, maxY) => ({
         x: Math.random() * maxX,
         y: Math.random() * maxY
