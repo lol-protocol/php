@@ -85,7 +85,7 @@ final class AnalizadorDeArchivo
             'nombre' => basename($ruta),
             'descripcion' => $descripciones[$ruta] ?? self::primeraFrase($ext, $texto),
             'lenguaje' => ClasificadorDeArchivos::lenguajeDe($ruta),
-            'version_minima' => ClasificadorDeArchivos::versionMinima($ruta, $texto),
+            'version_minima' => VersionMinima::de($ruta, $texto),
             'lineas' => $total,
             'loc' => $loc,
             'comentarios' => $comentarios,

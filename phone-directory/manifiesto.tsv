@@ -4,7 +4,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	58	52	Markdown			no	no		n/a	📄
 00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	265	218	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈⚠🕯💬⚡🏠🔒🏢🔗	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	269	221	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈⚠🕯💬⚡🏠🔒🏢🔗📏	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	58	46	Markdown			no	no	📋🔴🟠🧹🟡✅	n/a	📄🔣
 README.md	Phone Directory Parser for Genealogical Records	617	465	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	98	76	PHP	PHP >=8.1	75	sí	no		no	💬

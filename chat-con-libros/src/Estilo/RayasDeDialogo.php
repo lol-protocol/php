@@ -28,10 +28,21 @@ final class RayasDeDialogo
         $resto = trim($m['resto']);
         // Con raya de cierre o con coma, lo que sigue es la misma persona hablando.
         if ($resto !== '' && ($m['cierre'] !== '' || $m['sep'] === ',')) {
-            $habla .= ($m['sep'] === '.' ? '. ' : ', ') . $resto;
+            $habla .= self::union($habla, $m['sep']) . $resto;
             $resto = '';
         }
         $salida = Mayusculas::inicial($m['quien']) . " {$m['verbo']}: «{$habla}»";
         return $resto === '' ? $salida : "$salida $resto";
+    }
+
+    /** Lo que une las dos mitades de lo que se dice: si la primera ya cierra con su signo («¿Vienes?»), no se le suma otro. */
+    private static function union(string $habla, string $separador): string
+    {
+        $cierra = preg_match('/[.?!…]$/Du', $habla) === 1;
+        return match (true) {
+            $cierra && ($separador !== ',' || str_ends_with($habla, '.')) => ' ',
+            $separador === '.' => '. ',
+            default => ', ',
+        };
     }
 }

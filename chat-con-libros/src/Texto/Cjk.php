@@ -10,10 +10,10 @@ namespace ChatLibros\Texto;
  */
 final class Cjk
 {
-    /** Si el carácter es del tipo que se indexa por caracteres: ideogramas Han, hiragana y katakana. */
+    /** Si el carácter es del tipo que se indexa por caracteres: ideogramas Han (también «々», «〆» y «〇»: 佐々木, 二〇年), hiragana y katakana. */
     public static function esCjk(int $cp): bool
     {
-        return ($cp >= 0x3400 && $cp <= 0x4DBF) || ($cp >= 0x4E00 && $cp <= 0x9FFF) || ($cp >= 0xF900 && $cp <= 0xFAFF)
+        return ($cp >= 0x3005 && $cp <= 0x3007) || ($cp >= 0x3400 && $cp <= 0x4DBF) || ($cp >= 0x4E00 && $cp <= 0x9FFF) || ($cp >= 0xF900 && $cp <= 0xFAFF)
             || ($cp >= 0x20000 && $cp <= 0x2FA1F) || ($cp >= 0x3040 && $cp <= 0x30FF) || ($cp >= 0x31F0 && $cp <= 0x31FF);
     }
 
