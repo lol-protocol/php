@@ -28,7 +28,7 @@ require_once __DIR__ . '/../src/cargar.php';
  * @return array{modo: string, segundo: string, minimo: float} modo: «ver», «escribir» o «comprobar»
  * @throws InvalidArgumentException con el mensaje para mostrar si un argumento no se conoce o no vale
  */
-function leerArgumentos(array $argv): array
+function leerArgumentosDeRevisarAuto(array $argv): array
 {
     $opciones = ['modo' => 'ver', 'segundo' => DATOS_DINAMICOS . '/segundo-etiquetador.json', 'minimo' => MIN_ACUERDO_POR_DEFECTO];
     foreach (array_slice($argv, 1) as $argumento) {
@@ -65,7 +65,7 @@ function leerEntradas(string $rutaSegundo): array
 function main(array $argv): int
 {
     try {
-        $opciones = leerArgumentos($argv);
+        $opciones = leerArgumentosDeRevisarAuto($argv);
     } catch (InvalidArgumentException $error) {
         return salirConError($error);
     }
