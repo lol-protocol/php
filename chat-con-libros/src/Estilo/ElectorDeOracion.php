@@ -90,14 +90,15 @@ final class ElectorDeOracion
         if (mb_strlen($oracion) <= intdiv(self::ORACION_LARGA, $this->escala())) {
             return $oracion;
         }
-        $clausulas = preg_split('/(?<=[;:；：])\s*/u', $oracion, -1, PREG_SPLIT_NO_EMPTY) ?: [$oracion];
+        // «Juan 3:16» y «las 12:30» no se parten: tras «;» y «:» tiene que haber un espacio, que en chino y japonés no se escribe.
+        $clausulas = preg_split('/(?<=[;:])\s+|(?<=[；：])\s*/u', $oracion, -1, PREG_SPLIT_NO_EMPTY) ?: [$oracion];
         if (count($clausulas) < 2) {
             return $oracion;
         }
         $mejor = self::mejor(array_map(fn (string $c): float => $this->coincidencias($c, $terminos), $clausulas));
         $partes = match ($mejor) {
             0 => [$clausulas[0]],
-            1 => [$clausulas[0], $clausulas[1]], // seguidas: no se corta nada entre las dos
+            1 => [$clausulas[0] . $this->idioma->espacio() . $clausulas[1]], // seguidas: no se corta nada entre las dos
             default => [$clausulas[0], '(…)', $clausulas[$mejor]],
         };
         // Con rtrim() se quitarían bytes, no signos, y una «ь» o una «会» del final quedaría partida.

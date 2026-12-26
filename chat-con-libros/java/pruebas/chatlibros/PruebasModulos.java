@@ -83,7 +83,8 @@ final class PruebasModulos {
                         && AjustesDeBusqueda.largo(true).corto() == 50 && AjustesDeBusqueda.largo(false).dosPasos());
         comprobar("Ventanas parte un párrafo largo en ventanas de 3 oraciones que se solapan de a 1",
                 Ventanas.partir(List.of(new Pasaje("C", "Uno. Dos. Tres. Cuatro. Cinco.")), 3, 1, 0).size() == 2
-                        && Ventanas.unirCortos(List.of(new Pasaje("C", "Y dijo:"), new Pasaje("C", "Algo más largo que eso.")), 20).size() == 1);
+                        && Ventanas.unirCortos(List.of(new Pasaje("C", "Y dijo:"), new Pasaje("C", "Algo más largo que eso.")), 20).size() == 1
+                        && Ventanas.unirCortos(List.of(new Pasaje("C", "他說。"), new Pasaje("C", "「好。」")), 50).get(0).texto().equals("他說。「好。」"));
 
         Conversador c = new Conversador(libro);
         comprobar("RespuestasDeReglas contesta el saludo y deja pasar la pregunta del contenido",
