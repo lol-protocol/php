@@ -883,6 +883,7 @@ src/
                         filtro de fechas: una sola lista de periodos, y lo que
                         se pidio por URL y no se pudo respetar (un periodo que
                         no existe, un rango al reves) se avisa, testeado
+  Consulta/RangoPersonalizado.php   el rango Desde/Hasta: lo tipeado, si vale y por qué se ignora
   Consulta/RangosDeFechas.php     la aritmética de esos periodos: el rango de los últimos N meses,
                         restar meses sin desbordar el día, el rango anterior y el del año anterior
 datos/
