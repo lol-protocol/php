@@ -70,8 +70,8 @@ final class BlockReader {
         return records;
     }
 
-    private static final Pattern ENDS_WITH_LETTER_AND_HYPHEN = Pattern.compile("\\p{L}-$");
-    private static final Pattern STARTS_WITH_LETTER = Pattern.compile("^\\p{L}");
+    private static final Pattern ENDS_WITH_LETTER_AND_HYPHEN = Pattern.compile("\\p{L}-$", Pattern.UNICODE_CHARACTER_CLASS);
+    private static final Pattern STARTS_WITH_LETTER = Pattern.compile("^\\p{L}", Pattern.UNICODE_CHARACTER_CLASS);
 
     /** "WASHING- / TON, George" becomes "WASHINGTON, George" (a name cut at its own hyphen loses it). */
     private static void joinHyphenatedWords(List<String> lines, List<String> joined, List<Integer> origin) {

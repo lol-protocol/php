@@ -2,7 +2,7 @@
 
 import re
 from typing import Dict, Optional
-from .patterns import _L
+from .patterns import _L, _NOT_ALNUM_AFTER, _NOT_ALNUM_BEFORE
 
 
 class PhonePattern:
@@ -54,7 +54,7 @@ class PhonePattern:
     # The last six are Cyrillic, look-alikes of 0, 1, 3 and 6.
     _MISREAD = str.maketrans('OolIОоІЗзб', '0011001336')
     _OCR_CHEAP_TEST = re.compile(r'\d[ .\-]?[OolIОоІЗзб]|[OolIОоІЗзб][ .\-]?\d')
-    _OCR_RUN = re.compile(r'(?<![^\W_])[\dOolIОоІЗзб](?:[ .\-]?[\dOolIОоІЗзб])+(?![^\W_])')
+    _OCR_RUN = re.compile(_NOT_ALNUM_BEFORE + r'[\dOolIОоІЗзб](?:[ .\-]?[\dOolIОоІЗзб])+' + _NOT_ALNUM_AFTER)
 
     @classmethod
     def repair_ocr_digits(cls, line: str) -> str:
@@ -65,7 +65,7 @@ class PhonePattern:
             return line
 
         def fix(m):
-            digits = len(re.findall(r'\d', m.group()))
+            digits = len(re.findall(r'[0-9]', m.group()))
             letters = len(re.findall(r'[OolIОоІЗзб]', m.group()))
             return m.group().translate(cls._MISREAD) if 0 < letters <= 2 and digits >= 6 else m.group()
         return cls._OCR_RUN.sub(fix, line)
@@ -78,7 +78,7 @@ class PhonePattern:
         if offset < 0:
             return None
         rest = (line[:offset] + ' ' + line[offset + len(phone):]).strip(' \t.,:;-–—')
-        return rest if re.search(_L, rest) and not re.search(r'\d', rest) else None
+        return rest if re.search(_L, rest) and not re.search(r'[0-9]', rest) else None
 
     @classmethod
     def is_only_a_phone(cls, text: str, language: Optional[str] = None) -> bool:
