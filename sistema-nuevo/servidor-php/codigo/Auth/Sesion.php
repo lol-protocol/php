@@ -18,8 +18,7 @@ final class Sesion
             return;
         }
         // 'secure' solo cuando el pedido llega por HTTPS (un VPS detrás de TLS): en desarrollo, por http://localhost, no se puede.
-        $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
-        session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'samesite' => 'Lax', 'httponly' => true, 'secure' => $https]);
+        session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'samesite' => 'Lax', 'httponly' => true, 'secure' => Proxy::esHttps()]);
         session_start();
     }
 

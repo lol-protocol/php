@@ -32,6 +32,20 @@ _ejecutar() {
     fi
 }
 
+# Vuelca la base a $1. Usa BACKOFFICE_BD_CLAVE (o ~/.pgpass) sin preguntar, y no deja un volcado a medias.
+_volcar() {
+    if ! (
+        umask 077
+        [ -z "${BACKOFFICE_BD_CLAVE:-}" ] || export PGPASSWORD="$BACKOFFICE_BD_CLAVE"
+        pg_dump -w -h "${BACKOFFICE_BD_HOST:-localhost}" -p "${BACKOFFICE_BD_PUERTO:-5432}" \
+            -U "${BACKOFFICE_BD_USUARIO:-backoffice_app}" "${BACKOFFICE_BD_NOMBRE:-backoffice}" | gzip > "$1.parcial"
+    ); then
+        rm -f "$1.parcial"
+        _fallar "no se pudo volcar la base (¿BACKOFFICE_BD_CLAVE o ~/.pgpass?). No se actualizó nada."
+    fi
+    mv "$1.parcial" "$1"
+}
+
 # Respaldo previo del código y de la base (umask 077: el volcado trae datos y no debe leerlo cualquiera).
 _respaldar() {
     local sello archivo volcado
@@ -42,11 +56,10 @@ _respaldar() {
     _ejecutar mkdir -p "$RESPALDOS"
     if [ "$APLICAR" -eq 1 ]; then
         ( umask 077; tar -czf "$archivo" -C "$REPO" "$CARPETA" )
-        ( umask 077; pg_dump -h "${BACKOFFICE_BD_HOST:-localhost}" -p "${BACKOFFICE_BD_PUERTO:-5432}" \
-            -U "${BACKOFFICE_BD_USUARIO:-backoffice_app}" "${BACKOFFICE_BD_NOMBRE:-backoffice}" | gzip > "$volcado" )
+        _volcar "$volcado"
     else
         _decir "[simulación] tar -czf $archivo -C $REPO $CARPETA"
-        _decir "[simulación] pg_dump ... | gzip > $volcado (con PGPASSWORD o ~/.pgpass)"
+        _decir "[simulación] pg_dump ... | gzip > $volcado (con BACKOFFICE_BD_CLAVE o ~/.pgpass)"
     fi
 }
 
