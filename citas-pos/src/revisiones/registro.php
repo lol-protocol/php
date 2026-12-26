@@ -14,7 +14,7 @@ declare(strict_types=1);
  */
 function leerRevisiones(string $ruta): array
 {
-    $archivo = fopen($ruta, 'rb');
+    $archivo = @fopen($ruta, 'rb');
     if ($archivo === false) {
         throw new RuntimeException("No se pudo abrir $ruta");
     }

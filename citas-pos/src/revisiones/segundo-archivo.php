@@ -34,3 +34,29 @@ function jsonDelSegundoEtiquetador(string $herramienta, array $etiquetas, array 
         . '  "contracciones": ' . $bloque($contracciones, $cadena) . "\n"
         . "}\n";
 }
+
+/**
+ * Lee el archivo del segundo etiquetador comprobando su forma: «herramienta» (texto) y «etiquetas», un objeto de
+ * id => lista de pares [palabra, categoría]. Lo que se edita a mano o se rompe en un merge sale como error con la ruta,
+ * no como un aviso de PHP dentro del revisor.
+ *
+ * @return array<string, mixed>|null null si el archivo no existe (el revisor sigue sin segundo etiquetador)
+ * @throws RuntimeException|JsonException si no se puede leer o no tiene esa forma
+ */
+function leerSegundoEtiquetador(string $ruta): ?array
+{
+    if (!is_file($ruta)) {
+        return null;
+    }
+    $segundo = leerJson($ruta);
+    $etiquetas = $segundo['etiquetas'] ?? null;
+    if (!esTextoNoVacio($segundo['herramienta'] ?? null) || !is_array($etiquetas)) {
+        throw new RuntimeException("$ruta debe tener «herramienta» y «etiquetas».");
+    }
+    foreach ($etiquetas as $id => $pares) {
+        if (!sonParesDeEtiqueta($pares)) {
+            throw new RuntimeException("$ruta: las etiquetas de «{$id}» no son una lista de pares [palabra, categoría].");
+        }
+    }
+    return $segundo;
+}
