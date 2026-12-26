@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 foreach ([
     'rutas',
-    'base/json', 'base/consola', 'base/texto', 'base/fechas', 'base/idiomas',
+    'base/json', 'base/consola', 'base/texto', 'base/fechas', 'base/idiomas', 'base/proceso',
     'fuentes/dominios', 'fuentes/urls', 'fuentes/descarga',
     'revisiones/filas', 'revisiones/registro', 'revisiones/validacion',
     'revisiones/extractos', 'revisiones/etiquetas', 'revisiones/automatica', 'revisiones/etiquetador-externo', 'revisiones/segundo', 'revisiones/segundo-archivo',
