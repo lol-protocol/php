@@ -35,22 +35,22 @@ def _errores_de_nombres(donde, e, quien, claves_de_nombre):
     return errores
 
 
-def _errores_de_espiritu(donde, tipo, e, glosario, usadas, claves_de_nombre):
+def _errores_de_espiritu(donde, lista, e, glosario, usadas, claves_de_nombre):
     """Problemas de un ángel o un demonio."""
-    errores = _errores_de_campos(donde, e, _CAMPOS[tipo], ("alias",))
+    errores = _errores_de_campos(donde, e, _CAMPOS[lista], ("alias",))
     if not str(e.get("nombre", "")).strip():
         errores.append(f"{donde}: nombre vacío")
     cualidades = e.get("cualidades", [])
     usadas.update(cualidades)
     errores += _errores_de_ficha(donde, cualidades, glosario, "cualidades", "la cualidad", "el glosario")
-    if tipo == "demonios":
+    if lista == "demonios":
         errores += _errores_de_demonio(donde, e)
-    return errores + _errores_de_nombres(donde, e, (tipo, e.get("numero")), claves_de_nombre)
+    return errores + _errores_de_nombres(donde, e, (lista, e.get("numero")), claves_de_nombre)
 
 
-def _errores_de_lista(donde, lista):
+def _errores_de_lista(donde, entradas):
     """Problemas de una de las dos listas: los 72 en orden, con ids válidos y sin repetir."""
-    return _errores_de_numeracion(donde, lista, 72) + _errores_de_ids(donde, lista, r"[a-z]+(-[a-z]+)?")
+    return _errores_de_numeracion(donde, entradas, 72) + _errores_de_ids(donde, entradas, r"[a-z]+(-[a-z]+)?")
 
 
 def validar_espiritus(esp, usadas_fuera=()):
@@ -65,10 +65,10 @@ def validar_espiritus(esp, usadas_fuera=()):
     errores = (_revisar_en("espiritus/terminos", _errores_de_terminos, esp["terminos"], TERMINOS_DE_ESPIRITUS)
                + _revisar_en("espiritus/cualidades", _errores_de_glosario, glosario))
     usadas, claves_de_nombre = set(usadas_fuera), {}
-    for tipo in ("angeles", "demonios"):
-        errores += _revisar_en(f"espiritus/{tipo}", _errores_de_lista, esp[tipo])
-        for n, e in enumerate(esp[tipo], 1):
-            errores += _revisar_en(f"espiritus/{tipo}/{n}", _errores_de_espiritu, tipo, e, glosario, usadas, claves_de_nombre)
+    for lista in zodiaco._LISTAS.values():
+        errores += _revisar_en(f"espiritus/{lista}", _errores_de_lista, esp[lista])
+        for n, e in enumerate(esp[lista], 1):
+            errores += _revisar_en(f"espiritus/{lista}/{n}", _errores_de_espiritu, lista, e, glosario, usadas, claves_de_nombre)
     return errores + _errores_de_sobrantes("espiritus/cualidades", glosario, usadas, "nadie la usa (bórrala del glosario)")
 
 

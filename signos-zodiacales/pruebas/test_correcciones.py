@@ -34,7 +34,7 @@ class PruebasDeCorrecciones(unittest.TestCase):
             indice = occidentales.index(x["signo"]["id"])
             self.assertEqual(tabla[x["angel"]["numero"] - 1 - indice * 6], x["tramo"], dia)
             desde, hasta = zodiaco.tramos_de_decanatos(x["signo"])[zodiaco.decanato(dia)["numero"] - 1]
-            normalizado = tuple(zodiaco._mes_dia(zodiaco._dia_del_anio((dia.month, dia.day))))
+            normalizado = tuple(zodiaco._mes_dia_del_dia(zodiaco._dia_del_anio(zodiaco._mes_dia(dia))))
             self.assertTrue(zodiaco._en_rango(normalizado, desde, hasta), f"{dia}: el decanato no está en su tramo de la ficha")
 
     def test_el_parametro_anio_de_los_tramos_esta_obsoleto_y_no_cambia_nada(self):
@@ -56,8 +56,8 @@ class PruebasDeCorrecciones(unittest.TestCase):
         self.assertEqual((zodiaco._dia_del_anio([1, 1]), zodiaco._dia_del_anio([12, 31]), zodiaco._dia_del_anio([2, 29])), (1, 365, 59))
         self.assertEqual(zodiaco._dia_del_anio([2, 29]), zodiaco._dia_del_anio([2, 28]))
         for n in range(1, 366):
-            self.assertEqual(zodiaco._dia_del_anio(zodiaco._mes_dia(n)), n)
-        self.assertEqual(zodiaco._mes_dia(366), [1, 1])  # pasarse de 365 da la vuelta al año
+            self.assertEqual(zodiaco._dia_del_anio(zodiaco._mes_dia_del_dia(n)), n)
+        self.assertEqual(zodiaco._mes_dia_del_dia(366), [1, 1])  # pasarse de 365 da la vuelta al año
 
     @staticmethod
     def _destruir(x):

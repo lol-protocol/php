@@ -17,19 +17,19 @@ class PruebasDeLosHuecosDeLaValidacion(unittest.TestCase):
 
     def test_faltan_signos(self):
         self.datos["signos"].pop()
-        self.assertDetecta("tienen que ser 12 de tipo chino, no 11", generar.validar(self.datos))
+        self.assertDetecta("tienen que ser 12 de tipo chino, no 11", generar.validar_signos(self.datos))
 
     def test_un_hueco_o_un_solape_entre_signos(self):
         aries = self.datos["signos"][0]
         aries["tropical"]["hasta"] = [4, 10]
-        self.assertDetecta("signos/tropical: el 11/04 cae en 0 signos", generar.validar(self.datos))
+        self.assertDetecta("signos/tropical: el 11/04 cae en 0 signos", generar.validar_signos(self.datos))
         aries["tropical"]["hasta"] = [4, 25]
-        self.assertDetecta("cae en 2 signos", generar.validar(self.datos))
+        self.assertDetecta("cae en 2 signos", generar.validar_signos(self.datos))
 
     def test_un_termino_que_nadie_usa_y_un_nombre_con_espacios(self):
         self.datos["terminos"]["sobra"] = self.datos["terminos"]["fuego"]
         self.datos["signos"][0]["nombres"]["es"] = " Aries "
-        errores = generar.validar(self.datos)
+        errores = generar.validar_signos(self.datos)
         self.assertDetecta("sobra", errores)
         self.assertDetecta("aries/nombres/es: texto vacío o con espacios de más", errores)
 

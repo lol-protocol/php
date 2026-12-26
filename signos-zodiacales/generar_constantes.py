@@ -55,7 +55,7 @@ ESTADOS_DE_REVISION = ("sin_revisar", "revisado")
 ANIOS_FICHA = (1924, 2043)
 
 
-TERMINOS_DE_ESPIRITUS = ({f"coro_{c}" for c in zodiaco.CHOROS} | {f"rango_{r}" for r in zodiaco.RANGOS}
+TERMINOS_DE_ESPIRITUS = ({f"coro_{c}" for c in zodiaco.COROS} | {f"rango_{r}" for r in zodiaco.RANGOS}
                          | {"col_nombre", "col_coro", "col_rango", "col_legiones", "col_tramo", "col_cualidades",
                             "separador", "angeles_titulo", "demonios_titulo", "angeles_nota", "demonios_nota"})
 

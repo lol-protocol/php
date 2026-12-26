@@ -21,7 +21,7 @@ final class Espiritus
      */
     public static function tramosDeEspiritus(string $idSigno, ?int $anio = null): array
     {
-        return Tramos::tramosDelSigno(Signos::signoOccidentalPorId($idSigno), 'tropical', Tramos::largosDeTramos(...));
+        return Tramos::tramosDelSigno(Signos::signoOccidentalPorId($idSigno), 'tropical', Tramos::largosDeEspiritus(...));
     }
 
     /**
@@ -35,7 +35,7 @@ final class Espiritus
         return [
             'angel' => Datos::cargarEspiritus()['angeles'][$numero - 1],
             'signo' => $signo,
-            'coro' => Zodiaco::CHOROS[intdiv($numero - 1, 8)],
+            'coro' => Zodiaco::COROS[intdiv($numero - 1, 8)],
             'tramo' => $tramo,
         ];
     }
@@ -104,7 +104,7 @@ final class Espiritus
     private static function espirituDeFecha(DateTimeInterface $fecha): array
     {
         $signo = Occidental::signoOccidental($fecha, 'tropical');
-        $tramos = Tramos::tramosDelSigno($signo, 'tropical', Tramos::largosDeTramos(...));
+        $tramos = Tramos::tramosDelSigno($signo, 'tropical', Tramos::largosDeEspiritus(...));
         $k = Tramos::tramoQueContiene($fecha, $tramos);
         $posicion = Signos::exigirPosicion('occidental', $signo['id']);
         return [$posicion * 6 + $k + 1, $signo, $tramos[$k]];

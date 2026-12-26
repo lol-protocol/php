@@ -3,7 +3,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 00-LEEME.md	Léeme corto con emojis: qué necesitas, los pasos para comprobar y regenerar, y qué falta (el despliegue a un VPS).	39	32	Markdown			no	no	🔭🌙🧰🐍🐘🌐️✅🧪📖🖼✏📚🤖📝🗂🖥🪟🔎🚀👀🚧📦	n/a	📄🔣
 01-CAMBIOS.md	Qué cambió en el pulido: el hallazgo C1, los opcionales aplicados y lo que no se pudo verificar.	34	28	Markdown			no	no	🧾✅🧪🚧	n/a	📄🔣
 02-PENDIENTES.md	Lo que queda por hacer, con prioridad: contrastes sin fuente, verificaciones y faltantes.	15	11	Markdown			no	no	📝🟡🗂️🐧🏷📌⚪🖥🧹🌿	n/a	📄🔣
-CHANGELOG.md	Historial de cambios de los datos; su primera entrada coincide con la versión de signos.json.	166	117	Markdown			no	no		n/a	📄
+CHANGELOG.md	Historial de cambios de los datos; su primera entrada coincide con la versión de signos.json.	177	124	Markdown			no	no		n/a	📄
 README.md	Instalación, uso, esquemas de los datos y decisiones del proyecto.	390	286	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
 constelaciones-sin-fondo/acuario.svg	Las mismas ilustraciones, transparentes y en currentColor.	31	31	SVG			no	no		n/a	📄
 constelaciones-sin-fondo/aries.svg	Las mismas ilustraciones, transparentes y en currentColor.	29	29	SVG			no	no		n/a	📄
@@ -69,41 +69,41 @@ generar_cargar.py	La lectura de los datos con todas sus validaciones: si algo es
 generar_constantes.py	Constantes compartidas: los 30 idiomas, elementos, modalidades, estados de revisión y los términos que exige cada archivo de datos.	71	35	Python		75	sí	no		no	💬
 generar_exportar.py	Qué reexporta cada módulo generar_*.py cuando la fachada hace `import *`.	7	5	Python		65	no	no		no	📏
 generar_fichas.py	Arma la ficha de cada idioma y el índice de por-idioma/.	57	48	Python		75	sí	no		no	💬
-generar_fichas_base.py	Auxiliares de las fichas: filas de tabla, fechas, rasgos, años y decanatos de cada signo.	62	44	Python		60	no	no		no	
+generar_fichas_base.py	Auxiliares de las fichas: filas de tabla, fechas, rasgos, años y decanatos de cada signo.	57	41	Python		60	no	no		no	
 generar_fichas_secciones.py	Las secciones de cada ficha para los 72, los árboles y la numerología.	72	58	Python		60	no	no		no	
 generar_galeria.py	Arma galeria.html con los datos de cada idioma.	33	28	Python		65	sí	no		no	💬📏
 generar_galeria_plantilla.py	La plantilla HTML de la galería, con su CSS y su JavaScript.	108	101	Python		30	no	no	♈	no	📏🔣
 generar_rutas.py	Las rutas del proyecto: datos, salidas y changelog.	30	12	Python		65	no	no		no	📏
 generar_svg.py	Dibuja la figura y las estrellas de cada signo (los animales chinos también) como SVG, con y sin fondo.	120	93	Python		75	sí	no		no	💬
 generar_textos.py	Todos los textos traducidos del proyecto y los paquetes de revisión por idioma.	52	42	Python		60	no	no		no	
-generar_validar.py	Validación general de signos.json y de las figuras.	164	137	Python		55	sí	no		no	💬📏
 generar_validar_anio_nuevo.py	Validación de las fechas del Año Nuevo lunar.	33	27	Python		65	sí	no		no	💬📏
 generar_validar_arboles.py	Validación de los árboles: meses, tramos, nakshatras y rasgos.	128	109	Python		40	no	no		no	📏
-generar_validar_base.py	Validaciones comunes: traducciones, glosarios, fechas y palabras repetidas.	178	136	Python		80	sí	no		sí	💬🧪📏
-generar_validar_espiritus.py	Validación de los 72, la numerología y el Año Nuevo lunar.	75	61	Python		60	no	no		no	
+generar_validar_base.py	Validaciones comunes: traducciones, glosarios, fechas y palabras repetidas.	181	137	Python		80	sí	no		sí	💬🧪📏
+generar_validar_espiritus.py	Validación de los 72 ángeles y los 72 demonios.	75	61	Python		60	no	no		no	
 generar_validar_figuras.py	Validación de las constelaciones y las figuras.	29	23	Python		65	sí	no		no	💬📏
 generar_validar_numerologia.py	Validación de la numerología.	30	23	Python		65	no	no		no	📏
+generar_validar_signos.py	Validación de datos/signos.json.	159	134	Python		55	sí	no		no	💬📏
 generar_vectores.py	Arma datos/vectores.json: las respuestas que comparten Python y PHP.	201	156	Python		40	no	no		no	📏
 generar_vectores_casos.py	Las entradas fijas de los vectores: fechas, instantes, nombres y casos de error.	100	73	Python		75	sí	no		no	💬
 php/pruebas/apoyo.php	Lo que comparten las pruebas: las comprobaciones, el recuento y las fechas. Lo carga ejecutar.php.	74	49	PHP		100	sí	no		es prueba	💬🧪
 php/pruebas/ejecutar.php	Pruebas del port a PHP contra los vectores, los ejemplos del README y los casos de error.	28	17	PHP		90	sí	no		es prueba	💬🧪📏
 php/pruebas/ejemplos.php	Los ejemplos del README, a mano. Lo carga ejecutar.php.	46	34	PHP		100	sí	no		es prueba	💬🧪
-php/pruebas/nucleo.php	Lo que no está en los vectores: años bisiestos, piezas internas y robustez. Lo carga ejecutar.php.	65	47	PHP		100	sí	no		es prueba	💬🧪
+php/pruebas/nucleo.php	Lo que no está en los vectores: años bisiestos, piezas internas y robustez. Lo carga ejecutar.php.	69	49	PHP		100	sí	no		es prueba	💬🧪
 php/pruebas/vectores.php	Las respuestas de datos/vectores.json, que calculó Python, y los casos que tienen que fallar. Lo carga ejecutar.php.	157	116	PHP		80	sí	no		es prueba	💬🧪📏
 php/src/Nucleo/Arboles.php	Los árboles: el calendario celta, el horóscopo de los árboles y los de los 27 nakshatras. Los dos primeros no son antiguos (ver el README). Uso interno: la API 	65	44	PHP		75	sí	no		no	💬
-php/src/Nucleo/Calendario.php	Aritmética de fechas sin huso ni año bisiesto, y los días julianos. Uso interno: la API es Zodiaco.	117	67	PHP		100	sí	no		sí	💬🧪
+php/src/Nucleo/Calendario.php	Aritmética de fechas sin huso ni año bisiesto. Uso interno: la API es Zodiaco.	104	58	PHP		100	sí	no		sí	💬🧪
 php/src/Nucleo/Chino.php	El animal y el año del calendario chino, y su nombre en cada idioma. Uso interno: la API es Zodiaco.	109	77	PHP		75	sí	no		no	💬
 php/src/Nucleo/Compatibilidad.php	La afinidad tradicional entre dos signos del mismo zodiaco. Uso interno: la API es Zodiaco.	100	68	PHP		75	sí	no		no	💬
 php/src/Nucleo/Datos.php	Los JSON de datos/, leídos una sola vez cada uno, y la versión y la revisión de las traducciones. Uso interno: la API es Zodiaco.	89	60	PHP		75	sí	no		no	💬
 php/src/Nucleo/Espiritus.php	Los 72 ángeles del Shem ha-Mephorash y los 72 demonios de la Goetia. Cada uno se atribuye a un tramo de 5° del zodiaco tropical: seis por signo, desde Aries; ca	112	71	PHP		75	sí	no		no	💬
 php/src/Nucleo/Frases.php	Las frases de rasgos y cualidades que se arman con los glosarios de los datos. Uso interno: la API es Zodiaco.	65	40	PHP		100	sí	no		sí	💬🧪
-php/src/Nucleo/Luna.php	La longitud de la Luna y el nakshatra por el que pasa. Uso interno: la API es Zodiaco.	63	42	PHP		100	sí	no		sí	💬🧪
+php/src/Nucleo/Luna.php	La longitud de la Luna y el nakshatra por el que pasa. Uso interno: la API es Zodiaco.	88	56	PHP		100	sí	no		sí	💬🧪
 php/src/Nucleo/Numerologia.php	Numerología: el número del camino de vida y el año personal. La numerología actual se atribuye a Pitágoras, pero es del siglo XX y no tiene respaldo científico.	52	38	PHP		75	sí	no		no	💬
 php/src/Nucleo/Occidental.php	El signo occidental de una fecha (tropical o sideral), las cúspides y los decanatos. Uso interno: la API es Zodiaco.	94	60	PHP		75	sí	no		no	💬
 php/src/Nucleo/Signos.php	Búsqueda de signos en datos/signos.json. Uso interno: la API es Zodiaco.	43	28	PHP		90	sí	no		sí	💬🧪📏
 php/src/Nucleo/Tramos.php	Cómo se parte un signo en tramos (decanatos y los 72 espíritus) con un año de 365 días: el 29/02 cuenta como el 28/02. Uso interno: la API es Zodiaco.	59	36	PHP		75	sí	no		no	💬
 php/src/Nucleo/Validacion.php	Las comprobaciones de las entradas que comparten las consultas: cada una lanza la misma excepción con el mismo mensaje. Uso interno: la API es Zodiaco.	27	18	PHP		65	sí	no		no	💬📏
-php/src/Zodiaco.php	El port a PHP de zodiaco.py: sin Composer, con la extensión mbstring (intl es opcional).	287	74	PHP		100	sí	no		sí	💬🧪
+php/src/Zodiaco.php	El port a PHP de zodiaco.py: sin Composer, con la extensión mbstring (intl es opcional).	290	75	PHP		100	sí	no		sí	💬🧪
 por-idioma/README.md	Una ficha por idioma y un índice.	38	35	Markdown			no	no		n/a	📄
 por-idioma/ar.md	Una ficha por idioma y un índice.	516	370	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
 por-idioma/bn.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
@@ -136,14 +136,14 @@ por-idioma/ur.md	Una ficha por idioma y un índice.	516	370	Markdown			no	no	♈
 por-idioma/vi.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
 por-idioma/zh.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
 pruebas/__init__.py	Pruebas de signos-zodiacales: coherencia de los datos, las consultas de zodiaco.py y lo que genera generar.py.	12	9	Python		90	no	no		es prueba	🧪📏
-pruebas/apoyo.py	Lo que comparten los módulos de pruebas: imports, constantes y ayudantes.	82	52	Python		100	sí	no		es prueba	💬🧪
-pruebas/test_arboles.py	El calendario celta, el horóscopo de los árboles y los árboles de los nakshatras, con su validación.	238	194	Python		80	sí	no		es prueba	💬🧪📏
+pruebas/apoyo.py	Lo que comparten los módulos de pruebas: imports, constantes y ayudantes.	83	53	Python		100	sí	no		es prueba	💬🧪
+pruebas/test_arboles.py	El calendario celta, el horóscopo de los árboles y los árboles de los nakshatras, con su validación.	243	198	Python		80	sí	no		es prueba	💬🧪📏
 pruebas/test_calendario.py	Fechas y ciclos: año nuevo lunar, cúspides, husos horarios, ciclo chino, compatibilidad y decanatos.	240	190	Python		80	sí	no		es prueba	💬🧪📏
 pruebas/test_correcciones.py	Los errores que se corrigieron: tramos en los bisiestos, datos cacheados, el buscador de frases y sus comprobadores.	185	158	Python		80	sí	no		es prueba	💬🧪📏
 pruebas/test_datos.py	Los datos de signos.json, las consultas de zodiaco.py, su validación y el CHANGELOG.	280	218	Python		70	sí	no	♈♉♊♋♌♍♎♏♐♑♒♓	es prueba	💬🧪📏🔣
 pruebas/test_despliegue.py	despliegue/desplegar-vps.sh con un `ssh` de mentira que ejecuta los comandos en este equipo: ningún servidor de por medio.	72	62	Python		85	no	no		es prueba	🧪
 pruebas/test_documentos.py	El README y el manifiesto.tsv de la carpeta.	104	83	Python		85	no	no		es prueba	🧪
-pruebas/test_espiritus.py	Los 72 ángeles y los 72 demonios, con su validación.	242	196	Python		80	sí	no		es prueba	💬🧪📏
+pruebas/test_espiritus.py	Los 72 ángeles y los 72 demonios, con su validación.	243	197	Python		80	sí	no		es prueba	💬🧪📏
 pruebas/test_idiomas.py	Los 30 idiomas: nombres, textos traducidos y comillas.	91	74	Python		100	sí	no		es prueba	💬🧪
 pruebas/test_numerologia.py	El camino de vida, con su validación.	112	89	Python		85	no	no		es prueba	🧪
 pruebas/test_reglas.py	Las reglas de los validadores, una por una: cada caso rompe un dato y tiene que salir su aviso.	173	154	Python		80	sí	no		es prueba	💬🧪📏
@@ -184,13 +184,13 @@ revision/zh.csv	Un paquete por idioma con todos sus textos para una revisión na
 zodiaco.py	La fachada de las consultas de zodiaco_nucleo/: signo de una fecha, animal de un año, decanatos, los 72, árboles, Luna y numerología.	74	71	Python		85	no	no		sí	🧪
 zodiaco_nucleo/__init__.py	El paquete de las consultas de zodiaco.py, un módulo por tema.	1	1	Python		65	no	no		no	📏
 zodiaco_nucleo/arboles.py	El calendario celta, el horóscopo de los árboles y los rasgos de los nakshatras.	63	46	Python		100	sí	no		sí	💬🧪
-zodiaco_nucleo/calendario.py	Fechas: el día según el huso, si cae en un rango y el año de 365 días de los tramos.	58	41	Python		100	sí	no		sí	💬🧪
+zodiaco_nucleo/calendario.py	Fechas: el día según el huso, si cae en un rango y el año de 365 días de los tramos.	68	47	Python		100	sí	no		sí	💬🧪
 zodiaco_nucleo/chino.py	El animal, el tronco y el elemento de un año o de una fecha, y su nombre en el ciclo de 60.	89	69	Python		100	sí	no		sí	💬🧪
 zodiaco_nucleo/compatibilidad.py	La afinidad tradicional entre dos signos del mismo zodiaco.	65	53	Python		85	no	no		sí	🧪
 zodiaco_nucleo/datos.py	Lee una sola vez los JSON de datos/ y busca signos en ellos.	98	69	Python		85	no	no		sí	🧪
-zodiaco_nucleo/espiritus.py	Los 72 ángeles y los 72 demonios: el de una fecha, por nombre y sus cualidades.	116	84	Python		100	sí	no		sí	💬🧪
+zodiaco_nucleo/espiritus.py	Los 72 ángeles y los 72 demonios: el de una fecha, por nombre y sus cualidades.	117	85	Python		100	sí	no		sí	💬🧪
 zodiaco_nucleo/frases.py	Los rasgos de un glosario dichos en un idioma, en una frase.	34	26	Python		90	no	no		sí	🧪📏
-zodiaco_nucleo/luna.py	La longitud de la Luna (Meeus) y el nakshatra de un instante.	72	55	Python		100	sí	no		sí	💬🧪
+zodiaco_nucleo/luna.py	La longitud de la Luna (Meeus) y el nakshatra de un instante.	81	60	Python		100	sí	no		sí	💬🧪
 zodiaco_nucleo/numerologia.py	El camino de vida, el año personal y los rasgos de cada número.	51	37	Python		100	sí	no		sí	💬🧪
 zodiaco_nucleo/occidental.py	El signo occidental de una fecha y las cúspides.	58	43	Python		100	sí	no		sí	💬🧪
 zodiaco_nucleo/tramos.py	Los decanatos y los seis tramos de cada signo.	79	60	Python		100	sí	no		sí	💬🧪

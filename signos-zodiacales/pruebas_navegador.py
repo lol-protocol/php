@@ -38,7 +38,7 @@ def recorrer(pagina, datos):
     problemas = []
     terminos = datos["terminos"]
     for codigo in generar.IDIOMAS:
-        for carpeta in ("constelaciones", "constelaciones-sin-fondo"):
+        for carpeta in (generar.SALIDA_SVG.name, generar.SALIDA_SVG_SIN_FONDO.name):
             donde = f"{codigo}/{carpeta}"
             pagina.select_option("#idioma", codigo)
             pagina.select_option("#variante", carpeta)

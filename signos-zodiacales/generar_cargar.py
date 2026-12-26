@@ -4,12 +4,12 @@ import sys
 import zodiaco
 from generar_exportar import publicos
 from generar_rutas import CHANGELOG, DATOS
-from generar_validar import validar
 from generar_validar_anio_nuevo import validar_anio_nuevo
 from generar_validar_arboles import validar_arboles
 from generar_validar_base import _claves_usadas, _revisar, validar_changelog
 from generar_validar_espiritus import validar_espiritus
 from generar_validar_numerologia import validar_numerologia
+from generar_validar_signos import validar_signos
 
 
 def _terminar(errores):
@@ -36,7 +36,7 @@ def errores_de_los_datos(datos, anio_nuevo, espiritus, arboles, numerologia, cha
     """Los problemas de todos los archivos de datos y del CHANGELOG, juntos (lista vacía si está todo bien)."""
     en_arboles = _claves_usadas(lambda: [e for sistema in zodiaco.SISTEMAS_DE_ARBOLES for e in zodiaco._entradas_de(sistema, arboles)])
     en_numeros = _claves_usadas(lambda: numerologia["numeros"])
-    return (_revisar("signos", validar, datos)
+    return (_revisar("signos", validar_signos, datos)
             + _revisar("anio-nuevo-lunar", lambda: validar_anio_nuevo(anio_nuevo["fechas"]))
             + _revisar("espiritus", validar_espiritus, espiritus, en_arboles | en_numeros)
             + _revisar("arboles", validar_arboles, arboles, espiritus, en_numeros)

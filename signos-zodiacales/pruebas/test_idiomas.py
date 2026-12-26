@@ -28,7 +28,7 @@ class PruebasDeIdiomas(unittest.TestCase):
         datos = copy.deepcopy(self.datos)
         conejo = signo_con_id("conejo", datos)
         conejo["variantes"]["xx"] = conejo["variantes"]["vi"]
-        self.assertTrue(any("idioma desconocido" in e for e in generar.validar(datos)))
+        self.assertTrue(any("idioma desconocido" in e for e in generar.validar_signos(datos)))
 
     def test_la_ficha_vietnamita_y_la_galeria_usan_el_gato(self):
         conejo = signo_con_id("conejo", self.datos)
@@ -74,7 +74,7 @@ class PruebasDeTextosTraducidos(unittest.TestCase):
     def test_la_validacion_detecta_un_termino_de_interfaz_sin_traducir(self):
         datos = copy.deepcopy(self.datos)
         del datos["terminos"]["sin_fondo"]["ko"]
-        self.assertTrue(any("terminos/sin_fondo" in e for e in generar.validar(datos)))
+        self.assertTrue(any("terminos/sin_fondo" in e for e in generar.validar_signos(datos)))
 
     def test_cada_idioma_usa_un_solo_estilo_de_comillas(self):
         estilos = {}
