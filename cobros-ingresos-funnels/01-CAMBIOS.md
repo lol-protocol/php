@@ -469,3 +469,7 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - 🔐 Con `TASAS_URL=https://usuario:clave@…/RUTA-CON-CLAVE`, PHP reescribe la URL en su aviso, la censura no coincidía y la clave de
   la ruta salía en el error (correo del cron, logs). Ahora se reemplaza lo que va entre los paréntesis, sin compararlo.
 
+## Un cursor de auditoría con el año 0000 ya no da error 500 (26-dic-2026)
+- 🐛 `?page=auditoria&antes=0000-01-01 00:00:00,1` pasaba la validación de PHP y PostgreSQL lo rechazaba. El cursor usa la misma
+  `ValidacionDeFechas::fechaEsValida()` que los formularios y cae en la primera página, como cualquier cursor inválido.
+

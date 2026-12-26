@@ -28,6 +28,35 @@ function lanza(callable $f, string $donde): void
     }
 }
 
+/**
+ * Las frases de cada idioma: [...argumentos, texto esperado], contra $consulta(...argumentos, idioma).
+ *
+ * @param array<string, list<list<mixed>>> $porIdioma
+ */
+function frases(array $porIdioma, callable $consulta, string $nombre): void
+{
+    foreach ($porIdioma as $idioma => $filas) {
+        foreach ($filas as $argumentos) {
+            $texto = array_pop($argumentos);
+            igual($texto, $consulta(...[...$argumentos, $idioma]), "$nombre " . implode(' ', $argumentos) . " $idioma");
+        }
+    }
+}
+
+/**
+ * La huella SHA-256 de las frases de todas las $claves en cada idioma, una por línea.
+ *
+ * @param array<string, string> $porIdioma
+ * @param list<list<mixed>> $claves
+ */
+function huellas(array $porIdioma, array $claves, callable $consulta, string $nombre): void
+{
+    foreach ($porIdioma as $idioma => $huella) {
+        $textos = array_map(fn (array $k): string => $consulta(...[...$k, $idioma]), $claves);
+        igual($huella, hash('sha256', implode("\n", $textos)), "$nombre (los " . count($claves) . ") $idioma");
+    }
+}
+
 /** Un día (AAAA-MM-DD) a medianoche UTC. */
 function utc(string $fecha): DateTimeImmutable
 {

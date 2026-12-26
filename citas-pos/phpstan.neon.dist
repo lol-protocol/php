@@ -1,0 +1,25 @@
+# Analisis estatico: phpstan analyse. Lo corre la CI (job `phpstan` de pruebas-citas-pos.yml).
+#
+# Nivel 6: tipos de argumentos y de retornos, comparaciones que no pueden cambiar, metodos y clases que no
+# existen, y que cada array diga de que es en el docblock. Entran src/ y bin/; las pruebas (pruebas/) son
+# scripts sueltos con su propio marco.
+#
+# Cada script de bin/ define sus funciones con nombre propio (leerArgumentosDeRender, ...): PHPStan analiza
+# todos juntos, y dos funciones con el mismo nombre se confundirian entre si.
+parameters:
+    level: 6
+    # El PHP de este proyecto es 8.3 (ver la fila de citas-pos/ en CLAUDE.md).
+    phpVersion: 80300
+    paths:
+        - src
+        - bin
+    # src/render/canales.php carga la clase Interruptores de la carpeta hermana en tiempo de ejecucion (no es una
+    # dependencia de composer): se la damos a PHPStan para que exista.
+    scanDirectories:
+        - ../interruptores/src
+    ignoreErrors:
+        # src/fuentes/descarga.php: en PHP 8.3 o menos la variable local $http_response_header solo existe despues de
+        # abrir una url, por eso se lee con `?? []`; PHPStan no lo sabe y la da por definida.
+        -
+            identifier: nullCoalesce.variable
+            path: src/fuentes/descarga.php

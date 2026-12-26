@@ -72,6 +72,24 @@ jobs:
       - name: datos/dinamicos/segundo-etiquetador.json al día con el etiquetador
         run: php citas-pos/bin/segundo-etiquetador.php --comprobar
 
+  phpstan:
+    name: Análisis estático (PHPStan)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+          tools: phpstan:2.1
+
+      - name: PHPStan (nivel 6, ver phpstan.neon.dist)
+        working-directory: citas-pos
+        run: phpstan analyse --no-progress
+
   # El comportamiento de «Adivina la categoría» y una auditoría de accesibilidad con axe-core, en Chromium.
   # Lee generado/, que el job de arriba comprueba que esté al día.
   navegador:

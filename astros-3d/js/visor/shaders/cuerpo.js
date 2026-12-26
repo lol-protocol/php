@@ -5,6 +5,9 @@
 (function (raiz) {
   'use strict';
 
+  // La luz de una cara según d, el coseno con la dirección de la luz: nunca del todo negra. La comparten cuerpo y nubes.
+  const ILUMINACION = '(0.06 + 0.94 * d)';
+
   const VS_CUERPO = `#version 300 es
 layout(location=0) in vec3 aPos;
 layout(location=1) in vec2 aUv;
@@ -83,7 +86,7 @@ void main() {
   // Con relieve, la normal inclinada podría iluminar un punto que la superficie da de espaldas a la luz.
   if (uRelieveActivo > 0.5) d *= smoothstep(0.0, 0.08, dot(ng, l));
   d *= sombraAnillos(normalize(vPos), l);
-  vec3 iluminado = albedo * (0.06 + 0.94 * d);
+  vec3 iluminado = albedo * ${ILUMINACION};
   vec3 emitido = albedo * 0.92;
   salida = vec4(mix(iluminado, emitido, uEmision), 1.0);
 }`;
@@ -99,7 +102,7 @@ out vec4 salida;
 void main() {
   vec4 t = texture(uTex, vUv);
   float d = max(dot(normalize(vNor), normalize(uLuz)), 0.0);
-  salida = vec4(t.rgb * (0.06 + 0.94 * d), t.a);
+  salida = vec4(t.rgb * ${ILUMINACION}, t.a);
 }`;
 
   const API = { VS_CUERPO: VS_CUERPO, FS_CUERPO: FS_CUERPO, FS_NUBES: FS_NUBES };

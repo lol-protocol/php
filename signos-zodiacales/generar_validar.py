@@ -1,4 +1,4 @@
-"""Validación general y de las figuras."""
+"""Validación de datos/signos.json."""
 import re
 import zodiaco
 from generar_constantes import ELEMENTOS_CHINOS, ELEMENTOS_OCCIDENTALES, ESTADOS_DE_REVISION, IDIOMAS, MODALIDADES, POLARIDADES, TERMINOS_DE_INTERFAZ
@@ -6,6 +6,7 @@ from generar_exportar import publicos
 from generar_validar_base import (
     _errores_de_campos, _errores_de_cobertura, _errores_de_terminos, _errores_de_traducciones, _fecha_iso_valida, _fecha_valida, _revisar,
 )
+from generar_validar_figuras import _errores_de_figura
 
 _CODIGOS = set(IDIOMAS)
 
@@ -16,9 +17,6 @@ _TERMINOS = ELEMENTOS_OCCIDENTALES | ELEMENTOS_CHINOS | MODALIDADES | POLARIDADE
 _CAMPOS = ("version", "revision", "terminos", "nombres_del_ciclo", "troncos", "signos")
 _CAMPOS_DE_SIGNO = ("id", "tipo", "nombres", "descripciones", "descripciones_largas", "elemento", "constelacion", "figura")
 _CAMPOS_POR_TIPO = {"occidental": ("simbolo", "modalidad", *zodiaco.SISTEMAS), "chino": ("rama", "polaridad")}
-
-# Un trazo («d» de un <path>): empieza en M y solo lleva órdenes, números y separadores, así que no puede cerrar el atributo.
-_TRAZO = r"M[MLHVCSQTAZmlhvcsqtaz0-9 .,-]+"
 
 
 def _errores_de_version_y_revision(datos):
@@ -161,25 +159,6 @@ def validar(datos):
         errores += _revisar(f"signos/{n}", _errores_de_signo, s)
     # El conjunto solo se mira si cada signo está bien por separado: con una fecha rota, el hueco sería un aviso de más.
     return errores or _errores_del_conjunto(datos["signos"])
-
-
-def _errores_de_figura(donde, s):
-    """Problemas de la constelación y la figura de un signo o de una variante."""
-    errores = []
-    if "constelacion" not in s:
-        return [f"{donde}: falta la constelación"]
-    estrellas = s["constelacion"]["estrellas"]
-    for a, b in s["constelacion"]["lineas"]:
-        if not all(zodiaco._es_entero(n) and 0 <= n < len(estrellas) for n in (a, b)):
-            errores.append(f"{donde}: una línea apunta a una estrella que no existe")
-        elif a == b:
-            errores.append(f"{donde}: una línea une la estrella {a} consigo misma")
-    for x, y in estrellas:
-        if not (0 <= x <= 200 and 0 <= y <= 200):
-            errores.append(f"{donde}: una estrella cae fuera del cuadro de 200×200")
-    if not s.get("figura") or not all(re.fullmatch(_TRAZO, d) for d in s["figura"]):
-        errores.append(f"{donde}: falta la figura (lista de trazos SVG) o tiene un trazo vacío o no válido")
-    return errores
 
 
 __all__ = publicos(globals())

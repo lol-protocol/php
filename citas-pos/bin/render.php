@@ -39,7 +39,7 @@ require_once __DIR__ . '/../src/cargar.php';
  * @return array{interruptores: string|null, destino: string, comprobando: bool}
  * @throws InvalidArgumentException con el mensaje para mostrar si las opciones no se pueden combinar
  */
-function leerArgumentos(array $argv): array
+function leerArgumentosDeRender(array $argv): array
 {
     $carpetaDeInterruptores = null;
     $destino = CARPETA_PIEZAS;
@@ -90,7 +90,7 @@ function comprobarPiezas(array $archivos): int
 function main(array $argv): int
 {
     try {
-        $opciones = leerArgumentos($argv);
+        $opciones = leerArgumentosDeRender($argv);
     } catch (InvalidArgumentException $error) {
         return salirConError($error, 2);
     }
