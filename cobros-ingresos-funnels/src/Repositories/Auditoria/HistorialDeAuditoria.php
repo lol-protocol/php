@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories\Auditoria;
 
+use App\Dominio\ValidacionDeFechas;
 use App\Repositories\Consultas;
 use App\Vista\Paginacion;
 use DateTimeImmutable;
@@ -124,7 +125,7 @@ final class HistorialDeAuditoria
         }
         // En UTC porque solo se valida el calendario (que el dia exista), no un instante: sin horario de verano que lo mueva.
         $fecha = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $m[1], new DateTimeZone('UTC'));
-        if ($fecha === false || $fecha->format('Y-m-d H:i:s') !== $m[1]) {
+        if ($fecha === false || $fecha->format('Y-m-d H:i:s') !== $m[1] || !ValidacionDeFechas::fechaEsValida($fecha->format('Y-m-d'))) {
             return null;
         }
 
