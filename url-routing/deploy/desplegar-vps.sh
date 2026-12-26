@@ -67,7 +67,11 @@ _main() {
 	[ -d "$REPO/.git" ] || _fallar "$REPO no es un clon de git (REPO=...)."
 	[ -d "$REPO/$CARPETA" ] || _fallar "no existe $REPO/$CARPETA (CARPETA=...)."
 	DUENO="$(stat -c %U "$REPO")"
-	[ "$APLICAR" -eq 1 ] && _decir "== APLICANDO ==" || _decir "== SIMULACIÓN (usa --aplicar para ejecutar) =="
+	if [ "$APLICAR" -eq 1 ]; then
+		_decir "== APLICANDO =="
+	else
+		_decir "== SIMULACIÓN (usa --aplicar para ejecutar) =="
+	fi
 	_decir "El clon es de «$DUENO»: git y composer corren con ese usuario."
 
 	_respaldar
