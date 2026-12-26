@@ -78,7 +78,7 @@ function main(array $argv): int
 
     try {
         $citas = leerCitas();
-        $ejemplos = leerJson(DATOS_ESTATICOS . '/ejemplos.json')['ejemplos'] ?? [];
+        $ejemplos = leerEjemplos()['ejemplos'];
         $herramienta = herramientaDelEtiquetador($opciones['carpeta']);
         $frases = frasesParaElSegundoEtiquetador($citas, $ejemplos);
         ['etiquetas' => $etiquetas, 'contracciones' => $contracciones] = etiquetarFrases($frases, $opciones['python'], $opciones['carpeta'], $opciones['segundos']);

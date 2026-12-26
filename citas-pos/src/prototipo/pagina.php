@@ -70,7 +70,7 @@ function frasesDePrueba(array $ejemplos, array $categorias): string
 function generarPrototipo(): string
 {
     $paleta = leerPaletaValida();
-    $ejemplos = leerJson(DATOS_ESTATICOS . '/ejemplos.json');
+    $ejemplos = leerEjemplos();
     $categorias = categoriasPorCodigo($paleta);
 
     return plantillaDelPrototipo([

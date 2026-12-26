@@ -13,7 +13,7 @@ function generarPiezas(array &$pendientes): array
     $paleta = leerPaletaValida();
     $categorias = categoriasPorCodigo($paleta);
     $frases = frasesParaGenerar(
-        leerJson(DATOS_ESTATICOS . '/ejemplos.json'),
+        leerEjemplos(),
         ['citas' => leerCitas()],
         leerIdiomas(),
         elementosAprobados(ARCHIVO_REVISIONES),
