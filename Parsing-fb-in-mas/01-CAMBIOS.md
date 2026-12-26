@@ -83,3 +83,7 @@
 ## Decimoquinta vuelta
 - 🔒 `src/Diagnostico.php` (`enmascarar`): el esqueleto que se puede compartir «sin el nombre de nadie» dejaba sin enmascarar las marcas combinables (categoría `\p{M}`): en `अनिता शर्मा` salía `xxिxा xx्xा` y en `สมชาย ใจดี`, `xxxxx xxxี`, o sea las vocales del nombre. Ahora las marcas se enmascaran como letras (`xxxxx xxxxx`). Los acentos sueltos (e + U+0301) también.
 - ✅ 3 comprobaciones nuevas (560 en total); fallan con el código anterior.
+
+## Decimosexta vuelta
+- 🔒 `src/Fechas.php` (`normalizar`): aceptaba fechas que no existen (`1850-02-30`, `1851-02-29`, `1850-04-31`) y un año de cinco cifras recortado a cuatro (`12345-01-01` daba `1234`). Como una fecha de muerte válida es lo que abre las fechas, lugares y parientes de un perfil, una fecha de relleno o mal escrita ya no la abre: ahora da null y la persona sigue como posiblemente viva. Se usa `checkdate` (con años bisiestos) y el año y el mes deben ser de cifras justas.
+- ✅ 2 comprobaciones nuevas (562 en total); fallan con el código anterior.
