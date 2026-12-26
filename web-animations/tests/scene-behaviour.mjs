@@ -32,6 +32,17 @@ const escenas = {
             .effect.getKeyframes().map(k => Number(k.opacity)));
         informe.igual('AH: el brillo es intermitente', opacidades.some((o, i) => i > 0 && o > opacidades[i - 1]), true);
     },
+    // P: la tela se mueve cambiando el atributo `d` (animarlo por CSS no funciona en Safari).
+    async p(page) {
+        const forma = () => page.$eval('#fabricPath', p => p.getAttribute('d'));
+        const antes = await forma();
+        await page.waitForTimeout(300);
+        informe.igual('P: la tela cambia de forma', await forma() !== antes, true);
+        await page.click('.control-btn');
+        const quieta = await forma();
+        await page.waitForTimeout(200);
+        informe.igual('P: en pausa no cambia', await forma(), quieta);
+    },
     // AF: seis anillos concéntricos y doce puntos a la misma distancia del centro, entre el segundo y el tercero.
     async af(page) {
         const { anillos, puntos } = await page.evaluate(() => {

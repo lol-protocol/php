@@ -35,7 +35,7 @@ class MorphingPolygon {
         const cycle = HOLD_STEPS + MORPH_STEPS;
         const index = Math.floor(this.step / cycle);
         const progress = Math.max(0, this.step % cycle - HOLD_STEPS) / MORPH_STEPS;
-        const eased = (1 - Math.cos(progress * Math.PI)) / 2;
+        const eased = Effects.easeInOut(progress);
         const from = SHAPES[index % SHAPES.length];
         const to = SHAPES[(index + 1) % SHAPES.length];
         const points = from.map((radius, i) =>
