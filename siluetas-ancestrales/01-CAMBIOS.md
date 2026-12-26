@@ -100,3 +100,7 @@
 
 - ➕ `chimu-hombre`, `chimu-mujer` (900–1470), `tongano-hombre` y `tongana-mujer` (1850–1960): hasta ahora esos pueblos solo se vestían de moche y de samoano. Son genéricos, con confianza baja, nota y sin `fuente`.
 - 🎨 El ta‘ovala toma colores de fibra trenzada (perfil `FIBRA_TRENZADA`), no el color de la tela; también en `samoano-hombre`.
+
+## 🔧 Séptima revisión (2026-12-26)
+
+- 🐛 `bin/generar.js --listar` y `--colores` ignoraban sin avisar las demás opciones (`-o lista.txt` no escribía nada); ahora es un error, como en el resto del programa.
