@@ -75,6 +75,13 @@ def _errores_de_cobertura(donde, rangos, que, sin_cubrir=()):
     return []
 
 
+def _errores_de_orden(donde, rangos):
+    """Los `rangos` que no empiezan el día siguiente al final del anterior: hay cálculos y numeraciones que dependen de su orden."""
+    return [f"{donde}: el que empieza el {zodiaco._dd_mm(desde)} no sigue al anterior (el orden importa)"
+            for (_, hasta), (desde, _) in zip(rangos, rangos[1:])
+            if (zodiaco._dia_del_anio(desde) - zodiaco._dia_del_anio(hasta)) % 365 != 1]
+
+
 def _fecha_valida(par):
     """Si [mes, día] es un día que existe (se prueba en 2024, bisiesto, para admitir el 29/02)."""
     try:

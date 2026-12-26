@@ -12,8 +12,9 @@ from .validacion import _exigir_entero, _exigir_uno_de
 # parte en seis tramos de fechas casi iguales (los primeros se llevan el día que sobre en los signos de 31 o 32
 # días), los mismos todos los años. Un ángel y el demonio del mismo número comparten tramo.
 
-# Los 72 ángeles van de ocho en ocho en nueve coros, de los Serafines a los Ángeles.
-COROS = ("serafines", "querubines", "tronos", "dominaciones", "virtudes", "potestades", "principados",
+# Los 72 ángeles van de ocho en ocho en nueve coros, de los Serafines a los Ángeles. Las Potestades (33–40) van antes que
+# las Virtudes (41–48), como en la tabla de Wikipedia: el orden de Dionisio, con las Virtudes antes, no es el de los 72.
+COROS = ("serafines", "querubines", "tronos", "dominaciones", "potestades", "virtudes", "principados",
          "arcangeles", "angeles")
 CHOROS = COROS  # @deprecated desde 1.5.0: estaba mal escrito; usa COROS
 TIPOS_DE_ESPIRITU = ("angel", "demonio")

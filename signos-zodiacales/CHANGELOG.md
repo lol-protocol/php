@@ -4,6 +4,12 @@ Los cambios de `datos/` y de lo que se calcula con ellos, de lo más reciente a 
 
 Versionado semántico: la **mayor** cambia si se rompe el esquema de `datos/signos.json` o lo que devuelven las consultas; la **menor** cuando se agregan datos, campos o funciones; la **parche** cuando se corrige un texto, una fecha o una figura sin cambiar la forma.
 
+## [1.5.2] - 2026-12-26
+
+### Corregido
+- El coro de los ángeles 33 a 48 estaba cambiado: del 33 al 40 son Potestades y del 41 al 48, Virtudes, como en la tabla de Wikipedia. Cambia `COROS`, el campo `coro` de `angel_de_fecha` y la tabla de las 30 fichas.
+- `generar.py` avisa si los signos occidentales o los meses celtas no van en orden (los cálculos y la numeración dependen de él), si la plantilla de un nombre del año usa un campo que no existe y si `elision` no es `true` ni `false`.
+
 ## [1.5.1] - 2026-12-26
 
 ### Corregido
