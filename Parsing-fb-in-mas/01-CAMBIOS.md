@@ -79,3 +79,7 @@
 ## Decimocuarta vuelta
 - 🛠️ `src/Wikidata.php` y `bin/wikidata.php`: un volcado cortado (el `.json.gz` de varios GB bajado a medias) terminaba «bien»: PHP lee hasta donde hay y `fgets` devuelve false sin error, así que salía con código 0 y el único rastro era «1 corruptas, saltadas». `recorrer()` devuelve ahora `completo` (llegó al `]` final, o se paró por `--max`) y el programa avisa y sale con 1 si no. Se verificó con la muestra comprimida y cortada a 300 bytes.
 - ✅ 1 prueba nueva con 4 comprobaciones (557 en total); la de volcado cortado falla con el código anterior.
+
+## Decimoquinta vuelta
+- 🔒 `src/Diagnostico.php` (`enmascarar`): el esqueleto que se puede compartir «sin el nombre de nadie» dejaba sin enmascarar las marcas combinables (categoría `\p{M}`): en `अनिता शर्मा` salía `xxिxा xx्xा` y en `สมชาย ใจดี`, `xxxxx xxxี`, o sea las vocales del nombre. Ahora las marcas se enmascaran como letras (`xxxxx xxxxx`). Los acentos sueltos (e + U+0301) también.
+- ✅ 3 comprobaciones nuevas (560 en total); fallan con el código anterior.
