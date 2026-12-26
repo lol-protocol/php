@@ -10,6 +10,14 @@ from .phone_pattern import PhonePattern
 from .street_rules import StreetRules
 
 
+# Igual que LineSpaces.php: los separadores de Unicode valen un espacio y la marca BOM no es texto.
+_UNICODE_SPACES = re.compile('[\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]')
+
+
+def trim_line(line: str) -> str:
+    return _UNICODE_SPACES.sub(' ', line.replace('\ufeff', '')).strip(' \t\n\r\0\x0b')
+
+
 class MultiLanguagePhoneDirectoryParser:
     """Parse phone directories in multiple languages (same parsing as the PHP MultiLanguagePhoneDirectoryParser:
     one-line entries, blocks of lines, businesses and persons)."""
@@ -103,7 +111,7 @@ class MultiLanguagePhoneDirectoryParser:
                         if language in StreetRules.NUMBER_LAST_LANGUAGES else None)
 
         for line_number, line in enumerate(content.split('\n'), 1):
-            trimmed = line.strip()
+            trimmed = trim_line(line)
 
             if trimmed == '' or self.SEPARATOR_PATTERN.match(trimmed):
                 self._process_buffer(buffer, buffer_start, language, phone_regex)

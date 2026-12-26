@@ -37,7 +37,7 @@ final class LineBlocks
 
         foreach ($lines as $line) {
             $lineNumber++;
-            $trimmed = trim($line);
+            $trimmed = LineSpaces::trim($line);
 
             $closesBlock = $trimmed === '' || $isSeparator($trimmed);
             $single = $closesBlock ? null : $singleLine($trimmed);
