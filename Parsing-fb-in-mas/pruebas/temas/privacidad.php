@@ -17,6 +17,10 @@ return [
         }
         igual('Fechas::normalizar', ['1850-03-02', '1850-03', '1850', '1850', null, null, null, null, '1850-03-02'], array_map(Fechas::normalizar(...),
             ['1850-03-02', '1850-03-00', '1850-00-00', '1850', '0000-00-00', '1850-13-01', 'hoy', null, ' 1850-03-02T10:00 ']));
+        igual('Fechas::normalizar: días que no existen y años de cinco cifras dan null (no prueban una muerte)', [null, null, null, null, '1852-02-29', '1850-04-30'], array_map(Fechas::normalizar(...),
+            ['1850-02-30', '1851-02-29', '1850-04-31', '12345-01-01', '1852-02-29', '1850-04-30']));
+        $html = '<script type="application/ld+json">{"@type":"Person","name":"Ana Ejemplo","deathDate":"1850-02-30"}</script>';
+        igual('una muerte con día imposible («1850-02-30») no da por fallecida a la persona', [true, null], [Detector::analizar($html, '2026-01-01', false)->aArreglo()['posiblemente_vivo'], Detector::analizar($html, '2026-01-01', false)->aArreglo()['muerte']]);
     },
 
     'correo, teléfono y nacimiento no salen' => static function (): void {
