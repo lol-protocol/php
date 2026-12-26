@@ -1,6 +1,7 @@
 // Cuerpo de frente: proporciones según edad, sexo y corpulencia, y las piezas de piel.
 // Todo se mide en píxeles del lienzo (600 × 1000), con el eje en x = 300 y los pies en y = 980.
 
+import { mostrar } from '../../nucleo/texto.js';
 import { interpolar, lerp, limitar } from '../../nucleo/numeros.js';
 import { ALTURA, ALTURA_MAX, ALTURA_MIN, CABEZAS, CORPULENCIAS, EDAD_MAX, EDAD_MIN, LIENZO, NIVELES, POSTURAS } from './medidas-base.js';
 import { normalizarPose } from './pose.js';
@@ -18,7 +19,7 @@ export { trazoAntebrazo, trazoMano } from './manos.js';
  * opc: { sexo: 'f'|'m', edad (años), corpulencia (nombre o número), altura (cm, opcional), postura, vista ('espalda': los brazos como se ven por detrás) }
  */
 export function medidas(opc = {}) {
-  if (opc.sexo !== undefined && opc.sexo !== 'f' && opc.sexo !== 'm') throw new Error(`Sexo no válido: ${JSON.stringify(opc.sexo)}. Valores posibles: 'f' o 'm'.`);
+  if (opc.sexo !== undefined && opc.sexo !== 'f' && opc.sexo !== 'm') throw new Error(`Sexo no válido: ${mostrar(opc.sexo)}. Valores posibles: 'f' o 'm'.`);
   const sexo = opc.sexo === 'f' ? 'f' : 'm';
   const edad = limitar(Number(opc.edad ?? 30), EDAD_MIN, EDAD_MAX);
   const corp = typeof opc.corpulencia === 'number' ? opc.corpulencia : (CORPULENCIAS[opc.corpulencia] ?? 1);

@@ -26,3 +26,9 @@ export function sugerencia(texto, lista) {
   const [cerca] = lista.map((valor) => ({ valor, d: distancia(String(texto), valor) })).sort((p, q) => p.d - q.d);
   return cerca && cerca.d <= 2 ? ` (¿quisiste decir «${cerca.valor}»?)` : '';
 }
+
+/** Un valor tal como se cita en un mensaje de error. `JSON.stringify` solo convertiría NaN e Infinity en «null». */
+export const mostrar = (v) => {
+  if (typeof v === 'function') return 'una función';
+  return typeof v === 'number' || v === undefined ? String(v) : JSON.stringify(v);
+};

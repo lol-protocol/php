@@ -2625,6 +2625,47 @@ Object.assign(__e, { catalogoColores, distribucionColor, muestrearColor, muestre
 return __e;
 })();
 
+__m['src/nucleo/texto'] = (() => {
+const __e = {};
+// Texto: escape para XML, años legibles y sugerencias para lo mal escrito.
+
+function escapar(texto) {
+  return String(texto).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
+
+/** Un año como se lee: -300 es «300 a. C.». */
+const textoDeAnio = (anio) => { const n = Math.round(anio); return n < 0 ? `${-n} a. C.` : `${n}`; };
+
+/** Un rango de años como se lee: «300 a. C. a 200». */
+const textoDeEpoca = ([desde, hasta]) => `${textoDeAnio(desde)} a ${textoDeAnio(hasta)}`;
+
+/** Une una lista como en una frase: «a, b y c». */
+const enumerar = (lista) => (lista.length > 1 ? `${lista.slice(0, -1).join(', ')} y ${lista[lista.length - 1]}` : lista.join(''));
+
+/** Distancia de edición entre dos textos cortos. */
+function distancia(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+
+/** « (¿quisiste decir «x»?)» con el valor de `lista` que más se parece a `texto`, o '' si ninguno se parece. */
+function sugerencia(texto, lista) {
+  const [cerca] = lista.map((valor) => ({ valor, d: distancia(String(texto), valor) })).sort((p, q) => p.d - q.d);
+  return cerca && cerca.d <= 2 ? ` (¿quisiste decir «${cerca.valor}»?)` : '';
+}
+
+/** Un valor tal como se cita en un mensaje de error. `JSON.stringify` solo convertiría NaN e Infinity en «null». */
+const mostrar = (v) => {
+  if (typeof v === 'function') return 'una función';
+  return typeof v === 'number' || v === undefined ? String(v) : JSON.stringify(v);
+};
+
+Object.assign(__e, { enumerar, escapar, mostrar, sugerencia, textoDeAnio, textoDeEpoca });
+return __e;
+})();
+
 __m['src/figura/cuerpo/medidas-base'] = (() => {
 const __e = {};
 // Constantes y tablas del cuerpo: el lienzo, la altura por edad, las proporciones y los rangos que se aceptan.
@@ -3358,6 +3399,7 @@ const __e = {};
 // Cuerpo de frente: proporciones según edad, sexo y corpulencia, y las piezas de piel.
 // Todo se mide en píxeles del lienzo (600 × 1000), con el eje en x = 300 y los pies en y = 980.
 
+const { mostrar } = __m['src/nucleo/texto'];
 const { interpolar, lerp, limitar } = __m['src/nucleo/numeros'];
 const { ALTURA, ALTURA_MAX, ALTURA_MIN, CABEZAS, CORPULENCIAS, EDAD_MAX, EDAD_MIN, LIENZO, NIVELES, POSTURAS } = __m['src/figura/cuerpo/medidas-base'];
 const { normalizarPose } = __m['src/figura/cuerpo/pose'];
@@ -3375,7 +3417,7 @@ const { armarPiernas } = __m['src/figura/cuerpo/piernas'];
  * opc: { sexo: 'f'|'m', edad (años), corpulencia (nombre o número), altura (cm, opcional), postura, vista ('espalda': los brazos como se ven por detrás) }
  */
 function medidas(opc = {}) {
-  if (opc.sexo !== undefined && opc.sexo !== 'f' && opc.sexo !== 'm') throw new Error(`Sexo no válido: ${JSON.stringify(opc.sexo)}. Valores posibles: 'f' o 'm'.`);
+  if (opc.sexo !== undefined && opc.sexo !== 'f' && opc.sexo !== 'm') throw new Error(`Sexo no válido: ${mostrar(opc.sexo)}. Valores posibles: 'f' o 'm'.`);
   const sexo = opc.sexo === 'f' ? 'f' : 'm';
   const edad = limitar(Number(opc.edad ?? 30), EDAD_MIN, EDAD_MAX);
   const corp = typeof opc.corpulencia === 'number' ? opc.corpulencia : (CORPULENCIAS[opc.corpulencia] ?? 1);
@@ -5394,41 +5436,6 @@ Object.assign(__e, { PATRONES, PATRONES_ID });
 return __e;
 })();
 
-__m['src/nucleo/texto'] = (() => {
-const __e = {};
-// Texto: escape para XML, años legibles y sugerencias para lo mal escrito.
-
-function escapar(texto) {
-  return String(texto).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-}
-
-/** Un año como se lee: -300 es «300 a. C.». */
-const textoDeAnio = (anio) => { const n = Math.round(anio); return n < 0 ? `${-n} a. C.` : `${n}`; };
-
-/** Un rango de años como se lee: «300 a. C. a 200». */
-const textoDeEpoca = ([desde, hasta]) => `${textoDeAnio(desde)} a ${textoDeAnio(hasta)}`;
-
-/** Une una lista como en una frase: «a, b y c». */
-const enumerar = (lista) => (lista.length > 1 ? `${lista.slice(0, -1).join(', ')} y ${lista[lista.length - 1]}` : lista.join(''));
-
-/** Distancia de edición entre dos textos cortos. */
-function distancia(a, b) {
-  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
-  for (let j = 1; j <= b.length; j++) d[0][j] = j;
-  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-  return d[a.length][b.length];
-}
-
-/** « (¿quisiste decir «x»?)» con el valor de `lista` que más se parece a `texto`, o '' si ninguno se parece. */
-function sugerencia(texto, lista) {
-  const [cerca] = lista.map((valor) => ({ valor, d: distancia(String(texto), valor) })).sort((p, q) => p.d - q.d);
-  return cerca && cerca.d <= 2 ? ` (¿quisiste decir «${cerca.valor}»?)` : '';
-}
-
-Object.assign(__e, { enumerar, escapar, sugerencia, textoDeAnio, textoDeEpoca });
-return __e;
-})();
-
 __m['src/dibujo/elementos-svg'] = (() => {
 const __e = {};
 // Piezas del SVG: el contexto de patrones, el prefijo de ids, los atributos y la versión liviana.
@@ -5798,28 +5805,34 @@ const __e = {};
 // Comprobaciones sueltas (un valor de una lista, un número en un rango, un color) con el mismo formato de error.
 
 const { esHex } = __m['src/nucleo/color'];
-const { sugerencia } = __m['src/nucleo/texto'];
+const { sugerencia, mostrar } = __m['src/nucleo/texto'];
 
 const lista = (v) => v.join(', ');
 // El adjetivo concuerda con el campo: «Edad no válida», «Sexo no válido», «pose.manos no válidas», «Colores no válidos».
 const FEMENINOS = new Set(['Edad', 'Altura', 'Corpulencia', 'Clase', 'Región', 'Piel', 'Pose', 'Postura', 'Variación', 'Vista', 'Barba', 'Letra de paleta', 'pose.carga']);
 const PLURALES = { Colores: 'no válidos', 'pose.manos': 'no válidas' };
 const noValido = (campo) => PLURALES[campo] ?? (FEMENINOS.has(campo) ? 'no válida' : 'no válido');
-const falla = (campo, valor, validos) => { throw new Error(`${campo} ${noValido(campo)}: ${JSON.stringify(valor)}. Valores posibles: ${lista(validos)}.`); };
+const falla = (campo, valor, validos) => { throw new Error(`${campo} ${noValido(campo)}: ${mostrar(valor)}. Valores posibles: ${lista(validos)}.`); };
 const enLista = (campo, valor, validos) => { if (!validos.includes(valor)) falla(campo, valor, validos); };
 const numero = (campo, valor, min, max, unidad = '') => {
   if (typeof valor !== 'number' || !Number.isFinite(valor) || valor < min || valor > max) {
-    throw new Error(`${campo} ${noValido(campo)}: ${JSON.stringify(valor)}. Debe ser un número entre ${min} y ${max}${unidad}.`);
+    throw new Error(`${campo} ${noValido(campo)}: ${mostrar(valor)}. Debe ser un número entre ${min} y ${max}${unidad}.`);
   }
 };
 const hexOId = (campo, valor, ids) => { if (!esHex(valor) && !ids.includes(valor)) falla(campo, valor, [...ids, '#rrggbb']); };
 
-/** Un nombre de opción mal escrito (`sexoo`) no se ignora. */
+/** Un nombre de opción mal escrito (`sexoo`) no se ignora, y `null` o un texto en lugar de las opciones tampoco. */
 function validarNombres(opc, opciones) {
+  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
   for (const k of Object.keys(opc)) if (!opciones.includes(k)) throw new Error(`Opción desconocida: «${k}»${sugerencia(k, opciones)}. Opciones: ${lista(opciones)}.`);
 }
 
-Object.assign(__e, { enLista, falla, hexOId, lista, noValido, numero, validarNombres });
+/** Cada prenda de una lista (`persona.prendas` o la opción `prendas`) tiene que ser un objeto. */
+function validarObjetoPrenda(prenda, i) {
+  if (prenda === null || typeof prenda !== 'object') throw new Error(`La prenda ${i + 1} debe ser un objeto { plantilla, params, colores }.`);
+}
+
+Object.assign(__e, { enLista, falla, hexOId, lista, noValido, numero, validarNombres, validarObjetoPrenda });
 return __e;
 })();
 
@@ -5829,13 +5842,14 @@ const __e = {};
 // `edad: 150`) lanza un Error que dice qué valores hay, en vez de caer en silencio en uno por defecto o
 // fallar más adelante con un mensaje que no ayuda. Es la misma forma que ya usan `etnia` y `atuendo`.
 
+const { mostrar } = __m['src/nucleo/texto'];
 const { PIELES, CABELLOS } = __m['datos/catalogo/colores/pieles-cabellos'];
 const { PRENDAS } = __m['datos/catalogo/prendas/index'];
 const { REGIONES } = __m['datos/catalogo/atuendos/index'];
 const { PEINADOS_ID, TOCADOS_ID } = __m['src/figura/cabeza/cabeza'];
 const { BRAZOS_LIBRES, MANOS, CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } = __m['src/figura/cuerpo/cuerpo'];
 const { esHex } = __m['src/nucleo/color'];
-const { enLista, hexOId, noValido, numero, validarNombres } = __m['src/generador/comprobaciones'];
+const { enLista, hexOId, noValido, numero, validarNombres, validarObjetoPrenda } = __m['src/generador/comprobaciones'];
 const { BARBAS_ID } = __m['src/figura/cabeza/barbas'];
 
 
@@ -5845,7 +5859,7 @@ const listaDeVestir = (vestir) => (Array.isArray(vestir) ? vestir : Object.value
 
 /** Un texto o un número: un objeto daría la misma figura para cualquier objeto. */
 function validarSemilla(semilla) {
-  if (semilla !== undefined && typeof semilla !== 'string' && !Number.isFinite(semilla)) throw new Error(`Semilla no válida: ${typeof semilla === 'number' ? semilla : JSON.stringify(semilla)}. Debe ser un número o un texto.`);
+  if (semilla !== undefined && typeof semilla !== 'string' && !Number.isFinite(semilla)) throw new Error(`Semilla no válida: ${mostrar(semilla)}. Debe ser un número o un texto.`);
 }
 
 const DETALLES = ['minimo', 'medio', 'alto'];
@@ -5860,7 +5874,7 @@ const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna']
 const NUMEROS_DE_POSE = ['cabeza', 'inclinacion', 'abre', 'giro', 'hombros', 'columna', 'cinturaCodo', 'dedos'];
 const GRUPOS_DE_POSE = { saludo: ['codo', 'antebrazo', 'mano'], angulos: ['1', '-1'], codos: ['1', '-1'], munecas: ['1', '-1'] };
 const finito = (campo, valor) => {
-  if (valor !== undefined && valor !== null && !Number.isFinite(valor)) throw new Error(`${campo} ${noValido(campo)}: ${typeof valor === 'number' ? valor : JSON.stringify(valor)}. Debe ser un número.`);
+  if (valor !== undefined && valor !== null && !Number.isFinite(valor)) throw new Error(`${campo} ${noValido(campo)}: ${mostrar(valor)}. Debe ser un número.`);
 };
 function validarNumerosDePose(pose) {
   for (const k of NUMEROS_DE_POSE) finito(`pose.${k}`, pose[k]);
@@ -5891,17 +5905,19 @@ function validarCuerpo(opc) {
 
 /** Detalle, vista y contorno: lo que también se le puede pedir a `renderizar`. */
 function validarDibujo({ detalle, vista, contorno, fondo }) {
-  if (fondo !== undefined && fondo !== null && !['', 'ninguno'].includes(fondo) && !esHex(fondo)) throw new Error(`Fondo no válido: ${JSON.stringify(fondo)}. Debe ser #rrggbb o 'ninguno'.`);
+  if (fondo !== undefined && fondo !== null && !['', 'ninguno'].includes(fondo) && !esHex(fondo)) throw new Error(`Fondo no válido: ${mostrar(fondo)}. Debe ser #rrggbb o 'ninguno'.`);
   if (detalle !== undefined) validarDetalle(detalle, 'Detalle');
   if (vista !== undefined) enLista('Vista', vista, ['frente', 'espalda']);
   if (contorno !== undefined) enLista('Contorno', contorno, ['ninguno', 'suave']);
 }
 
+const validarAnio = (anio) => numero('Año', anio, -100000, 3000);
+
 /** Lo que se pide del dibujo, la clase, el año y la región. */
 function validarEscena(opc) {
   validarDibujo(opc);
   if (opc.clase !== undefined) enLista('Clase', opc.clase, ['baja', 'media', 'alta']);
-  if (opc.anio !== undefined) numero('Año', opc.anio, -100000, 3000);
+  if (opc.anio !== undefined) validarAnio(opc.anio);
   if (opc.region !== undefined) enLista('Región', opc.region, Object.keys(REGIONES));
 }
 
@@ -5925,8 +5941,15 @@ function validarColor(opc) {
   if (opc.paleta !== undefined) {
     if (opc.paleta === null || typeof opc.paleta !== 'object') throw new Error('La paleta debe ser un objeto {A, B, C, D} con colores #rrggbb.');
     for (const k of Object.keys(opc.paleta)) enLista('Letra de paleta', k, LETRAS_PALETA);
-    for (const [k, v] of Object.entries(opc.paleta)) if (!esHex(v)) throw new Error(`Color de paleta no válido en ${k}: ${JSON.stringify(v)}. Debe ser #rrggbb.`);
+    for (const [k, v] of Object.entries(opc.paleta)) if (!esHex(v)) throw new Error(`Color de paleta no válido en ${k}: ${mostrar(v)}. Debe ser #rrggbb.`);
   }
+}
+
+/** `prendas`: lista de prendas ya armadas. */
+function validarPrendas({ prendas }) {
+  if (prendas === undefined || prendas === null) return;
+  if (!Array.isArray(prendas)) throw new Error('`prendas` debe ser una lista de prendas ya armadas.');
+  prendas.forEach(validarObjetoPrenda);
 }
 
 /** `vestir`: lista de ids o un objeto { ranura: id }. */
@@ -5942,7 +5965,6 @@ const OPCIONES = ['semilla', 'sexo', 'edad', 'corpulencia', 'altura', 'postura',
 
 /** Comprueba las opciones de `generarPersona` (y de `generarRopaNueva`); no cambia nada, solo lanza si algo no vale. */
 function validarOpciones(opc = {}) {
-  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
   validarNombres(opc, OPCIONES);
   validarSemilla(opc.semilla);
   validarCuerpo(opc);
@@ -5950,9 +5972,10 @@ function validarOpciones(opc = {}) {
   validarAspecto(opc);
   validarColor(opc);
   validarVestir(opc);
+  validarPrendas(opc);
 }
 
-Object.assign(__e, { LETRAS_PALETA, listaDeVestir, validarDetalle, validarDibujo, validarNombres, validarOpciones, validarSemilla });
+Object.assign(__e, { LETRAS_PALETA, listaDeVestir, validarAnio, validarDetalle, validarDibujo, validarNombres, validarOpciones, validarSemilla });
 return __e;
 })();
 
@@ -5964,7 +5987,7 @@ const __e = {};
 // Si agregas una variante a una plantilla, agrégala aquí; una prueba comprueba que todo el catálogo la cumple.
 
 const { PATRONES_ID } = __m['src/nucleo/patrones'];
-const { sugerencia } = __m['src/nucleo/texto'];
+const { sugerencia, mostrar } = __m['src/nucleo/texto'];
 const { propio } = __m['src/nucleo/tablas'];
 
 const LARGOS = ['pecho', 'cintura', 'cadera', 'muslo-alto', 'muslo', 'rodilla', 'bajo-rodilla', 'pantorrilla', 'tobillo', 'suelo'];
@@ -6040,8 +6063,8 @@ function problemasDeParams(plantilla, params = {}, ruta = plantilla) {
     if (!permitidos.includes(k)) { out.push(`${ruta}: la plantilla no lee el parámetro «${k}»${sugerencia(k, permitidos)}.`); continue; }
     if (plantilla === 'mono') { out.push(...problemasDeParams(k === 'torso' ? 'tunica' : 'pantalon', v, `${ruta}.${k}`)); continue; }
     const lista = ENUMS[plantilla]?.[k];
-    if (lista && v !== undefined && v !== false && v !== null && !lista.includes(v)) out.push(`${ruta}: «${k}» = ${JSON.stringify(v)} no es un valor válido${sugerencia(v, lista)}. Valores posibles: ${lista.join(', ')}.`);
-    if (k === 'largo' && v !== undefined && typeof v !== 'number' && !LARGOS.includes(v)) out.push(`${ruta}: «largo» = ${JSON.stringify(v)} no es un largo válido${sugerencia(v, LARGOS)}. Valores posibles: ${LARGOS.join(', ')} o un número.`);
+    if (lista && v !== undefined && v !== false && v !== null && !lista.includes(v)) out.push(`${ruta}: «${k}» = ${mostrar(v)} no es un valor válido${sugerencia(v, lista)}. Valores posibles: ${lista.join(', ')}.`);
+    if (k === 'largo' && v !== undefined && typeof v !== 'number' && !LARGOS.includes(v)) out.push(`${ruta}: «largo» = ${mostrar(v)} no es un largo válido${sugerencia(v, LARGOS)}. Valores posibles: ${LARGOS.join(', ')} o un número.`);
     if (k === 'patron' && v) { const t = v.tipo ?? v; if (!PATRONES_ID.includes(t)) out.push(`${ruta}: el patrón «${t}» no existe. Patrones: ${PATRONES_ID.join(', ')}.`); }
     if (PARAMS_DE_PATRON.includes(k) && v && !PATRONES_ID.includes(v)) out.push(`${ruta}: el patrón «${v}» de «${k}» no existe.`);
   }
@@ -6062,18 +6085,20 @@ __m['src/dibujo/validar-persona'] = (() => {
 const __e = {};
 // Lo que `renderizar` comprueba antes de dibujar: las opciones de dibujo y que cada peinado, barba, tocado y prenda exista.
 
+const { validarObjetoPrenda } = __m['src/generador/comprobaciones'];
+const { mostrar } = __m['src/nucleo/texto'];
 const { BARBAS, PEINADOS, TOCADOS } = __m['src/figura/cabeza/cabeza'];
 const { validarDibujo } = __m['src/generador/validacion'];
 const { validarPrenda } = __m['src/ropa/tipos'];
 const { esHex } = __m['src/nucleo/color'];
 
 function comprobarId(campo, id, tabla) {
-  if (id !== undefined && id !== null && !Object.hasOwn(tabla, id)) throw new Error(`${campo} desconocido: ${JSON.stringify(id)}. Disponibles: ${Object.keys(tabla).join(', ')}.`);
+  if (id !== undefined && id !== null && !Object.hasOwn(tabla, id)) throw new Error(`${campo} desconocido: ${mostrar(id)}. Disponibles: ${Object.keys(tabla).join(', ')}.`);
 }
 
 /** Los colores van dentro del SVG: solo se admite #rrggbb, para que un texto cualquiera no pueda meter código en él. */
 function comprobarColor(campo, valor) {
-  if (valor !== undefined && valor !== null && !esHex(valor)) throw new Error(`${campo} no válido: ${JSON.stringify(valor)}. Debe ser #rrggbb.`);
+  if (valor !== undefined && valor !== null && !esHex(valor)) throw new Error(`${campo} no válido: ${mostrar(valor)}. Debe ser #rrggbb.`);
 }
 
 /** `colores` de una prenda o de un tocado: un objeto con al menos `principal`. */
@@ -6104,7 +6129,7 @@ function validarPersona(persona, opciones) {
   if (persona.tocado) comprobarColores(`Tocado «${persona.tocado.id}»`, persona.tocado.colores);
   if (!Array.isArray(persona.prendas)) throw new Error('La persona no trae «prendas»: debe ser una lista (puede estar vacía).');
   persona.prendas.forEach((prenda, i) => {
-    if (prenda === null || typeof prenda !== 'object') throw new Error(`La prenda ${i + 1} debe ser un objeto { plantilla, params, colores }.`);
+    validarObjetoPrenda(prenda, i);
     validarPrenda(prenda);
     comprobarColores(`Prenda «${prenda.id ?? prenda.plantilla}»`, prenda.colores);
   });
@@ -6279,6 +6304,7 @@ __m['src/generador/etnia-persona'] = (() => {
 const __e = {};
 // Etnia de la persona: normalización de lo pedido, pesos, estatura por época y confianza.
 
+const { mostrar } = __m['src/nucleo/texto'];
 const { ETNIAS, ETNIAS_POR_ID } = __m['datos/catalogo/etnias/index'];
 const { propio } = __m['src/nucleo/tablas'];
 
@@ -6288,12 +6314,13 @@ function normalizarEtnia(spec) {
   let pares;
   if (typeof spec === 'string') pares = spec.split(',').map((x) => [x.trim(), 1]);
   else if (Array.isArray(spec)) pares = spec.map((x) => [x, 1]);
-  else pares = Object.entries(spec);
+  else if (typeof spec === 'object') pares = Object.entries(spec);
+  else throw new Error(`Etnia no válida: ${mostrar(spec)}. Debe ser un id, una lista o un objeto { id: peso }.`);
   const lista = pares.filter(([id]) => id).map(([id, peso]) => {
     const e = propio(ETNIAS_POR_ID, id);
     if (!e) throw new Error(`Etnia desconocida: ${id}. Disponibles: ${ETNIAS.map((x) => x.id).join(', ')}`);
     const w = Number(peso);
-    if (!Number.isFinite(w) || w < 0) throw new Error(`Peso no válido para la etnia ${id}: ${JSON.stringify(peso)}. Debe ser un número mayor o igual que 0.`);
+    if (!Number.isFinite(w) || w < 0) throw new Error(`Peso no válido para la etnia ${id}: ${mostrar(peso)}. Debe ser un número mayor o igual que 0.`);
     return { e, peso: w };
   }).filter((x) => x.peso > 0); // peso 0: esa etnia no cuenta
   if (!lista.length) {
@@ -6508,7 +6535,7 @@ const { crearAzar } = __m['src/nucleo/azar'];
 const { limitar } = __m['src/nucleo/numeros'];
 const { TINTES, TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
 const { disponible } = __m['src/generador/consulta-catalogo'];
-const { textoDeAnio } = __m['src/nucleo/texto'];
+const { textoDeAnio, mostrar } = __m['src/nucleo/texto'];
 const { propio } = __m['src/nucleo/tablas'];
 const { validarNombres, validarOpciones } = __m['src/generador/validacion'];
 
@@ -6547,7 +6574,7 @@ function generarPaleta(opc = {}) {
   validarNombres(opc, ['esquema', 'semilla', 'base']);
   const { esquema = 'analogo', semilla = 1, base } = opc;
   validarOpciones({ esquema, semilla });
-  if (base !== undefined && !esHex(base)) throw new Error(`Color base no válido: ${JSON.stringify(base)}. Debe ser #rrggbb.`);
+  if (base !== undefined && !esHex(base)) throw new Error(`Color base no válido: ${mostrar(base)}. Debe ser #rrggbb.`);
   const azar = crearAzar(`paleta:${semilla}`);
   const h0 = base ? hexAHsl(base)[0] : azar.entre(0, 360);
   const s0 = azar.entre(0.35, 0.7), l0 = azar.entre(0.28, 0.5);
@@ -7026,7 +7053,7 @@ const { quienEs } = __m['src/generador/rasgos-persona'];
 const { validarOpciones } = __m['src/generador/validacion'];
 
 /** Con `ropaNueva` o `estilo` se viste ropa inventada. */
-const pideRopaNueva = (opc) => !!(opc.ropaNueva || opc.estilo);
+const pideRopaNueva = (opc) => !!(opc?.ropaNueva || opc?.estilo);
 
 /** La persona que piden las opciones, con ropa inventada o del catálogo. */
 const personaSegun = (opc) => (pideRopaNueva(opc) ? generarPersonaConRopaNueva(opc) : generarPersona(opc));
@@ -7186,8 +7213,9 @@ const __e = {};
 // y los rasgos de su pueblo y de su época. Los nacimientos son coherentes entre generaciones (el padre unos 30 años mayor
 // que el hijo y la madre unos 26, con variación) y cada ancestro se retrata a los 35 años, en su propio año.
 
+const { mostrar } = __m['src/nucleo/texto'];
 const { personaSegun } = __m['src/generador/persona-vestida'];
-const { validarDetalle, validarSemilla } = __m['src/generador/validacion'];
+const { validarAnio, validarDetalle, validarSemilla } = __m['src/generador/validacion'];
 const { GENERACIONES_MAX, GENERACIONES_MIN, nombreDeRuta, validarLinaje } = __m['src/familia/linaje'];
 const { dibujarArbol } = __m['src/familia/arbol'];
 const { crearAzar } = __m['src/nucleo/azar'];
@@ -7206,13 +7234,14 @@ const NACE_PADRE = 30, NACE_MADRE = 26; // años de diferencia con el hijo, en p
  * Devuelve { svg, personas: [{ ruta, rol, generacion, sexo, edad, anio, nacimiento, etnia, nombre, persona }], titulo }.
  */
 function generarFamilia(opc = {}) {
+  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
   const { semilla = 1, generaciones = 3, anio = 1950, edad = 30, sexo, etnia, linaje, saludo, detalle = 'medio', compacto, ...resto } = opc;
   validarDetalle(detalle);
   validarSemilla(semilla);
   if (!Number.isInteger(generaciones) || generaciones < GENERACIONES_MIN || generaciones > GENERACIONES_MAX) {
-    throw new Error(`generaciones no válidas: ${JSON.stringify(generaciones)}. Debe ser un entero de ${GENERACIONES_MIN} a ${GENERACIONES_MAX}.`);
+    throw new Error(`generaciones no válidas: ${mostrar(generaciones)}. Debe ser un entero de ${GENERACIONES_MIN} a ${GENERACIONES_MAX}.`);
   }
-  if (typeof anio !== 'number' || !Number.isFinite(anio)) throw new Error(`anio no válido: ${JSON.stringify(anio)}.`);
+  validarAnio(anio);
   validarLinaje(linaje, '', 0, generaciones);
   const azar = crearAzar(`familia:${semilla}`);
   const personas = [];
@@ -7367,7 +7396,7 @@ const __e = {};
 
 const { personaSegun, pideRopaNueva } = __m['src/generador/persona-vestida'];
 const { validarDetalle, validarNombres, validarSemilla } = __m['src/generador/validacion'];
-const { sugerencia } = __m['src/nucleo/texto'];
+const { sugerencia, mostrar } = __m['src/nucleo/texto'];
 const { AGRUPAR_ID, agruparFiguras, colocarGrupos } = __m['src/hoja/grupos'];
 const { dibujarHoja } = __m['src/hoja/rejilla'];
 
@@ -7389,22 +7418,22 @@ const columnasDe = (n) => Math.min(n, Math.ceil(Math.sqrt(n * 1.5)));
  * Devuelve { svg, personas: [{ indice, persona }], grupos: [{ titulo, indices }] (vacío sin `agrupar`), titulo, columnas, filas }.
  */
 function generarHoja(opc = {}) {
-  const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, agrupar, detalle = 'minimo', compacto } = opc;
   validarNombres(opc, OPCIONES_HOJA);
+  const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, agrupar, detalle = 'minimo', compacto } = opc;
   validarDetalle(detalle);
   validarSemilla(semilla);
   if (typeof comun !== 'object' || comun === null || Array.isArray(comun)) throw new Error('comun debe ser un objeto con opciones de generarPersona.');
-  if (titulo !== undefined && typeof titulo !== 'string') throw new Error(`titulo debe ser un texto, no ${JSON.stringify(titulo)}.`);
-  if (typeof etiquetas !== 'boolean') throw new Error(`etiquetas debe ser true o false, no ${JSON.stringify(etiquetas)}.`);
-  if (agrupar !== undefined && !AGRUPAR_ID.includes(agrupar)) throw new Error(`agrupar no válido: ${JSON.stringify(agrupar)}${sugerencia(agrupar, AGRUPAR_ID)}. Valores posibles: ${AGRUPAR_ID.join(', ')}.`);
+  if (titulo !== undefined && typeof titulo !== 'string') throw new Error(`titulo debe ser un texto, no ${mostrar(titulo)}.`);
+  if (typeof etiquetas !== 'boolean') throw new Error(`etiquetas debe ser true o false, no ${mostrar(etiquetas)}.`);
+  if (agrupar !== undefined && !AGRUPAR_ID.includes(agrupar)) throw new Error(`agrupar no válido: ${mostrar(agrupar)}${sugerencia(agrupar, AGRUPAR_ID)}. Valores posibles: ${AGRUPAR_ID.join(', ')}.`);
   const lista = Array.isArray(personas) ? personas : null;
   const cantidad = lista ? lista.length : personas;
   if (!Number.isInteger(cantidad) || cantidad < PERSONAS_MIN || cantidad > PERSONAS_MAX) {
-    throw new Error(`personas no válidas: ${lista ? `una lista de ${cantidad}` : JSON.stringify(personas)}. Debe ser un entero o una lista de ${PERSONAS_MIN} a ${PERSONAS_MAX}.`);
+    throw new Error(`personas no válidas: ${lista ? `una lista de ${cantidad}` : mostrar(personas)}. Debe ser un entero o una lista de ${PERSONAS_MIN} a ${PERSONAS_MAX}.`);
   }
   if (lista) lista.forEach((o, i) => { if (typeof o !== 'object' || o === null || Array.isArray(o)) throw new Error(`personas[${i}] debe ser un objeto con opciones de generarPersona.`); });
   const cols = columnas ?? columnasDe(cantidad);
-  if (!Number.isInteger(cols) || cols < COLUMNAS_MIN || cols > COLUMNAS_MAX) throw new Error(`columnas no válidas: ${JSON.stringify(columnas)}. Debe ser un entero de ${COLUMNAS_MIN} a ${COLUMNAS_MAX}.`);
+  if (!Number.isInteger(cols) || cols < COLUMNAS_MIN || cols > COLUMNAS_MAX) throw new Error(`columnas no válidas: ${mostrar(columnas)}. Debe ser un entero de ${COLUMNAS_MIN} a ${COLUMNAS_MAX}.`);
 
   const figuras = Array.from({ length: cantidad }, (_, i) => {
     const opciones = { semilla: `${semilla}:${i + 1}`, ...comun, ...(lista ? lista[i] : {}) };

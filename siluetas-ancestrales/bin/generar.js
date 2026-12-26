@@ -5,8 +5,8 @@
 //   node bin/generar.js --nueva --estilo festivo --semilla 12 > nueva.svg
 //   node bin/generar.js --listar atuendos|regiones|prendas|tintes
 
-import { readFileSync, writeFileSync } from 'node:fs';
 import { generarFamilia, generarHoja, renderizar, generarPersona, generarPersonaConRopaNueva } from '../src/index.js';
+import { escribirTexto, leerTexto } from './archivos.js';
 import { ejecutar, leerArgumentos } from './argumentos.js';
 import { lineasDeAvisos, listar, mostrarColores } from './listados.js';
 
@@ -46,8 +46,8 @@ const SOLO_CON = { agrupar: ['hoja'], cantidad: ['hoja'], columnas: ['hoja'], ge
 
 /** `--linaje`: el objeto de un archivo JSON. */
 function leerLinaje(ruta) {
-  let texto, linaje;
-  try { texto = readFileSync(ruta, 'utf8'); } catch (e) { throw new Error(`No se pudo leer ${ruta}.`, { cause: e }); }
+  const texto = leerTexto(ruta);
+  let linaje;
   try { linaje = JSON.parse(texto); } catch (e) { throw new Error(`${ruta} no es JSON válido: ${e.message}`, { cause: e }); }
   if (linaje === null || typeof linaje !== 'object' || Array.isArray(linaje)) throw new Error(`${ruta} debe ser un objeto: { etnia, padre: {...}, madre: {...} }.`);
   return linaje;
@@ -96,7 +96,7 @@ ejecutar(() => {
   /** Escribe el SVG en el archivo de `-o`, o lo imprime si no se dio. */
   const escribir = (svg, extra = '') => {
     if (!val('o')) { console.log(svg); return; }
-    writeFileSync(val('o'), `${svg}\n`);
+    escribirTexto(val('o'), `${svg}\n`);
     console.error(`Escrito ${val('o')} (${Buffer.byteLength(svg)} bytes${extra})`);
   };
   const opc = opcionesDePersona(argumentos);
