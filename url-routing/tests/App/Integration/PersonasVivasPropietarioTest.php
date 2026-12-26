@@ -18,7 +18,7 @@ final class PersonasVivasPropietarioTest extends PruebaDePersonasOcultas
         foreach (['genealogy' => 'DB_DSN_GENEALOGY', 'pos' => 'DB_DSN_POS'] as $sitio => $variable) {
             $archivo = self::$dir . "/vacia-{$sitio}.sqlite";
             @unlink($archivo);
-            Migrator::forSite(new Database("sqlite:{$archivo}"), $sitio)->migrate();
+            Migrator::delSitio(new Database("sqlite:{$archivo}"), $sitio)->migrar();
             $vacias[$variable] = "sqlite:{$archivo}";
         }
 

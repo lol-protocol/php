@@ -28,7 +28,7 @@ trait Transacciones
      * @param callable(self): T $work
      * @return T
      */
-    public function transaction(callable $work): mixed
+    public function transaccion(callable $work): mixed
     {
         return $this->transaccion->correr($this->pdo(), $this, $work);
     }
@@ -44,7 +44,7 @@ trait Transacciones
     {
         [$sql, $params] = Sentencias::siguienteNumero($tabla, $columna, $donde);
 
-        return (int)$this->fetchValue($sql, $params);
+        return (int)$this->valor($sql, $params);
     }
 
     /** Whether the database refused a write because the row already exists (see Reintento). */
@@ -63,6 +63,6 @@ trait Transacciones
      */
     public function transaccionConReintento(callable $work, int $intentos = self::INTENTOS_DE_NUMERO): mixed
     {
-        return Reintento::conReintento(fn() => $this->transaction($work), $intentos);
+        return Reintento::conReintento(fn() => $this->transaccion($work), $intentos);
     }
 }

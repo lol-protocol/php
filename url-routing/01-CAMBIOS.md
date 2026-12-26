@@ -407,3 +407,10 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 - ♻️ `Config`: `getInt` → `entero` y `getBool` → `booleano`.
 - ➖ Se quedan `Config::get()` y `Container::get()` (61 y varios llamadores, y el nombre es el de cualquier contenedor), `getInstance()` (la convención del singleton), `ConPeticion::getString()` (es de `Controllers/`, otra carpeta) y los de `Logger` (`info`, `warning`, `error`).
 - 🧪 Mismas pruebas antes y después; PHPStan sin errores. 24 archivos, 54 cambios.
+
+## 🏷️ Nombres en español en `Support/Datos/` (ronda 23)
+
+- ♻️ `Database`: `execute` → `ejecutar`, `fetchAll` → `filas`, `fetchOne` → `fila`, `fetchValue` → `valor`, `transaction` → `transaccion`, `insert` → `insertar`, `update` → `actualizar`, `delete` → `borrar`, `forSite` → `delSitio` (también en `Migrator`). Lo mismo en `Sentencias` (`insertar`, `actualizar`, `borrar`).
+- ♻️ `Migrator`: `migrate` → `migrar`, `pending` → `pendientes`, `seed` → `sembrar`; `Scripts::statements` → `sentencias`.
+- ➖ Las llamadas al `PDOStatement` de PHP (`execute`, `fetchAll`) no cambian: son de PDO, no del proyecto. Tampoco los nombres de archivo (`bin/migrate.php`).
+- 🧪 Mismas pruebas antes y después; PHPStan sin errores. 196 archivos, 715 cambios (código, pruebas, scripts de despliegue y documentos).

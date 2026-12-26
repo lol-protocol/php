@@ -26,7 +26,7 @@ final class ColeccionVisibilidadTest extends TestCase
 
     private function publicas(): int
     {
-        return (int)$this->db()->fetchValue('SELECT COUNT(*) FROM colecciones WHERE publica');
+        return (int)$this->db()->valor('SELECT COUNT(*) FROM colecciones WHERE publica');
     }
 
     public function testTheOwnerMakesATreePrivateAndPublishesItAgain(): void
@@ -47,7 +47,7 @@ final class ColeccionVisibilidadTest extends TestCase
         $this->assertSame(303, $enviar('si'));
         $this->assertSame(200, $this->pedir(self::PUBLICA)[0]);
         $this->assertStringContainsString('José García Álvarez', $this->pedir(self::JOSE)[1]);
-        $this->assertNull($this->db()->fetchValue('SELECT actualizado_en FROM colecciones WHERE id = 1048293'), 'who sees it is not a change of content');
+        $this->assertNull($this->db()->valor('SELECT actualizado_en FROM colecciones WHERE id = 1048293'), 'who sees it is not a change of content');
         $this->assertStringNotContainsString('Familia', $this->registro(), 'the log never names the tree');
     }
 

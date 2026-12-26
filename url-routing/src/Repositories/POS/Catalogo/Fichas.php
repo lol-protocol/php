@@ -16,7 +16,7 @@ trait Fichas
      */
     public function atributo(int $id): ?array
     {
-        return $this->db->fetchOne('SELECT id, tipo, nombre, valor FROM atributos WHERE id = ?', [$id]);
+        return $this->db->fila('SELECT id, tipo, nombre, valor FROM atributos WHERE id = ?', [$id]);
     }
 
     /**
@@ -24,7 +24,7 @@ trait Fichas
      */
     public function etiqueta(int $id): ?array
     {
-        return $this->db->fetchOne('SELECT id, nombre FROM etiquetas WHERE id = ?', [$id]);
+        return $this->db->fila('SELECT id, nombre FROM etiquetas WHERE id = ?', [$id]);
     }
 
     /**
@@ -32,7 +32,7 @@ trait Fichas
      */
     public function coleccion(int $id): ?array
     {
-        return $this->db->fetchOne(
+        return $this->db->fila(
             'SELECT id, nombre, descripcion, inicio, fin FROM colecciones WHERE id = ?',
             [$id]
         );
@@ -43,7 +43,7 @@ trait Fichas
      */
     public function grupo(int $id): ?array
     {
-        return $this->db->fetchOne(
+        return $this->db->fila(
             'SELECT g.id, g.nombre, g.padre_id, pg.nombre AS padre_nombre
                FROM grupos g LEFT JOIN grupos pg ON pg.id = g.padre_id
               WHERE g.id = ?',
@@ -54,6 +54,6 @@ trait Fichas
     /** @return list<array> */
     public function subgrupos(int $id): array
     {
-        return $this->db->fetchAll('SELECT id, nombre FROM grupos WHERE padre_id = ? ORDER BY nombre', [$id]);
+        return $this->db->filas('SELECT id, nombre FROM grupos WHERE padre_id = ? ORDER BY nombre', [$id]);
     }
 }

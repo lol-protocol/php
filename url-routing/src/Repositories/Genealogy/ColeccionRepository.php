@@ -18,7 +18,7 @@ final class ColeccionRepository extends Repository
      */
     public function find(int $id): ?array
     {
-        $row = $this->db->fetchOne(
+        $row = $this->db->fila(
             "SELECT c.id, c.nombre, {$this->privacidad->sqlTexto('c', 'descripcion')} AS descripcion, c.usuario_id, c.publica, u.nombre AS autor,
                     (SELECT COUNT(*) FROM coleccion_personas cp WHERE cp.coleccion_id = c.id) AS total_personas
                FROM colecciones c JOIN usuarios u ON u.id = c.usuario_id
@@ -35,7 +35,7 @@ final class ColeccionRepository extends Repository
      */
     public function fijarPublica(int $id, bool $publica): void
     {
-        $this->db->execute('UPDATE colecciones SET publica = ' . ($publica ? 'TRUE' : 'FALSE') . ' WHERE id = ?', [$id]);
+        $this->db->ejecutar('UPDATE colecciones SET publica = ' . ($publica ? 'TRUE' : 'FALSE') . ' WHERE id = ?', [$id]);
     }
 
     /**

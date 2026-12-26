@@ -37,17 +37,17 @@ trait Solicitud
         }
         $cuando = Tiempo::marca($ahora);
 
-        $this->db->transaction(function () use ($id, $persona, $solicitante, $motivo, $actor, $cuando, $contacto, $pideBloqueo): void {
-            $this->db->execute(
+        $this->db->transaccion(function () use ($id, $persona, $solicitante, $motivo, $actor, $cuando, $contacto, $pideBloqueo): void {
+            $this->db->ejecutar(
                 "INSERT INTO exclusion (id, persona_id, solicitante, motivo, estado, creada_en, cambiada_en) VALUES (?, ?, ?, ?, 'pendiente', ?, ?)",
                 [$id, $persona, $solicitante, $motivo, $cuando, $cuando]
             );
             $this->evento($id, 'solicitada', $actor, $cuando);
             if ($contacto !== null) {
-                $this->db->execute('INSERT INTO exclusion_contacto (exclusion_id, correo) VALUES (?, ?)', [$id, $contacto]);
+                $this->db->ejecutar('INSERT INTO exclusion_contacto (exclusion_id, correo) VALUES (?, ?)', [$id, $contacto]);
             }
             if ($pideBloqueo) {
-                $this->db->execute('INSERT INTO exclusion_bloqueo (exclusion_id, pedido_en) VALUES (?, ?)', [$id, $cuando]);
+                $this->db->ejecutar('INSERT INTO exclusion_bloqueo (exclusion_id, pedido_en) VALUES (?, ?)', [$id, $cuando]);
             }
         });
     }

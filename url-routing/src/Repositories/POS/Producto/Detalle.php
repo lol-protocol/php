@@ -14,7 +14,7 @@ trait Detalle
     /** @return list<array> the product's attributes, grouped by type in order */
     public function atributos(int $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             'SELECT a.id, a.tipo, a.nombre, a.valor
                FROM producto_atributos pa JOIN atributos a ON a.id = pa.atributo_id
               WHERE pa.producto_id = ?
@@ -26,7 +26,7 @@ trait Detalle
     /** @return list<array> */
     public function etiquetas(int $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             'SELECT e.id, e.nombre
                FROM producto_etiquetas pe JOIN etiquetas e ON e.id = pe.etiqueta_id
               WHERE pe.producto_id = ?

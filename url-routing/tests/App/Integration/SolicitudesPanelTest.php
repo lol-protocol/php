@@ -51,7 +51,7 @@ final class SolicitudesPanelTest extends PruebaDelPanelDeSolicitudes
     public function testClosingRecordsTheNoteLeavesNothingElseChangedAndNamesNobodyInTheLog(): void
     {
         $n = $this->repo()->crear(6128473105, 'acceso', 'Mi dirección es Calle Falsa 123', 'privado@example.com');
-        $personas = (int)($this->db())->fetchValue('SELECT COUNT(*) FROM personas');
+        $personas = (int)($this->db())->valor('SELECT COUNT(*) FROM personas');
         [$sid, $token] = $this->formulario(self::PANEL, self::TOKEN);
 
         $this->assertSame(403, $this->pedir(self::PANEL, 'POST', ['csrf_token' => 'x', 'solicitud' => (string)$n, 'decision' => 'atender'], $sid, self::TOKEN)[0], 'wrong token');
@@ -66,7 +66,7 @@ final class SolicitudesPanelTest extends PruebaDelPanelDeSolicitudes
         $fila = $this->repo()->ver($n);
         $this->assertSame(['rechazada', 'No se pudo comprobar quién pide'], [$fila['estado'], $fila['nota']]);
         $this->assertNotNull($fila['cerrada_en']);
-        $this->assertSame($personas, (int)($this->db())->fetchValue('SELECT COUNT(*) FROM personas'), 'closing erased nobody');
+        $this->assertSame($personas, (int)($this->db())->valor('SELECT COUNT(*) FROM personas'), 'closing erased nobody');
         $log = $this->registro();
         $this->assertStringContainsString('solicitud de datos cerrada', $log);
         $this->assertStringNotContainsString('privado@example.com', $log);

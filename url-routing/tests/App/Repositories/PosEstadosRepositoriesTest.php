@@ -21,7 +21,7 @@ final class PosEstadosRepositoriesTest extends PruebaDePosRepositories
         [$db, $repo, $orden] = $this->conUnaOrden($driver);
 
         $this->assertFalse($repo->cambiarEstado(999999, 'pagada'));
-        $this->assertSame(0, (int)$db->fetchValue('SELECT COUNT(*) FROM orden_eventos WHERE orden_id = 999999'));
+        $this->assertSame(0, (int)$db->valor('SELECT COUNT(*) FROM orden_eventos WHERE orden_id = 999999'));
 
         try {
             $repo->cambiarEstado($orden['id'], 'volando');
@@ -35,7 +35,7 @@ final class PosEstadosRepositoriesTest extends PruebaDePosRepositories
     public function testCrearChangesNothingWhenALineIsOutOfStock(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'pos', seed: true);
-        $ordenes = (int)$db->fetchValue('SELECT COUNT(*) FROM ordenes');
+        $ordenes = (int)$db->valor('SELECT COUNT(*) FROM ordenes');
 
         try {
             // The first line could be sold; the second can't, so neither is.
@@ -45,8 +45,8 @@ final class PosEstadosRepositoriesTest extends PruebaDePosRepositories
             $this->assertStringContainsString('Azul marino / L', $e->nombre);
         }
 
-        $this->assertSame(30, (int)$db->fetchValue("SELECT stock FROM variantes WHERE sku = 'CAM-AZ-M'"), 'rolled back');
-        $this->assertSame($ordenes, (int)$db->fetchValue('SELECT COUNT(*) FROM ordenes'));
+        $this->assertSame(30, (int)$db->valor("SELECT stock FROM variantes WHERE sku = 'CAM-AZ-M'"), 'rolled back');
+        $this->assertSame($ordenes, (int)$db->valor('SELECT COUNT(*) FROM ordenes'));
     }
 
     #[DataProvider('drivers')]

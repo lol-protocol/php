@@ -20,7 +20,7 @@ abstract class PruebaDeCopiasCli extends TestCase
         $this->crearCarpeta('copias_cli_');
         foreach (['g', 'p'] as $sitio) {
             $db = new Database('sqlite:' . $this->dir . "/origen/{$sitio}.sqlite");
-            $db->execute('CREATE TABLE t (id INTEGER PRIMARY KEY)');
+            $db->ejecutar('CREATE TABLE t (id INTEGER PRIMARY KEY)');
         }
     }
 

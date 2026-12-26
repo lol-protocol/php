@@ -27,7 +27,7 @@ final class BusquedaDePersonasPaginasTest extends PruebaDeBusquedaDePersonas
         foreach ([Privacidad::publica(self::hoy()), Privacidad::propietario()] as $privacidad) {
             $repo = new PersonaRepository($db, $privacidad);
             foreach (self::paginas() as $nombre => [$texto, $limite, $desplazamiento]) {
-                $antes = $db->fetchAll(
+                $antes = $db->filas(
                     'SELECT p.id, p.nombres, p.apellidos, p.sexo, p.oculta, '
                         . $privacidad->siVisible($privacidad->sqlEventoDe('p', 'nacimiento', 'fecha')) . ' AS nacimiento, '
                         . $privacidad->siVisible($privacidad->sqlEventoDe('p', 'defuncion', 'fecha')) . " AS defuncion

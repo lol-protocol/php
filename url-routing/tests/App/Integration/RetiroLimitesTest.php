@@ -16,9 +16,9 @@ final class RetiroLimitesTest extends PruebaDeRetiro
 
         $this->assertSame(303, $enviar());
         $this->assertSame(303, $enviar());
-        $antes = (int)$this->db()->fetchValue('SELECT COUNT(*) FROM pedidos_retiro');
+        $antes = (int)$this->db()->valor('SELECT COUNT(*) FROM pedidos_retiro');
         $this->assertSame(429, $enviar(), 'the third in the hour');
-        $this->assertSame($antes, (int)$this->db()->fetchValue('SELECT COUNT(*) FROM pedidos_retiro'), 'the refused one was not stored');
+        $this->assertSame($antes, (int)$this->db()->valor('SELECT COUNT(*) FROM pedidos_retiro'), 'the refused one was not stored');
         $this->assertSame(303, $this->pedir(self::PEDIR, 'POST', $this->pedidoValido($token), $sid,
             env: ['TEST_REMOTE_ADDR' => '198.51.100.8-' . bin2hex(random_bytes(4)), 'RETIRO_MAX_POR_HORA' => '2'])[0], 'another visitor is not affected');
     }
@@ -28,10 +28,10 @@ final class RetiroLimitesTest extends PruebaDeRetiro
     {
         $entorno = ['TEST_REMOTE_ADDR' => '198.51.100.9-' . bin2hex(random_bytes(4)), 'RETIRO_MAX_POR_HORA' => '0'];
         [$sid, $token] = $this->formulario(self::PEDIR);
-        $antes = (int)$this->db()->fetchValue('SELECT COUNT(*) FROM pedidos_retiro');
+        $antes = (int)$this->db()->valor('SELECT COUNT(*) FROM pedidos_retiro');
 
         $this->assertSame(429, $this->pedir(self::PEDIR, 'POST', $this->pedidoValido($token), $sid, env: $entorno)[0]);
-        $this->assertSame($antes, (int)$this->db()->fetchValue('SELECT COUNT(*) FROM pedidos_retiro'));
+        $this->assertSame($antes, (int)$this->db()->valor('SELECT COUNT(*) FROM pedidos_retiro'));
     }
 
     public function testAPageStopsTakingPedidosWhenManyAreWaiting(): void
@@ -60,8 +60,8 @@ final class RetiroLimitesTest extends PruebaDeRetiro
         $this->assertStringContainsString('aria-hidden="true"', $form);
 
         [$sid, $token] = $this->formulario(self::PEDIR);
-        $antes = (int)$this->db()->fetchValue('SELECT COUNT(*) FROM pedidos_retiro');
+        $antes = (int)$this->db()->valor('SELECT COUNT(*) FROM pedidos_retiro');
         $this->assertSame(303, $this->pedir(self::PEDIR, 'POST', ['sitio_web' => 'http://spam.example'] + $this->pedidoValido($token), $sid)[0], 'the same answer a person gets');
-        $this->assertSame($antes, (int)$this->db()->fetchValue('SELECT COUNT(*) FROM pedidos_retiro'), 'nothing stored');
+        $this->assertSame($antes, (int)$this->db()->valor('SELECT COUNT(*) FROM pedidos_retiro'), 'nothing stored');
     }
 }

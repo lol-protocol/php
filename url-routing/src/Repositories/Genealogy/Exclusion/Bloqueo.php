@@ -28,8 +28,8 @@ trait Bloqueo
         $actor = self::limpio($actor, 'actor', self::ACTOR_MAX);
         $cuando = Tiempo::marca($ahora);
 
-        return $this->db->transaction(fn(): bool => ($this->find($id)['estado'] ?? null) === 'pendiente'
-            && $this->db->execute(
+        return $this->db->transaccion(fn(): bool => ($this->find($id)['estado'] ?? null) === 'pendiente'
+            && $this->db->ejecutar(
                 'INSERT INTO exclusion_bloqueo (exclusion_id, pedido_en, aplicado_en, prueba, actor) VALUES (?, ?, ?, ?, ?)
                  ON CONFLICT (exclusion_id) DO UPDATE SET aplicado_en = excluded.aplicado_en, prueba = excluded.prueba, actor = excluded.actor
                   WHERE exclusion_bloqueo.aplicado_en IS NULL',
@@ -44,6 +44,6 @@ trait Bloqueo
      */
     public function bloqueoDe(string $id): ?array
     {
-        return $this->db->fetchOne('SELECT pedido_en, aplicado_en, actor FROM exclusion_bloqueo WHERE exclusion_id = ?', [$id]);
+        return $this->db->fila('SELECT pedido_en, aplicado_en, actor FROM exclusion_bloqueo WHERE exclusion_id = ?', [$id]);
     }
 }

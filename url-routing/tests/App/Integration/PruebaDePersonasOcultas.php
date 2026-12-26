@@ -29,11 +29,11 @@ abstract class PruebaDePersonasOcultas extends PruebaDeSitio
     {
         $db = new Database('sqlite:' . self::$dir . '/genealogy.sqlite');
 
-        return $db->fetchOne('SELECT viva FROM personas WHERE id = 6128473108')['viva'];
+        return $db->fila('SELECT viva FROM personas WHERE id = 6128473108')['viva'];
     }
 
     protected function restaurarMarcaDeCarlos(): void
     {
-        (new Database('sqlite:' . self::$dir . '/genealogy.sqlite'))->execute('UPDATE personas SET viva = NULL WHERE id = 6128473108');
+        (new Database('sqlite:' . self::$dir . '/genealogy.sqlite'))->ejecutar('UPDATE personas SET viva = NULL WHERE id = 6128473108');
     }
 }

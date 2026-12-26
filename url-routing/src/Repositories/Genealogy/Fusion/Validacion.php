@@ -18,7 +18,7 @@ trait Validacion
             throw new \DomainException('Una persona no se puede fusionar consigo misma.');
         }
 
-        $filas = $this->db->fetchAll('SELECT id, padre_id, madre_id FROM personas WHERE id IN (?, ?)', [$duplicado, $vigente]);
+        $filas = $this->db->filas('SELECT id, padre_id, madre_id FROM personas WHERE id IN (?, ?)', [$duplicado, $vigente]);
         if (count($filas) !== 2) {
             throw new \DomainException('Las dos personas tienen que existir.');
         }
@@ -67,13 +67,13 @@ trait Validacion
         $columnas = implode(', ', array_merge($clave, $otras));
         $mismaClave = implode(' AND ', array_map(static fn(string $c): string => "e.{$c} = d.{$c}", $clave));
 
-        $this->db->execute(
+        $this->db->ejecutar(
             "INSERT INTO {$tabla} (persona_id, {$columnas})
              SELECT CAST(? AS BIGINT), {$columnas} FROM {$tabla} d
               WHERE d.persona_id = ?
                 AND NOT EXISTS (SELECT 1 FROM {$tabla} e WHERE e.persona_id = ? AND {$mismaClave})",
             [$vigente, $duplicado, $vigente]
         );
-        $this->db->execute("DELETE FROM {$tabla} WHERE persona_id = ?", [$duplicado]);
+        $this->db->ejecutar("DELETE FROM {$tabla} WHERE persona_id = ?", [$duplicado]);
     }
 }

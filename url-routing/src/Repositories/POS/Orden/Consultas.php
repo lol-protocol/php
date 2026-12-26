@@ -16,7 +16,7 @@ trait Consultas
      */
     public function find(int $id): ?array
     {
-        return $this->db->fetchOne('SELECT ' . self::COLUMNAS . ' FROM ordenes WHERE id = ?', [$id]);
+        return $this->db->fila('SELECT ' . self::COLUMNAS . ' FROM ordenes WHERE id = ?', [$id]);
     }
 
     /**
@@ -26,13 +26,13 @@ trait Consultas
      */
     public function porCodigo(int $codigo): ?array
     {
-        return $this->db->fetchOne('SELECT ' . self::COLUMNAS . ' FROM ordenes WHERE codigo = ?', [$codigo]);
+        return $this->db->fila('SELECT ' . self::COLUMNAS . ' FROM ordenes WHERE codigo = ?', [$codigo]);
     }
 
     /** @return list<array> with each line's subtotal */
     public function items(int $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             'SELECT sku, producto_id, nombre, cantidad, precio_unitario_centavos,
                     cantidad * precio_unitario_centavos AS subtotal_centavos
                FROM orden_items WHERE orden_id = ? ORDER BY sku',
@@ -43,7 +43,7 @@ trait Consultas
     /** @return list<array> shipment history, oldest first */
     public function eventos(int $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             'SELECT ocurrido_en, estado, detalle FROM orden_eventos WHERE orden_id = ? ORDER BY orden',
             [$id]
         );
@@ -52,7 +52,7 @@ trait Consultas
     /** @return list<array> newest first */
     public function deUsuario(int $usuarioId): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             'SELECT id, codigo, estado, total_centavos, moneda, creada_en
                FROM ordenes WHERE usuario_id = ? ORDER BY creada_en DESC, id DESC',
             [$usuarioId]

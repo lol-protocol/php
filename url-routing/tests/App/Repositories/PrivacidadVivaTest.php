@@ -45,7 +45,7 @@ class PrivacidadVivaTest extends PruebaDePrivacidad
         foreach ([6128479020 => '1950-01-01', 6128479021 => '1900-01-01', 6128479022 => '1900-01-01'] as $id => $nace) {
             $this->nacida($db, $id, $nace);
         }
-        $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (412999020, 'defuncion', NULL), (412999021, 'defuncion', NULL)");
+        $db->ejecutar("INSERT INTO sucesos (id, tipo, fecha) VALUES (412999020, 'defuncion', NULL), (412999021, 'defuncion', NULL)");
         $this->participa($db, 412999020, 6128479020, 'principal');
         $this->participa($db, 412999021, 6128479021, 'principal');
         $this->suceso($db, 412999022, 'defuncion', '1960-01-01', [6128479022]);
@@ -62,7 +62,7 @@ class PrivacidadVivaTest extends PruebaDePrivacidad
     public function testAPersonaWithNoDatesIsHiddenButNotSaidToBeAlive(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479004, 'Sin', 'Fechas')");
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479004, 'Sin', 'Fechas')");
         Siembra::enArbolPublico($db);
 
         $this->assertSame(Privacidad::NOMBRE_PRIVADO, (new PersonaRepository($db, self::publica()))->find(6128479004)['nombres']);
@@ -74,9 +74,9 @@ class PrivacidadVivaTest extends PruebaDePrivacidad
     public function testTheVivaFlagOverridesWhatDatesSay(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute('UPDATE personas SET viva = TRUE WHERE id = ?', [self::JOSE]);
-        $db->execute('UPDATE personas SET viva = FALSE WHERE id = ?', [self::JUAN]);
-        $db->execute("INSERT INTO personas (id, nombres, apellidos, viva) VALUES (6128479005, 'Sin', 'Fechas pero viva', TRUE)");
+        $db->ejecutar('UPDATE personas SET viva = TRUE WHERE id = ?', [self::JOSE]);
+        $db->ejecutar('UPDATE personas SET viva = FALSE WHERE id = ?', [self::JUAN]);
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos, viva) VALUES (6128479005, 'Sin', 'Fechas pero viva', TRUE)");
         Siembra::enArbolPublico($db);
         $repo = new PersonaRepository($db, self::publica());
 

@@ -25,7 +25,7 @@ abstract class PruebaDelFormularioDeExclusion extends TestCase
     protected static function sembrar(Database $db): void
     {
         foreach ([self::PERSONA, self::OTRA] as $id) {
-            $db->execute('INSERT INTO personas (id, nombres, apellidos) VALUES (?, ?, ?)', [$id, 'Rosa', 'Excluible']);
+            $db->ejecutar('INSERT INTO personas (id, nombres, apellidos) VALUES (?, ?, ?)', [$id, 'Rosa', 'Excluible']);
             Siembra::naceEn1850($db, $id);
         }
     }
@@ -44,6 +44,6 @@ abstract class PruebaDelFormularioDeExclusion extends TestCase
     /** @return int how many requests there are */
     protected function cuantas(): int
     {
-        return (int)$this->db()->fetchValue('SELECT COUNT(*) FROM exclusion');
+        return (int)$this->db()->valor('SELECT COUNT(*) FROM exclusion');
     }
 }

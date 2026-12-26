@@ -18,10 +18,10 @@ final class SolicitudPanelRepositoryTest extends PruebaDeSolicitudRepository
     public function testTheSolicitudesThatWereThereBeforeTheMigrationAreNotAnnouncedAsNew(): void
     {
         $db = $this->baseAntesYDespuesDe('015_solicitudes_avisadas.sql', static function (Database $db): void {
-            $db->execute("INSERT INTO solicitudes_persona (id, persona_id, derecho, detalle, contacto, creado_en) VALUES (1, 6128479601, 'acceso', 'x', 'a@example.com', '2026-01-02 03:04:05')");
+            $db->ejecutar("INSERT INTO solicitudes_persona (id, persona_id, derecho, detalle, contacto, creado_en) VALUES (1, 6128479601, 'acceso', 'x', 'a@example.com', '2026-01-02 03:04:05')");
         });
 
-        $this->assertSame('2026-01-02 03:04:05', (string)$db->fetchValue('SELECT avisada_en FROM solicitudes_persona WHERE id = 1'), 'stamped with its arrival');
+        $this->assertSame('2026-01-02 03:04:05', (string)$db->valor('SELECT avisada_en FROM solicitudes_persona WHERE id = 1'), 'stamped with its arrival');
         $this->assertSame([], (new SolicitudRepository($db))->avisarNuevas(), 'the morning reminder already covers the old ones');
     }
 

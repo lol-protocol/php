@@ -45,7 +45,7 @@ final class SolicitudDepuracionRepositoryTest extends PruebaDeSolicitudRepositor
 
         // there is no persona with that id at all: persona_id is not a foreign key, so a suppression never finds it in the way
         $this->assertSame(self::ELLA, (int)$repo->ver($n)['persona_id']);
-        $this->assertSame(0, (int)$db->fetchValue('SELECT COUNT(*) FROM personas WHERE id = ?', [self::ELLA]));
+        $this->assertSame(0, (int)$db->valor('SELECT COUNT(*) FROM personas WHERE id = ?', [self::ELLA]));
     }
 
     #[DataProvider('drivers')]

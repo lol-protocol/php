@@ -27,7 +27,7 @@ class PersonaAliasTest extends TestCase
 
     protected static function sembrar(Database $db): void
     {
-        $db->execute('INSERT INTO persona_alias (id, persona_id) VALUES (?, ?)', [self::VIEJO, self::VIGENTE]);
+        $db->ejecutar('INSERT INTO persona_alias (id, persona_id) VALUES (?, ?)', [self::VIEJO, self::VIGENTE]);
     }
 
     protected function entornoBase(): array

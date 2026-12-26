@@ -47,12 +47,12 @@ final class Constancias extends Repository
      */
     public function suprimir(int $id, ?int $pedido): array
     {
-        return $this->db->transaction(function () use ($id, $pedido): array {
+        return $this->db->transaccion(function () use ($id, $pedido): array {
             $this->requisitos->exigirPersona($id);
             $this->requisitos->exigirPedidoSobre($id, $pedido);
 
             $resumen = $this->borrado->borrar($id);
-            $this->db->insert('supresiones_persona', [
+            $this->db->insertar('supresiones_persona', [
                 'id' => $id,
                 'suprimida_en' => Tiempo::marca(),
                 'pedido_id' => $pedido,
@@ -83,7 +83,7 @@ final class Constancias extends Repository
             $this->requisitos->exigirPedidoSobre($id, $pedido);
 
             $numero = $this->db->siguienteNumero('rectificaciones_persona', 'id');
-            $this->db->insert('rectificaciones_persona', [
+            $this->db->insertar('rectificaciones_persona', [
                 'id' => $numero,
                 'persona_id' => $id,
                 'corregida_en' => Tiempo::marca(),

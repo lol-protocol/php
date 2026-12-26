@@ -19,7 +19,7 @@ trait Miembros
      */
     public function personas(int $id): array
     {
-        return array_map(self::conBooleano('oculta'), $this->db->fetchAll(
+        return array_map(self::conBooleano('oculta'), $this->db->filas(
             "SELECT p.id, p.nombres, p.apellidos, p.sexo, p.padre_id, p.madre_id, p.oculta
                FROM coleccion_personas cp JOIN {$this->privacidad->personas()} p ON p.id = cp.persona_id
               WHERE cp.coleccion_id = ?
@@ -36,7 +36,7 @@ trait Miembros
      */
     public function personasParaExportar(int $id): array
     {
-        return array_map(self::conBooleano('oculta'), $this->db->fetchAll(
+        return array_map(self::conBooleano('oculta'), $this->db->filas(
             'SELECT p.id, p.nombres, p.apellidos, p.sexo, p.padre_id, p.madre_id, p.oculta,
                     ' . $this->privacidad->siVisible($this->privacidad->sqlEventoDe('p', 'nacimiento', 'fecha')) . ' AS nacimiento,
                     ' . $this->privacidad->siVisible($this->privacidad->sqlEventoDe('p', 'nacimiento', 'lugar_nombre')) . " AS lugar_nacimiento,
@@ -51,13 +51,13 @@ trait Miembros
     /** How many personas are in no tree, public or private: a visitor sees none of them (see Privacidad\Causas::sqlPrivada()). */
     public function cuantasSinArbol(): int
     {
-        return (int)$this->db->fetchValue('SELECT COUNT(*) FROM personas p WHERE NOT EXISTS (SELECT 1 FROM coleccion_personas cp WHERE cp.persona_id = p.id)');
+        return (int)$this->db->valor('SELECT COUNT(*) FROM personas p WHERE NOT EXISTS (SELECT 1 FROM coleccion_personas cp WHERE cp.persona_id = p.id)');
     }
 
     /** @return list<array> */
     public function deUsuario(int $usuarioId): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             'SELECT c.id, c.nombre, c.publica,
                     (SELECT COUNT(*) FROM coleccion_personas cp WHERE cp.coleccion_id = c.id) AS total_personas
                FROM colecciones c WHERE c.usuario_id = ? ORDER BY c.nombre, c.id',

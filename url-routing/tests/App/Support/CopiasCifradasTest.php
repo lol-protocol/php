@@ -29,7 +29,7 @@ class CopiasCifradasTest extends PruebaDeCopias
 
         $abierta = $this->dir . '/origen/abierta.sqlite';
         shell_exec('age -d -i ' . escapeshellarg($privada) . ' -o ' . escapeshellarg($abierta) . ' ' . escapeshellarg($archivo) . ' 2>/dev/null');
-        $this->assertSame('Rosa Elena', (new Database('sqlite:' . $abierta))->fetchValue('SELECT nombres FROM personas WHERE id = 1'), 'and the private key gets it back');
+        $this->assertSame('Rosa Elena', (new Database('sqlite:' . $abierta))->valor('SELECT nombres FROM personas WHERE id = 1'), 'and the private key gets it back');
         unset($db);
     }
 
@@ -45,7 +45,7 @@ class CopiasCifradasTest extends PruebaDeCopias
         foreach (['clave.txt', 'otra.txt'] as $clave) {
             $abierta = $this->dir . '/origen/abierta-' . $clave;
             shell_exec('age -d -i ' . escapeshellarg($this->dir . '/origen/' . $clave) . ' -o ' . escapeshellarg($abierta) . ' ' . escapeshellarg($archivo) . ' 2>/dev/null');
-            $this->assertSame('Rosa Elena', (new Database('sqlite:' . $abierta))->fetchValue('SELECT nombres FROM personas WHERE id = 1'), $clave);
+            $this->assertSame('Rosa Elena', (new Database('sqlite:' . $abierta))->valor('SELECT nombres FROM personas WHERE id = 1'), $clave);
             unlink($abierta);
         }
         unset($db);

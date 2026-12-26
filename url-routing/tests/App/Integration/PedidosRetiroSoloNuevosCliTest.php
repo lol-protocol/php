@@ -45,7 +45,7 @@ final class PedidosRetiroSoloNuevosCliTest extends PruebaDePedidosRetiroCli
         $this->assertStringNotContainsString('VENCIDO', $salida);
         $this->assertStringNotContainsString('espera hace', $salida, 'no listing of what waits: that is the daily one');
         $this->assertFalse($this->repo->retirado('persona', 6128473105), 'and it hides nothing');
-        $this->assertSame('pendiente', $this->db->fetchValue('SELECT estado FROM pedidos_retiro WHERE id = ?', [$tarde]));
+        $this->assertSame('pendiente', $this->db->valor('SELECT estado FROM pedidos_retiro WHERE id = ?', [$tarde]));
     }
 
     public function testSoloNuevosGoesAloneAndSaysSo(): void

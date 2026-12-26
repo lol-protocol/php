@@ -37,9 +37,9 @@ class FusionRepositoryExclusionesTest extends PruebaDeFusionRepository
         } catch (\DomainException $e) {
             $this->assertStringContainsString('exclusión', $e->getMessage());
         }
-        $this->assertSame(1, (int)$db->fetchValue('SELECT COUNT(*) FROM personas WHERE id = ?', [self::DUPLICADO]), 'nobody was deleted');
-        $this->assertSame(1, (int)$db->fetchValue('SELECT COUNT(*) FROM exclusion'), 'and the exclusion is where it was');
-        $this->assertSame(0, (int)$db->fetchValue('SELECT COUNT(*) FROM persona_alias WHERE id = ?', [self::DUPLICADO]));
+        $this->assertSame(1, (int)$db->valor('SELECT COUNT(*) FROM personas WHERE id = ?', [self::DUPLICADO]), 'nobody was deleted');
+        $this->assertSame(1, (int)$db->valor('SELECT COUNT(*) FROM exclusion'), 'and the exclusion is where it was');
+        $this->assertSame(0, (int)$db->valor('SELECT COUNT(*) FROM persona_alias WHERE id = ?', [self::DUPLICADO]));
     }
 
     #[DataProvider('drivers')]
@@ -53,9 +53,9 @@ class FusionRepositoryExclusionesTest extends PruebaDeFusionRepository
 
         $this->assertSame(
             [self::JUAN, self::JUAN],
-            array_map('intval', array_column($db->fetchAll('SELECT persona_id FROM exclusion ORDER BY id'), 'persona_id')),
+            array_map('intval', array_column($db->filas('SELECT persona_id FROM exclusion ORDER BY id'), 'persona_id')),
             'they do not point at an id that no longer exists'
         );
-        $this->assertSame(0, (int)$db->fetchValue("SELECT COUNT(*) FROM exclusion WHERE estado IN ('pendiente', 'activa')"));
+        $this->assertSame(0, (int)$db->valor("SELECT COUNT(*) FROM exclusion WHERE estado IN ('pendiente', 'activa')"));
     }
 }

@@ -32,7 +32,7 @@ final class ExclusionPanel extends Repository
 
         return [
             'pendientes' => $pendientes,
-            'activas' => $this->conDetalle($repo, $this->db->fetchAll(
+            'activas' => $this->conDetalle($repo, $this->db->filas(
                 "SELECT id, persona_id, solicitante, motivo, creada_en FROM exclusion WHERE estado = 'activa'
                   ORDER BY cambiada_en DESC, id LIMIT " . self::ACTIVAS_VISIBLES
             )),

@@ -42,7 +42,7 @@ final class ColeccionComposicionTest extends TestCase
         $repo = new PersonaRepository($db, Privacidad::propietario());
         $this->assertSame([], $repo->paraAgregar(self::COLECCION, '', 50));
 
-        $db->execute('DELETE FROM coleccion_personas WHERE persona_id = 6128473110');
+        $db->ejecutar('DELETE FROM coleccion_personas WHERE persona_id = 6128473110');
         $this->assertSame([6128473110], array_map(intval(...), array_column($repo->paraAgregar(1048293, '', 50), 'id')));
 
         $ids = array_map(intval(...), array_column($repo->paraAgregar(self::COLECCION, 'josé garcia', 50), 'id'));

@@ -42,13 +42,13 @@ final class RetiroTest extends PruebaDeRetiro
             $this->assertStringContainsString('role="alert"', $body, $campo);
         }
         $this->assertSame(422, $this->pedir(self::PEDIR, 'POST', ['detalle' => str_repeat('a', 2001)] + $this->pedidoValido($token), $sid)[0]);
-        $this->assertSame(0, (int)$this->db()->fetchValue('SELECT COUNT(*) FROM pedidos_retiro'), 'none of them was stored');
+        $this->assertSame(0, (int)$this->db()->valor('SELECT COUNT(*) FROM pedidos_retiro'), 'none of them was stored');
 
         $this->assertSame(303, $this->pedir(self::PEDIR, 'POST', $this->pedidoValido($token), $sid)[0]);
-        $pedido = $this->db()->fetchOne('SELECT * FROM pedidos_retiro ORDER BY id DESC LIMIT 1');
+        $pedido = $this->db()->fila('SELECT * FROM pedidos_retiro ORDER BY id DESC LIMIT 1');
         $this->assertSame(['persona', 6128473105, 'me_nombra', 'pendiente', 'ana@example.com'],
             [$pedido['tipo'], (int)$pedido['recurso_id'], $pedido['motivo'], $pedido['estado'], $pedido['contacto']]);
-        $this->assertSame('recibido', $this->db()->fetchValue('SELECT estado FROM pedido_retiro_eventos WHERE pedido_id = ?', [$pedido['id']]));
+        $this->assertSame('recibido', $this->db()->valor('SELECT estado FROM pedido_retiro_eventos WHERE pedido_id = ?', [$pedido['id']]));
         $this->assertSame(200, $this->pedir(self::JUAN)[0], 'receiving a pedido hides nothing by itself');
         $this->assertStringNotContainsString('ana@example.com', $this->registro(), 'the log never names who asked');
     }

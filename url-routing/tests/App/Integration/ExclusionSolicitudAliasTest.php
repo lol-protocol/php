@@ -14,13 +14,13 @@ final class ExclusionSolicitudAliasTest extends PruebaDelFormularioDeExclusion
     public function testARequestOnAMergedIdIsAboutThePersonaThatStayed(): void
     {
         $viejo = 1_000_000_009;
-        $this->db()->execute('INSERT INTO persona_alias (id, persona_id) VALUES (?, ?)', [$viejo, self::PERSONA]);
+        $this->db()->ejecutar('INSERT INTO persona_alias (id, persona_id) VALUES (?, ?)', [$viejo, self::PERSONA]);
         $uri = "/q/{$viejo}/";
         [$sid, $token] = $this->formulario($uri);
 
         $this->assertSame(303, $this->pedir($uri, 'POST', $this->valido($token), $sid)[0]);
 
-        $this->assertSame(self::PERSONA, (int)$this->db()->fetchValue('SELECT persona_id FROM exclusion'));
+        $this->assertSame(self::PERSONA, (int)$this->db()->valor('SELECT persona_id FROM exclusion'));
     }
 
     public function testTheFormPromisesTheRetentionThatIsApplied(): void

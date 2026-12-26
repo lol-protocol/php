@@ -24,7 +24,7 @@ final class PrivacidadSinFechasTest extends PruebaDePrivacidad
     private function linaje(Database $db): array
     {
         foreach ([6128479401 => null, 6128479402 => 6128479401, 6128479403 => 6128479402] as $id => $madre) {
-            $db->execute('INSERT INTO personas (id, nombres, apellidos, madre_id) VALUES (?, ?, ?, ?)', [$id, 'Prueba', 'Sinfecha', $madre]);
+            $db->ejecutar('INSERT INTO personas (id, nombres, apellidos, madre_id) VALUES (?, ?, ?, ?)', [$id, 'Prueba', 'Sinfecha', $madre]);
         }
         Siembra::enArbolPublico($db);
 
@@ -47,10 +47,10 @@ final class PrivacidadSinFechasTest extends PruebaDePrivacidad
 
         // Today is 2026-10-09: 110 years to the day is old enough, a day less is not.
         $this->nacida($db, 6128479404, '1916-10-10');
-        $db->execute('UPDATE personas SET padre_id = NULL, madre_id = ? WHERE id = ?', [$linaje[2], 6128479404]);
+        $db->ejecutar('UPDATE personas SET padre_id = NULL, madre_id = ? WHERE id = ?', [$linaje[2], 6128479404]);
         $this->assertSame([], $this->visibles($db));
 
-        $db->execute("UPDATE sucesos SET fecha = '1916-10-09' WHERE id IN (SELECT suceso_id FROM suceso_participantes WHERE persona_id = 6128479404)");
+        $db->ejecutar("UPDATE sucesos SET fecha = '1916-10-09' WHERE id IN (SELECT suceso_id FROM suceso_participantes WHERE persona_id = 6128479404)");
         $this->assertSame($linaje, $this->visibles($db), 'however many undated generations are in between');
         $this->assertStringContainsString((string)$linaje[0], serialize((new SitemapRepository($db, self::publica()))->claves('10', 1)));
     }
@@ -74,12 +74,12 @@ final class PrivacidadSinFechasTest extends PruebaDePrivacidad
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
         [$bisabuela, $abuela] = $this->linaje($db);
-        $db->execute('UPDATE personas SET viva = FALSE WHERE id = ?', [$bisabuela]);
-        $db->execute("INSERT INTO sucesos (id, tipo) VALUES (412999402, 'defuncion')");
+        $db->ejecutar('UPDATE personas SET viva = FALSE WHERE id = ?', [$bisabuela]);
+        $db->ejecutar("INSERT INTO sucesos (id, tipo) VALUES (412999402, 'defuncion')");
         $this->participa($db, 412999402, $abuela, 'principal');
         $this->assertSame([], $this->visibles($db));
 
-        $db->execute("UPDATE sucesos SET fecha = '1970-01-01' WHERE id = 412999402");
+        $db->ejecutar("UPDATE sucesos SET fecha = '1970-01-01' WHERE id = 412999402");
         $this->assertSame([$abuela], $this->visibles($db), 'her own death, 56 years ago, dates her; it says little of her mother');
     }
 
@@ -89,7 +89,7 @@ final class PrivacidadSinFechasTest extends PruebaDePrivacidad
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
         [$bisabuela, , $madre] = $this->linaje($db);
-        $db->execute('UPDATE personas SET madre_id = ? WHERE id = ?', [$madre, $bisabuela]);
+        $db->ejecutar('UPDATE personas SET madre_id = ? WHERE id = ?', [$madre, $bisabuela]);
 
         $this->assertSame([], $this->visibles($db));
     }
@@ -99,7 +99,7 @@ final class PrivacidadSinFechasTest extends PruebaDePrivacidad
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
         // No parishioner of the seed is shown to a visitor: José joins, with whole dates.
-        $db->execute("INSERT INTO organizacion_miembros (organizacion_id, persona_id, rol, desde, hasta) VALUES (10232, ?, 'feligrés', '1890-02-03', '1900-04-05')", [self::JOSE]);
+        $db->ejecutar("INSERT INTO organizacion_miembros (organizacion_id, persona_id, rol, desde, hasta) VALUES (10232, ?, 'feligrés', '1890-02-03', '1900-04-05')", [self::JOSE]);
         $leer = static fn(Privacidad $p): string => json_encode([
             (new PersonaRepository($db, $p))->find(self::ANTONIO), (new PersonaRepository($db, $p))->cronologia(self::ANTONIO),
             (new PersonaRepository($db, $p))->buscar('García'), (new SucesoRepository($db, $p))->find(412000003),

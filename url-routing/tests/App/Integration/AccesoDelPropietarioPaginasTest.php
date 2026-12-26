@@ -34,11 +34,11 @@ final class AccesoDelPropietarioPaginasTest extends PruebaDeSitio
         $this->assertStringNotContainsString('no están en ninguna colección', $this->getComoPropietario(self::GENEALOGIA, '/0/1/')[1], 'the demo has none');
 
         $db = new Database('sqlite:' . self::$dir . '/genealogy.sqlite');
-        $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479777, 'Suelta', 'Prueba')");
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479777, 'Suelta', 'Prueba')");
         try {
             $this->assertStringContainsString('no están en ninguna colección: 1.', $this->getComoPropietario(self::GENEALOGIA, '/0/1/')[1]);
         } finally {
-            $db->execute('DELETE FROM personas WHERE id = 6128479777');
+            $db->ejecutar('DELETE FROM personas WHERE id = 6128479777');
         }
     }
 

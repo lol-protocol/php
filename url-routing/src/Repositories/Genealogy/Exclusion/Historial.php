@@ -27,8 +27,8 @@ trait Historial
         $cuando = Tiempo::marca($ahora);
         $asignaciones = "estado = ?, cambiada_en = ?" . ($asignacionExtra === null ? '' : ", {$asignacionExtra}");
 
-        return $this->db->transaction(function () use ($id, $desde, $hacia, $evento, $actor, $cuando, $asignaciones, $valores): bool {
-            $cambiadas = $this->db->execute(
+        return $this->db->transaccion(function () use ($id, $desde, $hacia, $evento, $actor, $cuando, $asignaciones, $valores): bool {
+            $cambiadas = $this->db->ejecutar(
                 "UPDATE exclusion SET {$asignaciones} WHERE id = ? AND estado = ?",
                 [$hacia, $cuando, ...$valores, $id, $desde]
             );
@@ -45,7 +45,7 @@ trait Historial
     private function evento(string $id, string $tipo, string $actor, string $cuando): void
     {
         $orden = $this->db->siguienteNumero('exclusion_evento', 'orden', ['exclusion_id' => $id]);
-        $this->db->execute(
+        $this->db->ejecutar(
             'INSERT INTO exclusion_evento (exclusion_id, orden, tipo, actor, ocurrido_en) VALUES (?, ?, ?, ?, ?)',
             [$id, $orden, $tipo, $actor, $cuando]
         );

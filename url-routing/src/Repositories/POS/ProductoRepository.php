@@ -22,7 +22,7 @@ final class ProductoRepository extends Repository
      */
     public function find(int $id): ?array
     {
-        $row = $this->db->fetchOne(
+        $row = $this->db->fila(
             'SELECT p.id, p.nombre, p.descripcion, p.precio_centavos, p.moneda, p.activo,
                     p.grupo_id, g.nombre AS grupo_nombre
                FROM productos p LEFT JOIN grupos g ON g.id = p.grupo_id

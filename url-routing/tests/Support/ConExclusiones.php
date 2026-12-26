@@ -17,7 +17,7 @@ trait ConExclusiones
     protected function bloquear(Database $db, int $persona, bool $aplicado = true): void
     {
         $this->excluir($db, $persona, 'pendiente');
-        $db->execute(
+        $db->ejecutar(
             "INSERT INTO exclusion_bloqueo (exclusion_id, pedido_en, aplicado_en, prueba, actor) VALUES (?, '2026-01-10 10:00:00', ?, ?, ?)",
             ["e-{$persona}-pendiente", ...($aplicado ? ['2026-01-11 10:00:00', 'Cédula vista.', 'revisor'] : [null, null, null])]
         );
@@ -27,7 +27,7 @@ trait ConExclusiones
     {
         $prueba = in_array($estado, ['activa', 'revocada'], true) ? 'Cédula vista.' : null;
         $razon = $estado === 'rechazada' ? 'otra' : null;
-        $db->execute(
+        $db->ejecutar(
             'INSERT INTO exclusion (id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)'
             . " VALUES (?, ?, 'persona', 'otro', ?, ?, ?, '2026-01-10 10:00:00', '2026-01-10 10:00:00')",
             ["e-{$persona}-{$estado}", $persona, $prueba, $razon, $estado]

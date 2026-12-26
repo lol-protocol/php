@@ -30,7 +30,7 @@ final class GrupoRepository extends Repository
      */
     public function find(int $id): ?array
     {
-        return $this->db->fetchOne(
+        return $this->db->fila(
             "SELECT g.id, g.apellido, {$this->privacidad->sqlTexto('g', 'origen')} AS origen, {$this->privacidad->sqlTexto('g', 'descripcion')} AS descripcion,
                     (SELECT COUNT(*) FROM {$this->privacidad->personas()} p WHERE " . self::delGrupo('g.id') . " AND p.grupo_id = g.id) AS total_personas
                FROM grupos g WHERE g.id = ?",
@@ -41,7 +41,7 @@ final class GrupoRepository extends Repository
     /** The grupo an id that was merged away now points to (see grupo_alias); null if it isn't an alias. */
     public function aliasDe(int $id): ?int
     {
-        $destino = $this->db->fetchValue('SELECT grupo_id FROM grupo_alias WHERE id = ?', [$id]);
+        $destino = $this->db->valor('SELECT grupo_id FROM grupo_alias WHERE id = ?', [$id]);
 
         return $destino === null ? null : (int)$destino;
     }
@@ -49,7 +49,7 @@ final class GrupoRepository extends Repository
     /** @return list<array> the surname's personas with parent ids (its family network) */
     public function red(int $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             "SELECT p.id, p.nombres, p.apellidos, p.sexo, p.padre_id, p.madre_id
                FROM {$this->privacidad->personas()} p WHERE " . self::delGrupo('?') . " AND p.grupo_id = ?
               ORDER BY p.apellidos, p.nombres, p.id",
@@ -69,7 +69,7 @@ final class GrupoRepository extends Repository
             'lugar_ruta' => (string)$fila['lugar_ruta'],
             'lugar_nombre' => (string)$fila['lugar_nombre'],
             'total' => (int)$fila['total'],
-        ], $this->db->fetchAll(
+        ], $this->db->filas(
             "SELECT s.lugar_ruta, l.nombre AS lugar_nombre, COUNT(DISTINCT p.id) AS total
                FROM {$this->privacidad->personas()} p
                JOIN suceso_participantes sp ON sp.persona_id = p.id AND sp.rol = '" . Privacidad::ROL_PRINCIPAL . "'

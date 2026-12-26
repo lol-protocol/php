@@ -21,7 +21,7 @@ final class SupresionCorreccionesRepositoryTest extends PruebaDeSupresionReposit
         $segunda = $repo->rectificar(self::ELLA, 'sucesos.fecha');
 
         $this->assertSame([1, 2], [$primera, $segunda], 'numbered one after another');
-        $filas = $db->fetchAll('SELECT * FROM rectificaciones_persona ORDER BY id');
+        $filas = $db->filas('SELECT * FROM rectificaciones_persona ORDER BY id');
         $this->assertSame(['personas.apellidos', 'sucesos.fecha'], array_column($filas, 'que'));
         $this->assertSame([1, null], array_map(static fn($v) => $v === null ? null : (int)$v, array_column($filas, 'pedido_id')));
         $this->assertCount(5, $filas[0], 'id, persona, when, field and pedido: no column could hold a value');

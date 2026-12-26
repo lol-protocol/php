@@ -15,7 +15,7 @@ final class PedidosRetiroDepurarCliTest extends PruebaDePedidosRetiroCli
         [$codigo, $salida] = $this->correr();
 
         $this->assertSame([0, ''], [$codigo, $salida]);
-        $this->assertSame('secreto@example.com', $this->db->fetchValue('SELECT contacto FROM pedidos_retiro WHERE id = ?', [$numero]));
+        $this->assertSame('secreto@example.com', $this->db->valor('SELECT contacto FROM pedidos_retiro WHERE id = ?', [$numero]));
     }
 
     public function testDepurarErasesOnlyOldResolvedPedidosAndPrintsACount(): void
@@ -31,13 +31,13 @@ final class PedidosRetiroDepurarCliTest extends PruebaDePedidosRetiroCli
         $this->assertStringContainsString('2 pedidos resueltos hace más de 12 meses', $salida);
         $this->assertStringNotContainsString('secreto@example.com', $salida);
         foreach ([$viejo, $rechazado] as $n) {
-            $fila = $this->db->fetchAll('SELECT detalle, contacto, marcas, depurado_en, estado FROM pedidos_retiro WHERE id = ?', [$n])[0];
+            $fila = $this->db->filas('SELECT detalle, contacto, marcas, depurado_en, estado FROM pedidos_retiro WHERE id = ?', [$n])[0];
             $this->assertSame(['', '', null], [$fila['detalle'], $fila['contacto'], $fila['marcas']]);
             $this->assertNotNull($fila['depurado_en']);
-            $this->assertCount(2, $this->db->fetchAll('SELECT 1 FROM pedido_retiro_eventos WHERE pedido_id = ?', [$n]), 'the history stays');
+            $this->assertCount(2, $this->db->filas('SELECT 1 FROM pedido_retiro_eventos WHERE pedido_id = ?', [$n]), 'the history stays');
         }
         foreach ([$reciente, $oculto] as $n) {
-            $this->assertSame('secreto@example.com', $this->db->fetchValue('SELECT contacto FROM pedidos_retiro WHERE id = ?', [$n]));
+            $this->assertSame('secreto@example.com', $this->db->valor('SELECT contacto FROM pedidos_retiro WHERE id = ?', [$n]));
         }
 
         [, $segunda] = $this->correr(['--depurar']);
@@ -50,10 +50,10 @@ final class PedidosRetiroDepurarCliTest extends PruebaDePedidosRetiroCli
         $numero = $this->resuelto('retirar', 3);
 
         $this->correr(['--depurar', '--meses=6']);
-        $this->assertSame('secreto@example.com', $this->db->fetchValue('SELECT contacto FROM pedidos_retiro WHERE id = ?', [$numero]));
+        $this->assertSame('secreto@example.com', $this->db->valor('SELECT contacto FROM pedidos_retiro WHERE id = ?', [$numero]));
 
         $this->correr(['--depurar', '--meses=2']);
-        $this->assertSame('', $this->db->fetchValue('SELECT contacto FROM pedidos_retiro WHERE id = ?', [$numero]));
+        $this->assertSame('', $this->db->valor('SELECT contacto FROM pedidos_retiro WHERE id = ?', [$numero]));
 
         [$codigo] = $this->correr(['--depurar', '--meses=0']);
         $this->assertSame(2, $codigo);
@@ -70,13 +70,13 @@ final class PedidosRetiroDepurarCliTest extends PruebaDePedidosRetiroCli
 
         [, $salida] = $this->correr(['--depurar']);
         $this->assertStringNotContainsString('Se borraron', $salida, 'hidden is still under review: nothing is erased');
-        $this->assertSame('secreto@example.com', $this->db->fetchValue('SELECT contacto FROM pedidos_retiro WHERE id = ?', [$numero]));
+        $this->assertSame('secreto@example.com', $this->db->valor('SELECT contacto FROM pedidos_retiro WHERE id = ?', [$numero]));
 
         $this->assertTrue($this->repo->decidir($numero, 'retirar', 'Se retira.'));
         [, $salida] = $this->correr(['--depurar']);
         $this->assertSame('', $salida, 'resolved today: kept for the retention period');
 
-        $this->db->execute('UPDATE pedido_retiro_eventos SET ocurrido_en = ? WHERE pedido_id = ?', [date('Y-m-d H:i:s', strtotime('-13 months')), $numero]);
+        $this->db->ejecutar('UPDATE pedido_retiro_eventos SET ocurrido_en = ? WHERE pedido_id = ?', [date('Y-m-d H:i:s', strtotime('-13 months')), $numero]);
         [$codigo, $salida] = $this->correr(['--depurar']);
         $this->assertSame(0, $codigo);
         $this->assertStringContainsString('1 pedido resuelto hace más de 12 meses', $salida);

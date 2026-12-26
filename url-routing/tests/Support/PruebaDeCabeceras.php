@@ -32,7 +32,7 @@ abstract class PruebaDeCabeceras extends TestCase
     {
         self::servidorIniciar('headers', ['OWNER_TOKEN' => self::TOKEN, 'URL_LOG_DIR' => '{dir}/urls'], static function (string $dir): void {
             // 582399 was a duplicate of the grupo García (582317), merged into it (bin/fusionar.php grupo).
-            (new Database('sqlite:' . $dir . '/genealogy.sqlite'))->execute('INSERT INTO grupo_alias (id, grupo_id) VALUES (582399, 582317)');
+            (new Database('sqlite:' . $dir . '/genealogy.sqlite'))->ejecutar('INSERT INTO grupo_alias (id, grupo_id) VALUES (582399, 582317)');
             // 130 surnames «Zeta001»…«Zeta130»: three pages of a listing (50 per page).
             $pdo = (new Database('sqlite:' . $dir . '/genealogy.sqlite'))->pdo();
             $pdo->beginTransaction();
@@ -50,7 +50,7 @@ abstract class PruebaDeCabeceras extends TestCase
             $entregas->revocar(6128473101);
 
             // One persona whose page changed on a known day (the rest have no date).
-            (new Database('sqlite:' . $dir . '/genealogy.sqlite'))->execute("UPDATE personas SET actualizado_en = '2026-03-04 10:11:12' WHERE id = 6128473101");
+            (new Database('sqlite:' . $dir . '/genealogy.sqlite'))->ejecutar("UPDATE personas SET actualizado_en = '2026-03-04 10:11:12' WHERE id = 6128473101");
         });
     }
 
