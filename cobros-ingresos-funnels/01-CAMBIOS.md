@@ -459,3 +459,8 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 	- `Validacion` (77) se queda con `faltanCampos()`, `errorDeCamposYMonto()`, `idDesdeTexto()`, `ID_MAXIMO` y `mensajeDeConflicto()`, que juntan las demás.
 - Los llamadores (reglas de boleta, pago y cliente, `FiltroDePeriodo`, `MonedaRepository`, las vistas de alta y la función de montos de la vista) apuntan a la clase nueva. Las 18 pruebas de `ValidacionTest` pasaron tal cual a un archivo por clase.
 - El comentario de los largos máximos estaba suelto sobre `ID_MAXIMO`, lejos de sus constantes: ahora va junto a los `MAX_*`.
+
+## Pulido de la documentación (25-dic-2026)
+- 📝 `00-CONTEXTO_IA.md`: nombra `docs/` (dónde quedó el porqué largo de las reglas) y las cuatro clases de validación de `Dominio/`, que antes no aparecían.
+- 📝 `02-PENDIENTES.md`: el ítem 5 dice cómo está hoy lo de los archivos de más de 100 líneas (ninguno pasa de 100 de código; los que quedan hay que partirlos, no aligerarlos).
+- Sin cambios, porque ya estaban al día: `00-LEEME.md` y `deploy/desplegar-vps.sh`. El diagnóstico no encontró errores en el código, los enlaces ni los secretos.
