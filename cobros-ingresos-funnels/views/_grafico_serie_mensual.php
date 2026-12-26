@@ -1,6 +1,5 @@
 <?php
 
-use App\Nucleo\Config;
 
 /**
  * Grafico de barras verticales por mes, con 1 o mas series superpuestas en
@@ -11,7 +10,7 @@ use App\Nucleo\Config;
  * @var array  $series  lista de series: cada una ['clave' => string (la clave en $filas),
  *                       'etiqueta' => string (prefijo del tooltip; '' si hay una sola serie),
  *                       'color' => string (css var)]
- * @var string $formato 'dinero' (Config::dinero) o 'entero' (numero tal cual), para el tooltip
+ * @var string $formato 'dinero' (dinero_usd) o 'entero' (numero tal cual), para el tooltip
  */
 
 // Se escala por valor absoluto: un mes puede dar negativo (mas devoluciones
@@ -28,7 +27,7 @@ foreach ($filas as $fila) {
 }
 
 $formatearValor = $formato === 'dinero'
-    ? static fn (float $v): string => Config::dinero($v)
+    ? static fn (float $v): string => dinero_usd($v)
     : static fn (float $v): string => (string) $v;
 ?>
 <div class="chart">

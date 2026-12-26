@@ -477,3 +477,11 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - 📝 `00-CONTEXTO_IA.md`: nombra `docs/` (dónde quedó el porqué largo de las reglas) y las cuatro clases de validación de `Dominio/`, que antes no aparecían.
 - 📝 `02-PENDIENTES.md`: el ítem 5 dice cómo está hoy lo de los archivos de más de 100 líneas (ninguno pasa de 100 de código; los que quedan hay que partirlos, no aligerarlos).
 - Sin cambios, porque ya estaban al día: `00-LEEME.md` y `deploy/desplegar-vps.sh`. El diagnóstico no encontró errores en el código, los enlaces ni los secretos.
+
+## Probado en Ubuntu 26.04 y `Config` partido (26-dic-2026)
+- 🐧 Los pasos del LÉEME (del 4 al 11) y la suite completa pasan en Ubuntu 24.04 y 26.04 limpios, en un
+	contenedor sin salida a internet: la descarga de las tasas y los crons corriendo solos no se probaron. En 26.04 los paquetes son `php8.5-*`: con
+	los nombres del LÉEME, `apt` no instalaba nada. Ahora lo dice. Cómo se probó y qué falta: `02-PENDIENTES.md`.
+- 📝 El README decía que la cookie `Secure` pedía agregar una cabecera en nginx: el `fastcgi_params` de Ubuntu ya alcanza.
+- ♻️ `Config` (164 → 98) queda solo con las variables de entorno: las credenciales pasan a `Nucleo/CredencialesDeLaBase`, la lectura de
+	`DATABASE_URL` a `UrlDeLaBase::variable()` y `Config::dinero()` a la función de vistas `dinero_usd()`.

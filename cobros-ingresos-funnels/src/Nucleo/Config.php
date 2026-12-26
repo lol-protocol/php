@@ -7,22 +7,10 @@ namespace App\Nucleo;
 use DateTimeZone;
 use RuntimeException;
 
+/** La configuracion que sale del entorno: que variables hay, cuales son obligatorias y la zona horaria del negocio. */
 final class Config
 {
-    public const MONEDA = '$';
     public const NOMBRE_SISTEMA = 'Panel de Cobros, Ingresos y Funnel';
-
-    /**
-     * Formatea un monto ya consolidado a USD (los agregados/KPIs siempre lo
-     * estan). El signo va antes del simbolo ("-$58.00", no "$-58.00"): los
-     * cobros netos pueden dar negativo cuando hay devoluciones.
-     */
-    public static function dinero(float $monto): string
-    {
-        $monto = round($monto, 2);   // el resto de una resta de decimales (-0.00000001) no es "-$0.00"
-
-        return ($monto < 0 ? '-' : '') . self::MONEDA . number_format(abs($monto), 2);
-    }
 
     /**
      * true solo con APP_ENV=dev. Cualquier otro valor, o ninguno, es
@@ -34,16 +22,9 @@ final class Config
     }
 
     /**
-     * Las variables de entorno sin las cuales la app no deberia arrancar (las
-     * credenciales de la base). En desarrollo, las que falten caen en su
-     * valor de $valoresDesarrollo; en produccion, que falte alguna es un
-     * error que las nombra a todas juntas, para no tener que descubrirlas de
-     * a una.
-     *
-     * Antes todas las DB_* caian en silencio a valores de desarrollo, asi que
-     * un error de tipeo (DB_PASS en vez de DB_PASSWORD) no fallaba: se
-     * conectaba con la clave de desarrollo, o daba un error de autenticacion
-     * que no decia que variable faltaba.
+     * Las variables sin las cuales la app no deberia arrancar (las credenciales de la base). En desarrollo, las que falten caen en su
+     * valor de $valoresDesarrollo; en produccion, que falte alguna es un error que las nombra a todas juntas: caer en silencio a los
+     * valores de desarrollo escondia un error de tipeo (DB_PASS en vez de DB_PASSWORD).
      *
      * @param array<string, string> $valoresDesarrollo nombre => valor por defecto en desarrollo
      * @return array<string, string> nombre => valor
@@ -71,42 +52,6 @@ final class Config
         }
 
         return $valores;
-    }
-
-    /**
-     * Con que base se conecta la app: host y puerto (con un valor estandar que sirve en cualquier entorno) y
-     * nombre, usuario y clave (obligatorios fuera de desarrollo; ver variablesObligatorias()). Es el unico lugar
-     * que sabe las DB_* y sus valores de desarrollo: Database la usa para conectarse y RespaldoDeLaBase para
-     * el pg_dump, asi que no pueden desviarse.
-     *
-     * @return array{host: string, port: string, nombre: string, usuario: string, clave: string, sslmode?: string}
-     */
-    public static function credencialesDeLaBase(): array
-    {
-        ['DB_NAME' => $nombre, 'DB_USER' => $usuario, 'DB_PASSWORD' => $clave] = self::variablesObligatorias([
-            'DB_NAME' => 'cobros_ingresos_funnels',
-            'DB_USER' => 'cobros_app',
-            'DB_PASSWORD' => 'cobros_app_dev',
-        ]);
-
-        $base = [
-            'host' => self::variable('DB_HOST', '127.0.0.1'),
-            'port' => self::variable('DB_PORT', '5432'),
-            'nombre' => $nombre,
-            'usuario' => $usuario,
-            'clave' => $clave,
-        ];
-
-        // Sin definir, no se manda nada: libpq sigue mirando PGSSLMODE. Lista cerrada porque va dentro del DSN.
-        $sslmode = self::variable('DB_SSLMODE', '');
-        if ($sslmode === '') {
-            return $base;
-        }
-        if (!in_array($sslmode, ['disable', 'allow', 'prefer', 'require', 'verify-ca', 'verify-full'], true)) {
-            throw new RuntimeException('DB_SSLMODE (o el sslmode de DATABASE_URL) debe ser disable, allow, prefer, require, verify-ca o verify-full.');
-        }
-
-        return $base + ['sslmode' => $sslmode];
     }
 
     /** Una variable con un valor por defecto que sirve en cualquier entorno (ej. el puerto estandar de Postgres). */
@@ -137,8 +82,9 @@ final class Config
     }
 
     /**
-     * El valor de una variable de configuracion, en este orden: la del entorno del proceso, la del archivo .env (ver ArchivoDeEntorno) y, para DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD y DB_SSLMODE, la que sale de DATABASE_URL. Lo que se define de verdad
-     * en el entorno (el pool de PHP-FPM, `export`) siempre gana al archivo, y una DB_* suelta gana a la URL.
+     * El valor de una variable, en este orden: la del entorno del proceso, la del archivo .env (ver ArchivoDeEntorno) y, para las
+     * DB_*, la que sale de DATABASE_URL (ver UrlDeLaBase). Lo que se define de verdad en el entorno (el pool de PHP-FPM, `export`)
+     * siempre gana al archivo, y una DB_* suelta gana a la URL.
      */
     private static function leer(string $nombre): ?string
     {
@@ -147,18 +93,6 @@ final class Config
             return $valor;
         }
 
-        return ArchivoDeEntorno::valor($nombre) ?? self::delUrlDeLaBase($nombre);
-    }
-
-    /** El dato de la base que trae DATABASE_URL (del entorno o del .env), o null si no hay URL o no es una de las DB_*. */
-    private static function delUrlDeLaBase(string $nombre): ?string
-    {
-        if (!in_array($nombre, ['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'DB_SSLMODE'], true)) {
-            return null;
-        }
-        $url = getenv('DATABASE_URL');
-        $url = $url !== false && $url !== '' ? $url : ArchivoDeEntorno::valor('DATABASE_URL');
-
-        return $url === null ? null : UrlDeLaBase::componente($url, $nombre);
+        return ArchivoDeEntorno::valor($nombre) ?? UrlDeLaBase::variable($nombre);
     }
 }

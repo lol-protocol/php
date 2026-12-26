@@ -1,6 +1,5 @@
 <?php
 
-use App\Nucleo\Config;
 use App\Dominio\Dinero;
 use App\Vista\Etiquetas;
 
@@ -44,10 +43,10 @@ $cobradoNeto = $cobradoBruto - $devoluciones;
 <div class="grid grid-kpis">
     <?= tarjeta_kpi(
         'Cobrado neto (período, USD)',
-        Config::dinero($cobradoNeto),
-        Dinero::cuentaComoCero($devoluciones) ? '' : Config::dinero($cobradoBruto) . ' cobrados − ' . Config::dinero($devoluciones) . ' devueltos'
+        dinero_usd($cobradoNeto),
+        Dinero::cuentaComoCero($devoluciones) ? '' : dinero_usd($cobradoBruto) . ' cobrados − ' . dinero_usd($devoluciones) . ' devueltos'
     ) ?>
-    <?= tarjeta_kpi('Devoluciones (período, USD)', Config::dinero($devoluciones), 'Notas de crédito por boletas anuladas que ya estaban cobradas') ?>
+    <?= tarjeta_kpi('Devoluciones (período, USD)', dinero_usd($devoluciones), 'Notas de crédito por boletas anuladas que ya estaban cobradas') ?>
     <?= tarjeta_kpi('Pagos registrados', $pagosVigentes) ?>
 </div>
 
@@ -72,11 +71,11 @@ $cobradoNeto = $cobradoBruto - $devoluciones;
                         'hbar-fill',
                         'width:' . altura_en_pct((float) $fila['total'], $maxMetodo) . '%',
                         $coloresMetodo[$fila['metodo']] ?? 'var(--series-1)',
-                        Etiquetas::metodoPago($fila['metodo']) . ': ' . Config::dinero((float) $fila['total']) . ' (' . $fila['cantidad'] . ')',
+                        Etiquetas::metodoPago($fila['metodo']) . ': ' . dinero_usd((float) $fila['total']) . ' (' . $fila['cantidad'] . ')',
                         3
                     ) ?>
                 </span>
-                <span class="hbar-value"><?= Config::dinero((float) $fila['total']) ?> (<?= $fila['cantidad'] ?>)</span>
+                <span class="hbar-value"><?= dinero_usd((float) $fila['total']) ?> (<?= $fila['cantidad'] ?>)</span>
             </div>
         <?php endforeach; ?>
         <?php if (!$porMetodo): ?>
