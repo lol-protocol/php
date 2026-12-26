@@ -25,9 +25,10 @@ def archivos_de_modulo(modulo):
 
 
 def hash_generador():
-    """Hash del código que dibuja las piezas, su fuente y los catálogos que lo parametrizan."""
+    """Hash del código que dibuja las piezas, las versiones fijadas, su fuente y los catálogos que lo parametrizan."""
     h = hashlib.sha256()
     for ruta in ([f for m in MODULOS_DE_RENDER for f in archivos_de_modulo(m)]
+                 + [ajustes.RAIZ / "generator" / "requirements.txt"]
                  + sorted(ajustes.FUENTES.glob("*.[to]tf"))
                  + [ajustes.CATALOGO / nombre for nombre in CATALOGOS_DE_RENDER]):
         h.update(ruta.relative_to(ajustes.RAIZ).as_posix().encode() + b"\0" + ruta.read_bytes() + b"\0")

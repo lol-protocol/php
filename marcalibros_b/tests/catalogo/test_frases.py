@@ -1,5 +1,6 @@
 """Las frases de las piezas: dominio público, reparto, autoría y firma."""
 
+import pytest
 from construccion.frases import cargar_frases, elegir_frase
 
 from apoyo_generador import CONFIG
@@ -45,6 +46,7 @@ def test_realismo_magico_solo_lleva_frases_originales():
     assert validar_frases(mala, texto.soporta)
 
 
+@pytest.mark.lento  # lee los SVG de salida/: hay que haber generado el catálogo
 def test_las_piezas_con_frase_la_llevan_dibujada():
     manifiesto = del_manifest()
     con = [e for e in manifiesto["entradas"] if e.get("frase")]

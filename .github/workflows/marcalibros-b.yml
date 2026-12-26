@@ -66,7 +66,7 @@ jobs:
         with:
           path: |
             marcalibros_b/salida
-          key: marcalibros-${{ runner.os }}-py3.13-${{ hashFiles('marcalibros_b/generator/bin/construir.py', 'marcalibros_b/generator/construccion/**/*.py', 'marcalibros_b/generator/nucleo/**/*.py', 'marcalibros_b/generator/plantillas/**/*.py', 'marcalibros_b/generator/qa/**/*.py', 'marcalibros_b/generator/texto/**/*.py', 'marcalibros_b/datos/estaticos/fuentes/*.ttf', 'marcalibros_b/datos/estaticos/fuentes/*.otf', 'marcalibros_b/datos/estaticos/catalogo/*.yaml') }}
+          key: marcalibros-${{ runner.os }}-py3.13-${{ hashFiles('marcalibros_b/generator/bin/construir.py', 'marcalibros_b/generator/construccion/**/*.py', 'marcalibros_b/generator/nucleo/**/*.py', 'marcalibros_b/generator/plantillas/**/*.py', 'marcalibros_b/generator/qa/**/*.py', 'marcalibros_b/generator/texto/**/*.py', 'marcalibros_b/generator/requirements.txt', 'marcalibros_b/datos/estaticos/fuentes/*.ttf', 'marcalibros_b/datos/estaticos/fuentes/*.otf', 'marcalibros_b/datos/estaticos/catalogo/*.yaml') }}
           restore-keys: |
             marcalibros-${{ runner.os }}-py3.13-
 

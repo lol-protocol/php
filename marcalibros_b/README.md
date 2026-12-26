@@ -29,13 +29,21 @@ Cuatro tipos de cosas, cada una en su carpeta:
 
 ## Generar en local
 
+En Ubuntu, el Python del sistema no deja instalar con `pip` (PEP 668): crea antes un entorno virtual. Dentro de él existe el comando `python`.
+
+    sudo apt install python3-venv
+    python3 -m venv ~/.venv-marcalibros
+    . ~/.venv-marcalibros/bin/activate
+
+Luego:
+
     pip install -r generator/requirements.txt -r generator/requirements-dev.txt
     python generator/bin/construir.py --movimiento romanticismo     # o --all
     python generator/bin/construir_paralelo.py                      # todo, un proceso por movimiento (lo que usa la CI)
     python -m pytest -q tests
     python generator/bin/construir.py --all --forzar              # ignora la caché y lo rehace todo
 
-Requiere Chromium (variable `CHROMIUM` o `/opt/pw-browsers/chromium`): el QA rasteriza cada SVG con un navegador real. Python 3.13.
+Requiere Chromium (variable `CHROMIUM` o `/opt/pw-browsers/chromium`): el QA rasteriza cada SVG con un navegador real. Python 3.13. Varias pruebas del editor necesitan además Node.js: sin él se saltan.
 
 ## Convenciones
 

@@ -1,10 +1,11 @@
 archivo	emoji	que_es	lenguaje	version_probada	version_minima_detectada	lineas	loc	bytes	definiciones	lineas_de_comentario	tiene_comentarios	datos_en_duro	contiene_emojis	generado	se_edita_a_mano	calidad	nota_de_calidad
 .gitignore	⚙️	El catálogo completo es salida del generador y se publica como artefacto de CI	Texto	—	—	10	4	389	—	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 00-CONTEXTO_IA.md	📖	🤖 Contexto para otra IA: `marcalibros_b/`	Markdown	—	—	24	19	1461	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
-00-LEEME.md	📖	🔖 marcalibros_b · guía rápida	Markdown	—	—	24	18	1238	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
+00-LEEME.md	📖	🔖 marcalibros_b · guía rápida	Markdown	—	—	30	23	1429	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
+01-CAMBIOS.md	📖	🧾 Cambios · 26 dic 2026	Markdown	—	—	10	8	626	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
 02-PENDIENTES.md	📖	📌 Pendientes de `marcalibros_b/`	Markdown	—	—	17	13	1132	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
 CLAUDE.md	📖	Marcalibros	Markdown	—	—	18	16	3676	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
-README.md	📖	Marcalibros — Identidad de marca para Plataforma POS	Markdown	—	—	45	34	4800	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
+README.md	📖	Marcalibros — Identidad de marca para Plataforma POS	Markdown	—	—	53	39	5139	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
 _Garbage/README.md	📖	_Garbage	Markdown	—	—	19	16	2104	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
 _Garbage/datos/estaticos/catalogo/taxonomia.yaml	🧾	De datos/estaticos/catalogo/taxonomia.yaml: la lista `paletas` de cada movimiento.	YAML	—	—	144	142	1945	—	2	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
 _Garbage/datos/estaticos/revision/REVISION-GUTENBERG.csv	🗂️	La lista anterior sin rellenar; gutenberg_manual.py lista la escribe de nuevo.	CSV	—	—	2201	2201	314356	—	—	—	sí	no	no	sí	🟢 alta	sin problemas según la regla
@@ -116,7 +117,7 @@ generator/construccion/ajustes.py	🐍	Ajustes del build: dónde están los dato
 generator/construccion/asignacion.py	🐍	Qué paisaje (arquetipo y paleta) y qué semilla le toca a cada obra.	Python	3.13	3.8	58	38	2623	4	10	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/construccion/cache.py	🐍	La caché incremental: qué se guardó de cada pieza y cómo se escribe sin pisar a otros procesos.	Python	3.13	3.8	73	52	2780	6	7	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/construccion/catalogo.py	🐍	Lo que se escribe al terminar: el manifest y las muestras (datos/generados/) y la limpieza de archivos huérfanos (salida/).	Python	3.13	3.8	52	39	2557	3	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-generator/construccion/claves.py	🐍	La clave de cada pieza para la caché: el código que la dibuja, la taxonomía y sus vecinas.	Python	3.13	3.8	59	37	2459	6	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+generator/construccion/claves.py	🐍	La clave de cada pieza para la caché: el código que la dibuja, la taxonomía y sus vecinas.	Python	3.13	3.8	60	38	2551	6	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/construccion/franja_texto.py	🐍	La franja de texto: cielo calmado y velo hasta llegar al contraste mínimo.	Python	3.13	3.8	73	47	3000	6	13	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/construccion/frases.py	🐍	Las frases horneadas en la franja: cuáles hay y a qué piezas les toca una.	Python	3.13	3.8	31	18	1300	3	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/construccion/informes.py	🐍	Lo que se comprueba y se informa al final: validación de los archivos, hojas de revisión y resumen.	Python	3.13	3.8	59	49	3091	3	4	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
@@ -282,7 +283,7 @@ tests/apoyo/apoyo_paralelo.py	🧪	Lo que comparten las pruebas de la generació
 tests/catalogo/test_cache_atomica.py	🧪	La caché se lee entera aunque otro proceso la esté reescribiendo.	Python	3.13	3.8	34	25	1219	3	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/catalogo/test_claves_incrementales.py	🧪	Las claves de la caché: cambian con el código y no confunden movimientos de prefijo parecido.	Python	3.13	3.8	35	25	1614	3	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/catalogo/test_escrituras.py	🧪	Escrituras no latinas: fuentes Noto en subconjunto, composición con HarfBuzz y los dos renderers.	Python	3.13	3.8	85	61	3700	9	12	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/catalogo/test_frases.py	🧪	Las frases de las piezas: dominio público, reparto, autoría y firma.	Python	3.13	3.8	81	62	3982	7	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/catalogo/test_frases.py	🧪	Las frases de las piezas: dominio público, reparto, autoría y firma.	Python	3.13	3.8	83	64	4078	7	7	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/catalogo/test_generador.py	🧪	Tests del generador. Ejecutar desde la raíz: python -m pytest tests	Python	3.13	3.8	79	59	3366	5	15	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/catalogo/test_generos.py	🧪	Géneros como eje: cada obra del catálogo tiene uno, y los temas heredan el de su obra base.	Python	3.13	3.8	47	33	2151	4	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/catalogo/test_hash_cache.py	🧪	El hash de la caché cubre lo que dibuja las piezas y nada más (rápido, sin Chromium).	Python	3.13	3.8	62	47	3487	4	9	sí	no	no	no	sí	🟢 alta	sin problemas según la regla

@@ -17,6 +17,12 @@ Marcadores de lectura **verticales** (200×1400) por movimiento literario, autor
 
 ⚠️ No hay constancia de que se haya probado en Windows: la CI corre en Linux. Si algo falla, usa WSL.
 
+## 🐧 En Ubuntu o WSL
+Antes del `pip install`, dentro de `marcalibros_b/`:
+- `sudo apt install python3-venv`
+- `python3 -m venv ~/.venv-marcalibros`
+- `. ~/.venv-marcalibros/bin/activate`
+
 ## 🖥️ Al VPS
 ❌ **FALTANTE:** no hay un despliegue descrito. El editor es una página estática: `python generator/bin/editor_datos.py --empaquetar` la deja en un solo archivo, `salida/editor/index.html`.
 
