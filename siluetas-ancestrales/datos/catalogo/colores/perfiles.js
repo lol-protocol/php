@@ -6,6 +6,7 @@ import { PRENDAS_POR_ID } from '../prendas/index.js';
 
 /** Perfiles reutilizables: nombre → [tinte, peso]. */
 export const PERFILES = {
+  FIBRA_TRENZADA: [['barro', 35], ['beige', 25], ['lana-parda', 20], ['crudo', 12], ['umbra', 8]],
   BLANCOS: [['blanco-lino', 30], ['crudo', 22], ['marfil', 14], ['algodon-crudo', 12], ['blanco-optico', 10], ['crema', 8], ['lana-clara', 4]],
   BLANCOS_RUSTICOS: [['crudo', 35], ['algodon-crudo', 20], ['lana-clara', 15], ['blanco-lino', 15], ['beige', 8], ['marfil', 7]],
   LINOS_ANTIGUOS: [['blanco-lino', 55], ['crudo', 25], ['marfil', 12], ['lana-clara', 8]],
@@ -80,6 +81,8 @@ export const PERFILES = {
 
 // Asignación: [rol, perfil, ids de prenda separados por espacios]. La primera coincidencia de (prenda, rol) manda.
 const GRUPOS = [
+  // Esteras de fibra vegetal
+  ['principal', 'FIBRA_TRENZADA', 'taovala'],
   // Blancos y lienzos
   ['principal', 'BLANCOS', 'camisa-blanca sobrepelliz toga toga-praetexta delantal-blanco blusa-regional stola'],
   ['principal', 'LINOS_ANTIGUOS', 'kalasiris kalasiris-plisada shenti shenti-plisado peplos quiton-jonico quiton-corto tunica-bizantina dalmatica tunica-etrusca tunica-ibera tunica-fenicia'],
