@@ -59,7 +59,7 @@ def leer_fuentes(args, claves_owid):
     return Fuentes(
         poblacion=poblacion, regiones=regiones, maddison=maddison, clio=clio, hyde=hyde, historica=historica,
         tasas=leer_gapminder(args.natalidad_gapminder), natalidad_bm=leer_bm_api(args.natalidad_bm),
-        fecundidad=leer_gapminder(args.fecundidad_gapminder), idh=leer_gapminder(args.idh),
+        fecundidad=leer_gapminder(args.fecundidad_gapminder), idh=leer_owid(args.idh),
         alfabetizacion=leer_gapminder(args.alfabetizacion),
         alfabetizacion_bm=leer_bm_api(args.alfabetizacion_bm), internet=leer_gapminder(args.internet),
         pib_ppa=leer_gapminder(args.pib_ppa), emigrantes=leer_gapminder(args.emigrantes),
