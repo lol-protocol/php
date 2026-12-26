@@ -15,6 +15,11 @@ def _consultas_por_nombre():
     return consultas + [[c, None, None] for c in ("Nadie", "", "  ", "Jeliell")]
 
 
+# Las consultas cuyo primer argumento es una fecha: en «errores» va como texto, y cada lenguaje la convierte antes de llamar.
+FUNCIONES_CON_FECHA = ("signo_occidental", "cuspide", "animal_chino_de_fecha", "angel_de_fecha", "demonio_de_fecha", "arbol_celta",
+                       "arbol_de_fecha", "camino_de_vida", "anio_personal")
+
+
 # Casos que tienen que fallar, para que cualquier port compruebe que también lanza excepción. «args» usa
 # fechas como texto AAAA-MM-DD; el tipo de error es el de Python (TypeError o ValueError) y en un port
 # basta con que lance cualquier excepción.
@@ -89,8 +94,7 @@ INSTANTES = (
 def _claves_de_arboles():
     """[(sistema, clave)] de los 13 meses celtas, los 21 árboles del horóscopo y los 27 nakshatras."""
     arb = zodiaco.cargar_arboles()
-    return ([("celta", m["id"]) for m in arb["calendario_celta"]["meses"]] + [("horoscopo", h["arbol"]) for h in arb["horoscopo"]]
-            + [("nakshatra", n["id"]) for n in arb["nakshatras"]])
+    return [(sistema, e[zodiaco._campo_clave_de(sistema)]) for sistema in zodiaco.SISTEMAS_DE_ARBOLES for e in zodiaco._entradas_de(sistema, arb)]
 
 
 __all__ = publicos(globals())
