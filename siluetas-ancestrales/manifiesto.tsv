@@ -1,7 +1,7 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 00-CONTEXTO_IA.md	Contexto para otra IA: siluetas-ancestrales	35	29	Markdown			no	no		n/a	📄
 00-LEEME.md	👤 siluetas-ancestrales · guía corta (Windows → VPS)	23	19	Markdown			no	no	👤🪟🖼️🏞🚀🧰📝👀✅🌐⚠🔐🛠📚	n/a	📄🔣
-01-CAMBIOS.md	📝 Cambios del pulido (2026-12-23)	87	68	Markdown			no	no	📝✅🧪🔁♻️✏📐💪✋🙋🩹🐛🧩🌐🗂👗🔧🧹🏷	n/a	📄🔣
+01-CAMBIOS.md	📝 Cambios del pulido (2026-12-23)	93	72	Markdown			no	no	📝✅🧪🔁♻️✏📐💪✋🙋🩹🐛🧩🌐🗂👗🔧🧹🏷	n/a	📄🔣
 02-PENDIENTES.md	Pendientes de siluetas-ancestrales	12	9	Markdown			no	no		n/a	📄
 README.md	Guía del proyecto: uso, opciones de la API, catálogo, colores, cobertura por país y cómo se prueba	340	250	Markdown			no	no	🟢🟡🔴	n/a	📄🔣
 bin/archivos.js	Lectura y escritura de archivos de los programas de bin/, con el mismo mensaje cuando fallan	15	9	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
@@ -46,7 +46,7 @@ datos/paises-regiones.json	Mapa aproximado país → regiones y etnias del catá
 despliegue/.env.ejemplo	Copia este archivo como despliegue/.env y completa los valores. NO subas el .env a git.	6	6	Otro			no	no		n/a	📄
 despliegue/.gitignore	Deja fuera de git el .env con los datos del VPS	1	1	Otro			no	no		n/a	📄
 despliegue/desplegar-vps.sh	Copia la galería de siluetas-ancestrales (páginas estáticas) a un VPS Ubuntu.	52	33	Shell	bash	100	sí	no		sí	💬🧪
-dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7572	6083	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7640	6132	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 docs/agregar-datos.md	Cómo agregar atuendos, etnias y prendas al catálogo	98	76	Markdown			no	no		n/a	📄
 docs/vista-lateral.md	Plan (sin implementar) para dibujar la vista lateral	66	48	Markdown			no	no		n/a	📄
 ejemplos/abuelo-gaucho.svg	Gaucho. Hombre de 74 años; Gaucho (Río de la Plata, 1750 a 1950).	1	1	SVG			no	no		n/a	📄
@@ -142,7 +142,7 @@ pruebas/dibujo/hoja.test.js	Hoja de contacto: la rejilla, las semillas de cada f
 pruebas/dibujo/poncho.test.js	Los flecos del poncho: solo salen si se piden y cuelgan de su borde, que baja hasta la punta.	36	31	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/dibujo/prendas-sobre-cuerpos.test.js	Cada prenda del catálogo, sola, sobre un niño, un adulto y un anciano corpulento, de mujer y de hombre: la misma	31	27	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
 pruebas/dibujo/svg.test.js	Pruebas del SVG: cada atuendo se dibuja a varias edades y complexiones; niveles de detalle, fondo y título	130	115	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
-pruebas/dibujo/xml.test.js	Un .svg suelto lo lee un analizador XML, más exigente que el HTML de una página: un atributo sin valor (`<g data-x>`) o un id	43	36	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/dibujo/xml.test.js	Un .svg suelto lo lee un analizador XML, más exigente que el HTML de una página: un atributo sin valor (`<g data-x>`) o un id	53	45	JavaScript	Node >=22	90	sí	no	👩	es prueba	💬🧪🔣
 pruebas/entrega/cli.test.js	La línea de comandos: una opción mal escrita o sin valor es un error claro (antes se ignoraba y salía otra persona).	101	89	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/entrega/cobertura.test.js	Informe de cobertura por país: lector de CSV, mapeo país→región→etnia y semáforo.	138	122	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/entrega/documentacion.test.js	El README de la carpeta no debe quedarse atrás del código: las cifras del catálogo y los archivos que describe.	40	34	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
@@ -182,7 +182,11 @@ src/figura/cabeza/barbas.js	Barbas y bigotes: funciones (geometría de la cabeza
 src/figura/cabeza/cabeza.js	Cabeza de frente, orejas, rostro opcional, peinados, barbas y tocados.	62	51	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/figura/cabeza/formas.js	Formas básicas que comparten los peinados, las barbas y los tocados.	21	11	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/figura/cabeza/peinados.js	Peinados y barbas.	141	130	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
-src/figura/cabeza/tocados.js	Tocados.	184	180	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/figura/cabeza/tocados-adornos.js	Coronas, diademas, bandas y plumas	49	47	JavaScript	Node >=22	75	sí	no		no	💬
+src/figura/cabeza/tocados-gorros.js	Gorros, gorras y cascos	61	59	JavaScript	Node >=22	75	sí	no		no	💬
+src/figura/cabeza/tocados-sombreros.js	Sombreros con ala	53	50	JavaScript	Node >=22	75	sí	no		no	💬
+src/figura/cabeza/tocados-telas.js	Turbante, capucha, velo, pañuelo y otras telas de cabeza	39	37	JavaScript	Node >=22	75	sí	no		no	💬
+src/figura/cabeza/tocados.js	Tocados.	15	12	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/figura/cuerpo/anchos.js	Anchos del cuerpo en cada punto de referencia (cuello, hombro, pecho, cintura, cadera…), según la edad, el sexo y la corpulencia.	31	26	JavaScript	Node >=22	65	sí	no		no	💬📏
 src/figura/cuerpo/brazo-base.js	Piezas comunes de los gestos del brazo (hombro, anchos, codo y línea central)	26	18	JavaScript	Node >=22	65	sí	no		no	💬📏
 src/figura/cuerpo/brazos.js	Brazos del cuerpo: caído, con la mano en la cintura, el pecho o el bolsillo, en saludo, juntos, cruzados y en jarras.	66	47	JavaScript	Node >=22	100	sí	no		sí	💬🧪
@@ -213,7 +217,7 @@ src/generador/validar-pose.js	Validación de la postura, el saludo y la pose	33	
 src/generador/vestuario.js	Viste a la persona: la paleta del atuendo, las prendas con sus colores y los conjuntos. Con `vestir` las prendas	49	41	JavaScript	Node >=22	75	sí	no		no	💬
 src/hoja/grupos.js	Grupos de la hoja de contacto: en qué grupo cae cada figura, en qué orden van y qué lugar ocupa cada una en la rejilla.	53	40	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/hoja/hoja.js	Hoja de contacto: varias siluetas en una rejilla dentro de un solo SVG, cada una con su atuendo, su sexo y su edad al pie.	58	41	JavaScript	Node >=22	100	sí	no		sí	💬🧪
-src/hoja/rejilla.js	Dibujo de la hoja de contacto: una figura por celda, en filas de izquierda a derecha, con su rótulo al pie.	46	34	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/hoja/rejilla.js	Dibujo de la hoja de contacto: una figura por celda, en filas de izquierda a derecha, con su rótulo al pie.	50	37	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/index.d.ts	"Tipos del paquete (a mano: el código es JavaScript puro y no se compila). Los exporta `package.json` con ""types""."	219	187	TypeScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/index.js	Punto de entrada de la biblioteca: reexporta el generador, el árbol de ascendencia y el resto de la API	4	4	JavaScript	Node >=22	90	no	no		sí	🧪📏
 src/nucleo/azar.js	Azar con semilla: misma semilla, mismos resultados (nada de Math.random).	46	39	JavaScript	Node >=22	100	sí	no		sí	💬🧪
@@ -223,7 +227,7 @@ src/nucleo/numeros.js	Números: límites, interpolación y redondeo seguro de co
 src/nucleo/patrones.js	Patrones de tela como <pattern> de SVG. Cada uno recibe dos colores y una escala.	26	23	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/nucleo/rutas.js	Transformaciones de rutas SVG de comandos absolutos (M, L, C, Z).	14	8	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/nucleo/tablas.js	Consultas a las tablas del catálogo y copia profunda de sus datos.	10	5	JavaScript	Node >=22	65	sí	no		no	💬📏
-src/nucleo/texto.js	Texto: escape para XML.	34	20	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+src/nucleo/texto.js	Texto: escape para XML.	37	21	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/nucleo/trazos.js	Trazos de SVG: curvas suaves, polígonos, contornos simétricos y tubos.	62	45	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/ropa/plantillas/accesorio.js	Plantilla `accesorio`: brazaletes, bolso, tirantes y cinta en la frente. `tipo` elige cuál; `lado` y `alto` lo	32	29	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/ropa/plantillas/adornos.js	Adornos comunes de las prendas de torso: pieles, capucha, bolsillos, cinturón, cordones, tirantes y flecos.	128	108	JavaScript	Node >=22	55	sí	no		no	💬📏

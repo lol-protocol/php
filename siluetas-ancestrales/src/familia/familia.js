@@ -50,7 +50,7 @@ export function generarFamilia(opc = {}) {
     if (e !== undefined) opciones.etnia = e;
     let persona;
     try { persona = personaSegun(opciones); } catch (err) { throw new Error(`${nombreDeRuta(ruta)}: ${err.message}`, { cause: err }); }
-    personas.push({ ruta, rol: nodo?.nombre ?? nombreDeRuta(ruta), generacion: g, sexo: sexoDe, edad: edadRetrato, anio: anioRetrato, nacimiento, etnia: persona.etnia, nombre: nodo?.nombre ?? null, persona });
+    personas.push({ ruta, rol: nodo?.nombre || nombreDeRuta(ruta), generacion: g, sexo: sexoDe, edad: edadRetrato, anio: anioRetrato, nacimiento, etnia: persona.etnia, nombre: nodo?.nombre || null, persona });
     if (g < generaciones - 1) {
       recorrer(`${ruta}p`, nodo?.padre, e, nacimiento, g + 1);
       recorrer(`${ruta}m`, nodo?.madre, e, nacimiento, g + 1);

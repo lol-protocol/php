@@ -85,3 +85,9 @@
 - 🏷️ Nombres: en `cobertura.js`, `cuenta`, `P` y `G` se separan según lo que hacen; en `prendas.html`, `opciones` pasa a `llenarFiltro`.
 - ♻️ Sin repetir: `SEXOS`, `LADOS`, la variación de la pose, el año y el SVG a descargar de la galería, y las ayudas de las pruebas.
 - 📝 `docs/vista-lateral.md`: cifras de líneas al día.
+
+## 🔧 Quinta revisión (2026-12-26)
+
+- 🐛 Un carácter de control o medio emoji en un título o en un nombre del linaje daba un SVG que no abre (XML no válido); los rótulos acortados ya no parten un emoji.
+- 🐛 `linaje: { nombre: '' }` dejaba la figura sin rótulo.
+- ♻️ Los tocados se reparten en `tocados-sombreros.js`, `tocados-gorros.js`, `tocados-telas.js` y `tocados-adornos.js`; `tocados.js` los junta. Cada dibujo sale idéntico; en las listas ahora aparecen agrupados por tipo.
