@@ -23,7 +23,7 @@ function erroresDeCitaEnLista(mixed $cita, int $indice, array $idiomas, array &$
         return ["$donde: faltan campos: " . implode(', ', $faltan) . '.'];
     }
     if (!is_string($cita['idioma']) || !isset($idiomas[$cita['idioma']])) {
-        return ["$donde: idioma desconocido «" . valorEnMensaje($cita['idioma']) . "» (código de 3 letras, ver datos/estaticos/idiomas.json)."];
+        return ["$donde: " . mensajeDeIdiomaDesconocido($cita['idioma'])];
     }
     $errores = [];
     if (!is_string($cita['id']) || !preg_match('/^[a-z]{3}-[a-z0-9]+\z/', $cita['id']) || !str_starts_with($cita['id'], $cita['idioma'] . '-')) {
