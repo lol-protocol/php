@@ -143,6 +143,8 @@ main {
 h1 { font-size: 20px; margin: 0 0 4px; }
 h2 { font-size: 15px; margin: 0 0 14px; color: var(--text-primary); }
 p.subtitulo { color: var(--text-secondary); margin: 0 0 20px; }
+/* La explicación que va debajo de una tabla o un gráfico. */
+p.subtitulo.nota-al-pie { margin-top: 14px; }
 
 .panel {
     background: var(--surface-1);
@@ -341,6 +343,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 .paginacion .inactivo { color: var(--text-muted); }
 .atenuado { color: var(--text-muted); }
+.a-la-derecha { margin-left: auto; }
 /* Texto para lectores de pantalla (el encabezado de la columna de acciones). */
 .solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 

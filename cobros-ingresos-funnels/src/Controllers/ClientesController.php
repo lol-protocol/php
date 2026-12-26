@@ -31,7 +31,7 @@ final class ClientesController
         $listado = (new ClienteRepository())->buscar($busqueda, $pagina);
 
         View::render('clientes/listado', [
-            'q' => $busqueda,
+            'busqueda' => $busqueda,
             'pagina' => $listado['pagina'],
             'clientes' => $listado['filas'],
             'totalClientes' => $listado['total'],

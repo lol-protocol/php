@@ -60,9 +60,9 @@ final class ClienteRepository
      *
      * @return Pagina
      */
-    public function buscar(string $query = '', int $pagina = 1): array
+    public function buscar(string $busqueda = '', int $pagina = 1): array
     {
-        [$where, $params] = Busqueda::filtro($query, ['c.nombre', 'c.email'], 'q', ' WHERE ');
+        [$where, $params] = Busqueda::filtro($busqueda, ['c.nombre', 'c.email'], 'q', ' WHERE ');
 
         return Paginacion::consultar(
             $this->db,

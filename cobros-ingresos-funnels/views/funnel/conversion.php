@@ -33,7 +33,7 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
 <p class="subtitulo">De visitante a cliente: dónde se pierden usuarios y qué tan rápido convierten, y cuánto valen los que llegan por cada canal.</p>
 <?php include __DIR__ . '/../_tasas_de_cambio.php'; ?>
 
-<?php $pagina = 'funnel'; include __DIR__ . '/../_filtro_de_periodo.php'; ?>
+<?php $ruta = 'funnel'; include __DIR__ . '/../_formulario_de_periodo.php'; ?>
 
 <div class="grid grid-kpis">
     <?= tarjeta_kpi('Visitantes (período)', $resumen['visitantes']) ?>
@@ -147,10 +147,10 @@ $usd = static fn (?float $monto): string => $monto === null ? '—' : dinero_usd
         </table>
     </div>
     <?php if ($sinEnlace > 0): ?>
-        <p class="subtitulo" style="margin-top:14px;"><?= $sinEnlace === 1 ? 'Uno de los clientes del período no tiene' : "{$sinEnlace} de los clientes del período no tienen" ?> un cliente enlazado en el sistema: su ingreso no se puede atribuir a ningún canal y el LTV se calcula solo con los enlazados.</p>
+        <p class="subtitulo nota-al-pie"><?= $sinEnlace === 1 ? 'Uno de los clientes del período no tiene' : "{$sinEnlace} de los clientes del período no tienen" ?> un cliente enlazado en el sistema: su ingreso no se puede atribuir a ningún canal y el LTV se calcula solo con los enlazados.</p>
     <?php endif; ?>
     <?php if ($clientesSinRecorrido > 0): ?>
-        <p class="subtitulo" style="margin-top:14px;"><?= $clientesSinRecorrido === 1
+        <p class="subtitulo nota-al-pie"><?= $clientesSinRecorrido === 1
             ? 'Un cliente no tiene recorrido en el funnel (se cargó directo) y no entra aquí.'
             : "{$clientesSinRecorrido} clientes no tienen recorrido en el funnel (se cargaron directo) y no entran aquí." ?></p>
     <?php endif; ?>

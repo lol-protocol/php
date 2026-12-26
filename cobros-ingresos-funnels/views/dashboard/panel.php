@@ -44,7 +44,7 @@ $coloresSegmento = [
 <p class="subtitulo">Vista general de ingresos, cobros y conversión de usuarios a clientes.</p>
 <?php include __DIR__ . '/../_tasas_de_cambio.php'; ?>
 
-<?php $pagina = 'dashboard'; include __DIR__ . '/../_filtro_de_periodo.php'; ?>
+<?php $ruta = 'dashboard'; include __DIR__ . '/../_formulario_de_periodo.php'; ?>
 <p class="subtitulo">Si completás "Desde" y "Hasta" se usa ese rango exacto en vez del período de arriba.</p>
 
 <div class="grid grid-kpis">
@@ -119,7 +119,7 @@ $coloresSegmento = [
             <span class="grupo-label"><?= $etapa ?><br><strong><?= $valor ?></strong></span>
         <?php endforeach; ?>
     </div>
-    <p class="subtitulo" style="margin-top:14px;"><a href="?page=funnel">Ver funnel completo &rarr;</a></p>
+    <p class="subtitulo nota-al-pie"><a href="?page=funnel">Ver funnel completo &rarr;</a></p>
 </div>
 
 <div class="panel">
