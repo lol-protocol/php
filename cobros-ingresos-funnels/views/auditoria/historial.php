@@ -16,7 +16,7 @@ $entidadLabel = ['boleta' => 'Boleta', 'pago' => 'Pago', 'cliente' => 'Cliente',
     <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr>
+            <tr><th scope="col">Fecha</th><th scope="col">Usuario</th><th scope="col">Acción</th><th scope="col">Detalle</th></tr>
             </thead>
             <tbody>
             <?php foreach ($registros as $r): ?>

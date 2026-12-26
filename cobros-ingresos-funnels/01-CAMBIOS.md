@@ -509,3 +509,8 @@ Se pasó axe-core por todas las pantallas, en tema claro (1280 px) y oscuro (360
 - ♻️ El buscador por cliente de Cobros y Pagos es `_campo_cliente.php`; los estilos en línea repetidos son `.a-la-derecha` y
   `.nota-al-pie`.
 
+## La lista de tablas con tasa del día está en un solo lugar (26-dic-2026)
+- ♻️ `boletas`, `pagos` y `notas_credito` estaban escritas en tres archivos: ahora son `ReexpresionDeTasas::SIN_FILAS`, y
+  `repasar()` suma las dos vueltas (lo hacía a mano `ActualizadorDeTasas`).
+- ♿ Los encabezados de las tablas dicen si son de columna o de fila (`scope`).
+

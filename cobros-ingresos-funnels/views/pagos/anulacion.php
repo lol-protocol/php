@@ -19,10 +19,10 @@ $botonTexto = 'Sí, anular este pago';
            conserva en el historial marcado como anulado.</p>
     <?php endif; ?>
     <table style="margin-bottom:20px;">
-        <tr><th>Cliente</th><td><?= e($pago['cliente']) ?></td></tr>
-        <tr><th>Monto</th><td><?= dinero_en_moneda((float) $pago['monto'], $pago['moneda_codigo']) ?></td></tr>
-        <tr><th>Fecha</th><td><?= e($pago['fecha_pago']) ?></td></tr>
-        <tr><th>Origen</th><td><?= $pago['boleta_id'] ? 'Boleta #' . (int) $pago['boleta_id'] : 'Anticipo' ?></td></tr>
+        <tr><th scope="row">Cliente</th><td><?= e($pago['cliente']) ?></td></tr>
+        <tr><th scope="row">Monto</th><td><?= dinero_en_moneda((float) $pago['monto'], $pago['moneda_codigo']) ?></td></tr>
+        <tr><th scope="row">Fecha</th><td><?= e($pago['fecha_pago']) ?></td></tr>
+        <tr><th scope="row">Origen</th><td><?= $pago['boleta_id'] ? 'Boleta #' . (int) $pago['boleta_id'] : 'Anticipo' ?></td></tr>
     </table>
     <?php include __DIR__ . '/../_accion_confirmar.php'; ?>
 </div>

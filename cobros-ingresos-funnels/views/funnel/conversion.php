@@ -87,7 +87,7 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
         <div class="table-wrap" tabindex="0">
             <table>
                 <thead>
-                <tr><th>Canal</th><th class="num">Visitantes</th><th class="num">Registrados</th><th class="num">Leads</th><th class="num">Clientes</th><th class="num">Conversión</th></tr>
+                <tr><th scope="col">Canal</th><th scope="col" class="num">Visitantes</th><th scope="col" class="num">Registrados</th><th scope="col" class="num">Leads</th><th scope="col" class="num">Clientes</th><th scope="col" class="num">Conversión</th></tr>
                 </thead>
                 <tbody>
                 <?php foreach ($porCanal as $c): $tasa = $c['visitantes'] > 0 ? $c['clientes'] / $c['visitantes'] * 100 : 0; ?>
@@ -118,7 +118,7 @@ $usd = static fn (?float $monto): string => $monto === null ? '—' : dinero_usd
     <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Canal</th><th class="num">Cobrado (USD)</th><th class="num">LTV por cliente</th><th class="num">Por visitante</th><th class="num">Clientes</th><th class="num">Visitantes</th></tr>
+            <tr><th scope="col">Canal</th><th scope="col" class="num">Cobrado (USD)</th><th scope="col" class="num">LTV por cliente</th><th scope="col" class="num">Por visitante</th><th scope="col" class="num">Clientes</th><th scope="col" class="num">Visitantes</th></tr>
             </thead>
             <tbody>
             <?php foreach ($ingresosPorCanal['filas'] as $c): ?>

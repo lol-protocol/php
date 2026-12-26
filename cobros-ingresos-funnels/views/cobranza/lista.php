@@ -53,7 +53,7 @@ $claseDelTramo = ['Al día' => 'pagada', '1-30 días' => 'pendiente', '31-60 dí
     <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Cliente</th><th>Email</th><th>País</th><th class="num">Boletas</th><th class="num">Saldo</th><th class="num">Vencido</th><th>Más vencida</th><th><span class="solo-lectores">Acciones</span></th></tr>
+            <tr><th scope="col">Cliente</th><th scope="col">Email</th><th scope="col">País</th><th scope="col" class="num">Boletas</th><th scope="col" class="num">Saldo</th><th scope="col" class="num">Vencido</th><th scope="col">Más vencida</th><th scope="col"><span class="solo-lectores">Acciones</span></th></tr>
             </thead>
             <tbody>
             <?php foreach ($clientes as $c): ?>

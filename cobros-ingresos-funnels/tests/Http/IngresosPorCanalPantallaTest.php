@@ -26,7 +26,7 @@ final class IngresosPorCanalPantallaTest extends HttpTestCase
 
         self::assertStringContainsString('<h2>Ingresos por canal de adquisición</h2>', $cuerpo);
         self::assertMatchesRegularExpression(
-            '~<th>Canal</th>\s*<th class="num">Cobrado \(USD\)</th>\s*<th class="num">LTV por cliente</th>\s*<th class="num">Por visitante</th>\s*<th class="num">Clientes</th>\s*<th class="num">Visitantes</th>~',
+            '~<th scope="col">Canal</th>\s*<th scope="col" class="num">Cobrado \(USD\)</th>\s*<th scope="col" class="num">LTV por cliente</th>\s*<th scope="col" class="num">Por visitante</th>\s*<th scope="col" class="num">Clientes</th>\s*<th scope="col" class="num">Visitantes</th>~',
             $cuerpo,
             'primero lo que vale cada canal (es lo que se ve en una pantalla chica), despues sus divisores'
         );

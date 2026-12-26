@@ -23,7 +23,7 @@
     <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Nombre</th><th>Email</th><th>País</th><th>Segmento</th><th>Cliente desde</th></tr>
+            <tr><th scope="col">Nombre</th><th scope="col">Email</th><th scope="col">País</th><th scope="col">Segmento</th><th scope="col">Cliente desde</th></tr>
             </thead>
             <tbody>
             <?php foreach ($clientes as $c): ?>

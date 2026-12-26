@@ -40,7 +40,7 @@ use App\Repositories\Notas\NotaCreditoRepository;
     <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Emitida</th><th>Cliente</th><th>Boleta</th><th>Motivo</th><th class="num">Monto</th><th>Devolución</th><th><span class="solo-lectores">Acciones</span></th></tr>
+            <tr><th scope="col">Emitida</th><th scope="col">Cliente</th><th scope="col">Boleta</th><th scope="col">Motivo</th><th scope="col" class="num">Monto</th><th scope="col">Devolución</th><th scope="col"><span class="solo-lectores">Acciones</span></th></tr>
             </thead>
             <tbody>
             <?php foreach ($notas as $n): ?>

@@ -23,8 +23,8 @@
         <table>
             <thead>
             <tr>
-                <th>Cohorte</th><th class="num">Visitantes</th>
-                <th class="num">Mismo mes</th><th class="num">+1 mes</th><th class="num">+2 meses</th><th class="num">+3 meses</th>
+                <th scope="col">Cohorte</th><th scope="col" class="num">Visitantes</th>
+                <th scope="col" class="num">Mismo mes</th><th scope="col" class="num">+1 mes</th><th scope="col" class="num">+2 meses</th><th scope="col" class="num">+3 meses</th>
             </tr>
             </thead>
             <tbody>
@@ -59,7 +59,7 @@
     <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Cohorte (alta)</th><th class="num">Clientes</th><th class="num">LTV promedio (USD)</th></tr>
+            <tr><th scope="col">Cohorte (alta)</th><th scope="col" class="num">Clientes</th><th scope="col" class="num">LTV promedio (USD)</th></tr>
             </thead>
             <tbody>
             <?php foreach ($ltvPorCohorte as $fila): ?>

@@ -20,7 +20,7 @@
     <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Cotización</th><th class="num">1 USD =</th><th class="num">Valor en USD</th><th class="num">Cambio</th><th>Fuente</th><th>Registrada</th></tr>
+            <tr><th scope="col">Cotización</th><th scope="col" class="num">1 USD =</th><th scope="col" class="num">Valor en USD</th><th scope="col" class="num">Cambio</th><th scope="col">Fuente</th><th scope="col">Registrada</th></tr>
             </thead>
             <tbody>
             <?php foreach ($filas as $f): ?>
