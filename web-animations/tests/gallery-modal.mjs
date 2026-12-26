@@ -57,6 +57,13 @@ await page.click('.modal-content .copy-btn');
 await page.waitForTimeout(150);
 medido.copiarIframe = await page.$eval('.modal-content .copy-btn', b => b.textContent);
 
+// Sin la API del portapapeles (página no segura) se copia con un campo oculto, que no puede quedarse el foco.
+await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error('sin permiso')); });
+await page.focus('.modal-content .copy-btn');
+await page.keyboard.press('Enter');
+await page.waitForTimeout(150);
+medido.focoTrasCopiar = await page.evaluate(() => document.activeElement.classList.contains('copy-iframe-btn'));
+
 await page.keyboard.press('Escape');
 await esperarCierre();
 medido.focoAlCerrar = await page.evaluate(() => document.activeElement.className);
@@ -95,6 +102,7 @@ informe.igual('el cuadro del código tiene nombre accesible', medido.etiquetaDel
 informe.igual('Tab no sale del modal', medido.tabSeQuedaDentro, true);
 informe.igual('Mayús+Tab no sale del modal', medido.mayusTabSeQuedaDentro, true);
 informe.igual('Copiar iframe avisa', medido.copiarIframe, '✅ Copiado!');
+informe.igual('copiar sin la API no pierde el foco', medido.focoTrasCopiar, true);
 informe.igual('el foco vuelve al botón que abrió el modal', medido.focoAlCerrar, 'action-btn view-details-btn');
 
 informe.terminar('modal de la galería', 'cierre, diálogo accesible y «Copiar iframe»');
