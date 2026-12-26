@@ -196,6 +196,26 @@ final class Metadatos
         return null;
     }
 
+    /**
+     * El texto de un valor de JSON-LD: una cadena, un objeto de valor (`{"@value": "Ana"}`) o una lista de esas cosas
+     * (la primera que tenga texto). Null si no hay texto.
+     */
+    private static function cadena(mixed $valor): ?string
+    {
+        if (is_string($valor)) {
+            $texto = self::limpiar($valor);
+            return $texto === '' ? null : $texto;
+        }
+        if (is_array($valor)) {
+            foreach (array_key_exists('@value', $valor) ? [$valor['@value']] : $valor as $parte) {
+                if (!is_array($parte) && ($texto = self::cadena($parte)) !== null) {
+                    return $texto;
+                }
+            }
+        }
+        return null;
+    }
+
     private static function lugar(mixed $valor): string
     {
         if (is_string($valor)) {
@@ -226,8 +246,16 @@ final class Metadatos
     {
         $salida = [];
         foreach (['name' => 'nombre', 'jobTitle' => 'titular', 'description' => 'descripcion', 'url' => 'url'] as $origen => $destino) {
-            if (isset($p[$origen]) && is_string($p[$origen]) && self::limpiar($p[$origen]) !== '') {
-                $salida[$destino] = self::limpiar($p[$origen]);
+            $texto = self::cadena($p[$origen] ?? null);
+            if ($texto !== null) {
+                $salida[$destino] = $texto;
+            }
+        }
+        // Muchas páginas dan `givenName` y `familyName` en vez de `name`.
+        if (!isset($salida['nombre'])) {
+            $partes = array_filter(array_map(static fn (string $campo): ?string => self::cadena($p[$campo] ?? null), ['givenName', 'additionalName', 'familyName']));
+            if ($partes !== []) {
+                $salida['nombre'] = implode(' ', $partes);
             }
         }
         $lugar = self::lugar($p['address'] ?? null);
