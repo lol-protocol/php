@@ -15,6 +15,9 @@ use PDO;
  */
 final class ReexpresionDeTasas
 {
+    /** El conteo vacio de una moneda: sus claves son las tablas que guardan la tasa de su dia. Nombres fijos, nunca entrada de usuario. */
+    public const SIN_FILAS = ['boletas' => 0, 'pagos' => 0, 'notas_credito' => 0];
+
     private PDO $db;
 
     public function __construct()
@@ -29,18 +32,27 @@ final class ReexpresionDeTasas
      * (tiene su boleta tomada y espera la tabla de pagos) y PostgreSQL abortaba a uno de los dos.
      *
      * @param array<string, array{anterior: string, nueva: string}> $primeras
-     * @return array<string, array{boletas: int, pagos: int, notas_credito: int}>
+     * @param array<string, array{boletas: int, pagos: int, notas_credito: int}> $contadas lo de la primera vuelta
+     * @return array<string, array{boletas: int, pagos: int, notas_credito: int}> las dos vueltas sumadas
      */
-    public function repasar(array $primeras): array
+    public function repasar(array $primeras, array $contadas): array
     {
         if ($primeras === []) {
-            return [];
+            return $contadas;
         }
-        foreach (['boletas', 'pagos', 'notas_credito'] as $tabla) {   // nombres fijos de tablas
+        foreach (array_keys(self::SIN_FILAS) as $tabla) {
             Database::transaccion(fn () => $this->db->exec("LOCK TABLE {$tabla} IN SHARE MODE"));
         }
 
-        return $this->ejecutar($primeras, false);
+        foreach ($this->ejecutar($primeras, false) as $moneda => $filas) {
+            $contadas[$moneda] ??= self::SIN_FILAS;
+            foreach ($filas as $tabla => $cantidad) {
+                $contadas[$moneda][$tabla] += $cantidad;
+            }
+        }
+        ksort($contadas);
+
+        return $contadas;
     }
 
     /**
@@ -64,7 +76,7 @@ final class ReexpresionDeTasas
         $cambios = 'unnest(:codigos::char(3)[], :anteriores::numeric[], :nuevas::numeric[]) AS r(codigo, anterior, nueva)';
 
         $porMoneda = [];
-        foreach (['boletas', 'pagos', 'notas_credito'] as $tabla) {   // nombres fijos de tablas, nunca entrada de usuario
+        foreach (array_keys(self::SIN_FILAS) as $tabla) {
             $sql = $simular
                 ? "SELECT x.moneda_codigo, count(*) FROM {$tabla} x JOIN {$cambios} ON r.codigo = x.moneda_codigo
                    WHERE x.tasa_a_usd = r.anterior GROUP BY x.moneda_codigo"
@@ -77,7 +89,7 @@ final class ReexpresionDeTasas
             /** @var array<string, int|string> $cuentas */
             $cuentas = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
             foreach ($cuentas as $moneda => $cantidad) {
-                $porMoneda[$moneda] ??= ['boletas' => 0, 'pagos' => 0, 'notas_credito' => 0];
+                $porMoneda[$moneda] ??= self::SIN_FILAS;
                 $porMoneda[$moneda][$tabla] = (int) $cantidad;
             }
         }

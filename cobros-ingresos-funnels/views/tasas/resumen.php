@@ -18,7 +18,7 @@
     <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Moneda</th><th class="num">1 USD =</th><th class="num">Valor en USD</th><th class="num">Cambio en <?= $dias ?> días</th><th>Cotización</th></tr>
+            <tr><th scope="col">Moneda</th><th scope="col" class="num">1 USD =</th><th scope="col" class="num">Valor en USD</th><th scope="col" class="num">Cambio en <?= $dias ?> días</th><th scope="col">Cotización</th></tr>
             </thead>
             <tbody>
             <?php foreach ($filas as $f): ?>

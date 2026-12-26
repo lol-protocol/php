@@ -14,11 +14,11 @@ $devuelta = $nota['fecha_devolucion'] !== null;
 
 <div class="panel">
     <table style="margin-bottom:20px;">
-        <tr><th>Cliente</th><td><?= enlace_a_cliente($nota['cliente_id'], $nota['cliente']) ?></td></tr>
-        <tr><th>Boleta</th><td>Boleta #<?= (int) $nota['boleta_id'] ?></td></tr>
-        <tr><th>Motivo</th><td><?= e($nota['motivo']) ?></td></tr>
-        <tr><th>Emitida</th><td><?= e($nota['fecha']) ?></td></tr>
-        <tr><th>Monto a devolver</th><td><?= dinero_en_moneda((float) $nota['monto'], $nota['moneda_codigo']) ?></td></tr>
+        <tr><th scope="row">Cliente</th><td><?= enlace_a_cliente($nota['cliente_id'], $nota['cliente']) ?></td></tr>
+        <tr><th scope="row">Boleta</th><td>Boleta #<?= (int) $nota['boleta_id'] ?></td></tr>
+        <tr><th scope="row">Motivo</th><td><?= e($nota['motivo']) ?></td></tr>
+        <tr><th scope="row">Emitida</th><td><?= e($nota['fecha']) ?></td></tr>
+        <tr><th scope="row">Monto a devolver</th><td><?= dinero_en_moneda((float) $nota['monto'], $nota['moneda_codigo']) ?></td></tr>
     </table>
 
     <?php if ($devuelta): ?>

@@ -89,7 +89,7 @@ $cobradoNeto = $cobradoBruto - $devoluciones;
     <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Cliente</th><th>Fecha</th><th>Método</th><th>Origen</th><th class="num">Monto</th><th><span class="solo-lectores">Acciones</span></th></tr>
+            <tr><th scope="col">Cliente</th><th scope="col">Fecha</th><th scope="col">Método</th><th scope="col">Origen</th><th scope="col" class="num">Monto</th><th scope="col"><span class="solo-lectores">Acciones</span></th></tr>
             </thead>
             <tbody>
             <?php foreach ($pagos as $p): ?>

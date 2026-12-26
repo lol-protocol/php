@@ -68,8 +68,8 @@ use App\Vista\Etiquetas;
         <table>
             <thead>
             <tr>
-                <th>Cliente</th><th>Concepto</th><th>Emisión</th><th>Vencimiento</th>
-                <th class="num">Monto</th><th class="num">Saldo</th><th>Estado</th><th><span class="solo-lectores">Acciones</span></th>
+                <th scope="col">Cliente</th><th scope="col">Concepto</th><th scope="col">Emisión</th><th scope="col">Vencimiento</th>
+                <th scope="col" class="num">Monto</th><th scope="col" class="num">Saldo</th><th scope="col">Estado</th><th scope="col"><span class="solo-lectores">Acciones</span></th>
             </tr>
             </thead>
             <tbody>

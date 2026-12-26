@@ -15,7 +15,7 @@ final class AuditoriaDeTasas
      */
     public static function texto(string $fuente, DateTimeImmutable $cuando, array $informe): string
     {
-        $filas = ['boletas' => 0, 'pagos' => 0, 'notas_credito' => 0];
+        $filas = ReexpresionDeTasas::SIN_FILAS;
         foreach ($informe['reexpresadas'] as $cuenta) {
             foreach ($cuenta as $tabla => $cantidad) {
                 $filas[$tabla] += $cantidad;
