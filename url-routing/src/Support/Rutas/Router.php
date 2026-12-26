@@ -15,7 +15,7 @@ use App\Support\Rutas\Consultas\Tablas;
  *
  * The work is in App\Routing (Canonica, Redireccion, Resolucion, Controlador, Pista, Tipos, Palabras, Segmentos);
  * the grammar and its examples are in docs/URL_STRUCTURES.md. Numeric ids MUST be generated zero-padded to their
- * type's fixed width (see `enlace()`). dispatch() always RETURNS the response body (never echoes it).
+ * type's fixed width (see `enlace()`). despachar() always RETURNS the response body (never echoes it).
  */
 
 class Router
@@ -24,7 +24,7 @@ class Router
     use Despacho;
 
     /** First path segment reserved for the account area on every site. */
-    public const ACCOUNT_SEGMENT = '0';
+    public const SEGMENTO_DE_CUENTA = '0';
 
     /** @var array<string, mixed> */
     protected $config = [];
@@ -40,11 +40,11 @@ class Router
 
     public function __construct()
     {
-        $this->segments = $this->parseSegments($_SERVER['REQUEST_URI'] ?? '/');
-        $this->initializeStrategies();
+        $this->segments = $this->leerSegmentos($_SERVER['REQUEST_URI'] ?? '/');
+        $this->iniciarEstrategias();
     }
 
-    protected function initializeStrategies(): void
+    protected function iniciarEstrategias(): void
     {
         $this->strategies = Estrategias::todas();
     }
@@ -58,12 +58,12 @@ class Router
     /**
      * @return list<string>
      */
-    protected function parseSegments(string $uri): array
+    protected function leerSegmentos(string $uri): array
     {
         return Segmentos::de($uri);
     }
 
-    public function loadConfig(string $configFile): void
+    public function cargarConfig(string $configFile): void
     {
         $this->config = require $configFile;
         $this->palabras = null;

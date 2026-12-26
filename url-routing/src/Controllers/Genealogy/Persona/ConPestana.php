@@ -33,7 +33,7 @@ trait ConPestana
      */
     private static function codigoDe(string $accion): int
     {
-        $codigo = ServiceLocator::getInstance()->enrutador()->actionCode('persona', $accion);
+        $codigo = ServiceLocator::getInstance()->enrutador()->codigoDeAccion('persona', $accion);
         if ($codigo === null) {
             throw new \LogicException("La acción «{$accion}» de persona no está en config/routes.");
         }

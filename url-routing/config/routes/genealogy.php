@@ -113,7 +113,7 @@ return [
         // The queue where the exclusions are verified, rejected and revoked: /x/, for the reviewer (REVISOR_TOKEN) and the owner
         // (see ExclusionController). Not under /0/ on purpose: the reviewer is not the owner and does not enter the account area.
         'x' => ['controller' => 'Genealogy\ExclusionController', 'method' => 'index', 'noindex' => true],
-        Router::ACCOUNT_SEGMENT => [
+        Router::SEGMENTO_DE_CUENTA => [
             'controller' => 'Genealogy\CuentaController',
             'method' => 'index',
             'noindex' => true,
