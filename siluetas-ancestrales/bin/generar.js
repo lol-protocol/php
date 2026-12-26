@@ -85,8 +85,16 @@ ejecutar(() => {
   const argumentos = leerArgumentos(process.argv.slice(2), OPCIONES);
   const { val, num, flag, pideAyuda } = argumentos;
   if (pideAyuda) { console.log(AYUDA); return; }
-  if (flag('colores')) { mostrarColores(val('colores'), num('anio')); return; }
-  if (flag('listar')) { listar(val('listar')); return; }
+  const consulta = ['colores', 'listar'].find(flag);
+  if (consulta) {
+    // Una consulta solo imprime: cualquier otra opción (un -o, un filtro) se ignoraría sin avisar.
+    const admitidas = consulta === 'colores' ? ['colores', 'anio'] : ['listar'];
+    const sobra = [...OPCIONES.booleanas, ...OPCIONES.conValor].find((n) => flag(n) && !admitidas.includes(n));
+    if (sobra) throw new Error(`${sobra === 'o' ? '-o' : `--${sobra}`} no funciona con --${consulta}.`);
+    if (consulta === 'colores') mostrarColores(val('colores'), num('anio'));
+    else listar(val('listar'));
+    return;
+  }
 
   for (const [n, otras] of Object.entries(SOLO_CON)) if (flag(n) && !otras.some(flag)) throw new Error(`--${n} solo sirve con ${otras.map((o) => `--${o}`).join(' o ')}.`);
   if (flag('hoja') && flag('familia')) throw new Error('--hoja y --familia no van juntas: elige una.');
