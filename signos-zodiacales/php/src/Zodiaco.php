@@ -58,8 +58,8 @@ final class Zodiaco
 
     public const AFINIDADES = ['alta', 'media', 'neutra', 'baja'];
 
-    /** Los 72 ángeles van de ocho en ocho en nueve coros, de los Serafines a los Ángeles. */
-    public const COROS = ['serafines', 'querubines', 'tronos', 'dominaciones', 'virtudes', 'potestades', 'principados', 'arcangeles', 'angeles'];
+    /** Los 72 ángeles van de ocho en ocho en nueve coros, de los Serafines a los Ángeles; las Potestades (33–40), antes que las Virtudes (41–48). */
+    public const COROS = ['serafines', 'querubines', 'tronos', 'dominaciones', 'potestades', 'virtudes', 'principados', 'arcangeles', 'angeles'];
 
     /** @deprecated desde 1.5.0: estaba mal escrito; usa COROS. */
     public const CHOROS = self::COROS;

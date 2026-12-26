@@ -43,6 +43,10 @@ class PruebasDeDatos(unittest.TestCase):
     def test_las_ramas_terrestres_van_en_orden(self):
         self.assertEqual("".join(s["rama"]["hanzi"] for s in self.chinos), "子丑寅卯辰巳午未申酉戌亥")
 
+    def test_el_elemento_fijo_de_cada_animal_es_el_de_su_rama(self):
+        self.assertEqual([s["elemento"] for s in self.chinos],
+                         ["agua", "tierra", "madera", "madera", "tierra", "fuego", "fuego", "tierra", "metal", "metal", "tierra", "agua"])
+
     def test_los_troncos_celestes_van_en_orden(self):
         self.assertEqual("".join(t["hanzi"] for t in self.datos["troncos"]), "甲乙丙丁戊己庚辛壬癸")
 
@@ -170,6 +174,19 @@ class PruebasDeValidacion(PruebasDeUnValidador):
     def test_detecta_un_idioma_que_falta(self):
         del self.datos["signos"][0]["nombres"]["da"]
         self.assertDetecta("nombres")
+
+    def test_detecta_signos_en_otro_orden(self):
+        signos = self.datos["signos"]
+        signos[0], signos[1] = signos[1], signos[0]
+        self.assertDetecta("signos/tropical: el que empieza el 21/03 no sigue al anterior")
+
+    def test_detecta_una_plantilla_con_un_campo_que_no_existe(self):
+        self.datos["nombres_del_ciclo"]["es"]["plantilla"] = "{animal} de {elemento} {tronco}"
+        self.assertDetecta("la plantilla usa campos que no existen: ['tronco']")
+
+    def test_detecta_una_elision_que_no_es_true_ni_false(self):
+        self.datos["nombres_del_ciclo"]["fr"]["elision"] = "no"
+        self.assertDetecta("idiomatica y elision tienen que ser true o false")
 
     def test_detecta_un_texto_vacio(self):
         self.datos["signos"][3]["descripciones"]["es"] = "  "
