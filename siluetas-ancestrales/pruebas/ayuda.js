@@ -40,3 +40,7 @@ export function comprobarXml(svg, etiqueta = 'SVG') {
   if (unicos.size !== ids.length) falla(`ids repetidos (${ids.find((x, k) => ids.indexOf(x) !== k)})`);
   for (const r of [...svg.matchAll(/href="#([^"]+)"/g), ...svg.matchAll(/url\(#([^)]+)\)/g)]) if (!unicos.has(r[1])) falla(`referencia a un id que no existe: #${r[1]}`);
 }
+
+export const media = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+/** Los `id` que define un SVG. */
+export const idsDe = (svg) => new Set([...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));

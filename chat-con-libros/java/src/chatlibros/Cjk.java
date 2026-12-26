@@ -41,6 +41,12 @@ final class Cjk {
         return trozos;
     }
 
+    /** De unos términos en chino o japonés, solo los pares, porque los caracteres sueltos se cuelan en todas partes; si no hay ninguno, todos. */
+    static List<String> preferirPares(List<String> terminos) {
+        List<String> pares = terminos.stream().filter(termino -> Idioma.largo(termino) >= 2).toList();
+        return pares.isEmpty() ? terminos : pares;
+    }
+
     static List<String> terminos(String trozo, Predicate<String> corta) {
         List<String> terminos = new ArrayList<>();
         List<String> segmento = new ArrayList<>();

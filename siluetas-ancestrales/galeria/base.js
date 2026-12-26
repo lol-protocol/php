@@ -7,4 +7,8 @@ window.Galeria = {
 	semilla: 1,
 	/** El SVG de la figura que se ve ('' si no se pudo dibujar), para descargarlo. */
 	ultimo: '',
+	/** La semilla de la variante `i`. El módulo evita que, variante tras variante, el número pierda precisión y todas salgan iguales. */
+	semillaDeVariante: (base, i) => (base * 100 + i) % 1e12,
+	/** El año escrito en la página; sin él, `undefined`. */
+	anio: () => { const { value } = document.getElementById('anio'); return value === '' ? undefined : Number(value); },
 };

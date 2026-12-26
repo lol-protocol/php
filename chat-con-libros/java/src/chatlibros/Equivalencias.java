@@ -77,16 +77,7 @@ public final class Equivalencias {
     /** Los términos de una palabra del diccionario; en chino y japonés, si tiene dos o más caracteres, solo sus pares. */
     private static List<String> terminosDe(Idioma idioma, String palabra) {
         List<String> terminos = idioma.terminos(palabra);
-        if (idioma.esCjk()) {
-            List<String> largos = new ArrayList<>();
-            for (String t : terminos) {
-                if (Idioma.largo(t) >= 2) {
-                    largos.add(t);
-                }
-            }
-            return largos.isEmpty() ? terminos : largos;
-        }
-        return terminos;
+        return idioma.esCjk() ? Cjk.preferirPares(terminos) : terminos;
     }
 
     /** Cuántos conceptos tiene. */

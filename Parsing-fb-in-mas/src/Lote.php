@@ -97,8 +97,11 @@ final class Lote
         'linkedin.com' => ['trk', 'trkemail', 'originalsubdomain'],
         'instagram.com' => ['hl', 'igsh'],
         'wikidata.org' => ['uselang'],
-        'youtube.com' => ['si'],
-        'youtu.be' => ['si'],
+        // `t` es desde qué segundo se ve el video, `feature`/`pp`/`ab_channel`, de dónde se llegó: el video es el mismo.
+        'youtube.com' => ['si', 't', 'feature', 'pp', 'ab_channel'],
+        'youtu.be' => ['si', 't', 'feature'],
+        'threads.com' => ['xmt', 'slof'],
+        'threads.net' => ['xmt', 'slof'],
     ];
 
     /**

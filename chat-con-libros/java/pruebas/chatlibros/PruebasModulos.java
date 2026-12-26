@@ -23,6 +23,8 @@ final class PruebasModulos {
                 Cjk.partirPorEscritura("ab 书店").size() >= 2 && Cjk.esHiragana('あ') && !Cjk.esHiragana('a') && Cjk.esCjk('书'));
         comprobar("Cjk.terminos da cada carácter y cada par seguido",
                 Cjk.terminos("书店", c -> false).containsAll(List.of("书", "店", "书店")));
+        comprobar("Cjk.preferirPares deja solo los pares; si no hay ninguno, todos",
+                Cjk.preferirPares(List.of("钟", "钟声", "声")).equals(List.of("钟声")) && Cjk.preferirPares(List.of("钟")).equals(List.of("钟")));
         comprobar("Intenciones reconoce un saludo y no una pregunta del contenido",
                 "saludo".equals(Intenciones.de(es, "hola")) && Intenciones.de(es, "qué pasó con el barco") == null);
         comprobar("un saludo delante de una pregunta no la tapa",

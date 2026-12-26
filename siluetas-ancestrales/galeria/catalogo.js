@@ -3,7 +3,7 @@
 	const G = window.Galeria;
 	const { $, S } = G;
 	function barras() {
-		const anio = $('anio').value === '' ? undefined : Number($('anio').value);
+		const anio = G.anio();
 		const d = S.distribucionColor($('prenda-catalogo').value, $('rol-catalogo').value, { anio });
 		const cont = $('barras'); cont.innerHTML = '';
 		$('nota-catalogo').textContent = d.length ? (d[0].origen.startsWith('perfil') ? 'Colores propios de la prenda (' + d[0].origen + ').' : 'Esta prenda toma el color de la paleta del atuendo: el porcentaje sale del reparto entre los atuendos que la llevan.') + (anio === undefined ? '' : ' Solo tintes que existían en ' + anio + '.') : 'Esta prenda no usa ese papel de color.';

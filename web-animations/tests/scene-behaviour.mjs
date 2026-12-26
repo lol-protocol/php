@@ -25,6 +25,13 @@ const escenas = {
         informe.igual('AC: estrellas fuera de la nebulosa', estrellas.filter(([x, y]) => !(x >= 0 && x <= 100 && y >= 0 && y <= 100)).length, 0);
         informe.igual('AC: rumbos distintos', new Set(estrellas.map(([, , tx, ty]) => tx + ty)).size, 30);
     },
+    // AH: las estrellas parpadean: su opacidad vuelve a subir mientras caen.
+    async ah(page) {
+        await page.waitForSelector('.falling-star');
+        const opacidades = await page.evaluate(() => document.querySelector('.falling-star').getAnimations()[0]
+            .effect.getKeyframes().map(k => Number(k.opacity)));
+        informe.igual('AH: el brillo es intermitente', opacidades.some((o, i) => i > 0 && o > opacidades[i - 1]), true);
+    },
     // AF: seis anillos concéntricos y doce puntos a la misma distancia del centro, entre el segundo y el tercero.
     async af(page) {
         const { anillos, puntos } = await page.evaluate(() => {

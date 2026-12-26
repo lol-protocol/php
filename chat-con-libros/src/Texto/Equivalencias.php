@@ -38,10 +38,10 @@ final class Equivalencias
 
     public static function desdeTexto(string $texto): self
     {
-        $e = new self();
+        $diccionario = new self();
         foreach (Lineas::filas($texto) as $campos) {
-            $concepto = count($e->destinos);
-            $e->destinos[] = [];
+            $concepto = count($diccionario->destinos);
+            $diccionario->destinos[] = [];
             foreach ($campos as $campo) {
                 $partes = explode(':', $campo, 2);
                 if (count($partes) !== 2 || Idioma::porCodigo(trim($partes[0])) === null) {
@@ -52,17 +52,17 @@ final class Equivalencias
                 foreach (explode('|', $partes[1]) as $palabra) {
                     $terminos = self::terminosDe($idioma, $palabra);
                     foreach ($terminos as $t) {
-                        if (!in_array($t, $e->destinos[$concepto][$codigo] ?? [], true)) {
-                            $e->destinos[$concepto][$codigo][] = $t;
+                        if (!in_array($t, $diccionario->destinos[$concepto][$codigo] ?? [], true)) {
+                            $diccionario->destinos[$concepto][$codigo][] = $t;
                         }
                     }
-                    if (count($terminos) === 1 && !in_array($concepto, $e->origenes[$codigo][$terminos[0]] ?? [], true)) {
-                        $e->origenes[$codigo][$terminos[0]][] = $concepto;
+                    if (count($terminos) === 1 && !in_array($concepto, $diccionario->origenes[$codigo][$terminos[0]] ?? [], true)) {
+                        $diccionario->origenes[$codigo][$terminos[0]][] = $concepto;
                     }
                 }
             }
         }
-        return $e;
+        return $diccionario;
     }
 
     /**
@@ -74,11 +74,7 @@ final class Equivalencias
     private static function terminosDe(Idioma $idioma, string $palabra): array
     {
         $terminos = $idioma->terminos($palabra);
-        if ($idioma->esCjk()) {
-            $largos = array_values(array_filter($terminos, static fn (string $t): bool => mb_strlen($t) >= 2));
-            return $largos !== [] ? $largos : $terminos;
-        }
-        return $terminos;
+        return $idioma->esCjk() ? Cjk::preferirPares($terminos) : $terminos;
     }
 
     /** Cuántos conceptos tiene. */
@@ -99,9 +95,9 @@ final class Equivalencias
         $salida = [];
         foreach ($terminos as $t) {
             foreach ($this->origenes[$de][$t] ?? [] as $concepto) {
-                foreach ($this->destinos[$concepto][$a] ?? [] as $x) {
-                    if (!in_array($x, $salida, true)) {
-                        $salida[] = $x;
+                foreach ($this->destinos[$concepto][$a] ?? [] as $traduccion) {
+                    if (!in_array($traduccion, $salida, true)) {
+                        $salida[] = $traduccion;
                     }
                 }
             }

@@ -1,5 +1,5 @@
 """Los árboles: el calendario celta, el horóscopo de los árboles y los rasgos de los 27 nakshatras."""
-from .calendario import _el_que_cubre
+from .calendario import _el_que_cubre, _mes_dia
 from .datos import _copia, cargar_arboles
 from .frases import _frase_de, _glosarios
 from .validacion import _exigir_fecha, _exigir_uno_de
@@ -32,7 +32,7 @@ def arbol_celta(fecha):
     (es el «día del año») y devuelve None.
     """
     _exigir_fecha(fecha)
-    clave = (fecha.month, fecha.day)
+    clave = _mes_dia(fecha)
     celta = cargar_arboles()["calendario_celta"]
     if list(clave) == celta["dia_sin_arbol"]:
         return None
@@ -48,7 +48,7 @@ def arbol_de_fecha(fecha):
     """
     _exigir_fecha(fecha)
     tramos = ((*tramo, (entrada, tramo)) for entrada in cargar_arboles()["horoscopo"] for tramo in entrada["tramos"])
-    entrada, tramo = _el_que_cubre((fecha.month, fecha.day), tramos, "ningún árbol")
+    entrada, tramo = _el_que_cubre(_mes_dia(fecha), tramos, "ningún árbol")
     return _copia({"arbol": _arbol(entrada["arbol"]), "tramo": tramo, "rasgos": entrada["rasgos"]})
 
 

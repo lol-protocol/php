@@ -9,7 +9,7 @@ use ChatLibros\Texto\Codificacion;
  * El zip de un EPUB o de un Word (.docx), que es una entrada de otra persona: lee por nombre (nunca extrae a disco), con tope por entrada y
  * en total, resuelve las rutas del propio libro sin salirse del zip y lee el XML sin entidades externas ni red.
  */
-final class ZipDeEpub
+final class ZipDeLibro
 {
     /** Bytes descomprimidos que se aceptan de una sola entrada. */
     public const MAX_ENTRADA = 20 * 1024 * 1024;
@@ -47,7 +47,7 @@ final class ZipDeEpub
         $zip = new \ZipArchive();
         if ($zip->open($ruta, \ZipArchive::RDONLY) !== true) {
             // Word guarda un documento con contraseña, y los .doc de antes de 2007, en el formato antiguo de Office.
-            $deOffice = is_file($ruta) && Codificacion::esOfficeAntiguo((string) @file_get_contents($ruta, false, null, 0, 8));
+            $deOffice = Codificacion::esOfficeAntiguo(Codificacion::primerosBytes($ruta));
             throw new \RuntimeException($deOffice
                 ? basename($ruta) . ' tiene contraseña o es un Word antiguo (.doc): ábrelo en Word y guárdalo como .docx sin contraseña.'
                 : "No se pudo abrir el $formato (¿es un archivo válido?): " . basename($ruta));

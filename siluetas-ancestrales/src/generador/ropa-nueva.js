@@ -1,4 +1,5 @@
 // Ropa nueva elegida al azar.
+import { LADOS } from '../ropa/tipos.js';
 import { crearAzar } from '../nucleo/azar.js';
 import { oscurecer } from '../nucleo/color.js';
 import { redondear } from '../nucleo/numeros.js';
@@ -34,7 +35,7 @@ function paramsTorso(azar, { estilo, vestido, festivo, ornato }) {
     ribeteBajo: azar.bool(ornato) ? redondear(azar.entre(0.015, 0.035), 3) : false,
     bandas: azar.bool(ornato * 0.5) ? azar.elegir(['central', 'lateral']) : undefined,
     botones: azar.bool(0.3) ? azar.int(3, 8) : 0,
-    cruzada: azar.bool(0.12) ? azar.elegir(['izq', 'der']) : undefined,
+    cruzada: azar.bool(0.12) ? azar.elegir(LADOS) : undefined,
     volantes: vestido && azar.bool(festivo ? 0.4 : 0.1) ? azar.int(1, 3) : 0,
     patron: patronAzar(azar, festivo ? 0.35 : 0.15),
     bandaPatron: azar.bool(ornato * 0.5) ? azar.elegir(ROLES_PATRON) : undefined,
@@ -55,7 +56,7 @@ function paramsManto(azar, ornato) {
   const tipo = azar.elegir(['capa', 'poncho', 'drapeado', 'chal']);
   const params = { capa: { largo: azar.elegir(['cadera', 'muslo', 'pantorrilla', 'tobillo', 'suelo']), ancho: redondear(azar.entre(0.6, 1.3)), cierre: 'broche', ribete: azar.bool(0.6), ribeteBajo: azar.bool(ornato) },
       poncho: { largo: azar.elegir(['cadera', 'muslo-alto', 'muslo']), ancho: redondear(azar.entre(0.8, 1.2)), listas: azar.int(0, 4), punta: redondear(azar.entre(0.02, 0.09), 2), patron: patronAzar(azar, 0.35) },
-      drapeado: { largo: azar.elegir(['pantorrilla', 'tobillo', 'suelo']), lado: azar.elegir(['izq', 'der']), pliegues: azar.int(3, 7), orla: azar.bool(0.6), patron: patronAzar(azar, 0.25) },
+      drapeado: { largo: azar.elegir(['pantorrilla', 'tobillo', 'suelo']), lado: azar.elegir(LADOS), pliegues: azar.int(3, 7), orla: azar.bool(0.6), patron: patronAzar(azar, 0.25) },
       chal: { largo: azar.elegir(['pecho', 'cintura', 'cadera']), flecos: azar.bool(0.5), patron: patronAzar(azar, 0.3) } }[tipo];
   return { tipo, params };
 }
@@ -99,9 +100,9 @@ export function generarRopaNueva(opc = {}) {
     add('capa', tipo, params, col({ principal: pal.B ?? pal.A, secundario: pal.A }), 'Manto nuevo');
   }
   // Faja, cuello, calzado, accesorios
-  if (azar.bool(vestido ? 0.45 : 0.55)) add('faja', 'faja', { y: azar.elegir(['cintura', 'cintura', 'cadera', 'pecho']), ancho: redondear(azar.entre(0.008, 0.05), 3), hebilla: azar.bool(0.4), cuelga: azar.bool(0.3) ? azar.elegir(['izq', 'der']) : undefined, doble: azar.bool(0.2), patron: patronAzar(azar, 0.2) }, col({ principal: pal.C ?? pal.A, ribete: pal.D }), 'Faja nueva');
+  if (azar.bool(vestido ? 0.45 : 0.55)) add('faja', 'faja', { y: azar.elegir(['cintura', 'cintura', 'cadera', 'pecho']), ancho: redondear(azar.entre(0.008, 0.05), 3), hebilla: azar.bool(0.4), cuelga: azar.bool(0.3) ? azar.elegir(LADOS) : undefined, doble: azar.bool(0.2), patron: patronAzar(azar, 0.2) }, col({ principal: pal.C ?? pal.A, ribete: pal.D }), 'Faja nueva');
   if (azar.bool(festivo ? 0.8 : 0.4)) add('cuello', 'cuello', { tipo: azar.elegir(CUELLOS), colgante: azar.bool(0.4) }, col({ principal: pal.D ?? pal.B, secundario: pal.B }), 'Adorno de cuello nuevo');
   add('calzado', 'calzado', { tipo: azar.elegir(CALZADOS), hebilla: azar.bool(0.2) }, col({ principal: oscurecer(pal.C ?? pal.A, 0.35), secundario: pal.B }), 'Calzado nuevo');
-  if (azar.bool(ornato * 0.7)) add('accesorio', 'accesorio', { tipo: azar.elegir(['brazaletes', 'bolso']), alto: azar.bool(0.3), lado: azar.elegir(['izq', 'der']) }, col({ principal: pal.D }), 'Accesorio nuevo');
+  if (azar.bool(ornato * 0.7)) add('accesorio', 'accesorio', { tipo: azar.elegir(['brazaletes', 'bolso']), alto: azar.bool(0.3), lado: azar.elegir(LADOS) }, col({ principal: pal.D }), 'Accesorio nuevo');
   return { prendas: out, paleta: pal, nombre: `Ropa nueva (${estilo}), semilla ${semilla}` };
 }

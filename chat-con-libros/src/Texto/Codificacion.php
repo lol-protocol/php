@@ -100,6 +100,13 @@ final class Codificacion
         return str_starts_with($inicio, "\xD0\xCF\x11\xE0");
     }
 
+    /** Los bytes del comienzo de un archivo que bastan para formatoAjeno y esOfficeAntiguo; vacío si no se puede leer. */
+    public static function primerosBytes(string $ruta): string
+    {
+        return is_file($ruta) ? (string) @file_get_contents($ruta, false, null, 0, 8) : '';
+    }
+
+    /** La codificación más probable de un texto que no es UTF-8 ni UTF-16; Windows-1252 si ninguna otra se distingue. */
     public static function detectar(string $bytes): string
     {
         $muestra = substr($bytes, 0, self::MUESTRA);

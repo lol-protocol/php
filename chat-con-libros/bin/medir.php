@@ -36,7 +36,6 @@ use ChatLibros\Rutas;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
 
-
 /**
  * @param list<string> $argv los argumentos de la línea de comandos
  * @return array{0:list<string>, 1:string, 2:bool} los pares libro/preguntas, el modo y si se pide el detalle
@@ -46,13 +45,13 @@ function leerArgumentos(array $argv): array
     $archivos = [];
     $modo = 'auto';
     $detalle = false;
-    foreach (array_slice($argv, 1) as $a) {
-        if (str_starts_with($a, '--modo=')) {
-            $modo = substr($a, strlen('--modo='));
-        } elseif ($a === '--detalle') {
+    foreach (array_slice($argv, 1) as $argumento) {
+        if (str_starts_with($argumento, '--modo=')) {
+            $modo = substr($argumento, strlen('--modo='));
+        } elseif ($argumento === '--detalle') {
             $detalle = true;
         } else {
-            $archivos[] = $a;
+            $archivos[] = $argumento;
         }
     }
     if (!in_array($modo, ['auto', 'parrafos', 'largo'], true) || $archivos === [] || count($archivos) % 2 !== 0) {
@@ -60,7 +59,6 @@ function leerArgumentos(array $argv): array
     }
     return [$archivos, $modo, $detalle];
 }
-
 
 [$archivos, $modo, $detalle] = leerArgumentos($argv);
 $filas = [];
@@ -99,12 +97,12 @@ for ($i = 0; $i < count($archivos); $i += 2) {
 }
 
 printf("%-16s %-3s %7s %5s %-8s %6s %5s %7s %7s %7s %9s %8s\n", 'libro', 'id.', 'pasajes', 'cap.', 'modo', 'válid.', 'desc.', 'cap 1°', 'cap 3°', 'clave', 'índice ms', 'preg. ms');
-foreach ($filas as $f) {
+foreach ($filas as $fila) {
     $pct = static fn (int $n, int $d): string => $d > 0 ? sprintf('%d/%d', $n, $d) : '-';
     printf(
         "%-16s %-3s %7d %5d %-8s %6d %5d %7s %7s %7s %9.0f %8.1f\n",
-        $f['libro'], $f['idioma'], $f['pasajes'], $f['capitulos'], $f['modo'], $f['validas'], $f['descartadas'],
-        $pct($f['cap1'], $f['validas']), $pct($f['cap3'], $f['validas']), $pct($f['clave'], $f['validas']), $f['msIndice'], $f['msPregunta'],
+        $fila['libro'], $fila['idioma'], $fila['pasajes'], $fila['capitulos'], $fila['modo'], $fila['validas'], $fila['descartadas'],
+        $pct($fila['cap1'], $fila['validas']), $pct($fila['cap3'], $fila['validas']), $pct($fila['clave'], $fila['validas']), $fila['msIndice'], $fila['msPregunta'],
     );
 }
 $total = [];

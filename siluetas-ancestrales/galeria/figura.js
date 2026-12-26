@@ -4,7 +4,7 @@
 	const { $, S } = G;
 	// Un valor que no vale (edad 150, año fuera de rango) se dice en pantalla en vez de dejar la figura anterior sin explicación.
 	function dibujar() {
-		try { pintar(); } catch (e) { $('info').textContent = `No se pudo dibujar: ${e.message}`; $('escena').innerHTML = ''; $('mosaico').innerHTML = ''; $('estimaciones').innerHTML = ''; $('paleta').innerHTML = ''; $('colores-persona').innerHTML = ''; G.ultimo = ''; }
+		try { pintar(); } catch (e) { $('info').textContent = `No se pudo dibujar: ${e.message}`; for (const id of ['escena', 'mosaico', 'estimaciones', 'paleta', 'colores-persona']) $(id).innerHTML = ''; G.ultimo = ''; }
 	}
 	function pintar() {
 		$('semilla').textContent = G.semilla;
@@ -30,10 +30,11 @@
 		}
 		const mos = $('mosaico'); mos.innerHTML = '';
 		for (let i = 1; i <= 12; i++) {
-			const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Usar la variante ${i} (semilla ${G.semilla * 100 + i})`);
-			const o = G.opciones({ semilla: G.semilla * 100 + i, detalle: 'medio', fondo: 'ninguno' });
+			const semilla = G.semillaDeVariante(G.semilla, i);
+			const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Usar la variante ${i} (semilla ${semilla})`);
+			const o = G.opciones({ semilla, detalle: 'medio', fondo: 'ninguno' });
 			b.innerHTML = S.generarSVG(o);
-			b.addEventListener('click', () => { G.semilla = G.semilla * 100 + i; dibujar(); });
+			b.addEventListener('click', () => { G.semilla = semilla; dibujar(); });
 			mos.appendChild(b);
 		}
 	}

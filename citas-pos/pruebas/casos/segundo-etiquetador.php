@@ -136,7 +136,7 @@ $pruebas['segundo-etiquetador: rechaza argumentos desconocidos o vacíos'] = fun
 };
 
 $pruebas['segundo-etiquetador: con el etiquetador de verdad, el revisor automático aprueba las etiquetas de una cita verificada'] = function (): void {
-    $dir = proyectoConCitas([citaConExtractos(['etiquetas' => ETIQUETAS_DE_PRUEBA])], EXTRACTOS_BUENOS);
+    $dir = proyectoConCitaRevisable();
     @unlink($dir . '/datos/dinamicos/segundo-etiquetador.json');
     pasa(correr($dir . '/bin/segundo-etiquetador.php', ['--etiquetador=' . CARPETA_ETIQUETADOR_REAL]), 'ACUERDO  spa-t1: 100.0 % de acuerdo');
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), '2 fila(s)');

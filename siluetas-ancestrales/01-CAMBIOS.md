@@ -77,3 +77,11 @@
 - 🐛 `renderizar(null)` y `tintesDelAnio('…')` daban un `TypeError`.
 - 📝 `src/index.d.ts`: tipos para `buscarAtuendos`, las funciones de color y `poseAleatoria` (antes `unknown`).
 - ♻️ Los gestos del brazo se reparten en `brazo-base.js`, `gestos-juntos.js`, `gestos-cabeza.js` y `gestos-brazo.js`; la validación de la pose pasa a `validar-pose.js`. Los SVG salen idénticos.
+
+## 🔧 Cuarta revisión (2026-12-26)
+
+- 🐛 Galería: tras encadenar unas seis variantes, las 12 miniaturas salían iguales (la semilla perdía precisión).
+- 🐛 Galería: escribir `0` en la edad dibujaba una persona de 30 en vez de decir que no vale.
+- 🏷️ Nombres: en `cobertura.js`, `cuenta`, `P` y `G` se separan según lo que hacen; en `prendas.html`, `opciones` pasa a `llenarFiltro`.
+- ♻️ Sin repetir: `SEXOS`, `LADOS`, la variación de la pose, el año y el SVG a descargar de la galería, y las ayudas de las pruebas.
+- 📝 `docs/vista-lateral.md`: cifras de líneas al día.

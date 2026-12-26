@@ -3,8 +3,8 @@ flowchart LR
     cambio(["Cambio en chat-con-libros/<br/>o en su workflow"]) --> ci["GitHub Actions<br/>pruebas-chat-con-libros.yml"]
 
     subgraph jphp["Job php"]
-        t1["php pruebas/ejecutar.php<br/>núcleo, libros largos, EPUB, colecciones,<br/>API web, IA con cliente falso"]
-        t2["php bin/vectores.php --comprobar<br/>vectores.tsv al día"]
+        t1["php pruebas/ejecutar.php<br/>núcleo, libros largos, EPUB, Word, PDF, colecciones,<br/>API web, IA con cliente falso"]
+        t2["php bin/vectores.php --comprobar<br/>vectores*.tsv al día"]
     end
     subgraph jjava["Job java"]
         t3["javac + EjecutarPruebas<br/>pruebas de la búsqueda"]
@@ -13,7 +13,7 @@ flowchart LR
     ci --> jphp
     ci --> jjava
 
-    vec[("pruebas/datos/vectores.tsv")]
+    vec[("pruebas/datos/vectores*.tsv")]
     ev[("pruebas/datos/evaluacion.tsv<br/>aciertos con y sin sinónimos")]
     ev --> t1
     ev --> t3

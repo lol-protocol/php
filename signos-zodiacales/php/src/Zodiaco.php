@@ -59,7 +59,10 @@ final class Zodiaco
     public const AFINIDADES = ['alta', 'media', 'neutra', 'baja'];
 
     /** Los 72 ángeles van de ocho en ocho en nueve coros, de los Serafines a los Ángeles. */
-    public const CHOROS = ['serafines', 'querubines', 'tronos', 'dominaciones', 'virtudes', 'potestades', 'principados', 'arcangeles', 'angeles'];
+    public const COROS = ['serafines', 'querubines', 'tronos', 'dominaciones', 'virtudes', 'potestades', 'principados', 'arcangeles', 'angeles'];
+
+    /** @deprecated desde 1.5.0: estaba mal escrito; usa COROS. */
+    public const CHOROS = self::COROS;
 
     public const TIPOS_DE_ESPIRITU = ['angel', 'demonio'];
 
@@ -187,8 +190,8 @@ final class Zodiaco
     public static function tramosDeEspiritus(string $idSigno, ?int $anio = null): array { return Espiritus::tramosDeEspiritus($idSigno, $anio); }
 
     /**
-     * El ángel del Shem ha-Mephorash que rige una fecha (zodiaco tropical): «angel», «signo», «coro» (una de
-     * CHOROS) y «tramo» (las fechas de ese ángel; el 29/02 cuenta con el 28/02). Las fechas son aproximadas.
+     * El ángel del Shem ha-Mephorash que rige una fecha (zodiaco tropical): «angel», «signo», «coro» (uno de
+     * COROS) y «tramo» (las fechas de ese ángel; el 29/02 cuenta con el 28/02). Las fechas son aproximadas.
      *
      * @return array{angel: array<string, mixed>, signo: array<string, mixed>, coro: string, tramo: array<int, array<int, int>>}
      */

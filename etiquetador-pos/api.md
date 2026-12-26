@@ -93,10 +93,10 @@ Cada modelo se carga la primera vez que se pide y queda en memoria, una sola vez
 
 Con los scripts de [`vps-setup/`](../vps-setup/README.md) (Ubuntu 24.04, Nginx, Certbot, sin Docker), que ya montan una app Python con gunicorn, su usuario de sistema y su servicio systemd. En el ejemplo la app se llama `etiquetador`, el dominio es `api.ejemplo.cl` y el puerto local es `8010`; cambia los tres por los tuyos. Desde la carpeta `vps-setup/` del servidor:
 
-1. **Crea la app.** `APP_DB=0` porque no usa base de datos, y `MAX_UPLOAD=1M` porque no necesita subidas grandes:
+1. **Crea la app.** `APP_DB=0` porque no usa base de datos, `MAX_UPLOAD=1M` porque no necesita subidas grandes y `RATE_LIMIT=2r/s` porque cada petición puede ocupar cerca de un segundo de CPU (ver «Si queda abierta a internet»):
 
    ```sh
-   APP_DB=0 MAX_UPLOAD=1M ./06_B-setup-python-app.sh etiquetador api.ejemplo.cl 8010
+   APP_DB=0 MAX_UPLOAD=1M RATE_LIMIT=2r/s ./06_B-setup-python-app.sh etiquetador api.ejemplo.cl 8010
    ./04-setup-ssl.sh api.ejemplo.cl tu-correo@ejemplo.cl
    ```
 
@@ -126,13 +126,9 @@ Si algo falla, `sudo journalctl -u etiquetador -n 50` muestra el registro del se
 
 ### Si queda abierta a internet
 
-La API no pide clave: cualquiera que conozca el dominio puede usarla, y cada petición ocupa CPU. Si no la vas a abrir al público, lo más simple es no publicar el dominio o llamarla solo desde tus otras apps del mismo servidor, por `http://127.0.0.1:8010`. Si la abres, conviene limitar cuántas peticiones acepta Nginx por dirección IP. Por ejemplo, en `/etc/nginx/conf.d/etiquetador-limite.conf`:
+La API no pide clave: cualquiera que conozca el dominio puede usarla, y cada petición ocupa CPU (un texto de 100 KB, cerca de un segundo). Si no la vas a abrir al público, lo más simple es no publicar el dominio o llamarla solo desde tus otras apps del mismo servidor, por `http://127.0.0.1:8010`.
 
-```nginx
-limit_req_zone $binary_remote_addr zone=etiquetador:10m rate=5r/s;
-```
-
-y, dentro del bloque `location /` del sitio (`/etc/nginx/sites-available/api.ejemplo.cl`), `limit_req zone=etiquetador burst=20 nodelay;`. Después, `sudo nginx -t && sudo systemctl reload nginx`. Volver a correr `06_B` reescribe el sitio y quita esa línea.
+Si la abres, `06_B` ya limita cuántas peticiones acepta Nginx por dirección IP: con `RATE_LIMIT=2r/s`, como en el paso 1, son 2 por segundo, con una ráfaga de 20 (`RATE_BURST`), y lo que pasa recibe un 429. Las demás apps Python se quedan en el valor por omisión de `vps-setup/`, 10 por segundo. Para cambiar el límite, vuelve a correr el paso 1 con otro `RATE_LIMIT`: el límite vive en el sitio de Nginx que escribe `06_B`, así que correr `06_B` sin él lo deja en 10.
 
 ## Pruebas
 

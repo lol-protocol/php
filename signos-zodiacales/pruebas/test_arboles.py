@@ -31,7 +31,7 @@ class PruebasDeArboles(unittest.TestCase):
         cuenta = {}
         for dia in (datetime.date(2025, 1, 1) + datetime.timedelta(days=n) for n in range(365)):
             r = zodiaco.arbol_celta(dia)
-            if (dia.month, dia.day) == (12, 23):
+            if zodiaco._mes_dia(dia) == (12, 23):
                 self.assertIsNone(r)
             else:
                 cuenta[r["mes"]["id"]] = cuenta.get(r["mes"]["id"], 0) + 1
@@ -42,7 +42,7 @@ class PruebasDeArboles(unittest.TestCase):
         self.assertEqual(len(self.arb["horoscopo"]), 21)
         for dia in dias_del_anio_bisiesto():
             h = zodiaco.arbol_de_fecha(dia)
-            self.assertTrue(zodiaco._en_rango((dia.month, dia.day), h["tramo"][0], h["tramo"][1]), dia)
+            self.assertTrue(zodiaco._en_rango(zodiaco._mes_dia(dia), h["tramo"][0], h["tramo"][1]), dia)
 
     def test_los_cuatro_arboles_de_un_solo_dia_son_los_de_los_equinoccios_y_los_solsticios(self):
         casos = {(3, 21): "roble", (6, 24): "abedul", (9, 23): "olivo", (12, 22): "haya"}
@@ -115,6 +115,11 @@ class PruebasDeArboles(unittest.TestCase):
         self.assertEqual(sin_huso, a)  # un datetime sin huso se toma como UTC
         india = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
         self.assertEqual(zodiaco.nakshatra_de_instante(datetime.datetime(2025, 5, 5, 17, 30, tzinfo=india)), a)
+
+    def test_una_longitud_justo_en_el_limite_es_del_nakshatra_que_empieza(self):
+        from zodiaco_nucleo.luna import _posicion_del_nakshatra
+        self.assertEqual([_posicion_del_nakshatra(40.0 * k) for k in range(9)], [3 * k for k in range(9)])
+        self.assertEqual(_posicion_del_nakshatra(math.nextafter(360, 0)), 26)
 
     def test_nakshatra_rechaza_lo_que_no_es_un_instante(self):
         with self.assertRaises(TypeError):

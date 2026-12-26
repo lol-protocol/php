@@ -1,6 +1,6 @@
 # Plan: vista lateral (de perfil)
 
-Estado: **propuesta, sin código**. Es la única vista que falta (hoy hay de frente y de espalda). Este documento dice qué hay que construir, en qué orden, cuánto es y qué hay que decidir antes de empezar. Las líneas son **estimaciones** hechas a partir del tamaño del código actual (`src/figura/cuerpo/` 573 líneas en 8 archivos, `src/figura/cabeza/` 426 en 4, `src/dibujo/` 370 en 5, `src/ropa/plantillas/` 1152 en 22).
+Estado: **propuesta, sin código**. Es la única vista que falta (hoy hay de frente y de espalda). Este documento dice qué hay que construir, en qué orden, cuánto es y qué hay que decidir antes de empezar. Las líneas son **estimaciones** hechas a partir del tamaño del código actual (`src/figura/cuerpo/` 691 líneas en 12 archivos, `src/figura/cabeza/` 429 en 5, `src/dibujo/` 466 en 8, `src/ropa/plantillas/` 1192 en 22).
 
 ## Por qué no sale gratis
 

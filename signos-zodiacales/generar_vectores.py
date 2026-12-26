@@ -3,7 +3,7 @@ import datetime
 import hashlib
 import json
 import zodiaco
-from generar_constantes import IDIOMAS
+from generar_constantes import GRUPOS, IDIOMAS
 from generar_exportar import publicos
 from generar_validar_base import _dias_del_anio
 from generar_vectores_casos import (
@@ -52,7 +52,7 @@ def _animal_chino_de_instantes(datos):
 def _compatibilidades(datos):
     """Cada par de signos del mismo zodiaco (occidental y chino), en el orden de los datos."""
     filas = []
-    for tipo in ("occidental", "chino"):
+    for tipo in GRUPOS:
         del_tipo = [s["id"] for s in zodiaco._signos_de(tipo, datos)]
         for a in del_tipo:
             for b in del_tipo:
@@ -61,7 +61,7 @@ def _compatibilidades(datos):
     return filas
 
 
-def _mes_dia(dia):
+def _mm_dd(dia):
     return dia.strftime("%m-%d")
 
 
@@ -71,23 +71,23 @@ def _ids(signos):
 
 def _decanato_de(dia, sistema, datos):
     d = zodiaco.decanato(dia, sistema, datos)
-    return [_mes_dia(dia), d["signo"]["id"], d["numero"], d["regente"], d["signo_regente"]["id"]]
+    return [_mm_dd(dia), d["signo"]["id"], d["numero"], d["regente"], d["signo_regente"]["id"]]
 
 
 def _espiritu_de(dia, datos):
     """El ángel (número, id y coro), su tramo y el demonio de un día."""
     a, x = zodiaco.angel_de_fecha(dia, datos), zodiaco.demonio_de_fecha(dia, datos)
-    return [_mes_dia(dia), a["angel"]["numero"], a["angel"]["id"], a["coro"], x["demonio"]["id"], a["tramo"]]
+    return [_mm_dd(dia), a["angel"]["numero"], a["angel"]["id"], a["coro"], x["demonio"]["id"], a["tramo"]]
 
 
 def _arbol_celta_de(dia):
     celta = zodiaco.arbol_celta(dia)
-    return [_mes_dia(dia), celta and [celta["mes"]["id"], celta["arbol"]["id"]]]
+    return [_mm_dd(dia), celta and [celta["mes"]["id"], celta["arbol"]["id"]]]
 
 
 def _arbol_de(dia):
     h = zodiaco.arbol_de_fecha(dia)
-    return [_mes_dia(dia), h["arbol"]["id"], h["tramo"]]
+    return [_mm_dd(dia), h["arbol"]["id"], h["tramo"]]
 
 
 def _nakshatra_de(instante):
@@ -106,13 +106,13 @@ def _huellas(consulta, claves):
 
 
 def _vectores_de_signos(datos, dias):
-    occidentales, chinos = (zodiaco._signos_de(tipo, datos) for tipo in ("occidental", "chino"))
+    occidentales, chinos = (zodiaco._signos_de(tipo, datos) for tipo in GRUPOS)
     return {
         "version": datos["version"],
         "signo_occidental": {
-            sistema: [[_mes_dia(d), zodiaco.signo_occidental(d, sistema, datos)["id"]] for d in dias] for sistema in zodiaco.SISTEMAS
+            sistema: [[_mm_dd(d), zodiaco.signo_occidental(d, sistema, datos)["id"]] for d in dias] for sistema in zodiaco.SISTEMAS
         },
-        "cuspide": [[_mes_dia(d), _ids(zodiaco.cuspide(d, "tropical", 1, datos))] for d in dias],
+        "cuspide": [[_mm_dd(d), _ids(zodiaco.cuspide(d, "tropical", 1, datos))] for d in dias],
         "animal_chino": _animal_chino_de_cada_anio(datos),
         "animal_chino_de_fecha": _animal_chino_en_los_cambios_de_anio(datos),
         "animal_chino_de_instante": _animal_chino_de_instantes(datos),

@@ -21,7 +21,7 @@ final class CapitulosDeGutenberg
     public static function partir(array $lineas): array
     {
         // Las líneas de solo guiones o signos de igual (el separador de algunas ediciones) no son texto.
-        $lineas = array_values(array_filter($lineas, static fn (string $l): bool => preg_match('/^\s*[-=_*]{5,}\s*$/', $l) !== 1));
+        $lineas = array_values(array_filter($lineas, static fn (string $linea): bool => preg_match('/^\s*[-=_*]{5,}\s*$/', $linea) !== 1));
         $capitulos = [['titulo' => '', 'parrafos' => []]];
         /** @var list<string> $parrafo */
         $parrafo = [];
@@ -33,29 +33,31 @@ final class CapitulosDeGutenberg
         };
         $n = count($lineas);
         for ($i = 0; $i < $n; $i++) {
-            $l = Lineas::recortar($lineas[$i]);
-            if ($l === '') {
+            $linea = Lineas::recortar($lineas[$i]);
+            if ($linea === '') {
                 $cerrar();
                 continue;
             }
             $anteriorVacia = $i === 0 || Lineas::recortar($lineas[$i - 1]) === '';
-            $esNumero = $anteriorVacia && TextoPlano::esNumeroDeCapitulo($l);
+            $esNumero = $anteriorVacia && TextoPlano::esNumeroDeCapitulo($linea);
             // En chino, «第三回» puede venir pegado a la línea de arriba, sin línea en blanco.
-            $etiquetaHan = preg_match('/\p{Han}/u', $l) === 1 && mb_strlen($l) <= self::LARGO_ENCABEZADO_HAN && Libro::esEncabezadoDeCapitulo($l);
-            if (($parrafo === [] || $etiquetaHan) && ($esNumero || Libro::esEncabezadoDeCapitulo($l))) {
+            $esHan = preg_match('/\p{Han}/u', $linea) === 1;
+            $soloEtiqueta = mb_strlen($linea) <= self::LARGO_ENCABEZADO_HAN;
+            $abreCapitulo = Libro::esEncabezadoDeCapitulo($linea);
+            if (($abreCapitulo && ($parrafo === [] || ($esHan && $soloEtiqueta))) || ($esNumero && $parrafo === [])) {
                 $cerrar();
                 // El título sigue en las líneas de abajo, hasta la primera en blanco.
                 // En chino y japonés el título suele venir en la misma línea («第一回　甄士隱…»), y lo que
                 // sigue es ya el texto: solo se pegan líneas si el encabezado es solo la etiqueta («第一回»).
-                $titulo = $l;
-                $yaTieneTitulo = preg_match('/\p{Han}/u', $l) === 1 && mb_strlen($l) > self::LARGO_ENCABEZADO_HAN;
+                $titulo = $linea;
+                $yaTieneTitulo = $esHan && !$soloEtiqueta;
                 for ($k = 0; !$yaTieneTitulo && $k < self::LINEAS_DE_TITULO && $i + 1 < $n && Lineas::recortar($lineas[$i + 1]) !== ''; $k++) {
                     $titulo .= ' ' . Lineas::recortar($lineas[++$i]);
                 }
                 $capitulos[] = ['titulo' => $titulo, 'parrafos' => []];
                 continue;
             }
-            $parrafo[] = $l;
+            $parrafo[] = $linea;
         }
         $cerrar();
         return $capitulos;
