@@ -31,7 +31,8 @@ class ParticleEmitterToggle extends AnimationToggle {
         this._stopEmitting();
         if (!this.isAnimating) return;
         this.emitterIntervalId = setInterval(() => {
-            if (this.isAnimating) this.emitFn();
+            // Oculta, la página no avanza sus animaciones: lo emitido se amontonaría sin borrarse.
+            if (this.isAnimating && !document.hidden) this.emitFn();
         }, this.emitInterval);
     }
 }

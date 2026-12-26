@@ -70,6 +70,9 @@ final class PruebasModulos {
         comprobar("TextoPlano numera los capítulos repetidos, como PHP",
                 repetido.pasajes().get(0).capitulo().equals("Capítulo I") && repetido.pasajes().get(1).capitulo().equals("Capítulo I · 2"));
 
+        Libro conAdornos = TextoPlano.leer("# Uno\n\nHola.\n\n# # #\n\nSigue.\n* * *\nY más.\n\n—…\n");
+        comprobar("TextoPlano: «# # #» y «* * *» separan escenas del mismo capítulo, y no son texto ni título",
+                conAdornos.pasajes().equals(List.of(new Pasaje("Uno", "Hola."), new Pasaje("Uno", "Sigue."), new Pasaje("Uno", "Y más."), new Pasaje("Uno", "—…"))));
         comprobar("Lineas.unir y «Idioma: en-GB», como en PHP",
                 Lineas.unir(List.of("uno", "dos")).equals("uno dos") && Lineas.unir(List.of("他来到了上", "海。", "“好。”", "他说")).equals("他来到了上海。“好。”他说")
                         && Lineas.unir(List.of("他说 OK", "好")).equals("他说 OK 好") && Lineas.unir(List.of()).isEmpty()

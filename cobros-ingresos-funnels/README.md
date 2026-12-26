@@ -788,8 +788,8 @@ src/
                         Database y RespaldoDeLaBase
   Nucleo/ArchivoDeEntorno.php   el .env del servidor: solo las variables de una lista cerrada
                         (nunca APP_ENV), formato NOMBRE=valor; Config lo lee después del entorno
-  Nucleo/UrlDeLaBase.php      DATABASE_URL desarmada en DB_HOST, DB_PORT, DB_NAME, DB_USER y
-                        DB_PASSWORD; una URL mal armada falla sin repetir la clave
+  Nucleo/UrlDeLaBase.php      DATABASE_URL desarmada en DB_HOST, DB_PORT, DB_NAME, DB_USER,
+                        DB_PASSWORD y DB_SSLMODE; una URL mal armada falla sin repetir la clave
   Nucleo/Migrador.php          aplica datos/estaticos/migraciones/ y recuerda cuales corrieron
   Nucleo/ConexionSegura.php    detecta HTTPS (directo o detras de proxy), testeado
   Nucleo/ManejadorDeErrores.php      red de seguridad para excepciones no capturadas
@@ -831,7 +831,7 @@ src/
   Vista/View.php, Vista/funciones_de_vista.php   (los helpers que usan las vistas:
                         e(), la única forma de escapar HTML en una vista —EscapadoDeLasVistasTest
                         falla si vuelve htmlspecialchars()—, tarjeta_kpi(), fila_vacia() y etiqueta_de_mes();
-                        el resto, por tema en Vista/funciones/: dinero.php, variaciones.php,
+                        el resto, por tema en Vista/funciones/: dinero.php, tasas.php, variaciones.php,
                         enlaces.php y graficos.php; composer los carga todos, en `autoload.files`)
   Dominio/EstadoBoleta.php      calculo puro de saldo/estado de una boleta (testeado)
   Dominio/Dinero.php            montos en milésimas enteras, para compararlos sin el ruido de

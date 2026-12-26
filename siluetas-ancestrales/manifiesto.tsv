@@ -1,7 +1,7 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 00-CONTEXTO_IA.md	Contexto para otra IA: siluetas-ancestrales	35	29	Markdown			no	no		n/a	📄
 00-LEEME.md	👤 siluetas-ancestrales · guía corta (Windows → VPS)	23	19	Markdown			no	no	👤🪟🖼️🏞🚀🧰📝👀✅🌐⚠🔐🛠📚	n/a	📄🔣
-01-CAMBIOS.md	📝 Cambios del pulido (2026-12-23)	64	51	Markdown			no	no	📝✅🧪🔁♻️✏📐💪✋🙋🩹🐛🧩🌐🗂👗🔧🧹	n/a	📄🔣
+01-CAMBIOS.md	📝 Cambios del pulido (2026-12-23)	72	57	Markdown			no	no	📝✅🧪🔁♻️✏📐💪✋🙋🩹🐛🧩🌐🗂👗🔧🧹	n/a	📄🔣
 02-PENDIENTES.md	Pendientes de siluetas-ancestrales	12	9	Markdown			no	no		n/a	📄
 README.md	Guía del proyecto: uso, opciones de la API, catálogo, colores, cobertura por país y cómo se prueba	340	250	Markdown			no	no	🟢🟡🔴	n/a	📄🔣
 bin/archivos.js	Lectura y escritura de archivos de los programas de bin/, con el mismo mensaje cuando fallan	15	9	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
@@ -154,7 +154,7 @@ pruebas/figura/espalda.test.js	Vista de espalda: la figura reflejada, sin rostro
 pruebas/figura/pose.test.js	Pruebas de la pose casual y la firme: variantes, rangos naturales y simetría	115	103	JavaScript	Node >=22	65	no	no		es prueba	🧪📏
 pruebas/figura/poses-nuevas.test.js	Poses nuevas: mano sobre el pecho, manos juntas, brazos cruzados y las poses por edad.	185	162	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/figura/saludo.test.js	Pruebas del saludo: mano derecha o izquierda, altura de la mano y sin saludo	72	63	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/generador/entradas-raras.test.js	Entradas mal escritas o hostiles: dan un error claro o un aviso, y nunca un SVG con código ajeno.	82	72	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/generador/entradas-raras.test.js	Entradas mal escritas o hostiles: dan un error claro o un aviso, y nunca un SVG con código ajeno.	99	86	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/generador/epoca-por-defecto.test.js	La época por defecto de las etnias cuyas regiones mezclan épocas: niños, adultos y mayores se visten de los mismos años.	51	45	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/generador/etnia.test.js	Pruebas de las etnias: datos válidos y estimación de región, atuendo, rasgos y año	128	111	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/generador/generador.test.js	Pruebas del generador: semillas, filtros de región, año, sexo y clase, y qué pasa si no hay coincidencia	125	111	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
