@@ -3,7 +3,7 @@
 	const G = window.Galeria;
 	const { $ } = G;
 	function opciones(extra = {}) {
-		const o = { semilla: G.semilla, saludo: $('saludo').value, contorno: $('contorno').value, sexo: $('sexo').value, edad: Number($('edad').value) || 30, corpulencia: $('corpulencia').value, postura: $('postura').value,
+		const o = { semilla: G.semilla, saludo: $('saludo').value, contorno: $('contorno').value, sexo: $('sexo').value, edad: $('edad').value === '' ? 30 : Number($('edad').value), corpulencia: $('corpulencia').value, postura: $('postura').value,
 			detalle: $('detalle').value, rasgos: $('rasgos').checked, fondo: $('fondo').value, vista: $('vista').value, ...extra };
 		if ($('pose').value !== 'casual') o.pose = $('pose').value;
 		const gesto = {};
@@ -12,7 +12,7 @@
 		if ($('manos').value && $('pose').value === 'casual') { gesto.manos = $('manos').value; o.saludo = 'ninguno'; }
 		if (Object.keys(gesto).length) o.pose = gesto;
 		if ($('piel').value) o.piel = $('piel').value;
-		if ($('anio').value !== '') o.anio = Number($('anio').value);
+		if (G.anio() !== undefined) o.anio = G.anio();
 		if ($('etnia').value) o.etnia = $('etnia2').value && $('etnia2').value !== $('etnia').value ? [$('etnia').value, $('etnia2').value] : $('etnia').value;
 		if ($('peinado').value) o.peinado = $('peinado').value;
 		if ($('tocado').value) o.tocado = $('tocado').value;

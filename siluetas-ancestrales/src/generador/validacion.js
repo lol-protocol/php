@@ -14,6 +14,7 @@ import { BARBAS_ID } from '../figura/cabeza/barbas.js';
 import { validarPosturaYPose } from './validar-pose.js';
 
 export { validarNombres };
+export const SEXOS = ['f', 'm'];
 export const LETRAS_PALETA = ['A', 'B', 'C', 'D'];
 /** `vestir` es una lista de ids o un objeto { ranura: id }: aquí siempre como lista. */
 export const listaDeVestir = (vestir) => (Array.isArray(vestir) ? vestir : Object.values(vestir));
@@ -31,7 +32,7 @@ const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
 const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
 /** Sexo, edad y medidas; la postura, el saludo y la pose, en validar-pose.js. */
 function validarCuerpo(opc) {
-  if (opc.sexo !== undefined) enLista('Sexo', opc.sexo, ['f', 'm']);
+  if (opc.sexo !== undefined) enLista('Sexo', opc.sexo, SEXOS);
   if (opc.edad !== undefined) numero('Edad', opc.edad, EDAD_MIN, EDAD_MAX, ' años');
   if (opc.altura !== undefined) numero('Altura', opc.altura, ALTURA_MIN, ALTURA_MAX, ' cm');
   if (opc.corpulencia !== undefined) {
@@ -59,7 +60,7 @@ export function validarFiltro(filtro) {
   validarNombres(filtro, FILTROS);
   const dado = (k) => filtro[k] !== undefined && filtro[k] !== null;
   const textos = (k) => { if (dado(k) && !(Array.isArray(filtro[k]) && filtro[k].every((x) => typeof x === 'string'))) throw new Error(`${k} debe ser una lista de textos, no ${mostrar(filtro[k])}.`); };
-  if (dado('sexo')) enLista('Sexo', filtro.sexo, ['f', 'm']);
+  if (dado('sexo')) enLista('Sexo', filtro.sexo, SEXOS);
   if (dado('clase')) enLista('Clase', filtro.clase, CLASES);
   if (dado('region')) enLista('Región', filtro.region, Object.keys(REGIONES));
   ['regiones', 'prefijos', 'excluirPrefijos'].forEach(textos);

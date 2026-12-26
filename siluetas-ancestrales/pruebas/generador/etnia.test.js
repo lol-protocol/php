@@ -6,8 +6,8 @@ import { CABELLOS } from '../../datos/catalogo/colores/pieles-cabellos.js';
 import { PEINADOS } from '../../src/figura/cabeza/cabeza.js';
 import { medidas } from '../../src/figura/cuerpo/cuerpo.js';
 import { luminancia } from '../../src/nucleo/color.js';
+import { media } from '../ayuda.js';
 
-const media = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const muestra = (opc, n = 60) => Array.from({ length: n }, (_, i) => generarPersona({ ...opc, semilla: i + 1 }));
 
 test('los datos de cada etnia son válidos', () => {

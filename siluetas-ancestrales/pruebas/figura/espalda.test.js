@@ -3,10 +3,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generarPersona, generarSVG, renderizar, PRENDAS } from '../../src/index.js';
 import { prendaDeEspalda, prendasDeEspalda } from '../../src/figura/espalda.js';
-import { puntosDeRuta } from '../ayuda.js';
+import { puntosDeRuta, idsDe } from '../ayuda.js';
 
 const caminos = (svg) => (svg.match(/<path /g) ?? []).length;
-const ids = (svg) => new Set([...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
 
 test('vista: solo «frente» o «espalda»; la persona de frente no lleva el campo `vista`', () => {
   assert.throws(() => generarPersona({ vista: 'lado' }), /Vista no válid.*frente, espalda/);
@@ -26,7 +25,7 @@ test('de espalda la figura va reflejada, con su descripción, y de frente no cam
 });
 
 test('la misma persona de frente y de espalda no comparte ids (pueden ir juntas en una página)', () => {
-  const a = ids(generarSVG({ semilla: 3, atuendo: 'huaso' })), b = ids(generarSVG({ semilla: 3, atuendo: 'huaso', vista: 'espalda' }));
+  const a = idsDe(generarSVG({ semilla: 3, atuendo: 'huaso' })), b = idsDe(generarSVG({ semilla: 3, atuendo: 'huaso', vista: 'espalda' }));
   assert.equal([...a].filter((x) => b.has(x)).length, 0);
 });
 

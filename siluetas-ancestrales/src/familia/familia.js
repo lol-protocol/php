@@ -5,7 +5,7 @@
 import { mostrar } from '../nucleo/texto.js';
 import { personaSegun } from '../generador/persona-vestida.js';
 import { validarObjeto } from '../generador/comprobaciones.js';
-import { validarAnio, validarDetalle, validarSemilla } from '../generador/validacion.js';
+import { SEXOS, validarAnio, validarDetalle, validarSemilla } from '../generador/validacion.js';
 import { GENERACIONES_MAX, GENERACIONES_MIN, nombreDeRuta, validarLinaje } from './linaje.js';
 import { dibujarArbol } from './arbol.js';
 import { crearAzar } from '../nucleo/azar.js';
@@ -37,7 +37,7 @@ export function generarFamilia(opc = {}) {
   const personas = [];
 
   const recorrer = (ruta, nodo, etniaHeredada, nacHijo, g) => {
-    const sexoDe = g === 0 ? (sexo ?? azar.hijo('sexo').elegir(['f', 'm'])) : (ruta.endsWith('p') ? 'm' : 'f');
+    const sexoDe = g === 0 ? (sexo ?? azar.hijo('sexo').elegir(SEXOS)) : (ruta.endsWith('p') ? 'm' : 'f');
     const e = nodo?.etnia ?? etniaHeredada;
     let nacimiento, anioRetrato, edadRetrato;
     if (g === 0) { edadRetrato = edad; anioRetrato = anio; nacimiento = anio - edad; }
