@@ -498,3 +498,7 @@ Se pasó axe-core por todas las pantallas, en tema claro (1280 px) y oscuro (360
 - 🔗 Los enlaces dentro de un texto van subrayados.
 - ♿ Las columnas sin título tienen uno para lectores de pantalla, y las tablas anchas se pueden desplazar con el teclado.
 
+## El rango Desde/Hasta tiene su clase (26-dic-2026)
+- 🧩 Lo tipeado en Desde/Hasta, su validación y el motivo por el que se ignora pasan de `FiltroDePeriodo` a
+  `Consulta/RangoPersonalizado`, sin cambiar lo que hacen. `FiltroDePeriodo` baja de 141 a unas 100 líneas.
+
