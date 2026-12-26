@@ -13,7 +13,7 @@ trait ConFormulario
     {
         $token = $_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? null;
         // is_string: "csrf_token[]=x" arrives as an array and must be a 403, not a TypeError.
-        if (is_string($token) && ServiceLocator::getInstance()->getSessionManager()->validarTokenCsrf($token)) {
+        if (is_string($token) && ServiceLocator::getInstance()->sesiones()->validarTokenCsrf($token)) {
             return true;
         }
 
@@ -23,7 +23,7 @@ trait ConFormulario
 
     protected function tokenCsrf(): string
     {
-        return ServiceLocator::getInstance()->getSessionManager()->crearTokenCsrf();
+        return ServiceLocator::getInstance()->sesiones()->crearTokenCsrf();
     }
 
     /** exigirMetodo() para la URL de un formulario: se ve con GET (o HEAD) y se envía con POST. */

@@ -400,3 +400,10 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 - ♻️ `HttpSecurityHeaders`: `isHttps` → `esHttps`, `setSecurityHeaders` → `enviarCabeceras`.
 - ➖ No se renombran `getInstance()` (la convención del singleton, la usan todas las clases), `start()`/`resume()` ni los nombres de la API de otras carpetas (`Database::execute`, `fetchAll`…), que se hacen por carpeta en otra ronda.
 - 🧪 Mismas pruebas antes y después; PHPStan sin errores. 23 archivos, 89 cambios (código, vistas, pruebas y documentos).
+
+## 🏷️ Nombres en español en `Support/Nucleo/` (ronda 22)
+
+- ♻️ `ServiceLocator`: `getRouter` → `enrutador`, `getDatabase` → `baseDeDatos`, `getUrlHelper` → `ayudaDeUrl`, `getLogger` → `registro`, `getSessionManager` → `sesiones`, `getLocale` → `idioma`.
+- ♻️ `Config`: `getInt` → `entero` y `getBool` → `booleano`.
+- ➖ Se quedan `Config::get()` y `Container::get()` (61 y varios llamadores, y el nombre es el de cualquier contenedor), `getInstance()` (la convención del singleton), `ConPeticion::getString()` (es de `Controllers/`, otra carpeta) y los de `Logger` (`info`, `warning`, `error`).
+- 🧪 Mismas pruebas antes y después; PHPStan sin errores. 24 archivos, 54 cambios.

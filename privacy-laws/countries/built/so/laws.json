@@ -31,7 +31,7 @@
     "sources": {
       "law_name": {
         "url": "https://www.consentstack.io/regulations/so-dpa",
-        "confidence": "high",
+        "confidence": "medium",
         "checked": "2026-10-16"
       },
       "jurisdiction": {
@@ -46,7 +46,7 @@
       },
       "effective_date": {
         "url": "https://www.consentstack.io/regulations/so-dpa",
-        "confidence": "high",
+        "confidence": "medium",
         "checked": "2026-10-16"
       },
       "scope": {

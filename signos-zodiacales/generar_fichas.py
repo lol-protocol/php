@@ -2,7 +2,7 @@
 import zodiaco
 from generar_constantes import DERECHA_A_IZQUIERDA, GRUPOS, IDIOMAS
 from generar_exportar import publicos
-from generar_fichas_base import anios, decanatos, rasgos, texto_de_revision
+from generar_fichas_base import _fila, anios, decanatos, rasgos, texto_de_revision
 from generar_fichas_secciones import seccion_de_arboles, seccion_de_espiritus, seccion_de_numerologia
 
 
@@ -49,7 +49,7 @@ def indice_de(datos):
     for codigo, nombre in IDIOMAS.items():
         estado = datos["revision"][codigo]
         revision = f"Revisada por {estado['por']} ({estado['fecha']})" if estado["estado"] == "revisado" else "Sin revisar"
-        lineas.append(f"| {nombre} | `{codigo}` | [{codigo}.md]({codigo}.md) | {revision} |")
+        lineas.append(_fila(nombre, f"`{codigo}`", f"[{codigo}.md]({codigo}.md)", revision))
     lineas.append("")
     return "\n".join(lineas)
 

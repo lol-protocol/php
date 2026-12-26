@@ -74,6 +74,6 @@ abstract class Almacen
             $sqlPagina . ' LIMIT :limite OFFSET :offset',
             $parametros + ['limite' => $porPagina, 'offset' => ($pagina - 1) * $porPagina]
         )->fetchAll();
-        return ['filas' => $filas, 'total' => $total];
+        return ['filas' => array_values($filas), 'total' => $total];
     }
 }

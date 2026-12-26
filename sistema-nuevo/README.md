@@ -442,8 +442,8 @@ php pruebas/ejecutar-php.php
 # con los datos semilla cargados (mismo framework, misma sintaxis assert_igual/verdadero)
 php pruebas/ejecutar-integracion.php
 
-# Análisis estático (PHPStan nivel 6, config en phpstan.neon.dist; lo corre la CI). Es el mismo nivel que
-# url-routing, phone-directory y defamatory-content-review: cada array dice de qué es en el @param/@return
+# Análisis estático (PHPStan nivel 8, config en phpstan.neon.dist; lo corre la CI). Es el mismo nivel que
+# interruptores y url-routing: cada array dice de qué es en el @param/@return
 phpstan analyse --no-progress
 
 # Unit tests de JS (node:test + node:assert, nativos de Node)

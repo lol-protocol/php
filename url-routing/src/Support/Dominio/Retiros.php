@@ -23,7 +23,7 @@ final class Retiros
             return null;
         }
         // Only what a visitor would see: a page that is a 404 for them anyway stays a 404 (see existe()).
-        $repo = new RetiroRepository(ServiceLocator::getInstance()->getDatabase());
+        $repo = new RetiroRepository(ServiceLocator::getInstance()->baseDeDatos());
         if (!$repo->retirado($tipo, $id) || !$repo->existe($tipo, $id)) {
             return null;
         }

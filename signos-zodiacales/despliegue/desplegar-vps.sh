@@ -10,8 +10,8 @@ _aqui="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 _origen="$(cd "$_aqui/.." && pwd)"
 _aplicar=0
 
-# Lo que nunca se sube: caches, el repositorio y los secretos.
-_excluir=(--exclude=.git --exclude=__pycache__ --exclude='*.pyc' --exclude=.env --exclude='despliegue/.env')
+# Lo que nunca se sube: cachés, el repositorio y los secretos, con sus copias (.env.bak, .env~…).
+_excluir=(--exclude=.git --exclude=__pycache__ --exclude='*.pyc' --exclude='.env*' --exclude='*~')
 
 _fallar() { echo "❌ $*" >&2; exit 1; }
 

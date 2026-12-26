@@ -6,7 +6,7 @@ namespace Tests\App\Support;
 
 use App\Support\Nucleo\Config;
 
-/** Config: get, getInt y getBool, con su valor por defecto y la preferencia del entorno sobre los valores dados. */
+/** Config: get, entero y booleano, con su valor por defecto y la preferencia del entorno sobre los valores dados. */
 final class ConfigValoresTest extends PruebaDeConfig
 {
 
@@ -40,7 +40,7 @@ final class ConfigValoresTest extends PruebaDeConfig
         $key = $this->uniqueKey('int');
         putenv("{$key}=42");
 
-        $this->assertSame(42, Config::getInt($key));
+        $this->assertSame(42, Config::entero($key));
     }
 
     public function testGetIntFallsBackOnNonNumeric(): void
@@ -48,7 +48,7 @@ final class ConfigValoresTest extends PruebaDeConfig
         $key = $this->uniqueKey('badint');
         putenv("{$key}=not-a-number");
 
-        $this->assertSame(7, Config::getInt($key, 7));
+        $this->assertSame(7, Config::entero($key, 7));
     }
 
     public function testGetBoolRecognisesTruthyStrings(): void
@@ -56,15 +56,15 @@ final class ConfigValoresTest extends PruebaDeConfig
         $key = $this->uniqueKey('bool');
 
         putenv("{$key}=true");
-        $this->assertTrue(Config::getBool($key));
+        $this->assertTrue(Config::booleano($key));
 
         putenv("{$key}=1");
-        $this->assertTrue(Config::getBool($key));
+        $this->assertTrue(Config::booleano($key));
 
         putenv("{$key}=yes");
-        $this->assertTrue(Config::getBool($key));
+        $this->assertTrue(Config::booleano($key));
 
         putenv("{$key}=false");
-        $this->assertFalse(Config::getBool($key));
+        $this->assertFalse(Config::booleano($key));
     }
 }

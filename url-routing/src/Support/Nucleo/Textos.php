@@ -54,7 +54,7 @@ final class Textos
     private static function idioma(): string
     {
         try {
-            return ServiceLocator::getInstance()->getLocale();
+            return ServiceLocator::getInstance()->idioma();
         } catch (\Throwable) {
             return HostParser::IDIOMA_BASE;
         }

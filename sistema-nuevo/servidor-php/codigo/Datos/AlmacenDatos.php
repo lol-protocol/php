@@ -46,24 +46,25 @@ final class AlmacenDatos extends Almacen
     /** @return array{presets: list<array{key: string, label: string, countries: list<string>}>, countries: array<string,string>} countries: código => nombre */
     public function groups(): array
     {
-        $pdo = $this->pdo;
-
-        $grupos = $pdo->query('SELECT clave, etiqueta FROM grupos_paises ORDER BY etiqueta')->fetchAll();
-        $miembros = $pdo->query('SELECT grupo_clave, pais_codigo FROM grupo_pais ORDER BY pais_codigo')->fetchAll();
+        $grupos = $this->ejecutar('SELECT clave, etiqueta FROM grupos_paises ORDER BY etiqueta')->fetchAll();
+        $miembros = $this->ejecutar('SELECT grupo_clave, pais_codigo FROM grupo_pais ORDER BY pais_codigo')->fetchAll();
 
         $paisesPorGrupo = [];
         foreach ($miembros as $m) {
             $paisesPorGrupo[$m['grupo_clave']][] = $m['pais_codigo'];
         }
 
-        $presets = array_map(fn ($g) => [
-            'key' => $g['clave'],
-            'label' => $g['etiqueta'],
+        $presets = array_values(array_map(fn ($g) => [
+            'key' => (string) $g['clave'],
+            'label' => (string) $g['etiqueta'],
             'countries' => $paisesPorGrupo[$g['clave']] ?? [],
-        ], $grupos);
+        ], $grupos));
 
-        $countryRows = $pdo->query('SELECT codigo, nombre FROM paises')->fetchAll();
+        $paises = [];
+        foreach ($this->ejecutar('SELECT codigo, nombre FROM paises')->fetchAll() as $fila) {
+            $paises[(string) $fila['codigo']] = (string) $fila['nombre'];
+        }
 
-        return ['presets' => $presets, 'countries' => array_column($countryRows, 'nombre', 'codigo')];
+        return ['presets' => $presets, 'countries' => $paises];
     }
 }

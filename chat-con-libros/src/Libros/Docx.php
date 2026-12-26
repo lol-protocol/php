@@ -55,10 +55,7 @@ final class Docx
      */
     private static function recorrer(\DOMElement $nodo, EstilosDeDocx $estilos, array &$parrafos): void
     {
-        foreach ($nodo->childNodes as $hijo) {
-            if (!$hijo instanceof \DOMElement || in_array($hijo->localName, self::OMITIR, true)) {
-                continue;
-            }
+        foreach (self::hijos($nodo) as $hijo) {
             if ($hijo->localName === 'p') {
                 // Un salto dentro del párrafo separa líneas: «Título: …» y «Autor: …» pueden venir en uno solo.
                 $texto = trim(implode("\n", array_filter(array_map(TextoDeXhtml::limpiar(...), explode("\n", self::texto($hijo))), static fn (string $l): bool => $l !== '')));
@@ -75,10 +72,7 @@ final class Docx
     private static function texto(\DOMElement $nodo): string
     {
         $texto = '';
-        foreach ($nodo->childNodes as $hijo) {
-            if (!$hijo instanceof \DOMElement || in_array($hijo->localName, self::OMITIR, true)) {
-                continue;
-            }
+        foreach (self::hijos($nodo) as $hijo) {
             $texto .= match ($hijo->localName) {
                 't' => $hijo->textContent,
                 'tab' => ' ',
@@ -89,5 +83,15 @@ final class Docx
             };
         }
         return $texto;
+    }
+
+    /** @return iterable<\DOMElement> los elementos que hay dentro de otro, menos los que no son texto del libro */
+    private static function hijos(\DOMElement $nodo): iterable
+    {
+        foreach ($nodo->childNodes as $hijo) {
+            if ($hijo instanceof \DOMElement && !in_array($hijo->localName, self::OMITIR, true)) {
+                yield $hijo;
+            }
+        }
     }
 }

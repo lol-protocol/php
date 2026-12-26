@@ -35,5 +35,5 @@ Los 12 signos del zodiaco occidental y los 12 animales del horóscopo chino en *
 5. 👀 Revisa en el servidor. Los respaldos quedan como `<ruta>.respaldo-<fecha>`.
 
 ## 🚧 Supuestos y faltante del despliegue
-- 📦 Copia **todo** el proyecto salvo `.git`, cachés de Python y los `.env`. No sé qué quieres publicar ni qué servidor web lo sirve: dime qué archivos van y lo ajusto.
+- 📦 Copia **todo** el proyecto salvo `.git`, cachés de Python y los `.env` con sus copias (`.env.bak`…). No sé qué quieres publicar ni qué servidor web lo sirve: dime qué archivos van y lo ajusto.
 - 🧪 Probé la simulación y el orden de las órdenes con un `ssh` de mentira; **no lo probé contra un servidor real**.

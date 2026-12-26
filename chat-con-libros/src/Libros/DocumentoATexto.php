@@ -47,9 +47,15 @@ final class DocumentoATexto
                 continue;
             }
             $lineas[] = '';
-            $lineas[] = $p['clase'] === self::CAPITULO ? '# ' . self::enUnaLinea($p['texto']) : $p['texto'];
+            $lineas[] = $p['clase'] === self::CAPITULO ? '# ' . self::enUnaLinea($p['texto']) : self::sinAlmohadilla($p['texto']);
         }
         return implode("\n", $lineas) . "\n";
+    }
+
+    /** «#1 en ventas» es texto: delante lleva un signo invisible (U+2060), para que TextoPlano no lo tome por un capítulo. */
+    private static function sinAlmohadilla(string $texto): string
+    {
+        return (string) preg_replace('/^(?=#)/m', "\u{2060}", $texto);
     }
 
     private static function enUnaLinea(string $texto): string

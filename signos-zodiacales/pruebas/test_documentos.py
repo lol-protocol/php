@@ -32,6 +32,29 @@ class PruebasDelReadme(unittest.TestCase):
         self.assertEqual(self.cifra(r"Son (\d+) textos por idioma"), textos_en_espanol)
 
 
+    def test_los_nakshatras_en_que_las_fuentes_no_coinciden(self):
+        naks = zodiaco.cargar_arboles()["nakshatras"]
+        dudosos = sum(n["variable"] for n in naks)
+        self.assertEqual(self.cifra(r"los (\d+) nakshatras en que no coinciden"), dudosos)
+        self.assertEqual(self.cifra(r"En (\d+) \(Ashwini"), dudosos)
+        self.assertEqual(self.cifra(r"El árbol de los otros (\d+) sale"), len(naks) - dudosos)
+        contexto = (generar.RAIZ / "00-CONTEXTO_IA.md").read_text(encoding="utf-8")
+        self.assertIn(f"los {dudosos} nakshatras en que las fuentes no coinciden", contexto)
+
+    def test_las_entradas_de_los_esquemas_son_las_de_los_datos(self):
+        esp, arb = zodiaco.cargar_espiritus(), zodiaco.cargar_arboles()
+        reales = {e["id"]: e for e in (*esp["angeles"], *esp["demonios"], *arb["calendario_celta"]["meses"], *arb["nakshatras"])}
+        entradas = re.findall(r'\{ (?:"numero": \d+, )?"id": "[^{}]*?\}', self.readme)
+        comprobadas = 0
+        for texto in entradas:
+            if "…" in texto:  # recortada: no se puede comparar entera
+                continue
+            entrada = json.loads(texto)
+            self.assertEqual(entrada, reales[entrada["id"]])
+            comprobadas += 1
+        self.assertGreaterEqual(comprobadas, 4)
+
+
 class PruebasDeLosEjemplosDelReadme(unittest.TestCase):
     """Cada línea de los bloques de Python del README que termina en `# valor` da ese valor."""
 

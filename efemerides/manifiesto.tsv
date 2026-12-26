@@ -20,7 +20,7 @@ herramientas/eclipses-nasa.py	Baja de los catálogos de eclipses de la NASA la r
 herramientas/generar.js	Escribe datos/generado/ desde datos/estatico/modelo.json y js/efemerides.js; con --comprobar solo verifica que estén al día (sale con 1 si no, con 2 ante un argumento desconocido).	66	43	JavaScript		100	sí	no		sí	💬🧪
 herramientas/generar/modulo-navegador.js	El texto de los .js de datos/generado/ que carga el navegador.	17	11	JavaScript		65	sí	no		no	💬📏
 herramientas/generar/vectores/ayudas.js	Redondeo a 9 decimales y la comprobación de que un vector «inválido» de verdad lance.	13	8	JavaScript		90	sí	no		sí	💬🧪📏
-herramientas/generar/vectores/cielo.js	Vectores de movimientos, lunas y ángulos de cada instante, y de las estaciones de varios años.	59	50	JavaScript		100	sí	no		sí	💬🧪
+herramientas/generar/vectores/cielo.js	Vectores de movimientos, lunas y ángulos de cada instante, y de las estaciones de varios años.	56	45	JavaScript		100	sí	no		sí	💬🧪
 herramientas/generar/vectores/dias.js	Los vectores de fechas con y sin hora, con zona, zodiaco sideral y año de estilo antiguo.	42	35	JavaScript		100	sí	no		sí	💬🧪
 herramientas/generar/vectores/estilo-antiguo.js	Los vectores del año de estilo antiguo y de la doble fecha, con sus casos inválidos.	22	18	JavaScript		90	sí	no		sí	💬🧪📏
 herramientas/generar/vectores/fechas.js	Los vectores de fechas válidas e inválidas, conversiones entre calendarios y eras.	46	41	JavaScript		100	sí	no		sí	💬🧪
@@ -31,13 +31,14 @@ herramientas/horizontes.py	Baja de JPL Horizons la referencia de exactitud, en T
 herramientas/salidas-horizons.py	Baja de JPL Horizons la salida y la puesta del Sol en varios lugares: la referencia de js/nucleo/salida-puesta.js.	48	37	Python		75	sí	no		no	💬
 herramientas/sucesos-horizons.py	Baja de JPL Horizons las fechas de referencia de lo que js/nucleo/ busca: cambios de sentido, lunas y estaciones.	67	49	Python		75	sí	no		no	💬
 herramientas/tablas-jpl.py	Saca las Tablas 1, 2a y 2b de la página del JPL y reescribe tabla1 y tabla2 de datos/estatico/modelo.json (o con --comprobar, dice si coinciden).	123	99	Python		100	sí	no		sí	💬🧪
-index.html	Página de demostración: fecha, calendario, estilo antiguo, hora y zodiaco; muestra signo, grado, aviso de cúspide y fase de cada astro, todo en el navegador y sin red. Solo pinta: la lógica está en js/pagina.js.	151	145	HTML		65	no	no		sí	🧪📏
+index.html	Página de demostración: fecha, calendario, estilo antiguo, hora y zodiaco; muestra signo, grado, aviso de cúspide y fase de cada astro, todo en el navegador y sin red. Solo pinta: la lógica está en js/pagina.js.	152	146	HTML		65	no	no		sí	🧪📏
 js/efemerides.js	La fachada del cálculo: junta en el objeto Efemerides lo que calculan los módulos de js/nucleo/.	90	60	JavaScript		100	sí	no		sí	💬🧪
-js/interfaz.js	Lo único que toca el DOM de index.html: llena el formulario, pinta lo que devuelve js/pagina.js y muestra los errores.	70	57	JavaScript		75	sí	no		no	💬
-js/interfaz/adopcion.js	Pinta la tabla de la adopción del gregoriano.	26	23	JavaScript		90	sí	no		sí	💬🧪📏
-js/interfaz/cielo.js	Pinta las listas de lunas, solsticios y equinoccios, y ángulos. Los textos ya vienen redactados de js/pagina/cielo.js.	27	23	JavaScript		90	sí	no		sí	💬🧪📏
-js/interfaz/nombres.js	El selector «Nombres en»: escribe el nombre de cada astro de la tabla en el idioma elegido, con el español al lado. Los nombres y	37	30	JavaScript		100	sí	no		sí	💬🧪
-js/interfaz/tabla.js	Pinta la tabla de astros: nombre con enlace, signo, aviso de cúspide y grados.	55	46	JavaScript		90	sí	no	⚠	sí	💬🧪🔣
+js/interfaz.js	Lo único que toca el DOM de index.html: llena el formulario, pinta lo que devuelve js/pagina.js y muestra los errores.	68	55	JavaScript		75	sí	no		no	💬
+js/interfaz/adopcion.js	Pinta la tabla de la adopción del gregoriano.	20	17	JavaScript		90	sí	no		sí	💬🧪📏
+js/interfaz/cielo.js	Pinta las listas de lunas, solsticios y equinoccios, y ángulos. Los textos ya vienen redactados de js/pagina/cielo.js.	25	20	JavaScript		90	sí	no		sí	💬🧪📏
+js/interfaz/elementos.js	Crear elementos con texto (nunca con HTML) para las tablas, las listas y los selectores de la página.	28	20	JavaScript		90	sí	no		sí	💬🧪📏
+js/interfaz/nombres.js	El selector «Nombres en»: escribe el nombre de cada astro de la tabla en el idioma elegido, con el español al lado. Los nombres y	35	28	JavaScript		90	sí	no		sí	💬🧪📏
+js/interfaz/tabla.js	Pinta la tabla de astros: nombre con enlace, signo, aviso de cúspide y grados.	49	41	JavaScript		90	sí	no	⚠	sí	💬🧪🔣
 js/nucleo/angulos.js	Los ángulos entre dos cuerpos vistos desde la Tierra, medidos sobre la eclíptica (la diferencia de longitudes). Es geometría: no	49	35	JavaScript		100	sí	no		sí	💬🧪
 js/nucleo/busqueda.js	Busca el instante en que un ángulo que siempre crece llega a un valor: la usan las lunas (elongación) y las estaciones (Sol).	33	24	JavaScript		65	sí	no		no	💬📏
 js/nucleo/calendario.js	Calendarios juliano y gregoriano: día juliano, fecha de un día juliano, validación y conversión entre calendarios. Los	117	88	JavaScript		100	sí	no		sí	💬🧪
@@ -60,7 +61,7 @@ js/pagina.js	La lógica de index.html sin DOM: lee y valida lo que escribió la 
 js/pagina/adopcion.js	Ordena y redacta las filas de la adopción del gregoriano.	29	19	JavaScript		90	sí	no		sí	💬🧪📏
 js/pagina/avisos-de-calendario.js	Lo que la página avisa sobre el calendario elegido: la nota de la reforma de 1582 y cuándo ofrecer el estilo antiguo.	59	43	JavaScript		75	sí	no		no	💬
 js/pagina/calcular.js	Calcula las posiciones para lo que escribió la persona y redacta el resultado: título, equivalencias, una fila por astro y la Luna.	127	99	JavaScript		100	sí	no		sí	💬🧪
-js/pagina/cielo.js	Redacta lo que rodea a la fecha: las lunas nuevas y llenas cercanas, los solsticios y equinoccios del año y los ángulos.	77	64	JavaScript		100	sí	no		sí	💬🧪
+js/pagina/cielo.js	Redacta lo que rodea a la fecha: las lunas nuevas y llenas cercanas, los solsticios y equinoccios del año y los ángulos.	75	60	JavaScript		100	sí	no		sí	💬🧪
 js/pagina/formato.js	Cómo se escriben los grados, las horas, los signos y las fechas en la página.	65	36	JavaScript		65	sí	no	♑♒	no	💬🔣
 js/pagina/leer-fecha.js	Lee la fecha como la entrega el formulario (texto) y la valida. Los mensajes de error están escritos para mostrarse a la	40	29	JavaScript		65	sí	no		no	💬📏
 js/pagina/lugar.js	El lugar que escribe la persona (opcional) y la salida y la puesta del Sol allí. El lugar no se guarda ni se envía.	61	48	JavaScript		100	sí	no		sí	💬🧪
