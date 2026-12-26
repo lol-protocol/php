@@ -3,7 +3,7 @@
   'use strict';
 
   M.vistaEsperanza = function (ctx) {
-    var m = ctx.m, T = ctx.T, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, llenar = ctx.llenar,
+    var m = ctx.m, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, llenar = ctx.llenar,
         activar = ctx.activar, vacio = ctx.vacio, tablaDe = ctx.tablaDe, llenarPaises = ctx.llenarPaises, grafico = ctx.grafico,
         leyenda = ctx.leyenda;
     function seccionEsperanza() {

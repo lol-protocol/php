@@ -8,7 +8,7 @@ import { REGIONES } from '../../datos/catalogo/atuendos/index.js';
 import { PEINADOS_ID, TOCADOS_ID } from '../figura/cabeza/cabeza.js';
 import { BRAZOS_LIBRES, MANOS, CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } from '../figura/cuerpo/cuerpo.js';
 import { esHex } from '../nucleo/color.js';
-import { enLista, falla, hexOId, noValido, numero, validarNombres } from './comprobaciones.js';
+import { enLista, hexOId, noValido, numero, validarNombres } from './comprobaciones.js';
 import { BARBAS_ID } from '../figura/cabeza/barbas.js';
 
 export { validarNombres };
