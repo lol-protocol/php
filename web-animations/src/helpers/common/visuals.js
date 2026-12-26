@@ -26,6 +26,7 @@ const Transform = {
 
 // Helpers para crear efectos comunes
 const Effects = {
+    /** @deprecated desde dic 2026: ninguna animación lo usa; usa randomBetween. */
     randomPosition: (maxX, maxY) => ({
         x: Math.random() * maxX,
         y: Math.random() * maxY
