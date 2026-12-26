@@ -9,16 +9,12 @@ use SignosZodiacales\Zodiaco;
 
 // Los tramos no dependen del año: el decanato y los 72 son los mismos en un bisiesto (2024) y en un año normal (2025),
 // y el 29/02 cuenta con el 28/02. Antes el 10/03/2024 daba el decanato 3 y el 10/03/2025, el 2.
-foreach (Zodiaco::SISTEMAS as $sistema) {
-    for ($n = 0; $n < 365; $n++) {
-        $d25 = utc('2025-01-01')->modify("+$n days");
-        $d24 = utc('2024-' . $d25->format('m-d'));
-        igual(Zodiaco::decanato($d25, $sistema)['numero'], Zodiaco::decanato($d24, $sistema)['numero'], 'decanato igual en bisiesto ' . $sistema . ' ' . $d25->format('m-d'));
-    }
-}
 for ($n = 0; $n < 365; $n++) {
     $d25 = utc('2025-01-01')->modify("+$n days");
-    $d24 = utc('2024-' . $d25->format('m-d'));
+    $d24 = dia($d25->format('m-d'));
+    foreach (Zodiaco::SISTEMAS as $sistema) {
+        igual(Zodiaco::decanato($d25, $sistema)['numero'], Zodiaco::decanato($d24, $sistema)['numero'], "decanato igual en bisiesto $sistema " . $d25->format('m-d'));
+    }
     igual(Zodiaco::angelDeFecha($d25)['tramo'], Zodiaco::angelDeFecha($d24)['tramo'], 'ángel igual en bisiesto ' . $d25->format('m-d'));
 }
 igual(
@@ -59,6 +55,12 @@ igual('Любовь', Zodiaco::mayusculaInicial('любовь', 'ru'), 'mayuscul
 mb_internal_encoding($codificacion);
 igual('', Zodiaco::mayusculaInicial('', 'es'), 'mayusculaInicial de un texto vacío');
 lanza(fn () => Zodiaco::tramosDeDecanatos($piscis, 'marciano'), 'tramosDeDecanatos con un sistema desconocido');
+try {
+    Zodiaco::tramosDeDecanatos(['id' => 'rata']);
+    igual('una excepción', 'nada', 'tramosDeDecanatos con un animal chino');
+} catch (InvalidArgumentException $e) {
+    igual("solo los signos occidentales tienen decanatos, no 'rata'", $e->getMessage(), 'tramosDeDecanatos con un animal chino');
+}
 igual(false, str_contains((string) (new ReflectionMethod(Zodiaco::class, 'tramosDeEspiritus'))->getDocComment(), '@deprecated'), 'tramosDeEspiritus no está obsoleto, solo su $anio');
 
 // -1e-17 llevado a [0, 360) daba 360.0 justo, y de ahí salía el nakshatra 27, que no existe (van de 0 a 26).

@@ -6,7 +6,8 @@ from generar_exportar import publicos
 from generar_rutas import CHANGELOG, DATOS
 from generar_validar_anio_nuevo import validar_anio_nuevo
 from generar_validar_arboles import validar_arboles
-from generar_validar_base import _claves_usadas, _revisar, validar_changelog
+from generar_validar_base import _claves_usadas, _revisar
+from generar_validar_changelog import validar_changelog
 from generar_validar_espiritus import validar_espiritus
 from generar_validar_numerologia import validar_numerologia
 from generar_validar_signos import validar_signos

@@ -75,28 +75,6 @@ class PruebasDeCuspide(unittest.TestCase):
                 zodiaco.cuspide(datetime.date(2024, 4, 19), margen=malo)
 
 
-class PruebasDeHusoHorario(unittest.TestCase):
-    utc = datetime.timezone.utc
-
-    def test_un_datetime_con_huso_se_pasa_a_la_hora_de_china(self):
-        # Las 20:00 UTC del 16/02/2026 son las 04:00 del 17/02 en China: ya es el año del Caballo.
-        r = zodiaco.animal_chino_de_fecha(datetime.datetime(2026, 2, 16, 20, 0, tzinfo=self.utc))
-        self.assertEqual(r["signo"]["id"], "caballo")
-
-    def test_antes_de_la_medianoche_de_china_sigue_el_anio_anterior(self):
-        r = zodiaco.animal_chino_de_fecha(datetime.datetime(2026, 2, 16, 15, 59, tzinfo=self.utc))
-        self.assertEqual(r["signo"]["id"], "serpiente")
-
-    def test_un_huso_al_oeste_tambien_se_convierte(self):
-        nueva_york = datetime.timezone(datetime.timedelta(hours=-5))
-        r = zodiaco.animal_chino_de_fecha(datetime.datetime(2026, 2, 16, 12, 0, tzinfo=nueva_york))
-        self.assertEqual(r["signo"]["id"], "caballo")  # 17:00 UTC = 01:00 del 17/02 en China
-
-    def test_sin_huso_se_toma_tal_cual(self):
-        self.assertEqual(zodiaco.animal_chino_de_fecha(datetime.datetime(2026, 2, 16, 23, 59))["signo"]["id"], "serpiente")
-        self.assertEqual(zodiaco.animal_chino_de_fecha(datetime.date(2026, 2, 16))["signo"]["id"], "serpiente")
-
-
 class PruebasDeNombresDelCiclo(unittest.TestCase):
     def test_nombres_conocidos(self):
         casos = {
@@ -216,10 +194,19 @@ class PruebasDeHusos(unittest.TestCase):
 
     def test_el_anio_chino_pasa_a_la_hora_de_china_solo_si_el_datetime_lleva_huso(self):
         con_huso = datetime.datetime(2026, 2, 16, 20, tzinfo=datetime.timezone.utc)   # 17/02 04:00 en China: Caballo
-        sin_huso = datetime.datetime(2026, 2, 16, 20)                                 # se toma tal cual: 16/02, Serpiente
+        sin_huso = datetime.datetime(2026, 2, 16, 23, 59)                             # se toma tal cual: 16/02, Serpiente
         self.assertEqual(zodiaco.animal_chino_de_fecha(con_huso)["signo"]["id"], "caballo")
         self.assertEqual(zodiaco.animal_chino_de_fecha(sin_huso)["signo"]["id"], "serpiente")
         self.assertEqual(zodiaco.animal_chino_de_fecha(datetime.date(2026, 2, 16))["signo"]["id"], "serpiente")
+
+    def test_antes_de_la_medianoche_de_china_sigue_el_anio_anterior(self):
+        r = zodiaco.animal_chino_de_fecha(datetime.datetime(2026, 2, 16, 15, 59, tzinfo=datetime.timezone.utc))
+        self.assertEqual(r["signo"]["id"], "serpiente")
+
+    def test_un_huso_al_oeste_tambien_se_convierte(self):
+        nueva_york = datetime.timezone(datetime.timedelta(hours=-5))
+        r = zodiaco.animal_chino_de_fecha(datetime.datetime(2026, 2, 16, 12, 0, tzinfo=nueva_york))
+        self.assertEqual(r["signo"]["id"], "caballo")  # 17:00 UTC = 01:00 del 17/02 en China
 
     def test_las_primeras_horas_del_anio_nuevo_chino_dan_el_animal_nuevo(self):
         # Contar el día en UTC los daría del año anterior: es lo que descartó «todo en UTC».

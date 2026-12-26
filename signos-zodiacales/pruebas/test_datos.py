@@ -158,90 +158,90 @@ class PruebasDeConsultas(unittest.TestCase):
             zodiaco.revision("xx")
 
 
-class PruebasDeValidacion(unittest.TestCase):
+class PruebasDeValidacion(PruebasDeUnValidador):
     """validar_signos() tiene que atrapar datos rotos, no solo aprobar los buenos."""
 
     def setUp(self):
         self.datos = copy.deepcopy(cargar_datos())
 
-    def errores_con(self, texto):
-        return [e for e in generar.validar_signos(self.datos) if texto in e]
+    def validar(self):
+        return generar.validar_signos(self.datos)
 
     def test_detecta_un_idioma_que_falta(self):
         del self.datos["signos"][0]["nombres"]["da"]
-        self.assertTrue(self.errores_con("nombres"))
+        self.assertDetecta("nombres")
 
     def test_detecta_un_texto_vacio(self):
         self.datos["signos"][3]["descripciones"]["es"] = "  "
-        self.assertTrue(self.errores_con("vacío"))
+        self.assertDetecta("vacío")
 
     def test_detecta_una_fecha_que_no_existe(self):
         self.datos["signos"][0]["tropical"]["desde"] = [2, 31]
-        self.assertTrue(self.errores_con("tropical"))
+        self.assertDetecta("tropical")
 
     def test_detecta_una_fecha_en_texto(self):
         self.datos["signos"][0]["sideral"]["hasta"] = "14/05"
-        self.assertTrue(self.errores_con("sideral"))
+        self.assertDetecta("sideral")
 
     def test_detecta_un_simbolo_que_falta(self):
         del self.datos["signos"][0]["simbolo"]
-        self.assertTrue(self.errores_con("simbolo"))
+        self.assertDetecta("simbolo")
 
     def test_detecta_una_rama_sin_hanzi(self):
         chino = signos_de("chino", self.datos)[0]
         chino["rama"] = {"pinyin": "Zi"}
-        self.assertTrue(self.errores_con("rama"))
+        self.assertDetecta("rama")
 
     def test_detecta_troncos_mal_ordenados(self):
         t = self.datos["troncos"]
         t[0], t[2] = t[2], t[0]
-        self.assertTrue(self.errores_con("troncos"))
+        self.assertDetecta("troncos")
 
     def test_detecta_una_linea_a_una_estrella_inexistente(self):
         self.datos["signos"][0]["constelacion"]["lineas"].append([0, 99])
-        self.assertTrue(self.errores_con("no existe"))
+        self.assertDetecta("no existe")
 
     def test_detecta_una_estrella_fuera_del_cuadro(self):
         self.datos["signos"][0]["constelacion"]["estrellas"][0] = [250, 10]
-        self.assertTrue(self.errores_con("fuera del cuadro"))
+        self.assertDetecta("fuera del cuadro")
 
     def test_detecta_un_elemento_invalido(self):
         self.datos["signos"][0]["elemento"] = "plasma"
-        self.assertTrue(self.errores_con("elemento"))
+        self.assertDetecta("elemento")
 
     def test_detecta_una_figura_vacia(self):
         self.datos["signos"][0]["figura"] = []
-        self.assertTrue(self.errores_con("figura"))
+        self.assertDetecta("figura")
 
     def test_detecta_un_termino_sin_traducir(self):
         del self.datos["terminos"]["fuego"]["ja"]
-        self.assertTrue(self.errores_con("terminos/fuego"))
+        self.assertDetecta("terminos/fuego")
 
     def test_detecta_ids_repetidos(self):
         self.datos["signos"][1]["id"] = self.datos["signos"][0]["id"]
-        self.assertTrue(self.errores_con("repetidos"))
+        self.assertDetecta("repetidos")
 
 
     def test_detecta_una_version_mal_escrita(self):
         for mala in ("1.1", "v1.1.0", "", "1.1.0-beta"):
             self.datos["version"] = mala
-            self.assertTrue(self.errores_con("version:"), mala)
+            self.assertDetecta("version:", mala)
 
     def test_detecta_un_idioma_sin_estado_de_revision(self):
         del self.datos["revision"]["sw"]
-        self.assertTrue(self.errores_con("revision: no tiene exactamente"))
+        self.assertDetecta("revision: no tiene exactamente")
 
     def test_detecta_un_estado_de_revision_desconocido(self):
         self.datos["revision"]["es"]["estado"] = "casi_revisado"
-        self.assertTrue(self.errores_con("revision/es"))
+        self.assertDetecta("revision/es")
 
     def test_un_idioma_revisado_necesita_quien_y_cuando(self):
         self.datos["revision"]["es"] = {"estado": "revisado"}
-        self.assertTrue(self.errores_con("revision/es"))
+        self.assertDetecta("revision/es")
         self.datos["revision"]["es"] = {"estado": "revisado", "por": "Ana", "fecha": "2026-13-01"}
-        self.assertTrue(self.errores_con("revision/es"))
+        self.assertDetecta("revision/es")
         self.datos["revision"]["es"] = {"estado": "revisado", "por": "  ", "fecha": "2026-10-26"}
-        self.assertTrue(self.errores_con("revision/es"))
+        self.assertDetecta("revision/es")
 
     def test_un_idioma_revisado_completo_es_valido(self):
         self.datos["revision"]["es"] = {"estado": "revisado", "por": "Ana", "fecha": "2026-10-26"}
@@ -257,7 +257,7 @@ class PruebasDeValidacion(unittest.TestCase):
 
     def test_sin_revisar_no_lleva_mas_campos(self):
         self.datos["revision"]["es"] = {"estado": "sin_revisar", "por": "Ana"}
-        self.assertTrue(self.errores_con("revision/es"))
+        self.assertDetecta("revision/es")
 
 
 class PruebasDelChangelog(unittest.TestCase):

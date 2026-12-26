@@ -34,6 +34,7 @@ CASOS_DE_ERROR = (
     ("compatibilidad", ["rata", "aries"]),
     ("compatibilidad", ["rata", "no-existe"]),
     ("regentes_de_decanatos", ["rata"]),
+    ("tramos_de_decanatos", [{"id": "rata", "tipo": "chino"}]),
     ("anios_del_animal", ["aries", 2000, 2030]),
     ("revision", ["xx"]),
     ("espiritu_por_nombre", [1]),

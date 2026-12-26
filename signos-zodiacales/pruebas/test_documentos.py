@@ -31,7 +31,6 @@ class PruebasDelReadme(unittest.TestCase):
         textos_en_espanol = sum(1 for _, codigo, _ in generar.textos_de(zodiaco.cargar_datos()) if codigo == "es")
         self.assertEqual(self.cifra(r"Son (\d+) textos por idioma"), textos_en_espanol)
 
-
     def test_los_nakshatras_en_que_las_fuentes_no_coinciden(self):
         naks = zodiaco.cargar_arboles()["nakshatras"]
         dudosos = sum(n["variable"] for n in naks)
@@ -85,7 +84,7 @@ class PruebasDelManifiesto(unittest.TestCase):
             filas = list(csv.DictReader(f, delimiter="\t"))
         nombrados = {fila["archivo"] for fila in filas}
         esperados = {p.relative_to(generar.RAIZ).as_posix()
-                     for patron in ("*.py", "zodiaco_nucleo/*.py", "datos/*.json", "php/src/*.php", "php/pruebas/*.php", "README.md", "CHANGELOG.md")
+                     for patron in ("*.py", "zodiaco_nucleo/*.py", "datos/*.json", "pruebas/*.py", "php/**/*.php", "despliegue/*.sh", "README.md", "CHANGELOG.md")
                      for p in generar.RAIZ.glob(patron)}
         self.assertEqual(sorted(esperados - nombrados), [], "faltan en manifiesto.tsv: corre .github/scripts/manifiesto.py")
         self.assertEqual(sorted(n for n in nombrados if not (generar.RAIZ / n).exists()), [], "sobran en manifiesto.tsv")

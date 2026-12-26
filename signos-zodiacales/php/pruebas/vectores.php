@@ -128,7 +128,7 @@ $claves = $vectores['claves_de_arboles']; // las 61, tal como las enumera genera
 igual(13 + 21 + 27, count($claves), 'claves_de_arboles: son 61');
 huellas($vectores['rasgos_de_sha256'], $claves, Zodiaco::rasgosDe(...), 'rasgos_de');
 
-// La numerología: el camino de vida de 1 377 fechas, el año personal, la reducción y los rasgos de los 12 números.
+// La numerología: el camino de vida de 1 383 fechas, el año personal, la reducción y los rasgos de los 12 números.
 foreach ($vectores['camino_de_vida'] as [$fecha, $esperado]) {
     igual($esperado, Zodiaco::caminoDeVida(utc($fecha)), "camino_de_vida $fecha");
 }

@@ -4,6 +4,14 @@ Los cambios de `datos/` y de lo que se calcula con ellos, de lo más reciente a 
 
 Versionado semántico: la **mayor** cambia si se rompe el esquema de `datos/signos.json` o lo que devuelven las consultas; la **menor** cuando se agregan datos, campos o funciones; la **parche** cuando se corrige un texto, una fecha o una figura sin cambiar la forma.
 
+## [1.5.1] - 2026-12-26
+
+### Corregido
+- `tramos_de_decanatos` con un animal chino dice que solo los signos occidentales tienen decanatos (`ValueError`, o `InvalidArgumentException` en PHP). Antes daba un `KeyError` sin explicación en Python, y avisos y un error interno en PHP.
+
+### Cambiado
+- `generar_validar_base.py` se dividió: los textos y los glosarios están en `generar_validar_textos.py` y el historial, en `generar_validar_changelog.py`. La API no cambia.
+
 ## [1.5.0] - 2026-12-26
 
 ### Agregado
