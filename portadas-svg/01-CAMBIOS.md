@@ -33,3 +33,6 @@ Una línea por ítem. Diagnóstico hecho sobre el repositorio, solo de lectura, 
 - `src/Texto/ParesDeKerning.php`: el kerning (`primero`, `segundo`, `pares`) viaja como un objeto, no como un arreglo desarmado en tres parámetros de `MedidorConFuente`.
 - `src/Dibujo/Adornos/Tradiciones/Registro.php`: las 16 tradiciones y su clase en un solo lugar, igual que `Plantillas/Registro.php`; `Adorno::de()` solo lo consulta. Una prueba comprueba catálogo y registro en los dos sentidos.
 - Los SVG no cambian: ejemplos, huellas y regresión visual sin diferencias.
+
+## 🔎 Revisión del 26-dic-2026
+- ✅ C2 · `pruebas/temas/cli.php` · la prueba de carpetas temporales fallaba si otra corrida escribía en `/tmp` a la vez. Ahora corre el CLI con su propia carpeta temporal.

@@ -65,13 +65,19 @@ return [
     },
 
     'El CLI comprueba los ejemplos y no deja carpetas temporales' => function (): void {
-        $antes = count(glob(sys_get_temp_dir() . '/portadas-svg-*') ?: []);
-        $codigo = Cli::ejecutar(['--comprobar'], dirname(__DIR__, 2), static function (string $texto): void {
-        }, static function (string $texto): void {
-        });
+        // En otro proceso y con su propia carpeta temporal: contar en /tmp fallaba si otra corrida escribía a la vez.
+        conCarpeta(function (string $dir): void {
+            $orden = [PHP_BINARY, '-d', "sys_temp_dir=$dir", dirname(__DIR__, 2) . '/bin/generar.php', '--comprobar'];
+            $proceso = proc_open($orden, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $tubos);
+            if (!is_resource($proceso)) {
+                throw new RuntimeException('no se pudo lanzar el CLI');
+            }
+            stream_get_contents($tubos[1]);
+            stream_get_contents($tubos[2]);
 
-        igual(0, $codigo);
-        igual($antes, count(glob(sys_get_temp_dir() . '/portadas-svg-*') ?: []));
+            igual(0, proc_close($proceso));
+            igual([], glob("$dir/*") ?: []);
+        });
     },
 
     'Una opción con valor escrita sin su «=» dice qué le falta, no que no existe' => function (): void {
