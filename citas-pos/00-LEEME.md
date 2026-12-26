@@ -19,6 +19,7 @@ php citas-pos/bin/comprobar-citas.php
 php citas-pos/bin/comprobar-revisiones.php
 php citas-pos/bin/segundo-etiquetador.php --comprobar
 php citas-pos/bin/revisar-auto.php --comprobar
+(cd citas-pos && phpstan analyse --no-progress)   # nivel 6
 ```
 
 Todo debe salir con código 0. Las pruebas de navegador (solo si tocas JS) están en `pruebas/navegador/`.
