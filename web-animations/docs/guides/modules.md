@@ -97,7 +97,6 @@ Gears.createTrain(svg, { start, toothSize, secondsPerTooth, gears: [{ teeth: 12 
 
 // Física
 Physics.applyGravity(velocity)
-Physics.applyBounce(velocity)
 ```
 
 ---

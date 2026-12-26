@@ -142,6 +142,7 @@ body {
     background: radial-gradient(circle at 32% 32%, rgba(150, 255, 220, 0.9), rgba(100, 200, 200, 0.4) 45%, #00aa88 100%);
 }
 
+/* @deprecated desde 2026-12-26: ninguna animación lo usa (las bolas rojas usan --gradient-ball) */
 .radial-gradient-3d-red {
     background: radial-gradient(circle at 35% 35%, #ff8e72, #ff4444);
 }
