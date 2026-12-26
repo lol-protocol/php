@@ -1,6 +1,5 @@
 <?php
 
-use App\Nucleo\Config;
 use App\Vista\Etiquetas;
 
 /** @var array $kpis */
@@ -40,10 +39,10 @@ use App\Vista\Etiquetas;
 <?php include __DIR__ . '/../_avisos.php'; ?>
 
 <div class="grid grid-kpis">
-    <?= tarjeta_kpi('Facturado (período)', Config::dinero($kpis['facturado'])) ?>
-    <?= tarjeta_kpi('Cobrado (período)', Config::dinero($kpis['cobrado'])) ?>
+    <?= tarjeta_kpi('Facturado (período)', dinero_usd($kpis['facturado'])) ?>
+    <?= tarjeta_kpi('Cobrado (período)', dinero_usd($kpis['cobrado'])) ?>
     <?= tarjeta_kpi('Tasa de cobranza', porcentaje($kpis['tasa_cobranza'] * 100)) ?>
-    <?= tarjeta_kpi('Cartera pendiente (a hoy)', Config::dinero($carteraPendiente)) ?>
+    <?= tarjeta_kpi('Cartera pendiente (a hoy)', dinero_usd($carteraPendiente)) ?>
 </div>
 
 <div class="grid grid-2">

@@ -1,6 +1,5 @@
 <?php
 
-use App\Nucleo\Config;
 
 /** @var array $cohortes */
 /** @var array $ltvPorCohorte */
@@ -67,7 +66,7 @@ use App\Nucleo\Config;
                 <tr>
                     <td><?= etiqueta_de_mes($fila['cohorte']) ?></td>
                     <td class="num"><?= (int) $fila['clientes'] ?></td>
-                    <td class="num"><?= Config::dinero((float) $fila['ltv_promedio']) ?></td>
+                    <td class="num"><?= dinero_usd((float) $fila['ltv_promedio']) ?></td>
                 </tr>
             <?php endforeach; ?>
             <?= fila_vacia($ltvPorCohorte, 3, 'Sin datos de clientes.') ?>

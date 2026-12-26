@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
+use App\Nucleo\CredencialesDeLaBase;
 use App\Nucleo\ArchivoDeEntorno;
 use App\Nucleo\Config;
 use PHPUnit\Framework\TestCase;
@@ -186,14 +187,14 @@ final class ConfigArchivoDeEntornoTest extends TestCase
     public function testElSslmodeDeLaUrlLlegaALaConexionYUnoInventadoEsUnError(): void
     {
         putenv('DATABASE_URL=postgres://u:p@h/b?sslmode=verify-full');
-        self::assertSame('verify-full', Config::credencialesDeLaBase()['sslmode'] ?? null);
+        self::assertSame('verify-full', CredencialesDeLaBase::leer()['sslmode'] ?? null);
 
         putenv('DB_SSLMODE=require');
-        self::assertContains('require', Config::credencialesDeLaBase(), 'la suelta gana a la URL');
+        self::assertContains('require', CredencialesDeLaBase::leer(), 'la suelta gana a la URL');
 
         putenv('DB_SSLMODE=require;host=otro');
         $this->expectExceptionMessage('DB_SSLMODE');
-        Config::credencialesDeLaBase();
+        CredencialesDeLaBase::leer();
     }
 }
 

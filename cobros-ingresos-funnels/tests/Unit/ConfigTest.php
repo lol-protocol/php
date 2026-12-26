@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Unit;
 
 use App\Nucleo\Config;
+use App\Nucleo\CredencialesDeLaBase;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
@@ -90,7 +91,7 @@ final class ConfigTest extends TestCase
 
         self::assertSame(
             ['host' => '127.0.0.1', 'port' => '5432', 'nombre' => 'cobros_ingresos_funnels', 'usuario' => 'cobros_app', 'clave' => 'cobros_app_dev'],
-            Config::credencialesDeLaBase()
+            CredencialesDeLaBase::leer()
         );
     }
 
@@ -105,7 +106,7 @@ final class ConfigTest extends TestCase
 
         self::assertSame(
             ['host' => 'db.interna', 'port' => '6543', 'nombre' => 'otra', 'usuario' => 'otro', 'clave' => 'otra-clave'],
-            Config::credencialesDeLaBase()
+            CredencialesDeLaBase::leer()
         );
     }
 
@@ -118,7 +119,7 @@ final class ConfigTest extends TestCase
 
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('DB_NAME, DB_USER, DB_PASSWORD');
-        Config::credencialesDeLaBase();
+        CredencialesDeLaBase::leer();
     }
 
     public function testLaZonaHorariaPorDefectoEsUtc(): void

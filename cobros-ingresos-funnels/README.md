@@ -159,7 +159,7 @@ Apache) delante.
 > ejemplo de abajo), una lista de IPs permitidas o una VPN. Por qué no tiene login y
 > cómo reactivarlo: `_Garbage/README.md`.
 
-Ejemplo mínimo con nginx (con el socket de PHP-FPM que trae Ubuntu 24.04; si el tuyo escucha en un puerto, `fastcgi_pass 127.0.0.1:9000;`):
+Ejemplo mínimo con nginx (con el socket de PHP-FPM que trae Ubuntu 24.04; en 26.04 es `php8.5-fpm.sock`; si el tuyo escucha en un puerto, `fastcgi_pass 127.0.0.1:9000;`):
 
 ```nginx
 server {
@@ -217,9 +217,9 @@ que correrlo desde una dirección que **no** esté permitida: desde una permitid
 panel contesta y parece abierto. Conviene repetirlo después de cada cambio en la
 configuración del servidor web. No necesita la base de datos.
 
-Con TLS terminado en nginx, la app detecta HTTPS solo si nginx manda
-`X-Forwarded-Proto: https` en el `fastcgi_param` (agregalo si no está ya en tu
-`fastcgi_params`) — de eso depende que la cookie de sesión salga con `Secure`
+Con TLS terminado en este nginx no hay que agregar nada: el `fastcgi_params` de Ubuntu ya
+pasa `HTTPS`. Si el TLS termina antes (un balanceador, un CDN), ese proxy tiene que mandar
+`X-Forwarded-Proto: https`. De eso depende que la cookie de sesión salga con `Secure`
 y que se mande `Strict-Transport-Security` (ver `App\Nucleo\ConexionSegura::esHttps()`).
 
 ### Configuración
@@ -784,6 +784,8 @@ src/
                         SAVEPOINT: lo que transaccion() de Database hace por dentro
   Nucleo/Config.php           variables de entorno: obligatorias fuera de desarrollo,
                         zona horaria IANA validada, testeado
+  Nucleo/CredencialesDeLaBase.php   las DB_* con sus valores de desarrollo y el sslmode validado; las usan
+                        Database y RespaldoDeLaBase
   Nucleo/ArchivoDeEntorno.php   el .env del servidor: solo las variables de una lista cerrada
                         (nunca APP_ENV), formato NOMBRE=valor; Config lo lee después del entorno
   Nucleo/UrlDeLaBase.php      DATABASE_URL desarmada en DB_HOST, DB_PORT, DB_NAME, DB_USER y

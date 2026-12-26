@@ -4,19 +4,29 @@ declare(strict_types=1);
 
 // Los helpers de las vistas para mostrar dinero y tasas de cambio. Se cargan con composer (autoload files).
 
+/**
+ * Un monto ya consolidado a USD (los agregados y KPIs siempre lo estan). El signo va antes del simbolo ("-$58.00", no "$-58.00"):
+ * los cobros netos pueden dar negativo cuando hay devoluciones.
+ */
+function dinero_usd(float $monto): string
+{
+    $monto = round($monto, 2);   // el resto de una resta de decimales (-0.00000001) no es "-$0.00"
+
+    return ($monto < 0 ? '-' : '') . '$' . number_format(abs($monto), 2);
+}
+
 /** Formato compacto para espacios angostos, ej. '$12.3K', '$4.2M', '-$4.2M'. */
 function dinero_compacto(float $valor): string
 {
-    $moneda = \App\Nucleo\Config::MONEDA;
     $signo = $valor < 0 ? '-' : '';
     $abs = abs($valor);
     if ($abs >= 999_950) {   // desde aca los miles, redondeados, ya dirian "1,000.0K"
-        return $signo . $moneda . number_format($abs / 1_000_000, 1) . 'M';
+        return $signo . '$' . number_format($abs / 1_000_000, 1) . 'M';
     }
     if ($abs >= 1_000) {
-        return $signo . $moneda . number_format($abs / 1_000, 1) . 'K';
+        return $signo . '$' . number_format($abs / 1_000, 1) . 'K';
     }
-    return \App\Nucleo\Config::dinero($valor);
+    return dinero_usd($valor);
 }
 
 /**
