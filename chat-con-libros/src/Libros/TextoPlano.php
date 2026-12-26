@@ -52,7 +52,7 @@ final class TextoPlano
                 continue;
             }
 
-            if ($l === '' || Lineas::esAdorno($l)) { // «* * *» o «# # #» separan escenas del mismo capítulo
+            if ($l === '') {
                 self::cerrarParrafo($parrafo, $pasajes, $capitulo);
             } elseif (($meta = self::metadatoDelEncabezado($l, $datos, $pasajes, $capitulo)) !== null) {
                 [$clave, $valor] = $meta;
@@ -132,7 +132,7 @@ final class TextoPlano
     public static function seLeeComoEncabezado(string $linea, bool $yaHayTexto = false): bool
     {
         $linea = Lineas::recortar($linea);
-        return (str_starts_with($linea, '#') && !Lineas::esAdorno($linea)) || (!$yaHayTexto && EtiquetasDeLibro::metadato($linea) !== null)
+        return str_starts_with($linea, '#') || (!$yaHayTexto && EtiquetasDeLibro::metadato($linea) !== null)
             || self::abreCapituloEnCualquierIdioma($linea);
     }
 

@@ -5,7 +5,6 @@ async function copyToClipboard(text) {
     await navigator.clipboard.writeText(text);
     return true;
   } catch (err) {
-    const focused = document.activeElement; // field.select() se lleva el foco
     const field = document.createElement('textarea');
     field.value = text;
     field.setAttribute('readonly', '');
@@ -16,7 +15,6 @@ async function copyToClipboard(text) {
     let copied = false;
     try { copied = document.execCommand('copy'); } catch (failure) { /* no se copió */ }
     field.remove();
-    focused?.focus();
     return copied;
   }
 }

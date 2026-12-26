@@ -39,9 +39,6 @@ final class XhtmlAPasajes
         $trasEncabezado = false;
         $pasajes = [];
         foreach (BloquesDeXhtml::leer($html) as [$tipo, $texto]) {
-            if (Lineas::esAdorno($texto)) {
-                continue; // «* * *» entre dos escenas, también si viene como encabezado
-            }
             if ($tipo === BloquesDeXhtml::PARRAFO) {
                 if ($texto !== '' && !preg_match('/^\d{1,4}$/', $texto)) {
                     $pasajes[] = ['capitulo' => $capitulo, 'texto' => $texto];

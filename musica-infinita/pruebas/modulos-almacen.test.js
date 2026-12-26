@@ -14,7 +14,7 @@ function cargar() {
     getItem: (k) => (datos.has(k) ? datos.get(k) : null),
     setItem: (k, v) => datos.set(k, String(v)),
   };
-  return cargarModulos({ localStorage }, ['almacen-bd', 'almacen-local', 'almacen']);
+  return cargarModulos({ localStorage }, ['comun', 'almacen-bd', 'almacen-local', 'almacen']);
 }
 
 test('Almacen conserva la misma API de siempre', () => {

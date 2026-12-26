@@ -83,10 +83,10 @@ final class Biblioteca
 
     /**
      * Un archivo (.txt, .epub, .docx o .pdf) o una carpeta con libros, que se junta en una colección. Un libro de
-     * la carpeta sin texto se salta, y se avisa; si no queda ninguno, el resultado trae cero pasajes. Uno que no se puede leer
+     * la carpeta sin texto se salta; si no queda ninguno, el resultado trae cero pasajes. Uno que no se puede leer
      * también se salta, para no perder los demás.
      *
-     * @param (callable(string): void)|null $alSaltar recibe el motivo de cada libro de la carpeta que queda fuera
+     * @param (callable(string): void)|null $alSaltar recibe el motivo de cada libro de la carpeta que no se pudo leer
      * @throws \RuntimeException si no se puede leer el libro o ninguno de los de la carpeta
      */
     public static function cargarRuta(string $ruta, ?callable $alSaltar = null): Libro
@@ -94,30 +94,25 @@ final class Biblioteca
         if (!is_dir($ruta)) {
             return Libro::desdeArchivo($ruta);
         }
-        $libros = $errores = $motivos = [];
+        $libros = $errores = [];
         foreach (CarpetaDeLibros::librosDe($ruta) as $archivo) {
             try {
                 $libro = Libro::desdeArchivo($archivo);
             } catch (\RuntimeException $e) {
                 $errores[] = $e;
-                $motivos[] = $e->getMessage();
                 continue;
             }
             if ($libro->pasajes !== []) {
                 $libros[] = $libro;
-            } else {
-                $motivos[] = basename($archivo) . ' no tiene texto que leer.';
             }
         }
         if ($libros === [] && $errores !== []) {
             throw $errores[0];
         }
-        foreach ($alSaltar === null ? [] : $motivos as $motivo) {
-            $alSaltar($motivo);
+        foreach ($alSaltar === null ? [] : $errores as $e) {
+            $alSaltar($e->getMessage());
         }
-        // Con «.» o «..», el nombre de la carpeta de verdad.
-        $nombre = basename(preg_match('#(?:^|/)\.{1,2}/*$#', $ruta) === 1 ? (realpath($ruta) ?: '') : $ruta);
-        return Libro::coleccion(Libro::nombreLegible($nombre, 'Colección'), $libros);
+        return Libro::coleccion(Libro::nombreLegible(basename(rtrim($ruta, '/')), 'Colección'), $libros);
     }
 
     /** Los sinónimos del idioma del libro (de $raiz/datos/estaticos/sinonimos/) y los del libro o de la colección en $ruta. */

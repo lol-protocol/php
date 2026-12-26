@@ -19,7 +19,7 @@ function trazar() {
   const dom = DomFalso.crear();
   const r = dom.registro;
   const ventana = { VisualPuro: VP, document: dom.documento };
-  cargar(ventana, ['panel-visual-controles']);
+  cargar(ventana, ['dom', 'panel-visual-controles']);
 
   const presetsUsuario = [{ nombre: 'Mío' }];
   const completo = (p) => Object.assign({ nombre: 'x', onda: 0, caleido: 0 }, Object.fromEntries(VP.CLAVES_NUMERICAS.map((k) => [k, VP.LIMITES[k].min])), p);

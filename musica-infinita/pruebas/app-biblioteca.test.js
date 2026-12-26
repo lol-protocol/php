@@ -53,7 +53,7 @@ async function trazar() {
       avisar: (t) => r.push('avisar(' + t + ')'),
     },
   };
-  cargar(ventana, ['app-biblioteca']);
+  cargar(ventana, ['dom', 'app-biblioteca', 'app-lista']);
 
   const AM = ventana.AppMusica;
   r.push('=== pintar');
@@ -91,7 +91,7 @@ test('la lista de canciones de la biblioteca no cambia (hash de referencia)', as
   const a = await trazar();
   assert.equal(resumen((await trazar()).registro), resumen(a.registro), 'dos pasadas iguales dan el mismo registro');
   assert.ok(a.registro.length > 100, 'el registro es muy corto: ' + a.registro.length);
-  assert.equal(resumen(a.registro), 'b6baaaf18ae97a0d');
+  assert.equal(resumen(a.registro), '0773768a853e3f52');
 });
 
 test('la lista tiene una fila por canción, con selector solo si hay dos pistas candidatas, y avisa de lo que falla', async () => {

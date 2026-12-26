@@ -2,14 +2,13 @@
 // `edad: 150`) lanza un Error que dice qué valores hay, en vez de caer en silencio en uno por defecto o
 // fallar más adelante con un mensaje que no ayuda. Es la misma forma que ya usan `etnia` y `atuendo`.
 
-import { mostrar } from '../nucleo/texto.js';
 import { PIELES, CABELLOS } from '../../datos/catalogo/colores/pieles-cabellos.js';
 import { PRENDAS } from '../../datos/catalogo/prendas/index.js';
 import { REGIONES } from '../../datos/catalogo/atuendos/index.js';
 import { PEINADOS_ID, TOCADOS_ID } from '../figura/cabeza/cabeza.js';
 import { BRAZOS_LIBRES, MANOS, CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } from '../figura/cuerpo/cuerpo.js';
 import { esHex } from '../nucleo/color.js';
-import { enLista, hexOId, noValido, numero, validarNombres, validarObjetoPrenda } from './comprobaciones.js';
+import { enLista, falla, hexOId, noValido, numero, validarNombres } from './comprobaciones.js';
 import { BARBAS_ID } from '../figura/cabeza/barbas.js';
 
 export { validarNombres };
@@ -19,7 +18,7 @@ export const listaDeVestir = (vestir) => (Array.isArray(vestir) ? vestir : Objec
 
 /** Un texto o un número: un objeto daría la misma figura para cualquier objeto. */
 export function validarSemilla(semilla) {
-  if (semilla !== undefined && typeof semilla !== 'string' && !Number.isFinite(semilla)) throw new Error(`Semilla no válida: ${mostrar(semilla)}. Debe ser un número o un texto.`);
+  if (semilla !== undefined && typeof semilla !== 'string' && !Number.isFinite(semilla)) throw new Error(`Semilla no válida: ${typeof semilla === 'number' ? semilla : JSON.stringify(semilla)}. Debe ser un número o un texto.`);
 }
 
 const DETALLES = ['minimo', 'medio', 'alto'];
@@ -34,7 +33,7 @@ const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna']
 const NUMEROS_DE_POSE = ['cabeza', 'inclinacion', 'abre', 'giro', 'hombros', 'columna', 'cinturaCodo', 'dedos'];
 const GRUPOS_DE_POSE = { saludo: ['codo', 'antebrazo', 'mano'], angulos: ['1', '-1'], codos: ['1', '-1'], munecas: ['1', '-1'] };
 const finito = (campo, valor) => {
-  if (valor !== undefined && valor !== null && !Number.isFinite(valor)) throw new Error(`${campo} ${noValido(campo)}: ${mostrar(valor)}. Debe ser un número.`);
+  if (valor !== undefined && valor !== null && !Number.isFinite(valor)) throw new Error(`${campo} ${noValido(campo)}: ${typeof valor === 'number' ? valor : JSON.stringify(valor)}. Debe ser un número.`);
 };
 function validarNumerosDePose(pose) {
   for (const k of NUMEROS_DE_POSE) finito(`pose.${k}`, pose[k]);
@@ -65,19 +64,17 @@ function validarCuerpo(opc) {
 
 /** Detalle, vista y contorno: lo que también se le puede pedir a `renderizar`. */
 export function validarDibujo({ detalle, vista, contorno, fondo }) {
-  if (fondo !== undefined && fondo !== null && !['', 'ninguno'].includes(fondo) && !esHex(fondo)) throw new Error(`Fondo no válido: ${mostrar(fondo)}. Debe ser #rrggbb o 'ninguno'.`);
+  if (fondo !== undefined && fondo !== null && !['', 'ninguno'].includes(fondo) && !esHex(fondo)) throw new Error(`Fondo no válido: ${JSON.stringify(fondo)}. Debe ser #rrggbb o 'ninguno'.`);
   if (detalle !== undefined) validarDetalle(detalle, 'Detalle');
   if (vista !== undefined) enLista('Vista', vista, ['frente', 'espalda']);
   if (contorno !== undefined) enLista('Contorno', contorno, ['ninguno', 'suave']);
 }
 
-export const validarAnio = (anio) => numero('Año', anio, -100000, 3000);
-
 /** Lo que se pide del dibujo, la clase, el año y la región. */
 function validarEscena(opc) {
   validarDibujo(opc);
   if (opc.clase !== undefined) enLista('Clase', opc.clase, ['baja', 'media', 'alta']);
-  if (opc.anio !== undefined) validarAnio(opc.anio);
+  if (opc.anio !== undefined) numero('Año', opc.anio, -100000, 3000);
   if (opc.region !== undefined) enLista('Región', opc.region, Object.keys(REGIONES));
 }
 
@@ -101,15 +98,8 @@ function validarColor(opc) {
   if (opc.paleta !== undefined) {
     if (opc.paleta === null || typeof opc.paleta !== 'object') throw new Error('La paleta debe ser un objeto {A, B, C, D} con colores #rrggbb.');
     for (const k of Object.keys(opc.paleta)) enLista('Letra de paleta', k, LETRAS_PALETA);
-    for (const [k, v] of Object.entries(opc.paleta)) if (!esHex(v)) throw new Error(`Color de paleta no válido en ${k}: ${mostrar(v)}. Debe ser #rrggbb.`);
+    for (const [k, v] of Object.entries(opc.paleta)) if (!esHex(v)) throw new Error(`Color de paleta no válido en ${k}: ${JSON.stringify(v)}. Debe ser #rrggbb.`);
   }
-}
-
-/** `prendas`: lista de prendas ya armadas. */
-function validarPrendas({ prendas }) {
-  if (prendas === undefined || prendas === null) return;
-  if (!Array.isArray(prendas)) throw new Error('`prendas` debe ser una lista de prendas ya armadas.');
-  prendas.forEach(validarObjetoPrenda);
 }
 
 /** `vestir`: lista de ids o un objeto { ranura: id }. */
@@ -125,6 +115,7 @@ const OPCIONES = ['semilla', 'sexo', 'edad', 'corpulencia', 'altura', 'postura',
 
 /** Comprueba las opciones de `generarPersona` (y de `generarRopaNueva`); no cambia nada, solo lanza si algo no vale. */
 export function validarOpciones(opc = {}) {
+  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
   validarNombres(opc, OPCIONES);
   validarSemilla(opc.semilla);
   validarCuerpo(opc);
@@ -132,5 +123,4 @@ export function validarOpciones(opc = {}) {
   validarAspecto(opc);
   validarColor(opc);
   validarVestir(opc);
-  validarPrendas(opc);
 }

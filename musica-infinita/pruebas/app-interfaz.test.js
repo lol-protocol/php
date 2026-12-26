@@ -114,7 +114,7 @@ function trazar(nombreEscenario) {
     },
   };
 
-  cargar(ventana, ['app-interfaz']);
+  cargar(ventana, ['dom', 'app-gestos', 'app-interfaz']);
   const e = App.estado;
   const $ = App.$;
   App.iniciarInterfaz();

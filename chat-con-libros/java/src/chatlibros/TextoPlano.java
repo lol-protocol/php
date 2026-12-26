@@ -59,7 +59,7 @@ final class TextoPlano {
                 continue;
             }
 
-            if (l.isEmpty() || Lineas.esAdorno(l)) { // «* * *» o «# # #» separan escenas del mismo capítulo
+            if (l.isEmpty()) {
                 cerrarParrafo(parrafo, pasajes, capitulo);
                 continue;
             }

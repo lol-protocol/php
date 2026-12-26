@@ -93,18 +93,16 @@ final class Libro
     {
         $pasajes = [];
         $obras = [];
-        $vistos = [];
         $autores = [];
         $idiomas = [];
         foreach ($libros as $libro) {
-            $obra = self::numerarRepetido($libro->titulo, $vistos); // dos tomos con el mismo título no se funden
-            $obras[] = $obra;
+            $obras[] = $libro->titulo;
             $idiomas[$libro->idioma] = ($idiomas[$libro->idioma] ?? 0) + 1;
             if ($libro->autor !== $libro->perfil()->mensaje('sin-autor') && !in_array($libro->autor, $autores, true)) {
                 $autores[] = $libro->autor;
             }
             foreach ($libro->pasajes as $pasaje) {
-                $pasajes[] = ['capitulo' => $obra . ' — ' . $pasaje['capitulo'], 'texto' => $pasaje['texto']];
+                $pasajes[] = ['capitulo' => $libro->titulo . ' — ' . $pasaje['capitulo'], 'texto' => $pasaje['texto']];
             }
         }
         arsort($idiomas);
@@ -119,7 +117,7 @@ final class Libro
     }
 
     /**
-     * El nombre de un capítulo o de un libro; si ya salió («Capítulo I» en cada parte), con su número de vez, para no fundir dos en uno.
+     * El nombre de un capítulo; si ya salió («Capítulo I» en cada parte), con su número de vez, para no fundir capítulos.
      *
      * @param array<string,int> $vistos cuántas veces salió cada nombre
      */

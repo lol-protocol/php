@@ -92,6 +92,14 @@ requireElement(selector)
 createDiv(className, innerHTML)
 createSVGElement(tag, attributes)
 
+// Eventos
+onButtonClick(callback)
+
+// Tamaño de ventana
+ViewportSize.getWidth()
+ViewportSize.getHeight()
+ViewportSize.getCenter()
+
 // Engranajes SVG que encajan: cada uno mueve al siguiente
 Gears.createTrain(svg, { start, toothSize, secondsPerTooth, gears: [{ teeth: 12 }, { teeth: 8, angle: 0 }] })
 
@@ -122,13 +130,11 @@ Physics.applyBounce(velocity)
     </style>
 </head>
 <body class="fullscreen-container">
-    <main class="animation-main">
-        <div class="info-panel">
-            <h1>Mi Animación</h1>
-        </div>
-        <div class="mi-caja"></div>
-        <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
-    </main>
+    <div class="info-panel">
+        <h2>Mi Animación</h2>
+    </div>
+    <div class="mi-caja"></div>
+    <button class="control-btn" onclick="toggle.toggle()">Pausar</button>
     
     <script src="../helpers/common.js"></script>
     <script>
@@ -251,8 +257,7 @@ for (let i = 0; i < 10; i++) {
 - [ ] Importar `common.css`
 - [ ] Importar `common.js`
 - [ ] Usar clase `.fullscreen-container`
-- [ ] Poner el contenido en `<main class="animation-main">`
-- [ ] Usar clase `.info-panel`, con el título en un `<h1>`
+- [ ] Usar clase `.info-panel`
 - [ ] Usar clase `.control-btn`
 - [ ] Usar variables CSS (`--color-X`, `--shadow-X`)
 - [ ] Instanciar `AnimationToggle` si es necesario

@@ -9,10 +9,9 @@
 // la salida debe estar en tu carpeta personal, fuera de carpetas ocultas.
 // Sin `--fondo` el PNG sale con fondo transparente y el PDF con fondo blanco.
 
-import { copyFileSync, writeFileSync, mkdtempSync, rmSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { copyFileSync, readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { dirname, join, extname, resolve } from 'node:path';
-import { leerTexto } from './archivos.js';
 import { ejecutar, leerArgumentos } from './argumentos.js';
 
 const USO = 'Uso: node bin/exportar.js entrada.svg salida.png|salida.pdf [--ancho 900] [--fondo "#efe9dd"]';
@@ -73,8 +72,8 @@ ejecutar(() => {
   if (!Number.isInteger(ancho) || ancho < 50 || ancho > 8000) throw new Error('--ancho debe ser un entero entre 50 y 8000.');
   const fondo = val('fondo');
   if (fondo !== undefined && !/^#[0-9a-f]{6}$/i.test(fondo)) throw new Error('--fondo debe ser un color #rrggbb.');
-  const svg = leerTexto(entrada);
-  if (!existsSync(dirname(resolve(salida)))) throw new Error(`No se pudo escribir ${salida}: no existe la carpeta.`);
+  if (!existsSync(entrada)) throw new Error(`No se pudo leer ${entrada}.`);
+  const svg = readFileSync(entrada, 'utf8');
   const alto = altoPara(svg, ancho, entrada);
   convertir({ svg, salida, formato, ancho, alto, fondo });
   console.error(`${salida}: ${formato.toUpperCase()}${formato === 'png' ? ` de ${ancho}×${alto} px` : ''}`);

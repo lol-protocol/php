@@ -1,5 +1,5 @@
 /*
- * El sonido: SoundFont, generador, arranque del audio, planificación por bloques y paso entre secciones.
+ * El sonido: generador, arranque del audio, planificación por bloques y paso entre secciones.
  *
  * Solo navegador. Parte de la aplicación (ver app.js): se carga antes de app.js.
  */
@@ -11,40 +11,9 @@
 
   const T = window.Teoria;
   const G = window.Generador;
-  const SF = window.SoundFont;
   const S = window.Sintetizador;
   const V = window.Visualizador;
   const P = window.Planificador;
-  const BD = window.Almacen.BD;
-
-  function usarSoundFont(bytes, nombre, guardar) {
-    let sf;
-    try {
-      sf = SF.leer(bytes);
-    } catch (e) {
-      AppMusica.avisar('No se pudo leer la SoundFont: ' + e.message);
-      return;
-    }
-    estado.sf = sf;
-    estado.sfNombre = nombre;
-    if (estado.motor) estado.motor.ponerSoundFont(sf);
-    const n = sf.presets.size;
-    $('estado-sf').textContent = 'SoundFont: ' + (sf.info.nombre || nombre) + ' (' + n + ' instrumentos).';
-    $('quitar-sf2').hidden = false;
-    if (guardar) {
-      BD.escribir('soundfont', { nombre: nombre, bytes: bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) })
-        .then(function () { AppMusica.avisar('SoundFont guardada en el navegador: la próxima vez ya estará.'); })
-        .catch(function () { AppMusica.avisar('SoundFont cargada (no cupo en el almacenamiento: habrá que cargarla otra vez la próxima).'); });
-    }
-  }
-
-  function quitarSoundFont() {
-    estado.sf = null;
-    if (estado.motor) estado.motor.ponerSoundFont(null);
-    $('estado-sf').textContent = 'Instrumentos propios (sintetizados).';
-    $('quitar-sf2').hidden = true;
-    BD.borrar('soundfont').catch(function () {});
-  }
 
   function semillaActual() {
     const s = estado.ajustes.semilla.trim();
@@ -90,7 +59,7 @@
     estado.gen = crearGenerador(estado.semillaSesion);
     estado.base = estado.ctx.currentTime + 0.15;
     estado.reloj = setInterval(programar, 100);
-    requestAnimationFrame(mostrarInfos);
+    requestAnimationFrame(AppMusica.mostrarInfos);
   }
 
   function programar() {
@@ -122,39 +91,6 @@
       }
       if (t < ahora - 0.05) continue; // atrasado (pestaña dormida): se salta
       estado.motor.tocar(ev, Math.max(ahora, t));
-    }
-  }
-
-  function mostrarInfos() {
-    if (estado.ctx) {
-      const ahora = estado.ctx.currentTime;
-      while (estado.infos.length && estado.infos[0].t <= ahora) {
-        const i = estado.infos.shift().info;
-        pintarInfo(i);
-        estado.vis.alInfo(i);
-        if (estado.alInfo) estado.alInfo(i);
-      }
-      if (estado.alTick) estado.alTick(ahora);
-      // con «auto», otra visualización cada minuto
-      const ya = performance.now();
-      if (!estado.ultimoCambioVisual) estado.ultimoCambioVisual = ya;
-      if (estado.ajustes.autoVisual && !menosMovimiento() && estado.tocando && ya - estado.ultimoCambioVisual > 60000) {
-        estado.ultimoCambioVisual = ya;
-        AppMusica.cambiarVisual(estado.vis.siguienteModo());
-      }
-    }
-    requestAnimationFrame(mostrarInfos);
-  }
-
-  function pintarInfo(i) {
-    const titulo = i.material === 'cita' ? '♪ ' + i.cancion + ' — frase ' + i.frase + (i.variado ? ' (variada)' : '') : '♪ Frase libre, al estilo de tus canciones';
-    $('titulo').textContent = titulo;
-    $('detalle').textContent = i.estilo + ' · ' + i.tonalidad + ' · ' + i.compas + ' · ' + Math.round(i.bpm) + ' bpm' + (i.contra ? ' · contramelodía' : '') + ' · sección ' + i.seccion + ' · semilla ' + estado.semillaSesion;
-    $('acordes').textContent = i.acordes.join('  ');
-    if ('mediaSession' in navigator) {
-      try {
-        navigator.mediaSession.metadata = new window.MediaMetadata({ title: i.material === 'cita' ? i.cancion : 'Frase libre', artist: 'Música infinita · ' + i.estilo, album: i.tonalidad });
-      } catch (e) { /* sin metadatos */ }
     }
   }
 
@@ -236,15 +172,11 @@
   }
 
   Object.assign(AppMusica, {
-    usarSoundFont: usarSoundFont,
-    quitarSoundFont: quitarSoundFont,
     semillaActual: semillaActual,
     crearGenerador: crearGenerador,
     actualizarGenerador: actualizarGenerador,
     iniciarAudio: iniciarAudio,
     programar: programar,
-    mostrarInfos: mostrarInfos,
-    pintarInfo: pintarInfo,
     alternar: alternar,
     siguienteSeccion: siguienteSeccion,
     tocarMidi: tocarMidi,

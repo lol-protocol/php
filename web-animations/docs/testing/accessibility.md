@@ -19,9 +19,9 @@ Este proyecto sigue las directrices:
 
 **Validación**:
 ```css
-/* common.css incluye (resumido; «Reanudar» pone .motion-requested): */
+/* common.css incluye: */
 @media (prefers-reduced-motion: reduce) {
-  :root:not(.motion-requested) * {
+  * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -188,7 +188,18 @@ document.getElementById('pauseBtn').onclick =
 
 **Estado**: ✅ `.control-btn:focus-visible` en `common.css`
 
-**Orden de Tab**: el del documento. No usar `tabindex` positivos, que lo desordenan.
+**Orden de Tab** (Tab Index):
+```html
+<!-- Orden correcto: 1, 2, 3... -->
+<input tabindex="1">
+<button tabindex="2">
+<a href="#" tabindex="3">
+
+<!-- ❌ EVITAR: -->
+<input tabindex="10">
+<button tabindex="5">
+<a href="#" tabindex="1">
+```
 
 **Testing con teclado**:
 - Presiona TAB para navegar entre elementos
@@ -229,7 +240,7 @@ document.getElementById('pauseBtn').onclick =
 - `<header>` - Encabezado de página
 - `<section>` - Secciones de animaciones
 - `<footer>` - Pie de página
-- `<main>` - Filtros y tarjetas; en cada animación, su contenido (con un `<h1>`)
+- `<main>` - Filtros y tarjetas
 
 ---
 

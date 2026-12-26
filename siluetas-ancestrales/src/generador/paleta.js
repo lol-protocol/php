@@ -5,7 +5,7 @@ import { crearAzar } from '../nucleo/azar.js';
 import { limitar } from '../nucleo/numeros.js';
 import { TINTES, TINTES_POR_ID } from '../../datos/catalogo/colores/tintes.js';
 import { disponible } from './consulta-catalogo.js';
-import { textoDeAnio, mostrar } from '../nucleo/texto.js';
+import { textoDeAnio } from '../nucleo/texto.js';
 import { propio } from '../nucleo/tablas.js';
 import { validarNombres, validarOpciones } from './validacion.js';
 
@@ -44,7 +44,7 @@ export function generarPaleta(opc = {}) {
   validarNombres(opc, ['esquema', 'semilla', 'base']);
   const { esquema = 'analogo', semilla = 1, base } = opc;
   validarOpciones({ esquema, semilla });
-  if (base !== undefined && !esHex(base)) throw new Error(`Color base no válido: ${mostrar(base)}. Debe ser #rrggbb.`);
+  if (base !== undefined && !esHex(base)) throw new Error(`Color base no válido: ${JSON.stringify(base)}. Debe ser #rrggbb.`);
   const azar = crearAzar(`paleta:${semilla}`);
   const h0 = base ? hexAHsl(base)[0] : azar.entre(0, 360);
   const s0 = azar.entre(0.35, 0.7), l0 = azar.entre(0.28, 0.5);

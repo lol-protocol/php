@@ -71,6 +71,7 @@
   // Capa de nubes: una esfera apenas más grande, con su propia deriva (solo se nota si el giro está activo).
   function pasoNubes(c) {
     const { gl, gpu, recursos, prep, inclinacion, sentido, giro } = c;
+    const ubic = gpu.ubic;
     const prog = recursos.progNubes;
     empezarMezcla(gl, gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(prog);

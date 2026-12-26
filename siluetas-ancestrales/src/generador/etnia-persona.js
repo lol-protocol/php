@@ -1,6 +1,5 @@
 // Etnia de la persona: normalización de lo pedido, pesos, estatura por época y confianza.
 
-import { mostrar } from '../nucleo/texto.js';
 import { ETNIAS, ETNIAS_POR_ID } from '../../datos/catalogo/etnias/index.js';
 import { propio } from '../nucleo/tablas.js';
 
@@ -10,13 +9,12 @@ export function normalizarEtnia(spec) {
   let pares;
   if (typeof spec === 'string') pares = spec.split(',').map((x) => [x.trim(), 1]);
   else if (Array.isArray(spec)) pares = spec.map((x) => [x, 1]);
-  else if (typeof spec === 'object') pares = Object.entries(spec);
-  else throw new Error(`Etnia no válida: ${mostrar(spec)}. Debe ser un id, una lista o un objeto { id: peso }.`);
+  else pares = Object.entries(spec);
   const lista = pares.filter(([id]) => id).map(([id, peso]) => {
     const e = propio(ETNIAS_POR_ID, id);
     if (!e) throw new Error(`Etnia desconocida: ${id}. Disponibles: ${ETNIAS.map((x) => x.id).join(', ')}`);
     const w = Number(peso);
-    if (!Number.isFinite(w) || w < 0) throw new Error(`Peso no válido para la etnia ${id}: ${mostrar(peso)}. Debe ser un número mayor o igual que 0.`);
+    if (!Number.isFinite(w) || w < 0) throw new Error(`Peso no válido para la etnia ${id}: ${JSON.stringify(peso)}. Debe ser un número mayor o igual que 0.`);
     return { e, peso: w };
   }).filter((x) => x.peso > 0); // peso 0: esa etnia no cuenta
   if (!lista.length) {

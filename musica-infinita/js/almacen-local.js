@@ -6,93 +6,75 @@
 (function (raiz) {
   'use strict';
 
-  function guardarAjustes(ajustes) {
-    try {
-      raiz.localStorage.setItem('musica-infinita:ajustes', JSON.stringify(ajustes));
-    } catch (e) { /* sin almacenamiento */ }
-  }
+  const CLAVE = 'musica-infinita:';
 
-  function cargarAjustes(ajustes) {
+  /** Guarda un valor como JSON; false si no hay almacenamiento o no cabe. */
+  function escribir(nombre, valor) {
     try {
-      const d = JSON.parse(raiz.localStorage.getItem('musica-infinita:ajustes') || '{}');
-      if (!d || typeof d !== 'object' || Array.isArray(d)) return;
-      // solo los ajustes que existen, y del mismo tipo que el de siempre (quien llama valida el rango)
-      for (const k of Object.keys(ajustes)) {
-        if (!Object.prototype.hasOwnProperty.call(d, k)) continue;
-        const por = ajustes[k];
-        const v = d[k];
-        if (por === null ? (typeof v === 'boolean' || v === null) : typeof v === typeof por && (typeof v !== 'number' || Number.isFinite(v))) ajustes[k] = v;
-      }
-    } catch (e) { /* ajustes dañados o sin almacenamiento: los de siempre */ }
-  }
-
-  /** Los ajustes propios de la MilkDrop (una lista de objetos ya validados al leerlos). */
-  function guardarPresets(lista) {
-    try {
-      raiz.localStorage.setItem('musica-infinita:presets', JSON.stringify(lista));
-    } catch (e) { /* sin almacenamiento */ }
-  }
-
-  function cargarPresets() {
-    try {
-      const l = JSON.parse(raiz.localStorage.getItem('musica-infinita:presets') || '[]');
-      return Array.isArray(l) ? l : [];
-    } catch (e) {
-      return [];
-    }
-  }
-
-  /** La pista de melodía que la persona eligió en cada MIDI: {idDeLaCanción: clave}. Solo claves bien formadas. */
-  function guardarPistas(mapa) {
-    try {
-      raiz.localStorage.setItem('musica-infinita:pistas', JSON.stringify(mapa));
-    } catch (e) { /* sin almacenamiento */ }
-  }
-
-  function cargarPistas() {
-    const out = {};
-    try {
-      const d = JSON.parse(raiz.localStorage.getItem('musica-infinita:pistas') || '{}');
-      for (const id of Object.keys(d || {})) {
-        if (typeof d[id] === 'string' && (d[id] === 'todas' || /^\d{1,4}:\d{1,2}$/.test(d[id]))) out[id] = d[id];
-      }
-    } catch (e) { /* datos dañados: ninguna elección */ }
-    return out;
-  }
-
-  /** Los MIDI que la persona apagó: una lista de ids (o null si nunca eligió, o si está dañada). */
-  function cargarApagados() {
-    try {
-      const l = JSON.parse(raiz.localStorage.getItem('musica-infinita:apagados'));
-      return Array.isArray(l) ? l.filter(function (x) { return typeof x === 'string'; }) : null;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function guardarApagados(ids) {
-    try {
-      raiz.localStorage.setItem('musica-infinita:apagados', JSON.stringify(ids));
-    } catch (e) { /* sin almacenamiento */ }
-  }
-
-  /** Favoritos, listas e historial en bruto: quien los lee los sanea (sesiones.js). */
-  function guardarSesiones(datos) {
-    try {
-      raiz.localStorage.setItem('musica-infinita:sesiones', JSON.stringify(datos));
+      raiz.localStorage.setItem(CLAVE + nombre, JSON.stringify(valor));
       return true;
     } catch (e) {
       return false;
     }
   }
 
-  function cargarSesiones() {
+  /** Lo guardado con ese nombre; null si no hay, está dañado o no hay almacenamiento. */
+  function leer(nombre) {
     try {
-      const d = JSON.parse(raiz.localStorage.getItem('musica-infinita:sesiones') || '{}');
-      return d && typeof d === 'object' ? d : {};
+      return JSON.parse(raiz.localStorage.getItem(CLAVE + nombre));
     } catch (e) {
-      return {};
+      return null;
     }
+  }
+
+  const esObjeto = function (d) { return !!d && typeof d === 'object' && !Array.isArray(d); };
+
+  function guardarAjustes(ajustes) { escribir('ajustes', ajustes); }
+
+  function cargarAjustes(ajustes) {
+    const d = leer('ajustes');
+    if (!esObjeto(d)) return;
+    // solo los ajustes que existen, y del mismo tipo que el de siempre (quien llama valida el rango)
+    for (const k of Object.keys(ajustes)) {
+      if (!Object.prototype.hasOwnProperty.call(d, k)) continue;
+      const por = ajustes[k];
+      const v = d[k];
+      if (por === null ? (typeof v === 'boolean' || v === null) : typeof v === typeof por && (typeof v !== 'number' || Number.isFinite(v))) ajustes[k] = v;
+    }
+  }
+
+  /** Los ajustes propios de la MilkDrop (una lista de objetos ya validados al leerlos). */
+  function guardarPresets(lista) { escribir('presets', lista); }
+
+  function cargarPresets() {
+    const l = leer('presets');
+    return Array.isArray(l) ? l : [];
+  }
+
+  /** La pista de melodía que la persona eligió en cada MIDI: {idDeLaCanción: clave}. Solo claves bien formadas. */
+  function guardarPistas(mapa) { escribir('pistas', mapa); }
+
+  function cargarPistas() {
+    const d = leer('pistas');
+    const out = {};
+    for (const id of Object.keys(d || {})) if (raiz.Comun.esClaveDePista(d[id])) out[id] = d[id];
+    return out;
+  }
+
+  /** Los MIDI que la persona apagó: una lista de ids (o null si nunca eligió, o si está dañada). */
+  function cargarApagados() {
+    const l = leer('apagados');
+    return Array.isArray(l) ? l.filter(function (x) { return typeof x === 'string'; }) : null;
+  }
+
+  function guardarApagados(ids) { escribir('apagados', ids); }
+
+  /** Favoritos, listas e historial en bruto: quien los lee los sanea (sesiones.js). */
+  function guardarSesiones(datos) { return escribir('sesiones', datos); }
+
+  function cargarSesiones() {
+    const d = leer('sesiones');
+    return d && typeof d === 'object' ? d : {};
   }
 
   raiz.AlmacenLocal = {
