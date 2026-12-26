@@ -109,6 +109,7 @@ php citas-pos/bin/render.php --comprobar      # generado/piezas/ al día (sin --
 php citas-pos/bin/comprobar-citas.php         # datos/dinamicos/citas.json: fichas completas y ninguna verificada sin texto, edición y dos fuentes
 php citas-pos/bin/comprobar-revisiones.php    # revisiones.csv válido
 php citas-pos/bin/revisar-auto.php              # qué pondría el revisor automático (--escribir lo escribe, --comprobar sale con 1 si hay algo por poner)
+(cd citas-pos && phpstan analyse --no-progress)   # análisis estático, nivel 6 (phpstan.neon.dist; la CI usa PHPStan 2.1)
 php citas-pos/bin/segundo-etiquetador.php      # etiqueta con etiquetador-pos/ (Python 3.10+) y reescribe datos/dinamicos/segundo-etiquetador.json (--comprobar: sale con 1 si no está al día)
 ```
 
