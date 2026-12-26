@@ -169,7 +169,7 @@ await Promise.all([
     enParalelo(paginasDeAnimacion().map(f => f.slice(10, -5)), async (id) => {
         for (const width of [320, 390]) {
             const page = await abrirAnimacion(browser, id, { width, height: 844 });
-            const anchas = await page.$$eval('body > *', hijos => hijos.filter(h => h.tagName !== 'SCRIPT').map(h => [h.className.baseVal ?? h.className, h.offsetWidth ?? h.clientWidth]).filter(([, w]) => w > innerWidth));
+            const anchas = await page.$$eval('.animation-main > *', hijos => hijos.filter(h => h.tagName !== 'SCRIPT').map(h => [h.className.baseVal ?? h.className, h.offsetWidth ?? h.clientWidth]).filter(([, w]) => w > innerWidth));
             for (const [clase, ancho] of anchas) informe.falla(`${id.toUpperCase()} a ${width} px: ${clase} mide ${ancho} px y se corta`);
             await page.close();
         }

@@ -23,7 +23,7 @@ require_once __DIR__ . '/../src/cargar.php';
  * @return array{comprobar: bool, carpeta: string, python: string, segundos: int}
  * @throws InvalidArgumentException con el mensaje para mostrar si un argumento no se conoce o viene vacío
  */
-function leerArgumentos(array $argv): array
+function leerArgumentosDeSegundoEtiquetador(array $argv): array
 {
     $opciones = ['comprobar' => false, 'carpeta' => CARPETA_ETIQUETADOR_POR_DEFECTO, 'python' => 'python3', 'segundos' => SEGUNDOS_MAXIMOS_DEL_ETIQUETADOR];
     foreach (array_slice($argv, 1) as $argumento) {
@@ -45,6 +45,8 @@ function leerArgumentos(array $argv): array
 /**
  * Muestra, de las frases con etiquetas a mano, cuánto coinciden con las de la máquina, y las contracciones que se separaron.
  *
+ * @param list<array<string, mixed>> $citas
+ * @param list<array<string, mixed>> $ejemplos
  * @param array<string, mixed> $segundo
  * @param array<string, string> $frases
  * @param array<string, list<string>> $contracciones
@@ -69,7 +71,7 @@ function mostrarAcuerdos(array $citas, array $ejemplos, array $segundo, array $f
 function main(array $argv): int
 {
     try {
-        $opciones = leerArgumentos($argv);
+        $opciones = leerArgumentosDeSegundoEtiquetador($argv);
     } catch (InvalidArgumentException $error) {
         return salirConError($error);
     }

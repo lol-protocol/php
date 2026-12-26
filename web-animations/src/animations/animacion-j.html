@@ -8,22 +8,25 @@
     <link rel="stylesheet" href="animacion-j.css">
 </head>
 <body class="fullscreen-container">
-    <div class="info-panel">
-        <h2>J) Bola Rodando por Laberinto</h2>
-        <p>Una bola rueda a través de un laberinto simple.</p>
-    </div>
+    <main class="animation-main">
+        <div class="info-panel">
+            <h1>J) Bola Rodando por Laberinto</h1>
+            <p>Una bola rueda a través de un laberinto simple.</p>
+        </div>
 
-    <div class="maze-container">
-        <svg viewBox="0 0 400 400" class="maze">
-            <rect x="10" y="10" width="380" height="380" fill="none" stroke="white" stroke-width="2"/>
-            <line x1="100" y1="10" x2="100" y2="290" stroke="white" stroke-width="2"/>
-            <line x1="200" y1="110" x2="200" y2="390" stroke="white" stroke-width="2"/>
-            <line x1="300" y1="10" x2="300" y2="290" stroke="white" stroke-width="2"/>
-        </svg>
-        <div class="ball"></div>
-    </div>
+        <div class="maze-container">
+            <svg viewBox="0 0 400 400" class="maze">
+                <rect x="10" y="10" width="380" height="380" fill="none" stroke="white" stroke-width="2"/>
+                <line x1="100" y1="10" x2="100" y2="290" stroke="white" stroke-width="2"/>
+                <line x1="200" y1="110" x2="200" y2="390" stroke="white" stroke-width="2"/>
+                <line x1="300" y1="10" x2="300" y2="290" stroke="white" stroke-width="2"/>
+            </svg>
+            <div class="ball"></div>
+        </div>
 
-    <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+        <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+    </main>
+
     <script src="../helpers/common.js"></script>
     <script src="animacion-j.js"></script>
 </body>

@@ -16,7 +16,7 @@ const corriendo = (page) => page.evaluate(() => document.getAnimations()
     .filter(a => a instanceof CSSAnimation && a.playState === 'running')
     .map(a => a.animationName));
 // Todo menos el botón: así se ven también los cambios que hace JavaScript (posiciones, elementos nuevos o borrados).
-const escena = (page) => page.evaluate(() => [...document.body.children].filter(e => e.tagName !== 'BUTTON').map(e => e.outerHTML).join(''));
+const escena = (page) => page.evaluate(() => [...document.querySelector('.animation-main').children].filter(e => e.tagName !== 'BUTTON').map(e => e.outerHTML).join(''));
 
 await enParalelo(paginas, async (archivo) => {
     const page = await browser.newPage({ viewport: { width: 900, height: 720 } });

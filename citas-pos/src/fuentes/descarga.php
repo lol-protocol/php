@@ -43,7 +43,11 @@ function leerCabeceras(array $lineas): array
     return [$estado, $cabeceras];
 }
 
-/** ¿Es el desafío de un servicio anti-bots (Cloudflare)? */
+/**
+ * ¿Es el desafío de un servicio anti-bots (Cloudflare)?
+ *
+ * @param array<string, string> $cabeceras en minúsculas, como las devuelve leerCabeceras()
+ */
 function esBloqueoAntibots(int $estado, array $cabeceras): bool
 {
     if (isset($cabeceras['cf-mitigated'])) {

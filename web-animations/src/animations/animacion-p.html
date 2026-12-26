@@ -8,24 +8,27 @@
     <link rel="stylesheet" href="animacion-p.css">
 </head>
 <body class="fullscreen-container">
-    <div class="info-panel">
-        <h2>P) Tela Ondeando al Viento</h2>
-        <p>Una tela se ondula como si estuviera en el viento.</p>
-    </div>
+    <main class="animation-main">
+        <div class="info-panel">
+            <h1>P) Tela Ondeando al Viento</h1>
+            <p>Una tela se ondula como si estuviera en el viento.</p>
+        </div>
 
-    <div class="fabric-container">
-        <svg viewBox="0 0 400 200" class="fabric">
-            <defs>
-                <linearGradient id="fabricGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="var(--color-1)" />
-                    <stop offset="100%" stop-color="var(--color-2)" />
-                </linearGradient>
-            </defs>
-            <path id="fabricPath" d="M0,100 Q100,50 200,100 T400,100 L400,200 L0,200" fill="url(#fabricGrad)" />
-        </svg>
-    </div>
+        <div class="fabric-container">
+            <svg viewBox="0 0 400 200" class="fabric">
+                <defs>
+                    <linearGradient id="fabricGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="var(--color-1)" />
+                        <stop offset="100%" stop-color="var(--color-2)" />
+                    </linearGradient>
+                </defs>
+                <path id="fabricPath" d="M0,100 Q100,50 200,100 T400,100 L400,200 L0,200" fill="url(#fabricGrad)" />
+            </svg>
+        </div>
 
-    <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+        <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
+    </main>
+
     <script src="../helpers/common.js"></script>
     <script src="animacion-p.js"></script>
 </body>
