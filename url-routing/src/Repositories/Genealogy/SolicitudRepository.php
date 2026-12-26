@@ -39,7 +39,7 @@ final class SolicitudRepository extends Repository
     /** The months they are kept on this site: what --depurar applies and what the public forms promise. */
     public static function mesesDeConservacion(): int
     {
-        return Config::getInt('SOLICITUD_CONSERVAR_MESES', self::CONSERVAR_MESES);
+        return Config::entero('SOLICITUD_CONSERVAR_MESES', self::CONSERVAR_MESES);
     }
 
     /** How many closed solicitudes todas() lists (the pending ones are always all there). */
@@ -58,7 +58,7 @@ final class SolicitudRepository extends Repository
 
         return $this->db->transaccionConReintento(function () use ($personaId, $derecho, $detalle, $contacto, $cuando): int {
             $numero = $this->db->siguienteNumero('solicitudes_persona', 'id');
-            $this->db->execute(
+            $this->db->ejecutar(
                 'INSERT INTO solicitudes_persona (id, persona_id, derecho, detalle, contacto, creado_en) VALUES (?, ?, ?, ?, ?, ?)',
                 [$numero, $personaId, $derecho, $detalle, $contacto, $cuando]
             );

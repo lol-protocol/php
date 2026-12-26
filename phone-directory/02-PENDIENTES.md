@@ -17,7 +17,7 @@ y decidir qué base se usa allá (SQLite, MySQL o PostgreSQL).
 
 - Quitar los alias `PhoneDirectory\PhoneDirectoryPDODatabase` y `PhoneDirectory\JuridicalEntityPDODatabase` (`@deprecated` desde 2026-12; las clases están en `PhoneDirectory\Database\`) cuando nadie los use: hoy se conservan para no romper a quien los llame.
 - Los puertos de Python y Java ya están partidos por clase; siguen sobre 100 líneas `ports/java/MultiLanguagePhoneDirectoryParser.java` (267), `SingleLineEntrySplitter.java` (189), `EvaluationSetCheck.java` (187) y `StreetRules.java` (161), que agrupan una clase cada uno. Las tres versiones deben seguir iguales (`bin/generar-corpus-paridad.php --comprobar`).
-- En PHP siguen sobre 100 líneas `Parser/StreetRules` (157; sus palabras las genera `bin/generar-palabras.php`, así que partirla pide tocar `WordListSync`), `Privacy` (135, casi la mitad es documentación), `Parser/PhonePattern` (131), `Entity/PhoneDirectoryEntry` (128), `Parser/ParserEvaluation` (125), `Parser/MultiLanguageStreaming` (125), `Entity/JuridicalEntity` (124) y unos pocos más.
+- En PHP todos los archivos cumplen la regla del módulo: 100 líneas de código como máximo, sin contar vacías ni comentarios (la vigila `tests/PhoneDirectory/FileSizeLimitTest.php`). El más grande es `Parser/StreetRules` con 95; su tabla de palabras la genera `bin/generar-palabras.php`, así que partirla pediría tocar `WordListSync`. Contado en líneas crudas varios pasan de 100 (`StreetRules` 157, `PhonePattern` 135, `Privacy` 131), pero casi todo es documentación: no hace falta partirlos.
 - `Manager/PhoneDirectoryManagerV2` (120 líneas) delega en `NaturalPeopleOperations`, `JuridicalEntitiesOperations` y `FileImport` (traits de entre 75 y 93 líneas con métodos de una o dos líneas que delegan): se deja así a propósito.
 
 ## 🧹 Candidatos a prescindibles (solo informe: nada se borra sin decisión de la persona)
@@ -51,7 +51,7 @@ cuántas líneas ocupa, qué lo sostiene y qué se pierde si se quita. Cifras to
 
 ## ✅ Decidido (no tocar sin preguntar)
 - Parientes de un fallecido: la entrada no se muestra al visitante mientras otra que pueda estar viva comparta
-teléfono o dirección, sin distinguir mayúsculas ni tildes (decidido el 2026-12-25).
+teléfono o dirección, sin distinguir mayúsculas, tildes ni abreviaturas de calle (decidido el 2026-12-25).
 - Una empresa sin nombre o sin calle no se guarda (decidido el 2026-12-25).
 - `manifiesto.tsv` de la raíz no va en la CI de los PR, a propósito.
 - Código sin uso se marca `@deprecated` y se deja donde está (regla del repositorio).

@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy;
 
+use App\Repositories\Genealogy\Coleccion\Composicion;
 use App\Repositories\Genealogy\Coleccion\Miembros;
 use App\Repositories\Repository;
 
 final class ColeccionRepository extends Repository
 {
+    use Composicion;
     use Miembros;
 
     /**
@@ -16,7 +18,7 @@ final class ColeccionRepository extends Repository
      */
     public function find(int $id): ?array
     {
-        $row = $this->db->fetchOne(
+        $row = $this->db->fila(
             "SELECT c.id, c.nombre, {$this->privacidad->sqlTexto('c', 'descripcion')} AS descripcion, c.usuario_id, c.publica, u.nombre AS autor,
                     (SELECT COUNT(*) FROM coleccion_personas cp WHERE cp.coleccion_id = c.id) AS total_personas
                FROM colecciones c JOIN usuarios u ON u.id = c.usuario_id
@@ -33,7 +35,20 @@ final class ColeccionRepository extends Repository
      */
     public function fijarPublica(int $id, bool $publica): void
     {
-        $this->db->execute('UPDATE colecciones SET publica = ' . ($publica ? 'TRUE' : 'FALSE') . ' WHERE id = ?', [$id]);
+        $this->db->ejecutar('UPDATE colecciones SET publica = ' . ($publica ? 'TRUE' : 'FALSE') . ' WHERE id = ?', [$id]);
+    }
+
+    /**
+     * Sets the name and the description ('' is stored as none). $porRevisar, when the description is new, moves
+     * `actualizado_en`, which hides it from visitors until the owner publishes it (see Privacidad\Textos). A new name
+     * alone must not: it would hide a description that was already read.
+     */
+    public function fijarTextos(int $id, string $nombre, string $descripcion, bool $porRevisar): void
+    {
+        $this->db->execute(
+            'UPDATE colecciones SET nombre = ?, descripcion = ?' . ($porRevisar ? ', actualizado_en = CURRENT_TIMESTAMP' : '') . ' WHERE id = ?',
+            [$nombre, $descripcion === '' ? null : $descripcion, $id]
+        );
     }
 
     /**

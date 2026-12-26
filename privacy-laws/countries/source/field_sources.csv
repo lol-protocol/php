@@ -185,15 +185,15 @@ BZ,Data Protection Act 2021 (Act No. 45 of 2021),key_requirements,568df4239a,med
 BZ,Data Protection Act 2021 (Act No. 45 of 2021),enforcement_authority,568df4239a,low,2026-10-25
 BZ,Data Protection Act 2021 (Act No. 45 of 2021),penalties_range,894f511eb1,medium,2026-11-13
 CA,"Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25 (S.Q. 2021, c. 25)",law_name,53460c442b,high,2026-10-16
-CA,"Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25 (S.Q. 2021, c. 25)",jurisdiction,d0b5122b50,high,2026-10-16
-CA,"Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25 (S.Q. 2021, c. 25)",enactment_date,d0b5122b50,high,2026-10-16
+CA,"Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25 (S.Q. 2021, c. 25)",jurisdiction,d0b5122b50,medium,2026-10-16
+CA,"Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25 (S.Q. 2021, c. 25)",enactment_date,d0b5122b50,medium,2026-10-16
 CA,"Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25 (S.Q. 2021, c. 25)",effective_date,d0b5122b50,medium,2026-10-16
 CA,"Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25 (S.Q. 2021, c. 25)",scope,d0b5122b50,medium,2026-10-16
 CA,"Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25 (S.Q. 2021, c. 25)",applies_to,d0b5122b50,medium,2026-10-16
 CA,"Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25 (S.Q. 2021, c. 25)",key_requirements,53460c442b,medium,2026-10-16
 CA,"Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25 (S.Q. 2021, c. 25)",data_categories,dafa4c4d92,medium,2026-10-16
 CA,"Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25 (S.Q. 2021, c. 25)",retention_period,d0b5122b50,medium,2026-10-16
-CA,"Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25 (S.Q. 2021, c. 25)",enforcement_authority,d0b5122b50,high,2026-10-16
+CA,"Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25 (S.Q. 2021, c. 25)",enforcement_authority,d0b5122b50,medium,2026-10-16
 CA,"Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25 (S.Q. 2021, c. 25)",penalties_range,d0b5122b50,medium,2026-10-16
 CA,"Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25 (S.Q. 2021, c. 25)",exemptions,d0b5122b50,medium,2026-10-16
 CA,"Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25 (S.Q. 2021, c. 25)",deceased_data,d0b5122b50,low,2026-10-16
@@ -217,7 +217,7 @@ CA,"Personal Information Protection Act (SA 2003, c. P-6.5)",genetic_data,dea010
 CA,"Personal Information Protection Act (SBC 2003, c. 63)",law_name,c6aa1b5c46,high,2026-10-16
 CA,"Personal Information Protection Act (SBC 2003, c. 63)",jurisdiction,cd0c32f3fc,high,2026-10-16
 CA,"Personal Information Protection Act (SBC 2003, c. 63)",enactment_date,87252f25f5,low,2026-10-16
-CA,"Personal Information Protection Act (SBC 2003, c. 63)",effective_date,87252f25f5,high,2026-10-16
+CA,"Personal Information Protection Act (SBC 2003, c. 63)",effective_date,87252f25f5,medium,2026-10-16
 CA,"Personal Information Protection Act (SBC 2003, c. 63)",scope,cd0c32f3fc,medium,2026-10-16
 CA,"Personal Information Protection Act (SBC 2003, c. 63)",applies_to,87252f25f5,medium,2026-10-16
 CA,"Personal Information Protection Act (SBC 2003, c. 63)",key_requirements,c6aa1b5c46,medium,2026-10-16
@@ -564,10 +564,10 @@ LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,jurisdiction,
 LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,enactment_date,0bbdd22148,medium,2026-12-25
 LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,effective_date,0bbdd22148,medium,2026-12-25
 LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,scope,0bbdd22148,medium,2026-11-13
-LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,applies_to,fb8d88669f,high,2026-11-13
+LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,applies_to,fb8d88669f,medium,2026-11-13
 LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,key_requirements,fb8d88669f,medium,2026-11-13
 LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,data_categories,0bbdd22148,low,2026-10-18
-LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,retention_period,fb8d88669f,high,2026-11-13
+LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,retention_period,fb8d88669f,medium,2026-11-13
 LB,Law No. 81 of 2018 on Electronic Transactions and Personal Data,enforcement_authority,fb8d88669f,low,2026-10-16
 LC,Data Protection Act 2011 (Act No. 11 of 2011) as amended by Act 2 of 2015,law_name,8f384653b2,high,2026-10-25
 LC,Data Protection Act 2011 (Act No. 11 of 2011) as amended by Act 2 of 2015,jurisdiction,8f384653b2,medium,2026-10-25
@@ -644,7 +644,7 @@ MG,Law No. 2014-038 on the Protection of Personal Data,enactment_date,47bbd8150f
 MG,Law No. 2014-038 on the Protection of Personal Data,effective_date,47bbd8150f,low,2026-10-22
 MG,Law No. 2014-038 on the Protection of Personal Data,scope,685d4224ae,medium,2026-11-13
 MG,Law No. 2014-038 on the Protection of Personal Data,applies_to,685d4224ae,medium,2026-11-13
-MG,Law No. 2014-038 on the Protection of Personal Data,key_requirements,8ba778966c,high,2026-11-13
+MG,Law No. 2014-038 on the Protection of Personal Data,key_requirements,8ba778966c,medium,2026-11-13
 MG,Law No. 2014-038 on the Protection of Personal Data,data_categories,685d4224ae,medium,2026-11-13
 MG,Law No. 2014-038 on the Protection of Personal Data,enforcement_authority,afc39f8a86,high,2026-10-22
 MG,Law No. 2014-038 on the Protection of Personal Data,penalties_range,8ba778966c,medium,2026-11-13
@@ -750,7 +750,7 @@ NP,,genetic_data,5f2be08d90,low,2026-10-17
 NZ,,key_requirements,f394cd5cbd,high,2026-10-14
 NZ,,deceased_data,12b8e0f176,low,2026-10-17
 NZ,,research_exemption,c9ca0c41ae,medium,2026-10-17
-NZ,,genetic_data,0b8f937335,low,2026-11-13
+NZ,,genetic_data,8c9f4518a3,low,2026-12-25
 NZ,,notes,2bd867e1a2,high,2026-10-14
 OM,,retention_period,301d9672d7,medium,2026-10-15
 OM,,exemptions,ee121748dd,high,2026-10-15
@@ -782,7 +782,7 @@ PT,,enforcement_authority,895987e130,high,2026-10-14
 PT,,deceased_data,b4889f157e,high,2026-10-18
 PT,,research_exemption,d1df0ff341,low,2026-10-18
 PT,,genetic_data,ee5f422856,medium,2026-10-18
-PY,,enactment_date,82fbf4c1ca,high,2026-10-15
+PY,,enactment_date,82fbf4c1ca,medium,2026-10-15
 PY,,retention_period,1687ebcb08,medium,2026-10-15
 PY,,genetic_data,e79e103c61,medium,2026-10-21
 QA,,research_exemption,0ac147081a,low,2026-10-18
@@ -859,10 +859,10 @@ SN,,enactment_date,ba0bc8ee06,high,2026-10-15
 SN,,retention_period,763d75179b,medium,2026-10-15
 SN,,research_exemption,6335dee235,low,2026-10-21
 SN,,genetic_data,3c2b507d56,medium,2026-10-21
-SO,Data Protection Act 2023 (Law No. 005 of 2023),law_name,203f8ac311,high,2026-10-16
+SO,Data Protection Act 2023 (Law No. 005 of 2023),law_name,203f8ac311,medium,2026-10-16
 SO,Data Protection Act 2023 (Law No. 005 of 2023),jurisdiction,3071a89ee3,high,2026-10-16
 SO,Data Protection Act 2023 (Law No. 005 of 2023),enactment_date,203f8ac311,medium,2026-10-16
-SO,Data Protection Act 2023 (Law No. 005 of 2023),effective_date,203f8ac311,high,2026-10-16
+SO,Data Protection Act 2023 (Law No. 005 of 2023),effective_date,203f8ac311,medium,2026-10-16
 SO,Data Protection Act 2023 (Law No. 005 of 2023),scope,3071a89ee3,high,2026-11-13
 SO,Data Protection Act 2023 (Law No. 005 of 2023),applies_to,3071a89ee3,medium,2026-10-16
 SO,Data Protection Act 2023 (Law No. 005 of 2023),key_requirements,752377ec01,medium,2026-10-16
@@ -891,13 +891,13 @@ SZ,"Data Protection Act, 2022 (Act No. 5 of 2022)",data_categories,64c9424cf5,lo
 SZ,"Data Protection Act, 2022 (Act No. 5 of 2022)",penalties_range,f6651f8527,medium,2026-11-14
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,law_name,6b9704bff8,high,2026-10-16
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,jurisdiction,f75ddfb866,medium,2026-12-25
-TD,Law No. 007/PR/2015 on the Protection of Personal Data,enactment_date,b63797fa3e,high,2026-10-16
+TD,Law No. 007/PR/2015 on the Protection of Personal Data,enactment_date,b63797fa3e,medium,2026-10-16
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,effective_date,b63797fa3e,low,2026-10-16
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,scope,f75ddfb866,medium,2026-11-13
-TD,Law No. 007/PR/2015 on the Protection of Personal Data,applies_to,b63797fa3e,high,2026-11-13
+TD,Law No. 007/PR/2015 on the Protection of Personal Data,applies_to,b63797fa3e,medium,2026-11-13
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,key_requirements,6b9704bff8,medium,2026-10-16
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,data_categories,6b9704bff8,medium,2026-10-16
-TD,Law No. 007/PR/2015 on the Protection of Personal Data,retention_period,b63797fa3e,high,2026-11-13
+TD,Law No. 007/PR/2015 on the Protection of Personal Data,retention_period,b63797fa3e,medium,2026-11-13
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,enforcement_authority,f75ddfb866,medium,2026-12-25
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,penalties_range,afa3f45bc3,medium,2026-10-16
 TD,Law No. 007/PR/2015 on the Protection of Personal Data,exemptions,f75ddfb866,medium,2026-11-13
@@ -961,7 +961,7 @@ TR,,notes,8f5027682d,high,2026-10-14
 TT,"Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04)",law_name,2b7d18cd64,high,2026-10-16
 TT,"Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04)",jurisdiction,1ba1b37259,medium,2026-10-16
 TT,"Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04)",enactment_date,c7be510271,high,2026-12-25
-TT,"Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04)",effective_date,c7be510271,medium,2026-10-18
+TT,"Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04)",effective_date,7639ea7cab,high,2026-12-25
 TT,"Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04)",scope,2b7d18cd64,medium,2026-10-16
 TT,"Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04)",applies_to,2c1969f144,medium,2026-10-16
 TT,"Data Protection Act, 2011 (Act No. 13 of 2011; Chap. 22:04)",key_requirements,2c1969f144,medium,2026-10-16
@@ -1351,7 +1351,7 @@ UY,,deceased_data,f8840ce2cc,high,2026-10-21
 UY,,research_exemption,25d87a92fa,high,2026-10-21
 UY,,genetic_data,316e7e87ee,high,2026-12-25
 UZ,,retention_period,9caa1dd154,high,2026-12-25
-UZ,,enforcement_authority,014dc3ba17,medium,2026-10-15
+UZ,,enforcement_authority,9caa1dd154,high,2026-12-25
 UZ,,research_exemption,9caa1dd154,high,2026-12-25
 UZ,,genetic_data,9caa1dd154,high,2026-12-25
 UZ,,scope,9caa1dd154,high,2026-12-25
@@ -1364,6 +1364,7 @@ UZ,,law_name,9caa1dd154,high,2026-12-25
 UZ,,enactment_date,9caa1dd154,high,2026-12-25
 UZ,,effective_date,9caa1dd154,high,2026-12-25
 UZ,,jurisdiction,9caa1dd154,high,2026-12-25
+UZ,,penalties_range,6ae2d43a42,medium,2026-12-25
 VA,General Regulation on the Protection of Personal Data (Decree No. DCLVII of the Pontifical Commission for Vatican City State),law_name,04f20661db,high,2026-10-25
 VA,General Regulation on the Protection of Personal Data (Decree No. DCLVII of the Pontifical Commission for Vatican City State),jurisdiction,c3d2201642,medium,2026-10-25
 VA,General Regulation on the Protection of Personal Data (Decree No. DCLVII of the Pontifical Commission for Vatican City State),enactment_date,04f20661db,high,2026-10-25

@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Pruebas del port a PHP, sin dependencias. Uso, desde la carpeta php/: php pruebas/ejecutar.php
  *
  *   casos/vectores-de-js.php   lo que JS responde (datos/generado/vectores.json): fechas, posiciones, días, estilo antiguo
- *   casos/cielo.php            también de los vectores: movimientos, lunas, estaciones y ángulos
+ *   casos/cielo.php            también de los vectores: movimientos, lunas, eclipses, estaciones y ángulos
  *   casos/horizons.php         contra JPL Horizons (datos/estatico/referencia-horizons.json), sin pasar por JS
  *   casos/ejemplos.php         los ejemplos del README
  *   casos/errores.php          lo que tiene que lanzar

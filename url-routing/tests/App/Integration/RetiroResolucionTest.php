@@ -15,13 +15,13 @@ final class RetiroResolucionTest extends PruebaDeRetiro
     {
         [$sid, $token] = $this->formulario(self::PEDIR);
         $this->assertSame(303, $this->pedir(self::PEDIR, 'POST', ['detalle' => 'Es un hijo de puta y dice que estafó a su familia.'] + $this->pedidoValido($token), $sid)[0], 'stored anyway');
-        $marcas = (string)$this->db()->fetchValue('SELECT marcas FROM pedidos_retiro ORDER BY id DESC LIMIT 1');
+        $marcas = (string)$this->db()->valor('SELECT marcas FROM pedidos_retiro ORDER BY id DESC LIMIT 1');
         $this->assertStringContainsString('insulto', $marcas);
         $this->assertStringContainsString('acusación de delito', $marcas);
         $this->assertStringContainsString('⚠', $this->pedir('/0/3/', secreto: self::TOKEN)[1]);
 
         $this->assertSame(303, $this->pedir(self::PEDIR, 'POST', ['detalle' => 'La ficha tiene una fecha equivocada.'] + $this->pedidoValido($token), $sid)[0]);
-        $this->assertNull($this->db()->fetchValue('SELECT marcas FROM pedidos_retiro ORDER BY id DESC LIMIT 1'), 'a plain complaint has no marks');
+        $this->assertNull($this->db()->valor('SELECT marcas FROM pedidos_retiro ORDER BY id DESC LIMIT 1'), 'a plain complaint has no marks');
     }
 
     public function testWithoutTheFilterTheComplaintIsStoredAnyway(): void
@@ -29,7 +29,7 @@ final class RetiroResolucionTest extends PruebaDeRetiro
         [$sid, $token] = $this->formulario(self::PEDIR);
         $sin = ['FILTRO_DIFAMACION_DIR' => self::$dir . '/no-hay-filtro'];
         $this->assertSame(303, $this->pedir(self::PEDIR, 'POST', ['detalle' => 'Es un hijo de puta.'] + $this->pedidoValido($token), $sid, env: $sin)[0]);
-        $this->assertNull($this->db()->fetchValue('SELECT marcas FROM pedidos_retiro ORDER BY id DESC LIMIT 1'));
+        $this->assertNull($this->db()->valor('SELECT marcas FROM pedidos_retiro ORDER BY id DESC LIMIT 1'));
     }
 
     public function testAPageHiddenForPrivacyCannotBeReportedNorTurnInto410(): void
@@ -98,7 +98,7 @@ final class RetiroResolucionTest extends PruebaDeRetiro
         $this->assertSame(303, $decidir('retirar'));
         $this->assertSame(410, $this->pedir('/81372002/')[0]);
 
-        $eventos = $this->db()->fetchAll('SELECT estado, nota FROM pedido_retiro_eventos WHERE pedido_id = ? ORDER BY orden', [$numero]);
+        $eventos = $this->db()->filas('SELECT estado, nota FROM pedido_retiro_eventos WHERE pedido_id = ? ORDER BY orden', [$numero]);
         $this->assertSame(['recibido', 'oculto', 'rechazado', 'retirado'], array_column($eventos, 'estado'));
         $this->assertSame([null, 'Lo reviso.', 'El acta es pública.', null], array_column($eventos, 'nota'));
         $this->assertStringContainsString('El acta es pública.', $this->pedir('/0/3/', secreto: self::TOKEN)[1], 'the history is on the owner\'s page');

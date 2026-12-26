@@ -42,6 +42,6 @@ class BaseController
 
     protected function db(): Database
     {
-        return ServiceLocator::getInstance()->getDatabase();
+        return ServiceLocator::getInstance()->baseDeDatos();
     }
 }

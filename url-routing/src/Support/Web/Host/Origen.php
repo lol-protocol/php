@@ -21,7 +21,7 @@ trait Origen
             $host = 'localhost';
         }
 
-        return (HttpSecurityHeaders::isHttps() ? 'https' : 'http') . '://' . $host;
+        return (HttpSecurityHeaders::esHttps() ? 'https' : 'http') . '://' . $host;
     }
 
     /**

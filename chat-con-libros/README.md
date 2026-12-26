@@ -148,8 +148,8 @@ en la variable `PDFTOTEXT`. Todo lo demás funciona sin él.
 
 Un PDF no guarda párrafos ni capítulos, solo dónde va cada palabra, así que `src/Libros/ParrafosDePdf.php` los deduce: un párrafo
 empieza con sangría, tras un espacio más alto o después de una línea corta que termina en punto; un capítulo es una línea corta con
-letra más grande que la del texto o un «Capítulo N». Quita los encabezados y pies que se repiten, los números de página y las líneas
-del índice, une las palabras cortadas con guion y lee dos columnas en su orden. **Puede equivocarse:** si tienes el mismo libro en
+letra más grande que la del texto o un «Capítulo N». `AdornosDePagina.php` quita los encabezados y pies que se repiten, los números de página y las líneas
+del índice; además une las palabras cortadas con guion y lee dos columnas en su orden. **Puede equivocarse:** si tienes el mismo libro en
 EPUB o Word, usa ese.
 
 - Uno **escaneado** (fotos de las páginas) no trae texto: pásalo antes por un programa de reconocimiento de texto (OCR).
@@ -543,7 +543,7 @@ su comentario de cabecera; retócala. El manifiesto no se lista a sí mismo.
 | `ruta`, `nombre`, `tipo` | dónde está, cómo se llama y qué es: `codigo`, `prueba`, `dato`, `documento`, `diagrama`, `web`, `ejemplo`, `configuracion`, `archivo` (lo de `_Garbage/`) o `carpeta` |
 | `emoji` | de un vistazo: 🐘 PHP, ☕ Java, 🛠️ script de `bin/`, 🧪 prueba, 🗂️ dato, 📖 ejemplo, 🧭 diagrama, 🌐 web, 📝 documento, ⚙️ configuración, 🚧 `_Garbage/`, 📁 carpeta |
 | `descripcion` | qué hace (la única columna que se escribe a mano) |
-| `lenguaje`, `version_minima` | PHP, Java, JavaScript, TSV…; en PHP, la mayor entre 8.1 (lo que pide `composer.json` y prueban la CI en 8.1, 8.3 y 8.4) y la que piden sus rasgos (`match`, `readonly`, enums…); en Java, la que piden sus rasgos (`record`, `instanceof` con variable…: en conjunto, 16; `javac --release 16` compila todo y `--release 15`, no); en JavaScript, ES2015 o ES2020. Es una detección por patrones, no un compilador |
+| `lenguaje`, `version_minima` | PHP, Java, JavaScript, TSV…; en PHP, la mayor entre 8.1 (lo que pide `composer.json` y prueba la CI, de 8.1 a 8.5) y la que piden sus rasgos (`match`, `readonly`, enums…); en Java, la que piden sus rasgos (`record`, `instanceof` con variable…: en conjunto, 16; `javac --release 16` compila todo y `--release 15`, no); en JavaScript, ES2015 o ES2020. Es una detección por patrones, no un compilador |
 | `lineas`, `loc`, `comentarios`, `bytes` | líneas totales; líneas de código (sin vacías ni comentarios); líneas de comentario; tamaño. En una carpeta, la suma de lo que contiene |
 | `calidad`, `puntaje` | letra y nota de 0 a 100 (A ≥ 90, B ≥ 75, C ≥ 60, D); ver abajo. En una carpeta, el promedio de su código |
 | `tiene_comentarios` | 💬 si el código trae comentarios |

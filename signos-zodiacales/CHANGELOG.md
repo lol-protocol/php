@@ -4,6 +4,29 @@ Los cambios de `datos/` y de lo que se calcula con ellos, de lo más reciente a 
 
 Versionado semántico: la **mayor** cambia si se rompe el esquema de `datos/signos.json` o lo que devuelven las consultas; la **menor** cuando se agregan datos, campos o funciones; la **parche** cuando se corrige un texto, una fecha o una figura sin cambiar la forma.
 
+## [1.4.8] - 2026-12-26
+
+### Corregido
+- `despliegue/desplegar-vps.sh --aplicar`: si `VPS_RUTA` era un enlace simbólico, el «respaldo» era otro enlace a la misma carpeta, y la copia sobrescribía el original sin respaldo. Ahora copia el contenido.
+- `generar.py` avisa si un archivo de datos repite una clave (antes ganaba la última en silencio) o no es un JSON válido (antes salía una traza de Python).
+- Una cualidad o un rasgo que solo usan los árboles o la numerología ya no da el aviso de que nadie lo usa y hay que borrarlo.
+
+### Cambiado
+- `datos/vectores.json` trae `funciones_con_fecha`, las consultas de `errores` cuyo primer argumento es una fecha: un port ya no tiene que repetir esa lista.
+- La validación de la numerología, la del Año Nuevo lunar y la de las figuras están en su propio módulo; la API no cambia.
+
+## [1.4.7] - 2026-12-25
+
+### Corregido
+- En el port a PHP, `longitudDeLaLuna()` y `nakshatraDeInstante()` descartaban las fracciones de segundo, y en el segundo exacto en que la Luna cambia de nakshatra daban el anterior. Ahora coinciden con Python, y `datos/vectores.json` trae un instante que lo comprueba.
+- `despliegue/desplegar-vps.sh` ya no sube las copias de `.env` (`.env.bak`, `.env~`…), que llevan los datos del servidor.
+- `generar.py` avisa si a un idioma `revisado` le sobran campos, y el índice de las fichas admite un «|» en el nombre de quien revisó.
+
+## [1.4.6] - 2026-12-25
+
+### Corregido
+- `generar.py` rechaza un argumento que no conoce: antes, una errata como `--comprobrar` escribía los archivos y salía con 0, como si la comprobación hubiera pasado. Los datos no cambian.
+
 ## [1.4.5] - 2026-12-25
 
 ### Corregido

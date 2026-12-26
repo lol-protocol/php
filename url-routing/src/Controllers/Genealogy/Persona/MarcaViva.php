@@ -55,7 +55,7 @@ trait MarcaViva
 
     private function guardarMarcaViva(PersonaRepository $repo, int $id): string
     {
-        if (!$this->validateCsrfToken()) {
+        if (!$this->validarTokenCsrf()) {
             return $this->handleForbidden();
         }
 

@@ -460,6 +460,19 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - Los llamadores (reglas de boleta, pago y cliente, `FiltroDePeriodo`, `MonedaRepository`, las vistas de alta y la función de montos de la vista) apuntan a la clase nueva. Las 18 pruebas de `ValidacionTest` pasaron tal cual a un archivo por clase.
 - El comentario de los largos máximos estaba suelto sobre `ID_MAXIMO`, lejos de sus constantes: ahora va junto a los `MAX_*`.
 
+## Formularios de cliente como los demás (25-dic-2026)
+- 🎨 «Anonimizar cliente» y «Corregir rango de edad» no tenían la clase de los formularios: campos y botón salían sin estilo. Usan
+  `form-alta`, `_error.php` y `.boton-peligro` (el rojo estaba copiado en dos vistas).
+- 📝 `.env.ejemplo`: si se usa `DATABASE_URL` hay que comentar las `DB_*`, que le ganan y venían con marcadores sin completar.
+
+## Los errores de las tasas no muestran la clave aunque la URL lleve usuario (25-dic-2026)
+- 🔐 Con `TASAS_URL=https://usuario:clave@…/RUTA-CON-CLAVE`, PHP reescribe la URL en su aviso, la censura no coincidía y la clave de
+  la ruta salía en el error (correo del cron, logs). Ahora se reemplaza lo que va entre los paréntesis, sin compararlo.
+
+## Un cursor de auditoría con el año 0000 ya no da error 500 (26-dic-2026)
+- 🐛 `?page=auditoria&antes=0000-01-01 00:00:00,1` pasaba la validación de PHP y PostgreSQL lo rechazaba. El cursor usa la misma
+  `ValidacionDeFechas::fechaEsValida()` que los formularios y cae en la primera página, como cualquier cursor inválido.
+
 ## Pulido de la documentación (25-dic-2026)
 - 📝 `00-CONTEXTO_IA.md`: nombra `docs/` (dónde quedó el porqué largo de las reglas) y las cuatro clases de validación de `Dominio/`, que antes no aparecían.
 - 📝 `02-PENDIENTES.md`: el ítem 5 dice cómo está hoy lo de los archivos de más de 100 líneas (ninguno pasa de 100 de código; los que quedan hay que partirlos, no aligerarlos).

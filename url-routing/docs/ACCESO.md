@@ -47,6 +47,7 @@ Para que un antepasado sin fechas se vea, basta anotar un nacimiento, un matrimo
 
 - El propietario los lee y decide en **`/0/5/`** («Textos por revisar»): publicar, no publicar o dejarlo para después. Puede publicar de una vez los que dejó sin marcar en la página, y volver atrás una decisión.
 - **Un texto que cambia vuelve a esperar.** Se compara la revisión con `actualizado_en`, así que quien cambia una fila a mano o en una importación tiene que poner esa fecha (migración 010). Si no la pone, el texto nuevo se ve sin que nadie lo haya leído.
+- **El nombre y la descripción de una colección** se cambian en su página de edición (`/{id}/2/`), y los dos pasan por el filtro de difamación. Una descripción nueva vuelve a esperar. El nombre se ve enseguida, sin pasar por la cola: si el filtro lo marca, no se guarda hasta que el propietario confirma que lo leyó.
 - **Al aplicar la migración, todo lo que ya había queda sin revisar**, y por tanto oculto.
 - **No cubre** el nombre de una colección, de una organización ni de un lugar, el tipo de un registro, ni el rol de un participante o de un miembro: son textos libres que se siguen mostrando.
 
@@ -85,7 +86,7 @@ Una colección privada oculta **la colección** (su página, su árbol y su GEDC
 
 Basta una colección pública para que la persona se vea: lo que alguien decidió publicar no se oculta porque otra persona lo haya guardado también en un borrador. Una persona que **no está en ninguna** colección también es privada: nadie ha decidido publicarla (hasta diciembre de 2026 se veía). Así, una importación que se olvide del árbol no publica a nadie.
 
-`/0/1/` («Mis colecciones») le dice al propietario cuántas hay sueltas. Todavía no hay una pantalla para ponerlas en un árbol; con SQL:
+`/0/1/` («Mis colecciones») le dice al propietario cuántas hay sueltas. Se ponen en un árbol en su página de edición (`/{id}/2/`), que lista a las sueltas, busca a las demás por nombre y agrega o quita a las marcadas. Quitar a alguien no borra su ficha. Ninguna de las dos cosas cambia `actualizado_en`: la descripción de la colección no vuelve a la cola de revisión. Para agregarlas a todas de una vez, con SQL:
 
 ```sql
 INSERT INTO coleccion_personas (coleccion_id, persona_id)

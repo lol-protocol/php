@@ -1,14 +1,19 @@
 """El almacén de las imágenes que sube cada persona, con sus cuotas."""
+import secrets
 from pathlib import Path
 
 from PIL import Image
 
-import secrets
 from nucleo.archivos import escribir_atomico
 from modelo.almacen import Documentos
 
 from . import subidas
 from .subidas import ErrorEditor, recodificar
+
+
+def _uso(indice, usuario):
+    mias = [v["bytes"] for v in indice.values() if v["usuario"] == usuario]
+    return len(mias), sum(mias)
 
 
 class AlmacenSubidas:
@@ -21,17 +26,17 @@ class AlmacenSubidas:
         self._indice = Documentos(self.dir / "indice.json")
 
     def uso(self, usuario):
-        mias = [v for v in self._indice.leer().values() if v["usuario"] == usuario]
-        return len(mias), sum(v["bytes"] for v in mias)
+        """(imágenes, bytes) que tiene guardados el usuario."""
+        return _uso(self._indice.leer(), usuario)
 
     def guardar(self, usuario, datos):
         """Devuelve el id (32 hex) de la imagen guardada."""
         jpeg = recodificar(datos)
         with self._indice.editar() as indice:
-            mias = [v for v in indice.values() if v["usuario"] == usuario]
-            if len(mias) >= subidas.CUOTA_IMAGENES:
+            imagenes, ocupado = _uso(indice, usuario)
+            if imagenes >= subidas.CUOTA_IMAGENES:
                 raise ErrorEditor(f"has llegado al máximo de {subidas.CUOTA_IMAGENES} imágenes")
-            if sum(v["bytes"] for v in mias) + len(jpeg) > subidas.CUOTA_BYTES:
+            if ocupado + len(jpeg) > subidas.CUOTA_BYTES:
                 raise ErrorEditor("has agotado tu espacio de imágenes")
             ident = secrets.token_hex(16)
             escribir_atomico(self.dir / f"{ident}.jpg", jpeg)

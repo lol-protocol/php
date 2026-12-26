@@ -43,7 +43,7 @@ class FusionRepositoryRetirosTest extends PruebaDeFusionRepository
         } catch (\DomainException $e) {
             $this->assertStringContainsString('pedido de retiro', $e->getMessage());
         }
-        $this->assertSame(1, (int)$db->fetchValue('SELECT COUNT(*) FROM personas WHERE id = ?', [self::DUPLICADO]), 'nobody was deleted');
+        $this->assertSame(1, (int)$db->valor('SELECT COUNT(*) FROM personas WHERE id = ?', [self::DUPLICADO]), 'nobody was deleted');
     }
 
     #[DataProvider('drivers')]
@@ -54,7 +54,7 @@ class FusionRepositoryRetirosTest extends PruebaDeFusionRepository
         $pedidos->decidir($pedidos->crear('persona', self::DUPLICADO, 'otro', 'x', 'a@example.com'), 'rechazar', null);
         $pedidos->crear('persona', self::JUAN, 'otro', 'sin decidir, sobre la que queda', 'b@example.com');
         (new SolicitudRepository($db))->crear(self::DUPLICADO, 'acceso', 'x', 'c@example.com');
-        $db->execute("INSERT INTO rectificaciones_persona (id, persona_id, corregida_en, que) VALUES (1, ?, '2026-01-10 10:00:00', 'personas.nombres')", [self::DUPLICADO]);
+        $db->ejecutar("INSERT INTO rectificaciones_persona (id, persona_id, corregida_en, que) VALUES (1, ?, '2026-01-10 10:00:00', 'personas.nombres')", [self::DUPLICADO]);
 
         $fusion = new FusionRepository($db);
         $resumen = $fusion->resumen(self::DUPLICADO);
@@ -62,8 +62,8 @@ class FusionRepositoryRetirosTest extends PruebaDeFusionRepository
         $fusion->fusionar(self::DUPLICADO, self::JUAN);
 
         foreach (['solicitudes_persona' => 'persona_id', 'rectificaciones_persona' => 'persona_id', 'pedidos_retiro' => 'recurso_id'] as $tabla => $columna) {
-            $this->assertSame(0, (int)$db->fetchValue("SELECT COUNT(*) FROM {$tabla} WHERE {$columna} = ?", [self::DUPLICADO]), $tabla);
-            $this->assertNotSame(0, (int)$db->fetchValue("SELECT COUNT(*) FROM {$tabla} WHERE {$columna} = ?", [self::JUAN]), $tabla);
+            $this->assertSame(0, (int)$db->valor("SELECT COUNT(*) FROM {$tabla} WHERE {$columna} = ?", [self::DUPLICADO]), $tabla);
+            $this->assertNotSame(0, (int)$db->valor("SELECT COUNT(*) FROM {$tabla} WHERE {$columna} = ?", [self::JUAN]), $tabla);
         }
     }
 }

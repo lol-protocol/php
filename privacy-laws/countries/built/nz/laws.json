@@ -17,7 +17,7 @@
     "exemptions": "Government functions",
     "deceased_data": "Not covered: individual means a living natural person (s. 7) (unconfirmed)",
     "research_exemption": "Disclosure for statistical or research purposes if not published in identifiable form (IPP 11 exception)",
-    "genetic_data": "Health Information Privacy Code 2020 governs health/genetic information; no specific rule confirmed in Act (unconfirmed)",
+    "genetic_data": "Health Information Privacy Code 2020 covers health information held by health agencies; no rule specific to genetic data found (unconfirmed)",
     "website_url": "https://www.privacy.org.nz/",
     "language": "English",
     "frameworks": "EU-Adequacy",
@@ -27,7 +27,7 @@
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-11-13",
+    "last_checked": "2026-12-25",
     "sources": {
       "key_requirements": {
         "url": "https://www.bellgully.com/insights/preparing-for-ipp-3a-new-requirements-effective-1-may-2026/",
@@ -45,9 +45,9 @@
         "checked": "2026-10-17"
       },
       "genetic_data": {
-        "url": "https://www.privacy.org.nz/",
+        "url": "https://www.privacy.org.nz/privacy-act-2020/codes-of-practice/hipc2020/",
         "confidence": "low",
-        "checked": "2026-11-13"
+        "checked": "2026-12-25"
       },
       "notes": {
         "url": "https://www.justice.govt.nz/justice-sector-policy/key-initiatives/enhancing-the-privacy-act",
@@ -56,6 +56,12 @@
       }
     },
     "changes": [
+      {
+        "date": "2026-12-25",
+        "field": "genetic_data",
+        "from": "Health Information Privacy Code 2020 governs health/genetic information; no specific rule confirmed in Act (unconfirmed)",
+        "to": "Health Information Privacy Code 2020 covers health information held by health agencies; no rule specific to genetic data found (unconfirmed)"
+      },
       {
         "date": "2026-10-17",
         "field": "genetic_data",

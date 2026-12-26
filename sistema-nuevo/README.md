@@ -373,7 +373,8 @@ hace falta conservarlo, expórtalo antes (`registro_notas` no tiene otra copia).
 no corre `generar-datos-semilla.php` directamente sino `sembrar-si-falta.php`
 (criterio en `datos/generador/base-sembrada.php`), que solo siembra si la base está
 vacía, si le falta alguna tabla de los esquemas (el esquema cambió desde la última vez;
-no hay migraciones) o si no tiene acciones: así las notas, los filtros guardados y la
+no hay migraciones) o si no tiene acciones. Si en ese caso ya hay notas, filtros o una
+configuración cambiada, no siembra: avisa, sale con error y deja la base como está. Así las notas, los filtros guardados y la
 configuración de alertas sobreviven a reiniciar. Recrearlo todo a propósito es
 `./ejecutar.sh --regenerar` (o `php datos/generar-datos-semilla.php`), y hay que hacerlo
 después de cambiar una tabla que ya existe (solo se detectan tablas que faltan, no
@@ -442,8 +443,8 @@ php pruebas/ejecutar-php.php
 # con los datos semilla cargados (mismo framework, misma sintaxis assert_igual/verdadero)
 php pruebas/ejecutar-integracion.php
 
-# Análisis estático (PHPStan nivel 6, config en phpstan.neon.dist; lo corre la CI). Es el mismo nivel que
-# url-routing, phone-directory y defamatory-content-review: cada array dice de qué es en el @param/@return
+# Análisis estático (PHPStan nivel 8, config en phpstan.neon.dist; lo corre la CI). Es el mismo nivel que
+# interruptores y url-routing: cada array dice de qué es en el @param/@return
 phpstan analyse --no-progress
 
 # Unit tests de JS (node:test + node:assert, nativos de Node)

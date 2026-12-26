@@ -13,11 +13,9 @@ function yEn(pts, x) { var m = pts[0]; pts.forEach(function (p) { if (Math.abs(p
 function pintarGenerado(c, paisaje) {
   paisaje = paisaje || estado;
   var p = PALETAS_TODAS[paisaje.paleta], r = rng(paisaje.semilla * 7919 + 13);
-  var cielo = c.createLinearGradient(0, 0, 0, H);
-  if (r() < 0.4) { cielo.addColorStop(0, p.b); cielo.addColorStop(1, p.a); } else { cielo.addColorStop(0, p.a); cielo.addColorStop(1, p.b); }
-  c.fillStyle = cielo; c.fillRect(0, 0, W, H);
+  if (r() < 0.4) cielo(c, p.b, p.a); else cielo(c, p.a, p.b);
   var luna = paisaje.motivo === "luna", cx = (0.3 + r() * 0.4) * W, cy = (luna ? 0.12 + r() * 0.1 : 0.08 + r() * 0.16) * H, rad = luna ? 46 : 20 + r() * 10;
-  c.beginPath(); c.arc(cx, cy, rad, 0, 6.2832); c.fillStyle = p.s; c.fill();
+  circulo(c, cx, cy, rad, p.s);
   var lejos, cerca;
   if (paisaje.arq === "montanas") { lejos = picos(r, 0.74 * H, 150); cerca = picos(r, 0.88 * H, 90); }
   else if (paisaje.arq === "llanura") { lejos = colinas(r, 0.8 * H, 14, 10); cerca = colinas(r, 0.9 * H, 10, 10); }
@@ -29,4 +27,4 @@ function pintarGenerado(c, paisaje) {
   poli(c, cerca, p.c);
 }
 function cipres(c, x, y, h, col) { var w = h * 0.16; c.beginPath(); c.moveTo(x, y - h); c.quadraticCurveTo(x + w, y - h * 0.4, x + w * 0.7, y); c.lineTo(x - w * 0.7, y); c.quadraticCurveTo(x - w, y - h * 0.4, x, y - h); c.fillStyle = col; c.fill(); }
-function arbol(c, x, y, h, col) { c.fillStyle = col; c.fillRect(x - 2, y - h * 0.4, 4, h * 0.4); c.beginPath(); c.arc(x, y - h * 0.6, h * 0.3, 0, 6.2832); c.fill(); }
+function arbol(c, x, y, h, col) { c.fillStyle = col; c.fillRect(x - 2, y - h * 0.4, 4, h * 0.4); circulo(c, x, y - h * 0.6, h * 0.3, col); }

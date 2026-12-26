@@ -61,7 +61,7 @@ final class BusquedaYFiltrosTest extends PruebaDeSitio
     {
         $archivo = self::$dir . '/pos-paginado.sqlite';
         @unlink($archivo);
-        Migrator::forSite(new Database("sqlite:{$archivo}"), 'pos')->migrate();
+        Migrator::delSitio(new Database("sqlite:{$archivo}"), 'pos')->migrar();
         $pdo = new \PDO("sqlite:{$archivo}");
         $insertar = $pdo->prepare('INSERT INTO productos (id, nombre, precio_centavos) VALUES (?, ?, 100)');
         for ($i = 1; $i <= 60; $i++) {

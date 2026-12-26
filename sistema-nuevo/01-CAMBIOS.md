@@ -49,6 +49,26 @@
 - 🐞 E9 · `Datos/AlmacenConfiguracion.php` · la configuración de alertas se guardaba en varias sentencias y un fallo a la mitad la dejaba a medias; `guardarVarias()` la guarda en una sola: todo o nada.
 - 🐞 E10 · `Api/Rutas.php` · las siete rutas de solo lectura aceptaban POST como si fuera GET; ahora llevan la marca `lectura` y `publico/index.php` responde 405.
 
+## 🧽 Pulido para el servidor
+- ✅ C1 · `datos/generador/base-sembrada.php` · una actualización con una tabla nueva borraba notas y filtros al arrancar; con datos guardados ahora no siembra.
+- ✅ C2 · `interfaz/js/nucleo.js` · la API estaba fija en `http://…:8000`; fuera del puerto 8082 usa la dirección del panel.
+- ✅ C3 y C4 · `Auth/Proxy.php` (nueva) · detrás de un proxy la cookie salía sin `Secure` y todos compartían el bloqueo de login.
+- ✅ C5 · `deploy/desplegar-vps.sh` · el respaldo usa `BACKOFFICE_BD_CLAVE` y no deja un volcado a medias.
+- ✅ C6 y C8 · `preparar-postgres.sh` · comprueba que la clave sirve y respeta host y puerto.
+- ✅ C7 · `ejecutar.sh` · con un puerto ocupado ya no dice «Listo».
+- ✅ C9 · `.env.ejemplo` · se puede cargar sin error de sintaxis.
+- ✅ C10 · `00-CONTEXTO_IA.md` · quién fusiona los PR.
+
 ## 🪟 Los pasos de Windows al VPS, con git
 - 📝 `00-LEEME.md` decía FALTANTE. La persona todavía no tiene servidor y eligió dejar escrito el método con git: fusionar en GitHub, entrar por `ssh` y correr `deploy/desplegar-vps.sh`.
 - 🧪 No se probó en un servidor real: queda en `02-PENDIENTES.md`. Cómo se reinician los servicios sigue como FALTANTE.
+
+## CSV sin avisos en PHP 8.4 y 8.5
+- ✅ C2 · `datos/generador/escribir-archivos.php` · `fputcsv()` recibe el escape vacío; el archivo que escribe es el mismo.
+
+## 📈 PHPStan nivel 8 y una dirección mal formada que daba 500
+- ✅ Error · `servidor-php/publico/index.php` · `parse_url()` devuelve `false` con una dirección mal formada (por ejemplo `///`), y `?? '/'` no lo cubre: `Rutas::resolver()` recibía un `false` y, con `strict_types`, lanzaba un `TypeError` (un 500). Ahora esa dirección se atiende como la raíz.
+- ♻️ DRY · `Datos/AlmacenAcciones`, `AlmacenConfiguracion`, `AlmacenDatos`, `AlmacenFiltros` y `AlmacenKpis` leían con `$this->pdo->query(...)->fetchAll()` (10 sitios) aunque `Almacen::ejecutar()` ya existe para eso: ahora lo usan, y un `query()` que devolviera `false` ya no es un tipo posible. `AlmacenDatos::groups()` deja de guardar `$pdo` en una variable solo para eso.
+- 🏷️ Tipos · `Almacen::paginar()` y `FormaAlerta::armar()` devuelven `list` de verdad (`array_values`); `AlmacenDatos::groups()` y `AlmacenKpis::resumen()` dan a lo que leen de la base el tipo que prometen sus `@return`; `ClienteEstadisticas::statsVarios()` declara la forma que devuelve el servicio de estadísticas (alias `StatsDeTipo`); `Rutas::resolver()` declara su `handler` como `callable-string`.
+- ✅ Análisis · `phpstan.neon.dist` sube del nivel 6 al 8 (16 avisos, ya sin ninguno), y su README dice nivel 8.
+- 🧪 421 pruebas de PHP y 231 de integración contra PostgreSQL OK, PHPStan 2.1 nivel 8 sin errores.

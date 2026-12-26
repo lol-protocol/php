@@ -29,7 +29,7 @@ trait Cupo
         if ($sinCupo !== null) {
             return $sinCupo;
         }
-        $tope = Config::getInt('EXCLUSION_MAX_PENDIENTES', $maxPendientes);
+        $tope = Config::entero('EXCLUSION_MAX_PENDIENTES', $maxPendientes);
         if ($repo->pendientesEnTotal() >= $tope) {
             // Without this line nobody would know the form closed: the people it turns away only see a 429.
             Logger::getInstance()->warning('Formulario de exclusión cerrado: la cola llegó a su tope', ['tope' => $tope]);

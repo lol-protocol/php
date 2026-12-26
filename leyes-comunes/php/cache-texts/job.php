@@ -52,7 +52,7 @@ function runJob(array $job, string $slug, string $label, string $dir, ?array $ol
     $mayFetch = makeMayFetch($run['robots'], $options);
     $response = fetchUrl($url, $conditional, $options['timeout'], $options['allowPrivate'], $mayFetch);
     $stamp = now();
-    $page = readPage($response, $options, $reusable);
+    $page = readPage($url, $response, $options, $reusable);
 
     if ($page['notModified']) {
         $run['totals']['unchanged']++;

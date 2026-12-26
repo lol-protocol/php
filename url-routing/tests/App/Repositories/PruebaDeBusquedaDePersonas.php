@@ -57,25 +57,25 @@ abstract class PruebaDeBusquedaDePersonas extends TestCase
     protected function catalogo(string $driver): Database
     {
         $db = TestDatabases::fresh($driver, 'genealogy');
-        $db->execute("INSERT INTO usuarios (id, email, nombre) VALUES (1, 'u@x.org', 'U')");
-        $db->execute("INSERT INTO colecciones (id, nombre, usuario_id, publica) VALUES (1000001, 'Privada', 1, FALSE)");
-        $db->execute("INSERT INTO colecciones (id, nombre, usuario_id, publica) VALUES (1000002, 'Publica', 1, TRUE)");
+        $db->ejecutar("INSERT INTO usuarios (id, email, nombre) VALUES (1, 'u@x.org', 'U')");
+        $db->ejecutar("INSERT INTO colecciones (id, nombre, usuario_id, publica) VALUES (1000001, 'Privada', 1, FALSE)");
+        $db->ejecutar("INSERT INTO colecciones (id, nombre, usuario_id, publica) VALUES (1000002, 'Publica', 1, TRUE)");
 
         for ($i = 1; $i <= self::PERSONAS; $i++) {
             $p = self::persona($i);
-            $db->execute('INSERT INTO personas (id, nombres, apellidos) VALUES (?, ?, ?)', [self::idDe($i), $p['nombres'], $p['apellidos']]);
+            $db->ejecutar('INSERT INTO personas (id, nombres, apellidos) VALUES (?, ?, ?)', [self::idDe($i), $p['nombres'], $p['apellidos']]);
             $nacimiento = $i % 4 === 0 || $i % 4 === 3 ? '1850-05-05' : '1950-05-05';
-            $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'nacimiento', ?)", [100_000_000 + $i, $nacimiento]);
+            $db->ejecutar("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'nacimiento', ?)", [100_000_000 + $i, $nacimiento]);
             Siembra::participa($db, 100_000_000 + $i, self::idDe($i));
             if ($i % 4 === 2) {
-                $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'defuncion', '1971-01-01')", [300_000_000 + $i]);
+                $db->ejecutar("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'defuncion', '1971-01-01')", [300_000_000 + $i]);
                 Siembra::participa($db, 300_000_000 + $i, self::idDe($i));
             }
-            $db->execute('INSERT INTO coleccion_personas (coleccion_id, persona_id) VALUES (?, ?)', [$i % 4 === 3 ? 1000001 : 1000002, self::idDe($i)]);
+            $db->ejecutar('INSERT INTO coleccion_personas (coleccion_id, persona_id) VALUES (?, ?)', [$i % 4 === 3 ? 1000001 : 1000002, self::idDe($i)]);
         }
-        $db->execute('INSERT INTO coleccion_personas (coleccion_id, persona_id) VALUES (1000002, ?)', [self::idDe(7)]);
-        $db->execute('UPDATE personas SET viva = FALSE WHERE id = ?', [self::idDe(5)]);
-        $db->execute('UPDATE personas SET viva = TRUE WHERE id = ?', [self::idDe(8)]);
+        $db->ejecutar('INSERT INTO coleccion_personas (coleccion_id, persona_id) VALUES (1000002, ?)', [self::idDe(7)]);
+        $db->ejecutar('UPDATE personas SET viva = FALSE WHERE id = ?', [self::idDe(5)]);
+        $db->ejecutar('UPDATE personas SET viva = TRUE WHERE id = ?', [self::idDe(8)]);
 
         return $db;
     }

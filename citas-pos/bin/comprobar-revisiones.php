@@ -20,15 +20,12 @@ function main(array $argv): int
 {
     try {
         fechaDeHoy(); // una CITAS_POS_HOY inválida se avisa aunque no haya ninguna fecha que comprobar
-        $codigosDeIdioma = array_column(leerJson(DATOS_ESTATICOS . '/idiomas.json')['idiomas'], 'codigo');
+        $codigosDeIdioma = array_keys(leerIdiomas());
         $elementos = elementosRevisables();
         $registro = leerRevisiones($argv[1] ?? ARCHIVO_REVISIONES);
+        exigirCabeceraDeRevisiones($registro);
     } catch (RuntimeException $error) {
         return salirConError($error);
-    }
-    if ($registro['cabecera'] !== COLUMNAS_DE_REVISION) {
-        avisarError('Cabecera incorrecta; debe ser: ' . implode(',', COLUMNAS_DE_REVISION));
-        return 1;
     }
 
     $errores = erroresDeRevisiones($registro, $codigosDeIdioma, $elementos);

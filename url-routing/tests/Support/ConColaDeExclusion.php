@@ -16,7 +16,7 @@ trait ConColaDeExclusion
     protected function setUp(): void
     {
         foreach (['exclusion_bloqueo', 'exclusion_contacto', 'exclusion_evento', 'exclusion'] as $tabla) {
-            $this->db()->execute("DELETE FROM {$tabla}");
+            $this->db()->ejecutar("DELETE FROM {$tabla}");
         }
     }
 

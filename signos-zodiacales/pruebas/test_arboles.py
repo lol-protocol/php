@@ -64,7 +64,7 @@ class PruebasDeArboles(unittest.TestCase):
         self.assertEqual((a["id"], a["cientifico"], a["nombres"]["en"], a["nombres"]["de"]), ("roble", "Quercus robur", "oak", "Eiche"))
         self.assertEqual(set(a["nombres"]), set(generar.IDIOMAS))
 
-    def test_hay_27_nakshatras_y_en_11_las_fuentes_no_coinciden(self):
+    def test_hay_27_nakshatras_y_en_12_las_fuentes_no_coinciden(self):
         naks = self.arb["nakshatras"]
         self.assertEqual([n["numero"] for n in naks], list(range(1, 28)))
         self.assertEqual((naks[0]["nombre"], naks[-1]["nombre"]), ("Ashwini", "Revati"))
@@ -135,8 +135,7 @@ class PruebasDeArboles(unittest.TestCase):
         # Igual que con las cualidades: dos rasgos distintos no pueden decirse igual en una ficha.
         datos = zodiaco.cargar_arboles()
         glosario = {**zodiaco.cargar_espiritus()["cualidades"], **datos["rasgos"]}
-        fichas = ([m["rasgos"] for m in datos["calendario_celta"]["meses"]]
-                  + [h["rasgos"] for h in datos["horoscopo"]] + [n["rasgos"] for n in datos["nakshatras"]])
+        fichas = [e["rasgos"] for sistema in zodiaco.SISTEMAS_DE_ARBOLES for e in zodiaco._entradas_de(sistema, datos)]
         for rasgos in fichas:
             for codigo in generar.IDIOMAS:
                 palabras = [glosario[r][codigo].strip().lower() for r in rasgos]

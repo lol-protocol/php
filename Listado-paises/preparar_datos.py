@@ -5,7 +5,7 @@ Uso (desde esta carpeta; las rutas apuntan a copias locales de las fuentes, ver 
 
     python3 preparar_datos.py --co2 owid-co2-data.csv --maddison maddison-2020.csv \
         --hyde hyde-regiones.csv --natalidad-gapminder natalidad-gapminder.csv \
-        --fecundidad-gapminder fecundidad-gapminder.csv --idh idh-gapminder.csv \
+        --fecundidad-gapminder fecundidad-gapminder.csv --idh idh-owid.csv \
         --alfabetizacion alfabetizacion-gapminder.csv --internet internet-gapminder.csv \
         --emigrantes emigrantes-gapminder.csv --poblacion-owid poblacion-owid.csv \
         --libertad libertad-gapminder.csv --democracia democracia-gapminder.csv \
@@ -21,7 +21,7 @@ Escribe:
     natalidad.csv        natalidad por país desde 1800 (codigo, anio, tasa_por_mil)
     ajuste_america.csv   factor de Denevan de cada país de América (codigo, hasta, factor)
     datos_detalle.csv    año y fuente de cada dato de paises.csv (codigo, columna, anio, fuente)
-    paises.csv           población 2024, IDH 2023, PIB per cápita nominal (2024) y PPA (2023),
+    paises.csv           población 2024, IDH 2025, PIB per cápita nominal (2024) y PPA (2023),
                          alfabetización de adultos, usuarios de internet, emigrantes,
                          libertad (Freedom House), democracia (EIU) y corrupción (CPI)
 
@@ -54,7 +54,7 @@ PIB per cápita nominal: el indicador del Banco Mundial (NY.GDP.PCAP.CD), del ú
 ANIO_PIB_NOMINAL_MINIMO y ANIO_PIB_NOMINAL con dato.
 PIB per cápita PPA: el de Gapminder de ANIO_PIB_PPA, en dólares internacionales de 2021 (basado
 en el Banco Mundial).
-IDH: el del PNUD de ANIO_IDH, tal como lo publica Gapminder.
+IDH: el del PNUD de ANIO_IDH, del Informe sobre Desarrollo Humano 2026, vía el grapher de Our World in Data.
 Libertad (estatus de Freedom House), democracia (índice de la EIU, 0-100) y corrupción (índice de
 percepción de Transparencia Internacional, 0-100, 100 = sin corrupción): el último dato de cada
 país desde ANIO_MINIMO_GOBERNANZA. Libertad y democracia vienen vía Gapminder; la corrupción, del

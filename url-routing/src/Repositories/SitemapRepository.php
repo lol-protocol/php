@@ -31,7 +31,7 @@ abstract class SitemapRepository extends Repository
 
     public function cuantas(string $tipo): int
     {
-        return (int)$this->db->fetchValue('SELECT COUNT(*) FROM (' . $this->fuentes()[$tipo] . ') x');
+        return (int)$this->db->valor('SELECT COUNT(*) FROM (' . $this->fuentes()[$tipo] . ') x');
     }
 
     /**
@@ -42,7 +42,7 @@ abstract class SitemapRepository extends Repository
      */
     public function entradas(string $tipo, int $parte): array
     {
-        $filas = $this->db->fetchAll(
+        $filas = $this->db->filas(
             'SELECT * FROM (' . $this->fuentes()[$tipo] . ') x ORDER BY clave'
                 . self::page(self::POR_PARTE, ($parte - 1) * self::POR_PARTE)
         );

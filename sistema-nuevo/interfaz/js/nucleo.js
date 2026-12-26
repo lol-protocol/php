@@ -1,9 +1,7 @@
-// Backend PHP (API): mismo host donde se sirve este panel (no hardcodea
-// "localhost" -- si el panel se abre desde otra IP/hostname, la API se pide
-// ahí también, no en el navegador del cliente). El puerto sí queda fijo: acá
-// no hay build step ni variables de entorno del lado del navegador, así que
-// si el backend corre en otro puerto hay que cambiar esto a mano.
-export const API_BASE = `http://${window.location.hostname}:8000`;
+// Backend PHP (API). En desarrollo (el panel en el puerto 8082 de ejecutar.sh) está en el puerto 8000 del mismo host.
+// En cualquier otro caso se asume un proxy web que sirve el panel y /api/ en la misma dirección (ver 00-LEEME.md).
+const { hostname, port, origin } = window.location;
+export const API_BASE = port === "8082" ? `http://${hostname}:8000` : origin;
 
 export const ACTION_ICONS = {
   login: "🔐",

@@ -24,13 +24,13 @@ function escribir_csv_acciones(string $ruta, array $acciones, array $usersById):
 {
     $tmp = $ruta . '.tmp';
     $csv = fopen($tmp, 'w');
-    fputcsv($csv, ['user_id', 'type', 'duration_ms', 'amount_usd', 'country', 'age', 'gender', 'timestamp']);
+    fputcsv($csv, ['user_id', 'type', 'duration_ms', 'amount_usd', 'country', 'age', 'gender', 'timestamp'], ',', '"', '');
     foreach ($acciones as $a) {
         $u = $usersById[$a['user_id']];
         fputcsv($csv, [
             $a['user_id'], $a['type'], $a['duration_ms'], $a['amount_usd'] ?? '',
             $u['country'], $u['age'], $u['gender'], $a['timestamp'],
-        ]);
+        ], ',', '"', '');
     }
     fclose($csv);
     rename($tmp, $ruta);

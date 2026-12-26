@@ -15,7 +15,7 @@ function recorteDe(img) {
   return { x: x, y: y, ancho: ancho, alto: alto, fuente: [x, y, ancho, alto].map(function (v) { return v / g.escala; }) };
 }
 function pintarImagen(c) {
-  c.fillStyle = "#888"; c.fillRect(0, 0, W, H);
+  sinFondo(c);
   if (!estado.img) return;
   var r = recorteDe(estado.img.bitmap); c.drawImage(estado.img.bitmap, r.fuente[0], r.fuente[1], r.fuente[2], r.fuente[3], 0, 0, W, H);
 }

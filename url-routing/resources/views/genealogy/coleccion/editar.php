@@ -1,4 +1,4 @@
-<?php /* Expects $coleccion, $personas and $visibles (how many of them a visitor can see right now). */ ?>
+<?php /* Expects $coleccion, $personas, $visibles (how many of them a visitor can see right now), to add more, $buscada (the name typed), $candidatas and $hayMas, and what _textos.php expects. */ ?>
 <?php ob_start(); $activa = 2; include __DIR__ . '/_cabecera.php'; ?>
 <dl class="ficha">
     <dt>Nombre</dt><dd><?= esc($coleccion['nombre']) ?></dd>
@@ -16,7 +16,21 @@
     <button type="submit">Publicar la colección</button>
 <?php endif; ?>
 </form>
-<p class="meta">El nombre, la descripción y las personas todavía no se pueden cambiar desde aquí.</p>
-<h2>Personas</h2>
-<?php $lista = $personas; include __DIR__ . '/../_partials/personas.php'; ?>
+<?php include __DIR__ . '/_textos.php'; ?>
+<h2>Agregar personas</h2>
+<form action="<?= esc(accion('coleccion', $coleccion['id'], 2)) ?>" method="get">
+    <label>Nombre o apellido <input type="search" name="persona" value="<?= esc($buscada) ?>" maxlength="255"></label>
+    <button type="submit">Buscar a quién agregar</button>
+</form>
+<?php if ($coleccion['publica']): ?>
+<p>Esta colección es pública: a quien agregues lo verá un visitante, salvo que se oculte siempre.</p>
+<?php endif; ?>
+<h3><?= $buscada === '' ? 'Las que no están en ninguna colección' : 'Las que coinciden y no están en esta' ?></h3>
+<?php $lista = $candidatas; $cambio = 'agregar'; $boton = 'Agregar las marcadas'; $vacio = $buscada === '' ? 'Todas están en alguna colección.' : 'Nadie más coincide.'; include __DIR__ . '/_marcables.php'; ?>
+<?php if ($hayMas): ?>
+<p class="meta">Hay más: aquí salen las primeras <?= count($candidatas) ?>. Busca por nombre para ver a las demás.</p>
+<?php endif; ?>
+<h2>Personas de la colección</h2>
+<p class="meta">Quitar a alguien no borra su ficha. Si no está en otra colección pública, un visitante deja de verla.</p>
+<?php $lista = $personas; $cambio = 'quitar'; $boton = 'Quitar las marcadas'; $vacio = 'Sin personas registradas.'; include __DIR__ . '/_marcables.php'; ?>
 <?php $content = ob_get_clean(); $title = 'Editar · ' . $coleccion['nombre']; include __DIR__ . '/../_layout.php';

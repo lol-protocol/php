@@ -36,10 +36,25 @@ Desde la raíz del repositorio:
 - Abre PowerShell en la carpeta del módulo y corre los mismos comandos de arriba.
 - Las pruebas de navegador (`npm run test:e2e`) necesitan Chromium.
 
-## 🚫 Qué no hay
+## 🚀 De Windows al VPS
 
-No hay despliegue a un servidor en estas carpetas: la web es estática y la API son dos archivos PHP
-(`api.php` y `api/`). Cómo se publican depende de tu servidor, y aquí no está escrito.
+Lo hace `leyes-comunes/despliegue/desplegar-vps.sh`: publica la web, los datos generados y la API. Se corre desde
+la raíz del repositorio en **WSL** (Ubuntu dentro de Windows), que ya trae `bash`, `ssh` y `tar`.
+
+1. 📝 `cp leyes-comunes/despliegue/.env.ejemplo leyes-comunes/despliegue/.env` y completa los `<<COMPLETAR_…>>`:
+   el VPS, tu usuario y la carpeta pública del sitio. Se entra con llave SSH, sin contraseñas en el archivo.
+2. 👀 `bash leyes-comunes/despliegue/desplegar-vps.sh`: solo simula y dice qué haría.
+3. ✅ `bash leyes-comunes/despliegue/desplegar-vps.sh --aplicar`: respalda en `~/respaldos/` del VPS y copia.
+   Nunca borra nada; el usuario del VPS necesita `sudo`.
+4. 🌐 Abre `https://tu-dominio/privacy-laws/app/` y `https://tu-dominio/copyright-laws/app/`.
+
+↩️ Para volver atrás, en el VPS: `sudo tar -xzf ~/respaldos/leyes-<fecha>.tar.gz -C <la carpeta pública>`.
+
+## 🚫 Qué no hace
+
+- No instala ni configura el servidor: eso es de `vps-setup/`.
+- La web solo necesita un servidor de archivos. La API (`api.php`) necesita además que el sitio ejecute PHP 8.1 o más.
+- No crea la base de datos: es opcional, ni la web ni la API la usan (se carga aparte con `import_database.php`).
 
 ## 📚 Más
 

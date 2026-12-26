@@ -25,7 +25,7 @@ trait Traspaso
             static fn(string $c): string => "{$c} = COALESCE({$c}, (SELECT d.{$c} FROM {$tabla} d WHERE d.id = ?))",
             $columnas
         );
-        $this->db->execute(
+        $this->db->ejecutar(
             "UPDATE {$tabla} SET " . implode(', ', $asignaciones) . ', actualizado_en = CURRENT_TIMESTAMP WHERE id = ?',
             [...array_fill(0, count($columnas), $duplicado), $vigente]
         );
@@ -55,21 +55,21 @@ trait Traspaso
     /** The pedidos left on the duplicate (rejected ones, after sinPedidosDeRetiro()) go on being about the one that stays. */
     private function reapuntarPedidos(string $tipo, int $duplicado, int $vigente): void
     {
-        $this->db->execute('UPDATE pedidos_retiro SET recurso_id = ? WHERE tipo = ? AND recurso_id = ?', [$vigente, $tipo, $duplicado]);
+        $this->db->ejecutar('UPDATE pedidos_retiro SET recurso_id = ? WHERE tipo = ? AND recurso_id = ?', [$vigente, $tipo, $duplicado]);
     }
 
     /** What pointed at the other in $columna points at the one that stays; $fechar, for the tables that date their pages. */
     private function reapuntar(string $tabla, string $columna, int $duplicado, int $vigente, bool $fechar = false): void
     {
         $fecha = $fechar ? ', actualizado_en = CURRENT_TIMESTAMP' : '';
-        $this->db->execute("UPDATE {$tabla} SET {$columna} = ?{$fecha} WHERE {$columna} = ?", [$vigente, $duplicado]);
+        $this->db->ejecutar("UPDATE {$tabla} SET {$columna} = ?{$fecha} WHERE {$columna} = ?", [$vigente, $duplicado]);
     }
 
     /** Deletes the other and leaves its id, and the ones it had taken before, as an alias of the one that stays. */
     private function dejarComoAlias(string $tabla, string $tablaDeAlias, string $columna, int $duplicado, int $vigente): void
     {
         $this->reapuntar($tablaDeAlias, $columna, $duplicado, $vigente);
-        $this->db->execute("DELETE FROM {$tabla} WHERE id = ?", [$duplicado]);
-        $this->db->execute("INSERT INTO {$tablaDeAlias} (id, {$columna}) VALUES (?, ?)", [$duplicado, $vigente]);
+        $this->db->ejecutar("DELETE FROM {$tabla} WHERE id = ?", [$duplicado]);
+        $this->db->ejecutar("INSERT INTO {$tablaDeAlias} (id, {$columna}) VALUES (?, ?)", [$duplicado, $vigente]);
     }
 }

@@ -27,15 +27,15 @@ if (!in_array($site, ['genealogy', 'pos'], true)) {
     Consola::salir("Uso: php bin/migrate.php <genealogy|pos> [--seed]\n", Consola::USO);
 }
 
-$db = Database::forSite($site);
-$migrator = Migrator::forSite($db, $site);
+$db = Database::delSitio($site);
+$migrator = Migrator::delSitio($db, $site);
 
-$aplicadas = $migrator->migrate();
+$aplicadas = $migrator->migrar();
 echo $aplicadas === []
     ? "{$site} ({$db->driver()}): sin migraciones pendientes\n"
     : "{$site} ({$db->driver()}): aplicadas " . implode(', ', $aplicadas) . "\n";
 
 if (in_array('--seed', $argv, true)) {
-    $migrator->seed();
+    $migrator->sembrar();
     echo "{$site}: datos de demostración cargados\n";
 }

@@ -438,7 +438,7 @@ no_contiene "ni lo que escribió" 'Calle Falsa' "$CRON_SALIDA"
 (cd "$APP" && como_web php -r '
     require "vendor/autoload.php";
     App\Support\Nucleo\Config::load();
-    App\Support\Datos\Database::forSite("genealogy")->execute("UPDATE pedidos_retiro SET creado_en = ?", [date("Y-m-d H:i:s", time() - 30 * 3600)]);
+    App\Support\Datos\Database::delSitio("genealogy")->ejecutar("UPDATE pedidos_retiro SET creado_en = ?", [date("Y-m-d H:i:s", time() - 30 * 3600)]);
 ')
 cron_retiros
 ok "vencido: cron sale con 1" 1 "$CRON_CODIGO"

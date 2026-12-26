@@ -35,7 +35,9 @@ header('Content-Type: application/json; charset=utf-8');
 
 Sesion::iniciar();
 
-$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '/';
+// parse_url() devuelve false con una dirección mal formada («///»): se atiende como la raíz, en vez de romper con un TypeError.
+$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+$path = is_string($path) ? $path : '/';
 $ruta = Rutas::resolver($path);
 
 // Libera el lock del archivo de sesión ni bien terminamos de leerla (auth +

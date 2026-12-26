@@ -29,7 +29,8 @@ document-formats/
 
 File names use mixed case (`Tutorials.md`, `Localization.md`), except the
 standard convention names the rest of the repo also uses as-is (`README.md`,
-`LICENSE`, `CHANGELOG.md`). This has flipped back and forth across a few
+`LICENSE`, `CHANGELOG.md`, and the short guides in Spanish `00-LEEME.md`,
+`00-CONTEXTO_IA.md` and `02-PENDIENTES.md`). This has flipped back and forth across a few
 PRs — it's a deliberate choice, not an oversight, so please keep it this way.
 
 ## Documentation

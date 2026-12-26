@@ -11,6 +11,12 @@ Certbot, UFW, fail2ban, monitoreo y, opcionales, BIND, MariaDB, Tomcat 10, Whisp
 - `lib.sh` carga `lib/*.sh` (un módulo por tema, lista explícita y ordenada; `config` va primero).
 - `plantillas/<servicio>/`: texto de cada archivo generado. `render_template RUTA NOMBRE=valor …` cambia solo
   los `@@NOMBRE@@` (los `$uri` de Nginx quedan intactos); falla si queda un marcador sin valor.
+  Para ESCRIBIR el archivo usa `render_to [-a] <destino> RUTA NOMBRE=valor …` (renderiza primero y solo escribe
+  si salió bien; con `-a` agrega). **No** uses `render_template … | sudo tee`: sin `pipefail` un marcador sin
+  valor deja el destino vacío y el script sigue.
+- Helpers de `lib/salida.sh`: `print_header`, `print_box` (recuadros), `require_arg`, `usage_error` (error de
+  uso a stderr, código 2) y `need_value` (exige el valor de una opción). Las rutas por defecto (`WWW_DIR`,
+  `NGINX_DIR`, `SYSTEMD_DIR`, `NGINX_LOG_DIR`, `CRON_DIR`…) se fijan solo en `lib/config.sh`.
 - `config/vps.env.example` (el `vps.env` real va junto a los scripts y está en `.gitignore`).
 - `monitoring/`, `despliegue/` (subida con respaldo), `docs/`, `_Garbage/` (obsoleto, se conserva).
 - `tests/unidad/<tema>/` (bats con stubs), `tests/real/` (nginx, sshd, BIND… reales), `tests/e2e/run.sh`.

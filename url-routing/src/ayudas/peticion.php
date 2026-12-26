@@ -15,12 +15,12 @@ function es_propietario(): bool
 
 function get_locale(): string
 {
-    return ServiceLocator::getInstance()->getLocale();
+    return ServiceLocator::getInstance()->idioma();
 }
 
 function get_csrf_token(): string
 {
-    return ServiceLocator::getInstance()->getSessionManager()->setCsrfToken();
+    return ServiceLocator::getInstance()->sesiones()->crearTokenCsrf();
 }
 
 /**
@@ -28,7 +28,7 @@ function get_csrf_token(): string
  */
 function log_info(string $message, array $context = []): void
 {
-    ServiceLocator::getInstance()->getLogger()->info($message, $context);
+    ServiceLocator::getInstance()->registro()->info($message, $context);
 }
 
 /**
@@ -36,5 +36,5 @@ function log_info(string $message, array $context = []): void
  */
 function log_error(string $message, array $context = []): void
 {
-    ServiceLocator::getInstance()->getLogger()->error($message, $context);
+    ServiceLocator::getInstance()->registro()->error($message, $context);
 }

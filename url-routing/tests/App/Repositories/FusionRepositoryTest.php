@@ -25,14 +25,14 @@ class FusionRepositoryTest extends PruebaDeFusionRepository
                 'exclusion' => 0, 'solicitudes_persona' => 0, 'rectificaciones_persona' => 0, 'pedidos_retiro' => 0, 'alias' => 1],
             (new FusionRepository($db))->resumen(self::DUPLICADO)
         );
-        $this->assertSame(1, (int)$db->fetchValue('SELECT COUNT(*) FROM personas WHERE id = ?', [self::DUPLICADO]));
+        $this->assertSame(1, (int)$db->valor('SELECT COUNT(*) FROM personas WHERE id = ?', [self::DUPLICADO]));
     }
 
     #[DataProvider('drivers')]
     public function testFusionarMovesEverythingAndLeavesAnAlias(string $driver): void
     {
         $db = $this->conDuplicado($driver);
-        $valor = static fn(string $sql, array $p = []): int => (int)$db->fetchValue($sql, $p);
+        $valor = static fn(string $sql, array $p = []): int => (int)$db->valor($sql, $p);
 
         (new FusionRepository($db))->fusionar(self::DUPLICADO, self::JUAN);
 
@@ -62,6 +62,6 @@ class FusionRepositoryTest extends PruebaDeFusionRepository
         (new FusionRepository($db))->fusionar(self::DUPLICADO, self::JUAN);
 
         $this->assertFalse((new PersonaRepository($db, Privacidad::propietario()))->marcaViva(self::JUAN), 'Juan had no viva mark: he takes the duplicate\'s');
-        $this->assertSame(6128473103, (int)$db->fetchValue('SELECT padre_id FROM personas WHERE id = ?', [self::JUAN]), 'but keeps his own father');
+        $this->assertSame(6128473103, (int)$db->valor('SELECT padre_id FROM personas WHERE id = ?', [self::JUAN]), 'but keeps his own father');
     }
 }

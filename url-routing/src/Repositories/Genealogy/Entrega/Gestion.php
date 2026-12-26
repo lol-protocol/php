@@ -24,7 +24,7 @@ trait Gestion
     {
         $cuando = Tiempo::marca($ahora);
 
-        return $this->db->execute('UPDATE entregas_persona SET vence_en = ? WHERE persona_id = ? AND vence_en > ?', [$cuando, $personaId, $cuando]);
+        return $this->db->ejecutar('UPDATE entregas_persona SET vence_en = ? WHERE persona_id = ? AND vence_en > ?', [$cuando, $personaId, $cuando]);
     }
 
     /**
@@ -40,7 +40,7 @@ trait Gestion
         $ahora ??= time();
         $limite = Tiempo::marca(Tiempo::haceMeses($meses, $ahora));
 
-        return $this->db->execute('DELETE FROM entregas_persona WHERE vence_en < ?', [$limite]);
+        return $this->db->ejecutar('DELETE FROM entregas_persona WHERE vence_en < ?', [$limite]);
     }
 
     /**

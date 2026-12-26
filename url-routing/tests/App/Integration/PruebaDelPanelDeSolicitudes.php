@@ -31,7 +31,7 @@ abstract class PruebaDelPanelDeSolicitudes extends TestCase
     /** @return array{int, string} an existing persona and her surnames */
     protected function persona(): array
     {
-        $fila = ($this->db())->fetchOne('SELECT id, apellidos FROM personas ORDER BY id LIMIT 1');
+        $fila = ($this->db())->fila('SELECT id, apellidos FROM personas ORDER BY id LIMIT 1');
         $this->assertNotNull($fila);
 
         return [(int)$fila['id'], (string)$fila['apellidos']];
@@ -39,6 +39,6 @@ abstract class PruebaDelPanelDeSolicitudes extends TestCase
 
     protected function entregas(): int
     {
-        return (int)($this->db())->fetchValue('SELECT COUNT(*) FROM entregas_persona');
+        return (int)($this->db())->valor('SELECT COUNT(*) FROM entregas_persona');
     }
 }

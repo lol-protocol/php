@@ -34,7 +34,7 @@ final class FusionGrupoRepository extends Repository
     /** @throws \DomainException when the two can't be merged (see validar()) */
     public function fusionar(int $duplicado, int $vigente): void
     {
-        $this->db->transaction(function () use ($duplicado, $vigente): void {
+        $this->db->transaccion(function () use ($duplicado, $vigente): void {
             $this->validar($duplicado, $vigente);
 
             $this->completar('grupos', ['origen', 'descripcion'], $duplicado, $vigente);

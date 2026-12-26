@@ -10,5 +10,5 @@
 
 ## 🟢 Baja
 5. **`mortalidad-historica/` como consumidor.** Solo tendrían método claro la esperanza de vida y las epidemias, y tocaría las tres versiones del código (Python, PHP y JS). Solo si se pide.
-6. **`00-LEEME.md` y `despliegue/desplegar-vps.sh`.** Faltan; para el script hay que saber cómo se despliega el panel.
+6. **`despliegue/desplegar-vps.sh`.** Falta: hay que saber cómo se despliega el panel.
 7. **Límites conocidos.** El bloqueo de archivo sirve con un solo servidor (con varios haría falta una base de datos); un proxy hace que sus usuarios compartan la IP del bloqueo (habría que leer la IP real del proxy de confianza); deshacer solo recuerda la última escena.

@@ -62,12 +62,12 @@ Config::load();
 
 $argumentos = Consola::oUso(Argumentos::leer(
     $argv,
-    Config::getInt('RETIRO_PLAZO_HORAS', RetiroRepository::PLAZO_HORAS),
-    Config::getInt('RETIRO_CONSERVAR_MESES', RetiroRepository::CONSERVAR_MESES),
+    Config::entero('RETIRO_PLAZO_HORAS', RetiroRepository::PLAZO_HORAS),
+    Config::entero('RETIRO_CONSERVAR_MESES', RetiroRepository::CONSERVAR_MESES),
 ));
 
 try {
-    $repo = new RetiroRepository(Database::forSite('genealogy'));
+    $repo = new RetiroRepository(Database::delSitio('genealogy'));
     if ($argumentos->soloNuevos) {
         exit(AvisoDeNuevos::ejecutar($repo));
     }

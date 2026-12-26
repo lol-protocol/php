@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Repositories\Genealogy;
 
 use App\Repositories\Genealogy\Persona\Busquedas;
+use App\Repositories\Genealogy\Persona\Candidatas;
 use App\Repositories\Genealogy\Persona\Parentesco;
 use App\Repositories\Genealogy\Persona\Resumen;
 use App\Repositories\Repository;
@@ -20,6 +21,7 @@ final class PersonaRepository extends Repository
     use Resumen;
     use Parentesco;
     use Busquedas;
+    use Candidatas;
 
     /** Generations walked by ascendencia/descendencia; also a cycle guard. */
     public const MAX_GENERACIONES = 8;
@@ -29,7 +31,7 @@ final class PersonaRepository extends Repository
      */
     public function find(int $id): ?array
     {
-        $fila = $this->db->fetchOne(
+        $fila = $this->db->fila(
             'SELECT ' . $this->resumen() . ', '
                 . $this->privacidad->siVisible($this->evento('lugar_ruta', 'nacimiento')) . " AS lugar_nacimiento,
                     p.padre_id, p.madre_id, p.grupo_id, g.apellido AS grupo_apellido
@@ -45,7 +47,7 @@ final class PersonaRepository extends Repository
     /** The persona an id that was merged away now points to (see persona_alias); null if it isn't an alias. */
     public function aliasDe(int $id): ?int
     {
-        $destino = $this->db->fetchValue('SELECT persona_id FROM persona_alias WHERE id = ?', [$id]);
+        $destino = $this->db->valor('SELECT persona_id FROM persona_alias WHERE id = ?', [$id]);
 
         return $destino === null ? null : (int)$destino;
     }
@@ -57,7 +59,7 @@ final class PersonaRepository extends Repository
     public function marcaViva(int $id): ?bool
     {
         // fetchOne, not fetchValue: PostgreSQL's `false` would come back from fetchValue as "no row".
-        $fila = $this->db->fetchOne('SELECT viva FROM personas WHERE id = ?', [$id]);
+        $fila = $this->db->fila('SELECT viva FROM personas WHERE id = ?', [$id]);
 
         return $fila === null || $fila['viva'] === null ? null : (bool)$fila['viva'];
     }
@@ -65,6 +67,6 @@ final class PersonaRepository extends Repository
     /** Sets personas.viva (null = deduce it again). Returns whether the persona exists. */
     public function fijarViva(int $id, ?bool $viva): bool
     {
-        return $this->db->execute('UPDATE personas SET viva = ? WHERE id = ?', [$viva, $id]) > 0;
+        return $this->db->ejecutar('UPDATE personas SET viva = ? WHERE id = ?', [$viva, $id]) > 0;
     }
 }

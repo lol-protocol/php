@@ -17,13 +17,13 @@ class OrdenReintentosChoquesTest extends PruebaDeOrdenReintentos
     {
         $intentos = 0;
         $db = $this->catalogoQueFalla('UNIQUE constraint failed: ordenes.id', 1, $intentos);
-        $ordenes = (int)$db->fetchValue('SELECT COUNT(*) FROM ordenes');
+        $ordenes = (int)$db->valor('SELECT COUNT(*) FROM ordenes');
 
         $orden = (new OrdenRepository($db))->crear(['CAM-AZ-M' => 2], 'Calle Prueba 123, Ciudad', 1);
 
         $this->assertSame(2, $intentos, 'the first INSERT clashed, the second went through');
-        $this->assertSame($ordenes + 1, (int)$db->fetchValue('SELECT COUNT(*) FROM ordenes'), 'one order, not one per attempt');
-        $this->assertSame(28, (int)$db->fetchValue("SELECT stock FROM variantes WHERE sku = 'CAM-AZ-M'"), 'the stock went down once, not once per attempt');
+        $this->assertSame($ordenes + 1, (int)$db->valor('SELECT COUNT(*) FROM ordenes'), 'one order, not one per attempt');
+        $this->assertSame(28, (int)$db->valor("SELECT stock FROM variantes WHERE sku = 'CAM-AZ-M'"), 'the stock went down once, not once per attempt');
         $this->assertMatchesRegularExpression('/^[1-9]\d{15}$/', $orden['codigo']);
     }
 
@@ -50,7 +50,7 @@ class OrdenReintentosChoquesTest extends PruebaDeOrdenReintentos
         }
 
         $this->assertSame(3, $intentos);
-        $this->assertSame(30, (int)$db->fetchValue("SELECT stock FROM variantes WHERE sku = 'CAM-AZ-M'"), 'nothing was left half done');
+        $this->assertSame(30, (int)$db->valor("SELECT stock FROM variantes WHERE sku = 'CAM-AZ-M'"), 'nothing was left half done');
     }
 
     /** @return array<string, array{string}> */

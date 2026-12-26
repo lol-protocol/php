@@ -58,7 +58,7 @@ class ExclusionAbiertaTest extends TestCase
     public function testItKnowsWhetherThePersonaExists(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy');
-        $db->execute('INSERT INTO personas (id, nombres, apellidos) VALUES (?, ?, ?)', [1_000_000_001, 'Rosa', 'Excluible']);
+        $db->ejecutar('INSERT INTO personas (id, nombres, apellidos) VALUES (?, ?, ?)', [1_000_000_001, 'Rosa', 'Excluible']);
         $repo = new ExclusionRepository($db);
 
         $this->assertTrue($repo->personaExiste(1_000_000_001));

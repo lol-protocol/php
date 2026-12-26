@@ -34,8 +34,8 @@ class OrdenReintentosTest extends PruebaDeOrdenReintentos
     {
         foreach (self::drivers() as [$driver]) {
             $db = TestDatabases::fresh($driver, 'pos', seed: true);
-            $stock = $db->fetchAll('SELECT sku, stock FROM variantes ORDER BY sku');
-            $ordenes = (int)$db->fetchValue('SELECT COUNT(*) FROM ordenes');
+            $stock = $db->filas('SELECT sku, stock FROM variantes ORDER BY sku');
+            $ordenes = (int)$db->valor('SELECT COUNT(*) FROM ordenes');
 
             foreach (self::ordenesImposibles() as $caso => $items) {
                 try {
@@ -44,8 +44,8 @@ class OrdenReintentosTest extends PruebaDeOrdenReintentos
                 } catch (\InvalidArgumentException) {
                 }
 
-                $this->assertSame($stock, $db->fetchAll('SELECT sku, stock FROM variantes ORDER BY sku'), "{$driver}: {$caso}: stock untouched");
-                $this->assertSame($ordenes, (int)$db->fetchValue('SELECT COUNT(*) FROM ordenes'), "{$driver}: {$caso}: no order was placed");
+                $this->assertSame($stock, $db->filas('SELECT sku, stock FROM variantes ORDER BY sku'), "{$driver}: {$caso}: stock untouched");
+                $this->assertSame($ordenes, (int)$db->valor('SELECT COUNT(*) FROM ordenes'), "{$driver}: {$caso}: no order was placed");
             }
         }
     }
@@ -63,7 +63,7 @@ class OrdenReintentosTest extends PruebaDeOrdenReintentos
         }
 
         $this->assertSame(1, $intentos, 'SQLite words every constraint 23000: this one must not be asked again either');
-        $this->assertSame(30, (int)$db->fetchValue("SELECT stock FROM variantes WHERE sku = 'CAM-AZ-M'"));
+        $this->assertSame(30, (int)$db->valor("SELECT stock FROM variantes WHERE sku = 'CAM-AZ-M'"));
     }
 
     public function testSinStockSigueSiendoSinStock(): void

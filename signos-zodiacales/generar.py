@@ -15,6 +15,9 @@ from generar_constantes import *  # noqa: F401,F403
 from generar_validar_base import *  # noqa: F401,F403
 from generar_validar_espiritus import *  # noqa: F401,F403
 from generar_validar_arboles import *  # noqa: F401,F403
+from generar_validar_numerologia import *  # noqa: F401,F403
+from generar_validar_anio_nuevo import *  # noqa: F401,F403
+from generar_validar_figuras import *  # noqa: F401,F403
 from generar_validar import *  # noqa: F401,F403
 from generar_cargar import *  # noqa: F401,F403
 from generar_textos import *  # noqa: F401,F403
@@ -103,8 +106,12 @@ def comprobar(archivos):
 
 
 def main():
+    argumentos = sys.argv[1:]
+    # Sin esto, una errata en --comprobar escribiría los archivos en vez de comprobarlos.
+    if argumentos not in ([], ["--comprobar"]):
+        sys.exit("Uso: python3 generar.py [--comprobar]")
     archivos = esperados(cargar())
-    if "--comprobar" in sys.argv:
+    if argumentos:
         return comprobar(archivos)
     for carpeta in CARPETAS:
         carpeta.mkdir(exist_ok=True)

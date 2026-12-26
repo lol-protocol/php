@@ -221,3 +221,24 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 - ➕ `src/Libros/Pdf.php`, `PaginasDePdf.php` y `ParrafosDePdf.php` · lee `.pdf` en la terminal, la web y las colecciones con el programa `pdftotext`, si está instalado: deduce párrafos y capítulos por la posición y el alto de las líneas. Si falta, o el PDF está escaneado o tiene contraseña, dice qué hacer.
 - 🧩 `src/Libros/DocumentoATexto.php` · título, autor, portada y capítulos, en un solo sitio para Word y PDF (fuera de `Docx`).
 - ✅ `pruebas/secciones/25-pdf.php` y `PruebasTerminal.java`; la CI instala `poppler-utils`.
+
+## Contexto al día
+- ✅ C5 · `00-CONTEXTO_IA.md` · la CI corre también PHP 8.5.
+
+## Encabezados que no lo eran
+- 🐞 `src/Libros/EtiquetasDeLibro.php` y su port · un párrafo largo que empieza por «Capítulo 3 de la ley…» se convertía entero en título y no se podía buscar; y en un `.txt` con líneas cortadas, «capítulo anterior, la casa…» a mitad de una oración abría un capítulo falso.
+- 🐞 `datos/estaticos/idiomas/ja.tsv` y `zh.tsv` · «第四回中既將…» o «第一章では…», que son texto, ya no abren capítulo.
+- 🐞 `src/Libros/DocumentoATexto.php` · en un Word o un PDF, un párrafo que empieza por «#1» es texto.
+- 🐞 `src/Libros/AdornosDePagina.php` · en un PDF, un diálogo corto («—No.») arriba de tres páginas lejanas se borraba como si fuera un encabezado; y los números de página en romanos («xii») se quedaban en el texto.
+- 🧩 `AdornosDePagina` (fuera de `ParrafosDePdf`), `src/Medicion/Azar.php` (fuera de `GeneradorDePreguntas`), `java/src/chatlibros/EtiquetasDeLibro.java` (fuera de `TextoPlano`, como en PHP) y `Docx::hijos`.
+- 🏷️ `Indice::reordenarPorCobertura` y `reordenarPorProximidad` (PHP y Java) quedan `@deprecated`: solo los usan las pruebas.
+- ✅ `pruebas/secciones/26-encabezados-que-no-lo-son.php` y `PruebasModulos.java`.
+
+## Citas sin retoques
+- 🐞 `src/Estilo/ElectorDeOracion.php` · al recortar una oración larga, «Juan 3:16» quedaba en «Juan 3: (…)» y «las 12:30», en «las 12 (…)»; y en chino se colaba un espacio entre dos cláusulas.
+- 🐞 `src/Estilo/RayasDeDialogo.php` · «—¿Vienes? —preguntó Ana—. Es tarde.» salía como «¿Vienes?. Es tarde.».
+- 🐞 `src/Libros/XhtmlAPasajes.php` · en un EPUB con el número y el nombre del capítulo en dos encabezados se perdía el número: se citaba «El relojero» y ahora «Capítulo 1: El relojero».
+- 🐞 `src/Texto/Cjk.php` y su port · «々» y «〇» se buscan como los demás ideogramas: «佐々木» era «佐» y «木» sueltos.
+- 🐞 `src/Libros/Ventanas.php` y su port, y `XhtmlAPasajes::unirCortos` · dos párrafos cortos en chino o japonés se unen sin espacio.
+- 🧩 `src/Libros/BloquesDeXhtml.php` (fuera de `XhtmlAPasajes`) y `src/Manifiesto/VersionMinima.php` (fuera de `ClasificadorDeArchivos`).
+- ✅ `pruebas/secciones/27-citas-sin-retoques.php`, `PruebasModulos.java` y una frase más en `pruebas/datos/frases-idiomas.tsv`.

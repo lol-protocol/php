@@ -58,6 +58,11 @@ final class PruebasModulos {
                 partida.pasajes().equals(List.of(new Pasaje("CHAPTER I", "It was dark."))));
         comprobar("Idioma.mensaje deja tal cual un título que dice «{autor}»",
                 es.mensaje("saludo", "titulo", "El {autor} $1 oculto", "autor", "Ana").contains("«El {autor} $1 oculto», de Ana"));
+        comprobar("EtiquetasDeLibro: ni una oración cortada ni un párrafo largo abren capítulo; un título largo, sí",
+                !EtiquetasDeLibro.abreCapitulo("capítulo anterior, la casa", true) && EtiquetasDeLibro.abreCapitulo("Capítulo 2", true)
+                        && !EtiquetasDeLibro.abreCapitulo("Capítulo 3 de la ley " + "dice que nadie paga ".repeat(8), false)
+                        && EtiquetasDeLibro.abreCapitulo("Capítulo XX. " + "De la jamás vista aventura ".repeat(8), false)
+                        && !EtiquetasDeLibro.abreCapitulo("第四回中既將薛家母子在榮府內寄居等事略已表明", false), "");
         comprobar("Codificacion reconoce un PDF, un zip, un Office antiguo y un RTF, y no un texto",
                 "un PDF".equals(formato("%PDF-1.4")) && formato("PK\u0003\u0004x").startsWith("un zip") && formato("{\\rtf1").equals("un RTF")
                         && formato("\u00D0\u00CF\u0011\u00E0").contains("Office") && formato("Título: X") == null && formato("") == null);
@@ -78,7 +83,8 @@ final class PruebasModulos {
                         && AjustesDeBusqueda.largo(true).corto() == 50 && AjustesDeBusqueda.largo(false).dosPasos());
         comprobar("Ventanas parte un párrafo largo en ventanas de 3 oraciones que se solapan de a 1",
                 Ventanas.partir(List.of(new Pasaje("C", "Uno. Dos. Tres. Cuatro. Cinco.")), 3, 1, 0).size() == 2
-                        && Ventanas.unirCortos(List.of(new Pasaje("C", "Y dijo:"), new Pasaje("C", "Algo más largo que eso.")), 20).size() == 1);
+                        && Ventanas.unirCortos(List.of(new Pasaje("C", "Y dijo:"), new Pasaje("C", "Algo más largo que eso.")), 20).size() == 1
+                        && Ventanas.unirCortos(List.of(new Pasaje("C", "他說。"), new Pasaje("C", "「好。」")), 50).get(0).texto().equals("他說。「好。」"));
 
         Conversador c = new Conversador(libro);
         comprobar("RespuestasDeReglas contesta el saludo y deja pasar la pregunta del contenido",

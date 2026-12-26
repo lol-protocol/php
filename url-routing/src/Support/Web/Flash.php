@@ -11,7 +11,7 @@ final class Flash
 {
     public function guardar(string $mensaje): void
     {
-        SessionManager::getInstance()->ensureStarted();
+        SessionManager::getInstance()->asegurarIniciada();
         $_SESSION['flash'] = $mensaje;
     }
 

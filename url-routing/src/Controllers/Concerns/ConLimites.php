@@ -22,11 +22,11 @@ trait ConLimites
     protected function sinCupoPorHora(string $clave, string $variable, int $porDefecto, string $mensaje, string $titulo = 'Demasiadas solicitudes'): ?string
     {
         $limitador = RateLimiter::getInstance();
-        if ($limitador->isAllowed("{$clave}:" . $limitador->getClientIp(), Config::getInt($variable, $porDefecto), RateLimiter::VENTANA_MAXIMA)) {
+        if ($limitador->permite("{$clave}:" . $limitador->ipDelCliente(), Config::entero($variable, $porDefecto), RateLimiter::VENTANA_MAXIMA)) {
             return null;
         }
 
-        return $this->demasiados($mensaje, $limitador->retryAfter(), $titulo);
+        return $this->demasiados($mensaje, $limitador->esperaEnSegundos(), $titulo);
     }
 
     /**
@@ -37,7 +37,7 @@ trait ConLimites
      */
     protected function colaLlena(int $esperando, string $variable, int $porDefecto, string $mensaje, string $titulo = 'Demasiadas solicitudes'): ?string
     {
-        return $esperando >= Config::getInt($variable, $porDefecto) ? $this->demasiados($mensaje, Tiempo::HORA, $titulo) : null;
+        return $esperando >= Config::entero($variable, $porDefecto) ? $this->demasiados($mensaje, Tiempo::HORA, $titulo) : null;
     }
 
     /** Una 429 con el motivo en una frase y cuándo volver a intentar (Retry-After, al menos un segundo). */

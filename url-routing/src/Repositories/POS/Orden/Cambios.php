@@ -31,7 +31,7 @@ trait Cambios
         return $this->db->transaccionConReintento(function () use ($ordenId, $estado, $detalle, $numeroGuia): bool {
             $guia = $numeroGuia === null ? '' : ', numero_guia = ?';
             $params = $numeroGuia === null ? [$estado, $ordenId] : [$estado, $numeroGuia, $ordenId];
-            if ($this->db->execute("UPDATE ordenes SET estado = ?{$guia} WHERE id = ?", $params) !== 1) {
+            if ($this->db->ejecutar("UPDATE ordenes SET estado = ?{$guia} WHERE id = ?", $params) !== 1) {
                 return false;
             }
             $this->agregarEvento($ordenId, $estado, $detalle);
@@ -47,7 +47,7 @@ trait Cambios
     public function agregarEvento(int $ordenId, string $estado, ?string $detalle = null, ?string $cuando = null): void
     {
         $numero = $this->db->siguienteNumero('orden_eventos', 'orden', ['orden_id' => $ordenId]);
-        $this->db->execute(
+        $this->db->ejecutar(
             'INSERT INTO orden_eventos (orden_id, orden, ocurrido_en, estado, detalle) VALUES (?, ?, ?, ?, ?)',
             [$ordenId, $numero, $cuando ?? Tiempo::marca(), $estado, $detalle]
         );

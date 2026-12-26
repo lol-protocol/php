@@ -110,7 +110,7 @@ final class Zodiaco
      */
     public static function cuspide(DateTimeInterface $fecha, string $sistema = 'tropical', int $margen = 1): ?array { return Occidental::cuspide($fecha, $sistema, $margen); }
 
-
+    /** Si la fecha está a $margen días o menos de un cambio de signo. */
     public static function esCuspide(DateTimeInterface $fecha, string $sistema = 'tropical', int $margen = 1): bool { return Occidental::esCuspide($fecha, $sistema, $margen); }
 
     /**
@@ -211,7 +211,7 @@ final class Zodiaco
 
     /**
      * El demonio de la Goetia que se atribuye a una fecha: el del mismo número que su ángel. Esa correspondencia
-     * es de la esoterología moderna, no de los grimorios.
+     * es del esoterismo moderno, no de los grimorios.
      *
      * @return array{demonio: array<string, mixed>, signo: array<string, mixed>, tramo: array<int, array<int, int>>}
      */

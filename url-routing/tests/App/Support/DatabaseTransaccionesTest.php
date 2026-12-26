@@ -17,9 +17,9 @@ final class DatabaseTransaccionesTest extends PruebaDeTransacciones
     {
         $db = TestDatabases::fresh($driver, 'genealogy');
 
-        $devuelto = $db->transaction(function (Database $db): string {
+        $devuelto = $db->transaccion(function (Database $db): string {
             $this->grupo($db, 100001);
-            $interno = $db->transaction(function (Database $db): string {
+            $interno = $db->transaccion(function (Database $db): string {
                 $this->grupo($db, 100002);
 
                 return 'interno';
@@ -39,10 +39,10 @@ final class DatabaseTransaccionesTest extends PruebaDeTransacciones
     {
         $db = TestDatabases::fresh($driver, 'genealogy');
 
-        $db->transaction(function (Database $db): void {
+        $db->transaccion(function (Database $db): void {
             $this->grupo($db, 100001);
             try {
-                $db->transaction(function (Database $db): void {
+                $db->transaccion(function (Database $db): void {
                     $this->grupo($db, 100002);
                     throw new \RuntimeException('falla la interna');
                 });
@@ -62,9 +62,9 @@ final class DatabaseTransaccionesTest extends PruebaDeTransacciones
         $db = TestDatabases::fresh($driver, 'genealogy');
 
         try {
-            $db->transaction(function (Database $db): void {
+            $db->transaccion(function (Database $db): void {
                 $this->grupo($db, 100001);
-                $db->transaction(function (Database $db): void {
+                $db->transaccion(function (Database $db): void {
                     $this->grupo($db, 100002);
                     throw new \DomainException('original');
                 });
@@ -84,8 +84,8 @@ final class DatabaseTransaccionesTest extends PruebaDeTransacciones
         $db = TestDatabases::fresh($driver, 'genealogy');
 
         try {
-            $db->transaction(function (Database $db): void {
-                $db->transaction(fn(Database $db) => $this->grupo($db, 100001));
+            $db->transaccion(function (Database $db): void {
+                $db->transaccion(fn(Database $db) => $this->grupo($db, 100001));
                 throw new \LogicException('falla la externa');
             });
             $this->fail('the exception must reach the caller');

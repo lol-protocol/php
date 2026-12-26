@@ -34,13 +34,13 @@ class FusionRepositoryRechazosTest extends PruebaDeFusionRepository
     public function testRefusesWhatCantBeTheSamePersonAndChangesNothing(string $driver, int $duplicado, int $vigente): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $antes = (int)$db->fetchValue('SELECT COUNT(*) FROM personas');
+        $antes = (int)$db->valor('SELECT COUNT(*) FROM personas');
 
         try {
             (new FusionRepository($db))->fusionar($duplicado, $vigente);
             $this->fail('the merge should have been refused');
         } catch (\DomainException) {
-            $this->assertSame($antes, (int)$db->fetchValue('SELECT COUNT(*) FROM personas'));
+            $this->assertSame($antes, (int)$db->valor('SELECT COUNT(*) FROM personas'));
         }
     }
 }

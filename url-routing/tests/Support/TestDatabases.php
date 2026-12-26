@@ -54,10 +54,10 @@ final class TestDatabases
 
     private static function preparar(Database $db, string $site, bool $seed): Database
     {
-        $migrator = Migrator::forSite($db, $site);
-        $migrator->migrate();
+        $migrator = Migrator::delSitio($db, $site);
+        $migrator->migrar();
         if ($seed) {
-            $migrator->seed();
+            $migrator->sembrar();
         }
 
         return $db;
@@ -72,8 +72,8 @@ final class TestDatabases
         );
 
         $schema = 'test_' . getmypid() . '_' . bin2hex(random_bytes(4));
-        $db->execute("CREATE SCHEMA {$schema}");
-        $db->execute("SET search_path TO {$schema}");
+        $db->ejecutar("CREATE SCHEMA {$schema}");
+        $db->ejecutar("SET search_path TO {$schema}");
         self::borrarAlTerminar($schema);
 
         return $db;
@@ -91,7 +91,7 @@ final class TestDatabases
             register_shutdown_function(static function () use (&$pendientes): void {
                 $db = new Database((string)getenv('TEST_PG_DSN'), (string)getenv('TEST_PG_USER'), (string)getenv('TEST_PG_PASSWORD'));
                 foreach ($pendientes as $esquema) {
-                    $db->execute("DROP SCHEMA {$esquema} CASCADE");
+                    $db->ejecutar("DROP SCHEMA {$esquema} CASCADE");
                 }
             });
         }

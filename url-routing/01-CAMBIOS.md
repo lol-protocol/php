@@ -386,3 +386,36 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 
 - 🍂 `Privacidad::sqlPrivada()`: una persona es privada si no está en ninguna colección pública. Antes, la que no estaba en ninguna colección se veía. ⚠️ **Al desplegar dejan de verse las sueltas.**
 - 🔢 «Mis colecciones» (`/0/1/`) avisa cuántas personas no están en ninguna.
+
+## 🖱️ Poner personas en un árbol, o quitarlas, desde el sitio
+
+- 🖱️ `/{id}/2/` lista a las personas que no están en ninguna colección, busca a las demás por nombre y agrega o quita a las marcadas, solo para el propietario.
+- 🔒 Si la colección es pública lo avisa antes: a quien se agregue lo verá un visitante, salvo que se oculte siempre.
+- 🧰 Ayudas comunes nuevas: `casilla()`, `postIds()` y `getString()`.
+
+## 🏷️ Nombres en español en `Support/Seguridad/` (ronda 21)
+
+- ♻️ `SessionManager`: `ensureStarted` → `asegurarIniciada`, `regenerateId` → `regenerarId`, `getCsrfToken` → `tokenCsrf`, `setCsrfToken` → `crearTokenCsrf`, `validateCsrfToken` → `validarTokenCsrf` (y el de `ConFormulario`, que lo llama).
+- ♻️ `RateLimiter`: `isAllowed` → `permite`, `checkLimit` → `permiteElPedido`, `retryAfter` → `esperaEnSegundos` (método y propiedad; la cabecera `Retry-After` no cambia), `getClientIp` → `ipDelCliente`.
+- ♻️ `HttpSecurityHeaders`: `isHttps` → `esHttps`, `setSecurityHeaders` → `enviarCabeceras`.
+- ➖ No se renombran `getInstance()` (la convención del singleton, la usan todas las clases), `start()`/`resume()` ni los nombres de la API de otras carpetas (`Database::execute`, `fetchAll`…), que se hacen por carpeta en otra ronda.
+- 🧪 Mismas pruebas antes y después; PHPStan sin errores. 23 archivos, 89 cambios (código, vistas, pruebas y documentos).
+
+## ✏️ Cambiar el nombre y la descripción de un árbol
+
+- ✏️ Se cambian en `/{id}/2/`, solo el propietario. Una descripción nueva no se ve hasta publicarla en `/0/5/`; el nombre se ve enseguida.
+- 🚦 Los dos pasan por el filtro de difamación. Un nombre marcado pide confirmar que se leyó; una descripción marcada lo dice en el aviso.
+
+## 🏷️ Nombres en español en `Support/Nucleo/` (ronda 22)
+
+- ♻️ `ServiceLocator`: `getRouter` → `enrutador`, `getDatabase` → `baseDeDatos`, `getUrlHelper` → `ayudaDeUrl`, `getLogger` → `registro`, `getSessionManager` → `sesiones`, `getLocale` → `idioma`.
+- ♻️ `Config`: `getInt` → `entero` y `getBool` → `booleano`.
+- ➖ Se quedan `Config::get()` y `Container::get()` (61 y varios llamadores, y el nombre es el de cualquier contenedor), `getInstance()` (la convención del singleton), `ConPeticion::getString()` (es de `Controllers/`, otra carpeta) y los de `Logger` (`info`, `warning`, `error`).
+- 🧪 Mismas pruebas antes y después; PHPStan sin errores. 24 archivos, 54 cambios.
+
+## 🏷️ Nombres en español en `Support/Datos/` (ronda 23)
+
+- ♻️ `Database`: `execute` → `ejecutar`, `fetchAll` → `filas`, `fetchOne` → `fila`, `fetchValue` → `valor`, `transaction` → `transaccion`, `insert` → `insertar`, `update` → `actualizar`, `delete` → `borrar`, `forSite` → `delSitio` (también en `Migrator`). Lo mismo en `Sentencias` (`insertar`, `actualizar`, `borrar`).
+- ♻️ `Migrator`: `migrate` → `migrar`, `pending` → `pendientes`, `seed` → `sembrar`; `Scripts::statements` → `sentencias`.
+- ➖ Las llamadas al `PDOStatement` de PHP (`execute`, `fetchAll`) no cambian: son de PDO, no del proyecto. Tampoco los nombres de archivo (`bin/migrate.php`).
+- 🧪 Mismas pruebas antes y después; PHPStan sin errores. 196 archivos, 715 cambios (código, pruebas, scripts de despliegue y documentos).

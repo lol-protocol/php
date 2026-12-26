@@ -15,7 +15,10 @@ Idioma del proyecto: español (código, comentarios y documentos), con la interf
 - `servidor-php/publico/index.php` es el front controller; resuelve la ruta con `Api\Rutas` y llama a `Clase::método`.
 - Autocargador mínimo `servidor-php/codigo/cargador.php`: `SistemaNuevo\<Módulo>\<Clase>` → `codigo/<Módulo>/<Clase>.php`.
 - Módulos: `Api` (rutas, respuestas, `Peticion`, endpoints), `Auth`, `Saneador`, `Datos` (base `Almacen`), `Alertas`, `Estadisticas`, `Notas`.
-- Toda ruta exige sesión salvo `login`, `logout` y `session` (tabla en `Api/Rutas.php`).
+- Toda ruta exige sesión salvo `login`, `logout` y `session` (tabla en `Api/Rutas.php`); las marcadas `lectura` responden 405 a lo que no sea GET o HEAD.
+- Las reglas de alerta extienden `Alertas/ReglaDeAlerta`; los tipos y cuáles están activos se deciden en `Alertas/AlmacenAlertas`.
+- El panel llama a la API en el puerto 8000 si se abre en el 8082; si no, en su misma dirección (proxy web).
+- `Auth/Proxy.php` cree `X-Forwarded-For`/`-Proto` solo de la propia máquina (IP para el bloqueo de login y cookie `Secure`).
 - Los interruptores opcionales (`../interruptores/`) se cargan con `BACKOFFICE_INTERRUPTORES`.
 - La API habla con Java por HTTP (`BACKOFFICE_JAVA_URL`, por defecto `http://localhost:8081`).
 
@@ -23,7 +26,7 @@ Idioma del proyecto: español (código, comentarios y documentos), con la interf
 - Un solo usuario admin demo, sin roles: es un prototipo.
 - El código sin uso se marca `@deprecated`, no se borra.
 - No renombrar archivos en masa ni unificar mayúsculas entre proyectos.
-- Un PR por carpeta de proyecto, en borrador; fusionar lo decide la persona.
+- Un PR por carpeta de proyecto, en borrador; quien lo abre lo fusiona con squash cuando todo está en verde (ver `CLAUDE.md` de la raíz).
 
 ## Dependencia hermana
 `../interruptores/` (opcional) y `../defamatory-content-review/` (filtro de notas, `Notas/FiltroNotas.php`).

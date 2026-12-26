@@ -22,7 +22,7 @@ class ActualizadoEnTest extends PruebaDeActualizadoEn
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
 
         foreach (['personas', 'sucesos', 'registros', 'colecciones', 'grupos', 'organizaciones'] as $tabla) {
-            $this->assertSame(0, (int)$db->fetchValue("SELECT COUNT(*) FROM {$tabla} WHERE actualizado_en IS NOT NULL"), $tabla);
+            $this->assertSame(0, (int)$db->valor("SELECT COUNT(*) FROM {$tabla} WHERE actualizado_en IS NOT NULL"), $tabla);
         }
     }
 
@@ -30,8 +30,8 @@ class ActualizadoEnTest extends PruebaDeActualizadoEn
     public function testSitemapGivesTheDayOfEachPageAndNothingForARowWithoutOne(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute("UPDATE personas SET actualizado_en = '2026-03-04 10:11:12' WHERE id = ?", [self::JOSE]);
-        $db->execute("UPDATE colecciones SET actualizado_en = '2026-05-06 23:59:59' WHERE id = 1048293");
+        $db->ejecutar("UPDATE personas SET actualizado_en = '2026-03-04 10:11:12' WHERE id = ?", [self::JOSE]);
+        $db->ejecutar("UPDATE colecciones SET actualizado_en = '2026-05-06 23:59:59' WHERE id = 1048293");
         $repo = new SitemapRepository($db, Privacidad::publica());
 
         $personas = array_column($repo->entradas('10', 1), 'fecha', 'clave');
@@ -47,7 +47,7 @@ class ActualizadoEnTest extends PruebaDeActualizadoEn
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
         $antes = (new SitemapRepository($db, Privacidad::publica()))->claves('10', 1);
-        $db->execute("UPDATE personas SET actualizado_en = '2026-01-01 00:00:00'");
+        $db->ejecutar("UPDATE personas SET actualizado_en = '2026-01-01 00:00:00'");
 
         $this->assertSame($antes, (new SitemapRepository($db, Privacidad::publica()))->claves('10', 1));
     }
@@ -57,15 +57,15 @@ class ActualizadoEnTest extends PruebaDeActualizadoEn
     public function testThePersonaPageTakesTheDayOfTheLatestOfItsVisibleEvents(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $suceso = (int)$db->fetchValue('SELECT suceso_id FROM suceso_participantes WHERE persona_id = ? ORDER BY suceso_id LIMIT 1', [self::JOSE]);
+        $suceso = (int)$db->valor('SELECT suceso_id FROM suceso_participantes WHERE persona_id = ? ORDER BY suceso_id LIMIT 1', [self::JOSE]);
         $this->assertGreaterThan(0, $suceso, 'the seed gives José an event');
-        $db->execute("UPDATE personas SET actualizado_en = '2026-03-04 10:00:00' WHERE id = ?", [self::JOSE]);
-        $db->execute("UPDATE sucesos SET actualizado_en = '2026-06-07 10:00:00' WHERE id = ?", [$suceso]);
+        $db->ejecutar("UPDATE personas SET actualizado_en = '2026-03-04 10:00:00' WHERE id = ?", [self::JOSE]);
+        $db->ejecutar("UPDATE sucesos SET actualizado_en = '2026-06-07 10:00:00' WHERE id = ?", [$suceso]);
         $repo = new SitemapRepository($db, Privacidad::publica());
 
         $this->assertSame('2026-06-07', array_column($repo->entradas('10', 1), 'fecha', 'clave')[(string)self::JOSE]);
 
-        $db->execute("UPDATE personas SET actualizado_en = '2026-08-09 10:00:00' WHERE id = ?", [self::JOSE]);
+        $db->ejecutar("UPDATE personas SET actualizado_en = '2026-08-09 10:00:00' WHERE id = ?", [self::JOSE]);
         $this->assertSame('2026-08-09', array_column($repo->entradas('10', 1), 'fecha', 'clave')[(string)self::JOSE], 'her own row, when later');
     }
 

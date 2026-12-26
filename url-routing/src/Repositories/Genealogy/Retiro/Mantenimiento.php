@@ -49,8 +49,8 @@ trait Mantenimiento
         $ahora ??= time();
         $limite = Tiempo::marca(Tiempo::haceMeses($meses, $ahora));
 
-        return $this->db->transaction(function () use ($limite, $ahora): array {
-            $ids = $this->db->fetchAll(
+        return $this->db->transaccion(function () use ($limite, $ahora): array {
+            $ids = $this->db->filas(
                 "SELECT p.id FROM pedidos_retiro p
                   WHERE p.estado IN ('retirado', 'rechazado') AND p.depurado_en IS NULL
                     AND (SELECT MAX(e.ocurrido_en) FROM pedido_retiro_eventos e WHERE e.pedido_id = p.id) <= ?

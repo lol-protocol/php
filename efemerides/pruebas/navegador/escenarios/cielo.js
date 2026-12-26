@@ -1,6 +1,6 @@
 'use strict';
 
-// Lo que rodea a la fecha: planetas retrógrados, lunas, solsticios y equinoccios, y ángulos.
+// Lo que rodea a la fecha: planetas retrógrados, lunas, eclipses, solsticios y equinoccios, y ángulos.
 
 const assert = require('node:assert/strict');
 
@@ -14,6 +14,9 @@ module.exports = async function cielo({ pagina, paso, llenar, filas }) {
   assert.equal((await filas(pagina))[2][0], 'Mercurio retrógrado');
   assert.equal(await pagina.locator('#lunas li').count(), 4);
   assert.equal(await pagina.locator('#estaciones li').count(), 4);
+  const eclipses = await pagina.locator('#eclipses li').allTextContents();
+  assert.equal(eclipses.length, 4);
+  assert.ok(eclipses.some((t) => t.startsWith('Eclipse de Sol anterior, total: 8 de abril de 2024')), eclipses.join(' | '));
   assert.ok(await pagina.locator('#angulos li').count() > 0);
 
   paso('con un error, las listas se esconden y vuelven con la fecha siguiente');

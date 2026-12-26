@@ -1,5 +1,6 @@
 """Las reglas de moderación: qué se rechaza y qué pasa a revisión humana."""
 import re
+import unicodedata
 from datetime import datetime, timezone
 from functools import lru_cache
 
@@ -32,9 +33,15 @@ def ahora_utc():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _sin_disfraz(texto):
+    """El texto con las letras de ancho completo como normales, las tildes unidas a su letra y sin caracteres invisibles."""
+    return "".join(c for c in unicodedata.normalize("NFKC", texto) if unicodedata.category(c) != "Cf")
+
+
 def revisar_texto(texto):
     """Motivos (ids de regla) por los que un texto del diseño levanta una bandera."""
-    r, motivos = reglas(), []
+    r, motivos, escrito = reglas(), [], texto
+    texto = _sin_disfraz(texto)  # si no, «mar\u200bcalibros» o «ｍarcalibros» no se reconocen
     if ENLACE.search(CORREO.sub(" ", texto)):  # la parte de dominio de un correo no cuenta como enlace
         motivos.append("enlace")
     if CORREO.search(texto):
@@ -49,7 +56,7 @@ def revisar_texto(texto):
     letras = [c for c in texto if c.isalpha()]
     if len(letras) >= r["mayusculas_minimo"] and all(c.isupper() for c in letras):
         motivos.append("mayusculas")
-    if re.search(rf"(.)\1{{{r['repeticion_maxima']},}}", texto):
+    if re.search(rf"(.)\1{{{r['repeticion_maxima']},}}", escrito):
         motivos.append("repeticion")
     return motivos
 

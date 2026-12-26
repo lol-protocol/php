@@ -18,7 +18,7 @@ final class AlmacenAcciones extends Almacen
     /** @return array{key:string,label:string}[] Catálogo completo de tipos de acción (filtro del timeline). */
     public function tipos(): array
     {
-        $filas = $this->pdo->query('SELECT clave, etiqueta FROM tipos_accion ORDER BY etiqueta')->fetchAll();
+        $filas = $this->ejecutar('SELECT clave, etiqueta FROM tipos_accion ORDER BY etiqueta')->fetchAll();
         return array_map(fn ($f) => ['key' => $f['clave'], 'label' => $f['etiqueta']], $filas);
     }
 

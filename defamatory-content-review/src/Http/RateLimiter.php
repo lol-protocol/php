@@ -11,6 +11,9 @@ namespace DefamatoryContentReview\Http;
  */
 final class RateLimiter
 {
+    /** Cada cuánto se borran los archivos vencidos, y cuánto espera uno como mínimo antes de borrarse. */
+    private const CLEANUP_SECONDS = 3600;
+
     private ?string $secret = null;
 
     public function __construct(private readonly string $directory) { }
@@ -22,7 +25,9 @@ final class RateLimiter
      */
     public function attempt(string $client, int $limit, int $windowSeconds, int $now): bool
     {
-        $handle = @fopen($this->fileFor($client), 'c+');
+        $file = $this->fileFor($client);
+        $this->cleanUp($windowSeconds, $now);
+        $handle = @fopen($file, 'c+');
         if ($handle === false) {
             throw new \RuntimeException('No se pudo abrir el registro de peticiones.');
         }
@@ -52,6 +57,26 @@ final class RateLimiter
         $times = is_array($stored) ? array_filter($stored, 'is_int') : [];
 
         return $times === [] ? 1 : max(1, min($times) + $windowSeconds - $now);
+    }
+
+    /**
+     * Borra, como mucho una vez por hora, los archivos de clientes que no vuelven: sin esto queda uno por IP para
+     * siempre. Solo toca los nombres que escribe fileFor(), y si no puede borrar uno sigue: limpiar nunca corta una petición.
+     */
+    private function cleanUp(int $windowSeconds, int $now): void
+    {
+        $mark = $this->directory . '/.limpieza';
+        $last = @filemtime($mark);
+        if ($last !== false && $now - $last < self::CLEANUP_SECONDS) {
+            return;
+        }
+        @touch($mark, $now);
+        foreach (@scandir($this->directory) ?: [] as $name) {
+            $path = $this->directory . '/' . $name;
+            if (preg_match('/^[0-9a-f]{40}\.json$/D', $name) === 1 && $now - (int) @filemtime($path) > max($windowSeconds, self::CLEANUP_SECONDS)) {
+                @unlink($path);
+            }
+        }
     }
 
     private function fileFor(string $client): string

@@ -25,6 +25,20 @@
   2 pruebas nuevas (fallan con el código anterior).
 - ✅ C2 · `CLAUDE.md` raíz · el comando de shellcheck de `vps-setup/` incluye `despliegue/` (PR aparte).
 
+## ✅ Tercera pasada
+- ✅ #1627 · `lib/config.sh` · `WWW_DIR`, `SYSTEMD_DIR`, `NGINX_LOG_DIR` y `CRON_DIR` se fijan en un solo lugar
+  (antes 8 scripts repetían la línea). `03` y `05` tenían `/var/www` fijo: ahora respetan `WWW_DIR`, igual que
+  `05_B` y `10_B`. Variables sin comillas (SC2086) entre comillas.
+- ✅ #1696 · `lib/plantillas.sh` · `render_to [-a] <destino> <plantilla> …` reemplaza 25 sitios con
+  `render_template | sudo tee`: sin `pipefail`, un marcador sin valor dejaba el destino vacío y el script seguía.
+- ✅ #1696 · `lib/salida.sh` · `print_box` (banners de `install-all`), `usage_error` y `need_value` (los errores
+  de argumentos iban unos a stdout y otros a stderr).
+- ✅ #1696 · `install-all.sh` · el uso lista `--with-webmin` y `--skip-ssl`; el borrado del estado no pisa el
+  archivo si `awk` falla; los logs usan `NGINX_LOG_DIR`.
+- ✅ Pruebas: 324 (`bats -r vps-setup/tests/unidad`), con las nuevas de `render_to`, `print_box`, `usage_error`
+  y `need_value`.
+- ✅ Docs · `00-CONTEXTO_IA.md`, `README.md` y `02-PENDIENTES.md` al día con lo anterior.
+
 ## ⏳ No aplicado (y por qué)
 - C1 · rotar la contraseña filtrada: solo la persona puede hacerlo.
 - C4 · probar en un VPS real: no existe todavía.

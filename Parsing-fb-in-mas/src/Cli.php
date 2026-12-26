@@ -19,8 +19,7 @@ final class Cli
         try {
             $lista = Exclusiones::desdeArchivo($ruta);
         } catch (RuntimeException $e) {
-            fwrite(STDERR, $e->getMessage() . "\n");
-            exit(2);
+            self::fallar($e->getMessage());
         }
         if ($lista->estaVacia()) {
             fwrite(STDERR, "Aviso: la lista de exclusión $ruta no tiene ninguna entrada, así que no se excluye a nadie.\n");
@@ -28,11 +27,20 @@ final class Cli
         return $lista;
     }
 
+    /**
+     * Escribe el mensaje por la salida de errores y termina: con 2 si el error es de uso (argumentos que no sirven),
+     * con 1 si falló el trabajo (un archivo que no se pudo leer o escribir).
+     */
+    public static function fallar(string $mensaje, int $codigo = 2): never
+    {
+        fwrite(STDERR, rtrim($mensaje, "\n") . "\n");
+        exit($codigo);
+    }
+
     /** Un error de uso (argumentos que no sirven): escribe el uso por la salida de errores y termina con código 2. */
     public static function usoIncorrecto(string $uso): never
     {
-        fwrite(STDERR, $uso);
-        exit(2);
+        self::fallar($uso);
     }
 
     /**
@@ -44,8 +52,7 @@ final class Cli
     {
         foreach ($rutas as $ruta) {
             if (Lote::esUrl($ruta)) {
-                fwrite(STDERR, "$ruta: esto no descarga nada; guarda el archivo y pásame la ruta.\n");
-                exit(2);
+                self::fallar("$ruta: esto no descarga nada; guarda el archivo y pásame la ruta.");
             }
         }
     }
@@ -53,8 +60,7 @@ final class Cli
     /** Un archivo de entrada que no existe o no se pudo abrir: lo dice y termina con código 1. */
     public static function noSePudoLeer(string $ruta): never
     {
-        fwrite(STDERR, "$ruta: no se pudo leer\n");
-        exit(1);
+        self::fallar("$ruta: no se pudo leer", 1);
     }
 
     /**
@@ -92,15 +98,13 @@ final class Cli
                         continue 2;
                     }
                     if ($arg === rtrim($conocida, '=')) {
-                        fwrite(STDERR, "$arg pide un valor y se escribe junto, sin espacio: $conocida" . "valor\n$uso");
-                        exit(2);
+                        self::fallar("$arg pide un valor y se escribe junto, sin espacio: $conocida" . "valor\n$uso");
                     }
                 } elseif ($arg === $conocida) {
                     continue 2;
                 }
             }
-            fwrite(STDERR, 'Opción desconocida «' . explode('=', $arg, 2)[0] . "».\n$uso");
-            exit(2);
+            self::fallar('Opción desconocida «' . explode('=', $arg, 2)[0] . "».\n$uso");
         }
     }
 
@@ -114,8 +118,7 @@ final class Cli
     public static function entero(string $opcion, string $valor, int $minimo): int
     {
         if (preg_match('/^\d+\z/', $valor) !== 1 || (int) $valor < $minimo) {
-            fwrite(STDERR, "$opcion pide un número entero de $minimo en adelante (llegó «{$valor}»)\n");
-            exit(2);
+            self::fallar("$opcion pide un número entero de $minimo en adelante (llegó «{$valor}»)");
         }
         return (int) $valor;
     }
@@ -124,8 +127,7 @@ final class Cli
     public static function decimal(string $opcion, string $valor): float
     {
         if (!is_numeric($valor)) {
-            fwrite(STDERR, "$opcion pide un número, como 0.6 (llegó «{$valor}»)\n");
-            exit(2);
+            self::fallar("$opcion pide un número, como 0.6 (llegó «{$valor}»)");
         }
         return (float) $valor;
     }
@@ -134,8 +136,7 @@ final class Cli
     public static function fecha(string $opcion, string $valor): string
     {
         if (preg_match('/^(\d{4})-(\d{2})-(\d{2})\z/', $valor, $m) !== 1 || !checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
-            fwrite(STDERR, "$opcion pide una fecha real AAAA-MM-DD (llegó «{$valor}»)\n");
-            exit(2);
+            self::fallar("$opcion pide una fecha real AAAA-MM-DD (llegó «{$valor}»)");
         }
         return $valor;
     }

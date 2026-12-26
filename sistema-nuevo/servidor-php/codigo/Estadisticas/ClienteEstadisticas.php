@@ -6,6 +6,8 @@ namespace SistemaNuevo\Estadisticas;
 
 /**
  * Cliente HTTP hacia el microservicio de estadísticas en Java (servicio-estadisticas-java).
+ *
+ * @phpstan-type StatsDeTipo array{type:string,count:int,avg_duration_ms:float,median_duration_ms:?float,p90_duration_ms:?float,avg_amount_usd:?float,median_amount_usd:?float,p90_amount_usd:?float,currency:string}
  */
 final class ClienteEstadisticas
 {
@@ -35,9 +37,7 @@ final class ClienteEstadisticas
      *
      * @param string[] $types
      * @param Universo $universo contra quién se compara (países, edad, género y el usuario que queda afuera)
-     * @return array<string, array{type:string,count:int,avg_duration_ms:float,median_duration_ms:?float,
-     *         p90_duration_ms:?float,avg_amount_usd:?float,median_amount_usd:?float,p90_amount_usd:?float,
-     *         currency:string}|null>
+     * @return array<string, StatsDeTipo|null>
      *         Una entrada por tipo; null si el servicio no respondió para ese tipo (p. ej. no está corriendo).
      */
     public function statsVarios(array $types, Universo $universo): array
@@ -80,6 +80,7 @@ final class ClienteEstadisticas
             if ($body === null) {
                 return null;
             }
+            /** @var StatsDeTipo|null $decoded el contrato del servicio de estadísticas (servicio-estadisticas-java) */
             $decoded = json_decode($body, true);
             return is_array($decoded) ? $decoded : null;
         }, $cuerpos);

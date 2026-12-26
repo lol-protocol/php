@@ -8,7 +8,7 @@
   'use strict';
 
   const M4 = raiz.AstrosVisor.matrices;
-  const { mult, rotX, rotY, escalar, rotacion3 } = M4;
+  const { mult, rotX, escalar, inclinadoYGirado, rotacion3 } = M4;
   const SOMBRAS = raiz.AstrosSombras;
 
   const RADIO_NUBES = 1.012;     // la capa de nubes de la Tierra, apenas por encima de la superficie
@@ -20,6 +20,8 @@
     c.gl.uniformMatrix4fv(c.gpu.ubic(prog, 'uMVP'), false, mult(c.P, mult(c.V, modelo)));
     c.gl.uniformMatrix4fv(c.gpu.ubic(prog, 'uModelo'), false, modelo);
   }
+
+  function ponerLuz(c, prog) { c.gl.uniform3fv(c.gpu.ubic(prog, 'uLuz'), LUZ); }
 
   function ponerTextura(c, prog, nombre, unidad, textura) {
     c.gl.activeTexture(c.gl.TEXTURE0 + unidad);
@@ -50,7 +52,7 @@
     const prog = recursos.progCuerpo;
     gl.useProgram(prog);
     ponerMatrices(c, prog, M);
-    gl.uniform3fv(ubic(prog, 'uLuz'), LUZ);
+    ponerLuz(c, prog);
     gl.uniform1f(ubic(prog, 'uEmision'), a.categoria === 'sol' ? 1 : 0);
     gl.uniform1f(ubic(prog, 'uRelieveActivo'), prep.texRelieve ? 1 : 0);
     gl.uniform1f(ubic(prog, 'uAnilloActivo'), prep.geoAnillo ? 1 : 0);
@@ -73,9 +75,9 @@
     const prog = recursos.progNubes;
     empezarMezcla(gl, gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(prog);
-    const Mn = mult(mult(rotX(inclinacion), rotY(giro * sentido * prep.derivaNubes)), escalar(RADIO_NUBES));
+    const Mn = mult(inclinadoYGirado(inclinacion, giro * sentido * prep.derivaNubes), escalar(RADIO_NUBES));
     ponerMatrices(c, prog, Mn);
-    gl.uniform3fv(ubic(prog, 'uLuz'), LUZ);
+    ponerLuz(c, prog);
     ponerTextura(c, prog, 'uTex', 0, prep.texNubes);
     dibujarMalla(gl, recursos.esfera);
     terminarMezcla(gl);
@@ -91,7 +93,7 @@
     gl.depthMask(true);   // los anillos sí escriben profundidad
     gl.useProgram(prog);
     gl.uniform1f(ubic(prog, 'uBrillo'), prep.brilloAnillo);
-    gl.uniform3fv(ubic(prog, 'uLuz'), LUZ);
+    ponerLuz(c, prog);
     ponerTextura(c, prog, 'uAnillo', 1, prep.texAnillo);
     // Los anillos siguen la inclinación del planeta pero no su giro.
     ponerMatrices(c, prog, rotX(inclinacion));

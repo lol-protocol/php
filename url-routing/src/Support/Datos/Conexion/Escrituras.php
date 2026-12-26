@@ -16,25 +16,25 @@ trait Escrituras
     /**
      * @param array<string, mixed> $data
      */
-    public function insert(string $table, array $data): void
+    public function insertar(string $table, array $data): void
     {
-        $this->execute(...Sentencias::insert($table, $data));
+        $this->ejecutar(...Sentencias::insertar($table, $data));
     }
 
     /**
      * @param array<string, mixed> $data
      * @param array<string, mixed> $where
      */
-    public function update(string $table, array $data, array $where): int
+    public function actualizar(string $table, array $data, array $where): int
     {
-        return $this->execute(...Sentencias::update($table, $data, $where));
+        return $this->ejecutar(...Sentencias::actualizar($table, $data, $where));
     }
 
     /**
      * @param array<string, mixed> $where
      */
-    public function delete(string $table, array $where): int
+    public function borrar(string $table, array $where): int
     {
-        return $this->execute(...Sentencias::delete($table, $where));
+        return $this->ejecutar(...Sentencias::borrar($table, $where));
     }
 }

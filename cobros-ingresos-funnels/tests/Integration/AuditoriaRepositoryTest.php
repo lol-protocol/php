@@ -165,6 +165,7 @@ final class AuditoriaRepositoryTest extends IntegracionTestCase
         yield 'id enorme' => ['2026-10-07 00:00:00,99999999999999999999'];
         yield 'dia que no existe' => ['2026-02-30 00:00:00,1'];
         yield 'mes y hora imposibles' => ['2026-13-45 99:99:99,1'];
+        yield 'anio 0000 (PHP lo acepta y PostgreSQL no)' => ['0000-01-01 00:00:00,1'];
         yield 'fecha sin hora' => ['2026-10-07,1'];
         yield 'intento de inyeccion' => ["2026-10-07 00:00:00,1; DROP TABLE auditoria"];
     }

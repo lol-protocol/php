@@ -1,17 +1,14 @@
-"""Validación de espíritus, numerología y año nuevo."""
-import datetime
+"""Validación de los 72 ángeles y los 72 demonios."""
 import zodiaco
-from generar_constantes import TERMINOS_DE_ESPIRITUS, TERMINOS_DE_NUMEROLOGIA
+from generar_constantes import TERMINOS_DE_ESPIRITUS
 from generar_exportar import publicos
 from generar_validar_base import (
-    _errores_de_campos, _errores_de_estructura, _errores_de_ficha, _errores_de_glosario, _errores_de_ids, _errores_de_sobrantes,
-    _errores_de_terminos, _fecha_iso_valida, _revisar,
+    _errores_de_campos, _errores_de_estructura, _errores_de_ficha, _errores_de_glosario, _errores_de_ids, _errores_de_numeracion,
+    _errores_de_sobrantes, _errores_de_terminos, _revisar_en,
 )
 
 _CAMPOS_COMUNES = ("numero", "id", "nombre", "cualidades")
 _CAMPOS = {"angeles": _CAMPOS_COMUNES, "demonios": (*_CAMPOS_COMUNES, "rangos", "legiones")}
-_NUMEROS = [*range(1, 10), *zodiaco.NUMEROS_MAESTROS]
-_ANIOS = (1900, 2099)  # los que trae la tabla del Año Nuevo lunar
 
 
 def _errores_de_demonio(donde, e):
@@ -51,73 +48,28 @@ def _errores_de_espiritu(donde, tipo, e, glosario, usadas, claves_de_nombre):
     return errores + _errores_de_nombres(donde, e, (tipo, e.get("numero")), claves_de_nombre)
 
 
-def _errores_de_numeracion(donde, lista):
+def _errores_de_lista(donde, lista):
     """Problemas de una de las dos listas: los 72 en orden, con ids válidos y sin repetir."""
-    errores = []
-    if [e.get("numero") for e in lista] != list(range(1, 73)):
-        errores.append(f"{donde}: tienen que ser 72, numerados del 1 al 72 en orden")
-    return errores + _errores_de_ids(donde, lista, r"[a-z]+(-[a-z]+)?")
+    return _errores_de_numeracion(donde, lista, 72) + _errores_de_ids(donde, lista, r"[a-z]+(-[a-z]+)?")
 
 
-def validar_espiritus(esp):
-    """Devuelve la lista de problemas de datos/espiritus.json (vacía si está bien)."""
+def validar_espiritus(esp, usadas_fuera=()):
+    """Devuelve la lista de problemas de datos/espiritus.json (vacía si está bien).
+
+    `usadas_fuera` son las claves que usan los demás archivos: una cualidad que solo usa un árbol o un número no sobra.
+    """
     errores = _errores_de_estructura("espiritus", esp, {"terminos": dict, "cualidades": dict, "angeles": list, "demonios": list})
     if errores:
         return errores
     glosario = esp["cualidades"]
-    errores = (_revisar("espiritus/terminos", _errores_de_terminos, "espiritus/terminos", esp["terminos"], TERMINOS_DE_ESPIRITUS)
-               + _revisar("espiritus/cualidades", _errores_de_glosario, "espiritus/cualidades", glosario))
-    usadas, claves_de_nombre = set(), {}
+    errores = (_revisar_en("espiritus/terminos", _errores_de_terminos, esp["terminos"], TERMINOS_DE_ESPIRITUS)
+               + _revisar_en("espiritus/cualidades", _errores_de_glosario, glosario))
+    usadas, claves_de_nombre = set(usadas_fuera), {}
     for tipo in ("angeles", "demonios"):
-        errores += _revisar(f"espiritus/{tipo}", _errores_de_numeracion, f"espiritus/{tipo}", esp[tipo])
+        errores += _revisar_en(f"espiritus/{tipo}", _errores_de_lista, esp[tipo])
         for n, e in enumerate(esp[tipo], 1):
-            donde = f"espiritus/{tipo}/{n}"
-            errores += _revisar(donde, _errores_de_espiritu, donde, tipo, e, glosario, usadas, claves_de_nombre)
+            errores += _revisar_en(f"espiritus/{tipo}/{n}", _errores_de_espiritu, tipo, e, glosario, usadas, claves_de_nombre)
     return errores + _errores_de_sobrantes("espiritus/cualidades", glosario, usadas, "nadie la usa (bórrala del glosario)")
-
-
-def _errores_de_numeros(numeros, glosario):
-    errores = []
-    if [n.get("numero") for n in numeros] != _NUMEROS:
-        errores.append("numerologia/numeros: tienen que ser 1 a 9, 11, 22 y 33, en ese orden")
-    for n in numeros:
-        donde = f"numerologia/numeros/{n.get('numero')}"
-        errores += _errores_de_campos(donde, n, ("numero", "rasgos"))
-        errores += _errores_de_ficha(donde, n.get("rasgos", []), glosario, "rasgos", "el rasgo", "ningún glosario")
-    return errores
-
-
-def validar_numerologia(num, arb, esp):
-    """Devuelve la lista de problemas de datos/numerologia.json (vacía si está bien)."""
-    errores = _errores_de_estructura("numerologia", num, {"terminos": dict, "numeros": list})
-    if errores:
-        return errores
-    return (_revisar("numerologia/terminos", _errores_de_terminos, "numerologia/terminos", num["terminos"], TERMINOS_DE_NUMEROLOGIA)
-            + _revisar("numerologia/numeros", lambda: _errores_de_numeros(num["numeros"], {**esp["cualidades"], **arb["rasgos"]})))
-
-
-def validar_anio_nuevo(fechas):
-    """Problemas de datos/anio-nuevo-lunar.json: {año: "AAAA-MM-DD"} (lista vacía si está bien)."""
-    errores = []
-    try:
-        anios = sorted(int(a) for a in fechas)
-    except ValueError:
-        return ["anio-nuevo-lunar: hay un año que no es un número"]
-    if anios != list(range(_ANIOS[0], _ANIOS[1] + 1)):
-        errores.append(f"anio-nuevo-lunar: faltan o sobran años (son todos los de {_ANIOS[0]} a {_ANIOS[1]})")
-    anterior = None
-    for anio in anios:
-        # fromisoformat() también admite «20260217», pero el port a PHP compara las fechas como texto: solo vale AAAA-MM-DD.
-        if not _fecha_iso_valida(fechas.get(str(anio))):
-            errores.append(f"anio-nuevo-lunar/{anio}: la fecha no es AAAA-MM-DD")
-            continue
-        dia = datetime.date.fromisoformat(fechas[str(anio)])
-        if not (dia.year == anio and datetime.date(anio, 1, 21) <= dia <= datetime.date(anio, 2, 20)):
-            errores.append(f"anio-nuevo-lunar/{anio}: {dia} no cae entre el 21/01 y el 20/02 de su año")
-        if anterior and anterior.year == anio - 1 and not 353 <= (dia - anterior).days <= 385:
-            errores.append(f"anio-nuevo-lunar/{anio}: un año lunar dura entre 353 y 385 días")
-        anterior = dia
-    return errores
 
 
 __all__ = publicos(globals())

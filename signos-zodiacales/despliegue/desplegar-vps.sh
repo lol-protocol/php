@@ -10,8 +10,8 @@ _aqui="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 _origen="$(cd "$_aqui/.." && pwd)"
 _aplicar=0
 
-# Lo que nunca se sube: caches, el repositorio y los secretos.
-_excluir=(--exclude=.git --exclude=__pycache__ --exclude='*.pyc' --exclude=.env --exclude='despliegue/.env')
+# Lo que nunca se sube: cachés, el repositorio y los secretos, con sus copias (.env.bak, .env~…).
+_excluir=(--exclude=.git --exclude=__pycache__ --exclude='*.pyc' --exclude='.env*' --exclude='*~')
 
 _fallar() { echo "❌ $*" >&2; exit 1; }
 
@@ -63,7 +63,8 @@ _simular() {
 
 _respaldar() {
 	echo "💾 Respaldando $VPS_RUTA en el servidor..."
-	_ssh "if [ -d '$VPS_RUTA' ]; then cp -a '$VPS_RUTA' '$VPS_RUTA.respaldo-'\$(date +%Y%m%d%H%M%S); fi" < /dev/null
+	# El «/.» copia el contenido: sin él, si la ruta es un enlace simbólico, el «respaldo» sería otro enlace a lo mismo.
+	_ssh "if [ -d '$VPS_RUTA' ]; then cp -a '$VPS_RUTA/.' '$VPS_RUTA.respaldo-'\$(date +%Y%m%d%H%M%S); fi" < /dev/null
 }
 
 _copiar() {
@@ -73,12 +74,11 @@ _copiar() {
 	_empaquetar | _ssh "tar --no-same-owner --no-overwrite-dir -xzf - -C '$VPS_RUTA'"
 }
 
-case "${1:-}" in
+case "$*" in
 	"") ;;
 	--aplicar) _aplicar=1 ;;
 	*) _fallar "Uso: $0 [--aplicar]" ;;
 esac
-[ "$#" -le 1 ] || _fallar "Uso: $0 [--aplicar]"
 
 _leer_config
 _validar

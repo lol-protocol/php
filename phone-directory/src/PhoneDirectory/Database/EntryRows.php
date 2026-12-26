@@ -3,6 +3,7 @@
 namespace PhoneDirectory\Database;
 
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
+use PhoneDirectory\LinkText;
 use PhoneDirectory\SurnameKeys;
 
 /**
@@ -47,6 +48,7 @@ trait EntryRows
         return [
             ':fullNameFolded' => $this->fold($entry->getFullName()),
             ':streetFolded' => $this->fold($entry->getStreet()),
+            ':streetKey' => LinkText::streetKey($entry->getStreet()),
         ];
     }
 

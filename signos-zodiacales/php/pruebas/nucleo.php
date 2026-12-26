@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 /** Lo que no está en los vectores: años bisiestos, piezas internas y robustez. Lo carga ejecutar.php. */
 
+use SignosZodiacales\Nucleo\{Calendario, Frases, Signos};
 use SignosZodiacales\Zodiaco;
 
 // Los tramos no dependen del año: el decanato y los 72 son los mismos en un bisiesto (2024) y en un año normal (2025),
@@ -32,14 +33,14 @@ igual(Zodiaco::tramosDeEspiritus('piscis'), Zodiaco::tramosDeEspiritus('piscis',
 igual([[[2, 19], [2, 28]], [[3, 1], [3, 10]], [[3, 11], [3, 20]]], Zodiaco::tramosDeDecanatos($piscis), 'tramos de Piscis');
 
 // Las piezas que comparten los módulos del núcleo.
-igual([2, 29], SignosZodiacales\Nucleo\Calendario::mesDia(utc('2024-02-29')), 'Calendario::mesDia da [mes, día] sin ceros');
-igual([0, 11, null], [SignosZodiacales\Nucleo\Signos::posicion('occidental', 'aries'), SignosZodiacales\Nucleo\Signos::posicion('occidental', 'piscis'), SignosZodiacales\Nucleo\Signos::posicion('occidental', 'rata')], 'Signos::posicion busca solo entre los de su tipo');
-igual(0, SignosZodiacales\Nucleo\Signos::posicion('chino', 'rata'), 'Signos::posicion: la rata abre el zodiaco chino');
+igual([2, 29], Calendario::mesDia(utc('2024-02-29')), 'Calendario::mesDia da [mes, día] sin ceros');
+igual([0, 11, null], [Signos::posicion('occidental', 'aries'), Signos::posicion('occidental', 'piscis'), Signos::posicion('occidental', 'rata')], 'Signos::posicion busca solo entre los de su tipo');
+igual(0, Signos::posicion('chino', 'rata'), 'Signos::posicion: la rata abre el zodiaco chino');
 lanza(fn () => Zodiaco::aniosDelAnimal('aries', 2000, 2030), 'aniosDelAnimal con un signo que no es un animal');
 lanza(fn () => Zodiaco::regentesDeDecanatos('rata'), 'regentesDeDecanatos con un signo que no es occidental');
 
 // Una clave que no está en ningún glosario lanza una excepción clara (antes se descartaba en silencio).
-$frase = new ReflectionMethod(SignosZodiacales\Nucleo\Frases::class, 'frase');
+$frase = new ReflectionMethod(Frases::class, 'frase');
 lanza(fn () => $frase->invoke(null, ['inventada'], 'es', [[]], ['es' => ', ']), 'frase con una clave sin glosario');
 igual('Uno, dos', $frase->invoke(null, ['x', 'y'], 'es', [['x' => ['es' => 'uno']], ['y' => ['es' => 'dos']]], ['es' => ', ']), 'frase busca en varios glosarios');
 
@@ -61,4 +62,4 @@ lanza(fn () => Zodiaco::tramosDeDecanatos($piscis, 'marciano'), 'tramosDeDecanat
 igual(false, str_contains((string) (new ReflectionMethod(Zodiaco::class, 'tramosDeEspiritus'))->getDocComment(), '@deprecated'), 'tramosDeEspiritus no está obsoleto, solo su $anio');
 
 // -1e-17 llevado a [0, 360) daba 360.0 justo, y de ahí salía el nakshatra 27, que no existe (van de 0 a 26).
-igual([0.0, 0.0, 0.0, 270.0, 5.0], array_map(SignosZodiacales\Nucleo\Calendario::modulo360(...), [-1e-17, 0.0, 360.0, -90.0, 725.0]), 'modulo360 nunca llega a 360');
+igual([0.0, 0.0, 0.0, 270.0, 5.0], array_map(Calendario::modulo360(...), [-1e-17, 0.0, 360.0, -90.0, 725.0]), 'modulo360 nunca llega a 360');

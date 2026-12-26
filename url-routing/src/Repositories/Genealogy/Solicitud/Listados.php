@@ -50,7 +50,7 @@ trait Listados
 
         return array_map(static fn(array $f): array => self::resumen($f) + [
             'horas' => Tiempo::horasDesde((string)$f['creado_en'], $ahora),
-        ], $this->db->fetchAll("SELECT id, persona_id, derecho, creado_en FROM solicitudes_persona WHERE estado = 'pendiente' ORDER BY creado_en, id"));
+        ], $this->db->filas("SELECT id, persona_id, derecho, creado_en FROM solicitudes_persona WHERE estado = 'pendiente' ORDER BY creado_en, id"));
     }
 
     /**
@@ -63,8 +63,8 @@ trait Listados
     public function todas(int $cerradas = self::CERRADAS_VISIBLES): array
     {
         return [
-            ...$this->db->fetchAll("SELECT * FROM solicitudes_persona WHERE estado = 'pendiente' ORDER BY creado_en DESC, id DESC"),
-            ...$this->db->fetchAll("SELECT * FROM solicitudes_persona WHERE estado <> 'pendiente' ORDER BY creado_en DESC, id DESC LIMIT " . max(0, $cerradas)),
+            ...$this->db->filas("SELECT * FROM solicitudes_persona WHERE estado = 'pendiente' ORDER BY creado_en DESC, id DESC"),
+            ...$this->db->filas("SELECT * FROM solicitudes_persona WHERE estado <> 'pendiente' ORDER BY creado_en DESC, id DESC LIMIT " . max(0, $cerradas)),
         ];
     }
 
@@ -75,6 +75,6 @@ trait Listados
      */
     public function ver(int $numero): ?array
     {
-        return $this->db->fetchOne('SELECT * FROM solicitudes_persona WHERE id = ?', [$numero]);
+        return $this->db->fila('SELECT * FROM solicitudes_persona WHERE id = ?', [$numero]);
     }
 }

@@ -28,6 +28,10 @@
       equinoccio_marzo: 'Equinoccio de marzo', solsticio_junio: 'Solsticio de junio',
       equinoccio_septiembre: 'Equinoccio de septiembre', solsticio_diciembre: 'Solsticio de diciembre'
     },
+    ECLIPSES: {
+      sol: { total: 'total', anular: 'anular', hibrido: 'híbrido (total y anular)', parcial: 'parcial' },
+      luna: { total: 'total', parcial: 'parcial', penumbral: 'penumbral' }
+    },
     ANGULOS: {
       conjuncion: 'conjunción (0°)', sextil: 'sextil (60°)', cuadratura: 'cuadratura (90°)', trigono: 'trígono (120°)', oposicion: 'oposición (180°)'
     }

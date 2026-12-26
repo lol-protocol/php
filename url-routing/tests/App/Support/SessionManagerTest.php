@@ -23,38 +23,38 @@ class SessionManagerTest extends TestCase
     {
         $manager = SessionManager::getInstance();
 
-        $token = $manager->setCsrfToken();
+        $token = $manager->crearTokenCsrf();
 
         $this->assertNotEmpty($token);
         $this->assertSame($token, $_SESSION['csrf_token']);
         // Calling it again must not rotate the token mid-session.
-        $this->assertSame($token, $manager->setCsrfToken());
+        $this->assertSame($token, $manager->crearTokenCsrf());
     }
 
     public function testGetCsrfTokenReturnsNullWhenUnset(): void
     {
-        $this->assertNull(SessionManager::getInstance()->getCsrfToken());
+        $this->assertNull(SessionManager::getInstance()->tokenCsrf());
     }
 
     public function testValidateCsrfTokenAcceptsMatchingToken(): void
     {
         $manager = SessionManager::getInstance();
-        $token = $manager->setCsrfToken();
+        $token = $manager->crearTokenCsrf();
 
-        $this->assertTrue($manager->validateCsrfToken($token));
+        $this->assertTrue($manager->validarTokenCsrf($token));
     }
 
     public function testValidateCsrfTokenRejectsWrongToken(): void
     {
         $manager = SessionManager::getInstance();
-        $manager->setCsrfToken();
+        $manager->crearTokenCsrf();
 
-        $this->assertFalse($manager->validateCsrfToken('not-the-token'));
+        $this->assertFalse($manager->validarTokenCsrf('not-the-token'));
     }
 
     public function testValidateCsrfTokenRejectsWhenNoTokenStored(): void
     {
-        $this->assertFalse(SessionManager::getInstance()->validateCsrfToken('anything'));
+        $this->assertFalse(SessionManager::getInstance()->validarTokenCsrf('anything'));
     }
 
     public function testGetInstanceReturnsSameInstance(): void
@@ -76,7 +76,7 @@ class SessionManagerTest extends TestCase
     }
 
     /**
-     * The unit tests fill $_SESSION by hand. If ensureStarted() opened a real session there, it would replace what
+     * The unit tests fill $_SESSION by hand. If asegurarIniciada() opened a real session there, it would replace what
      * they set up and leave a file behind on every run.
      */
     public function testEnsureStartedDoesNotOpenASessionOnTheBareCommandLine(): void
@@ -85,7 +85,7 @@ class SessionManagerTest extends TestCase
         $this->assertArrayNotHasKey('REQUEST_METHOD', $_SERVER);
         $_SESSION = ['puesto_a_mano' => 1];
 
-        SessionManager::getInstance()->ensureStarted();
+        SessionManager::getInstance()->asegurarIniciada();
 
         $this->assertSame(PHP_SESSION_NONE, session_status());
         $this->assertSame(['puesto_a_mano' => 1], $_SESSION, 'what the test put there is untouched');

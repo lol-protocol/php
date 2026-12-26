@@ -30,7 +30,7 @@ trait Sql
      */
     protected function contar(string $desde, array $valores = []): int
     {
-        return (int)$this->db->fetchValue("SELECT COUNT(*) {$desde}", $valores);
+        return (int)$this->db->valor("SELECT COUNT(*) {$desde}", $valores);
     }
 
     /** The «?, ?, ?» of an `IN (…)` with $cuantos values. */
