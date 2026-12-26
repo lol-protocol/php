@@ -55,6 +55,7 @@ foreach ([
     'funciones-md',
     'registro-de-cambios',
     'usuarios',
+    'requisitos',
     'registro-jsonl',
     'ip',
     'bloqueo',

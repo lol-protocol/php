@@ -35,7 +35,7 @@ Estado que usa el sitio:
 ## Probar
 
 ```bash
-php pruebas/ejecutar.php            # 192 pruebas: catálogo, dependencias, mínimos, estado, registros, usuarios, bloqueo, escenas y programados
+php pruebas/ejecutar.php            # 193 pruebas: catálogo, dependencias, mínimos, estado, registros, usuarios, bloqueo, escenas y programados
 php pruebas/panel.php               # 52 pruebas: el panel en vivo, con php -S
 php bin/generar.php --comprobar     # FUNCIONES.md al día
 ```
@@ -70,6 +70,7 @@ No necesita Composer ni base de datos. El estado se guarda en `var/estado.json`,
 - `pruebas/ejecutar.php` y `pruebas/panel.php`: las pruebas; cada tema está en `pruebas/casos/` y `pruebas/panel/`.
 - `phpstan.neon.dist`: PHPStan nivel 8 sobre `src`, `bin` y `panel` (lo corre la CI).
 - `00-CONTEXTO_IA.md`, `02-PENDIENTES.md` y `01-CAMBIOS.md`: el contexto para otra IA, lo que queda por hacer y el registro de los pulidos.
+- `despliegue/`: `desplegar-vps.sh` copia la carpeta a un VPS (sin `--aplicar` solo simula; respalda antes; no copia `var/` ni borra nada) y `.env.ejemplo`.
 - `var/`: estado (`estado.json`), registros (`cambios.jsonl` y `accesos.jsonl`), usuarios, la última escena y los cambios programados. Fuera de git.
 
 ## Reglas

@@ -11,7 +11,11 @@ Enciende y apaga funciones de las dos plataformas (genealogía y POS) desde un p
 👀 Quien solo deba mirar entra con el rol `lector`.
 
 ## 🖥️ Al VPS
-- ❌ **FALTANTE:** no está decidido cómo se despliega el panel, así que no hay script ni pasos.
+- 🐘 En el VPS (Ubuntu), una sola vez: `sudo apt install php-cli php-mbstring`.
+- 🧾 Copia `despliegue/.env.ejemplo` como `despliegue/.env` y complétalo (ruta absoluta).
+- 👀 Desde Git Bash o WSL: `bash despliegue/desplegar-vps.sh` solo simula.
+- 🚀 `bash despliegue/desplegar-vps.sh --aplicar` respalda y copia; no borra nada ni toca `var/`.
+- ❌ **FALTANTE:** cómo se llega al panel (red interna, VPN u otra autenticación) y el servidor web.
 - 🔒 El panel **no se publica en internet**: va en una red interna, una VPN o detrás de otra autenticación.
 - 📂 El servidor web debe apuntar solo a `panel/`, nunca a la carpeta entera.
 - ⏰ Los cambios programados necesitan un cron, cada minuto: `php bin/programados.php ejecutar`.

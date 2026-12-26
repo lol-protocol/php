@@ -3,7 +3,7 @@
 Interruptores de función (feature flags) con opciones y dependencias, para dos plataformas: A) genealogía y B) librería y etiquetado POS. Un panel web interno los enciende y apaga. Documentación en español.
 
 ## Stack
-- PHP 8.1 o más, sin Composer, sin base de datos, sin extensiones fuera de las del núcleo.
+- PHP 8.1 o más, sin Composer, sin base de datos, extensiones `json` y `mbstring` (en Ubuntu, `php-mbstring` es un paquete aparte).
 - Todo el estado vive en archivos JSON dentro de `var/` (fuera de git).
 - PHPStan 2.1 nivel 8 sobre `src`, `bin` y `panel` (`phpstan.neon.dist`).
 
@@ -39,4 +39,4 @@ Interruptores de función (feature flags) con opciones y dependencias, para dos 
 - PHPStan: `phpstan analyse` (la CI usa la 2.1.x más reciente).
 
 ## Reglas del repositorio
-Un PR por carpeta, en borrador; no se fusiona sin la persona. Si cambias el catálogo, corre `php bin/generar.php` y actualiza los conteos de `pruebas/ejecutar.php` y del README.
+Un PR por carpeta, en borrador; cada sesión fusiona los suyos cuando estén en verde (ver el `CLAUDE.md` de la raíz). Si cambias el catálogo, corre `php bin/generar.php` y actualiza los conteos de `pruebas/ejecutar.php` y del README.
