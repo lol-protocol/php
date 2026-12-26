@@ -190,3 +190,16 @@ test('graba con el worklet o con el ScriptProcessor, y al terminar descarga el F
   // si el worklet no responde, se espera un segundo y se sigue
   assert.match(r, /espera 1000 ms/);
 });
+
+test('pulsar «Grabar» dos veces seguidas no arranca dos grabaciones', async () => {
+  const e = entorno({ worklet: true, tocando: true, respondeFin: true });
+  const primera = e.acciones.alternarGrabacion();
+  const segunda = e.acciones.alternarGrabacion(); // el worklet aún se está cargando: no hay grabación guardada todavía
+  await Promise.all([primera, segunda]);
+  assert.equal(e.encs.length, 1, 'un solo codificador');
+  assert.equal(e.nodos.length, 1, 'un solo nodo de grabación');
+  assert.ok(e.estado.grabacion, 'la grabación queda en marcha');
+  // y se puede detener con normalidad
+  await e.acciones.alternarGrabacion();
+  assert.equal(e.estado.grabacion, null);
+});

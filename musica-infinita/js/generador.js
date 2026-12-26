@@ -52,20 +52,25 @@
 
   // ------------------------------------------------------------ el generador
 
+  /** El estilo fijo que se pidió, o null (lo elige el generador) si es «auto» o no existe: un nombre desconocido rompería la sección. */
+  function estiloFijoDe(estilo) {
+    return estilo && estilo !== 'auto' && Object.prototype.hasOwnProperty.call(ESTILOS, estilo) ? estilo : null;
+  }
+
   function Generador(opciones) {
     opciones = opciones || {};
     this.semilla = opciones.semilla == null ? Date.now() >>> 0 : typeof opciones.semilla === 'string' ? semillaDeTexto(opciones.semilla) : opciones.semilla >>> 0;
     this.azar = crearAzar(this.semilla);
     this.fidelidad = opciones.fidelidad == null ? 0.6 : opciones.fidelidad;
     this.variacion = opciones.variacion == null ? 0.4 : opciones.variacion;
-    this.estiloFijo = opciones.estilo && opciones.estilo !== 'auto' ? opciones.estilo : null;
+    this.estiloFijo = estiloFijoDe(opciones.estilo);
     this.tempoFactor = opciones.tempo || 1;
     this.humanizar = opciones.humanizar == null ? true : opciones.humanizar;
     this.colorModal = opciones.colorModal == null ? 0.3 : opciones.colorModal; // probabilidad de que una sección sea modal
     this.contra = opciones.contra == null ? 0.6 : opciones.contra; // 0: sin contramelodía; 0,6: la de cada estilo
     this.cambiosCompas = opciones.cambiosCompas == null ? 0.15 : opciones.cambiosCompas; // probabilidad de cambiar 3/4 y 4/4
     this.cola = [];
-    this.t = opciones.inicio || 0; // segundos: fin de lo ya generado
+    this.t = Number.isFinite(Number(opciones.inicio)) ? Number(opciones.inicio) : 0; // segundos: fin de lo ya generado
     this.seccion = null;
     this.numSeccion = 0;
     this.voicing = null;
@@ -83,7 +88,7 @@
   Generador.prototype.configurar = function (o) {
     if (o.fidelidad != null) this.fidelidad = o.fidelidad;
     if (o.variacion != null) this.variacion = o.variacion;
-    if (o.estilo !== undefined) this.estiloFijo = o.estilo && o.estilo !== 'auto' ? o.estilo : null;
+    if (o.estilo !== undefined) this.estiloFijo = estiloFijoDe(o.estilo);
     if (o.tempo != null) this.tempoFactor = o.tempo;
     if (o.colorModal != null) this.colorModal = o.colorModal;
     if (o.contra != null) this.contra = o.contra;

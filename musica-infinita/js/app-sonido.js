@@ -94,7 +94,18 @@
     }
   }
 
-  async function alternar() {
+  // Las pulsaciones de reproducir/pausar (el botón, la barra espaciadora que se repite) se atienden de una en
+  // una: si dos corrieran a la vez, las dos verían el mismo estado, harían lo mismo y la persona quedaría con
+  // el contrario de lo que pidió.
+  let colaAlternar = Promise.resolve();
+
+  function alternar() {
+    const hecho = colaAlternar.then(alternarUna);
+    colaAlternar = hecho.catch(function () { /* el error le llega a quien llamó; la cola sigue */ });
+    return hecho;
+  }
+
+  async function alternarUna() {
     await iniciarAudio();
     const ctx = estado.ctx;
     if (estado.tocando) {
