@@ -2857,15 +2857,14 @@ Object.assign(__e, { anchosDelCuerpo });
 return __e;
 })();
 
-__m['src/figura/cuerpo/gestos-brazo'] = (() => {
+__m['src/figura/cuerpo/brazo-base'] = (() => {
 const __e = {};
-// Gestos del brazo: cada función arma la línea central, los anchos y el gesto de la mano de un brazo. Las coordenadas son
-// relativas al eje (x positiva hacia afuera); `lado()` de miembros.js las espeja según el lado.
+// Lo que comparten los gestos del brazo: el hombro, los anchos, dónde cae un codo y cómo se arma la línea central.
 
-const { girarVector, lerp, radianes: rad, unitario } = __m['src/nucleo/numeros'];
+const { lerp, unitario } = __m['src/nucleo/numeros'];
 
-/** Crea los gestos de brazo para un cuerpo. El `lado` (1 o -1) que piden algunos es el del brazo que hace el gesto. */
-function crearGestos({ w, y, H, pose }) {
+/** Las piezas comunes de los gestos para un cuerpo (medidas `w` e `y`, altura `H`). */
+function baseDeBrazo({ w, y, H }) {
   const brazoY0 = y.hombro + H * 0.02;
   const S0 = [w.hombro - w.brazoSup * 0.95, brazoY0];
   const anchosBrazo = [w.brazoSup * 1.08, w.brazoSup, w.codo, ((w.codo + w.muneca) / 2) * 1.04, w.muneca];
@@ -2884,28 +2883,62 @@ function crearGestos({ w, y, H, pose }) {
     return armar(tipo, codo, mun, { manoDir: unitario([mun[0] - m2[0], (mun[1] - m2[1]) * caida]), manoFlex: flex }, bulto);
   };
 
-  // Brazo caído: el codo puede doblarse hacia afuera (`bend`, grados) y la muñeca flexionarse (`flex`).
-  const brazoCaido = (grados, bend = 0, flex = 0) => {
-    const a1 = rad(grados), a2 = rad(grados + bend);
-    const codo = [S0[0] + (y.codo - brazoY0) * Math.tan(a1), y.codo];
-    const mun = [codo[0] + (y.muneca - y.codo) * Math.tan(a2), y.muneca];
-    const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
-    const dd = bend > 3 ? H * 0.003 : 0; // el antebrazo abulta un poco al doblar
-    const linea = [S0, [m1[0], m1[1]], codo, [m2[0] + dd, m2[1]], mun];
-    return { tipo: 'caido', linea, anchos: anchosBrazo, u: uBrazo, mano: { ang: grados + bend + flex } };
+  return { brazoY0, S0, anchosBrazo, uBrazo, mitad, codoEn, armar, conMano };
+}
+
+Object.assign(__e, { baseDeBrazo });
+return __e;
+})();
+
+__m['src/figura/cuerpo/gestos-cabeza'] = (() => {
+const __e = {};
+// Gestos que llevan la mano a la cabeza: la mano en el mentón y la de visera.
+
+const { girarVector, radianes: rad, unitario } = __m['src/nucleo/numeros'];
+
+function gestosDeCabeza({ y, pose }, { brazoY0, S0, codoEn, armar }) {
+  // El punto se da en unidades de la cabeza (x en semianchos, `yy` en alturas desde la
+  // coronilla), y gira con ella.
+  const alto = y.menton - y.cabeza;
+  const enCabeza = (x, yy, lado) => {
+    const [dx, dy] = girarVector([x * alto * 0.38, y.cabeza + yy * alto - y.hombro], rad(pose.cabeza ?? 0) * lado);
+    return [dx, y.hombro + dy];
   };
-  // Mano en la cintura: codo hacia afuera y muñeca sobre la cadera.
-  const brazoCintura = (lado) => {
-    const codo = codoEn(0.064 * pose.cinturaCodo, 0.5);
-    const mun = [w.cadera * 0.98 + H * 0.004, y.cintura + (y.cadera - y.cintura) * 0.72];
-    return conMano('cintura', codo, mun, { flex: pose.munecas[lado] ?? 0, bulto: H * 0.006 });
+  /** Codo de la visera, hacia afuera: a `L1` del hombro y a `L2` de la muñeca. */
+  const codoHaciaAfuera = (mun, L1, L2) => {
+    const v = [mun[0] - S0[0], mun[1] - S0[1]], d = Math.hypot(v[0], v[1]) || 1;
+    const k = Math.max(1, (d / (L1 + L2)) * 1.02); // si no alcanza (la cabeza grande de la infancia), el brazo se estira
+    const a = (d * d + (L1 * k) ** 2 - (L2 * k) ** 2) / (2 * d), h = Math.sqrt(Math.max(0, (L1 * k) ** 2 - a * a));
+    const u = [v[0] / d, v[1] / d], n = u[1] <= 0 ? 1 : -1; // de las dos soluciones, la de más afuera
+    return [S0[0] + u[0] * a - u[1] * h * n, S0[1] + u[1] * a + u[0] * h * n];
   };
-  // Mano sobre el pecho (como al jurar o saludar con respeto): el codo sale un poco y la muñeca llega al centro del pecho.
-  const brazoPecho = (lado) => {
-    const codo = codoEn(0.045, 0.45);
-    const mun = [w.pecho * 0.3, y.pecho + H * 0.022];
-    return conMano('pecho', codo, mun, { flex: pose.munecas[lado] ?? 0, bulto: H * 0.004 });
+  /** La mano va de la muñeca `mun` hacia `punta`. */
+  const brazoACabeza = (tipo, mun, codo, punta) => armar(tipo, codo, mun, { manoDir: unitario([punta[0] - mun[0], punta[1] - mun[1]]), manoFlex: 0 });
+  const LSup = y.codo - brazoY0, LInf = y.muneca - y.codo;
+  // Mano en el mentón: el codo pegado al costado y el puño bajo la barbilla.
+  const brazoMenton = (lado) => {
+    const mun = enCabeza(0.42, 1.2, lado), punta = enCabeza(0.12, 0.96, lado);
+    return brazoACabeza('menton', mun, codoEn(0.014, 0.42), punta);
   };
+  // Mano de visera sobre la frente, como quien mira a lo lejos.
+  const brazoVisera = (lado) => {
+    const mun = enCabeza(1.14, 0.36, lado), punta = enCabeza(0.1, 0.25, lado);
+    return brazoACabeza('visera', mun, codoHaciaAfuera(mun, LSup * 0.95, LInf * 1.1), punta);
+  };
+  return { brazoMenton, brazoVisera };
+}
+
+Object.assign(__e, { gestosDeCabeza });
+return __e;
+})();
+
+__m['src/figura/cuerpo/gestos-juntos'] = (() => {
+const __e = {};
+// Gestos en que las dos manos se buscan: juntas, en plegaria, cruzadas, sujetando la muñeca, sobre el pecho o pensativo.
+
+const { lerp } = __m['src/nucleo/numeros'];
+
+function gestosJuntos({ w, y, H }, { S0, codoEn, conMano }) {
   // Manos juntas al frente (a la cintura o, en plegaria, al pecho), brazos cruzados sobre el pecho y manos en jarras: afectan a los dos brazos.
   const brazoJuntas = (alto = false) => {
     // `alto`: las manos juntas a la altura del pecho (plegaria); si no, a la de la cintura.
@@ -2937,33 +2970,52 @@ function crearGestos({ w, y, H, pose }) {
     return conMano('cruzado', codo, mun);
   };
 
-  // Gestos que llevan la mano a la cabeza: el punto se da en unidades de la cabeza (x en semianchos, `yy` en alturas desde la
-  // coronilla), y gira con ella.
-  const alto = y.menton - y.cabeza;
-  const enCabeza = (x, yy, lado) => {
-    const [dx, dy] = girarVector([x * alto * 0.38, y.cabeza + yy * alto - y.hombro], rad(pose.cabeza ?? 0) * lado);
-    return [dx, y.hombro + dy];
+  return { brazoJuntas, brazoCruzado, brazoMuneca, brazoPechoCruzado, brazoSosten };
+}
+
+Object.assign(__e, { gestosJuntos });
+return __e;
+})();
+
+__m['src/figura/cuerpo/gestos-brazo'] = (() => {
+const __e = {};
+// Gestos del brazo: cada función arma la línea central, los anchos y el gesto de la mano de un brazo. Las coordenadas son
+// relativas al eje (x positiva hacia afuera); `lado()` de miembros.js las espeja según el lado. Los que usan las dos manos
+// están en gestos-juntos.js y los que llegan a la cabeza, en gestos-cabeza.js.
+
+const { radianes: rad } = __m['src/nucleo/numeros'];
+const { baseDeBrazo } = __m['src/figura/cuerpo/brazo-base'];
+const { gestosDeCabeza } = __m['src/figura/cuerpo/gestos-cabeza'];
+const { gestosJuntos } = __m['src/figura/cuerpo/gestos-juntos'];
+
+/** Crea los gestos de brazo para un cuerpo. El `lado` (1 o -1) que piden algunos es el del brazo que hace el gesto. */
+function crearGestos(medidasDeBrazo) {
+  const { w, y, H, pose } = medidasDeBrazo;
+  const base = baseDeBrazo(medidasDeBrazo);
+  const { brazoY0, S0, anchosBrazo, uBrazo, mitad, codoEn, armar, conMano } = base;
+  const LInf = y.muneca - y.codo;
+
+  // Brazo caído: el codo puede doblarse hacia afuera (`bend`, grados) y la muñeca flexionarse (`flex`).
+  const brazoCaido = (grados, bend = 0, flex = 0) => {
+    const a1 = rad(grados), a2 = rad(grados + bend);
+    const codo = [S0[0] + (y.codo - brazoY0) * Math.tan(a1), y.codo];
+    const mun = [codo[0] + (y.muneca - y.codo) * Math.tan(a2), y.muneca];
+    const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
+    const dd = bend > 3 ? H * 0.003 : 0; // el antebrazo abulta un poco al doblar
+    const linea = [S0, [m1[0], m1[1]], codo, [m2[0] + dd, m2[1]], mun];
+    return { tipo: 'caido', linea, anchos: anchosBrazo, u: uBrazo, mano: { ang: grados + bend + flex } };
   };
-  /** Codo de la visera, hacia afuera: a `L1` del hombro y a `L2` de la muñeca. */
-  const codoHaciaAfuera = (mun, L1, L2) => {
-    const v = [mun[0] - S0[0], mun[1] - S0[1]], d = Math.hypot(v[0], v[1]) || 1;
-    const k = Math.max(1, (d / (L1 + L2)) * 1.02); // si no alcanza (la cabeza grande de la infancia), el brazo se estira
-    const a = (d * d + (L1 * k) ** 2 - (L2 * k) ** 2) / (2 * d), h = Math.sqrt(Math.max(0, (L1 * k) ** 2 - a * a));
-    const u = [v[0] / d, v[1] / d], n = u[1] <= 0 ? 1 : -1; // de las dos soluciones, la de más afuera
-    return [S0[0] + u[0] * a - u[1] * h * n, S0[1] + u[1] * a + u[0] * h * n];
+  // Mano en la cintura: codo hacia afuera y muñeca sobre la cadera.
+  const brazoCintura = (lado) => {
+    const codo = codoEn(0.064 * pose.cinturaCodo, 0.5);
+    const mun = [w.cadera * 0.98 + H * 0.004, y.cintura + (y.cadera - y.cintura) * 0.72];
+    return conMano('cintura', codo, mun, { flex: pose.munecas[lado] ?? 0, bulto: H * 0.006 });
   };
-  /** La mano va de la muñeca `mun` hacia `punta`. */
-  const brazoACabeza = (tipo, mun, codo, punta) => armar(tipo, codo, mun, { manoDir: unitario([punta[0] - mun[0], punta[1] - mun[1]]), manoFlex: 0 });
-  const LSup = y.codo - brazoY0, LInf = y.muneca - y.codo;
-  // Mano en el mentón: el codo pegado al costado y el puño bajo la barbilla.
-  const brazoMenton = (lado) => {
-    const mun = enCabeza(0.42, 1.2, lado), punta = enCabeza(0.12, 0.96, lado);
-    return brazoACabeza('menton', mun, codoEn(0.014, 0.42), punta);
-  };
-  // Mano de visera sobre la frente, como quien mira a lo lejos.
-  const brazoVisera = (lado) => {
-    const mun = enCabeza(1.14, 0.36, lado), punta = enCabeza(0.1, 0.25, lado);
-    return brazoACabeza('visera', mun, codoHaciaAfuera(mun, LSup * 0.95, LInf * 1.1), punta);
+  // Mano sobre el pecho (como al jurar o saludar con respeto): el codo sale un poco y la muñeca llega al centro del pecho.
+  const brazoPecho = (lado) => {
+    const codo = codoEn(0.045, 0.45);
+    const mun = [w.pecho * 0.3, y.pecho + H * 0.022];
+    return conMano('pecho', codo, mun, { flex: pose.munecas[lado] ?? 0, bulto: H * 0.004 });
   };
   // Brazo extendido a un lado con la palma abierta: ofrecer, mostrar o dar la bienvenida.
   const brazoExtendido = () => {
@@ -2990,7 +3042,7 @@ function crearGestos({ w, y, H, pose }) {
     const mun = [codo[0] + Lf * Math.sin(rad(pose.saludo.antebrazo)), codo[1] - Lf * Math.cos(rad(pose.saludo.antebrazo))];
     return armar('saludo', codo, mun, { manoRot: pose.saludo.mano, dedos: pose.dedos });
   };
-  return { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoMuneca, brazoPechoCruzado, brazoSosten, brazoMenton, brazoVisera, brazoExtendido, brazoBolsillo, brazoEspalda, brazoSaludo };
+  return { brazoCaido, brazoCintura, brazoPecho, ...gestosJuntos(medidasDeBrazo, base), ...gestosDeCabeza(medidasDeBrazo, base), brazoExtendido, brazoBolsillo, brazoEspalda, brazoSaludo };
 }
 
 Object.assign(__e, { crearGestos });
@@ -5821,9 +5873,13 @@ const numero = (campo, valor, min, max, unidad = '') => {
 };
 const hexOId = (campo, valor, ids) => { if (!esHex(valor) && !ids.includes(valor)) falla(campo, valor, [...ids, '#rrggbb']); };
 
+function validarObjeto(opc) {
+  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
+}
+
 /** Un nombre de opción mal escrito (`sexoo`) no se ignora, y `null` o un texto en lugar de las opciones tampoco. */
 function validarNombres(opc, opciones) {
-  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
+  validarObjeto(opc);
   for (const k of Object.keys(opc)) if (!opciones.includes(k)) throw new Error(`Opción desconocida: «${k}»${sugerencia(k, opciones)}. Opciones: ${lista(opciones)}.`);
 }
 
@@ -5832,7 +5888,47 @@ function validarObjetoPrenda(prenda, i) {
   if (prenda === null || typeof prenda !== 'object') throw new Error(`La prenda ${i + 1} debe ser un objeto { plantilla, params, colores }.`);
 }
 
-Object.assign(__e, { enLista, falla, hexOId, lista, noValido, numero, validarNombres, validarObjetoPrenda });
+Object.assign(__e, { enLista, falla, hexOId, lista, noValido, numero, validarNombres, validarObjeto, validarObjetoPrenda });
+return __e;
+})();
+
+__m['src/generador/validar-pose'] = (() => {
+const __e = {};
+// Validación de la postura, el saludo y la pose (la parte de las opciones con más reglas propias).
+
+const { BRAZOS_LIBRES, MANOS, POSTURAS, SALUDOS_ESTILO } = __m['src/figura/cuerpo/cuerpo'];
+const { mostrar } = __m['src/nucleo/texto'];
+const { enLista, noValido } = __m['src/generador/comprobaciones'];
+
+const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
+
+// Las partes numéricas de una pose: sueltas y dentro de cada grupo (`angulos`, `codos` y `munecas` van por lado, 1 y -1).
+const NUMEROS_DE_POSE = ['cabeza', 'inclinacion', 'abre', 'giro', 'hombros', 'columna', 'cinturaCodo', 'dedos'];
+const GRUPOS_DE_POSE = { saludo: ['codo', 'antebrazo', 'mano'], angulos: ['1', '-1'], codos: ['1', '-1'], munecas: ['1', '-1'] };
+const finito = (campo, valor) => {
+  if (valor !== undefined && valor !== null && !Number.isFinite(valor)) throw new Error(`${campo} ${noValido(campo)}: ${mostrar(valor)}. Debe ser un número.`);
+};
+function validarNumerosDePose(pose) {
+  for (const k of NUMEROS_DE_POSE) finito(`pose.${k}`, pose[k]);
+  for (const [grupo, claves] of Object.entries(GRUPOS_DE_POSE)) for (const k of claves) finito(`pose.${grupo}.${k}`, pose[grupo]?.[k]);
+}
+
+/** La postura, el saludo y la pose de las opciones. */
+function validarPosturaYPose(opc) {
+  if (typeof opc.postura === 'number') finito('Postura', opc.postura);
+  else if (opc.postura !== undefined) enLista('Postura', opc.postura, Object.keys(POSTURAS));
+  if (opc.saludo !== undefined && opc.saludo !== false && opc.saludo !== null) enLista('Saludo', opc.saludo, SALUDOS);
+  if (opc.pose !== undefined && opc.pose !== null && typeof opc.pose !== 'object') enLista('Pose', opc.pose, ['casual', 'firme', 'infantil', 'mayor', 'segun-edad']);
+  if (opc.pose && typeof opc.pose === 'object') {
+    if (opc.pose.brazoLibre !== undefined) enLista('pose.brazoLibre', opc.pose.brazoLibre, BRAZOS_LIBRES);
+    if (opc.pose.saludoEstilo !== undefined) enLista('pose.saludoEstilo', opc.pose.saludoEstilo, Object.keys(SALUDOS_ESTILO));
+    if (opc.pose.manos !== undefined) enLista('pose.manos', opc.pose.manos, MANOS);
+    if (opc.pose.carga !== undefined) enLista('pose.carga', opc.pose.carga, [-1, 0, 1]);
+    validarNumerosDePose(opc.pose);
+  }
+}
+
+Object.assign(__e, { validarPosturaYPose });
 return __e;
 })();
 
@@ -5847,10 +5943,11 @@ const { PIELES, CABELLOS } = __m['datos/catalogo/colores/pieles-cabellos'];
 const { PRENDAS } = __m['datos/catalogo/prendas/index'];
 const { REGIONES } = __m['datos/catalogo/atuendos/index'];
 const { PEINADOS_ID, TOCADOS_ID } = __m['src/figura/cabeza/cabeza'];
-const { BRAZOS_LIBRES, MANOS, CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } = __m['src/figura/cuerpo/cuerpo'];
+const { CORPULENCIAS, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } = __m['src/figura/cuerpo/cuerpo'];
 const { esHex } = __m['src/nucleo/color'];
-const { enLista, hexOId, noValido, numero, validarNombres, validarObjetoPrenda } = __m['src/generador/comprobaciones'];
+const { enLista, hexOId, numero, validarNombres, validarObjetoPrenda } = __m['src/generador/comprobaciones'];
 const { BARBAS_ID } = __m['src/figura/cabeza/barbas'];
+const { validarPosturaYPose } = __m['src/generador/validar-pose'];
 
 
 const LETRAS_PALETA = ['A', 'B', 'C', 'D'];
@@ -5868,20 +5965,7 @@ const validarDetalle = (valor, campo = 'detalle') => enLista(campo, valor, DETAL
 
 const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
 const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
-const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
-
-// Las partes numéricas de una pose: sueltas y dentro de cada grupo (`angulos`, `codos` y `munecas` van por lado, 1 y -1).
-const NUMEROS_DE_POSE = ['cabeza', 'inclinacion', 'abre', 'giro', 'hombros', 'columna', 'cinturaCodo', 'dedos'];
-const GRUPOS_DE_POSE = { saludo: ['codo', 'antebrazo', 'mano'], angulos: ['1', '-1'], codos: ['1', '-1'], munecas: ['1', '-1'] };
-const finito = (campo, valor) => {
-  if (valor !== undefined && valor !== null && !Number.isFinite(valor)) throw new Error(`${campo} ${noValido(campo)}: ${mostrar(valor)}. Debe ser un número.`);
-};
-function validarNumerosDePose(pose) {
-  for (const k of NUMEROS_DE_POSE) finito(`pose.${k}`, pose[k]);
-  for (const [grupo, claves] of Object.entries(GRUPOS_DE_POSE)) for (const k of claves) finito(`pose.${grupo}.${k}`, pose[grupo]?.[k]);
-}
-
-/** Sexo, edad, medidas, postura, saludo y pose. */
+/** Sexo, edad y medidas; la postura, el saludo y la pose, en validar-pose.js. */
 function validarCuerpo(opc) {
   if (opc.sexo !== undefined) enLista('Sexo', opc.sexo, ['f', 'm']);
   if (opc.edad !== undefined) numero('Edad', opc.edad, EDAD_MIN, EDAD_MAX, ' años');
@@ -5890,17 +5974,7 @@ function validarCuerpo(opc) {
     if (typeof opc.corpulencia === 'number') numero('Corpulencia', opc.corpulencia, CORPULENCIA_MIN, CORPULENCIA_MAX);
     else enLista('Corpulencia', opc.corpulencia, Object.keys(CORPULENCIAS));
   }
-  if (typeof opc.postura === 'number') finito('Postura', opc.postura);
-  else if (opc.postura !== undefined) enLista('Postura', opc.postura, Object.keys(POSTURAS));
-  if (opc.saludo !== undefined && opc.saludo !== false && opc.saludo !== null) enLista('Saludo', opc.saludo, SALUDOS);
-  if (opc.pose !== undefined && opc.pose !== null && typeof opc.pose !== 'object') enLista('Pose', opc.pose, ['casual', 'firme', 'infantil', 'mayor', 'segun-edad']);
-  if (opc.pose && typeof opc.pose === 'object') {
-    if (opc.pose.brazoLibre !== undefined) enLista('pose.brazoLibre', opc.pose.brazoLibre, BRAZOS_LIBRES);
-    if (opc.pose.saludoEstilo !== undefined) enLista('pose.saludoEstilo', opc.pose.saludoEstilo, Object.keys(SALUDOS_ESTILO));
-    if (opc.pose.manos !== undefined) enLista('pose.manos', opc.pose.manos, MANOS);
-    if (opc.pose.carga !== undefined) enLista('pose.carga', opc.pose.carga, [-1, 0, 1]);
-    validarNumerosDePose(opc.pose);
-  }
+  validarPosturaYPose(opc);
 }
 
 /** Detalle, vista y contorno: lo que también se le puede pedir a `renderizar`. */
@@ -5913,10 +5987,31 @@ function validarDibujo({ detalle, vista, contorno, fondo }) {
 
 const validarAnio = (anio) => numero('Año', anio, -100000, 3000);
 
+const CLASES = ['baja', 'media', 'alta'];
+const FILTROS = ['region', 'regiones', 'prefijos', 'excluirPrefijos', 'anio', 'epoca', 'sexo', 'clase', 'edad'];
+
+/** Los filtros de `buscarAtuendos`. Uno con `null` o sin dar no filtra. */
+function validarFiltro(filtro) {
+  validarNombres(filtro, FILTROS);
+  const dado = (k) => filtro[k] !== undefined && filtro[k] !== null;
+  const textos = (k) => { if (dado(k) && !(Array.isArray(filtro[k]) && filtro[k].every((x) => typeof x === 'string'))) throw new Error(`${k} debe ser una lista de textos, no ${mostrar(filtro[k])}.`); };
+  if (dado('sexo')) enLista('Sexo', filtro.sexo, ['f', 'm']);
+  if (dado('clase')) enLista('Clase', filtro.clase, CLASES);
+  if (dado('region')) enLista('Región', filtro.region, Object.keys(REGIONES));
+  ['regiones', 'prefijos', 'excluirPrefijos'].forEach(textos);
+  if (dado('regiones')) filtro.regiones.forEach((r) => enLista('Región', r, Object.keys(REGIONES)));
+  if (dado('anio')) validarAnio(filtro.anio);
+  if (dado('epoca')) {
+    if (!Array.isArray(filtro.epoca) || filtro.epoca.length !== 2) throw new Error(`epoca debe ser [desde, hasta], no ${mostrar(filtro.epoca)}.`);
+    filtro.epoca.forEach(validarAnio);
+  }
+  if (dado('edad')) numero('Edad', filtro.edad, 0, 130);
+}
+
 /** Lo que se pide del dibujo, la clase, el año y la región. */
 function validarEscena(opc) {
   validarDibujo(opc);
-  if (opc.clase !== undefined) enLista('Clase', opc.clase, ['baja', 'media', 'alta']);
+  if (opc.clase !== undefined) enLista('Clase', opc.clase, CLASES);
   if (opc.anio !== undefined) validarAnio(opc.anio);
   if (opc.region !== undefined) enLista('Región', opc.region, Object.keys(REGIONES));
 }
@@ -5975,7 +6070,7 @@ function validarOpciones(opc = {}) {
   validarPrendas(opc);
 }
 
-Object.assign(__e, { LETRAS_PALETA, listaDeVestir, validarAnio, validarDetalle, validarDibujo, validarNombres, validarOpciones, validarSemilla });
+Object.assign(__e, { LETRAS_PALETA, listaDeVestir, validarAnio, validarDetalle, validarDibujo, validarFiltro, validarNombres, validarOpciones, validarSemilla });
 return __e;
 })();
 
@@ -6159,10 +6254,13 @@ const { dibujarConColores, validarPersona } = __m['src/dibujo/validar-persona'];
 const { rotarRuta } = __m['src/nucleo/rutas'];
 const { propio } = __m['src/nucleo/tablas'];
 const { validarNombres } = __m['src/generador/validacion'];
+const { validarObjeto } = __m['src/generador/comprobaciones'];
 
 
 /** Devuelve el SVG (texto) de la persona descrita. `opciones.compacto` da la versión liviana (ver `compactar`). */
 function renderizar(persona, opciones = {}) {
+  validarObjeto(opciones);
+  if (persona === null || typeof persona !== 'object') throw new Error('renderizar necesita la persona que devuelve generarPersona.');
   const nivel = opciones.detalle ?? persona.detalle ?? 'medio';
   const contorno = opciones.contorno ?? persona.contorno ?? 'ninguno'; // 'ninguno' | 'suave'
   const fondo = opciones.fondo ?? persona.fondo ?? 'ninguno';
@@ -6241,7 +6339,7 @@ const { PATRONES_ID } = __m['src/nucleo/patrones'];
 const { ETNIAS } = __m['datos/catalogo/etnias/index'];
 const { PERFILES } = __m['datos/catalogo/colores/perfiles'];
 const { enEpoca } = __m['src/nucleo/numeros'];
-const { validarNombres } = __m['src/generador/validacion'];
+const { validarFiltro } = __m['src/generador/validacion'];
 const { INFANCIA_MAX, VEJEZ_MIN } = __m['src/nucleo/edades'];
 
 /** Prendas que solo se usan de adulto (armadura, toga, hábito, sotana, estola…). */
@@ -6256,8 +6354,6 @@ function edadesDe(a) {
 const esInfantil = (a) => !!a.edades && a.edades[1] <= INFANCIA_MAX;
 const esMayor = (a) => !!a.edades && a.edades[0] >= VEJEZ_MIN;
 
-const FILTROS = ['region', 'regiones', 'prefijos', 'excluirPrefijos', 'anio', 'epoca', 'sexo', 'clase', 'edad'];
-
 /**
  * Atuendos que cumplen los filtros: { region, regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase, edad }.
  * `prefijos` deja los atuendos cuyo id empieza con alguno de ellos y `excluirPrefijos` los quita. `epoca` ([desde, hasta]) deja los que se usaron en algún momento de ella. Con `edad` no salen los de
@@ -6265,7 +6361,7 @@ const FILTROS = ['region', 'regiones', 'prefijos', 'excluirPrefijos', 'anio', 'e
  * desde los 65 los de personas mayores, si los hay.
  */
 function buscarAtuendos(filtro = {}) {
-  validarNombres(filtro, FILTROS);
+  validarFiltro(filtro);
   const { region, regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase, edad } = filtro;
   const enRegiones = regiones ?? (region ? [region] : null);
   const conEdad = edad !== undefined && edad !== null;
@@ -6547,6 +6643,7 @@ const distanciaColor = (a, b) => { const [r1, g1, b1] = hexARgb(a), [r2, g2, b2]
  * Devuelve { ok, sustituye }: `sustituye` es el tinte pedido al que reemplazan, o null.
  */
 function tintesDelAnio(ids, anio) {
+  if (!Array.isArray(ids)) throw new Error('tintesDelAnio necesita una lista de ids de tinte.');
   const ok = ids.filter((id) => { const t = propio(TINTES_POR_ID, id); return t && disponible(t, anio); });
   if (ok.length || anio === undefined) return { ok: ok.length ? ok : ids, sustituye: null };
   const original = TINTES_POR_ID[ids[0]];
@@ -7215,6 +7312,7 @@ const __e = {};
 
 const { mostrar } = __m['src/nucleo/texto'];
 const { personaSegun } = __m['src/generador/persona-vestida'];
+const { validarObjeto } = __m['src/generador/comprobaciones'];
 const { validarAnio, validarDetalle, validarSemilla } = __m['src/generador/validacion'];
 const { GENERACIONES_MAX, GENERACIONES_MIN, nombreDeRuta, validarLinaje } = __m['src/familia/linaje'];
 const { dibujarArbol } = __m['src/familia/arbol'];
@@ -7234,7 +7332,7 @@ const NACE_PADRE = 30, NACE_MADRE = 26; // años de diferencia con el hijo, en p
  * Devuelve { svg, personas: [{ ruta, rol, generacion, sexo, edad, anio, nacimiento, etnia, nombre, persona }], titulo }.
  */
 function generarFamilia(opc = {}) {
-  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
+  validarObjeto(opc);
   const { semilla = 1, generaciones = 3, anio = 1950, edad = 30, sexo, etnia, linaje, saludo, detalle = 'medio', compacto, ...resto } = opc;
   validarDetalle(detalle);
   validarSemilla(semilla);

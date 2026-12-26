@@ -16,10 +16,13 @@ import { dibujarConColores, validarPersona } from './validar-persona.js';
 import { rotarRuta } from '../nucleo/rutas.js';
 import { propio } from '../nucleo/tablas.js';
 import { validarNombres } from '../generador/validacion.js';
+import { validarObjeto } from '../generador/comprobaciones.js';
 export { compactar } from './elementos-svg.js';
 
 /** Devuelve el SVG (texto) de la persona descrita. `opciones.compacto` da la versión liviana (ver `compactar`). */
 export function renderizar(persona, opciones = {}) {
+  validarObjeto(opciones);
+  if (persona === null || typeof persona !== 'object') throw new Error('renderizar necesita la persona que devuelve generarPersona.');
   const nivel = opciones.detalle ?? persona.detalle ?? 'medio';
   const contorno = opciones.contorno ?? persona.contorno ?? 'ninguno'; // 'ninguno' | 'suave'
   const fondo = opciones.fondo ?? persona.fondo ?? 'ninguno';

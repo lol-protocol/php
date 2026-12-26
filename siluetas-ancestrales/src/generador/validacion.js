@@ -7,10 +7,11 @@ import { PIELES, CABELLOS } from '../../datos/catalogo/colores/pieles-cabellos.j
 import { PRENDAS } from '../../datos/catalogo/prendas/index.js';
 import { REGIONES } from '../../datos/catalogo/atuendos/index.js';
 import { PEINADOS_ID, TOCADOS_ID } from '../figura/cabeza/cabeza.js';
-import { BRAZOS_LIBRES, MANOS, CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } from '../figura/cuerpo/cuerpo.js';
+import { CORPULENCIAS, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } from '../figura/cuerpo/cuerpo.js';
 import { esHex } from '../nucleo/color.js';
-import { enLista, hexOId, noValido, numero, validarNombres, validarObjetoPrenda } from './comprobaciones.js';
+import { enLista, hexOId, numero, validarNombres, validarObjetoPrenda } from './comprobaciones.js';
 import { BARBAS_ID } from '../figura/cabeza/barbas.js';
+import { validarPosturaYPose } from './validar-pose.js';
 
 export { validarNombres };
 export const LETRAS_PALETA = ['A', 'B', 'C', 'D'];
@@ -28,20 +29,7 @@ export const validarDetalle = (valor, campo = 'detalle') => enLista(campo, valor
 
 const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
 const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
-const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
-
-// Las partes numéricas de una pose: sueltas y dentro de cada grupo (`angulos`, `codos` y `munecas` van por lado, 1 y -1).
-const NUMEROS_DE_POSE = ['cabeza', 'inclinacion', 'abre', 'giro', 'hombros', 'columna', 'cinturaCodo', 'dedos'];
-const GRUPOS_DE_POSE = { saludo: ['codo', 'antebrazo', 'mano'], angulos: ['1', '-1'], codos: ['1', '-1'], munecas: ['1', '-1'] };
-const finito = (campo, valor) => {
-  if (valor !== undefined && valor !== null && !Number.isFinite(valor)) throw new Error(`${campo} ${noValido(campo)}: ${mostrar(valor)}. Debe ser un número.`);
-};
-function validarNumerosDePose(pose) {
-  for (const k of NUMEROS_DE_POSE) finito(`pose.${k}`, pose[k]);
-  for (const [grupo, claves] of Object.entries(GRUPOS_DE_POSE)) for (const k of claves) finito(`pose.${grupo}.${k}`, pose[grupo]?.[k]);
-}
-
-/** Sexo, edad, medidas, postura, saludo y pose. */
+/** Sexo, edad y medidas; la postura, el saludo y la pose, en validar-pose.js. */
 function validarCuerpo(opc) {
   if (opc.sexo !== undefined) enLista('Sexo', opc.sexo, ['f', 'm']);
   if (opc.edad !== undefined) numero('Edad', opc.edad, EDAD_MIN, EDAD_MAX, ' años');
@@ -50,17 +38,7 @@ function validarCuerpo(opc) {
     if (typeof opc.corpulencia === 'number') numero('Corpulencia', opc.corpulencia, CORPULENCIA_MIN, CORPULENCIA_MAX);
     else enLista('Corpulencia', opc.corpulencia, Object.keys(CORPULENCIAS));
   }
-  if (typeof opc.postura === 'number') finito('Postura', opc.postura);
-  else if (opc.postura !== undefined) enLista('Postura', opc.postura, Object.keys(POSTURAS));
-  if (opc.saludo !== undefined && opc.saludo !== false && opc.saludo !== null) enLista('Saludo', opc.saludo, SALUDOS);
-  if (opc.pose !== undefined && opc.pose !== null && typeof opc.pose !== 'object') enLista('Pose', opc.pose, ['casual', 'firme', 'infantil', 'mayor', 'segun-edad']);
-  if (opc.pose && typeof opc.pose === 'object') {
-    if (opc.pose.brazoLibre !== undefined) enLista('pose.brazoLibre', opc.pose.brazoLibre, BRAZOS_LIBRES);
-    if (opc.pose.saludoEstilo !== undefined) enLista('pose.saludoEstilo', opc.pose.saludoEstilo, Object.keys(SALUDOS_ESTILO));
-    if (opc.pose.manos !== undefined) enLista('pose.manos', opc.pose.manos, MANOS);
-    if (opc.pose.carga !== undefined) enLista('pose.carga', opc.pose.carga, [-1, 0, 1]);
-    validarNumerosDePose(opc.pose);
-  }
+  validarPosturaYPose(opc);
 }
 
 /** Detalle, vista y contorno: lo que también se le puede pedir a `renderizar`. */
@@ -73,10 +51,31 @@ export function validarDibujo({ detalle, vista, contorno, fondo }) {
 
 export const validarAnio = (anio) => numero('Año', anio, -100000, 3000);
 
+const CLASES = ['baja', 'media', 'alta'];
+const FILTROS = ['region', 'regiones', 'prefijos', 'excluirPrefijos', 'anio', 'epoca', 'sexo', 'clase', 'edad'];
+
+/** Los filtros de `buscarAtuendos`. Uno con `null` o sin dar no filtra. */
+export function validarFiltro(filtro) {
+  validarNombres(filtro, FILTROS);
+  const dado = (k) => filtro[k] !== undefined && filtro[k] !== null;
+  const textos = (k) => { if (dado(k) && !(Array.isArray(filtro[k]) && filtro[k].every((x) => typeof x === 'string'))) throw new Error(`${k} debe ser una lista de textos, no ${mostrar(filtro[k])}.`); };
+  if (dado('sexo')) enLista('Sexo', filtro.sexo, ['f', 'm']);
+  if (dado('clase')) enLista('Clase', filtro.clase, CLASES);
+  if (dado('region')) enLista('Región', filtro.region, Object.keys(REGIONES));
+  ['regiones', 'prefijos', 'excluirPrefijos'].forEach(textos);
+  if (dado('regiones')) filtro.regiones.forEach((r) => enLista('Región', r, Object.keys(REGIONES)));
+  if (dado('anio')) validarAnio(filtro.anio);
+  if (dado('epoca')) {
+    if (!Array.isArray(filtro.epoca) || filtro.epoca.length !== 2) throw new Error(`epoca debe ser [desde, hasta], no ${mostrar(filtro.epoca)}.`);
+    filtro.epoca.forEach(validarAnio);
+  }
+  if (dado('edad')) numero('Edad', filtro.edad, 0, 130);
+}
+
 /** Lo que se pide del dibujo, la clase, el año y la región. */
 function validarEscena(opc) {
   validarDibujo(opc);
-  if (opc.clase !== undefined) enLista('Clase', opc.clase, ['baja', 'media', 'alta']);
+  if (opc.clase !== undefined) enLista('Clase', opc.clase, CLASES);
   if (opc.anio !== undefined) validarAnio(opc.anio);
   if (opc.region !== undefined) enLista('Región', opc.region, Object.keys(REGIONES));
 }
