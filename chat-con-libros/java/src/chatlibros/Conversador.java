@@ -62,8 +62,13 @@ public final class Conversador {
     }
 
     public String responder(String pregunta) {
+        return responder(pregunta, "");
+    }
+
+    /** @param anterior la pregunta de antes, o vacío: si esta la sigue («¿Y la hermana?»), se buscan juntas (ver Seguimiento) */
+    public String responder(String pregunta, String anterior) {
         String respuesta = intencion(pregunta);
-        return respuesta != null ? respuesta : citar(pregunta);
+        return respuesta != null ? respuesta : citar(pregunta, anterior);
     }
 
     /**
@@ -120,8 +125,11 @@ public final class Conversador {
         return i.mensaje("no-encuentro", "titulo", libro.titulo());
     }
 
-    private String citar(String pregunta) {
-        List<Cita> citas = pasajesPara(pregunta, MAX_CITAS);
+    private String citar(String pregunta, String anterior) {
+        List<Cita> citas = anterior.isEmpty() ? List.of() : new Seguimiento(this).pasajes(pregunta, anterior);
+        if (citas.isEmpty()) {
+            citas = pasajesPara(pregunta, MAX_CITAS);
+        }
         if (citas.isEmpty()) {
             return noEncuentro(pregunta);
         }

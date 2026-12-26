@@ -51,6 +51,12 @@ final class Intenciones
         return $idioma->terminos($tema) === [] ? $pregunta : $tema;
     }
 
+    /** Si empieza como quien sigue con lo anterior: «¿Y la hermana?», «And the letter?» (intencion.seguimiento.inicio). */
+    public static function sigueLaAnterior(Idioma $idioma, string $pregunta): bool
+    {
+        return self::sinComienzo($idioma, $pregunta, 'intencion.seguimiento.inicio') !== $pregunta;
+    }
+
     /**
      * «Resumen», «¿De qué trata esta novela?» o «Resumen de <título>»; pero no «resumen de la carta», que pide algo de dentro del
      * libro: tras la frase solo pueden quedar palabras que hablan del libro entero (intencion.resumen.libro) o de su título o autor.

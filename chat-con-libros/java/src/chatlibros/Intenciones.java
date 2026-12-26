@@ -62,6 +62,11 @@ final class Intenciones {
         return idioma.terminos(tema).isEmpty() ? sin : tema;
     }
 
+    /** Si empieza como quien sigue con lo anterior: «¿Y la hermana?» (ver Intenciones.php). */
+    static boolean sigueLaAnterior(Idioma idioma, String pregunta) {
+        return !sinComienzo(idioma, pregunta, "intencion.seguimiento.inicio").equals(pregunta);
+    }
+
     /** «Resumen» o «¿De qué trata esta novela?», pero no «resumen de la carta» (ver Intenciones.php). */
     private static boolean pideResumenDelLibro(Idioma idioma, String pregunta, String nombres) {
         String tema = sinComienzo(idioma, pregunta, "intencion.resumen.inicio");

@@ -10,6 +10,7 @@
 #   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
 #   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#                   seguimiento: con qué empieza una pregunta que sigue a la anterior («¿Y la hermana?»)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
 #   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
 codigo	fr
@@ -30,6 +31,7 @@ intencion.titulo.contiene	comment s appelle|titre du livre|nom du livre|quel est
 intencion.resumen.inicio	de quoi parle|de quoi s agit|resume|resumer|resume moi|donne moi un resume|fais moi un resume|un resume
 intencion.resumen.contiene	de quoi parle le livre|de quoi s agit il
 intencion.resumen.libro	livre|roman|histoire|conte|recit|oeuvre|texte|intrigue|plait|bref|court|rapide|complet|entier|general|exactement|merci
+intencion.seguimiento.inicio	et|alors|mais
 mensaje.vacia	Écris une question sur le livre.
 mensaje.saludo	Bonjour. Je suis l’assistant de « {titulo} », de {autor}. Pose-moi une question sur le livre : je réponds en citant ses passages.
 mensaje.ayuda	Je réponds en citant des passages du livre. Demande-moi un sujet, un personnage ou un objet (par exemple, « que se passe-t-il avec l’horloge ? »), ou demande « un résumé », « qui l’a écrit » ou « comment il s’appelle ». Si le livre n’en parle pas, je te le dis.
