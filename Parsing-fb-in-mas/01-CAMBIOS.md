@@ -75,3 +75,7 @@
 ## Decimotercera vuelta
 - 🔒 `src/Lote.php` (`claveUrl`): una exclusión por dirección de un video de YouTube no coincidía con el mismo video con `&t=5s` (desde qué segundo), `feature`, `pp` o `ab_channel`, ni con `youtu.be/…?t=30`; y una de Threads no coincidía con el enlace de compartir (`?xmt=…&slof=1`). Esos parámetros solo dicen desde dónde se llegó o dónde empieza el video, así que ahora se quitan de la clave. `list=` sigue contando (otra lista, otra página) y el id del video sigue distinguiendo mayúsculas en `repetida`.
 - ✅ 1 prueba nueva (553 comprobaciones).
+
+## Decimocuarta vuelta
+- 🛠️ `src/Wikidata.php` y `bin/wikidata.php`: un volcado cortado (el `.json.gz` de varios GB bajado a medias) terminaba «bien»: PHP lee hasta donde hay y `fgets` devuelve false sin error, así que salía con código 0 y el único rastro era «1 corruptas, saltadas». `recorrer()` devuelve ahora `completo` (llegó al `]` final, o se paró por `--max`) y el programa avisa y sale con 1 si no. Se verificó con la muestra comprimida y cortada a 300 bytes.
+- ✅ 1 prueba nueva con 4 comprobaciones (557 en total); la de volcado cortado falla con el código anterior.
