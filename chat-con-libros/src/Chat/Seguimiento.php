@@ -61,8 +61,8 @@ final class Seguimiento
             return [];
         }
         $pasajes = $this->conversador->pasajesPara(self::juntas($anterior, $pregunta), self::CANDIDATOS);
-        if ($this->cuantos($pregunta) > 0) {
-            $nuevos = $this->loNuevo($pregunta);
+        $nuevos = $this->loNuevo($pregunta);
+        if ($nuevos !== []) {
             $idioma = $this->conversador->libro()->perfil();
             $pasajes = array_filter($pasajes, static fn (array $p): bool => array_intersect($nuevos, $idioma->terminos($p['texto'])) !== []);
         }
@@ -75,10 +75,11 @@ final class Seguimiento
         return "$anterior $pregunta";
     }
 
-    /** @return list<string> los términos de la pregunta; en chino y japonés, si hay pares, sin los caracteres sueltos, que están en todas partes */
+    /** @return list<string> los términos de la pregunta, sin el «allora» o el «entonces» con que empieza; en chino y japonés, si hay pares, sin los caracteres sueltos, que están en todas partes */
     private function loNuevo(string $pregunta): array
     {
-        $terminos = $this->conversador->terminosParaBuscar($pregunta);
+        $idioma = $this->idiomaDe($pregunta);
+        $terminos = $this->conversador->terminosParaBuscar(Intenciones::sinSeguimiento($idioma, Intenciones::sinSaludo($idioma, $pregunta)));
         $pares = $this->conversador->libro()->perfil()->esCjk()
             ? array_values(array_filter($terminos, static fn (string $t): bool => mb_strlen($t) >= 2))
             : [];
