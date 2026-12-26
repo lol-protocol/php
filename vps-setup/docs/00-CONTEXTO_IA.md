@@ -31,7 +31,7 @@ Certbot, UFW, fail2ban, monitoreo y, opcionales, BIND, MariaDB, Tomcat 10, Whisp
   rotarla. Nunca pegar contraseñas ni llaves privadas en chat, commits ni `vps.env`.
 
 ## Reglas del monorepo (`CLAUDE.md` de la raíz)
-Responder en español; un PR por carpeta; PR en borrador; no fusionar sin orden de la persona; archivos
+Responder en español; un PR por carpeta; PR en borrador, que cada sesión fusiona cuando esté en verde (solo los suyos); archivos
 compartidos (README raíz, `CLAUDE.md`, `.gitignore`, `manifiesto.tsv`) en PR chico y aparte.
 
 ## Comandos (desde la raíz del repo)
