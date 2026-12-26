@@ -250,7 +250,7 @@ Forbindes med generøsitet og livsglæde: traditionen beskriver den som oprigtig
 
 ## De 72 engle
 
-Fra Shem ha-Mephorash, "navnet på 72 bogstaver", som kabbalaen udleder af 2. Mosebog 14,19-21. Hver engel hersker over et stykke af zodiaken på omkring 5 dage. Kun kulturel reference.
+Fra Shem ha-Mephorash, ”navnet på 72 bogstaver”, som kabbalaen udleder af 2. Mosebog 14,19-21. Hver engel hersker over et stykke af zodiaken på omkring 5 dage. Kun kulturel reference.
 
 | # | Navn | Kor | Datoer | Egenskaber |
 | --- | --- | --- | --- | --- |
@@ -426,7 +426,7 @@ En kalender med 13 måneder à 28 dage, ét træ for hver (23. december står fo
 | 12 | Tagrør | *Phragmites australis* | Ngetal | 28/10 – 24/11 | Sandhed, orden, vilje |
 | 13 | Hyld | *Sambucus nigra* | Ruis | 25/11 – 22/12 | Forvandling, fuldendelse, genfødsel |
 
-23. december ligger uden for de 13 måneder: det er «årets dag», uden træ.
+23. december ligger uden for de 13 måneder: det er ”årets dag”, uden træ.
 
 ## Trehoroskop
 
@@ -494,7 +494,7 @@ I vedisk astrologi har hver af de 27 månehuse (nakshatras) sit eget træ. Det a
 
 ## Numerologi: livsvejen
 
-Man lægger alle cifrene i fødselsdatoen sammen igen og igen, til der kun er ét tilbage; 11, 22 og 33 («mestertal») reduceres ikke yderligere. Den tilskrives Pythagoras, men nutidens numerologi stammer fra det 20. århundrede og har intet videnskabeligt grundlag. Kun kulturel reference.
+Man lægger alle cifrene i fødselsdatoen sammen igen og igen, til der kun er ét tilbage; 11, 22 og 33 (”mestertal”) reduceres ikke yderligere. Den tilskrives Pythagoras, men nutidens numerologi stammer fra det 20. århundrede og har intet videnskabeligt grundlag. Kun kulturel reference.
 
 | Tal | Træk |
 | --- | --- |

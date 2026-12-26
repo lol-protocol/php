@@ -256,7 +256,7 @@ Uit de Shem ha-Mephorash, de „naam van 72 letters” die de Kabbala afleidt ui
 | --- | --- | --- | --- | --- |
 | 1 | Vehuiah | Serafijnen | 21/03 – 25/03 | Wil, beginnen, energie |
 | 2 | Jeliel | Serafijnen | 26/03 – 30/03 | Liefde, trouw, vrede |
-| 3 | Sitael | Serafijnen | 31/03 – 04/04 | Bouwen, bescherming, adel |
+| 3 | Sitael | Serafijnen | 31/03 – 04/04 | Bouwen, bescherming, edelmoedigheid |
 | 4 | Elemiah | Serafijnen | 05/04 – 09/04 | Reizen, geheimen, bescherming |
 | 5 | Mahasiah | Serafijnen | 10/04 – 14/04 | Harmonie, vrede, leren |
 | 6 | Lelahel | Serafijnen | 15/04 – 19/04 | Liefde, genezing, talent |
@@ -418,7 +418,7 @@ Een kalender van 13 maanden van 28 dagen, één per boom (23 december staat apar
 | 4 | Els | *Alnus glutinosa* | Fearn | 18/03 – 14/04 | Moed, onderscheidingsvermogen, stabiliteit |
 | 5 | Wilg | *Salix alba* | Saille | 15/04 – 12/05 | Intuïtie, dromen, genezing |
 | 6 | Meidoorn | *Crataegus monogyna* | Uath | 13/05 – 09/06 | Vruchtbaarheid, geduld, bescherming |
-| 7 | Eik | *Quercus robur* | Duir | 10/06 – 07/07 | Kracht, uithoudingsvermogen, adel |
+| 7 | Eik | *Quercus robur* | Duir | 10/06 – 07/07 | Kracht, uithoudingsvermogen, edelmoedigheid |
 | 8 | Hulst | *Ilex aquifolium* | Tinne | 08/07 – 04/08 | Evenwicht, moed, gerechtigheid |
 | 9 | Hazelaar | *Corylus avellana* | Coll | 05/08 – 01/09 | Wijsheid, inspiratie, studie |
 | 10 | Wijnstok | *Vitis vinifera* | Muin | 02/09 – 29/09 | Vreugde, overvloed, inspiratie |
@@ -435,7 +435,7 @@ Een populaire horoscoop van 21 bomen, gepresenteerd als druïdisch of Gallisch m
 | Boom | Wetenschappelijke naam | Periode | Eigenschappen |
 | --- | --- | --- | --- |
 | Zilverspar | *Abies alba* | 02/01 – 11/01 · 05/07 – 14/07 | Mysterie, loyaliteit, elegantie |
-| Iep | *Ulmus minor* | 12/01 – 24/01 · 15/07 – 25/07 | Adel, stabiliteit, leiderschap |
+| Iep | *Ulmus minor* | 12/01 – 24/01 · 15/07 – 25/07 | Edelmoedigheid, stabiliteit, leiderschap |
 | Cipres | *Cupressus sempervirens* | 25/01 – 03/02 · 26/07 – 04/08 | Trouw, aanpassingsvermogen, uithoudingsvermogen |
 | Populier | *Populus nigra* | 04/02 – 08/02 · 01/05 – 14/05 · 05/08 – 13/08 | Gevoeligheid, aanpassingsvermogen, onzekerheid |
 | Ceder | *Cedrus libani* | 09/02 – 18/02 · 14/08 – 23/08 | Vertrouwen, optimisme, durf |
@@ -471,7 +471,7 @@ In de Vedische astrologie heeft elk van de 27 maanhuizen (nakshatra's) een eigen
 | 7 | Punarvasu | Bambú | *Bambusa bambos* | Wedergeboorte, optimisme, thuis |
 | 8 | Pushya | Peepal | *Ficus religiosa* | Voeding, bescherming, toewijding |
 | 9 | Ashlesha | Nagkesar \* | *Mesua ferrea* | Intuïtie, mysterie, sluwheid |
-| 10 | Magha | Baniano | *Ficus benghalensis* | Afstamming, gezag, adel |
+| 10 | Magha | Baniano | *Ficus benghalensis* | Afstamming, gezag, edelmoedigheid |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Genot, creativiteit, rust |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Vriendschap, vrijgevigheid, steun |
 | 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Vaardigheid, vernuft, genezing |

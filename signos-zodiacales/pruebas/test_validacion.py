@@ -39,7 +39,7 @@ class PruebasDeLosHuecosDeLaValidacion(unittest.TestCase):
         self.assertDetecta("se dicen igual en nl", generar.validar_numerologia(num, zodiaco.cargar_arboles(), zodiaco.cargar_espiritus()))
 
     def test_el_anio_nuevo_solo_admite_la_forma_con_guiones(self):
-        fechas = json.loads(zodiaco.ANIO_NUEVO.read_text(encoding="utf-8"))["fechas"]
+        fechas = cargar_anio_nuevo()["fechas"]
         for mala in ("20260217", "2026-W08-2", None):  # date.fromisoformat() admite las dos primeras
             self.assertDetecta("anio-nuevo-lunar/2026: la fecha no es AAAA-MM-DD", generar.validar_anio_nuevo({**fechas, "2026": mala}))
 
@@ -48,7 +48,7 @@ class PruebasDeLosGlosariosCompartidos(unittest.TestCase):
     """Los tres archivos comparten glosarios: una clave solo sobra si no la usa ninguno."""
 
     def setUp(self):
-        self.archivos = [cargar_datos(), json.loads(zodiaco.ANIO_NUEVO.read_text(encoding="utf-8")),
+        self.archivos = [cargar_datos(), cargar_anio_nuevo(),
                          *map(copy.deepcopy, (zodiaco.cargar_espiritus(), zodiaco.cargar_arboles(), zodiaco.cargar_numerologia()))]
         self.esp, self.arb, self.num = self.archivos[2:]
 
@@ -92,7 +92,7 @@ class PruebasDeDatosMalFormados(unittest.TestCase):
 
     def test_ningun_dato_mal_formado_tumba_la_validacion(self):
         azar = random.Random(1)
-        buenos = [cargar_datos(), json.loads(zodiaco.ANIO_NUEVO.read_text(encoding="utf-8")), zodiaco.cargar_espiritus(),
+        buenos = [cargar_datos(), cargar_anio_nuevo(), zodiaco.cargar_espiritus(),
                   zodiaco.cargar_arboles(), zodiaco.cargar_numerologia(), generar.CHANGELOG.read_text(encoding="utf-8")]
         self.assertEqual(generar.errores_de_los_datos(*buenos), [])
         for n in range(150):

@@ -250,7 +250,7 @@ Gắn với sự hào phóng và niềm vui sống: truyền thống mô tả lo
 
 ## 72 thiên thần
 
-Lấy từ Shem ha-Mephorash, "danh 72 chữ" mà Kabbalah suy ra từ sách Xuất Hành 14:19-21. Mỗi thiên thần cai quản một chặng khoảng 5 ngày của hoàng đạo. Chỉ để tham khảo văn hóa.
+Lấy từ Shem ha-Mephorash, “danh 72 chữ” mà Kabbalah suy ra từ sách Xuất Hành 14:19-21. Mỗi thiên thần cai quản một chặng khoảng 5 ngày của hoàng đạo. Chỉ để tham khảo văn hóa.
 
 | # | Tên | Phẩm | Ngày | Phẩm chất |
 | --- | --- | --- | --- | --- |
@@ -426,7 +426,7 @@ Lịch gồm 13 tháng, mỗi tháng 28 ngày và ứng với một loài cây (
 | 12 | Cây sậy | *Phragmites australis* | Ngetal | 28/10 – 24/11 | Sự thật, trật tự, ý chí |
 | 13 | Cây cơm cháy | *Sambucus nigra* | Ruis | 25/11 – 22/12 | Sự biến đổi, sự viên mãn, sự tái sinh |
 
-Ngày 23/12 nằm ngoài 13 tháng: đó là «ngày của năm», không có cây.
+Ngày 23/12 nằm ngoài 13 tháng: đó là “ngày của năm”, không có cây.
 
 ## Tử vi cây cối
 
@@ -494,7 +494,7 @@ Trong chiêm tinh Vệ Đà, mỗi một trong 27 cung trăng (nakshatra) có m�
 
 ## Thần số học: con số chủ đạo
 
-Cộng tất cả các chữ số của ngày sinh, lặp đi lặp lại cho đến khi còn một chữ số; 11, 22 và 33 («số bậc thầy») không rút gọn thêm. Người ta gán nó cho Pythagoras, nhưng thần số học ngày nay có từ thế kỷ 20 và không có cơ sở khoa học. Chỉ để tham khảo văn hóa.
+Cộng tất cả các chữ số của ngày sinh, lặp đi lặp lại cho đến khi còn một chữ số; 11, 22 và 33 (“số bậc thầy”) không rút gọn thêm. Người ta gán nó cho Pythagoras, nhưng thần số học ngày nay có từ thế kỷ 20 và không có cơ sở khoa học. Chỉ để tham khảo văn hóa.
 
 | Số | Đặc điểm |
 | --- | --- |

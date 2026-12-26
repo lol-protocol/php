@@ -250,7 +250,7 @@ Dikaitkan dengan kemurahan hati dan kenikmatan hidup: tradisi menggambarkannya t
 
 ## 72 malaikat
 
-Dari Shem ha-Mephorash, "nama 72 huruf" yang diturunkan Kabbalah dari Keluaran 14:19-21. Setiap malaikat menguasai rentang sekitar 5 hari dalam zodiak. Hanya sebagai rujukan budaya.
+Dari Shem ha-Mephorash, “nama 72 huruf” yang diturunkan Kabbalah dari Keluaran 14:19-21. Setiap malaikat menguasai rentang sekitar 5 hari dalam zodiak. Hanya sebagai rujukan budaya.
 
 | # | Nama | Tingkatan | Tanggal | Sifat |
 | --- | --- | --- | --- | --- |
@@ -382,7 +382,7 @@ Dari Goetia (abad ke-17), sebuah grimoar yang bukan bagian dari Alkitab. Setiap 
 | 47 | Vual | Adipati | 37 | 12/11 – 16/11 | Cinta, persahabatan, masa lalu dan masa depan |
 | 48 | Haagenti | Presiden | 33 | 17/11 – 21/11 | Transformasi, kebijaksanaan, alkimia |
 | 49 | Crocell | Adipati | 48 | 22/11 – 26/11 | Matematika, seni, air |
-| 50 | Furcas | Kesatria | 20 | 27/11 – 01/12 | Filsafat, astrologi, ilmu tangan |
+| 50 | Furcas | Kesatria | 20 | 27/11 – 01/12 | Filsafat, astrologi, pembacaan garis tangan |
 | 51 | Balam | Raja | 40 | 02/12 – 06/12 | Masa lalu dan masa depan, kegaiban, kecerdikan |
 | 52 | Alloces | Adipati | 36 | 07/12 – 11/12 | Astronomi, seni liberal |
 | 53 | Caim | Presiden | 30 | 12/12 – 16/12 | Bahasa hewan, masa lalu dan masa depan |
@@ -413,7 +413,7 @@ Kalender 13 bulan yang masing-masing 28 hari, satu pohon per bulan (23 Desember 
 | # | Pohon | Nama ilmiah | Ogham | Tanggal | Ciri |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Birk | *Betula pendula* | Beth | 24/12 – 20/01 | Permulaan, kemurnian, kelahiran kembali |
-| 2 | Ara | *Sorbus aucuparia* | Luis | 21/01 – 17/02 | Perlindungan, intuisi, persepsi |
+| 2 | Rowan | *Sorbus aucuparia* | Luis | 21/01 – 17/02 | Perlindungan, intuisi, persepsi |
 | 3 | Ash | *Fraxinus excelsior* | Nion | 18/02 – 17/03 | Persatuan, komunikasi, penciptaan |
 | 4 | Alder | *Alnus glutinosa* | Fearn | 18/03 – 14/04 | Keberanian, kearifan menilai, stabilitas |
 | 5 | Dedalu | *Salix alba* | Saille | 15/04 – 12/05 | Intuisi, mimpi, penyembuhan |
@@ -426,7 +426,7 @@ Kalender 13 bulan yang masing-masing 28 hari, satu pohon per bulan (23 Desember 
 | 12 | Reed | *Phragmites australis* | Ngetal | 28/10 – 24/11 | Kebenaran, ketertiban, kehendak |
 | 13 | Elder | *Sambucus nigra* | Ruis | 25/11 – 22/12 | Transformasi, puncak, kelahiran kembali |
 
-Tanggal 23 Desember berada di luar 13 bulan: itu «hari tahunan», tanpa pohon.
+Tanggal 23 Desember berada di luar 13 bulan: itu “hari tahunan”, tanpa pohon.
 
 ## Horoskop pohon
 
@@ -444,7 +444,7 @@ Horoskop populer berisi 21 pohon yang disebut berasal dari druid atau Galia, pad
 | Linden | *Tilia cordata* | 11/03 – 20/03 · 13/09 – 22/09 | Ketenangan, persahabatan, keselarasan |
 | Pohon ek | *Quercus robur* | 21/03 – 21/03 | Kekuatan, keberanian, kemandirian |
 | Hazel | *Corylus avellana* | 22/03 – 31/03 · 24/09 – 03/10 | Rasa ingin tahu, kecerdikan, orisinalitas |
-| Ara | *Sorbus aucuparia* | 01/04 – 10/04 · 04/10 – 13/10 | Kepekaan, pesona, keselarasan |
+| Rowan | *Sorbus aucuparia* | 01/04 – 10/04 · 04/10 – 13/10 | Kepekaan, pesona, keselarasan |
 | Maple | *Acer campestre* | 11/04 – 20/04 · 14/10 – 23/10 | Kemandirian, imajinasi, orisinalitas |
 | Kenari | *Juglans regia* | 21/04 – 30/04 · 24/10 – 11/11 | Kekuatan, gairah, ambisi |
 | Kastanye | *Castanea sativa* | 15/05 – 24/05 · 12/11 – 21/11 | Keadilan, kejujuran, kedermawanan |
@@ -494,7 +494,7 @@ Dalam astrologi Weda, masing-masing dari 27 rumah bulan (nakshatra) punya pohonn
 
 ## Numerologi: jalur kehidupan
 
-Semua angka pada tanggal lahir dijumlahkan berulang kali sampai tersisa satu angka; 11, 22, dan 33 («angka master») tidak direduksi lagi. Ini dikaitkan dengan Pythagoras, tetapi numerologi masa kini berasal dari abad ke-20 dan tidak punya dasar ilmiah. Hanya sebagai rujukan budaya.
+Semua angka pada tanggal lahir dijumlahkan berulang kali sampai tersisa satu angka; 11, 22, dan 33 (“angka master”) tidak direduksi lagi. Ini dikaitkan dengan Pythagoras, tetapi numerologi masa kini berasal dari abad ke-20 dan tidak punya dasar ilmiah. Hanya sebagai rujukan budaya.
 
 | Angka | Ciri |
 | --- | --- |

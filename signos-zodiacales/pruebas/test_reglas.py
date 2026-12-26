@@ -61,6 +61,7 @@ CASOS = {
         ((*ASHWINI, "numero"), 2, "numerados del 1 al 27"),
         ((*ASHWINI, "varible"), True, "arboles/nakshatras/1: faltan o sobran los campos ['varible']"),
         (("arboles", "olivo", "nota"), "x", "arboles/arboles/olivo: faltan o sobran los campos ['nota']"),
+        (("arboles", "aliso", "nombres", "ur"), "ایلڈر", "arboles/arboles: 'aliso' y 'sauco' se dicen igual en ur"),
     ],
     "numerologia": [
         (("numeros", 0, "nota"), "x", "numerologia/numeros/1: faltan o sobran los campos ['nota']"),
@@ -101,7 +102,7 @@ class PruebasDeLasReglas(unittest.TestCase):
             "espiritus": (esp, generar.validar_espiritus),
             "arboles": (arb, lambda a: generar.validar_arboles(a, esp)),
             "numerologia": (zodiaco.cargar_numerologia(), lambda n: generar.validar_numerologia(n, arb, esp)),
-            "anio_nuevo": (json.loads(zodiaco.ANIO_NUEVO.read_text(encoding="utf-8"))["fechas"], generar.validar_anio_nuevo),
+            "anio_nuevo": (cargar_anio_nuevo()["fechas"], generar.validar_anio_nuevo),
         }
         for archivo, casos in CASOS.items():
             buenos, validar = validadores[archivo]
@@ -110,7 +111,6 @@ class PruebasDeLasReglas(unittest.TestCase):
                 with self.subTest(archivo=archivo, ruta=ruta):
                     errores = validar(romper(buenos, ruta, valor))
                     self.assertTrue(any(aviso in e for e in errores), f"{aviso!r} no está en {errores}")
-
 
     def test_los_valores_justo_en_el_limite_valen(self):
         for ruta, valor in (((*CIELO, "estrellas", 0), [0, 0]), ((*CIELO, "estrellas", 0), [200, 200])):
