@@ -30,3 +30,24 @@ test('las claves de una persona generada están todas en la interfaz Persona', (
   const claves = new Set([...interfaz.matchAll(/^\s+(\w+)\??:/gm)].map((m) => m[1]));
   for (const k of Object.keys(paquete.generarPersona({ semilla: 3, etnia: 'maya' }))) assert.ok(claves.has(k), `Persona no declara «${k}»`);
 });
+
+/** Los campos de una interfaz, con su tipo tal como está escrito. */
+const campos = (nombre) => {
+  const cuerpo = tipos.match(new RegExp(`export interface ${nombre} \\{([\\s\\S]*?)\\}(?=\\n|$)`))[1];
+  return new Map([...cuerpo.matchAll(/(?:^|[;{\n])\s*(?:\/\*\*.*?\*\/\s*)?(\w+)\??:\s*([^;\n]+)/g)].map((m) => [m[1], m[2]]));
+};
+
+test('los tintes y las prendas vestidas coinciden con lo declarado', () => {
+  const vestidas = Array.from({ length: 40 }, (_, i) => paquete.generarPersona({ semilla: i }).prendas).flat();
+  for (const [nombre, objetos] of [['Tinte', paquete.TINTES], ['PrendaVestida', vestidas]]) {
+    const declarado = campos(nombre);
+    for (const o of objetos) {
+      for (const [k, v] of Object.entries(o)) {
+        assert.ok(declarado.has(k), `${nombre} no declara «${k}»`);
+        if (typeof v === 'number') assert.match(declarado.get(k), /number/, `${nombre}.${k} es un número`);
+      }
+    }
+  }
+  const { coloresPrendas } = paquete.generarPersona({ semilla: 3 });
+  for (const k of Object.keys(coloresPrendas[0])) assert.match(tipos, new RegExp(`coloresPrendas\\?: Array<\\{[^\\n]*\\b${k}:`), `coloresPrendas no declara «${k}»`);
+});

@@ -155,3 +155,16 @@ $pruebas['segundo-etiquetador: con el etiquetador de verdad, una etiqueta a mano
     pasa($r, 'dudoso. 85.7 % de acuerdo con etiquetador-pos');
     verdadero(str_contains($r[1], 'frase (VERB / NOUN)'), $r[1]);
 };
+
+$pruebas['revisar-auto: un segundo-etiquetador.json con etiquetas mal formadas se rechaza con su ruta, sin avisos de PHP'] = function (): void {
+    foreach ([['spa-c1' => 'x'], ['spa-c1' => [['uno']]], ['spa-c1' => [[1, 'NOUN']]], ['spa-c1' => ['a' => ['x', 'NOUN']]]] as $etiquetas) {
+        $dir = proyecto();
+        $ruta = $dir . '/datos/dinamicos/segundo-etiquetador.json';
+        $segundo = leerJson($ruta);
+        $segundo['etiquetas'] = $etiquetas;
+        escribirJson($ruta, $segundo);
+        foreach (['--comprobar', '--escribir'] as $modo) {
+            rechaza(correr($dir . '/bin/revisar-auto.php', [$modo]), 'segundo-etiquetador.json:');
+        }
+    }
+};
