@@ -99,3 +99,8 @@ Todo es de la carpeta `interruptores/`.
 - ✅ C2 · `.github/workflows/pruebas-interruptores.yml` · `setup-php` pide `json` y `mbstring` de forma explícita, en vez de depender de los valores por omisión.
 - ✅ C1 · `00-CONTEXTO_IA.md` · ya mencionaba `mbstring`: sin cambios.
 - ➖ D1 y D3 sin hacer: faltan datos del despliegue (servidor web, ruta de destino, usuario).
+
+## ✂️ `Archivos` baja de 100 líneas
+- ✅ `src/Archivos.php` (126 → 89 líneas) · `leerJson()`, `leerJsonExigido()` y `aJson()` pasan al trait `src/ArchivosJson.php` (53 líneas), que `Archivos` usa: la API no cambia (`Archivos::leerJson(...)` sigue igual) y los consumidores siguen cargando solo `Interruptores.php`, que trae `Archivos.php` y este trae el trait. Es el único archivo de `src/` que pasaba de unas 100 líneas por mucho (los demás miden entre 88 y 104).
+- 🧪 Mismas pruebas antes y después: 193 de `pruebas/ejecutar.php`, 52 del panel, `bin/generar.php --comprobar` y PHPStan nivel 8. También pasan las de `marketing/` y `citas-pos/`, que cargan este código.
+- 🔍 Búsqueda de errores y de bloques repetidos de 4 líneas en todo el proyecto: nada que arreglar.
