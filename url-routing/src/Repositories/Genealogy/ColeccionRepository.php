@@ -39,6 +39,19 @@ final class ColeccionRepository extends Repository
     }
 
     /**
+     * Sets the name and the description ('' is stored as none). $porRevisar, when the description is new, moves
+     * `actualizado_en`, which hides it from visitors until the owner publishes it (see Privacidad\Textos). A new name
+     * alone must not: it would hide a description that was already read.
+     */
+    public function fijarTextos(int $id, string $nombre, string $descripcion, bool $porRevisar): void
+    {
+        $this->db->execute(
+            'UPDATE colecciones SET nombre = ?, descripcion = ?' . ($porRevisar ? ', actualizado_en = CURRENT_TIMESTAMP' : '') . ' WHERE id = ?',
+            [$nombre, $descripcion === '' ? null : $descripcion, $id]
+        );
+    }
+
+    /**
      * Private trees (publica = false) are left out unless $incluirPrivadas:
      * a search must not even reveal that they exist.
      *

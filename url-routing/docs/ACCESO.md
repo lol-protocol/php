@@ -47,6 +47,7 @@ Para que un antepasado sin fechas se vea, basta anotar un nacimiento, un matrimo
 
 - El propietario los lee y decide en **`/0/5/`** («Textos por revisar»): publicar, no publicar o dejarlo para después. Puede publicar de una vez los que dejó sin marcar en la página, y volver atrás una decisión.
 - **Un texto que cambia vuelve a esperar.** Se compara la revisión con `actualizado_en`, así que quien cambia una fila a mano o en una importación tiene que poner esa fecha (migración 010). Si no la pone, el texto nuevo se ve sin que nadie lo haya leído.
+- **El nombre y la descripción de una colección** se cambian en su página de edición (`/{id}/2/`), y los dos pasan por el filtro de difamación. Una descripción nueva vuelve a esperar. El nombre se ve enseguida, sin pasar por la cola: si el filtro lo marca, no se guarda hasta que el propietario confirma que lo leyó.
 - **Al aplicar la migración, todo lo que ya había queda sin revisar**, y por tanto oculto.
 - **No cubre** el nombre de una colección, de una organización ni de un lugar, el tipo de un registro, ni el rol de un participante o de un miembro: son textos libres que se siguen mostrando.
 
