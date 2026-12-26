@@ -62,3 +62,6 @@ try {
     Cli::fallar($e->getMessage(), 1);
 }
 fwrite(STDERR, "{$r['lineas']} líneas, {$r['leidas']} con fecha de muerte, {$r['decodificadas']} decodificadas" . ($r['corruptas'] > 0 ? " ({$r['corruptas']} corruptas, saltadas)" : '') . ", {$r['aceptadas']} personas, " . ($r['aceptadas'] - $excluidos) . " escritas ($excluidos excluidas)\n");
+if (!$r['completo']) {
+    Cli::fallar('El volcado termina sin su «]» final: el archivo está cortado (¿una descarga a medias?) y lo escrito es solo una parte. Vuelve a bajarlo.', 1);
+}
