@@ -30,10 +30,16 @@ return [
             ['alemán política', 'Mitglied der Gewerkschaft, Sinti', ['política o sindical', 'origen étnico']],
             ['francés vida sexual', 'Je suis lesbienne', ['vida sexual']],
             ['italiano salud', 'Ho una malattia cronica', ['salud']],
+            ['español: cristiana', 'Soy cristiana y madre', ['religión']],
+            ['portugués: cristão', 'Sou cristão', ['religión']],
+            ['francés: chrétien', 'Je suis chrétienne', ['religión']],
+            ['alemán: christlich', 'Eine christliche Familie', ['religión']],
+            ['hinduismo y sijismo', 'Hindu, sikh', ['religión']],
             ['portugués origen', 'Sou de origem cigana e quilombola', ['origen étnico']],
         ] as [$idioma, $frase, $esperadas]) {
             igual("sensibles ($idioma): $frase", $esperadas, Sensibles::buscar($frase));
         }
+        igual('sensibles: el nombre «Cristian» no marca nada (solo «cristiano/a»)', [], Sensibles::buscar('Cristian Pérez, archivero, y su hermana Cristina'));
         foreach (['Historia de Roma y de la Iglesia', 'Histoire de Rome et de son église', 'Genealogista e arquivista', 'Archivar und Familienforscher', 'Storia della famiglia e dei registri'] as $limpia) {
             igual("sensibles: «{$limpia}» no marca nada", [], Sensibles::buscar($limpia));
         }
