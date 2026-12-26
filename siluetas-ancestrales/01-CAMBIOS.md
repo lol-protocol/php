@@ -91,3 +91,7 @@
 - 🐛 Un carácter de control o medio emoji en un título o en un nombre del linaje daba un SVG que no abre (XML no válido); los rótulos acortados ya no parten un emoji.
 - 🐛 `linaje: { nombre: '' }` dejaba la figura sin rótulo.
 - ♻️ Los tocados se reparten en `tocados-sombreros.js`, `tocados-gorros.js`, `tocados-telas.js` y `tocados-adornos.js`; `tocados.js` los junta. Cada dibujo sale idéntico; en las listas ahora aparecen agrupados por tipo.
+
+## 🔧 Sexta revisión (2026-12-26)
+
+- 🐛 `src/index.d.ts` decía que `Tinte.costo` es un texto (es un número, de 1 a 5) y no declaraba `colorInfo` en las prendas vestidas ni `prenda` en `coloresPrendas`. Una prueba compara ahora esos tipos con los objetos reales.

@@ -2,7 +2,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Ignora /node_modules/	1	1	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto para otra IA: web-animations/	68	61	Markdown			no	no		n/a	📄
 00-LEEME.md	🎬 Web animations: guía corta	56	38	Markdown			no	no	🎬💻🚀🌐📦⚠️🧪📚	n/a	📄🔣
-01-CAMBIOS.md	Cambios de las últimas revisiones: despliegue, animaciones, contraste, nombres, DRY y pruebas	217	165	Markdown			no	no	📝♻️🐛🧪🧩🗄🎨🏷	n/a	📄🔣
+01-CAMBIOS.md	Cambios de las últimas revisiones: despliegue, animaciones, contraste, nombres, DRY y pruebas	221	167	Markdown			no	no	🐛📝♻️🧪🧩🗄🎨🏷	n/a	📄🔣
 02-PENDIENTES.md	Pendientes de web-animations/	12	9	Markdown			no	no	🔴🟡🟢	n/a	📄🔣
 README.md	Animaciones Web	222	197	Markdown			no	no	📋	n/a	📄🔣
 bin/armar-comun.js	Lo que comparten build-common.js y build-common-css.js: unir los módulos y --comprobar	27	20	JavaScript	Node >=22	65	sí	no		no	💬📏
@@ -102,7 +102,7 @@ src/animations/animacion-q.html	Página de la animación Q) Aurora Boreal: Luces
 src/animations/animacion-q.js	AnimationToggle sobre la aurora	1	1	JavaScript	Node >=22	65	no	no		no	📏
 src/animations/animacion-r.css	Estilos y @keyframes de «Efecto Matriz (Código Cayendo)»	34	27	CSS		90	no	no		sí	🧪📏
 src/animations/animacion-r.html	Página de la animación R) Efecto Matriz (Código Cayendo): Caracteres digitales caen como en la película Matrix	25	22	HTML		90	no	no		sí	🧪📏
-src/animations/animacion-r.js	Crea las columnas de caracteres que caen (CSS) y su AnimationToggle	22	16	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+src/animations/animacion-r.js	Crea las columnas de caracteres que caen (CSS) y su AnimationToggle	31	22	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/animations/animacion-s.css	Estilos y @keyframes de «Dominó Cayendo en Secuencia»	31	25	CSS		65	sí	no		no	💬📏
 src/animations/animacion-s.html	Página de la animación S) Dominó Cayendo en Secuencia: Fichas de dominó caen en cascada ordenadamente	25	22	HTML		65	no	no		no	📏
 src/animations/animacion-s.js	buildDominoes() reconstruye 10 fichas con delay en cascada; SequenceToggle la repite cada 3s	13	10	JavaScript	Node >=22	65	no	no		no	📏
@@ -169,7 +169,7 @@ tests/gallery-modal.mjs	Test automático: el modal de detalles de la galería ci
 tests/index.html	Página con los botones para correr las tres suites manuales y exportar su informe	86	77	HTML		75	no	no	🧪️🎯🚀📄📋🗑✨❌	es prueba	🧪🔣
 tests/manual-suites.css	Estilos de la página de las suites manuales y de sus informes exportados	249	207	CSS		80	sí	no		es prueba	💬🧪📏
 tests/manual-suites.mjs	Test automático: las suites manuales terminan y no dan fallos	47	39	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-tests/matrix-rain.mjs	La lluvia de código (animación R) tiene que llover: columnas de caracteres por todo el ancho, moviéndose y sin pisarse.	29	22	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
+tests/matrix-rain.mjs	La lluvia de código (animación R) tiene que llover: columnas de caracteres por todo el ancho, moviéndose y sin pisarse.	32	24	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
 tests/particles-in-bounds.mjs	Test automático: las partículas de G no se hunden en el piso ni salen por una pared, tampoco al redimensionar la ventana	94	67	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 tests/performance-tests.js	Suite manual: FPS, carga, respuesta al botón y memoria en el equipo donde se abre	85	70	JavaScript	Node >=22	90	sí	no	🚀	es prueba	💬🧪🔣
 tests/physics-object.mjs	Test automático: PhysicsObject (ceros, modos clamp y reflect, bordes de la ventana)	73	49	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
