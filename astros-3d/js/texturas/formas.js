@@ -5,8 +5,8 @@
 (function (raiz) {
   'use strict';
 
-  const RUIDO = typeof module !== 'undefined' && module.exports
-    ? require('./ruido.js') : raiz.AstrosTexturasRuido;
+  const esNode = typeof module !== 'undefined' && module.exports;
+  const RUIDO = esNode ? require('./ruido.js') : raiz.AstrosTexturasRuido;
   const { crearRng, semillaDe, transicion, muestraEsfera } = RUIDO;
 
   // Estampa un cráter o una marca circular en un mapa, con wrap horizontal (la textura da la vuelta).
@@ -120,7 +120,7 @@
     coberturaDeNubes: coberturaDeNubes
   };
 
-  if (typeof module !== 'undefined' && module.exports) {
+  if (esNode) {
     module.exports = API;
   } else {
     raiz.AstrosTexturasFormas = API;

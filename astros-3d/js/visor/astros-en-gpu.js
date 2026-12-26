@@ -11,6 +11,8 @@
 
   const ANCHO_TEXTURA = 1024;
   const ALTO_TEXTURA = 512;
+  const ANCHO_ANILLO = 512;            // la textura de un anillo es una franja de 1 píxel de alto
+  const BRILLO_ANILLO = 0.95;          // si el astro no trae textura.anillos.brillo
   const RADIO_HALO = 1.06;
   const RADIO_CORONA = 1.32;
   // Máximo de astros con sus texturas en la GPU a la vez. Cada uno ocupa de 5 a 8 MB; sin tope, recorrer los
@@ -63,8 +65,8 @@
       if (tx.anillos) {
         const anillo = tx.anillos;
         entrada.geoAnillo = gpu.subirMalla(V.geometria.datosDeAnillo(anillo.interior, anillo.exterior));
-        entrada.texAnillo = gpu.subirTextura(T.generarAnillo(anillo, 512, anillo.opacidad == null ? 1 : anillo.opacidad), 512, 1, false);
-        entrada.brilloAnillo = a.id === 'urano' ? 0.7 : 0.95;
+        entrada.texAnillo = gpu.subirTextura(T.generarAnillo(anillo, ANCHO_ANILLO, anillo.opacidad == null ? 1 : anillo.opacidad), ANCHO_ANILLO, 1, false);
+        entrada.brilloAnillo = anillo.brillo == null ? BRILLO_ANILLO : anillo.brillo;
       }
       cache.poner(a.id, entrada);
       return entrada;
