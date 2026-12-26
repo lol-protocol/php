@@ -13,6 +13,7 @@ import java.util.regex.Pattern;
 public final class Lineas {
     private static final Pattern ESPACIOS_DE_LOS_LADOS = Pattern.compile("^[\\p{Z}\\p{Cc}]+|[\\p{Z}\\p{Cc}]+\\z");
 
+    private static final Pattern INVISIBLES = Pattern.compile("[\\x{00AD}\\x{200B}\\x{FEFF}]|\\x{2060}(?!#)");
     private static final Pattern PAUSA_FINAL = Pattern.compile("[;:,；：，、\\p{Z}\\p{Cc}]+\\z");
 
     /** Ideogramas, kana y signos de ancho completo: entre ellos no va espacio. */
@@ -41,6 +42,11 @@ public final class Lineas {
     /** El texto sin los espacios de los lados, también los de Unicode, como «　» en chino y japonés (ver Lineas.php). */
     public static String recortar(String texto) {
         return ESPACIOS_DE_LOS_LADOS.matcher(texto).replaceAll("");
+    }
+
+    /** El texto sin los signos que no se ven y parten las palabras al buscarlas, como el guion opcional (ver Lineas.php). */
+    static String sinInvisibles(String texto) {
+        return INVISIBLES.matcher(texto).replaceAll("");
     }
 
     /** El texto sin la coma, el punto y coma o los dos puntos en que quedó al cortarlo. */

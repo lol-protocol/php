@@ -282,3 +282,11 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 - 🧩 `PedidoDePregunta` y `PedidoRechazado` (fuera de `Api`), `src/Consola/ArgumentosDeChat.php` (fuera de `bin/chat.php`), y en piezas con nombre `ParrafosDePdf::armar` y `AnalizadorDeArchivo::analiza`.
 - 🧩 `Intenciones::esCorta` y `esPregunta`, `Lineas::sinPausaFinal` y `tieneTema` (PHP y Java) · reglas que estaban escritas dos o tres veces. `Intenciones::coincide` pierde un parámetro que siempre valía `false` y se llama `contiene`.
 - ✅ `pruebas/secciones/32-comillas-de-cierre-y-turnos.php`, `PruebasTerminal.java`, `PruebasIdiomas.java` y cinco textos más en `frases-oraciones.txt`.
+
+## Signos invisibles y títulos de Word
+- 🐞 `src/Texto/Lineas.php`, `src/Libros/TextoPlano.php`, `src/Libros/TextoDeXhtml.php` (y Java) · un guion opcional o un espacio de ancho cero dentro de una palabra la partían («ca-mi-no»), y no se encontraba; una marca de inicio en medio de un archivo escondía el capítulo que la seguía.
+- 🐞 `src/Libros/DocumentoATexto.php` · en un Word cuyo título era «Capítulo 1: …» (Word propone la primera línea) se perdía ese capítulo; «Capítulo 2» con el estilo del título se tomaba por título; y un capítulo entero con estilo de encabezado quedaba como título.
+- 🐞 `src/Estilo/RayasDeDialogo.php` · «Es un «no»» perdía la última comilla, y «—dijo Ana. —Y tú» dejaba una raya suelta.
+- 🐞 `despliegue/desplegar-vps.sh` · con dos barras al final de `VPS_RUTA`, el respaldo caía dentro de la propia carpeta.
+- ✅ `datos/estaticos/plegado.tsv` · letras unidas («ﬁn» → «fin») y de ancho completo («ＡＢ１» → «ab1»).
+- ✅ `Sinonimos` y `Cjk` (PHP y Java) · los grupos se separan también con «，» y «、»; los ideogramas de las extensiones G en adelante cuentan como chinos.

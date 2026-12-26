@@ -46,7 +46,7 @@ final class Sinonimos
     {
         foreach (Lineas::utiles($texto) as $linea) {
             $grupo = [];
-            foreach (explode(',', $linea) as $palabra) {
+            foreach (preg_split('/[,，、]/u', $linea) ?: [] as $palabra) {
                 foreach (Normalizador::terminos($palabra, $this->idioma) as $t) {
                     if (!in_array($t, $grupo, true)) {
                         $grupo[] = $t;
