@@ -63,6 +63,9 @@ $pruebas['comprobar-revisiones rechaza una cabecera incorrecta'] = function (): 
 };
 
 // Los documentos repiten datos y reglas del código: que no se desalineen sin que nada falle.
+$pruebas['comprobar-revisiones con un archivo que no existe falla con un error, sin avisos de PHP'] = function (): void {
+    rechaza(correr(RAIZ . '/bin/comprobar-revisiones.php', [temporal() . '/no-existe.csv']), 'No se pudo abrir');
+};
 $pruebas['comprobar-revisiones acepta un registro guardado con BOM (Excel y el Bloc de notas de Windows lo ponen)'] = function (): void {
     pasa(correrComprobarRevisiones("spa,cita,spa-c1,correcto,Ana,2026-10-26,\n", "\xEF\xBB\xBFidioma,alcance,elemento,veredicto,revisor,fecha,nota", '2026-12-01'), '1 fila(s)');
 };

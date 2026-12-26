@@ -54,10 +54,7 @@ function leerArgumentosDeRevisarAuto(array $argv): array
 function leerEntradas(string $rutaSegundo): array
 {
     $citas = leerCitas();
-    $segundo = is_file($rutaSegundo) ? leerJson($rutaSegundo) : null;
-    if ($segundo !== null && (!esTextoNoVacio($segundo['herramienta'] ?? null) || !is_array($segundo['etiquetas'] ?? null))) {
-        throw new RuntimeException("$rutaSegundo debe tener «herramienta» y «etiquetas».");
-    }
+    $segundo = leerSegundoEtiquetador($rutaSegundo);
     $registro = leerRevisiones(ARCHIVO_REVISIONES);
     exigirCabeceraDeRevisiones($registro);
     return [$citas, $segundo, $registro];
