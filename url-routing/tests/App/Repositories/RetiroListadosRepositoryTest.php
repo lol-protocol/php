@@ -55,8 +55,8 @@ final class RetiroListadosRepositoryTest extends PruebaDeRetiroRepository
 
         $n = $repo->crear('persona', 6128473105, 'otro', 'Hola.', 'a@example.com', null, strtotime('2026-03-04 05:06:07'));
 
-        $this->assertSame('2026-03-04 05:06:07', (string)$db->fetchValue('SELECT creado_en FROM pedidos_retiro WHERE id = ?', [$n]));
-        $this->assertSame('2026-03-04 05:06:07', (string)$db->fetchValue('SELECT ocurrido_en FROM pedido_retiro_eventos WHERE pedido_id = ?', [$n]));
+        $this->assertSame('2026-03-04 05:06:07', (string)$db->valor('SELECT creado_en FROM pedidos_retiro WHERE id = ?', [$n]));
+        $this->assertSame('2026-03-04 05:06:07', (string)$db->valor('SELECT ocurrido_en FROM pedido_retiro_eventos WHERE pedido_id = ?', [$n]));
         $this->assertSame([$n], array_column($repo->pendientes(strtotime('2026-03-04 07:06:07')), 'id'));
         $this->assertSame(2, $repo->pendientes(strtotime('2026-03-04 07:06:07'))[0]['horas']);
     }

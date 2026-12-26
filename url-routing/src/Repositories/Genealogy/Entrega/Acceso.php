@@ -16,7 +16,7 @@ trait Acceso
     /** Whether a link is alive: it exists, has not expired and has neither its views nor its attempts used up. */
     public function vigente(string $token, ?int $ahora = null): bool
     {
-        return $this->db->fetchValue(
+        return $this->db->valor(
             'SELECT 1 FROM entregas_persona WHERE token_hash = ? AND vence_en > ? AND vistas < ? AND intentos < ?',
             [hash('sha256', $token), Tiempo::marca($ahora), self::MAX_VISTAS, self::MAX_INTENTOS]
         ) !== null;
@@ -36,7 +36,7 @@ trait Acceso
 
         // One guarded UPDATE reserves the attempt: it only changes a row that is still alive, so a burst of guesses at the
         // same moment gets at most MAX_INTENTOS of them through, however many arrive.
-        $reservada = $this->db->execute(
+        $reservada = $this->db->ejecutar(
             'UPDATE entregas_persona SET intentos = intentos + 1 WHERE token_hash = ? AND vence_en > ? AND vistas < ? AND intentos < ?',
             [$hash, $cuando, self::MAX_VISTAS, self::MAX_INTENTOS]
         );
@@ -44,13 +44,13 @@ trait Acceso
             return null;
         }
 
-        $fila = $this->db->fetchOne('SELECT id, persona_id, clave_hash FROM entregas_persona WHERE token_hash = ?', [$hash]);
+        $fila = $this->db->fila('SELECT id, persona_id, clave_hash FROM entregas_persona WHERE token_hash = ?', [$hash]);
         if ($fila === null || !password_verify(self::normalizar($clave), (string)$fila['clave_hash'])) {
             return 'clave';
         }
 
         // The right key: the attempt it used goes back, and the opening is counted (still guarded: the views are limited).
-        $abierta = $this->db->execute(
+        $abierta = $this->db->ejecutar(
             'UPDATE entregas_persona SET intentos = 0, vistas = vistas + 1, ultima_vista_en = ? WHERE id = ? AND vistas < ?',
             [$cuando, (int)$fila['id'], self::MAX_VISTAS]
         );

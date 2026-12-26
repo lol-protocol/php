@@ -47,7 +47,7 @@ if (count($posicionales) !== 2 || !ctype_digit($posicionales[0]) || !in_array($p
 }
 
 try {
-    $cambio = (new OrdenRepository(Database::forSite('pos')))->cambiarEstado((int)$posicionales[0], $posicionales[1], $detalle, $guia);
+    $cambio = (new OrdenRepository(Database::delSitio('pos')))->cambiarEstado((int)$posicionales[0], $posicionales[1], $detalle, $guia);
 } catch (\PDOException $e) {
     Consola::salir('La base de datos no está lista: ' . $e->getMessage() . "\n", Consola::USO);
 }

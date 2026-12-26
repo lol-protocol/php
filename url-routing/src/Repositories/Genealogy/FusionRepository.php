@@ -59,7 +59,7 @@ final class FusionRepository extends Repository
     /** @throws \DomainException when the two can't be the same person (see validar()) */
     public function fusionar(int $duplicado, int $vigente): void
     {
-        $this->db->transaction(function () use ($duplicado, $vigente): void {
+        $this->db->transaccion(function () use ($duplicado, $vigente): void {
             $this->validar($duplicado, $vigente);
 
             $this->completar('personas', ['padre_id', 'madre_id', 'grupo_id', 'viva'], $duplicado, $vigente);
@@ -68,7 +68,7 @@ final class FusionRepository extends Repository
 
             // A link both had (spouse of the same person) is kept once; a symmetric
             // one counts in either order, (Juan, Elena) is (Elena, Juan).
-            $this->db->execute(
+            $this->db->ejecutar(
                 'INSERT INTO vinculos (persona_a, persona_b, tipo)
                  SELECT n.a, n.b, n.tipo FROM (
                         SELECT CASE WHEN persona_a = ? THEN CAST(? AS BIGINT) ELSE persona_a END AS a,
@@ -79,7 +79,7 @@ final class FusionRepository extends Repository
                              OR (n.tipo IN (\'conyuge\', \'otro\') AND w.persona_a = n.b AND w.persona_b = n.a)))',
                 [$duplicado, $vigente, $duplicado, $vigente, $duplicado, $duplicado]
             );
-            $this->db->execute('DELETE FROM vinculos WHERE persona_a = ? OR persona_b = ?', [$duplicado, $duplicado]);
+            $this->db->ejecutar('DELETE FROM vinculos WHERE persona_a = ? OR persona_b = ?', [$duplicado, $duplicado]);
 
             foreach (self::RELACIONES as $tabla => [$clave, $otras]) {
                 $this->mover($tabla, $clave, $otras, $duplicado, $vigente);

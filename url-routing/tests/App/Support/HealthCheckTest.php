@@ -50,7 +50,7 @@ class HealthCheckTest extends TestCase
         foreach (['genealogy', 'pos'] as $site) {
             $db = TestDatabases::fresh($driver, $site);
 
-            $result = HealthCheck::readiness($db, Migrator::forSite($db, $site));
+            $result = HealthCheck::readiness($db, Migrator::delSitio($db, $site));
 
             $this->assertSame(200, $result['status'], $site);
             $this->assertSame(['status' => 'ok', 'db' => 'ok', 'migrations' => 'applied'], $result['body'], $site);
@@ -62,7 +62,7 @@ class HealthCheckTest extends TestCase
     public function testNotReadyWhileAMigrationIsPending(): void
     {
         $db = new Database('sqlite::memory:');
-        $migrator = Migrator::forSite($db, 'genealogy');
+        $migrator = Migrator::delSitio($db, 'genealogy');
 
         $before = HealthCheck::readiness($db, $migrator);
         $this->assertSame(503, $before['status']);
@@ -70,7 +70,7 @@ class HealthCheckTest extends TestCase
         $this->assertStringContainsString('genealogy/001_esquema_inicial', (string) $before['detail'], 'the log names them');
         $this->assertStringNotContainsString('genealogy/001', json_encode($before['body']), 'the body does not');
 
-        $migrator->migrate();
+        $migrator->migrar();
         $this->assertSame(200, HealthCheck::readiness($db, $migrator)['status']);
     }
 
@@ -82,7 +82,7 @@ class HealthCheckTest extends TestCase
         // Port 1 has nobody listening: the connection is refused at once.
         $db = new Database('pgsql:host=127.0.0.1;port=1;dbname=nada', 'nadie', 'la-clave-que-no-debe-salir');
 
-        $result = HealthCheck::readiness($db, Migrator::forSite($db, 'genealogy'));
+        $result = HealthCheck::readiness($db, Migrator::delSitio($db, 'genealogy'));
 
         $this->assertSame(503, $result['status']);
         $this->assertSame(['status' => 'error', 'db' => 'down', 'migrations' => 'unknown'], $result['body']);

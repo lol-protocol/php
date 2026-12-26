@@ -23,7 +23,7 @@ abstract class PruebaDeActualizadoEn extends TestCase
 
     protected static function fecha(Database $db, string $tabla, int $id): ?string
     {
-        $fila = $db->fetchOne("SELECT actualizado_en FROM {$tabla} WHERE id = ?", [$id]);
+        $fila = $db->fila("SELECT actualizado_en FROM {$tabla} WHERE id = ?", [$id]);
 
         return $fila === null || $fila['actualizado_en'] === null ? null : (string)$fila['actualizado_en'];
     }

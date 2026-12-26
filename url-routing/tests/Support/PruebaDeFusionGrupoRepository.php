@@ -24,9 +24,9 @@ abstract class PruebaDeFusionGrupoRepository extends TestCase
     protected function conDuplicado(string $driver): Database
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute("INSERT INTO grupos (id, apellido, origen, descripcion) VALUES (?, 'Garcia', 'mx', 'Escrito sin tilde.')", [self::DUPLICADO]);
-        $db->execute("INSERT INTO personas (id, nombres, apellidos, grupo_id) VALUES (?, 'Ana', 'Garcia', ?)", [self::PERSONA_DEL_DUPLICADO, self::DUPLICADO]);
-        $db->execute('INSERT INTO grupo_alias (id, grupo_id) VALUES (?, ?)', [self::ALIAS_VIEJO, self::DUPLICADO]);
+        $db->ejecutar("INSERT INTO grupos (id, apellido, origen, descripcion) VALUES (?, 'Garcia', 'mx', 'Escrito sin tilde.')", [self::DUPLICADO]);
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos, grupo_id) VALUES (?, 'Ana', 'Garcia', ?)", [self::PERSONA_DEL_DUPLICADO, self::DUPLICADO]);
+        $db->ejecutar('INSERT INTO grupo_alias (id, grupo_id) VALUES (?, ?)', [self::ALIAS_VIEJO, self::DUPLICADO]);
 
         return $db;
     }

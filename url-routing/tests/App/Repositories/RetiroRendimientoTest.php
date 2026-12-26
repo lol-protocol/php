@@ -39,7 +39,7 @@ class RetiroRendimientoTest extends TestCase
     {
         $db = $this->catalogo();
         $plan = implode("\n", array_column(
-            $db->fetchAll('EXPLAIN QUERY PLAN SELECT q.id FROM personas q WHERE ' . Privacidad::sqlRetirada('q')),
+            $db->filas('EXPLAIN QUERY PLAN SELECT q.id FROM personas q WHERE ' . Privacidad::sqlRetirada('q')),
             'detail'
         ));
 
@@ -64,7 +64,7 @@ class RetiroRendimientoTest extends TestCase
         // Half of the first pedidos withdrew their persona: the 50 rows come from further down, still a handful of reads.
         $this->assertGreaterThanOrEqual(50, $llamadas, 'the probe counts nothing, the bound below proves nothing');
         $this->assertLessThan(500, $llamadas, "read {$llamadas} rows of " . self::PERSONAS . ' to return 50');
-        $retiradas = array_column(array_filter($db->fetchAll("SELECT recurso_id FROM pedidos_retiro WHERE estado = 'retirado'")), 'recurso_id');
+        $retiradas = array_column(array_filter($db->filas("SELECT recurso_id FROM pedidos_retiro WHERE estado = 'retirado'")), 'recurso_id');
         $this->assertSame([], array_intersect(array_map('intval', array_column($filas, 'id')), array_map('intval', $retiradas)), 'none of the 50 is withdrawn');
     }
 
@@ -72,7 +72,7 @@ class RetiroRendimientoTest extends TestCase
     {
         $db = $this->catalogo();
         $inicio = hrtime(true);
-        $visibles = (int)$db->fetchValue('SELECT COUNT(*) FROM ' . Privacidad::publica(new \DateTimeImmutable('2026-10-09'))->personas() . ' p WHERE NOT p.oculta');
+        $visibles = (int)$db->valor('SELECT COUNT(*) FROM ' . Privacidad::publica(new \DateTimeImmutable('2026-10-09'))->personas() . ' p WHERE NOT p.oculta');
         $segundos = (hrtime(true) - $inicio) / 1e9;
 
         $this->assertSame(self::PERSONAS - self::PEDIDOS / 2, $visibles, 'withdrawn personas are hidden, the rest are not');

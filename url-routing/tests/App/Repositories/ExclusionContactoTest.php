@@ -32,7 +32,7 @@ final class ExclusionContactoTest extends PruebaDeExclusionRepository
         $repo->solicitar('s-3', 2, 'persona', 'otro', 'x', self::T0);
 
         $this->assertSame(['una@example.com', null, null], array_map($repo->contactoDe(...), ['s-1', 's-2', 's-3']));
-        $this->assertSame(1, (int)$db->fetchValue('SELECT COUNT(*) FROM exclusion_contacto'));
+        $this->assertSame(1, (int)$db->valor('SELECT COUNT(*) FROM exclusion_contacto'));
     }
 
     #[DataProvider('drivers')]

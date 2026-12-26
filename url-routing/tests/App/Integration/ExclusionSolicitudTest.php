@@ -47,7 +47,7 @@ final class ExclusionSolicitudTest extends PruebaDelFormularioDeExclusion
         $this->assertSame(0, $this->cuantas(), 'none of them was stored');
 
         $this->assertSame(303, $this->pedir($uri, 'POST', $this->valido($token), $sid)[0]);
-        $fila = $this->db()->fetchOne('SELECT * FROM exclusion');
+        $fila = $this->db()->fila('SELECT * FROM exclusion');
         $this->assertSame([self::PERSONA, 'familiar_fallecido', 'privacidad_personal', 'pendiente', null],
             [(int)$fila['persona_id'], $fila['solicitante'], $fila['motivo'], $fila['estado'], $fila['prueba']]);
         $this->assertSame(self::CORREO, $this->repo()->contactoDe($fila['id']));
@@ -70,7 +70,7 @@ final class ExclusionSolicitudTest extends PruebaDelFormularioDeExclusion
         $this->assertStringContainsString('name="bloqueo" value="1" checked', $this->pedir($uri, 'POST', ['motivo' => '', 'bloqueo' => '1'] + $this->valido($token), $sid)[1], 'a form with errors keeps it');
         $this->assertSame(303, $this->pedir($uri, 'POST', ['bloqueo' => '1'] + $this->valido($token), $sid)[0]);
 
-        $bloqueo = $this->repo()->bloqueoDe($this->db()->fetchValue('SELECT id FROM exclusion'));
+        $bloqueo = $this->repo()->bloqueoDe($this->db()->valor('SELECT id FROM exclusion'));
         $this->assertNotNull($bloqueo);
         $this->assertNull($bloqueo['aplicado_en']);
         $this->assertStringContainsString('Rosa', $this->pedir('/' . self::PERSONA . '/')[1], 'anyone could tick it');
@@ -94,7 +94,7 @@ final class ExclusionSolicitudTest extends PruebaDelFormularioDeExclusion
         }
         $this->assertCount(1, array_unique(array_map('serialize', $respuestas)), 'the same status and redirect for an id that exists, one with a request open and one that does not');
         $this->assertSame(2, $this->cuantas(), 'one old and one new, none for the persona that does not exist');
-        $this->assertSame(1, (int)$this->db()->fetchValue('SELECT COUNT(*) FROM exclusion_contacto'), 'an e-mail is kept only with its request');
+        $this->assertSame(1, (int)$this->db()->valor('SELECT COUNT(*) FROM exclusion_contacto'), 'an e-mail is kept only with its request');
     }
 
     public function testAnOpenRequestIsNotAddedTwiceButARejectedOneMayBeAskedAgain(): void
@@ -108,7 +108,7 @@ final class ExclusionSolicitudTest extends PruebaDelFormularioDeExclusion
         $this->assertSame(303, $enviar());
         $this->assertSame(1, $this->cuantas(), 'already waiting');
 
-        $id = $this->db()->fetchValue('SELECT id FROM exclusion');
+        $id = $this->db()->valor('SELECT id FROM exclusion');
         $this->repo()->rechazar($id, 'sin_prueba_suficiente', 'revisor');
         $this->assertSame(303, $enviar());
         $this->assertSame(2, $this->cuantas(), 'a rejected request does not stop a new one');

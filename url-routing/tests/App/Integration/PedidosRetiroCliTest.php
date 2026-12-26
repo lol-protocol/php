@@ -45,7 +45,7 @@ final class PedidosRetiroCliTest extends PruebaDePedidosRetiroCli
     public function testOcultarHidesTheLateOnesAndLeavesTheOthers(): void
     {
         $tarde = $this->pedido(30);
-        $this->db->execute("UPDATE pedidos_retiro SET recurso_id = 6128473101 WHERE id = ?", [$tarde]);
+        $this->db->ejecutar("UPDATE pedidos_retiro SET recurso_id = 6128473101 WHERE id = ?", [$tarde]);
         $a_tiempo = $this->pedido(3);
 
         [$codigo, $salida] = $this->correr(['--ocultar']);
@@ -69,7 +69,7 @@ final class PedidosRetiroCliTest extends PruebaDePedidosRetiroCli
         [$codigo, $salida, $error] = $this->correr(['--ocultar', '--solo-ocultados']);
         $this->assertSame([0, '', ''], [$codigo, $salida, $error], 'a pedido on time is not news for a job that runs every half hour');
 
-        $this->db->execute('UPDATE pedidos_retiro SET creado_en = ? WHERE id = ?', [date('Y-m-d H:i:s', time() - 30 * 3600), $a_tiempo]);
+        $this->db->ejecutar('UPDATE pedidos_retiro SET creado_en = ? WHERE id = ?', [date('Y-m-d H:i:s', time() - 30 * 3600), $a_tiempo]);
         [$codigo, $salida] = $this->correr(['--ocultar', '--solo-ocultados']);
         $this->assertSame(0, $codigo);
         $this->assertStringContainsString("n.º {$a_tiempo}", $salida);
@@ -83,7 +83,7 @@ final class PedidosRetiroCliTest extends PruebaDePedidosRetiroCli
     public function testSoloOcultadosKeepsOtherPedidosOutOfTheMailUntilTheyAreLate(): void
     {
         $tarde = $this->pedido(30);
-        $this->db->execute('UPDATE pedidos_retiro SET recurso_id = 6128473101 WHERE id = ?', [$tarde]);
+        $this->db->ejecutar('UPDATE pedidos_retiro SET recurso_id = 6128473101 WHERE id = ?', [$tarde]);
         $a_tiempo = $this->pedido(3);
 
         [, $salida] = $this->correr(['--ocultar', '--solo-ocultados']);

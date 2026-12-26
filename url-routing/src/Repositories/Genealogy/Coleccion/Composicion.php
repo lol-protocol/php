@@ -22,7 +22,7 @@ trait Composicion
      */
     public function agregar(int $id, array $personas): int
     {
-        return $personas === [] ? 0 : $this->db->execute(
+        return $personas === [] ? 0 : $this->db->ejecutar(
             'INSERT INTO coleccion_personas (coleccion_id, persona_id)
              SELECT c.id, p.id FROM colecciones c CROSS JOIN personas p
               WHERE c.id = ? AND p.id IN (' . self::interrogantes(count($personas)) . ')
@@ -39,7 +39,7 @@ trait Composicion
      */
     public function quitar(int $id, array $personas): int
     {
-        return $personas === [] ? 0 : $this->db->execute(
+        return $personas === [] ? 0 : $this->db->ejecutar(
             'DELETE FROM coleccion_personas WHERE coleccion_id = ? AND persona_id IN (' . self::interrogantes(count($personas)) . ')',
             [$id, ...$personas]
         );

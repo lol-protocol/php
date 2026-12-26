@@ -24,8 +24,8 @@ abstract class PruebaDeCopias extends TestCase
     {
         $ruta = $this->dir . '/origen/g.sqlite';
         $db = new Database('sqlite:' . $ruta);
-        $db->execute('CREATE TABLE personas (id INTEGER PRIMARY KEY, nombres TEXT)');
-        $db->execute("INSERT INTO personas (id, nombres) VALUES (1, 'Rosa Elena')");
+        $db->ejecutar('CREATE TABLE personas (id INTEGER PRIMARY KEY, nombres TEXT)');
+        $db->ejecutar("INSERT INTO personas (id, nombres) VALUES (1, 'Rosa Elena')");
 
         return [$db, $ruta];
     }

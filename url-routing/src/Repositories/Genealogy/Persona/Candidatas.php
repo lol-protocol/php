@@ -23,7 +23,7 @@ trait Candidatas
             ? ["{$suelta})", []]
             : [self::contiene("p.nombres || ' ' || p.apellidos") . " AND {$suelta} AND cp.coleccion_id = ?)", [self::patron($texto), $coleccionId]];
 
-        return array_map(self::conBooleano('oculta'), $this->db->fetchAll(
+        return array_map(self::conBooleano('oculta'), $this->db->filas(
             'SELECT ' . $this->resumen() . " FROM {$this->privacidad->personas()} p WHERE {$cuales} ORDER BY p.apellidos, p.nombres, p.id" . self::page($limit),
             $valores
         ));

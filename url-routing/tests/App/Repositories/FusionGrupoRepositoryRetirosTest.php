@@ -25,7 +25,7 @@ class FusionGrupoRepositoryRetirosTest extends PruebaDeFusionGrupoRepository
             $this->fail('A hidden grupo was merged away');
         } catch (\DomainException $e) {
             $this->assertStringContainsString('pedido de retiro', $e->getMessage());
-            $this->assertSame(1, (int)$db->fetchValue('SELECT COUNT(*) FROM grupos WHERE id = ?', [self::DUPLICADO]));
+            $this->assertSame(1, (int)$db->valor('SELECT COUNT(*) FROM grupos WHERE id = ?', [self::DUPLICADO]));
         }
     }
 

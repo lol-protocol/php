@@ -31,7 +31,7 @@ trait Listas
         // the rows shown are ordered by date and persona id, as they always were. A sucesos() birth is one with
         // no hidden participant, her own included, so the `NOT p.oculta` of the outer query leaves nobody out
         // today: it stays as the check that cannot be forgotten.
-        return $this->db->fetchAll(
+        return $this->db->filas(
             "SELECT p.id, p.nombres, p.apellidos, {$this->privacidad->sqlFecha('c.nacimiento')} AS nacimiento, c.lugar_nombre
                FROM (SELECT DISTINCT sp.persona_id AS id, s.fecha AS nacimiento, l.nombre AS lugar_nombre, s.id AS suceso_id
                        FROM {$this->privacidad->sucesos()} s
@@ -55,7 +55,7 @@ trait Listas
      */
     public function sucesos(string $ruta, int $limit = 200): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             "SELECT s.id, s.tipo, {$this->privacidad->sqlFecha('s.fecha')} AS fecha, s.descripcion, l.nombre AS lugar_nombre
                FROM {$this->privacidad->sucesos()} s JOIN lugares l ON l.ruta = s.lugar_ruta
               WHERE s.lugar_ruta = ? OR s.lugar_ruta LIKE ?

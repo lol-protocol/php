@@ -12,7 +12,7 @@ final class PersonaOpcionesCliTest extends PruebaDePersonaCli
     {
         $this->assertStringContainsString('no hay nada que volver a quitar', $this->correr('reaplicar')[1]);
         $this->correr('suprimir', (string)self::ELLA, '--confirmar');
-        $this->db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Rosa Elena', 'Quintana Soto')", [self::ELLA]);
+        $this->db->ejecutar("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Rosa Elena', 'Quintana Soto')", [self::ELLA]);
 
         [$codigo, $salida] = $this->correr('reaplicar');
         $this->assertSame(0, $codigo);

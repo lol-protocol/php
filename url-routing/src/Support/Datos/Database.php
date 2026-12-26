@@ -50,7 +50,7 @@ final class Database
      * with the same names (usuarios, grupos, colecciones), so pointing them at
      * one database would mix their data.
      */
-    public static function forSite(string $site): self
+    public static function delSitio(string $site): self
     {
         return new self(...self::credenciales($site));
     }

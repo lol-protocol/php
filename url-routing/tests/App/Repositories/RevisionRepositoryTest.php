@@ -29,9 +29,9 @@ final class RevisionRepositoryTest extends PruebaDePrivacidad
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
         foreach (['registros', 'sucesos', 'colecciones', 'grupos'] as $tabla) {
-            $db->execute("UPDATE {$tabla} SET revisado_en = NULL, revisado_publico = FALSE");
+            $db->ejecutar("UPDATE {$tabla} SET revisado_en = NULL, revisado_publico = FALSE");
         }
-        $db->execute("UPDATE grupos SET origen = 'Oviedo', descripcion = 'Un apellido frecuente.' WHERE id = 582317");
+        $db->ejecutar("UPDATE grupos SET origen = 'Oviedo', descripcion = 'Un apellido frecuente.' WHERE id = 582317");
 
         return $db;
     }
@@ -101,7 +101,7 @@ final class RevisionRepositoryTest extends PruebaDePrivacidad
     public function testATextThatChangesIsReadAgain(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute("UPDATE sucesos SET revisado_en = '2026-01-01 00:00:00' WHERE id = ?", [self::LLEGADA]);
+        $db->ejecutar("UPDATE sucesos SET revisado_en = '2026-01-01 00:00:00' WHERE id = ?", [self::LLEGADA]);
         $visita = new SucesoRepository($db, self::publica());
         $this->assertNotNull($visita->find(self::LLEGADA)['descripcion']);
         $repo = new RevisionRepository($db);
@@ -113,7 +113,7 @@ final class RevisionRepositoryTest extends PruebaDePrivacidad
         $this->assertSame(1, $repo->cuantasEsperan());
 
         $huella = self::huella($repo, 'suceso', self::LLEGADA);
-        $db->execute("UPDATE sucesos SET descripcion = 'Otra cosa' WHERE id = ?", [self::LLEGADA]);
+        $db->ejecutar("UPDATE sucesos SET descripcion = 'Otra cosa' WHERE id = ?", [self::LLEGADA]);
         $this->assertFalse($repo->decidir('suceso', self::LLEGADA, $huella, 'publicar'), 'it changed while the owner was reading');
         $this->assertNull($visita->find(self::LLEGADA)['descripcion']);
     }
@@ -123,7 +123,7 @@ final class RevisionRepositoryTest extends PruebaDePrivacidad
     public function testARecordWithNothingWrittenStillWaits(string $driver): void
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $db->execute("INSERT INTO registros (id, titulo, tipo) VALUES (81372099, '', 'acta')");
+        $db->ejecutar("INSERT INTO registros (id, titulo, tipo) VALUES (81372099, '', 'acta')");
         $repo = new RevisionRepository($db);
 
         $this->assertSame([['registro', 81372099, []]], array_map(static fn(array $t): array => [$t['tipo'], $t['id'], $t['textos']], $repo->pendientes()));
@@ -136,7 +136,7 @@ final class RevisionRepositoryTest extends PruebaDePrivacidad
     {
         $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
         for ($i = 1; $i <= RevisionRepository::POR_PAGINA + 5; $i++) {
-            $db->execute("INSERT INTO sucesos (id, tipo, descripcion) VALUES (?, 'otro', 'x')", [412990000 + $i]);
+            $db->ejecutar("INSERT INTO sucesos (id, tipo, descripcion) VALUES (?, 'otro', 'x')", [412990000 + $i]);
         }
         $repo = new RevisionRepository($db);
 

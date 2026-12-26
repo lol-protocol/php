@@ -62,7 +62,7 @@ $container->singleton('router', function ($c) use ($site) {
 
 // Each site has its own database; see docs/DATABASE.md for which engine
 // fits which site. The connection opens lazily on the first query.
-$container->singleton('db', fn() => Database::forSite($site));
+$container->singleton('db', fn() => Database::delSitio($site));
 
 $container->singleton('url', function ($c) {
     return new UrlHelper($c->get('router'));
@@ -77,7 +77,7 @@ if (!RateLimiter::getInstance()->permiteElPedido(100, 60)) {
 }
 
 // After the limiter, because this one does reach the database.
-HealthCheck::handleReady($container->get('db'), Migrator::forSite($container->get('db'), $site), $locator->registro());
+HealthCheck::handleReady($container->get('db'), Migrator::delSitio($container->get('db'), $site), $locator->registro());
 
 $response = $locator->enrutador()->dispatch();
 RegistroDeRespuesta::registrar($locator->enrutador());

@@ -14,11 +14,11 @@ abstract class PruebaDeCarrito extends PruebaDeSitio
     protected function conCambioEnPos(string $sql, string $restore, callable $work): void
     {
         $db = new Database('sqlite:' . self::$dir . '/pos.sqlite');
-        $db->execute($sql);
+        $db->ejecutar($sql);
         try {
             $work();
         } finally {
-            $db->execute($restore);
+            $db->ejecutar($restore);
         }
     }
 

@@ -14,7 +14,7 @@ trait Productos
     /** @return list<array> */
     public function productosConAtributo(int $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             self::PRODUCTO . 'JOIN producto_atributos pa ON pa.producto_id = p.id
               WHERE pa.atributo_id = ? AND p.activo = ?
               ORDER BY p.nombre, p.id',
@@ -25,7 +25,7 @@ trait Productos
     /** @return list<array> */
     public function productosConEtiqueta(int $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             self::PRODUCTO . 'JOIN producto_etiquetas pe ON pe.producto_id = p.id
               WHERE pe.etiqueta_id = ? AND p.activo = ?
               ORDER BY p.nombre, p.id',
@@ -36,7 +36,7 @@ trait Productos
     /** @return list<array> in the collection's curated order */
     public function productosDeColeccion(int $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             self::PRODUCTO . 'JOIN coleccion_productos cp ON cp.producto_id = p.id
               WHERE cp.coleccion_id = ? AND p.activo = ?
               ORDER BY cp.orden, p.id',
@@ -64,7 +64,7 @@ trait Productos
             $params[] = (int)$filtro;
         }
 
-        return $this->db->fetchAll(
+        return $this->db->filas(
             self::PRODUCTO . 'WHERE ' . self::DE_LA_CATEGORIA . $donde . '
               ORDER BY p.nombre, p.id',
             $params
@@ -82,13 +82,13 @@ trait Productos
         $deLaCategoria = self::DE_LA_CATEGORIA;
 
         return [
-            'atributo' => $this->db->fetchAll(
+            'atributo' => $this->db->filas(
                 "SELECT DISTINCT a.id, a.tipo, a.nombre FROM atributos a
                    JOIN producto_atributos f ON f.atributo_id = a.id JOIN productos p ON p.id = f.producto_id
                   WHERE {$deLaCategoria} ORDER BY a.tipo, a.nombre, a.id",
                 [true, $id, $id]
             ),
-            'etiqueta' => $this->db->fetchAll(
+            'etiqueta' => $this->db->filas(
                 "SELECT DISTINCT e.id, e.nombre FROM etiquetas e
                    JOIN producto_etiquetas f ON f.etiqueta_id = e.id JOIN productos p ON p.id = f.producto_id
                   WHERE {$deLaCategoria} ORDER BY e.nombre, e.id",

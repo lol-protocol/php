@@ -18,11 +18,11 @@ final class DatabaseConexionTest extends PruebaDeDatabase
     {
         $db = TestDatabases::fresh($driver, 'pos');
 
-        $db->insert('usuarios', ['id' => 50, 'email' => 'x@example.com', 'nombre' => 'Equis']);
-        $this->assertSame(1, $db->update('usuarios', ['nombre' => 'Ye'], ['id' => 50]));
-        $this->assertSame('Ye', $db->fetchValue('SELECT nombre FROM usuarios WHERE id = ?', [50]));
-        $this->assertSame(1, $db->delete('usuarios', ['id' => 50]));
-        $this->assertNull($db->fetchOne('SELECT * FROM usuarios WHERE id = ?', [50]));
+        $db->insertar('usuarios', ['id' => 50, 'email' => 'x@example.com', 'nombre' => 'Equis']);
+        $this->assertSame(1, $db->actualizar('usuarios', ['nombre' => 'Ye'], ['id' => 50]));
+        $this->assertSame('Ye', $db->valor('SELECT nombre FROM usuarios WHERE id = ?', [50]));
+        $this->assertSame(1, $db->borrar('usuarios', ['id' => 50]));
+        $this->assertNull($db->fila('SELECT * FROM usuarios WHERE id = ?', [50]));
     }
 
     /**
@@ -37,7 +37,7 @@ final class DatabaseConexionTest extends PruebaDeDatabase
         }
         $db = TestDatabases::fresh($driver, 'pos');
 
-        $this->assertSame('off', $db->fetchValue('SHOW jit'));
+        $this->assertSame('off', $db->valor('SHOW jit'));
     }
 
     #[DataProvider('drivers')]
@@ -46,15 +46,15 @@ final class DatabaseConexionTest extends PruebaDeDatabase
         $db = TestDatabases::fresh($driver, 'pos');
 
         try {
-            $db->transaction(function (Database $tx): void {
-                $tx->insert('usuarios', ['id' => 60, 'email' => 'a@example.com', 'nombre' => 'A']);
-                $tx->insert('usuarios', ['id' => 61, 'email' => 'a@example.com', 'nombre' => 'B']); // duplicate email
+            $db->transaccion(function (Database $tx): void {
+                $tx->insertar('usuarios', ['id' => 60, 'email' => 'a@example.com', 'nombre' => 'A']);
+                $tx->insertar('usuarios', ['id' => 61, 'email' => 'a@example.com', 'nombre' => 'B']); // duplicate email
             });
             $this->fail('Unique violation should propagate');
         } catch (\PDOException) {
         }
 
-        $this->assertNull($db->fetchOne('SELECT id FROM usuarios WHERE id = ?', [60]));
+        $this->assertNull($db->fila('SELECT id FROM usuarios WHERE id = ?', [60]));
     }
 
     #[DataProvider('drivers')]
@@ -62,7 +62,7 @@ final class DatabaseConexionTest extends PruebaDeDatabase
     {
         $this->expectException(\PDOException::class);
 
-        TestDatabases::fresh($driver, 'pos')->fetchAll('SELECT * FROM no_such_table');
+        TestDatabases::fresh($driver, 'pos')->filas('SELECT * FROM no_such_table');
     }
 
     public function testSqliteEnforcesForeignKeys(): void
@@ -70,7 +70,7 @@ final class DatabaseConexionTest extends PruebaDeDatabase
         $db = TestDatabases::fresh('sqlite', 'pos');
 
         $this->expectException(\PDOException::class);
-        $db->insert('deseos', ['usuario_id' => 999, 'producto_id' => 999]);
+        $db->insertar('deseos', ['usuario_id' => 999, 'producto_id' => 999]);
     }
 
     public function testForSiteFallsBackToALocalSqliteFile(): void
@@ -78,7 +78,7 @@ final class DatabaseConexionTest extends PruebaDeDatabase
         putenv('DB_DSN_TESTSITE');
         putenv('DB_DSN');
 
-        $db = Database::forSite('testsite');
+        $db = Database::delSitio('testsite');
         $ref = new \ReflectionProperty(Database::class, 'dsn');
 
         $this->assertStringEndsWith('/var/testsite.sqlite', $ref->getValue($db));
@@ -91,10 +91,10 @@ final class DatabaseConexionTest extends PruebaDeDatabase
 
         try {
             $ref = new \ReflectionProperty(Database::class, 'dsn');
-            $this->assertSame('sqlite:/tmp/especifica.sqlite', $ref->getValue(Database::forSite('testsite')));
+            $this->assertSame('sqlite:/tmp/especifica.sqlite', $ref->getValue(Database::delSitio('testsite')));
             // A shared DB_DSN is ignored: two sites in one database would mix
             // their same-named tables.
-            $this->assertStringEndsWith('/var/otro.sqlite', $ref->getValue(Database::forSite('otro')));
+            $this->assertStringEndsWith('/var/otro.sqlite', $ref->getValue(Database::delSitio('otro')));
         } finally {
             putenv('DB_DSN');
             putenv('DB_DSN_TESTSITE');

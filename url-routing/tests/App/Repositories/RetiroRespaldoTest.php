@@ -56,7 +56,7 @@ class RetiroRespaldoTest extends TestCase
         $this->assertFalse($copia->retirado('registro', 81372002), 'a pending pedido hides nothing, before or after');
 
         $this->assertSame([], $copia->avisarNuevos(), 'what was announced is not announced again');
-        $fila = $destino->fetchOne('SELECT detalle, contacto, depurado_en FROM pedidos_retiro WHERE id = ?', [$retirado]);
+        $fila = $destino->fila('SELECT detalle, contacto, depurado_en FROM pedidos_retiro WHERE id = ?', [$retirado]);
         $this->assertSame(['', ''], [$fila['detalle'], $fila['contacto']], 'a purged pedido does not get its data back');
         $this->assertNotNull($fila['depurado_en']);
 
@@ -65,7 +65,7 @@ class RetiroRespaldoTest extends TestCase
         $this->assertTrue($copia->decidir($oculto, 'retirar', null));
         $this->assertSame(
             ['recibido', 'oculto', 'retirado'],
-            array_column($destino->fetchAll('SELECT estado FROM pedido_retiro_eventos WHERE pedido_id = ? ORDER BY orden', [$oculto]), 'estado'),
+            array_column($destino->filas('SELECT estado FROM pedido_retiro_eventos WHERE pedido_id = ? ORDER BY orden', [$oculto]), 'estado'),
             'the history continues where it was'
         );
     }
@@ -79,7 +79,7 @@ class RetiroRespaldoTest extends TestCase
 
         $destino = TestDatabases::fresh($driver, 'genealogy');
         $this->expectException(\PDOException::class);
-        $destino->insert('pedido_retiro_eventos', $volcado['pedido_retiro_eventos'][0]);
+        $destino->insertar('pedido_retiro_eventos', $volcado['pedido_retiro_eventos'][0]);
     }
 
     /** @return array<string, list<array<string, mixed>>> */
@@ -87,7 +87,7 @@ class RetiroRespaldoTest extends TestCase
     {
         $volcado = [];
         foreach (self::TABLAS as $tabla => $orden) {
-            $volcado[$tabla] = $db->fetchAll("SELECT * FROM {$tabla} ORDER BY {$orden}");
+            $volcado[$tabla] = $db->filas("SELECT * FROM {$tabla} ORDER BY {$orden}");
         }
 
         return $volcado;
@@ -96,10 +96,10 @@ class RetiroRespaldoTest extends TestCase
     /** @param array<string, list<array<string, mixed>>> $volcado Parents first: the history points at its pedido. */
     private static function restaurar(Database $db, array $volcado): void
     {
-        $db->transaction(static function () use ($db, $volcado): void {
+        $db->transaccion(static function () use ($db, $volcado): void {
             foreach (array_keys(self::TABLAS) as $tabla) {
                 foreach ($volcado[$tabla] as $fila) {
-                    $db->insert($tabla, $fila);
+                    $db->insertar($tabla, $fila);
                 }
             }
         });

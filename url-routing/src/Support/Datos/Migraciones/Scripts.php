@@ -41,8 +41,8 @@ trait Scripts
 
     private function runFile(string $path): void
     {
-        foreach (self::statements((string)file_get_contents($path)) as $sql) {
-            $this->db->execute($sql);
+        foreach (self::sentencias((string)file_get_contents($path)) as $sql) {
+            $this->db->ejecutar($sql);
         }
     }
 
@@ -54,7 +54,7 @@ trait Scripts
      *
      * @return list<string>
      */
-    public static function statements(string $script): array
+    public static function sentencias(string $script): array
     {
         $lines = array_filter(
             preg_split('/\R/', $script) ?: [],

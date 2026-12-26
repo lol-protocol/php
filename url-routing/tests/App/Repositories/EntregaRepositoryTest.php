@@ -21,11 +21,11 @@ final class EntregaRepositoryTest extends PruebaDeEntregaRepository
         $this->assertMatchesRegularExpression('/^[0-9a-f]{64}$/', $e['token']);
         $this->assertMatchesRegularExpression('/^[ABCDEFGHJKMNPQRSTUVWXYZ2-9]{4}(-[ABCDEFGHJKMNPQRSTUVWXYZ2-9]{4}){2}$/', $e['clave']);
         $this->assertSame(date('Y-m-d H:i:s', 1_700_000_000 + 7 * 86400), $e['vence_en']);
-        $guardado = json_encode($db->fetchAll('SELECT * FROM entregas_persona'), JSON_THROW_ON_ERROR);
+        $guardado = json_encode($db->filas('SELECT * FROM entregas_persona'), JSON_THROW_ON_ERROR);
         $this->assertStringNotContainsString($e['token'], $guardado, 'a leaked table cannot rebuild the link');
         $this->assertStringNotContainsString($e['clave'], $guardado);
         $this->assertStringNotContainsString(str_replace('-', '', $e['clave']), $guardado);
-        $this->assertSame(hash('sha256', $e['token']), $db->fetchValue('SELECT token_hash FROM entregas_persona'));
+        $this->assertSame(hash('sha256', $e['token']), $db->valor('SELECT token_hash FROM entregas_persona'));
     }
 
     #[DataProvider('drivers')]
@@ -57,7 +57,7 @@ final class EntregaRepositoryTest extends PruebaDeEntregaRepository
             }
         }
 
-        $this->assertSame(0, (int)$db->fetchValue('SELECT COUNT(*) FROM entregas_persona'), 'nothing was stored');
+        $this->assertSame(0, (int)$db->valor('SELECT COUNT(*) FROM entregas_persona'), 'nothing was stored');
     }
 
     #[DataProvider('drivers')]

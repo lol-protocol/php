@@ -39,7 +39,7 @@ final class PosRepositoriesTest extends PruebaDePosRepositories
     public function testEachVariantBringsItsOwnColorAndSize(string $driver): void
     {
         $db = $this->db($driver);
-        $db->execute("INSERT INTO variantes (sku, producto_id, nombre, stock) VALUES ('SUD-ZZ', ?, 'Sin datos', 1)", [self::SUDADERA]);
+        $db->ejecutar("INSERT INTO variantes (sku, producto_id, nombre, stock) VALUES ('SUD-ZZ', ?, 'Sin datos', 1)", [self::SUDADERA]);
         $variantes = array_column((new ProductoRepository($db))->variantes(self::SUDADERA), 'atributos', 'sku');
 
         $this->assertSame([

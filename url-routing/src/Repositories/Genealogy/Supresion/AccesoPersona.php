@@ -17,7 +17,7 @@ final class AccesoPersona extends Repository
      */
     public function de(int $id): ?array
     {
-        $persona = $this->db->fetchOne('SELECT * FROM personas WHERE id = ?', [$id]);
+        $persona = $this->db->fila('SELECT * FROM personas WHERE id = ?', [$id]);
         if ($persona === null) {
             return null;
         }
@@ -35,12 +35,12 @@ final class AccesoPersona extends Repository
             'organizaciones' => $pertenencias->organizaciones($id),
             'ids_que_redirigen_a_ella' => $pertenencias->idsQueRedirigen($id),
             // Not who asked nor what they wrote: that is the requester's data, not hers.
-            'pedidos_de_retiro' => $this->db->fetchAll(
+            'pedidos_de_retiro' => $this->db->filas(
                 "SELECT id, motivo, estado, creado_en FROM pedidos_retiro WHERE tipo = 'persona' AND recurso_id = ? ORDER BY id",
                 [$id]
             ),
             // Which fields were corrected and when, never the values (see SupresionRepository::rectificar()).
-            'correcciones' => $this->db->fetchAll(
+            'correcciones' => $this->db->filas(
                 'SELECT id, corregida_en, que, pedido_id FROM rectificaciones_persona WHERE persona_id = ? ORDER BY id',
                 [$id]
             ),
@@ -52,7 +52,7 @@ final class AccesoPersona extends Repository
      */
     public function oculta(int $id): bool
     {
-        return (bool)$this->db->fetchValue(
+        return (bool)$this->db->valor(
             'SELECT CASE WHEN ' . $this->privacidad->sqlOculta('p') . ' THEN 1 ELSE 0 END FROM personas p WHERE p.id = ?',
             [$id]
         );
@@ -75,7 +75,7 @@ final class AccesoPersona extends Repository
     /** @return list<array<string, mixed>> */
     private function sucesos(int $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             'SELECT s.id, s.tipo, s.fecha, s.lugar_ruta, s.descripcion, sp.rol
                FROM suceso_participantes sp JOIN sucesos s ON s.id = sp.suceso_id
               WHERE sp.persona_id = ? ORDER BY s.fecha, s.id',
@@ -86,7 +86,7 @@ final class AccesoPersona extends Repository
     /** @return list<array<string, mixed>> */
     private function registros(int $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             'SELECT DISTINCT r.id, r.titulo, r.tipo, r.fecha, r.fuente
                FROM registros r
                JOIN registro_sucesos rs ON rs.registro_id = r.id

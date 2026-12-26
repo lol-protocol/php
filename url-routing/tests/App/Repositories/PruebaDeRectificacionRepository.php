@@ -24,24 +24,24 @@ abstract class PruebaDeRectificacionRepository extends TestCase
     protected function mundo(string $driver): Database
     {
         $db = TestDatabases::fresh($driver, 'genealogy');
-        $db->execute("INSERT INTO grupos (id, apellido) VALUES (582317, 'García')");
-        $db->execute("INSERT INTO personas (id, nombres, apellidos, sexo, grupo_id) VALUES (?, 'Rosa Elena', 'García Soto', 'F', 582317)", [self::ELLA]);
-        $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Otro', 'Esposo')", [self::OTRA]);
-        $db->execute("INSERT INTO sucesos (id, tipo, fecha, descripcion) VALUES (?, 'nacimiento', '1850-03-04', 'Nació en casa')", [self::NACIMIENTO]);
-        $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'matrimonio', '1870-06-01')", [self::MATRIMONIO]);
+        $db->ejecutar("INSERT INTO grupos (id, apellido) VALUES (582317, 'García')");
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos, sexo, grupo_id) VALUES (?, 'Rosa Elena', 'García Soto', 'F', 582317)", [self::ELLA]);
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Otro', 'Esposo')", [self::OTRA]);
+        $db->ejecutar("INSERT INTO sucesos (id, tipo, fecha, descripcion) VALUES (?, 'nacimiento', '1850-03-04', 'Nació en casa')", [self::NACIMIENTO]);
+        $db->ejecutar("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'matrimonio', '1870-06-01')", [self::MATRIMONIO]);
         Siembra::participa($db, self::NACIMIENTO, self::ELLA);
         Siembra::participa($db, self::MATRIMONIO, self::ELLA);
         Siembra::participa($db, self::MATRIMONIO, self::OTRA);
         Siembra::enArbolPublico($db);
         $ahora = date('Y-m-d H:i:s');
-        $db->execute("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, estado, creado_en) VALUES (1, 'persona', ?, 'me_nombra', 'x', 'a@example.com', 'pendiente', ?)", [self::ELLA, $ahora]);
-        $db->execute("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, estado, creado_en) VALUES (2, 'persona', ?, 'otro', 'x', 'b@example.com', 'pendiente', ?)", [self::OTRA, $ahora]);
+        $db->ejecutar("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, estado, creado_en) VALUES (1, 'persona', ?, 'me_nombra', 'x', 'a@example.com', 'pendiente', ?)", [self::ELLA, $ahora]);
+        $db->ejecutar("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, estado, creado_en) VALUES (2, 'persona', ?, 'otro', 'x', 'b@example.com', 'pendiente', ?)", [self::OTRA, $ahora]);
 
         return $db;
     }
 
     protected static function valor(Database $db, string $sql, array $params = []): mixed
     {
-        return $db->fetchValue($sql, $params);
+        return $db->valor($sql, $params);
     }
 }

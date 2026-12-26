@@ -15,7 +15,7 @@ final class SucesoRepository extends Repository
      */
     public function find(int $id): ?array
     {
-        return $this->db->fetchOne(
+        return $this->db->fila(
             "SELECT s.id, s.tipo, {$this->privacidad->sqlFecha('s.fecha')} AS fecha, s.descripcion, s.lugar_ruta, l.nombre AS lugar_nombre
                FROM {$this->privacidad->sucesos()} s LEFT JOIN lugares l ON l.ruta = s.lugar_ruta
               WHERE s.id = ?",
@@ -26,7 +26,7 @@ final class SucesoRepository extends Repository
     /** @return list<array> */
     public function participantes(int $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             "SELECT sp.rol, p.id, p.nombres, p.apellidos
                FROM suceso_participantes sp JOIN {$this->privacidad->personas()} p ON p.id = sp.persona_id
               WHERE sp.suceso_id = ?
@@ -38,7 +38,7 @@ final class SucesoRepository extends Repository
     /** @return list<array> records that document this event, except those hidden by Privacidad::registros() */
     public function registros(int $id): array
     {
-        return $this->db->fetchAll(
+        return $this->db->filas(
             "SELECT r.id, r.titulo, r.tipo, {$this->privacidad->sqlFecha('r.fecha')} AS fecha
                FROM registro_sucesos rs JOIN {$this->privacidad->registros()} r ON r.id = rs.registro_id
               WHERE rs.suceso_id = ?

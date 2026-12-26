@@ -68,7 +68,7 @@ abstract class PruebaDePrivacidad extends TestCase
 
     protected function nacida(Database $db, int $id, string $fecha): void
     {
-        $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Prueba', 'Límite')", [$id]);
+        $db->ejecutar("INSERT INTO personas (id, nombres, apellidos) VALUES (?, 'Prueba', 'Límite')", [$id]);
         Siembra::enArbolPublico($db, $id);
         $this->suceso($db, $id - 6128000000 + 412000000 + 5000, 'nacimiento', $fecha, [$id]);
     }
@@ -76,7 +76,7 @@ abstract class PruebaDePrivacidad extends TestCase
     /** @param list<int> $participantes */
     protected function suceso(Database $db, int $id, string $tipo, string $fecha, array $participantes): void
     {
-        $db->execute('INSERT INTO sucesos (id, tipo, fecha) VALUES (?, ?, ?)', [$id, $tipo, $fecha]);
+        $db->ejecutar('INSERT INTO sucesos (id, tipo, fecha) VALUES (?, ?, ?)', [$id, $tipo, $fecha]);
         foreach ($participantes as $persona) {
             Siembra::participa($db, $id, $persona);
         }
