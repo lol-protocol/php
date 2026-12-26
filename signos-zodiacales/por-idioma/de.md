@@ -396,7 +396,7 @@ Aus der Goetia (17. Jahrhundert), einem Zauberbuch, das nicht zur Bibel gehört.
 | 61 | Zagan | König / Präsident | 33 | 20/01 – 24/01 | Verwandlung, Scharfsinn |
 | 62 | Valac | Präsident | 30 | 25/01 – 29/01 | Schätze, Schlangen |
 | 63 | Andras | Marquis | 30 | 30/01 – 03/02 | Zwietracht, Gewalt |
-| 64 | Flauros | Herzog | 20 | 04/02 – 08/02 | Vergangenheit und Zukunft, Feuer |
+| 64 | Flauros | Herzog | 36 | 04/02 – 08/02 | Vergangenheit und Zukunft, Feuer |
 | 65 | Andrealphus | Marquis | 30 | 09/02 – 13/02 | Mathematik, Astronomie, Verwandlung |
 | 66 | Kimaris | Marquis | 20 | 14/02 – 18/02 | Rhetorik, Logik, verlorene Gegenstände |
 | 67 | Amdusias | Herzog | 29 | 19/02 – 23/02 | Musik, Bäume |

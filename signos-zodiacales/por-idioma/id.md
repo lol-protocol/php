@@ -36,7 +36,7 @@ Penasaran, komunikatif dan berpikiran cepat.
 
 Dikaitkan dengan rasa ingin tahu dan kata-kata: tradisi menggambarkannya supel, serba bisa dan selalu punya pertanyaan baru, meski kadang kurang fokus.
 
-### ♋ Kanker
+### ♋ Cancer
 
 *21/06 – 22/07 · Air · Kardinal*
 
@@ -396,7 +396,7 @@ Dari Goetia (abad ke-17), sebuah grimoar yang bukan bagian dari Alkitab. Setiap 
 | 61 | Zagan | Raja / Presiden | 33 | 20/01 – 24/01 | Transformasi, kecerdikan |
 | 62 | Valac | Presiden | 30 | 25/01 – 29/01 | Harta karun, ular |
 | 63 | Andras | Marquis | 30 | 30/01 – 03/02 | Perselisihan, kekerasan |
-| 64 | Flauros | Adipati | 20 | 04/02 – 08/02 | Masa lalu dan masa depan, api |
+| 64 | Flauros | Adipati | 36 | 04/02 – 08/02 | Masa lalu dan masa depan, api |
 | 65 | Andrealphus | Marquis | 30 | 09/02 – 13/02 | Matematika, astronomi, transformasi |
 | 66 | Kimaris | Marquis | 20 | 14/02 – 18/02 | Retorika, logika, barang hilang |
 | 67 | Amdusias | Adipati | 29 | 19/02 – 23/02 | Musik, pepohonan |

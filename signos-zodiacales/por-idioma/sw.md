@@ -334,7 +334,7 @@ Kutoka Goetia (karne ya 17), kitabu cha uchawi kisicho sehemu ya Biblia. Kila ro
 | # | Jina | Cheo | Majeshi | Tarehe | Sifa |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Bael | Mfalme | 66 | 21/03 – 25/03 | Kutoonekana, hekima |
-| 2 | Agares | Duki | 31 | 26/03 – 30/03 | Lugha, wakimbizi, matetemeko ya ardhi |
+| 2 | Agares | Duki | 31 | 26/03 – 30/03 | Lugha, watoro, matetemeko ya ardhi |
 | 3 | Vassago | Mwana wa mfalme | 26 | 31/03 – 04/04 | Yaliyopita na yajayo, vitu vilivyopotea |
 | 4 | Samigina | Markizi | 30 | 05/04 – 09/04 | Sanaa huru, roho za wafu |
 | 5 | Marbas | Rais | 36 | 10/04 – 14/04 | Siri, magonjwa, uponyaji, sanaa za ufundi |
@@ -396,7 +396,7 @@ Kutoka Goetia (karne ya 17), kitabu cha uchawi kisicho sehemu ya Biblia. Kila ro
 | 61 | Zagan | Mfalme / Rais | 33 | 20/01 – 24/01 | Mabadiliko, werevu |
 | 62 | Valac | Rais | 30 | 25/01 – 29/01 | Hazina, nyoka |
 | 63 | Andras | Markizi | 30 | 30/01 – 03/02 | Mfarakano, ghasia |
-| 64 | Flauros | Duki | 20 | 04/02 – 08/02 | Yaliyopita na yajayo, moto |
+| 64 | Flauros | Duki | 36 | 04/02 – 08/02 | Yaliyopita na yajayo, moto |
 | 65 | Andrealphus | Markizi | 30 | 09/02 – 13/02 | Hisabati, astronomia, mabadiliko |
 | 66 | Kimaris | Markizi | 20 | 14/02 – 18/02 | Balagha, mantiki, vitu vilivyopotea |
 | 67 | Amdusias | Duki | 29 | 19/02 – 23/02 | Muziki, miti |

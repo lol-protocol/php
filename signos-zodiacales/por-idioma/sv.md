@@ -396,7 +396,7 @@ Ur Goetia (1600-talet), en trollbok som inte ingår i Bibeln. Varje ande delar p
 | 61 | Zagan | Kung / President | 33 | 20/01 – 24/01 | Förvandling, kvickhet |
 | 62 | Valac | President | 30 | 25/01 – 29/01 | Skatter, ormar |
 | 63 | Andras | Markis | 30 | 30/01 – 03/02 | Split, våld |
-| 64 | Flauros | Hertig | 20 | 04/02 – 08/02 | Det förflutna och framtiden, eld |
+| 64 | Flauros | Hertig | 36 | 04/02 – 08/02 | Det förflutna och framtiden, eld |
 | 65 | Andrealphus | Markis | 30 | 09/02 – 13/02 | Matematik, astronomi, förvandling |
 | 66 | Kimaris | Markis | 20 | 14/02 – 18/02 | Retorik, logik, förlorade föremål |
 | 67 | Amdusias | Hertig | 29 | 19/02 – 23/02 | Musik, träd |

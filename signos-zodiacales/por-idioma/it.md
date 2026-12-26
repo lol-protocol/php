@@ -396,7 +396,7 @@ Dalla Goetia (XVII secolo), un grimorio che non fa parte della Bibbia. Ogni spir
 | 61 | Zagan | Re / Presidente | 33 | 20/01 – 24/01 | Trasformazione, ingegno |
 | 62 | Valac | Presidente | 30 | 25/01 – 29/01 | Tesori, serpenti |
 | 63 | Andras | Marchese | 30 | 30/01 – 03/02 | Discordia, violenza |
-| 64 | Flauros | Duca | 20 | 04/02 – 08/02 | Passato e futuro, fuoco |
+| 64 | Flauros | Duca | 36 | 04/02 – 08/02 | Passato e futuro, fuoco |
 | 65 | Andrealphus | Marchese | 30 | 09/02 – 13/02 | Matematica, astronomia, trasformazione |
 | 66 | Kimaris | Marchese | 20 | 14/02 – 18/02 | Retorica, logica, oggetti smarriti |
 | 67 | Amdusias | Duca | 29 | 19/02 – 23/02 | Musica, alberi |

@@ -396,7 +396,7 @@ Uit de Goetia (17e eeuw), een grimoire dat geen deel van de Bijbel uitmaakt. Elk
 | 61 | Zagan | Koning / President | 33 | 20/01 – 24/01 | Gedaanteverandering, vernuft |
 | 62 | Valac | President | 30 | 25/01 – 29/01 | Schatten, slangen |
 | 63 | Andras | Markies | 30 | 30/01 – 03/02 | Tweedracht, geweld |
-| 64 | Flauros | Hertog | 20 | 04/02 – 08/02 | Verleden en toekomst, vuur |
+| 64 | Flauros | Hertog | 36 | 04/02 – 08/02 | Verleden en toekomst, vuur |
 | 65 | Andrealphus | Markies | 30 | 09/02 – 13/02 | Wiskunde, sterrenkunde, gedaanteverandering |
 | 66 | Kimaris | Markies | 20 | 14/02 – 18/02 | Retoriek, logica, verloren voorwerpen |
 | 67 | Amdusias | Hertog | 29 | 19/02 – 23/02 | Muziek, bomen |

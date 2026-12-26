@@ -1,5 +1,5 @@
 {
-  "version": "1.5.2",
+  "version": "1.5.3",
   "signo_occidental": {
     "tropical": [
       ["01-01","capricornio"],
@@ -3400,8 +3400,8 @@
     "ro": "59670d72b3c67ecc39932f56402010b99457c29e1e30a244f803dc2bb189bec5",
     "cs": "0fc1e9544da88cfff2d5618c67bcc68df8c8f4d40800165a252132df3e264e99",
     "fi": "b18327f835b40f01192983e801c0f23e87539992b157259b0dffbbb7ba121cc3",
-    "sw": "199023ef8a1f483485f3acf73458fe356c38deb259a8f5819c5ee0757e13d53f",
-    "da": "ece30b18697c29a2b9bbceb0cf1324191c1c374b8d2d15e49136c002617fc9b9"
+    "sw": "c8bbce85b209fcd56689a8c54996ccaafd9b4e927d49c87631a6a1de79cb7dd1",
+    "da": "967babe6838fd8b6aac6cab1b368fa20e23cc794ee602f5d5f00e541bfe8a313"
   },
   "arbol_celta": [
     ["01-01",["beth","abedul"]],

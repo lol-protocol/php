@@ -396,7 +396,7 @@ Din Goetia (secolul al XVII-lea), un grimoriu care nu face parte din Biblie. Fie
 | 61 | Zagan | Rege / Președinte | 33 | 20/01 – 24/01 | Transformare, spirit |
 | 62 | Valac | Președinte | 30 | 25/01 – 29/01 | Comori, șerpi |
 | 63 | Andras | Marchiz | 30 | 30/01 – 03/02 | Discordie, violență |
-| 64 | Flauros | Duce | 20 | 04/02 – 08/02 | Trecut și viitor, foc |
+| 64 | Flauros | Duce | 36 | 04/02 – 08/02 | Trecut și viitor, foc |
 | 65 | Andrealphus | Marchiz | 30 | 09/02 – 13/02 | Matematică, astronomie, transformare |
 | 66 | Kimaris | Marchiz | 20 | 14/02 – 18/02 | Retorică, logică, obiecte pierdute |
 | 67 | Amdusias | Duce | 29 | 19/02 – 23/02 | Muzică, copaci |

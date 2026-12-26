@@ -286,30 +286,30 @@ Ze Šem ha-Meforaš, „72písmenného jména“, které kabala odvozuje z Exodu
 | 30 | Omael | Panstva | 18/08 – 22/08 | Plodnost, trpělivost, hojnost |
 | 31 | Lecabel | Panstva | 23/08 – 28/08 | Nadání, zemědělství, inteligence |
 | 32 | Vasariah | Panstva | 29/08 – 02/09 | Shovívavost, spravedlnost, paměť |
-| 33 | Yehuiah | Moci | 03/09 – 07/09 | Věrnost, loajalita, rozlišování |
-| 34 | Lehahiah | Moci | 08/09 – 12/09 | Poslušnost, štěstí, mír |
-| 35 | Chavakiah | Moci | 13/09 – 17/09 | Usmíření, dědictví, soulad |
-| 36 | Menadel | Moci | 18/09 – 22/09 | Práce, věrnost, osvobození |
-| 37 | Aniel | Moci | 23/09 – 27/09 | Věda, vítězství, moudrost |
-| 38 | Haamiah | Moci | 28/09 – 02/10 | Pravda, ochrana, víra |
-| 39 | Rehael | Moci | 03/10 – 07/10 | Zdraví, dlouhověkost, poslušnost |
-| 40 | Ieiazel | Moci | 08/10 – 12/10 | Útěcha, osvobození, umění |
-| 41 | Hahahel | Mocnosti | 13/10 – 17/10 | Víra, povolání, ochrana |
-| 42 | Mikael | Mocnosti | 18/10 – 22/10 | Pořádek, cestování, ochrana |
-| 43 | Veuliah | Mocnosti | 23/10 – 27/10 | Prosperita, mír, hojnost |
-| 44 | Yelahiah | Mocnosti | 28/10 – 01/11 | Spravedlnost, odvaha, ochrana |
-| 45 | Sealiah | Mocnosti | 02/11 – 06/11 | Elán, energie, vůle |
-| 46 | Ariel | Mocnosti | 07/11 – 11/11 | Vnímání, zjevení, intuice |
-| 47 | Asaliah | Mocnosti | 12/11 – 16/11 | Rozjímání, pravda, spravedlnost |
-| 48 | Mihael | Mocnosti | 17/11 – 21/11 | Plodnost, láska, soulad |
-| 49 | Vehuel | Knížectví | 22/11 – 26/11 | Velikost, obdiv, povznesení |
-| 50 | Daniel | Knížectví | 27/11 – 01/12 | Výmluvnost, spravedlnost, rada |
-| 51 | Hahasiah | Knížectví | 02/12 – 06/12 | Moudrost, uzdravení, tajemství |
-| 52 | Imamiah | Knížectví | 07/12 – 11/12 | Osvobození, cestování, ochrana |
-| 53 | Nanael | Knížectví | 12/12 – 16/12 | Studium, diplomacie, komunikace |
-| 54 | Nithael | Knížectví | 17/12 – 21/12 | Dlouhověkost, stabilita, milost |
-| 55 | Mebahiah | Knížectví | 22/12 – 26/12 | Útěcha, jasnost mysli, ctnost |
-| 56 | Poyel | Knížectví | 27/12 – 31/12 | Štěstí, podpora, úspěch |
+| 33 | Yehuiah | Mocnosti | 03/09 – 07/09 | Věrnost, loajalita, rozlišování |
+| 34 | Lehahiah | Mocnosti | 08/09 – 12/09 | Poslušnost, štěstí, mír |
+| 35 | Chavakiah | Mocnosti | 13/09 – 17/09 | Usmíření, dědictví, soulad |
+| 36 | Menadel | Mocnosti | 18/09 – 22/09 | Práce, věrnost, osvobození |
+| 37 | Aniel | Mocnosti | 23/09 – 27/09 | Věda, vítězství, moudrost |
+| 38 | Haamiah | Mocnosti | 28/09 – 02/10 | Pravda, ochrana, víra |
+| 39 | Rehael | Mocnosti | 03/10 – 07/10 | Zdraví, dlouhověkost, poslušnost |
+| 40 | Ieiazel | Mocnosti | 08/10 – 12/10 | Útěcha, osvobození, umění |
+| 41 | Hahahel | Síly | 13/10 – 17/10 | Víra, povolání, ochrana |
+| 42 | Mikael | Síly | 18/10 – 22/10 | Pořádek, cestování, ochrana |
+| 43 | Veuliah | Síly | 23/10 – 27/10 | Prosperita, mír, hojnost |
+| 44 | Yelahiah | Síly | 28/10 – 01/11 | Spravedlnost, odvaha, ochrana |
+| 45 | Sealiah | Síly | 02/11 – 06/11 | Elán, energie, vůle |
+| 46 | Ariel | Síly | 07/11 – 11/11 | Vnímání, zjevení, intuice |
+| 47 | Asaliah | Síly | 12/11 – 16/11 | Rozjímání, pravda, spravedlnost |
+| 48 | Mihael | Síly | 17/11 – 21/11 | Plodnost, láska, soulad |
+| 49 | Vehuel | Knížata | 22/11 – 26/11 | Velikost, obdiv, povznesení |
+| 50 | Daniel | Knížata | 27/11 – 01/12 | Výmluvnost, spravedlnost, rada |
+| 51 | Hahasiah | Knížata | 02/12 – 06/12 | Moudrost, uzdravení, tajemství |
+| 52 | Imamiah | Knížata | 07/12 – 11/12 | Osvobození, cestování, ochrana |
+| 53 | Nanael | Knížata | 12/12 – 16/12 | Studium, diplomacie, komunikace |
+| 54 | Nithael | Knížata | 17/12 – 21/12 | Dlouhověkost, stabilita, milost |
+| 55 | Mebahiah | Knížata | 22/12 – 26/12 | Útěcha, jasnost mysli, ctnost |
+| 56 | Poyel | Knížata | 27/12 – 31/12 | Štěstí, podpora, úspěch |
 | 57 | Nemamiah | Archandělé | 01/01 – 05/01 | Prosperita, úspěch, osvobození |
 | 58 | Yeialel | Archandělé | 06/01 – 10/01 | Odvaha, uzdravení, vyrovnanost |
 | 59 | Harahel | Archandělé | 11/01 – 15/01 | Bohatství, literatura, studium |
@@ -396,7 +396,7 @@ Z Goetie (17. století), grimoáru, které není součástí Bible. Každý duch
 | 61 | Zagan | Král / Prezident | 33 | 20/01 – 24/01 | Proměna, důvtip |
 | 62 | Valac | Prezident | 30 | 25/01 – 29/01 | Poklady, hadi |
 | 63 | Andras | Markýz | 30 | 30/01 – 03/02 | Svár, násilí |
-| 64 | Flauros | Vévoda | 20 | 04/02 – 08/02 | Minulost a budoucnost, oheň |
+| 64 | Flauros | Vévoda | 36 | 04/02 – 08/02 | Minulost a budoucnost, oheň |
 | 65 | Andrealphus | Markýz | 30 | 09/02 – 13/02 | Matematika, astronomie, proměna |
 | 66 | Kimaris | Markýz | 20 | 14/02 – 18/02 | Rétorika, logika, ztracené předměty |
 | 67 | Amdusias | Vévoda | 29 | 19/02 – 23/02 | Hudba, stromy |
@@ -490,7 +490,7 @@ Ve védské astrologii má každý z 27 měsíčních domů (nakšater) svůj st
 | 26 | Uttara Bhadrapada | Neem \* | *Azadirachta indica* | Hloubka, moudrost, soucit |
 | 27 | Revati | Mahua | *Madhuca longifolia* | Něha, ochrana, soucit |
 
-\* Zdroje se v tomto stromu nakšatry rozcházejí.
+\* Zdroje se ohledně stromu této nakšatry rozcházejí.
 
 ## Numerologie: životní cesta
 

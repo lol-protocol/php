@@ -29,6 +29,27 @@ class PruebasDeEspiritus(unittest.TestCase):
         self.assertEqual(self.esp["demonios"][0]["legiones"], 66)   # Bael
         self.assertEqual(self.esp["demonios"][8]["legiones"], 200)  # Paimon
 
+    def test_las_legiones_son_las_de_la_lista_de_wikipedia(self):
+        # Comparadas una a una el 26/12/2026: cambiar una cifra pide volver a la fuente (ver el README).
+        self.assertEqual([d["legiones"] for d in self.esp["demonios"]], [
+            66, 31, 26, 30, 36, 10, 40, 30, 200, 50, 40, 60,
+            85, 30, 60, 26, 60, 30, 30, 22, 36, 36, 26, 19,
+            36, 30, 19, 26, 40, 29, 29, 72, 66, 26, 30, 26,
+            20, 26, 40, 30, 30, 29, 50, 30, 36, 6, 37, 33,
+            48, 20, 40, 36, 30, 30, 20, 26, 30, 36, 30, 36,
+            33, 30, 30, 36, 30, 20, 29, 80, 30, 26, 36, 36,
+        ])
+
+    def test_los_coros_que_se_confundian_llevan_su_nombre(self):
+        # Son vecinos y sus nombres se parecen: ya estuvieron cambiados de sitio en tres idiomas.
+        for codigo, nombres in {
+            "ko": ("역품천사", "능품천사", "권품천사"),
+            "cs": ("Síly", "Mocnosti", "Knížata"),
+            "vi": ("Dũng thần", "Quyền thần", "Lãnh thần"),
+        }.items():
+            claves = ("coro_virtudes", "coro_potestades", "coro_principados")
+            self.assertEqual(tuple(self.esp["terminos"][c][codigo] for c in claves), nombres, codigo)
+
     def test_los_ids_no_se_repiten_ni_dentro_ni_entre_las_dos_listas(self):
         ids = [e["id"] for e in self.esp["angeles"] + self.esp["demonios"]]
         self.assertEqual(len(ids), len(set(ids)))

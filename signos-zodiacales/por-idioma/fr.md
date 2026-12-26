@@ -396,7 +396,7 @@ De la Goétie (XVIIe siècle), un grimoire qui ne fait pas partie de la Bible. C
 | 61 | Zagan | Roi / Président | 33 | 20/01 – 24/01 | Transformation, esprit |
 | 62 | Valac | Président | 30 | 25/01 – 29/01 | Trésors, serpents |
 | 63 | Andras | Marquis | 30 | 30/01 – 03/02 | Discorde, violence |
-| 64 | Flauros | Duc | 20 | 04/02 – 08/02 | Passé et avenir, feu |
+| 64 | Flauros | Duc | 36 | 04/02 – 08/02 | Passé et avenir, feu |
 | 65 | Andrealphus | Marquis | 30 | 09/02 – 13/02 | Mathématiques, astronomie, transformation |
 | 66 | Kimaris | Marquis | 20 | 14/02 – 18/02 | Rhétorique, logique, objets perdus |
 | 67 | Amdusias | Duc | 29 | 19/02 – 23/02 | Musique, arbres |

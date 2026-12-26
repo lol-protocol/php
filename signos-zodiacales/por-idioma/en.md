@@ -396,7 +396,7 @@ From the Goetia (17th century), a grimoire that is not part of the Bible. Each s
 | 61 | Zagan | King / President | 33 | 20/01 – 24/01 | Transformation, wit |
 | 62 | Valac | President | 30 | 25/01 – 29/01 | Treasures, snakes |
 | 63 | Andras | Marquis | 30 | 30/01 – 03/02 | Discord, violence |
-| 64 | Flauros | Duke | 20 | 04/02 – 08/02 | Past and future, fire |
+| 64 | Flauros | Duke | 36 | 04/02 – 08/02 | Past and future, fire |
 | 65 | Andrealphus | Marquis | 30 | 09/02 – 13/02 | Mathematics, astronomy, transformation |
 | 66 | Kimaris | Marquis | 20 | 14/02 – 18/02 | Rhetoric, logic, lost objects |
 | 67 | Amdusias | Duke | 29 | 19/02 – 23/02 | Music, trees |
