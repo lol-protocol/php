@@ -83,7 +83,7 @@ export interface Persona {
   prendas: unknown[];
   paleta: Paleta;
   nombresPaleta: Partial<Paleta> | null;
-  coloresPrendas?: Array<{ nombre: string; roles: Record<string, { id: string; nombre: string; pct?: number | null }> }>;
+  coloresPrendas?: Array<{ prenda: string; nombre: string; roles: ColorPorPapel }>;
   etnia: Array<{ id: string; nombre: string; peso: number }> | null;
   estimaciones?: string[];
   avisos?: string[];
@@ -135,14 +135,16 @@ export interface ColorConPeso { id: string; nombre: string; hex: string; pct: nu
 export interface OpcionesMuestreo { anio?: number; preferidos?: string[]; refuerzo?: number }
 
 export interface Prenda { id: string; nombre: string; ranura: string; plantilla: string; params: unknown; col: unknown }
+/** De qué tinte salió el color de cada papel de una prenda; `pct` es su probabilidad. */
+export type ColorPorPapel = Record<string, { id: string; nombre: string; pct?: number | null; origen?: string }>;
 /** Una prenda ya armada, como las de `persona.prendas`. */
-export interface PrendaVestida { id: string; nombre: string; ranura: string; plantilla: string; params: Record<string, unknown>; colores: Record<string, string> }
+export interface PrendaVestida { id: string; nombre: string; ranura: string; plantilla: string; params: Record<string, unknown>; colores: Record<string, string>; colorInfo?: ColorPorPapel }
 export interface Etnia {
   id: string; nombre: string; grupo: string; regiones: string[]; prefijos: string[] | null; epoca: [number, number] | null; pieles: string[]; cabellos: Array<[string, number]>;
   peinados: string[]; barba: number; altura: [number, number]; corpulencia: Array<[string, number]>; nota?: string; fuente?: string; confianza: Confianza;
 }
 export interface Piel { id: string; nombre: string; hex: string }
-export interface Tinte { id: string; nombre: string; hex: string; familia: string; origen: string; costo: string; desde?: number; hasta?: number }
+export interface Tinte { id: string; nombre: string; hex: string; familia: string; origen: string; /** De 1 (barato) a 5. */ costo: number; desde?: number; hasta?: number }
 
 export interface OpcionesRenderizado { detalle?: Detalle; fondo?: string; contorno?: Contorno; vista?: Vista; compacto?: boolean }
 
