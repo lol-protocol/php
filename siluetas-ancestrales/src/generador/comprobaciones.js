@@ -17,9 +17,13 @@ export const numero = (campo, valor, min, max, unidad = '') => {
 };
 export const hexOId = (campo, valor, ids) => { if (!esHex(valor) && !ids.includes(valor)) falla(campo, valor, [...ids, '#rrggbb']); };
 
+export function validarObjeto(opc) {
+  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
+}
+
 /** Un nombre de opción mal escrito (`sexoo`) no se ignora, y `null` o un texto en lugar de las opciones tampoco. */
 export function validarNombres(opc, opciones) {
-  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
+  validarObjeto(opc);
   for (const k of Object.keys(opc)) if (!opciones.includes(k)) throw new Error(`Opción desconocida: «${k}»${sugerencia(k, opciones)}. Opciones: ${lista(opciones)}.`);
 }
 

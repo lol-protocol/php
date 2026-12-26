@@ -70,3 +70,10 @@
 - 🐛 `NaN` e `Infinity` salían como «null» en los errores; el árbol decía «anio no válido» y no comprobaba el rango.
 - 🐛 `bin/`: una salida en una carpeta que no existe o una entrada que es una carpeta daban el error crudo de Node.
 - ♻️ `mostrar` (texto de un valor en un error), una sola comprobación de opciones y de año, y `bin/archivos.js` para leer y escribir.
+
+## 🔧 Tercera revisión (2026-12-26)
+
+- 🐛 `buscarAtuendos` no comprobaba los valores: `prefijos: 'ab'` reventaba, `regiones: 'roma'` buscaba por trozos de texto y un `sexo` o `region` inexistente daba una lista vacía. Ahora son errores.
+- 🐛 `renderizar(null)` y `tintesDelAnio('…')` daban un `TypeError`.
+- 📝 `src/index.d.ts`: tipos para `buscarAtuendos`, las funciones de color y `poseAleatoria` (antes `unknown`).
+- ♻️ Los gestos del brazo se reparten en `brazo-base.js`, `gestos-juntos.js`, `gestos-cabeza.js` y `gestos-brazo.js`; la validación de la pose pasa a `validar-pose.js`. Los SVG salen idénticos.

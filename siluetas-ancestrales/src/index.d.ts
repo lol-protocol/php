@@ -119,6 +119,21 @@ export interface Atuendo {
   confianza: Confianza;
 }
 
+export interface FiltroAtuendos {
+  region?: string;
+  regiones?: string[];
+  prefijos?: string[];
+  excluirPrefijos?: string[];
+  anio?: number;
+  /** [desde, hasta] */
+  epoca?: [number, number];
+  sexo?: Sexo;
+  clase?: 'baja' | 'media' | 'alta';
+  edad?: number;
+}
+export interface ColorConPeso { id: string; nombre: string; hex: string; pct: number; origen: string }
+export interface OpcionesMuestreo { anio?: number; preferidos?: string[]; refuerzo?: number }
+
 export interface Prenda { id: string; nombre: string; ranura: string; plantilla: string; params: unknown; col: unknown }
 /** Una prenda ya armada, como las de `persona.prendas`. */
 export interface PrendaVestida { id: string; nombre: string; ranura: string; plantilla: string; params: Record<string, unknown>; colores: Record<string, string> }
@@ -187,7 +202,7 @@ export function generarFamilia(opc?: OpcionesFamilia): Familia;
 export function generarHoja(opc?: OpcionesHoja): Hoja;
 export function textoDeAnio(anio: number): string;
 export function nombreDeRuta(ruta: string): string;
-export function buscarAtuendos(filtro?: Record<string, unknown>): Atuendo[];
+export function buscarAtuendos(filtro?: FiltroAtuendos): Atuendo[];
 /** Cuántas entradas tiene cada parte del catálogo. */
 export function listarCatalogo(): Record<'perfilesDeColor' | 'atuendos' | 'prendas' | 'tintes' | 'pieles' | 'cabellos' | 'etnias' | 'peinados' | 'barbas' | 'tocados' | 'patrones', number>;
 export function listarRegiones(): Record<string, string>;
@@ -195,9 +210,10 @@ export function edadesDe(atuendo: Atuendo): [number, number];
 export function generarPaleta(opc?: { esquema?: string; semilla?: number | string; base?: string }): Paleta;
 export function generarRopaNueva(opc?: Pick<OpcionesPersona, 'semilla' | 'sexo' | 'estilo' | 'esquema' | 'paleta'>): { prendas: PrendaVestida[]; paleta: Paleta; nombre: string };
 export function tintesDelAnio(ids: string[], anio?: number): { ok: string[]; sustituye: Tinte | null };
-export function catalogoColores(...args: unknown[]): unknown;
-export function distribucionColor(prenda: string, rol?: string, opc?: { anio?: number; atuendo?: string }): Array<{ id: string; nombre: string; hex: string; pct: number; origen: string }>;
-export function muestrearColor(...args: unknown[]): unknown;
-export function muestrearColorLibre(...args: unknown[]): unknown;
-export function perfilDe(prenda: string, rol?: string): unknown;
-export function poseAleatoria(...args: unknown[]): Pose;
+export function catalogoColores(prenda: string, opc?: { anio?: number; atuendo?: string }): Record<string, ColorConPeso[]>;
+export function distribucionColor(prenda: string, rol?: string, opc?: { anio?: number; atuendo?: string }): ColorConPeso[];
+/** `azar` es el generador aleatorio interno de la biblioteca. */
+export function muestrearColor(prenda: string, rol: string, azar: unknown, opc?: OpcionesMuestreo): Omit<ColorConPeso, 'origen'> | null;
+export function muestrearColorLibre(prenda: string, rol: string, azar: unknown, opc?: OpcionesMuestreo): ColorConPeso | null;
+export function perfilDe(prenda: string, rol?: string): { nombre: string; pesos: Array<[string, number]> } | null;
+export function poseAleatoria(azar: unknown, intensidad?: number, perfil?: 'infantil' | 'mayor'): Pose;
