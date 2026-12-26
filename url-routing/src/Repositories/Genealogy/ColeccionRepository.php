@@ -45,7 +45,7 @@ final class ColeccionRepository extends Repository
      */
     public function fijarTextos(int $id, string $nombre, string $descripcion, bool $porRevisar): void
     {
-        $this->db->execute(
+        $this->db->ejecutar(
             'UPDATE colecciones SET nombre = ?, descripcion = ?' . ($porRevisar ? ', actualizado_en = CURRENT_TIMESTAMP' : '') . ' WHERE id = ?',
             [$nombre, $descripcion === '' ? null : $descripcion, $id]
         );
