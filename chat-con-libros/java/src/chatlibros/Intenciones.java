@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 
 /** Port de src/Texto/Intenciones.php: qué se le está diciendo al libro, según las frases del perfil del idioma. */
 final class Intenciones {
-    /** Sin signo de pregunta, desde cuántos términos lo que sigue a un saludo es una consulta (ver Intenciones.php). */
+    /** Desde cuántos términos una pregunta dice por sí sola qué buscar (ver Intenciones.php). */
     private static final int TERMINOS = 3;
     private static final int TERMINOS_CJK = 9;
 
@@ -32,22 +32,22 @@ final class Intenciones {
 
     /** Como «de», con la pregunta ya sin saludo. */
     private static String deReglas(Idioma idioma, String pregunta, String nombres) {
-        String q = Idioma.NO_LETRAS.matcher(idioma.normalizar(pregunta)).replaceAll(" ").trim();
+        String q = soloPalabras(idioma, pregunta);
         if (q.isEmpty()) {
             return null;
         }
         boolean cjk = idioma.esCjk();
         String texto = comparable(q, cjk);
-        if (coincide(idioma, "intencion.ayuda.contiene", false, texto, cjk)) {
+        if (contiene(idioma, "intencion.ayuda.contiene", texto, cjk)) {
             return "ayuda";
         }
-        if (coincide(idioma, "intencion.autor.contiene", false, texto, cjk)) {
+        if (contiene(idioma, "intencion.autor.contiene", texto, cjk)) {
             return "autor";
         }
-        if (coincide(idioma, "intencion.titulo.contiene", false, texto, cjk)) {
+        if (contiene(idioma, "intencion.titulo.contiene", texto, cjk)) {
             return "titulo";
         }
-        if (pideResumenDelLibro(idioma, pregunta, nombres) || coincide(idioma, "intencion.resumen.contiene", false, texto, cjk)) {
+        if (pideResumenDelLibro(idioma, pregunta, nombres) || contiene(idioma, "intencion.resumen.contiene", texto, cjk)) {
             return "resumen";
         }
         return null;
@@ -83,7 +83,7 @@ final class Intenciones {
             return false;
         }
         boolean cjk = idioma.esCjk();
-        tema = comparable(Idioma.NO_LETRAS.matcher(idioma.normalizar(tema)).replaceAll(" ").trim(), cjk);
+        tema = comparable(soloPalabras(idioma, tema), cjk);
         for (String palabra : deMayorAMenor(idioma.frases("intencion.resumen.libro"))) {
             tema = tema.replace(comparable(palabra, cjk), cjk ? "" : " ");
         }
@@ -108,7 +108,7 @@ final class Intenciones {
             Matcher m = Pattern.compile(idioma.esCjk()
                     ? "^[^\\p{L}\\p{N}]*(?:[\\p{L}\\p{N}]\\p{M}*){" + Idioma.largo(frase) + "}"
                     : "^[^\\p{L}\\p{N}]*(?:[\\p{L}\\p{M}\\p{N}]+(?:[^\\p{L}\\p{M}\\p{N}]+|\\z)){" + frase.split(" ").length + "}").matcher(pregunta);
-            if (m.find() && Idioma.NO_LETRAS.matcher(idioma.normalizar(m.group())).replaceAll(" ").trim().equals(frase)) {
+            if (m.find() && soloPalabras(idioma, m.group()).equals(frase)) {
                 return sinComienzo(idioma, pregunta.substring(m.end()), clave);
             }
         }
@@ -117,14 +117,29 @@ final class Intenciones {
 
     /** Si lo que sigue a un saludo no pregunta nada del libro: «Hola», «Hola, Ana», «Hola, ¿cómo estás?». */
     private static boolean esSoloSaludo(Idioma idioma, String resto) {
-        boolean pregunta = resto.chars().anyMatch(c -> "?¿？".indexOf(c) >= 0);
-        return idioma.terminos(resto).size() < (pregunta ? 1 : idioma.esCjk() ? TERMINOS_CJK : TERMINOS);
+        int terminos = idioma.terminos(resto).size();
+        return esPregunta(resto) ? terminos == 0 : esCorta(idioma, terminos);
     }
 
-    private static boolean coincide(Idioma idioma, String clave, boolean alInicio, String texto, boolean cjk) {
+    /** Si esa cantidad de términos es tan poca que sola puede no alcanzar para encontrar nada. */
+    static boolean esCorta(Idioma idioma, int terminos) {
+        return terminos < (idioma.esCjk() ? TERMINOS_CJK : TERMINOS);
+    }
+
+    /** Si el texto trae un signo de pregunta. */
+    static boolean esPregunta(String texto) {
+        return texto.chars().anyMatch(c -> "?¿？".indexOf(c) >= 0);
+    }
+
+    /** La pregunta normalizada, sin signos y con un solo espacio entre palabras. */
+    private static String soloPalabras(Idioma idioma, String pregunta) {
+        return Idioma.NO_LETRAS.matcher(idioma.normalizar(pregunta)).replaceAll(" ").trim();
+    }
+
+    /** Si el texto (ver comparable) contiene alguna de las frases de la clave. */
+    private static boolean contiene(Idioma idioma, String clave, String texto, boolean cjk) {
         for (String frase : idioma.frases(clave)) {
-            String f = comparable(frase, cjk);
-            if (alInicio ? texto.startsWith(f) : texto.contains(f)) {
+            if (texto.contains(comparable(frase, cjk))) {
                 return true;
             }
         }

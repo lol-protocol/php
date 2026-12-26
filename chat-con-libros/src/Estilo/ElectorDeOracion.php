@@ -6,6 +6,8 @@ namespace ChatLibros\Estilo;
 use ChatLibros\Busqueda\Indice;
 use ChatLibros\Libros\Ventanas;
 use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Intenciones;
+use ChatLibros\Texto\Lineas;
 
 /**
  * De un pasaje, la oración que más responde a la pregunta, recortada si es muy larga. Parafraseador la presenta y,
@@ -45,14 +47,14 @@ final class ElectorDeOracion
     {
         $oraciones = Ventanas::oraciones($pasaje);
         if ($oraciones === []) {
-            return trim($pasaje);
+            return Lineas::recortar($pasaje);
         }
         $mejor = self::mejor(array_map(
-            fn (string $o): float => $this->coincidencias($o, $terminos) * (self::esPregunta($o) ? $this->castigoPregunta : 1.0),
+            fn (string $oracion): float => $this->coincidencias($oracion, $terminos) * (Intenciones::esPregunta($oracion) ? $this->castigoPregunta : 1.0),
             $oraciones,
         ));
         $texto = $this->recortar($oraciones[$mejor], $terminos);
-        if ((mb_strlen($texto) < intdiv(self::ORACION_CORTA, $this->escala()) || self::esPregunta($oraciones[$mejor])) && isset($oraciones[$mejor + 1])) {
+        if ((mb_strlen($texto) < intdiv(self::ORACION_CORTA, $this->escala()) || Intenciones::esPregunta($oraciones[$mejor])) && isset($oraciones[$mejor + 1])) {
             $texto .= $this->idioma->espacio() . $this->recortar($oraciones[$mejor + 1], $terminos);
         }
         return $texto;
@@ -64,19 +66,14 @@ final class ElectorDeOracion
         return (int) array_search(max($puntajes), $puntajes, true);
     }
 
-    private static function esPregunta(string $oracion): bool
-    {
-        return str_contains($oracion, '?') || str_contains($oracion, '？');
-    }
-
     /** @param list<string> $terminos */
     private function coincidencias(string $texto, array $terminos): float
     {
-        $p = 0.0;
-        foreach (array_intersect(array_unique($this->idioma->terminos($texto)), $terminos) as $t) {
-            $p += $this->indice?->peso($t) ?? 1.0;
+        $puntaje = 0.0;
+        foreach (array_intersect(array_unique($this->idioma->terminos($texto)), $terminos) as $termino) {
+            $puntaje += $this->indice?->peso($termino) ?? 1.0;
         }
-        return $p;
+        return $puntaje;
     }
 
     /**
@@ -95,14 +92,13 @@ final class ElectorDeOracion
         if (count($clausulas) < 2) {
             return $oracion;
         }
-        $mejor = self::mejor(array_map(fn (string $c): float => $this->coincidencias($c, $terminos), $clausulas));
+        $mejor = self::mejor(array_map(fn (string $clausula): float => $this->coincidencias($clausula, $terminos), $clausulas));
         $partes = match ($mejor) {
             0 => [$clausulas[0]],
             1 => [$clausulas[0] . $this->idioma->espacio() . $clausulas[1]], // seguidas: no se corta nada entre las dos
             default => [$clausulas[0], '(…)', $clausulas[$mejor]],
         };
-        // Con rtrim() se quitarían bytes, no signos, y una «ь» o una «会» del final quedaría partida.
-        $texto = (string) preg_replace('/[;:,；：，\s]+$/Du', '', implode(' ', $partes));
+        $texto = Lineas::sinPausaFinal(implode(' ', $partes));
         return $mejor < count($clausulas) - 1 ? "$texto (…)" : $texto;
     }
 }

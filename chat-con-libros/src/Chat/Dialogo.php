@@ -63,9 +63,9 @@ final class Dialogo
             $libro = $this->conversador->libro();
             $texto = $this->generador->generar($libro->titulo, $libro->autor, $pregunta, $citas, $historial);
         } catch (GeneradorError $e) {
-            // Con la misma consulta que encontró los pasajes: una pregunta corta, sola, no encontraría nada.
+            // Con los pasajes que ya se encontraron: una pregunta corta, sola, no encontraría nada.
             return self::respuesta(
-                $this->conversador->citar($consulta),
+                $this->conversador->presentar(array_slice($pasajes, 0, Conversador::MAX_CITAS), $this->conversador->terminosParaBuscar($consulta), $pregunta),
                 'busqueda',
                 [],
                 $this->conversador->avisoDeFalloIa($pregunta, $e->getMessage()),
@@ -100,7 +100,7 @@ final class Dialogo
     private function anterior(array $historial): string
     {
         foreach (array_reverse($historial) as $turno) {
-            if ($this->conversador->cantidadDeTerminos($turno['pregunta']) > 0 && $this->conversador->intencion($turno['pregunta']) === null) {
+            if ($this->conversador->tieneTema($turno['pregunta'])) {
                 return $turno['pregunta'];
             }
         }

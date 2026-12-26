@@ -82,6 +82,8 @@ final class PruebasIdiomas {
         Conversador raro = new Conversador(Libro.desdeTexto("Idioma: es\n\nHola."));
         comprobar("una pregunta con solo espacios de Unicode está vacía, y una orden entre ellos es una orden", raro.responder("　\u00a0").equals(Idioma.cargar("es").mensaje("vacia"))
                 && raro.responder("　/original　").equals(Idioma.cargar("es").mensaje("estilo.no-disponible")));
+        comprobar("un extracto no termina en una coma o un punto y coma, tampoco de ancho completo",
+                Conversador.extracto("他来了，他走了", 4).equals("他来了…") && Conversador.extracto("uno, dos", 5).equals("uno…"));
         comprobar("el punto de una abreviatura o de una inicial no corta la oración", Ventanas.oraciones("She saw Mr. Darcy. E. Gardiner came. It was I. He left.")
                 .equals(java.util.List.of("She saw Mr. Darcy.", "E. Gardiner came.", "It was I.", "He left.")));
         comprobar("extracto cuenta caracteres como PHP y no parte un emoji", Conversador.extracto("😀".repeat(5), 5).equals("😀".repeat(5))

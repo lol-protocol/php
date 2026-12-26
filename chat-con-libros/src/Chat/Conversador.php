@@ -168,14 +168,32 @@ final class Conversador
         if (Lineas::recortar($pregunta) === '') {
             return $idioma->mensaje('vacia');
         }
-        if (preg_match('/^\/(original|moderno)$/i', Lineas::recortar($pregunta), $m) === 1) {
+        $estilo = self::ordenDeEstilo($pregunta);
+        if ($estilo !== null) {
             if (!$this->tieneEstilos()) {
                 return $idioma->mensaje('estilo.no-disponible');
             }
-            $this->estilo = strtolower($m[1]);
-            return $idioma->mensaje('estilo.' . $this->estilo);
+            $this->estilo = $estilo;
+            return $idioma->mensaje("estilo.$estilo");
         }
         return $this->reglas->intencion($pregunta, $this->idiomaDeLaPregunta($pregunta));
+    }
+
+    /** «original» o «moderno» si lo escrito es la orden «/original» o «/moderno»; null si no. */
+    private static function ordenDeEstilo(string $pregunta): ?string
+    {
+        return preg_match('/^\/(original|moderno)$/i', Lineas::recortar($pregunta), $m) === 1 ? strtolower($m[1]) : null;
+    }
+
+    /**
+     * Si una pregunta habla de algo del libro: no lo hacen «hola», «¿quién lo escribió?», «¿por qué?» ni «/original» (que aquí no
+     * cambia el estilo: se puede preguntar por un turno viejo). Es la que completa a la que la sigue.
+     */
+    public function tieneTema(string $pregunta): bool
+    {
+        return $this->cantidadDeTerminos($pregunta) > 0
+            && self::ordenDeEstilo($pregunta) === null
+            && $this->reglas->intencion($pregunta, $this->idiomaDeLaPregunta($pregunta)) === null;
     }
 
     /** El idioma en que parece estar escrita la pregunta; el del libro si no se reconoce, o si es dudoso. */
@@ -271,9 +289,17 @@ final class Conversador
         } elseif ($terminos === []) {
             $terminos = $this->terminosParaBuscar($anterior); // «¿Por qué?» no trae con qué elegir la oración
         }
-        if ($pasajes === []) {
-            return $this->noEncuentro($pregunta);
-        }
+        return $pasajes === [] ? $this->noEncuentro($pregunta) : $this->presentar($pasajes, $terminos, $pregunta);
+    }
+
+    /**
+     * La respuesta con unos pasajes ya encontrados, en el idioma de la pregunta.
+     *
+     * @param non-empty-list<Cita> $pasajes del mejor al peor
+     * @param list<string> $terminos con los que se elige la oración, en un libro largo
+     */
+    public function presentar(array $pasajes, array $terminos, string $pregunta): string
+    {
         return $this->redactor->redactar($pasajes, $terminos, $pregunta, $this->idiomaDeLaPregunta($pregunta), $this->estilo);
     }
 

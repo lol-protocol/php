@@ -5,14 +5,14 @@ flowchart TB
         paginaweb["web/index.html + app.js<br/>(sin scripts en línea, CSP estricta)"]
         apiphp["web/api.php"]
         chatphp["bin/chat.php<br/>REPL en la terminal"]
-        terminal["Consola<br/>fallar(): STDERR y salir"]
+        terminal["Consola (+ ArgumentosDeChat)<br/>fallar(): STDERR y salir"]
         chatjava["Chat.java<br/>REPL en la terminal"]
         paginaweb -- "fetch JSON" --> apiphp
     end
 
     subgraph php["Núcleo PHP (src/)"]
         direction TB
-        api["Api (+ SoloLocal, HistorialDelCliente)<br/>Host/Origin, JSON, límites,<br/>libros de una lista fija"]
+        api["Api (+ SoloLocal, PedidoDePregunta,<br/>HistorialDelCliente)<br/>Host/Origin, JSON, límites,<br/>libros de una lista fija"]
         dialogo["Dialogo<br/>reglas, búsqueda o IA"]
         conv_php["Conversador<br/>intención + pasajesPara<br/>(+ BuscadorDePasajes, RespuestasDeReglas,<br/>TerminosDeLaPregunta, PreparadorDeTerminos)"]
         sigue["Seguimiento<br/>«¿Y la hermana?»: la pregunta<br/>junto con la anterior"]

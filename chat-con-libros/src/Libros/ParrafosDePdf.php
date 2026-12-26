@@ -39,16 +39,15 @@ final class ParrafosDePdf
         $parrafos = [];
         $anterior = null;
         foreach ($paginas as $lineas) {
-            $margen = self::margenes($lineas);
+            $margenes = self::margenes($lineas);
             $deOtraPagina = true;
             foreach ($lineas as $linea) {
-                $clase = $linea['alto'] >= $alto * self::LETRA_DE_TITULO && mb_strlen($linea['texto']) <= self::LARGO_DE_TITULO
-                    ? DocumentoATexto::CAPITULO : DocumentoATexto::TEXTO;
+                $clase = self::esTitulo($linea, $alto) ? DocumentoATexto::CAPITULO : DocumentoATexto::TEXTO;
                 $ultimo = count($parrafos) - 1;
-                $sigue = $anterior !== null && $parrafos[$ultimo]['clase'] === $clase && ($clase === DocumentoATexto::CAPITULO
-                    ? !$deOtraPagina && $linea['y'] - $anterior['y'] < $linea['alto'] * 3
-                    : !self::empiezaParrafo($linea, $anterior, $margen, $deOtraPagina));
-                if ($sigue) {
+                $empieza = $anterior === null || $parrafos[$ultimo]['clase'] !== $clase || ($clase === DocumentoATexto::CAPITULO
+                    ? self::empiezaTitulo($linea, $anterior, $deOtraPagina)
+                    : self::empiezaParrafo($linea, $anterior, $margenes, $deOtraPagina));
+                if (!$empieza) {
                     $parrafos[$ultimo]['texto'] = self::unir($parrafos[$ultimo]['texto'], $linea['texto']);
                 } else {
                     $parrafos[] = ['clase' => $clase, 'texto' => $linea['texto']];
@@ -58,6 +57,27 @@ final class ParrafosDePdf
             }
         }
         return $parrafos;
+    }
+
+    /**
+     * Si una línea es corta y de letra más grande que la del texto.
+     *
+     * @param Renglon $linea
+     */
+    private static function esTitulo(array $linea, float $altoDelTexto): bool
+    {
+        return $linea['alto'] >= $altoDelTexto * self::LETRA_DE_TITULO && mb_strlen($linea['texto']) <= self::LARGO_DE_TITULO;
+    }
+
+    /**
+     * Si es otro título y no la segunda línea del anterior, que va cerca y en la misma página.
+     *
+     * @param Renglon $linea
+     * @param Renglon $anterior
+     */
+    private static function empiezaTitulo(array $linea, array $anterior, bool $deOtraPagina): bool
+    {
+        return $deOtraPagina || $linea['y'] - $anterior['y'] >= $linea['alto'] * 3;
     }
 
     /**
@@ -92,8 +112,8 @@ final class ParrafosDePdf
     private static function margenes(array $lineas): array
     {
         $porBloque = [];
-        foreach ($lineas as $l) {
-            $porBloque[$l['bloque']][] = $l;
+        foreach ($lineas as $linea) {
+            $porBloque[$linea['bloque']][] = $linea;
         }
         $desdePagina = $lineas === [] ? 0.0 : self::elMasComun(array_column($lineas, 'x'));
         $hastaPagina = $lineas === [] ? 0.0 : max(array_column($lineas, 'hasta'));
@@ -123,7 +143,7 @@ final class ParrafosDePdf
      */
     private static function elMasComun(array $valores): float
     {
-        $veces = array_count_values(array_map(static fn (float $v): string => (string) (round($v * 2) / 2), $valores));
+        $veces = array_count_values(array_map(static fn (float $valor): string => (string) (round($valor * 2) / 2), $valores));
         arsort($veces);
         return (float) array_key_first($veces);
     }
