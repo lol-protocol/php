@@ -7,7 +7,7 @@ declare(strict_types=1);
 /**
  * @param array<string, mixed> $ejemplos
  * @param array<string, mixed> $citas
- * @param array<string, mixed> $idiomas
+ * @param array<string, array<string, mixed>> $idiomas por código (leerIdiomas())
  * @param array<string, true> $aprobadas elementos con revisión que aprueba (ver elementosAprobados())
  * @param list<string> $pendientes ids de citas verificadas a las que aún les falta revisión o etiquetas
  * @return list<array{carpeta: string, id: string, lang: string, texto: string, palabras: list<array{string, string}>, pie: array{string, string}|null}>
@@ -21,7 +21,7 @@ function frasesParaGenerar(array $ejemplos, array $citas, array $idiomas, array 
             $frases[] = ['carpeta' => 'ejemplos', 'id' => $frase['id'], 'lang' => $lang, 'texto' => $frase['texto'], 'palabras' => $frase['palabras'], 'pie' => null];
         }
     }
-    $codigosDeDosLetras = array_column($idiomas['idiomas'], 'codigo2', 'codigo');
+    $codigosDeDosLetras = array_column($idiomas, 'codigo2', 'codigo');
     foreach ($citas['citas'] as $cita) {
         if ($cita['estado'] !== 'verificada') {
             continue;
