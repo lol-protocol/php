@@ -2753,6 +2753,8 @@ function articulaciones(azar, k, v, { hombros, codos }) {
     dedos: redondear(1 + (azar.entre(0.8, 1.25) - 1) * k, 2),
   };
 }
+/** Un valor entre `a` y `b`, escalado por la intensidad `k` y con `d` decimales. */
+const variador = (azar, k) => (a, b, d = 1) => redondear(azar.entre(a, b) * k, d);
 /** Un ángulo de brazo caído para cada lado. */
 const angulosDe = (azar, a, b) => ({ 1: redondear(azar.entre(a, b)), '-1': redondear(azar.entre(a, b)) });
 
@@ -2765,7 +2767,7 @@ const angulosDe = (azar, a, b) => ({ 1: redondear(azar.entre(a, b)), '-1': redon
  */
 function poseAleatoria(azar, intensidad = 1, perfil) {
   const k = limitar(intensidad, 0, 1.5);
-  const v = (a, b, d = 1) => redondear(azar.entre(a, b) * k, d);
+  const v = variador(azar, k);
   if (perfil === 'infantil' || perfil === 'mayor') return poseSegunEdad(azar, k, perfil);
   return {
     modo: 'casual',
@@ -2786,7 +2788,7 @@ function poseAleatoria(azar, intensidad = 1, perfil) {
  * a veces una mano sobre el pecho.
  */
 function poseSegunEdad(azar, k, perfil) {
-  const v = (a, b, d = 1) => redondear(azar.entre(a, b) * k, d);
+  const v = variador(azar, k);
   const nino = perfil === 'infantil';
   return {
     modo: 'casual',
@@ -5950,6 +5952,7 @@ const { BARBAS_ID } = __m['src/figura/cabeza/barbas'];
 const { validarPosturaYPose } = __m['src/generador/validar-pose'];
 
 
+const SEXOS = ['f', 'm'];
 const LETRAS_PALETA = ['A', 'B', 'C', 'D'];
 /** `vestir` es una lista de ids o un objeto { ranura: id }: aquí siempre como lista. */
 const listaDeVestir = (vestir) => (Array.isArray(vestir) ? vestir : Object.values(vestir));
@@ -5967,7 +5970,7 @@ const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
 const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
 /** Sexo, edad y medidas; la postura, el saludo y la pose, en validar-pose.js. */
 function validarCuerpo(opc) {
-  if (opc.sexo !== undefined) enLista('Sexo', opc.sexo, ['f', 'm']);
+  if (opc.sexo !== undefined) enLista('Sexo', opc.sexo, SEXOS);
   if (opc.edad !== undefined) numero('Edad', opc.edad, EDAD_MIN, EDAD_MAX, ' años');
   if (opc.altura !== undefined) numero('Altura', opc.altura, ALTURA_MIN, ALTURA_MAX, ' cm');
   if (opc.corpulencia !== undefined) {
@@ -5995,7 +5998,7 @@ function validarFiltro(filtro) {
   validarNombres(filtro, FILTROS);
   const dado = (k) => filtro[k] !== undefined && filtro[k] !== null;
   const textos = (k) => { if (dado(k) && !(Array.isArray(filtro[k]) && filtro[k].every((x) => typeof x === 'string'))) throw new Error(`${k} debe ser una lista de textos, no ${mostrar(filtro[k])}.`); };
-  if (dado('sexo')) enLista('Sexo', filtro.sexo, ['f', 'm']);
+  if (dado('sexo')) enLista('Sexo', filtro.sexo, SEXOS);
   if (dado('clase')) enLista('Clase', filtro.clase, CLASES);
   if (dado('region')) enLista('Región', filtro.region, Object.keys(REGIONES));
   ['regiones', 'prefijos', 'excluirPrefijos'].forEach(textos);
@@ -6070,7 +6073,7 @@ function validarOpciones(opc = {}) {
   validarPrendas(opc);
 }
 
-Object.assign(__e, { LETRAS_PALETA, listaDeVestir, validarAnio, validarDetalle, validarDibujo, validarFiltro, validarNombres, validarOpciones, validarSemilla });
+Object.assign(__e, { LETRAS_PALETA, SEXOS, listaDeVestir, validarAnio, validarDetalle, validarDibujo, validarFiltro, validarNombres, validarOpciones, validarSemilla });
 return __e;
 })();
 
@@ -6085,6 +6088,8 @@ const { PATRONES_ID } = __m['src/nucleo/patrones'];
 const { sugerencia, mostrar } = __m['src/nucleo/texto'];
 const { propio } = __m['src/nucleo/tablas'];
 
+/** Los lados de la ropa asimétrica. */
+const LADOS = ['izq', 'der'];
 const LARGOS = ['pecho', 'cintura', 'cadera', 'muslo-alto', 'muslo', 'rodilla', 'bajo-rodilla', 'pantorrilla', 'tobillo', 'suelo'];
 
 /** Valores permitidos de cada parámetro enumerado (los demás son números, booleanos o textos libres). */
@@ -6098,7 +6103,7 @@ const TIPOS = {
   bolsillosPantalon: ['cargo', 'jean', 'pliegues'],
   bolsillosTorso: ['pecho', 'cadera', 'canguro', 'ambos'],
   pieles: ['cuello', 'puños', 'bajo', 'todo'],
-  lado: ['izq', 'der'],
+  lado: LADOS,
   abertura: ['frente', 'lado'],
   cierre: ['broche', 'fibula', 'abierta'],
   cuello: ['collar', 'gargantilla', 'cuentas-largas', 'pectoral', 'gorguera', 'alto', 'bufanda', 'lazo', 'corbata', 'piel', 'esclavina', 'chalina', 'triangulo', 'babero', 'trapelacucha'],
@@ -6172,7 +6177,7 @@ function validarPrenda(prenda) {
   if (problemas.length) throw new Error(problemas.join(' '));
 }
 
-Object.assign(__e, { LARGOS, PARAMS, TIPOS, problemasDeParams, validarPrenda });
+Object.assign(__e, { LADOS, LARGOS, PARAMS, TIPOS, problemasDeParams, validarPrenda });
 return __e;
 })();
 
@@ -6913,6 +6918,7 @@ return __e;
 __m['src/generador/ropa-nueva'] = (() => {
 const __e = {};
 // Ropa nueva elegida al azar.
+const { LADOS } = __m['src/ropa/tipos'];
 const { crearAzar } = __m['src/nucleo/azar'];
 const { oscurecer } = __m['src/nucleo/color'];
 const { redondear } = __m['src/nucleo/numeros'];
@@ -6948,7 +6954,7 @@ function paramsTorso(azar, { estilo, vestido, festivo, ornato }) {
     ribeteBajo: azar.bool(ornato) ? redondear(azar.entre(0.015, 0.035), 3) : false,
     bandas: azar.bool(ornato * 0.5) ? azar.elegir(['central', 'lateral']) : undefined,
     botones: azar.bool(0.3) ? azar.int(3, 8) : 0,
-    cruzada: azar.bool(0.12) ? azar.elegir(['izq', 'der']) : undefined,
+    cruzada: azar.bool(0.12) ? azar.elegir(LADOS) : undefined,
     volantes: vestido && azar.bool(festivo ? 0.4 : 0.1) ? azar.int(1, 3) : 0,
     patron: patronAzar(azar, festivo ? 0.35 : 0.15),
     bandaPatron: azar.bool(ornato * 0.5) ? azar.elegir(ROLES_PATRON) : undefined,
@@ -6969,7 +6975,7 @@ function paramsManto(azar, ornato) {
   const tipo = azar.elegir(['capa', 'poncho', 'drapeado', 'chal']);
   const params = { capa: { largo: azar.elegir(['cadera', 'muslo', 'pantorrilla', 'tobillo', 'suelo']), ancho: redondear(azar.entre(0.6, 1.3)), cierre: 'broche', ribete: azar.bool(0.6), ribeteBajo: azar.bool(ornato) },
       poncho: { largo: azar.elegir(['cadera', 'muslo-alto', 'muslo']), ancho: redondear(azar.entre(0.8, 1.2)), listas: azar.int(0, 4), punta: redondear(azar.entre(0.02, 0.09), 2), patron: patronAzar(azar, 0.35) },
-      drapeado: { largo: azar.elegir(['pantorrilla', 'tobillo', 'suelo']), lado: azar.elegir(['izq', 'der']), pliegues: azar.int(3, 7), orla: azar.bool(0.6), patron: patronAzar(azar, 0.25) },
+      drapeado: { largo: azar.elegir(['pantorrilla', 'tobillo', 'suelo']), lado: azar.elegir(LADOS), pliegues: azar.int(3, 7), orla: azar.bool(0.6), patron: patronAzar(azar, 0.25) },
       chal: { largo: azar.elegir(['pecho', 'cintura', 'cadera']), flecos: azar.bool(0.5), patron: patronAzar(azar, 0.3) } }[tipo];
   return { tipo, params };
 }
@@ -7013,10 +7019,10 @@ function generarRopaNueva(opc = {}) {
     add('capa', tipo, params, col({ principal: pal.B ?? pal.A, secundario: pal.A }), 'Manto nuevo');
   }
   // Faja, cuello, calzado, accesorios
-  if (azar.bool(vestido ? 0.45 : 0.55)) add('faja', 'faja', { y: azar.elegir(['cintura', 'cintura', 'cadera', 'pecho']), ancho: redondear(azar.entre(0.008, 0.05), 3), hebilla: azar.bool(0.4), cuelga: azar.bool(0.3) ? azar.elegir(['izq', 'der']) : undefined, doble: azar.bool(0.2), patron: patronAzar(azar, 0.2) }, col({ principal: pal.C ?? pal.A, ribete: pal.D }), 'Faja nueva');
+  if (azar.bool(vestido ? 0.45 : 0.55)) add('faja', 'faja', { y: azar.elegir(['cintura', 'cintura', 'cadera', 'pecho']), ancho: redondear(azar.entre(0.008, 0.05), 3), hebilla: azar.bool(0.4), cuelga: azar.bool(0.3) ? azar.elegir(LADOS) : undefined, doble: azar.bool(0.2), patron: patronAzar(azar, 0.2) }, col({ principal: pal.C ?? pal.A, ribete: pal.D }), 'Faja nueva');
   if (azar.bool(festivo ? 0.8 : 0.4)) add('cuello', 'cuello', { tipo: azar.elegir(CUELLOS), colgante: azar.bool(0.4) }, col({ principal: pal.D ?? pal.B, secundario: pal.B }), 'Adorno de cuello nuevo');
   add('calzado', 'calzado', { tipo: azar.elegir(CALZADOS), hebilla: azar.bool(0.2) }, col({ principal: oscurecer(pal.C ?? pal.A, 0.35), secundario: pal.B }), 'Calzado nuevo');
-  if (azar.bool(ornato * 0.7)) add('accesorio', 'accesorio', { tipo: azar.elegir(['brazaletes', 'bolso']), alto: azar.bool(0.3), lado: azar.elegir(['izq', 'der']) }, col({ principal: pal.D }), 'Accesorio nuevo');
+  if (azar.bool(ornato * 0.7)) add('accesorio', 'accesorio', { tipo: azar.elegir(['brazaletes', 'bolso']), alto: azar.bool(0.3), lado: azar.elegir(LADOS) }, col({ principal: pal.D }), 'Accesorio nuevo');
   return { prendas: out, paleta: pal, nombre: `Ropa nueva (${estilo}), semilla ${semilla}` };
 }
 
@@ -7313,7 +7319,7 @@ const __e = {};
 const { mostrar } = __m['src/nucleo/texto'];
 const { personaSegun } = __m['src/generador/persona-vestida'];
 const { validarObjeto } = __m['src/generador/comprobaciones'];
-const { validarAnio, validarDetalle, validarSemilla } = __m['src/generador/validacion'];
+const { SEXOS, validarAnio, validarDetalle, validarSemilla } = __m['src/generador/validacion'];
 const { GENERACIONES_MAX, GENERACIONES_MIN, nombreDeRuta, validarLinaje } = __m['src/familia/linaje'];
 const { dibujarArbol } = __m['src/familia/arbol'];
 const { crearAzar } = __m['src/nucleo/azar'];
@@ -7345,7 +7351,7 @@ function generarFamilia(opc = {}) {
   const personas = [];
 
   const recorrer = (ruta, nodo, etniaHeredada, nacHijo, g) => {
-    const sexoDe = g === 0 ? (sexo ?? azar.hijo('sexo').elegir(['f', 'm'])) : (ruta.endsWith('p') ? 'm' : 'f');
+    const sexoDe = g === 0 ? (sexo ?? azar.hijo('sexo').elegir(SEXOS)) : (ruta.endsWith('p') ? 'm' : 'f');
     const e = nodo?.etnia ?? etniaHeredada;
     let nacimiento, anioRetrato, edadRetrato;
     if (g === 0) { edadRetrato = edad; anioRetrato = anio; nacimiento = anio - edad; }

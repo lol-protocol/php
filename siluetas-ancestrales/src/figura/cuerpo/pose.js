@@ -34,6 +34,8 @@ function articulaciones(azar, k, v, { hombros, codos }) {
     dedos: redondear(1 + (azar.entre(0.8, 1.25) - 1) * k, 2),
   };
 }
+/** Un valor entre `a` y `b`, escalado por la intensidad `k` y con `d` decimales. */
+const variador = (azar, k) => (a, b, d = 1) => redondear(azar.entre(a, b) * k, d);
 /** Un ángulo de brazo caído para cada lado. */
 const angulosDe = (azar, a, b) => ({ 1: redondear(azar.entre(a, b)), '-1': redondear(azar.entre(a, b)) });
 
@@ -46,7 +48,7 @@ const angulosDe = (azar, a, b) => ({ 1: redondear(azar.entre(a, b)), '-1': redon
  */
 export function poseAleatoria(azar, intensidad = 1, perfil) {
   const k = limitar(intensidad, 0, 1.5);
-  const v = (a, b, d = 1) => redondear(azar.entre(a, b) * k, d);
+  const v = variador(azar, k);
   if (perfil === 'infantil' || perfil === 'mayor') return poseSegunEdad(azar, k, perfil);
   return {
     modo: 'casual',
@@ -67,7 +69,7 @@ export function poseAleatoria(azar, intensidad = 1, perfil) {
  * a veces una mano sobre el pecho.
  */
 function poseSegunEdad(azar, k, perfil) {
-  const v = (a, b, d = 1) => redondear(azar.entre(a, b) * k, d);
+  const v = variador(azar, k);
   const nino = perfil === 'infantil';
   return {
     modo: 'casual',

@@ -8,15 +8,16 @@
 		a.href = URL.createObjectURL(blob);
 		a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 	}
+	const comoSvg = () => new Blob([G.ultimo], { type: 'image/svg+xml' });
 	function descargarSvg() {
-		if (G.ultimo) bajar(new Blob([G.ultimo], { type: 'image/svg+xml' }), `silueta-${G.semilla}.svg`);
+		if (G.ultimo) bajar(comoSvg(), `silueta-${G.semilla}.svg`);
 	}
 	// PNG: se dibuja el SVG en un lienzo al doble de su tamaño (con el fondo elegido; transparente si no hay fondo).
 	function descargarPng() {
 		const estado = $('estado-descarga');
 		const [, ancho, alto] = G.ultimo.match(/viewBox="0 0 (\d+) (\d+)"/) || [];
 		if (!ancho) { estado.textContent = 'No se pudo leer el tamaño de la figura.'; return; }
-		const url = URL.createObjectURL(new Blob([G.ultimo], { type: 'image/svg+xml' }));
+		const url = URL.createObjectURL(comoSvg());
 		const img = new Image();
 		img.onload = () => {
 			const lienzo = document.createElement('canvas'); lienzo.width = ancho * 2; lienzo.height = alto * 2;

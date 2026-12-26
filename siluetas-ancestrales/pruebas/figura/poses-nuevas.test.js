@@ -5,10 +5,9 @@ import { readFileSync } from 'node:fs';
 import { generarPersona, renderizar, PRENDAS } from '../../src/index.js';
 import { brazoLado, BRAZOS_LIBRES, MANOS, medidas, poseAleatoria, SALUDOS_ESTILO } from '../../src/figura/cuerpo/cuerpo.js';
 import { crearAzar } from '../../src/nucleo/azar.js';
-import { puntosDeRuta } from '../ayuda.js';
+import { puntosDeRuta, media } from '../ayuda.js';
 import { validarOpciones } from '../../src/generador/validacion.js';
 
-const media = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
 test('manos juntas y brazos cruzados ocupan los dos brazos cuando no hay saludo', () => {
   for (const manos of ['juntas', 'cruzados']) {

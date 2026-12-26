@@ -4,8 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generarPersona, generarPersonaConRopaNueva, generarRopaNueva, renderizar, PRENDAS } from '../../src/index.js';
 import { validarPrenda, problemasDeParams, TIPOS } from '../../src/ropa/tipos.js';
+import { idsDe } from '../ayuda.js';
 
-const ids = (svg) => new Set([...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
 
 test('sexo no válido: error claro en vez de "Cannot read properties of undefined"', () => {
   assert.throws(() => generarPersona({ sexo: 'z' }), /Sexo no válido.*'f', ?'m'|Sexo no válido.*f, m/);
@@ -45,10 +45,10 @@ test('edad, altura y corpulencia fuera de rango o no numéricas lanzan error', (
 test('dos personas que solo difieren en el rostro no comparten ids en una misma página', () => {
   const a = generarPersona({ semilla: 5 });
   const b = { ...a, rostro: { ...a.rostro, ancho: a.rostro.ancho + 0.05 } };
-  const ia = ids(renderizar(a)), ib = ids(renderizar(b));
+  const ia = idsDe(renderizar(a)), ib = idsDe(renderizar(b));
   assert.equal([...ia].filter((x) => ib.has(x)).length, 0);
   // El texto descriptivo no cambia el dibujo ni el prefijo.
-  assert.equal([...ids(renderizar({ ...a, titulo: 'otro' }))].join(), [...ia].join());
+  assert.equal([...idsDe(renderizar({ ...a, titulo: 'otro' }))].join(), [...ia].join());
 });
 
 test('renderizar rechaza un peinado, una barba, un tocado o una prenda mal escritos', () => {

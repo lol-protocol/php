@@ -7,6 +7,8 @@ import { PATRONES_ID } from '../nucleo/patrones.js';
 import { sugerencia, mostrar } from '../nucleo/texto.js';
 import { propio } from '../nucleo/tablas.js';
 
+/** Los lados de la ropa asimétrica. */
+export const LADOS = ['izq', 'der'];
 export const LARGOS = ['pecho', 'cintura', 'cadera', 'muslo-alto', 'muslo', 'rodilla', 'bajo-rodilla', 'pantorrilla', 'tobillo', 'suelo'];
 
 /** Valores permitidos de cada parámetro enumerado (los demás son números, booleanos o textos libres). */
@@ -20,7 +22,7 @@ export const TIPOS = {
   bolsillosPantalon: ['cargo', 'jean', 'pliegues'],
   bolsillosTorso: ['pecho', 'cadera', 'canguro', 'ambos'],
   pieles: ['cuello', 'puños', 'bajo', 'todo'],
-  lado: ['izq', 'der'],
+  lado: LADOS,
   abertura: ['frente', 'lado'],
   cierre: ['broche', 'fibula', 'abierta'],
   cuello: ['collar', 'gargantilla', 'cuentas-largas', 'pectoral', 'gorguera', 'alto', 'bufanda', 'lazo', 'corbata', 'piel', 'esclavina', 'chalina', 'triangulo', 'babero', 'trapelacucha'],
