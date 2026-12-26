@@ -2,7 +2,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Ignora /node_modules/	1	1	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto para otra IA: web-animations/	68	61	Markdown			no	no		n/a	📄
 00-LEEME.md	🎬 Web animations: guía corta	56	38	Markdown			no	no	🎬💻🚀🌐📦⚠️🧪📚	n/a	📄🔣
-01-CAMBIOS.md	Cambios de las últimas revisiones: despliegue, animaciones, contraste, nombres, DRY y pruebas	221	167	Markdown			no	no	🐛📝♻️🧪🧩🗄🎨🏷	n/a	📄🔣
+01-CAMBIOS.md	Cambios de las últimas revisiones: despliegue, animaciones, contraste, nombres, DRY y pruebas	225	169	Markdown			no	no	🐛📝♻️🧪🧩🗄🎨🏷	n/a	📄🔣
 02-PENDIENTES.md	Pendientes de web-animations/	12	9	Markdown			no	no	🔴🟡🟢	n/a	📄🔣
 README.md	Animaciones Web	222	197	Markdown			no	no	📋	n/a	📄🔣
 bin/armar-comun.js	Lo que comparten build-common.js y build-common-css.js: unir los módulos y --comprobar	27	20	JavaScript	Node >=22	65	sí	no		no	💬📏

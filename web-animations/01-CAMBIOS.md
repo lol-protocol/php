@@ -1,3 +1,7 @@
+# Cambios: enlace roto en la copia desplegada
+
+- 🐛 El `README.md` publicado enlazaba `tests/README.md`, que no se despliega.
+
 # Cambios: la lluvia de código al cambiar el ancho
 
 - 🐛 **R** · al girar el teléfono o cambiar el ancho de la ventana, las columnas se pisaban o quedaban ralas: ahora se rehacen.
