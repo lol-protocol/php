@@ -123,7 +123,11 @@ function main(array $argv): int
         return comprobarPiezas($archivos);
     }
 
-    escribirPiezas($destino, $archivos);
+    try {
+        escribirPiezas($destino, $archivos);
+    } catch (RuntimeException $error) {
+        return salirConError($error);
+    }
     echo 'Escritos ' . count($archivos) . ' archivos en ' . ($destino === CARPETA_PIEZAS ? 'citas-pos/generado/piezas/' : $destino . '/') . ($canales !== null ? ' (canales: ' . ($canales === [] ? 'ninguno' : implode(', ', $canales)) . ')' : '') . ".\n";
     return 0;
 }
