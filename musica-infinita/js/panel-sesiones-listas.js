@@ -35,12 +35,7 @@
     /** Vacía un desplegable y le pone una opción por cada elemento (valor y texto salen de las funciones dadas). */
     function llenarOpciones(sel, elementos, valor, texto) {
       sel.textContent = '';
-      for (const x of elementos) {
-        const o = document.createElement('option');
-        o.value = valor(x);
-        o.textContent = texto(x);
-        sel.append(o);
-      }
+      window.Dom.agregarOpciones(sel, elementos, valor, texto);
     }
 
     /** Los controles de la lista elegida: su modo, si repite y cuáles se pueden usar. */
