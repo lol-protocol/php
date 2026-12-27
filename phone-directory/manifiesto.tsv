@@ -4,7 +4,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	58	52	Markdown			no	no		n/a	📄
 00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	293	241	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈⚠🕯💬⚡🏠🔒🏢🔗📏🗄🛡🐛	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	300	247	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈⚠🕯💬⚡🏠🔒🏢🔗📏🗄🛡🐛	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	58	46	Markdown			no	no	📋🔴🟠🧹🟡✅	n/a	📄🔣
 README.md	Phone Directory Parser for Genealogical Records	618	466	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	98	76	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -171,7 +171,7 @@ src/PhoneDirectory/RecordLinker.php	Proposes which entries in different director
 src/PhoneDirectory/SchemaBuilding.php	Crear la tabla y sus índices, y completar una tabla vieja con las columnas que le faltan. Lo usa SqlDialect, que	84	55	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/SqlDialect.php	The SQL that differs between SQLite, MySQL/MariaDB and PostgreSQL.	87	54	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/SurnameKeys.php	Phonetic keys for finding spelling variants of a surname.	63	42	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/PhoneDirectory/TextFolding.php	(auto) define TextFolding	72	46	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/PhoneDirectory/TextFolding.php	(auto) define TextFolding	79	49	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Utf8.php	Checks on the encoding of the text the parsers and the databases read.	29	17	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/PhoneDirectory/Validation/InputValidator.php	(auto) define InputValidator	33	26	PHP	PHP >=8.1	65	no	no		no	📏
 src/PhoneDirectory/Words.php	Splitting a text into words and writing a word in Title Case, as the names and the surname keys need.	23	12	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
@@ -234,7 +234,7 @@ tests/PhoneDirectory/PhoneDirectoryCatalogStatisticsTest.php	Statistics and the 
 tests/PhoneDirectory/PhoneDirectoryDatabaseCase.php	Fixture of the PhoneDirectoryPDODatabase tests: an in-memory database as the owner.	25	18	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/PhoneDirectoryDatabaseCriteriaTest.php	Search by criteria: unknown criteria, empty values, literal wildcards.	70	50	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PhoneDirectoryDatabaseCrudTest.php	Connecting, creating the table, inserting and reading entries.	90	72	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/PhoneDirectoryDatabaseFindersTest.php	The finders by name and street, and the accent-insensitive search.	63	45	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/PhoneDirectoryDatabaseFindersTest.php	The finders by name and street, and the accent-insensitive search.	75	55	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PhoneDirectoryDatabaseRecalculatedKeysTest.php	Vaciar full_name_folded y llamar a createTable() recalcula las claves de una base ya creada (ver el README).	42	30	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PhoneDirectoryDatabaseRoundTripTest.php	What survives a trip through the database: surnames, language, provenance, phone.	76	59	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/PhoneDirectoryDatabaseSchemaTest.php	Upgrading an old table and sharing a database with the juridical table.	58	46	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
@@ -282,7 +282,7 @@ tests/PhoneDirectory/StreetRulesTest.php	(auto) define StreetRulesTest	63	53	PHP
 tests/PhoneDirectory/SurnameKeysTest.php	(auto) define SurnameKeysTest	74	60	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/TemporaryFiles.php	Temporary files and paths for a test, deleted when it ends, also when it fails.	41	29	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/TestDatabases.php	The databases several tests start from: one with no tables, on any engine, and one of the first version of the module.	63	46	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/TextFoldingTest.php	(auto) define TextFoldingTest	23	16	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
+tests/PhoneDirectory/TextFoldingTest.php	(auto) define TextFoldingTest	47	34	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/Utf8Test.php	(auto) define Utf8Test	26	20	PHP	PHP >=8.1	90	no	no		es prueba	🧪📏
 tests/PhoneDirectory/WordListSyncTest.php	The word lists of the three parsers come from data/palabras.json: none can drift from it unnoticed.	127	99	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/WordsTest.php	(auto) define WordsTest	27	21	PHP	PHP >=8.1	90	no	no		es prueba	🧪📏
