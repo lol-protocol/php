@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 /** El archivo datos/dinamicos/segundo-etiquetador.json: su ruta, su aviso y cómo se escribe (qué se etiqueta, en segundo.php). */
 
+/** @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía. */
 const ARCHIVO_SEGUNDO_ETIQUETADOR = DATOS_DINAMICOS . '/segundo-etiquetador.json';
 
+/** @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía. */
 const AVISO_SEGUNDO_ETIQUETADOR = 'Generado por citas-pos/bin/segundo-etiquetador.php con el etiquetador de etiquetador-pos/: no se edita a mano. Son las etiquetas de una máquina, no una revisión: el revisor automático las compara con las etiquetas puestas a mano. Las etiquetas a mano no se copian de aquí, o el acuerdo dejaría de medir nada.';
 
 /**
@@ -13,6 +15,7 @@ const AVISO_SEGUNDO_ETIQUETADOR = 'Generado por citas-pos/bin/segundo-etiquetado
  *
  * @param array<string, list<array{string, string}>> $etiquetas
  * @param array<string, list<string>> $contracciones
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function jsonDelSegundoEtiquetador(string $herramienta, array $etiquetas, array $contracciones): string
 {
@@ -42,6 +45,7 @@ function jsonDelSegundoEtiquetador(string $herramienta, array $etiquetas, array 
  *
  * @return array<string, mixed>|null null si el archivo no existe (el revisor sigue sin segundo etiquetador)
  * @throws RuntimeException|JsonException si no se puede leer o no tiene esa forma
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function leerSegundoEtiquetador(string $ruta): ?array
 {

@@ -14,7 +14,11 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/cargar.php';
 
-/** @param list<string> $argv */
+/**
+ * @param list<string> $argv
+ *
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
+ */
 function main(array $argv): int
 {
     try {

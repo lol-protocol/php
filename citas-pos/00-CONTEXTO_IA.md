@@ -6,7 +6,7 @@ Carpeta `citas-pos/` del monorepo `lol-protocol/php`. Se responde y documenta en
 Apoyo de marketing para Contrastocolor (el etiquetador POS de `etiquetador-pos/`): citas célebres de dominio público, coloreadas por categoría UPOS, para el sitio y el correo. Hoy solo `spa`, 6 citas candidatas, 5 verificadas.
 
 ## Stack y dependencias
-- PHP 8.3, **sin Composer ni autoloader**. `src/cargar.php` carga una lista fija de módulos: un archivo nuevo en `src/` hay que añadirlo ahí.
+- PHP 8.3 (la CI también prueba 8.4), **sin Composer ni autoloader**. `src/cargar.php` carga una lista fija de módulos: un archivo nuevo en `src/` hay que añadirlo ahí.
 - Dentro del repo: `../etiquetador-pos/` (Python 3.10+, genera el segundo etiquetador) y `../Listado-colores/exportes/lexico-ud.tsv`.
 - Pruebas de navegador: Node y Playwright con Chromium, en `pruebas/navegador/`.
 
