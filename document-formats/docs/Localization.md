@@ -320,12 +320,17 @@ i18n.subscribe(lang => {
 ### Dynamic Content Translation
 
 ```javascript
-// Translate data returned from API
+// "Large Format" -> "largeFormat", "Asia-Pacific" -> "asiaPacific", as the translation files name them
+const vocabularyKey = value => value.split(/[\s/-]+/).filter(Boolean)
+    .map((word, i) => (i ? word[0].toUpperCase() + word.slice(1).toLowerCase() : word.toLowerCase()))
+    .join('');
+
+// Translate data returned from API. A word the files don't have stays as it came.
 function translateFormat(format) {
     return {
         ...format,
-        category: i18n.t(`categories.${format.category.toLowerCase()}`),
-        region: i18n.t(`regions.${format.region.toLowerCase()}`)
+        category: i18n.t(`categories.${vocabularyKey(format.category)}`, format.category),
+        region: i18n.t(`regions.${vocabularyKey(format.region)}`, format.region)
     };
 }
 ```

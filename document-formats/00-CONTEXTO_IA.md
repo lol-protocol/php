@@ -25,4 +25,5 @@ Medidas de papel, documentos, libros y pantallas en CSV, con librería de JavaSc
 - Desde esta carpeta: `node tools/build_library.js` y `node tools/generate_api_examples.js`
 - Desde la raíz, con Chromium: `python3 document-formats/tests/pruebas_navegador.py`
 - Desde la raíz, tras añadir o cambiar archivos: `python3 .github/scripts/manifiesto.py document-formats`
+- Desplegar: `bash document-formats/despliegue/desplegar-vps.sh <destino>` simula; con `--aplicar` copia `app/` y los datos
 - Importar: `php document-formats/tools/import_database.php` con `DB_DSN`, `DB_USER` y `DB_PASSWORD`

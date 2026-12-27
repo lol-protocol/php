@@ -5,6 +5,10 @@ carries the details. Dates are those of the merge.
 
 ## Unreleased
 
+- Fix: the examples in the guides work as written: the PHP endpoint passes `escape` to `fgetcsv()` (deprecated without
+  it since PHP 8.4), the frontend guide reads the CSV with `fetchCSV()` and creates its selector, its country values
+  match the data, the recommender names existing formats and the translation example builds two-word keys.
+- Added: `despliegue/desplegar-vps.sh` copies the demo to a web folder (it only simulates unless given `--aplicar`).
 - Fix: in the demo, a browser set to Norwegian (`nb`, `nn`) starts in Norwegian instead of English, and the Compare tab
   also splits names on `，`, `、` and `،`. In the library, `SpecificationManager` no longer keeps the "not found" of a
   question asked before the specifications loaded.
