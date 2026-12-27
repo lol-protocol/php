@@ -13,14 +13,14 @@
   'use strict';
 
   const VP = raiz.VisualPuro;
-  const Al = raiz.Almacen;
+  const Almacen = raiz.Almacen;
 
   function crear(app, vis) {
     const $ = app.$;
     const caja = $('panel-visual');
     const sel = $('preset');
     const controles = $('preset-controles');
-    vis.presetsUsuario = Al.cargarPresets().map(VP.validar).filter(Boolean);
+    vis.presetsUsuario = VP.validarPropios(Almacen.cargarPresets());
 
     // el espacio que comparten los módulos del panel
     const espacio = { app: app, $: $, vis: vis, sel: sel, controles: controles };

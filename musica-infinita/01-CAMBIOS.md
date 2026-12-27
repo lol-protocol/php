@@ -55,3 +55,9 @@ Solo se agregaron archivos nuevos; no se tocó ningún archivo existente.
 - 🐞 B · `js/generador.js` · un estilo desconocido (`estilo: 'x'`, o un nombre como `toString`) rompía la generación con «Cannot read properties of undefined»; ahora se trata como «auto». Un `inicio` que no es número da 0 en vez de eventos con NaN. Pruebas nuevas en `pruebas/generador.test.js`; la música de las semillas conocidas no cambia (huella idéntica sobre 390 generaciones).
 - 🗃️ Sin tocar · `Planificador.tramos(Infinity)` agota la memoria, pero la exportación limita los minutos a 1–120: no se alcanza desde la app.
 
+
+## Limpieza: fugas al grabar, nombres y repeticiones
+
+- 🐞 `js/exportar-grabacion.js` · cada grabación dejaba un nodo de audio conectado a la salida, y la URL del código del grabador no se liberaba. Prueba nueva.
+- 🏷️ N · `envolventeMod` nombraba dos funciones distintas (`sf2-regiones.js` las calcula y `sintetizador-sf.js` las programa): ahora `envolventeDeModulacion` y `programarEnvolventeMod`; `lfoMod` → `lfoDeModulacion`; `limpiar` → `purgarVoces` (motor) y `borrarPendiente` (visualizador); `limpiarCascada` → `lienzoDeCascada`; `Al` → `Almacen`.
+- 🧩 D · la tabla de golpes de batería equivalentes estaba dos veces (ahora `golpeEquivalente` en `comun.js`); validar los ajustes propios de la MilkDrop, cuatro (`validarPropios`); los LFO de una voz de SoundFont, cuatro llamadas iguales; los arreglos del espectro, tres (`arregloDe`). Las visualizaciones son una sola tabla (clave, nombre y método) en vez de dos listas y diez `if`.

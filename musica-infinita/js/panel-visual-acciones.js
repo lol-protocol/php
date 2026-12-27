@@ -7,14 +7,14 @@
   'use strict';
 
   const VP = raiz.VisualPuro;
-  const Al = raiz.Almacen;
+  const Almacen = raiz.Almacen;
 
   function montar(espacio) {
     const { app, $, vis } = espacio;
     const llenarLista = espacio.llenarLista;
 
     function guardarPropios() {
-      Al.guardarPresets(vis.presetsUsuario);
+      Almacen.guardarPresets(vis.presetsUsuario);
     }
 
     $('preset-guardar').addEventListener('click', function () {

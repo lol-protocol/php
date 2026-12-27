@@ -13,7 +13,7 @@
   'use strict';
 
   const S = raiz.Sesiones;
-  const Al = raiz.Almacen;
+  const Almacen = raiz.Almacen;
 
   function crear(app) {
     const $ = app.$;
@@ -21,7 +21,7 @@
     const opciones = { estilos: app.estilos, modos: app.modos };
 
     // ---- lo guardado, saneado
-    const crudo = Al.cargarSesiones();
+    const crudo = Almacen.cargarSesiones();
     const datos = {
       favoritos: (Array.isArray(crudo.favoritos) ? crudo.favoritos : []).slice(0, S.MAX.favoritos).map(function (f) { return S.validarFavorito(f, opciones); }).filter(Boolean),
       listas: (Array.isArray(crudo.listas) ? crudo.listas : []).slice(0, S.MAX.listas).map(S.validarLista).filter(Boolean),
@@ -29,7 +29,7 @@
     };
 
     function guardar() {
-      if (!Al.guardarSesiones(datos)) app.avisar('No se pudo guardar en el navegador (¿sin espacio?).');
+      if (!Almacen.guardarSesiones(datos)) app.avisar('No se pudo guardar en el navegador (¿sin espacio?).');
     }
 
     // ---- aplicar una configuración y avisar de lo que falte

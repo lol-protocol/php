@@ -13,7 +13,7 @@ for (const m of ['config', 'canales', 'interno', 'sf']) require('../js/sintetiza
 require('../js/sintetizador.js');
 
 const METODOS = {
-  SintetizadorCanales: ['apagar', 'crearCanal', 'limpiar', 'modoMidi', 'ponerReverb', 'ponerSoundFont', 'ponerTempo', 'ponerVolumen', 'registrar', 'silenciar', 'tocar'],
+  SintetizadorCanales: ['apagar', 'crearCanal', 'purgarVoces', 'modoMidi', 'ponerReverb', 'ponerSoundFont', 'ponerTempo', 'ponerVolumen', 'registrar', 'silenciar', 'tocar'],
   SintetizadorInterno: ['bufferInterno', 'bufferRuido', 'onda', 'tocarBateria', 'tocarInterno'],
   SintetizadorSf: ['bufferSf', 'lfo', 'precalentar', 'precargarSf', 'precargarSf', 'tocarSf'],
 };
