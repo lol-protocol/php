@@ -29,6 +29,7 @@
     ESTILO_PRESETS: vpAjustes.ESTILO_PRESETS,
     MATIZ_ESTILO: vpAjustes.MATIZ_ESTILO,
     validar: vpAjustes.validar,
+    validarPropios: vpAjustes.validarPropios,
     mezclar: vpAjustes.mezclar,
     suavizarPreset: vpAjustes.suavizarPreset,
     paraEstilo: vpAjustes.paraEstilo,

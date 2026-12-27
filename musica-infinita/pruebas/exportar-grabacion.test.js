@@ -75,7 +75,7 @@ function entorno(opciones) {
     },
     Planificador: { nombreArchivo: function (ext) { r.push('nombreArchivo(' + ext + ')'); return 'musica.' + ext; } },
     performance: { now: function () { return tiempos.ahora; } },
-    URL: { createObjectURL: function (b) { r.push('createObjectURL(' + b.type + ')'); return 'blob:grabador'; } },
+    URL: { createObjectURL: function (b) { r.push('createObjectURL(' + b.type + ')'); return 'blob:grabador'; }, revokeObjectURL: function (u) { r.push('revokeObjectURL(' + u + ')'); } },
     Blob: class { constructor(partes, o) { this.partes = partes; this.type = o.type; r.push('Blob(' + o.type + ', ' + partes.length + ' partes: ' + partes.map((p) => (/class Grabador/.test(p) ? 'worklet#' + hashTexto(p) : p)).join(',') + ')'); } },
     AudioWorkletNode: class {
       constructor(c, nombre, o) {
@@ -166,7 +166,7 @@ test('la grabación a FLAC no cambia (hash de referencia)', async () => {
   const a = await trazar();
   assert.equal(resumen(await trazar()), resumen(a), 'dos pasadas iguales dan el mismo registro');
   assert.ok(a.length > 80, 'el registro es muy corto: ' + a.length);
-  assert.equal(resumen(a), '4fdae08d6c2a10a5');
+  assert.equal(resumen(a), '0d058bc0d000940e');
 });
 
 test('graba con el worklet o con el ScriptProcessor, y al terminar descarga el FLAC y avisa', async () => {
@@ -202,4 +202,14 @@ test('pulsar «Grabar» dos veces seguidas no arranca dos grabaciones', async ()
   // y se puede detener con normalidad
   await e.acciones.alternarGrabacion();
   assert.equal(e.estado.grabacion, null);
+});
+
+test('al detener no queda nada conectado ni la URL del worklet sin liberar', async () => {
+  for (const worklet of [true, false]) {
+    const e = entorno({ worklet: worklet, tocando: true, respondeFin: true });
+    await grabar(e, 'una toma', async () => {});
+    const r = e.r.join('\n');
+    assert.match(r, /silencio#1\.disconnect\(\)/, 'el nodo mudo hacia la salida se suelta (worklet: ' + worklet + ')');
+    assert.match(r, /revokeObjectURL\(blob:grabador\)/, 'la URL del código del grabador se libera');
+  }
 });

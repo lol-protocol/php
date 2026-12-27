@@ -69,7 +69,7 @@
       else if (ev.canal === CANAL_BATERIA) this.tocarBateria(ev, t, canal);
       else this.tocarInterno(ev, t, canal);
       if (this.alTocar) this.alTocar(ev, t);
-      this.limpiar(t);
+      this.purgarVoces(t);
     },
 
     registrar: function (voz) {
@@ -81,7 +81,8 @@
       }
     },
 
-    limpiar: function (t) {
+    /** Olvida las voces que ya terminaron, para que la lista no crezca sin fin. */
+    purgarVoces: function (t) {
       if (this.voces.length < 32) return;
       this.voces = this.voces.filter(function (v) { return v.fin > t - 0.1; });
     },

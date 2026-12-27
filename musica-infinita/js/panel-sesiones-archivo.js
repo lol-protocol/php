@@ -7,15 +7,20 @@
   'use strict';
 
   const S = raiz.Sesiones;
-  const Al = raiz.Almacen;
+  const Almacen = raiz.Almacen;
   const VP = raiz.VisualPuro;
   const P = raiz.Planificador;
 
   function montar(espacio) {
     const { app, $, estado, datos, opciones, guardar } = espacio;
 
+    /** Los ajustes propios de la MilkDrop: los del visualizador si ya arrancó; si no, los guardados. */
+    function presetsPropios() {
+      return estado.vis ? estado.vis.presetsUsuario : VP.validarPropios(Almacen.cargarPresets());
+    }
+
     $('ses-exportar').addEventListener('click', function () {
-      const presets = estado.vis ? estado.vis.presetsUsuario : Al.cargarPresets().map(VP.validar).filter(Boolean);
+      const presets = presetsPropios();
       const incluir = $('ses-incluir-midi').checked;
       const json = S.exportarSesion({
         ajustes: app.ajustesApp(),
@@ -37,13 +42,13 @@
       if (!f) return;
       try {
         const r = S.importarSesion(await f.text(), opciones);
-        const presetsActuales = estado.vis ? estado.vis.presetsUsuario : Al.cargarPresets().map(VP.validar).filter(Boolean);
+        const presetsActuales = presetsPropios();
         const u = S.fusionar({ favoritos: datos.favoritos, listas: datos.listas, presets: presetsActuales }, { favoritos: r.favoritos, listas: r.listas, presets: r.presets });
         datos.favoritos = u.favoritos;
         datos.listas = u.listas;
         guardar();
         // ajustes de la MilkDrop
-        Al.guardarPresets(u.presets);
+        Almacen.guardarPresets(u.presets);
         if (estado.vis) {
           estado.vis.presetsUsuario = u.presets;
           if (estado.panelVisual) estado.panelVisual.actualizar();
@@ -69,7 +74,6 @@
         app.avisar('No se pudo importar: ' + err.message);
       }
     });
-
   }
 
   raiz.PanelSesionesArchivo = { montar: montar };
