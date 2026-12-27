@@ -514,3 +514,7 @@ Se pasó axe-core por todas las pantallas, en tema claro (1280 px) y oscuro (360
   `repasar()` suma las dos vueltas (lo hacía a mano `ActualizadorDeTasas`).
 - ♿ Los encabezados de las tablas dicen si son de columna o de fila (`scope`).
 
+
+## `BoletaRepositoryTest` partido por temas (25-dic-2026)
+- 🧩 La paginación pasa a `BoletaPaginacionTest` y el orden de la ficha a `FichaDeClienteOrdenTest`; lo que repetían
+  (pedir el cliente #1 y crear una boleta) está en `BoletaRepositoryTestCase`. Las mismas pruebas y comprobaciones.
