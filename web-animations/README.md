@@ -136,6 +136,7 @@ Piden Node 22 o más (el `nodejs` de `apt` en Ubuntu 24.04 es el 18: instala el 
 
 ```bash
 npm ci
+npx playwright install --with-deps chromium   # la primera vez: baja Chromium (pide sudo)
 npm test
 ```
 

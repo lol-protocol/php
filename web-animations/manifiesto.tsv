@@ -1,15 +1,15 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .gitignore	Ignora /node_modules/	1	1	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto para otra IA: web-animations/	68	61	Markdown			no	no		n/a	📄
-00-LEEME.md	🎬 Web animations: guía corta	56	38	Markdown			no	no	🎬💻🚀🌐📦⚠️🧪📚	n/a	📄🔣
-01-CAMBIOS.md	Cambios de las últimas revisiones: despliegue, animaciones, contraste, nombres, DRY y pruebas	230	172	Markdown			no	no	🐛♻️📝🧪🧩🗄🎨🏷	n/a	📄🔣
-02-PENDIENTES.md	Pendientes de web-animations/	12	9	Markdown			no	no	🔴🟡🟢	n/a	📄🔣
-README.md	Animaciones Web	222	197	Markdown			no	no	📋	n/a	📄🔣
+00-LEEME.md	🎬 Web animations: guía corta	61	42	Markdown			no	no	🎬💻🚀🌐📦🔒⚠️🧪📚	n/a	📄🔣
+01-CAMBIOS.md	Cambios de las últimas revisiones: despliegue, animaciones, contraste, nombres, DRY y pruebas	238	178	Markdown			no	no	🐛📝♻️🧪🧩🗄🎨🏷	n/a	📄🔣
+02-PENDIENTES.md	Pendientes de web-animations/	13	10	Markdown			no	no	🔴🟡🟢	n/a	📄🔣
+README.md	Animaciones Web	223	198	Markdown			no	no	📋	n/a	📄🔣
 bin/armar-comun.js	Lo que comparten build-common.js y build-common-css.js: unir los módulos y --comprobar	27	20	JavaScript	Node >=22	65	sí	no		no	💬📏
 bin/build-common-css.js	Arma src/helpers/common.css (y --comprobar lo valida) a partir de los módulos de src/helpers/common/	28	14	JavaScript	Node >=22	65	sí	no		no	💬📏
 bin/build-common.js	Arma src/helpers/common.js (y --comprobar lo valida) a partir de los módulos de src/helpers/common/	33	21	JavaScript	Node >=22	65	sí	no		no	💬📏
 data/catalog.js	Datos de las 36 animaciones y dos funciones para leerlos	364	357	JavaScript	Node >=22	70	sí	no	🎬🚀⚡	sí	💬🧪📏🔣
-despliegue/desplegar-vps.sh	Copia web-animations/ a una carpeta de destino (por ejemplo, la del servidor web).	70	49	Shell	bash	75	sí	no		no	💬
+despliegue/desplegar-vps.sh	Copia web-animations/ a una carpeta de destino (por ejemplo, la del servidor web).	71	49	Shell	bash	75	sí	no		no	💬
 docs/analysis/errors-found.md	Errores encontrados y su estado	32	25	Markdown			no	no		n/a	📄
 docs/guides/dry-guide.md	📐 Guía DRY - Reduciendo Duplicación de Código	320	241	Markdown			no	no	📐	n/a	📄🔣
 docs/guides/modules.md	📦 Guía de Módulos - Arquitectura Refactorizada	266	212	Markdown			no	no	📦📝🔄🎯📋📂	n/a	📄🔣

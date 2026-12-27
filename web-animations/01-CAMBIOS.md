@@ -1,3 +1,11 @@
+# Cambios: despliegue y pasos para Ubuntu
+
+- 🐛 **C1** · `desplegar-vps.sh`: la carpeta de destino tomaba los permisos (y, como root, el dueño) de la de origen.
+- 🐛 **C2** · `00-LEEME.md`: copiar a `/var/www` pide `sudo`.
+- 🐛 **C3** · `00-LEEME.md`: repetir `scp -r` sin borrar la copia anterior desplegaba la versión vieja.
+- 🐛 **C4** · faltaba el comando que baja Chromium (`README.md`, `00-LEEME.md`, `00-CONTEXTO_IA.md`).
+- 📝 `02-PENDIENTES.md`: comprobar en Safari el radio de los puntos de AE y AI.
+
 # Cambios: la tela ondea también en Safari
 
 - 🐛 **P** · la tela se animaba con la propiedad `d` de CSS, que Safari no admite: ahora la mueve JavaScript.

@@ -55,7 +55,7 @@ servidor, sin build de producción: lo que está en `src/` es exactamente lo que
   del repo (`Listado-paises/`, etc.): no inventes otra forma de validar un generado.
 
 ## Comandos (desde `web-animations/`)
-- Instalar y probar: `npm ci && npm test` (en un contenedor con Chromium ya instalado pero de otra
+- Instalar y probar: `npm ci && npx playwright install --with-deps chromium && npm test` (en un contenedor con Chromium ya instalado pero de otra
   versión: `CHROMIUM=/ruta/al/chromium npm test`).
 - Regenerar un artefacto compartido: `node bin/build-common.js` (o `--comprobar` para solo validar).
 - Regenerar el manifiesto (desde la raíz del repo): `python3 .github/scripts/manifiesto.py web-animations`.
