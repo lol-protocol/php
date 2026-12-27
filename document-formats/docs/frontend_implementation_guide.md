@@ -15,17 +15,27 @@ Complete guide for integrating document formats into frontend applications with 
 
 ### Basic Setup
 
+Serve the folder over HTTP (`python3 -m http.server` from `document-formats/`): a page opened by
+double-click cannot read the CSV files.
+
 ```html
 <!DOCTYPE html>
 <html>
 <head>
     <title>Document Format Selector</title>
+    <!-- styles.css: the CSS in "CSS Styling" below -->
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div id="format-selector"></div>
-    <script src="formats-data.js"></script>
+    <script src="../app/document-formats.js"></script>
+    <!-- format-selector.js: the FormatDataManager and FormatSelector classes below -->
     <script src="format-selector.js"></script>
+    <script>
+        const dataManager = new FormatDataManager();
+        dataManager.loadFormats('../formats/all_formats_master.csv')
+            .then(() => new FormatSelector('format-selector', dataManager));
+    </script>
 </body>
 </html>
 ```
@@ -40,8 +50,8 @@ Complete guide for integrating document formats into frontend applications with 
         <input type="text" id="search" placeholder="Search formats...">
         <select id="country-filter">
             <option value="">All Countries</option>
-            <option value="US">United States</option>
-            <option value="MX">Mexico</option>
+            <option value="USA">United States</option>
+            <option value="Mexico">Mexico</option>
             <!-- More countries -->
         </select>
         <select id="category-filter">
@@ -175,23 +185,9 @@ class FormatDataManager {
     }
     
     async loadFormats(csvUrl) {
-        const response = await fetch(csvUrl);
-        const text = await response.text();
-        this.formats = this.parseCSV(text);
+        // fetchCSV() is in document-formats.js. It keeps quoted commas inside their field.
+        this.formats = await fetchCSV(csvUrl);
         this.indexFormats();
-    }
-    
-    parseCSV(text) {
-        const lines = text.trim().split('\n');
-        const headers = lines[0].split(',');
-        return lines.slice(1).map(line => {
-            const values = line.split(',');
-            const obj = {};
-            headers.forEach((header, i) => {
-                obj[header.trim()] = values[i].trim();
-            });
-            return obj;
-        });
     }
     
     indexFormats() {

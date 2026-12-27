@@ -52,11 +52,15 @@ $perfiles = static function () use ($lineas): Generator {
     }
 };
 
+$completo = true;
 try {
     $quiero = Wikidata::identificadoresPedidos($perfiles());
-    $datos = Wikidata::leerNombres($archivos[0], $quiero);
+    $datos = Wikidata::leerNombres($archivos[0], $quiero, $completo);
 } catch (RuntimeException $e) {
     Cli::fallar($e->getMessage(), 1);
+}
+if (!$completo) {
+    Cli::fallar('El volcado termina sin su «]» final y no están todos los nombres pedidos: el archivo está cortado (¿una descarga a medias?). Vuelve a bajarlo.', 1);
 }
 $total = 0;
 $ilegibles = 0;

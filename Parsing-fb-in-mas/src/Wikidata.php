@@ -170,16 +170,22 @@ final class Wikidata
      * pedido que encuentre. Sin identificadores no abre el volcado.
      *
      * @param array<string, true> $quiero
+     * @param bool $completo se llena con true si salió todo lo pedido o el volcado llegó a su «]» final; con false, el archivo está cortado
      * @return array<string, array{nombre: ?string, fallecido: bool}>
      */
-    public static function leerNombres(string $ruta, array $quiero): array
+    public static function leerNombres(string $ruta, array $quiero, bool &$completo = true): array
     {
         $datos = [];
+        $completo = true;
         if ($quiero === []) {
             return $datos;
         }
         $f = self::abrir($ruta);
+        $completo = false;
         while (count($datos) < count($quiero) && ($linea = fgets($f)) !== false) {
+            if (rtrim($linea, ",\r\n ") === ']') {
+                $completo = true;
+            }
             // El identificador de la entidad es el primer «id» de la línea: se mira sin decodificar.
             if (preg_match('/"id"\s*:\s*"(Q\d+)"/', substr($linea, 0, 200), $m) !== 1
                 || !isset($quiero[$m[1]]) || isset($datos[$m[1]])) {
@@ -190,6 +196,8 @@ final class Wikidata
                 $datos[$m[1]] = ['nombre' => WikidataEntidad::texto($entidad, 'labels'), 'fallecido' => WikidataEntidad::fecha($entidad, 'P570') !== null];
             }
         }
+        // Se encontró todo lo pedido: no hace falta llegar al final. Si no, el volcado tiene que terminar en su «]».
+        $completo = $completo || count($datos) >= count($quiero);
         fclose($f);
 
         return $datos;

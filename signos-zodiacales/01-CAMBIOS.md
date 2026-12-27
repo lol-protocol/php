@@ -1,6 +1,6 @@
 # 🧾 Cambios del pulido · signos-zodiacales
 
-Tres rondas de pulido sobre `master`. Cambio mínimo: solo lo aprobado («APLICAR TODO»).
+Cuatro rondas de pulido sobre `master`. Cambio mínimo: solo lo aprobado («APLICAR TODO»).
 
 ## 1ª ronda (#905)
 - ✅ **C1** · `README.md`, `php/src/Zodiaco.php`, `php/pruebas/ejecutar.php` y `manifiesto.tsv` · el port a PHP necesita la extensión `mbstring` (la usan `nombreDelAnio` y `mayusculaInicial`) y los cuatro decían «sin dependencias». Ahora lo dicen: `mbstring` obligatoria e `intl` opcional. Solo cambió texto y comentarios.
@@ -32,3 +32,9 @@ Diagnóstico: **ningún hallazgo**. La carpeta cambió mucho por otras sesiones 
 - ✅ **D4** · `02-PENDIENTES.md` · pendiente nuevo: los validadores se caen con una excepción cuando a los datos les falta una clave o llevan un tipo inesperado (lo vi al comprobar el refactor de #1607 y no estaba anotado).
 - ✅ `01-CAMBIOS.md` · esta sección.
 - ✅ `manifiesto.tsv` · regenerado con el script común.
+
+## 4ª ronda
+Dos hallazgos, los dos de riesgo bajo («Aplicar todo»).
+- ✅ **C1** · `00-CONTEXTO_IA.md` · los módulos `generar_*.py` son 22, no 20.
+- ✅ **C2** · `despliegue/desplegar-vps.sh` · ya no copia `.ruff_cache/` al servidor.
+- ✅ **D1** · `00-LEEME.md` · la lista de lo que no se copia incluye esa caché.

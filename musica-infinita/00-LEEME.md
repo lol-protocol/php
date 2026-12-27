@@ -18,20 +18,23 @@ Datos que **no tengo** y debes poner tú:
 - Servidor y usuario: `<<COMPLETAR_USUARIO_VPS>>@<<COMPLETAR_HOST_VPS>>`
 - Carpeta destino en el servidor: `<<COMPLETAR_RUTA_DESTINO>>`
 
-Pasos (desde PowerShell con OpenSSH, o desde WSL / Git Bash):
+Pasos, desde PowerShell con OpenSSH (o WSL / Git Bash), **parado dentro de la carpeta `musica-infinita`**:
 
-1. Copia la carpeta al VPS, por ejemplo con `scp -r musica-infinita usuario@host:/tmp/musica-infinita`.
-2. Entra al VPS: `ssh usuario@host`.
-3. Simula primero (no cambia nada): `bash /tmp/musica-infinita/despliegue/desplegar-vps.sh /var/www/musica`.
-4. Si todo se ve bien, aplica: `bash /tmp/musica-infinita/despliegue/desplegar-vps.sh /var/www/musica --aplicar`.
+1. Deja vacía una carpeta temporal en el VPS: `ssh usuario@host "rm -rf /tmp/musica-infinita && mkdir /tmp/musica-infinita"`.
+2. Copia solo lo necesario (así tus MIDI no viajan): `scp -r index.html css js despliegue usuario@host:/tmp/musica-infinita/`.
+3. Entra al VPS: `ssh usuario@host`.
+4. Simula primero (no cambia nada): `bash /tmp/musica-infinita/despliegue/desplegar-vps.sh /var/www/musica`.
+5. Si todo se ve bien, aplica: `bash /tmp/musica-infinita/despliegue/desplegar-vps.sh /var/www/musica --aplicar`.
 
-(`/var/www/musica` es solo un ejemplo: usa tu carpeta real.)
+(`/var/www/musica` es solo un ejemplo: usa tu carpeta real. Si es de `root`, antepón `sudo`; los respaldos irán entonces a la carpeta personal que use `sudo`.)
 
-El script hace un respaldo del destino antes de copiar y nunca borra archivos que ya estén ahí.
+El script publica solo `index.html`, `css/*.css` y `js/*.js`. Antes respalda el destino en `~/respaldos` (cambia la carpeta con `RESPALDOS=/otra/ruta`) y nunca borra archivos que ya estén ahí.
+
+⚠️ Si ya desplegaste con la versión anterior del script, mira si en el destino quedaron archivos personales (MIDI, `.wav`, `.json` de sesión) o las notas `00-*.md`, y bórralos a mano. También pudo dejar respaldos `*.respaldo-*.tar.gz` junto al destino.
 
 ## 🧪 Pruebas
 
-Desde la carpeta `musica-infinita`: `node --test 'pruebas/*.test.js'` y `npx eslint .`. El detalle está en `README.md` y en `00-CONTEXTO_IA.md`.
+Desde la carpeta `musica-infinita`: `node --test 'pruebas/*.test.js'` y, para ESLint, `npm install --no-save --no-package-lock eslint@10.15.0 @eslint/js@10.0.1` seguido de `npx eslint .`. El detalle está en `README.md` y en `00-CONTEXTO_IA.md`.
 
 ## 📚 Más
 

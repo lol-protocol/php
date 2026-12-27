@@ -108,3 +108,12 @@
 
 ## Vigésima primera vuelta
 - ✅ C1 · `despliegue/desplegar-vps.sh` · la directiva de ShellCheck silencia también SC1090, que es el aviso que da la carga del `.env`. No cambia el funcionamiento.
+
+## Vigesimoprimera vuelta (pulido: aplicar todo)
+- ⚠️ C1 · `src/Lote.php` `claveUrl`: `fb.me` y `instagr.am` ahora valen como `facebook.com` e `instagram.com`. Una exclusión escrita con el enlace corto no coincidía con la dirección larga, y esa persona no se excluía.
+- 📝 C2 · `README.md`: `RECLAMOS.md` se nombra con su ruta, `../RECLAMOS.md`.
+- 🛠️ C3 · `src/Wikidata.php` `leerNombres` y `bin/wikidata-nombres.php`: avisan (código 1) si el volcado termina sin su «]» final y faltan nombres pedidos, como ya hacía `bin/wikidata.php`. `leerNombres` recibe un tercer parámetro por referencia, `$completo`.
+- 🧪 C4 · `src/Metadatos.php` `limpiar`: **sin cambio de comportamiento, a propósito**. La segunda decodificación de entidades hace que «O&amp;#39;Brien» salga «O'Brien»; quitarla perdería apóstrofos de nombres para ganar un «&lt;» literal que casi no aparece. Se dejó comentado y con una prueba que lo fija.
+- 🔡 C5 · `src/Diagnostico.php` `enmascarar`: con `intl`, el texto pasa a NFC antes de enmascarar, y un acento suelto da lo mismo que uno precompuesto («Jose» + U+0301 → `xxxx`, antes `xxxxx`). Sin `intl`, igual que antes.
+- ⏭️ C6, C7 y C8 no se aplican: piden una decisión tuya o una máquina que no tengo; quedaron en `02-PENDIENTES.md` (ítem 9).
+- ✅ 10 comprobaciones nuevas (595 en total); 7 fallan con el código anterior.

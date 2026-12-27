@@ -11,7 +11,7 @@ _origen="$(cd "$_aqui/.." && pwd)"
 _aplicar=0
 
 # Lo que nunca se sube: cachés, el repositorio y los secretos, con sus copias (.env.bak, .env~…).
-_excluir=(--exclude=.git --exclude=__pycache__ --exclude='*.pyc' --exclude='.env*' --exclude='*~')
+_excluir=(--exclude=.git --exclude=__pycache__ --exclude=.ruff_cache --exclude='*.pyc' --exclude='.env*' --exclude='*~')
 
 _fallar() { echo "❌ $*" >&2; exit 1; }
 

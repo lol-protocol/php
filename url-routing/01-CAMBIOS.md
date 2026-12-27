@@ -490,3 +490,9 @@ Salió de probar lo que quedaba como «sin probar»: Apache con PHP-FPM y HTTPS,
 - ✅ C3 · `docs/DESPLIEGUE.md` · los pasos 1 a 3 dicen con qué usuario se hacen y crean antes `/var/www/php`.
 - ✅ C4 · `00-CONTEXTO_IA.md` · el ejemplo de `@deprecated` es `UrlHelper::esc()`.
 - ✅ D1 y D4 · `00-LEEME.md` trae la primera clonación y `02-PENDIENTES.md` quita la nota resuelta.
+
+## ✂️ Dos archivos de `src/` vuelven a bajar de 100 líneas (ronda 28)
+
+- ✂️ `RevisionRepository` (127 → 93 líneas): sus piezas de SQL y `presentar()` (`leer`, `espera`, `tieneTexto`, `presentar`) pasan al trait `Revision/Consultas.php` (52). Otra sesión lo había hecho crecer con la cola de revisión de textos.
+- ✂️ `Privacidad` (104 → 86 líneas): `porFila()`, `ocultaVivas()` y `umbral()` pasan al trait `Privacidad/Opciones.php` (33).
+- 🧪 La API no cambia. Mismas pruebas antes y después; PHPStan sin errores. De nuevo ningún archivo activo de `src/` pasa de 100 líneas.

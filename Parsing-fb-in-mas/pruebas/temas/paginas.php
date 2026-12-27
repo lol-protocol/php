@@ -57,6 +57,12 @@ return [
         }
     },
 
+    'entidades escritas dos veces: se decodifican (un apóstrofo vale más que un «&lt;» literal)' => static function (): void {
+        $d = Metadatos::leer('<meta property="og:title" content="Ana O&amp;#39;Brien &amp;amp; Luis"><title>Ana &amp;amp; Luis</title>');
+        igual('og:title con entidad doble', "Ana O'Brien & Luis", $d['meta']['og:title'] ?? null);
+        igual('title con entidad doble', 'Ana & Luis', $d['titulo']);
+    },
+
     'descripción larga' => static function (): void {
         $largo = '<html><head><link rel="canonical" href="https://x.com/uno"><meta property="og:title" content="Uno (@uno) / X"><meta property="og:description" content="' . str_repeat('a', 900) . '"></head></html>';
         igual('descripción recortada a 500', 500, mb_strlen(Detector::analizar($largo)->descripcion ?? ''));

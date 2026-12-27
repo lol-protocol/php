@@ -77,6 +77,9 @@ return [
             'https://www.linkedin.com/in/Juan-Soto/?trk=public_profile' => 'linkedin.com/in/juan-soto',
             'https://cl.linkedin.com/in/juan-soto/es' => 'linkedin.com/in/juan-soto',
             'https://www.instagram.com/ana.p/?hl=es&igsh=abc' => 'instagram.com/ana.p',
+            'https://fb.me/ana.ejemplo' => 'facebook.com/ana.ejemplo',
+            'https://fb.me/ana.ejemplo/about' => 'facebook.com/ana.ejemplo',
+            'https://instagr.am/ana_ejemplo?igsh=abc' => 'instagram.com/ana_ejemplo',
         ] as $entrada => $clave) {
             igual("claveUrl: {$entrada}", $clave, Lote::claveUrl($entrada));
         }

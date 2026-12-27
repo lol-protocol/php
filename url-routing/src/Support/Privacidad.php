@@ -6,6 +6,7 @@ namespace App\Support;
 
 use App\Support\Privacidad\Causas;
 use App\Support\Privacidad\Eventos;
+use App\Support\Privacidad\Opciones;
 use App\Support\Privacidad\Ocultas;
 use App\Support\Privacidad\SinFechas;
 use App\Support\Privacidad\Textos;
@@ -39,6 +40,7 @@ final class Privacidad
     use Vistas;
     use VistasDeSucesos;
     use Eventos;
+    use Opciones;
 
     /** A persona born less than this many years ago, with no death recorded, is presumed alive. */
     public const ANIOS_VIVA = 110;
@@ -80,25 +82,5 @@ final class Privacidad
     public static function paraSolicitud(): self
     {
         return AccessPolicy::esPropietario() ? self::propietario() : self::publica();
-    }
-
-    /**
-     * The same view, with the per-persona checks written as one lookup each instead of EXISTS: cheaper when
-     * only a page of personas is checked (see Causas::existePersona() and PersonaRepository::buscar()).
-     */
-    public function porFila(): self
-    {
-        return new self($this->ocultaVivas, $this->umbral, $this->umbralDefuncion, true);
-    }
-
-    public function ocultaVivas(): bool
-    {
-        return $this->ocultaVivas;
-    }
-
-    /** First day that counts as "born recently enough to be alive": births after it are presumed alive. */
-    public function umbral(): string
-    {
-        return $this->umbral;
     }
 }

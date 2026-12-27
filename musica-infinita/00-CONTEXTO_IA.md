@@ -31,5 +31,8 @@ Aplicación web estática que compone música infinita a partir de MIDI analizad
 - Navegador (Chromium con Playwright): `NODE_PATH="$(npm root -g)" node pruebas/navegador.js`, y `navegador-danado.js`, `mezcla.js`, `accesibilidad.js` (esta pide `axe-core@4.14.1`).
 - Ojo: `npm install --no-save axe-core` quita los paquetes de ESLint; reinstálalos antes de `npx eslint .`.
 
+## Despliegue
+`despliegue/desplegar-vps.sh <destino> [--aplicar]` publica solo `index.html`, `css/*.css` y `js/*.js`; si agregas un archivo que la app necesite fuera de esos, súmalo a `_publicables`.
+
 ## CI
-`.github/workflows/pruebas-musica-infinita.yml`: Node (con cobertura), ESLint, Chromium, accesibilidad y mezcla. Solo corre si cambia esta carpeta. Los PR van en borrador y los fusiona la persona.
+`.github/workflows/pruebas-musica-infinita.yml`: Node (con cobertura), ESLint, Chromium, accesibilidad y mezcla. Solo corre si cambia esta carpeta. Los PR van en borrador, y la sesión que los abre los fusiona cuando están en verde (ver `CLAUDE.md`).

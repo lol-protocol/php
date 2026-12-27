@@ -125,6 +125,11 @@ final class Metadatos
         return $salida;
     }
 
+    /**
+     * Decodifica las entidades y junta los espacios. Los valores que salen del DOM ya vienen decodificados una vez, así que esto
+     * es una segunda pasada: a propósito, porque hay páginas que escriben dos veces la entidad («O&amp;#39;Brien») y un nombre
+     * con apóstrofo vale más que un «&amp;lt;» literal, que casi no aparece en un nombre.
+     */
     public static function limpiar(string $texto): string
     {
         $texto = html_entity_decode($texto, ENT_QUOTES | ENT_HTML5, 'UTF-8');

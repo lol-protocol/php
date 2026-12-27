@@ -10,3 +10,4 @@ Prioridad: 🔴 alta · 🟡 media · 🟢 baja.
 
 ## 🟢 Navegadores
 - 🟢 Las pruebas usan solo Chromium: falta mirar las 36 en Firefox (el habitual de Ubuntu) y en Safari.
+- 🟢 AE y AI cambian el radio de sus puntos (`r`) por CSS: confirmar que Safari lo admite.
