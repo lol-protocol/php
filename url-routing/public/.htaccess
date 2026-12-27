@@ -32,14 +32,14 @@
     # Apache's own "Server" header cannot be removed from here: set ServerTokens Prod in its configuration.
     Header always unset X-Powered-By
 
-    # Enable HSTS
-    Header set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
-
-    # For the files Apache serves on its own. Pages get these (and the CSP) from PHP, with the same values: a
-    # different one here would replace what the application sends.
-    Header set X-Content-Type-Options "nosniff"
-    Header set X-Frame-Options "DENY"
-    Header set X-XSS-Protection "1; mode=block"
+    # Only for the files Apache serves on its own: pages get these (and the CSP) from PHP. Setting them on a page too
+    # sends each one twice under PHP-FPM.
+    <FilesMatch "(?<!\.php)$">
+        Header set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+        Header set X-Content-Type-Options "nosniff"
+        Header set X-Frame-Options "DENY"
+        Header set X-XSS-Protection "1; mode=block"
+    </FilesMatch>
 </IfModule>
 
 # Compression
