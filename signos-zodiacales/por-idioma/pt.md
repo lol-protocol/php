@@ -396,7 +396,7 @@ Da Goécia (século XVII), um grimório que não faz parte da Bíblia. Cada esp�
 | 61 | Zagan | Rei / Presidente | 33 | 20/01 – 24/01 | Transformação, engenho |
 | 62 | Valac | Presidente | 30 | 25/01 – 29/01 | Tesouros, serpentes |
 | 63 | Andras | Marquês | 30 | 30/01 – 03/02 | Discórdia, violência |
-| 64 | Flauros | Duque | 20 | 04/02 – 08/02 | Passado e futuro, fogo |
+| 64 | Flauros | Duque | 36 | 04/02 – 08/02 | Passado e futuro, fogo |
 | 65 | Andrealphus | Marquês | 30 | 09/02 – 13/02 | Matemática, astronomia, transformação |
 | 66 | Kimaris | Marquês | 20 | 14/02 – 18/02 | Retórica, lógica, objetos perdidos |
 | 67 | Amdusias | Duque | 29 | 19/02 – 23/02 | Música, árvores |

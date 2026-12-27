@@ -302,14 +302,14 @@ Z Szem ha-Mephorasz, „72-literowego imienia”, które kabała wyprowadza z Ks
 | 46 | Ariel | Moce | 07/11 – 11/11 | Percepcja, objawienie, intuicja |
 | 47 | Asaliah | Moce | 12/11 – 16/11 | Kontemplacja, prawda, sprawiedliwość |
 | 48 | Mihael | Moce | 17/11 – 21/11 | Płodność, miłość, harmonia |
-| 49 | Vehuel | Księstwa | 22/11 – 26/11 | Wielkość, podziw, wyniesienie |
-| 50 | Daniel | Księstwa | 27/11 – 01/12 | Elokwencja, sprawiedliwość, rada |
-| 51 | Hahasiah | Księstwa | 02/12 – 06/12 | Mądrość, uzdrawianie, tajemnice |
-| 52 | Imamiah | Księstwa | 07/12 – 11/12 | Wyzwolenie, podróże, ochrona |
-| 53 | Nanael | Księstwa | 12/12 – 16/12 | Studia, dyplomacja, komunikacja |
-| 54 | Nithael | Księstwa | 17/12 – 21/12 | Długie życie, stabilność, łaska |
-| 55 | Mebahiah | Księstwa | 22/12 – 26/12 | Pocieszenie, jasność umysłu, cnota |
-| 56 | Poyel | Księstwa | 27/12 – 31/12 | Fortuna, wsparcie, sukces |
+| 49 | Vehuel | Zwierzchności | 22/11 – 26/11 | Wielkość, podziw, wyniesienie |
+| 50 | Daniel | Zwierzchności | 27/11 – 01/12 | Elokwencja, sprawiedliwość, rada |
+| 51 | Hahasiah | Zwierzchności | 02/12 – 06/12 | Mądrość, uzdrawianie, tajemnice |
+| 52 | Imamiah | Zwierzchności | 07/12 – 11/12 | Wyzwolenie, podróże, ochrona |
+| 53 | Nanael | Zwierzchności | 12/12 – 16/12 | Studia, dyplomacja, komunikacja |
+| 54 | Nithael | Zwierzchności | 17/12 – 21/12 | Długie życie, stabilność, łaska |
+| 55 | Mebahiah | Zwierzchności | 22/12 – 26/12 | Pocieszenie, jasność umysłu, cnota |
+| 56 | Poyel | Zwierzchności | 27/12 – 31/12 | Fortuna, wsparcie, sukces |
 | 57 | Nemamiah | Archaniołowie | 01/01 – 05/01 | Pomyślność, sukces, wyzwolenie |
 | 58 | Yeialel | Archaniołowie | 06/01 – 10/01 | Odwaga, uzdrawianie, spokój ducha |
 | 59 | Harahel | Archaniołowie | 11/01 – 15/01 | Bogactwo, literatura, studia |
@@ -396,7 +396,7 @@ Z Goecji (XVII w.), grimuaru, który nie należy do Biblii. Każdy duch dzieli o
 | 61 | Zagan | Król / Prezydent | 33 | 20/01 – 24/01 | Przemiana, bystrość |
 | 62 | Valac | Prezydent | 30 | 25/01 – 29/01 | Skarby, węże |
 | 63 | Andras | Markiz | 30 | 30/01 – 03/02 | Niezgoda, przemoc |
-| 64 | Flauros | Diuk | 20 | 04/02 – 08/02 | Przeszłość i przyszłość, ogień |
+| 64 | Flauros | Diuk | 36 | 04/02 – 08/02 | Przeszłość i przyszłość, ogień |
 | 65 | Andrealphus | Markiz | 30 | 09/02 – 13/02 | Matematyka, astronomia, przemiana |
 | 66 | Kimaris | Markiz | 20 | 14/02 – 18/02 | Retoryka, logika, zagubione przedmioty |
 | 67 | Amdusias | Diuk | 29 | 19/02 – 23/02 | Muzyka, drzewa |

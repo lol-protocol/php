@@ -334,7 +334,7 @@ Fra Goetia (1600-tallet), en trolddomsbog, der ikke er en del af Bibelen. Hver �
 | # | Navn | Rang | Legioner | Datoer | Egenskaber |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Bael | Konge | 66 | 21/03 – 25/03 | Usynlighed, visdom |
-| 2 | Agares | Hertug | 31 | 26/03 – 30/03 | Sprog, flygtninge, jordskælv |
+| 2 | Agares | Hertug | 31 | 26/03 – 30/03 | Sprog, rømlinge, jordskælv |
 | 3 | Vassago | Prins | 26 | 31/03 – 04/04 | Fortid og fremtid, mistede ting |
 | 4 | Samigina | Markis | 30 | 05/04 – 09/04 | De frie kunster, de dødes sjæle |
 | 5 | Marbas | President | 36 | 10/04 – 14/04 | Hemmeligheder, sygdomme, helbredelse, mekaniske kunster |
@@ -396,7 +396,7 @@ Fra Goetia (1600-tallet), en trolddomsbog, der ikke er en del af Bibelen. Hver �
 | 61 | Zagan | Konge / President | 33 | 20/01 – 24/01 | Forvandling, vid |
 | 62 | Valac | President | 30 | 25/01 – 29/01 | Skatte, slanger |
 | 63 | Andras | Markis | 30 | 30/01 – 03/02 | Splid, vold |
-| 64 | Flauros | Hertug | 20 | 04/02 – 08/02 | Fortid og fremtid, ild |
+| 64 | Flauros | Hertug | 36 | 04/02 – 08/02 | Fortid og fremtid, ild |
 | 65 | Andrealphus | Markis | 30 | 09/02 – 13/02 | Matematik, astronomi, forvandling |
 | 66 | Kimaris | Markis | 20 | 14/02 – 18/02 | Retorik, logik, mistede ting |
 | 67 | Amdusias | Hertug | 29 | 19/02 – 23/02 | Musik, træer |

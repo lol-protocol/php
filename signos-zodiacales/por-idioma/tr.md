@@ -396,7 +396,7 @@ Kutsal Kitap'ın parçası olmayan bir büyü kitabı olan Goetia'dan (17. yüzy
 | 61 | Zagan | Kral / Başkan | 33 | 20/01 – 24/01 | Dönüşüm, zekâ |
 | 62 | Valac | Başkan | 30 | 25/01 – 29/01 | Hazineler, yılanlar |
 | 63 | Andras | Marki | 30 | 30/01 – 03/02 | Nifak, şiddet |
-| 64 | Flauros | Dük | 20 | 04/02 – 08/02 | Geçmiş ve gelecek, ateş |
+| 64 | Flauros | Dük | 36 | 04/02 – 08/02 | Geçmiş ve gelecek, ateş |
 | 65 | Andrealphus | Marki | 30 | 09/02 – 13/02 | Matematik, astronomi, dönüşüm |
 | 66 | Kimaris | Marki | 20 | 14/02 – 18/02 | Retorik, mantık, kayıp eşyalar |
 | 67 | Amdusias | Dük | 29 | 19/02 – 23/02 | Müzik, ağaçlar |

@@ -4,6 +4,14 @@ Los cambios de `datos/` y de lo que se calcula con ellos, de lo más reciente a 
 
 Versionado semántico: la **mayor** cambia si se rompe el esquema de `datos/signos.json` o lo que devuelven las consultas; la **menor** cuando se agregan datos, campos o funciones; la **parche** cuando se corrige un texto, una fecha o una figura sin cambiar la forma.
 
+## [1.5.3] - 2026-12-26
+
+### Corregido
+- Flauros pasa de 20 a 36 legiones, la cifra de Wikipedia y de la edición de 1916 de la *Goetia*. Las otras 71 cifras ya coincidían con Wikipedia.
+- Los nombres de los coros: en coreano, Virtudes y Potestades estaban intercambiados (y Virtudes, mal escrito); en checo y en vietnamita, el nombre de un coro estaba puesto en otro; en polaco, Principados decía «ducados».
+- En indonesio, el signo Cáncer se llamaba «Kanker», que es la enfermedad: ahora es «Cancer».
+- En danés y en suajili, la cualidad «fugitivos» decía «refugiados». En checo se corrige la nota de los nakshatras en que las fuentes no coinciden.
+
 ## [1.5.2] - 2026-12-26
 
 ### Corregido

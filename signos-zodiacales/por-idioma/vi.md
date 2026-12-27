@@ -270,46 +270,46 @@ Lấy từ Shem ha-Mephorash, “danh 72 chữ” mà Kabbalah suy ra từ sách
 | 14 | Mebahel | Kêrubim | 27/05 – 31/05 | Công lý, sự thật, sự giải thoát |
 | 15 | Hariel | Kêrubim | 01/06 – 05/06 | Sự thanh khiết, đức tin, sự giải thoát |
 | 16 | Hekamiah | Kêrubim | 06/06 – 10/06 | Lòng trung thành, lòng dũng cảm, sự bảo hộ |
-| 17 | Lauviah | Ngôi | 11/06 – 15/06 | Chiến thắng, giấc mơ, sự mặc khải |
-| 18 | Caliel | Ngôi | 16/06 – 20/06 | Công lý, sự thật, sự vô tội |
-| 19 | Leuviah | Ngôi | 21/06 – 26/06 | Trí nhớ, trí tuệ, sự kiên nhẫn |
-| 20 | Pahaliah | Ngôi | 27/06 – 02/07 | Ơn gọi, sự trinh khiết, đức hạnh |
-| 21 | Nelchael | Ngôi | 03/07 – 07/07 | Khoa học, việc học, sự bảo hộ |
-| 22 | Yeiayel | Ngôi | 08/07 – 12/07 | Danh tiếng, thương mại, chuyến đi |
-| 23 | Melahel | Ngôi | 13/07 – 17/07 | Sự chữa lành, thực vật, sự bảo hộ |
-| 24 | Haheuiah | Ngôi | 18/07 – 22/07 | Sự bảo hộ, công lý, người lưu đày |
-| 25 | Nith-Haiah | Chủ thần | 23/07 – 28/07 | Trí tuệ, sự mặc khải, ma thuật |
-| 26 | Haaiah | Chủ thần | 29/07 – 02/08 | Ngoại giao, sự thật, công lý |
-| 27 | Yerathel | Chủ thần | 03/08 – 07/08 | Tự do, ánh sáng, sự thật |
-| 28 | Seheiah | Chủ thần | 08/08 – 12/08 | Trường thọ, sức khỏe, sự bảo hộ |
-| 29 | Reiyel | Chủ thần | 13/08 – 17/08 | Đức tin, tự do, khoa học |
-| 30 | Omael | Chủ thần | 18/08 – 22/08 | Sự sinh sôi, sự kiên nhẫn, sự dồi dào |
-| 31 | Lecabel | Chủ thần | 23/08 – 28/08 | Tài năng, nông nghiệp, trí tuệ |
-| 32 | Vasariah | Chủ thần | 29/08 – 02/09 | Lòng khoan dung, công lý, trí nhớ |
-| 33 | Yehuiah | Quyền năng | 03/09 – 07/09 | Sự chung thủy, lòng trung thành, sự sáng suốt |
-| 34 | Lehahiah | Quyền năng | 08/09 – 12/09 | Sự vâng lời, vận may, hòa bình |
-| 35 | Chavakiah | Quyền năng | 13/09 – 17/09 | Sự hòa giải, di sản thừa kế, sự hòa hợp |
-| 36 | Menadel | Quyền năng | 18/09 – 22/09 | Công việc, sự chung thủy, sự giải thoát |
-| 37 | Aniel | Quyền năng | 23/09 – 27/09 | Khoa học, chiến thắng, trí tuệ |
-| 38 | Haamiah | Quyền năng | 28/09 – 02/10 | Sự thật, sự bảo hộ, đức tin |
-| 39 | Rehael | Quyền năng | 03/10 – 07/10 | Sức khỏe, trường thọ, sự vâng lời |
-| 40 | Ieiazel | Quyền năng | 08/10 – 12/10 | Sự an ủi, sự giải thoát, nghệ thuật |
-| 41 | Hahahel | Dũng lực | 13/10 – 17/10 | Đức tin, ơn gọi, sự bảo hộ |
-| 42 | Mikael | Dũng lực | 18/10 – 22/10 | Trật tự, chuyến đi, sự bảo hộ |
-| 43 | Veuliah | Dũng lực | 23/10 – 27/10 | Sự thịnh vượng, hòa bình, sự dồi dào |
-| 44 | Yelahiah | Dũng lực | 28/10 – 01/11 | Công lý, lòng dũng cảm, sự bảo hộ |
-| 45 | Sealiah | Dũng lực | 02/11 – 06/11 | Tinh thần, năng lượng, ý chí |
-| 46 | Ariel | Dũng lực | 07/11 – 11/11 | Nhận thức, sự mặc khải, trực giác |
-| 47 | Asaliah | Dũng lực | 12/11 – 16/11 | Sự chiêm nghiệm, sự thật, công lý |
-| 48 | Mihael | Dũng lực | 17/11 – 21/11 | Sự sinh sôi, tình yêu, sự hòa hợp |
-| 49 | Vehuel | Quyền thần | 22/11 – 26/11 | Sự vĩ đại, sự ngưỡng mộ, sự nâng cao |
-| 50 | Daniel | Quyền thần | 27/11 – 01/12 | Tài hùng biện, công lý, lời khuyên |
-| 51 | Hahasiah | Quyền thần | 02/12 – 06/12 | Trí tuệ, sự chữa lành, bí mật |
-| 52 | Imamiah | Quyền thần | 07/12 – 11/12 | Sự giải thoát, chuyến đi, sự bảo hộ |
-| 53 | Nanael | Quyền thần | 12/12 – 16/12 | Việc học, ngoại giao, giao tiếp |
-| 54 | Nithael | Quyền thần | 17/12 – 21/12 | Trường thọ, sự ổn định, ân điển |
-| 55 | Mebahiah | Quyền thần | 22/12 – 26/12 | Sự an ủi, sự sáng suốt, đức hạnh |
-| 56 | Poyel | Quyền thần | 27/12 – 31/12 | Vận may, sự hỗ trợ, thành công |
+| 17 | Lauviah | Bệ thần | 11/06 – 15/06 | Chiến thắng, giấc mơ, sự mặc khải |
+| 18 | Caliel | Bệ thần | 16/06 – 20/06 | Công lý, sự thật, sự vô tội |
+| 19 | Leuviah | Bệ thần | 21/06 – 26/06 | Trí nhớ, trí tuệ, sự kiên nhẫn |
+| 20 | Pahaliah | Bệ thần | 27/06 – 02/07 | Ơn gọi, sự trinh khiết, đức hạnh |
+| 21 | Nelchael | Bệ thần | 03/07 – 07/07 | Khoa học, việc học, sự bảo hộ |
+| 22 | Yeiayel | Bệ thần | 08/07 – 12/07 | Danh tiếng, thương mại, chuyến đi |
+| 23 | Melahel | Bệ thần | 13/07 – 17/07 | Sự chữa lành, thực vật, sự bảo hộ |
+| 24 | Haheuiah | Bệ thần | 18/07 – 22/07 | Sự bảo hộ, công lý, người lưu đày |
+| 25 | Nith-Haiah | Quản thần | 23/07 – 28/07 | Trí tuệ, sự mặc khải, ma thuật |
+| 26 | Haaiah | Quản thần | 29/07 – 02/08 | Ngoại giao, sự thật, công lý |
+| 27 | Yerathel | Quản thần | 03/08 – 07/08 | Tự do, ánh sáng, sự thật |
+| 28 | Seheiah | Quản thần | 08/08 – 12/08 | Trường thọ, sức khỏe, sự bảo hộ |
+| 29 | Reiyel | Quản thần | 13/08 – 17/08 | Đức tin, tự do, khoa học |
+| 30 | Omael | Quản thần | 18/08 – 22/08 | Sự sinh sôi, sự kiên nhẫn, sự dồi dào |
+| 31 | Lecabel | Quản thần | 23/08 – 28/08 | Tài năng, nông nghiệp, trí tuệ |
+| 32 | Vasariah | Quản thần | 29/08 – 02/09 | Lòng khoan dung, công lý, trí nhớ |
+| 33 | Yehuiah | Quyền thần | 03/09 – 07/09 | Sự chung thủy, lòng trung thành, sự sáng suốt |
+| 34 | Lehahiah | Quyền thần | 08/09 – 12/09 | Sự vâng lời, vận may, hòa bình |
+| 35 | Chavakiah | Quyền thần | 13/09 – 17/09 | Sự hòa giải, di sản thừa kế, sự hòa hợp |
+| 36 | Menadel | Quyền thần | 18/09 – 22/09 | Công việc, sự chung thủy, sự giải thoát |
+| 37 | Aniel | Quyền thần | 23/09 – 27/09 | Khoa học, chiến thắng, trí tuệ |
+| 38 | Haamiah | Quyền thần | 28/09 – 02/10 | Sự thật, sự bảo hộ, đức tin |
+| 39 | Rehael | Quyền thần | 03/10 – 07/10 | Sức khỏe, trường thọ, sự vâng lời |
+| 40 | Ieiazel | Quyền thần | 08/10 – 12/10 | Sự an ủi, sự giải thoát, nghệ thuật |
+| 41 | Hahahel | Dũng thần | 13/10 – 17/10 | Đức tin, ơn gọi, sự bảo hộ |
+| 42 | Mikael | Dũng thần | 18/10 – 22/10 | Trật tự, chuyến đi, sự bảo hộ |
+| 43 | Veuliah | Dũng thần | 23/10 – 27/10 | Sự thịnh vượng, hòa bình, sự dồi dào |
+| 44 | Yelahiah | Dũng thần | 28/10 – 01/11 | Công lý, lòng dũng cảm, sự bảo hộ |
+| 45 | Sealiah | Dũng thần | 02/11 – 06/11 | Tinh thần, năng lượng, ý chí |
+| 46 | Ariel | Dũng thần | 07/11 – 11/11 | Nhận thức, sự mặc khải, trực giác |
+| 47 | Asaliah | Dũng thần | 12/11 – 16/11 | Sự chiêm nghiệm, sự thật, công lý |
+| 48 | Mihael | Dũng thần | 17/11 – 21/11 | Sự sinh sôi, tình yêu, sự hòa hợp |
+| 49 | Vehuel | Lãnh thần | 22/11 – 26/11 | Sự vĩ đại, sự ngưỡng mộ, sự nâng cao |
+| 50 | Daniel | Lãnh thần | 27/11 – 01/12 | Tài hùng biện, công lý, lời khuyên |
+| 51 | Hahasiah | Lãnh thần | 02/12 – 06/12 | Trí tuệ, sự chữa lành, bí mật |
+| 52 | Imamiah | Lãnh thần | 07/12 – 11/12 | Sự giải thoát, chuyến đi, sự bảo hộ |
+| 53 | Nanael | Lãnh thần | 12/12 – 16/12 | Việc học, ngoại giao, giao tiếp |
+| 54 | Nithael | Lãnh thần | 17/12 – 21/12 | Trường thọ, sự ổn định, ân điển |
+| 55 | Mebahiah | Lãnh thần | 22/12 – 26/12 | Sự an ủi, sự sáng suốt, đức hạnh |
+| 56 | Poyel | Lãnh thần | 27/12 – 31/12 | Vận may, sự hỗ trợ, thành công |
 | 57 | Nemamiah | Tổng lãnh thiên thần | 01/01 – 05/01 | Sự thịnh vượng, thành công, sự giải thoát |
 | 58 | Yeialel | Tổng lãnh thiên thần | 06/01 – 10/01 | Lòng dũng cảm, sự chữa lành, sự thanh thản |
 | 59 | Harahel | Tổng lãnh thiên thần | 11/01 – 15/01 | Sự giàu có, văn học, việc học |
@@ -396,7 +396,7 @@ Lấy từ Goetia (thế kỷ 17), một cuốn grimoire không thuộc Kinh Th�
 | 61 | Zagan | Vua / Chủ tịch | 33 | 20/01 – 24/01 | Sự biến đổi, sự thông minh |
 | 62 | Valac | Chủ tịch | 30 | 25/01 – 29/01 | Kho báu, loài rắn |
 | 63 | Andras | Hầu tước | 30 | 30/01 – 03/02 | Sự bất hòa, bạo lực |
-| 64 | Flauros | Công tước | 20 | 04/02 – 08/02 | Quá khứ và tương lai, lửa |
+| 64 | Flauros | Công tước | 36 | 04/02 – 08/02 | Quá khứ và tương lai, lửa |
 | 65 | Andrealphus | Hầu tước | 30 | 09/02 – 13/02 | Toán học, thiên văn học, sự biến đổi |
 | 66 | Kimaris | Hầu tước | 20 | 14/02 – 18/02 | Thuật hùng biện, logic học, đồ vật thất lạc |
 | 67 | Amdusias | Công tước | 29 | 19/02 – 23/02 | Âm nhạc, cây cối |

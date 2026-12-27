@@ -396,7 +396,7 @@ De la Goetia (siglo XVII), un grimorio que no forma parte de la Biblia. Cada esp
 | 61 | Zagan | Rey / Presidente | 33 | 20/01 – 24/01 | Transformación, ingenio |
 | 62 | Valac | Presidente | 30 | 25/01 – 29/01 | Tesoros, serpientes |
 | 63 | Andras | Marqués | 30 | 30/01 – 03/02 | Discordia, violencia |
-| 64 | Flauros | Duque | 20 | 04/02 – 08/02 | Pasado y futuro, fuego |
+| 64 | Flauros | Duque | 36 | 04/02 – 08/02 | Pasado y futuro, fuego |
 | 65 | Andrealphus | Marqués | 30 | 09/02 – 13/02 | Matemáticas, astronomía, transformación |
 | 66 | Kimaris | Marqués | 20 | 14/02 – 18/02 | Retórica, lógica, objetos perdidos |
 | 67 | Amdusias | Duque | 29 | 19/02 – 23/02 | Música, árboles |

@@ -396,7 +396,7 @@ Goetiasta (1600-luku), lumouskirjasta, joka ei kuulu Raamattuun. Jokainen henki 
 | 61 | Zagan | Kuningas / Presidentti | 33 | 20/01 – 24/01 | Muodonmuutos, sukkeluus |
 | 62 | Valac | Presidentti | 30 | 25/01 – 29/01 | Aarteet, käärmeet |
 | 63 | Andras | Markiisi | 30 | 30/01 – 03/02 | Eripura, väkivalta |
-| 64 | Flauros | Herttua | 20 | 04/02 – 08/02 | Menneisyys ja tulevaisuus, tuli |
+| 64 | Flauros | Herttua | 36 | 04/02 – 08/02 | Menneisyys ja tulevaisuus, tuli |
 | 65 | Andrealphus | Markiisi | 30 | 09/02 – 13/02 | Matematiikka, tähtitiede, muodonmuutos |
 | 66 | Kimaris | Markiisi | 20 | 14/02 – 18/02 | Retoriikka, logiikka, kadonneet esineet |
 | 67 | Amdusias | Herttua | 29 | 19/02 – 23/02 | Musiikki, puut |
