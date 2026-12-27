@@ -27,6 +27,7 @@ sudo apt install php8.3-cli php8.3-mbstring php8.3-sqlite3 unzip
 ```
 - 🎼 Instala Composer con su instalador oficial (no pude verificar aquí su paquete de apt).
 - 🗄️ ¿MySQL o PostgreSQL en vez de SQLite? Cambia `php8.3-sqlite3` por `php8.3-mysql` o `php8.3-pgsql`.
+- 🔢 El `8.3` es la versión de PHP de Ubuntu 24.04 (`php -v` te la dice). En Ubuntu 26.04 se espera PHP 8.5, o sea `php8.5-…` (sin verificar: aún no se ha probado allí).
 - 🔑 Claves: `cp .env.ejemplo .env`, complétalo y cárgalo con `set -a; . ./.env; set +a`.
 
 ## ✅ Probar que quedó bien

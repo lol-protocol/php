@@ -3,10 +3,10 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitattributes	Saltos de línea LF siempre, también al copiar desde Windows con core.autocrlf:	6	6	Otro			no	no		n/a	📄
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	58	52	Markdown			no	no		n/a	📄
-00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	300	247	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈⚠🕯💬⚡🏠🔒🏢🔗📏🗄🛡🐛	n/a	📄🔣
+00-LEEME.md	📞 phone-directory · léeme rápido	44	38	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔢🔑✅⚠🐧📋	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	307	253	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨🧬📄📋📈⚠🕯💬⚡🏠🔒🏢🔗📏🗄🛡🐛	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	58	46	Markdown			no	no	📋🔴🟠🧹🟡✅	n/a	📄🔣
-README.md	Phone Directory Parser for Genealogical Records	618	466	Markdown			no	no		n/a	📄
+README.md	Phone Directory Parser for Genealogical Records	619	467	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	98	76	PHP	PHP >=8.1	75	sí	no		no	💬
 bin/evaluate-parser.php	Measures MultiLanguagePhoneDirectoryParser against the hand-checked cases in	77	55	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 bin/generar-corpus-paridad.php	Writes tests/fixtures/parser-paridad.json: the inputs of ParityCorpus with what the PHP parser gives, which the	30	15	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏

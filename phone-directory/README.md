@@ -347,6 +347,7 @@ En Ubuntu 24.04, `php8.3-cli` no trae `mbstring` ni SQLite; en un servidor limpi
 sudo apt install php8.3-cli php8.3-mbstring php8.3-sqlite3 unzip
 # con MySQL o PostgreSQL, en vez de SQLite: php8.3-mysql o php8.3-pgsql
 ```
+El número de esos paquetes es el de la versión de PHP de la distribución (`php -v` te la dice). Lo anterior es de Ubuntu 24.04, que trae PHP 8.3; en Ubuntu 26.04 se espera PHP 8.5 y, con él, paquetes `php8.5-…` (sin verificar: aún no se ha probado el módulo en 26.04).
 
 ### 2. Crear base de datos e insertar datos
 ```php

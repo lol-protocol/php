@@ -298,3 +298,10 @@ Encontrado comparando PHP, Python y Java con 60.000 entradas al azar:
 - 📝 `README.md`: una base con textos así guarda las columnas de antes; para ponerlas al día, la misma instrucción de vaciar `full_name_folded` y `business_name_folded`.
 - ➖ No se tocó el parser: sus dos espacios seguidos separan columnas a propósito en las líneas de un solo registro.
 - 🧪 4 pruebas nuevas (3 de `TextFoldingTest`, 1 de `PhoneDirectoryDatabaseFindersTest`), que fallan sin el arreglo. PHPStan nivel 9 limpio.
+
+## 🧽 Pulido de cierre (ronda 32)
+- ✅ C1 · `README.md` y `00-LEEME.md` · el `apt install php8.3-…` es de Ubuntu 24.04; ahora dicen que el número es el de la versión de PHP de la distribución y que en Ubuntu 26.04 se espera `php8.5-…` (sin verificar: no hay un 26.04 aquí).
+- ⚠️ C2 · `02-PENDIENTES.md` · sin cambios: nadie ha corrido la suite en un Ubuntu 26.04 real; ya está anotado.
+- ✅ D1 · `00-LEEME.md` · la nota de C1 junto al `apt install`.
+- ➖ D2 · `00-CONTEXTO_IA.md`, D3 · `despliegue/desplegar-vps.sh` y D4 · `02-PENDIENTES.md` · sin cambios: ya cumplían.
+- 🧪 Solo documentación: phpunit 960 OK, PHPStan nivel 9 limpio.
