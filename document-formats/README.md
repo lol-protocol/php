@@ -17,6 +17,7 @@ document-formats/
 ├── src/           The library, one module per class or concern (see "From JavaScript")
 ├── app/           The demo (index.html, demo.css, tabs.js, url-state.js, demo.js and its parts in demo/),
 │                  translations/, and document-formats.js, the library built from src/ (generated: edit src/)
+├── despliegue/    desplegar-vps.sh: copies the demo to a web folder
 ├── tools/         Scripts: build_library.js (src/ → app/document-formats.js), import_database.php
 │                  (CSV → SQL) and generate_api_examples.js (CSV rows → api_reference.json)
 ├── docs/          Tutorials, frontend guide, localization guide, data quality
@@ -393,6 +394,16 @@ Half Letter sheets, and that no tab overflows at 320 px. It needs Python 3.13 wi
 `pip install playwright==1.55.0` (no browser download) and a Chromium, given in the `CHROMIUM`
 variable or found on the path: `python3 document-formats/tests/pruebas_navegador.py`. CI runs it in
 its own job.
+
+Ubuntu 24.04 does not let `pip` install into the system Python, so use a virtual environment (from the root of the
+repository):
+
+```bash
+sudo apt install python3-venv
+python3 -m venv ~/venv-document-formats
+~/venv-document-formats/bin/pip install playwright==1.55.0
+~/venv-document-formats/bin/python document-formats/tests/pruebas_navegador.py
+```
 
 ## Notes on the standards
 

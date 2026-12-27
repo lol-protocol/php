@@ -275,9 +275,9 @@ class DocumentFormat {
 
     private function loadFormats($file) {
         $file = fopen($file, 'r');
-        $header = fgetcsv($file);
+        $header = fgetcsv($file, null, ',', '"', '');
         
-        while (($row = fgetcsv($file)) !== false) {
+        while (($row = fgetcsv($file, null, ',', '"', '')) !== false) {
             $format = array_combine($header, $row);
             $this->data[$format['format_name']] = $format;
         }
@@ -462,11 +462,11 @@ class FormatRecommender {
     recommendForContent(contentType) {
         const recommendations = {
             'letter': ['Letter', 'A4'],
-            'business-card': ['Business Card'],
+            'business-card': ['Business Card (US)'],
             'poster': ['A2', 'A1', 'A0'],
             'brochure': ['A4', 'A3'],
             'photo': ['4x6', '5x7', '8x10'],
-            'book': ['Trade Paperback', 'Hardcover']
+            'book': ['Trade Paperback', 'Hardcover Standard']
         };
 
         return (recommendations[contentType] || [])

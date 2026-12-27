@@ -13,4 +13,5 @@ Nada.
 3. **Datos que ninguna prueba contrasta con una fuente:** márgenes de libros, pesos y DPI recomendados, compatibilidad regional y las columnas `release_year` y `refresh_hz` de teléfonos, tabletas y lectores.
 4. **Las descripciones y usos** de cada formato están escritos a mano y sin comprobar.
 5. **La API REST** es solo una especificación. Falta decidir si se necesita un servidor.
-6. **Despliegue:** no está descrito dónde se publica la demo.
+6. **Despliegue:** `despliegue/desplegar-vps.sh` no se probó contra un servidor real; faltan el servidor y la ruta.
+7. **Python de la prueba de navegador:** la CI usa 3.13 y Ubuntu 24.04 trae 3.12; no se ha probado en 3.12.

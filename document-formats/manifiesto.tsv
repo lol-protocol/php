@@ -1,10 +1,11 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .nvmrc	Pins Node 22, the version CI uses.	1	1	Otro			no	no		n/a	📄
-00-CONTEXTO_IA.md	🤖 Contexto para otra IA: `document-formats/`	28	23	Markdown			no	no	🤖	n/a	📄🔣
-00-LEEME.md	📄 document-formats · guía rápida	21	15	Markdown			no	no	📄🪟🐍🟢💻🌐⚠️✏📊🧩✅🖥❌📚	n/a	📄🔣
-02-PENDIENTES.md	📌 Pendientes de `document-formats/`	16	12	Markdown			no	no	📌🔴🟡🟢	n/a	📄🔣
-CHANGELOG.md	What changed, newest first, with the pull request that carries the details.	176	151	Markdown			no	no		n/a	📄
-README.md	What the module is, how to load the data from JavaScript or SQL, run the demo and the tests, the columns, the standards and the accessibility notes.	426	354	Markdown			no	no	💬🗃️🧪📏🔣⚠📄	n/a	📄🔣
+00-CONTEXTO_IA.md	🤖 Contexto para otra IA: `document-formats/`	29	24	Markdown			no	no	🤖	n/a	📄🔣
+00-LEEME.md	📄 document-formats · guía rápida	32	24	Markdown			no	no	📄🪟🐍🟢💻🌐⚠️✏📊🧩✅🖥❓📤🔑👀🛟📚	n/a	📄🔣
+01-CAMBIOS.md	Cambios del pulido, uno por línea	13	12	Markdown			no	no	📝✅	n/a	📄🔣
+02-PENDIENTES.md	📌 Pendientes de `document-formats/`	17	13	Markdown			no	no	📌🔴🟡🟢	n/a	📄🔣
+CHANGELOG.md	What changed, newest first, with the pull request that carries the details.	180	155	Markdown			no	no		n/a	📄
+README.md	What the module is, how to load the data from JavaScript or SQL, run the demo and the tests, the columns, the standards and the accessibility notes.	437	363	Markdown			no	no	💬🗃️🧪📏🔣⚠📄	n/a	📄🔣
 api_reference.json	Specification of a REST API over the schema (/formats, /formats/search, /countries/{code}/formats…). No server is included.	407	407	JSON			no	no		n/a	📄
 app/demo.css	Styles of the demo: light and dark colors, responsive grids (down to 320 px), right-to-left, print and reduced motion.	601	509	CSS		80	sí	no		sí	💬🧪📏
 app/demo.js	Starts the demo page and joins its tabs, the address and the language.	102	83	JavaScript	Node 22	100	sí	no		sí	💬🧪
@@ -63,6 +64,7 @@ countries/middle_east_africa_formats.csv	Formats of Turkey, UAE, Saudi Arabia, I
 countries/other_countries_formats.csv	Formats of Canada, Australia, India, Brazil, UK and Russia. Loaded by FORMAT_CATALOG_FILES.	41	41	CSV			no	no		n/a	📄
 countries/usa_formats.csv	Letter, Legal, Tabloid, Ledger, Executive, envelopes, index and business cards of the USA. Loaded by FORMAT_CATALOG_FILES.	14	14	CSV			no	no		n/a	📄
 database_schema.sql	Schema of the relational database: 16 tables and 4 views (formats, countries, categories, paper types, specifications, conversions…).	397	297	SQL		80	sí	no		sí	💬🧪📏
+despliegue/desplegar-vps.sh	Copia la demo y sus datos al servidor web; sin --aplicar solo simula	62	44	Shell	bash	75	sí	no		no	💬
 devices/ereaders.csv	E-readers: same columns as smartphones plus manufacturer and refresh rate (a nominal value, not measured). Read by ScreenDeviceManager.	19	19	CSV			no	no		n/a	📄
 devices/monitors.csv	Monitor types: size, physical width and height of the screen, resolution and PPI. Read by ScreenDeviceManager.	20	20	CSV			no	no		n/a	📄
 devices/pixel_density_guide.csv	Recommended PPI and viewing distance per device and use.	24	24	CSV			no	no		n/a	📄
@@ -70,9 +72,9 @@ devices/smartphones.csv	Phones: screen size, size of the device, resolution, PPI
 devices/tablets.csv	Tablets: same columns as smartphones. Read by ScreenDeviceManager.	21	21	CSV			no	no		n/a	📄
 devices/video_resolutions.csv	Video resolutions from QVGA to 8K, DCI 4K and ultrawide, with bitrate recommendations.	25	25	CSV			no	no		n/a	📄
 docs/DataQuality.md	Data quality	53	49	Markdown			no	no		n/a	📄
-docs/Localization.md	How to translate the interface, add a language and use LocalizationManager.	505	383	Markdown			no	no		n/a	📄
+docs/Localization.md	How to translate the interface, add a language and use LocalizationManager.	510	387	Markdown			no	no		n/a	📄
 docs/Tutorials.md	Step-by-step tutorials: a format selector, a comparison tool, a PHP endpoint and Python analysis.	516	419	Markdown			no	no		n/a	📄
-docs/frontend_implementation_guide.md	Ready-made HTML and JavaScript components and the UI patterns around them.	659	550	Markdown			no	no		n/a	📄
+docs/frontend_implementation_guide.md	Ready-made HTML and JavaScript components and the UI patterns around them.	655	546	Markdown			no	no		n/a	📄
 formats/all_formats_master.csv	Representative sample of the ISO, USA, Mexico, Japan and China catalogs and of the book, stationery, legal and specialty files, with format_id and type. The other regional files, labels and photo prints have no row here.	37	37	CSV			no	no		n/a	📄
 formats/book_formats.csv	Mass Market, Trade Paperback, Digest, Royal, Demy, Crown, hardcover, coffee table. Loaded by FORMAT_CATALOG_FILES.	16	16	CSV			no	no		n/a	📄
 formats/book_margins.csv	Typical top, bottom, inner and outer margins per book format. Read by BookMarginManager.	18	18	CSV			no	no		n/a	📄
