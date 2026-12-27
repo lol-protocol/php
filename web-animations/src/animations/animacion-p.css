@@ -12,10 +12,7 @@
     filter: drop-shadow(var(--shadow-md));
 }
 
-#fabricPath {
-    animation: waveWind 3s ease-in-out infinite;
-}
-
+/* @deprecated desde 2026-12-26: Safari no anima `d` por CSS; la tela la mueve animacion-p.js */
 @keyframes waveWind {
     0%, 100% { d: path('M0,100 Q100,50 200,100 T400,100 L400,200 L0,200'); }
     25% { d: path('M0,100 Q100,80 200,100 T400,100 L400,200 L0,200'); }
