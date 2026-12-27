@@ -1,8 +1,8 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 00-CONTEXTO_IA.md	Contexto para otra IA: siluetas-ancestrales	35	29	Markdown			no	no		n/a	📄
 00-LEEME.md	👤 siluetas-ancestrales · guía corta (Windows → VPS)	23	19	Markdown			no	no	👤🪟🖼️🏞🚀🧰📝👀✅🌐⚠🔐🛠📚	n/a	📄🔣
-01-CAMBIOS.md	📝 Cambios del pulido (2026-12-23)	106	79	Markdown			no	no	📝✅🧪🔁♻️✏📐💪✋🙋🩹🐛🧩🌐🗂👗🔧🧹🏷👘➕🎨	n/a	📄🔣
-02-PENDIENTES.md	Pendientes de siluetas-ancestrales	12	9	Markdown			no	no		n/a	📄
+01-CAMBIOS.md	📝 Cambios del pulido (2026-12-23)	114	85	Markdown			no	no	📝✅🧪🔁♻️✏📐💪✋🙋🩹🐛🧩🌐🗂👗🔧🧹🏷👘➕🎨🧽	n/a	📄🔣
+02-PENDIENTES.md	Pendientes de siluetas-ancestrales	17	13	Markdown			no	no		n/a	📄
 README.md	Guía del proyecto: uso, opciones de la API, catálogo, colores, cobertura por país y cómo se prueba	340	250	Markdown			no	no	🟢🟡🔴	n/a	📄🔣
 bin/archivos.js	Lectura y escritura de archivos de los programas de bin/, con el mismo mensaje cuando fallan	15	9	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 bin/argumentos.js	Lectura de argumentos que comparten los programas de bin/. Una opción mal escrita, repetida o sin su valor es un error, no se ignora.	47	36	JavaScript	Node >=22	100	sí	no		sí	💬🧪
@@ -44,8 +44,9 @@ datos/catalogo/prendas/siglo20.js	Prendas de 1850 a 1980 (ropa de trabajo, de ci
 datos/ejemplos.json		845	845	JSON			no	no		n/a	📄
 datos/paises-regiones.json	Mapa aproximado país → regiones y etnias del catálogo, para el informe de cobertura	213	213	JSON			no	no		n/a	📄
 despliegue/.env.ejemplo	Copia este archivo como despliegue/.env y completa los valores. NO subas el .env a git.	6	6	Otro			no	no		n/a	📄
+despliegue/.gitattributes	Con saltos de Windows (CRLF) bash no puede correr el script.	2	2	Otro			no	no		n/a	📄
 despliegue/.gitignore	Deja fuera de git el .env con los datos del VPS	1	1	Otro			no	no		n/a	📄
-despliegue/desplegar-vps.sh	Copia la galería de siluetas-ancestrales (páginas estáticas) a un VPS Ubuntu.	52	33	Shell	bash	100	sí	no		sí	💬🧪
+despliegue/desplegar-vps.sh	Copia la galería de siluetas-ancestrales (páginas estáticas) a un VPS Ubuntu.	55	34	Shell	bash	100	sí	no		sí	💬🧪
 dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7647	6138	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 docs/agregar-datos.md	Cómo agregar atuendos, etnias y prendas al catálogo	98	76	Markdown			no	no		n/a	📄
 docs/vista-lateral.md	Plan (sin implementar) para dibujar la vista lateral	66	48	Markdown			no	no		n/a	📄
