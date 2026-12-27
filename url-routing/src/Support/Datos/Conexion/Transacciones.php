@@ -35,14 +35,20 @@ trait Transacciones
 
     /**
      * The next number of $columna in $tabla (MAX + 1, 1 for an empty table), among the rows where every
-     * $donde column (column => value) matches. Two people asking at the same moment read the same maximum:
-     * call it inside transaccionConReintento(), so the one that loses the race tries again.
+     * $donde column (column => value) matches. Two people asking at the same moment would read the same maximum,
+     * so call it inside a transaction: on PostgreSQL it takes the turn for $tabla until that transaction ends
+     * (SQLite already gave the turn when it began), and the next one reads what this one wrote.
+     * transaccionConReintento() still covers whoever writes a number without asking here.
      *
      * @param array<string, int|string> $donde
      */
     public function siguienteNumero(string $tabla, string $columna, array $donde = []): int
     {
         [$sql, $params] = Sentencias::siguienteNumero($tabla, $columna, $donde);
+        // A statement of its own: the MAX has to be read after the turn arrives, not before.
+        if ($this->pdo()->getAttribute(\PDO::ATTR_DRIVER_NAME) === 'pgsql') {
+            $this->valor('SELECT pg_advisory_xact_lock(hashtext(?))', [$tabla]);
+        }
 
         return (int)$this->valor($sql, $params);
     }
