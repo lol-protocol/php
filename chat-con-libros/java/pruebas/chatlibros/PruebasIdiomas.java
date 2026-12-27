@@ -148,13 +148,13 @@ final class PruebasIdiomas {
     static void evaluacionPorIdioma() throws Exception {
         Map<String, List<String[]>> porLibro = new LinkedHashMap<>();
         List<String> malEntendidas = new ArrayList<>();
-        for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/cortesia.tsv"), 3)) {
+        for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/intenciones.tsv"), 3)) {
             String clave = Intenciones.de(Idioma.cargar(c[0]), c[2]);
             if (!c[1].equals(clave == null ? "-" : clave)) {
                 malEntendidas.add(c[0] + " «" + c[2] + "»: " + clave);
             }
         }
-        comprobar("se entienden las gracias y las despedidas de cada idioma, y no lo que solo empieza como ellas", malEntendidas.isEmpty(), malEntendidas.toString());
+        comprobar("se entiende qué se contesta con reglas en cada idioma, y no lo que solo se parece", malEntendidas.isEmpty(), malEntendidas.toString());
         for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/evaluacion-idiomas.tsv"))) {
             porLibro.computeIfAbsent(campos[0], k -> new ArrayList<>()).add(new String[] {campos[1], campos[2]});
     }

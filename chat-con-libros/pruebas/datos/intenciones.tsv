@@ -1,0 +1,102 @@
+# Mensajes que se contestan con reglas y otros que se les parecen, para PHP y Java: idioma, qué es («gracias», «despedida», «saludo»… o «-» si no es de reglas) y el mensaje.
+es	gracias	¡Muchas gracias!
+es	gracias	Ok, gracias por tu ayuda
+es	gracias	gracias por la ayuda
+es	gracias	Gracias, Ana
+es	gracias	Hola, gracias
+es	despedida	Adiós
+es	despedida	Gracias y hasta luego.
+es	despedida	Gracias, buenas noches
+es	saludo	Buenas noches
+es	autor	Gracias. ¿Quién es el autor?
+es	resumen	Gracias, un resumen
+es	-	Gracias, ¿quién es Ana?
+es	-	Gracias a la carta
+es	-	Adiós a las armas
+es	-	perfecto
+en	gracias	Thank you very much!
+en	gracias	Thanks for your help
+en	despedida	Ok, bye
+en	-	Farewell to arms
+fr	gracias	Merci beaucoup !
+fr	gracias	Merci, c’est tout
+fr	despedida	À bientôt
+fr	-	Merci, qui est Anne ?
+de	gracias	Vielen Dank für deine Hilfe
+de	despedida	Tschüss!
+de	despedida	Auf Wiedersehen
+de	-	Danke, wer ist Anna?
+it	gracias	Grazie mille
+it	despedida	Grazie, arrivederci
+it	-	Grazie, chi è Anna?
+pt	gracias	Muito obrigada!
+pt	despedida	Até logo
+pt	-	Obrigado, quem é Ana?
+ru	gracias	Большое спасибо за помощь
+ru	despedida	До свидания!
+ru	-	Спасибо. Кто такая Анна?
+zh	gracias	谢谢你！
+zh	gracias	非常感谢您的帮助
+zh	despedida	好的，再见。
+zh	-	谢谢，安娜是谁？
+ja	gracias	どうもありがとうございました。
+ja	despedida	ありがとう。さようなら
+ja	-	ありがとう。アンナは誰ですか？
+es	-	¿Cómo se llama el relojero?
+es	-	¿Quién escribió la carta?
+es	-	¿Quién ayuda al relojero?
+es	-	¿Qué piensa el autor de la guerra?
+es	titulo	¿Cómo se llama esta novela?
+es	titulo	Oye, ¿cómo se llama?
+es	titulo	Título
+es	autor	¿Autor?
+es	autor	¿Cómo se llama el autor?
+es	autor	¿Cómo se llama el libro y quién lo escribió?
+es	autor	Quisiera saber quién escribió este libro, por favor
+es	ayuda	¿Me ayudas, por favor?
+es	ayuda	Necesito ayuda
+es	gracias	No, gracias
+en	-	Who wrote the letter?
+en	-	Did the old man help the children?
+en	autor	What is the author's name?
+en	titulo	What's the title of this book?
+en	ayuda	Can you help me?
+en	gracias	No, thanks
+fr	-	Comment s’appelle l’horloger ?
+fr	-	Qui a écrit la lettre ?
+fr	titulo	Comment s’appelle ce livre ?
+fr	autor	Quel est le nom de l’auteur ?
+fr	ayuda	J’ai besoin d’aide
+de	-	Wer schrieb den Brief?
+de	autor	Wer ist der Autor dieses Buches?
+de	titulo	Wie heißt das Buch?
+de	ayuda	Ich brauche Hilfe
+it	-	Come si chiama l’orologiaio?
+it	-	Chi ha scritto la lettera?
+it	autor	Chi ha scritto questo libro?
+it	titulo	Come si chiama?
+pt	-	Como se chama o relojoeiro?
+pt	-	Quem escreveu a carta?
+pt	autor	Quem escreveu este livro?
+pt	titulo	Como se chama o romance?
+ru	-	Как называется город?
+ru	-	Кто написал письмо?
+ru	autor	Кто автор этой книги?
+ru	titulo	Как называется эта книга?
+zh	-	谁写了那封信？
+zh	-	钟表匠叫什么名字？
+zh	autor	请问这本书是谁写的？
+zh	autor	作者是谁？
+zh	titulo	这本书叫什么名字？
+ja	-	手紙は誰が書いたのですか？
+ja	autor	この本は誰が書きましたか？
+ja	autor	作者は誰ですか？
+ja	titulo	この本のタイトルは何ですか？
+es	titulo	¿Cómo se titula?
+es	titulo	Dime el título
+en	titulo	What is this book called?
+en	autor	Who is the writer?
+de	titulo	Wie heißt dieses Buch?
+fr	titulo	Comment s’intitule ce roman ?
+it	titulo	Come si intitola?
+pt	titulo	Como se intitula o livro?

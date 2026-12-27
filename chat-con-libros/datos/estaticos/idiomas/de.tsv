@@ -10,6 +10,7 @@
 #   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
 #   intencion.*     frases con las que se pregunta por el saludo, las gracias, la despedida, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#                   autor y titulo: lo que sigue a la frase tiene que hablar del libro («¿quién escribió la carta?» se busca); sola: no puede haber nada más
 #                   gracias y despedida: el mensaje entero tiene que serlo; cortesia: lo que puede acompañarlas («por todo», «ok»)
 #                   seguimiento: con qué empieza una pregunta que sigue a la anterior («¿Y la hermana?»)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
@@ -29,10 +30,13 @@ abreviaturas	Hr|Fr|Frl|Dr|Prof|St|Mr|Mrs|Mme|Mlle
 intencion.saludo.inicio	hallo|guten morgen|guten tag|guten abend|servus|gruss gott|hi|wie geht es dir|wie geht es ihnen|wie gehts|wie geht s
 intencion.gracias.inicio	danke|danke schon|dankeschon|danke sehr|vielen dank|besten dank|herzlichen dank|tausend dank|ich danke dir|ich danke ihnen|danke dir|danke ihnen
 intencion.despedida.inicio	tschuss|tschus|auf wiedersehen|auf wiederschauen|bis bald|bis spater|bis dann|bis morgen|bis zum nachsten mal|gute nacht|mach s gut|schonen tag noch|schonen abend noch
-intencion.cortesia.inicio	und|ok|okay|gut|sehr gut|perfekt|super|toll|prima|alles klar|fur alles|fur deine hilfe|fur ihre hilfe|fur die hilfe|fur die antwort|fur die auskunft|mein freund|das ist alles|das war s|nochmals|noch einmal
-intencion.ayuda.contiene	hilfe|was kann ich fragen
-intencion.autor.contiene	wer hat das buch geschrieben|wer hat geschrieben|wer schrieb|wer ist der autor|wer ist die autorin|autor des buches|wer hat es geschrieben
-intencion.titulo.contiene	wie heisst das buch|titel des buches|name des buches|wie lautet der titel
+intencion.cortesia.inicio	und|ok|okay|gut|sehr gut|perfekt|super|toll|prima|alles klar|fur alles|fur deine hilfe|fur ihre hilfe|fur die hilfe|fur die antwort|fur die auskunft|mein freund|das ist alles|das war s|nochmals|noch einmal|nein|ja
+intencion.ayuda.contiene	was kann ich fragen
+intencion.ayuda.sola	hilfe|hilf mir|kannst du mir helfen|konnen sie mir helfen|ich brauche hilfe
+intencion.autor.contiene	wer hat das buch geschrieben|wer hat geschrieben|wer schrieb|wer ist der autor|wer ist die autorin|autor des buches|wer hat es geschrieben|name des autors|name der autorin
+intencion.autor.sola	autor|autorin|verfasser|verfasserin
+intencion.titulo.contiene	wie heisst das buch|titel des buches|name des buches|wie lautet der titel|wie heisst dieses buch|wie heisst der roman
+intencion.titulo.sola	titel
 intencion.resumen.inicio	worum geht es|wovon handelt|zusammenfassung|fasse zusammen|gib mir eine zusammenfassung|eine zusammenfassung
 intencion.resumen.contiene	worum geht es in dem buch|wovon handelt das buch
 intencion.resumen.libro	buch|buches|buchs|roman|romans|geschichte|erzahlung|werk|werks|werkes|text|textes|handlung|bitte|kurz|kurze|ganze|ganzen|genau|danke

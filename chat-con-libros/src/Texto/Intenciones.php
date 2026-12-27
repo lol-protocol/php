@@ -34,12 +34,12 @@ final class Intenciones
     private static function deReglas(Idioma $idioma, string $pregunta, string $nombres): ?string
     {
         $texto = self::comparable($idioma, self::soloPalabras($idioma, $pregunta));
-        $contiene = static fn (string $clave): bool => self::contiene($idioma, "intencion.$clave.contiene", $texto);
+        $pide = static fn (string $clave): bool => self::pide($idioma, $clave, $texto, $nombres);
         return match (true) {
-            $contiene('ayuda') => 'ayuda',
-            $contiene('autor') => 'autor',
-            $contiene('titulo') => 'titulo',
-            self::pideResumenDelLibro($idioma, $pregunta, $nombres), $contiene('resumen') => 'resumen',
+            $pide('ayuda') => 'ayuda',
+            $pide('autor') => 'autor',
+            $pide('titulo') => 'titulo',
+            self::pideResumenDelLibro($idioma, $pregunta, $nombres), self::contiene($idioma, 'intencion.resumen.contiene', $texto) => 'resumen',
             default => null,
         };
     }
@@ -108,11 +108,40 @@ final class Intenciones
         if ($tema === $pregunta) {
             return false;
         }
-        $tema = self::comparable($idioma, self::soloPalabras($idioma, $tema));
-        foreach (self::deMayorAMenor($idioma->frases('intencion.resumen.libro')) as $palabra) {
-            $tema = str_replace(self::comparable($idioma, $palabra), $idioma->esCjk() ? '' : ' ', $tema);
+        return self::soloHablaDelLibro($idioma, self::comparable($idioma, self::soloPalabras($idioma, $tema)), $nombres);
+    }
+
+    /**
+     * Si se pide la ayuda, el autor o el título del libro: «¿Quién escribió esta novela?», pero no «¿Quién escribió la carta?» ni
+     * «¿Cómo se llama el relojero?». Tras una frase de «contiene» (en chino y japonés, también antes) solo puede hablarse del libro
+     * entero; con una de «sola» («autor», «ayuda»), en todo el mensaje.
+     *
+     * @param string $texto ver comparable
+     */
+    private static function pide(Idioma $idioma, string $clave, string $texto, string $nombres): bool
+    {
+        foreach (self::deMayorAMenor($idioma->frases("intencion.$clave.contiene")) as $frase) {
+            $frase = self::comparable($idioma, $frase);
+            $donde = strpos($texto, $frase);
+            if ($donde !== false && self::soloHablaDelLibro($idioma, $idioma->esCjk() ? $texto : substr($texto, $donde + strlen($frase) - 1), $nombres)) {
+                return true;
+            }
         }
-        return array_diff($idioma->terminos($tema), $idioma->terminos($nombres)) === [];
+        // «¿Quién ayuda a Tomás?» no pide ayuda, aunque Tomás esté en el título.
+        return self::contiene($idioma, "intencion.$clave.sola", $texto) && self::soloHablaDelLibro($idioma, $texto, $clave === 'ayuda' ? '' : $nombres);
+    }
+
+    /** Si un texto (ver comparable), quitado lo que habla del libro entero y las demás frases de reglas, solo trae palabras vacías o del título y el autor. */
+    private static function soloHablaDelLibro(Idioma $idioma, string $texto, string $nombres): bool
+    {
+        $frases = $idioma->frases('intencion.resumen.libro');
+        foreach (['ayuda', 'autor', 'titulo'] as $clave) {
+            array_push($frases, ...$idioma->frases("intencion.$clave.contiene"), ...$idioma->frases("intencion.$clave.sola"));
+        }
+        foreach (self::deMayorAMenor($frases) as $frase) {
+            $texto = str_replace(self::comparable($idioma, $frase), $idioma->esCjk() ? '' : ' ', $texto);
+        }
+        return array_diff($idioma->terminos($texto), $idioma->terminos($nombres)) === [];
     }
 
     /** La pregunta sin las frases de la clave con que empieza. */

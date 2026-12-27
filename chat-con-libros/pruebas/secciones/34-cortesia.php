@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/* Parte de pruebas/ejecutar.php: las gracias y las despedidas, en todos los idiomas (los mensajes, en pruebas/datos/cortesia.tsv). */
+/* Parte de pruebas/ejecutar.php: las gracias y las despedidas, en todos los idiomas y lo que pregunta por el libro (los mensajes, en pruebas/datos/intenciones.tsv). */
 
 use ChatLibros\Chat\Conversador;
 use ChatLibros\Libros\Libro;
@@ -13,13 +13,13 @@ use ChatLibros\Texto\Lineas;
 echo "Gracias y despedidas\n";
 
 $malEntendidas = [];
-foreach (Lineas::filasDelArchivo(__DIR__ . '/../datos/cortesia.tsv', 3) as [$codigo, $clave, $mensaje]) {
+foreach (Lineas::filasDelArchivo(__DIR__ . '/../datos/intenciones.tsv', 3) as [$codigo, $clave, $mensaje]) {
     $entendida = Intenciones::de(Idioma::cargar($codigo), $mensaje) ?? '-';
     if ($entendida !== $clave) {
         $malEntendidas[] = "$codigo «$mensaje»: $entendida";
     }
 }
-comprobar('se entienden las gracias y las despedidas de cada idioma, y no lo que solo empieza como ellas', $malEntendidas === [], implode(' | ', $malEntendidas));
+comprobar('se entiende qué se contesta con reglas en cada idioma, y no lo que solo se parece', $malEntendidas === [], implode(' | ', $malEntendidas));
 
 $incompletos = [];
 foreach (Idioma::todos() as $idioma) {
