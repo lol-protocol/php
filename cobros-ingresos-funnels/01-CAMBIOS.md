@@ -518,3 +518,11 @@ Se pasó axe-core por todas las pantallas, en tema claro (1280 px) y oscuro (360
 ## `BoletaRepositoryTest` partido por temas (25-dic-2026)
 - 🧩 La paginación pasa a `BoletaPaginacionTest` y el orden de la ficha a `FichaDeClienteOrdenTest`; lo que repetían
   (pedir el cliente #1 y crear una boleta) está en `BoletaRepositoryTestCase`. Las mismas pruebas y comprobaciones.
+
+## Un solo registro del funnel por cliente (27-dic-2026)
+- 🐛 C1 · La base permitía dos registros del funnel para el mismo cliente, y «Ingresos por canal» contaba su cobro dos veces.
+  La migración `025` agrega un índice único sobre `usuarios_funnel.cliente_id` (los registros sin cliente no cuentan). La app no
+  crea esos registros; solo podía pasar con una carga de datos externa.
+- ⚠️ Al actualizar: `php bin/migrar.php`. Si la base ya tiene duplicados, la migración falla sin cambiar nada; la consulta para
+  verlos está en el propio archivo.
+
