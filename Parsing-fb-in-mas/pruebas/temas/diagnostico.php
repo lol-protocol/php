@@ -29,7 +29,10 @@ return [
         igual('esqueleto: enmascara dígitos y conserva la puntuación', 'xxx-99 (xx) 9', Diagnostico::enmascarar('Ana-12 (de) 7'));
         igual('esqueleto: las vocales y el virama del hindi no se filtran', 'xxxxx xxxxx', Diagnostico::enmascarar('अनिता शर्मा'));
         igual('esqueleto: las vocales del tailandés no se filtran', 'xxxxx xxxx', Diagnostico::enmascarar('สมชาย ใจดี'));
-        igual('esqueleto: un acento suelto (e + U+0301) tampoco', 'xxxxx', Diagnostico::enmascarar("Jose\u{301}"));
+        igual('esqueleto: un acento suelto (e + U+0301) tampoco (con intl se junta con su letra)', extension_loaded('intl') ? 'xxxx' : 'xxxxx', Diagnostico::enmascarar("Jose\u{301}"));
+        if (extension_loaded('intl')) {
+            igual('esqueleto: con intl, el acento suelto y el precompuesto dan lo mismo', Diagnostico::enmascarar("Jos\u{e9}"), Diagnostico::enmascarar("Jose\u{301}"));
+        }
         igual('esqueleto: enmascara también letras con tilde y eñes', 'xxxxx xxxxx', Diagnostico::enmascarar('María Muñoz'));
         igual('esqueleto: de una persona fallecida enmascara también sus fechas y lugares', true, str_contains(Diagnostico::esqueleto(muestra('billiongraves')), 'persona.muerte = 9999-99-99') && !str_contains(Diagnostico::esqueleto(muestra('billiongraves')), '1921'));
     },
