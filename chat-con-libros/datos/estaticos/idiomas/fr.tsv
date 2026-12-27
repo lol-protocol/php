@@ -8,8 +8,9 @@
 #                   raiz-minima letras o más; «ies>y» las cambia por otra cosa en vez de quitarlas
 #   vacias          palabras que no sirven para buscar; en cjk, caracteres sueltos que cortan el texto
 #   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
-#   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
+#   intencion.*     frases con las que se pregunta por el saludo, las gracias, la despedida, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#                   gracias y despedida: el mensaje entero tiene que serlo; cortesia: lo que puede acompañarlas («por todo», «ok»)
 #                   seguimiento: con qué empieza una pregunta que sigue a la anterior («¿Y la hermana?»)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
 #   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
@@ -25,6 +26,9 @@ etiqueta.idioma	langue
 etiqueta.capitulo	chapitre
 abreviaturas	MM|Mme|Mmes|Mlle|Mlles|Dr|Mgr|Ste
 intencion.saludo.inicio	bonjour|salut|bonsoir|coucou|allo|comment allez vous|comment vas tu|comment ca va|ca va
+intencion.gracias.inicio	merci|merci beaucoup|merci bien|mille mercis|un grand merci|je te remercie|je vous remercie|merci a toi|merci a vous
+intencion.despedida.inicio	au revoir|adieu|a bientot|a plus|a plus tard|a demain|a la prochaine|bonne nuit|bonne journee|bonne soiree
+intencion.cortesia.inicio	et|ok|d accord|bien|tres bien|parfait|super|excellent|genial|bon|pour tout|pour ton aide|pour votre aide|pour l aide|pour ta reponse|pour votre reponse|de ton aide|de votre aide|mon ami|c est tout|encore|encore une fois
 intencion.ayuda.contiene	aide|que puis je demander|que puis je poser
 intencion.autor.contiene	qui a ecrit|qui est l auteur|qui est l autrice|qui est l auteure|auteur du livre|qui l a ecrit|qui a redige
 intencion.titulo.contiene	comment s appelle|titre du livre|nom du livre|quel est le titre
@@ -34,6 +38,8 @@ intencion.resumen.libro	livre|roman|histoire|conte|recit|oeuvre|texte|intrigue|p
 intencion.seguimiento.inicio	et|alors|mais
 mensaje.vacia	Écris une question sur le livre.
 mensaje.saludo	Bonjour. Je suis l’assistant de « {titulo} », de {autor}. Pose-moi une question sur le livre : je réponds en citant ses passages.
+mensaje.gracias	De rien. Si tu veux en savoir plus sur « {titulo} », demande-moi.
+mensaje.despedida	Au revoir. Quand tu voudras revenir à « {titulo} », je serai là.
 mensaje.ayuda	Je réponds en citant des passages du livre. Demande-moi un sujet, un personnage ou un objet (par exemple, « que se passe-t-il avec l’horloge ? »), ou demande « un résumé », « qui l’a écrit » ou « comment il s’appelle ». Si le livre n’en parle pas, je te le dis.
 mensaje.autor	« {titulo} » a été écrit par {autor}.
 mensaje.titulo	Le livre s’appelle « {titulo} ».

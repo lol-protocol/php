@@ -147,6 +147,14 @@ final class PruebasIdiomas {
 
     static void evaluacionPorIdioma() throws Exception {
         Map<String, List<String[]>> porLibro = new LinkedHashMap<>();
+        List<String> malEntendidas = new ArrayList<>();
+        for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/cortesia.tsv"), 3)) {
+            String clave = Intenciones.de(Idioma.cargar(c[0]), c[2]);
+            if (!c[1].equals(clave == null ? "-" : clave)) {
+                malEntendidas.add(c[0] + " «" + c[2] + "»: " + clave);
+            }
+        }
+        comprobar("se entienden las gracias y las despedidas de cada idioma, y no lo que solo empieza como ellas", malEntendidas.isEmpty(), malEntendidas.toString());
         for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/evaluacion-idiomas.tsv"))) {
             porLibro.computeIfAbsent(campos[0], k -> new ArrayList<>()).add(new String[] {campos[1], campos[2]});
     }
@@ -247,6 +255,7 @@ final class PruebasIdiomas {
         comprobar("lo que el libro no dice se contesta en el idioma de la pregunta",
                 conEs.responder("Where are the dragons in the book?").equals(Idioma.cargar("en").mensaje("no-encuentro", "titulo", muestras.get("es").titulo())));
         comprobar("«Hello» a un libro en español es un saludo, y se responde en inglés", conEs.responder("Hello").startsWith("Hello. I am the assistant for “Las horas de Tomás”"));
+        comprobar("«gracias» a un libro en inglés se responde en español", conversadores.get("en").responder("¡Muchas gracias!").startsWith("De nada."));
         comprobar("«hola» a un libro en inglés es un saludo, y se responde en español", conversadores.get("en").responder("hola").startsWith("Hola. Soy el asistente de"));
         comprobar("«谁写了这本书？» a un libro en inglés: el autor, en chino", conversadores.get("en").responder("谁写了这本书？")
                 .equals(Idioma.cargar("zh").mensaje("autor", "titulo", muestras.get("en").titulo(), "autor", muestras.get("en").autor())));

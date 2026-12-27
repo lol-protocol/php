@@ -290,3 +290,8 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 - 🐞 `despliegue/desplegar-vps.sh` · con dos barras al final de `VPS_RUTA`, el respaldo caía dentro de la propia carpeta.
 - ✅ `datos/estaticos/plegado.tsv` · letras unidas («ﬁn» → «fin») y de ancho completo («ＡＢ１» → «ab1»).
 - ✅ `Sinonimos` y `Cjk` (PHP y Java) · los grupos se separan también con «，» y «、»; los ideogramas de las extensiones G en adelante cuentan como chinos.
+
+## Respuestas de cortesía
+- ✅ `src/Texto/Intenciones.php`, `src/Chat/RespuestasDeReglas.php` (y Java) · «gracias» y «adiós» tienen su respuesta en los 9 idiomas; antes, «No encuentro eso». «Gracias, ¿quién es Ana?» responde la pregunta, y «adiós a las armas» se busca en el libro.
+- ✅ `datos/estaticos/idiomas/*.tsv` · `intencion.gracias.inicio`, `intencion.despedida.inicio`, `intencion.cortesia.inicio` (lo que puede acompañarlas: «por todo», «ok»), `mensaje.gracias` y `mensaje.despedida`.
+- ✅ `pruebas/datos/cortesia.tsv` · los mensajes que comprueban PHP y Java.

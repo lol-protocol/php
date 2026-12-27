@@ -34,13 +34,14 @@ book?`, `qui a écrit ce livre ?`, `谁写了这本书？`…).
 | Pregunta | Qué responde |
 |---|---|
 | `hola` | Un saludo con el título y el autor. |
+| `gracias`, `adiós` | Una respuesta de cortesía. `Gracias, ¿quién es Ana?` responde la pregunta, y `adiós a las armas` se busca en el libro. |
 | `¿quién escribió esto?`, `¿cómo se llama?` | El autor y el título, tal como están en el archivo. |
 | `¿de qué trata?`, `resumen` | Las palabras más repetidas del libro y el inicio del primer párrafo. |
 | `¿qué pasa con el reloj de la plaza?` | Los pasajes que más se parecen (hasta dos), con su capítulo; con IA, una respuesta redactada. |
 | `¿y la hermana?`, `¿por qué?` | Sigue a la pregunta anterior: se buscan las dos juntas, con IA o sin ella. |
 | `¿hay dragones?` | «No encuentro eso»: ninguna palabra de la pregunta (ni sus sinónimos) aparece en el libro. |
 
-Las preguntas de saludo, autor, título y resumen se responden con reglas, también en el modo
+Los saludos, las gracias, las despedidas y las preguntas de autor, título y resumen se responden con reglas, también en el modo
 con IA: no gastan una llamada.
 
 ## Formato del libro
@@ -95,7 +96,7 @@ repositorio, porque la mayoría tiene derechos de autor.
 
 - **Qué trae un perfil** (`datos/estaticos/idiomas/<código>.tsv`): sus palabras vacías, las terminaciones
   para la raíz, cómo se escriben «Título», «Autor» y «Capítulo», las frases con que se pregunta
-  por el saludo, la ayuda, el autor, el título o el resumen, y los mensajes de respuesta. PHP y
+  por el saludo, las gracias, la despedida, la ayuda, el autor, el título o el resumen, y los mensajes de respuesta. PHP y
   Java leen los mismos archivos.
 - **Letras:** `datos/estaticos/plegado.tsv` dice cómo se pliega cada letra (é → e, ñ → n, ß → ss, ё → е, ς → σ, y ѣ → е, ѳ → ф, ѵ e і → и de la ortografía rusa anterior a 1918), sin
   depender de la extensión `intl` de PHP. Todo lo que sea letra o cifra Unicode se indexa, así que

@@ -8,8 +8,9 @@
 #                   raiz-minima letras o más; «ies>y» las cambia por otra cosa en vez de quitarlas
 #   vacias          palabras que no sirven para buscar; en cjk, caracteres sueltos que cortan el texto
 #   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
-#   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
+#   intencion.*     frases con las que se pregunta por el saludo, las gracias, la despedida, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#                   gracias y despedida: el mensaje entero tiene que serlo; cortesia: lo que puede acompañarlas («por todo», «ok»)
 #                   seguimiento: con qué empieza una pregunta que sigue a la anterior («¿Y la hermana?»)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
 #   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
@@ -26,6 +27,9 @@ etiqueta.idioma	язык
 etiqueta.capitulo	глава
 abreviaturas	Проф|проф|Св|св|Гр|гр
 intencion.saludo.inicio	привет|здравствуйте|добрый день|доброе утро|добрый вечер|как дела|как поживаете|как вы
+intencion.gracias.inicio	спасибо|большое спасибо|спасибо большое|огромное спасибо|спасибо огромное|благодарю|благодарю вас|благодарю тебя|спасибо вам|спасибо тебе
+intencion.despedida.inicio	до свидания|до свиданья|пока|пока пока|прощай|прощайте|до встречи|до скорого|до завтра|до скорой встречи|увидимся|всего доброго|всего хорошего|спокойной ночи|доброй ночи|хорошего дня
+intencion.cortesia.inicio	и|ок|окей|хорошо|очень хорошо|отлично|прекрасно|понятно|ладно|ну|за все|за помощь|за вашу помощь|за твою помощь|за ответ|за информацию|друг|это все|еще раз
 intencion.ayuda.contiene	помощь|помоги|что можно спросить|что я могу спросить
 intencion.autor.contiene	кто написал|кто автор|кто автор этой книги|автор книги|кто ее написал
 intencion.titulo.contiene	как называется|название книги|как называется книга|какое название
@@ -35,6 +39,8 @@ intencion.resumen.libro	книга|книги|книгу|книге|роман|�
 intencion.seguimiento.inicio	а|и|но|тогда
 mensaje.vacia	Напиши вопрос о книге.
 mensaje.saludo	Здравствуйте. Я помощник по книге «{titulo}», автор — {autor}. Спросите что-нибудь о книге: я отвечаю, цитируя её отрывки.
+mensaje.gracias	Пожалуйста. Если захотите узнать о книге «{titulo}» ещё что-нибудь, спрашивайте.
+mensaje.despedida	До свидания. Когда захотите вернуться к книге «{titulo}», я буду здесь.
 mensaje.ayuda	Я отвечаю, цитируя отрывки из книги. Спросите о теме, герое или предмете (например, «что происходит с часами?»), или попросите «краткое содержание», «кто написал» или «как называется». Если в книге об этом нет, я так и скажу.
 mensaje.autor	«{titulo}» написал(а) {autor}.
 mensaje.titulo	Книга называется «{titulo}».

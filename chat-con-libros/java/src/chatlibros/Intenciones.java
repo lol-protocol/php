@@ -12,22 +12,33 @@ final class Intenciones {
     private static final int TERMINOS = 3;
     private static final int TERMINOS_CJK = 9;
 
+    private static final Pattern SIGNO_AL_FINAL = Pattern.compile("[^\\s\\p{L}\\p{M}\\p{N}]\\s*\\z", Pattern.UNICODE_CHARACTER_CLASS);
+    private static final Pattern SIGNO_AL_COMIENZO = Pattern.compile("^\\s*[^\\s\\p{L}\\p{M}\\p{N}]", Pattern.UNICODE_CHARACTER_CLASS);
+
     private Intenciones() {
     }
 
-    /** «saludo», «ayuda», «autor», «titulo» o «resumen» si la pregunta se contesta con reglas; si no, null. */
+    /** «saludo», «gracias», «despedida», «ayuda», «autor», «titulo» o «resumen» si la pregunta se contesta con reglas; si no, null. */
     static String de(Idioma idioma, String pregunta) {
         return de(idioma, pregunta, "");
     }
 
     /** Con el título y el autor del libro: «resumen del Quijote» pide el del libro entero. */
     static String de(Idioma idioma, String pregunta, String nombres) {
-        String resto = sinSaludo(idioma, pregunta);
+        String sinHola = sinComienzo(idioma, pregunta, "intencion.saludo.inicio");
+        Cortesia cortesia = cortesia(idioma, sinHola);
+        String resto = cortesia.resto();
+        if (cortesia.clave() != null && soloPalabras(idioma, resto).isEmpty()) {
+            return cortesia.clave(); // antes que lo demás: «gracias por la ayuda» no pide ayuda
+        }
         String clave = deReglas(idioma, resto, nombres); // «Hola, ¿quién es el autor?» pregunta por el autor
         if (clave == null) {
             clave = deReglas(idioma, sinSeguimiento(idioma, resto), nombres); // «¿Y un resumen?»
         }
-        return clave == null && !resto.equals(pregunta) && esSoloSaludo(idioma, resto) ? "saludo" : clave;
+        if (clave == null && cortesia.clave() != null && !esPregunta(resto) && esCorta(idioma, idioma.terminos(resto).size() + 1)) {
+            return cortesia.clave(); // «Gracias, Ana»
+        }
+        return clave == null && !sinHola.equals(pregunta) && esSoloSaludo(idioma, resto) ? "saludo" : clave;
     }
 
     /** Como «de», con la pregunta ya sin saludo. */
@@ -53,9 +64,33 @@ final class Intenciones {
         return null;
     }
 
-    /** La pregunta sin el saludo con que empieza; igual si no saluda (ver Intenciones.php). */
+    /** La pregunta sin el saludo ni las gracias con que empieza; igual si no saluda (ver Intenciones.php). */
     static String sinSaludo(Idioma idioma, String pregunta) {
-        return sinComienzo(idioma, pregunta, "intencion.saludo.inicio");
+        return cortesia(idioma, sinComienzo(idioma, pregunta, "intencion.saludo.inicio")).resto();
+    }
+
+    /** «gracias», «despedida» o null, y el resto del mensaje. */
+    private record Cortesia(String clave, String resto) {
+    }
+
+    /** Port de Intenciones::cortesia: si un mensaje da las gracias o se despide, y lo que dice además. */
+    private static Cortesia cortesia(Idioma idioma, String mensaje) {
+        String clave = null;
+        String resto = mensaje;
+        String antes;
+        do {
+            antes = resto;
+            for (String tipo : List.of("despedida", "gracias", "cortesia")) {
+                String sin = sinComienzo(idioma, resto, "intencion." + tipo + ".inicio");
+                if (!sin.equals(resto) && !tipo.equals("cortesia")) {
+                    clave = "despedida".equals(clave) ? clave : tipo;
+                }
+                resto = sin;
+            }
+        } while (!resto.equals(antes));
+        String dicho = mensaje.substring(0, mensaje.length() - resto.length());
+        boolean corta = soloPalabras(idioma, resto).isEmpty() || SIGNO_AL_FINAL.matcher(dicho).find() || SIGNO_AL_COMIENZO.matcher(resto).find();
+        return clave != null && corta ? new Cortesia(clave, resto) : new Cortesia(null, mensaje);
     }
 
     /** Lo que hay que buscar: la pregunta sin saludo ni «resumen de…», que no son palabras del libro. */

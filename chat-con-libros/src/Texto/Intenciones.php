@@ -11,18 +11,23 @@ final class Intenciones
     private const TERMINOS_CJK = 9;
 
     /**
-     * Qué se está preguntando, si es de las preguntas que se contestan con reglas: «saludo»,
+     * Qué se está preguntando, si es de las preguntas que se contestan con reglas: «saludo», «gracias», «despedida»,
      * «ayuda», «autor», «titulo» o «resumen»; null si hay que buscar en el libro.
      *
      * @param string $nombres el título y el autor del libro: «resumen del Quijote» pide el del libro entero
      */
     public static function de(Idioma $idioma, string $pregunta, string $nombres = ''): ?string
     {
-        $resto = self::sinSaludo($idioma, $pregunta);
+        $sinHola = self::sinComienzo($idioma, $pregunta, 'intencion.saludo.inicio');
+        [$cortesia, $resto] = self::cortesia($idioma, $sinHola);
+        if ($cortesia !== null && self::soloPalabras($idioma, $resto) === '') {
+            return $cortesia; // antes que lo demás: «gracias por la ayuda» no pide ayuda
+        }
         // «Hola, ¿quién es el autor?» pregunta por el autor, y «¿Y un resumen?», por el resumen
         return self::deReglas($idioma, $resto, $nombres)
             ?? self::deReglas($idioma, self::sinSeguimiento($idioma, $resto), $nombres)
-            ?? ($resto !== $pregunta && self::esSoloSaludo($idioma, $resto) ? 'saludo' : null);
+            ?? ($cortesia !== null && !self::esPregunta($resto) && self::esCorta($idioma, count($idioma->terminos($resto)) + 1) ? $cortesia : null) // «Gracias, Ana»
+            ?? ($sinHola !== $pregunta && self::esSoloSaludo($idioma, $resto) ? 'saludo' : null);
     }
 
     /** Como «de», con la pregunta ya sin saludo. */
@@ -39,10 +44,37 @@ final class Intenciones
         };
     }
 
-    /** La pregunta sin el saludo con que empieza («Hola, buenos días: ¿quién es Ana?» → «quién es Ana?»); igual si no saluda. */
+    /** La pregunta sin el saludo con que empieza («Hola, buenos días: ¿quién es Ana?» → «quién es Ana?»); igual si no saluda. Tampoco lleva las gracias («Gracias. ¿Quién es Ana?»). */
     public static function sinSaludo(Idioma $idioma, string $pregunta): string
     {
-        return self::sinComienzo($idioma, $pregunta, 'intencion.saludo.inicio');
+        return self::cortesia($idioma, self::sinComienzo($idioma, $pregunta, 'intencion.saludo.inicio'))[1];
+    }
+
+    /**
+     * Si un mensaje da las gracias o se despide, y lo que dice además. Tras la cortesía tiene que acabarse o venir un signo:
+     * «Gracias, ¿quién es Ana?» las da; «Gracias a la carta» y «Adiós a las armas» son algo que buscar.
+     *
+     * @return array{string|null, string} «gracias», «despedida» (gana si están las dos) o null, y el resto del mensaje
+     */
+    private static function cortesia(Idioma $idioma, string $mensaje): array
+    {
+        $clave = null;
+        $resto = $mensaje;
+        do {
+            $antes = $resto;
+            foreach (['despedida', 'gracias', 'cortesia'] as $tipo) {
+                $sin = self::sinComienzo($idioma, $resto, "intencion.$tipo.inicio");
+                if ($sin !== $resto && $tipo !== 'cortesia') {
+                    $clave = $clave === 'despedida' ? $clave : $tipo;
+                }
+                $resto = $sin;
+            }
+        } while ($resto !== $antes);
+        $dicho = substr($mensaje, 0, strlen($mensaje) - strlen($resto));
+        // En chino y japonés el signo queda al comienzo del resto; en las demás lenguas, al final de lo dicho.
+        $corta = self::soloPalabras($idioma, $resto) === ''
+            || preg_match('/[^\s\p{L}\p{M}\p{N}]\s*$/Du', $dicho) === 1 || preg_match('/^\s*[^\s\p{L}\p{M}\p{N}]/u', $resto) === 1;
+        return $clave !== null && $corta ? [$clave, $resto] : [null, $mensaje];
     }
 
     /** Lo que hay que buscar: la pregunta sin saludo ni «resumen de…», que no son palabras del libro. */
