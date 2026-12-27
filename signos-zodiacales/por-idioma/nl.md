@@ -256,7 +256,7 @@ Uit de Shem ha-Mephorash, de „naam van 72 letters” die de Kabbala afleidt ui
 | --- | --- | --- | --- | --- |
 | 1 | Vehuiah | Serafijnen | 21/03 – 25/03 | Wil, beginnen, energie |
 | 2 | Jeliel | Serafijnen | 26/03 – 30/03 | Liefde, trouw, vrede |
-| 3 | Sitael | Serafijnen | 31/03 – 04/04 | Bouwen, bescherming, adel |
+| 3 | Sitael | Serafijnen | 31/03 – 04/04 | Bouwen, bescherming, edelmoedigheid |
 | 4 | Elemiah | Serafijnen | 05/04 – 09/04 | Reizen, geheimen, bescherming |
 | 5 | Mahasiah | Serafijnen | 10/04 – 14/04 | Harmonie, vrede, leren |
 | 6 | Lelahel | Serafijnen | 15/04 – 19/04 | Liefde, genezing, talent |
@@ -286,22 +286,22 @@ Uit de Shem ha-Mephorash, de „naam van 72 letters” die de Kabbala afleidt ui
 | 30 | Omael | Heerschappijen | 18/08 – 22/08 | Vruchtbaarheid, geduld, overvloed |
 | 31 | Lecabel | Heerschappijen | 23/08 – 28/08 | Talent, landbouw, intelligentie |
 | 32 | Vasariah | Heerschappijen | 29/08 – 02/09 | Clementie, gerechtigheid, geheugen |
-| 33 | Yehuiah | Krachten | 03/09 – 07/09 | Trouw, loyaliteit, onderscheidingsvermogen |
-| 34 | Lehahiah | Krachten | 08/09 – 12/09 | Gehoorzaamheid, fortuin, vrede |
-| 35 | Chavakiah | Krachten | 13/09 – 17/09 | Verzoening, erfenissen, harmonie |
-| 36 | Menadel | Krachten | 18/09 – 22/09 | Werk, trouw, bevrijding |
-| 37 | Aniel | Krachten | 23/09 – 27/09 | Wetenschap, overwinning, wijsheid |
-| 38 | Haamiah | Krachten | 28/09 – 02/10 | Waarheid, bescherming, geloof |
-| 39 | Rehael | Krachten | 03/10 – 07/10 | Gezondheid, lang leven, gehoorzaamheid |
-| 40 | Ieiazel | Krachten | 08/10 – 12/10 | Troost, bevrijding, kunsten |
-| 41 | Hahahel | Machten | 13/10 – 17/10 | Geloof, roeping, bescherming |
-| 42 | Mikael | Machten | 18/10 – 22/10 | Orde, reizen, bescherming |
-| 43 | Veuliah | Machten | 23/10 – 27/10 | Welvaart, vrede, overvloed |
-| 44 | Yelahiah | Machten | 28/10 – 01/11 | Gerechtigheid, moed, bescherming |
-| 45 | Sealiah | Machten | 02/11 – 06/11 | Moed, energie, wil |
-| 46 | Ariel | Machten | 07/11 – 11/11 | Waarneming, openbaring, intuïtie |
-| 47 | Asaliah | Machten | 12/11 – 16/11 | Contemplatie, waarheid, gerechtigheid |
-| 48 | Mihael | Machten | 17/11 – 21/11 | Vruchtbaarheid, liefde, harmonie |
+| 33 | Yehuiah | Machten | 03/09 – 07/09 | Trouw, loyaliteit, onderscheidingsvermogen |
+| 34 | Lehahiah | Machten | 08/09 – 12/09 | Gehoorzaamheid, fortuin, vrede |
+| 35 | Chavakiah | Machten | 13/09 – 17/09 | Verzoening, erfenissen, harmonie |
+| 36 | Menadel | Machten | 18/09 – 22/09 | Werk, trouw, bevrijding |
+| 37 | Aniel | Machten | 23/09 – 27/09 | Wetenschap, overwinning, wijsheid |
+| 38 | Haamiah | Machten | 28/09 – 02/10 | Waarheid, bescherming, geloof |
+| 39 | Rehael | Machten | 03/10 – 07/10 | Gezondheid, lang leven, gehoorzaamheid |
+| 40 | Ieiazel | Machten | 08/10 – 12/10 | Troost, bevrijding, kunsten |
+| 41 | Hahahel | Krachten | 13/10 – 17/10 | Geloof, roeping, bescherming |
+| 42 | Mikael | Krachten | 18/10 – 22/10 | Orde, reizen, bescherming |
+| 43 | Veuliah | Krachten | 23/10 – 27/10 | Welvaart, vrede, overvloed |
+| 44 | Yelahiah | Krachten | 28/10 – 01/11 | Gerechtigheid, moed, bescherming |
+| 45 | Sealiah | Krachten | 02/11 – 06/11 | Moed, energie, wil |
+| 46 | Ariel | Krachten | 07/11 – 11/11 | Waarneming, openbaring, intuïtie |
+| 47 | Asaliah | Krachten | 12/11 – 16/11 | Contemplatie, waarheid, gerechtigheid |
+| 48 | Mihael | Krachten | 17/11 – 21/11 | Vruchtbaarheid, liefde, harmonie |
 | 49 | Vehuel | Overheden | 22/11 – 26/11 | Grootheid, bewondering, verheffing |
 | 50 | Daniel | Overheden | 27/11 – 01/12 | Welsprekendheid, gerechtigheid, raad |
 | 51 | Hahasiah | Overheden | 02/12 – 06/12 | Wijsheid, genezing, geheimen |
@@ -396,7 +396,7 @@ Uit de Goetia (17e eeuw), een grimoire dat geen deel van de Bijbel uitmaakt. Elk
 | 61 | Zagan | Koning / President | 33 | 20/01 – 24/01 | Gedaanteverandering, vernuft |
 | 62 | Valac | President | 30 | 25/01 – 29/01 | Schatten, slangen |
 | 63 | Andras | Markies | 30 | 30/01 – 03/02 | Tweedracht, geweld |
-| 64 | Flauros | Hertog | 20 | 04/02 – 08/02 | Verleden en toekomst, vuur |
+| 64 | Flauros | Hertog | 36 | 04/02 – 08/02 | Verleden en toekomst, vuur |
 | 65 | Andrealphus | Markies | 30 | 09/02 – 13/02 | Wiskunde, sterrenkunde, gedaanteverandering |
 | 66 | Kimaris | Markies | 20 | 14/02 – 18/02 | Retoriek, logica, verloren voorwerpen |
 | 67 | Amdusias | Hertog | 29 | 19/02 – 23/02 | Muziek, bomen |
@@ -418,7 +418,7 @@ Een kalender van 13 maanden van 28 dagen, één per boom (23 december staat apar
 | 4 | Els | *Alnus glutinosa* | Fearn | 18/03 – 14/04 | Moed, onderscheidingsvermogen, stabiliteit |
 | 5 | Wilg | *Salix alba* | Saille | 15/04 – 12/05 | Intuïtie, dromen, genezing |
 | 6 | Meidoorn | *Crataegus monogyna* | Uath | 13/05 – 09/06 | Vruchtbaarheid, geduld, bescherming |
-| 7 | Eik | *Quercus robur* | Duir | 10/06 – 07/07 | Kracht, uithoudingsvermogen, adel |
+| 7 | Eik | *Quercus robur* | Duir | 10/06 – 07/07 | Kracht, uithoudingsvermogen, edelmoedigheid |
 | 8 | Hulst | *Ilex aquifolium* | Tinne | 08/07 – 04/08 | Evenwicht, moed, gerechtigheid |
 | 9 | Hazelaar | *Corylus avellana* | Coll | 05/08 – 01/09 | Wijsheid, inspiratie, studie |
 | 10 | Wijnstok | *Vitis vinifera* | Muin | 02/09 – 29/09 | Vreugde, overvloed, inspiratie |
@@ -435,7 +435,7 @@ Een populaire horoscoop van 21 bomen, gepresenteerd als druïdisch of Gallisch m
 | Boom | Wetenschappelijke naam | Periode | Eigenschappen |
 | --- | --- | --- | --- |
 | Zilverspar | *Abies alba* | 02/01 – 11/01 · 05/07 – 14/07 | Mysterie, loyaliteit, elegantie |
-| Iep | *Ulmus minor* | 12/01 – 24/01 · 15/07 – 25/07 | Adel, stabiliteit, leiderschap |
+| Iep | *Ulmus minor* | 12/01 – 24/01 · 15/07 – 25/07 | Edelmoedigheid, stabiliteit, leiderschap |
 | Cipres | *Cupressus sempervirens* | 25/01 – 03/02 · 26/07 – 04/08 | Trouw, aanpassingsvermogen, uithoudingsvermogen |
 | Populier | *Populus nigra* | 04/02 – 08/02 · 01/05 – 14/05 · 05/08 – 13/08 | Gevoeligheid, aanpassingsvermogen, onzekerheid |
 | Ceder | *Cedrus libani* | 09/02 – 18/02 · 14/08 – 23/08 | Vertrouwen, optimisme, durf |
@@ -471,7 +471,7 @@ In de Vedische astrologie heeft elk van de 27 maanhuizen (nakshatra's) een eigen
 | 7 | Punarvasu | Bambú | *Bambusa bambos* | Wedergeboorte, optimisme, thuis |
 | 8 | Pushya | Peepal | *Ficus religiosa* | Voeding, bescherming, toewijding |
 | 9 | Ashlesha | Nagkesar \* | *Mesua ferrea* | Intuïtie, mysterie, sluwheid |
-| 10 | Magha | Baniano | *Ficus benghalensis* | Afstamming, gezag, adel |
+| 10 | Magha | Baniano | *Ficus benghalensis* | Afstamming, gezag, edelmoedigheid |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Genot, creativiteit, rust |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Vriendschap, vrijgevigheid, steun |
 | 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Vaardigheid, vernuft, genezing |

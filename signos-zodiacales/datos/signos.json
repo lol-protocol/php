@@ -1,5 +1,5 @@
 {
-  "version": "1.4.8",
+  "version": "1.5.3",
   "revision": {
     "es": {
       "estado": "sin_revisar"
@@ -1773,7 +1773,7 @@
         "ko": "게자리",
         "vi": "Cự Giải",
         "th": "ราศีกรกฎ",
-        "id": "Kanker",
+        "id": "Cancer",
         "fa": "سرطان",
         "ur": "سرطان",
         "bn": "কর্কট",

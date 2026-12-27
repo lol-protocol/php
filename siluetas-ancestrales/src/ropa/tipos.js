@@ -4,9 +4,11 @@
 // Si agregas una variante a una plantilla, agrégala aquí; una prueba comprueba que todo el catálogo la cumple.
 
 import { PATRONES_ID } from '../nucleo/patrones.js';
-import { sugerencia } from '../nucleo/texto.js';
+import { sugerencia, mostrar } from '../nucleo/texto.js';
 import { propio } from '../nucleo/tablas.js';
 
+/** Los lados de la ropa asimétrica. */
+export const LADOS = ['izq', 'der'];
 export const LARGOS = ['pecho', 'cintura', 'cadera', 'muslo-alto', 'muslo', 'rodilla', 'bajo-rodilla', 'pantorrilla', 'tobillo', 'suelo'];
 
 /** Valores permitidos de cada parámetro enumerado (los demás son números, booleanos o textos libres). */
@@ -20,7 +22,7 @@ export const TIPOS = {
   bolsillosPantalon: ['cargo', 'jean', 'pliegues'],
   bolsillosTorso: ['pecho', 'cadera', 'canguro', 'ambos'],
   pieles: ['cuello', 'puños', 'bajo', 'todo'],
-  lado: ['izq', 'der'],
+  lado: LADOS,
   abertura: ['frente', 'lado'],
   cierre: ['broche', 'fibula', 'abierta'],
   cuello: ['collar', 'gargantilla', 'cuentas-largas', 'pectoral', 'gorguera', 'alto', 'bufanda', 'lazo', 'corbata', 'piel', 'esclavina', 'chalina', 'triangulo', 'babero', 'trapelacucha'],
@@ -80,8 +82,8 @@ export function problemasDeParams(plantilla, params = {}, ruta = plantilla) {
     if (!permitidos.includes(k)) { out.push(`${ruta}: la plantilla no lee el parámetro «${k}»${sugerencia(k, permitidos)}.`); continue; }
     if (plantilla === 'mono') { out.push(...problemasDeParams(k === 'torso' ? 'tunica' : 'pantalon', v, `${ruta}.${k}`)); continue; }
     const lista = ENUMS[plantilla]?.[k];
-    if (lista && v !== undefined && v !== false && v !== null && !lista.includes(v)) out.push(`${ruta}: «${k}» = ${JSON.stringify(v)} no es un valor válido${sugerencia(v, lista)}. Valores posibles: ${lista.join(', ')}.`);
-    if (k === 'largo' && v !== undefined && typeof v !== 'number' && !LARGOS.includes(v)) out.push(`${ruta}: «largo» = ${JSON.stringify(v)} no es un largo válido${sugerencia(v, LARGOS)}. Valores posibles: ${LARGOS.join(', ')} o un número.`);
+    if (lista && v !== undefined && v !== false && v !== null && !lista.includes(v)) out.push(`${ruta}: «${k}» = ${mostrar(v)} no es un valor válido${sugerencia(v, lista)}. Valores posibles: ${lista.join(', ')}.`);
+    if (k === 'largo' && v !== undefined && typeof v !== 'number' && !LARGOS.includes(v)) out.push(`${ruta}: «largo» = ${mostrar(v)} no es un largo válido${sugerencia(v, LARGOS)}. Valores posibles: ${LARGOS.join(', ')} o un número.`);
     if (k === 'patron' && v) { const t = v.tipo ?? v; if (!PATRONES_ID.includes(t)) out.push(`${ruta}: el patrón «${t}» no existe. Patrones: ${PATRONES_ID.join(', ')}.`); }
     if (PARAMS_DE_PATRON.includes(k) && v && !PATRONES_ID.includes(v)) out.push(`${ruta}: el patrón «${v}» de «${k}» no existe.`);
   }

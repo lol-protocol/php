@@ -70,6 +70,9 @@ final class Conversador
     /** El idioma del libro: con él se normaliza y se busca. */
     private Idioma $idioma;
 
+    /** Escribe la respuesta con los pasajes encontrados. */
+    private RedactorDeCitas $redactor;
+
     /** De una pregunta a los términos con que se busca. */
     private TerminosDeLaPregunta $terminos;
 
@@ -111,6 +114,7 @@ final class Conversador
         $this->parafrasea = $parafrasea ?? ($ajustes->dosPasos
             ? new Parafraseador($this->idioma, $indiceTexto, self::admiteEstilos($libro, $ajustes) ? $modernizador : null)
             : null);
+        $this->redactor = new RedactorDeCitas($this->idioma, $this->parafrasea);
     }
 
     public function libro(): Libro
@@ -160,18 +164,36 @@ final class Conversador
      */
     public function intencion(string $pregunta): ?string
     {
-        $i = $this->idioma;
+        $idioma = $this->idioma;
         if (Lineas::recortar($pregunta) === '') {
-            return $i->mensaje('vacia');
+            return $idioma->mensaje('vacia');
         }
-        if (preg_match('/^\/(original|moderno)$/i', Lineas::recortar($pregunta), $m) === 1) {
+        $estilo = self::ordenDeEstilo($pregunta);
+        if ($estilo !== null) {
             if (!$this->tieneEstilos()) {
-                return $i->mensaje('estilo.no-disponible');
+                return $idioma->mensaje('estilo.no-disponible');
             }
-            $this->estilo = strtolower($m[1]);
-            return $i->mensaje('estilo.' . $this->estilo);
+            $this->estilo = $estilo;
+            return $idioma->mensaje("estilo.$estilo");
         }
         return $this->reglas->intencion($pregunta, $this->idiomaDeLaPregunta($pregunta));
+    }
+
+    /** «original» o «moderno» si lo escrito es la orden «/original» o «/moderno»; null si no. */
+    private static function ordenDeEstilo(string $pregunta): ?string
+    {
+        return preg_match('/^\/(original|moderno)$/i', Lineas::recortar($pregunta), $m) === 1 ? strtolower($m[1]) : null;
+    }
+
+    /**
+     * Si una pregunta habla de algo del libro: no lo hacen «hola», «¿quién lo escribió?», «¿por qué?» ni «/original» (que aquí no
+     * cambia el estilo: se puede preguntar por un turno viejo). Es la que completa a la que la sigue.
+     */
+    public function tieneTema(string $pregunta): bool
+    {
+        return $this->cantidadDeTerminos($pregunta) > 0
+            && self::ordenDeEstilo($pregunta) === null
+            && $this->reglas->intencion($pregunta, $this->idiomaDeLaPregunta($pregunta)) === null;
     }
 
     /** El idioma en que parece estar escrita la pregunta; el del libro si no se reconoce, o si es dudoso. */
@@ -200,8 +222,7 @@ final class Conversador
 
     /**
      * Si el libro no conoce casi ninguna de las palabras de la pregunta, que parece estar en su idioma, o conoce la mitad y
-     * solo las dice de paso. Se miran solo las
-     * palabras propias de la pregunta: cada una cuenta como conocida si el libro tiene ella o algún sinónimo suyo, y una
+     * solo las dice de paso. Se miran solo las palabras propias de la pregunta: cada una cuenta como conocida si el libro tiene ella o algún sinónimo suyo, y una
      * pregunta en otro idioma no se juzga por las palabras que el libro no puede tener.
      */
     private function ignoraLoQueSePregunta(string $pregunta): bool
@@ -235,7 +256,7 @@ final class Conversador
         return $this->terminos->ideas($pregunta);
     }
 
-    /** Cuántos términos de búsqueda tiene una pregunta (una muy corta se completa con la anterior: ver Dialogo). */
+    /** Cuántos términos de búsqueda tiene una pregunta (ver también Seguimiento::esCorta). */
     public function cantidadDeTerminos(string $pregunta): int
     {
         return $this->terminos->cuantos($pregunta);
@@ -244,8 +265,8 @@ final class Conversador
     /** El mensaje de «no encuentro eso», que también usan el modo con IA y la web. */
     public function noEncuentro(string $pregunta = ''): string
     {
-        $i = $pregunta === '' ? $this->idioma : $this->idiomaDeLaPregunta($pregunta);
-        return $i->mensaje('no-encuentro', ['titulo' => $this->libro->titulo]);
+        $idioma = $pregunta === '' ? $this->idioma : $this->idiomaDeLaPregunta($pregunta);
+        return $idioma->mensaje('no-encuentro', ['titulo' => $this->libro->titulo]);
     }
 
     /** El aviso de que la IA falló y se responde con la búsqueda normal, en el idioma de la pregunta. */
@@ -254,51 +275,37 @@ final class Conversador
         return $this->idiomaDeLaPregunta($pregunta)->mensaje('error.ia-fallo', ['motivo' => $motivo]);
     }
 
-    /** Lo que dice el libro sobre una pregunta, sin mirar si es un saludo u otra de las que se contestan con reglas. */
-    public function citar(string $pregunta): string
+    /**
+     * Lo que dice el libro sobre una pregunta, sin mirar si es un saludo u otra de las que se contestan con reglas.
+     *
+     * @param string $anterior la pregunta de antes, o vacío: si esta la sigue («¿Y la hermana?»), se buscan juntas (ver Seguimiento)
+     */
+    public function citar(string $pregunta, string $anterior = ''): string
     {
-        $pasajes = $this->pasajesPara($pregunta);
+        $pasajes = $anterior === '' ? [] : (new Seguimiento($this))->pasajes($pregunta, $anterior);
+        $terminos = $this->terminosParaBuscar($pregunta);
         if ($pasajes === []) {
-            return $this->noEncuentro($pregunta);
+            $pasajes = $this->pasajesPara($pregunta);
+        } elseif ($terminos === []) {
+            $terminos = $this->terminosParaBuscar($anterior); // «¿Por qué?» no trae con qué elegir la oración
         }
-        if ($this->parafrasea !== null) {
-            $iq = $this->idiomaDeLaPregunta($pregunta);
-            $r = $this->parafrasea->responder($this->terminosParaBuscar($pregunta), $pregunta, $pasajes[0]['capitulo'], $pasajes[0]['texto'], $this->estilo, $iq);
-            $lineas = [$r['texto']];
-            if (isset($pasajes[1])) {
-                $lineas[] = $iq->mensaje('tambien') . ' ' . $this->cita($pasajes[1]);
-            }
-            return implode("\n\n", $lineas);
-        }
-
-        $lineas = [$this->idiomaDeLaPregunta($pregunta)->mensaje('cita.cabecera')];
-        foreach ($pasajes as $pasaje) {
-            $lineas[] = '— ' . $this->cita($pasaje);
-        }
-        return implode("\n\n", $lineas);
+        return $pasajes === [] ? $this->noEncuentro($pregunta) : $this->presentar($pasajes, $terminos, $pregunta);
     }
 
     /**
-     * Un pasaje como se cita: el capítulo entre corchetes y su extracto entre comillas.
+     * La respuesta con unos pasajes ya encontrados, en el idioma de la pregunta.
      *
-     * @param Cita $pasaje
+     * @param non-empty-list<Cita> $pasajes del mejor al peor
+     * @param list<string> $terminos con los que se elige la oración, en un libro largo
      */
-    private function cita(array $pasaje): string
+    public function presentar(array $pasajes, array $terminos, string $pregunta): string
     {
-        return '[' . $pasaje['capitulo'] . '] ' . $this->idioma->citarPasaje(self::extracto($pasaje['texto']));
+        return $this->redactor->redactar($pasajes, $terminos, $pregunta, $this->idiomaDeLaPregunta($pregunta), $this->estilo);
     }
 
     /** Corta un texto en el último espacio antes de $max caracteres y agrega «…». */
     public static function extracto(string $texto, int $max = 350): string
     {
-        if (mb_strlen($texto) <= $max) {
-            return $texto;
-        }
-        $corte = mb_substr($texto, 0, $max);
-        $espacio = mb_strrpos($corte, ' ');
-        if ($espacio !== false && $espacio > $max * 0.6) {
-            $corte = mb_substr($corte, 0, $espacio);
-        }
-        return rtrim($corte, ' ,;:') . '…';
+        return RedactorDeCitas::extracto($texto, $max);
     }
 }

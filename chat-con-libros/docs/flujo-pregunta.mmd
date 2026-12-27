@@ -12,10 +12,11 @@ sequenceDiagram
     U->>D: responder(pregunta, historial)
     D->>V: intencion(pregunta)
 
-    alt vacía, saludo, ayuda, autor, título o resumen
+    alt vacía, saludo, gracias, despedida, ayuda, autor, título o resumen
         V-->>D: respuesta por reglas
         D-->>U: modo «reglas» (sin llamadas)
     else pregunta sobre el contenido, sin IA
+        Note over D,V: «¿Y la hermana?» se busca junto<br/>con la pregunta anterior (Seguimiento)
         V->>V: términos + sinónimos (mensaje → carta)
         Note over V,I: libro largo (1000 pasajes o más):<br/>ventanas, primero el capítulo y, solo en PHP, paráfrasis
         V->>I: buscar(términos, 2)

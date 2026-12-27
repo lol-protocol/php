@@ -1,6 +1,5 @@
 <?php
 
-use App\Nucleo\Config;
 use App\Repositories\Notas\NotaCreditoRepository;
 
 /** @var list<array{tipo: string, texto: string}> $avisos */
@@ -32,16 +31,16 @@ use App\Repositories\Notas\NotaCreditoRepository;
         $resumen['cantidad'] > 0 ? 'Plata de clientes que todavía no volvió' : 'No se debe ninguna devolución',
         alerta: $resumen['cantidad'] > 0
     ) ?>
-    <?= tarjeta_kpi('Total pendiente (USD)', Config::dinero($resumen['total_usd']), 'A la tasa de hoy, como la cartera pendiente') ?>
+    <?= tarjeta_kpi('Total pendiente (USD)', dinero_usd($resumen['total_usd']), 'A la tasa de hoy, como la cartera pendiente') ?>
 </div>
 
 <div class="panel">
     <h2><?= e(NotaCreditoRepository::ESTADOS[$estado]) ?> (<?= $totalNotas ?>)</h2>
     <?= enlace_csv('notas-csv', 'todas las notas de este estado, no solo esta página') ?>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Emitida</th><th>Cliente</th><th>Boleta</th><th>Motivo</th><th class="num">Monto</th><th>Devolución</th><th>&nbsp;</th></tr>
+            <tr><th scope="col">Emitida</th><th scope="col">Cliente</th><th scope="col">Boleta</th><th scope="col">Motivo</th><th scope="col" class="num">Monto</th><th scope="col">Devolución</th><th scope="col"><span class="solo-lectores">Acciones</span></th></tr>
             </thead>
             <tbody>
             <?php foreach ($notas as $n): ?>

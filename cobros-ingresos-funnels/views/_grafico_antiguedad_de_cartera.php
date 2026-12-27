@@ -1,6 +1,5 @@
 <?php
 
-use App\Nucleo\Config;
 
 /** @var array $antiguedad  ['Al día' => float, '1-30 días' => float, '31-60 días' => float, '61+ días' => float], consolidado a USD */
 
@@ -15,7 +14,7 @@ $coloresAntiguedad = ['Al día' => 'var(--good)', '1-30 días' => 'var(--warning
                 'bar',
                 'height:' . altura_en_pct((float) $monto, $maxAntiguedad) . '%',
                 $coloresAntiguedad[$bucket],
-                $bucket . ': ' . Config::dinero((float) $monto)
+                $bucket . ': ' . dinero_usd((float) $monto)
             ) ?>
         </div>
     <?php endforeach; ?>

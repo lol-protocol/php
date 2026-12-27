@@ -54,10 +54,10 @@ class ExclusionSolicitudController extends BaseController
         // The shape of the id, never whether it exists.
         $id = self::primerSegmento($params);
         if (self::tipoDeId($id) !== 'persona' || $id[0] === '0') {
-            return $this->handleNotFound();
+            return $this->noEncontrado();
         }
 
-        $valores = ['solicitante' => $this->postString('solicitante'), 'motivo' => $this->postString('motivo'), 'contacto' => trim($this->postString('contacto')), 'bloqueo' => $this->postString('bloqueo')];
+        $valores = ['solicitante' => $this->textoPost('solicitante'), 'motivo' => $this->textoPost('motivo'), 'contacto' => trim($this->textoPost('contacto')), 'bloqueo' => $this->textoPost('bloqueo')];
 
         return $this->responderFormulario(
             'genealogy/exclusion/pedir',

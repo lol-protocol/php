@@ -45,7 +45,7 @@ final class Dialogo
             return self::respuesta($regla, 'reglas');
         }
         if ($this->generador === null) {
-            return self::respuesta($this->conversador->responder($pregunta), 'busqueda');
+            return self::respuesta($this->conversador->citar($pregunta, $this->anterior($historial)), 'busqueda');
         }
 
         $historial = array_slice($historial, -self::MAX_HISTORIAL);
@@ -63,9 +63,9 @@ final class Dialogo
             $libro = $this->conversador->libro();
             $texto = $this->generador->generar($libro->titulo, $libro->autor, $pregunta, $citas, $historial);
         } catch (GeneradorError $e) {
-            // Con la misma consulta que encontró los pasajes: una pregunta corta, sola, no encontraría nada.
+            // Con los pasajes que ya se encontraron: una pregunta corta, sola, no encontraría nada.
             return self::respuesta(
-                $this->conversador->citar($consulta),
+                $this->conversador->presentar(array_slice($pasajes, 0, Conversador::MAX_CITAS), $this->conversador->terminosParaBuscar($consulta), $pregunta),
                 'busqueda',
                 [],
                 $this->conversador->avisoDeFalloIa($pregunta, $e->getMessage()),
@@ -85,16 +85,25 @@ final class Dialogo
     }
 
     /**
-     * Qué buscar en el libro: una pregunta corta («¿y la hermana?») se completa con la anterior,
+     * Qué buscar en el libro para el modelo, que ve los dos turnos: una pregunta corta («¿y la hermana?») se completa con la anterior,
      * porque sola no alcanza para encontrar nada.
      *
      * @param list<Turno> $historial
      */
     private function consulta(string $pregunta, array $historial): string
     {
-        if ($historial !== [] && $this->conversador->cantidadDeTerminos($pregunta) < 3) {
-            return $historial[array_key_last($historial)]['pregunta'] . ' ' . $pregunta;
+        $anterior = $this->anterior($historial);
+        return $anterior !== '' && (new Seguimiento($this->conversador))->esCorta($pregunta) ? Seguimiento::juntas($anterior, $pregunta) : $pregunta;
+    }
+
+    /** @param list<Turno> $historial; da la última pregunta con tema (no lo tienen «hola», «¿quién lo escribió?» ni «¿por qué?»), o vacío */
+    private function anterior(array $historial): string
+    {
+        foreach (array_reverse($historial) as $turno) {
+            if ($this->conversador->tieneTema($turno['pregunta'])) {
+                return $turno['pregunta'];
+            }
         }
-        return $pregunta;
+        return '';
     }
 }

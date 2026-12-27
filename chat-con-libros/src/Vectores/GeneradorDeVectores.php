@@ -6,6 +6,7 @@ namespace ChatLibros\Vectores;
 use ChatLibros\Busqueda\AjustesDeBusqueda;
 use ChatLibros\Busqueda\Indice;
 use ChatLibros\Chat\Conversador;
+use ChatLibros\Chat\Seguimiento;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Libros\Ventanas;
@@ -28,6 +29,7 @@ final class GeneradorDeVectores
             'pruebas/datos/vectores-libros.tsv' => self::vectoresLibros($raiz),
             'pruebas/datos/vectores-cruzados.tsv' => self::vectoresCruzados($raiz),
             'pruebas/datos/vectores-largo.tsv' => self::vectoresLargo($raiz),
+            'pruebas/datos/vectores-seguimiento.tsv' => self::vectoresSeguimiento($raiz),
         ];
     }
 
@@ -147,6 +149,22 @@ final class GeneradorDeVectores
                 $citas[] = sprintf("%s\t%.6f\t%s", $c['capitulo'], $c['puntaje'], md5($c['texto']));
             }
             $salida[] = "pregunta\t$ruta\t$pregunta\t" . count($citas) . ($citas === [] ? '' : "\t" . implode("\t", $citas));
+        }
+        return self::tsv($salida);
+    }
+
+    /** Preguntas que siguen a otra (pruebas/datos/seguimientos.tsv): si lo son y qué se cita. */
+    public static function vectoresSeguimiento(string $raiz): string
+    {
+        $salida = ["# libro\tpregunta anterior\tpregunta\tsi sigue a la anterior (1 o 0)\tcapítulo y huella de cada pasaje de las dos juntas"];
+        $seguimientos = [];
+        foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/seguimientos.tsv") as [$ruta, $anterior, $pregunta]) {
+            $seguimientos[$ruta] ??= new Seguimiento(Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta"));
+            $fila = [$ruta, $anterior, $pregunta, (string) (int) $seguimientos[$ruta]->sigue($pregunta)];
+            foreach ($seguimientos[$ruta]->pasajes($pregunta, $anterior) as $p) {
+                array_push($fila, $p['capitulo'], md5($p['texto']));
+            }
+            $salida[] = implode("\t", $fila);
         }
         return self::tsv($salida);
     }

@@ -99,23 +99,8 @@ final class ImageNormalizer
 
     private function availableMemory(): ?int
     {
-        $limit = ini_get('memory_limit');
-        if ($limit === '' || $limit === '-1') {
-            return null;
-        }
-        return max(0, $this->toBytes($limit) - memory_get_usage(true));
-    }
-
-    private function toBytes(string $value): int
-    {
-        $value = trim($value);
-        $number = (int) $value;
-        return match (strtolower(substr($value, -1))) {
-            'g' => $number * 1024 ** 3,
-            'm' => $number * 1024 ** 2,
-            'k' => $number * 1024,
-            default => $number,
-        };
+        $limit = IniSize::read('memory_limit');
+        return $limit === 0 ? null : max(0, $limit - memory_get_usage(true));
     }
 
     private function decode(ImageInfo $info): \GdImage

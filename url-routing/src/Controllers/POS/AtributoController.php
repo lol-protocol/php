@@ -21,7 +21,7 @@ class AtributoController extends BaseController
     public function show(array $params = []): string
     {
         $repo = $this->repo();
-        return $this->renderFound($params, $repo->atributo(...), 'pos/atributo/show', 'atributo');
+        return $this->mostrarSiExiste($params, $repo->atributo(...), 'pos/atributo/show', 'atributo');
     }
 
     /**
@@ -30,7 +30,7 @@ class AtributoController extends BaseController
     public function productos(array $params = []): string
     {
         $repo = $this->repo();
-        return $this->renderFound($params, $repo->atributo(...), 'pos/atributo/productos', 'atributo',
+        return $this->mostrarSiExiste($params, $repo->atributo(...), 'pos/atributo/productos', 'atributo',
             fn(int $id) => ['productos' => $repo->productosConAtributo($id)]);
     }
 }

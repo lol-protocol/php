@@ -3,6 +3,7 @@
 namespace MarcalibrosApp\Pages;
 
 use Marcalibros\Catalog;
+use MarcalibrosApp\Palette;
 use MarcalibrosApp\View;
 
 /** Cómo se nombran y describen los marcalibros del catálogo en las páginas. */
@@ -79,6 +80,6 @@ final class CatalogTexts
     /** @return array<string, string> Colores para el filtro: nombre en la dirección => nombre visible. */
     public function colorOptions(): array
     {
-        return array_map(fn (string $hex): string => $this->view->colorName($hex), CatalogFilters::PALETTE);
+        return array_map(fn (string $hex): string => $this->view->colorName($hex), Palette::COLORS);
     }
 }

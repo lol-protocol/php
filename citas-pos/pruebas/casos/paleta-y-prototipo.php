@@ -130,3 +130,42 @@ $pruebas['la paleta rechaza un color con salto de línea al final'] = function (
     $errores = erroresDeEstructuraDePaleta($paleta, categoriasPorCodigo($paleta));
     verdadero(count(array_filter($errores, static fn (string $e): bool => str_contains($e, 'no es #rrggbb'))) === 1, implode(' | ', $errores));
 };
+
+$pruebas['un ejemplos.json mal formado se rechaza con su ruta, sin avisos de PHP, en los scripts que lo leen'] = function (): void {
+    $cambios = [
+        'ejemplos que no es una lista' => static function (array &$e): void { $e['ejemplos'] = 'x'; },
+        'sin aviso' => static function (array &$e): void { unset($e['aviso']); },
+        'un grupo sin html' => static function (array &$e): void { unset($e['ejemplos'][0]['html']); },
+        'un grupo con frases que no es una lista' => static function (array &$e): void { $e['ejemplos'][0]['frases'] = ['a' => 1]; },
+        'una frase sin id' => static function (array &$e): void { unset($e['ejemplos'][0]['frases'][0]['id']); },
+        'una frase con el texto en un número' => static function (array &$e): void { $e['ejemplos'][0]['frases'][0]['texto'] = 5; },
+        'unas palabras que no son pares' => static function (array &$e): void { $e['ejemplos'][0]['frases'][0]['palabras'] = [['uno']]; },
+    ];
+    foreach ($cambios as $cambio) {
+        $dir = proyecto();
+        $ejemplos = leerJson($dir . '/datos/estaticos/ejemplos.json');
+        $cambio($ejemplos);
+        escribirJson($dir . '/datos/estaticos/ejemplos.json', $ejemplos);
+        foreach ([['prototipo.php', ['--comprobar']], ['render.php', ['--comprobar']], ['comprobar-revisiones.php', []], ['segundo-etiquetador.php', ['--comprobar']]] as [$script, $argumentos]) {
+            rechaza(correr($dir . '/bin/' . $script, $argumentos), 'datos/estaticos/ejemplos.json:');
+        }
+    }
+};
+
+$pruebas['un idiomas.json mal formado se rechaza con su ruta, sin avisos de PHP, en los scripts que lo leen'] = function (): void {
+    $cambios = [
+        'idiomas que no es una lista' => static function (array &$d): void { $d['idiomas'] = 'x'; },
+        'un idioma sin codigo' => static function (array &$d): void { unset($d['idiomas'][0]['codigo']); },
+        'un codigo que es una lista' => static function (array &$d): void { $d['idiomas'][0]['codigo'] = ['spa']; },
+        'un codigo2 que no es texto' => static function (array &$d): void { $d['idiomas'][0]['codigo2'] = 5; },
+    ];
+    foreach ($cambios as $cambio) {
+        $dir = proyecto();
+        $datos = leerJson($dir . '/datos/estaticos/idiomas.json');
+        $cambio($datos);
+        escribirJson($dir . '/datos/estaticos/idiomas.json', $datos);
+        foreach ([['render.php', ['--comprobar']], ['comprobar-citas.php', []], ['comprobar-revisiones.php', []]] as [$script, $argumentos]) {
+            rechaza(correr($dir . '/bin/' . $script, $argumentos), 'datos/estaticos/idiomas.json:');
+        }
+    }
+};

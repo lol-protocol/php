@@ -4,43 +4,6 @@ declare(strict_types=1);
 
 /** revisar-auto.php. */
 
-// --- revisor automático y descarga de fuentes ------------------------------------------------------------------------
-
-/**
- * Una copia del proyecto con estas citas y estos extractos (ruta bajo datos/ => contenido).
- *
- * @param list<array<string, mixed>> $citas
- * @param array<string, string> $extractos
- */
-function proyectoConCitas(array $citas, array $extractos = []): string
-{
-    $dir = proyecto();
-    escribirJson($dir . '/datos/dinamicos/citas.json', ['citas' => $citas]);
-    foreach ($extractos as $ruta => $contenido) {
-        @mkdir(dirname($dir . '/datos/dinamicos/' . $ruta), 0775, true);
-        file_put_contents($dir . '/datos/dinamicos/' . $ruta, $contenido);
-    }
-    return $dir;
-}
-
-/** @return array<string, string|bool> */
-function fuenteConExtracto(string $sitio, string $extracto): array
-{
-    return fuente($sitio) + ['extracto' => $extracto];
-}
-
-const TEXTO_DE_PRUEBA = 'Una frase de prueba con seis palabras';
-
-/** @return array<string, mixed> una cita verificada con dos extractos de sitios distintos */
-function citaConExtractos(array $cambios = []): array
-{
-    return verificada('spa-t1', array_merge([
-        'fuentes' => [fuenteConExtracto('a.org', 'extractos/a.txt'), fuenteConExtracto('b.org', 'extractos/b.txt')],
-    ], $cambios));
-}
-
-const EXTRACTOS_BUENOS = ['extractos/a.txt' => "Prólogo.\nUna frase de prueba\ncon seis   palabras\nFin.", 'extractos/b.txt' => 'Otro libro: Una frase de prueba con seis palabras. Fin.'];
-
 $pruebas['revisar-auto: con el registro al día no hace nada, y --comprobar sale con 0'] = function (): void {
     pasa(correr(RAIZ . '/bin/revisar-auto.php'), 'no tiene nada que poner');
     pasa(correr(RAIZ . '/bin/revisar-auto.php', ['--comprobar']), 'no tiene nada que poner');
@@ -126,7 +89,7 @@ function segundoEtiquetador(array $etiquetas): string
 }
 
 $pruebas['revisar-auto: etiquetas iguales a las del segundo etiquetador dan «correcto» y dejan la herramienta en la nota'] = function (): void {
-    $dir = proyectoConCitas([citaConExtractos(['etiquetas' => ETIQUETAS_DE_PRUEBA])], EXTRACTOS_BUENOS);
+    $dir = proyectoConCitaRevisable();
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir', '--segundo=' . segundoEtiquetador(['spa-t1' => ETIQUETAS_DE_PRUEBA])]), '2 fila(s)');
     $filas = array_column(array_map(static fn (array $p): array => $p[1], leerRevisiones($dir . '/datos/dinamicos/revisiones.csv')['filas']), null, 1);
     igual('correcto', $filas['etiquetas'][3]);
@@ -138,7 +101,7 @@ $pruebas['revisar-auto: etiquetas que discrepan por debajo del mínimo dan «dud
     $otras = ETIQUETAS_DE_PRUEBA;
     $otras[1][1] = 'VERB';
     $otras[3][1] = 'ADJ';
-    $dir = proyectoConCitas([citaConExtractos(['etiquetas' => ETIQUETAS_DE_PRUEBA])], EXTRACTOS_BUENOS);
+    $dir = proyectoConCitaRevisable();
     $salida = correr($dir . '/bin/revisar-auto.php', ['--segundo=' . segundoEtiquetador(['spa-t1' => $otras])]);
     pasa($salida, 'dudoso. 71.4 % de acuerdo');
     verdadero(str_contains($salida[1], 'frase (NOUN / VERB)'), $salida[1]);
@@ -146,7 +109,7 @@ $pruebas['revisar-auto: etiquetas que discrepan por debajo del mínimo dan «dud
 };
 
 $pruebas['revisar-auto: sin segundo etiquetador no pone fila de etiquetas y lo avisa'] = function (): void {
-    $dir = proyectoConCitas([citaConExtractos(['etiquetas' => ETIQUETAS_DE_PRUEBA])], EXTRACTOS_BUENOS);
+    $dir = proyectoConCitaRevisable();
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), 'SIN COMPARAR');
     igual(1, count(leerRevisiones($dir . '/datos/dinamicos/revisiones.csv')['filas']));
 };
@@ -162,7 +125,7 @@ $pruebas['revisar-auto: rechaza argumentos desconocidos y un acuerdo mínimo fue
 };
 
 $pruebas['revisar-auto: un «correcto» que ya no se puede comprobar pasa a «dudoso» y deja de aprobar (sin segundo etiquetador)'] = function (): void {
-    $dir = proyectoConCitas([citaConExtractos(['etiquetas' => ETIQUETAS_DE_PRUEBA])], EXTRACTOS_BUENOS);
+    $dir = proyectoConCitaRevisable();
     $segundo = segundoEtiquetador(['spa-t1' => ETIQUETAS_DE_PRUEBA]);
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir', '--segundo=' . $segundo]), '2 fila(s)');
     verdadero(isset(elementosAprobados($dir . '/datos/dinamicos/revisiones.csv')['spa|etiquetas|spa-t1']), 'antes tenía que aprobar');

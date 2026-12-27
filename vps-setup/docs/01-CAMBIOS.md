@@ -44,3 +44,6 @@
 - C4 · probar en un VPS real: no existe todavía.
 - C5 · Ubuntu 26.04: decisión de la persona (ver pendientes).
 - `manifiesto.tsv`: se regenera aparte (archivo compartido).
+
+## 🔎 Revisión del 26-dic-2026
+- ✅ C3 · `docs/00-CONTEXTO_IA.md` · la regla de fusionar coincide con el `CLAUDE.md` de la raíz.

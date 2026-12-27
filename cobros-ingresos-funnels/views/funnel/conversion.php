@@ -1,6 +1,5 @@
 <?php
 
-use App\Nucleo\Config;
 use App\Vista\Etiquetas;
 
 /** @var array $resumen */
@@ -34,7 +33,7 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
 <p class="subtitulo">De visitante a cliente: dónde se pierden usuarios y qué tan rápido convierten, y cuánto valen los que llegan por cada canal.</p>
 <?php include __DIR__ . '/../_tasas_de_cambio.php'; ?>
 
-<?php $pagina = 'funnel'; include __DIR__ . '/../_filtro_de_periodo.php'; ?>
+<?php $ruta = 'funnel'; include __DIR__ . '/../_formulario_de_periodo.php'; ?>
 
 <div class="grid grid-kpis">
     <?= tarjeta_kpi('Visitantes (período)', $resumen['visitantes']) ?>
@@ -85,10 +84,10 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
 
     <div class="panel">
         <h2>Conversión por canal de adquisición</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0">
             <table>
                 <thead>
-                <tr><th>Canal</th><th class="num">Visitantes</th><th class="num">Registrados</th><th class="num">Leads</th><th class="num">Clientes</th><th class="num">Conversión</th></tr>
+                <tr><th scope="col">Canal</th><th scope="col" class="num">Visitantes</th><th scope="col" class="num">Registrados</th><th scope="col" class="num">Leads</th><th scope="col" class="num">Clientes</th><th scope="col" class="num">Conversión</th></tr>
                 </thead>
                 <tbody>
                 <?php foreach ($porCanal as $c): $tasa = $c['visitantes'] > 0 ? $c['clientes'] / $c['visitantes'] * 100 : 0; ?>
@@ -110,16 +109,16 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
 
 <?php
 $sinEnlace = $ingresosPorCanal['total']['clientes'] - $ingresosPorCanal['total']['con_cliente'];
-$usd = static fn (?float $monto): string => $monto === null ? '—' : Config::dinero($monto);
+$usd = static fn (?float $monto): string => $monto === null ? '—' : dinero_usd($monto);
 ?>
 <div class="panel">
     <h2>Ingresos por canal de adquisición</h2>
     <?= enlace_csv('funnel-csv', 'estos ingresos por canal, con el período elegido') ?>
     <p class="subtitulo">Lo que ya cobraron los clientes que llegaron en el período, por el canal por el que llegaron: pagos menos notas de crédito, en USD, <strong>hasta hoy</strong>. No es lo cobrado dentro del período sino lo que vale esa cohorte. «Por visitante» reparte ese cobrado entre todos los que visitaron, hayan comprado o no; los visitantes y los clientes de cada canal son los de la tabla de conversión.</p>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Canal</th><th class="num">Cobrado (USD)</th><th class="num">LTV por cliente</th><th class="num">Por visitante</th><th class="num">Clientes</th><th class="num">Visitantes</th></tr>
+            <tr><th scope="col">Canal</th><th scope="col" class="num">Cobrado (USD)</th><th scope="col" class="num">LTV por cliente</th><th scope="col" class="num">Por visitante</th><th scope="col" class="num">Clientes</th><th scope="col" class="num">Visitantes</th></tr>
             </thead>
             <tbody>
             <?php foreach ($ingresosPorCanal['filas'] as $c): ?>
@@ -148,10 +147,10 @@ $usd = static fn (?float $monto): string => $monto === null ? '—' : Config::di
         </table>
     </div>
     <?php if ($sinEnlace > 0): ?>
-        <p class="subtitulo" style="margin-top:14px;"><?= $sinEnlace === 1 ? 'Uno de los clientes del período no tiene' : "{$sinEnlace} de los clientes del período no tienen" ?> un cliente enlazado en el sistema: su ingreso no se puede atribuir a ningún canal y el LTV se calcula solo con los enlazados.</p>
+        <p class="subtitulo nota-al-pie"><?= $sinEnlace === 1 ? 'Uno de los clientes del período no tiene' : "{$sinEnlace} de los clientes del período no tienen" ?> un cliente enlazado en el sistema: su ingreso no se puede atribuir a ningún canal y el LTV se calcula solo con los enlazados.</p>
     <?php endif; ?>
     <?php if ($clientesSinRecorrido > 0): ?>
-        <p class="subtitulo" style="margin-top:14px;"><?= $clientesSinRecorrido === 1
+        <p class="subtitulo nota-al-pie"><?= $clientesSinRecorrido === 1
             ? 'Un cliente no tiene recorrido en el funnel (se cargó directo) y no entra aquí.'
             : "{$clientesSinRecorrido} clientes no tienen recorrido en el funnel (se cargaron directo) y no entran aquí." ?></p>
     <?php endif; ?>

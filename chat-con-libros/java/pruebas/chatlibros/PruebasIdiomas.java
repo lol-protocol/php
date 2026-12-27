@@ -59,6 +59,12 @@ final class PruebasIdiomas {
         Libro libroZh = Libro.desdeTexto("标题：钟\n作者：李\n\n第一章：商店\n\n老钟表匠每天早上六点开门。孩子们嘲笑他，因为他会对着钟说话。\n\n第2章 信\n\n一个冬天的日子，港口寄来一封信。");
         comprobar("zh: dos puntos de ancho completo y «第一章»", libroZh.titulo().equals("钟") && libroZh.autor().equals("李") && libroZh.idioma().equals("zh")
                 && libroZh.pasajes().stream().map(Pasaje::capitulo).toList().equals(List.of("第一章：商店", "第2章 信")));
+        Libro conInvisibles = Libro.desdeTexto("\uFEFFTítulo: X\n\n# Uno\n\nEl ca\u00ADmi\u00ADno y Tomás lo re\u200Bcorrió.\n\n\uFEFF# Dos\n\nFin.\n");
+        comprobar("un signo que no se ve no parte palabras ni esconde un capítulo", conInvisibles.titulo().equals("X")
+                && conInvisibles.pasajes().equals(List.of(new Pasaje("Uno", "El camino y Tomás lo recorrió."), new Pasaje("Dos", "Fin."))));
+        comprobar("«ﬁn» se pliega como «fin», «ＡＢ１» como «ab1», y la extensión G es china",
+                Plegado.plegar("ﬁn oﬃcio").equals("fin officio") && Plegado.plegar("ＡＢ１").equals("ab1") && Cjk.esCjk(0x30EDE));
+        comprobar("los sinónimos se separan también con «，» y «、»", Sinonimos.desdeTexto("錶，鐘、鈴\n", Idioma.cargar("zh")).expandir(List.of("錶")).contains("鐘"));
         comprobar("«Idioma:» manda sobre la detección, y uno que no existe se ignora", Libro.desdeTexto("Idioma: fr\n\nThe old man walked slowly.").idioma().equals("fr")
                 && Libro.desdeTexto("Language: klingon\n\nThe old man walked slowly to the harbour and the children laughed at him.").idioma().equals("en"));
         comprobar("sin título ni autor, los valores por defecto son del idioma del libro",
@@ -82,6 +88,8 @@ final class PruebasIdiomas {
         Conversador raro = new Conversador(Libro.desdeTexto("Idioma: es\n\nHola."));
         comprobar("una pregunta con solo espacios de Unicode está vacía, y una orden entre ellos es una orden", raro.responder("　\u00a0").equals(Idioma.cargar("es").mensaje("vacia"))
                 && raro.responder("　/original　").equals(Idioma.cargar("es").mensaje("estilo.no-disponible")));
+        comprobar("un extracto no termina en una coma o un punto y coma, tampoco de ancho completo",
+                Conversador.extracto("他来了，他走了", 4).equals("他来了…") && Conversador.extracto("uno, dos", 5).equals("uno…"));
         comprobar("el punto de una abreviatura o de una inicial no corta la oración", Ventanas.oraciones("She saw Mr. Darcy. E. Gardiner came. It was I. He left.")
                 .equals(java.util.List.of("She saw Mr. Darcy.", "E. Gardiner came.", "It was I.", "He left.")));
         comprobar("extracto cuenta caracteres como PHP y no parte un emoji", Conversador.extracto("😀".repeat(5), 5).equals("😀".repeat(5))
@@ -139,6 +147,14 @@ final class PruebasIdiomas {
 
     static void evaluacionPorIdioma() throws Exception {
         Map<String, List<String[]>> porLibro = new LinkedHashMap<>();
+        List<String> malEntendidas = new ArrayList<>();
+        for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/intenciones.tsv"), 3)) {
+            String clave = Intenciones.de(Idioma.cargar(c[0]), c[2]);
+            if (!c[1].equals(clave == null ? "-" : clave)) {
+                malEntendidas.add(c[0] + " «" + c[2] + "»: " + clave);
+            }
+        }
+        comprobar("se entiende qué se contesta con reglas en cada idioma, y no lo que solo se parece", malEntendidas.isEmpty(), malEntendidas.toString());
         for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/evaluacion-idiomas.tsv"))) {
             porLibro.computeIfAbsent(campos[0], k -> new ArrayList<>()).add(new String[] {campos[1], campos[2]});
     }
@@ -239,6 +255,7 @@ final class PruebasIdiomas {
         comprobar("lo que el libro no dice se contesta en el idioma de la pregunta",
                 conEs.responder("Where are the dragons in the book?").equals(Idioma.cargar("en").mensaje("no-encuentro", "titulo", muestras.get("es").titulo())));
         comprobar("«Hello» a un libro en español es un saludo, y se responde en inglés", conEs.responder("Hello").startsWith("Hello. I am the assistant for “Las horas de Tomás”"));
+        comprobar("«gracias» a un libro en inglés se responde en español", conversadores.get("en").responder("¡Muchas gracias!").startsWith("De nada."));
         comprobar("«hola» a un libro en inglés es un saludo, y se responde en español", conversadores.get("en").responder("hola").startsWith("Hola. Soy el asistente de"));
         comprobar("«谁写了这本书？» a un libro en inglés: el autor, en chino", conversadores.get("en").responder("谁写了这本书？")
                 .equals(Idioma.cargar("zh").mensaje("autor", "titulo", muestras.get("en").titulo(), "autor", muestras.get("en").autor())));

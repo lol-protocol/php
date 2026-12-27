@@ -9,12 +9,12 @@ import java.util.List;
  */
 final class RespuestasDeReglas {
     private final Libro libro;
-    private final Idioma idioma;
+    private final Idioma delLibro;
     private final List<String> temas;
 
-    RespuestasDeReglas(Libro libro, Idioma idioma, List<String> temas) {
+    RespuestasDeReglas(Libro libro, Idioma delLibro, List<String> temas) {
         this.libro = libro;
-        this.idioma = idioma;
+        this.delLibro = delLibro;
         this.temas = temas;
     }
 
@@ -24,46 +24,43 @@ final class RespuestasDeReglas {
      */
     String intencion(String pregunta) {
         if (Lineas.recortar(pregunta).isEmpty()) {
-            return idioma.mensaje("vacia");
+            return delLibro.mensaje("vacia");
         }
         if (Lineas.recortar(pregunta).toLowerCase(java.util.Locale.ROOT).matches("/(original|moderno)")) {
             // La paráfrasis y sus estilos son de PHP (libros largos en español); aquí nunca están.
-            return idioma.mensaje("estilo.no-disponible");
+            return delLibro.mensaje("estilo.no-disponible");
         }
         // Se entiende en el idioma del libro; si no, en el de la pregunta y, si no, en cualquiera de los 9
         // («hola» a un libro en inglés es un saludo) y se responde en el idioma en que se entendió.
-        for (Idioma i : idiomasParaEntender(pregunta)) {
-            String clave = i.intencion(pregunta, libro.titulo() + " " + libro.autor());
+        for (Idioma idioma : idiomasParaEntender(pregunta)) {
+            String clave = idioma.intencion(pregunta, libro.titulo() + " " + libro.autor());
             if (clave != null) {
-                return contestar(i, clave);
+                return contestar(idioma, clave);
             }
         }
         return null;
     }
 
-    /** La respuesta de una pregunta de reglas («saludo», «autor»…), en el idioma i. */
-    private String contestar(Idioma i, String clave) {
+    /** La respuesta de una pregunta de reglas («saludo», «autor»…), en el idioma dado. */
+    private String contestar(Idioma idioma, String clave) {
         String[] datos = {"titulo", libro.titulo(), "autor", libro.autor()};
         return switch (clave) {
-            case "saludo" -> i.mensaje("saludo", datos);
-            case "ayuda" -> i.mensaje("ayuda", datos);
-            case "autor" -> i.mensaje("autor", datos);
-            case "titulo" -> i.mensaje("titulo", datos);
-            default -> resumen(i);
+            case "saludo", "gracias", "despedida", "ayuda", "autor", "titulo" -> idioma.mensaje(clave, datos);
+            default -> resumen(idioma);
         };
     }
 
     /** El idioma del libro, el de la pregunta (si se reconoce y es otro) y los demás, en ese orden. */
     private List<Idioma> idiomasParaEntender(String pregunta) {
         List<Idioma> orden = new ArrayList<>();
-        orden.add(idioma);
-        Idioma de = idiomaDeLaPregunta(pregunta);
-        if (!de.codigo().equals(idioma.codigo())) {
-            orden.add(de);
+        orden.add(delLibro);
+        Idioma deLaPregunta = idiomaDeLaPregunta(pregunta);
+        if (!deLaPregunta.codigo().equals(delLibro.codigo())) {
+            orden.add(deLaPregunta);
         }
-        for (Idioma i : Idioma.todos()) {
-            if (orden.stream().noneMatch(o -> o.codigo().equals(i.codigo()))) {
-                orden.add(i);
+        for (Idioma idioma : Idioma.todos()) {
+            if (orden.stream().noneMatch(o -> o.codigo().equals(idioma.codigo()))) {
+                orden.add(idioma);
             }
         }
         return orden;
@@ -71,7 +68,7 @@ final class RespuestasDeReglas {
 
     /** El idioma en que parece estar escrita la pregunta; el del libro si no se reconoce, o si es dudoso. */
     Idioma idiomaDeLaPregunta(String pregunta) {
-        return DetectorDeIdioma.deLaPregunta(pregunta, idioma);
+        return DetectorDeIdioma.deLaPregunta(pregunta, delLibro);
     }
 
     private String resumen(Idioma idioma) {

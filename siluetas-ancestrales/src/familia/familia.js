@@ -2,8 +2,10 @@
 // y los rasgos de su pueblo y de su época. Los nacimientos son coherentes entre generaciones (el padre unos 30 años mayor
 // que el hijo y la madre unos 26, con variación) y cada ancestro se retrata a los 35 años, en su propio año.
 
+import { mostrar } from '../nucleo/texto.js';
 import { personaSegun } from '../generador/persona-vestida.js';
-import { validarDetalle, validarSemilla } from '../generador/validacion.js';
+import { validarObjeto } from '../generador/comprobaciones.js';
+import { SEXOS, validarAnio, validarDetalle, validarSemilla } from '../generador/validacion.js';
 import { GENERACIONES_MAX, GENERACIONES_MIN, nombreDeRuta, validarLinaje } from './linaje.js';
 import { dibujarArbol } from './arbol.js';
 import { crearAzar } from '../nucleo/azar.js';
@@ -22,19 +24,20 @@ const NACE_PADRE = 30, NACE_MADRE = 26; // años de diferencia con el hijo, en p
  * Devuelve { svg, personas: [{ ruta, rol, generacion, sexo, edad, anio, nacimiento, etnia, nombre, persona }], titulo }.
  */
 export function generarFamilia(opc = {}) {
+  validarObjeto(opc);
   const { semilla = 1, generaciones = 3, anio = 1950, edad = 30, sexo, etnia, linaje, saludo, detalle = 'medio', compacto, ...resto } = opc;
   validarDetalle(detalle);
   validarSemilla(semilla);
   if (!Number.isInteger(generaciones) || generaciones < GENERACIONES_MIN || generaciones > GENERACIONES_MAX) {
-    throw new Error(`generaciones no válidas: ${JSON.stringify(generaciones)}. Debe ser un entero de ${GENERACIONES_MIN} a ${GENERACIONES_MAX}.`);
+    throw new Error(`generaciones no válidas: ${mostrar(generaciones)}. Debe ser un entero de ${GENERACIONES_MIN} a ${GENERACIONES_MAX}.`);
   }
-  if (typeof anio !== 'number' || !Number.isFinite(anio)) throw new Error(`anio no válido: ${JSON.stringify(anio)}.`);
+  validarAnio(anio);
   validarLinaje(linaje, '', 0, generaciones);
   const azar = crearAzar(`familia:${semilla}`);
   const personas = [];
 
   const recorrer = (ruta, nodo, etniaHeredada, nacHijo, g) => {
-    const sexoDe = g === 0 ? (sexo ?? azar.hijo('sexo').elegir(['f', 'm'])) : (ruta.endsWith('p') ? 'm' : 'f');
+    const sexoDe = g === 0 ? (sexo ?? azar.hijo('sexo').elegir(SEXOS)) : (ruta.endsWith('p') ? 'm' : 'f');
     const e = nodo?.etnia ?? etniaHeredada;
     let nacimiento, anioRetrato, edadRetrato;
     if (g === 0) { edadRetrato = edad; anioRetrato = anio; nacimiento = anio - edad; }
@@ -47,7 +50,7 @@ export function generarFamilia(opc = {}) {
     if (e !== undefined) opciones.etnia = e;
     let persona;
     try { persona = personaSegun(opciones); } catch (err) { throw new Error(`${nombreDeRuta(ruta)}: ${err.message}`, { cause: err }); }
-    personas.push({ ruta, rol: nodo?.nombre ?? nombreDeRuta(ruta), generacion: g, sexo: sexoDe, edad: edadRetrato, anio: anioRetrato, nacimiento, etnia: persona.etnia, nombre: nodo?.nombre ?? null, persona });
+    personas.push({ ruta, rol: nodo?.nombre || nombreDeRuta(ruta), generacion: g, sexo: sexoDe, edad: edadRetrato, anio: anioRetrato, nacimiento, etnia: persona.etnia, nombre: nodo?.nombre || null, persona });
     if (g < generaciones - 1) {
       recorrer(`${ruta}p`, nodo?.padre, e, nacimiento, g + 1);
       recorrer(`${ruta}m`, nodo?.madre, e, nacimiento, g + 1);

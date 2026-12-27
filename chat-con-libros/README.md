@@ -1,12 +1,12 @@
 # chat-con-libros
 
-Un chat personal para «hablar» con un libro o con la obra de un autor. Le das el libro (un `.txt`
-o un `.epub`), o una carpeta con varios libros de un autor, y responde a tus preguntas **citando
+Un chat personal para «hablar» con un libro o con la obra de un autor. Le das el libro (un `.txt`,
+`.epub`, `.docx` o `.pdf`), o una carpeta con varios libros de un autor, y responde a tus preguntas **citando
 los pasajes**, con el libro y el capítulo de donde salen. Se usa en la terminal o en una página
 web local, y tiene dos modos:
 
 - **Sin IA (por defecto):** busca en el texto los párrafos más parecidos a tu pregunta
-  (TF-IDF con similitud coseno, más sinónimos) y los muestra. No hay modelo de lenguaje ni
+  (BM25 los ordena y el coseno TF-IDF decide si se citan, más sinónimos) y los muestra. No hay modelo de lenguaje ni
   conexión a internet, y no inventa nada: si el libro no habla de algo, lo dice.
 - **Con IA (opcional):** la misma búsqueda encuentra los pasajes y Claude, el modelo de
   Anthropic, redacta la respuesta en lenguaje natural usando solo esos pasajes.
@@ -34,12 +34,14 @@ book?`, `qui a écrit ce livre ?`, `谁写了这本书？`…).
 | Pregunta | Qué responde |
 |---|---|
 | `hola` | Un saludo con el título y el autor. |
-| `¿quién escribió esto?`, `¿cómo se llama?` | El autor y el título, tal como están en el archivo. |
+| `gracias`, `adiós` | Una respuesta de cortesía. `Gracias, ¿quién es Ana?` responde la pregunta, y `adiós a las armas` se busca en el libro. |
+| `¿quién escribió esto?`, `¿cómo se llama?` | El autor y el título, tal como están en el archivo. `¿Quién escribió la carta?` y `¿cómo se llama el relojero?` se buscan en el libro. |
 | `¿de qué trata?`, `resumen` | Las palabras más repetidas del libro y el inicio del primer párrafo. |
 | `¿qué pasa con el reloj de la plaza?` | Los pasajes que más se parecen (hasta dos), con su capítulo; con IA, una respuesta redactada. |
+| `¿y la hermana?`, `¿por qué?` | Sigue a la pregunta anterior: se buscan las dos juntas, con IA o sin ella. |
 | `¿hay dragones?` | «No encuentro eso»: ninguna palabra de la pregunta (ni sus sinónimos) aparece en el libro. |
 
-Las preguntas de saludo, autor, título y resumen se responden con reglas, también en el modo
+Los saludos, las gracias, las despedidas y las preguntas de autor, título y resumen se responden con reglas, también en el modo
 con IA: no gastan una llamada.
 
 ## Formato del libro
@@ -94,7 +96,7 @@ repositorio, porque la mayoría tiene derechos de autor.
 
 - **Qué trae un perfil** (`datos/estaticos/idiomas/<código>.tsv`): sus palabras vacías, las terminaciones
   para la raíz, cómo se escriben «Título», «Autor» y «Capítulo», las frases con que se pregunta
-  por el saludo, la ayuda, el autor, el título o el resumen, y los mensajes de respuesta. PHP y
+  por el saludo, las gracias, la despedida, la ayuda, el autor, el título o el resumen, y los mensajes de respuesta. PHP y
   Java leen los mismos archivos.
 - **Letras:** `datos/estaticos/plegado.tsv` dice cómo se pliega cada letra (é → e, ñ → n, ß → ss, ё → е, ς → σ, y ѣ → е, ѳ → ф, ѵ e і → и de la ortografía rusa anterior a 1918), sin
   depender de la extensión `intl` de PHP. Todo lo que sea letra o cifra Unicode se indexa, así que
@@ -194,9 +196,11 @@ php bin/chat.php --ayuda               # todas las opciones
 ```
 
 Escribe una pregunta y Enter; `salir` termina. En la terminal, una pregunta corta como «¿y la
-hermana?» se completa con la anterior (solo con IA).
+hermana?» o «¿por qué?» se busca junto con la anterior, con IA o sin ella y también en la página web y
+en Java. Sin IA solo se citan pasajes que hablen de lo nuevo («¿y los dragones?» no repite la respuesta
+anterior), y una pregunta que se entiende sola, como «¿quién es Lucía?», no se mezcla.
 
-En Java 16 o superior (solo la versión sin IA, y solo un `.txt` a la vez: ni EPUB, ni Word, ni carpetas):
+En Java 16 o superior (solo la versión sin IA, y solo un `.txt` a la vez: ni EPUB, ni Word, ni PDF, ni carpetas):
 
 ```bash
 javac -encoding UTF-8 -d /tmp/chat-libros $(find java -name '*.java')
@@ -435,7 +439,7 @@ editores los dibujan, y `mmdc` (mermaid-cli) los convierte a SVG o PNG.
 | [`docs/contexto.mmd`](docs/contexto.mmd) | El sistema visto desde fuera: quién lo usa y qué datos lee. |
 | [`docs/arquitectura.mmd`](docs/arquitectura.mmd) | Capas y componentes de PHP y de Java, y cómo `vectores.tsv` los mantiene iguales. |
 | [`docs/clases.mmd`](docs/clases.mmd) | Clases del núcleo y sus relaciones. |
-| [`docs/flujo-carga-e-indexado.mmd`](docs/flujo-carga-e-indexado.mmd) | Del libro (`.txt`, `.epub` o una carpeta) al índice TF-IDF al arrancar. |
+| [`docs/flujo-carga-e-indexado.mmd`](docs/flujo-carga-e-indexado.mmd) | Del libro (`.txt`, `.epub`, `.docx`, `.pdf` o una carpeta) al índice al arrancar. |
 | [`docs/flujo-pregunta.mmd`](docs/flujo-pregunta.mmd) | Qué pasa desde que preguntas hasta que recibes la respuesta, con y sin IA. |
 | [`docs/pruebas-y-ci.mmd`](docs/pruebas-y-ci.mmd) | Las pruebas, la CI y la paridad entre PHP y Java. |
 
@@ -450,16 +454,16 @@ phpstan analyse --no-progress        # análisis estático, nivel 6 (phpstan.neo
 
 `pruebas/ejecutar.php` solo trae los ayudantes y carga, en orden, los temas de `pruebas/secciones/*.php` (comparten sus
 variables, porque se cargan con `require`). En Java, `EjecutarPruebas` reparte lo mismo en `PruebasNucleo`, `PruebasBusqueda`,
-`PruebasIdiomas` y `PruebasTerminal`; cada sección corre dentro de un `try`, así que una excepción cuenta como una FALLA con
+`PruebasIdiomas`, `PruebasLargo`, `PruebasModulos` y `PruebasTerminal`; cada sección corre dentro de un `try`, así que una excepción cuenta como una FALLA con
 su mensaje y el resto sigue. `PruebasTerminal` corre `Chat` en otro proceso de Java, porque termina con `System.exit`.
 
-No necesitan el SDK ni red. Cuatro archivos guardan lo que PHP y Java tienen que dar igual, y los genera
+No necesitan el SDK ni red. Seis archivos guardan lo que PHP y Java tienen que dar igual, y los genera
 `bin/vectores.php` (si cambias las palabras vacías, la raíz, los sinónimos, los perfiles o el índice,
 regéneralos con `php bin/vectores.php --escribir`):
 
 - `pruebas/datos/vectores.tsv`: para cada consulta de `pruebas/datos/consultas.txt`, el pasaje que queda primero
   en el cuento en español y su puntaje con seis decimales (con los sinónimos de `datos/estaticos/sinonimos/es.tsv`).
-- `pruebas/datos/vectores-idiomas.tsv`: para cada frase de `pruebas/datos/frases-idiomas.tsv` (28, en los 9
+- `pruebas/datos/vectores-idiomas.tsv`: para cada frase de `pruebas/datos/frases-idiomas.tsv` (29, en los 9
   idiomas y en uno sin perfil), los términos de búsqueda que salen.
 - `pruebas/datos/vectores-libros.tsv`: de cada cuento de `datos/estaticos/ejemplos/`, su idioma, título, autor y pasajes; y
   de cada pregunta de `pruebas/datos/evaluacion-idiomas.tsv` (64), el pasaje que queda primero y su puntaje.
@@ -468,12 +472,14 @@ regéneralos con `php bin/vectores.php --escribir`):
 - `pruebas/datos/vectores-largo.tsv`: la búsqueda de libro largo, forzada sobre los cuentos de muestra (un párrafo por
   capítulo, para que haya ventanas): cómo se parten las oraciones de `pruebas/datos/frases-oraciones.txt`, cuántas
   unidades salen de cada libro y, de cada pregunta de `evaluacion-idiomas.tsv`, sus dos citas (capítulo, puntaje y huella del texto).
+- `pruebas/datos/vectores-seguimiento.tsv`: de cada pareja de `pruebas/datos/seguimientos.tsv` (22, en los 9 idiomas), si la
+  segunda pregunta sigue a la primera y qué pasajes responden a las dos juntas.
 
 El port de Java lee los mismos archivos y debe dar lo mismo:
 
 ```bash
 javac -encoding UTF-8 -d /tmp/chat-libros $(find java -name '*.java')
-java -cp /tmp/chat-libros chatlibros.EjecutarPruebas   # las pruebas del port (la parte sin IA, sin la búsqueda para libros largos)
+java -cp /tmp/chat-libros chatlibros.EjecutarPruebas   # las pruebas del port (la parte sin IA, con la búsqueda para libros largos)
 ```
 
 `pruebas/datos/evaluacion.tsv` (en español) y `pruebas/datos/evaluacion-idiomas.tsv` (en los otros ocho) tienen
@@ -518,7 +524,7 @@ Cada cosa está donde se espera, separada por lo que es:
 
 | Carpeta | Qué hay | Cambia con el uso |
 |---|---|---|
-| `src/` | El código PHP, un módulo por carpeta: `Texto/` (idiomas y su raíz, intenciones, plegado, sinónimos, equivalencias, mayúsculas, chino y japonés), `Libros/` (libro, texto plano, EPUB y su zip, Gutenberg y sus capítulos, biblioteca y su carpeta, ventanas), `Busqueda/` (índice, buscador, ajustes, términos y su caché con su carpeta segura), `Chat/` (conversador, diálogo, respuestas de reglas), `Estilo/` (paráfrasis, elección de la oración, modernización), `Ia/` (el modo con IA y sus instrucciones), `Web/` (la API, la lista de libros y sus defensas), `Consola/`, `Manifiesto/` (lo que arma `manifiesto.tsv`), `Vectores/` (los vectores de paridad con Java) y `Medicion/` (cuándo acierta una cita en `bin/medir.php`). `Rutas.php` dice dónde están los datos | no |
+| `src/` | El código PHP, un módulo por carpeta: `Texto/` (idiomas y su raíz, intenciones, plegado, sinónimos, equivalencias, mayúsculas, chino y japonés), `Libros/` (libro, texto plano, EPUB, Word y el zip de los dos, PDF, Gutenberg y sus capítulos, biblioteca y su carpeta, ventanas), `Busqueda/` (índice, buscador, ajustes, términos y su caché con su carpeta segura), `Chat/` (conversador, diálogo, respuestas de reglas, preguntas de seguimiento, redacción de las citas), `Estilo/` (paráfrasis, elección de la oración, modernización), `Ia/` (el modo con IA y sus instrucciones), `Web/` (la API, la lista de libros y sus defensas), `Consola/`, `Manifiesto/` (lo que arma `manifiesto.tsv`), `Vectores/` (los vectores de paridad con Java) y `Medicion/` (cuándo acierta una cita en `bin/medir.php`). `Rutas.php` dice dónde están los datos | no |
 | `java/` | El port a Java de la búsqueda (un solo paquete, `chatlibros`) y sus pruebas | no |
 | `bin/` | Los programas de la línea de comandos | no |
 | `web/` | La página y su `api.php` | no |

@@ -39,7 +39,7 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 - `composer audit` **no** está en la CI a propósito. No se borra código sin uso: se marca `@deprecated`.
 
 ## Configuración (variables de entorno)
-- Obligatorias fuera de desarrollo: `DB_NAME`, `DB_USER`, `DB_PASSWORD`. También `DATABASE_URL`, `DB_HOST`, `DB_PORT`.
+- Obligatorias fuera de desarrollo: `DB_NAME`, `DB_USER`, `DB_PASSWORD`. También `DATABASE_URL`, `DB_HOST`, `DB_PORT`, `DB_SSLMODE`.
 - `APP_TIMEZONE` (zona del negocio), `RESPALDOS_CARPETA`, `TASAS_FUENTE`/`TASAS_URL`. **No** definir `APP_ENV` en
 	producción; con `APP_ENV=dev` valen los datos por defecto de desarrollo.
 
@@ -50,7 +50,7 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 - Rol y base de desarrollo: `cobros_app` / `cobros_ingresos_funnels` (receta en el README, «Instalación»).
 
 ## Trampas conocidas
-- Ubuntu 24.04 con PHP 8.3 es el entorno de siempre; PHP 8.4 y 8.5 también pasan las pruebas y la CI las corre. Ubuntu 26.04 **no se probó**. `$http_response_header` está deprecada en 8.5: se usa `fopen` + `stream_get_meta_data()`.
+- Ubuntu 24.04 con PHP 8.3 es el entorno de siempre; PHP 8.4 y 8.5 también pasan las pruebas y la CI las corre. Ubuntu 26.04 (PHP 8.5, PostgreSQL 18) también se probó, sin `vps-setup/`, que no corre ahí. `$http_response_header` está deprecada en 8.5: se usa `fopen` + `stream_get_meta_data()`.
 - `README.md` debe nombrar cada archivo de `src/Nucleo/`, `Http/`, `Vista/`, `Dominio/` y `Consulta/`, cada carpeta de
 	`src/`, cada comando de `bin/` y cada migración: lo comprueba
 	`tests/Unit/ReadmeNombraLoQueHayTest.php`.

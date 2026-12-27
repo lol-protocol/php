@@ -67,6 +67,13 @@ final class TextFolding
             }
         }
 
-        return strtr(AccentFolding::fold(mb_strtolower($text, 'UTF-8')), self::$bases);
+        // Lo invisible no se busca: sin la marca BOM, el guion blando y los de ancho cero («Mar​tín»), y con la marca de
+        // acento suelta de un texto descompuesto («e» + U+0301) pegada a su letra, la letra y su acento valen lo mismo.
+        $lower = mb_strtolower($text, 'UTF-8');
+        $lower = preg_replace(['/[\x{00AD}\x{200B}-\x{200D}\x{2060}\x{FEFF}]/u', '/(?<=\p{Latin})\p{Mn}+/u'], '', $lower) ?? $lower;
+        $folded = strtr(AccentFolding::fold($lower), self::$bases);
+
+        // Y los blancos (tabulador, espacio duro, dobles) valen un solo espacio, sin blancos a los lados.
+        return trim(preg_replace('/[\s\p{Z}]+/u', ' ', $folded) ?? $folded);
     }
 }

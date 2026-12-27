@@ -31,15 +31,20 @@ concurrency:
 
 jobs:
   pruebas:
+    name: Pruebas (PHP ${{ matrix.php }})
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.3", "8.4"]
 
     steps:
       - uses: actions/checkout@v7
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.3"
+          php-version: ${{ matrix.php }}
           coverage: none
 
       # Para el etiquetador de etiquetador-pos/ (Python sin dependencias), que usan segundo-etiquetador.php y sus pruebas.

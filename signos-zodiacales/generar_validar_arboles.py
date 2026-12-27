@@ -4,8 +4,11 @@ import zodiaco
 from generar_constantes import TERMINOS_DE_ARBOLES
 from generar_exportar import publicos
 from generar_validar_base import (
-    _errores_de_campos, _errores_de_cobertura, _errores_de_estructura, _errores_de_ficha, _errores_de_glosario, _errores_de_ids,
-    _errores_de_numeracion, _errores_de_sobrantes, _errores_de_terminos, _errores_de_traducciones, _fecha_valida, _revisar, _revisar_en,
+    _errores_de_campos, _errores_de_cobertura, _errores_de_estructura, _errores_de_ids, _errores_de_numeracion,
+    _errores_de_orden, _fecha_valida, _revisar, _revisar_en,
+)
+from generar_validar_textos import (
+    _errores_de_ficha, _errores_de_glosario, _errores_de_sobrantes, _errores_de_terminos, _errores_de_traducciones,
 )
 
 _ESTRUCTURA = {"terminos": dict, "rasgos": dict, "arboles": dict, "calendario_celta": dict, "horoscopo": list, "nakshatras": list}
@@ -14,8 +17,19 @@ _CAMPOS_DE_MES = ("id", "arbol", "ogham", "desde", "hasta", "rasgos")
 _CAMPOS_DE_NAKSHATRA = ("numero", "id", "nombre", "arbol", "cientifico", "variable", "rasgos")
 
 
+def _errores_de_nombres_repetidos(arboles):
+    """Dos árboles distintos con el mismo nombre en un idioma: quien lee no sabe de cuál se habla."""
+    errores, vistos = [], {}
+    for clave, a in arboles.items():
+        for codigo, nombre in a.get("nombres", {}).items():
+            otro = vistos.setdefault((codigo, str(nombre).strip().lower()), clave)
+            if otro != clave:
+                errores.append(f"arboles/arboles: {otro!r} y {clave!r} se dicen igual en {codigo}")
+    return errores
+
+
 def _errores_de_los_arboles(arb, esp):
-    """Problemas del glosario de rasgos frente al de espiritus.json y de la lista de árboles (id y nombre científico)."""
+    """Problemas del glosario de rasgos frente al de espiritus.json y de la lista de árboles (id, nombre científico y nombres repetidos)."""
     errores = []
     for clave in arb["rasgos"]:
         if clave in esp["cualidades"]:
@@ -25,7 +39,7 @@ def _errores_de_los_arboles(arb, esp):
         if not re.fullmatch(r"[a-z_]+", clave) or not str(a.get("cientifico", "")).strip():
             errores.append(f"arboles/arboles/{clave}: id (minúsculas) o nombre científico no válidos")
         errores += _errores_de_traducciones(f"arboles/arboles/{clave}/nombres", a.get("nombres", {}))
-    return errores
+    return errores + _errores_de_nombres_repetidos(arb["arboles"])
 
 
 def _errores_del_calendario_celta(arb, errores_de_entrada):
@@ -49,7 +63,8 @@ def _errores_del_calendario_celta(arb, errores_de_entrada):
         rangos.append((desde, hasta))
         if (zodiaco._dia_del_anio(hasta) - zodiaco._dia_del_anio(desde)) % 365 + 1 != 28:
             errores.append(f"{donde}: cada mes dura 28 días en un año que no es bisiesto")
-    return errores + _errores_de_cobertura("arboles/calendario_celta", rangos, "meses", sin_cubrir=(_DIA_SIN_ARBOL,))
+    donde = "arboles/calendario_celta"
+    return errores + (_errores_de_cobertura(donde, rangos, "meses", sin_cubrir=(_DIA_SIN_ARBOL,)) or _errores_de_orden(donde, rangos))
 
 
 def _errores_del_horoscopo(arb, errores_de_entrada):

@@ -31,7 +31,7 @@ class PruebasDeArboles(unittest.TestCase):
         cuenta = {}
         for dia in (datetime.date(2025, 1, 1) + datetime.timedelta(days=n) for n in range(365)):
             r = zodiaco.arbol_celta(dia)
-            if (dia.month, dia.day) == (12, 23):
+            if zodiaco._mes_dia(dia) == (12, 23):
                 self.assertIsNone(r)
             else:
                 cuenta[r["mes"]["id"]] = cuenta.get(r["mes"]["id"], 0) + 1
@@ -42,7 +42,7 @@ class PruebasDeArboles(unittest.TestCase):
         self.assertEqual(len(self.arb["horoscopo"]), 21)
         for dia in dias_del_anio_bisiesto():
             h = zodiaco.arbol_de_fecha(dia)
-            self.assertTrue(zodiaco._en_rango((dia.month, dia.day), h["tramo"][0], h["tramo"][1]), dia)
+            self.assertTrue(zodiaco._en_rango(zodiaco._mes_dia(dia), h["tramo"][0], h["tramo"][1]), dia)
 
     def test_los_cuatro_arboles_de_un_solo_dia_son_los_de_los_equinoccios_y_los_solsticios(self):
         casos = {(3, 21): "roble", (6, 24): "abedul", (9, 23): "olivo", (12, 22): "haya"}
@@ -116,6 +116,11 @@ class PruebasDeArboles(unittest.TestCase):
         india = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
         self.assertEqual(zodiaco.nakshatra_de_instante(datetime.datetime(2025, 5, 5, 17, 30, tzinfo=india)), a)
 
+    def test_una_longitud_justo_en_el_limite_es_del_nakshatra_que_empieza(self):
+        from zodiaco_nucleo.luna import _posicion_del_nakshatra
+        self.assertEqual([_posicion_del_nakshatra(40.0 * k) for k in range(9)], [3 * k for k in range(9)])
+        self.assertEqual(_posicion_del_nakshatra(math.nextafter(360, 0)), 26)
+
     def test_nakshatra_rechaza_lo_que_no_es_un_instante(self):
         with self.assertRaises(TypeError):
             zodiaco.nakshatra_de_instante("1992-04-12")
@@ -176,63 +181,67 @@ class PruebasDeArboles(unittest.TestCase):
         self.assertIn("\\* Las fuentes no coinciden en el árbol de este nakshatra.", ficha)
 
 
-class PruebasDeValidacionDeArboles(unittest.TestCase):
+class PruebasDeValidacionDeArboles(PruebasDeUnValidador):
     def setUp(self):
         self.arb = copy.deepcopy(zodiaco.cargar_arboles())
         self.esp = zodiaco.cargar_espiritus()
 
-    def errores_con(self, texto):
-        return [e for e in generar.validar_arboles(self.arb, self.esp) if texto in e]
+    def validar(self):
+        return generar.validar_arboles(self.arb, self.esp)
+
+    def test_detecta_meses_celtas_en_otro_orden(self):
+        meses = self.arb["calendario_celta"]["meses"]
+        meses[0], meses[1] = meses[1], meses[0]
+        self.assertDetecta("arboles/calendario_celta: el que empieza el 24/12 no sigue al anterior")
 
     def test_detecta_dos_rasgos_de_una_ficha_que_se_dicen_igual(self):
         # El pino lleva «disciplina» (glosario de árboles) y «orden» (glosario de espíritus).
         self.arb["rasgos"]["disciplina"]["ur"] = self.esp["cualidades"]["orden"]["ur"]
-        errores = self.errores_con("'disciplina' y 'orden' se dicen igual en ur")
-        self.assertTrue(errores, generar.validar_arboles(self.arb, self.esp))
+        self.assertDetecta("'disciplina' y 'orden' se dicen igual en ur")
 
     def test_detecta_un_mes_que_se_solapa_o_deja_un_hueco(self):
         self.arb["calendario_celta"]["meses"][1]["desde"] = [1, 25]
-        self.assertTrue(self.errores_con("arboles/calendario_celta"))
+        self.assertDetecta("arboles/calendario_celta")
 
     def test_detecta_un_mes_que_no_dura_28_dias(self):
         self.arb["calendario_celta"]["meses"][3]["hasta"] = [4, 15]
-        self.assertTrue(self.errores_con("arboles/calendario_celta"))
+        self.assertDetecta("arboles/calendario_celta")
 
     def test_detecta_un_dia_del_horoscopo_sin_arbol_o_con_dos(self):
         self.arb["horoscopo"][0]["tramos"][0] = [[1, 2], [1, 10]]
-        self.assertTrue(self.errores_con("arboles/horoscopo: el"))
+        self.assertDetecta("arboles/horoscopo: el")
         self.arb["horoscopo"][0]["tramos"][0] = [[1, 2], [1, 13]]
-        self.assertTrue(self.errores_con("arboles/horoscopo: el"))
+        self.assertDetecta("arboles/horoscopo: el")
 
     def test_detecta_un_arbol_del_horoscopo_que_falta(self):
         del self.arb["horoscopo"][5]
-        self.assertTrue(self.errores_con("arboles/horoscopo: tienen que ser 21"))
+        self.assertDetecta("arboles/horoscopo: tienen que ser 21")
 
     def test_detecta_un_rasgo_que_no_esta_en_ningun_glosario_o_que_ya_esta_en_el_de_los_72(self):
         self.arb["horoscopo"][0]["rasgos"].append("inventado")
-        self.assertTrue(self.errores_con("'inventado' no está en ningún glosario"))
+        self.assertDetecta("'inventado' no está en ningún glosario")
         self.arb["horoscopo"][0]["rasgos"].pop()
         self.arb["rasgos"]["proteccion"] = dict(self.arb["rasgos"]["fuerza"])
-        self.assertTrue(self.errores_con("ya está en el glosario de espiritus.json"))
+        self.assertDetecta("ya está en el glosario de espiritus.json")
 
     def test_detecta_un_rasgo_que_nadie_usa_y_un_arbol_que_nadie_usa(self):
         self.arb["rasgos"]["sobrante"] = dict(self.arb["rasgos"]["fuerza"])
-        self.assertTrue(self.errores_con("arboles/rasgos/sobrante: nadie lo usa"))
+        self.assertDetecta("arboles/rasgos/sobrante: nadie lo usa")
         self.arb["arboles"]["huerfano"] = copy.deepcopy(self.arb["arboles"]["roble"])
-        self.assertTrue(self.errores_con("arboles/arboles/huerfano: ningún sistema lo usa"))
+        self.assertDetecta("arboles/arboles/huerfano: ningún sistema lo usa")
 
     def test_detecta_un_nombre_sin_un_idioma_y_un_nombre_cientifico_vacio(self):
         del self.arb["arboles"]["roble"]["nombres"]["fi"]
-        self.assertTrue(self.errores_con("arboles/arboles/roble/nombres: no tiene exactamente"))
+        self.assertDetecta("arboles/arboles/roble/nombres: no tiene exactamente")
         self.arb["arboles"]["roble"]["cientifico"] = " "
-        self.assertTrue(self.errores_con("arboles/arboles/roble: id"))
+        self.assertDetecta("arboles/arboles/roble: id")
 
     def test_detecta_nakshatras_que_faltan_o_con_variable_mal(self):
         del self.arb["nakshatras"][26]
-        self.assertTrue(self.errores_con("arboles/nakshatras: tienen que ser 27"))
+        self.assertDetecta("arboles/nakshatras: tienen que ser 27")
         self.arb["nakshatras"].append({**self.arb["nakshatras"][0], "numero": 27, "id": "revati", "variable": "si"})
-        self.assertTrue(self.errores_con("variable true o false"))
+        self.assertDetecta("variable true o false")
 
     def test_detecta_un_termino_que_falta(self):
         del self.arb["terminos"]["celta_nota"]
-        self.assertTrue(self.errores_con("arboles/terminos"))
+        self.assertDetecta("arboles/terminos")

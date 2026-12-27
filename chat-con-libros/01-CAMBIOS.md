@@ -115,7 +115,7 @@
 - ✅ `src/Texto/Idioma.php` (`esCjk`, `espacio`) y `src/Libros/Libro.php` (`perfil`) · «¿es chino o japonés?», «¿espacio o nada?» y «el idioma de este libro» se preguntan en un solo sitio; en Java, `Idioma.esCjk` y `espacio`.
 - ✅ `src/Texto/DetectorDeIdioma.php` (`porEscritura`) y su port · los umbrales de kana, ideogramas y cirílico, que estaban dos veces.
 - ✅ `src/Chat/Conversador.php` (`traducciones`, `cita`) y su port · la traducción de la pregunta y la forma de citar; sin sinónimos se usa una lista vacía en vez de preguntar cada vez si la hay.
-- ✅ `src/Medicion/Aciertos.php` (`contieneAlguna`), `src/Manifiesto/ClasificadorDeArchivos.php` (`extensionDe`, `esCodigo`), `src/Libros/ZipDeEpub.php` (`sinAvisosDeXml`), `java/src/chatlibros/Indice.java` (`idf`) y `web/app.js` (`ponerTextos`, `mostrarMensaje`) · lo mismo, en su módulo.
+- ✅ `src/Medicion/Aciertos.php` (`contieneAlguna`), `src/Manifiesto/ClasificadorDeArchivos.php` (`extensionDe`, `esCodigo`), `src/Libros/ZipDeLibro.php` (`sinAvisosDeXml`), `java/src/chatlibros/Indice.java` (`idf`) y `web/app.js` (`ponerTextos`, `mostrarMensaje`) · lo mismo, en su módulo.
 
 ## Menos repetición, segunda pasada (sin cambiar resultados)
 - ✅ `src/Texto/DetectorDeIdioma.php` (`deLaPregunta`) y su port · en qué idioma se contesta: estaba en `Conversador` y en la web.
@@ -148,7 +148,7 @@ Nueve EPUB de Project Gutenberg (en, es, fr, de, zh, ja), que no se guardan en e
 - ✅ C3 · `despliegue/desplegar-vps.sh` · rechaza `~`, `/` y `.` como `VPS_RUTA`: con `~` copiaba sobre la carpeta personal sin respaldo.
 - ✅ C4 y D4 · `02-PENDIENTES.md` · Ubuntu 24.04 y 26.04 ya probados; quitada una afirmación sin probar sobre el modo con IA.
 - ✅ D2 · `00-CONTEXTO_IA.md` · la regla para callar, qué pasa si falla la IA y las versiones probadas.
-- ✅ Pruebas · `pruebas/secciones/02-ia.php` (C1 y C2) y `17-sangrias-y-citas.php` (C3).
+- ✅ Pruebas · `pruebas/secciones/02-ia.php` (C1 y C2) y `31-sangrias-y-citas.php` (C3).
 - ➖ D1 y D3 · ya existían y estaban al día (D3 solo cambia por C3).
 
 ## Libros viejos que no están en UTF-8
@@ -187,7 +187,7 @@ Nueve EPUB de Project Gutenberg (en, es, fr, de, zh, ja), que no se guardan en e
 - 🐞 `src/Busqueda/CarpetaDeCopias.php` · en Windows, PHP da siempre permisos 0777 y la caché nunca se usaba (visto en el código; sin probar en un Windows).
 - 🧩 `src/Chat/TerminosDeLaPregunta.php` y su port · los términos, sinónimos y traducciones de una pregunta, fuera de `Conversador`; `src/Medicion/Medidor.php`, fuera de `bin/medir.php`; en Java, `Libro.armar`, `idiomaDe` y `numerarRepetido`, como en PHP.
 - 🧹 `datos/estaticos/idiomas/` · palabras vacías repetidas en francés, japonés y portugués.
-- ✅ `pruebas/secciones/21-entradas-que-no-son-libros.php`, `17-sangrias-y-citas.php` y `PruebasModulos.java`.
+- ✅ `pruebas/secciones/21-entradas-que-no-son-libros.php`, `31-sangrias-y-citas.php` y `PruebasModulos.java`.
 
 ## Lo que borró #1521, a `_Garbage/` (25 dic 2026)
 - 📦 `_Garbage/README.md` · los métodos, constantes y textos sin uso vuelven del historial y se guardan como referencia, a pedido de la persona. La app no cambia.
@@ -212,7 +212,7 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 
 ## Libros en Word y PHP 8.5
 - ➕ `src/Libros/Docx.php` y `EstilosDeDocx.php` · lee `.docx` en la terminal, la web y las colecciones: capítulos por estilo o por «Capítulo N», título y autor del texto o de las propiedades. Un `.docx` con contraseña o un `.doc` antiguo se rechazan y dicen qué hacer.
-- 🧩 `src/Libros/ZipDeEpub.php` · abrir el zip y sus topes, en un solo sitio para EPUB y Word (`leerArchivo`).
+- 🧩 `src/Libros/ZipDeLibro.php` · abrir el zip y sus topes, en un solo sitio para EPUB y Word (`leerArchivo`).
 - 🐞 `src/Libros/CarpetaDeLibros.php` · los «~$libro.docx» que Word deja con un documento abierto no son libros.
 - ✅ `.github/workflows/pruebas-chat-con-libros.yml` · las pruebas corren también en PHP 8.5.
 - ✅ `pruebas/secciones/24-word.php` y `PruebasTerminal.java`.
@@ -242,3 +242,61 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 - 🐞 `src/Libros/Ventanas.php` y su port, y `XhtmlAPasajes::unirCortos` · dos párrafos cortos en chino o japonés se unen sin espacio.
 - 🧩 `src/Libros/BloquesDeXhtml.php` (fuera de `XhtmlAPasajes`) y `src/Manifiesto/VersionMinima.php` (fuera de `ClasificadorDeArchivos`).
 - ✅ `pruebas/secciones/27-citas-sin-retoques.php`, `PruebasModulos.java` y una frase más en `pruebas/datos/frases-idiomas.tsv`.
+
+## Separadores de escena y colecciones
+- 🐞 `src/Texto/Lineas.php` (`esAdorno`) y su port · «# # #» entre dos escenas abría un capítulo sin nombre y el texto que seguía perdía el suyo; y «* * *» era un pasaje, o salía dentro de una cita. Ahora solo separan párrafos, en un texto, un Word, un PDF y un EPUB.
+- 🐞 `src/Libros/Libro.php` (`coleccion`) · dos tomos con el mismo título en una carpeta se fundían en uno: el segundo es ahora «Obras · 2».
+- 🐞 `src/Libros/Biblioteca.php` · un libro sin texto de una carpeta se saltaba sin avisar; y con `php bin/chat.php .` la colección se llamaba «.».
+- 🧩 `src/Texto/PalabrasDeIdioma.php` (fuera de `Idioma`).
+- ✅ `pruebas/secciones/28-separadores-y-colecciones.php` y `PruebasModulos.java`.
+
+## Preguntas de seguimiento sin IA
+- ✅ `Seguimiento` (PHP y Java) · «¿Y la hermana?» o «¿Por qué?» se buscan junto con la pregunta anterior, también sin IA: terminal, página web y Java. Solo se citan pasajes que hablen de lo nuevo; si no hay, se busca la pregunta sola.
+- ✅ `datos/estaticos/idiomas/*.tsv` · `intencion.seguimiento.inicio`: con qué empieza una pregunta así en cada idioma.
+- ✅ `Dialogo` · la pregunta anterior es la última con tema: un saludo, «¿quién lo escribió?» o «¿por qué?» no cuentan, tampoco con IA.
+- ✅ `pruebas/datos/seguimientos.tsv` y `vectores-seguimiento.tsv` · 19 parejas en los 9 idiomas, iguales en PHP y Java; pruebas en `pruebas/secciones/29-preguntas-de-seguimiento.php`.
+
+## Encabezados enormes y resúmenes que siguen a otra pregunta
+- 🐞 `src/Libros/XhtmlAPasajes.php` · un EPUB mal cerrado, con el capítulo entero dentro de un encabezado, rompía una expresión regular con un aviso de PHP; y un título así en la tabla de contenido pasaba a ser el nombre del capítulo.
+- 🐞 `Intenciones` (PHP y Java) · «¿Y un resumen?» respondía «No encuentro eso», y «¿Y un resumen de la carta?» buscaba también la palabra «resumen».
+- 🐞 `Seguimiento` (PHP y Java) · el «allora» de «Allora la sorella?» contaba como lo nuevo de la pregunta, y valía un pasaje que solo dijera «allora»; y «Allora?» no encontraba nada.
+- 🧩 `src/Chat/RedactorDeCitas.php` (fuera de `Conversador`) · de los pasajes al texto de la respuesta.
+- ✅ `pruebas/secciones/30-encabezados-enormes-y-resumenes.php` y tres parejas más en `seguimientos.tsv`.
+
+## Nombres que dicen lo que son
+- 🐞 `src/Libros/Docx.php` · un Word con el documento en la raíz del zip se leía sin sus estilos: ningún «Título 1» abría capítulo.
+- 🐞 `src/Libros/Pdf.php` · la copia de un PDF ya convertido no se rehacía al cambiar `Lineas` o `EtiquetasDeLibro`, que también deciden su texto.
+- 🏷️ `ZipDeEpub` → `ZipDeLibro` (también abre los Word) y `17-sangrias-y-citas.php` → `31-sangrias-y-citas.php` (había dos secciones 17). Una prueba revisa que no se repita un número.
+- 🏷️ Variables de una letra con su nombre en 18 archivos de `src/`, 2 de `bin/` y 2 de Java (`$i` → `$idioma`, `$p` → `$parrafo`, `a` → `analisis`…).
+- 🧩 `Cjk::preferirPares` (PHP y Java), `Codificacion::primerosBytes` y `CarpetaDeCopias::temporal` · tres cosas que se hacían por duplicado.
+- 📝 `README.md`, `00-CONTEXTO_IA.md` y `docs/*.mmd` · ya hablan de Word, PDF, BM25 y las preguntas de seguimiento.
+
+## Comillas de cierre y turnos anteriores
+- 🐞 `Ventanas` (PHP y Java) · una oración que cierra con comillas alemanas («“» o ««») o con el «»» francés tras un espacio se pegaba a la que sigue: en *Buddenbrooks* salen 880 oraciones más, y las citas son más cortas. El acierto no cambia (265 de 300 preguntas; antes 266).
+- 🐞 `java/src/chatlibros/Chat.java` · presentaba en español un libro de cualquier idioma; ahora usa los mismos textos que PHP.
+- 🐞 `src/Chat/Conversador.php` · un «/original» en el historial cambiaba el estilo de la pregunta de ahora (`tieneTema`, también en Java).
+- 🐞 `src/Chat/Dialogo.php` · si fallaba la IA, la respuesta se presentaba según las dos preguntas juntas y no según la de ahora.
+- 🐞 `src/Estilo/Modernizador.php` y `Parafraseador.php` · las palabras que la garantía permite se acumulaban de una respuesta a otra.
+- 🐞 `extracto` (PHP y Java) · en chino y japonés una cita cortada terminaba en «，…».
+- 🐞 `src/Web/PedidoDePregunta.php` · la web no quitaba de la pregunta los espacios de Unicode; la terminal, sí. Y `--estilo=` sin valor dice que falta el valor.
+- 🧩 `PedidoDePregunta` y `PedidoRechazado` (fuera de `Api`), `src/Consola/ArgumentosDeChat.php` (fuera de `bin/chat.php`), y en piezas con nombre `ParrafosDePdf::armar` y `AnalizadorDeArchivo::analiza`.
+- 🧩 `Intenciones::esCorta` y `esPregunta`, `Lineas::sinPausaFinal` y `tieneTema` (PHP y Java) · reglas que estaban escritas dos o tres veces. `Intenciones::coincide` pierde un parámetro que siempre valía `false` y se llama `contiene`.
+- ✅ `pruebas/secciones/32-comillas-de-cierre-y-turnos.php`, `PruebasTerminal.java`, `PruebasIdiomas.java` y cinco textos más en `frases-oraciones.txt`.
+
+## Signos invisibles y títulos de Word
+- 🐞 `src/Texto/Lineas.php`, `src/Libros/TextoPlano.php`, `src/Libros/TextoDeXhtml.php` (y Java) · un guion opcional o un espacio de ancho cero dentro de una palabra la partían («ca-mi-no»), y no se encontraba; una marca de inicio en medio de un archivo escondía el capítulo que la seguía.
+- 🐞 `src/Libros/DocumentoATexto.php` · en un Word cuyo título era «Capítulo 1: …» (Word propone la primera línea) se perdía ese capítulo; «Capítulo 2» con el estilo del título se tomaba por título; y un capítulo entero con estilo de encabezado quedaba como título.
+- 🐞 `src/Estilo/RayasDeDialogo.php` · «Es un «no»» perdía la última comilla, y «—dijo Ana. —Y tú» dejaba una raya suelta.
+- 🐞 `despliegue/desplegar-vps.sh` · con dos barras al final de `VPS_RUTA`, el respaldo caía dentro de la propia carpeta.
+- ✅ `datos/estaticos/plegado.tsv` · letras unidas («ﬁn» → «fin») y de ancho completo («ＡＢ１» → «ab1»).
+- ✅ `Sinonimos` y `Cjk` (PHP y Java) · los grupos se separan también con «，» y «、»; los ideogramas de las extensiones G en adelante cuentan como chinos.
+
+## Respuestas de cortesía
+- ✅ `src/Texto/Intenciones.php`, `src/Chat/RespuestasDeReglas.php` (y Java) · «gracias» y «adiós» tienen su respuesta en los 9 idiomas; antes, «No encuentro eso». «Gracias, ¿quién es Ana?» responde la pregunta, y «adiós a las armas» se busca en el libro.
+- ✅ `datos/estaticos/idiomas/*.tsv` · `intencion.gracias.inicio`, `intencion.despedida.inicio`, `intencion.cortesia.inicio` (lo que puede acompañarlas: «por todo», «ok»), `mensaje.gracias` y `mensaje.despedida`.
+- ✅ `pruebas/datos/intenciones.tsv` · los mensajes que comprueban PHP y Java.
+
+## Preguntas por el libro y por lo que pasa en él
+- 🐞 `src/Texto/Intenciones.php` (y Java) · «¿Cómo se llama el relojero?» contestaba el título del libro, «¿Quién escribió la carta?», su autor, y «¿Quién ayuda a Tomás?», la ayuda, en los 9 idiomas. Ahora se buscan: tras la frase solo puede hablarse del libro entero.
+- ✅ `datos/estaticos/idiomas/*.tsv` · `intencion.ayuda.sola`, `intencion.autor.sola` e `intencion.titulo.sola` («autor», «título»: antes no se entendían), más formas de preguntarlo («¿cómo se titula?») y «no, gracias».
+- ✅ `pruebas/datos/intenciones.tsv` · reemplaza a `cortesia.tsv`: también los casos de autor, título y ayuda.

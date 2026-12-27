@@ -95,6 +95,8 @@
         ponerAjuste(k, a[k]);
       }
     }
+    // poner un volumen quita el silencio, como al mover el deslizador
+    if (a.volumen !== undefined) estado.silenciado = false;
     if (a.volumen !== undefined && estado.motor) estado.motor.ponerVolumen(Number(a.volumen));
     if (a.reverb !== undefined && estado.motor) estado.motor.ponerReverb(Number(a.reverb));
     guardarAjustes();
@@ -106,7 +108,7 @@
     const nueva = { id: c.id, nombre: c.nombre, origen: 'propio', bytes: c.bytes, activo: c.activo };
     AppMusica.agregarCancion(nueva);
     try {
-      await BD.guardarMidi({ id: c.id, nombre: c.nombre, bytes: c.bytes.buffer.slice(c.bytes.byteOffset, c.bytes.byteOffset + c.bytes.byteLength) });
+      await BD.guardarMidi({ id: c.id, nombre: c.nombre, bytes: window.Comun.copiaBuffer(c.bytes) });
     } catch (e) { /* queda solo en esta sesión */ }
     return true;
   }

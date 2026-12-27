@@ -64,20 +64,20 @@ final class Occidental
         $signo = self::signoOccidental($fecha, $sistema);
         $numero = Tramos::tramoQueContiene($fecha, Tramos::tramosDelSigno($signo, $sistema, Tramos::largosDeDecanatos(...))) + 1;
         $occidentales = Signos::occidentales();
-        $indice = Signos::exigirPosicion('occidental', $signo['id']);
+        $posicion = Signos::exigirPosicion('occidental', $signo['id']);
         return [
             'signo' => $signo,
             'numero' => $numero,
             'regente' => self::regentesDeDecanatos($signo['id'])[$numero - 1],
-            'signo_regente' => $occidentales[($indice + 4 * ($numero - 1)) % 12],
+            'signo_regente' => $occidentales[($posicion + 4 * ($numero - 1)) % 12],
         ];
     }
 
     /** @return list<string> Los astros regentes de los tres decanatos de un signo, en el orden caldeo. */
     public static function regentesDeDecanatos(string $idSigno): array
     {
-        $indice = Signos::exigirPosicion('occidental', $idSigno);
-        return array_map(fn (int $n): string => Zodiaco::ORDEN_CALDEO[($indice * 3 + $n) % 7], [0, 1, 2]);
+        $posicion = Signos::exigirPosicion('occidental', $idSigno);
+        return array_map(fn (int $n): string => Zodiaco::ORDEN_CALDEO[($posicion * 3 + $n) % 7], [0, 1, 2]);
     }
 
     /**
@@ -89,6 +89,9 @@ final class Occidental
     public static function tramosDeDecanatos(array $signo, string $sistema = 'tropical', ?int $anio = null): array
     {
         Validacion::exigirUnoDe('sistema', $sistema, Zodiaco::SISTEMAS);
+        if (!isset($signo[$sistema])) {
+            throw new InvalidArgumentException("solo los signos occidentales tienen decanatos, no '" . ($signo['id'] ?? '') . "'");
+        }
         return Tramos::tramosDelSigno($signo, $sistema, Tramos::largosDeDecanatos(...));
     }
 }

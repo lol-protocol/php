@@ -159,7 +159,7 @@ Apache) delante.
 > ejemplo de abajo), una lista de IPs permitidas o una VPN. Por qué no tiene login y
 > cómo reactivarlo: `_Garbage/README.md`.
 
-Ejemplo mínimo con nginx (con el socket de PHP-FPM que trae Ubuntu 24.04; si el tuyo escucha en un puerto, `fastcgi_pass 127.0.0.1:9000;`):
+Ejemplo mínimo con nginx (con el socket de PHP-FPM que trae Ubuntu 24.04; en 26.04 es `php8.5-fpm.sock`; si el tuyo escucha en un puerto, `fastcgi_pass 127.0.0.1:9000;`):
 
 ```nginx
 server {
@@ -217,9 +217,9 @@ que correrlo desde una dirección que **no** esté permitida: desde una permitid
 panel contesta y parece abierto. Conviene repetirlo después de cada cambio en la
 configuración del servidor web. No necesita la base de datos.
 
-Con TLS terminado en nginx, la app detecta HTTPS solo si nginx manda
-`X-Forwarded-Proto: https` en el `fastcgi_param` (agregalo si no está ya en tu
-`fastcgi_params`) — de eso depende que la cookie de sesión salga con `Secure`
+Con TLS terminado en este nginx no hay que agregar nada: el `fastcgi_params` de Ubuntu ya
+pasa `HTTPS`. Si el TLS termina antes (un balanceador, un CDN), ese proxy tiene que mandar
+`X-Forwarded-Proto: https`. De eso depende que la cookie de sesión salga con `Secure`
 y que se mande `Strict-Transport-Security` (ver `App\Nucleo\ConexionSegura::esHttps()`).
 
 ### Configuración
@@ -784,10 +784,12 @@ src/
                         SAVEPOINT: lo que transaccion() de Database hace por dentro
   Nucleo/Config.php           variables de entorno: obligatorias fuera de desarrollo,
                         zona horaria IANA validada, testeado
+  Nucleo/CredencialesDeLaBase.php   las DB_* con sus valores de desarrollo y el sslmode validado; las usan
+                        Database y RespaldoDeLaBase
   Nucleo/ArchivoDeEntorno.php   el .env del servidor: solo las variables de una lista cerrada
                         (nunca APP_ENV), formato NOMBRE=valor; Config lo lee después del entorno
-  Nucleo/UrlDeLaBase.php      DATABASE_URL desarmada en DB_HOST, DB_PORT, DB_NAME, DB_USER y
-                        DB_PASSWORD; una URL mal armada falla sin repetir la clave
+  Nucleo/UrlDeLaBase.php      DATABASE_URL desarmada en DB_HOST, DB_PORT, DB_NAME, DB_USER,
+                        DB_PASSWORD y DB_SSLMODE; una URL mal armada falla sin repetir la clave
   Nucleo/Migrador.php          aplica datos/estaticos/migraciones/ y recuerda cuales corrieron
   Nucleo/ConexionSegura.php    detecta HTTPS (directo o detras de proxy), testeado
   Nucleo/ManejadorDeErrores.php      red de seguridad para excepciones no capturadas
@@ -829,7 +831,7 @@ src/
   Vista/View.php, Vista/funciones_de_vista.php   (los helpers que usan las vistas:
                         e(), la única forma de escapar HTML en una vista —EscapadoDeLasVistasTest
                         falla si vuelve htmlspecialchars()—, tarjeta_kpi(), fila_vacia() y etiqueta_de_mes();
-                        el resto, por tema en Vista/funciones/: dinero.php, variaciones.php,
+                        el resto, por tema en Vista/funciones/: dinero.php, tasas.php, variaciones.php,
                         enlaces.php y graficos.php; composer los carga todos, en `autoload.files`)
   Dominio/EstadoBoleta.php      calculo puro de saldo/estado de una boleta (testeado)
   Dominio/Dinero.php            montos en milésimas enteras, para compararlos sin el ruido de
@@ -881,6 +883,7 @@ src/
                         filtro de fechas: una sola lista de periodos, y lo que
                         se pidio por URL y no se pudo respetar (un periodo que
                         no existe, un rango al reves) se avisa, testeado
+  Consulta/RangoPersonalizado.php   el rango Desde/Hasta: lo tipeado, si vale y por qué se ignora
   Consulta/RangosDeFechas.php     la aritmética de esos periodos: el rango de los últimos N meses,
                         restar meses sin desbordar el día, el rango anterior y el del año anterior
 datos/
@@ -925,7 +928,7 @@ views/                  plantillas PHP: una carpeta por sección o entidad (dash
                         listado, alta, edicion y anulacion (boletas y pagos; los
                         clientes tienen listado, alta, ficha, anonimizar y rango; las notas, listado
                         y devolucion). Con partials
-                        compartidos: _filtro_de_periodo.php (el formulario de tablero, funnel y cohortes), _filtro_fechas.php (el período y el rango
+                        compartidos: _formulario_de_periodo.php (el formulario de tablero, funnel y cohortes), _campos_de_periodo.php (el período y el rango
                         Desde/Hasta de las cinco pantallas con filtro),
                         _avisos.php (los avisos de arriba de la pantalla),
                         _paginacion.php (Anterior/Siguiente con número de
@@ -936,7 +939,7 @@ views/                  plantillas PHP: una carpeta por sección o entidad (dash
                         confirmar anulación), _grafico_antiguedad_de_cartera.php y
                         _grafico_serie_mensual.php (los dos graficos de barras
                         que se repetian en dashboard, cobros, pagos y funnel),
-                        _celdas_de_boleta.php y _celdas_de_pago.php (las celdas
+                        _campo_cliente.php, _celdas_de_boleta.php y _celdas_de_pago.php (las celdas
                         que comparten el listado y la ficha del cliente) y la
                         función tarjeta_kpi() (el indicador simple de arriba de
                         una pantalla);

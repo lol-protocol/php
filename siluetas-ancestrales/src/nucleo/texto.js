@@ -1,7 +1,10 @@
 // Texto: escape para XML, años legibles y sugerencias para lo mal escrito.
 
+// Caracteres que un XML no admite ni escritos como entidad (controles y medios pares suplentes): con uno, el SVG no abre.
+const NO_VALIDOS_EN_XML = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]|\p{Cs}/gu;
+
 export function escapar(texto) {
-  return String(texto).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  return String(texto).replace(NO_VALIDOS_EN_XML, '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
 /** Un año como se lee: -300 es «300 a. C.». */
@@ -26,3 +29,9 @@ export function sugerencia(texto, lista) {
   const [cerca] = lista.map((valor) => ({ valor, d: distancia(String(texto), valor) })).sort((p, q) => p.d - q.d);
   return cerca && cerca.d <= 2 ? ` (¿quisiste decir «${cerca.valor}»?)` : '';
 }
+
+/** Un valor tal como se cita en un mensaje de error. `JSON.stringify` solo convertiría NaN e Infinity en «null». */
+export const mostrar = (v) => {
+  if (typeof v === 'function') return 'una función';
+  return typeof v === 'number' || v === undefined ? String(v) : JSON.stringify(v);
+};

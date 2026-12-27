@@ -1,3 +1,43 @@
+# Cambios: la tela ondea también en Safari
+
+- 🐛 **P** · la tela se animaba con la propiedad `d` de CSS, que Safari no admite: ahora la mueve JavaScript.
+- ♻️ El arranque y frenado suave de F y P es `Effects.easeInOut`.
+
+# Cambios: enlace roto en la copia desplegada
+
+- 🐛 El `README.md` publicado enlazaba `tests/README.md`, que no se despliega.
+
+# Cambios: la lluvia de código al cambiar el ancho
+
+- 🐛 **R** · al girar el teléfono o cambiar el ancho de la ventana, las columnas se pisaban o quedaban ralas: ahora se rehacen.
+
+# Cambios: descripciones y código sin uso
+
+- 📝 `manifiesto.tsv`: diez descripciones decían lo que el código ya no hace (la clase `Ball` de B, los 5 s de AH, funciones `@deprecated`).
+- ♻️ `PhysicsObject` usa `Physics.applyGravity` en vez de repetirlo.
+- 📝 `applyBounce`, `randomPosition` y `.radial-gradient-3d-red`, sin uso, quedan marcados `@deprecated`.
+
+# Cambios: lo que dicen las tarjetas
+
+- 🐛 **AH** · se anunciaba con «brillo intermitente» y «Parpadeo», y las estrellas solo se apagaban: ahora parpadean.
+- 📝 **K y L** · técnicas en inglés («Cascade», «Timing», «Scaling») pasan a español.
+- 📝 **O** · los `@keyframes` `inkDissole` pasan a llamarse `inkDissolve`.
+
+# Cambios: la galería respeta «reducir movimiento»
+
+- 🐛 Con esa preferencia, las tarjetas y el modal de la galería seguían deslizándose: ahora carga `accessibility.css`, como las animaciones.
+- ♻️ `@keyframes fadeOut`, sin uso, queda marcado `@deprecated`.
+
+# Cambios: foco al copiar, pestaña oculta y documentación al día
+
+## 🐛 Errores
+- **Galería** · copiar en una página sin la API del portapapeles (un servidor sin HTTPS) dejaba el teclado sin foco.
+- **W, AH y AJ** · con la pestaña oculta seguían creando ondas, estrellas y arena que no se borraban hasta volver.
+- **Guías** · recomendaban funciones `@deprecated`, un `tabindex` que no conviene y una clase de B que ya no existe.
+
+## ♻️ Repeticiones
+- `physics.js` (meter el objeto en sus bordes), `svg-patterns.js` (líneas de la telaraña) y `animacion-b.js` (medir el contenedor).
+
 # Cambios: accesibilidad para lectores de pantalla
 
 ## 🐛 Errores (hallados con axe-core)

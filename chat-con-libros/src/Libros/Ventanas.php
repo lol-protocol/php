@@ -20,8 +20,14 @@ final class Ventanas
     /** Cuántos bytes del final bastan para reconocer una abreviatura: la más larga con perfil, con su punto, ocupa bastante menos. */
     public const BYTES_DE_ABREVIATURA = 40;
 
+    /**
+     * Lo que puede cerrar una oración tras su punto. «“», «‘» y ««» también: en alemán cierran („Er kam.“ y »Er kam.«), y pegados
+     * a un punto no pueden abrir nada. El francés deja un espacio antes de su «»».
+     */
+    private const CIERRES = '»«"”“’‘)\]';
+
     /** Dónde termina una oración en una lengua con espacios, y en chino y japonés. */
-    private const CORTE_CON_ESPACIO = '(?<=[.?!…])\s+(?=[\p{Lu}¿¡«"“‘„(—–-])|(?<=[.?!…][»"”’)\]])\s+(?=[\p{Lu}¿¡«"“‘„(—–-])';
+    private const CORTE_CON_ESPACIO = '(?<=[.?!…]|[.?!…][' . self::CIERRES . ']|[.?!…]\s»)\s+(?=[\p{Lu}¿¡«"“‘„‚(—–-]|»\p{L})';
     private const CORTE_CJK = '(?<=[。！？]|[。！？][」』”）])(?![」』”）。！？])(?=\S)';
 
     /**
@@ -98,18 +104,18 @@ final class Ventanas
         }
         $salida = [];
         $pendiente = null;
-        foreach ($parrafos as $p) {
-            if ($pendiente !== null && $pendiente['capitulo'] === $p['capitulo']) {
-                $p = ['capitulo' => $p['capitulo'], 'texto' => Lineas::unir([$pendiente['texto'], $p['texto']])];
+        foreach ($parrafos as $parrafo) {
+            if ($pendiente !== null && $pendiente['capitulo'] === $parrafo['capitulo']) {
+                $parrafo = ['capitulo' => $parrafo['capitulo'], 'texto' => Lineas::unir([$pendiente['texto'], $parrafo['texto']])];
             } elseif ($pendiente !== null) {
                 $salida[] = $pendiente;
             }
             $pendiente = null;
-            if (mb_strlen($p['texto']) < $corto) {
-                $pendiente = $p;
+            if (mb_strlen($parrafo['texto']) < $corto) {
+                $pendiente = $parrafo;
                 continue;
             }
-            $salida[] = $p;
+            $salida[] = $parrafo;
         }
         if ($pendiente !== null) {
             $salida[] = $pendiente;
@@ -129,15 +135,15 @@ final class Ventanas
         $tamano = max(1, $tamano);
         $paso = max(1, $tamano - $solape);
         $ventanas = [];
-        foreach (self::unirCortos($parrafos, $corto) as $p) {
-            $o = self::oraciones($p['texto']);
-            if (count($o) <= $tamano) {
-                $ventanas[] = $p;
+        foreach (self::unirCortos($parrafos, $corto) as $parrafo) {
+            $oraciones = self::oraciones($parrafo['texto']);
+            if (count($oraciones) <= $tamano) {
+                $ventanas[] = $parrafo;
                 continue;
             }
-            for ($k = 0; $k < count($o); $k += $paso) {
-                $ventanas[] = ['capitulo' => $p['capitulo'], 'texto' => Lineas::unir(array_slice($o, $k, $tamano))];
-                if ($k + $tamano >= count($o)) {
+            for ($desde = 0; $desde < count($oraciones); $desde += $paso) {
+                $ventanas[] = ['capitulo' => $parrafo['capitulo'], 'texto' => Lineas::unir(array_slice($oraciones, $desde, $tamano))];
+                if ($desde + $tamano >= count($oraciones)) {
                     break;
                 }
             }

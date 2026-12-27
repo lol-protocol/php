@@ -19,9 +19,9 @@ final class SingleLineEntrySplitter {
     private static final String LEADER_CHARS = " \t\n\r\0\u000b.,-–—";
     private static final String TRIM_CHARS = " \n\r\t\u000b\0";
     // At least 2 dots for a dot leader (so "Mrs. John" and "St. Louis" do not split) and at least 2 spaces or dashes.
-    private static final Pattern FIELD_DELIMITER = Pattern.compile("\\s*[,|;]\\s*|(?:\\.\\s?){2,}|\\t+|[ ]{2,}|[-–—]{2,}");
-    private static final Pattern STARTS_WITH_DIGIT = Pattern.compile("^\\d");
-    private static final Pattern FROM_FIRST_DIGIT = Pattern.compile("\\d.*", Pattern.DOTALL);
+    private static final Pattern FIELD_DELIMITER = Pattern.compile("\\s*[,|;]\\s*|(?:\\.\\s?){2,}|\\t+|[ ]{2,}|[-–—]{2,}", Pattern.UNICODE_CHARACTER_CLASS);
+    private static final Pattern STARTS_WITH_DIGIT = Pattern.compile("^\\d", Pattern.UNICODE_CHARACTER_CLASS);
+    private static final Pattern FROM_FIRST_DIGIT = Pattern.compile("\\d.*", Pattern.DOTALL | Pattern.UNICODE_CHARACTER_CLASS);
 
     static String trimChars(String text, String chars) {
         int start = 0;
@@ -106,7 +106,7 @@ final class SingleLineEntrySplitter {
 
         // A name with no letters is a house number cut off by its comma ("12, rue de la Paix"), not a name.
         if (!PhonePattern.LETTER.matcher(name).find()
-            || Pattern.compile("(?i)\\d+\\s*(?:bis|ter|quater)?").matcher(name).matches() || street.isEmpty()) {
+            || Pattern.compile("(?i)\\d+\\s*(?:bis|ter|quater)?", Pattern.UNICODE_CHARACTER_CLASS).matcher(name).matches() || street.isEmpty()) {
             return null;
         }
 
@@ -122,7 +122,7 @@ final class SingleLineEntrySplitter {
         // Where the house number comes last, a lone word before the street word ("Juan Calle Mayor 12", after
         // "GARCÍA LÓPEZ,") is the rest of the name.
         if (language != null && StreetRules.NUMBER_LAST_LANGUAGES.contains(language)) {
-            Matcher parts = Pattern.compile("^(\\p{L}+)\\s+(\\S.*)$", Pattern.DOTALL).matcher(street);
+            Matcher parts = Pattern.compile("^(\\p{L}+)\\s+(\\S.*)$", Pattern.DOTALL | Pattern.UNICODE_CHARACTER_CLASS).matcher(street);
             if (parts.find() && !looksLikeStreet.test(parts.group(1)) && StreetRules.hasStreetWord(parts.group(2), language)) {
                 name += ", " + parts.group(1);
                 street = parts.group(2);
@@ -132,7 +132,7 @@ final class SingleLineEntrySplitter {
         // Where the house number comes first, a "street" field that opens with words before its number
         // ("John 12 Oak Street 555-123-4567", after "SMITH,") holds the rest of the name too.
         if (language == null || !StreetRules.NUMBER_LAST_LANGUAGES.contains(language)) {
-            Matcher before = Pattern.compile("^([^\\d]*\\p{L}[^\\d]*)\\d").matcher(street);
+            Matcher before = Pattern.compile("^([^\\d]*\\p{L}[^\\d]*)\\d", Pattern.UNICODE_CHARACTER_CLASS).matcher(street);
             if (before.find() && !looksLikeStreet.test(before.group(1)) && StreetFallback.wholeAddress(street, "en") == null) {
                 return null;
             }

@@ -74,9 +74,11 @@ export function coberturaDePais(codigo, mapa, { desde = DESDE, hasta = HASTA } =
   const prefijos = m.etnias.flatMap((id) => ETNIAS_POR_ID[id]?.prefijos ?? []);
   const propios = GENERALES.filter((a) => prefijos.some((p) => a.id.startsWith(p)));
   const genericos = GENERALES.filter((a) => m.regiones.includes(a.region));
-  const cuenta = (l) => ({ mujeres: l.filter((a) => a.sexo === 'f').length, hombres: l.filter((a) => a.sexo === 'm').length });
-  const P = cuenta(propios), G = cuenta(genericos);
-  const decadas = decadasCon(propios.filter((a) => a.sexo === 'f'), propios.filter((a) => a.sexo === 'm'), desde, hasta);
+  const porSexo = (l) => ({ mujeres: l.filter((a) => a.sexo === 'f'), hombres: l.filter((a) => a.sexo === 'm') });
+  const cuantos = ({ mujeres, hombres }) => ({ mujeres: mujeres.length, hombres: hombres.length });
+  const propiosPorSexo = porSexo(propios);
+  const P = cuantos(propiosPorSexo), G = cuantos(porSexo(genericos));
+  const decadas = decadasCon(propiosPorSexo.mujeres, propiosPorSexo.hombres, desde, hasta);
   let estado;
   if (P.mujeres && P.hombres && decadas >= 0.8) estado = 'verde';
   else if (P.mujeres || P.hombres || (G.mujeres && G.hombres)) estado = 'amarillo';
@@ -91,11 +93,11 @@ export function informeDeCobertura(paises, mapa, { todos = false, estado, desde 
   const filas = paises.filter((p) => todos || !p.excluido)
     .map((p) => ({ ...p, ...coberturaDePais(p.codigo, mapa, { desde, hasta }) }))
     .sort((a, b) => b.prioridad - a.prioridad || a.pais.localeCompare(b.pais, 'es'));
-  const cuenta = (e) => filas.filter((f) => f.estado === e).length;
+  const cuantosEn = (e) => filas.filter((f) => f.estado === e).length;
   const visibles = estado ? filas.filter((f) => f.estado === estado) : filas;
   const lineas = [
     `# Cobertura del catálogo por país (${desde} a ${hasta})`, '',
-    `${filas.length} países${todos ? '' : ' no excluidos'}: ${ICONO.verde} ${cuenta('verde')} con ropa propia de mujer y de hombre en casi todas las décadas, ${ICONO.amarillo} ${cuenta('amarillo')} solo con ropa genérica de su región o propia incompleta, ${ICONO.rojo} ${cuenta('rojo')} sin ropa de mujer y de hombre.`,
+    `${filas.length} países${todos ? '' : ' no excluidos'}: ${ICONO.verde} ${cuantosEn('verde')} con ropa propia de mujer y de hombre en casi todas las décadas, ${ICONO.amarillo} ${cuantosEn('amarillo')} solo con ropa genérica de su región o propia incompleta, ${ICONO.rojo} ${cuantosEn('rojo')} sin ropa de mujer y de hombre.`,
     '«Propia» es la ropa hecha para el pueblo (su nombre está en el atuendo); «genérica», la de la región, que sirve a muchos pueblos.',
     'El mapeo país→región→etnia es aproximado (`datos/paises-regiones.json`): sirve para decidir qué agregar, no como dato demográfico.', '',
     '| País | Prioridad | Estado | Etnias (✔ = con ropa propia) | Ropa propia (mujer / hombre) | Ropa genérica (mujer / hombre) | Décadas con ropa propia |', '|---|---:|:---:|---|---:|---:|---:|',

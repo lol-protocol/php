@@ -1,6 +1,5 @@
 <?php
 
-use App\Nucleo\Config;
 use App\Repositories\Cartera\CarteraAbierta;
 use App\Repositories\Cartera\CobranzaRepository;
 
@@ -38,10 +37,10 @@ $claseDelTramo = ['Al día' => 'pagada', '1-30 días' => 'pendiente', '31-60 dí
 <?php include __DIR__ . '/../_avisos.php'; ?>
 
 <div class="grid grid-kpis">
-    <?= tarjeta_kpi('Saldo abierto (USD)', Config::dinero($resumen['saldo_usd']), 'La cartera pendiente, a la tasa de hoy') ?>
+    <?= tarjeta_kpi('Saldo abierto (USD)', dinero_usd($resumen['saldo_usd']), 'La cartera pendiente, a la tasa de hoy') ?>
     <?= tarjeta_kpi(
         'Ya vencido (USD)',
-        Config::dinero($resumen['vencido_usd']),
+        dinero_usd($resumen['vencido_usd']),
         $resumen['vencido_usd'] > 0 ? 'Boletas con el vencimiento ya pasado' : 'Nada vencido',
         alerta: $resumen['vencido_usd'] > 0
     ) ?>
@@ -51,10 +50,10 @@ $claseDelTramo = ['Al día' => 'pagada', '1-30 días' => 'pendiente', '31-60 dí
 <div class="panel">
     <h2><?= e(CobranzaRepository::ALCANCES[$alcance]) ?> (<?= $totalClientes ?>)</h2>
     <?= enlace_csv('cobranza-csv', 'todas las filas con estos filtros, no solo esta página') ?>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Cliente</th><th>Email</th><th>País</th><th class="num">Boletas</th><th class="num">Saldo</th><th class="num">Vencido</th><th>Más vencida</th><th>&nbsp;</th></tr>
+            <tr><th scope="col">Cliente</th><th scope="col">Email</th><th scope="col">País</th><th scope="col" class="num">Boletas</th><th scope="col" class="num">Saldo</th><th scope="col" class="num">Vencido</th><th scope="col">Más vencida</th><th scope="col"><span class="solo-lectores">Acciones</span></th></tr>
             </thead>
             <tbody>
             <?php foreach ($clientes as $c): ?>
@@ -67,8 +66,8 @@ $claseDelTramo = ['Al día' => 'pagada', '1-30 días' => 'pendiente', '31-60 dí
                     <td><?php if ($c['anonimizado_en'] === null): ?><?= enlace_de_correo($c['email']) ?><?php else: ?>—<?php endif; ?></td>
                     <td><?= e($c['pais']) ?> · <?= e($c['ciudad']) ?></td>
                     <td class="num"><?= (int) $c['boletas'] ?></td>
-                    <td class="num"><?= Config::dinero((float) $c['saldo_usd']) ?></td>
-                    <td class="num"><?= (float) $c['vencido_usd'] > 0 ? Config::dinero((float) $c['vencido_usd']) : '—' ?></td>
+                    <td class="num"><?= dinero_usd((float) $c['saldo_usd']) ?></td>
+                    <td class="num"><?= (float) $c['vencido_usd'] > 0 ? dinero_usd((float) $c['vencido_usd']) : '—' ?></td>
                     <td>
                         <span class="badge <?= $claseDelTramo[$tramo] ?? 'pendiente' ?>"><?= $dias > 0 ? $dias . ' ' . ($dias === 1 ? 'día' : 'días') : 'Al día' ?></span>
                     </td>

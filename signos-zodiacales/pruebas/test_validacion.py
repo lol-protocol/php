@@ -17,19 +17,19 @@ class PruebasDeLosHuecosDeLaValidacion(unittest.TestCase):
 
     def test_faltan_signos(self):
         self.datos["signos"].pop()
-        self.assertDetecta("tienen que ser 12 de tipo chino, no 11", generar.validar(self.datos))
+        self.assertDetecta("tienen que ser 12 de tipo chino, no 11", generar.validar_signos(self.datos))
 
     def test_un_hueco_o_un_solape_entre_signos(self):
         aries = self.datos["signos"][0]
         aries["tropical"]["hasta"] = [4, 10]
-        self.assertDetecta("signos/tropical: el 11/04 cae en 0 signos", generar.validar(self.datos))
+        self.assertDetecta("signos/tropical: el 11/04 cae en 0 signos", generar.validar_signos(self.datos))
         aries["tropical"]["hasta"] = [4, 25]
-        self.assertDetecta("cae en 2 signos", generar.validar(self.datos))
+        self.assertDetecta("cae en 2 signos", generar.validar_signos(self.datos))
 
     def test_un_termino_que_nadie_usa_y_un_nombre_con_espacios(self):
         self.datos["terminos"]["sobra"] = self.datos["terminos"]["fuego"]
         self.datos["signos"][0]["nombres"]["es"] = " Aries "
-        errores = generar.validar(self.datos)
+        errores = generar.validar_signos(self.datos)
         self.assertDetecta("sobra", errores)
         self.assertDetecta("aries/nombres/es: texto vacío o con espacios de más", errores)
 
@@ -39,7 +39,7 @@ class PruebasDeLosHuecosDeLaValidacion(unittest.TestCase):
         self.assertDetecta("se dicen igual en nl", generar.validar_numerologia(num, zodiaco.cargar_arboles(), zodiaco.cargar_espiritus()))
 
     def test_el_anio_nuevo_solo_admite_la_forma_con_guiones(self):
-        fechas = json.loads(zodiaco.ANIO_NUEVO.read_text(encoding="utf-8"))["fechas"]
+        fechas = cargar_anio_nuevo()["fechas"]
         for mala in ("20260217", "2026-W08-2", None):  # date.fromisoformat() admite las dos primeras
             self.assertDetecta("anio-nuevo-lunar/2026: la fecha no es AAAA-MM-DD", generar.validar_anio_nuevo({**fechas, "2026": mala}))
 
@@ -48,7 +48,7 @@ class PruebasDeLosGlosariosCompartidos(unittest.TestCase):
     """Los tres archivos comparten glosarios: una clave solo sobra si no la usa ninguno."""
 
     def setUp(self):
-        self.archivos = [cargar_datos(), json.loads(zodiaco.ANIO_NUEVO.read_text(encoding="utf-8")),
+        self.archivos = [cargar_datos(), cargar_anio_nuevo(),
                          *map(copy.deepcopy, (zodiaco.cargar_espiritus(), zodiaco.cargar_arboles(), zodiaco.cargar_numerologia()))]
         self.esp, self.arb, self.num = self.archivos[2:]
 
@@ -92,7 +92,7 @@ class PruebasDeDatosMalFormados(unittest.TestCase):
 
     def test_ningun_dato_mal_formado_tumba_la_validacion(self):
         azar = random.Random(1)
-        buenos = [cargar_datos(), json.loads(zodiaco.ANIO_NUEVO.read_text(encoding="utf-8")), zodiaco.cargar_espiritus(),
+        buenos = [cargar_datos(), cargar_anio_nuevo(), zodiaco.cargar_espiritus(),
                   zodiaco.cargar_arboles(), zodiaco.cargar_numerologia(), generar.CHANGELOG.read_text(encoding="utf-8")]
         self.assertEqual(generar.errores_de_los_datos(*buenos), [])
         for n in range(150):
@@ -110,6 +110,11 @@ class PruebasDeEntradasDeLasConsultas(unittest.TestCase):
     def test_tramos_de_decanatos_rechaza_un_sistema_desconocido(self):
         with self.assertRaisesRegex(ValueError, "sistema debe ser uno de"):
             zodiaco.tramos_de_decanatos(zodiaco.cargar_datos()["signos"][0], "marciano")
+
+    def test_un_animal_chino_no_tiene_decanatos(self):
+        # Daba un KeyError: 'tropical' sin explicación.
+        with self.assertRaisesRegex(ValueError, "solo los signos occidentales tienen decanatos, no 'rata'"):
+            zodiaco.tramos_de_decanatos(signo_con_id("rata"))
 
     def test_la_cuspide_en_los_extremos_del_calendario(self):
         # 9999-12-31 se usa a menudo como «sin fecha»: buscar el día siguiente daba OverflowError.

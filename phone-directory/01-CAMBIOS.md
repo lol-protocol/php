@@ -275,3 +275,26 @@ Los cinco que estaban anotados en `02-PENDIENTES.md`, arreglados igual en PHP, P
 - ✅ C4 · «n.º», «núm.» y «de la» no cuentan al comparar direcciones.
 - 🗄️ Una base anterior rehace sus claves sola la próxima vez que corre `createTable()`.
 - 🧪 phpunit 926 → 948 OK con SQLite.
+
+## 🛡️ Una guarda contra fugas de privacidad por cualquier vía (ronda 30)
+- 🔍 Busqué errores con pruebas de azar y no encontré ninguno: el parser con 4.500 textos y 1.500 bytes inválidos, el CLI con 72 combinaciones de argumentos (ningún aviso, traza ni código raro), 19 entradas patológicas de hasta 60 000 bytes (ninguna tarda más de un segundo: no hay retroceso catastrófico en las expresiones regulares), la paridad de PHP con Python y Java en 3.000 casos nuevos (0 diferencias) y la privacidad con 14 semillas.
+- 🧪 `PrivacyInvariantTest` (3 pruebas con semilla fija) deja esa última comprobación como guarda: con datos al azar, nada de lo que un visitante lee, por `getAll()`, cada buscador, `findById()` o teléfono, sale como una entrada que pueda ser de una persona viva, y `count()` coincide con `getAll()`. Si el lector fuera el propietario, la prueba falla (comprobado a mano).
+- 🧽 Sin cambios en `src/`. phpunit 948 → 952 OK (3 pruebas nuevas y una más de `FileSizeLimitTest` por el archivo nuevo), PHPStan nivel 9 limpio.
+
+## Las tres versiones del parser dan lo mismo con texto pegado de la web (26-dic-2026)
+Encontrado comparando PHP, Python y Java con 60.000 entradas al azar:
+- 🐛 PHP dejaba el espacio duro (y otros espacios de Unicode) pegado a nombres y calles, y `parseContent()` dejaba la marca BOM
+  en el primer nombre (al leer un archivo ya se quitaba). `Parser/LineSpaces` los trata como lo que son, igual en los puertos.
+- 🐛 Python contaba superíndices y fracciones (`²`, `½`) como letras, y usaba dígitos de Unicode donde PHP usa solo ASCII.
+- 🐛 Java trataba las letras acentuadas y los dígitos de Unicode como si no fueran letras ni dígitos (`\b`, `\d`).
+- 🧪 10 casos nuevos en `tests/fixtures/parser-paridad-entradas.json` y `LineSpacesTest`.
+- ❓ Quedan diferencias solo con texto que no aparece en una guía (fracciones o acentos sueltos pegados a una palabra, `İ`):
+  unas 3 de 20.000 entradas al azar en Python y unas 110 en Java.
+
+
+## 🔍 La búsqueda ya no se pierde con blancos o marcas invisibles (ronda 31)
+- 🔎 Probé con textos como los que salen de pegar una página, un OCR o un CSV: «Calle  Mayor» (dos espacios), `1<tab>Oak St`, `2<espacio duro>Elm Lane`, «Mar<ancho cero>tín» y «José» descompuesto (e + acento suelto). Guardados así (por la API, no por el parser, que ya iguala los espacios duros), `findByName('martin')`, `findByStreet('calle mayor')` y `findByStreet('2 elm')` no encontraban nada.
+- 🐞 `TextFolding::lowerWithoutMarks()` (que usan las columnas de búsqueda sin acentos y la consulta) ahora quita el BOM, el guion blando y los caracteres de ancho cero; quita la marca de acento suelta que sigue a una letra latina (la «й» cirílica conserva su breve); y deja los blancos (tabulador, espacio duro, dobles) en un solo espacio, sin blancos a los lados. Es el mismo camino para lo guardado y lo buscado.
+- 📝 `README.md`: una base con textos así guarda las columnas de antes; para ponerlas al día, la misma instrucción de vaciar `full_name_folded` y `business_name_folded`.
+- ➖ No se tocó el parser: sus dos espacios seguidos separan columnas a propósito en las líneas de un solo registro.
+- 🧪 4 pruebas nuevas (3 de `TextFoldingTest`, 1 de `PhoneDirectoryDatabaseFindersTest`), que fallan sin el arreglo. PHPStan nivel 9 limpio.

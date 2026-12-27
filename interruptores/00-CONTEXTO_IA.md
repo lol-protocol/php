@@ -3,7 +3,7 @@
 Interruptores de función (feature flags) con opciones y dependencias, para dos plataformas: A) genealogía y B) librería y etiquetado POS. Un panel web interno los enciende y apaga. Documentación en español.
 
 ## Stack
-- PHP 8.1 o más, sin Composer, sin base de datos, sin extensiones fuera de las del núcleo.
+- PHP 8.1 o más, sin Composer, sin base de datos, extensiones `json` y `mbstring` (en Ubuntu, `php-mbstring` es un paquete aparte).
 - Todo el estado vive en archivos JSON dentro de `var/` (fuera de git).
 - PHPStan 2.1 nivel 8 sobre `src`, `bin` y `panel` (`phpstan.neon.dist`).
 
@@ -15,7 +15,7 @@ Interruptores de función (feature flags) con opciones y dependencias, para dos 
 - `src/Programados.php`: cambios a una hora (UTC); los ejecuta `bin/programados.php ejecutar`, desde un cron.
 - `src/Usuarios.php`: usuarios del panel (`password_hash`, roles lector y editor, bloqueo tras 5 fallos en 15 minutos).
 - `src/RegistroJsonl.php` y `src/Ip.php`: registros de cambios y de accesos (rotan a los 5 MB) y enmascarado de la IP.
-- `src/Archivos.php`: carpeta, escritura atómica y bloqueo de los archivos de `var/`; las demás clases lo usan en vez de repetirlo.
+- `src/Archivos.php` (y `src/ArchivosJson.php`, su trait con leer y escribir JSON): carpeta, escritura atómica y bloqueo de los archivos de `var/`; las demás clases lo usan en vez de repetirlo.
 - `src/` es plano y cada archivo ronda las 100 líneas: las clases grandes se reparten en traits y clases chicas por tema (`Interruptores*`, `Usuarios*`, `Programados*`, `Escenas*`). `Interruptores.php` los carga; los consumidores solo cargan ese archivo y sus pruebas copian `src/*.php`. `src/cargar-todo.php` carga todo; el panel vive en `src/panel/`.
 - Las pruebas se reparten por tema en `pruebas/casos/` y `pruebas/panel/`.
 - `panel/index.php` (solo arranca `src/panel/`): el panel (CSP sin scripts, CSRF, sesión que caduca).
@@ -39,4 +39,4 @@ Interruptores de función (feature flags) con opciones y dependencias, para dos 
 - PHPStan: `phpstan analyse` (la CI usa la 2.1.x más reciente).
 
 ## Reglas del repositorio
-Un PR por carpeta, en borrador; no se fusiona sin la persona. Si cambias el catálogo, corre `php bin/generar.php` y actualiza los conteos de `pruebas/ejecutar.php` y del README.
+Un PR por carpeta, en borrador; cada sesión fusiona los suyos cuando estén en verde (ver el `CLAUDE.md` de la raíz). Si cambias el catálogo, corre `php bin/generar.php` y actualiza los conteos de `pruebas/ejecutar.php` y del README.

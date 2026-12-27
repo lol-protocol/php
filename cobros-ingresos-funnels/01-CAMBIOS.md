@@ -477,3 +477,44 @@ Todo en las instrucciones; el código no cambia. Se comprobó siguiéndolas con 
 - 📝 `00-CONTEXTO_IA.md`: nombra `docs/` (dónde quedó el porqué largo de las reglas) y las cuatro clases de validación de `Dominio/`, que antes no aparecían.
 - 📝 `02-PENDIENTES.md`: el ítem 5 dice cómo está hoy lo de los archivos de más de 100 líneas (ninguno pasa de 100 de código; los que quedan hay que partirlos, no aligerarlos).
 - Sin cambios, porque ya estaban al día: `00-LEEME.md` y `deploy/desplegar-vps.sh`. El diagnóstico no encontró errores en el código, los enlaces ni los secretos.
+
+## Probado en Ubuntu 26.04 y `Config` partido (26-dic-2026)
+- 🐧 Los pasos del LÉEME (del 4 al 11) y la suite completa pasan en Ubuntu 24.04 y 26.04 limpios, en un
+	contenedor sin salida a internet: la descarga de las tasas y los crons corriendo solos no se probaron. En 26.04 los paquetes son `php8.5-*`: con
+	los nombres del LÉEME, `apt` no instalaba nada. Ahora lo dice. Cómo se probó y qué falta: `02-PENDIENTES.md`.
+- 📝 El README decía que la cookie `Secure` pedía agregar una cabecera en nginx: el `fastcgi_params` de Ubuntu ya alcanza.
+- ♻️ `Config` (164 → 98) queda solo con las variables de entorno: las credenciales pasan a `Nucleo/CredencialesDeLaBase`, la lectura de
+	`DATABASE_URL` a `UrlDeLaBase::variable()` y `Config::dinero()` a la función de vistas `dinero_usd()`.
+
+## Las tasas de cambio tienen su archivo de helpers, y la documentación nombra `DB_SSLMODE` (26-dic-2026)
+- 🧩 `tasa_en_usd()`, `unidades_por_usd()`, `cambio_de_tasa()` y `cotizacion_de_tasa()` pasan de `dinero.php` a
+  `Vista/funciones/tasas.php`, sin cambiar. Al actualizar una copia instalada hay que correr `composer install` (o `dump-autoload`).
+- 📝 `README.md` y `00-CONTEXTO_IA.md` nombran `DB_SSLMODE` junto a las otras `DB_*`.
+
+## Accesibilidad: contraste, enlaces, encabezados y tablas (26-dic-2026)
+Se pasó axe-core por todas las pantallas, en tema claro (1280 px) y oscuro (360 px):
+- 🎨 Textos, insignias, avisos y botones llegan a un contraste de 4,5. Los colores de los gráficos no cambian, salvo el tono
+  `--seq-450`, apenas más oscuro, y el texto de las dos celdas claras de cohortes, que pasa a ser oscuro.
+- 🔗 Los enlaces dentro de un texto van subrayados.
+- ♿ Las columnas sin título tienen uno para lectores de pantalla, y las tablas anchas se pueden desplazar con el teclado.
+
+## El rango Desde/Hasta tiene su clase (26-dic-2026)
+- 🧩 Lo tipeado en Desde/Hasta, su validación y el motivo por el que se ignora pasan de `FiltroDePeriodo` a
+  `Consulta/RangoPersonalizado`, sin cambiar lo que hacen. `FiltroDePeriodo` baja de 141 a unas 100 líneas.
+
+## Nombres más claros y menos repetición en las vistas (26-dic-2026)
+- 🏷️ `_filtro_de_periodo.php` → `_formulario_de_periodo.php` (el formulario entero) y `_filtro_fechas.php` →
+  `_campos_de_periodo.php` (solo los campos). En ese formulario `$pagina` era el `?page=`, cuando en los listados es el número
+  de página: ahora es `$ruta`. En Clientes, `$q` y `$query` pasan a `$busqueda` (el `?q=` de la URL no cambia).
+- ♻️ El buscador por cliente de Cobros y Pagos es `_campo_cliente.php`; los estilos en línea repetidos son `.a-la-derecha` y
+  `.nota-al-pie`.
+
+## La lista de tablas con tasa del día está en un solo lugar (26-dic-2026)
+- ♻️ `boletas`, `pagos` y `notas_credito` estaban escritas en tres archivos: ahora son `ReexpresionDeTasas::SIN_FILAS`, y
+  `repasar()` suma las dos vueltas (lo hacía a mano `ActualizadorDeTasas`).
+- ♿ Los encabezados de las tablas dicen si son de columna o de fila (`scope`).
+
+
+## `BoletaRepositoryTest` partido por temas (25-dic-2026)
+- 🧩 La paginación pasa a `BoletaPaginacionTest` y el orden de la ficha a `FichaDeClienteOrdenTest`; lo que repetían
+  (pedir el cliente #1 y crear una boleta) está en `BoletaRepositoryTestCase`. Las mismas pruebas y comprobaciones.

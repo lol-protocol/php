@@ -36,6 +36,18 @@ final class Config
         }
     }
 
+    /** Donde quedan los marcalibros creados. */
+    public function bookmarksDirectory(): string
+    {
+        return $this->storageDirectory . '/marcalibros';
+    }
+
+    /** Donde se cuentan los intentos de crear. */
+    public function attemptsDirectory(): string
+    {
+        return $this->storageDirectory . '/intentos';
+    }
+
     /** @param array<string, string|false> $env */
     public static function fromEnvironment(string $appDirectory, array $env): self
     {

@@ -11,7 +11,6 @@ Uso, desde esta carpeta:
 Usa el Chromium de la variable CHROMIUM o, si no está, el primero que encuentre entre
 /opt/pw-browsers/chromium, google-chrome, chromium y chromium-browser.
 """
-import json
 import os
 import re
 import shutil
@@ -19,6 +18,7 @@ import sys
 from pathlib import Path
 
 import generar
+import zodiaco
 
 CANDIDATOS = ("/opt/pw-browsers/chromium", "google-chrome", "chromium", "chromium-browser")
 
@@ -38,7 +38,7 @@ def recorrer(pagina, datos):
     problemas = []
     terminos = datos["terminos"]
     for codigo in generar.IDIOMAS:
-        for carpeta in ("constelaciones", "constelaciones-sin-fondo"):
+        for carpeta in (generar.SALIDA_SVG.name, generar.SALIDA_SVG_SIN_FONDO.name):
             donde = f"{codigo}/{carpeta}"
             pagina.select_option("#idioma", codigo)
             pagina.select_option("#variante", carpeta)
@@ -82,8 +82,7 @@ def recorrer(pagina, datos):
 def main():
     from playwright.sync_api import sync_playwright
 
-    with generar.DATOS.open(encoding="utf-8") as f:
-        datos = json.load(f)
+    datos = zodiaco.cargar_datos()
     errores_js = []
     with sync_playwright() as p:
         navegador = p.chromium.launch(executable_path=buscar_chromium())

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace ChatLibros\Estilo;
 
+use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Mayusculas;
 
 /** El diálogo con rayas del español antiguo, a la forma de hoy: quien habla, el verbo y lo dicho entre comillas. */
@@ -24,10 +25,12 @@ final class RayasDeDialogo
         if (!preg_match($re, trim($texto), $m)) {
             return $texto;
         }
-        $habla = (string) preg_replace('/^[«\s]+|[»,\s]+$/u', '', $m['habla']);
-        $resto = trim($m['resto']);
-        // Con raya de cierre o con coma, lo que sigue es la misma persona hablando.
-        if ($resto !== '' && ($m['cierre'] !== '' || $m['sep'] === ',')) {
+        $habla = Lineas::sinPausaFinal($m['habla']);
+        // Las comillas se quitan solo si encierran todo lo dicho: en «Es un «no»» son de una palabra.
+        $habla = preg_replace('/^«([^«»]*)»?$/Du', '$1', $habla) ?? $habla;
+        $resto = preg_replace('/^[-—–]\s*/u', '', trim($m['resto']), 1, $abreOtra) ?? '';
+        // Con raya de cierre, con coma o con otra raya («dijo Ana. —Y tú»), lo que sigue es la misma persona hablando.
+        if ($resto !== '' && ($m['cierre'] !== '' || $m['sep'] === ',' || $abreOtra > 0)) {
             $habla .= self::union($habla, $m['sep']) . $resto;
             $resto = '';
         }

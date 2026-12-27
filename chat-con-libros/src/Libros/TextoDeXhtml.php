@@ -34,7 +34,7 @@ final class TextoDeXhtml
         $doc = new \DOMDocument();
         // Ya es UTF-8: si un <meta> dice otra cosa, libxml le haría caso y lo leería mal.
         $html = (string) preg_replace('/(<meta\b[^>]*\bcharset\s*=\s*["\']?)[\w.:-]+/i', '$1utf-8', self::aUtf8($html));
-        ZipDeEpub::sinAvisosDeXml(static fn (): bool => $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_COMPACT));
+        ZipDeLibro::sinAvisosDeXml(static fn (): bool => $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_COMPACT));
         return $doc;
     }
 
@@ -127,6 +127,6 @@ final class TextoDeXhtml
     /** Espacios (también el que no parte) y saltos de línea a un solo espacio, y sin guiones opcionales («caza&shy;dor»). En chino y japonés, un salto de línea no es nada. */
     public static function limpiar(string $texto): string
     {
-        return trim((string) preg_replace(['/\x{00AD}/u', Lineas::SALTO_ENTRE_ANCHOS, '/\s+/u'], ['', '', ' '], $texto));
+        return trim((string) preg_replace([Lineas::INVISIBLES, Lineas::SALTO_ENTRE_ANCHOS, '/\s+/u'], ['', '', ' '], $texto));
     }
 }

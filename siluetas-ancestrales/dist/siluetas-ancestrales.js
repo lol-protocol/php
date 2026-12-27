@@ -1250,6 +1250,8 @@ const ATUENDOS_AMPLIADOS = [
   // ===== Andes: culturas prehispánicas del norte =====
   A('moche-noble', 'Noble moche', 'andes', [100, 800], 'm', 'alta', 'unku chumpi sandalias-cuero brazaletes-altos collar-usej', { A: 'azul-andino crudo', B: 'azafran crudo', C: 'oro', D: 'oro' }, { peinados: 'largo-liso flequillo', tocados: 'tocado-plumas diadema', pieles: OSCURA, conf: 'baja' }),
   A('moche-mujer', 'Mujer moche', 'andes', [100, 800], 'f', 'media', 'aqsu chumpi lliclla sandalias-cuero collar-cuentas', { A: 'azul-andino crudo lana-parda', B: 'azafran', C: 'azafran', D: 'oro' }, { peinados: 'trenzas-dos largo-liso', tocados: 'diadema ninguno', pieles: OSCURA, conf: 'baja' }),
+  A('chimu-hombre', 'Hombre chimú (representación genérica)', 'andes', [900, 1470], 'm', 'media', 'unku chumpi sandalias-cuero brazaletes-altos', { A: 'crudo lana-parda indigo', B: 'rojo-ocre negro-humo', C: 'rojo-ocre', D: 'oro' }, { peinados: 'largo-liso flequillo', barbas: 'ninguna', tocados: 'turbante diadema', pieles: OSCURA, conf: 'baja', nota: 'Representación genérica con prendas del catálogo; no reconstruye tejidos, orejeras ni tocados chimú.' }),
+  A('chimu-mujer', 'Mujer chimú (representación genérica)', 'andes', [900, 1470], 'f', 'media', 'aqsu chumpi lliclla collar-cuentas descalzo', { A: 'crudo lana-parda indigo', B: 'negro-humo rojo-ocre', C: 'rojo-ocre', D: 'cobre' }, { peinados: 'trenzas-dos largo-liso', tocados: 'ninguno panuelo', pieles: OSCURA, conf: 'baja', nota: 'Representación genérica con prendas del catálogo; no reconstruye tejidos, orejeras ni tocados chimú.' }),
   // ===== Chile y la Patagonia: más pueblos y oficios =====
   A('tehuelche-hombre', 'Tehuelche (aonikenk)', 'patagonia-fueguina', [1500, 1930], 'm', 'media', 'quillango pantalon-piel botas-piel', { A: 'piel-guanaco cuero-claro', B: 'cuero-oscuro', C: 'rojo-ocre', D: 'rojo-ocre' }, { peinados: 'largo-liso', barbas: 'ninguna', tocados: 'diadema ninguno', pieles: OSCURA }),
   A('tehuelche-mujer', 'Tehuelche (mujer)', 'patagonia-fueguina', [1500, 1930], 'f', 'media', 'quillango botas-piel cuentas-largas', { A: 'piel-guanaco cuero-claro', B: 'cuero-oscuro', C: 'rojo-ocre', D: 'rojo-ocre' }, { peinados: 'trenzas-dos largo-liso', tocados: 'diadema ninguno', pieles: OSCURA }),
@@ -1270,6 +1272,8 @@ const ATUENDOS_AMPLIADOS = [
   A('hawaiana-mujer', 'Hawaiana con pa\'u y lei', 'polinesia', [1200, 1900], 'f', 'media', 'camisa-hawaiana-antigua pau guirnalda descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'largo-ondulado largo-liso', tocados: 'corona-flores ninguno', pieles: OSCURA }),
   A('samoano-hombre', 'Samoano con lavalava', 'polinesia', [1000, 1950], 'm', 'media', 'lava-lava taovala guirnalda descalzo', { A: 'crudo barro rojo-ocre azul-celeste', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'corto mono-alto', barbas: 'ninguna', tocados: 'ninguno', pieles: OSCURA }),
   A('samoana-mujer', 'Samoana con puletasi', 'polinesia', [1000, 1950], 'f', 'media', 'blusa-campesina lava-lava guirnalda descalzo', { A: 'blanco-lino rojo-cartamo azul-celeste azafran', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'largo-ondulado recogido', tocados: 'corona-flores ninguno', pieles: OSCURA }),
+  A('tongano-hombre', 'Tongano con tupenu y ta‘ovala', 'polinesia', [1850, 1960], 'm', 'media', 'camisa-blanca sulu taovala descalzo', { A: 'negro-humo azul-marino crudo', B: 'barro umbra', C: 'crudo', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'ninguno', pieles: OSCURA, conf: 'baja', nota: 'Representación genérica con prendas del catálogo; el kiekie y el ta‘ovala reales varían con la ocasión.' }),
+  A('tongana-mujer', 'Tongana con vestido, tupenu y ta‘ovala', 'polinesia', [1850, 1960], 'f', 'media', 'vestido-sencillo-corto sarong taovala descalzo', { A: 'negro-humo azul-marino blanco-lino', B: 'barro umbra', C: 'crudo', D: 'blanco-lino' }, { peinados: 'recogido mono-alto', tocados: 'ninguno corona-flores', pieles: OSCURA, conf: 'baja', nota: 'Representación genérica con prendas del catálogo; el kiekie y el ta‘ovala reales varían con la ocasión.' }),
   A('fiyiano-hombre', 'Fiyiano con sulu', 'polinesia', [1000, 1950], 'm', 'media', 'sulu camisa-rotos guirnalda descalzo', { A: 'blanco-lino lana-parda azul-prusia', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'rizos corto', barbas: 'ninguna bigote', tocados: 'ninguno', pieles: 'castana ebano-claro ebano', conf: 'baja' }),
   A('fiyiana-mujer', 'Fiyiana con sulu', 'polinesia', [1000, 1950], 'f', 'media', 'blusa-campesina sulu guirnalda descalzo', { A: 'blanco-lino rojo-cartamo azul-celeste', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'rizos trenzas-pegadas', tocados: 'corona-flores ninguno', pieles: 'castana ebano-claro ebano', conf: 'baja' }),
 ];
@@ -2255,6 +2259,7 @@ const { PRENDAS_POR_ID } = __m['datos/catalogo/prendas/index'];
 
 /** Perfiles reutilizables: nombre → [tinte, peso]. */
 const PERFILES = {
+  FIBRA_TRENZADA: [['barro', 35], ['beige', 25], ['lana-parda', 20], ['crudo', 12], ['umbra', 8]],
   BLANCOS: [['blanco-lino', 30], ['crudo', 22], ['marfil', 14], ['algodon-crudo', 12], ['blanco-optico', 10], ['crema', 8], ['lana-clara', 4]],
   BLANCOS_RUSTICOS: [['crudo', 35], ['algodon-crudo', 20], ['lana-clara', 15], ['blanco-lino', 15], ['beige', 8], ['marfil', 7]],
   LINOS_ANTIGUOS: [['blanco-lino', 55], ['crudo', 25], ['marfil', 12], ['lana-clara', 8]],
@@ -2329,6 +2334,8 @@ const PERFILES = {
 
 // Asignación: [rol, perfil, ids de prenda separados por espacios]. La primera coincidencia de (prenda, rol) manda.
 const GRUPOS = [
+  // Esteras de fibra vegetal
+  ['principal', 'FIBRA_TRENZADA', 'taovala'],
   // Blancos y lienzos
   ['principal', 'BLANCOS', 'camisa-blanca sobrepelliz toga toga-praetexta delantal-blanco blusa-regional stola'],
   ['principal', 'LINOS_ANTIGUOS', 'kalasiris kalasiris-plisada shenti shenti-plisado peplos quiton-jonico quiton-corto tunica-bizantina dalmatica tunica-etrusca tunica-ibera tunica-fenicia'],
@@ -2625,6 +2632,50 @@ Object.assign(__e, { catalogoColores, distribucionColor, muestrearColor, muestre
 return __e;
 })();
 
+__m['src/nucleo/texto'] = (() => {
+const __e = {};
+// Texto: escape para XML, años legibles y sugerencias para lo mal escrito.
+
+// Caracteres que un XML no admite ni escritos como entidad (controles y medios pares suplentes): con uno, el SVG no abre.
+const NO_VALIDOS_EN_XML = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]|\p{Cs}/gu;
+
+function escapar(texto) {
+  return String(texto).replace(NO_VALIDOS_EN_XML, '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
+
+/** Un año como se lee: -300 es «300 a. C.». */
+const textoDeAnio = (anio) => { const n = Math.round(anio); return n < 0 ? `${-n} a. C.` : `${n}`; };
+
+/** Un rango de años como se lee: «300 a. C. a 200». */
+const textoDeEpoca = ([desde, hasta]) => `${textoDeAnio(desde)} a ${textoDeAnio(hasta)}`;
+
+/** Une una lista como en una frase: «a, b y c». */
+const enumerar = (lista) => (lista.length > 1 ? `${lista.slice(0, -1).join(', ')} y ${lista[lista.length - 1]}` : lista.join(''));
+
+/** Distancia de edición entre dos textos cortos. */
+function distancia(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+
+/** « (¿quisiste decir «x»?)» con el valor de `lista` que más se parece a `texto`, o '' si ninguno se parece. */
+function sugerencia(texto, lista) {
+  const [cerca] = lista.map((valor) => ({ valor, d: distancia(String(texto), valor) })).sort((p, q) => p.d - q.d);
+  return cerca && cerca.d <= 2 ? ` (¿quisiste decir «${cerca.valor}»?)` : '';
+}
+
+/** Un valor tal como se cita en un mensaje de error. `JSON.stringify` solo convertiría NaN e Infinity en «null». */
+const mostrar = (v) => {
+  if (typeof v === 'function') return 'una función';
+  return typeof v === 'number' || v === undefined ? String(v) : JSON.stringify(v);
+};
+
+Object.assign(__e, { enumerar, escapar, mostrar, sugerencia, textoDeAnio, textoDeEpoca });
+return __e;
+})();
+
 __m['src/figura/cuerpo/medidas-base'] = (() => {
 const __e = {};
 // Constantes y tablas del cuerpo: el lienzo, la altura por edad, las proporciones y los rangos que se aceptan.
@@ -2712,6 +2763,8 @@ function articulaciones(azar, k, v, { hombros, codos }) {
     dedos: redondear(1 + (azar.entre(0.8, 1.25) - 1) * k, 2),
   };
 }
+/** Un valor entre `a` y `b`, escalado por la intensidad `k` y con `d` decimales. */
+const variador = (azar, k) => (a, b, d = 1) => redondear(azar.entre(a, b) * k, d);
 /** Un ángulo de brazo caído para cada lado. */
 const angulosDe = (azar, a, b) => ({ 1: redondear(azar.entre(a, b)), '-1': redondear(azar.entre(a, b)) });
 
@@ -2724,7 +2777,7 @@ const angulosDe = (azar, a, b) => ({ 1: redondear(azar.entre(a, b)), '-1': redon
  */
 function poseAleatoria(azar, intensidad = 1, perfil) {
   const k = limitar(intensidad, 0, 1.5);
-  const v = (a, b, d = 1) => redondear(azar.entre(a, b) * k, d);
+  const v = variador(azar, k);
   if (perfil === 'infantil' || perfil === 'mayor') return poseSegunEdad(azar, k, perfil);
   return {
     modo: 'casual',
@@ -2745,7 +2798,7 @@ function poseAleatoria(azar, intensidad = 1, perfil) {
  * a veces una mano sobre el pecho.
  */
 function poseSegunEdad(azar, k, perfil) {
-  const v = (a, b, d = 1) => redondear(azar.entre(a, b) * k, d);
+  const v = variador(azar, k);
   const nino = perfil === 'infantil';
   return {
     modo: 'casual',
@@ -2816,15 +2869,14 @@ Object.assign(__e, { anchosDelCuerpo });
 return __e;
 })();
 
-__m['src/figura/cuerpo/gestos-brazo'] = (() => {
+__m['src/figura/cuerpo/brazo-base'] = (() => {
 const __e = {};
-// Gestos del brazo: cada función arma la línea central, los anchos y el gesto de la mano de un brazo. Las coordenadas son
-// relativas al eje (x positiva hacia afuera); `lado()` de miembros.js las espeja según el lado.
+// Lo que comparten los gestos del brazo: el hombro, los anchos, dónde cae un codo y cómo se arma la línea central.
 
-const { girarVector, lerp, radianes: rad, unitario } = __m['src/nucleo/numeros'];
+const { lerp, unitario } = __m['src/nucleo/numeros'];
 
-/** Crea los gestos de brazo para un cuerpo. El `lado` (1 o -1) que piden algunos es el del brazo que hace el gesto. */
-function crearGestos({ w, y, H, pose }) {
+/** Las piezas comunes de los gestos para un cuerpo (medidas `w` e `y`, altura `H`). */
+function baseDeBrazo({ w, y, H }) {
   const brazoY0 = y.hombro + H * 0.02;
   const S0 = [w.hombro - w.brazoSup * 0.95, brazoY0];
   const anchosBrazo = [w.brazoSup * 1.08, w.brazoSup, w.codo, ((w.codo + w.muneca) / 2) * 1.04, w.muneca];
@@ -2843,28 +2895,62 @@ function crearGestos({ w, y, H, pose }) {
     return armar(tipo, codo, mun, { manoDir: unitario([mun[0] - m2[0], (mun[1] - m2[1]) * caida]), manoFlex: flex }, bulto);
   };
 
-  // Brazo caído: el codo puede doblarse hacia afuera (`bend`, grados) y la muñeca flexionarse (`flex`).
-  const brazoCaido = (grados, bend = 0, flex = 0) => {
-    const a1 = rad(grados), a2 = rad(grados + bend);
-    const codo = [S0[0] + (y.codo - brazoY0) * Math.tan(a1), y.codo];
-    const mun = [codo[0] + (y.muneca - y.codo) * Math.tan(a2), y.muneca];
-    const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
-    const dd = bend > 3 ? H * 0.003 : 0; // el antebrazo abulta un poco al doblar
-    const linea = [S0, [m1[0], m1[1]], codo, [m2[0] + dd, m2[1]], mun];
-    return { tipo: 'caido', linea, anchos: anchosBrazo, u: uBrazo, mano: { ang: grados + bend + flex } };
+  return { brazoY0, S0, anchosBrazo, uBrazo, mitad, codoEn, armar, conMano };
+}
+
+Object.assign(__e, { baseDeBrazo });
+return __e;
+})();
+
+__m['src/figura/cuerpo/gestos-cabeza'] = (() => {
+const __e = {};
+// Gestos que llevan la mano a la cabeza: la mano en el mentón y la de visera.
+
+const { girarVector, radianes: rad, unitario } = __m['src/nucleo/numeros'];
+
+function gestosDeCabeza({ y, pose }, { brazoY0, S0, codoEn, armar }) {
+  // El punto se da en unidades de la cabeza (x en semianchos, `yy` en alturas desde la
+  // coronilla), y gira con ella.
+  const alto = y.menton - y.cabeza;
+  const enCabeza = (x, yy, lado) => {
+    const [dx, dy] = girarVector([x * alto * 0.38, y.cabeza + yy * alto - y.hombro], rad(pose.cabeza ?? 0) * lado);
+    return [dx, y.hombro + dy];
   };
-  // Mano en la cintura: codo hacia afuera y muñeca sobre la cadera.
-  const brazoCintura = (lado) => {
-    const codo = codoEn(0.064 * pose.cinturaCodo, 0.5);
-    const mun = [w.cadera * 0.98 + H * 0.004, y.cintura + (y.cadera - y.cintura) * 0.72];
-    return conMano('cintura', codo, mun, { flex: pose.munecas[lado] ?? 0, bulto: H * 0.006 });
+  /** Codo de la visera, hacia afuera: a `L1` del hombro y a `L2` de la muñeca. */
+  const codoHaciaAfuera = (mun, L1, L2) => {
+    const v = [mun[0] - S0[0], mun[1] - S0[1]], d = Math.hypot(v[0], v[1]) || 1;
+    const k = Math.max(1, (d / (L1 + L2)) * 1.02); // si no alcanza (la cabeza grande de la infancia), el brazo se estira
+    const a = (d * d + (L1 * k) ** 2 - (L2 * k) ** 2) / (2 * d), h = Math.sqrt(Math.max(0, (L1 * k) ** 2 - a * a));
+    const u = [v[0] / d, v[1] / d], n = u[1] <= 0 ? 1 : -1; // de las dos soluciones, la de más afuera
+    return [S0[0] + u[0] * a - u[1] * h * n, S0[1] + u[1] * a + u[0] * h * n];
   };
-  // Mano sobre el pecho (como al jurar o saludar con respeto): el codo sale un poco y la muñeca llega al centro del pecho.
-  const brazoPecho = (lado) => {
-    const codo = codoEn(0.045, 0.45);
-    const mun = [w.pecho * 0.3, y.pecho + H * 0.022];
-    return conMano('pecho', codo, mun, { flex: pose.munecas[lado] ?? 0, bulto: H * 0.004 });
+  /** La mano va de la muñeca `mun` hacia `punta`. */
+  const brazoACabeza = (tipo, mun, codo, punta) => armar(tipo, codo, mun, { manoDir: unitario([punta[0] - mun[0], punta[1] - mun[1]]), manoFlex: 0 });
+  const LSup = y.codo - brazoY0, LInf = y.muneca - y.codo;
+  // Mano en el mentón: el codo pegado al costado y el puño bajo la barbilla.
+  const brazoMenton = (lado) => {
+    const mun = enCabeza(0.42, 1.2, lado), punta = enCabeza(0.12, 0.96, lado);
+    return brazoACabeza('menton', mun, codoEn(0.014, 0.42), punta);
   };
+  // Mano de visera sobre la frente, como quien mira a lo lejos.
+  const brazoVisera = (lado) => {
+    const mun = enCabeza(1.14, 0.36, lado), punta = enCabeza(0.1, 0.25, lado);
+    return brazoACabeza('visera', mun, codoHaciaAfuera(mun, LSup * 0.95, LInf * 1.1), punta);
+  };
+  return { brazoMenton, brazoVisera };
+}
+
+Object.assign(__e, { gestosDeCabeza });
+return __e;
+})();
+
+__m['src/figura/cuerpo/gestos-juntos'] = (() => {
+const __e = {};
+// Gestos en que las dos manos se buscan: juntas, en plegaria, cruzadas, sujetando la muñeca, sobre el pecho o pensativo.
+
+const { lerp } = __m['src/nucleo/numeros'];
+
+function gestosJuntos({ w, y, H }, { S0, codoEn, conMano }) {
   // Manos juntas al frente (a la cintura o, en plegaria, al pecho), brazos cruzados sobre el pecho y manos en jarras: afectan a los dos brazos.
   const brazoJuntas = (alto = false) => {
     // `alto`: las manos juntas a la altura del pecho (plegaria); si no, a la de la cintura.
@@ -2896,33 +2982,52 @@ function crearGestos({ w, y, H, pose }) {
     return conMano('cruzado', codo, mun);
   };
 
-  // Gestos que llevan la mano a la cabeza: el punto se da en unidades de la cabeza (x en semianchos, `yy` en alturas desde la
-  // coronilla), y gira con ella.
-  const alto = y.menton - y.cabeza;
-  const enCabeza = (x, yy, lado) => {
-    const [dx, dy] = girarVector([x * alto * 0.38, y.cabeza + yy * alto - y.hombro], rad(pose.cabeza ?? 0) * lado);
-    return [dx, y.hombro + dy];
+  return { brazoJuntas, brazoCruzado, brazoMuneca, brazoPechoCruzado, brazoSosten };
+}
+
+Object.assign(__e, { gestosJuntos });
+return __e;
+})();
+
+__m['src/figura/cuerpo/gestos-brazo'] = (() => {
+const __e = {};
+// Gestos del brazo: cada función arma la línea central, los anchos y el gesto de la mano de un brazo. Las coordenadas son
+// relativas al eje (x positiva hacia afuera); `lado()` de miembros.js las espeja según el lado. Los que usan las dos manos
+// están en gestos-juntos.js y los que llegan a la cabeza, en gestos-cabeza.js.
+
+const { radianes: rad } = __m['src/nucleo/numeros'];
+const { baseDeBrazo } = __m['src/figura/cuerpo/brazo-base'];
+const { gestosDeCabeza } = __m['src/figura/cuerpo/gestos-cabeza'];
+const { gestosJuntos } = __m['src/figura/cuerpo/gestos-juntos'];
+
+/** Crea los gestos de brazo para un cuerpo. El `lado` (1 o -1) que piden algunos es el del brazo que hace el gesto. */
+function crearGestos(medidasDeBrazo) {
+  const { w, y, H, pose } = medidasDeBrazo;
+  const base = baseDeBrazo(medidasDeBrazo);
+  const { brazoY0, S0, anchosBrazo, uBrazo, mitad, codoEn, armar, conMano } = base;
+  const LInf = y.muneca - y.codo;
+
+  // Brazo caído: el codo puede doblarse hacia afuera (`bend`, grados) y la muñeca flexionarse (`flex`).
+  const brazoCaido = (grados, bend = 0, flex = 0) => {
+    const a1 = rad(grados), a2 = rad(grados + bend);
+    const codo = [S0[0] + (y.codo - brazoY0) * Math.tan(a1), y.codo];
+    const mun = [codo[0] + (y.muneca - y.codo) * Math.tan(a2), y.muneca];
+    const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
+    const dd = bend > 3 ? H * 0.003 : 0; // el antebrazo abulta un poco al doblar
+    const linea = [S0, [m1[0], m1[1]], codo, [m2[0] + dd, m2[1]], mun];
+    return { tipo: 'caido', linea, anchos: anchosBrazo, u: uBrazo, mano: { ang: grados + bend + flex } };
   };
-  /** Codo de la visera, hacia afuera: a `L1` del hombro y a `L2` de la muñeca. */
-  const codoHaciaAfuera = (mun, L1, L2) => {
-    const v = [mun[0] - S0[0], mun[1] - S0[1]], d = Math.hypot(v[0], v[1]) || 1;
-    const k = Math.max(1, (d / (L1 + L2)) * 1.02); // si no alcanza (la cabeza grande de la infancia), el brazo se estira
-    const a = (d * d + (L1 * k) ** 2 - (L2 * k) ** 2) / (2 * d), h = Math.sqrt(Math.max(0, (L1 * k) ** 2 - a * a));
-    const u = [v[0] / d, v[1] / d], n = u[1] <= 0 ? 1 : -1; // de las dos soluciones, la de más afuera
-    return [S0[0] + u[0] * a - u[1] * h * n, S0[1] + u[1] * a + u[0] * h * n];
+  // Mano en la cintura: codo hacia afuera y muñeca sobre la cadera.
+  const brazoCintura = (lado) => {
+    const codo = codoEn(0.064 * pose.cinturaCodo, 0.5);
+    const mun = [w.cadera * 0.98 + H * 0.004, y.cintura + (y.cadera - y.cintura) * 0.72];
+    return conMano('cintura', codo, mun, { flex: pose.munecas[lado] ?? 0, bulto: H * 0.006 });
   };
-  /** La mano va de la muñeca `mun` hacia `punta`. */
-  const brazoACabeza = (tipo, mun, codo, punta) => armar(tipo, codo, mun, { manoDir: unitario([punta[0] - mun[0], punta[1] - mun[1]]), manoFlex: 0 });
-  const LSup = y.codo - brazoY0, LInf = y.muneca - y.codo;
-  // Mano en el mentón: el codo pegado al costado y el puño bajo la barbilla.
-  const brazoMenton = (lado) => {
-    const mun = enCabeza(0.42, 1.2, lado), punta = enCabeza(0.12, 0.96, lado);
-    return brazoACabeza('menton', mun, codoEn(0.014, 0.42), punta);
-  };
-  // Mano de visera sobre la frente, como quien mira a lo lejos.
-  const brazoVisera = (lado) => {
-    const mun = enCabeza(1.14, 0.36, lado), punta = enCabeza(0.1, 0.25, lado);
-    return brazoACabeza('visera', mun, codoHaciaAfuera(mun, LSup * 0.95, LInf * 1.1), punta);
+  // Mano sobre el pecho (como al jurar o saludar con respeto): el codo sale un poco y la muñeca llega al centro del pecho.
+  const brazoPecho = (lado) => {
+    const codo = codoEn(0.045, 0.45);
+    const mun = [w.pecho * 0.3, y.pecho + H * 0.022];
+    return conMano('pecho', codo, mun, { flex: pose.munecas[lado] ?? 0, bulto: H * 0.004 });
   };
   // Brazo extendido a un lado con la palma abierta: ofrecer, mostrar o dar la bienvenida.
   const brazoExtendido = () => {
@@ -2949,7 +3054,7 @@ function crearGestos({ w, y, H, pose }) {
     const mun = [codo[0] + Lf * Math.sin(rad(pose.saludo.antebrazo)), codo[1] - Lf * Math.cos(rad(pose.saludo.antebrazo))];
     return armar('saludo', codo, mun, { manoRot: pose.saludo.mano, dedos: pose.dedos });
   };
-  return { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoMuneca, brazoPechoCruzado, brazoSosten, brazoMenton, brazoVisera, brazoExtendido, brazoBolsillo, brazoEspalda, brazoSaludo };
+  return { brazoCaido, brazoCintura, brazoPecho, ...gestosJuntos(medidasDeBrazo, base), ...gestosDeCabeza(medidasDeBrazo, base), brazoExtendido, brazoBolsillo, brazoEspalda, brazoSaludo };
 }
 
 Object.assign(__e, { crearGestos });
@@ -3358,6 +3463,7 @@ const __e = {};
 // Cuerpo de frente: proporciones según edad, sexo y corpulencia, y las piezas de piel.
 // Todo se mide en píxeles del lienzo (600 × 1000), con el eje en x = 300 y los pies en y = 980.
 
+const { mostrar } = __m['src/nucleo/texto'];
 const { interpolar, lerp, limitar } = __m['src/nucleo/numeros'];
 const { ALTURA, ALTURA_MAX, ALTURA_MIN, CABEZAS, CORPULENCIAS, EDAD_MAX, EDAD_MIN, LIENZO, NIVELES, POSTURAS } = __m['src/figura/cuerpo/medidas-base'];
 const { normalizarPose } = __m['src/figura/cuerpo/pose'];
@@ -3375,7 +3481,7 @@ const { armarPiernas } = __m['src/figura/cuerpo/piernas'];
  * opc: { sexo: 'f'|'m', edad (años), corpulencia (nombre o número), altura (cm, opcional), postura, vista ('espalda': los brazos como se ven por detrás) }
  */
 function medidas(opc = {}) {
-  if (opc.sexo !== undefined && opc.sexo !== 'f' && opc.sexo !== 'm') throw new Error(`Sexo no válido: ${JSON.stringify(opc.sexo)}. Valores posibles: 'f' o 'm'.`);
+  if (opc.sexo !== undefined && opc.sexo !== 'f' && opc.sexo !== 'm') throw new Error(`Sexo no válido: ${mostrar(opc.sexo)}. Valores posibles: 'f' o 'm'.`);
   const sexo = opc.sexo === 'f' ? 'f' : 'm';
   const edad = limitar(Number(opc.edad ?? 30), EDAD_MIN, EDAD_MAX);
   const corp = typeof opc.corpulencia === 'number' ? opc.corpulencia : (CORPULENCIAS[opc.corpulencia] ?? 1);
@@ -3708,57 +3814,14 @@ Object.assign(__e, { PEINADOS, PEINADOS_ID });
 return __e;
 })();
 
-__m['src/figura/cabeza/tocados'] = (() => {
+__m['src/figura/cabeza/tocados-adornos'] = (() => {
 const __e = {};
-// Tocados.
+// Coronas, diademas, bandas y plumas.
 const { oscurecer } = __m['src/nucleo/color'];
 const { suavizar } = __m['src/nucleo/trazos'];
-const { S, casquete, raya, soloFrente } = __m['src/figura/cabeza/formas'];
+const { S, raya, soloFrente } = __m['src/figura/cabeza/formas'];
 
-const ala = (G, rx, y, ry = 0.08) => G.C(0, y, rx, ry);
-
-const TOCADOS = {
-  ninguno: () => ({ atras: [], frente: [] }),
-  'sombrero-ala-ancha': soloFrente((G, k) => [
-    S(ala(G, 1.9, 0.14, 0.13), k.principal), S(G.E([[0, -0.46], [0.7, -0.44], [0.95, 0.04], [0.97, 0.14], [0, 0.17]]), k.principal),
-    S(G.E([[0, 0.05], [0.96, 0.03], [0.98, 0.14], [0, 0.16]]), k.secundario) ]),
-  'sombrero-copa': soloFrente((G, k) => [
-    S(ala(G, 1.35, 0.1, 0.07), k.principal), S(G.E([[0, -0.85], [0.78, -0.85], [0.84, 0.1], [0, 0.12]]), k.principal),
-    S(G.E([[0, -0.06], [0.84, -0.04], [0.86, 0.08], [0, 0.1]]), k.secundario) ]),
-  bombin: soloFrente((G, k) => [
-    S(ala(G, 1.25, 0.1, 0.08), k.principal), S(G.E([[0, -0.46], [0.7, -0.4], [0.9, -0.1], [0.92, 0.09], [0, 0.11]]), k.principal),
-    S(G.E([[0, 0.0], [0.91, 0.0], [0.92, 0.09], [0, 0.11]]), k.secundario) ]),
-  boina: soloFrente((G, k) => [
-    S(G.E([[0, -0.3], [0.8, -0.28], [1.3, -0.05], [1.2, 0.17], [0.7, 0.17], [0, 0.15]]), k.principal),
-    S(G.C(0, -0.3, 0.08, 0.03), k.secundario)]),
-  'gorra-plana': soloFrente((G, k) => [
-    S(G.E([[0, -0.2], [0.8, -0.2], [1.25, 0.0], [1.2, 0.18], [0, 0.14]]), k.principal),
-    S(G.E([[0, 0.1], [0.9, 0.12], [0.95, 0.2], [0, 0.18]]), k.secundario)]),
-  turbante: (G, k) => {
-    const caps = [];
-    for (let i = 0; i < 5; i++) caps.push(S(suavizar([G.P(-1.15 + i * 0.02, 0.28 - i * 0.12), G.P(-0.5, 0.08 - i * 0.13), G.P(0.5, 0.08 - i * 0.13), G.P(1.15 - i * 0.02, 0.28 - i * 0.12), G.P(0.5, 0.22 - i * 0.12), G.P(-0.5, 0.22 - i * 0.12)]), i % 2 ? k.secundario : k.principal, { stroke: oscurecer(k.principal, 0.3), sw: 1 }));
-    return { atras: [], frente: [S(G.E([[0, -0.6], [0.9, -0.5], [1.3, -0.1], [1.25, 0.3], [0, 0.3]]), k.principal), ...caps.reverse()] };
-  },
-  fez: soloFrente((G, k) => [S(G.E([[0, -0.5], [0.62, -0.48], [0.78, 0.15], [0, 0.17]]), k.principal), raya(G, [[0, -0.5], [0.3, -0.35], [0.5, 0.0]], { stroke: k.detalle, sw: 3, cap: 'round' })]),
-  kufi: soloFrente((G, k) => [S(G.E([[0, -0.15], [0.7, -0.1], [1.0, 0.1], [0.96, 0.2], [0, 0.17]]), k.principal)]),
-  'gorro-lana': soloFrente((G, k) => [
-    S(G.E([[0, -0.45], [0.5, -0.4], [1.0, -0.05], [1.1, 0.22], [0, 0.22]]), k.principal),
-    ...[1, -1].map((s) => S(suavizar([G.P(s * 1.0, 0.25), G.P(s * 1.1, 0.55), G.P(s * 1.0, 0.95), G.P(s * 0.88, 0.58)]), k.principal)),
-    S(G.E([[0, 0.1], [1.06, 0.1], [1.1, 0.24], [0, 0.26]]), k.secundario),
-    S(G.C(0, -0.48, 0.08, 0.06), k.detalle)]),
-  'gorro-frigio': soloFrente((G, k) => [S(suavizar([G.P(-1.05, 0.25), G.P(-0.9, -0.15), G.P(-0.2, -0.45), G.P(0.5, -0.6), G.P(0.7, -0.45), G.P(0.35, -0.3), G.P(0.95, -0.1), G.P(1.05, 0.25), G.P(0, 0.2)]), k.principal)]),
-  capucha: (G, k) => ({
-    atras: [S(G.E([[0, -0.4], [0.9, -0.3], [1.5, 0.3], [1.55, 1.1], [1.7, 1.6], [0, 1.7]]), k.principal)],
-    frente: [S(suavizar([G.P(-1.55, 1.3), G.P(-1.4, 0.2), G.P(-0.9, -0.3), G.P(0, -0.42), G.P(0.9, -0.3), G.P(1.4, 0.2), G.P(1.55, 1.3), G.P(1.2, 0.6), G.P(1.1, 0.2), G.P(0.6, 0.0), G.P(0, -0.02), G.P(-0.6, 0.0), G.P(-1.1, 0.2), G.P(-1.2, 0.6)]), k.principal)],
-  }),
-  velo: (G, k) => ({
-    atras: [S(G.E([[0, -0.2], [0.9, -0.1], [1.4, 0.4], [1.6, 1.6], [1.8, 2.6], [0, 2.7]]), k.principal, { op: 0.96 })],
-    frente: [S(suavizar([G.P(-1.2, 0.5), G.P(-1.05, 0.0), G.P(-0.5, -0.17), G.P(0, -0.2), G.P(0.5, -0.17), G.P(1.05, 0.0), G.P(1.2, 0.5), G.P(1.0, 0.25), G.P(0.6, 0.12), G.P(0, 0.1), G.P(-0.6, 0.12), G.P(-1.0, 0.25)]), k.principal),
-      raya(G, [[-1.4, 2.5], [-1.1, 1.0], [-1.05, 0.6]], { stroke: k.secundario, sw: 2, op: 0.6 })],
-  }),
-  panuelo: soloFrente((G, k) => [
-    S(G.E([[0, -0.15], [0.9, -0.08], [1.15, 0.3], [1.1, 0.6], [0.95, 0.5], [0.8, 0.25], [0.45, 0.14], [0, 0.12]]), k.principal),
-    raya(G, [[-1.0, 0.18], [-0.4, 0.04], [0.4, 0.04], [1.0, 0.18]], { stroke: k.secundario, sw: 3, op: 0.6 })]),
+const ADORNOS = {
   corona: (G, k) => {
     const pts = [];
     for (let i = 0; i < 5; i++) { const x = -0.8 + i * 0.4; pts.push(G.P(x, -0.3), G.P(x + 0.2, -0.05)); }
@@ -3766,6 +3829,20 @@ const TOCADOS = {
       S(G.C(0, -0.02, 0.07, 0.05), k.detalle)] };
   },
   diadema: soloFrente((G, k) => [raya(G, [[-1.0, 0.24], [-0.5, 0.1], [0, 0.07], [0.5, 0.1], [1.0, 0.24]], { stroke: k.principal, sw: G.headH * 0.06, cap: 'round' }), S(G.C(0, 0.07, 0.07, 0.04), k.detalle)]),
+  'corona-flores': (G, k) => {
+    const f = [];
+    for (let i = 0; i < 9; i++) {
+      const a = Math.PI * (0.05 + (i / 8) * 0.9), x = -Math.cos(a) * 1.0, y = 0.2 - Math.sin(a) * 0.3;
+      f.push(S(G.C(x, y, 0.13, 0.1), i % 2 ? k.secundario : k.detalle, { stroke: oscurecer(k.principal, 0.2), sw: 0.8 }));
+    }
+    return { atras: [], frente: [raya(G, [[-1.02, 0.28], [-0.6, -0.02], [0, -0.12], [0.6, -0.02], [1.02, 0.28]], { stroke: k.principal, sw: 4, cap: 'round' }), ...f] };
+  },
+  kokoshnik: soloFrente((G, k) => [
+    S(suavizar([G.P(-1.0, 0.25), G.P(-0.8, -0.1), G.P(-0.35, -0.38), G.P(0, -0.42), G.P(0.35, -0.38), G.P(0.8, -0.1), G.P(1.0, 0.25), G.P(0.5, 0.2), G.P(0, 0.18), G.P(-0.5, 0.2)]), k.principal, { stroke: k.detalle, sw: 2 }),
+    ...[-0.5, 0, 0.5].map((x) => S(G.C(x, x ? -0.12 : -0.2, 0.07, 0.05), k.detalle))]),
+  trarilonko: soloFrente((G, k) => [
+    raya(G, [[-1.02, 0.28], [-0.5, 0.08], [0, 0.05], [0.5, 0.08], [1.02, 0.28]], { stroke: k.principal, sw: G.headH * 0.08, cap: 'round' }),
+    ...[-0.8, -0.4, 0, 0.4, 0.8].map((x) => S(G.C(x, 0.15 + Math.abs(x) * 0.12, 0.07, 0.07), k.secundario, { stroke: oscurecer(k.secundario, 0.3), sw: 0.8 }))]),
   'tocado-plumas': (G, k) => {
     const f = [];
     for (let i = 0; i < 13; i++) {
@@ -3777,74 +3854,6 @@ const TOCADOS = {
     }
     return { atras: f, frente: [S(suavizar([G.P(-1.05, 0.2), G.P(-0.5, 0.05), G.P(0.5, 0.05), G.P(1.05, 0.2), G.P(0.5, 0.14), G.P(-0.5, 0.14)]), k.detalle)] };
   },
-  'casco-romano': (G, k) => ({
-    atras: [S(suavizar([G.P(-0.05, -0.5), G.P(0, -0.7), G.P(0.05, -0.5)]), k.secundario), S(G.E([[0, -0.62], [0.12, -0.6], [0.14, -0.3], [0, -0.28]]), k.secundario)],
-    frente: [S(G.E([[0, -0.22], [0.6, -0.2], [1.0, 0.0], [1.12, 0.4], [1.05, 0.7], [0.95, 0.55], [0.85, 0.2], [0, 0.18]]), k.principal),
-      S(G.E([[0, 0.1], [0.95, 0.1], [0.97, 0.18], [0, 0.2]]), k.detalle)],
-  }),
-  'casco-nasal': soloFrente((G, k) => [
-    S(G.E([[0, -0.3], [0.6, -0.26], [1.0, 0.0], [1.06, 0.3], [0.98, 0.4], [0.82, 0.22], [0, 0.2]]), k.principal),
-    S(G.E([[0, 0.12], [0.06, 0.12], [0.1, 0.6], [0, 0.66]]), k.principal)]),
-  'sombrero-conico': soloFrente((G, k) => [
-    S(suavizar([G.P(-1.9, 0.25), G.P(-0.5, -0.1), G.P(0, -0.85), G.P(0.5, -0.1), G.P(1.9, 0.25), G.P(0, 0.1)]), k.principal, { stroke: oscurecer(k.principal, 0.3), sw: 1 }),
-    raya(G, [[-0.7, 0.03], [0, 0.12], [0.7, 0.03]], { stroke: k.secundario, sw: 2 })]),
-  tricornio: soloFrente((G, k) => [
-    S(suavizar([G.P(-1.8, 0.05), G.P(-0.9, -0.35), G.P(0, -0.1), G.P(0.9, -0.35), G.P(1.8, 0.05), G.P(1.0, 0.15), G.P(0, 0.16), G.P(-1.0, 0.15)].map((p, i) => (i === 0 || i === 4 || i === 2 ? [p[0], p[1], true] : p))), k.principal),
-    raya(G, [[-1.7, 0.06], [-0.9, -0.34], [0, -0.09], [0.9, -0.34], [1.7, 0.06]], { stroke: k.detalle, sw: 2 })]),
-  bicornio: soloFrente((G, k) => [
-    S(suavizar([[...G.P(-2.0, 0.0), true], G.P(-1.0, -0.6), G.P(0, -0.7), G.P(1.0, -0.6), [...G.P(2.0, 0.0), true], G.P(1.0, 0.1), G.P(0, 0.14), G.P(-1.0, 0.1)]), k.principal),
-    raya(G, [[-1.85, 0.0], [-1.0, -0.55], [0, -0.64], [1.0, -0.55], [1.85, 0.0]], { stroke: k.detalle, sw: 2.5 })]),
-  chupalla: soloFrente((G, k) => [
-    S(ala(G, 1.8, 0.14, 0.12), k.principal, { stroke: oscurecer(k.principal, 0.25), sw: 1 }),
-    S(G.E([[0, -0.38], [0.68, -0.36], [0.82, 0.04], [0.85, 0.14], [0, 0.17]]), k.principal),
-    S(G.E([[0, 0.02], [0.84, 0.03], [0.86, 0.13], [0, 0.16]]), k.secundario)]),
-  'sombrero-bombin-andino': soloFrente((G, k) => [
-    S(suavizar([G.P(-0.82, 0.1), G.P(-0.78, -0.2), G.P(0, -0.34), G.P(0.78, -0.2), G.P(0.82, 0.1), G.P(0, 0.14)]), k.principal),
-    S(G.E([[0, 0.02], [0.82, 0.02], [0.82, 0.1], [0, 0.14]]), k.secundario)]),
-  birrete: soloFrente((G, k) => [
-    S(G.E([[0, -0.15], [0.86, -0.1], [0.98, 0.15], [0, 0.18]]), k.principal),
-    S(G.C(0, -0.17, 0.07, 0.05), k.detalle)]),
-  kokoshnik: soloFrente((G, k) => [
-    S(suavizar([G.P(-1.0, 0.25), G.P(-0.8, -0.1), G.P(-0.35, -0.38), G.P(0, -0.42), G.P(0.35, -0.38), G.P(0.8, -0.1), G.P(1.0, 0.25), G.P(0.5, 0.2), G.P(0, 0.18), G.P(-0.5, 0.2)]), k.principal, { stroke: k.detalle, sw: 2 }),
-    ...[-0.5, 0, 0.5].map((x) => S(G.C(x, x ? -0.12 : -0.2, 0.07, 0.05), k.detalle))]),
-  nemes: (G, k) => ({
-    atras: [S(G.E([[0, -0.1], [0.95, 0.0], [1.1, 0.6], [1.0, 1.5], [0.72, 1.5], [0, 1.45]]), k.principal)],
-    frente: [S(casquete(G, { vol: 0.1, frente: 0.14, lat: 0.5, ancho: 0.1 }), k.principal),
-      ...[0, 1, 2].map((i) => raya(G, [[-1.05, 0.05 + i * 0.1], [0, -0.1 + i * 0.1], [1.05, 0.05 + i * 0.1]], { stroke: k.secundario, sw: 3, op: 0.9 }))],
-  }),
-  trarilonko: soloFrente((G, k) => [
-    raya(G, [[-1.02, 0.28], [-0.5, 0.08], [0, 0.05], [0.5, 0.08], [1.02, 0.28]], { stroke: k.principal, sw: G.headH * 0.08, cap: 'round' }),
-    ...[-0.8, -0.4, 0, 0.4, 0.8].map((x) => S(G.C(x, 0.15 + Math.abs(x) * 0.12, 0.07, 0.07), k.secundario, { stroke: oscurecer(k.secundario, 0.3), sw: 0.8 }))]),
-  ushanka: (G, k) => {
-    const gorro = G.E([[0, -0.4], [0.7, -0.35], [1.2, 0.0], [1.28, 0.3], [1.1, 0.55], [1.0, 0.1], [0.9, 0.2], [0, 0.2]]);
-    return { atras: [], frente: [S(gorro, k.principal), S(gorro, k.secundario, { op: 0.55 })] };
-  },
-  kufiya: (G, k) => ({
-    atras: [S(G.E([[0, -0.3], [0.95, -0.2], [1.35, 0.5], [1.42, 1.35], [0, 1.45]]), k.principal)],
-    frente: [S(G.E([[0, -0.34], [0.9, -0.26], [1.25, 0.1], [1.12, 0.32], [0.85, 0.2], [0, 0.2]]), k.principal),
-      raya(G, [[-1.12, 0.22], [-0.5, 0.06], [0.5, 0.06], [1.12, 0.22]], { stroke: k.detalle, sw: G.headH * 0.06, cap: 'round' }),
-      raya(G, [[-1.2, 0.5], [-1.3, 1.2]], { stroke: k.secundario, sw: 2, op: 0.8 })],
-  }),
-  'gorro-mongol': soloFrente((G, k) => [
-    S(G.E([[0, -0.52], [0.6, -0.46], [0.96, -0.04], [0, 0.04]]), k.principal),
-    S(G.E([[0, -0.05], [1.2, 0.0], [1.38, 0.26], [0.95, 0.22], [0, 0.18]]), k.secundario),
-    S(G.C(0, -0.55, 0.08, 0.06), k.detalle)]),
-  kalpak: soloFrente((G, k) => [
-    S(G.E([[0, -0.82], [0.8, -0.8], [0.9, 0.1], [0, 0.14]]), k.principal),
-    S(G.E([[0, -0.84], [0.82, -0.82], [0.8, -0.6], [0, -0.58]]), k.secundario),
-    S(G.E([[0, 0.0], [0.92, 0.0], [0.93, 0.13], [0, 0.15]]), k.secundario, { op: 0.8 })]),
-  'corona-flores': (G, k) => {
-    const f = [];
-    for (let i = 0; i < 9; i++) {
-      const a = Math.PI * (0.05 + (i / 8) * 0.9), x = -Math.cos(a) * 1.0, y = 0.2 - Math.sin(a) * 0.3;
-      f.push(S(G.C(x, y, 0.13, 0.1), i % 2 ? k.secundario : k.detalle, { stroke: oscurecer(k.principal, 0.2), sw: 0.8 }));
-    }
-    return { atras: [], frente: [raya(G, [[-1.02, 0.28], [-0.6, -0.02], [0, -0.12], [0.6, -0.02], [1.02, 0.28]], { stroke: k.principal, sw: 4, cap: 'round' }), ...f] };
-  },
-  gele: soloFrente((G, k) => [
-    S(G.E([[0, -0.85], [0.9, -0.78], [1.55, -0.3], [1.6, 0.15], [1.1, 0.24], [0, 0.22]]), k.principal),
-    raya(G, [[-1.2, 0.0], [-0.3, -0.5], [0.5, -0.65], [1.2, -0.2]], { stroke: oscurecer(k.principal, 0.3), sw: 1.6, op: 0.7 }),
-    raya(G, [[-1.3, 0.1], [-0.2, -0.3], [0.9, -0.4]], { stroke: oscurecer(k.principal, 0.3), sw: 1.6, op: 0.7 })]),
   resplandor: (G, k) => {
     const pts = [];
     const n = 26;
@@ -3855,6 +3864,99 @@ const TOCADOS = {
     pts.push(G.P(1.45, 0.9), G.P(-1.45, 0.9));
     return { atras: [S(suavizar(pts, true, 0.6), k.principal, { stroke: oscurecer(k.principal, 0.25), sw: 1 })], frente: [] };
   },
+};
+
+Object.assign(__e, { ADORNOS });
+return __e;
+})();
+
+__m['src/figura/cabeza/tocados-gorros'] = (() => {
+const __e = {};
+// Gorros, gorras y cascos.
+const { oscurecer } = __m['src/nucleo/color'];
+const { suavizar } = __m['src/nucleo/trazos'];
+const { S, raya, soloFrente } = __m['src/figura/cabeza/formas'];
+
+const GORROS = {
+  boina: soloFrente((G, k) => [
+    S(G.E([[0, -0.3], [0.8, -0.28], [1.3, -0.05], [1.2, 0.17], [0.7, 0.17], [0, 0.15]]), k.principal),
+    S(G.C(0, -0.3, 0.08, 0.03), k.secundario)]),
+  'gorra-plana': soloFrente((G, k) => [
+    S(G.E([[0, -0.2], [0.8, -0.2], [1.25, 0.0], [1.2, 0.18], [0, 0.14]]), k.principal),
+    S(G.E([[0, 0.1], [0.9, 0.12], [0.95, 0.2], [0, 0.18]]), k.secundario)]),
+  'gorra-visera': soloFrente((G, k) => [
+    S(G.E([[0, -0.3], [0.8, -0.28], [1.12, 0.0], [1.08, 0.17], [0, 0.14]]), k.principal),
+    S(G.E([[0, 0.1], [0.95, 0.1], [1.0, 0.3], [0, 0.34]]), k.secundario),
+    S(G.C(0, -0.3, 0.07, 0.04), k.detalle)]),
+  fez: soloFrente((G, k) => [S(G.E([[0, -0.5], [0.62, -0.48], [0.78, 0.15], [0, 0.17]]), k.principal), raya(G, [[0, -0.5], [0.3, -0.35], [0.5, 0.0]], { stroke: k.detalle, sw: 3, cap: 'round' })]),
+  kufi: soloFrente((G, k) => [S(G.E([[0, -0.15], [0.7, -0.1], [1.0, 0.1], [0.96, 0.2], [0, 0.17]]), k.principal)]),
+  'gorro-lana': soloFrente((G, k) => [
+    S(G.E([[0, -0.45], [0.5, -0.4], [1.0, -0.05], [1.1, 0.22], [0, 0.22]]), k.principal),
+    ...[1, -1].map((s) => S(suavizar([G.P(s * 1.0, 0.25), G.P(s * 1.1, 0.55), G.P(s * 1.0, 0.95), G.P(s * 0.88, 0.58)]), k.principal)),
+    S(G.E([[0, 0.1], [1.06, 0.1], [1.1, 0.24], [0, 0.26]]), k.secundario),
+    S(G.C(0, -0.48, 0.08, 0.06), k.detalle)]),
+  beanie: soloFrente((G, k) => [
+    S(G.E([[0, -0.46], [0.6, -0.4], [1.04, -0.02], [1.08, 0.2], [0, 0.22]]), k.principal),
+    S(G.E([[0, 0.08], [1.08, 0.1], [1.1, 0.24], [0, 0.26]]), k.secundario),
+    S(G.C(0, -0.5, 0.1, 0.07), k.detalle)]),
+  'gorro-frigio': soloFrente((G, k) => [S(suavizar([G.P(-1.05, 0.25), G.P(-0.9, -0.15), G.P(-0.2, -0.45), G.P(0.5, -0.6), G.P(0.7, -0.45), G.P(0.35, -0.3), G.P(0.95, -0.1), G.P(1.05, 0.25), G.P(0, 0.2)]), k.principal)]),
+  'gorro-mongol': soloFrente((G, k) => [
+    S(G.E([[0, -0.52], [0.6, -0.46], [0.96, -0.04], [0, 0.04]]), k.principal),
+    S(G.E([[0, -0.05], [1.2, 0.0], [1.38, 0.26], [0.95, 0.22], [0, 0.18]]), k.secundario),
+    S(G.C(0, -0.55, 0.08, 0.06), k.detalle)]),
+  kalpak: soloFrente((G, k) => [
+    S(G.E([[0, -0.82], [0.8, -0.8], [0.9, 0.1], [0, 0.14]]), k.principal),
+    S(G.E([[0, -0.84], [0.82, -0.82], [0.8, -0.6], [0, -0.58]]), k.secundario),
+    S(G.E([[0, 0.0], [0.92, 0.0], [0.93, 0.13], [0, 0.15]]), k.secundario, { op: 0.8 })]),
+  ushanka: (G, k) => {
+    const gorro = G.E([[0, -0.4], [0.7, -0.35], [1.2, 0.0], [1.28, 0.3], [1.1, 0.55], [1.0, 0.1], [0.9, 0.2], [0, 0.2]]);
+    return { atras: [], frente: [S(gorro, k.principal), S(gorro, k.secundario, { op: 0.55 })] };
+  },
+  birrete: soloFrente((G, k) => [
+    S(G.E([[0, -0.15], [0.86, -0.1], [0.98, 0.15], [0, 0.18]]), k.principal),
+    S(G.C(0, -0.17, 0.07, 0.05), k.detalle)]),
+  kepi: soloFrente((G, k) => [
+    S(G.E([[0, -0.5], [0.75, -0.46], [0.95, 0.1], [0, 0.12]]), k.principal),
+    S(G.E([[0, 0.05], [0.95, 0.05], [1.0, 0.2], [0, 0.22]]), k.secundario),
+    S(G.E([[0, 0.14], [0.95, 0.16], [1.05, 0.32], [0, 0.3]]), k.detalle),
+    S(G.C(0, -0.1, 0.07, 0.05), k.detalle)]),
+  'casco-obra': soloFrente((G, k) => [
+    S(G.E([[0, -0.38], [0.7, -0.33], [1.05, 0.0], [1.1, 0.14], [0, 0.14]]), k.principal),
+    S(G.E([[0, 0.06], [1.3, 0.1], [1.32, 0.2], [0, 0.2]]), k.principal),
+    raya(G, [[0, -0.38], [0.02, 0.1]], { stroke: oscurecer(k.principal, 0.35), sw: 2 })]),
+  'casco-romano': (G, k) => ({
+    atras: [S(suavizar([G.P(-0.05, -0.5), G.P(0, -0.7), G.P(0.05, -0.5)]), k.secundario), S(G.E([[0, -0.62], [0.12, -0.6], [0.14, -0.3], [0, -0.28]]), k.secundario)],
+    frente: [S(G.E([[0, -0.22], [0.6, -0.2], [1.0, 0.0], [1.12, 0.4], [1.05, 0.7], [0.95, 0.55], [0.85, 0.2], [0, 0.18]]), k.principal),
+      S(G.E([[0, 0.1], [0.95, 0.1], [0.97, 0.18], [0, 0.2]]), k.detalle)],
+  }),
+  'casco-nasal': soloFrente((G, k) => [
+    S(G.E([[0, -0.3], [0.6, -0.26], [1.0, 0.0], [1.06, 0.3], [0.98, 0.4], [0.82, 0.22], [0, 0.2]]), k.principal),
+    S(G.E([[0, 0.12], [0.06, 0.12], [0.1, 0.6], [0, 0.66]]), k.principal)]),
+};
+
+Object.assign(__e, { GORROS });
+return __e;
+})();
+
+__m['src/figura/cabeza/tocados-sombreros'] = (() => {
+const __e = {};
+// Sombreros con ala.
+const { oscurecer } = __m['src/nucleo/color'];
+const { suavizar } = __m['src/nucleo/trazos'];
+const { S, raya, soloFrente } = __m['src/figura/cabeza/formas'];
+
+const ala = (G, rx, y, ry = 0.08) => G.C(0, y, rx, ry);
+
+const SOMBREROS = {
+  'sombrero-ala-ancha': soloFrente((G, k) => [
+    S(ala(G, 1.9, 0.14, 0.13), k.principal), S(G.E([[0, -0.46], [0.7, -0.44], [0.95, 0.04], [0.97, 0.14], [0, 0.17]]), k.principal),
+    S(G.E([[0, 0.05], [0.96, 0.03], [0.98, 0.14], [0, 0.16]]), k.secundario) ]),
+  'sombrero-copa': soloFrente((G, k) => [
+    S(ala(G, 1.35, 0.1, 0.07), k.principal), S(G.E([[0, -0.85], [0.78, -0.85], [0.84, 0.1], [0, 0.12]]), k.principal),
+    S(G.E([[0, -0.06], [0.84, -0.04], [0.86, 0.08], [0, 0.1]]), k.secundario) ]),
+  bombin: soloFrente((G, k) => [
+    S(ala(G, 1.25, 0.1, 0.08), k.principal), S(G.E([[0, -0.46], [0.7, -0.4], [0.9, -0.1], [0.92, 0.09], [0, 0.11]]), k.principal),
+    S(G.E([[0, 0.0], [0.91, 0.0], [0.92, 0.09], [0, 0.11]]), k.secundario) ]),
   fedora: soloFrente((G, k) => [
     S(ala(G, 1.35, 0.1, 0.075), k.principal), S(G.E([[0, -0.52], [0.72, -0.48], [0.86, 0.0], [0.9, 0.09], [0, 0.11]]), k.principal),
     raya(G, [[-0.2, -0.5], [0, -0.42], [0.2, -0.5]], { stroke: oscurecer(k.principal, 0.4), sw: 2 }),
@@ -3862,19 +3964,6 @@ const TOCADOS = {
   cloche: soloFrente((G, k) => [
     S(G.E([[0, -0.42], [0.7, -0.36], [1.1, 0.05], [1.12, 0.3], [0.75, 0.38], [0, 0.34]]), k.principal),
     raya(G, [[-1.05, 0.22], [0, 0.3], [1.05, 0.22]], { stroke: k.secundario, sw: 4, cap: 'round' })]),
-  'gorra-visera': soloFrente((G, k) => [
-    S(G.E([[0, -0.3], [0.8, -0.28], [1.12, 0.0], [1.08, 0.17], [0, 0.14]]), k.principal),
-    S(G.E([[0, 0.1], [0.95, 0.1], [1.0, 0.3], [0, 0.34]]), k.secundario),
-    S(G.C(0, -0.3, 0.07, 0.04), k.detalle)]),
-  'casco-obra': soloFrente((G, k) => [
-    S(G.E([[0, -0.38], [0.7, -0.33], [1.05, 0.0], [1.1, 0.14], [0, 0.14]]), k.principal),
-    S(G.E([[0, 0.06], [1.3, 0.1], [1.32, 0.2], [0, 0.2]]), k.principal),
-    raya(G, [[0, -0.38], [0.02, 0.1]], { stroke: oscurecer(k.principal, 0.35), sw: 2 })]),
-  kepi: soloFrente((G, k) => [
-    S(G.E([[0, -0.5], [0.75, -0.46], [0.95, 0.1], [0, 0.12]]), k.principal),
-    S(G.E([[0, 0.05], [0.95, 0.05], [1.0, 0.2], [0, 0.22]]), k.secundario),
-    S(G.E([[0, 0.14], [0.95, 0.16], [1.05, 0.32], [0, 0.3]]), k.detalle),
-    S(G.C(0, -0.1, 0.07, 0.05), k.detalle)]),
   canotier: soloFrente((G, k) => [
     S(ala(G, 1.25, 0.1, 0.07), k.principal),
     S(G.E([[0, -0.34], [0.78, -0.33], [0.82, 0.04], [0.85, 0.1], [0, 0.12]]), k.principal),
@@ -3887,10 +3976,88 @@ const TOCADOS = {
     S(G.E([[0, -0.46], [0.74, -0.42], [0.92, 0.04], [1.0, 0.12], [0, 0.14]]), k.principal),
     S(G.E([[0, 0.06], [1.15, 0.1], [1.45, 0.24], [0, 0.22]]), k.principal),
     raya(G, [[-0.95, 0.04], [0, 0.1], [0.95, 0.04]], { stroke: oscurecer(k.principal, 0.25), sw: 1.4, op: 0.7 })]),
-  beanie: soloFrente((G, k) => [
-    S(G.E([[0, -0.46], [0.6, -0.4], [1.04, -0.02], [1.08, 0.2], [0, 0.22]]), k.principal),
-    S(G.E([[0, 0.08], [1.08, 0.1], [1.1, 0.24], [0, 0.26]]), k.secundario),
-    S(G.C(0, -0.5, 0.1, 0.07), k.detalle)]),
+  chupalla: soloFrente((G, k) => [
+    S(ala(G, 1.8, 0.14, 0.12), k.principal, { stroke: oscurecer(k.principal, 0.25), sw: 1 }),
+    S(G.E([[0, -0.38], [0.68, -0.36], [0.82, 0.04], [0.85, 0.14], [0, 0.17]]), k.principal),
+    S(G.E([[0, 0.02], [0.84, 0.03], [0.86, 0.13], [0, 0.16]]), k.secundario)]),
+  'sombrero-bombin-andino': soloFrente((G, k) => [
+    S(suavizar([G.P(-0.82, 0.1), G.P(-0.78, -0.2), G.P(0, -0.34), G.P(0.78, -0.2), G.P(0.82, 0.1), G.P(0, 0.14)]), k.principal),
+    S(G.E([[0, 0.02], [0.82, 0.02], [0.82, 0.1], [0, 0.14]]), k.secundario)]),
+  'sombrero-conico': soloFrente((G, k) => [
+    S(suavizar([G.P(-1.9, 0.25), G.P(-0.5, -0.1), G.P(0, -0.85), G.P(0.5, -0.1), G.P(1.9, 0.25), G.P(0, 0.1)]), k.principal, { stroke: oscurecer(k.principal, 0.3), sw: 1 }),
+    raya(G, [[-0.7, 0.03], [0, 0.12], [0.7, 0.03]], { stroke: k.secundario, sw: 2 })]),
+  tricornio: soloFrente((G, k) => [
+    S(suavizar([G.P(-1.8, 0.05), G.P(-0.9, -0.35), G.P(0, -0.1), G.P(0.9, -0.35), G.P(1.8, 0.05), G.P(1.0, 0.15), G.P(0, 0.16), G.P(-1.0, 0.15)].map((p, i) => (i === 0 || i === 4 || i === 2 ? [p[0], p[1], true] : p))), k.principal),
+    raya(G, [[-1.7, 0.06], [-0.9, -0.34], [0, -0.09], [0.9, -0.34], [1.7, 0.06]], { stroke: k.detalle, sw: 2 })]),
+  bicornio: soloFrente((G, k) => [
+    S(suavizar([[...G.P(-2.0, 0.0), true], G.P(-1.0, -0.6), G.P(0, -0.7), G.P(1.0, -0.6), [...G.P(2.0, 0.0), true], G.P(1.0, 0.1), G.P(0, 0.14), G.P(-1.0, 0.1)]), k.principal),
+    raya(G, [[-1.85, 0.0], [-1.0, -0.55], [0, -0.64], [1.0, -0.55], [1.85, 0.0]], { stroke: k.detalle, sw: 2.5 })]),
+};
+
+Object.assign(__e, { SOMBREROS });
+return __e;
+})();
+
+__m['src/figura/cabeza/tocados-telas'] = (() => {
+const __e = {};
+// Telas envueltas o sueltas: turbante, capucha, velo, pañuelo…
+const { oscurecer } = __m['src/nucleo/color'];
+const { suavizar } = __m['src/nucleo/trazos'];
+const { S, casquete, raya, soloFrente } = __m['src/figura/cabeza/formas'];
+
+const TELAS = {
+  turbante: (G, k) => {
+    const caps = [];
+    for (let i = 0; i < 5; i++) caps.push(S(suavizar([G.P(-1.15 + i * 0.02, 0.28 - i * 0.12), G.P(-0.5, 0.08 - i * 0.13), G.P(0.5, 0.08 - i * 0.13), G.P(1.15 - i * 0.02, 0.28 - i * 0.12), G.P(0.5, 0.22 - i * 0.12), G.P(-0.5, 0.22 - i * 0.12)]), i % 2 ? k.secundario : k.principal, { stroke: oscurecer(k.principal, 0.3), sw: 1 }));
+    return { atras: [], frente: [S(G.E([[0, -0.6], [0.9, -0.5], [1.3, -0.1], [1.25, 0.3], [0, 0.3]]), k.principal), ...caps.reverse()] };
+  },
+  capucha: (G, k) => ({
+    atras: [S(G.E([[0, -0.4], [0.9, -0.3], [1.5, 0.3], [1.55, 1.1], [1.7, 1.6], [0, 1.7]]), k.principal)],
+    frente: [S(suavizar([G.P(-1.55, 1.3), G.P(-1.4, 0.2), G.P(-0.9, -0.3), G.P(0, -0.42), G.P(0.9, -0.3), G.P(1.4, 0.2), G.P(1.55, 1.3), G.P(1.2, 0.6), G.P(1.1, 0.2), G.P(0.6, 0.0), G.P(0, -0.02), G.P(-0.6, 0.0), G.P(-1.1, 0.2), G.P(-1.2, 0.6)]), k.principal)],
+  }),
+  velo: (G, k) => ({
+    atras: [S(G.E([[0, -0.2], [0.9, -0.1], [1.4, 0.4], [1.6, 1.6], [1.8, 2.6], [0, 2.7]]), k.principal, { op: 0.96 })],
+    frente: [S(suavizar([G.P(-1.2, 0.5), G.P(-1.05, 0.0), G.P(-0.5, -0.17), G.P(0, -0.2), G.P(0.5, -0.17), G.P(1.05, 0.0), G.P(1.2, 0.5), G.P(1.0, 0.25), G.P(0.6, 0.12), G.P(0, 0.1), G.P(-0.6, 0.12), G.P(-1.0, 0.25)]), k.principal),
+      raya(G, [[-1.4, 2.5], [-1.1, 1.0], [-1.05, 0.6]], { stroke: k.secundario, sw: 2, op: 0.6 })],
+  }),
+  panuelo: soloFrente((G, k) => [
+    S(G.E([[0, -0.15], [0.9, -0.08], [1.15, 0.3], [1.1, 0.6], [0.95, 0.5], [0.8, 0.25], [0.45, 0.14], [0, 0.12]]), k.principal),
+    raya(G, [[-1.0, 0.18], [-0.4, 0.04], [0.4, 0.04], [1.0, 0.18]], { stroke: k.secundario, sw: 3, op: 0.6 })]),
+  nemes: (G, k) => ({
+    atras: [S(G.E([[0, -0.1], [0.95, 0.0], [1.1, 0.6], [1.0, 1.5], [0.72, 1.5], [0, 1.45]]), k.principal)],
+    frente: [S(casquete(G, { vol: 0.1, frente: 0.14, lat: 0.5, ancho: 0.1 }), k.principal),
+      ...[0, 1, 2].map((i) => raya(G, [[-1.05, 0.05 + i * 0.1], [0, -0.1 + i * 0.1], [1.05, 0.05 + i * 0.1]], { stroke: k.secundario, sw: 3, op: 0.9 }))],
+  }),
+  kufiya: (G, k) => ({
+    atras: [S(G.E([[0, -0.3], [0.95, -0.2], [1.35, 0.5], [1.42, 1.35], [0, 1.45]]), k.principal)],
+    frente: [S(G.E([[0, -0.34], [0.9, -0.26], [1.25, 0.1], [1.12, 0.32], [0.85, 0.2], [0, 0.2]]), k.principal),
+      raya(G, [[-1.12, 0.22], [-0.5, 0.06], [0.5, 0.06], [1.12, 0.22]], { stroke: k.detalle, sw: G.headH * 0.06, cap: 'round' }),
+      raya(G, [[-1.2, 0.5], [-1.3, 1.2]], { stroke: k.secundario, sw: 2, op: 0.8 })],
+  }),
+  gele: soloFrente((G, k) => [
+    S(G.E([[0, -0.85], [0.9, -0.78], [1.55, -0.3], [1.6, 0.15], [1.1, 0.24], [0, 0.22]]), k.principal),
+    raya(G, [[-1.2, 0.0], [-0.3, -0.5], [0.5, -0.65], [1.2, -0.2]], { stroke: oscurecer(k.principal, 0.3), sw: 1.6, op: 0.7 }),
+    raya(G, [[-1.3, 0.1], [-0.2, -0.3], [0.9, -0.4]], { stroke: oscurecer(k.principal, 0.3), sw: 1.6, op: 0.7 })]),
+};
+
+Object.assign(__e, { TELAS });
+return __e;
+})();
+
+__m['src/figura/cabeza/tocados'] = (() => {
+const __e = {};
+// Tocados: todos juntos, cada grupo en su archivo.
+const { ADORNOS } = __m['src/figura/cabeza/tocados-adornos'];
+const { GORROS } = __m['src/figura/cabeza/tocados-gorros'];
+const { SOMBREROS } = __m['src/figura/cabeza/tocados-sombreros'];
+const { TELAS } = __m['src/figura/cabeza/tocados-telas'];
+
+const TOCADOS = {
+  ninguno: () => ({ atras: [], frente: [] }),
+  ...SOMBREROS,
+  ...GORROS,
+  ...TELAS,
+  ...ADORNOS,
 };
 
 const TOCADOS_ID = Object.keys(TOCADOS);
@@ -5394,41 +5561,6 @@ Object.assign(__e, { PATRONES, PATRONES_ID });
 return __e;
 })();
 
-__m['src/nucleo/texto'] = (() => {
-const __e = {};
-// Texto: escape para XML, años legibles y sugerencias para lo mal escrito.
-
-function escapar(texto) {
-  return String(texto).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-}
-
-/** Un año como se lee: -300 es «300 a. C.». */
-const textoDeAnio = (anio) => { const n = Math.round(anio); return n < 0 ? `${-n} a. C.` : `${n}`; };
-
-/** Un rango de años como se lee: «300 a. C. a 200». */
-const textoDeEpoca = ([desde, hasta]) => `${textoDeAnio(desde)} a ${textoDeAnio(hasta)}`;
-
-/** Une una lista como en una frase: «a, b y c». */
-const enumerar = (lista) => (lista.length > 1 ? `${lista.slice(0, -1).join(', ')} y ${lista[lista.length - 1]}` : lista.join(''));
-
-/** Distancia de edición entre dos textos cortos. */
-function distancia(a, b) {
-  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
-  for (let j = 1; j <= b.length; j++) d[0][j] = j;
-  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-  return d[a.length][b.length];
-}
-
-/** « (¿quisiste decir «x»?)» con el valor de `lista` que más se parece a `texto`, o '' si ninguno se parece. */
-function sugerencia(texto, lista) {
-  const [cerca] = lista.map((valor) => ({ valor, d: distancia(String(texto), valor) })).sort((p, q) => p.d - q.d);
-  return cerca && cerca.d <= 2 ? ` (¿quisiste decir «${cerca.valor}»?)` : '';
-}
-
-Object.assign(__e, { enumerar, escapar, sugerencia, textoDeAnio, textoDeEpoca });
-return __e;
-})();
-
 __m['src/dibujo/elementos-svg'] = (() => {
 const __e = {};
 // Piezas del SVG: el contexto de patrones, el prefijo de ids, los atributos y la versión liviana.
@@ -5798,84 +5930,64 @@ const __e = {};
 // Comprobaciones sueltas (un valor de una lista, un número en un rango, un color) con el mismo formato de error.
 
 const { esHex } = __m['src/nucleo/color'];
-const { sugerencia } = __m['src/nucleo/texto'];
+const { sugerencia, mostrar } = __m['src/nucleo/texto'];
 
 const lista = (v) => v.join(', ');
 // El adjetivo concuerda con el campo: «Edad no válida», «Sexo no válido», «pose.manos no válidas», «Colores no válidos».
 const FEMENINOS = new Set(['Edad', 'Altura', 'Corpulencia', 'Clase', 'Región', 'Piel', 'Pose', 'Postura', 'Variación', 'Vista', 'Barba', 'Letra de paleta', 'pose.carga']);
 const PLURALES = { Colores: 'no válidos', 'pose.manos': 'no válidas' };
 const noValido = (campo) => PLURALES[campo] ?? (FEMENINOS.has(campo) ? 'no válida' : 'no válido');
-const falla = (campo, valor, validos) => { throw new Error(`${campo} ${noValido(campo)}: ${JSON.stringify(valor)}. Valores posibles: ${lista(validos)}.`); };
+const falla = (campo, valor, validos) => { throw new Error(`${campo} ${noValido(campo)}: ${mostrar(valor)}. Valores posibles: ${lista(validos)}.`); };
 const enLista = (campo, valor, validos) => { if (!validos.includes(valor)) falla(campo, valor, validos); };
 const numero = (campo, valor, min, max, unidad = '') => {
   if (typeof valor !== 'number' || !Number.isFinite(valor) || valor < min || valor > max) {
-    throw new Error(`${campo} ${noValido(campo)}: ${JSON.stringify(valor)}. Debe ser un número entre ${min} y ${max}${unidad}.`);
+    throw new Error(`${campo} ${noValido(campo)}: ${mostrar(valor)}. Debe ser un número entre ${min} y ${max}${unidad}.`);
   }
 };
 const hexOId = (campo, valor, ids) => { if (!esHex(valor) && !ids.includes(valor)) falla(campo, valor, [...ids, '#rrggbb']); };
 
-/** Un nombre de opción mal escrito (`sexoo`) no se ignora. */
+function validarObjeto(opc) {
+  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
+}
+
+/** Un nombre de opción mal escrito (`sexoo`) no se ignora, y `null` o un texto en lugar de las opciones tampoco. */
 function validarNombres(opc, opciones) {
+  validarObjeto(opc);
   for (const k of Object.keys(opc)) if (!opciones.includes(k)) throw new Error(`Opción desconocida: «${k}»${sugerencia(k, opciones)}. Opciones: ${lista(opciones)}.`);
 }
 
-Object.assign(__e, { enLista, falla, hexOId, lista, noValido, numero, validarNombres });
+/** Cada prenda de una lista (`persona.prendas` o la opción `prendas`) tiene que ser un objeto. */
+function validarObjetoPrenda(prenda, i) {
+  if (prenda === null || typeof prenda !== 'object') throw new Error(`La prenda ${i + 1} debe ser un objeto { plantilla, params, colores }.`);
+}
+
+Object.assign(__e, { enLista, falla, hexOId, lista, noValido, numero, validarNombres, validarObjeto, validarObjetoPrenda });
 return __e;
 })();
 
-__m['src/generador/validacion'] = (() => {
+__m['src/generador/validar-pose'] = (() => {
 const __e = {};
-// Validación de las opciones que recibe el generador. Un valor mal escrito (`sexo: 'z'`, `peinado: 'corot'`,
-// `edad: 150`) lanza un Error que dice qué valores hay, en vez de caer en silencio en uno por defecto o
-// fallar más adelante con un mensaje que no ayuda. Es la misma forma que ya usan `etnia` y `atuendo`.
+// Validación de la postura, el saludo y la pose (la parte de las opciones con más reglas propias).
 
-const { PIELES, CABELLOS } = __m['datos/catalogo/colores/pieles-cabellos'];
-const { PRENDAS } = __m['datos/catalogo/prendas/index'];
-const { REGIONES } = __m['datos/catalogo/atuendos/index'];
-const { PEINADOS_ID, TOCADOS_ID } = __m['src/figura/cabeza/cabeza'];
-const { BRAZOS_LIBRES, MANOS, CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } = __m['src/figura/cuerpo/cuerpo'];
-const { esHex } = __m['src/nucleo/color'];
-const { enLista, falla, hexOId, noValido, numero, validarNombres } = __m['src/generador/comprobaciones'];
-const { BARBAS_ID } = __m['src/figura/cabeza/barbas'];
+const { BRAZOS_LIBRES, MANOS, POSTURAS, SALUDOS_ESTILO } = __m['src/figura/cuerpo/cuerpo'];
+const { mostrar } = __m['src/nucleo/texto'];
+const { enLista, noValido } = __m['src/generador/comprobaciones'];
 
-
-const LETRAS_PALETA = ['A', 'B', 'C', 'D'];
-/** `vestir` es una lista de ids o un objeto { ranura: id }: aquí siempre como lista. */
-const listaDeVestir = (vestir) => (Array.isArray(vestir) ? vestir : Object.values(vestir));
-
-/** Un texto o un número: un objeto daría la misma figura para cualquier objeto. */
-function validarSemilla(semilla) {
-  if (semilla !== undefined && typeof semilla !== 'string' && !Number.isFinite(semilla)) throw new Error(`Semilla no válida: ${typeof semilla === 'number' ? semilla : JSON.stringify(semilla)}. Debe ser un número o un texto.`);
-}
-
-const DETALLES = ['minimo', 'medio', 'alto'];
-/** Comprueba el nivel de detalle; `campo` es el nombre con el que sale en el error. */
-const validarDetalle = (valor, campo = 'detalle') => enLista(campo, valor, DETALLES);
-
-const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
-const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
 const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
 
 // Las partes numéricas de una pose: sueltas y dentro de cada grupo (`angulos`, `codos` y `munecas` van por lado, 1 y -1).
 const NUMEROS_DE_POSE = ['cabeza', 'inclinacion', 'abre', 'giro', 'hombros', 'columna', 'cinturaCodo', 'dedos'];
 const GRUPOS_DE_POSE = { saludo: ['codo', 'antebrazo', 'mano'], angulos: ['1', '-1'], codos: ['1', '-1'], munecas: ['1', '-1'] };
 const finito = (campo, valor) => {
-  if (valor !== undefined && valor !== null && !Number.isFinite(valor)) throw new Error(`${campo} ${noValido(campo)}: ${typeof valor === 'number' ? valor : JSON.stringify(valor)}. Debe ser un número.`);
+  if (valor !== undefined && valor !== null && !Number.isFinite(valor)) throw new Error(`${campo} ${noValido(campo)}: ${mostrar(valor)}. Debe ser un número.`);
 };
 function validarNumerosDePose(pose) {
   for (const k of NUMEROS_DE_POSE) finito(`pose.${k}`, pose[k]);
   for (const [grupo, claves] of Object.entries(GRUPOS_DE_POSE)) for (const k of claves) finito(`pose.${grupo}.${k}`, pose[grupo]?.[k]);
 }
 
-/** Sexo, edad, medidas, postura, saludo y pose. */
-function validarCuerpo(opc) {
-  if (opc.sexo !== undefined) enLista('Sexo', opc.sexo, ['f', 'm']);
-  if (opc.edad !== undefined) numero('Edad', opc.edad, EDAD_MIN, EDAD_MAX, ' años');
-  if (opc.altura !== undefined) numero('Altura', opc.altura, ALTURA_MIN, ALTURA_MAX, ' cm');
-  if (opc.corpulencia !== undefined) {
-    if (typeof opc.corpulencia === 'number') numero('Corpulencia', opc.corpulencia, CORPULENCIA_MIN, CORPULENCIA_MAX);
-    else enLista('Corpulencia', opc.corpulencia, Object.keys(CORPULENCIAS));
-  }
+/** La postura, el saludo y la pose de las opciones. */
+function validarPosturaYPose(opc) {
   if (typeof opc.postura === 'number') finito('Postura', opc.postura);
   else if (opc.postura !== undefined) enLista('Postura', opc.postura, Object.keys(POSTURAS));
   if (opc.saludo !== undefined && opc.saludo !== false && opc.saludo !== null) enLista('Saludo', opc.saludo, SALUDOS);
@@ -5889,19 +6001,92 @@ function validarCuerpo(opc) {
   }
 }
 
+Object.assign(__e, { validarPosturaYPose });
+return __e;
+})();
+
+__m['src/generador/validacion'] = (() => {
+const __e = {};
+// Validación de las opciones que recibe el generador. Un valor mal escrito (`sexo: 'z'`, `peinado: 'corot'`,
+// `edad: 150`) lanza un Error que dice qué valores hay, en vez de caer en silencio en uno por defecto o
+// fallar más adelante con un mensaje que no ayuda. Es la misma forma que ya usan `etnia` y `atuendo`.
+
+const { mostrar } = __m['src/nucleo/texto'];
+const { PIELES, CABELLOS } = __m['datos/catalogo/colores/pieles-cabellos'];
+const { PRENDAS } = __m['datos/catalogo/prendas/index'];
+const { REGIONES } = __m['datos/catalogo/atuendos/index'];
+const { PEINADOS_ID, TOCADOS_ID } = __m['src/figura/cabeza/cabeza'];
+const { CORPULENCIAS, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } = __m['src/figura/cuerpo/cuerpo'];
+const { esHex } = __m['src/nucleo/color'];
+const { enLista, hexOId, numero, validarNombres, validarObjetoPrenda } = __m['src/generador/comprobaciones'];
+const { BARBAS_ID } = __m['src/figura/cabeza/barbas'];
+const { validarPosturaYPose } = __m['src/generador/validar-pose'];
+
+
+const SEXOS = ['f', 'm'];
+const LETRAS_PALETA = ['A', 'B', 'C', 'D'];
+/** `vestir` es una lista de ids o un objeto { ranura: id }: aquí siempre como lista. */
+const listaDeVestir = (vestir) => (Array.isArray(vestir) ? vestir : Object.values(vestir));
+
+/** Un texto o un número: un objeto daría la misma figura para cualquier objeto. */
+function validarSemilla(semilla) {
+  if (semilla !== undefined && typeof semilla !== 'string' && !Number.isFinite(semilla)) throw new Error(`Semilla no válida: ${mostrar(semilla)}. Debe ser un número o un texto.`);
+}
+
+const DETALLES = ['minimo', 'medio', 'alto'];
+/** Comprueba el nivel de detalle; `campo` es el nombre con el que sale en el error. */
+const validarDetalle = (valor, campo = 'detalle') => enLista(campo, valor, DETALLES);
+
+const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
+const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
+/** Sexo, edad y medidas; la postura, el saludo y la pose, en validar-pose.js. */
+function validarCuerpo(opc) {
+  if (opc.sexo !== undefined) enLista('Sexo', opc.sexo, SEXOS);
+  if (opc.edad !== undefined) numero('Edad', opc.edad, EDAD_MIN, EDAD_MAX, ' años');
+  if (opc.altura !== undefined) numero('Altura', opc.altura, ALTURA_MIN, ALTURA_MAX, ' cm');
+  if (opc.corpulencia !== undefined) {
+    if (typeof opc.corpulencia === 'number') numero('Corpulencia', opc.corpulencia, CORPULENCIA_MIN, CORPULENCIA_MAX);
+    else enLista('Corpulencia', opc.corpulencia, Object.keys(CORPULENCIAS));
+  }
+  validarPosturaYPose(opc);
+}
+
 /** Detalle, vista y contorno: lo que también se le puede pedir a `renderizar`. */
 function validarDibujo({ detalle, vista, contorno, fondo }) {
-  if (fondo !== undefined && fondo !== null && !['', 'ninguno'].includes(fondo) && !esHex(fondo)) throw new Error(`Fondo no válido: ${JSON.stringify(fondo)}. Debe ser #rrggbb o 'ninguno'.`);
+  if (fondo !== undefined && fondo !== null && !['', 'ninguno'].includes(fondo) && !esHex(fondo)) throw new Error(`Fondo no válido: ${mostrar(fondo)}. Debe ser #rrggbb o 'ninguno'.`);
   if (detalle !== undefined) validarDetalle(detalle, 'Detalle');
   if (vista !== undefined) enLista('Vista', vista, ['frente', 'espalda']);
   if (contorno !== undefined) enLista('Contorno', contorno, ['ninguno', 'suave']);
 }
 
+const validarAnio = (anio) => numero('Año', anio, -100000, 3000);
+
+const CLASES = ['baja', 'media', 'alta'];
+const FILTROS = ['region', 'regiones', 'prefijos', 'excluirPrefijos', 'anio', 'epoca', 'sexo', 'clase', 'edad'];
+
+/** Los filtros de `buscarAtuendos`. Uno con `null` o sin dar no filtra. */
+function validarFiltro(filtro) {
+  validarNombres(filtro, FILTROS);
+  const dado = (k) => filtro[k] !== undefined && filtro[k] !== null;
+  const textos = (k) => { if (dado(k) && !(Array.isArray(filtro[k]) && filtro[k].every((x) => typeof x === 'string'))) throw new Error(`${k} debe ser una lista de textos, no ${mostrar(filtro[k])}.`); };
+  if (dado('sexo')) enLista('Sexo', filtro.sexo, SEXOS);
+  if (dado('clase')) enLista('Clase', filtro.clase, CLASES);
+  if (dado('region')) enLista('Región', filtro.region, Object.keys(REGIONES));
+  ['regiones', 'prefijos', 'excluirPrefijos'].forEach(textos);
+  if (dado('regiones')) filtro.regiones.forEach((r) => enLista('Región', r, Object.keys(REGIONES)));
+  if (dado('anio')) validarAnio(filtro.anio);
+  if (dado('epoca')) {
+    if (!Array.isArray(filtro.epoca) || filtro.epoca.length !== 2) throw new Error(`epoca debe ser [desde, hasta], no ${mostrar(filtro.epoca)}.`);
+    filtro.epoca.forEach(validarAnio);
+  }
+  if (dado('edad')) numero('Edad', filtro.edad, 0, 130);
+}
+
 /** Lo que se pide del dibujo, la clase, el año y la región. */
 function validarEscena(opc) {
   validarDibujo(opc);
-  if (opc.clase !== undefined) enLista('Clase', opc.clase, ['baja', 'media', 'alta']);
-  if (opc.anio !== undefined) numero('Año', opc.anio, -100000, 3000);
+  if (opc.clase !== undefined) enLista('Clase', opc.clase, CLASES);
+  if (opc.anio !== undefined) validarAnio(opc.anio);
   if (opc.region !== undefined) enLista('Región', opc.region, Object.keys(REGIONES));
 }
 
@@ -5925,8 +6110,15 @@ function validarColor(opc) {
   if (opc.paleta !== undefined) {
     if (opc.paleta === null || typeof opc.paleta !== 'object') throw new Error('La paleta debe ser un objeto {A, B, C, D} con colores #rrggbb.');
     for (const k of Object.keys(opc.paleta)) enLista('Letra de paleta', k, LETRAS_PALETA);
-    for (const [k, v] of Object.entries(opc.paleta)) if (!esHex(v)) throw new Error(`Color de paleta no válido en ${k}: ${JSON.stringify(v)}. Debe ser #rrggbb.`);
+    for (const [k, v] of Object.entries(opc.paleta)) if (!esHex(v)) throw new Error(`Color de paleta no válido en ${k}: ${mostrar(v)}. Debe ser #rrggbb.`);
   }
+}
+
+/** `prendas`: lista de prendas ya armadas. */
+function validarPrendas({ prendas }) {
+  if (prendas === undefined || prendas === null) return;
+  if (!Array.isArray(prendas)) throw new Error('`prendas` debe ser una lista de prendas ya armadas.');
+  prendas.forEach(validarObjetoPrenda);
 }
 
 /** `vestir`: lista de ids o un objeto { ranura: id }. */
@@ -5942,7 +6134,6 @@ const OPCIONES = ['semilla', 'sexo', 'edad', 'corpulencia', 'altura', 'postura',
 
 /** Comprueba las opciones de `generarPersona` (y de `generarRopaNueva`); no cambia nada, solo lanza si algo no vale. */
 function validarOpciones(opc = {}) {
-  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
   validarNombres(opc, OPCIONES);
   validarSemilla(opc.semilla);
   validarCuerpo(opc);
@@ -5950,9 +6141,10 @@ function validarOpciones(opc = {}) {
   validarAspecto(opc);
   validarColor(opc);
   validarVestir(opc);
+  validarPrendas(opc);
 }
 
-Object.assign(__e, { LETRAS_PALETA, listaDeVestir, validarDetalle, validarDibujo, validarNombres, validarOpciones, validarSemilla });
+Object.assign(__e, { LETRAS_PALETA, SEXOS, listaDeVestir, validarAnio, validarDetalle, validarDibujo, validarFiltro, validarNombres, validarOpciones, validarSemilla });
 return __e;
 })();
 
@@ -5964,9 +6156,11 @@ const __e = {};
 // Si agregas una variante a una plantilla, agrégala aquí; una prueba comprueba que todo el catálogo la cumple.
 
 const { PATRONES_ID } = __m['src/nucleo/patrones'];
-const { sugerencia } = __m['src/nucleo/texto'];
+const { sugerencia, mostrar } = __m['src/nucleo/texto'];
 const { propio } = __m['src/nucleo/tablas'];
 
+/** Los lados de la ropa asimétrica. */
+const LADOS = ['izq', 'der'];
 const LARGOS = ['pecho', 'cintura', 'cadera', 'muslo-alto', 'muslo', 'rodilla', 'bajo-rodilla', 'pantorrilla', 'tobillo', 'suelo'];
 
 /** Valores permitidos de cada parámetro enumerado (los demás son números, booleanos o textos libres). */
@@ -5980,7 +6174,7 @@ const TIPOS = {
   bolsillosPantalon: ['cargo', 'jean', 'pliegues'],
   bolsillosTorso: ['pecho', 'cadera', 'canguro', 'ambos'],
   pieles: ['cuello', 'puños', 'bajo', 'todo'],
-  lado: ['izq', 'der'],
+  lado: LADOS,
   abertura: ['frente', 'lado'],
   cierre: ['broche', 'fibula', 'abierta'],
   cuello: ['collar', 'gargantilla', 'cuentas-largas', 'pectoral', 'gorguera', 'alto', 'bufanda', 'lazo', 'corbata', 'piel', 'esclavina', 'chalina', 'triangulo', 'babero', 'trapelacucha'],
@@ -6040,8 +6234,8 @@ function problemasDeParams(plantilla, params = {}, ruta = plantilla) {
     if (!permitidos.includes(k)) { out.push(`${ruta}: la plantilla no lee el parámetro «${k}»${sugerencia(k, permitidos)}.`); continue; }
     if (plantilla === 'mono') { out.push(...problemasDeParams(k === 'torso' ? 'tunica' : 'pantalon', v, `${ruta}.${k}`)); continue; }
     const lista = ENUMS[plantilla]?.[k];
-    if (lista && v !== undefined && v !== false && v !== null && !lista.includes(v)) out.push(`${ruta}: «${k}» = ${JSON.stringify(v)} no es un valor válido${sugerencia(v, lista)}. Valores posibles: ${lista.join(', ')}.`);
-    if (k === 'largo' && v !== undefined && typeof v !== 'number' && !LARGOS.includes(v)) out.push(`${ruta}: «largo» = ${JSON.stringify(v)} no es un largo válido${sugerencia(v, LARGOS)}. Valores posibles: ${LARGOS.join(', ')} o un número.`);
+    if (lista && v !== undefined && v !== false && v !== null && !lista.includes(v)) out.push(`${ruta}: «${k}» = ${mostrar(v)} no es un valor válido${sugerencia(v, lista)}. Valores posibles: ${lista.join(', ')}.`);
+    if (k === 'largo' && v !== undefined && typeof v !== 'number' && !LARGOS.includes(v)) out.push(`${ruta}: «largo» = ${mostrar(v)} no es un largo válido${sugerencia(v, LARGOS)}. Valores posibles: ${LARGOS.join(', ')} o un número.`);
     if (k === 'patron' && v) { const t = v.tipo ?? v; if (!PATRONES_ID.includes(t)) out.push(`${ruta}: el patrón «${t}» no existe. Patrones: ${PATRONES_ID.join(', ')}.`); }
     if (PARAMS_DE_PATRON.includes(k) && v && !PATRONES_ID.includes(v)) out.push(`${ruta}: el patrón «${v}» de «${k}» no existe.`);
   }
@@ -6054,7 +6248,7 @@ function validarPrenda(prenda) {
   if (problemas.length) throw new Error(problemas.join(' '));
 }
 
-Object.assign(__e, { LARGOS, PARAMS, TIPOS, problemasDeParams, validarPrenda });
+Object.assign(__e, { LADOS, LARGOS, PARAMS, TIPOS, problemasDeParams, validarPrenda });
 return __e;
 })();
 
@@ -6062,18 +6256,20 @@ __m['src/dibujo/validar-persona'] = (() => {
 const __e = {};
 // Lo que `renderizar` comprueba antes de dibujar: las opciones de dibujo y que cada peinado, barba, tocado y prenda exista.
 
+const { validarObjetoPrenda } = __m['src/generador/comprobaciones'];
+const { mostrar } = __m['src/nucleo/texto'];
 const { BARBAS, PEINADOS, TOCADOS } = __m['src/figura/cabeza/cabeza'];
 const { validarDibujo } = __m['src/generador/validacion'];
 const { validarPrenda } = __m['src/ropa/tipos'];
 const { esHex } = __m['src/nucleo/color'];
 
 function comprobarId(campo, id, tabla) {
-  if (id !== undefined && id !== null && !Object.hasOwn(tabla, id)) throw new Error(`${campo} desconocido: ${JSON.stringify(id)}. Disponibles: ${Object.keys(tabla).join(', ')}.`);
+  if (id !== undefined && id !== null && !Object.hasOwn(tabla, id)) throw new Error(`${campo} desconocido: ${mostrar(id)}. Disponibles: ${Object.keys(tabla).join(', ')}.`);
 }
 
 /** Los colores van dentro del SVG: solo se admite #rrggbb, para que un texto cualquiera no pueda meter código en él. */
 function comprobarColor(campo, valor) {
-  if (valor !== undefined && valor !== null && !esHex(valor)) throw new Error(`${campo} no válido: ${JSON.stringify(valor)}. Debe ser #rrggbb.`);
+  if (valor !== undefined && valor !== null && !esHex(valor)) throw new Error(`${campo} no válido: ${mostrar(valor)}. Debe ser #rrggbb.`);
 }
 
 /** `colores` de una prenda o de un tocado: un objeto con al menos `principal`. */
@@ -6104,7 +6300,7 @@ function validarPersona(persona, opciones) {
   if (persona.tocado) comprobarColores(`Tocado «${persona.tocado.id}»`, persona.tocado.colores);
   if (!Array.isArray(persona.prendas)) throw new Error('La persona no trae «prendas»: debe ser una lista (puede estar vacía).');
   persona.prendas.forEach((prenda, i) => {
-    if (prenda === null || typeof prenda !== 'object') throw new Error(`La prenda ${i + 1} debe ser un objeto { plantilla, params, colores }.`);
+    validarObjetoPrenda(prenda, i);
     validarPrenda(prenda);
     comprobarColores(`Prenda «${prenda.id ?? prenda.plantilla}»`, prenda.colores);
   });
@@ -6134,10 +6330,13 @@ const { dibujarConColores, validarPersona } = __m['src/dibujo/validar-persona'];
 const { rotarRuta } = __m['src/nucleo/rutas'];
 const { propio } = __m['src/nucleo/tablas'];
 const { validarNombres } = __m['src/generador/validacion'];
+const { validarObjeto } = __m['src/generador/comprobaciones'];
 
 
 /** Devuelve el SVG (texto) de la persona descrita. `opciones.compacto` da la versión liviana (ver `compactar`). */
 function renderizar(persona, opciones = {}) {
+  validarObjeto(opciones);
+  if (persona === null || typeof persona !== 'object') throw new Error('renderizar necesita la persona que devuelve generarPersona.');
   const nivel = opciones.detalle ?? persona.detalle ?? 'medio';
   const contorno = opciones.contorno ?? persona.contorno ?? 'ninguno'; // 'ninguno' | 'suave'
   const fondo = opciones.fondo ?? persona.fondo ?? 'ninguno';
@@ -6216,7 +6415,7 @@ const { PATRONES_ID } = __m['src/nucleo/patrones'];
 const { ETNIAS } = __m['datos/catalogo/etnias/index'];
 const { PERFILES } = __m['datos/catalogo/colores/perfiles'];
 const { enEpoca } = __m['src/nucleo/numeros'];
-const { validarNombres } = __m['src/generador/validacion'];
+const { validarFiltro } = __m['src/generador/validacion'];
 const { INFANCIA_MAX, VEJEZ_MIN } = __m['src/nucleo/edades'];
 
 /** Prendas que solo se usan de adulto (armadura, toga, hábito, sotana, estola…). */
@@ -6231,8 +6430,6 @@ function edadesDe(a) {
 const esInfantil = (a) => !!a.edades && a.edades[1] <= INFANCIA_MAX;
 const esMayor = (a) => !!a.edades && a.edades[0] >= VEJEZ_MIN;
 
-const FILTROS = ['region', 'regiones', 'prefijos', 'excluirPrefijos', 'anio', 'epoca', 'sexo', 'clase', 'edad'];
-
 /**
  * Atuendos que cumplen los filtros: { region, regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase, edad }.
  * `prefijos` deja los atuendos cuyo id empieza con alguno de ellos y `excluirPrefijos` los quita. `epoca` ([desde, hasta]) deja los que se usaron en algún momento de ella. Con `edad` no salen los de
@@ -6240,7 +6437,7 @@ const FILTROS = ['region', 'regiones', 'prefijos', 'excluirPrefijos', 'anio', 'e
  * desde los 65 los de personas mayores, si los hay.
  */
 function buscarAtuendos(filtro = {}) {
-  validarNombres(filtro, FILTROS);
+  validarFiltro(filtro);
   const { region, regiones, prefijos, excluirPrefijos, anio, epoca, sexo, clase, edad } = filtro;
   const enRegiones = regiones ?? (region ? [region] : null);
   const conEdad = edad !== undefined && edad !== null;
@@ -6279,6 +6476,7 @@ __m['src/generador/etnia-persona'] = (() => {
 const __e = {};
 // Etnia de la persona: normalización de lo pedido, pesos, estatura por época y confianza.
 
+const { mostrar } = __m['src/nucleo/texto'];
 const { ETNIAS, ETNIAS_POR_ID } = __m['datos/catalogo/etnias/index'];
 const { propio } = __m['src/nucleo/tablas'];
 
@@ -6288,12 +6486,13 @@ function normalizarEtnia(spec) {
   let pares;
   if (typeof spec === 'string') pares = spec.split(',').map((x) => [x.trim(), 1]);
   else if (Array.isArray(spec)) pares = spec.map((x) => [x, 1]);
-  else pares = Object.entries(spec);
+  else if (typeof spec === 'object') pares = Object.entries(spec);
+  else throw new Error(`Etnia no válida: ${mostrar(spec)}. Debe ser un id, una lista o un objeto { id: peso }.`);
   const lista = pares.filter(([id]) => id).map(([id, peso]) => {
     const e = propio(ETNIAS_POR_ID, id);
     if (!e) throw new Error(`Etnia desconocida: ${id}. Disponibles: ${ETNIAS.map((x) => x.id).join(', ')}`);
     const w = Number(peso);
-    if (!Number.isFinite(w) || w < 0) throw new Error(`Peso no válido para la etnia ${id}: ${JSON.stringify(peso)}. Debe ser un número mayor o igual que 0.`);
+    if (!Number.isFinite(w) || w < 0) throw new Error(`Peso no válido para la etnia ${id}: ${mostrar(peso)}. Debe ser un número mayor o igual que 0.`);
     return { e, peso: w };
   }).filter((x) => x.peso > 0); // peso 0: esa etnia no cuenta
   if (!lista.length) {
@@ -6508,7 +6707,7 @@ const { crearAzar } = __m['src/nucleo/azar'];
 const { limitar } = __m['src/nucleo/numeros'];
 const { TINTES, TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
 const { disponible } = __m['src/generador/consulta-catalogo'];
-const { textoDeAnio } = __m['src/nucleo/texto'];
+const { textoDeAnio, mostrar } = __m['src/nucleo/texto'];
 const { propio } = __m['src/nucleo/tablas'];
 const { validarNombres, validarOpciones } = __m['src/generador/validacion'];
 
@@ -6520,6 +6719,7 @@ const distanciaColor = (a, b) => { const [r1, g1, b1] = hexARgb(a), [r2, g2, b2]
  * Devuelve { ok, sustituye }: `sustituye` es el tinte pedido al que reemplazan, o null.
  */
 function tintesDelAnio(ids, anio) {
+  if (!Array.isArray(ids)) throw new Error('tintesDelAnio necesita una lista de ids de tinte.');
   const ok = ids.filter((id) => { const t = propio(TINTES_POR_ID, id); return t && disponible(t, anio); });
   if (ok.length || anio === undefined) return { ok: ok.length ? ok : ids, sustituye: null };
   const original = TINTES_POR_ID[ids[0]];
@@ -6547,7 +6747,7 @@ function generarPaleta(opc = {}) {
   validarNombres(opc, ['esquema', 'semilla', 'base']);
   const { esquema = 'analogo', semilla = 1, base } = opc;
   validarOpciones({ esquema, semilla });
-  if (base !== undefined && !esHex(base)) throw new Error(`Color base no válido: ${JSON.stringify(base)}. Debe ser #rrggbb.`);
+  if (base !== undefined && !esHex(base)) throw new Error(`Color base no válido: ${mostrar(base)}. Debe ser #rrggbb.`);
   const azar = crearAzar(`paleta:${semilla}`);
   const h0 = base ? hexAHsl(base)[0] : azar.entre(0, 360);
   const s0 = azar.entre(0.35, 0.7), l0 = azar.entre(0.28, 0.5);
@@ -6789,6 +6989,7 @@ return __e;
 __m['src/generador/ropa-nueva'] = (() => {
 const __e = {};
 // Ropa nueva elegida al azar.
+const { LADOS } = __m['src/ropa/tipos'];
 const { crearAzar } = __m['src/nucleo/azar'];
 const { oscurecer } = __m['src/nucleo/color'];
 const { redondear } = __m['src/nucleo/numeros'];
@@ -6824,7 +7025,7 @@ function paramsTorso(azar, { estilo, vestido, festivo, ornato }) {
     ribeteBajo: azar.bool(ornato) ? redondear(azar.entre(0.015, 0.035), 3) : false,
     bandas: azar.bool(ornato * 0.5) ? azar.elegir(['central', 'lateral']) : undefined,
     botones: azar.bool(0.3) ? azar.int(3, 8) : 0,
-    cruzada: azar.bool(0.12) ? azar.elegir(['izq', 'der']) : undefined,
+    cruzada: azar.bool(0.12) ? azar.elegir(LADOS) : undefined,
     volantes: vestido && azar.bool(festivo ? 0.4 : 0.1) ? azar.int(1, 3) : 0,
     patron: patronAzar(azar, festivo ? 0.35 : 0.15),
     bandaPatron: azar.bool(ornato * 0.5) ? azar.elegir(ROLES_PATRON) : undefined,
@@ -6845,7 +7046,7 @@ function paramsManto(azar, ornato) {
   const tipo = azar.elegir(['capa', 'poncho', 'drapeado', 'chal']);
   const params = { capa: { largo: azar.elegir(['cadera', 'muslo', 'pantorrilla', 'tobillo', 'suelo']), ancho: redondear(azar.entre(0.6, 1.3)), cierre: 'broche', ribete: azar.bool(0.6), ribeteBajo: azar.bool(ornato) },
       poncho: { largo: azar.elegir(['cadera', 'muslo-alto', 'muslo']), ancho: redondear(azar.entre(0.8, 1.2)), listas: azar.int(0, 4), punta: redondear(azar.entre(0.02, 0.09), 2), patron: patronAzar(azar, 0.35) },
-      drapeado: { largo: azar.elegir(['pantorrilla', 'tobillo', 'suelo']), lado: azar.elegir(['izq', 'der']), pliegues: azar.int(3, 7), orla: azar.bool(0.6), patron: patronAzar(azar, 0.25) },
+      drapeado: { largo: azar.elegir(['pantorrilla', 'tobillo', 'suelo']), lado: azar.elegir(LADOS), pliegues: azar.int(3, 7), orla: azar.bool(0.6), patron: patronAzar(azar, 0.25) },
       chal: { largo: azar.elegir(['pecho', 'cintura', 'cadera']), flecos: azar.bool(0.5), patron: patronAzar(azar, 0.3) } }[tipo];
   return { tipo, params };
 }
@@ -6889,10 +7090,10 @@ function generarRopaNueva(opc = {}) {
     add('capa', tipo, params, col({ principal: pal.B ?? pal.A, secundario: pal.A }), 'Manto nuevo');
   }
   // Faja, cuello, calzado, accesorios
-  if (azar.bool(vestido ? 0.45 : 0.55)) add('faja', 'faja', { y: azar.elegir(['cintura', 'cintura', 'cadera', 'pecho']), ancho: redondear(azar.entre(0.008, 0.05), 3), hebilla: azar.bool(0.4), cuelga: azar.bool(0.3) ? azar.elegir(['izq', 'der']) : undefined, doble: azar.bool(0.2), patron: patronAzar(azar, 0.2) }, col({ principal: pal.C ?? pal.A, ribete: pal.D }), 'Faja nueva');
+  if (azar.bool(vestido ? 0.45 : 0.55)) add('faja', 'faja', { y: azar.elegir(['cintura', 'cintura', 'cadera', 'pecho']), ancho: redondear(azar.entre(0.008, 0.05), 3), hebilla: azar.bool(0.4), cuelga: azar.bool(0.3) ? azar.elegir(LADOS) : undefined, doble: azar.bool(0.2), patron: patronAzar(azar, 0.2) }, col({ principal: pal.C ?? pal.A, ribete: pal.D }), 'Faja nueva');
   if (azar.bool(festivo ? 0.8 : 0.4)) add('cuello', 'cuello', { tipo: azar.elegir(CUELLOS), colgante: azar.bool(0.4) }, col({ principal: pal.D ?? pal.B, secundario: pal.B }), 'Adorno de cuello nuevo');
   add('calzado', 'calzado', { tipo: azar.elegir(CALZADOS), hebilla: azar.bool(0.2) }, col({ principal: oscurecer(pal.C ?? pal.A, 0.35), secundario: pal.B }), 'Calzado nuevo');
-  if (azar.bool(ornato * 0.7)) add('accesorio', 'accesorio', { tipo: azar.elegir(['brazaletes', 'bolso']), alto: azar.bool(0.3), lado: azar.elegir(['izq', 'der']) }, col({ principal: pal.D }), 'Accesorio nuevo');
+  if (azar.bool(ornato * 0.7)) add('accesorio', 'accesorio', { tipo: azar.elegir(['brazaletes', 'bolso']), alto: azar.bool(0.3), lado: azar.elegir(LADOS) }, col({ principal: pal.D }), 'Accesorio nuevo');
   return { prendas: out, paleta: pal, nombre: `Ropa nueva (${estilo}), semilla ${semilla}` };
 }
 
@@ -7026,7 +7227,7 @@ const { quienEs } = __m['src/generador/rasgos-persona'];
 const { validarOpciones } = __m['src/generador/validacion'];
 
 /** Con `ropaNueva` o `estilo` se viste ropa inventada. */
-const pideRopaNueva = (opc) => !!(opc.ropaNueva || opc.estilo);
+const pideRopaNueva = (opc) => !!(opc?.ropaNueva || opc?.estilo);
 
 /** La persona que piden las opciones, con ropa inventada o del catálogo. */
 const personaSegun = (opc) => (pideRopaNueva(opc) ? generarPersonaConRopaNueva(opc) : generarPersona(opc));
@@ -7171,7 +7372,7 @@ function dibujarArbol(personas, { generaciones, titulo, detalle, compacto }) {
       lineas += `<path d="M${padre.x} ${yPies}V${yBarra}H${madre.x}V${yPies}M${x} ${yBarra}V${y - 2}" fill="none" stroke="${LINEA}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
     }
   }
-  const nombresGen = Array.from({ length: generaciones }, (_, g) => GENERACION[g]).reverse();
+  const nombresGen = GENERACION.slice(0, generaciones).reverse(); // la fila de arriba es la más antigua
   const etiquetas = nombresGen.map((n, i) => `<text x="8" y="${ALTO_TITULO + i * altoFila + 14}" font-size="11" fill="${LINEA}" font-weight="600">${escapar(n)}</text>`).join('');
   return armarLamina({ ancho: W, alto: H, titulo, cuerpo: `${lineas}${etiquetas}${figuras}${pies}` });
 }
@@ -7186,8 +7387,10 @@ const __e = {};
 // y los rasgos de su pueblo y de su época. Los nacimientos son coherentes entre generaciones (el padre unos 30 años mayor
 // que el hijo y la madre unos 26, con variación) y cada ancestro se retrata a los 35 años, en su propio año.
 
+const { mostrar } = __m['src/nucleo/texto'];
 const { personaSegun } = __m['src/generador/persona-vestida'];
-const { validarDetalle, validarSemilla } = __m['src/generador/validacion'];
+const { validarObjeto } = __m['src/generador/comprobaciones'];
+const { SEXOS, validarAnio, validarDetalle, validarSemilla } = __m['src/generador/validacion'];
 const { GENERACIONES_MAX, GENERACIONES_MIN, nombreDeRuta, validarLinaje } = __m['src/familia/linaje'];
 const { dibujarArbol } = __m['src/familia/arbol'];
 const { crearAzar } = __m['src/nucleo/azar'];
@@ -7206,19 +7409,20 @@ const NACE_PADRE = 30, NACE_MADRE = 26; // años de diferencia con el hijo, en p
  * Devuelve { svg, personas: [{ ruta, rol, generacion, sexo, edad, anio, nacimiento, etnia, nombre, persona }], titulo }.
  */
 function generarFamilia(opc = {}) {
+  validarObjeto(opc);
   const { semilla = 1, generaciones = 3, anio = 1950, edad = 30, sexo, etnia, linaje, saludo, detalle = 'medio', compacto, ...resto } = opc;
   validarDetalle(detalle);
   validarSemilla(semilla);
   if (!Number.isInteger(generaciones) || generaciones < GENERACIONES_MIN || generaciones > GENERACIONES_MAX) {
-    throw new Error(`generaciones no válidas: ${JSON.stringify(generaciones)}. Debe ser un entero de ${GENERACIONES_MIN} a ${GENERACIONES_MAX}.`);
+    throw new Error(`generaciones no válidas: ${mostrar(generaciones)}. Debe ser un entero de ${GENERACIONES_MIN} a ${GENERACIONES_MAX}.`);
   }
-  if (typeof anio !== 'number' || !Number.isFinite(anio)) throw new Error(`anio no válido: ${JSON.stringify(anio)}.`);
+  validarAnio(anio);
   validarLinaje(linaje, '', 0, generaciones);
   const azar = crearAzar(`familia:${semilla}`);
   const personas = [];
 
   const recorrer = (ruta, nodo, etniaHeredada, nacHijo, g) => {
-    const sexoDe = g === 0 ? (sexo ?? azar.hijo('sexo').elegir(['f', 'm'])) : (ruta.endsWith('p') ? 'm' : 'f');
+    const sexoDe = g === 0 ? (sexo ?? azar.hijo('sexo').elegir(SEXOS)) : (ruta.endsWith('p') ? 'm' : 'f');
     const e = nodo?.etnia ?? etniaHeredada;
     let nacimiento, anioRetrato, edadRetrato;
     if (g === 0) { edadRetrato = edad; anioRetrato = anio; nacimiento = anio - edad; }
@@ -7231,7 +7435,7 @@ function generarFamilia(opc = {}) {
     if (e !== undefined) opciones.etnia = e;
     let persona;
     try { persona = personaSegun(opciones); } catch (err) { throw new Error(`${nombreDeRuta(ruta)}: ${err.message}`, { cause: err }); }
-    personas.push({ ruta, rol: nodo?.nombre ?? nombreDeRuta(ruta), generacion: g, sexo: sexoDe, edad: edadRetrato, anio: anioRetrato, nacimiento, etnia: persona.etnia, nombre: nodo?.nombre ?? null, persona });
+    personas.push({ ruta, rol: nodo?.nombre || nombreDeRuta(ruta), generacion: g, sexo: sexoDe, edad: edadRetrato, anio: anioRetrato, nacimiento, etnia: persona.etnia, nombre: nodo?.nombre || null, persona });
     if (g < generaciones - 1) {
       recorrer(`${ruta}p`, nodo?.padre, e, nacimiento, g + 1);
       recorrer(`${ruta}m`, nodo?.madre, e, nacimiento, g + 1);
@@ -7325,7 +7529,11 @@ const QUIEN = { infantil: { f: 'Niña', m: 'Niño' }, adulta: { f: 'Mujer', m: '
 /** Cómo se rotula a la persona al pie: niño o niña hasta los 12 años, anciano o anciana desde los 65. */
 const rotuloDe = ({ sexo, edad }) => `${QUIEN[etapaDeEdad(edad)][sexo]}, ${edad} años`;
 
-const acortar = (texto, max = MAX_ROTULO) => (texto.length > max ? `${texto.slice(0, max - 1)}…` : texto);
+/** Acorta por caracteres y no por unidades UTF-16, para no partir un emoji. */
+const acortar = (texto, max = MAX_ROTULO) => {
+  const letras = [...texto];
+  return letras.length > max ? `${letras.slice(0, max - 1).join('')}…` : texto;
+};
 
 /** El nombre del grupo con una línea debajo, a lo ancho de sus columnas. Si no cabe se acorta, y el nombre entero queda en su <title>. */
 function rotuloDeGrupo({ titulo, ancho }, x, y) {
@@ -7367,7 +7575,7 @@ const __e = {};
 
 const { personaSegun, pideRopaNueva } = __m['src/generador/persona-vestida'];
 const { validarDetalle, validarNombres, validarSemilla } = __m['src/generador/validacion'];
-const { sugerencia } = __m['src/nucleo/texto'];
+const { sugerencia, mostrar } = __m['src/nucleo/texto'];
 const { AGRUPAR_ID, agruparFiguras, colocarGrupos } = __m['src/hoja/grupos'];
 const { dibujarHoja } = __m['src/hoja/rejilla'];
 
@@ -7389,22 +7597,22 @@ const columnasDe = (n) => Math.min(n, Math.ceil(Math.sqrt(n * 1.5)));
  * Devuelve { svg, personas: [{ indice, persona }], grupos: [{ titulo, indices }] (vacío sin `agrupar`), titulo, columnas, filas }.
  */
 function generarHoja(opc = {}) {
-  const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, agrupar, detalle = 'minimo', compacto } = opc;
   validarNombres(opc, OPCIONES_HOJA);
+  const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, agrupar, detalle = 'minimo', compacto } = opc;
   validarDetalle(detalle);
   validarSemilla(semilla);
   if (typeof comun !== 'object' || comun === null || Array.isArray(comun)) throw new Error('comun debe ser un objeto con opciones de generarPersona.');
-  if (titulo !== undefined && typeof titulo !== 'string') throw new Error(`titulo debe ser un texto, no ${JSON.stringify(titulo)}.`);
-  if (typeof etiquetas !== 'boolean') throw new Error(`etiquetas debe ser true o false, no ${JSON.stringify(etiquetas)}.`);
-  if (agrupar !== undefined && !AGRUPAR_ID.includes(agrupar)) throw new Error(`agrupar no válido: ${JSON.stringify(agrupar)}${sugerencia(agrupar, AGRUPAR_ID)}. Valores posibles: ${AGRUPAR_ID.join(', ')}.`);
+  if (titulo !== undefined && typeof titulo !== 'string') throw new Error(`titulo debe ser un texto, no ${mostrar(titulo)}.`);
+  if (typeof etiquetas !== 'boolean') throw new Error(`etiquetas debe ser true o false, no ${mostrar(etiquetas)}.`);
+  if (agrupar !== undefined && !AGRUPAR_ID.includes(agrupar)) throw new Error(`agrupar no válido: ${mostrar(agrupar)}${sugerencia(agrupar, AGRUPAR_ID)}. Valores posibles: ${AGRUPAR_ID.join(', ')}.`);
   const lista = Array.isArray(personas) ? personas : null;
   const cantidad = lista ? lista.length : personas;
   if (!Number.isInteger(cantidad) || cantidad < PERSONAS_MIN || cantidad > PERSONAS_MAX) {
-    throw new Error(`personas no válidas: ${lista ? `una lista de ${cantidad}` : JSON.stringify(personas)}. Debe ser un entero o una lista de ${PERSONAS_MIN} a ${PERSONAS_MAX}.`);
+    throw new Error(`personas no válidas: ${lista ? `una lista de ${cantidad}` : mostrar(personas)}. Debe ser un entero o una lista de ${PERSONAS_MIN} a ${PERSONAS_MAX}.`);
   }
   if (lista) lista.forEach((o, i) => { if (typeof o !== 'object' || o === null || Array.isArray(o)) throw new Error(`personas[${i}] debe ser un objeto con opciones de generarPersona.`); });
   const cols = columnas ?? columnasDe(cantidad);
-  if (!Number.isInteger(cols) || cols < COLUMNAS_MIN || cols > COLUMNAS_MAX) throw new Error(`columnas no válidas: ${JSON.stringify(columnas)}. Debe ser un entero de ${COLUMNAS_MIN} a ${COLUMNAS_MAX}.`);
+  if (!Number.isInteger(cols) || cols < COLUMNAS_MIN || cols > COLUMNAS_MAX) throw new Error(`columnas no válidas: ${mostrar(columnas)}. Debe ser un entero de ${COLUMNAS_MIN} a ${COLUMNAS_MAX}.`);
 
   const figuras = Array.from({ length: cantidad }, (_, i) => {
     const opciones = { semilla: `${semilla}:${i + 1}`, ...comun, ...(lista ? lista[i] : {}) };

@@ -8,8 +8,11 @@
 #                   raiz-minima letras o más; «ies>y» las cambia por otra cosa en vez de quitarlas
 #   vacias          palabras que no sirven para buscar; en cjk, caracteres sueltos que cortan el texto
 #   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
-#   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
+#   intencion.*     frases con las que se pregunta por el saludo, las gracias, la despedida, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#                   autor y titulo: lo que sigue a la frase tiene que hablar del libro («¿quién escribió la carta?» se busca); sola: no puede haber nada más
+#                   gracias y despedida: el mensaje entero tiene que serlo; cortesia: lo que puede acompañarlas («por todo», «ok»)
+#                   seguimiento: con qué empieza una pregunta que sigue a la anterior («¿Y la hermana?»)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
 #   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
 codigo	es
@@ -25,14 +28,23 @@ etiqueta.idioma	idioma|lengua
 etiqueta.capitulo	capitulo|cap.
 abreviaturas	Sr|Sra|Srta|Sres|Dr|Dra|Dña|Fr|Sto|Sta|Ud|Uds|Vd|Vds|VV|Cpn|Cap|Gral|Lic|Prof
 intencion.saludo.inicio	hola|buenas|buenos dias|buenas tardes|buenas noches|saludos|hey|como estas|como esta usted|que tal
-intencion.ayuda.contiene	ayuda|que puedo preguntar
-intencion.autor.contiene	quien escribio|quien lo escribio|quien escribio esto|quien lo ha escrito|quien es el autor|quien es la autora|quien es su autor|quien es su autora|quienes escribieron|autor del libro|autora del libro
-intencion.titulo.contiene	como se llama|titulo del libro|nombre del libro
+intencion.gracias.inicio	gracias|muchas gracias|mil gracias|muchisimas gracias|gracias a ti|gracias a usted|te lo agradezco|se lo agradezco|muy amable
+intencion.despedida.inicio	adios|chao|chau|hasta luego|hasta pronto|hasta manana|hasta la vista|hasta la proxima|hasta otra|nos vemos|me despido|buenas noches|que descanses|que tengas buen dia|que tenga buen dia
+intencion.cortesia.inicio	y|ok|vale|bien|muy bien|perfecto|genial|excelente|listo|bueno|pues|por todo|por tu ayuda|por su ayuda|por la ayuda|por ayudarme|por la informacion|por la respuesta|por responder|amigo|amiga|eso es todo|nada mas|de nuevo|otra vez|no|si
+intencion.ayuda.contiene	que puedo preguntar
+intencion.ayuda.sola	ayuda|ayudame|me ayudas|puedes ayudarme|me puedes ayudar|necesito ayuda
+intencion.autor.contiene	quien escribio|quien lo escribio|quien escribio esto|quien lo ha escrito|quien es el autor|quien es la autora|quien es su autor|quien es su autora|quienes escribieron|autor del libro|autora del libro|nombre del autor|nombre de la autora|de quien es el libro|de quien es este libro|quien es el escritor|quien es la escritora
+intencion.autor.sola	autor|autora
+intencion.titulo.contiene	como se llama|titulo del libro|nombre del libro|como se titula
+intencion.titulo.sola	titulo
 intencion.resumen.inicio	de que trata|de que va|de que se trata|resumen|resumeme|dame un resumen|hazme un resumen|un resumen
 intencion.resumen.contiene	de que trata el libro|de que va el libro
-intencion.resumen.libro	libro|obra|novela|cuento|relato|historia|texto|trama|argumento|favor|breve|corto|rapido|completo|entero|general|exactamente|gracias
+intencion.resumen.libro	libro|obra|novela|cuento|relato|historia|texto|trama|argumento|favor|breve|corto|rapido|completo|entero|general|exactamente|gracias|dime
+intencion.seguimiento.inicio	y|entonces|pero
 mensaje.vacia	Escribe una pregunta sobre el libro.
 mensaje.saludo	Hola. Soy el asistente de «{titulo}», de {autor}. Pregúntame algo del libro: te respondo citando sus pasajes.
+mensaje.gracias	De nada. Si quieres saber algo más de «{titulo}», pregúntame.
+mensaje.despedida	Adiós. Cuando quieras volver a «{titulo}», aquí estaré.
 mensaje.ayuda	Puedo responder citando pasajes del libro. Pregunta por un tema, un personaje o un objeto (por ejemplo, «¿qué pasa con el reloj?»), o pide «un resumen», «quién lo escribió» o «cómo se llama». Si el libro no habla de algo, te lo digo.
 mensaje.autor	«{titulo}» lo escribió {autor}.
 mensaje.titulo	El libro se llama «{titulo}».

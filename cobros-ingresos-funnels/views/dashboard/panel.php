@@ -44,18 +44,18 @@ $coloresSegmento = [
 <p class="subtitulo">Vista general de ingresos, cobros y conversión de usuarios a clientes.</p>
 <?php include __DIR__ . '/../_tasas_de_cambio.php'; ?>
 
-<?php $pagina = 'dashboard'; include __DIR__ . '/../_filtro_de_periodo.php'; ?>
+<?php $ruta = 'dashboard'; include __DIR__ . '/../_formulario_de_periodo.php'; ?>
 <p class="subtitulo">Si completás "Desde" y "Hasta" se usa ese rango exacto en vez del período de arriba.</p>
 
 <div class="grid grid-kpis">
     <div class="panel stat-tile">
         <span class="label">Facturado (período)</span>
-        <span class="value"><?= Config::dinero($kpis['facturado']) ?></span>
+        <span class="value"><?= dinero_usd($kpis['facturado']) ?></span>
         <?= comparaciones(variacion_pct($kpis['facturado'], $kpisAnterior['facturado']), variacion_pct($kpis['facturado'], $kpisAnioAnterior['facturado'])) ?>
     </div>
     <div class="panel stat-tile">
         <span class="label">Cobrado (período)</span>
-        <span class="value"><?= Config::dinero($kpis['cobrado']) ?></span>
+        <span class="value"><?= dinero_usd($kpis['cobrado']) ?></span>
         <?= comparaciones(variacion_pct($kpis['cobrado'], $kpisAnterior['cobrado']), variacion_pct($kpis['cobrado'], $kpisAnioAnterior['cobrado'])) ?>
     </div>
     <div class="panel stat-tile">
@@ -65,13 +65,13 @@ $coloresSegmento = [
     </div>
     <div class="panel stat-tile">
         <span class="label">Cartera pendiente</span>
-        <span class="value"><?= Config::dinero($carteraPendiente) ?></span>
+        <span class="value"><?= dinero_usd($carteraPendiente) ?></span>
         <span class="delta <?= $carteraPendiente > 0 ? 'critical' : 'good' ?>">Saldo abierto a hoy</span>
         <span class="delta"><a href="?page=cobranza">Ver quién debe</a></span>
     </div>
     <div class="panel stat-tile">
         <span class="label">Devoluciones pendientes</span>
-        <span class="value"><?= Config::dinero($devolucionesPendientes['total_usd']) ?></span>
+        <span class="value"><?= dinero_usd($devolucionesPendientes['total_usd']) ?></span>
         <?php if ($devolucionesPendientes['cantidad'] > 0): ?>
             <span class="delta critical"><a href="?page=notas"><?= $devolucionesPendientes['cantidad'] ?> <?= $devolucionesPendientes['cantidad'] === 1 ? 'nota' : 'notas' ?> sin devolver</a></span>
         <?php else: ?>
@@ -119,7 +119,7 @@ $coloresSegmento = [
             <span class="grupo-label"><?= $etapa ?><br><strong><?= $valor ?></strong></span>
         <?php endforeach; ?>
     </div>
-    <p class="subtitulo" style="margin-top:14px;"><a href="?page=funnel">Ver funnel completo &rarr;</a></p>
+    <p class="subtitulo nota-al-pie"><a href="?page=funnel">Ver funnel completo &rarr;</a></p>
 </div>
 
 <div class="panel">
@@ -138,7 +138,7 @@ $coloresSegmento = [
                                 'hbar-fill',
                                 'width:' . altura_en_pct((float) $fila['total_facturado'], $maxSeg) . '%',
                                 $coloresSegmento[$titulo],
-                                $fila['etiqueta'] . ': ' . Config::dinero((float) $fila['total_facturado']),
+                                $fila['etiqueta'] . ': ' . dinero_usd((float) $fila['total_facturado']),
                                 3
                             ) ?>
                         </span>

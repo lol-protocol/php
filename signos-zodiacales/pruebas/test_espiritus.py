@@ -29,6 +29,27 @@ class PruebasDeEspiritus(unittest.TestCase):
         self.assertEqual(self.esp["demonios"][0]["legiones"], 66)   # Bael
         self.assertEqual(self.esp["demonios"][8]["legiones"], 200)  # Paimon
 
+    def test_las_legiones_son_las_de_la_lista_de_wikipedia(self):
+        # Comparadas una a una el 26/12/2026: cambiar una cifra pide volver a la fuente (ver el README).
+        self.assertEqual([d["legiones"] for d in self.esp["demonios"]], [
+            66, 31, 26, 30, 36, 10, 40, 30, 200, 50, 40, 60,
+            85, 30, 60, 26, 60, 30, 30, 22, 36, 36, 26, 19,
+            36, 30, 19, 26, 40, 29, 29, 72, 66, 26, 30, 26,
+            20, 26, 40, 30, 30, 29, 50, 30, 36, 6, 37, 33,
+            48, 20, 40, 36, 30, 30, 20, 26, 30, 36, 30, 36,
+            33, 30, 30, 36, 30, 20, 29, 80, 30, 26, 36, 36,
+        ])
+
+    def test_los_coros_que_se_confundian_llevan_su_nombre(self):
+        # Son vecinos y sus nombres se parecen: ya estuvieron cambiados de sitio en tres idiomas.
+        for codigo, nombres in {
+            "ko": ("역품천사", "능품천사", "권품천사"),
+            "cs": ("Síly", "Mocnosti", "Knížata"),
+            "vi": ("Dũng thần", "Quyền thần", "Lãnh thần"),
+        }.items():
+            claves = ("coro_virtudes", "coro_potestades", "coro_principados")
+            self.assertEqual(tuple(self.esp["terminos"][c][codigo] for c in claves), nombres, codigo)
+
     def test_los_ids_no_se_repiten_ni_dentro_ni_entre_las_dos_listas(self):
         ids = [e["id"] for e in self.esp["angeles"] + self.esp["demonios"]]
         self.assertEqual(len(ids), len(set(ids)))
@@ -75,8 +96,11 @@ class PruebasDeEspiritus(unittest.TestCase):
     def test_el_coro_va_de_ocho_en_ocho(self):
         self.assertEqual(zodiaco.angel_de_fecha(datetime.date(2025, 3, 21))["coro"], "serafines")
         self.assertEqual(zodiaco.angel_de_fecha(datetime.date(2025, 3, 20))["coro"], "angeles")
-        coros = [zodiaco.CHOROS[(n - 1) // 8] for n in range(1, 73)]
-        self.assertEqual([coros.count(c) for c in zodiaco.CHOROS], [8] * 9)
+        self.assertIs(zodiaco.CHOROS, zodiaco.COROS)  # el nombre viejo, mal escrito, sigue valiendo
+        coros = [zodiaco.COROS[(n - 1) // 8] for n in range(1, 73)]
+        self.assertEqual([coros.count(c) for c in zodiaco.COROS], [8] * 9)
+        # 33 a 40, Potestades; 41 a 48, Virtudes (hasta 1.5.1 estaban al revés).
+        self.assertEqual([coros[n - 1] for n in (33, 40, 41, 48)], ["potestades", "potestades", "virtudes", "virtudes"])
 
     def test_las_consultas_por_fecha_rechazan_lo_que_no_es_una_fecha(self):
         for funcion in (zodiaco.angel_de_fecha, zodiaco.demonio_de_fecha):
@@ -171,39 +195,39 @@ class PruebasDeEspiritus(unittest.TestCase):
         self.assertLess(ficha.index(self.esp["terminos"]["demonios_titulo"]["ar"]), ficha.index("</div>"))
 
 
-class PruebasDeValidacionDeEspiritus(unittest.TestCase):
+class PruebasDeValidacionDeEspiritus(PruebasDeUnValidador):
     def setUp(self):
         self.esp = copy.deepcopy(zodiaco.cargar_espiritus())
 
-    def errores_con(self, texto):
-        return [e for e in generar.validar_espiritus(self.esp) if texto in e]
+    def validar(self):
+        return generar.validar_espiritus(self.esp)
 
     def test_detecta_un_angel_que_falta(self):
         del self.esp["angeles"][10]
-        self.assertTrue(self.errores_con("espiritus/angeles: tienen que ser 72"))
+        self.assertDetecta("espiritus/angeles: tienen que ser 72")
 
     def test_detecta_numeros_desordenados(self):
         self.esp["demonios"][0]["numero"], self.esp["demonios"][1]["numero"] = 2, 1
-        self.assertTrue(self.errores_con("espiritus/demonios: tienen que ser 72"))
+        self.assertDetecta("espiritus/demonios: tienen que ser 72")
 
     def test_detecta_una_cualidad_que_no_esta_en_el_glosario(self):
         self.esp["angeles"][0]["cualidades"].append("inventada")
-        self.assertTrue(self.errores_con("'inventada' no está en el glosario"))
+        self.assertDetecta("'inventada' no está en el glosario")
 
     def test_detecta_dos_cualidades_de_una_ficha_que_se_dicen_igual(self):
         self.esp["cualidades"]["lealtad"]["fa"] = self.esp["cualidades"]["fidelidad"]["fa"]
-        self.assertTrue(self.errores_con("'fidelidad' y 'lealtad' se dicen igual en fa"))
+        self.assertDetecta("'fidelidad' y 'lealtad' se dicen igual en fa")
 
     def test_detecta_un_alias_que_ya_es_de_otro(self):
         self.esp["angeles"][0]["alias"] = [self.esp["angeles"][1]["nombre"]]
-        self.assertTrue(self.errores_con("ya es de"))
+        self.assertDetecta("ya es de")
         self.esp["angeles"][0]["alias"] = [self.esp["demonios"][0]["nombre"]]
-        self.assertTrue(self.errores_con("ya es de"))
+        self.assertDetecta("ya es de")
 
     def test_detecta_un_alias_que_no_es_una_lista_de_nombres(self):
         for malo in ("Sitael", [1], [""], ["---"]):
             self.esp["angeles"][2]["alias"] = malo
-            self.assertTrue(self.errores_con("alias es una lista de nombres"), malo)
+            self.assertDetecta("alias es una lista de nombres", malo)
 
     def test_un_alias_valido_no_da_errores(self):
         self.esp["angeles"][0]["alias"] = ["Vehu-Iah"]
@@ -211,32 +235,32 @@ class PruebasDeValidacionDeEspiritus(unittest.TestCase):
 
     def test_detecta_una_cualidad_que_nadie_usa(self):
         self.esp["cualidades"]["sobrante"] = dict(self.esp["cualidades"]["amor"])
-        self.assertTrue(self.errores_con("espiritus/cualidades/sobrante: nadie la usa"))
+        self.assertDetecta("espiritus/cualidades/sobrante: nadie la usa")
 
     def test_detecta_una_cualidad_sin_un_idioma(self):
         del self.esp["cualidades"]["amor"]["sw"]
-        self.assertTrue(self.errores_con("espiritus/cualidades/amor: no tiene exactamente"))
+        self.assertDetecta("espiritus/cualidades/amor: no tiene exactamente")
 
     def test_detecta_un_texto_vacio(self):
         self.esp["cualidades"]["amor"]["fi"] = "  "
-        self.assertTrue(self.errores_con("espiritus/cualidades/amor/fi"))
+        self.assertDetecta("espiritus/cualidades/amor/fi")
 
     def test_detecta_un_termino_que_falta(self):
         del self.esp["terminos"]["rango_rey"]
-        self.assertTrue(self.errores_con("espiritus/terminos"))
+        self.assertDetecta("espiritus/terminos")
 
     def test_detecta_un_rango_desconocido_y_legiones_invalidas(self):
         self.esp["demonios"][0]["rangos"] = ["emperador"]
-        self.assertTrue(self.errores_con("espiritus/demonios/1: rangos"))
+        self.assertDetecta("espiritus/demonios/1: rangos")
         self.esp["demonios"][0]["rangos"] = ["rey"]
         self.esp["demonios"][0]["legiones"] = 0
-        self.assertTrue(self.errores_con("espiritus/demonios/1: legiones"))
+        self.assertDetecta("espiritus/demonios/1: legiones")
         self.esp["demonios"][0]["legiones"] = None
-        self.assertEqual(self.errores_con("legiones"), [])
+        self.assertEqual([e for e in self.validar() if "legiones" in e], [])
 
     def test_detecta_ids_repetidos_y_cualidades_repetidas(self):
         self.esp["angeles"][1]["id"] = self.esp["angeles"][0]["id"]
-        self.assertTrue(self.errores_con("ids repetidos"))
+        self.assertDetecta("ids repetidos")
         self.esp["angeles"][1]["id"] = "jeliel"
         self.esp["angeles"][0]["cualidades"] = ["amor", "amor"]
-        self.assertTrue(self.errores_con("espiritus/angeles/1: de 1 a 5 cualidades"))
+        self.assertDetecta("espiritus/angeles/1: de 1 a 5 cualidades")

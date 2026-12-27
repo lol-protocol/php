@@ -286,30 +286,30 @@ Z Szem ha-Mephorasz, „72-literowego imienia”, które kabała wyprowadza z Ks
 | 30 | Omael | Panowania | 18/08 – 22/08 | Płodność, cierpliwość, obfitość |
 | 31 | Lecabel | Panowania | 23/08 – 28/08 | Talent, rolnictwo, inteligencja |
 | 32 | Vasariah | Panowania | 29/08 – 02/09 | Łaskawość, sprawiedliwość, pamięć |
-| 33 | Yehuiah | Moce | 03/09 – 07/09 | Wierność, lojalność, rozeznanie |
-| 34 | Lehahiah | Moce | 08/09 – 12/09 | Posłuszeństwo, fortuna, pokój |
-| 35 | Chavakiah | Moce | 13/09 – 17/09 | Pojednanie, spadki, harmonia |
-| 36 | Menadel | Moce | 18/09 – 22/09 | Praca, wierność, wyzwolenie |
-| 37 | Aniel | Moce | 23/09 – 27/09 | Nauka, zwycięstwo, mądrość |
-| 38 | Haamiah | Moce | 28/09 – 02/10 | Prawda, ochrona, wiara |
-| 39 | Rehael | Moce | 03/10 – 07/10 | Zdrowie, długie życie, posłuszeństwo |
-| 40 | Ieiazel | Moce | 08/10 – 12/10 | Pocieszenie, wyzwolenie, sztuki |
-| 41 | Hahahel | Władze | 13/10 – 17/10 | Wiara, powołanie, ochrona |
-| 42 | Mikael | Władze | 18/10 – 22/10 | Porządek, podróże, ochrona |
-| 43 | Veuliah | Władze | 23/10 – 27/10 | Pomyślność, pokój, obfitość |
-| 44 | Yelahiah | Władze | 28/10 – 01/11 | Sprawiedliwość, odwaga, ochrona |
-| 45 | Sealiah | Władze | 02/11 – 06/11 | Otucha, energia, wola |
-| 46 | Ariel | Władze | 07/11 – 11/11 | Percepcja, objawienie, intuicja |
-| 47 | Asaliah | Władze | 12/11 – 16/11 | Kontemplacja, prawda, sprawiedliwość |
-| 48 | Mihael | Władze | 17/11 – 21/11 | Płodność, miłość, harmonia |
-| 49 | Vehuel | Księstwa | 22/11 – 26/11 | Wielkość, podziw, wyniesienie |
-| 50 | Daniel | Księstwa | 27/11 – 01/12 | Elokwencja, sprawiedliwość, rada |
-| 51 | Hahasiah | Księstwa | 02/12 – 06/12 | Mądrość, uzdrawianie, tajemnice |
-| 52 | Imamiah | Księstwa | 07/12 – 11/12 | Wyzwolenie, podróże, ochrona |
-| 53 | Nanael | Księstwa | 12/12 – 16/12 | Studia, dyplomacja, komunikacja |
-| 54 | Nithael | Księstwa | 17/12 – 21/12 | Długie życie, stabilność, łaska |
-| 55 | Mebahiah | Księstwa | 22/12 – 26/12 | Pocieszenie, jasność umysłu, cnota |
-| 56 | Poyel | Księstwa | 27/12 – 31/12 | Fortuna, wsparcie, sukces |
+| 33 | Yehuiah | Władze | 03/09 – 07/09 | Wierność, lojalność, rozeznanie |
+| 34 | Lehahiah | Władze | 08/09 – 12/09 | Posłuszeństwo, fortuna, pokój |
+| 35 | Chavakiah | Władze | 13/09 – 17/09 | Pojednanie, spadki, harmonia |
+| 36 | Menadel | Władze | 18/09 – 22/09 | Praca, wierność, wyzwolenie |
+| 37 | Aniel | Władze | 23/09 – 27/09 | Nauka, zwycięstwo, mądrość |
+| 38 | Haamiah | Władze | 28/09 – 02/10 | Prawda, ochrona, wiara |
+| 39 | Rehael | Władze | 03/10 – 07/10 | Zdrowie, długie życie, posłuszeństwo |
+| 40 | Ieiazel | Władze | 08/10 – 12/10 | Pocieszenie, wyzwolenie, sztuki |
+| 41 | Hahahel | Moce | 13/10 – 17/10 | Wiara, powołanie, ochrona |
+| 42 | Mikael | Moce | 18/10 – 22/10 | Porządek, podróże, ochrona |
+| 43 | Veuliah | Moce | 23/10 – 27/10 | Pomyślność, pokój, obfitość |
+| 44 | Yelahiah | Moce | 28/10 – 01/11 | Sprawiedliwość, odwaga, ochrona |
+| 45 | Sealiah | Moce | 02/11 – 06/11 | Otucha, energia, wola |
+| 46 | Ariel | Moce | 07/11 – 11/11 | Percepcja, objawienie, intuicja |
+| 47 | Asaliah | Moce | 12/11 – 16/11 | Kontemplacja, prawda, sprawiedliwość |
+| 48 | Mihael | Moce | 17/11 – 21/11 | Płodność, miłość, harmonia |
+| 49 | Vehuel | Zwierzchności | 22/11 – 26/11 | Wielkość, podziw, wyniesienie |
+| 50 | Daniel | Zwierzchności | 27/11 – 01/12 | Elokwencja, sprawiedliwość, rada |
+| 51 | Hahasiah | Zwierzchności | 02/12 – 06/12 | Mądrość, uzdrawianie, tajemnice |
+| 52 | Imamiah | Zwierzchności | 07/12 – 11/12 | Wyzwolenie, podróże, ochrona |
+| 53 | Nanael | Zwierzchności | 12/12 – 16/12 | Studia, dyplomacja, komunikacja |
+| 54 | Nithael | Zwierzchności | 17/12 – 21/12 | Długie życie, stabilność, łaska |
+| 55 | Mebahiah | Zwierzchności | 22/12 – 26/12 | Pocieszenie, jasność umysłu, cnota |
+| 56 | Poyel | Zwierzchności | 27/12 – 31/12 | Fortuna, wsparcie, sukces |
 | 57 | Nemamiah | Archaniołowie | 01/01 – 05/01 | Pomyślność, sukces, wyzwolenie |
 | 58 | Yeialel | Archaniołowie | 06/01 – 10/01 | Odwaga, uzdrawianie, spokój ducha |
 | 59 | Harahel | Archaniołowie | 11/01 – 15/01 | Bogactwo, literatura, studia |
@@ -338,11 +338,11 @@ Z Goecji (XVII w.), grimuaru, który nie należy do Biblii. Każdy duch dzieli o
 | 3 | Vassago | Książę | 26 | 31/03 – 04/04 | Przeszłość i przyszłość, zagubione przedmioty |
 | 4 | Samigina | Markiz | 30 | 05/04 – 09/04 | Sztuki wyzwolone, dusze zmarłych |
 | 5 | Marbas | Prezydent | 36 | 10/04 – 14/04 | Tajemnice, choroby, uzdrawianie, sztuki mechaniczne |
-| 6 | Valefor | Diuk | 10 | 15/04 – 19/04 | Duchy opiekuńcze, kradzież |
+| 6 | Valefor | Diuk | 10 | 15/04 – 19/04 | Chowańce, kradzież |
 | 7 | Amon | Markiz | 40 | 20/04 – 25/04 | Przeszłość i przyszłość, pojednanie, wrogość |
 | 8 | Barbatos | Diuk | 30 | 26/04 – 30/04 | Mowa zwierząt, skarby, pojednanie |
 | 9 | Paimon | Król | 200 | 01/05 – 05/05 | Nauki, sztuki, tajemnice, godności |
-| 10 | Buer | Prezydent | 50 | 06/05 – 10/05 | Filozofia, rośliny, uzdrawianie, duchy opiekuńcze |
+| 10 | Buer | Prezydent | 50 | 06/05 – 10/05 | Filozofia, rośliny, uzdrawianie, chowańce |
 | 11 | Gusion | Diuk | 40 | 11/05 – 15/05 | Przeszłość i przyszłość, pojednanie, zaszczyty |
 | 12 | Sitri | Książę | 60 | 16/05 – 20/05 | Miłość, pożądanie, tajemnice |
 | 13 | Beleth | Król | 85 | 21/05 – 26/05 | Miłość, pożądanie |
@@ -352,10 +352,10 @@ Z Goecji (XVII w.), grimuaru, który nie należy do Biblii. Każdy duch dzieli o
 | 17 | Botis | Prezydent / Hrabia | 60 | 11/06 – 15/06 | Przeszłość i przyszłość, pojednanie |
 | 18 | Bathin | Diuk | 30 | 16/06 – 20/06 | Rośliny, kamienie szlachetne, szybkie przenoszenie |
 | 19 | Sallos | Diuk | 30 | 21/06 – 26/06 | Miłość |
-| 20 | Purson | Król | 22 | 27/06 – 02/07 | Skarby, przeszłość i przyszłość, duchy opiekuńcze |
+| 20 | Purson | Król | 22 | 27/06 – 02/07 | Skarby, przeszłość i przyszłość, chowańce |
 | 21 | Marax | Prezydent / Hrabia | 36 | 03/07 – 07/07 | Astronomia, sztuki wyzwolone, rośliny |
-| 22 | Ipos | Hrabia / Książę | 36 | 08/07 – 12/07 | Przeszłość i przyszłość, odwaga, dowcip |
-| 23 | Aim | Diuk | 26 | 13/07 – 17/07 | Pożary, dowcip, tajemnice |
+| 22 | Ipos | Hrabia / Książę | 36 | 08/07 – 12/07 | Przeszłość i przyszłość, odwaga, bystrość |
+| 23 | Aim | Diuk | 26 | 13/07 – 17/07 | Pożary, bystrość, tajemnice |
 | 24 | Naberius | Markiz | 19 | 18/07 – 22/07 | Retoryka, sztuki, zaszczyty |
 | 25 | Glasya-Labolas | Prezydent / Hrabia | 36 | 23/07 – 28/07 | Nauki, przemoc, przeszłość i przyszłość, niewidzialność |
 | 26 | Bune | Diuk | 30 | 29/07 – 02/08 | Bogactwo, elokwencja, zmarli |
@@ -375,7 +375,7 @@ Z Goecji (XVII w.), grimuaru, który nie należy do Biblii. Każdy duch dzieli o
 | 40 | Raum | Hrabia | 30 | 08/10 – 12/10 | Kradzież, zniszczenie, przeszłość i przyszłość |
 | 41 | Focalor | Diuk | 30 | 13/10 – 17/10 | Morze, wiatry, rozbicia statków |
 | 42 | Vepar | Diuk | 29 | 18/10 – 22/10 | Morze, burze, rany |
-| 43 | Sabnock | Markiz | 50 | 23/10 – 27/10 | Twierdze, rany, duchy opiekuńcze |
+| 43 | Sabnock | Markiz | 50 | 23/10 – 27/10 | Twierdze, rany, chowańce |
 | 44 | Shax | Markiz | 30 | 28/10 – 01/11 | Ślepota, głuchota, kradzież |
 | 45 | Vine | Król / Hrabia | 36 | 02/11 – 06/11 | Czary, burze, twierdze |
 | 46 | Bifrons | Hrabia | 6 | 07/11 – 11/11 | Astrologia, matematyka, rośliny, zmarli |
@@ -383,7 +383,7 @@ Z Goecji (XVII w.), grimuaru, który nie należy do Biblii. Każdy duch dzieli o
 | 48 | Haagenti | Prezydent | 33 | 17/11 – 21/11 | Przemiana, mądrość, alchemia |
 | 49 | Crocell | Diuk | 48 | 22/11 – 26/11 | Matematyka, sztuki, woda |
 | 50 | Furcas | Rycerz | 20 | 27/11 – 01/12 | Filozofia, astrologia, chiromancja |
-| 51 | Balam | Król | 40 | 02/12 – 06/12 | Przeszłość i przyszłość, niewidzialność, dowcip |
+| 51 | Balam | Król | 40 | 02/12 – 06/12 | Przeszłość i przyszłość, niewidzialność, bystrość |
 | 52 | Alloces | Diuk | 36 | 07/12 – 11/12 | Astronomia, sztuki wyzwolone |
 | 53 | Caim | Prezydent | 30 | 12/12 – 16/12 | Mowa zwierząt, przeszłość i przyszłość |
 | 54 | Murmur | Diuk / Hrabia | 30 | 17/12 – 21/12 | Muzyka, filozofia, dusze zmarłych |
@@ -393,14 +393,14 @@ Z Goecji (XVII w.), grimuaru, który nie należy do Biblii. Każdy duch dzieli o
 | 58 | Amy | Prezydent | 36 | 06/01 – 10/01 | Astrologia, sztuki wyzwolone, skarby |
 | 59 | Orias | Markiz | 30 | 11/01 – 15/01 | Astrologia, przemiana, zaszczyty |
 | 60 | Vapula | Diuk | 36 | 16/01 – 19/01 | Sztuki mechaniczne, filozofia, nauki |
-| 61 | Zagan | Król / Prezydent | 33 | 20/01 – 24/01 | Przemiana, dowcip |
+| 61 | Zagan | Król / Prezydent | 33 | 20/01 – 24/01 | Przemiana, bystrość |
 | 62 | Valac | Prezydent | 30 | 25/01 – 29/01 | Skarby, węże |
 | 63 | Andras | Markiz | 30 | 30/01 – 03/02 | Niezgoda, przemoc |
-| 64 | Flauros | Diuk | 20 | 04/02 – 08/02 | Przeszłość i przyszłość, ogień |
+| 64 | Flauros | Diuk | 36 | 04/02 – 08/02 | Przeszłość i przyszłość, ogień |
 | 65 | Andrealphus | Markiz | 30 | 09/02 – 13/02 | Matematyka, astronomia, przemiana |
 | 66 | Kimaris | Markiz | 20 | 14/02 – 18/02 | Retoryka, logika, zagubione przedmioty |
 | 67 | Amdusias | Diuk | 29 | 19/02 – 23/02 | Muzyka, drzewa |
-| 68 | Belial | Król | 80 | 24/02 – 28/02 | Przychylność, godności, duchy opiekuńcze |
+| 68 | Belial | Król | 80 | 24/02 – 28/02 | Przychylność, godności, chowańce |
 | 69 | Decarabia | Markiz | 30 | 01/03 – 05/03 | Ptaki, kamienie szlachetne, rośliny |
 | 70 | Seere | Książę | 26 | 06/03 – 10/03 | Szybkie przenoszenie, kradzież, zagubione przedmioty |
 | 71 | Dantalion | Diuk | 36 | 11/03 – 15/03 | Myśli, nauki, miłość |
@@ -443,11 +443,11 @@ Popularny horoskop 21 drzew, przedstawiany jako druidzki lub galijski, choć jes
 | Wierzba płacząca | *Salix babylonica* | 01/03 – 10/03 · 03/09 – 12/09 | Wrażliwość, intuicja, melancholia |
 | Lipa | *Tilia cordata* | 11/03 – 20/03 · 13/09 – 22/09 | Spokój ducha, przyjaźń, harmonia |
 | Dąb | *Quercus robur* | 21/03 – 21/03 | Siła, odwaga, niezależność |
-| Leszczyna | *Corylus avellana* | 22/03 – 31/03 · 24/09 – 03/10 | Ciekawość, dowcip, oryginalność |
+| Leszczyna | *Corylus avellana* | 22/03 – 31/03 · 24/09 – 03/10 | Ciekawość, bystrość, oryginalność |
 | Jarzębina | *Sorbus aucuparia* | 01/04 – 10/04 · 04/10 – 13/10 | Wrażliwość, urok, harmonia |
 | Klon | *Acer campestre* | 11/04 – 20/04 · 14/10 – 23/10 | Niezależność, wyobraźnia, oryginalność |
 | Orzech włoski | *Juglans regia* | 21/04 – 30/04 · 24/10 – 11/11 | Siła, pasja, ambicja |
-| Kasztanowiec | *Castanea sativa* | 15/05 – 24/05 · 12/11 – 21/11 | Sprawiedliwość, uczciwość, hojność |
+| Kasztan | *Castanea sativa* | 15/05 – 24/05 · 12/11 – 21/11 | Sprawiedliwość, uczciwość, hojność |
 | Jesion | *Fraxinus excelsior* | 25/05 – 03/06 · 22/11 – 01/12 | Ambicja, przygoda, energia |
 | Grab | *Carpinus betulus* | 04/06 – 13/06 · 02/12 – 11/12 | Dyskrecja, praktyczność, elegancja |
 | Figowiec | *Ficus carica* | 14/06 – 23/06 · 12/12 – 21/12 | Zmysłowość, towarzyskość, obfitość |
@@ -474,7 +474,7 @@ W astrologii wedyjskiej każdy z 27 domów księżycowych (nakszatr) ma swoje dr
 | 10 | Magha | Baniano | *Ficus benghalensis* | Ród, autorytet, szlachetność |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Przyjemność, kreatywność, odpoczynek |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Przyjaźń, hojność, wsparcie |
-| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Zręczność, dowcip, uzdrawianie |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Zręczność, bystrość, uzdrawianie |
 | 14 | Chitra | Bel | *Aegle marmelos* | Piękno, stwarzanie, blask |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Niezależność, elastyczność, handel |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Determinacja, ambicja, wytrwałość |

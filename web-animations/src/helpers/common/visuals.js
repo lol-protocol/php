@@ -26,6 +26,7 @@ const Transform = {
 
 // Helpers para crear efectos comunes
 const Effects = {
+    /** @deprecated desde dic 2026: ninguna animación lo usa; usa randomBetween. */
     randomPosition: (maxX, maxY) => ({
         x: Math.random() * maxX,
         y: Math.random() * maxY
@@ -35,6 +36,8 @@ const Effects = {
     randomDelay: (min = 0, max = 1) => Effects.randomBetween(min, max),
     /** @deprecated desde dic 2026: era igual a randomDelay; usa randomBetween. */
     randomDuration: (min = 1, max = 3) => Effects.randomBetween(min, max),
+    // Arranca y frena suave: de 0 a 1 cuando t va de 0 a 1.
+    easeInOut: (t) => (1 - Math.cos(t * Math.PI)) / 2,
     polarToCartesian: (radius, angle) => ({
         x: Math.cos(angle) * radius,
         y: Math.sin(angle) * radius

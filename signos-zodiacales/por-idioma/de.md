@@ -286,22 +286,22 @@ Aus dem Schem ha-Mephorasch, dem „72-buchstabigen Namen“, den die Kabbala au
 | 30 | Omael | Herrschaften | 18/08 – 22/08 | Fruchtbarkeit, Geduld, Fülle |
 | 31 | Lecabel | Herrschaften | 23/08 – 28/08 | Begabung, Landwirtschaft, Intelligenz |
 | 32 | Vasariah | Herrschaften | 29/08 – 02/09 | Milde, Gerechtigkeit, Gedächtnis |
-| 33 | Yehuiah | Mächte | 03/09 – 07/09 | Treue, Loyalität, Unterscheidungsvermögen |
-| 34 | Lehahiah | Mächte | 08/09 – 12/09 | Gehorsam, Glück, Frieden |
-| 35 | Chavakiah | Mächte | 13/09 – 17/09 | Versöhnung, Erbschaften, Harmonie |
-| 36 | Menadel | Mächte | 18/09 – 22/09 | Arbeit, Treue, Befreiung |
-| 37 | Aniel | Mächte | 23/09 – 27/09 | Wissenschaft, Sieg, Weisheit |
-| 38 | Haamiah | Mächte | 28/09 – 02/10 | Wahrheit, Schutz, Glaube |
-| 39 | Rehael | Mächte | 03/10 – 07/10 | Gesundheit, langes Leben, Gehorsam |
-| 40 | Ieiazel | Mächte | 08/10 – 12/10 | Trost, Befreiung, Künste |
-| 41 | Hahahel | Gewalten | 13/10 – 17/10 | Glaube, Berufung, Schutz |
-| 42 | Mikael | Gewalten | 18/10 – 22/10 | Ordnung, Reisen, Schutz |
-| 43 | Veuliah | Gewalten | 23/10 – 27/10 | Wohlstand, Frieden, Fülle |
-| 44 | Yelahiah | Gewalten | 28/10 – 01/11 | Gerechtigkeit, Mut, Schutz |
-| 45 | Sealiah | Gewalten | 02/11 – 06/11 | Zuversicht, Energie, Wille |
-| 46 | Ariel | Gewalten | 07/11 – 11/11 | Wahrnehmung, Offenbarung, Intuition |
-| 47 | Asaliah | Gewalten | 12/11 – 16/11 | Kontemplation, Wahrheit, Gerechtigkeit |
-| 48 | Mihael | Gewalten | 17/11 – 21/11 | Fruchtbarkeit, Liebe, Harmonie |
+| 33 | Yehuiah | Gewalten | 03/09 – 07/09 | Treue, Loyalität, Unterscheidungsvermögen |
+| 34 | Lehahiah | Gewalten | 08/09 – 12/09 | Gehorsam, Glück, Frieden |
+| 35 | Chavakiah | Gewalten | 13/09 – 17/09 | Versöhnung, Erbschaften, Harmonie |
+| 36 | Menadel | Gewalten | 18/09 – 22/09 | Arbeit, Treue, Befreiung |
+| 37 | Aniel | Gewalten | 23/09 – 27/09 | Wissenschaft, Sieg, Weisheit |
+| 38 | Haamiah | Gewalten | 28/09 – 02/10 | Wahrheit, Schutz, Glaube |
+| 39 | Rehael | Gewalten | 03/10 – 07/10 | Gesundheit, langes Leben, Gehorsam |
+| 40 | Ieiazel | Gewalten | 08/10 – 12/10 | Trost, Befreiung, Künste |
+| 41 | Hahahel | Mächte | 13/10 – 17/10 | Glaube, Berufung, Schutz |
+| 42 | Mikael | Mächte | 18/10 – 22/10 | Ordnung, Reisen, Schutz |
+| 43 | Veuliah | Mächte | 23/10 – 27/10 | Wohlstand, Frieden, Fülle |
+| 44 | Yelahiah | Mächte | 28/10 – 01/11 | Gerechtigkeit, Mut, Schutz |
+| 45 | Sealiah | Mächte | 02/11 – 06/11 | Zuversicht, Energie, Wille |
+| 46 | Ariel | Mächte | 07/11 – 11/11 | Wahrnehmung, Offenbarung, Intuition |
+| 47 | Asaliah | Mächte | 12/11 – 16/11 | Kontemplation, Wahrheit, Gerechtigkeit |
+| 48 | Mihael | Mächte | 17/11 – 21/11 | Fruchtbarkeit, Liebe, Harmonie |
 | 49 | Vehuel | Fürstentümer | 22/11 – 26/11 | Größe, Bewunderung, Erhebung |
 | 50 | Daniel | Fürstentümer | 27/11 – 01/12 | Redegewandtheit, Gerechtigkeit, Rat |
 | 51 | Hahasiah | Fürstentümer | 02/12 – 06/12 | Weisheit, Heilung, Geheimnisse |
@@ -338,11 +338,11 @@ Aus der Goetia (17. Jahrhundert), einem Zauberbuch, das nicht zur Bibel gehört.
 | 3 | Vassago | Prinz | 26 | 31/03 – 04/04 | Vergangenheit und Zukunft, verlorene Gegenstände |
 | 4 | Samigina | Marquis | 30 | 05/04 – 09/04 | Freie Künste, Seelen der Verstorbenen |
 | 5 | Marbas | Präsident | 36 | 10/04 – 14/04 | Geheimnisse, Krankheiten, Heilung, Handwerkskünste |
-| 6 | Valefor | Herzog | 10 | 15/04 – 19/04 | Schutzgeister, Diebstahl |
+| 6 | Valefor | Herzog | 10 | 15/04 – 19/04 | Hilfsgeister, Diebstahl |
 | 7 | Amon | Marquis | 40 | 20/04 – 25/04 | Vergangenheit und Zukunft, Versöhnung, Feindschaft |
 | 8 | Barbatos | Herzog | 30 | 26/04 – 30/04 | Sprache der Tiere, Schätze, Versöhnung |
 | 9 | Paimon | König | 200 | 01/05 – 05/05 | Wissenschaften, Künste, Geheimnisse, Würden |
-| 10 | Buer | Präsident | 50 | 06/05 – 10/05 | Philosophie, Pflanzen, Heilung, Schutzgeister |
+| 10 | Buer | Präsident | 50 | 06/05 – 10/05 | Philosophie, Pflanzen, Heilung, Hilfsgeister |
 | 11 | Gusion | Herzog | 40 | 11/05 – 15/05 | Vergangenheit und Zukunft, Versöhnung, Ehren |
 | 12 | Sitri | Prinz | 60 | 16/05 – 20/05 | Liebe, Verlangen, Geheimnisse |
 | 13 | Beleth | König | 85 | 21/05 – 26/05 | Liebe, Verlangen |
@@ -352,10 +352,10 @@ Aus der Goetia (17. Jahrhundert), einem Zauberbuch, das nicht zur Bibel gehört.
 | 17 | Botis | Präsident / Graf | 60 | 11/06 – 15/06 | Vergangenheit und Zukunft, Versöhnung |
 | 18 | Bathin | Herzog | 30 | 16/06 – 20/06 | Pflanzen, Edelsteine, schnelle Ortswechsel |
 | 19 | Sallos | Herzog | 30 | 21/06 – 26/06 | Liebe |
-| 20 | Purson | König | 22 | 27/06 – 02/07 | Schätze, Vergangenheit und Zukunft, Schutzgeister |
+| 20 | Purson | König | 22 | 27/06 – 02/07 | Schätze, Vergangenheit und Zukunft, Hilfsgeister |
 | 21 | Marax | Präsident / Graf | 36 | 03/07 – 07/07 | Astronomie, freie Künste, Pflanzen |
-| 22 | Ipos | Graf / Prinz | 36 | 08/07 – 12/07 | Vergangenheit und Zukunft, Mut, Witz |
-| 23 | Aim | Herzog | 26 | 13/07 – 17/07 | Brände, Witz, Geheimnisse |
+| 22 | Ipos | Graf / Prinz | 36 | 08/07 – 12/07 | Vergangenheit und Zukunft, Mut, Scharfsinn |
+| 23 | Aim | Herzog | 26 | 13/07 – 17/07 | Brände, Scharfsinn, Geheimnisse |
 | 24 | Naberius | Marquis | 19 | 18/07 – 22/07 | Rhetorik, Künste, Ehren |
 | 25 | Glasya-Labolas | Präsident / Graf | 36 | 23/07 – 28/07 | Wissenschaften, Gewalt, Vergangenheit und Zukunft, Unsichtbarkeit |
 | 26 | Bune | Herzog | 30 | 29/07 – 02/08 | Reichtum, Redegewandtheit, Tote |
@@ -375,7 +375,7 @@ Aus der Goetia (17. Jahrhundert), einem Zauberbuch, das nicht zur Bibel gehört.
 | 40 | Raum | Graf | 30 | 08/10 – 12/10 | Diebstahl, Zerstörung, Vergangenheit und Zukunft |
 | 41 | Focalor | Herzog | 30 | 13/10 – 17/10 | Meer, Winde, Schiffbrüche |
 | 42 | Vepar | Herzog | 29 | 18/10 – 22/10 | Meer, Stürme, Wunden |
-| 43 | Sabnock | Marquis | 50 | 23/10 – 27/10 | Festungen, Wunden, Schutzgeister |
+| 43 | Sabnock | Marquis | 50 | 23/10 – 27/10 | Festungen, Wunden, Hilfsgeister |
 | 44 | Shax | Marquis | 30 | 28/10 – 01/11 | Blindheit, Taubheit, Diebstahl |
 | 45 | Vine | König / Graf | 36 | 02/11 – 06/11 | Hexerei, Stürme, Festungen |
 | 46 | Bifrons | Graf | 6 | 07/11 – 11/11 | Astrologie, Mathematik, Pflanzen, Tote |
@@ -383,7 +383,7 @@ Aus der Goetia (17. Jahrhundert), einem Zauberbuch, das nicht zur Bibel gehört.
 | 48 | Haagenti | Präsident | 33 | 17/11 – 21/11 | Verwandlung, Weisheit, Alchemie |
 | 49 | Crocell | Herzog | 48 | 22/11 – 26/11 | Mathematik, Künste, Wasser |
 | 50 | Furcas | Ritter | 20 | 27/11 – 01/12 | Philosophie, Astrologie, Handlesekunst |
-| 51 | Balam | König | 40 | 02/12 – 06/12 | Vergangenheit und Zukunft, Unsichtbarkeit, Witz |
+| 51 | Balam | König | 40 | 02/12 – 06/12 | Vergangenheit und Zukunft, Unsichtbarkeit, Scharfsinn |
 | 52 | Alloces | Herzog | 36 | 07/12 – 11/12 | Astronomie, freie Künste |
 | 53 | Caim | Präsident | 30 | 12/12 – 16/12 | Sprache der Tiere, Vergangenheit und Zukunft |
 | 54 | Murmur | Herzog / Graf | 30 | 17/12 – 21/12 | Musik, Philosophie, Seelen der Verstorbenen |
@@ -393,14 +393,14 @@ Aus der Goetia (17. Jahrhundert), einem Zauberbuch, das nicht zur Bibel gehört.
 | 58 | Amy | Präsident | 36 | 06/01 – 10/01 | Astrologie, freie Künste, Schätze |
 | 59 | Orias | Marquis | 30 | 11/01 – 15/01 | Astrologie, Verwandlung, Ehren |
 | 60 | Vapula | Herzog | 36 | 16/01 – 19/01 | Handwerkskünste, Philosophie, Wissenschaften |
-| 61 | Zagan | König / Präsident | 33 | 20/01 – 24/01 | Verwandlung, Witz |
+| 61 | Zagan | König / Präsident | 33 | 20/01 – 24/01 | Verwandlung, Scharfsinn |
 | 62 | Valac | Präsident | 30 | 25/01 – 29/01 | Schätze, Schlangen |
 | 63 | Andras | Marquis | 30 | 30/01 – 03/02 | Zwietracht, Gewalt |
-| 64 | Flauros | Herzog | 20 | 04/02 – 08/02 | Vergangenheit und Zukunft, Feuer |
+| 64 | Flauros | Herzog | 36 | 04/02 – 08/02 | Vergangenheit und Zukunft, Feuer |
 | 65 | Andrealphus | Marquis | 30 | 09/02 – 13/02 | Mathematik, Astronomie, Verwandlung |
 | 66 | Kimaris | Marquis | 20 | 14/02 – 18/02 | Rhetorik, Logik, verlorene Gegenstände |
 | 67 | Amdusias | Herzog | 29 | 19/02 – 23/02 | Musik, Bäume |
-| 68 | Belial | König | 80 | 24/02 – 28/02 | Gunst, Würden, Schutzgeister |
+| 68 | Belial | König | 80 | 24/02 – 28/02 | Gunst, Würden, Hilfsgeister |
 | 69 | Decarabia | Marquis | 30 | 01/03 – 05/03 | Vögel, Edelsteine, Pflanzen |
 | 70 | Seere | Prinz | 26 | 06/03 – 10/03 | Schnelle Ortswechsel, Diebstahl, verlorene Gegenstände |
 | 71 | Dantalion | Herzog | 36 | 11/03 – 15/03 | Gedanken, Wissenschaften, Liebe |
@@ -443,7 +443,7 @@ Ein beliebtes Horoskop mit 21 Bäumen, das als druidisch oder gallisch gilt, abe
 | Trauerweide | *Salix babylonica* | 01/03 – 10/03 · 03/09 – 12/09 | Feinfühligkeit, Intuition, Melancholie |
 | Linde | *Tilia cordata* | 11/03 – 20/03 · 13/09 – 22/09 | Gelassenheit, Freundschaft, Harmonie |
 | Eiche | *Quercus robur* | 21/03 – 21/03 | Stärke, Mut, Unabhängigkeit |
-| Haselstrauch | *Corylus avellana* | 22/03 – 31/03 · 24/09 – 03/10 | Neugier, Witz, Originalität |
+| Haselstrauch | *Corylus avellana* | 22/03 – 31/03 · 24/09 – 03/10 | Neugier, Scharfsinn, Originalität |
 | Eberesche | *Sorbus aucuparia* | 01/04 – 10/04 · 04/10 – 13/10 | Feinfühligkeit, Charme, Harmonie |
 | Ahorn | *Acer campestre* | 11/04 – 20/04 · 14/10 – 23/10 | Unabhängigkeit, Fantasie, Originalität |
 | Walnussbaum | *Juglans regia* | 21/04 – 30/04 · 24/10 – 11/11 | Stärke, Leidenschaft, Ehrgeiz |
@@ -474,7 +474,7 @@ In der vedischen Astrologie hat jedes der 27 Mondhäuser (Nakshatras) seinen eig
 | 10 | Magha | Baniano | *Ficus benghalensis* | Abstammung, Autorität, Edelmut |
 | 11 | Purva Phalguni | Palash | *Butea monosperma* | Genuss, Kreativität, Ruhe |
 | 12 | Uttara Phalguni | Pakar \* | *Ficus virens* | Freundschaft, Großzügigkeit, Beistand |
-| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Geschick, Witz, Heilung |
+| 13 | Hasta | Jai \* | *Jasminum grandiflorum* | Geschick, Scharfsinn, Heilung |
 | 14 | Chitra | Bel | *Aegle marmelos* | Schönheit, Schöpfung, Glanz |
 | 15 | Swati | Arjuna | *Terminalia arjuna* | Unabhängigkeit, Flexibilität, Handel |
 | 16 | Vishakha | Kaith \* | *Limonia acidissima* | Entschlossenheit, Ehrgeiz, Ausdauer |

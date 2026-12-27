@@ -11,6 +11,7 @@ class Physics {
         return velocity + this.gravity;
     }
 
+    /** @deprecated desde dic 2026: cada objeto rebota con su bounceCoeff (ver checkBounds). */
     static applyBounce(velocity) {
         return -velocity * this.bounce;
     }
@@ -57,7 +58,7 @@ class PhysicsObject {
     }
 
     update() {
-        this.vy += Physics.gravity;
+        this.vy = Physics.applyGravity(this.vy);
         this.x += this.vx;
         this.y += this.vy;
         this.checkBounds();
@@ -76,14 +77,19 @@ class PhysicsObject {
         }
         if (this.x < this.radius || this.x + this.radius > this.bounds.width) {
             this.vx *= -1;
-            this.x = Math.max(this.radius, Math.min(this.bounds.width - this.radius, this.x));
+            this.x = this._clamp(this.x, this.bounds.width);
         }
+    }
+
+    // La posición más cercana a `value` en la que el objeto entero cabe en un lado de largo `size`.
+    _clamp(value, size) {
+        return Math.max(this.radius, Math.min(size - this.radius, value));
     }
 
     // Vuelve a meter el objeto en sus bordes y lo dibuja: en pausa no hay cuadros que lo hagan al cambiar el tamaño.
     keepInside() {
-        this.x = Math.max(this.radius, Math.min(this.bounds.width - this.radius, this.x));
-        this.y = Math.max(this.radius, Math.min(this.bounds.height - this.radius, this.y));
+        this.x = this._clamp(this.x, this.bounds.width);
+        this.y = this._clamp(this.y, this.bounds.height);
         this.render();
     }
 

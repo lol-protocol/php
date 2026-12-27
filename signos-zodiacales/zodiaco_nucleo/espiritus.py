@@ -5,16 +5,18 @@ import unicodedata
 from .datos import _copia, _exigir_posicion, cargar_datos, cargar_espiritus
 from .frases import _frase_de
 from .occidental import _signo_occidental, _signo_occidental_por_id
-from .tramos import _largos_de_tramos, _tramo_que_contiene, _tramos_del_signo
+from .tramos import _largos_de_espiritus, _tramo_que_contiene, _tramos_del_signo
 from .validacion import _exigir_entero, _exigir_uno_de
 
 # Cada uno se atribuye a un tramo de 5° del zodiaco tropical: seis por signo, desde Aries. Aquí cada signo se
 # parte en seis tramos de fechas casi iguales (los primeros se llevan el día que sobre en los signos de 31 o 32
 # días), los mismos todos los años. Un ángel y el demonio del mismo número comparten tramo.
 
-# Los 72 ángeles van de ocho en ocho en nueve coros, de los Serafines a los Ángeles.
-CHOROS = ("serafines", "querubines", "tronos", "dominaciones", "virtudes", "potestades", "principados",
-          "arcangeles", "angeles")
+# Los 72 ángeles van de ocho en ocho en nueve coros, de los Serafines a los Ángeles. Las Potestades (33–40) van antes que
+# las Virtudes (41–48), como en la tabla de Wikipedia: el orden de Dionisio, con las Virtudes antes, no es el de los 72.
+COROS = ("serafines", "querubines", "tronos", "dominaciones", "potestades", "virtudes", "principados",
+         "arcangeles", "angeles")
+CHOROS = COROS  # @deprecated desde 1.5.0: estaba mal escrito; usa COROS
 TIPOS_DE_ESPIRITU = ("angel", "demonio")
 
 # La lista de espiritus.json donde está cada tipo.
@@ -33,18 +35,18 @@ def tramos_de_espiritus(id_signo, anio=None, datos=None):
     if anio is not None:
         _exigir_entero("anio", anio)
     datos = datos or cargar_datos()
-    return _tramos_del_signo(_signo_occidental_por_id(id_signo, datos), "tropical", _largos_de_tramos)
+    return _tramos_del_signo(_signo_occidental_por_id(id_signo, datos), "tropical", _largos_de_espiritus)
 
 
 def _coro_de(numero):
     """El coro del ángel de un número (1 a 72): van de ocho en ocho."""
-    return CHOROS[(numero - 1) // 8]
+    return COROS[(numero - 1) // 8]
 
 
 def _espiritu_de_fecha(fecha, datos):
     """(número 1–72, signo, [desde, hasta] del tramo) de una fecha, en el zodiaco tropical."""
     signo = _signo_occidental(fecha, "tropical", datos)
-    tramos = _tramos_del_signo(signo, "tropical", _largos_de_tramos)
+    tramos = _tramos_del_signo(signo, "tropical", _largos_de_espiritus)
     k = _tramo_que_contiene(fecha, tramos)
     return _exigir_posicion(signo["id"], "occidental", datos) * 6 + k + 1, signo, tramos[k]
 
@@ -53,7 +55,7 @@ def angel_de_fecha(fecha, datos=None):
     """El ángel del Shem ha-Mephorash que rige una fecha (zodiaco tropical).
 
     Devuelve {"angel": …, "signo": …, "coro": …, "tramo": [[mes, día], [mes, día]]}: el ángel y el signo son
-    los diccionarios de los datos, el coro es una de CHOROS y el tramo, las fechas de ese ángel (el 29/02 cuenta
+    los diccionarios de los datos, el coro es uno de COROS y el tramo, las fechas de ese ángel (el 29/02 cuenta
     con el 28/02). Las fechas son aproximadas, como las de los signos.
     """
     datos = datos or cargar_datos()

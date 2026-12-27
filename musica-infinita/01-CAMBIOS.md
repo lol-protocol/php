@@ -34,3 +34,16 @@ Solo se agregaron archivos nuevos; no se tocó ningún archivo existente.
 - 🧩 D · `js/panel-sesiones-listas.js`, `js/panel-sesiones-reproductor.js` y `js/exportar-archivo.js` · `montar` de las listas (132 líneas) en `llenarOpciones`, `pintarControles`, `filaItem` y dos funciones de cableado, con una prueba nueva del panel y un hash de su registro; `avanzar()` sin su `tocarElemento` ni `terminarLista`; `exportarAudio` (119 líneas) en `renderizarTramo`, `entregarTramo` y `abrirSalida`, con el mismo audio, byte a byte, antes y después (#1742).
 - 🧩 D · `js/flac-codificador.js` · `CodificadorFlac.prototype.vaciar` en `muestrasCrudas`, `elegirAsignacion` y `escribirCabeceraTrama`; huella idéntica sobre 162 archivos FLAC (#1747).
 
+
+## Revisión de errores, módulos y duplicados
+
+- 🐞 B7 · `js/app-gestos.js` · los atajos no miraban las teclas modificadoras: Ctrl+R empezaba a grabar, Ctrl+H ocultaba el panel y Ctrl+M silenciaba. Ahora Ctrl, Cmd y Alt son del navegador.
+- 🐞 B8 · `js/app-gestos.js` · el espacio sobre un botón o una casilla pausaba la música en vez de pulsarlo (con el teclado no se podía usar).
+- 🐞 B9 · `js/app-gestos.js` · los atajos actuaban en la portada, antes de «Empezar» (M dejaba el silencio puesto sin verse). Una tecla mantenida ya no repite grabar, pausar ni silenciar; el volumen sí.
+- 🐞 B10 · `js/app-ajustes.js` · importar una sesión con la música silenciada devolvía el sonido pero seguía marcada como silenciada: la primera M no hacía nada.
+- 🐞 B11 · `js/app-lista.js` · el botón ✕ se anunciaba como «✕»; ahora dice qué canción quita.
+- 🧩 M · `app-lista.js`, `app-soundfont.js`, `app-info.js` y `app-gestos.js` (nuevos) salen de `app-biblioteca.js`, `app-sonido.js` y `app-interfaz.js`, sin cambiar lo que hacen (las pruebas de huella dieron igual antes de los arreglos).
+- 🧩 D · `dom.js` (nuevo) arma las opciones de desplegable que se escribían en 5 sitios; `comun.js` gana `copiaBuffer` (estaba 3 veces) y `esClaveDePista` (2); `almacen-local.js` lee y guarda con dos funciones en vez de diez `try`; el tope de la semilla guardada es el mismo que el de las sesiones.
+- 🧩 D · `js/app-biblioteca.js` · `pintarLista` (76 líneas) en `casillaDeUso`, `datosDeCancion`, `selectorDePista`, `botonDeQuitar` y `filaDeCancion`, con una prueba nueva y el hash de su registro (#1759).
+- 🧩 D · `js/visual-notas.js` y `js/visual-milkdrop-gl.js` · `dibujarParticulas` (68 líneas) y `dibujarGl` (65) en piezas con nombre, con pruebas nuevas (lienzo y WebGL falsos que anotan cada llamada) y el mismo hash antes y después (#1878).
+

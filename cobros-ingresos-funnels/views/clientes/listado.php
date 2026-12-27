@@ -4,7 +4,7 @@
 /** @var int $totalClientes */
 /** @var int $totalPaginas */
 /** @var int $pagina */
-/** @var string $q */
+/** @var string $busqueda */
 ?>
 
 <h1>Clientes</h1>
@@ -13,17 +13,17 @@
 <form class="filtros" method="get">
     <input type="hidden" name="page" value="clientes">
     <label for="q">Buscar</label>
-    <input type="search" name="q" id="q" placeholder="Nombre o email..." value="<?= e($q) ?>">
+    <input type="search" name="q" id="q" placeholder="Nombre o email..." value="<?= e($busqueda) ?>">
     <button type="submit">Buscar</button>
-    <a href="?page=cliente-nuevo" style="margin-left:auto;">+ Nuevo cliente</a>
+    <a href="?page=cliente-nuevo" class="a-la-derecha">+ Nuevo cliente</a>
 </form>
 
 <div class="panel">
     <h2>Resultado (<?= $totalClientes ?>)</h2>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Nombre</th><th>Email</th><th>País</th><th>Segmento</th><th>Cliente desde</th></tr>
+            <tr><th scope="col">Nombre</th><th scope="col">Email</th><th scope="col">País</th><th scope="col">Segmento</th><th scope="col">Cliente desde</th></tr>
             </thead>
             <tbody>
             <?php foreach ($clientes as $c): ?>

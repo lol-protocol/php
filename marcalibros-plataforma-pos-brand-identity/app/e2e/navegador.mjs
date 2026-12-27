@@ -334,6 +334,41 @@ for (const [nombre, ancho, alto, orientacion, zoom, x, y] of [
   });
 }
 
+await prueba('si el servidor rechaza el nombre, el encuadre del paisaje no se pierde', async () => {
+  const p = await abrir(navegador);
+  await p.goto(base + '/crear');
+  await p.locator('input[name=fuente][value=paisaje]').check();
+  await p.locator('#encuadre').waitFor({ state: 'visible' });
+  await p.locator('#zoom').fill('2');
+  await p.locator('#x').fill('0.2');
+  await p.locator('#nombre').fill('Fulano es un estafador');
+  await p.locator('#crear').click();
+  await p.locator('#error-servidor').waitFor();
+  await p.locator('#encuadre').waitFor({ state: 'visible' });
+  const [zoom, x] = [await p.locator('#zoom').inputValue(), await p.locator('#x').inputValue()];
+  exigir(zoom === '2' && x === '0.2', `el encuadre volvió a zoom ${zoom} y x ${x}`);
+  // Con otra imagen sí se empieza de nuevo.
+  await p.locator('input[name=paisaje]').nth(1).check();
+  await p.waitForFunction(() => document.getElementById('zoom').value === '1');
+  await p.context().close();
+});
+
+await prueba('un paisaje que termina de cargar tarde no aparece si ya se eligió subir una imagen', async () => {
+  const p = await abrir(navegador);
+  let soltar;
+  const espera = new Promise((r) => { soltar = r; });
+  await p.route('**/paisajes/*1920x1080*', async (ruta) => { await espera; await ruta.continue(); });
+  await p.goto(base + '/crear');
+  await p.locator('input[name=fuente][value=paisaje]').check();
+  await p.locator('input[name=fuente][value=subida]').check();
+  const llego = p.waitForResponse('**/paisajes/*1920x1080*');
+  soltar();
+  await (await llego).finished();
+  await p.waitForTimeout(500);
+  exigir(await p.locator('#encuadre').isHidden(), 'se muestra el paisaje para encuadrar, pero se va a subir una imagen');
+  await p.context().close();
+});
+
 await prueba('el límite de intentos cuenta también los fallidos', async () => {
   // Un servidor aparte, con un intento por hora y su propio almacenamiento.
   const puerto = 8000 + Math.floor(Math.random() * 900) + 100;

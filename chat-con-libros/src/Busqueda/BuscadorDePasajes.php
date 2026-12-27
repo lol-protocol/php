@@ -78,12 +78,12 @@ final class BuscadorDePasajes
     {
         $coseno = $this->indice->cosenos($terminos);
         $pasajes = [];
-        foreach ($this->indice->buscarBm25($ideas, count($this->unidades)) as $r) {
+        foreach ($this->indice->buscarBm25($ideas, count($this->unidades)) as $resultado) {
             if (count($pasajes) >= $max) {
                 break;
             }
-            if (($coseno[$r['pasaje']] ?? 0.0) >= $this->umbral) {
-                $pasajes[] = $this->resultado($r['pasaje'], $coseno[$r['pasaje']]);
+            if (($coseno[$resultado['pasaje']] ?? 0.0) >= $this->umbral) {
+                $pasajes[] = $this->resultado($resultado['pasaje'], $coseno[$resultado['pasaje']]);
             }
         }
         return $pasajes;
@@ -148,9 +148,9 @@ final class BuscadorDePasajes
     private function capitulosDe(array $mejores): array
     {
         $porCapitulo = [];
-        foreach ($mejores as $r) {
-            $capitulo = $this->unidades[$r['pasaje']]['capitulo'];
-            $porCapitulo[$capitulo] = max($porCapitulo[$capitulo] ?? 0.0, $r['puntaje']);
+        foreach ($mejores as $resultado) {
+            $capitulo = $this->unidades[$resultado['pasaje']]['capitulo'];
+            $porCapitulo[$capitulo] = max($porCapitulo[$capitulo] ?? 0.0, $resultado['puntaje']);
         }
         arsort($porCapitulo);
         return $porCapitulo;
@@ -164,9 +164,9 @@ final class BuscadorDePasajes
      */
     private function primeroDelCapitulo(array $resultados, string $capitulo, bool $conPuntaje): ?int
     {
-        foreach ($resultados as $r) {
-            if (($r['puntaje'] > 0.0 || !$conPuntaje) && $this->unidades[$r['pasaje']]['capitulo'] === $capitulo) {
-                return $r['pasaje'];
+        foreach ($resultados as $resultado) {
+            if (($resultado['puntaje'] > 0.0 || !$conPuntaje) && $this->unidades[$resultado['pasaje']]['capitulo'] === $capitulo) {
+                return $resultado['pasaje'];
             }
         }
         return null;

@@ -10,15 +10,19 @@ const assert = require('node:assert/strict');
 const { cargar: cargarModulos } = require('./ayudas/modulos.js');
 const Saneado = require('../js/sesiones-saneado.js');
 
-const ORDEN = ['comun', 'app-estado', 'app-biblioteca', 'app-sonido', 'app-ajustes', 'app-pantalla', 'app-interfaz', 'app'];
+const ORDEN = ['comun', 'dom', 'app-estado', 'app-biblioteca', 'app-lista', 'app-soundfont', 'app-info', 'app-sonido', 'app-ajustes', 'app-pantalla', 'app-gestos', 'app-interfaz', 'app'];
 
 const ESPERADO = {
   'app-estado': ['$', 'AJUSTES_POR_OMISION', 'cargarAjustes', 'estado', 'guardarAjustes'],
-  'app-biblioteca': ['agregarCancion', 'cancionesActivas', 'cargarArchivos', 'cargarBiblioteca', 'contar', 'elegirPista', 'fijarPista', 'guardarApagados', 'pintarLista'],
-  'app-sonido': ['actualizarGenerador', 'alternar', 'crearGenerador', 'iniciarAudio', 'menosMovimiento', 'mostrarInfos', 'pintarInfo', 'programar', 'quitarSoundFont', 'reiniciarConSemilla', 'semillaActual', 'siguienteSeccion', 'tocarMidi', 'usarSoundFont', 'volverAInfinito'],
+  'app-biblioteca': ['agregarCancion', 'cancionesActivas', 'cargarArchivos', 'cargarBiblioteca', 'elegirPista', 'fijarPista', 'guardarApagados'],
+  'app-lista': ['contar', 'pintarLista'],
+  'app-soundfont': ['quitarSoundFont', 'usarSoundFont'],
+  'app-info': ['mostrarInfos', 'pintarInfo'],
+  'app-gestos': ['ligarGestos'],
+  'app-sonido': ['actualizarGenerador', 'alternar', 'crearGenerador', 'iniciarAudio', 'menosMovimiento', 'programar', 'reiniciarConSemilla', 'semillaActual', 'siguienteSeccion', 'tocarMidi', 'volverAInfinito'],
   'app-ajustes': ['CLAVES_GENERACION', 'agregarMidiImportado', 'ajustesApp', 'aplicarAjustesApp', 'aplicarConfiguracion', 'cambiarVisual', 'configuracionActual', 'ponerAjuste'],
   'app-pantalla': ['ATAJOS', 'alternarSilencio', 'avisar', 'cambiarVolumen', 'controles', 'descargar', 'enlazarRango', 'marcarTodas', 'ocultarPanel', 'pantallaCompleta'],
-  'app-interfaz': ['exportarAudio', 'iniciarInterfaz'],
+  'app-interfaz': ['alternarGrabacion', 'exportarAudio', 'iniciarInterfaz'],
 };
 
 function cargar() {

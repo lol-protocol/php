@@ -17,6 +17,22 @@ Registro de lo aplicado en este pulido de `url-routing/`, con el PR de cada cosa
 
 La carpeta de despliegue de este proyecto se llama `deploy/`, no `despliegue/`: se respetó el nombre que ya tenía.
 
+## 🧭 Índice por tema
+
+Este registro tiene 60 secciones con cambios, en el orden en que se escribieron: varias sesiones a la vez, así que las «rondas» no van en fila (una letra, como 11b, marca la repetida).
+
+**Revisiones y errores corregidos** (10): [Revisión del módulo de exclusiones (panel `/x/` y formulario `/q/{id}/`)](#-revisión-del-módulo-de-exclusiones-panel-x-y-formulario-qid) · [Un salto de línea final ya no pasa por válido](#-un-salto-de-línea-final-ya-no-pasa-por-válido) · [PHPStan nivel 8 (#1252)](#-phpstan-nivel-8-1252) · [Dos errores de UTF-8 y menos `$_SERVER` repetido (#1381)](#-dos-errores-de-utf-8-y-menos-_server-repetido-1381) · [El log conserva el contexto y `Tiempo::HORA` y `Tiempo::DIA` (#1387)](#-el-log-conserva-el-contexto-y-tiempohora-y-tiempodia-1387) · [Revisión: respaldo de las bases y usuario del despliegue](#-revisión-respaldo-de-las-bases-y-usuario-del-despliegue) · [Revisión de errores, módulos y repeticiones (ronda 20)](#-revisión-de-errores-módulos-y-repeticiones-ronda-20) · [Revisión del 26-dic-2026](#-revisión-del-26-dic-2026) · [Apache, proxy inverso y copias del despliegue (ronda 28)](#-apache-proxy-inverso-y-copias-del-despliegue-ronda-28) · [Operaciones a la vez en SQLite y copias fuera del servidor (ronda 29)](#-operaciones-a-la-vez-en-sqlite-y-copias-fuera-del-servidor-ronda-29)
+
+**Archivos, clases y pruebas más cortos** (19): [Ordenar public/index.php y bin/persona.php (ronda 4)](#-ordenar-publicindexphp-y-binpersonaphp-ronda-4) · [Partir PagesTest (ronda 5)](#-partir-pagestest-ronda-5) · [Partir cuatro pruebas más (ronda 6)](#-partir-cuatro-pruebas-más-ronda-6) · [bin/persona.php como los otros tres scripts (ronda 7)](#-binpersonaphp-como-los-otros-tres-scripts-ronda-7) · [Ayudantes y módulos del código de exclusiones (ronda 8)](#-ayudantes-y-módulos-del-código-de-exclusiones-ronda-8) · [Las pruebas de extremo a extremo comparten `ConPeticiones` (ronda 9)](#-las-pruebas-de-extremo-a-extremo-comparten-conpeticiones-ronda-9) · [Las pruebas largas de las exclusiones, por tema (ronda 10)](#-las-pruebas-largas-de-las-exclusiones-por-tema-ronda-10) · [Helpers, menos repetición y archivos más cortos (ronda 11)](#-helpers-menos-repetición-y-archivos-más-cortos-ronda-11) · [Las pruebas más largas, por tema (ronda 11b)](#-las-pruebas-más-largas-por-tema-ronda-11b) · [Las pruebas más largas, por tema (ronda 12)](#-las-pruebas-más-largas-por-tema-ronda-12) · [Las pruebas más largas, por tema (ronda 13)](#-las-pruebas-más-largas-por-tema-ronda-13) · [Las pruebas más largas, por tema (ronda 14)](#-las-pruebas-más-largas-por-tema-ronda-14) · [Las pruebas más largas, por tema (ronda 15)](#-las-pruebas-más-largas-por-tema-ronda-15) · [Las pruebas más largas, por tema (ronda 16)](#-las-pruebas-más-largas-por-tema-ronda-16) · [Cuatro archivos de `src/` bajan de 100 líneas](#-cuatro-archivos-de-src-bajan-de-100-líneas) · [Consola, aciertos de rutas y el marco de las páginas en partes (ronda 17)](#-consola-aciertos-de-rutas-y-el-marco-de-las-páginas-en-partes-ronda-17) · [`AccessPolicy` y `Router` bajan de 100 líneas](#-accesspolicy-y-router-bajan-de-100-líneas) · [Cinco archivos más de `src/` bajan de 100 líneas](#-cinco-archivos-más-de-src-bajan-de-100-líneas) · [Los últimos ocho archivos de `src/` bajan de 100 líneas](#-los-últimos-ocho-archivos-de-src-bajan-de-100-líneas)
+
+**Menos código repetido** (7): [Menos código repetido: vistas, formularios públicos y avisos](#-menos-código-repetido-vistas-formularios-públicos-y-avisos) · [Segunda pasada de código repetido: tablas, búsquedas y formularios](#-segunda-pasada-de-código-repetido-tablas-búsquedas-y-formularios) · [Menos código repetido: copias y depuración (#1491)](#-menos-código-repetido-copias-y-depuración-1491) · [Menos código repetido en las pruebas](#-menos-código-repetido-en-las-pruebas) · [Tercera pasada de código repetido: guardianes, topes y carrito](#-tercera-pasada-de-código-repetido-guardianes-topes-y-carrito) · [Tercera pasada de código repetido: fusiones, formularios y rutas (#1567)](#-tercera-pasada-de-código-repetido-fusiones-formularios-y-rutas-1567) · [Lo que las pruebas repetían](#-lo-que-las-pruebas-repetían)
+
+**Nombres en español** (6): [Nombres en español en `Support/Web/` (ronda 16b)](#-nombres-en-español-en-supportweb-ronda-16b) · [Nombres en español en `Support/Seguridad/` (ronda 21b)](#-nombres-en-español-en-supportseguridad-ronda-21b) · [Nombres en español en `Support/Nucleo/` (ronda 22)](#-nombres-en-español-en-supportnucleo-ronda-22) · [Nombres en español en `Support/Datos/` (ronda 23)](#-nombres-en-español-en-supportdatos-ronda-23) · [Nombres en español en `Support/Rutas/Router.php` (ronda 24)](#-nombres-en-español-en-supportrutasrouterphp-ronda-24) · [Nombres en español en `Controllers/Concerns/` (ronda 25)](#-nombres-en-español-en-controllersconcerns-ronda-25)
+
+**A `_Garbage/`** (4): [Lo prescindible pasa a `_Garbage/`](#-lo-prescindible-pasa-a-_garbage) · [`QueryCache` y APM a `_Garbage/` (ronda 17b)](#-querycache-y-apm-a-_garbage-ronda-17b) · [Checkout sin bloque repetido y `Carpetas::publica()` a `_Garbage/` (ronda 18)](#-checkout-sin-bloque-repetido-y-carpetaspublica-a-_garbage-ronda-18) · [Ocho métodos sin uso en producción a `_Garbage/` (ronda 19)](#-ocho-métodos-sin-uso-en-producción-a-_garbage-ronda-19)
+
+**Privacidad, exclusiones y árboles** (14): [El formulario de exclusión se enlaza desde el pie de cada persona](#-el-formulario-de-exclusión-se-enlaza-desde-el-pie-de-cada-persona) · [La búsqueda encuentra más apellidos europeos sin escribir sus marcas](#-la-búsqueda-encuentra-más-apellidos-europeos-sin-escribir-sus-marcas) · [Cada variante dice su color y su talla](#-cada-variante-dice-su-color-y-su-talla) · [Correo para responder a una solicitud de exclusión](#-correo-para-responder-a-una-solicitud-de-exclusión) · [Bloqueo temporal de una solicitud de exclusión](#-bloqueo-temporal-de-una-solicitud-de-exclusión) · [Quien murió hace menos de 50 años no se muestra](#-quien-murió-hace-menos-de-50-años-no-se-muestra) · [Fusiones, exclusiones y plazos (ronda 21)](#-fusiones-exclusiones-y-plazos-ronda-21) · [Un visitante ve menos: solo el año, y a nadie sin fechas](#-un-visitante-ve-menos-solo-el-año-y-a-nadie-sin-fechas) · [Los textos que nadie ha revisado no se muestran](#-los-textos-que-nadie-ha-revisado-no-se-muestran) · [Las fichas no salen en los buscadores](#-las-fichas-no-salen-en-los-buscadores) · [Los árboles nuevos nacen privados](#-los-árboles-nuevos-nacen-privados) · [Quien no está en ningún árbol tampoco se muestra](#-quien-no-está-en-ningún-árbol-tampoco-se-muestra) · [Poner personas en un árbol, o quitarlas, desde el sitio](#-poner-personas-en-un-árbol-o-quitarlas-desde-el-sitio) · [Cambiar el nombre y la descripción de un árbol](#-cambiar-el-nombre-y-la-descripción-de-un-árbol)
+
 ## Opcionales
 - ✅ **D1** · `00-LEEME.md` · resumen corto con emojis y los pasos en el VPS. **Los pasos de Windows quedaron como FALTANTE**: no consta cómo se copian los cambios desde Windows.
 - ✅ **D2** · `00-CONTEXTO_IA.md` · stack, arquitectura de una petición, decisiones que no se cambian, dependencia hermana y comandos, con las rutas actuales (`src/`, `resources/`).
@@ -123,32 +139,32 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `usuario()` y `conUsuario()` pasan a `ConPropietario`, junto a `sinUsuario()`: estaban copiadas en las dos `CuentaController` (genealogía y POS).
 - ➖ `PersonaCli` (`@deprecated`) no se tocó, ni sus `date()`.
 
-## 🧱 Las pruebas más largas, por tema (ronda 11)
+## 🧱 Las pruebas más largas, por tema (ronda 11b)
 - ♻️ `PedidosRetiroCliTest` (387) → cinco, sobre `PruebaDePedidosRetiroCli` (la base SQLite, el comando y un pedido con su antigüedad).
 - ♻️ `SupresionRepositoryTest` (382) → tres, y `PersonasVivasYPrivadasTest` (380) → cinco, sobre `PruebaDePersonasOcultas` (los datos que ninguna página puede nombrar y la marca de «viva» de Carlos).
 - ♻️ `RetiroRepositoryTest` (346) → cuatro, sobre `PruebaDeRetiroRepository`; `AccesoDelPropietarioTest` (340) → cuatro; `PersonaCliTest` (334) → cuatro, sobre `PruebaDePersonaCli`.
-- 🧪 Las cinco conservan sus 72 pruebas y 961 aserciones; la suite completa (1.652 sobre el `master` de ahora) y PHPStan 2.1 pasan. Ninguna clase nueva pasa de 125 líneas (la mayoría, de 100).
+- 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores. Ninguna clase nueva pasa de 125 líneas (la mayoría, de 100).
 
-## 🧱 Las pruebas más largas, por tema (ronda 17)
+## 🧱 Las pruebas más largas, por tema (ronda 12)
 - ♻️ `PagesTest` (370) → cinco (páginas, direcciones, errores, marcas para buscadores y cabecera). Se quitó su comentario «people who may be alive», que hablaba de pruebas que ya viven en `PersonasVivas*Test`.
 - ♻️ `AccessPolicyTest` (296) → cuatro, sobre `PruebaDeAccessPolicy`; `RateLimiterTest` (268) → cuatro, sobre `PruebaDeRateLimiter`; `CarritoTest` (290) → cuatro.
-- 🧪 Las cinco conservan sus 72 pruebas y 961 aserciones; la suite completa (1.652 sobre el `master` de ahora) y PHPStan 2.1 pasan.
+- 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
 
 ## 🧱 Las pruebas más largas, por tema (ronda 13)
 - ♻️ `GenealogyRepositoriesTest` (300) → cuatro, sobre `PruebaDeGenealogyRepositories`; `PosRepositoriesTest` (276) → tres, sobre `PruebaDePosRepositories`.
 - ♻️ `PrivacidadTest` (260) → cuatro, sobre `PruebaDePrivacidadSql` (el entorno limpio y los alias inválidos); `PrivacidadNacimientoOcultoTest` (255) → tres, sobre `PruebaDeNacimientoOculto`. Se quitaron sus dos separadores `// ---`: ahora son los nombres de las clases.
 - ♻️ `CopiasCliTest` (254) → tres, sobre `PruebaDeCopiasCli`. `ComandoDePrueba::ejecutarComando()` pasa a `protected`.
-- 🧪 Las cinco conservan sus 72 pruebas y 961 aserciones; la suite completa (1.652 sobre el `master` de ahora) y PHPStan 2.1 pasan.
+- 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
 
 ## 🧱 Las pruebas más largas, por tema (ronda 14)
 - ♻️ `BusquedaDePersonasTest` (249) → dos, sobre `PruebaDeBusquedaDePersonas` (el catálogo de 60 personas y lo que un visitante debe ver); `PrivadasRepositoriesTest` (248) → tres, sobre `PruebaDePrivadasRepositories`; se quitaron sus separadores `// ---`, que ahora son los nombres de las clases.
 - ♻️ `BusquedaYFiltrosTest` (236) → tres; `RetiroTest` (229) → tres, sobre `PruebaDeRetiro`; `RegistroDeUrlsTest` (218) → tres, sobre `PruebaDeRegistroDeUrls`.
-- 🧪 Las cinco conservan sus 72 pruebas y 961 aserciones; la suite completa (1.652 sobre el `master` de ahora) y PHPStan 2.1 pasan.
+- 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
 
 ## 🧱 Las pruebas más largas, por tema (ronda 15)
 - ♻️ `ResponseHeadersTest` (216) → tres, sobre `PruebaDeCabecerasDeRespuesta` (la huella de una respuesta); `SolicitudesPanelTest` (214) → tres, sobre `PruebaDelPanelDeSolicitudes`; `DatabaseTest` (209) → tres.
 - ♻️ `SolicitudRepositoryTest` (209) → tres, sobre `PruebaDeSolicitudRepository`; `EntregaRepositoryTest` (208) → tres, sobre `PruebaDeEntregaRepository`.
-- 🧪 Las cinco conservan sus 72 pruebas y 961 aserciones; la suite completa (1.652 sobre el `master` de ahora) y PHPStan 2.1 pasan.
+- 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
 
 ## 🧱 Las pruebas más largas, por tema (ronda 16)
 - ♻️ `DatabaseTransaccionesTest` (198) → dos, sobre `PruebaDeTransacciones` (se quitó su separador `// ---`); `ConfigTest` (181) → tres, sobre `PruebaDeConfig`; `RectificacionRepositoryTest` (179) → dos, sobre `PruebaDeRectificacionRepository`; `SolicitudesCliTest` (179) → dos, sobre `PruebaDeSolicitudesCli`.
@@ -165,8 +181,6 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 👤 `Controllers/Genealogy/Cuenta/Solicitudes.php` (109 → 63) cede la entrega con clave y la simulación de una corrección a `AccionesDeSolicitud` (63).
 - 🗑️ `Repositories/Genealogy/Retiro/Mantenimiento.php` (108 → 75) cede `avisarNuevos()` al trait nuevo `Avisos` (48).
 - 🧪 Sin cambio de comportamiento: la única prueba que se toca es `PrivacidadSinAtajosTest`, cuya lista de sitios que leen las tablas reales ahora nombra `VistasDeSucesos.php` (4 lecturas) en vez de contarlas en `Vistas.php`. Las mismas 1655 pruebas (14058 aserciones: dos más, por la fila nueva de esa lista).
-
-- 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
 
 ## 🧰 Consola, aciertos de rutas y el marco de las páginas en partes (ronda 17)
 - ✨ `App\Cli\Consola` (`error()`, `salir()`, `oUso()`, `baseNoLista()`): lo que los scripts de `bin/` y las clases de `src/Cli/` decían a mano cuando algo salía mal (`fwrite(STDERR, …)` seguido de `return N` o `exit(N)`, 28 veces; el bloque «si `Argumentos::leer()` devolvió texto, escríbelo y sal con 2», 4 veces; el aviso «falta correr bin/migrate.php», 4 veces). Los códigos 1 (no se pudo) y 2 (uso o base no lista) tienen nombre: `Consola::FALLO` y `Consola::USO`.
@@ -283,13 +297,13 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `muestra_de_color()` reúne el cuadrito que dibujaban dos vistas.
 - 🐞 En un teléfono, todas las páginas eran más anchas que la pantalla (502 px en una de 390) por el buscador del encabezado; también los cuadros de texto y dos tablas. Ahora caben a 360 px; una tabla que no quepa se desplaza sola en su caja (`.tabla`), y hay una prueba de navegador que lo vigila.
 
-## 🏷️ Nombres en español en `Support/Web/` (ronda 16)
+## 🏷️ Nombres en español en `Support/Web/` (ronda 16b)
 - ♻️ `HostParser`: `parse()` → `analizar()` (y sus claves `host_without_port`/`parts` → `host_sin_puerto`/`partes`), `matchesDomain()` → `dominioQueCoincide()` y `getLocale()` → `idiomaDe()`; las variables internas también.
 - ♻️ `ErrorPage`: `page()` → `pagina()`, `body()` → `cuerpo()` y `NOT_FOUND` → `NO_ENCONTRADA`; `Flash::set()` → `guardar()` y `UrlHelper::escape()` → `escapar()`.
 - ➖ No se renombran `ServiceLocator::getLocale()` ni la función `get_locale()` (otra clase y otro nombre), ni `UrlHelper::esc()`, que repite el de la función `esc()` de las vistas.
 - 🧪 Mismas pruebas antes y después; PHPStan sin errores. Los llamadores (código, vistas, pruebas y documentos) cambian con el nombre.
 
-## 🗃️ `QueryCache` y APM a `_Garbage/` (ronda 17)
+## 🗃️ `QueryCache` y APM a `_Garbage/` (ronda 17b)
 
 - 📦 A pedido de la persona, lo que estaba `@deprecated` pasa a `_Garbage/` con la misma estructura de carpetas: `QueryCache` (`Datos/QueryCache.php` y `Cache/`, 227 LOC) y `APM` (`Operacion/APM.php` y `Apm/`, 270 LOC), con sus pruebas (109 y 91 LOC). Total 697 LOC en 11 archivos.
 - 🧹 Se quita el bloque `APM_*` de `.env.example` (nada lo lee) y se corrigen `README.md`, `00-CONTEXTO_IA.md` y `02-PENDIENTES.md`.
@@ -393,7 +407,7 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 - 🔒 Si la colección es pública lo avisa antes: a quien se agregue lo verá un visitante, salvo que se oculte siempre.
 - 🧰 Ayudas comunes nuevas: `casilla()`, `postIds()` y `getString()`.
 
-## 🏷️ Nombres en español en `Support/Seguridad/` (ronda 21)
+## 🏷️ Nombres en español en `Support/Seguridad/` (ronda 21b)
 
 - ♻️ `SessionManager`: `ensureStarted` → `asegurarIniciada`, `regenerateId` → `regenerarId`, `getCsrfToken` → `tokenCsrf`, `setCsrfToken` → `crearTokenCsrf`, `validateCsrfToken` → `validarTokenCsrf` (y el de `ConFormulario`, que lo llama).
 - ♻️ `RateLimiter`: `isAllowed` → `permite`, `checkLimit` → `permiteElPedido`, `retryAfter` → `esperaEnSegundos` (método y propiedad; la cabecera `Retry-After` no cambia), `getClientIp` → `ipDelCliente`.
@@ -419,3 +433,52 @@ Solo cambian las pruebas, no `src/`: son las mismas, con las mismas comprobacion
 - ♻️ `Migrator`: `migrate` → `migrar`, `pending` → `pendientes`, `seed` → `sembrar`; `Scripts::statements` → `sentencias`.
 - ➖ Las llamadas al `PDOStatement` de PHP (`execute`, `fetchAll`) no cambian: son de PDO, no del proyecto. Tampoco los nombres de archivo (`bin/migrate.php`).
 - 🧪 Mismas pruebas antes y después; PHPStan sin errores. 196 archivos, 715 cambios (código, pruebas, scripts de despliegue y documentos).
+
+## 🏷️ Nombres en español en `Support/Rutas/Router.php` (ronda 24)
+
+- ♻️ `Router`: `loadConfig` → `cargarConfig`, `dispatch` → `despachar`, `typeLength` → `largoDelTipo`, `typeForLength` → `tipoPorLargo`, `typeForId` → `tipoDeId`, `actionCode` → `codigoDeAccion`, `ACCOUNT_SEGMENT` → `SEGMENTO_DE_CUENTA`.
+- ♻️ Los métodos internos de `Router`: `parseSegments` → `leerSegmentos`, `initializeStrategies` → `iniciarEstrategias`, `callController` → `llamarControlador`, `handleError` → `responderError` y `handleNotFound` → `responderNoEncontrada` (solo el de `Despacho`; el de los controladores es de `Controllers/` y no cambia).
+- ➖ Se quedan `MatchStrategy::matches()`/`resolve()` y `ConfigValidator::validate()` (los usan 17 y 7 archivos y siguen el patrón de estrategia).
+- 🩹 Con el renombrado de `Support/Datos/` (ronda 23), el PR #1801 (cambiar el nombre y la descripción de un árbol) se fusionó después con los nombres viejos: `ColeccionRepository::fijarTextos()` llamaba a `Database::execute()`, que ya no existe, y su prueba también. Se corrigen aquí (`ejecutar`, `fila`).
+- 🧪 PHPStan sin errores. 21 archivos, 56 cambios, más esas 3 líneas.
+
+## 🔎 Revisión del 26-dic-2026
+- ✅ C3 · `00-CONTEXTO_IA.md` · la regla de fusionar coincide con el `CLAUDE.md` de la raíz.
+
+## 🏷️ Nombres en español en `Controllers/Concerns/` (ronda 25)
+
+- ♻️ `ConRespuestas`: `handleNotFound` → `noEncontrado`, `handleBadRequest` → `peticionIncorrecta`, `handleForbidden` → `prohibido`, `redirect` → `redirigir`, `redirectConAviso` → `redirigirConAviso`, `renderFound` → `mostrarSiExiste`.
+- ♻️ `ConPeticion`: `validateId` → `validarId`, `postString` → `textoPost`, `getString` → `textoGet`.
+- ➖ Se quedan los nombres de las acciones de los controladores que salen de `config/routes/` (`shipping`, `payment`, `invoice`, `track`…): cambiarlos es cambiar la configuración de rutas y el comportamiento, no solo el nombre. Y los `render()` privados de dos controladores.
+- 🧪 Mismas pruebas antes y después; PHPStan sin errores. 45 archivos, 156 cambios.
+
+## 🧭 Índice por tema y rondas únicas (ronda 26)
+
+- 🧭 `01-CAMBIOS.md` (más de 400 líneas) abre ahora con un índice por tema, con un enlace a cada sección.
+- 🔢 Los números de «ronda» estaban repetidos porque varias sesiones numeraron a la vez: la 11, la 16, la 17 y la 21. Se deja el primero de cada uno y el repetido lleva una letra (`11b`, `16b`, `17b`, `21b`). Una sección que decía «ronda 17» entre la 11 y la 13 era un 12 mal escrito, y ahora dice 12. Ningún otro documento cita esos números.
+- 🔍 Revisión de los documentos largos: ningún documento cita una clase, método o constante que ya no exista, y los comandos, rutas y migraciones que citan existen.
+
+## 🔍 Revisión de errores y repeticiones (ronda 27)
+
+- 🐞 Se buscaron errores y descuidos otra vez, ahora también en las pruebas y en los scripts de `deploy/` (ShellCheck 0.11 a nivel `style`): ningún error. No hay bloques repetidos de 6 líneas en `src/`, `tests/`, `bin/` ni `public/`, ni pruebas sin aserciones (las que «no deben lanzar» usan `addToAssertionCount`).
+- 🧹 `deploy/desplegar-vps.sh`: `[ ... ] && A || B` (el aviso SC2015: B correría también si A fallara) pasa a un `if`/`else`. El comportamiento es el mismo.
+- ➖ Quedan dos avisos informativos de ShellCheck que no se tocan: SC1091 (no sigue el `source` de `ayudas-despliegue.sh` sin `-x`) y SC2016 (el `php -r '...'` de `smoke-test.sh` lleva comillas simples a propósito).
+
+## 🧪 Apache, proxy inverso y copias del despliegue (ronda 28)
+
+Salió de probar lo que la guía daba como «sin probar» (#1752).
+
+- 🐞 Con Apache, `/health` se podía guardar 30 días (`mod_expires`): un monitor podía seguir leyendo «ok» con el sitio caído. Sale con `no-store`, y el `.htaccess` solo pone caducidad a archivos.
+- 🐞 Detrás de un proxy que termina el HTTPS, la cookie del propietario salía sin `secure`, sin HSTS y con enlaces `http`. Ahora se cree `X-Forwarded-Proto: https`, solo de un proxy de `TRUSTED_PROXIES`.
+- 🐞 El `.htaccess` reemplazaba `X-Frame-Options: DENY` por `SAMEORIGIN`.
+- 🐞 `desplegar-vps.sh` creaba la carpeta de las copias como `root` (el cron diario no podía escribir) y nunca borraba sus `.tar.gz`, que llevan `.env` y `var/`. Ahora los borra a los 30 días, con el visto bueno de la persona.
+- 📝 Las rondas 11b, 12, 13, 14 y 15 recuperan su cifra de pruebas, que #1279 había reemplazado por la de la 16, y se quita una línea suelta.
+
+## 🔒 Operaciones a la vez en SQLite y copias fuera del servidor (ronda 29)
+
+Salió de probar lo que quedaba como «sin probar»: Apache con PHP-FPM y HTTPS, un proxy que termina el HTTPS, y las líneas de `cron` de la guía con `rsync`.
+
+- 🐞 Con SQLite, dos operaciones a la vez fallaban con `database is locked` (error 500): de 240 compras simultáneas fallaron 200 y de 240 pedidos de retiro, 189. Una transacción que empezaba leyendo no podía escribir si otro había escrito entre medias, con `busy_timeout` y todo. Ahora pide el turno al empezar (`BEGIN IMMEDIATE`) y las 480 salen bien. También explica el aviso falso de `--solo-nuevos` («¿falta correr bin/migrate.php?») cuando coincidían los tres trabajos de `cron`.
+- 🐞 Siguiendo la guía, la copia diaria no se hacía nunca (`www-data` no puede crear la carpeta en `/var/backups`) ni se podía mandar fuera (sin clave SSH ni huella del destino). El paso 11 dice ahora cómo prepararlo.
+- 🧹 `.htaccess`: las cabeceras de seguridad van solo a los archivos; con PHP-FPM las páginas las mandaban dos veces.
+- 🧪 `DatabaseTurnoDeEscrituraTest` (2 pruebas; sin el arreglo fallan las dos).

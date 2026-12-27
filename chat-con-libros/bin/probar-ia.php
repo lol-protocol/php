@@ -34,17 +34,17 @@ $dialogo = new Dialogo(Biblioteca::conversadorDeRuta($raiz, $ruta), $generador);
 $pregunta = '¿Qué decía el mensaje que recibió Tomás?';
 echo 'Modelo: ', $generador->modelo(), "\nPregunta: $pregunta\n\n";
 $inicio = microtime(true);
-$r = $dialogo->responder($pregunta);
+$respuesta = $dialogo->responder($pregunta);
 printf("(%.1f s)\n", microtime(true) - $inicio);
 
-if (isset($r['aviso'])) {
-    echo 'AVISO: ', $r['aviso'], "\n";
+if (isset($respuesta['aviso'])) {
+    echo 'AVISO: ', $respuesta['aviso'], "\n";
 }
-echo "Modo: {$r['modo']}\n\n{$r['texto']}\n";
-if ($r['modo'] !== 'ia') {
+echo "Modo: {$respuesta['modo']}\n\n{$respuesta['texto']}\n";
+if ($respuesta['modo'] !== 'ia') {
     Consola::fallar("\nLa respuesta no la redactó el modelo (ver el aviso). Revisa la clave, la red y el modelo (ANTHROPIC_MODEL).");
 }
 echo "\nTodo en orden: la respuesta la redactó el modelo con los pasajes del libro.\n";
-foreach ($r['citas'] as $cita) {
+foreach ($respuesta['citas'] as $cita) {
     echo '  usó: [', $cita['capitulo'], "]\n";
 }

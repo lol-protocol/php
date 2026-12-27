@@ -20,9 +20,6 @@ final class XhtmlAPasajes
     /** Una unión no pasa de tantos caracteres. */
     public const PASAJE_MAXIMO = 900;
 
-    /** Un encabezado más largo que esto no se toma como título de capítulo (los del Quijote pasan de 200 caracteres). */
-    private const TITULO_MAXIMO = 400;
-
     /**
      * Los párrafos de un archivo XHTML, cada uno con el capítulo en que está. Un encabezado h1–h3 (o uno menor que diga
      * «IV» o «Capítulo 4») abre capítulo, y no es un pasaje; el título de la tabla de contenido manda sobre el primer
@@ -33,12 +30,15 @@ final class XhtmlAPasajes
      */
     public static function pasajes(string $html, ?string $tituloToc): array
     {
-        $tituloToc = $tituloToc !== null ? self::sinPieDeIlustracion($tituloToc) : null;
+        $tituloToc = $tituloToc !== null && self::cabeComoTitulo($tituloToc) ? self::sinPieDeIlustracion($tituloToc) : null;
         $capitulo = $tituloToc ?? '';
         $repiteToc = $tituloToc !== null; // mientras los encabezados del principio digan lo que ya dice la tabla de contenido
         $trasEncabezado = false;
         $pasajes = [];
         foreach (BloquesDeXhtml::leer($html) as [$tipo, $texto]) {
+            if (Lineas::esAdorno($texto)) {
+                continue; // «* * *» entre dos escenas, también si viene como encabezado
+            }
             if ($tipo === BloquesDeXhtml::PARRAFO) {
                 if ($texto !== '' && !preg_match('/^\d{1,4}$/', $texto)) {
                     $pasajes[] = ['capitulo' => $capitulo, 'texto' => $texto];
@@ -51,8 +51,8 @@ final class XhtmlAPasajes
             if ($texto === '') {
                 continue; // un encabezado que es solo una imagen
             }
-            $repiteToc = $repiteToc && self::contiene((string) $tituloToc, $texto);
-            if (!$repiteToc && mb_strlen($texto) <= self::TITULO_MAXIMO) {
+            $repiteToc = $repiteToc && self::cabeComoTitulo($texto) && self::contiene((string) $tituloToc, $texto);
+            if (!$repiteToc && self::cabeComoTitulo($texto)) {
                 $capitulo = $trasEncabezado && self::esSoloNumero($capitulo) && !BloquesDeXhtml::esCapitulo($texto)
                     ? rtrim($capitulo, '.') . ": $texto"
                     : $texto;
@@ -67,6 +67,12 @@ final class XhtmlAPasajes
     {
         return preg_match('/^(?:第\S+|(?!第)\S+(?: \S+)?)$/Du', $titulo) === 1
             && preg_match('/[:：]/u', $titulo) !== 1 && BloquesDeXhtml::esCapitulo($titulo);
+    }
+
+    /** Un archivo mal cerrado puede traer el capítulo entero dentro de un encabezado o de la tabla de contenido: eso no es un título. */
+    private static function cabeComoTitulo(string $texto): bool
+    {
+        return mb_strlen($texto) <= EtiquetasDeLibro::LARGO_MAXIMO;
     }
 
     /** Si un título trae a otro como palabra entera: «Capítulo 1: El relojero» trae «Capítulo 1», y «PRIMERA PARTE» no trae «I». */

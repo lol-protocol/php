@@ -33,49 +33,10 @@ final class AnalizadorDeArchivo
         $tipo = ClasificadorDeArchivos::tipoDe($ruta);
         $esCodigo = ClasificadorDeArchivos::esCodigo($ext);
         $lineas = $texto === '' ? [] : Lineas::de(str_ends_with($texto, "\n") ? substr($texto, 0, -1) : $texto);
-        $total = count($lineas);
-        $comentarios = 0;
-        $loc = 0;
-        $larga = 0;
-        $datos = 0;
-        $enComentarios = '';
-        foreach ($lineas as $l) {
-            $larga = max($larga, mb_strlen($l));
-            if (trim($l) === '') {
-                continue;
-            }
-            if (ClasificadorDeArchivos::esComentario($l, $ext)) {
-                $comentarios++;
-                $enComentarios .= $l . "\n";
-                continue;
-            }
-            $loc++;
-            if ($esCodigo && preg_match('/^\s*(?:[\'"][^\'"]+[\'"]\s*(?:=>|:)|["\'][^"\']{1,40}["\'],\s*(?:["\'][^"\']{1,40}["\'],?\s*){2,}$)/', $l) === 1) {
-                $datos++;
-            }
-        }
-        // Las banderas de código miran los comentarios (pendientes y código marcado como obsoleto) o el código sin sus textos entre comillas,
-        // para que un patrón escrito en una cadena no cuente como si el archivo lo hiciera.
-        $sinCadenas = (string) preg_replace('/\'(?:[^\'\\\\\n]|\\\\.)*\'|"(?:[^"\\\\\n]|\\\\.)*"/', "''", $texto);
-        $pendientes = $esCodigo ? preg_match_all('/\b(?:TODO|FIXME|XXX|HACK)\b/', $enComentarios) : 0;
-        $deprecated = $esCodigo && str_contains($enComentarios, '@deprecated');
-        $usaRed = $esCodigo && preg_match('/\bcurl_\w+\(|fsockopen\(|java\.net\.http|HttpURLConnection|\bfetch\(|XMLHttpRequest|stream_context_create/', $sinCadenas) === 1;
-        $leeArchivos = $esCodigo && preg_match(
-            '/\b(?:file_get_contents|fopen|is_file|file|glob|scandir)\(|ZipArchive|Files\.(?:read|lines|newBuffered)|DirectoryIterator/',
-            $sinCadenas,
-        ) === 1;
-
-        $probado = '-';
-        if (($tipo === 'codigo') && !str_starts_with($ruta, 'bin/') && !str_starts_with($ruta, '_Garbage/') && !str_starts_with($ruta, 'web/')) {
-            $clase = pathinfo($ruta, PATHINFO_FILENAME);
-            $pruebas = self::textoDePruebas($raiz);
-            $probado = preg_match('/\b' . preg_quote($clase, '/') . '\b/', $pruebas) === 1 ? 'si' : 'no';
-            if ($clase === 'cargar') {
-                $probado = 'si';
-            }
-        }
-
-        [$calidad, $puntaje] = NotaDeCalidad::de($ext, $texto, $lineas, $loc, $larga, (int) $pendientes, $probado);
+        $conteo = self::contar($lineas, $ext);
+        $banderas = self::banderas($texto, $conteo['enComentarios']);
+        $probado = self::probado($raiz, $ruta, $tipo);
+        [$calidad, $puntaje] = NotaDeCalidad::de($ext, $texto, $lineas, $conteo['loc'], $conteo['larga'], $esCodigo ? $banderas['pendientes'] : 0, $probado);
         $emojiEnTexto = preg_match('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B50}\x{2B55}\x{FE0F}]/u', $texto) === 1;
 
         $fila = [
@@ -86,24 +47,85 @@ final class AnalizadorDeArchivo
             'descripcion' => $descripciones[$ruta] ?? self::primeraFrase($ext, $texto),
             'lenguaje' => ClasificadorDeArchivos::lenguajeDe($ruta),
             'version_minima' => VersionMinima::de($ruta, $texto),
-            'lineas' => $total,
-            'loc' => $loc,
-            'comentarios' => $comentarios,
+            'lineas' => count($lineas),
+            'loc' => $conteo['loc'],
+            'comentarios' => $conteo['comentarios'],
             'bytes' => strlen($texto),
             'calidad' => $calidad,
             'puntaje' => $puntaje,
-            'tiene_comentarios' => self::siNo($esCodigo ? $comentarios > 0 : null),
-            'datos_en_duro' => self::siNo($esCodigo ? $datos >= 8 : null),
-            'deprecated' => self::siNo($esCodigo ? $deprecated : null),
-            'usa_red' => self::siNo($esCodigo ? $usaRed : null),
-            'lee_archivos' => self::siNo($esCodigo ? $leeArchivos : null),
+            'tiene_comentarios' => self::siNo($esCodigo ? $conteo['comentarios'] > 0 : null),
+            'datos_en_duro' => self::siNo($esCodigo ? $conteo['datos'] >= 8 : null),
+            'deprecated' => self::siNo($esCodigo ? $banderas['deprecated'] : null),
+            'usa_red' => self::siNo($esCodigo ? $banderas['usaRed'] : null),
+            'lee_archivos' => self::siNo($esCodigo ? $banderas['leeArchivos'] : null),
             'probado' => $probado,
             'contiene_emoji' => self::siNo($emojiEnTexto),
-            'pendientes' => $esCodigo ? (string) $pendientes : '-',
-            'linea_mas_larga' => $larga,
+            'pendientes' => $esCodigo ? (string) $banderas['pendientes'] : '-',
+            'linea_mas_larga' => $conteo['larga'],
         ];
         $fila['marcas'] = self::marcas($fila);
         return $fila;
+    }
+
+    /**
+     * Cuántas líneas de código, de comentario y de datos escritos en él hay, la más larga, y el texto de los comentarios.
+     *
+     * @param list<string> $lineas
+     * @return array{loc:int, comentarios:int, datos:int, larga:int, enComentarios:string}
+     */
+    private static function contar(array $lineas, string $ext): array
+    {
+        $comentarios = 0;
+        $loc = 0;
+        $larga = 0;
+        $datos = 0;
+        $enComentarios = '';
+        foreach ($lineas as $linea) {
+            $larga = max($larga, mb_strlen($linea));
+            if (trim($linea) === '') {
+                continue;
+            }
+            if (ClasificadorDeArchivos::esComentario($linea, $ext)) {
+                $comentarios++;
+                $enComentarios .= $linea . "\n";
+                continue;
+            }
+            $loc++;
+            if (ClasificadorDeArchivos::esCodigo($ext) && preg_match('/^\s*(?:[\'"][^\'"]+[\'"]\s*(?:=>|:)|["\'][^"\']{1,40}["\'],\s*(?:["\'][^"\']{1,40}["\'],?\s*){2,}$)/', $linea) === 1) {
+                $datos++;
+            }
+        }
+        return ['loc' => $loc, 'comentarios' => $comentarios, 'datos' => $datos, 'larga' => $larga, 'enComentarios' => $enComentarios];
+    }
+
+    /**
+     * Lo que hace un archivo de código. Mira los comentarios (pendientes y código marcado como obsoleto) o el código sin sus textos
+     * entre comillas, para que un patrón escrito en una cadena no cuente como si el archivo lo hiciera.
+     *
+     * @return array{pendientes:int, deprecated:bool, usaRed:bool, leeArchivos:bool}
+     */
+    private static function banderas(string $texto, string $enComentarios): array
+    {
+        $sinCadenas = (string) preg_replace('/\'(?:[^\'\\\\\n]|\\\\.)*\'|"(?:[^"\\\\\n]|\\\\.)*"/', "''", $texto);
+        return [
+            'pendientes' => (int) preg_match_all('/\b(?:TODO|FIXME|XXX|HACK)\b/', $enComentarios),
+            'deprecated' => str_contains($enComentarios, '@deprecated'),
+            'usaRed' => preg_match('/\bcurl_\w+\(|fsockopen\(|java\.net\.http|HttpURLConnection|\bfetch\(|XMLHttpRequest|stream_context_create/', $sinCadenas) === 1,
+            'leeArchivos' => preg_match(
+                '/\b(?:file_get_contents|fopen|is_file|file|glob|scandir)\(|ZipArchive|Files\.(?:read|lines|newBuffered)|DirectoryIterator/',
+                $sinCadenas,
+            ) === 1,
+        ];
+    }
+
+    /** «si» o «no» según si las pruebas nombran su clase; «-» si no es código que se pruebe así. */
+    private static function probado(string $raiz, string $ruta, string $tipo): string
+    {
+        if ($tipo !== 'codigo' || preg_match('~^(?:bin|_Garbage|web)/~', $ruta) === 1) {
+            return '-';
+        }
+        $clase = pathinfo($ruta, PATHINFO_FILENAME);
+        return self::siNo($clase === 'cargar' || preg_match('/\b' . preg_quote($clase, '/') . '\b/', self::textoDePruebas($raiz)) === 1);
     }
 
     /** «si», «no» o, si la columna no vale para ese archivo, «-». */

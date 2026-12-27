@@ -39,7 +39,7 @@ Un apellido se escribe de más de una forma («García» y «Garcia»), y el seg
 
 ### Contrato de generación de ids (importante)
 
-Un id **debe** generarse ya relleno con ceros al ancho fijo de su tipo. `persona #47` no es `/47/` (2 dígitos → caería en un tipo de 2 dígitos, que no existe, o peor, en uno que sí exista) — es `/0000000047/` (10 dígitos). El helper `enlace($tipo, $id)` en `index.php` hace este padding automáticamente consultando `Router::typeLength()`; nunca se debe construir un enlace concatenando el id "crudo" a mano.
+Un id **debe** generarse ya relleno con ceros al ancho fijo de su tipo. `persona #47` no es `/47/` (2 dígitos → caería en un tipo de 2 dígitos, que no existe, o peor, en uno que sí exista) — es `/0000000047/` (10 dígitos). El helper `enlace($tipo, $id)` en `index.php` hace este padding automáticamente consultando `Router::largoDelTipo()`; nunca se debe construir un enlace concatenando el id "crudo" a mano.
 
 ### Dígito verificador (opcional, se decide antes de abrir el sitio)
 

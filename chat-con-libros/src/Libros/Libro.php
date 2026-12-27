@@ -37,7 +37,7 @@ final class Libro
         public readonly string $autor,
         public readonly array $pasajes,
         public readonly array $obras = [],
-        public readonly string $idioma = 'es',
+        public readonly string $idioma = Idioma::PREDETERMINADO,
     ) {
     }
 
@@ -93,16 +93,18 @@ final class Libro
     {
         $pasajes = [];
         $obras = [];
+        $vistos = [];
         $autores = [];
         $idiomas = [];
         foreach ($libros as $libro) {
-            $obras[] = $libro->titulo;
+            $obra = self::numerarRepetido($libro->titulo, $vistos); // dos tomos con el mismo título no se funden
+            $obras[] = $obra;
             $idiomas[$libro->idioma] = ($idiomas[$libro->idioma] ?? 0) + 1;
             if ($libro->autor !== $libro->perfil()->mensaje('sin-autor') && !in_array($libro->autor, $autores, true)) {
                 $autores[] = $libro->autor;
             }
             foreach ($libro->pasajes as $pasaje) {
-                $pasajes[] = ['capitulo' => $libro->titulo . ' — ' . $pasaje['capitulo'], 'texto' => $pasaje['texto']];
+                $pasajes[] = ['capitulo' => $obra . ' — ' . $pasaje['capitulo'], 'texto' => $pasaje['texto']];
             }
         }
         arsort($idiomas);
@@ -117,7 +119,7 @@ final class Libro
     }
 
     /**
-     * El nombre de un capítulo; si ya salió («Capítulo I» en cada parte), con su número de vez, para no fundir capítulos.
+     * El nombre de un capítulo o de un libro; si ya salió («Capítulo I» en cada parte), con su número de vez, para no fundir dos en uno.
      *
      * @param array<string,int> $vistos cuántas veces salió cada nombre
      */
@@ -137,7 +139,7 @@ final class Libro
     /** @throws \RuntimeException si por sus primeros bytes se ve que el archivo no es texto (un PDF con otra extensión, un Word antiguo…) */
     public static function exigirTexto(string $ruta): void
     {
-        $formato = is_file($ruta) ? Codificacion::formatoAjeno((string) @file_get_contents($ruta, false, null, 0, 8)) : null;
+        $formato = Codificacion::formatoAjeno(Codificacion::primerosBytes($ruta));
         if ($formato !== null) {
             throw new \RuntimeException(basename($ruta) . " no es un libro en texto: es $formato. Guárdalo como texto (.txt), EPUB o Word (.docx); si es un PDF, ponle la extensión .pdf.");
         }

@@ -2,23 +2,26 @@
 // `edad: 150`) lanza un Error que dice qué valores hay, en vez de caer en silencio en uno por defecto o
 // fallar más adelante con un mensaje que no ayuda. Es la misma forma que ya usan `etnia` y `atuendo`.
 
+import { mostrar } from '../nucleo/texto.js';
 import { PIELES, CABELLOS } from '../../datos/catalogo/colores/pieles-cabellos.js';
 import { PRENDAS } from '../../datos/catalogo/prendas/index.js';
 import { REGIONES } from '../../datos/catalogo/atuendos/index.js';
 import { PEINADOS_ID, TOCADOS_ID } from '../figura/cabeza/cabeza.js';
-import { BRAZOS_LIBRES, MANOS, CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } from '../figura/cuerpo/cuerpo.js';
+import { CORPULENCIAS, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } from '../figura/cuerpo/cuerpo.js';
 import { esHex } from '../nucleo/color.js';
-import { enLista, falla, hexOId, noValido, numero, validarNombres } from './comprobaciones.js';
+import { enLista, hexOId, numero, validarNombres, validarObjetoPrenda } from './comprobaciones.js';
 import { BARBAS_ID } from '../figura/cabeza/barbas.js';
+import { validarPosturaYPose } from './validar-pose.js';
 
 export { validarNombres };
+export const SEXOS = ['f', 'm'];
 export const LETRAS_PALETA = ['A', 'B', 'C', 'D'];
 /** `vestir` es una lista de ids o un objeto { ranura: id }: aquí siempre como lista. */
 export const listaDeVestir = (vestir) => (Array.isArray(vestir) ? vestir : Object.values(vestir));
 
 /** Un texto o un número: un objeto daría la misma figura para cualquier objeto. */
 export function validarSemilla(semilla) {
-  if (semilla !== undefined && typeof semilla !== 'string' && !Number.isFinite(semilla)) throw new Error(`Semilla no válida: ${typeof semilla === 'number' ? semilla : JSON.stringify(semilla)}. Debe ser un número o un texto.`);
+  if (semilla !== undefined && typeof semilla !== 'string' && !Number.isFinite(semilla)) throw new Error(`Semilla no válida: ${mostrar(semilla)}. Debe ser un número o un texto.`);
 }
 
 const DETALLES = ['minimo', 'medio', 'alto'];
@@ -27,54 +30,54 @@ export const validarDetalle = (valor, campo = 'detalle') => enLista(campo, valor
 
 const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
 const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
-const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
-
-// Las partes numéricas de una pose: sueltas y dentro de cada grupo (`angulos`, `codos` y `munecas` van por lado, 1 y -1).
-const NUMEROS_DE_POSE = ['cabeza', 'inclinacion', 'abre', 'giro', 'hombros', 'columna', 'cinturaCodo', 'dedos'];
-const GRUPOS_DE_POSE = { saludo: ['codo', 'antebrazo', 'mano'], angulos: ['1', '-1'], codos: ['1', '-1'], munecas: ['1', '-1'] };
-const finito = (campo, valor) => {
-  if (valor !== undefined && valor !== null && !Number.isFinite(valor)) throw new Error(`${campo} ${noValido(campo)}: ${typeof valor === 'number' ? valor : JSON.stringify(valor)}. Debe ser un número.`);
-};
-function validarNumerosDePose(pose) {
-  for (const k of NUMEROS_DE_POSE) finito(`pose.${k}`, pose[k]);
-  for (const [grupo, claves] of Object.entries(GRUPOS_DE_POSE)) for (const k of claves) finito(`pose.${grupo}.${k}`, pose[grupo]?.[k]);
-}
-
-/** Sexo, edad, medidas, postura, saludo y pose. */
+/** Sexo, edad y medidas; la postura, el saludo y la pose, en validar-pose.js. */
 function validarCuerpo(opc) {
-  if (opc.sexo !== undefined) enLista('Sexo', opc.sexo, ['f', 'm']);
+  if (opc.sexo !== undefined) enLista('Sexo', opc.sexo, SEXOS);
   if (opc.edad !== undefined) numero('Edad', opc.edad, EDAD_MIN, EDAD_MAX, ' años');
   if (opc.altura !== undefined) numero('Altura', opc.altura, ALTURA_MIN, ALTURA_MAX, ' cm');
   if (opc.corpulencia !== undefined) {
     if (typeof opc.corpulencia === 'number') numero('Corpulencia', opc.corpulencia, CORPULENCIA_MIN, CORPULENCIA_MAX);
     else enLista('Corpulencia', opc.corpulencia, Object.keys(CORPULENCIAS));
   }
-  if (typeof opc.postura === 'number') finito('Postura', opc.postura);
-  else if (opc.postura !== undefined) enLista('Postura', opc.postura, Object.keys(POSTURAS));
-  if (opc.saludo !== undefined && opc.saludo !== false && opc.saludo !== null) enLista('Saludo', opc.saludo, SALUDOS);
-  if (opc.pose !== undefined && opc.pose !== null && typeof opc.pose !== 'object') enLista('Pose', opc.pose, ['casual', 'firme', 'infantil', 'mayor', 'segun-edad']);
-  if (opc.pose && typeof opc.pose === 'object') {
-    if (opc.pose.brazoLibre !== undefined) enLista('pose.brazoLibre', opc.pose.brazoLibre, BRAZOS_LIBRES);
-    if (opc.pose.saludoEstilo !== undefined) enLista('pose.saludoEstilo', opc.pose.saludoEstilo, Object.keys(SALUDOS_ESTILO));
-    if (opc.pose.manos !== undefined) enLista('pose.manos', opc.pose.manos, MANOS);
-    if (opc.pose.carga !== undefined) enLista('pose.carga', opc.pose.carga, [-1, 0, 1]);
-    validarNumerosDePose(opc.pose);
-  }
+  validarPosturaYPose(opc);
 }
 
 /** Detalle, vista y contorno: lo que también se le puede pedir a `renderizar`. */
 export function validarDibujo({ detalle, vista, contorno, fondo }) {
-  if (fondo !== undefined && fondo !== null && !['', 'ninguno'].includes(fondo) && !esHex(fondo)) throw new Error(`Fondo no válido: ${JSON.stringify(fondo)}. Debe ser #rrggbb o 'ninguno'.`);
+  if (fondo !== undefined && fondo !== null && !['', 'ninguno'].includes(fondo) && !esHex(fondo)) throw new Error(`Fondo no válido: ${mostrar(fondo)}. Debe ser #rrggbb o 'ninguno'.`);
   if (detalle !== undefined) validarDetalle(detalle, 'Detalle');
   if (vista !== undefined) enLista('Vista', vista, ['frente', 'espalda']);
   if (contorno !== undefined) enLista('Contorno', contorno, ['ninguno', 'suave']);
 }
 
+export const validarAnio = (anio) => numero('Año', anio, -100000, 3000);
+
+const CLASES = ['baja', 'media', 'alta'];
+const FILTROS = ['region', 'regiones', 'prefijos', 'excluirPrefijos', 'anio', 'epoca', 'sexo', 'clase', 'edad'];
+
+/** Los filtros de `buscarAtuendos`. Uno con `null` o sin dar no filtra. */
+export function validarFiltro(filtro) {
+  validarNombres(filtro, FILTROS);
+  const dado = (k) => filtro[k] !== undefined && filtro[k] !== null;
+  const textos = (k) => { if (dado(k) && !(Array.isArray(filtro[k]) && filtro[k].every((x) => typeof x === 'string'))) throw new Error(`${k} debe ser una lista de textos, no ${mostrar(filtro[k])}.`); };
+  if (dado('sexo')) enLista('Sexo', filtro.sexo, SEXOS);
+  if (dado('clase')) enLista('Clase', filtro.clase, CLASES);
+  if (dado('region')) enLista('Región', filtro.region, Object.keys(REGIONES));
+  ['regiones', 'prefijos', 'excluirPrefijos'].forEach(textos);
+  if (dado('regiones')) filtro.regiones.forEach((r) => enLista('Región', r, Object.keys(REGIONES)));
+  if (dado('anio')) validarAnio(filtro.anio);
+  if (dado('epoca')) {
+    if (!Array.isArray(filtro.epoca) || filtro.epoca.length !== 2) throw new Error(`epoca debe ser [desde, hasta], no ${mostrar(filtro.epoca)}.`);
+    filtro.epoca.forEach(validarAnio);
+  }
+  if (dado('edad')) numero('Edad', filtro.edad, 0, 130);
+}
+
 /** Lo que se pide del dibujo, la clase, el año y la región. */
 function validarEscena(opc) {
   validarDibujo(opc);
-  if (opc.clase !== undefined) enLista('Clase', opc.clase, ['baja', 'media', 'alta']);
-  if (opc.anio !== undefined) numero('Año', opc.anio, -100000, 3000);
+  if (opc.clase !== undefined) enLista('Clase', opc.clase, CLASES);
+  if (opc.anio !== undefined) validarAnio(opc.anio);
   if (opc.region !== undefined) enLista('Región', opc.region, Object.keys(REGIONES));
 }
 
@@ -98,8 +101,15 @@ function validarColor(opc) {
   if (opc.paleta !== undefined) {
     if (opc.paleta === null || typeof opc.paleta !== 'object') throw new Error('La paleta debe ser un objeto {A, B, C, D} con colores #rrggbb.');
     for (const k of Object.keys(opc.paleta)) enLista('Letra de paleta', k, LETRAS_PALETA);
-    for (const [k, v] of Object.entries(opc.paleta)) if (!esHex(v)) throw new Error(`Color de paleta no válido en ${k}: ${JSON.stringify(v)}. Debe ser #rrggbb.`);
+    for (const [k, v] of Object.entries(opc.paleta)) if (!esHex(v)) throw new Error(`Color de paleta no válido en ${k}: ${mostrar(v)}. Debe ser #rrggbb.`);
   }
+}
+
+/** `prendas`: lista de prendas ya armadas. */
+function validarPrendas({ prendas }) {
+  if (prendas === undefined || prendas === null) return;
+  if (!Array.isArray(prendas)) throw new Error('`prendas` debe ser una lista de prendas ya armadas.');
+  prendas.forEach(validarObjetoPrenda);
 }
 
 /** `vestir`: lista de ids o un objeto { ranura: id }. */
@@ -115,7 +125,6 @@ const OPCIONES = ['semilla', 'sexo', 'edad', 'corpulencia', 'altura', 'postura',
 
 /** Comprueba las opciones de `generarPersona` (y de `generarRopaNueva`); no cambia nada, solo lanza si algo no vale. */
 export function validarOpciones(opc = {}) {
-  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
   validarNombres(opc, OPCIONES);
   validarSemilla(opc.semilla);
   validarCuerpo(opc);
@@ -123,4 +132,5 @@ export function validarOpciones(opc = {}) {
   validarAspecto(opc);
   validarColor(opc);
   validarVestir(opc);
+  validarPrendas(opc);
 }

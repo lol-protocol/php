@@ -51,7 +51,7 @@ Las funciones devuelven copias de los diccionarios de los datos (con nombres y d
 from zodiaco_nucleo.arboles import (  # noqa: F401
     SISTEMAS_DE_ARBOLES, _campo_clave_de, _entradas_de, arbol_celta, arbol_de_fecha, rasgos_de,
 )
-from zodiaco_nucleo.calendario import HORA_DE_CHINA, _dia_de, _dia_del_anio, _en_rango, _mes_dia  # noqa: F401
+from zodiaco_nucleo.calendario import HORA_DE_CHINA, _dd_mm, _dia_de, _dia_del_anio, _en_rango, _mes_dia, _mes_dia_del_dia  # noqa: F401
 from zodiaco_nucleo.chino import (  # noqa: F401
     _animal_chino, animal_chino, animal_chino_de_fecha, anios_del_animal, nombre_del_anio,
 )
@@ -61,7 +61,7 @@ from zodiaco_nucleo.datos import (  # noqa: F401
     cargar_espiritus, cargar_numerologia, fechas_anio_nuevo, revision, version,
 )
 from zodiaco_nucleo.espiritus import (  # noqa: F401
-    CHOROS, RANGOS, TIPOS_DE_ESPIRITU, _LISTAS, _coro_de, angel_de_fecha, clave_de_nombre, cualidades_de, demonio_de_fecha,
+    CHOROS, COROS, RANGOS, TIPOS_DE_ESPIRITU, _LISTAS, _coro_de, angel_de_fecha, clave_de_nombre, cualidades_de, demonio_de_fecha,
     _nombres_de, espiritu_por_nombre, tramos_de_espiritus,
 )
 from zodiaco_nucleo.frases import _frase, mayuscula_inicial  # noqa: F401

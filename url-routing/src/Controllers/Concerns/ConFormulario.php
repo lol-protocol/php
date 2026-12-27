@@ -44,13 +44,13 @@ trait ConFormulario
             return $pagina();
         }
 
-        return $this->validarTokenCsrf() ? null : $this->handleForbidden();
+        return $this->validarTokenCsrf() ? null : $this->prohibido();
     }
 
     /** Null when this request is a POST with a valid CSRF token; otherwise the 405 or 403 that refuses it. */
     protected function exigirPost(): ?string
     {
-        return $this->exigirMetodo('POST') ?? ($this->validarTokenCsrf() ? null : $this->handleForbidden());
+        return $this->exigirMetodo('POST') ?? ($this->validarTokenCsrf() ? null : $this->prohibido());
     }
 
     /**

@@ -22,12 +22,13 @@ final class Wikidata
      * `lineas` son todas las líneas del archivo que se leyeron; `leidas`, las que tienen fecha de muerte;
      * `decodificadas`, las que pasaron el prefiltro de texto (humano y, si se pidió, país) y costaron un
      * `json_decode`; `corruptas`, las decodificadas que no eran JSON (se saltan, no detienen la corrida);
-     * `aceptadas`, las personas entregadas.
+     * `aceptadas`, las personas entregadas; `completo`, si el volcado llegó a su `]` final (o se paró por `$maximo`):
+     * falso quiere decir que el archivo está cortado (una descarga a medias), y lo leído es solo una parte.
      *
      * @param callable(Perfil): void $cada
      * @param ?string $pais identificador del país de ciudadanía (`Q298` es Chile), o null para todos
      * @param ?callable(int, int): void $progreso se llama cada `$cadaLineas` líneas con (líneas leídas, personas aceptadas)
-     * @return array{lineas: int, leidas: int, decodificadas: int, corruptas: int, aceptadas: int}
+     * @return array{lineas: int, leidas: int, decodificadas: int, corruptas: int, aceptadas: int, completo: bool}
      */
     public static function recorrer(string $ruta, callable $cada, ?string $pais = null, ?int $maximo = null, ?string $capturado = null, ?callable $progreso = null, int $cadaLineas = 1_000_000): array
     {
@@ -37,6 +38,7 @@ final class Wikidata
         $leidas = 0;
         $decodificadas = 0;
         $aceptadas = 0;
+        $completo = false;
         // Prefiltros de texto: nunca descartan a alguien que luego `persona()` aceptaría (esperan el
         // identificador, con o sin espacios), solo evitan decodificar lo que seguro no sirve.
         $humano = '/"id"\s*:\s*"Q5"/';
@@ -47,6 +49,9 @@ final class Wikidata
                 $progreso($lineas, $aceptadas);
             }
             $linea = rtrim($linea, ",\r\n ");
+            if ($linea === ']') {
+                $completo = true;
+            }
             // Casi ninguna línea es de una persona fallecida: se descarta antes de decodificar.
             if ($linea === '' || $linea === '[' || $linea === ']' || !str_contains($linea, '"P570"')) {
                 continue;
@@ -68,11 +73,12 @@ final class Wikidata
             $cada($perfil);
             $aceptadas++;
             if ($maximo !== null && $aceptadas >= $maximo) {
+                $completo = true;
                 break;
             }
         }
         fclose($f);
-        return ['lineas' => $lineas, 'leidas' => $leidas, 'decodificadas' => $decodificadas, 'corruptas' => $corruptas, 'aceptadas' => $aceptadas];
+        return ['lineas' => $lineas, 'leidas' => $leidas, 'decodificadas' => $decodificadas, 'corruptas' => $corruptas, 'aceptadas' => $aceptadas, 'completo' => $completo];
     }
 
     /**

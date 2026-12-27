@@ -1,6 +1,5 @@
 <?php
 
-use App\Nucleo\Config;
 use App\Vista\Etiquetas;
 
 /** @var array $kpis */
@@ -26,24 +25,23 @@ use App\Vista\Etiquetas;
 
 <form class="filtros" method="get">
     <input type="hidden" name="page" value="cobros">
-    <?php include __DIR__ . '/../_filtro_fechas.php'; ?>
+    <?php include __DIR__ . '/../_campos_de_periodo.php'; ?>
     <label for="estado">Estado</label>
     <select name="estado" id="estado">
         <option value="">Todos</option>
         <?= opciones(Etiquetas::estadosBoleta(), $estado) ?>
     </select>
-    <label for="cliente">Cliente</label>
-    <input type="search" name="cliente" id="cliente" placeholder="Buscar por nombre..." value="<?= e($cliente) ?>">
+    <?php include __DIR__ . '/../_campo_cliente.php'; ?>
     <button type="submit">Aplicar</button>
-    <a href="?page=boleta-nueva" style="margin-left:auto;">+ Nueva boleta</a>
+    <a href="?page=boleta-nueva" class="a-la-derecha">+ Nueva boleta</a>
 </form>
 <?php include __DIR__ . '/../_avisos.php'; ?>
 
 <div class="grid grid-kpis">
-    <?= tarjeta_kpi('Facturado (período)', Config::dinero($kpis['facturado'])) ?>
-    <?= tarjeta_kpi('Cobrado (período)', Config::dinero($kpis['cobrado'])) ?>
+    <?= tarjeta_kpi('Facturado (período)', dinero_usd($kpis['facturado'])) ?>
+    <?= tarjeta_kpi('Cobrado (período)', dinero_usd($kpis['cobrado'])) ?>
     <?= tarjeta_kpi('Tasa de cobranza', porcentaje($kpis['tasa_cobranza'] * 100)) ?>
-    <?= tarjeta_kpi('Cartera pendiente (a hoy)', Config::dinero($carteraPendiente)) ?>
+    <?= tarjeta_kpi('Cartera pendiente (a hoy)', dinero_usd($carteraPendiente)) ?>
 </div>
 
 <div class="grid grid-2">
@@ -66,12 +64,12 @@ use App\Vista\Etiquetas;
 <div class="panel">
     <h2>Boletas (<?= $totalBoletas ?>)</h2>
     <?= enlace_csv('cobros-csv', 'todas las filas con estos filtros, no solo esta página') ?>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
             <tr>
-                <th>Cliente</th><th>Concepto</th><th>Emisión</th><th>Vencimiento</th>
-                <th class="num">Monto</th><th class="num">Saldo</th><th>Estado</th><th>&nbsp;</th>
+                <th scope="col">Cliente</th><th scope="col">Concepto</th><th scope="col">Emisión</th><th scope="col">Vencimiento</th>
+                <th scope="col" class="num">Monto</th><th scope="col" class="num">Saldo</th><th scope="col">Estado</th><th scope="col"><span class="solo-lectores">Acciones</span></th>
             </tr>
             </thead>
             <tbody>

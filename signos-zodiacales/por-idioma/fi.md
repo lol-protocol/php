@@ -250,7 +250,7 @@ Yhdistetään anteliaisuuteen ja elämästä nauttimiseen: perinne kuvaa sitä v
 
 ## 72 enkeliä
 
-Shem ha-Mephorashista, "72-kirjaimisesta nimestä", jonka kabbala johtaa 2. Mooseksen kirjan jakeista 14:19–21. Jokainen enkeli hallitsee noin viiden päivän jaksoa eläinradalla. Vain kulttuurinen viite.
+Shem ha-Mephorashista, ”72-kirjaimisesta nimestä”, jonka kabbala johtaa 2. Mooseksen kirjan jakeista 14:19–21. Jokainen enkeli hallitsee noin viiden päivän jaksoa eläinradalla. Vain kulttuurinen viite.
 
 | # | Nimi | Kööri | Päivät | Ominaisuudet |
 | --- | --- | --- | --- | --- |
@@ -286,22 +286,22 @@ Shem ha-Mephorashista, "72-kirjaimisesta nimestä", jonka kabbala johtaa 2. Moos
 | 30 | Omael | Herruudet | 18/08 – 22/08 | Hedelmällisyys, kärsivällisyys, yltäkylläisyys |
 | 31 | Lecabel | Herruudet | 23/08 – 28/08 | Lahjakkuus, maanviljely, älykkyys |
 | 32 | Vasariah | Herruudet | 29/08 – 02/09 | Armeliaisuus, oikeudenmukaisuus, muisti |
-| 33 | Yehuiah | Voimat | 03/09 – 07/09 | Uskollisuus, lojaalius, erottelukyky |
-| 34 | Lehahiah | Voimat | 08/09 – 12/09 | Tottelevaisuus, onni, rauha |
-| 35 | Chavakiah | Voimat | 13/09 – 17/09 | Sovinto, perinnöt, sopusointu |
-| 36 | Menadel | Voimat | 18/09 – 22/09 | Työ, uskollisuus, vapautus |
-| 37 | Aniel | Voimat | 23/09 – 27/09 | Tiede, voitto, viisaus |
-| 38 | Haamiah | Voimat | 28/09 – 02/10 | Totuus, suojelu, usko |
-| 39 | Rehael | Voimat | 03/10 – 07/10 | Terveys, pitkäikäisyys, tottelevaisuus |
-| 40 | Ieiazel | Voimat | 08/10 – 12/10 | Lohtu, vapautus, taiteet |
-| 41 | Hahahel | Vallat | 13/10 – 17/10 | Usko, kutsumus, suojelu |
-| 42 | Mikael | Vallat | 18/10 – 22/10 | Järjestys, matkat, suojelu |
-| 43 | Veuliah | Vallat | 23/10 – 27/10 | Vauraus, rauha, yltäkylläisyys |
-| 44 | Yelahiah | Vallat | 28/10 – 01/11 | Oikeudenmukaisuus, rohkeus, suojelu |
-| 45 | Sealiah | Vallat | 02/11 – 06/11 | Innostus, energia, tahto |
-| 46 | Ariel | Vallat | 07/11 – 11/11 | Havaintokyky, ilmestys, intuitio |
-| 47 | Asaliah | Vallat | 12/11 – 16/11 | Mietiskely, totuus, oikeudenmukaisuus |
-| 48 | Mihael | Vallat | 17/11 – 21/11 | Hedelmällisyys, rakkaus, sopusointu |
+| 33 | Yehuiah | Vallat | 03/09 – 07/09 | Uskollisuus, lojaalius, erottelukyky |
+| 34 | Lehahiah | Vallat | 08/09 – 12/09 | Tottelevaisuus, onni, rauha |
+| 35 | Chavakiah | Vallat | 13/09 – 17/09 | Sovinto, perinnöt, sopusointu |
+| 36 | Menadel | Vallat | 18/09 – 22/09 | Työ, uskollisuus, vapautus |
+| 37 | Aniel | Vallat | 23/09 – 27/09 | Tiede, voitto, viisaus |
+| 38 | Haamiah | Vallat | 28/09 – 02/10 | Totuus, suojelu, usko |
+| 39 | Rehael | Vallat | 03/10 – 07/10 | Terveys, pitkäikäisyys, tottelevaisuus |
+| 40 | Ieiazel | Vallat | 08/10 – 12/10 | Lohtu, vapautus, taiteet |
+| 41 | Hahahel | Voimat | 13/10 – 17/10 | Usko, kutsumus, suojelu |
+| 42 | Mikael | Voimat | 18/10 – 22/10 | Järjestys, matkat, suojelu |
+| 43 | Veuliah | Voimat | 23/10 – 27/10 | Vauraus, rauha, yltäkylläisyys |
+| 44 | Yelahiah | Voimat | 28/10 – 01/11 | Oikeudenmukaisuus, rohkeus, suojelu |
+| 45 | Sealiah | Voimat | 02/11 – 06/11 | Innostus, energia, tahto |
+| 46 | Ariel | Voimat | 07/11 – 11/11 | Havaintokyky, ilmestys, intuitio |
+| 47 | Asaliah | Voimat | 12/11 – 16/11 | Mietiskely, totuus, oikeudenmukaisuus |
+| 48 | Mihael | Voimat | 17/11 – 21/11 | Hedelmällisyys, rakkaus, sopusointu |
 | 49 | Vehuel | Ruhtinaskunnat | 22/11 – 26/11 | Suuruus, ihailu, kohoaminen |
 | 50 | Daniel | Ruhtinaskunnat | 27/11 – 01/12 | Kaunopuheisuus, oikeudenmukaisuus, neuvo |
 | 51 | Hahasiah | Ruhtinaskunnat | 02/12 – 06/12 | Viisaus, parantaminen, salaisuudet |
@@ -334,7 +334,7 @@ Goetiasta (1600-luku), lumouskirjasta, joka ei kuulu Raamattuun. Jokainen henki 
 | # | Nimi | Arvo | Legioonat | Päivät | Ominaisuudet |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Bael | Kuningas | 66 | 21/03 – 25/03 | Näkymättömyys, viisaus |
-| 2 | Agares | Herttua | 31 | 26/03 – 30/03 | Kielet, pakolaiset, maanjäristykset |
+| 2 | Agares | Herttua | 31 | 26/03 – 30/03 | Kielet, karkurit, maanjäristykset |
 | 3 | Vassago | Prinssi | 26 | 31/03 – 04/04 | Menneisyys ja tulevaisuus, kadonneet esineet |
 | 4 | Samigina | Markiisi | 30 | 05/04 – 09/04 | Vapaat taiteet, vainajien sielut |
 | 5 | Marbas | Presidentti | 36 | 10/04 – 14/04 | Salaisuudet, sairaudet, parantaminen, mekaaniset taidot |
@@ -396,7 +396,7 @@ Goetiasta (1600-luku), lumouskirjasta, joka ei kuulu Raamattuun. Jokainen henki 
 | 61 | Zagan | Kuningas / Presidentti | 33 | 20/01 – 24/01 | Muodonmuutos, sukkeluus |
 | 62 | Valac | Presidentti | 30 | 25/01 – 29/01 | Aarteet, käärmeet |
 | 63 | Andras | Markiisi | 30 | 30/01 – 03/02 | Eripura, väkivalta |
-| 64 | Flauros | Herttua | 20 | 04/02 – 08/02 | Menneisyys ja tulevaisuus, tuli |
+| 64 | Flauros | Herttua | 36 | 04/02 – 08/02 | Menneisyys ja tulevaisuus, tuli |
 | 65 | Andrealphus | Markiisi | 30 | 09/02 – 13/02 | Matematiikka, tähtitiede, muodonmuutos |
 | 66 | Kimaris | Markiisi | 20 | 14/02 – 18/02 | Retoriikka, logiikka, kadonneet esineet |
 | 67 | Amdusias | Herttua | 29 | 19/02 – 23/02 | Musiikki, puut |
@@ -419,14 +419,14 @@ Kalenteri, jossa on 13 kuukautta, kukin 28 päivää ja yksi puu kutakin (23. jo
 | 5 | Paju | *Salix alba* | Saille | 15/04 – 12/05 | Intuitio, unet, parantaminen |
 | 6 | Orapihlaja | *Crataegus monogyna* | Uath | 13/05 – 09/06 | Hedelmällisyys, kärsivällisyys, suojelu |
 | 7 | Tammi | *Quercus robur* | Duir | 10/06 – 07/07 | Voima, kestävyys, jalous |
-| 8 | Marjakuusi | *Ilex aquifolium* | Tinne | 08/07 – 04/08 | Tasapaino, rohkeus, oikeudenmukaisuus |
+| 8 | Orjanlaakeri | *Ilex aquifolium* | Tinne | 08/07 – 04/08 | Tasapaino, rohkeus, oikeudenmukaisuus |
 | 9 | Pähkinäpensas | *Corylus avellana* | Coll | 05/08 – 01/09 | Viisaus, inspiraatio, opiskelu |
 | 10 | Viiniköynnös | *Vitis vinifera* | Muin | 02/09 – 29/09 | Ilo, yltäkylläisyys, inspiraatio |
 | 11 | Muratti | *Hedera helix* | Gort | 30/09 – 27/10 | Uskollisuus, sinnikkyys, suojelu |
 | 12 | Ruoko | *Phragmites australis* | Ngetal | 28/10 – 24/11 | Totuus, järjestys, tahto |
-| 13 | Seljakuusi | *Sambucus nigra* | Ruis | 25/11 – 22/12 | Muodonmuutos, täyttymys, uudestisyntyminen |
+| 13 | Mustaselja | *Sambucus nigra* | Ruis | 25/11 – 22/12 | Muodonmuutos, täyttymys, uudestisyntyminen |
 
-23. joulukuuta jää 13 kuukauden ulkopuolelle: se on «vuoden päivä» ilman puuta.
+23. joulukuuta jää 13 kuukauden ulkopuolelle: se on ”vuoden päivä” ilman puuta.
 
 ## Puuhoroskooppi
 
@@ -449,7 +449,7 @@ Suosittu 21 puun horoskooppi, jota esitetään druidien tai gallialaisten perint
 | Saksanpähkinäpuu | *Juglans regia* | 21/04 – 30/04 · 24/10 – 11/11 | Voima, intohimo, kunnianhimo |
 | Kastanja | *Castanea sativa* | 15/05 – 24/05 · 12/11 – 21/11 | Oikeudenmukaisuus, rehellisyys, anteliaisuus |
 | Saarni | *Fraxinus excelsior* | 25/05 – 03/06 · 22/11 – 01/12 | Kunnianhimo, seikkailu, energia |
-| Valkoleppä | *Carpinus betulus* | 04/06 – 13/06 · 02/12 – 11/12 | Hienotunteisuus, käytännöllisyys, eleganssi |
+| Valkopyökki | *Carpinus betulus* | 04/06 – 13/06 · 02/12 – 11/12 | Hienotunteisuus, käytännöllisyys, eleganssi |
 | Viikunapuu | *Ficus carica* | 14/06 – 23/06 · 12/12 – 21/12 | Aistillisuus, sosiaalisuus, yltäkylläisyys |
 | Koivu | *Betula pendula* | 24/06 – 24/06 | Eleganssi, hienotunteisuus, inspiraatio |
 | Omenapuu | *Malus domestica* | 25/06 – 04/07 · 23/12 – 01/01 | Rakkaus, viehätys, anteliaisuus |
@@ -494,7 +494,7 @@ Vedisessä astrologiassa jokaisella 27 kuuasunnolla (nakshatralla) on oma puunsa
 
 ## Numerologia: elämänpolku
 
-Syntymäpäivän kaikki numerot lasketaan yhteen yhä uudelleen, kunnes jäljelle jää yksi; 11, 22 ja 33 («mestarilukuja») ei supisteta enempää. Se liitetään Pythagorakseen, mutta nykyinen numerologia on 1900-luvulta eikä sillä ole tieteellistä pohjaa. Vain kulttuurinen viite.
+Syntymäpäivän kaikki numerot lasketaan yhteen yhä uudelleen, kunnes jäljelle jää yksi; 11, 22 ja 33 (”mestarilukuja”) ei supisteta enempää. Se liitetään Pythagorakseen, mutta nykyinen numerologia on 1900-luvulta eikä sillä ole tieteellistä pohjaa. Vain kulttuurinen viite.
 
 | Luku | Piirteet |
 | --- | --- |

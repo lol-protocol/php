@@ -208,11 +208,16 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/exportar-archivo.js` | Exportación de N minutos a FLAC, WAV o MIDI. |
 | `js/app.js` | Arranca la aplicación: expone `window.MusicaInfinita` (para las pruebas) y llama a `iniciarInterfaz` al cargar la página. Solo navegador. |
 | `js/app-estado.js` | El estado de la aplicación, los ajustes guardados y el espacio compartido `AppMusica`, donde cada `app-*.js` deja sus funciones. |
-| `js/app-biblioteca.js` | La biblioteca (ejemplos y MIDI propios), la lista del panel y la pista de melodía. |
-| `js/app-sonido.js` | SoundFont, generador, arranque del audio, planificación por bloques y paso entre secciones. |
+| `js/app-biblioteca.js` | La biblioteca (ejemplos y MIDI propios), su guardado y la pista de melodía. |
+| `js/app-lista.js` | La lista de canciones del panel. |
+| `js/app-soundfont.js` | Cargar la SoundFont o volver a los instrumentos propios. |
+| `js/app-info.js` | El título, el detalle y los acordes de lo que suena, y el cambio de visualización. |
+| `js/app-sonido.js` | Generador, arranque del audio, planificación por bloques y paso entre secciones. |
 | `js/app-ajustes.js` | Leer y aplicar la configuración: favoritos, sesiones e importación. |
 | `js/app-pantalla.js` | Aviso, deslizadores, volumen, silencio, panel, descarga y pantalla completa. |
-| `js/app-interfaz.js` | Engancha los controles, el teclado y el arrastre de archivos; arranca la grabación y la exportación. |
+| `js/app-gestos.js` | El teclado, el arrastre de archivos, el panel que se esconde y las teclas multimedia. |
+| `js/app-interfaz.js` | Engancha los controles; arranca la grabación y la exportación. |
+| `js/dom.js` | Las opciones de los desplegables. |
 | `docs/` | La [guía de MIDI](docs/GUIA-MIDI.md), la guía para [probarla y ajustar el sonido](docs/AJUSTAR-EL-SONIDO.md), las capturas y el GIF de este README. |
 | `pruebas/` | Pruebas en Node (`*.test.js`) y en Chromium (`navegador.js`, `navegador-danado.js`). `ayudas/` arma una SoundFont mínima (con variante `.sf3`), trae un decodificador FLAC de prueba, las mutaciones con las que se dañan archivos a propósito, un AudioContext falso, un DOM falso (`dom-falso.js`, con el que se fija el cableado de la interfaz, el panel de la MilkDrop y la grabación sin navegador), y lo que comparten las pruebas para abrir Chromium (`navegador.js`) y para cargar módulos de navegador en Node (`modulos.js`). |
 | `eslint.config.cjs` | La configuración de ESLint (errores reales, no estilo). |

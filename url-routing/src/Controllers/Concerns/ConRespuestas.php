@@ -11,7 +11,7 @@ use App\Support\Nucleo\Textos;
 trait ConRespuestas
 {
     /**
-     * What renderFound() takes as $movida for an entity that can be merged into another: an id that was
+     * What mostrarSiExiste() takes as $movida for an entity that can be merged into another: an id that was
      * merged away ($aliasDe gives the id it became, null if it is not an alias) leads to the same page of
      * the one that stays. $accion is that page's action code, null for the entity's own page.
      *
@@ -41,7 +41,7 @@ trait ConRespuestas
      * @param (callable(int): ?string)|null $movida
      * @param array<string, mixed> $params
      */
-    protected function renderFound(
+    protected function mostrarSiExiste(
         array $params,
         callable $find,
         string $view,
@@ -49,45 +49,45 @@ trait ConRespuestas
         ?callable $extra = null,
         ?callable $movida = null
     ): string {
-        $id = $this->validateId($params['id'] ?? null);
+        $id = $this->validarId($params['id'] ?? null);
         if ($id === null) {
-            return $this->handleBadRequest('Identificador inválido');
+            return $this->peticionIncorrecta('Identificador inválido');
         }
 
         $row = $find((int)$id);
         if ($row === null) {
             $destino = $movida ? $movida((int)$id) : null;
-            return $destino === null ? $this->handleNotFound() : $this->redirect($destino, 301);
+            return $destino === null ? $this->noEncontrado() : $this->redirigir($destino, 301);
         }
 
         return view($view, [$key => $row] + ($extra ? $extra((int)$id, $row) : []));
     }
 
-    protected function handleNotFound(?string $message = null): string
+    protected function noEncontrado(?string $message = null): string
     {
         return ErrorPage::pagina(404, $message ?? Textos::t('error.404'));
     }
 
-    protected function handleBadRequest(?string $message = null): string
+    protected function peticionIncorrecta(?string $message = null): string
     {
         return ErrorPage::pagina(400, $message ?? Textos::t('error.400'));
     }
 
-    protected function handleForbidden(?string $message = null): string
+    protected function prohibido(?string $message = null): string
     {
         return ErrorPage::pagina(403, $message ?? Textos::t('error.403'));
     }
 
-    /** redirect(), with a one-shot message on the page the visitor lands on (see ConPeticion::flash()). */
-    protected function redirectConAviso(string $mensaje, string $location): string
+    /** redirigir(), with a one-shot message on the page the visitor lands on (see ConPeticion::flash()). */
+    protected function redirigirConAviso(string $mensaje, string $location): string
     {
         $this->flash($mensaje);
 
-        return $this->redirect($location);
+        return $this->redirigir($location);
     }
 
     /** 303 (the default) so a browser re-fetches the target with GET instead of replaying the POST; 301 for a URL that moved for good. */
-    protected function redirect(string $location, int $status = 303): string
+    protected function redirigir(string $location, int $status = 303): string
     {
         header("Location: {$location}", true, $status);
         http_response_code($status);

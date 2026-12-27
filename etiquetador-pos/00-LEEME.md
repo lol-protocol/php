@@ -15,7 +15,7 @@ Se monta con los scripts de `vps-setup/`. Los comandos exactos están en [`api.m
 2. ⚙️ Se escribe en su `.env` dónde está la API y qué idiomas ofrece.
 3. 🚀 `10_C` baja el código y la arranca.
 
-⚠️ La API **no pide clave**: si la abres a internet, limita las peticiones en Nginx (también está en `api.md`).
+⚠️ La API **no pide clave**: si la abres a internet, crea la app con `RATE_LIMIT=2r/s` (2 peticiones por segundo por IP en Nginx; ver `api.md`).
 
 ## 🙋 Ojo
 Acierta mucho, pero no siempre. No basta para publicar una cita sin que alguien la revise.

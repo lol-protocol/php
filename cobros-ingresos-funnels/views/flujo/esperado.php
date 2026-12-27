@@ -1,6 +1,5 @@
 <?php
 
-use App\Nucleo\Config;
 use App\Repositories\Cartera\AtrasoHabitual;
 use App\Repositories\Cartera\FlujoDeCajaRepository;
 
@@ -44,32 +43,32 @@ $conAtraso = $supuesto === FlujoDeCajaRepository::SUPUESTO_ATRASO;
 <?php include __DIR__ . '/../_avisos.php'; ?>
 
 <div class="grid grid-kpis">
-    <?= tarjeta_kpi('Por cobrar (USD)', Config::dinero($totales['total_usd']), $totales['boletas'] === 1 ? '1 boleta abierta' : "{$totales['boletas']} boletas abiertas") ?>
+    <?= tarjeta_kpi('Por cobrar (USD)', dinero_usd($totales['total_usd']), $totales['boletas'] === 1 ? '1 boleta abierta' : "{$totales['boletas']} boletas abiertas") ?>
     <?= tarjeta_kpi(
         'Ya vencido (USD)',
-        Config::dinero($totales['vencido_usd']),
+        dinero_usd($totales['vencido_usd']),
         $totales['vencido_usd'] > 0 ? 'Debía estar cobrado' : 'Nada vencido',
         alerta: $totales['vencido_usd'] > 0
     ) ?>
     <?= tarjeta_kpi(
         $conAtraso ? 'Se espera este mes (USD)' : 'Vence este mes (USD)',
-        Config::dinero($totales['este_mes_usd']),
+        dinero_usd($totales['este_mes_usd']),
         'Lo que queda de este mes, hoy incluido'
     ) ?>
 </div>
 
 <div class="panel">
     <h2><?= $conAtraso ? 'Por mes de cobro esperado' : 'Por mes de vencimiento' ?></h2>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th><?= $conAtraso ? 'Cobro esperado' : 'Vencimiento' ?></th><th class="num">Saldo (USD)</th><th class="num">Boletas</th><th class="num">Clientes</th><th>&nbsp;</th></tr>
+            <tr><th scope="col"><?= $conAtraso ? 'Cobro esperado' : 'Vencimiento' ?></th><th scope="col" class="num">Saldo (USD)</th><th scope="col" class="num">Boletas</th><th scope="col" class="num">Clientes</th><th scope="col"><span class="solo-lectores">Acciones</span></th></tr>
             </thead>
             <tbody>
             <?php foreach ($cubetas as $c): ?>
                 <tr>
                     <td><?= e($etiqueta($c['clave'])) ?></td>
-                    <td class="num"><?= Config::dinero($c['saldo_usd']) ?></td>
+                    <td class="num"><?= dinero_usd($c['saldo_usd']) ?></td>
                     <td class="num"><?= $c['boletas'] ?></td>
                     <td class="num"><?= $c['clientes'] ?></td>
                     <td class="barra-celda">
@@ -78,7 +77,7 @@ $conAtraso = $supuesto === FlujoDeCajaRepository::SUPUESTO_ATRASO;
                                 'hbar-fill',
                                 'width:' . altura_en_pct($c['saldo_usd'], $maximo) . '%',
                                 $color($c['clave']),
-                                $etiqueta($c['clave']) . ': ' . Config::dinero($c['saldo_usd']),
+                                $etiqueta($c['clave']) . ': ' . dinero_usd($c['saldo_usd']),
                                 3
                             ) ?>
                         </span>
@@ -89,8 +88,8 @@ $conAtraso = $supuesto === FlujoDeCajaRepository::SUPUESTO_ATRASO;
         </table>
     </div>
     <?php if ($conAtraso && $totales['por_vencer_usd'] > 0): ?>
-        <p class="subtitulo" style="margin-top:14px;">De los <?= Config::dinero($totales['por_vencer_usd']) ?> que todavía no vencen, <?= Config::dinero($totales['con_historial_usd']) ?> (<?= number_format($totales['con_historial_usd'] / $totales['por_vencer_usd'] * 100, 0) ?>&nbsp;%) son de clientes con historial de pagos y se movieron según su atraso habitual; el resto, de clientes con menos de <?= AtrasoHabitual::BOLETAS_MINIMAS_DE_HISTORIAL ?> boletas pagadas, se espera el día del vencimiento.</p>
+        <p class="subtitulo nota-al-pie">De los <?= dinero_usd($totales['por_vencer_usd']) ?> que todavía no vencen, <?= dinero_usd($totales['con_historial_usd']) ?> (<?= number_format($totales['con_historial_usd'] / $totales['por_vencer_usd'] * 100, 0) ?>&nbsp;%) son de clientes con historial de pagos y se movieron según su atraso habitual; el resto, de clientes con menos de <?= AtrasoHabitual::BOLETAS_MINIMAS_DE_HISTORIAL ?> boletas pagadas, se espera el día del vencimiento.</p>
     <?php endif; ?>
-    <p class="subtitulo" style="margin-top:14px;">Los clientes de cada fila son los distintos de esa fila: uno con boletas en dos meses aparece en las dos.</p>
+    <p class="subtitulo nota-al-pie">Los clientes de cada fila son los distintos de esa fila: uno con boletas en dos meses aparece en las dos.</p>
     <?= enlace_csv('flujo-csv', 'las mismas filas, con el horizonte y el supuesto elegidos') ?>
 </div>

@@ -26,7 +26,7 @@ final class ColeccionTextosTest extends TestCase
     /** @return array<string, mixed> */
     private function fila(): array
     {
-        return (array)$this->db()->fetchOne('SELECT nombre, descripcion, actualizado_en FROM colecciones WHERE id = 1048293');
+        return (array)$this->db()->fila('SELECT nombre, descripcion, actualizado_en FROM colecciones WHERE id = 1048293');
     }
 
     /** @return \Closure(array<string, mixed>): array{int, string} sends the form as the owner */
@@ -54,7 +54,7 @@ final class ColeccionTextosTest extends TestCase
         $this->assertStringNotContainsString('zafiros', $this->pedir(self::FICHA)[1]);
         $this->assertStringContainsString('zafiros', $this->pedir('/0/5/', secreto: self::TOKEN)[1], 'it waits for the owner');
 
-        $this->db()->execute('UPDATE colecciones SET actualizado_en = NULL WHERE id = 1048293');
+        $this->db()->ejecutar('UPDATE colecciones SET actualizado_en = NULL WHERE id = 1048293');
         $this->assertSame(303, $enviar(['nombre' => 'Rama norte', 'descripcion' => "Uno\r\ndos zafiros"])[0]);
         $this->assertNull($this->fila()['actualizado_en'], 'the line breaks of a browser are not a change');
         $this->assertSame(303, $enviar(['nombre' => 'Rama norte', 'descripcion' => ' '])[0]);

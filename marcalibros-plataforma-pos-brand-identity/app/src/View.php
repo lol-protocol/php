@@ -5,15 +5,6 @@ namespace MarcalibrosApp;
 /** Genera las páginas: una plantilla de contenido dentro de la plantilla general. */
 final class View
 {
-    /** Nombres de la paleta de la marca (brand-tokens.md), para mostrar los colores de cada marcalibro. */
-    private const COLOR_NAMES = [
-        '#1E2A38' => 'Tinta',
-        '#F4EEE1' => 'Papel',
-        '#C98B3A' => 'Ocre',
-        '#3E5C4A' => 'Verde',
-        '#7A9CB0' => 'Niebla',
-    ];
-
     private const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',
         'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
@@ -71,14 +62,14 @@ final class View
 
     public function colorName(string $hex): string
     {
-        return self::COLOR_NAMES[strtoupper($hex)] ?? $hex;
+        $name = Palette::nameOf($hex);
+        return $name === null ? $hex : ucfirst($name);
     }
 
     /** Clase CSS de un color de la paleta (la política de seguridad no permite estilos en línea). */
     public function colorClass(string $hex): string
     {
-        $name = self::COLOR_NAMES[strtoupper($hex)] ?? null;
-        return $name === null ? 'muestra--otro' : 'muestra--' . strtolower($name);
+        return 'muestra--' . (Palette::nameOf($hex) ?? 'otro');
     }
 
     /** Dirección de un archivo de public/assets/, con la fecha de modificación para que el navegador no use una copia vieja. */
@@ -88,10 +79,10 @@ final class View
         return '/assets/' . $name . ($mtime === false ? '' : '?v=' . $mtime);
     }
 
-    /** "12 de noviembre de 2026" */
+    /** "12 de noviembre de 2026", en la hora del servidor (date.timezone). */
     public function date(int $timestamp): string
     {
-        $date = new \DateTimeImmutable('@' . $timestamp);
+        $date = (new \DateTimeImmutable('@' . $timestamp))->setTimezone(new \DateTimeZone(date_default_timezone_get()));
         return $date->format('j') . ' de ' . self::MONTHS[(int) $date->format('n') - 1] . ' de ' . $date->format('Y');
     }
 

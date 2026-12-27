@@ -42,12 +42,12 @@ final class AccessPolicyOcultarTest extends PruebaDeAccessPolicy
     public function testTheHiddenBodyMatchesTheControllersNotFound(): void
     {
         $controlador = new class extends \App\Controllers\BaseController {
-            public function noEncontrado(): string
+            public function paginaNoEncontrada(): string
             {
-                return $this->handleNotFound();
+                return $this->noEncontrado();
             }
         };
 
-        $this->assertSame($controlador->noEncontrado(), AccessPolicy::ocultar());
+        $this->assertSame($controlador->paginaNoEncontrada(), AccessPolicy::ocultar());
     }
 }

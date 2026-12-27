@@ -4,6 +4,50 @@ Los cambios de `datos/` y de lo que se calcula con ellos, de lo más reciente a 
 
 Versionado semántico: la **mayor** cambia si se rompe el esquema de `datos/signos.json` o lo que devuelven las consultas; la **menor** cuando se agregan datos, campos o funciones; la **parche** cuando se corrige un texto, una fecha o una figura sin cambiar la forma.
 
+## [1.5.3] - 2026-12-26
+
+### Corregido
+- Flauros pasa de 20 a 36 legiones, la cifra de Wikipedia y de la edición de 1916 de la *Goetia*. Las otras 71 cifras ya coincidían con Wikipedia.
+- Los nombres de los coros: en coreano, Virtudes y Potestades estaban intercambiados (y Virtudes, mal escrito); en checo y en vietnamita, el nombre de un coro estaba puesto en otro; en polaco, Principados decía «ducados».
+- En indonesio, el signo Cáncer se llamaba «Kanker», que es la enfermedad: ahora es «Cancer».
+- En danés y en suajili, la cualidad «fugitivos» decía «refugiados». En checo se corrige la nota de los nakshatras en que las fuentes no coinciden.
+
+## [1.5.2] - 2026-12-26
+
+### Corregido
+- El coro de los ángeles 33 a 48 estaba cambiado: del 33 al 40 son Potestades y del 41 al 48, Virtudes, como en la tabla de Wikipedia. Cambia `COROS`, el campo `coro` de `angel_de_fecha` y la tabla de las 30 fichas.
+- `generar.py` avisa si los signos occidentales o los meses celtas no van en orden (los cálculos y la numeración dependen de él), si la plantilla de un nombre del año usa un campo que no existe y si `elision` no es `true` ni `false`.
+
+## [1.5.1] - 2026-12-26
+
+### Corregido
+- `tramos_de_decanatos` con un animal chino dice que solo los signos occidentales tienen decanatos (`ValueError`, o `InvalidArgumentException` en PHP). Antes daba un `KeyError` sin explicación en Python, y avisos y un error interno en PHP.
+
+### Cambiado
+- `generar_validar_base.py` se dividió: los textos y los glosarios están en `generar_validar_textos.py` y el historial, en `generar_validar_changelog.py`. La API no cambia.
+
+## [1.5.0] - 2026-12-26
+
+### Agregado
+- `COROS`, en Python y en PHP: los nueve coros de los ángeles. Reemplaza a `CHOROS`, que estaba mal escrito y queda como `@deprecated` con el mismo valor.
+
+### Corregido
+- `nakshatra_de_instante` en Python: una longitud justo en el límite de dos nakshatras (40°, 80°, 240°…) daba el anterior por redondeo; ahora da el que empieza, como el port a PHP.
+
+### Cambiado
+- Nombres internos que se confundían: `generar_validar.py` pasa a `generar_validar_signos.py` (`validar()` es `validar_signos()`), y los largos de los seis tramos dicen que son de los espíritus. La API no cambia.
+
+## [1.4.9] - 2026-12-26
+
+### Corregido
+- Nombres de árboles que eran de otra planta o se repetían: el acebo, el carpe y el saúco en finés; el castaño en polaco (decía «castaño de Indias»); el cedro y la hiedra en japonés; la hiedra en coreano; el aliso en árabe y en urdu (se llamaba igual que el saúco); el serbal en indonesio (decía «higuera»). El serbal en tailandés y dos árboles en árabe siguen ahora la forma de los demás.
+- Diez cualidades de los 72 y un rasgo de los árboles con una palabra de otro sentido: los espíritus familiares en alemán, polaco y sueco; los fugitivos en finés y sueco (decía «refugiados»); el ingenio en alemán y polaco (decía «chiste»); la nobleza en neerlandés; el consejo en chino; la quiromancia en indonesio; la independencia en bengalí.
+- Cada idioma usa un solo estilo de comillas: 13 tenían comillas rectas, « » ajenas o las dos.
+- `galeria.html`: en modo oscuro, los selectores y las barras de desplazamiento también se ven oscuros.
+
+### Cambiado
+- `generar.py` avisa si dos árboles se llaman igual en un idioma.
+
 ## [1.4.8] - 2026-12-26
 
 ### Corregido

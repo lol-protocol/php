@@ -24,12 +24,14 @@ final class Pdf
     private const MAX_COPIAS = 12;
 
     /** Lo que decide el texto que sale de un PDF: si cambia, las copias de antes ya no valen. */
-    private const FUENTES = ['Pdf.php', 'PaginasDePdf.php', 'AdornosDePagina.php', 'ParrafosDePdf.php', 'DocumentoATexto.php'];
+    private const FUENTES = [
+        'Pdf.php', 'PaginasDePdf.php', 'AdornosDePagina.php', 'ParrafosDePdf.php', 'DocumentoATexto.php', 'EtiquetasDeLibro.php', '../Texto/Lineas.php',
+    ];
 
     /** @throws \RuntimeException si falta el programa o no se puede leer (tiene contraseña, es una foto de las páginas…) */
     public static function desdeArchivo(string $ruta): Libro
     {
-        $copias = new CarpetaDeCopias(sys_get_temp_dir() . '/chat-con-libros-pdf-' . hash('crc32b', Rutas::raiz()), self::MAX_COPIAS);
+        $copias = new CarpetaDeCopias(CarpetaDeCopias::temporal('chat-con-libros-pdf', Rutas::raiz()), self::MAX_COPIAS);
         $clave = self::clave($ruta);
         $texto = $copias->leer($clave);
         if ($texto === null) {

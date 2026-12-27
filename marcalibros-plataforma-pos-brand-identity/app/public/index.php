@@ -12,6 +12,7 @@ use MarcalibrosApp\Application;
 use MarcalibrosApp\Config;
 use MarcalibrosApp\FuncionesApagables;
 use MarcalibrosApp\Request;
+use MarcalibrosApp\Response;
 
 // El servidor integrado de PHP entrega solo los archivos estáticos que existen.
 if (PHP_SAPI === 'cli-server') {
@@ -21,19 +22,18 @@ if (PHP_SAPI === 'cli-server') {
     }
 }
 
-$config = Config::fromEnvironment(dirname(__DIR__), getenv() ?: []);
-$request = Request::fromGlobals($config, $_SERVER, $_GET, $_POST, $_FILES);
-
-// Interruptores (opcional): con MARCALIBROS_INTERRUPTORES se pueden apagar la aplicación y categorías del catálogo.
-// Si están configurados y no se pueden leer, no se atiende nada: mejor cortar que mostrar algo que quizá está apagado.
+// Si no se puede armar la aplicación (un ajuste inválido, sin catálogo, los interruptores ilegibles), no se atiende
+// nada: un aviso para la persona y el motivo en el registro, nunca el error de PHP en la página.
 try {
-    $funciones = FuncionesApagables::fromEnvironment(getenv() ?: []);
+    $env = getenv() ?: [];
+    $config = Config::fromEnvironment(dirname(__DIR__), $env);
+    $request = Request::fromGlobals($config, $_SERVER, $_GET, $_POST, $_FILES);
+    // Interruptores (opcional): con MARCALIBROS_INTERRUPTORES se pueden apagar la aplicación y categorías del catálogo.
+    $application = Application::create($config, dirname(__DIR__), FuncionesApagables::fromEnvironment($env));
 } catch (\Throwable $e) {
-    error_log('marcalibros: interruptores ilegibles: ' . $e->getMessage());
-    http_response_code(503);
-    header('Content-Type: text/plain; charset=utf-8');
-    echo 'No disponible por ahora.';
+    error_log('marcalibros: no se pudo iniciar: ' . $e->getMessage());
+    Response::text('No disponible por ahora.', 503)->send(($_SERVER['REQUEST_METHOD'] ?? '') === 'HEAD');
     return;
 }
 
-Application::create($config, dirname(__DIR__), $funciones)->handle($request)->send($request->method === 'HEAD');
+$application->handle($request)->send($request->method === 'HEAD');

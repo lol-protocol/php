@@ -136,7 +136,7 @@ $pruebas['segundo-etiquetador: rechaza argumentos desconocidos o vacíos'] = fun
 };
 
 $pruebas['segundo-etiquetador: con el etiquetador de verdad, el revisor automático aprueba las etiquetas de una cita verificada'] = function (): void {
-    $dir = proyectoConCitas([citaConExtractos(['etiquetas' => ETIQUETAS_DE_PRUEBA])], EXTRACTOS_BUENOS);
+    $dir = proyectoConCitaRevisable();
     @unlink($dir . '/datos/dinamicos/segundo-etiquetador.json');
     pasa(correr($dir . '/bin/segundo-etiquetador.php', ['--etiquetador=' . CARPETA_ETIQUETADOR_REAL]), 'ACUERDO  spa-t1: 100.0 % de acuerdo');
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), '2 fila(s)');
@@ -154,4 +154,17 @@ $pruebas['segundo-etiquetador: con el etiquetador de verdad, una etiqueta a mano
     $r = correr($dir . '/bin/revisar-auto.php');
     pasa($r, 'dudoso. 85.7 % de acuerdo con etiquetador-pos');
     verdadero(str_contains($r[1], 'frase (VERB / NOUN)'), $r[1]);
+};
+
+$pruebas['revisar-auto: un segundo-etiquetador.json con etiquetas mal formadas se rechaza con su ruta, sin avisos de PHP'] = function (): void {
+    foreach ([['spa-c1' => 'x'], ['spa-c1' => [['uno']]], ['spa-c1' => [[1, 'NOUN']]], ['spa-c1' => ['a' => ['x', 'NOUN']]]] as $etiquetas) {
+        $dir = proyecto();
+        $ruta = $dir . '/datos/dinamicos/segundo-etiquetador.json';
+        $segundo = leerJson($ruta);
+        $segundo['etiquetas'] = $etiquetas;
+        escribirJson($ruta, $segundo);
+        foreach (['--comprobar', '--escribir'] as $modo) {
+            rechaza(correr($dir . '/bin/revisar-auto.php', [$modo]), 'segundo-etiquetador.json:');
+        }
+    }
 };

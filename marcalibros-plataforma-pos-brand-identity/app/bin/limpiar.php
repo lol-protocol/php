@@ -20,6 +20,7 @@ require dirname(__DIR__) . '/bootstrap.php';
 
 use MarcalibrosApp\BookmarkStore;
 use MarcalibrosApp\Config;
+use MarcalibrosApp\Pages\CreateAction;
 use MarcalibrosApp\RateLimiter;
 
 try {
@@ -30,8 +31,8 @@ try {
 }
 
 $now = time();
-$store = new BookmarkStore($config->storageDirectory . '/marcalibros');
-$limiter = new RateLimiter($config->storageDirectory . '/intentos');
+$store = new BookmarkStore($config->bookmarksDirectory());
+$limiter = new RateLimiter($config->attemptsDirectory());
 
 // Con MARCALIBROS_RETENTION_DAYS=0 (lo normal) los marcalibros no caducan: solo se limpian los restos
 // de subidas interrumpidas y los intentos.
@@ -41,7 +42,7 @@ if ($config->retentionDays > 0) {
     $store->purgeStray($now);
     $bookmarks = 0;
 }
-$attempts = $limiter->purge(3600, $now);
+$attempts = $limiter->purge(CreateAction::RATE_WINDOW, $now);
 
 echo "Marcalibros borrados: $bookmarks\n";
 echo "Registros de intentos borrados: $attempts\n";

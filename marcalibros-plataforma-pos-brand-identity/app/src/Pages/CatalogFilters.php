@@ -3,14 +3,12 @@
 namespace MarcalibrosApp\Pages;
 
 use Marcalibros\Catalog;
+use MarcalibrosApp\Palette;
 use MarcalibrosApp\Request;
 
 /** Los filtros del catálogo que llegan en la dirección (categoría, motivo y color), ya validados. */
 final class CatalogFilters
 {
-    /** Colores de la paleta por los que se puede filtrar el catálogo (brand-tokens.md). */
-    public const PALETTE = ['tinta' => '#1E2A38', 'papel' => '#F4EEE1', 'ocre' => '#C98B3A', 'verde' => '#3E5C4A', 'niebla' => '#7A9CB0'];
-
     private function __construct(
         public readonly ?string $slug,
         public readonly ?string $motif,
@@ -37,7 +35,7 @@ final class CatalogFilters
             return 'No encontramos ese motivo.';
         }
         $color = self::optionalParam($request, 'color');
-        if ($color !== null && !isset(self::PALETTE[$color])) {
+        if ($color !== null && !isset(Palette::COLORS[$color])) {
             return 'No encontramos ese color.';
         }
         return new self($slug, $motif, $color);
@@ -57,7 +55,7 @@ final class CatalogFilters
     /** Color de la paleta en hexadecimal, como lo guarda el catálogo. */
     public function hex(): ?string
     {
-        return $this->color === null ? null : self::PALETTE[$this->color];
+        return $this->color === null ? null : Palette::COLORS[$this->color];
     }
 
     /** @return array{categoria: ?string, motivo: ?string, color: ?string} Los mismos filtros, para armar otra dirección. */

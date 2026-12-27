@@ -1,0 +1,23 @@
+# libro	pregunta anterior	pregunta	si sigue a la anterior (1 o 0)	capítulo y huella de cada pasaje de las dos juntas
+datos/estaticos/ejemplos/muestra.txt	¿Qué decía la carta?	¿Y la hermana?	1	Capítulo 2: La carta	667d8ea31bf9a481d22853ffe9792454
+datos/estaticos/ejemplos/muestra.txt	¿Por qué se detenía el reloj?	¿Y los niños?	1	Capítulo 1: El relojero	b1ab93029e473c0aeff0a0b7bccd5cea
+datos/estaticos/ejemplos/muestra.txt	¿Qué decía la carta?	¿Por qué?	1	Capítulo 2: La carta	667d8ea31bf9a481d22853ffe9792454	Capítulo 2: La carta	ec20cffd8b2501eceb2aab5f2019a91b
+datos/estaticos/ejemplos/muestra.txt	¿Qué decía la carta?	Hola, ¿y la llave?	1	Capítulo 2: La carta	e35606612413f475959a6d287bdc3b9f
+datos/estaticos/ejemplos/muestra.txt	¿Qué decía la carta?	¿Y los dragones?	1
+datos/estaticos/ejemplos/muestra.txt	¿Qué decía la carta?	¿Quién es Lucía?	0
+datos/estaticos/ejemplos/muestra.txt	¿Qué decía la carta?	¿Y qué pasó en el café del muelle con Lucía?	0
+datos/estaticos/ejemplos/muestra.txt	¿Qué decía la carta?	And the key?	1
+datos/estaticos/ejemplos/muestra-en.txt	What did the letter say?	And the sister?	1	Chapter 2: The Letter	90730b188f3300fa4292aedf5d44f8d7
+datos/estaticos/ejemplos/muestra-en.txt	What did the letter say?	Why?	1	Chapter 2: The Letter	90730b188f3300fa4292aedf5d44f8d7	Chapter 2: The Letter	62f259540182b6fdac2e2c29f828868c
+datos/estaticos/ejemplos/muestra-fr.txt	Que disait la lettre ?	Et la sœur ?	1	Chapitre 2 : La lettre	994f43f0c6afde281fbdc6a1a94b9447
+datos/estaticos/ejemplos/muestra-pt.txt	O que dizia a carta?	E a irmã?	1	Capítulo 2: A carta	aae601eacbe699d066153ae1c7aa51e4
+datos/estaticos/ejemplos/muestra-it.txt	Che cosa diceva la lettera?	E la sorella?	1	Capitolo 2: La lettera	77e70ee914918a9af6b25ba630c403d2
+datos/estaticos/ejemplos/muestra-de.txt	Was stand im Brief?	Und die Schwester?	1	Kapitel 2: Der Brief	9edbe4608c00c8990b7f4c47d93e8593
+datos/estaticos/ejemplos/muestra-ru.txt	Что было в письме?	А сестра?	1	Глава 2: Письмо	11a3e94ede082c7a57d6f5a8dc2725e4
+datos/estaticos/ejemplos/muestra-zh.txt	信上写了什么？	那妹妹呢？	1	第二章：信	7f45073364839ad4e5c5485924c97e1d
+datos/estaticos/ejemplos/muestra-zh.txt	信上写了什么？	那么钥匙呢？	1	第二章：信	01d5e178d8c6589ab9b1df5a7f198d64
+datos/estaticos/ejemplos/muestra-ja.txt	手紙には何と書いてあった？	じゃあ、妹は？	1	第2章：手紙	2d9920608ac7c9f976cd12eb424893b1
+datos/estaticos/ejemplos/muestra-ja.txt	手紙には何と書いてあった？	それで鍵は？	1	第2章：手紙	f074d63a785077024bdc6a28c2ad62b7
+datos/estaticos/ejemplos/muestra-it.txt	Che cosa diceva la lettera?	Allora la sorella?	1	Capitolo 2: La lettera	77e70ee914918a9af6b25ba630c403d2
+datos/estaticos/ejemplos/muestra.txt	¿Por qué se detenía el reloj?	¿Y un resumen de la carta?	1	Capítulo 2: La carta	ec20cffd8b2501eceb2aab5f2019a91b	Capítulo 2: La carta	667d8ea31bf9a481d22853ffe9792454
+datos/estaticos/ejemplos/muestra-it.txt	Che cosa diceva la lettera?	Allora?	1	Capitolo 2: La lettera	77e70ee914918a9af6b25ba630c403d2	Capitolo 2: La lettera	a6eeb31c68c6a5a57c24192be3639245

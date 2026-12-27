@@ -8,8 +8,11 @@
 #                   raiz-minima letras o más; «ies>y» las cambia por otra cosa en vez de quitarlas
 #   vacias          palabras que no sirven para buscar; en cjk, caracteres sueltos que cortan el texto
 #   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
-#   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
+#   intencion.*     frases con las que se pregunta por el saludo, las gracias, la despedida, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#                   autor y titulo: lo que sigue a la frase tiene que hablar del libro («¿quién escribió la carta?» se busca); sola: no puede haber nada más
+#                   gracias y despedida: el mensaje entero tiene que serlo; cortesia: lo que puede acompañarlas («por todo», «ok»)
+#                   seguimiento: con qué empieza una pregunta que sigue a la anterior («¿Y la hermana?»)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
 #   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
 codigo	pt
@@ -24,14 +27,23 @@ etiqueta.idioma	idioma|lingua
 etiqueta.capitulo	capitulo|cap.
 abreviaturas	Sr|Sra|Srs|Dr|Dra|Exmo|Exma|Sto|Sta|Prof
 intencion.saludo.inicio	ola|oi|bom dia|boa tarde|boa noite|saudacoes|como esta voce|como vai voce|como vai|tudo bem
-intencion.ayuda.contiene	ajuda|o que posso perguntar
-intencion.autor.contiene	quem escreveu|quem e o autor|quem e a autora|quem foi o autor|autor do livro|autora do livro|quem o escreveu
-intencion.titulo.contiene	como se chama|titulo do livro|nome do livro|qual e o titulo
+intencion.gracias.inicio	obrigado|obrigada|muito obrigado|muito obrigada|obrigadao|agradeco|agradecido|agradecida|valeu
+intencion.despedida.inicio	adeus|tchau|ate logo|ate breve|ate amanha|ate mais|ate ja|ate a proxima|boa noite|tenha um bom dia|bom dia para voce
+intencion.cortesia.inicio	e|ok|esta bem|ta bom|bem|muito bem|perfeito|otimo|excelente|por tudo|pela ajuda|pela sua ajuda|pela tua ajuda|pela resposta|pela informacao|por ajudar|meu amigo|minha amiga|e tudo|e so isso|mais uma vez|de novo|nao|sim
+intencion.ayuda.contiene	o que posso perguntar
+intencion.ayuda.sola	ajuda|ajude me|me ajuda|pode me ajudar|pode ajudar me|preciso de ajuda
+intencion.autor.contiene	quem escreveu|quem e o autor|quem e a autora|quem foi o autor|autor do livro|autora do livro|quem o escreveu|nome do autor|nome da autora
+intencion.autor.sola	autor|autora
+intencion.titulo.contiene	como se chama|titulo do livro|nome do livro|qual e o titulo|como se intitula
+intencion.titulo.sola	titulo
 intencion.resumen.inicio	do que trata|sobre o que e|sobre o que fala|resumo|resuma|me de um resumo|faca um resumo|faz um resumo|um resumo
 intencion.resumen.contiene	do que trata o livro|sobre o que e o livro
 intencion.resumen.libro	livro|obra|romance|conto|historia|texto|enredo|favor|breve|curto|rapido|completo|inteiro|geral|exatamente|obrigado|obrigada
+intencion.seguimiento.inicio	e|entao|mas
 mensaje.vacia	Escreva uma pergunta sobre o livro.
 mensaje.saludo	Olá. Sou o assistente de «{titulo}», de {autor}. Pergunte-me algo sobre o livro: respondo citando as suas passagens.
+mensaje.gracias	De nada. Se quiser saber mais sobre «{titulo}», pergunte-me.
+mensaje.despedida	Adeus. Quando quiser voltar a «{titulo}», estarei aqui.
 mensaje.ayuda	Respondo citando passagens do livro. Pergunte por um tema, um personagem ou um objeto (por exemplo, «o que acontece com o relógio?»), ou peça «um resumo», «quem o escreveu» ou «como se chama». Se o livro não fala de algo, eu digo.
 mensaje.autor	«{titulo}» foi escrito por {autor}.
 mensaje.titulo	O livro chama-se «{titulo}».

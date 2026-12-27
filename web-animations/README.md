@@ -23,7 +23,7 @@ web-animations/
 │                                      más allá de 2 getters)
 ├── src/
 │   ├── animations/
-│   │   ├── index.html                 Galería (marcado nada más: ~80 líneas)
+│   │   ├── index.html                 Galería (marcado nada más)
 │   │   ├── gallery.css                Estilos exclusivos de la galería
 │   │   ├── gallery-modal.css          Estilos del modal de detalles
 │   │   ├── clipboard.js               Copiar al portapapeles (con respaldo para páginas no seguras)
@@ -174,7 +174,7 @@ una pantalla baja se alcancen el título y el botón, y que la física no depend
 pantalla. Por último `tests/manual-suites.mjs` ejecuta las suites manuales. Todo corre en CI en cada push.
 
 `tests/index.html` es la página de esas suites manuales (validación, accesibilidad WCAG 2.1 AA y
-rendimiento) — ver [`tests/README.md`](tests/README.md).
+rendimiento) — ver `tests/README.md` (sin enlace: las pruebas no se despliegan).
 
 ## Animaciones
 

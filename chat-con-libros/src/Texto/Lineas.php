@@ -31,6 +31,33 @@ final class Lineas
         return preg_replace('/^[\p{Z}\p{Cc}]+|[\p{Z}\p{Cc}]+$/Du', '', $texto) ?? trim($texto);
     }
 
+    /**
+     * Signos que no se ven y parten las palabras al buscarlas: el guion opcional («ca-mino», que solo sale al final de una línea), el
+     * espacio de ancho cero y la marca de inicio de un archivo pegado a otro. El de U+2060 con «#» detrás lo pone DocumentoATexto.
+     */
+    public const INVISIBLES = '/[\x{00AD}\x{200B}\x{FEFF}]|\x{2060}(?!#)/u';
+
+    /** El texto sin esos signos. Java: Lineas.sinInvisibles. */
+    public static function sinInvisibles(string $texto): string
+    {
+        return preg_replace(self::INVISIBLES, '', $texto) ?? $texto;
+    }
+
+    /** El texto sin la coma, el punto y coma o los dos puntos en que quedó al cortarlo (rtrim quitaría bytes, y una «ь» quedaría partida). */
+    public static function sinPausaFinal(string $texto): string
+    {
+        return preg_replace('/[;:,；：，、\p{Z}\p{Cc}]+$/Du', '', $texto) ?? $texto;
+    }
+
+    /**
+     * Si un texto es solo un adorno que separa escenas («* * *», «# # #», «———», «◆»): no es un título ni algo que citar.
+     * Java: Lineas.esAdorno.
+     */
+    public static function esAdorno(string $texto): bool
+    {
+        return preg_match('/^[\p{Z}\t\x{2060}*＊#=＝_~•·⁂※❦❧✻✽◆◇■□●○★☆×\-–—―─━]+$/Du', $texto) === 1;
+    }
+
     private static function esAsciiVisible(string $byte): bool
     {
         return $byte > ' ' && $byte < "\x7F";

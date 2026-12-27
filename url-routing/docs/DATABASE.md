@@ -21,7 +21,9 @@ Razones concretas:
 - **SQLite** es un archivo local: cero administración y muy rápido en lectura,
   pero admite **un solo escritor a la vez** (con WAL, que activamos, los
   lectores no se bloquean) y no se comparte entre servidores. Encaja con un
-  catálogo que se lee mucho y se escribe poco.
+  catálogo que se lee mucho y se escribe poco. Cada transacción pide el turno de
+  escritura al empezar (`BEGIN IMMEDIATE`): las que coinciden esperan hasta 5 s
+  (`busy_timeout`) en vez de fallar.
 - **PostgreSQL** escala en volumen y concurrencia, planifica bien las consultas
   recursivas sobre tablas grandes y ya está instalado y centralizado en el VPS
   (ver `vps-setup/docs/ARCHITECTURE.md` en la raíz del repositorio).

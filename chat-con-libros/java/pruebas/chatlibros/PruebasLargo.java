@@ -66,8 +66,28 @@ final class PruebasLargo {
                 }
             }
         }
-        comprobar("las " + oraciones + " frases se parten en las mismas oraciones", oraciones == 15, String.valueOf(oraciones));
+        comprobar("las " + oraciones + " frases se parten en las mismas oraciones", oraciones == 20, String.valueOf(oraciones));
         comprobar("las " + preguntas + " preguntas de libro largo dan las mismas citas, capítulos y puntajes", preguntas == 64, String.valueOf(preguntas));
+    }
+
+    /** Preguntas que siguen a otra: las mismas que PHP (pruebas/datos/vectores-seguimiento.tsv). */
+    static void seguimiento() throws Exception {
+        Map<String, Seguimiento> seguimientos = new HashMap<>();
+        int preguntas = 0;
+        for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/vectores-seguimiento.tsv"))) {
+            preguntas++;
+            if (!seguimientos.containsKey(c[0])) {
+                Libro l = Libro.desdeArchivo(raiz.resolve(c[0]));
+                seguimientos.put(c[0], new Seguimiento(new Conversador(l, Sinonimos.paraLibro(l, raiz.resolve(c[0])))));
+            }
+            List<String> obtenido = new ArrayList<>(List.of(c[0], c[1], c[2], seguimientos.get(c[0]).sigue(c[2]) ? "1" : "0"));
+            for (Conversador.Cita cita : seguimientos.get(c[0]).pasajes(c[2], c[1])) {
+                obtenido.add(cita.capitulo());
+                obtenido.add(huella(cita.texto()));
+            }
+            comprobar("«" + c[1] + "» y «" + c[2] + "»", obtenido.equals(List.of(c)), obtenido.toString());
+        }
+        comprobar("hay preguntas de seguimiento que comparar", preguntas > 0);
     }
 
     /** Lo mismo que la sección «Reordenamiento por proximidad» de pruebas/secciones/17-cobertura.php. */

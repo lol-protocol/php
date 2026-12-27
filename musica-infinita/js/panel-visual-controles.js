@@ -41,10 +41,7 @@
     const selector = document.createElement('select');
     selector.id = 'preset-onda';
     VP.FORMAS_ONDA.forEach(function (n, i) {
-      const o = document.createElement('option');
-      o.value = i;
-      o.textContent = n;
-      selector.append(o);
+      selector.append(window.Dom.opcion(i, n));
     });
     selector.addEventListener('change', function () { vis.editarPreset('onda', selector.value); });
     etiqueta.append(selector);
@@ -79,12 +76,8 @@
     if (!lista.length) return;
     const g = document.createElement('optgroup');
     g.label = titulo;
-    for (const p of lista) {
-      const o = document.createElement('option');
-      o.value = p.nombre;
-      o.textContent = p.nombre;
-      g.append(o);
-    }
+    const nombre = function (p) { return p.nombre; };
+    window.Dom.agregarOpciones(g, lista, nombre, nombre);
     sel.append(g);
   }
 

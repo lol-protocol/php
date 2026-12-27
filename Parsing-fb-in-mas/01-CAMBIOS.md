@@ -71,3 +71,37 @@
 ## Duodécima vuelta
 - ♻️ `src/Cli.php`: `Cli::fallar($mensaje, $codigo = 2)` escribe en la salida de errores y termina; sustituye 15 pares `fwrite(STDERR, …); exit(N);` repetidos en `Cli`, `cruzar.php`, `purgar.php`, `wikidata.php` y `wikidata-nombres.php` (el 2 es error de uso; el 1, trabajo fallido). `usoIncorrecto()` y `noSePudoLeer()` lo usan. Mismos mensajes y mismos códigos de salida (lo cubren las pruebas de los programas).
 - 🔎 Revisé además cada programa de `bin/` con archivos vacíos, carpetas, rutas que no existen, BOM, líneas en blanco y JSON que no son objetos: ningún fallo nuevo.
+
+## Decimotercera vuelta
+- 🔒 `src/Lote.php` (`claveUrl`): una exclusión por dirección de un video de YouTube no coincidía con el mismo video con `&t=5s` (desde qué segundo), `feature`, `pp` o `ab_channel`, ni con `youtu.be/…?t=30`; y una de Threads no coincidía con el enlace de compartir (`?xmt=…&slof=1`). Esos parámetros solo dicen desde dónde se llegó o dónde empieza el video, así que ahora se quitan de la clave. `list=` sigue contando (otra lista, otra página) y el id del video sigue distinguiendo mayúsculas en `repetida`.
+- ✅ 1 prueba nueva (553 comprobaciones).
+
+## Decimocuarta vuelta
+- 🛠️ `src/Wikidata.php` y `bin/wikidata.php`: un volcado cortado (el `.json.gz` de varios GB bajado a medias) terminaba «bien»: PHP lee hasta donde hay y `fgets` devuelve false sin error, así que salía con código 0 y el único rastro era «1 corruptas, saltadas». `recorrer()` devuelve ahora `completo` (llegó al `]` final, o se paró por `--max`) y el programa avisa y sale con 1 si no. Se verificó con la muestra comprimida y cortada a 300 bytes.
+- ✅ 1 prueba nueva con 4 comprobaciones (557 en total); la de volcado cortado falla con el código anterior.
+
+## Decimoquinta vuelta
+- 🔒 `src/Diagnostico.php` (`enmascarar`): el esqueleto que se puede compartir «sin el nombre de nadie» dejaba sin enmascarar las marcas combinables (categoría `\p{M}`): en `अनिता शर्मा` salía `xxिxा xx्xा` y en `สมชาย ใจดี`, `xxxxx xxxี`, o sea las vocales del nombre. Ahora las marcas se enmascaran como letras (`xxxxx xxxxx`). Los acentos sueltos (e + U+0301) también.
+- ✅ 3 comprobaciones nuevas (560 en total); fallan con el código anterior.
+
+## Decimosexta vuelta
+- 🔒 `src/Fechas.php` (`normalizar`): aceptaba fechas que no existen (`1850-02-30`, `1851-02-29`, `1850-04-31`) y un año de cinco cifras recortado a cuatro (`12345-01-01` daba `1234`). Como una fecha de muerte válida es lo que abre las fechas, lugares y parientes de un perfil, una fecha de relleno o mal escrita ya no la abre: ahora da null y la persona sigue como posiblemente viva. Se usa `checkdate` (con años bisiestos) y el año y el mes deben ser de cifras justas.
+- ✅ 2 comprobaciones nuevas (562 en total); fallan con el código anterior.
+
+## Decimoséptima vuelta
+- 🛠️ `src/Metadatos.php` (`aUtf8`): una página guardada en Latin-1, Windows-1252 o Windows-1251 (un blog viejo con `schema.org/Person`) se leía forzada como UTF-8: sin `<meta charset>` salía «JosÃ Muñoz» (se perdía una letra), y con él, el nombre quedaba doblemente decodificado. Ahora una página que no es UTF-8 válido se pasa desde la codificación que declara (o Windows-1252 si no declara ninguna), y el `<meta charset>` se reescribe a UTF-8 para que libxml no decodifique dos veces; una página UTF-8 que declara otra cosa por error se lee como UTF-8. Si declara UTF-8 y trae un byte malo, solo se sustituye ese byte.
+- ✅ 7 comprobaciones nuevas (569 en total); 3 de ellas fallan con el código anterior.
+
+## Decimoctava vuelta
+- 🛠️ `src/Metadatos.php` (`filtrarPersona`, `cadena`): una `Person` de JSON-LD que da el nombre como `givenName` + `familyName` (muy común) salía sin nombre y con el aviso «sin nombre»; y un `name` que fuera una lista (`["Ana", "Anita"]`) o un objeto de valor (`{"@value": "Ana"}`) se ignoraba. Ahora se arma el nombre con `givenName`, `additionalName` y `familyName` si no hay `name` (que sigue teniendo prioridad), y `name`, `jobTitle`, `description` y `url` aceptan esas formas.
+- ✅ 8 comprobaciones nuevas (577 en total); 4 fallan con el código anterior.
+
+## Decimonovena vuelta
+- ⚠️ `src/Sensibles.php`: la lista de religión no tenía «cristiano/a» (ni en portugués, francés y alemán) ni hinduismo y sijismo: «Soy cristiana y madre» no marcaba nada. Se agregan `cristiano`, `cristiana`, `cristianos`, `cristianas`, `cristao`, `chretien*`, `christlich*`, `hindu`, `hinduista` y `sikh`. No se usa la raíz `cristian*` para que el nombre «Cristian» no dé falsas alarmas. Solo suma marcas para que una persona lea el texto con más cuidado; no cambia qué se guarda.
+- 🔎 Revisé también, sin hallar fallos: el cruce es simétrico (60 rondas de 25×25 perfiles al azar dan las mismas parejas y puntajes al cruzar A con B que B con A).
+- ✅ 6 comprobaciones nuevas (583 en total).
+
+## Vigésima vuelta
+- 🛠️ `src/GitHub.php`: leía solo `og:title`, a diferencia de las demás redes (`Campos::titulo()`, que cae a `<title>`): una página de GitHub guardada sin `og:title` salía con usuario pero sin nombre. Ahora usa `self::titulo($d)`.
+- 🔎 Revisé sin hallar fallos: `Revision`, `Detector`, `Mastodon` y los 15 analizadores en el reparto por dominio.
+- ✅ 2 comprobaciones nuevas (585 en total); 1 falla con el código anterior.

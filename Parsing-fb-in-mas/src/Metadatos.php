@@ -28,7 +28,7 @@ final class Metadatos
     {
         $doc = new DOMDocument();
         $anterior = libxml_use_internal_errors(true);
-        $doc->loadHTML('<?xml encoding="utf-8"?>' . $html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
+        $doc->loadHTML('<?xml encoding="utf-8"?>' . self::aUtf8($html), LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
         libxml_clear_errors();
         libxml_use_internal_errors($anterior);
         $xp = new DOMXPath($doc);
@@ -76,6 +76,35 @@ final class Metadatos
     {
         $texto = (string) preg_replace('~^\s*(?://|/\*)?\s*<!\[CDATA\[\s*(?:\*/)?~', '', $texto);
         return (string) preg_replace('~(?://|/\*)?\s*\]\]>\s*(?:\*/)?\s*$~', '', $texto);
+    }
+
+    /**
+     * El HTML en UTF-8. Si ya lo es, no se toca. Una página guardada en otra codificación (un blog viejo en Latin-1,
+     * Windows-1252 o Windows-1251, con o sin `<meta charset>`) se pasa desde la que declara, o desde Windows-1252 si no declara
+     * ninguna: sin esto «José» salía como «JosÃ». Si declara UTF-8 pero trae algún byte malo (un archivo cortado),
+     * solo se sustituyen esos bytes.
+     */
+    private static function aUtf8(string $html): string
+    {
+        // Ya en UTF-8, lo que declare la página deja de valer (libxml haría caso al `<meta charset>` y lo decodificaría otra vez).
+        $sinDeclarar = static fn (string $t): string => (string) preg_replace('/(<meta[^>]+charset\s*=\s*["\']?\s*)[\w-]+/i', '${1}utf-8', $t);
+        if (mb_check_encoding($html, 'UTF-8')) {
+            return $sinDeclarar($html);
+        }
+        $declarada = preg_match('/<meta[^>]+charset\s*=\s*["\']?\s*([\w-]+)/i', $html, $m) === 1 ? strtolower($m[1]) : null;
+        if ($declarada === 'utf-8' || $declarada === 'utf8') {
+            return $sinDeclarar((string) mb_scrub($html, 'UTF-8'));
+        }
+        $origen = 'Windows-1252';
+        if ($declarada !== null && !in_array($declarada, ['iso-8859-1', 'latin1', 'windows-1252', 'cp1252'], true)) {
+            foreach (mb_list_encodings() as $codificacion) {
+                if (strtolower($codificacion) === $declarada) {
+                    $origen = $codificacion;
+                    break;
+                }
+            }
+        }
+        return $sinDeclarar((string) mb_convert_encoding($html, 'UTF-8', $origen));
     }
 
     /**
@@ -167,6 +196,26 @@ final class Metadatos
         return null;
     }
 
+    /**
+     * El texto de un valor de JSON-LD: una cadena, un objeto de valor (`{"@value": "Ana"}`) o una lista de esas cosas
+     * (la primera que tenga texto). Null si no hay texto.
+     */
+    private static function cadena(mixed $valor): ?string
+    {
+        if (is_string($valor)) {
+            $texto = self::limpiar($valor);
+            return $texto === '' ? null : $texto;
+        }
+        if (is_array($valor)) {
+            foreach (array_key_exists('@value', $valor) ? [$valor['@value']] : $valor as $parte) {
+                if (!is_array($parte) && ($texto = self::cadena($parte)) !== null) {
+                    return $texto;
+                }
+            }
+        }
+        return null;
+    }
+
     private static function lugar(mixed $valor): string
     {
         if (is_string($valor)) {
@@ -197,8 +246,16 @@ final class Metadatos
     {
         $salida = [];
         foreach (['name' => 'nombre', 'jobTitle' => 'titular', 'description' => 'descripcion', 'url' => 'url'] as $origen => $destino) {
-            if (isset($p[$origen]) && is_string($p[$origen]) && self::limpiar($p[$origen]) !== '') {
-                $salida[$destino] = self::limpiar($p[$origen]);
+            $texto = self::cadena($p[$origen] ?? null);
+            if ($texto !== null) {
+                $salida[$destino] = $texto;
+            }
+        }
+        // Muchas páginas dan `givenName` y `familyName` en vez de `name`.
+        if (!isset($salida['nombre'])) {
+            $partes = array_filter(array_map(static fn (string $campo): ?string => self::cadena($p[$campo] ?? null), ['givenName', 'additionalName', 'familyName']));
+            if ($partes !== []) {
+                $salida['nombre'] = implode(' ', $partes);
             }
         }
         $lugar = self::lugar($p['address'] ?? null);

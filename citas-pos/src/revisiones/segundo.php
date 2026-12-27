@@ -9,14 +9,15 @@ declare(strict_types=1);
  *
  * Se genera un archivo, en vez de llamar a Python cada vez, para que render.php y revisar-auto.php sigan siendo PHP sin
  * dependencias y para que las etiquetas de la máquina queden a la vista en git, como cualquier otro dato revisable.
+ * Cómo se escribe ese archivo, en segundo-archivo.php.
  */
 
-const ARCHIVO_SEGUNDO_ETIQUETADOR = DATOS_DINAMICOS . '/segundo-etiquetador.json';
-
-/** El único idioma que el etiquetador sabe etiquetar hoy. */
+/**
+ * El único idioma que el etiquetador sabe etiquetar hoy.
+ *
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
+ */
 const IDIOMA_DEL_ETIQUETADOR = 'spa';
-
-const AVISO_SEGUNDO_ETIQUETADOR = 'Generado por citas-pos/bin/segundo-etiquetador.php con el etiquetador de etiquetador-pos/: no se edita a mano. Son las etiquetas de una máquina, no una revisión: el revisor automático las compara con las etiquetas puestas a mano. Las etiquetas a mano no se copian de aquí, o el acuerdo dejaría de medir nada.';
 
 /**
  * Las frases que se etiquetan: las citas en español que tienen texto (en cualquier estado) y las frases de prueba en
@@ -25,6 +26,7 @@ const AVISO_SEGUNDO_ETIQUETADOR = 'Generado por citas-pos/bin/segundo-etiquetado
  * @param list<array<string, mixed>> $citas
  * @param list<array<string, mixed>> $ejemplos los grupos de datos/estaticos/ejemplos.json
  * @return array<string, string> id => texto
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function frasesParaElSegundoEtiquetador(array $citas, array $ejemplos): array
 {
@@ -55,6 +57,7 @@ function frasesParaElSegundoEtiquetador(array $citas, array $ejemplos): array
  * @param list<array<string, mixed>> $citas
  * @param list<array<string, mixed>> $ejemplos
  * @return array<string, list<array{string, string}>>
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function etiquetasAManoPorId(array $citas, array $ejemplos): array
 {
@@ -79,6 +82,7 @@ function etiquetasAManoPorId(array $citas, array $ejemplos): array
  *
  * @param list<list<array<string, mixed>>> $oraciones
  * @return array{palabras: list<array{string, string}>, contracciones: list<string>}
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function palabrasDelEtiquetador(string $id, string $texto, array $oraciones): array
 {
@@ -113,6 +117,7 @@ function palabrasDelEtiquetador(string $id, string $texto, array $oraciones): ar
  * @param array<string, string> $frases id => texto
  * @return array{etiquetas: array<string, list<array{string, string}>>, contracciones: array<string, list<string>>}
  * @throws RuntimeException si el etiquetador falla, tarda más de $segundosMaximos por frase o devuelve algo que no cuadra con el texto
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function etiquetarFrases(array $frases, string $python, string $carpeta, int $segundosMaximos = SEGUNDOS_MAXIMOS_DEL_ETIQUETADOR): array
 {
@@ -126,31 +131,4 @@ function etiquetarFrases(array $frases, string $python, string $carpeta, int $se
         }
     }
     return ['etiquetas' => $etiquetas, 'contracciones' => $contracciones];
-}
-
-/**
- * El contenido de segundo-etiquetador.json: una frase por línea, para que los cambios se lean bien en git.
- *
- * @param array<string, list<array{string, string}>> $etiquetas
- * @param array<string, list<string>> $contracciones
- */
-function jsonDelSegundoEtiquetador(string $herramienta, array $etiquetas, array $contracciones): string
-{
-    $cadena = static fn (string $texto): string => json_encode($texto, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
-    $bloque = static function (array $porId, callable $valor) use ($cadena): string {
-        if ($porId === []) {
-            return '{}';
-        }
-        $lineas = [];
-        foreach ($porId as $id => $lista) {
-            $lineas[] = '    ' . $cadena((string) $id) . ': [' . implode(', ', array_map($valor, $lista)) . ']';
-        }
-        return "{\n" . implode(",\n", $lineas) . "\n  }";
-    };
-    return "{\n"
-        . '  "aviso": ' . $cadena(AVISO_SEGUNDO_ETIQUETADOR) . ",\n"
-        . '  "herramienta": ' . $cadena($herramienta) . ",\n"
-        . '  "etiquetas": ' . $bloque($etiquetas, static fn (array $par): string => '[' . $cadena($par[0]) . ', ' . $cadena($par[1]) . ']') . ",\n"
-        . '  "contracciones": ' . $bloque($contracciones, $cadena) . "\n"
-        . "}\n";
 }

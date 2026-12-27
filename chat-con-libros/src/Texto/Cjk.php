@@ -14,7 +14,7 @@ final class Cjk
     public static function esCjk(int $cp): bool
     {
         return ($cp >= 0x3005 && $cp <= 0x3007) || ($cp >= 0x3400 && $cp <= 0x4DBF) || ($cp >= 0x4E00 && $cp <= 0x9FFF) || ($cp >= 0xF900 && $cp <= 0xFAFF)
-            || ($cp >= 0x20000 && $cp <= 0x2FA1F) || ($cp >= 0x3040 && $cp <= 0x30FF) || ($cp >= 0x31F0 && $cp <= 0x31FF);
+            || ($cp >= 0x20000 && $cp <= 0x3FFFF) || ($cp >= 0x3040 && $cp <= 0x30FF) || ($cp >= 0x31F0 && $cp <= 0x31FF);
     }
 
     public static function esHiragana(int $cp): bool
@@ -45,6 +45,18 @@ final class Cjk
             $trozos[] = [$tipo, $actual];
         }
         return $trozos;
+    }
+
+    /**
+     * De unos términos en chino o japonés, solo los pares: los caracteres sueltos se cuelan en todas partes. Si no hay ningún par, todos.
+     *
+     * @param list<string> $terminos
+     * @return list<string>
+     */
+    public static function preferirPares(array $terminos): array
+    {
+        $pares = array_values(array_filter($terminos, static fn (string $termino): bool => mb_strlen($termino) >= 2));
+        return $pares !== [] ? $pares : $terminos;
     }
 
     /**

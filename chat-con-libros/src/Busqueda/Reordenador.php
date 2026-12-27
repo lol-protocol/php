@@ -30,14 +30,14 @@ final class Reordenador
         if ($total <= 0.0 || $peso <= 0.0) {
             return $resultados;
         }
-        foreach ($resultados as $i => $r) {
+        foreach ($resultados as $i => $resultado) {
             $dentro = 0.0;
             foreach ($idf as $n => $valor) {
-                if (isset($donde[$n][$r['pasaje']])) {
+                if (isset($donde[$n][$resultado['pasaje']])) {
                     $dentro += $valor;
                 }
             }
-            $resultados[$i]['puntaje'] = $r['puntaje'] * (1.0 + $peso * $dentro / $total);
+            $resultados[$i]['puntaje'] = $resultado['puntaje'] * (1.0 + $peso * $dentro / $total);
         }
         return Indice::ordenados($resultados);
     }
@@ -62,18 +62,18 @@ final class Reordenador
                 $buscados[$t] ??= $n;
             }
         }
-        foreach ($resultados as $i => $r) {
+        foreach ($resultados as $i => $resultado) {
             $puestos = [];
-            foreach ($this->indice->datos()->terminosDe($r['pasaje']) as $pos => $t) {
+            foreach ($this->indice->datos()->terminosDe($resultado['pasaje']) as $puesto => $t) {
                 if (isset($buscados[$t])) {
-                    $puestos[] = [$pos, $buscados[$t]];
+                    $puestos[] = [$puesto, $buscados[$t]];
                 }
             }
             $k = count(array_unique(array_column($puestos, 1)));
             if ($k < 2) {
                 continue;
             }
-            $resultados[$i]['puntaje'] = $r['puntaje'] * (1.0 + $peso * $k / self::tramoMinimo($puestos, $k));
+            $resultados[$i]['puntaje'] = $resultado['puntaje'] * (1.0 + $peso * $k / self::tramoMinimo($puestos, $k));
         }
         return Indice::ordenados($resultados);
     }

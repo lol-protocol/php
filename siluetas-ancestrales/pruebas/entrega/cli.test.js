@@ -99,3 +99,12 @@ test('una lista vacía es un error: antes se ignoraba y salía otra figura', () 
     assert.equal(r.stdout, '');
   }
 });
+
+test('con --listar o --colores, una opción que se ignoraría es un error', () => {
+  for (const args of [['--listar', 'atuendos', '-o', 'x.txt'], ['--listar', 'atuendos', '--edad', '4'], ['--colores', 'camisa-blanca', '--sexo', 'f'], ['--colores', 'camisa-blanca', '--listar', 'tintes']]) {
+    const r = correr(...args);
+    assert.equal(r.status, 2, args.join(' '));
+    assert.match(r.stderr, /no funciona con --(listar|colores)/);
+  }
+  assert.equal(correr('--colores', 'camisa-blanca', '--anio', '1500').status, 0);
+});

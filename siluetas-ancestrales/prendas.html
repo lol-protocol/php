@@ -56,9 +56,9 @@
   const CUERPOS = [{ nombre: 'Niño de 8', edad: 8, corpulencia: 'media' }, { nombre: 'Adulto de 30', edad: 30, corpulencia: 'media' }, { nombre: 'Anciano de 78, corpulento', edad: 78, corpulencia: 'corpulenta' }];
   let pagina = 0;
 
-  const opciones = (sel, primero, valores) => { sel.replaceChildren(new Option(primero, '')); for (const v of valores) sel.append(new Option(v, v)); };
-  opciones($('ranura'), 'Todas', [...new Set(S.PRENDAS.map((p) => p.ranura))].sort());
-  opciones($('plantilla'), 'Todas', [...new Set(S.PRENDAS.map((p) => p.plantilla))].sort());
+  const llenarFiltro = (sel, primero, valores) => { sel.replaceChildren(new Option(primero, '')); for (const v of valores) sel.append(new Option(v, v)); };
+  llenarFiltro($('ranura'), 'Todas', [...new Set(S.PRENDAS.map((p) => p.ranura))].sort());
+  llenarFiltro($('plantilla'), 'Todas', [...new Set(S.PRENDAS.map((p) => p.plantilla))].sort());
 
   const filtradas = () => {
     const q = $('buscar').value.trim().toLowerCase();

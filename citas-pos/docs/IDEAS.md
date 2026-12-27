@@ -1,3 +1,5 @@
+> **Deprecado desde 2026-12-26** (decisión de la persona): candidato a prescindible. Se conserva como referencia; no se amplía.
+
 # Ideas
 
 Cada idea lleva su justificación, su **utilidad** (qué aporta a Contrastocolor), su **esfuerzo** y de qué depende. Las dos que eligió la persona son **A4** y **A6**; el resto son propuestas.

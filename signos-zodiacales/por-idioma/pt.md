@@ -286,22 +286,22 @@ Do Shem ha-Mephorash, o «nome de 72 letras» que a Cabala extrai de Êxodo 14:1
 | 30 | Omael | Dominações | 18/08 – 22/08 | Fecundidade, paciência, abundância |
 | 31 | Lecabel | Dominações | 23/08 – 28/08 | Talento, agricultura, inteligência |
 | 32 | Vasariah | Dominações | 29/08 – 02/09 | Clemência, justiça, memória |
-| 33 | Yehuiah | Virtudes | 03/09 – 07/09 | Fidelidade, lealdade, discernimento |
-| 34 | Lehahiah | Virtudes | 08/09 – 12/09 | Obediência, fortuna, paz |
-| 35 | Chavakiah | Virtudes | 13/09 – 17/09 | Reconciliação, heranças, harmonia |
-| 36 | Menadel | Virtudes | 18/09 – 22/09 | Trabalho, fidelidade, libertação |
-| 37 | Aniel | Virtudes | 23/09 – 27/09 | Ciência, vitória, sabedoria |
-| 38 | Haamiah | Virtudes | 28/09 – 02/10 | Verdade, proteção, fé |
-| 39 | Rehael | Virtudes | 03/10 – 07/10 | Saúde, longa vida, obediência |
-| 40 | Ieiazel | Virtudes | 08/10 – 12/10 | Consolo, libertação, artes |
-| 41 | Hahahel | Potestades | 13/10 – 17/10 | Fé, vocação, proteção |
-| 42 | Mikael | Potestades | 18/10 – 22/10 | Ordem, viagens, proteção |
-| 43 | Veuliah | Potestades | 23/10 – 27/10 | Prosperidade, paz, abundância |
-| 44 | Yelahiah | Potestades | 28/10 – 01/11 | Justiça, coragem, proteção |
-| 45 | Sealiah | Potestades | 02/11 – 06/11 | Ânimo, energia, vontade |
-| 46 | Ariel | Potestades | 07/11 – 11/11 | Percepção, revelação, intuição |
-| 47 | Asaliah | Potestades | 12/11 – 16/11 | Contemplação, verdade, justiça |
-| 48 | Mihael | Potestades | 17/11 – 21/11 | Fecundidade, amor, harmonia |
+| 33 | Yehuiah | Potestades | 03/09 – 07/09 | Fidelidade, lealdade, discernimento |
+| 34 | Lehahiah | Potestades | 08/09 – 12/09 | Obediência, fortuna, paz |
+| 35 | Chavakiah | Potestades | 13/09 – 17/09 | Reconciliação, heranças, harmonia |
+| 36 | Menadel | Potestades | 18/09 – 22/09 | Trabalho, fidelidade, libertação |
+| 37 | Aniel | Potestades | 23/09 – 27/09 | Ciência, vitória, sabedoria |
+| 38 | Haamiah | Potestades | 28/09 – 02/10 | Verdade, proteção, fé |
+| 39 | Rehael | Potestades | 03/10 – 07/10 | Saúde, longa vida, obediência |
+| 40 | Ieiazel | Potestades | 08/10 – 12/10 | Consolo, libertação, artes |
+| 41 | Hahahel | Virtudes | 13/10 – 17/10 | Fé, vocação, proteção |
+| 42 | Mikael | Virtudes | 18/10 – 22/10 | Ordem, viagens, proteção |
+| 43 | Veuliah | Virtudes | 23/10 – 27/10 | Prosperidade, paz, abundância |
+| 44 | Yelahiah | Virtudes | 28/10 – 01/11 | Justiça, coragem, proteção |
+| 45 | Sealiah | Virtudes | 02/11 – 06/11 | Ânimo, energia, vontade |
+| 46 | Ariel | Virtudes | 07/11 – 11/11 | Percepção, revelação, intuição |
+| 47 | Asaliah | Virtudes | 12/11 – 16/11 | Contemplação, verdade, justiça |
+| 48 | Mihael | Virtudes | 17/11 – 21/11 | Fecundidade, amor, harmonia |
 | 49 | Vehuel | Principados | 22/11 – 26/11 | Grandeza, admiração, elevação |
 | 50 | Daniel | Principados | 27/11 – 01/12 | Eloquência, justiça, conselho |
 | 51 | Hahasiah | Principados | 02/12 – 06/12 | Sabedoria, cura, segredos |
@@ -396,7 +396,7 @@ Da Goécia (século XVII), um grimório que não faz parte da Bíblia. Cada esp�
 | 61 | Zagan | Rei / Presidente | 33 | 20/01 – 24/01 | Transformação, engenho |
 | 62 | Valac | Presidente | 30 | 25/01 – 29/01 | Tesouros, serpentes |
 | 63 | Andras | Marquês | 30 | 30/01 – 03/02 | Discórdia, violência |
-| 64 | Flauros | Duque | 20 | 04/02 – 08/02 | Passado e futuro, fogo |
+| 64 | Flauros | Duque | 36 | 04/02 – 08/02 | Passado e futuro, fogo |
 | 65 | Andrealphus | Marquês | 30 | 09/02 – 13/02 | Matemática, astronomia, transformação |
 | 66 | Kimaris | Marquês | 20 | 14/02 – 18/02 | Retórica, lógica, objetos perdidos |
 | 67 | Amdusias | Duque | 29 | 19/02 – 23/02 | Música, árvores |

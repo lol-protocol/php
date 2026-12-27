@@ -33,6 +33,16 @@
     throw new TypeError('Se esperaba un ArrayBuffer o un Uint8Array');
   }
 
+  /** Un ArrayBuffer propio con solo los bytes de esa vista: lo que se guarda en IndexedDB. */
+  function copiaBuffer(b) {
+    return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
+  }
+
+  /** ¿Es una clave de pista de melodía? «pista:canal», o «todas». */
+  function esClaveDePista(s) {
+    return typeof s === 'string' && (s === 'todas' || /^\d{1,4}:\d{1,2}$/.test(s));
+  }
+
   /**
    * leerBytes(bytes) sobre un archivo que puede venir dañado: si el lector se sale de sus límites, el
    * error dice `mensaje` (lo que le pasa al archivo) en vez del fallo interno.
@@ -52,6 +62,8 @@
     acotar: acotar,
     limpiarTexto: limpiarTexto,
     aBytes: aBytes,
+    copiaBuffer: copiaBuffer,
+    esClaveDePista: esClaveDePista,
     leerArchivo: leerArchivo,
   };
 

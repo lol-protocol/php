@@ -250,7 +250,7 @@ Huhusishwa na ukarimu na kufurahia maisha: mapokeo humwelezea kuwa mkweli, mchan
 
 ## Malaika 72
 
-Kutoka Shem ha-Mephorash, "jina la herufi 72" ambalo Kabbala huliandaa kutoka Kutoka 14:19-21. Kila malaika hutawala kipindi cha takriban siku 5 za zodiaki. Rejeleo la kitamaduni tu.
+Kutoka Shem ha-Mephorash, “jina la herufi 72” ambalo Kabbala huliandaa kutoka Kutoka 14:19-21. Kila malaika hutawala kipindi cha takriban siku 5 za zodiaki. Rejeleo la kitamaduni tu.
 
 | # | Jina | Daraja | Tarehe | Sifa |
 | --- | --- | --- | --- | --- |
@@ -286,22 +286,22 @@ Kutoka Shem ha-Mephorash, "jina la herufi 72" ambalo Kabbala huliandaa kutoka Ku
 | 30 | Omael | Utawala | 18/08 – 22/08 | Uzazi, subira, wingi |
 | 31 | Lecabel | Utawala | 23/08 – 28/08 | Kipaji, kilimo, akili |
 | 32 | Vasariah | Utawala | 29/08 – 02/09 | Huruma, haki, kumbukumbu |
-| 33 | Yehuiah | Fadhila | 03/09 – 07/09 | Uaminifu, utii, busara |
-| 34 | Lehahiah | Fadhila | 08/09 – 12/09 | Utiifu, bahati, amani |
-| 35 | Chavakiah | Fadhila | 13/09 – 17/09 | Maridhiano, urithi, upatanifu |
-| 36 | Menadel | Fadhila | 18/09 – 22/09 | Kazi, uaminifu, ukombozi |
-| 37 | Aniel | Fadhila | 23/09 – 27/09 | Sayansi, ushindi, hekima |
-| 38 | Haamiah | Fadhila | 28/09 – 02/10 | Ukweli, ulinzi, imani |
-| 39 | Rehael | Fadhila | 03/10 – 07/10 | Afya, maisha marefu, utiifu |
-| 40 | Ieiazel | Fadhila | 08/10 – 12/10 | Faraja, ukombozi, sanaa |
-| 41 | Hahahel | Mamlaka | 13/10 – 17/10 | Imani, wito, ulinzi |
-| 42 | Mikael | Mamlaka | 18/10 – 22/10 | Utaratibu, safari, ulinzi |
-| 43 | Veuliah | Mamlaka | 23/10 – 27/10 | Ufanisi, amani, wingi |
-| 44 | Yelahiah | Mamlaka | 28/10 – 01/11 | Haki, ujasiri, ulinzi |
-| 45 | Sealiah | Mamlaka | 02/11 – 06/11 | Ari, nguvu, nia |
-| 46 | Ariel | Mamlaka | 07/11 – 11/11 | Utambuzi, ufunuo, angavu |
-| 47 | Asaliah | Mamlaka | 12/11 – 16/11 | Tafakuri, ukweli, haki |
-| 48 | Mihael | Mamlaka | 17/11 – 21/11 | Uzazi, upendo, upatanifu |
+| 33 | Yehuiah | Mamlaka | 03/09 – 07/09 | Uaminifu, utii, busara |
+| 34 | Lehahiah | Mamlaka | 08/09 – 12/09 | Utiifu, bahati, amani |
+| 35 | Chavakiah | Mamlaka | 13/09 – 17/09 | Maridhiano, urithi, upatanifu |
+| 36 | Menadel | Mamlaka | 18/09 – 22/09 | Kazi, uaminifu, ukombozi |
+| 37 | Aniel | Mamlaka | 23/09 – 27/09 | Sayansi, ushindi, hekima |
+| 38 | Haamiah | Mamlaka | 28/09 – 02/10 | Ukweli, ulinzi, imani |
+| 39 | Rehael | Mamlaka | 03/10 – 07/10 | Afya, maisha marefu, utiifu |
+| 40 | Ieiazel | Mamlaka | 08/10 – 12/10 | Faraja, ukombozi, sanaa |
+| 41 | Hahahel | Fadhila | 13/10 – 17/10 | Imani, wito, ulinzi |
+| 42 | Mikael | Fadhila | 18/10 – 22/10 | Utaratibu, safari, ulinzi |
+| 43 | Veuliah | Fadhila | 23/10 – 27/10 | Ufanisi, amani, wingi |
+| 44 | Yelahiah | Fadhila | 28/10 – 01/11 | Haki, ujasiri, ulinzi |
+| 45 | Sealiah | Fadhila | 02/11 – 06/11 | Ari, nguvu, nia |
+| 46 | Ariel | Fadhila | 07/11 – 11/11 | Utambuzi, ufunuo, angavu |
+| 47 | Asaliah | Fadhila | 12/11 – 16/11 | Tafakuri, ukweli, haki |
+| 48 | Mihael | Fadhila | 17/11 – 21/11 | Uzazi, upendo, upatanifu |
 | 49 | Vehuel | Falme | 22/11 – 26/11 | Ukuu, pongezi, kuinuliwa |
 | 50 | Daniel | Falme | 27/11 – 01/12 | Ufasaha, haki, ushauri |
 | 51 | Hahasiah | Falme | 02/12 – 06/12 | Hekima, uponyaji, siri |
@@ -334,7 +334,7 @@ Kutoka Goetia (karne ya 17), kitabu cha uchawi kisicho sehemu ya Biblia. Kila ro
 | # | Jina | Cheo | Majeshi | Tarehe | Sifa |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Bael | Mfalme | 66 | 21/03 – 25/03 | Kutoonekana, hekima |
-| 2 | Agares | Duki | 31 | 26/03 – 30/03 | Lugha, wakimbizi, matetemeko ya ardhi |
+| 2 | Agares | Duki | 31 | 26/03 – 30/03 | Lugha, watoro, matetemeko ya ardhi |
 | 3 | Vassago | Mwana wa mfalme | 26 | 31/03 – 04/04 | Yaliyopita na yajayo, vitu vilivyopotea |
 | 4 | Samigina | Markizi | 30 | 05/04 – 09/04 | Sanaa huru, roho za wafu |
 | 5 | Marbas | Rais | 36 | 10/04 – 14/04 | Siri, magonjwa, uponyaji, sanaa za ufundi |
@@ -396,7 +396,7 @@ Kutoka Goetia (karne ya 17), kitabu cha uchawi kisicho sehemu ya Biblia. Kila ro
 | 61 | Zagan | Mfalme / Rais | 33 | 20/01 – 24/01 | Mabadiliko, werevu |
 | 62 | Valac | Rais | 30 | 25/01 – 29/01 | Hazina, nyoka |
 | 63 | Andras | Markizi | 30 | 30/01 – 03/02 | Mfarakano, ghasia |
-| 64 | Flauros | Duki | 20 | 04/02 – 08/02 | Yaliyopita na yajayo, moto |
+| 64 | Flauros | Duki | 36 | 04/02 – 08/02 | Yaliyopita na yajayo, moto |
 | 65 | Andrealphus | Markizi | 30 | 09/02 – 13/02 | Hisabati, astronomia, mabadiliko |
 | 66 | Kimaris | Markizi | 20 | 14/02 – 18/02 | Balagha, mantiki, vitu vilivyopotea |
 | 67 | Amdusias | Duki | 29 | 19/02 – 23/02 | Muziki, miti |
@@ -426,7 +426,7 @@ Kalenda ya miezi 13 yenye siku 28 kila moja, kila mwezi na mti wake (tarehe 23 D
 | 12 | Mwanzi | *Phragmites australis* | Ngetal | 28/10 – 24/11 | Ukweli, utaratibu, nia |
 | 13 | Elder | *Sambucus nigra* | Ruis | 25/11 – 22/12 | Mabadiliko, kilele, kuzaliwa upya |
 
-Tarehe 23 Desemba iko nje ya miezi 13: ni «siku ya mwaka», bila mti.
+Tarehe 23 Desemba iko nje ya miezi 13: ni “siku ya mwaka”, bila mti.
 
 ## Nyota ya miti
 
@@ -494,7 +494,7 @@ Katika nyota ya Kivedi, kila moja ya makazi 27 ya mwezi (nakshatra) ina mti wake
 
 ## Numerolojia: njia ya maisha
 
-Tarakimu zote za tarehe ya kuzaliwa hujumlishwa tena na tena hadi ibaki moja; 11, 22 na 33 («nambari kuu») hazipunguzwi zaidi. Inahusishwa na Pythagoras, lakini numerolojia ya leo ni ya karne ya 20 na haina msingi wa kisayansi. Rejeleo la kitamaduni tu.
+Tarakimu zote za tarehe ya kuzaliwa hujumlishwa tena na tena hadi ibaki moja; 11, 22 na 33 (“nambari kuu”) hazipunguzwi zaidi. Inahusishwa na Pythagoras, lakini numerolojia ya leo ni ya karne ya 20 na haina msingi wa kisayansi. Rejeleo la kitamaduni tu.
 
 | Nambari | Sifa |
 | --- | --- |

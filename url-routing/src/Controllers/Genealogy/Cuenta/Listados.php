@@ -57,14 +57,14 @@ trait Listados
 
         $enviada = $this->decisionEnviada('pedido', RetiroRepository::DECISIONES);
         if ($enviada === null) {
-            return $this->handleBadRequest('Pedido o decisión inválidos');
+            return $this->peticionIncorrecta('Pedido o decisión inválidos');
         }
         [$numero, $decision, $nota] = $enviada;
         if (!$repo->decidir($numero, $decision, $nota)) {
-            return $this->handleNotFound('No existe ese pedido');
+            return $this->noEncontrado('No existe ese pedido');
         }
 
         log_info('pedido de retiro decidido', ['pedido' => $numero, 'decision' => $decision]);
-        return $this->redirectConAviso("Pedido n.º {$numero}: " . RetiroRepository::DECISIONES[$decision] . '.', cuenta(3));
+        return $this->redirigirConAviso("Pedido n.º {$numero}: " . RetiroRepository::DECISIONES[$decision] . '.', cuenta(3));
     }
 }

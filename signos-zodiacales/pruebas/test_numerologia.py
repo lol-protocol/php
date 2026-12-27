@@ -83,30 +83,30 @@ class PruebasDeNumerologia(unittest.TestCase):
             self.assertIn(self.num["terminos"]["nota"][codigo], ficha, codigo)
 
 
-class PruebasDeValidacionDeNumerologia(unittest.TestCase):
+class PruebasDeValidacionDeNumerologia(PruebasDeUnValidador):
     def setUp(self):
         self.num = copy.deepcopy(zodiaco.cargar_numerologia())
         self.arb, self.esp = zodiaco.cargar_arboles(), zodiaco.cargar_espiritus()
 
-    def errores_con(self, texto):
-        return [e for e in generar.validar_numerologia(self.num, self.arb, self.esp) if texto in e]
+    def validar(self):
+        return generar.validar_numerologia(self.num, self.arb, self.esp)
 
     def test_detecta_un_numero_que_falta_o_esta_desordenado(self):
         del self.num["numeros"][9]
-        self.assertTrue(self.errores_con("tienen que ser 1 a 9, 11, 22 y 33"))
+        self.assertDetecta("tienen que ser 1 a 9, 11, 22 y 33")
 
     def test_detecta_un_rasgo_que_no_esta_en_ningun_glosario(self):
         self.num["numeros"][0]["rasgos"].append("inventado")
-        self.assertTrue(self.errores_con("'inventado' no está en ningún glosario"))
+        self.assertDetecta("'inventado' no está en ningún glosario")
 
     def test_detecta_un_texto_sin_un_idioma_o_vacio(self):
         del self.num["terminos"]["nota"]["fi"]
-        self.assertTrue(self.errores_con("numerologia/terminos/nota: no tiene exactamente"))
+        self.assertDetecta("numerologia/terminos/nota: no tiene exactamente")
         self.num["terminos"]["titulo"]["es"] = " "
-        self.assertTrue(self.errores_con("numerologia/terminos/titulo/es"))
+        self.assertDetecta("numerologia/terminos/titulo/es")
 
     def test_detecta_un_termino_que_falta_y_rasgos_repetidos(self):
         del self.num["terminos"]["col_numero"]
-        self.assertTrue(self.errores_con("numerologia/terminos"))
+        self.assertDetecta("numerologia/terminos")
         self.num["numeros"][1]["rasgos"] = ["armonia", "armonia"]
-        self.assertTrue(self.errores_con("numerologia/numeros/2: de 1 a 5 rasgos"))
+        self.assertDetecta("numerologia/numeros/2: de 1 a 5 rasgos")

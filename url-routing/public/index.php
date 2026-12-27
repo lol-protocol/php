@@ -56,7 +56,7 @@ $locale = HostParser::idiomaDe($host);
 
 $container->singleton('router', function ($c) use ($site) {
     $router = new Router();
-    $router->loadConfig(APP_ROOT . "/config/routes/{$site}.php");
+    $router->cargarConfig(APP_ROOT . "/config/routes/{$site}.php");
     return $router;
 });
 
@@ -79,6 +79,6 @@ if (!RateLimiter::getInstance()->permiteElPedido(100, 60)) {
 // After the limiter, because this one does reach the database.
 HealthCheck::handleReady($container->get('db'), Migrator::delSitio($container->get('db'), $site), $locator->registro());
 
-$response = $locator->enrutador()->dispatch();
+$response = $locator->enrutador()->despachar();
 RegistroDeRespuesta::registrar($locator->enrutador());
 echo $response;

@@ -62,7 +62,7 @@ public final class Sinonimos {
     public void agregarTexto(String texto) {
         for (String linea : Lineas.utiles(texto)) {
             List<String> grupo = new ArrayList<>();
-            for (String palabra : linea.split(",", -1)) {
+            for (String palabra : linea.split("[,，、]", -1)) {
                 for (String t : idioma.terminos(palabra)) {
                     if (!grupo.contains(t)) {
                         grupo.add(t);

@@ -41,10 +41,10 @@ class SolicitudController extends BaseController
 
         $id = self::primerSegmento($params);
         if (self::tipoDeId($id) !== 'persona' || !(new RetiroRepository($this->db()))->existe('persona', (int)$id)) {
-            return $this->handleNotFound();
+            return $this->noEncontrado();
         }
 
-        $valores = ['derecho' => $this->postString('derecho')] + $this->detalleYContacto();
+        $valores = ['derecho' => $this->textoPost('derecho')] + $this->detalleYContacto();
 
         return $this->responderFormulario(
             'genealogy/solicitud/pedir',
@@ -53,7 +53,7 @@ class SolicitudController extends BaseController
             self::errores(...),
             descartar: function () use ($id): string {
                 log_info('solicitud de datos descartada: campo trampa', ['id' => (int)$id]);
-                return $this->redirectConAviso('Recibimos tu solicitud. La revisa una persona.', enlace('persona', $id));
+                return $this->redirigirConAviso('Recibimos tu solicitud. La revisa una persona.', enlace('persona', $id));
             },
             recibir: fn(): string => $this->recibir($id, $valores),
         );
@@ -72,6 +72,6 @@ class SolicitudController extends BaseController
         $numero = $repo->crear((int)$id, $valores['derecho'], $valores['detalle'], $valores['contacto']);
         // The number and the persona only: never who asked nor what they wrote.
         log_info('solicitud de datos recibida', ['solicitud' => $numero, 'id' => (int)$id]);
-        return $this->redirectConAviso("Recibimos tu solicitud n.º {$numero}. La revisa una persona y te escribe a {$valores['contacto']}; antes de entregar o cambiar nada te pedirá un dato para comprobar que eres quien dice.", enlace('persona', $id));
+        return $this->redirigirConAviso("Recibimos tu solicitud n.º {$numero}. La revisa una persona y te escribe a {$valores['contacto']}; antes de entregar o cambiar nada te pedirá un dato para comprobar que eres quien dice.", enlace('persona', $id));
     }
 }

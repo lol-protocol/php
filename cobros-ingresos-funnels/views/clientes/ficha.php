@@ -86,10 +86,10 @@ $totalCobrado = array_sum(array_column($pagosVigentes, 'monto')) - $totalDevuelt
 
 <div class="panel">
     <h2>Boletas</h2>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Concepto</th><th>Emisión</th><th>Vencimiento</th><th class="num">Monto</th><th class="num">Saldo</th><th>Estado</th></tr>
+            <tr><th scope="col">Concepto</th><th scope="col">Emisión</th><th scope="col">Vencimiento</th><th scope="col" class="num">Monto</th><th scope="col" class="num">Saldo</th><th scope="col">Estado</th></tr>
             </thead>
             <tbody>
             <?php foreach ($boletas as $b): ?>
@@ -105,10 +105,10 @@ $totalCobrado = array_sum(array_column($pagosVigentes, 'monto')) - $totalDevuelt
 
 <div class="panel">
     <h2>Pagos</h2>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Fecha</th><th>Método</th><th>Origen</th><th class="num">Monto</th><th>Estado</th></tr>
+            <tr><th scope="col">Fecha</th><th scope="col">Método</th><th scope="col">Origen</th><th scope="col" class="num">Monto</th><th scope="col">Estado</th></tr>
             </thead>
             <tbody>
             <?php foreach ($pagos as $p): ?>
@@ -133,10 +133,10 @@ $totalCobrado = array_sum(array_column($pagosVigentes, 'monto')) - $totalDevuelt
 <div class="panel">
     <h2>Notas de crédito (devoluciones)</h2>
     <p class="subtitulo">Emitidas al anular boletas que ya estaban cobradas. Los pagos originales siguen en el historial de arriba; estas notas son lo que hay que devolverle al cliente, y cada una dice si ya se le devolvió.</p>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Fecha</th><th>Boleta</th><th>Motivo</th><th class="num">Monto</th><th>Devolución</th></tr>
+            <tr><th scope="col">Fecha</th><th scope="col">Boleta</th><th scope="col">Motivo</th><th scope="col" class="num">Monto</th><th scope="col">Devolución</th></tr>
             </thead>
             <tbody>
             <?php foreach ($notasCredito as $n): ?>

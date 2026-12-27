@@ -1,6 +1,5 @@
 <?php
 
-use App\Nucleo\Config;
 use App\Dominio\Dinero;
 use App\Vista\Etiquetas;
 
@@ -33,21 +32,20 @@ $cobradoNeto = $cobradoBruto - $devoluciones;
 
 <form class="filtros" method="get">
     <input type="hidden" name="page" value="pagos">
-    <?php include __DIR__ . '/../_filtro_fechas.php'; ?>
-    <label for="cliente">Cliente</label>
-    <input type="search" name="cliente" id="cliente" placeholder="Buscar por nombre..." value="<?= e($cliente) ?>">
+    <?php include __DIR__ . '/../_campos_de_periodo.php'; ?>
+    <?php include __DIR__ . '/../_campo_cliente.php'; ?>
     <button type="submit">Aplicar</button>
-    <a href="?page=pago-nuevo" style="margin-left:auto;">+ Nuevo pago</a>
+    <a href="?page=pago-nuevo" class="a-la-derecha">+ Nuevo pago</a>
 </form>
 <?php include __DIR__ . '/../_avisos.php'; ?>
 
 <div class="grid grid-kpis">
     <?= tarjeta_kpi(
         'Cobrado neto (período, USD)',
-        Config::dinero($cobradoNeto),
-        Dinero::cuentaComoCero($devoluciones) ? '' : Config::dinero($cobradoBruto) . ' cobrados − ' . Config::dinero($devoluciones) . ' devueltos'
+        dinero_usd($cobradoNeto),
+        Dinero::cuentaComoCero($devoluciones) ? '' : dinero_usd($cobradoBruto) . ' cobrados − ' . dinero_usd($devoluciones) . ' devueltos'
     ) ?>
-    <?= tarjeta_kpi('Devoluciones (período, USD)', Config::dinero($devoluciones), 'Notas de crédito por boletas anuladas que ya estaban cobradas') ?>
+    <?= tarjeta_kpi('Devoluciones (período, USD)', dinero_usd($devoluciones), 'Notas de crédito por boletas anuladas que ya estaban cobradas') ?>
     <?= tarjeta_kpi('Pagos registrados', $pagosVigentes) ?>
 </div>
 
@@ -72,11 +70,11 @@ $cobradoNeto = $cobradoBruto - $devoluciones;
                         'hbar-fill',
                         'width:' . altura_en_pct((float) $fila['total'], $maxMetodo) . '%',
                         $coloresMetodo[$fila['metodo']] ?? 'var(--series-1)',
-                        Etiquetas::metodoPago($fila['metodo']) . ': ' . Config::dinero((float) $fila['total']) . ' (' . $fila['cantidad'] . ')',
+                        Etiquetas::metodoPago($fila['metodo']) . ': ' . dinero_usd((float) $fila['total']) . ' (' . $fila['cantidad'] . ')',
                         3
                     ) ?>
                 </span>
-                <span class="hbar-value"><?= Config::dinero((float) $fila['total']) ?> (<?= $fila['cantidad'] ?>)</span>
+                <span class="hbar-value"><?= dinero_usd((float) $fila['total']) ?> (<?= $fila['cantidad'] ?>)</span>
             </div>
         <?php endforeach; ?>
         <?php if (!$porMetodo): ?>
@@ -88,10 +86,10 @@ $cobradoNeto = $cobradoBruto - $devoluciones;
 <div class="panel">
     <h2>Detalle de pagos (<?= $totalPagos ?>)</h2>
     <?= enlace_csv('pagos-csv', 'todas las filas con estos filtros, no solo esta página') ?>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
         <table>
             <thead>
-            <tr><th>Cliente</th><th>Fecha</th><th>Método</th><th>Origen</th><th class="num">Monto</th><th>&nbsp;</th></tr>
+            <tr><th scope="col">Cliente</th><th scope="col">Fecha</th><th scope="col">Método</th><th scope="col">Origen</th><th scope="col" class="num">Monto</th><th scope="col"><span class="solo-lectores">Acciones</span></th></tr>
             </thead>
             <tbody>
             <?php foreach ($pagos as $p): ?>

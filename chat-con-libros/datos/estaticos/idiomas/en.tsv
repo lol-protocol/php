@@ -8,8 +8,11 @@
 #                   raiz-minima letras o más; «ies>y» las cambia por otra cosa en vez de quitarlas
 #   vacias          palabras que no sirven para buscar; en cjk, caracteres sueltos que cortan el texto
 #   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
-#   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
+#   intencion.*     frases con las que se pregunta por el saludo, las gracias, la despedida, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#                   autor y titulo: lo que sigue a la frase tiene que hablar del libro («¿quién escribió la carta?» se busca); sola: no puede haber nada más
+#                   gracias y despedida: el mensaje entero tiene que serlo; cortesia: lo que puede acompañarlas («por todo», «ok»)
+#                   seguimiento: con qué empieza una pregunta que sigue a la anterior («¿Y la hermana?»)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
 #   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
 codigo	en
@@ -25,14 +28,23 @@ etiqueta.idioma	language|lang
 etiqueta.capitulo	chapter
 abreviaturas	Mr|Mrs|Ms|Messrs|Dr|St|Rev|Hon|Capt|Col|Gen|Lieut|Lt|Sgt|Prof
 intencion.saludo.inicio	hello|hi|hey|good morning|good afternoon|good evening|greetings|how are you|how are you doing
-intencion.ayuda.contiene	help|what can i ask
-intencion.autor.contiene	who wrote|who is the author|who is its author|who authored|author of the book|who wrote this book
-intencion.titulo.contiene	what is the book called|what is it called|title of the book|name of the book|what is the title
+intencion.gracias.inicio	thanks|thank you|many thanks|thanks a lot|thank you very much|thank you so much|thanks so much|thx|much appreciated|i appreciate it
+intencion.despedida.inicio	bye|goodbye|good bye|bye bye|see you|see you later|see you soon|see you tomorrow|see ya|farewell|good night|have a nice day|have a good day|take care
+intencion.cortesia.inicio	and|ok|okay|great|perfect|excellent|good|very good|well|all right|for everything|for your help|for the help|for helping me|for helping|for the information|for the answer|my friend|that is all|that s all|again|very much|now|no|yes
+intencion.ayuda.contiene	what can i ask
+intencion.ayuda.sola	help|help me|can you help me|could you help me|i need help
+intencion.autor.contiene	who wrote|who is the author|who is its author|who authored|author of the book|who wrote this book|name of the author|author s name|who is the writer|who s the author|whose book is this
+intencion.autor.sola	author
+intencion.titulo.contiene	what is the book called|what is it called|title of the book|name of the book|what is the title|what is this book called|what s this book called|what s the book called
+intencion.titulo.sola	title
 intencion.resumen.inicio	what is it about|what is this book about|what is the book about|summary|summarize|give me a summary|a summary
 intencion.resumen.contiene	what is the book about|what is this book about
-intencion.resumen.libro	book|novel|story|tale|work|text|plot|please|short|brief|quick|whole|entire|general|exactly|thanks
+intencion.resumen.libro	book|novel|story|tale|work|text|plot|please|short|brief|quick|whole|entire|general|exactly|thanks|tell
+intencion.seguimiento.inicio	and|then|but
 mensaje.vacia	Write a question about the book.
 mensaje.saludo	Hello. I am the assistant for “{titulo}”, by {autor}. Ask me something about the book: I answer by quoting its passages.
+mensaje.gracias	You’re welcome. If you want to know more about “{titulo}”, just ask.
+mensaje.despedida	Goodbye. Whenever you want to come back to “{titulo}”, I’ll be here.
 mensaje.ayuda	I answer by quoting passages from the book. Ask about a topic, a character or an object (for example, “what happens with the clock?”), or ask for “a summary”, “who wrote it” or “what is it called”. If the book does not talk about something, I will tell you.
 mensaje.autor	“{titulo}” was written by {autor}.
 mensaje.titulo	The book is called “{titulo}”.

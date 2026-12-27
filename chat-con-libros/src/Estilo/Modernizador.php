@@ -29,8 +29,11 @@ final class Modernizador
     /** @var array<string,string> */
     private array $palabras;
 
-    /** @var array<string,true> palabras que pueden salir sin estar en el pasaje: las de las tablas y las de «le dijo» */
-    private array $permitidas = [];
+    /** @var array<string,true> palabras que pueden salir sin estar en el pasaje: las de las tablas */
+    private array $deTablas = [];
+
+    /** @var array<string,true> y las de «le dijo», del último texto que pasó por aplicar(): las de uno anterior no valen para otro */
+    private array $deEncliticos = [];
 
     /** @throws \RuntimeException si el archivo no es un JSON con la forma esperada */
     public function __construct(string $rutaTablas)
@@ -44,7 +47,7 @@ final class Modernizador
             + self::tabla($tablas, 'sinonimos', $rutaTablas);
         foreach ([$this->frases, $this->palabras] as $tabla) {
             foreach ($tabla as $nueva) {
-                $this->permitir($nueva);
+                $this->deTablas += self::palabrasDe($nueva);
             }
         }
     }
@@ -78,7 +81,7 @@ final class Modernizador
      */
     public function permitidas(): array
     {
-        return $this->permitidas;
+        return $this->deTablas + $this->deEncliticos;
     }
 
     /** Las rayas de un diálogo a comillas (ver RayasDeDialogo). */
@@ -92,7 +95,7 @@ final class Modernizador
     {
         $nueva = Enclitico::separar($palabra);
         if ($nueva !== null) {
-            $this->permitir($nueva);
+            $this->deEncliticos += self::palabrasDe($nueva);
         }
         return $nueva;
     }
@@ -113,14 +116,14 @@ final class Modernizador
     /** Dialogo y tablas, en ese orden: lo que Parafraseador muestra en el estilo «moderno». */
     public function aplicar(string $texto): string
     {
+        $this->deEncliticos = [];
         return $this->modernizar($this->dialogo($texto));
     }
 
-    private function permitir(string $texto): void
+    /** @return array<string,true> */
+    private static function palabrasDe(string $texto): array
     {
-        foreach (Normalizador::palabrasTalCual($texto) as $palabra) {
-            $this->permitidas[$palabra] = true;
-        }
+        return array_fill_keys(Normalizador::palabrasTalCual($texto), true);
     }
 
     private static function reemplazarPalabra(string $texto, string $vieja, string $nueva): string

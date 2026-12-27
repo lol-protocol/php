@@ -43,13 +43,13 @@ trait Confirmacion
         try {
             $orden = (new OrdenRepository($this->db()))->crear($carrito->items(), $direccion, self::DEFAULT_USER_ID);
         } catch (SinStock $e) {
-            return $this->redirectConAviso("Ya no queda stock suficiente de {$e->nombre}: revisa tu carrito.", '/c/');
+            return $this->redirigirConAviso("Ya no queda stock suficiente de {$e->nombre}: revisa tu carrito.", '/c/');
         }
 
         $carrito->vaciar();
         SessionManager::getInstance()->asegurarIniciada();
         unset($_SESSION['envio']);
         $_SESSION[self::SESION_ORDENES][] = $orden['codigo'];
-        return $this->redirectConAviso('¡Gracias! Recibimos tu orden. Guarda este enlace para seguirla.', enlace('orden', $orden['codigo']));
+        return $this->redirigirConAviso('¡Gracias! Recibimos tu orden. Guarda este enlace para seguirla.', enlace('orden', $orden['codigo']));
     }
 }

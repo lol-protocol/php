@@ -63,7 +63,7 @@
     if (a.estilo !== 'auto' && !Object.prototype.hasOwnProperty.call(G.ESTILOS, a.estilo)) a.estilo = 'auto';
     if (V.MODOS.indexOf(a.modoVisual) < 0) a.modoVisual = AJUSTES_POR_OMISION.modoVisual;
     if (a.bits !== '16' && a.bits !== '24') a.bits = '16';
-    a.semilla = a.semilla.slice(0, 200);
+    a.semilla = a.semilla.slice(0, window.SesionesSaneado.MAX.semilla);
     estado.semillaPersistida = estado.ajustes.semilla;
   }
 

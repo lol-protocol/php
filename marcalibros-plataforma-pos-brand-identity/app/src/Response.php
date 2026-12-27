@@ -62,6 +62,10 @@ final class Response
             }
             return;
         }
+        // Un 304 no lleva cuerpo, y un Content-Length: 0 diría que el archivo guardado mide cero.
+        if ($this->status === 304) {
+            return;
+        }
         header('Content-Length: ' . strlen($this->body));
         if (!$headOnly) {
             echo $this->body;

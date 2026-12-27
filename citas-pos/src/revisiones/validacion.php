@@ -33,7 +33,7 @@ function elementosRevisables(): array
         }
     }
     $frasesDePrueba = [];
-    foreach (leerJson(DATOS_ESTATICOS . '/ejemplos.json')['ejemplos'] as $ejemplo) {
+    foreach (leerEjemplos()['ejemplos'] as $ejemplo) {
         foreach ($ejemplo['frases'] as $frase) {
             $frasesDePrueba[(string) $frase['id']] = true;
         }
@@ -57,7 +57,7 @@ function erroresDeFilaDeRevision(int $numero, array $fila, array $codigosDeIdiom
     $errores = [];
     [$idioma, $alcance, $elemento, $veredicto, $revisor, $fecha, $nota] = $fila;
     if (!in_array($idioma, $codigosDeIdioma, true)) {
-        $errores[] = "fila $numero: idioma desconocido «{$idioma}» (código de 3 letras, ver datos/estaticos/idiomas.json).";
+        $errores[] = "fila $numero: " . mensajeDeIdiomaDesconocido($idioma);
     }
     if (!in_array($alcance, ALCANCES_DE_REVISION, true)) {
         $errores[] = "fila $numero: alcance desconocido «{$alcance}» (debe ser " . implode(', ', ALCANCES_DE_REVISION) . ').';

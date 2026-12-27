@@ -11,7 +11,7 @@ final class Cjk {
 
     static boolean esCjk(int cp) {
         return (cp >= 0x3005 && cp <= 0x3007) || (cp >= 0x3400 && cp <= 0x4DBF) || (cp >= 0x4E00 && cp <= 0x9FFF) || (cp >= 0xF900 && cp <= 0xFAFF)
-                || (cp >= 0x20000 && cp <= 0x2FA1F) || (cp >= 0x3040 && cp <= 0x30FF) || (cp >= 0x31F0 && cp <= 0x31FF);
+                || (cp >= 0x20000 && cp <= 0x3FFFF) || (cp >= 0x3040 && cp <= 0x30FF) || (cp >= 0x31F0 && cp <= 0x31FF);
     }
 
     static boolean esHiragana(int cp) {
@@ -39,6 +39,12 @@ final class Cjk {
             trozos.add(new Trozo(tipo, actual.toString()));
         }
         return trozos;
+    }
+
+    /** De unos términos en chino o japonés, solo los pares, porque los caracteres sueltos se cuelan en todas partes; si no hay ninguno, todos. */
+    static List<String> preferirPares(List<String> terminos) {
+        List<String> pares = terminos.stream().filter(termino -> Idioma.largo(termino) >= 2).toList();
+        return pares.isEmpty() ? terminos : pares;
     }
 
     static List<String> terminos(String trozo, Predicate<String> corta) {

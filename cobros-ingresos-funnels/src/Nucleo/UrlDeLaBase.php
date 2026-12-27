@@ -9,13 +9,27 @@ use RuntimeException;
 /** La DATABASE_URL de PostgreSQL desarmada en las DB_* que usa la app. */
 final class UrlDeLaBase
 {
+    private const VARIABLES = ['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'DB_SSLMODE'];
+
+    /** El dato que trae la DATABASE_URL del entorno o, si no esta, la del .env; null si no hay URL o $nombre no es una de las DB_*. */
+    public static function variable(string $nombre): ?string
+    {
+        if (!in_array($nombre, self::VARIABLES, true)) {
+            return null;
+        }
+        $url = getenv('DATABASE_URL');
+        $url = $url !== false && $url !== '' ? $url : ArchivoDeEntorno::valor('DATABASE_URL');
+
+        return $url === null ? null : self::componente($url, $nombre);
+    }
+
     /**
      * El valor de DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD o DB_SSLMODE que sale de $url (postgresql://usuario:clave@host:puerto/base?sslmode=require), que es como vps-setup
      * entrega la base; null para cualquier otro nombre o si la URL no trae ese dato. Una URL mal armada es un error que NO repite la URL: lleva la clave.
      */
     public static function componente(string $url, string $nombre): ?string
     {
-        if (!in_array($nombre, ['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'DB_SSLMODE'], true)) {
+        if (!in_array($nombre, self::VARIABLES, true)) {
             return null;
         }
         $partes = parse_url($url);

@@ -63,6 +63,9 @@ $pruebas['comprobar-revisiones rechaza una cabecera incorrecta'] = function (): 
 };
 
 // Los documentos repiten datos y reglas del código: que no se desalineen sin que nada falle.
+$pruebas['comprobar-revisiones con un archivo que no existe falla con un error, sin avisos de PHP'] = function (): void {
+    rechaza(correr(RAIZ . '/bin/comprobar-revisiones.php', [temporal() . '/no-existe.csv']), 'No se pudo abrir');
+};
 $pruebas['comprobar-revisiones acepta un registro guardado con BOM (Excel y el Bloc de notas de Windows lo ponen)'] = function (): void {
     pasa(correrComprobarRevisiones("spa,cita,spa-c1,correcto,Ana,2026-10-26,\n", "\xEF\xBB\xBFidioma,alcance,elemento,veredicto,revisor,fecha,nota", '2026-12-01'), '1 fila(s)');
 };
@@ -92,7 +95,7 @@ $pruebas['escribirRevisiones: escribe entero y sin dejar el temporal; si no pued
 };
 
 $pruebas['CRITERIOS.md: la tabla de idiomas coincide con datos/estaticos/idiomas.json'] = function (): void {
-    $doc = (string) file_get_contents(RAIZ . '/docs/CRITERIOS.md');
+    $doc = textoDeCriterios();
     preg_match_all('/`([a-z]{3})` · `([a-z]{2})` \| ([^|]+?) \|/u', $doc . ' |', $m, PREG_SET_ORDER);
     $enDoc = [];
     foreach ($m as [, $c3, $c2, $nombre]) {
@@ -112,7 +115,7 @@ $pruebas['CRITERIOS.md: la tabla de idiomas coincide con datos/estaticos/idiomas
     igual($enDatos, $enDoc, 'la tabla de idiomas de CRITERIOS.md no coincide con datos/estaticos/idiomas.json');
 };
 $pruebas['CRITERIOS.md: las 17 categorías UPOS figuran en la tabla'] = function (): void {
-    $doc = (string) file_get_contents(RAIZ . '/docs/CRITERIOS.md');
+    $doc = textoDeCriterios();
     $paleta = leerJson(RAIZ . '/datos/estaticos/paleta.json');
     foreach (array_column($paleta['categorias'], 'codigo') as $codigo) {
         verdadero(str_contains($doc, "`$codigo`"), "CRITERIOS.md no menciona la categoría $codigo");
@@ -123,12 +126,12 @@ $pruebas['CRITERIOS.md: el largo de 6 a 20 palabras es el del validador'] = func
     preg_match('/const MINIMO_DE_PALABRAS = (\d+);/', $codigo, $min);
     preg_match('/const MAXIMO_DE_PALABRAS = (\d+);/', $codigo, $max);
     verdadero(isset($min[1], $max[1]), 'no se encuentran MINIMO_DE_PALABRAS y MAXIMO_DE_PALABRAS');
-    $doc = (string) file_get_contents(RAIZ . '/docs/CRITERIOS.md');
+    $doc = textoDeCriterios();
     verdadero(str_contains($doc, "De {$min[1]} a {$max[1]} palabras"), 'el resumen de CRITERIOS.md no dice «De N a M palabras» con los valores del validador');
     verdadero(str_contains($doc, "entre {$min[1]} y {$max[1]} palabras"), 'las reglas de CRITERIOS.md no dicen «entre N y M palabras» con los valores del validador');
 };
 $pruebas['CRITERIOS.md: el año de corte de los derechos es el que calcula el validador'] = function (): void {
-    $doc = (string) file_get_contents(RAIZ . '/docs/CRITERIOS.md');
+    $doc = textoDeCriterios();
     $limite = ultimoAnioDeFallecimiento(); // con «hoy» fijado en las pruebas
     $anio = substr(HOY_EN_PRUEBAS, 0, 4);
     verdadero(str_contains($doc, "hasta $limite (en $anio"), "CRITERIOS.md no dice «hasta $limite (en {$anio}…»");

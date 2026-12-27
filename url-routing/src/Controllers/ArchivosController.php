@@ -61,7 +61,7 @@ abstract class ArchivosController extends BaseController
     /** The page of $clave in sitemap file $tipo, relative to the site's root. */
     protected function enlaceDe(string $tipo, string $clave): string
     {
-        $nombre = ServiceLocator::getInstance()->enrutador()->typeForLength((int)$tipo);
+        $nombre = ServiceLocator::getInstance()->enrutador()->tipoPorLargo((int)$tipo);
         return enlace((string)$nombre, $clave);
     }
 

@@ -286,22 +286,22 @@ Ur Shem ha-Mephorash, det ”72-bokstaviga namnet” som kabbalan härleder ur 2
 | 30 | Omael | Herradömen | 18/08 – 22/08 | Fruktsamhet, tålamod, överflöd |
 | 31 | Lecabel | Herradömen | 23/08 – 28/08 | Talang, jordbruk, intelligens |
 | 32 | Vasariah | Herradömen | 29/08 – 02/09 | Mildhet, rättvisa, minne |
-| 33 | Yehuiah | Krafter | 03/09 – 07/09 | Trohet, lojalitet, omdöme |
-| 34 | Lehahiah | Krafter | 08/09 – 12/09 | Lydnad, lycka, fred |
-| 35 | Chavakiah | Krafter | 13/09 – 17/09 | Försoning, arv, harmoni |
-| 36 | Menadel | Krafter | 18/09 – 22/09 | Arbete, trohet, befrielse |
-| 37 | Aniel | Krafter | 23/09 – 27/09 | Vetenskap, seger, vishet |
-| 38 | Haamiah | Krafter | 28/09 – 02/10 | Sanning, skydd, tro |
-| 39 | Rehael | Krafter | 03/10 – 07/10 | Hälsa, långt liv, lydnad |
-| 40 | Ieiazel | Krafter | 08/10 – 12/10 | Tröst, befrielse, konster |
-| 41 | Hahahel | Makter | 13/10 – 17/10 | Tro, kallelse, skydd |
-| 42 | Mikael | Makter | 18/10 – 22/10 | Ordning, resor, skydd |
-| 43 | Veuliah | Makter | 23/10 – 27/10 | Välstånd, fred, överflöd |
-| 44 | Yelahiah | Makter | 28/10 – 01/11 | Rättvisa, mod, skydd |
-| 45 | Sealiah | Makter | 02/11 – 06/11 | Livsmod, energi, vilja |
-| 46 | Ariel | Makter | 07/11 – 11/11 | Varseblivning, uppenbarelse, intuition |
-| 47 | Asaliah | Makter | 12/11 – 16/11 | Kontemplation, sanning, rättvisa |
-| 48 | Mihael | Makter | 17/11 – 21/11 | Fruktsamhet, kärlek, harmoni |
+| 33 | Yehuiah | Makter | 03/09 – 07/09 | Trohet, lojalitet, omdöme |
+| 34 | Lehahiah | Makter | 08/09 – 12/09 | Lydnad, lycka, fred |
+| 35 | Chavakiah | Makter | 13/09 – 17/09 | Försoning, arv, harmoni |
+| 36 | Menadel | Makter | 18/09 – 22/09 | Arbete, trohet, befrielse |
+| 37 | Aniel | Makter | 23/09 – 27/09 | Vetenskap, seger, vishet |
+| 38 | Haamiah | Makter | 28/09 – 02/10 | Sanning, skydd, tro |
+| 39 | Rehael | Makter | 03/10 – 07/10 | Hälsa, långt liv, lydnad |
+| 40 | Ieiazel | Makter | 08/10 – 12/10 | Tröst, befrielse, konster |
+| 41 | Hahahel | Krafter | 13/10 – 17/10 | Tro, kallelse, skydd |
+| 42 | Mikael | Krafter | 18/10 – 22/10 | Ordning, resor, skydd |
+| 43 | Veuliah | Krafter | 23/10 – 27/10 | Välstånd, fred, överflöd |
+| 44 | Yelahiah | Krafter | 28/10 – 01/11 | Rättvisa, mod, skydd |
+| 45 | Sealiah | Krafter | 02/11 – 06/11 | Livsmod, energi, vilja |
+| 46 | Ariel | Krafter | 07/11 – 11/11 | Varseblivning, uppenbarelse, intuition |
+| 47 | Asaliah | Krafter | 12/11 – 16/11 | Kontemplation, sanning, rättvisa |
+| 48 | Mihael | Krafter | 17/11 – 21/11 | Fruktsamhet, kärlek, harmoni |
 | 49 | Vehuel | Furstendömen | 22/11 – 26/11 | Storhet, beundran, upphöjelse |
 | 50 | Daniel | Furstendömen | 27/11 – 01/12 | Vältalighet, rättvisa, råd |
 | 51 | Hahasiah | Furstendömen | 02/12 – 06/12 | Vishet, helande, hemligheter |
@@ -334,15 +334,15 @@ Ur Goetia (1600-talet), en trollbok som inte ingår i Bibeln. Varje ande delar p
 | # | Namn | Rang | Legioner | Period | Egenskaper |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Bael | Kung | 66 | 21/03 – 25/03 | Osynlighet, vishet |
-| 2 | Agares | Hertig | 31 | 26/03 – 30/03 | Språk, flyktingar, jordbävningar |
+| 2 | Agares | Hertig | 31 | 26/03 – 30/03 | Språk, rymlingar, jordbävningar |
 | 3 | Vassago | Prins | 26 | 31/03 – 04/04 | Det förflutna och framtiden, förlorade föremål |
 | 4 | Samigina | Markis | 30 | 05/04 – 09/04 | De fria konsterna, de dödas själar |
 | 5 | Marbas | President | 36 | 10/04 – 14/04 | Hemligheter, sjukdomar, helande, mekaniska konster |
-| 6 | Valefor | Hertig | 10 | 15/04 – 19/04 | Följeslagare av andar, stöld |
+| 6 | Valefor | Hertig | 10 | 15/04 – 19/04 | Hjälpandar, stöld |
 | 7 | Amon | Markis | 40 | 20/04 – 25/04 | Det förflutna och framtiden, försoning, fiendskap |
 | 8 | Barbatos | Hertig | 30 | 26/04 – 30/04 | Djurens språk, skatter, försoning |
 | 9 | Paimon | Kung | 200 | 01/05 – 05/05 | Vetenskaper, konster, hemligheter, värdigheter |
-| 10 | Buer | President | 50 | 06/05 – 10/05 | Filosofi, växter, helande, följeslagare av andar |
+| 10 | Buer | President | 50 | 06/05 – 10/05 | Filosofi, växter, helande, hjälpandar |
 | 11 | Gusion | Hertig | 40 | 11/05 – 15/05 | Det förflutna och framtiden, försoning, hedersbetygelser |
 | 12 | Sitri | Prins | 60 | 16/05 – 20/05 | Kärlek, begär, hemligheter |
 | 13 | Beleth | Kung | 85 | 21/05 – 26/05 | Kärlek, begär |
@@ -352,7 +352,7 @@ Ur Goetia (1600-talet), en trollbok som inte ingår i Bibeln. Varje ande delar p
 | 17 | Botis | President / Greve | 60 | 11/06 – 15/06 | Det förflutna och framtiden, försoning |
 | 18 | Bathin | Hertig | 30 | 16/06 – 20/06 | Växter, ädelstenar, snabba förflyttningar |
 | 19 | Sallos | Hertig | 30 | 21/06 – 26/06 | Kärlek |
-| 20 | Purson | Kung | 22 | 27/06 – 02/07 | Skatter, det förflutna och framtiden, följeslagare av andar |
+| 20 | Purson | Kung | 22 | 27/06 – 02/07 | Skatter, det förflutna och framtiden, hjälpandar |
 | 21 | Marax | President / Greve | 36 | 03/07 – 07/07 | Astronomi, de fria konsterna, växter |
 | 22 | Ipos | Greve / Prins | 36 | 08/07 – 12/07 | Det förflutna och framtiden, mod, kvickhet |
 | 23 | Aim | Hertig | 26 | 13/07 – 17/07 | Bränder, kvickhet, hemligheter |
@@ -375,7 +375,7 @@ Ur Goetia (1600-talet), en trollbok som inte ingår i Bibeln. Varje ande delar p
 | 40 | Raum | Greve | 30 | 08/10 – 12/10 | Stöld, förstörelse, det förflutna och framtiden |
 | 41 | Focalor | Hertig | 30 | 13/10 – 17/10 | Hav, vindar, skeppsbrott |
 | 42 | Vepar | Hertig | 29 | 18/10 – 22/10 | Hav, stormar, sår |
-| 43 | Sabnock | Markis | 50 | 23/10 – 27/10 | Fästningar, sår, följeslagare av andar |
+| 43 | Sabnock | Markis | 50 | 23/10 – 27/10 | Fästningar, sår, hjälpandar |
 | 44 | Shax | Markis | 30 | 28/10 – 01/11 | Blindhet, dövhet, stöld |
 | 45 | Vine | Kung / Greve | 36 | 02/11 – 06/11 | Häxkonst, stormar, fästningar |
 | 46 | Bifrons | Greve | 6 | 07/11 – 11/11 | Astrologi, matematik, växter, döda |
@@ -396,11 +396,11 @@ Ur Goetia (1600-talet), en trollbok som inte ingår i Bibeln. Varje ande delar p
 | 61 | Zagan | Kung / President | 33 | 20/01 – 24/01 | Förvandling, kvickhet |
 | 62 | Valac | President | 30 | 25/01 – 29/01 | Skatter, ormar |
 | 63 | Andras | Markis | 30 | 30/01 – 03/02 | Split, våld |
-| 64 | Flauros | Hertig | 20 | 04/02 – 08/02 | Det förflutna och framtiden, eld |
+| 64 | Flauros | Hertig | 36 | 04/02 – 08/02 | Det förflutna och framtiden, eld |
 | 65 | Andrealphus | Markis | 30 | 09/02 – 13/02 | Matematik, astronomi, förvandling |
 | 66 | Kimaris | Markis | 20 | 14/02 – 18/02 | Retorik, logik, förlorade föremål |
 | 67 | Amdusias | Hertig | 29 | 19/02 – 23/02 | Musik, träd |
-| 68 | Belial | Kung | 80 | 24/02 – 28/02 | Ynnest, värdigheter, följeslagare av andar |
+| 68 | Belial | Kung | 80 | 24/02 – 28/02 | Ynnest, värdigheter, hjälpandar |
 | 69 | Decarabia | Markis | 30 | 01/03 – 05/03 | Fåglar, ädelstenar, växter |
 | 70 | Seere | Prins | 26 | 06/03 – 10/03 | Snabba förflyttningar, stöld, förlorade föremål |
 | 71 | Dantalion | Hertig | 36 | 11/03 – 15/03 | Tankar, vetenskaper, kärlek |

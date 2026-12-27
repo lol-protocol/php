@@ -6,19 +6,21 @@ Uso:
                                   galeria.html y datos/vectores.json (solo los archivos que cambian)
   python3 generar.py --comprobar  falla si lo committeado no está al día
 
-Es también la fachada de los módulos generar_*.py: las pruebas leen todo desde aquí (generar.validar, generar.ficha_de…).
+Es también la fachada de los módulos generar_*.py: las pruebas leen todo desde aquí (generar.validar_signos, generar.ficha_de…).
 """
 import sys
 from xml.etree import ElementTree
 from generar_rutas import *  # noqa: F401,F403
 from generar_constantes import *  # noqa: F401,F403
 from generar_validar_base import *  # noqa: F401,F403
+from generar_validar_textos import *  # noqa: F401,F403
+from generar_validar_changelog import *  # noqa: F401,F403
 from generar_validar_espiritus import *  # noqa: F401,F403
 from generar_validar_arboles import *  # noqa: F401,F403
 from generar_validar_numerologia import *  # noqa: F401,F403
 from generar_validar_anio_nuevo import *  # noqa: F401,F403
 from generar_validar_figuras import *  # noqa: F401,F403
-from generar_validar import *  # noqa: F401,F403
+from generar_validar_signos import *  # noqa: F401,F403
 from generar_cargar import *  # noqa: F401,F403
 from generar_textos import *  # noqa: F401,F403
 from generar_svg import *  # noqa: F401,F403
@@ -38,7 +40,7 @@ from generar_galeria_plantilla import GALERIA
 from generar_rutas import RAIZ, SALIDA_MD, SALIDA_REVISION, SALIDA_SVG, SALIDA_SVG_SIN_FONDO, VECTORES
 from generar_svg import ilustraciones, svg_de, svg_sin_fondo
 from generar_textos import paquete_de_revision
-from generar_validar_base import _errores_de_glosario, _errores_de_terminos, _errores_de_traducciones  # noqa: F401
+from generar_validar_textos import _errores_de_glosario, _errores_de_terminos, _errores_de_traducciones  # noqa: F401
 from generar_vectores import vectores_de
 from generar_vectores_casos import _claves_de_arboles  # noqa: F401
 

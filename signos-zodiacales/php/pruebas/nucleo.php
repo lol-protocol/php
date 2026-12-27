@@ -4,21 +4,17 @@ declare(strict_types=1);
 
 /** Lo que no está en los vectores: años bisiestos, piezas internas y robustez. Lo carga ejecutar.php. */
 
-use SignosZodiacales\Nucleo\{Calendario, Frases, Signos};
+use SignosZodiacales\Nucleo\{Calendario, Frases, Luna, Signos};
 use SignosZodiacales\Zodiaco;
 
 // Los tramos no dependen del año: el decanato y los 72 son los mismos en un bisiesto (2024) y en un año normal (2025),
 // y el 29/02 cuenta con el 28/02. Antes el 10/03/2024 daba el decanato 3 y el 10/03/2025, el 2.
-foreach (Zodiaco::SISTEMAS as $sistema) {
-    for ($n = 0; $n < 365; $n++) {
-        $d25 = utc('2025-01-01')->modify("+$n days");
-        $d24 = utc('2024-' . $d25->format('m-d'));
-        igual(Zodiaco::decanato($d25, $sistema)['numero'], Zodiaco::decanato($d24, $sistema)['numero'], 'decanato igual en bisiesto ' . $sistema . ' ' . $d25->format('m-d'));
-    }
-}
 for ($n = 0; $n < 365; $n++) {
     $d25 = utc('2025-01-01')->modify("+$n days");
-    $d24 = utc('2024-' . $d25->format('m-d'));
+    $d24 = dia($d25->format('m-d'));
+    foreach (Zodiaco::SISTEMAS as $sistema) {
+        igual(Zodiaco::decanato($d25, $sistema)['numero'], Zodiaco::decanato($d24, $sistema)['numero'], "decanato igual en bisiesto $sistema " . $d25->format('m-d'));
+    }
     igual(Zodiaco::angelDeFecha($d25)['tramo'], Zodiaco::angelDeFecha($d24)['tramo'], 'ángel igual en bisiesto ' . $d25->format('m-d'));
 }
 igual(
@@ -59,7 +55,17 @@ igual('Любовь', Zodiaco::mayusculaInicial('любовь', 'ru'), 'mayuscul
 mb_internal_encoding($codificacion);
 igual('', Zodiaco::mayusculaInicial('', 'es'), 'mayusculaInicial de un texto vacío');
 lanza(fn () => Zodiaco::tramosDeDecanatos($piscis, 'marciano'), 'tramosDeDecanatos con un sistema desconocido');
+try {
+    Zodiaco::tramosDeDecanatos(['id' => 'rata']);
+    igual('una excepción', 'nada', 'tramosDeDecanatos con un animal chino');
+} catch (InvalidArgumentException $e) {
+    igual("solo los signos occidentales tienen decanatos, no 'rata'", $e->getMessage(), 'tramosDeDecanatos con un animal chino');
+}
 igual(false, str_contains((string) (new ReflectionMethod(Zodiaco::class, 'tramosDeEspiritus'))->getDocComment(), '@deprecated'), 'tramosDeEspiritus no está obsoleto, solo su $anio');
 
 // -1e-17 llevado a [0, 360) daba 360.0 justo, y de ahí salía el nakshatra 27, que no existe (van de 0 a 26).
-igual([0.0, 0.0, 0.0, 270.0, 5.0], array_map(Calendario::modulo360(...), [-1e-17, 0.0, 360.0, -90.0, 725.0]), 'modulo360 nunca llega a 360');
+igual([0.0, 0.0, 0.0, 270.0, 5.0], array_map(Luna::modulo360(...), [-1e-17, 0.0, 360.0, -90.0, 725.0]), 'modulo360 nunca llega a 360');
+// Una longitud justo en el límite (40°, 80°…) es del nakshatra que empieza, y la última antes de 360 es del 27.
+igual([0, 3, 6, 9, 12, 15, 18, 21, 24, 26], array_map(Luna::posicionDelNakshatra(...), [0.0, 40.0, 80.0, 120.0, 160.0, 200.0, 240.0, 280.0, 320.0, 359.99999999999994]), 'posicionDelNakshatra en los límites');
+
+igual(Zodiaco::COROS, Zodiaco::CHOROS, 'CHOROS, el nombre viejo mal escrito, sigue valiendo');

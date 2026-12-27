@@ -23,6 +23,8 @@ final class PruebasModulos {
                 Cjk.partirPorEscritura("ab 书店").size() >= 2 && Cjk.esHiragana('あ') && !Cjk.esHiragana('a') && Cjk.esCjk('书'));
         comprobar("Cjk.terminos da cada carácter y cada par seguido",
                 Cjk.terminos("书店", c -> false).containsAll(List.of("书", "店", "书店")));
+        comprobar("Cjk.preferirPares deja solo los pares; si no hay ninguno, todos",
+                Cjk.preferirPares(List.of("钟", "钟声", "声")).equals(List.of("钟声")) && Cjk.preferirPares(List.of("钟")).equals(List.of("钟")));
         comprobar("Intenciones reconoce un saludo y no una pregunta del contenido",
                 "saludo".equals(Intenciones.de(es, "hola")) && Intenciones.de(es, "qué pasó con el barco") == null);
         comprobar("un saludo delante de una pregunta no la tapa",
@@ -70,6 +72,9 @@ final class PruebasModulos {
         comprobar("TextoPlano numera los capítulos repetidos, como PHP",
                 repetido.pasajes().get(0).capitulo().equals("Capítulo I") && repetido.pasajes().get(1).capitulo().equals("Capítulo I · 2"));
 
+        Libro conAdornos = TextoPlano.leer("# Uno\n\nHola.\n\n# # #\n\nSigue.\n* * *\nY más.\n\n—…\n");
+        comprobar("TextoPlano: «# # #» y «* * *» separan escenas del mismo capítulo, y no son texto ni título",
+                conAdornos.pasajes().equals(List.of(new Pasaje("Uno", "Hola."), new Pasaje("Uno", "Sigue."), new Pasaje("Uno", "Y más."), new Pasaje("Uno", "—…"))));
         comprobar("Lineas.unir y «Idioma: en-GB», como en PHP",
                 Lineas.unir(List.of("uno", "dos")).equals("uno dos") && Lineas.unir(List.of("他来到了上", "海。", "“好。”", "他说")).equals("他来到了上海。“好。”他说")
                         && Lineas.unir(List.of("他说 OK", "好")).equals("他说 OK 好") && Lineas.unir(List.of()).isEmpty()

@@ -30,7 +30,7 @@ require_once __DIR__ . '/../src/cargar.php';
  */
 function leerArgumentosDeRevisarAuto(array $argv): array
 {
-    $opciones = ['modo' => 'ver', 'segundo' => DATOS_DINAMICOS . '/segundo-etiquetador.json', 'minimo' => MIN_ACUERDO_POR_DEFECTO];
+    $opciones = ['modo' => 'ver', 'segundo' => ARCHIVO_SEGUNDO_ETIQUETADOR, 'minimo' => MIN_ACUERDO_POR_DEFECTO];
     foreach (array_slice($argv, 1) as $argumento) {
         if ($argumento === '--escribir' || $argumento === '--comprobar') {
             $opciones['modo'] = substr($argumento, 2);
@@ -54,10 +54,7 @@ function leerArgumentosDeRevisarAuto(array $argv): array
 function leerEntradas(string $rutaSegundo): array
 {
     $citas = leerCitas();
-    $segundo = is_file($rutaSegundo) ? leerJson($rutaSegundo) : null;
-    if ($segundo !== null && (!esTextoNoVacio($segundo['herramienta'] ?? null) || !is_array($segundo['etiquetas'] ?? null))) {
-        throw new RuntimeException("$rutaSegundo debe tener «herramienta» y «etiquetas».");
-    }
+    $segundo = leerSegundoEtiquetador($rutaSegundo);
     $registro = leerRevisiones(ARCHIVO_REVISIONES);
     exigirCabeceraDeRevisiones($registro);
     return [$citas, $segundo, $registro];

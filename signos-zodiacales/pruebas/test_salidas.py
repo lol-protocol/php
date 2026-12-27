@@ -82,7 +82,7 @@ class PruebasDeSalidas(unittest.TestCase):
                 self.assertTrue(any(l.endswith(" " + nombre) for l in encabezados), f"{s['id']} en {ruta.name}")
 
     def test_las_fichas_hindi_y_bengali_traen_las_fechas_siderales(self):
-        aries = next(s for s in self.datos["signos"] if s["id"] == "aries")
+        aries = signo_con_id("aries", self.datos)
         for codigo in generar.SISTEMAS_LOCALES:
             self.assertIn("14/04 – 14/05", generar.rasgos(aries, self.datos["terminos"], codigo))
         self.assertNotIn("14/04", generar.rasgos(aries, self.datos["terminos"], "es"))

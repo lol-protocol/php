@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 /** Las partes del prototipo (filtros de daltonismo, leyenda y frases de prueba) y su armado. */
 
-/** Los filtros SVG que simulan cada daltonismo, con las mismas matrices de comprobar-paleta. */
+/**
+ * Los filtros SVG que simulan cada daltonismo, con las mismas matrices de comprobar-paleta.
+ *
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
+ */
 function filtrosSvgDeDaltonismo(): string
 {
     $filtros = '';
@@ -24,6 +28,7 @@ function filtrosSvgDeDaltonismo(): string
  *
  * @param array<string, mixed> $paleta
  * @param array<string, array<string, mixed>> $categorias
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function leyendaDeGrupos(array $paleta, array $categorias): string
 {
@@ -52,6 +57,7 @@ function leyendaDeGrupos(array $paleta, array $categorias): string
  *
  * @param array<string, mixed> $ejemplos
  * @param array<string, array<string, mixed>> $categorias
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function frasesDePrueba(array $ejemplos, array $categorias): string
 {
@@ -67,10 +73,11 @@ function frasesDePrueba(array $ejemplos, array $categorias): string
     return $html;
 }
 
+/** @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía. */
 function generarPrototipo(): string
 {
     $paleta = leerPaletaValida();
-    $ejemplos = leerJson(DATOS_ESTATICOS . '/ejemplos.json');
+    $ejemplos = leerEjemplos();
     $categorias = categoriasPorCodigo($paleta);
 
     return plantillaDelPrototipo([

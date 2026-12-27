@@ -39,6 +39,7 @@ comprobar('Cjk: el hiragana se reconoce aparte del katakana', Cjk::esHiragana(mb
 comprobar('Cjk: cada carácter y cada par seguido son términos, y lo que corta parte el texto', Cjk::terminos('钟的声', static fn (string $c): bool => $c === '的') === ['钟', '声']
     && Cjk::terminos('钟声响', static fn (): bool => false) === ['钟', '钟声', '声', '声响', '响']);
 comprobar('Cjk: parte una corrida por escritura', Cjk::partirPorEscritura('ab钟声cd') === [[false, 'ab'], [true, '钟声'], [false, 'cd']]);
+comprobar('Cjk: de los términos, solo los pares; si no hay ninguno, todos', Cjk::preferirPares(['钟', '钟声', '声']) === ['钟声'] && Cjk::preferirPares(['钟']) === ['钟']);
 $es = Idioma::cargar('es');
 $en = Idioma::cargar('en');
 comprobar('Raiz: el idioma la usa para quitar el plural y las terminaciones', $es->raiz('relojeros') === 'relojero' && $en->raiz('stopping') === 'stop');
@@ -121,7 +122,7 @@ comprobar('ClasificadorDeArchivos: el tipo de cada archivo', ClasificadorDeArchi
 comprobar('AnalizadorDeArchivo: la letra de la nota', AnalizadorDeArchivo::letra(95) === 'A' && AnalizadorDeArchivo::letra(80) === 'B' && AnalizadorDeArchivo::letra(10) === 'D');
 comprobar('TablaDelManifiesto: las columnas empiezan por la ruta y traen la descripción', TablaDelManifiesto::COLUMNAS[0] === 'ruta' && in_array('descripcion', TablaDelManifiesto::COLUMNAS, true));
 
-// EPUB: ZipDeEpub y TablaDeContenido (necesitan las extensiones zip y dom)
+// EPUB: ZipDeLibro y TablaDeContenido (necesitan las extensiones zip y dom)
 if (\ChatLibros\Libros\Epub::disponible()) {
     $carpetaZip = carpeta_temporal('modulos');
     $archivoZip = "$carpetaZip/mini.zip";
@@ -133,10 +134,10 @@ if (\ChatLibros\Libros\Epub::disponible()) {
     $zip->close();
     $abierto = new \ZipArchive();
     $abierto->open($archivoZip, \ZipArchive::RDONLY);
-    $contenedor = new \ChatLibros\Libros\ZipDeEpub($abierto);
-    comprobar('ZipDeEpub: cuenta y lee las entradas por nombre, y lo que no existe es null', $contenedor->cantidad() === 3 && str_contains((string) $contenedor->entrada('OEBPS/uno.xhtml'), 'Hola') && $contenedor->entrada('no-esta') === null);
-    comprobar('ZipDeEpub: las rutas no se salen del zip', \ChatLibros\Libros\ZipDeEpub::resolver('OEBPS', '../../x') === null && \ChatLibros\Libros\ZipDeEpub::resolver('OEBPS', 'uno.xhtml#a') === 'OEBPS/uno.xhtml'
-        && \ChatLibros\Libros\ZipDeEpub::carpetaDe('OEBPS/uno.xhtml') === 'OEBPS' && \ChatLibros\Libros\ZipDeEpub::carpetaDe('uno.xhtml') === '');
+    $contenedor = new \ChatLibros\Libros\ZipDeLibro($abierto);
+    comprobar('ZipDeLibro: cuenta y lee las entradas por nombre, y lo que no existe es null', $contenedor->cantidad() === 3 && str_contains((string) $contenedor->entrada('OEBPS/uno.xhtml'), 'Hola') && $contenedor->entrada('no-esta') === null);
+    comprobar('ZipDeLibro: las rutas no se salen del zip', \ChatLibros\Libros\ZipDeLibro::resolver('OEBPS', '../../x') === null && \ChatLibros\Libros\ZipDeLibro::resolver('OEBPS', 'uno.xhtml#a') === 'OEBPS/uno.xhtml'
+        && \ChatLibros\Libros\ZipDeLibro::carpetaDe('OEBPS/uno.xhtml') === 'OEBPS' && \ChatLibros\Libros\ZipDeLibro::carpetaDe('uno.xhtml') === '');
     $manifiestoMini = ['nav' => ['ruta' => 'OEBPS/nav.xhtml', 'tipo' => 'application/xhtml+xml', 'propiedades' => ' nav ']];
     $opfMini = new \DOMXPath(new \DOMDocument());
     comprobar('TablaDeContenido: el título de cada archivo sale de la tabla de contenido (EPUB 3)', \ChatLibros\Libros\TablaDeContenido::leer($contenedor, $opfMini, $manifiestoMini) === ['OEBPS/uno.xhtml' => 'Capítulo uno']);
@@ -159,7 +160,7 @@ $copias->guardar('b', '{}');
 $copias->guardar('c', '{}');
 comprobar('CarpetaDeCopias: se queda con las más nuevas y nunca borra la que acaba de guardar', $copias->leer('c') === '{}' && count(glob("$carpetaCopias/c/*.copia") ?: []) <= 2);
 $vectores = GeneradorDeVectores::archivos(Rutas::raiz());
-comprobar('GeneradorDeVectores: los cinco archivos de vectores, con su encabezado', array_keys($vectores) === ['pruebas/datos/vectores.tsv', 'pruebas/datos/vectores-idiomas.tsv', 'pruebas/datos/vectores-libros.tsv', 'pruebas/datos/vectores-cruzados.tsv', 'pruebas/datos/vectores-largo.tsv']
+comprobar('GeneradorDeVectores: los seis archivos de vectores, con su encabezado', array_keys($vectores) === ['pruebas/datos/vectores.tsv', 'pruebas/datos/vectores-idiomas.tsv', 'pruebas/datos/vectores-libros.tsv', 'pruebas/datos/vectores-cruzados.tsv', 'pruebas/datos/vectores-largo.tsv', 'pruebas/datos/vectores-seguimiento.tsv']
     && str_starts_with($vectores['pruebas/datos/vectores.tsv'], '# consulta'));
 comprobar('Aciertos: busca palabras enteras en el texto plano', Aciertos::contiene(Aciertos::plano('El Relojero abrió.', $es), 'relojero', $es) && !Aciertos::contiene(Aciertos::plano('El relojeros abrió.', $es), 'relojer', $es));
 $capCorrectos = Aciertos::capitulosCorrectos($libroDePrueba, ['relojero'], $es);

@@ -769,4 +769,33 @@ final class ApplicationTest extends AppTestCase
         $this->assertNotSame($first->headers['ETag'], $second->headers['ETag']);
         $this->assertSame(200, $this->get($app, '/catalogo/mb-leyes-02.svg', [], ['if-none-match' => '"otro"'])->status);
     }
+
+    public function testAWeakOrListedEtagIsStillAMatch(): void
+    {
+        $app = $this->app();
+        $etag = $this->get($app, '/catalogo/mb-leyes-02.svg')->headers['ETag'];
+        // nginx, al comprimir, vuelve débil el ETag: el navegador lo devuelve con W/ delante.
+        foreach (["W/$etag", "\"otro\", $etag", "\"otro\",W/$etag", '*'] as $header) {
+            $this->assertSame(304, $this->get($app, '/catalogo/mb-leyes-02.svg', [], ['if-none-match' => $header])->status, $header);
+        }
+        $this->assertSame(200, $this->get($app, '/catalogo/mb-leyes-02.svg', [], ['if-none-match' => 'W/"otro", "mas"'])->status);
+    }
+
+    public function testChangingAddressInsideOneIpv6NetworkDoesNotRenewTheLimit(): void
+    {
+        $app = $this->app($this->config(createsPerHour: 1));
+        $this->assertSame(422, $this->post($app, '/crear', ['fuente' => 'subida'], ip: '2001:db8:1:2::1')->status);
+        $this->assertSame(429, $this->post($app, '/crear', ['fuente' => 'subida'], ip: '2001:db8:1:2:aaaa::9')->status);
+        $this->assertSame(422, $this->post($app, '/crear', ['fuente' => 'subida'], ip: '2001:db8:1:3::1')->status, 'Otra red no se ve afectada.');
+    }
+
+    public function testTheWaitIsNeverShorterThanTheRealOne(): void
+    {
+        $app = $this->app($this->config(createsPerHour: 1));
+        $this->post($app, '/crear', ['fuente' => 'subida']);
+        $this->now += 3600 - 80;
+        $this->assertStringContainsString('Vuelve a probar en 2 minutos', $this->post($app, '/crear', ['fuente' => 'subida'])->body);
+        $this->now += 20;
+        $this->assertStringContainsString('Vuelve a probar en un minuto', $this->post($app, '/crear', ['fuente' => 'subida'])->body);
+    }
 }

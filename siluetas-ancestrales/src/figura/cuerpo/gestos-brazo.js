@@ -1,27 +1,18 @@
 // Gestos del brazo: cada función arma la línea central, los anchos y el gesto de la mano de un brazo. Las coordenadas son
-// relativas al eje (x positiva hacia afuera); `lado()` de miembros.js las espeja según el lado.
+// relativas al eje (x positiva hacia afuera); `lado()` de miembros.js las espeja según el lado. Los que usan las dos manos
+// están en gestos-juntos.js y los que llegan a la cabeza, en gestos-cabeza.js.
 
-import { girarVector, lerp, radianes as rad, unitario } from '../../nucleo/numeros.js';
+import { radianes as rad } from '../../nucleo/numeros.js';
+import { baseDeBrazo } from './brazo-base.js';
+import { gestosDeCabeza } from './gestos-cabeza.js';
+import { gestosJuntos } from './gestos-juntos.js';
 
 /** Crea los gestos de brazo para un cuerpo. El `lado` (1 o -1) que piden algunos es el del brazo que hace el gesto. */
-export function crearGestos({ w, y, H, pose }) {
-  const brazoY0 = y.hombro + H * 0.02;
-  const S0 = [w.hombro - w.brazoSup * 0.95, brazoY0];
-  const anchosBrazo = [w.brazoSup * 1.08, w.brazoSup, w.codo, ((w.codo + w.muneca) / 2) * 1.04, w.muneca];
-  const uBrazo = [brazoY0, (brazoY0 + y.codo) / 2, y.codo, (y.codo + y.muneca) / 2, y.muneca];
-  const mitad = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-  /** Codo a `afuera` del hombro (fracción de la altura) y a `baja` del camino entre `desde` y la cintura. */
-  const codoEn = (afuera, baja, desde = y.axila) => [S0[0] + H * afuera, lerp(desde, y.cintura, baja)];
-  /** Arma un brazo que pasa por `codo` y `mun` (la muñeca). `bulto`: cuánto sale el brazo entre el hombro y el codo; `extra`: cómo va la mano. */
-  const armar = (tipo, codo, mun, extra = {}, bulto = 0) => {
-    const m1 = mitad(S0, codo);
-    return { tipo, linea: [S0, [m1[0] + bulto, m1[1]], codo, mitad(codo, mun), mun], anchos: anchosBrazo, u: uBrazo, ...extra };
-  };
-  /** Como `armar`, con la mano cerrada que sigue al antebrazo; `flex` la gira (grados) y `caida` aplana su inclinación. */
-  const conMano = (tipo, codo, mun, { flex = 0, bulto = 0, caida = 1 } = {}) => {
-    const m2 = mitad(codo, mun);
-    return armar(tipo, codo, mun, { manoDir: unitario([mun[0] - m2[0], (mun[1] - m2[1]) * caida]), manoFlex: flex }, bulto);
-  };
+export function crearGestos(medidasDeBrazo) {
+  const { w, y, H, pose } = medidasDeBrazo;
+  const base = baseDeBrazo(medidasDeBrazo);
+  const { brazoY0, S0, anchosBrazo, uBrazo, mitad, codoEn, armar, conMano } = base;
+  const LInf = y.muneca - y.codo;
 
   // Brazo caído: el codo puede doblarse hacia afuera (`bend`, grados) y la muñeca flexionarse (`flex`).
   const brazoCaido = (grados, bend = 0, flex = 0) => {
@@ -44,65 +35,6 @@ export function crearGestos({ w, y, H, pose }) {
     const codo = codoEn(0.045, 0.45);
     const mun = [w.pecho * 0.3, y.pecho + H * 0.022];
     return conMano('pecho', codo, mun, { flex: pose.munecas[lado] ?? 0, bulto: H * 0.004 });
-  };
-  // Manos juntas al frente (a la cintura o, en plegaria, al pecho), brazos cruzados sobre el pecho y manos en jarras: afectan a los dos brazos.
-  const brazoJuntas = (alto = false) => {
-    // `alto`: las manos juntas a la altura del pecho (plegaria); si no, a la de la cintura.
-    const codo = alto ? codoEn(0.04, 0.55) : codoEn(0.024, 0.8);
-    const mun = alto ? [w.pecho * 0.1, y.pecho + H * 0.03] : [w.cintura * 0.12, y.cintura + (y.cadera - y.cintura) * 0.45];
-    return conMano('juntas', codo, mun);
-  };
-  const brazoCruzado = (orden) => {
-    const codo = [S0[0] + H * 0.036, lerp(y.pecho, y.cintura, 0.55) + orden * H * 0.006];
-    const mun = [-w.pecho * (0.62 - orden * 0.08), y.pecho + H * (0.03 + orden * 0.012)];
-    return conMano('cruzado', codo, mun);
-  };
-  // Una mano sujeta la muñeca de la otra, delante del vientre (`orden` 1: la que sujeta, un poco más arriba y afuera).
-  const brazoMuneca = (orden) => {
-    const codo = codoEn(0.018, 0.88);
-    const mun = [w.cintura * (orden ? 0.42 : 0.2), y.cadera - H * (orden ? 0.022 : 0.012)];
-    return conMano('juntas', codo, mun, { caida: 0.8 });
-  };
-  // Las dos manos sobre el pecho, una encima de la otra (`orden` 1: la de encima).
-  const brazoPechoCruzado = (orden) => {
-    const codo = codoEn(0.034, 0.6);
-    const mun = [w.pecho * 0.26, y.pecho + H * (orden ? 0.014 : 0.03)];
-    return conMano('pecho', codo, mun);
-  };
-  // El antebrazo cruzado bajo el pecho que sostiene el codo del otro brazo (la pose pensativa).
-  const brazoSosten = () => {
-    const codo = codoEn(0.022, 0.86, y.pecho);
-    const mun = [-w.pecho * 0.5, y.cintura - H * 0.002];
-    return conMano('cruzado', codo, mun);
-  };
-
-  // Gestos que llevan la mano a la cabeza: el punto se da en unidades de la cabeza (x en semianchos, `yy` en alturas desde la
-  // coronilla), y gira con ella.
-  const alto = y.menton - y.cabeza;
-  const enCabeza = (x, yy, lado) => {
-    const [dx, dy] = girarVector([x * alto * 0.38, y.cabeza + yy * alto - y.hombro], rad(pose.cabeza ?? 0) * lado);
-    return [dx, y.hombro + dy];
-  };
-  /** Codo de la visera, hacia afuera: a `L1` del hombro y a `L2` de la muñeca. */
-  const codoHaciaAfuera = (mun, L1, L2) => {
-    const v = [mun[0] - S0[0], mun[1] - S0[1]], d = Math.hypot(v[0], v[1]) || 1;
-    const k = Math.max(1, (d / (L1 + L2)) * 1.02); // si no alcanza (la cabeza grande de la infancia), el brazo se estira
-    const a = (d * d + (L1 * k) ** 2 - (L2 * k) ** 2) / (2 * d), h = Math.sqrt(Math.max(0, (L1 * k) ** 2 - a * a));
-    const u = [v[0] / d, v[1] / d], n = u[1] <= 0 ? 1 : -1; // de las dos soluciones, la de más afuera
-    return [S0[0] + u[0] * a - u[1] * h * n, S0[1] + u[1] * a + u[0] * h * n];
-  };
-  /** La mano va de la muñeca `mun` hacia `punta`. */
-  const brazoACabeza = (tipo, mun, codo, punta) => armar(tipo, codo, mun, { manoDir: unitario([punta[0] - mun[0], punta[1] - mun[1]]), manoFlex: 0 });
-  const LSup = y.codo - brazoY0, LInf = y.muneca - y.codo;
-  // Mano en el mentón: el codo pegado al costado y el puño bajo la barbilla.
-  const brazoMenton = (lado) => {
-    const mun = enCabeza(0.42, 1.2, lado), punta = enCabeza(0.12, 0.96, lado);
-    return brazoACabeza('menton', mun, codoEn(0.014, 0.42), punta);
-  };
-  // Mano de visera sobre la frente, como quien mira a lo lejos.
-  const brazoVisera = (lado) => {
-    const mun = enCabeza(1.14, 0.36, lado), punta = enCabeza(0.1, 0.25, lado);
-    return brazoACabeza('visera', mun, codoHaciaAfuera(mun, LSup * 0.95, LInf * 1.1), punta);
   };
   // Brazo extendido a un lado con la palma abierta: ofrecer, mostrar o dar la bienvenida.
   const brazoExtendido = () => {
@@ -129,5 +61,5 @@ export function crearGestos({ w, y, H, pose }) {
     const mun = [codo[0] + Lf * Math.sin(rad(pose.saludo.antebrazo)), codo[1] - Lf * Math.cos(rad(pose.saludo.antebrazo))];
     return armar('saludo', codo, mun, { manoRot: pose.saludo.mano, dedos: pose.dedos });
   };
-  return { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoMuneca, brazoPechoCruzado, brazoSosten, brazoMenton, brazoVisera, brazoExtendido, brazoBolsillo, brazoEspalda, brazoSaludo };
+  return { brazoCaido, brazoCintura, brazoPecho, ...gestosJuntos(medidasDeBrazo, base), ...gestosDeCabeza(medidasDeBrazo, base), brazoExtendido, brazoBolsillo, brazoEspalda, brazoSaludo };
 }

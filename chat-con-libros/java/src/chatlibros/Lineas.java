@@ -13,8 +13,12 @@ import java.util.regex.Pattern;
 public final class Lineas {
     private static final Pattern ESPACIOS_DE_LOS_LADOS = Pattern.compile("^[\\p{Z}\\p{Cc}]+|[\\p{Z}\\p{Cc}]+\\z");
 
+    private static final Pattern INVISIBLES = Pattern.compile("[\\x{00AD}\\x{200B}\\x{FEFF}]|\\x{2060}(?!#)");
+    private static final Pattern PAUSA_FINAL = Pattern.compile("[;:,；：，、\\p{Z}\\p{Cc}]+\\z");
+
     /** Ideogramas, kana y signos de ancho completo: entre ellos no va espacio. */
     private static final String ANCHOS = "\\x{3000}-\\x{30FF}\\x{3400}-\\x{9FFF}\\x{F900}-\\x{FAFF}\\x{FF00}-\\x{FF9F}\\x{20000}-\\x{3FFFF}";
+    private static final Pattern ADORNO = Pattern.compile("[\\p{Z}\\t\\x{2060}*＊#=＝_~•·⁂※❦❧✻✽◆◇■□●○★☆×\\-–—―─━]+");
     private static final Pattern TERMINA_ANCHO = Pattern.compile("[" + ANCHOS + "][”’…—]*\\z");
     private static final Pattern EMPIEZA_ANCHO = Pattern.compile("^[“‘…—]*[" + ANCHOS + "]");
 
@@ -38,6 +42,21 @@ public final class Lineas {
     /** El texto sin los espacios de los lados, también los de Unicode, como «　» en chino y japonés (ver Lineas.php). */
     public static String recortar(String texto) {
         return ESPACIOS_DE_LOS_LADOS.matcher(texto).replaceAll("");
+    }
+
+    /** El texto sin los signos que no se ven y parten las palabras al buscarlas, como el guion opcional (ver Lineas.php). */
+    static String sinInvisibles(String texto) {
+        return INVISIBLES.matcher(texto).replaceAll("");
+    }
+
+    /** El texto sin la coma, el punto y coma o los dos puntos en que quedó al cortarlo. */
+    static String sinPausaFinal(String texto) {
+        return PAUSA_FINAL.matcher(texto).replaceAll("");
+    }
+
+    /** Si un texto es solo un adorno que separa escenas: «* * *», «# # #», «———» (ver Lineas.php). */
+    static boolean esAdorno(String texto) {
+        return ADORNO.matcher(texto).matches();
     }
 
     /** Las líneas de un texto, con cualquier salto de línea (CRLF, LF o CR). */

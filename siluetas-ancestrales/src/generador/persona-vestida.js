@@ -9,7 +9,7 @@ import { quienEs } from './rasgos-persona.js';
 import { validarOpciones } from './validacion.js';
 
 /** Con `ropaNueva` o `estilo` se viste ropa inventada. */
-export const pideRopaNueva = (opc) => !!(opc.ropaNueva || opc.estilo);
+export const pideRopaNueva = (opc) => !!(opc?.ropaNueva || opc?.estilo);
 
 /** La persona que piden las opciones, con ropa inventada o del catálogo. */
 export const personaSegun = (opc) => (pideRopaNueva(opc) ? generarPersonaConRopaNueva(opc) : generarPersona(opc));

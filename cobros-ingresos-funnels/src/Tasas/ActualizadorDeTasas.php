@@ -139,12 +139,7 @@ final class ActualizadorDeTasas
             $trabajo();
         } else {
             Database::transaccion($trabajo);
-            foreach ((new ReexpresionDeTasas())->repasar($primeras) as $moneda => $filas) {
-                foreach ($filas as $tabla => $cantidad) {
-                    $informe['reexpresadas'][$moneda] ??= ['boletas' => 0, 'pagos' => 0, 'notas_credito' => 0];
-                    $informe['reexpresadas'][$moneda][$tabla] += $cantidad;
-                }
-            }
+            $informe['reexpresadas'] = (new ReexpresionDeTasas())->repasar($primeras, $informe['reexpresadas']);
         }
 
         return $informe;

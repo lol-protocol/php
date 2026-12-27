@@ -2,22 +2,22 @@
 
 Las notas de [`frases.md`](frases.md) piden verificar contra el producto toda frase que prometa algo. Este documento deja el resultado de esa revisión, para que quien decida qué publicar no tenga que repetirla.
 
-**Fecha y alcance.** 17 de octubre de 2026. Se miró este repositorio: el sitio de genealogía de `url-routing/`, la librería `defamatory-content-review/` y [`PRIVACIDAD-Y-HONRA.md`](../PRIVACIDAD-Y-HONRA.md). **No se pudo mirar ningún producto que viva fuera de este repositorio**: si crear árboles, invitar o guardar existen en otro sistema, las filas «no hay respaldo aquí» pueden estar equivocadas. Quien conozca ese producto debe confirmarlas. El 25 de diciembre de 2026 se volvió a mirar solo lo que ve un visitante y la exportación a GEDCOM; el resto sigue como en octubre.
+**Fecha y alcance.** 17 de octubre de 2026. Se miró este repositorio: el sitio de genealogía de `url-routing/`, la librería `defamatory-content-review/` y [`PRIVACIDAD-Y-HONRA.md`](../PRIVACIDAD-Y-HONRA.md). **No se pudo mirar ningún producto que viva fuera de este repositorio**: si crear árboles, invitar o guardar existen en otro sistema, las filas «no hay respaldo aquí» pueden estar equivocadas. Quien conozca ese producto debe confirmarlas. El 25 de diciembre de 2026 se volvió a mirar solo lo que ve un visitante y la exportación a GEDCOM, y el 26, quién puede escribir, el filtro y el retiro; el resto sigue como en octubre.
 
 ## Lo que hace hoy el sitio de genealogía de este repositorio
 
-- Es de **solo lectura**: no tiene formularios de genealogía. Los datos entran por semillas e importaciones.
+- Para quien visita es de **solo lectura**: no puede publicar nada. Los datos entran por semillas e importaciones, y el propietario puede cambiar el nombre, la descripción y las personas de una colección, y publicarla.
 - No hay cuentas por persona ni invitaciones: hay un único propietario, identificado con un secreto (`OWNER_TOKEN`).
 - Se pueden ver personas, árboles (ascendencia, descendencia, vínculos), sucesos, registros, lugares, apellidos (con su red y su dispersión), organizaciones y colecciones. **Exportar una colección a GEDCOM solo lo puede hacer el propietario**: a un visitante se le niega, aunque la colección sea pública.
 - A quien no es el propietario: las **personas que podrían estar vivas** aparecen como «Persona viva» (sin nombre, fechas ni lugar), no salen en las búsquedas y sus sucesos y registros no existen; las **colecciones privadas** responden 404, y quien no está en ninguna colección pública, murió hace menos de 50 años o no tiene fechas se muestra como «Persona privada». De una fecha se ve solo el año, y un registro o una descripción no se ve hasta que el propietario lo publica. Es una deducción por fechas, con los límites que explica [`url-routing/docs/ACCESO.md`](../url-routing/docs/ACCESO.md).
-- El filtro de insultos y acusaciones (`defamatory-content-review/`) **existe como librería, pero `url-routing` no la usa todavía**, porque no tiene dónde escribir texto.
-- Faltan, según `PRIVACIDAD-Y-HONRA.md`: un botón para pedir el retiro de un contenido y un registro de quién publicó qué. Los términos de uso existen solo como **borrador** ([`TERMINOS-DE-USO.md`](../TERMINOS-DE-USO.md), 17 de octubre): falta que los revise un abogado, y sus secciones de retiro y registro prometen justamente lo que todavía no existe.
+- El filtro de insultos y acusaciones (`defamatory-content-review/`) revisa los pedidos de retiro y el nombre y la descripción que el propietario escribe en una colección. **No revisa lo que se importa.**
+- Toda página de genealogía deja pedir su retiro (`/r/{id}/`), sin cuenta, y cada paso del pedido queda registrado ([`RECLAMOS.md`](../RECLAMOS.md)). Los términos de uso existen solo como **borrador** ([`TERMINOS-DE-USO.md`](../TERMINOS-DE-USO.md), 17 de octubre): todavía no están publicados.
 
 ## Frase por frase
 
 | Frase (en `frases.md`) | Qué respalda el repositorio | Estado |
 |---|---|---|
-| «Un espacio seguro donde cada nombre se escribe con dignidad.» | Sin formularios no se escribe nada; el filtro no está conectado; no hay retiro, y los términos de uso son un borrador sin revisión legal. «Seguro» es una promesa absoluta | **Apartada** (ya no está en `frases.md`). Se puede recuperar cuando el filtro esté conectado, exista el retiro y los términos estén publicados |
+| «Un espacio seguro donde cada nombre se escribe con dignidad.» | El filtro no revisa lo importado, y los términos de uso son un borrador sin publicar. El retiro ya existe. «Seguro» es una promesa absoluta | **Apartada** (ya no está en `frases.md`). Se puede volver a mirar cuando el filtro revise lo importado y los términos estén publicados |
 | «Cuidamos tus datos con respeto; tu legado es de tu familia.» y el pie de correo «Tus datos familiares son tuyos. Los tratamos con respeto y cuidado.» | Hay protección de personas vivas y de colecciones privadas, con límites. No hay borrado ni exportación para cada usuario, ni copias de seguridad probadas. «Son tuyos» sugiere un control que hoy no existe | **Sin decidir.** Siguen marcadas «Verificar contra el producto». Ver «Frases que sí se podrían afirmar» |
 | «Tu historia familiar, tratada con respeto y cuidado.» | Es un valor, no una función; no afirma nada que se pueda contradecir | Se puede publicar |
 | «Empieza tu árbol genealógico hoy.», «Empezar mi árbol», «Continuar mi árbol», «Descubrir mi historia» | El sitio de este repositorio no permite crear ni continuar un árbol | **No hay respaldo aquí** |
@@ -40,4 +40,4 @@ Estas están respaldadas hoy por este repositorio, con los límites de [`ACCESO.
 
 Los límites que no se deben ocultar al usarlas: la primera es una deducción por fechas (falla si las fechas están mal), la segunda no impide que una persona de una colección privada se vea si otra colección pública la incluye, y la tercera no es para quien visita: solo el propietario exporta.
 
-Lo que **no** se puede decir con lo que hay: «tus datos están seguros», «nadie puede ver…» sin matices, «puedes borrar tu información cuando quieras» (no hay borrado) ni nada sobre moderación mientras el filtro no esté conectado.
+Lo que **no** se puede decir con lo que hay: «tus datos están seguros», «nadie puede ver…» sin matices, «puedes borrar tu información cuando quieras» (no hay borrado) ni que todo lo publicado está moderado: lo importado no pasa por el filtro.

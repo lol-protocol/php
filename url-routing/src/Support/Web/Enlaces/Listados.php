@@ -23,7 +23,7 @@ trait Listados
     {
         $anchos = [];
         foreach (array_keys($filtros) as $tipoFiltro) {
-            $anchos[$tipoFiltro] = $this->router->typeLength($tipoFiltro) ?? throw new \InvalidArgumentException("Tipo desconocido: {$tipoFiltro}");
+            $anchos[$tipoFiltro] = $this->router->largoDelTipo($tipoFiltro) ?? throw new \InvalidArgumentException("Tipo desconocido: {$tipoFiltro}");
         }
         asort($anchos);
 
@@ -55,7 +55,7 @@ trait Listados
 
     public function cuenta(int|string|null $codigo = null): string
     {
-        $base = '/' . Router::ACCOUNT_SEGMENT . '/';
+        $base = '/' . Router::SEGMENTO_DE_CUENTA . '/';
         return $codigo === null ? $base : "{$base}{$codigo}/";
     }
 }
