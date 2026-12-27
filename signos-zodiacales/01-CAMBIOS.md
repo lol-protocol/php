@@ -1,6 +1,6 @@
 # 🧾 Cambios del pulido · signos-zodiacales
 
-Tres rondas de pulido sobre `master`. Cambio mínimo: solo lo aprobado («APLICAR TODO»).
+Cuatro rondas de pulido sobre `master`. Cambio mínimo: solo lo aprobado («APLICAR TODO»).
 
 ## 1ª ronda (#905)
 - ✅ **C1** · `README.md`, `php/src/Zodiaco.php`, `php/pruebas/ejecutar.php` y `manifiesto.tsv` · el port a PHP necesita la extensión `mbstring` (la usan `nombreDelAnio` y `mayusculaInicial`) y los cuatro decían «sin dependencias». Ahora lo dicen: `mbstring` obligatoria e `intl` opcional. Solo cambió texto y comentarios.
