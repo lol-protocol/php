@@ -2,6 +2,8 @@
 
 namespace MarcalibrosApp;
 
+use Marcalibros\IniSize;
+
 /** Lo que la aplicación necesita saber de una petición HTTP. Se arma desde las variables globales o a mano en las pruebas. */
 final class Request
 {
@@ -64,7 +66,7 @@ final class Request
 
         $declared = (int) ($server['CONTENT_LENGTH'] ?? 0);
         // Si el cuerpo supera post_max_size, PHP lo descarta entero y $_POST y $_FILES llegan vacíos.
-        $limit = self::iniBytes((string) ini_get('post_max_size'));
+        $limit = IniSize::read('post_max_size');
 
         return new self(
             $method,
@@ -78,15 +80,37 @@ final class Request
         );
     }
 
-    /** Convierte un valor de php.ini como "8M" o "512K" a bytes. 0 significa sin límite. */
+    /**
+     * Convierte un valor de php.ini como "8M" o "512K" a bytes. 0 significa sin límite.
+     *
+     * @deprecated Desde el 26 dic 2026: la cuenta está en Marcalibros\IniSize, que también usa el módulo.
+     */
     public static function iniBytes(string $value): int
     {
-        $value = trim($value);
-        if ($value === '' || preg_match('/^(\d+)\s*([KMG]?)$/i', $value, $m) !== 1) {
-            return 0;
+        return IniSize::toBytes($value);
+    }
+
+    /** El navegador dice que la petición la hizo otro sitio. */
+    public function isCrossSite(): bool
+    {
+        return $this->header('sec-fetch-site') === 'cross-site';
+    }
+
+    /**
+     * La red desde la que llega la petición, para limitar intentos. Con IPv4 es la dirección. Con IPv6 son sus
+     * primeros 64 bits: una sola conexión recibe esa red entera, y contando por dirección bastaría con cambiarla
+     * en cada intento para no llegar nunca al límite.
+     */
+    public function clientNetwork(): string
+    {
+        $bytes = filter_var($this->clientIp, FILTER_VALIDATE_IP) === false ? false : inet_pton($this->clientIp);
+        if ($bytes === false || strlen($bytes) === 4) {
+            return $this->clientIp;
         }
-        $units = ['' => 1, 'K' => 1024, 'M' => 1_048_576, 'G' => 1_073_741_824];
-        return (int) $m[1] * $units[strtoupper($m[2])];
+        if (str_starts_with($bytes, str_repeat("\0", 10) . "\xFF\xFF")) {
+            return (string) inet_ntop(substr($bytes, 12)); // Una IPv4 escrita como IPv6 (::ffff:203.0.113.9).
+        }
+        return inet_ntop(substr($bytes, 0, 8) . str_repeat("\0", 8)) . '/64';
     }
 
     public function header(string $name): ?string

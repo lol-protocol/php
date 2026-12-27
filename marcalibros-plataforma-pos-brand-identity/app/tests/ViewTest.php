@@ -106,4 +106,16 @@ final class ViewTest extends TestCase
             $this->assertSame(0, preg_match('/<script(?![^>]*\ssrc=)/i', $source), basename($template) . ' tiene un script en línea.');
         }
     }
+
+    public function testDateUsesTheServerTimezone(): void
+    {
+        $previous = date_default_timezone_get();
+        date_default_timezone_set('America/Santiago');
+        try {
+            // 02:00 UTC del día 25 todavía es 24 en Santiago.
+            $this->assertSame('24 de diciembre de 2026', $this->view()->date(gmmktime(2, 0, 0, 12, 25, 2026)));
+        } finally {
+            date_default_timezone_set($previous);
+        }
+    }
 }

@@ -88,7 +88,7 @@ final class Application
         ?int $serverUploadLimit = null,
     ): self {
         $limits = new Limits();
-        $bookmarks = $config->storageDirectory . '/marcalibros';
+        $bookmarks = $config->bookmarksDirectory();
         $library = new LandscapeLibrary($config->projectRoot . '/images');
 
         return new self(
@@ -97,7 +97,7 @@ final class Application
             $library,
             new BookmarkMaker($bookmarks, $library, $limits),
             new BookmarkStore($bookmarks),
-            new RateLimiter($config->storageDirectory . '/intentos'),
+            new RateLimiter($config->attemptsDirectory()),
             new View($appDirectory . '/templates', ['retentionDays' => $config->retentionDays, 'publicUrl' => $config->publicUrl]),
             $limits,
             $clock ?? static fn (): int => time(),
@@ -135,9 +135,14 @@ final class Application
         foreach ($this->routes($request) as $pattern => $actions) {
             if (preg_match($pattern, $request->path, $m) === 1) {
                 $action = $actions[$request->method === 'HEAD' ? 'GET' : $request->method] ?? null;
-                return $action === null
-                    ? $this->responder->notAllowed(str_replace('GET', 'GET, HEAD', implode(', ', array_keys($actions))))
-                    : $action($m);
+                if ($action === null) {
+                    return $this->responder->notAllowed(str_replace('GET', 'GET, HEAD', implode(', ', array_keys($actions))));
+                }
+                // Vale para todo lo que cambia algo, también para lo que se agregue después.
+                if ($request->method === 'POST' && $request->isCrossSite()) {
+                    return Response::text('Petición de otro sitio rechazada.', 403);
+                }
+                return $action($m);
             }
         }
         return $this->responder->notFound();
@@ -165,7 +170,7 @@ final class Application
             '#^/marca\.svg\z#' => ['GET' => fn (): Response => $this->files->brand($request)],
             '#^/mio/([^/]+)\z#' => ['GET' => fn (array $m): Response => $this->own->show($m[1])],
             '#^/mio/([^/]+)/(1x|2x)\.jpg\z#' => ['GET' => fn (array $m): Response => $this->own->image($request, $m[1], $m[2])],
-            '#^/mio/([^/]+)/eliminar\z#' => ['POST' => fn (array $m): Response => $this->own->delete($request, $m[1])],
+            '#^/mio/([^/]+)/eliminar\z#' => ['POST' => fn (array $m): Response => $this->own->delete($m[1])],
         ];
     }
 }
