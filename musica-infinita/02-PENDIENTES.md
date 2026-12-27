@@ -11,7 +11,8 @@ Siguen sobre 100 líneas, con las medidas de `master`: `visualizador.js` (297), 
 - 🟢 Los de `generador` (`generador-frases`, `-melodia`, `-arreglo`, `-variacion`) y `visual-*` quedan por la misma razón.
 
 ## 🟡 Despliegue
-- 🟡 `despliegue/desplegar-vps.sh` no se probó contra un VPS real: no sé el servidor ni la ruta. Prueba primero la simulación (sin argumentos) en el servidor.
+- 🟡 `despliegue/desplegar-vps.sh` no se probó contra un VPS real: no sé el servidor ni la ruta. Prueba primero la simulación (sin `--aplicar`) en el servidor.
+- 🟢 El script no tiene pruebas automáticas: se comprobó a mano en Ubuntu 24.04 (no en 26.04).
 - 🟢 Falta decidir si `vps-setup/` debe servir esta carpeta; hoy no la menciona.
 
 ## 🟢 Contraste

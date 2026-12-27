@@ -61,3 +61,13 @@ Solo se agregaron archivos nuevos; no se tocó ningún archivo existente.
 - 🐞 `js/exportar-grabacion.js` · cada grabación dejaba un nodo de audio conectado a la salida, y la URL del código del grabador no se liberaba. Prueba nueva.
 - 🏷️ N · `envolventeMod` nombraba dos funciones distintas (`sf2-regiones.js` las calcula y `sintetizador-sf.js` las programa): ahora `envolventeDeModulacion` y `programarEnvolventeMod`; `lfoMod` → `lfoDeModulacion`; `limpiar` → `purgarVoces` (motor) y `borrarPendiente` (visualizador); `limpiarCascada` → `lienzoDeCascada`; `Al` → `Almacen`.
 - 🧩 D · la tabla de golpes de batería equivalentes estaba dos veces (ahora `golpeEquivalente` en `comun.js`); validar los ajustes propios de la MilkDrop, cuatro (`validarPropios`); los LFO de una voz de SoundFont, cuatro llamadas iguales; los arreglos del espectro, tres (`arregloDe`). Las visualizaciones son una sola tabla (clave, nombre y método) en vez de dos listas y diez `if`.
+
+## Pulido del despliegue y las guías
+
+- ✅ C1 · `despliegue/desplegar-vps.sh` · publicaba lo personal que hubiera en la carpeta (`.kar`, `.rmi`, `.wav`, extensiones en mayúscula, sesiones en JSON). Ahora solo copia `index.html`, `css/*.css` y `js/*.js`.
+- ✅ C2 · `despliegue/desplegar-vps.sh` · rechaza un destino igual al origen o dentro de él (anidaba copias y respaldos).
+- ✅ C3 · `00-LEEME.md` · al repetir `scp -r` se desplegaba la versión anterior; ahora se vacía la carpeta temporal y se copia solo lo necesario.
+- ✅ C4 · `despliegue/desplegar-vps.sh` · los respaldos van a `~/respaldos` (o `RESPALDOS`), con permisos solo para quien despliega, nunca dentro del destino.
+- ✅ C5 · `despliegue/desplegar-vps.sh` · da lectura a lo copiado aunque el origen tenga permisos 600 (antes, error 403).
+- ✅ C6 · `00-LEEME.md` · el comando de ESLint instala antes sus paquetes.
+- ✅ C7 · `00-CONTEXTO_IA.md` · quién fusiona los PR, como dice `CLAUDE.md`.
