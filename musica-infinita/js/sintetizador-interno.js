@@ -11,9 +11,6 @@
   const enNode = typeof module !== 'undefined' && module.exports;
   const { ENVOLVENTES, ENVOLVENTE_POR_OMISION, TIMBRES } = enNode ? require('./sintetizador-timbres.js') : raiz.SintetizadorTimbres;
 
-  // La batería General MIDI repite algunos golpes: se tocan con el muestreo del que se parecen.
-  const GOLPE_EQUIVALENTE = { 35: 36, 44: 42, 40: 38 };
-
   // Cuánto tarda en apagarse (s) cada instrumento percutido al soltar la nota; el resto, 1.2.
   const LIBERACION_PERCUTIDOS = { piano: 0.35, epiano: 0.3, clave: 0.12, guitarra: 0.25, bajo: 0.12, pizzicato: 0.1 };
   const LIBERACION_PERCUTIDOS_POR_OMISION = 1.2;
@@ -122,7 +119,7 @@
 
     tocarBateria: function (ev, t, canal) {
       const ctx = this.ctx;
-      const nota = GOLPE_EQUIVALENTE[ev.nota] || ev.nota;
+      const nota = raiz.Comun.golpeEquivalente(ev.nota);
       const b = this.bufferInterno('bateria', nota);
       const src = ctx.createBufferSource();
       src.buffer = b;

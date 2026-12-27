@@ -6,7 +6,7 @@
 (function (raiz) {
   'use strict';
 
-  const { CANAL_BATERIA, acotar } = raiz.Comun;
+  const { CANAL_BATERIA, acotar, golpeEquivalente } = raiz.Comun;
   const SF = raiz.SoundFont;
   const { receta, PRERENDER } = raiz.Dsp;
 
@@ -15,8 +15,13 @@
     return decaimiento > 0 ? decaimiento / 5 : 0.001;
   }
 
+  /** El nombre con el que se reconocen las voces de una clase exclusiva de la SoundFont. */
+  function claseDeVoz(reg) {
+    return 'sf' + reg.claseExclusiva;
+  }
+
   /** Envolvente de modulación (retardo, ataque, mantenimiento, caída, sostén, liberación) hacia un AudioParam. */
-  function envolventeMod(param, e, cents, t, suelta) {
+  function programarEnvolventeMod(param, e, cents, t, suelta) {
     const t0 = t + e.retardo;
     param.setValueAtTime(0, t);
     param.setValueAtTime(0, t0);
@@ -71,10 +76,12 @@
     const rel = Math.min(4, e.liberacion);
     const t0 = t + e.retardo;
     const suelta = Math.max(fin, t0 + 0.01);
-    let finVoz;
-    if (!src.loop) finVoz = Math.min(suelta + rel, t + b.duration / reg.relacion + 0.01);
-    else finVoz = suelta + rel;
+    // sin bucle, la voz acaba cuando se agota la muestra, aunque la nota pida más
+    const finVoz = src.loop ? suelta + rel : Math.min(suelta + rel, t + b.duration / reg.relacion + 0.01);
     const fuentes = [src];
+    const oscilar = function (def, profundidad, destino) {
+      motor.lfo(def.frecuencia, def.retardo, profundidad, destino, t, finVoz + 0.05, fuentes);
+    };
 
     // filtro (con la velocidad ya aplicada en sf2.js); se crea también si algo lo modula
     let nodo = src;
@@ -93,7 +100,7 @@
       const tg = ctx.createGain();
       tg.gain.value = 1;
       const prof = (reg.lfoMod.cbVolumen < 0 ? -1 : 1) * Math.min(0.95, 1 - Math.pow(10, -Math.abs(reg.lfoMod.cbVolumen) / 200));
-      motor.lfo(reg.lfoMod.frecuencia, reg.lfoMod.retardo, prof, tg.gain, t, finVoz + 0.05, fuentes);
+      oscilar(reg.lfoMod, prof, tg.gain);
       nodo.connect(tg);
       nodo = tg;
     }
@@ -105,16 +112,16 @@
     pan.connect(canal.entrada);
 
     // vibrato y LFO de modulación a la afinación; LFO y envolvente de modulación al filtro
-    if (reg.vibrato) motor.lfo(reg.vibrato.frecuencia, reg.vibrato.retardo, reg.vibrato.cents, src.detune, t, finVoz + 0.05, fuentes);
-    if (reg.lfoMod && reg.lfoMod.centsPitch) motor.lfo(reg.lfoMod.frecuencia, reg.lfoMod.retardo, reg.lfoMod.centsPitch, src.detune, t, finVoz + 0.05, fuentes);
-    if (filtro && reg.lfoMod && reg.lfoMod.centsFiltro) motor.lfo(reg.lfoMod.frecuencia, reg.lfoMod.retardo, reg.lfoMod.centsFiltro, filtro.detune, t, finVoz + 0.05, fuentes);
-    if (reg.envMod && reg.envMod.centsPitch) envolventeMod(src.detune, reg.envMod, reg.envMod.centsPitch, t, suelta);
-    if (filtro && reg.envMod && reg.envMod.centsFiltro) envolventeMod(filtro.detune, reg.envMod, reg.envMod.centsFiltro, t, suelta);
+    if (reg.vibrato) oscilar(reg.vibrato, reg.vibrato.cents, src.detune);
+    if (reg.lfoMod && reg.lfoMod.centsPitch) oscilar(reg.lfoMod, reg.lfoMod.centsPitch, src.detune);
+    if (filtro && reg.lfoMod && reg.lfoMod.centsFiltro) oscilar(reg.lfoMod, reg.lfoMod.centsFiltro, filtro.detune);
+    if (reg.envMod && reg.envMod.centsPitch) programarEnvolventeMod(src.detune, reg.envMod, reg.envMod.centsPitch, t, suelta);
+    if (filtro && reg.envMod && reg.envMod.centsFiltro) programarEnvolventeMod(filtro.detune, reg.envMod, reg.envMod.centsFiltro, t, suelta);
 
     envolventeVolumen(g, reg, t, t0, suelta, rel);
     src.start(t);
     src.stop(finVoz + 0.05);
-    motor.registrar({ fuentes: fuentes, gain: g, inicio: t, fin: finVoz, canal: ev.canal, clase: reg.claseExclusiva ? 'sf' + reg.claseExclusiva : null });
+    motor.registrar({ fuentes: fuentes, gain: g, inicio: t, fin: finVoz, canal: ev.canal, clase: reg.claseExclusiva ? claseDeVoz(reg) : null });
   }
 
   const metodos = {
@@ -188,7 +195,7 @@
         }
         if (reg.claseExclusiva) {
           for (const v of this.voces) {
-            if (v.clase === 'sf' + reg.claseExclusiva && v.canal === ev.canal && v.fin > t) this.apagar(v, t, 0.01);
+            if (v.clase === claseDeVoz(reg) && v.canal === ev.canal && v.fin > t) this.apagar(v, t, 0.01);
           }
         }
         tocadas++;
@@ -203,7 +210,7 @@
       if (this.sf) return this.precargarSf(eventos);
       for (const ev of eventos) {
         if (ev.tipo === 'info') continue;
-        if (ev.canal === CANAL_BATERIA) this.bufferInterno('bateria', { 35: 36, 44: 42, 40: 38 }[ev.nota] || ev.nota);
+        if (ev.canal === CANAL_BATERIA) this.bufferInterno('bateria', golpeEquivalente(ev.nota));
         else {
           const tipo = receta(ev.programa);
           if (PRERENDER.has(tipo)) this.bufferInterno(tipo, ev.nota);

@@ -18,7 +18,7 @@
       const ancho = Math.max(8, Math.round(W / 64));
       const n = Math.floor(W / ancho);
       if (!this.barras || this.barras.n !== n) this.barras = VP.crearBarras(n);
-      const valores = VP.barrasEspectro(this.frec, this.motor.ctx.sampleRate, this.analizador.fftSize, n, 30, 18000, this.valoresBarras && this.valoresBarras.length === n ? this.valoresBarras : (this.valoresBarras = new Float32Array(n)));
+      const valores = VP.barrasEspectro(this.frec, this.motor.ctx.sampleRate, this.analizador.fftSize, n, 30, 18000, this.arregloDe('valoresBarras', n));
       VP.actualizarBarras(this.barras, valores, H);
       const grad = c.createLinearGradient(0, H, 0, 0);
       grad.addColorStop(0, '#0f9b3a');
@@ -103,11 +103,11 @@
       const { c, W, H } = this.lienzo();
       const dt = this.pasoDeTiempo();
       const calma = this.movimientoReducido ? 0.5 : 1;
-      if (this.limpiarCascada !== this.canvas) {
+      if (this.lienzoDeCascada !== this.canvas) {
         c.globalCompositeOperation = 'source-over';
         c.fillStyle = '#04060b';
         c.fillRect(0, 0, W, H);
-        this.limpiarCascada = this.canvas;
+        this.lienzoDeCascada = this.canvas;
       }
       // el tiempo avanza hacia la izquierda: unos 16 s de ancho de pantalla
       this.restoCascada += (W / 16) * dt * calma;
@@ -116,7 +116,7 @@
       this.restoCascada -= paso;
       c.drawImage(this.canvas, -paso, 0);
       const filas = acotar(Math.floor(H / 4), 32, 160);
-      const v = VP.barrasEspectro(this.frec, this.motor.ctx.sampleRate, this.analizador.fftSize, filas, 30, 16000, this.filasCascada && this.filasCascada.length === filas ? this.filasCascada : (this.filasCascada = new Float32Array(filas)));
+      const v = VP.barrasEspectro(this.frec, this.motor.ctx.sampleRate, this.analizador.fftSize, filas, 30, 16000, this.arregloDe('filasCascada', filas));
       const alto = H / filas;
       for (let i = 0; i < filas; i++) {
         const col = VP.colorCascada(v[i], this.matiz);

@@ -1,0 +1,2 @@
+# Con saltos de Windows (CRLF) bash no puede correr el script.
+*.sh text eol=lf
