@@ -309,3 +309,9 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 - ⏭️ D3 · `despliegue/desplegar-vps.sh` · sin cambios: ya cumple.
 - ✅ D4 · `02-PENDIENTES.md` · preguntas por capítulo y sobre el propio chat.
 
+## Guía de Windows y del modo con IA
+- ✅ C1 · `00-LEEME.md` · en Windows, `zip` sirve para EPUB y Word.
+- ✅ C2 · `00-LEEME.md` · pasos del modo con IA en PowerShell.
+- ✅ C3 · `00-LEEME.md` · en el VPS el SDK se instala una sola vez.
+- ✅ D1 · `00-LEEME.md` · actualizado con C1, C2 y C3.
+
