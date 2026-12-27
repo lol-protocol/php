@@ -78,10 +78,15 @@ final class Diagnostico
 
     /**
      * Letras por «x» y dígitos por «9»; todo lo demás, igual. Las marcas combinables (las vocales y el virama del hindi,
-     * las vocales y tildes del tailandés, los acentos sueltos) cuentan como letras: dejarlas filtraría media palabra.
+     * las vocales y tildes del tailandés, los acentos sueltos) cuentan como letras: dejarlas filtraría media palabra. Con `intl` el texto
+     * se pasa antes a NFC, para que un acento suelto y uno precompuesto den la misma forma.
      */
     public static function enmascarar(string $texto): string
     {
+        // Con `intl`, «é» suelta (e + U+0301) y «é» precompuesta dan la misma forma; sin ella cada una cuenta distinto.
+        if (class_exists(\Normalizer::class)) {
+            $texto = \Normalizer::normalize($texto, \Normalizer::FORM_C) ?: $texto;
+        }
         return (string) preg_replace(['/[\p{L}\p{M}]/u', '/\p{N}/u'], ['x', '9'], $texto);
     }
 

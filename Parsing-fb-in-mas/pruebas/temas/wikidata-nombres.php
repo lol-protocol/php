@@ -54,6 +54,18 @@ return [
         [$codigo, $salida, $errores] = correr('wikidata-nombres', [$volcadoNombres, "$tmp/wd-mixto.jsonl"]);
         igual('wikidata-nombres.php: las líneas ilegibles salen tal cual y se avisa', [0, '[1,2]', 'no es json', true],
             [$codigo, $salida[1] ?? null, $salida[2] ?? null, str_contains($errores[0] ?? '', '2 líneas que no son un objeto JSON')]);
+        // Un volcado cortado (sin su «]» final) que no trae todo lo pedido no se da por bueno
+        $lineasDelVolcado = (array) file($volcadoNombres, FILE_IGNORE_NEW_LINES);
+        igual('nombres: la muestra termina en «]»', ']', end($lineasDelVolcado));
+        file_put_contents("$tmp/cortado.json", implode("\n", array_map('strval', array_slice($lineasDelVolcado, 0, 1))) . "\n");
+        [$codigo, , $errores] = correr('wikidata-nombres', ["$tmp/cortado.json", "$tmp/wd.jsonl"]);
+        igual('wikidata-nombres.php: un volcado cortado sale con 1 y lo dice', [1, true], [$codigo, str_contains(implode(' ', $errores), 'termina sin su «]» final')]);
+        $quiero = ['Q999999' => true];
+        $completo = true;
+        Wikidata::leerNombres($volcadoNombres, $quiero, $completo);
+        igual('nombres: completo si llegó al «]» aunque no halló el nombre', true, $completo);
+        Wikidata::leerNombres("$tmp/cortado.json", $quiero, $completo);
+        igual('nombres: incompleto si faltan nombres y no hay «]»', false, $completo);
         [$codigo] = correr('wikidata-nombres', ['https://dumps.wikimedia.org/x.json', "$tmp/wd.jsonl"]);
         igual('wikidata-nombres.php: rechaza una URL', 2, $codigo);
     },
