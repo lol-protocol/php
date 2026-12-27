@@ -1,9 +1,10 @@
 """Validación de datos/signos.json."""
 import re
+import string
 import zodiaco
 from generar_constantes import ELEMENTOS_CHINOS, ELEMENTOS_OCCIDENTALES, ESTADOS_DE_REVISION, IDIOMAS, MODALIDADES, POLARIDADES, TERMINOS_DE_INTERFAZ
 from generar_exportar import publicos
-from generar_validar_base import _errores_de_campos, _errores_de_cobertura, _fecha_iso_valida, _fecha_valida, _revisar
+from generar_validar_base import _errores_de_campos, _errores_de_cobertura, _errores_de_orden, _fecha_iso_valida, _fecha_valida, _revisar
 from generar_validar_figuras import _errores_de_figura
 from generar_validar_textos import _errores_de_idiomas, _errores_de_terminos, _errores_de_traducciones
 
@@ -44,8 +45,11 @@ def _errores_del_ciclo(datos):
         plantilla = regla.get("plantilla", "")
         if "{elemento}" not in plantilla or not ("{animal}" in plantilla or "{animal_minusculas}" in plantilla):
             errores.append(f"nombres_del_ciclo/{codigo}: la plantilla necesita {{elemento}} y {{animal}}")
-        if not isinstance(regla.get("idiomatica"), bool):
-            errores.append(f"nombres_del_ciclo/{codigo}: idiomatica tiene que ser true o false")
+        desconocidos = {campo for _, campo, _, _ in string.Formatter().parse(plantilla)} - {None, "elemento", "animal", "animal_minusculas"}
+        if desconocidos:
+            errores.append(f"nombres_del_ciclo/{codigo}: la plantilla usa campos que no existen: {sorted(desconocidos)}")
+        if not isinstance(regla.get("idiomatica"), bool) or not isinstance(regla.get("elision", False), bool):
+            errores.append(f"nombres_del_ciclo/{codigo}: idiomatica y elision tienen que ser true o false")
         elementos = regla.get("elementos", {})
         if not set(elementos) <= ELEMENTOS_CHINOS or not all(isinstance(t, str) and t.strip() for t in elementos.values()):
             errores.append(f"nombres_del_ciclo/{codigo}: elementos solo puede cambiar elementos chinos, por un texto no vacío")
@@ -136,7 +140,7 @@ def _errores_del_conjunto(signos):
             errores.append(f"signos: tienen que ser 12 de tipo {tipo}, no {cuantos}")
     for sistema in zodiaco.SISTEMAS:
         rangos = [(s[sistema]["desde"], s[sistema]["hasta"]) for s in signos if s["tipo"] == "occidental"]
-        errores += _errores_de_cobertura(f"signos/{sistema}", rangos, "signos")
+        errores += _errores_de_cobertura(f"signos/{sistema}", rangos, "signos") or _errores_de_orden(f"signos/{sistema}", rangos)
     return errores
 
 

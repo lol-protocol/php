@@ -56,7 +56,7 @@ No necesita Composer ni base de datos. El estado se guarda en `var/estado.json`,
   - `Programados.php`: cambios a una hora dada (`ProgramadosArchivo`, `ProgramadosEjecucion`, `AccionProgramada`).
   - `RegistroJsonl.php` y `LectorJsonl.php`: los registros de cambios y de accesos (una línea JSON por evento; se apartan al pasar de 5 MB) y su lectura desde el final.
   - `Ip.php`: enmascara la IP antes de guardarla.
-  - `Archivos.php`: lo que comparten los archivos de `var/`: dónde está (`carpetaVar()`), crear la carpeta, escribir de forma atómica, leer el JSON, limpiar los textos del registro y trabajar con el archivo bloqueado. `ConReloj` es la hora que las pruebas pueden fijar.
+  - `Archivos.php`: lo que comparten los archivos de `var/`: dónde está (`carpetaVar()`), crear la carpeta, escribir de forma atómica, limpiar los textos del registro y trabajar con el archivo bloqueado. Leer y escribir JSON está en su trait `ArchivosJson.php`. `ConReloj` es la hora que las pruebas pueden fijar.
   - `GeneradorFunciones.php` y `TablasMarkdown.php`: lo que escribe `FUNCIONES.md`.
   - `Tiempo.php`: las horas en UTC (`iso()` y `corto()`).
   - `Consola.php`: el aviso de uso y el error con su código de salida, para los scripts de `bin/`.

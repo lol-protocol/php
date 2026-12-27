@@ -47,3 +47,17 @@ Solo se agregaron archivos nuevos; no se tocó ningún archivo existente.
 - 🧩 D · `js/app-biblioteca.js` · `pintarLista` (76 líneas) en `casillaDeUso`, `datosDeCancion`, `selectorDePista`, `botonDeQuitar` y `filaDeCancion`, con una prueba nueva y el hash de su registro (#1759).
 - 🧩 D · `js/visual-notas.js` y `js/visual-milkdrop-gl.js` · `dibujarParticulas` (68 líneas) y `dibujarGl` (65) en piezas con nombre, con pruebas nuevas (lienzo y WebGL falsos que anotan cada llamada) y el mismo hash antes y después (#1878).
 
+## Segunda auditoría
+
+- 🐞 B · `js/exportar-grabacion.js` · pulsar «Grabar» dos veces seguidas, mientras el primer clic cargaba el audio o el worklet, arrancaba dos grabaciones: la primera quedaba sin dueño, con su nodo conectado y su codificador sin terminar. Ahora una segunda pulsación durante el arranque no hace nada. Prueba nueva en `pruebas/exportar-grabacion.test.js`.
+- 🐞 B · `js/app-sonido.js` · dos pulsaciones a la vez de reproducir/pausar (el botón, o la barra espaciadora que se repite) veían el mismo estado y hacían lo mismo: la música quedaba al revés de lo pedido. Ahora se atienden de una en una. Pruebas nuevas en `pruebas/app-sonido-alternar.test.js`.
+- 🐞 B · `js/almacen-bd.js` · si IndexedDB fallaba al abrir una vez, el fallo quedaba guardado y todas las llamadas siguientes fallaban hasta recargar; ahora se vuelve a intentar. Prueba nueva en `pruebas/modulos-almacen.test.js`.
+- 🐞 B · `js/generador.js` · un estilo desconocido (`estilo: 'x'`, o un nombre como `toString`) rompía la generación con «Cannot read properties of undefined»; ahora se trata como «auto». Un `inicio` que no es número da 0 en vez de eventos con NaN. Pruebas nuevas en `pruebas/generador.test.js`; la música de las semillas conocidas no cambia (huella idéntica sobre 390 generaciones).
+- 🗃️ Sin tocar · `Planificador.tramos(Infinity)` agota la memoria, pero la exportación limita los minutos a 1–120: no se alcanza desde la app.
+
+
+## Limpieza: fugas al grabar, nombres y repeticiones
+
+- 🐞 `js/exportar-grabacion.js` · cada grabación dejaba un nodo de audio conectado a la salida, y la URL del código del grabador no se liberaba. Prueba nueva.
+- 🏷️ N · `envolventeMod` nombraba dos funciones distintas (`sf2-regiones.js` las calcula y `sintetizador-sf.js` las programa): ahora `envolventeDeModulacion` y `programarEnvolventeMod`; `lfoMod` → `lfoDeModulacion`; `limpiar` → `purgarVoces` (motor) y `borrarPendiente` (visualizador); `limpiarCascada` → `lienzoDeCascada`; `Al` → `Almacen`.
+- 🧩 D · la tabla de golpes de batería equivalentes estaba dos veces (ahora `golpeEquivalente` en `comun.js`); validar los ajustes propios de la MilkDrop, cuatro (`validarPropios`); los LFO de una voz de SoundFont, cuatro llamadas iguales; los arreglos del espectro, tres (`arregloDe`). Las visualizaciones son una sola tabla (clave, nombre y método) en vez de dos listas y diez `if`.

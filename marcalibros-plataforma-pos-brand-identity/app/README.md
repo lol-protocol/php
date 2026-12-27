@@ -52,11 +52,11 @@ No hay sesión ni cookies, así que no hay nada que un tercero pueda hacer "en n
 
 - **El enlace es la llave.** Cada marcalibro propio tiene un identificador de 64 bits aleatorios (`mp-` y 16 caracteres hexadecimales); no hay listados ni búsqueda. Quien tiene el enlace puede verlo, descargarlo y borrarlo. Las páginas llevan `noindex`.
 - **No caducan** por defecto (`MARCALIBROS_RETENTION_DAYS=0`): solo se borran si quien tiene el enlace los borra. Con un número de días, se borran solos pasado ese plazo (`bin/limpiar.php`, ver más abajo).
-- **Límite de intentos** por IP. La IP no se guarda: se usa un HMAC con una clave propia del servidor (`storage/intentos/.clave`, permisos 600).
+- **Límite de intentos** por IP; con IPv6, por red (los primeros 64 bits), porque una sola conexión dispone de toda esa red. La IP no se guarda: se usa un HMAC con una clave propia del servidor (`storage/intentos/.clave`, permisos 600).
 - **Tope de almacenamiento**, para que nadie llene el disco.
 - **Archivos fuera de `public/`.** Las imágenes se sirven con PHP, con `X-Content-Type-Options: nosniff` y `X-Robots-Tag`. Los SVG del catálogo llevan una CSP con `sandbox`.
 - **Solo se procesa lo que PHP recibió como subida** (`is_uploaded_file`). El módulo `php/` valida el contenido real de la imagen (no su extensión), la vuelve a codificar —así desaparecen EXIF y cualquier dato añadido al final del archivo— y limita bytes, píxeles y memoria.
-- **Se rechazan las peticiones `POST` de otros sitios** (`Sec-Fetch-Site: cross-site`). No hay token CSRF porque no hay sesión que proteger: lo peor que haría una página ajena es crear un marcalibro que nadie verá y gastar intentos del límite de esa persona. Los navegadores actuales ya lo impiden con esa cabecera.
+- **Se rechazan las peticiones `POST` de otros sitios** (`Sec-Fetch-Site: cross-site`), todas en `Application::route()`. No hay token CSRF porque no hay sesión que proteger: lo peor que haría una página ajena es crear un marcalibro que nadie verá y gastar intentos del límite de esa persona. Los navegadores actuales ya lo impiden con esa cabecera.
 - **CSP estricta**: `default-src 'none'`, solo scripts y estilos de este mismo sitio, sin código ni estilos en línea (una prueba lo vigila), sin `connect-src`, sin marcos.
 - Los identificadores y nombres de archivo que llegan en la dirección se comprueban contra el manifiesto o contra el formato exacto antes de tocar el disco.
 - **El texto del marcalibro pasa por `defamatory-content-review`** (`src/LabelPolicy.php`), en español e inglés. El marcalibro se comparte por enlace desde nuestro dominio: un «Fulano es un estafador» sería una difamación publicada por la plataforma (ver `PRIVACIDAD-Y-HONRA.md` en la raíz del repositorio). Como aquí nadie revisa a mano, no se aceptan insultos, acusaciones, datos sensibles ni datos personales (RUT, teléfono, correo, dirección): la persona ve un aviso y puede escribir otro texto.
@@ -109,6 +109,10 @@ cd /srv/marcalibros && python3 generator/exportar_png.py --faltantes
 
 Sin ellos la aplicación funciona igual: solo no ofrece la descarga en PNG.
 
+### Si responde «No disponible por ahora.»
+
+Es un 503: la aplicación no se pudo armar (una variable de entorno inválida, falta `catalog/manifest.json` o no se pueden leer los interruptores). El motivo está en el registro de errores de PHP, en la línea `marcalibros: no se pudo iniciar`.
+
 ### Limpieza diaria
 
 ```cron
@@ -132,7 +136,7 @@ Las pruebas armen la aplicación con el catálogo real y una carpeta temporal; n
 ```
 app/
 ├── public/          index.php y assets/ (app.css, crear.js, catalogo.js, mio.js)
-├── src/             Application, Request, Response, View, Config, BookmarkStore, RateLimiter
+├── src/             Application, Request, Response, View, Config, Palette, BookmarkStore, RateLimiter
 │   └── Pages/       lo que atiende cada dirección: catálogo, detalle, archivos, crear y el marcalibro propio
 ├── templates/       layout, catalogo, detalle, crear, mio, error y _celda (el parcial de una celda de la rejilla)
 ├── bin/limpiar.php  borra lo vencido

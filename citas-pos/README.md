@@ -44,7 +44,7 @@ Las carpetas separan por tipo de contenido: `datos/estaticos/` (lo que se escrib
 | [`generado/piezas/`](generado/piezas/) | Las piezas de cita coloreada: `citas-pos.css` (la hoja del sitio) y, por cada frase, un fragmento para el **correo** (`*.correo.html`, estilos en línea, fondo propio, sin imágenes), otro para el **sitio** (`*.sitio.html`, con las clases de la hoja) y otro del juego **«Adivina la categoría»** (`*.juego.html`, que además necesita `citas-pos-juego.css` y `citas-pos-juego.js`). `demo-juego.html` es una página autónoma para probar el juego. Hoy solo hay las de `ejemplos/`, que son frases de prueba y **no son citas**; las de `citas/` aparecerán cuando una cita esté verificada y revisada. Generado: no se edita a mano. |
 | [`web/`](web/) | `juego.css` y `juego.js`: las fuentes, escritas a mano, de «Adivina la categoría». `render.php` las copia a `generado/piezas/` (CSS sin dependencias, JavaScript sin dependencias). |
 | [`bin/`](bin/) | Los scripts, delgados: `comprobar-paleta.php`, `prototipo.php`, `render.php`, `comprobar-citas.php`, `comprobar-revisiones.php`, `revisar-auto.php` (el [revisor automático](docs/REVISIONES.md)), `segundo-etiquetador.php` (genera el [segundo etiquetador](docs/REVISIONES.md#segundo-etiquetador) del revisor automático con [`etiquetador-pos/`](../etiquetador-pos/), en Python) y `bajar-fuente.php` (baja el texto de una fuente con reintentos y deja su SHA-256). PHP sin dependencias; `segundo-etiquetador.php` además corre Python 3.10 o más. |
-| [`src/`](src/) | La lógica, en módulos chicos por tema: `base/` (JSON, texto, fechas, idiomas y la línea de comandos), `citas/`, `revisiones/` (registro, validación, revisor automático y segundo etiquetador), `fuentes/` (descarga y dominios), `paleta/` (categorías, CSS, colorimetría y su validación), `frases/`, `render/` (piezas, juego, canales) y `prototipo/`. `rutas.php` guarda las carpetas; `cargar.php` los carga en orden. |
+| [`src/`](src/) | La lógica, en módulos chicos por tema: `base/` (JSON, texto, fechas, idiomas, la línea de comandos y correr un proceso con tiempo máximo), `citas/`, `revisiones/` (registro y sus filas, validación, revisor automático y segundo etiquetador), `fuentes/` (descarga, urls y dominios), `paleta/` (categorías, CSS, colorimetría, su comparación y su validación), `frases/` (palabras y ejemplos), `render/` (piezas, juego, canales) y `prototipo/`. `rutas.php` guarda las carpetas; `cargar.php` los carga en orden. |
 
 ## Idea central
 
@@ -98,7 +98,7 @@ No depende de ningún proyecto en tiempo de ejecución: `render.php` y `revisar-
 
 ## Cómo probar esta carpeta
 
-Desde la raíz del repositorio, con PHP 8.3 y sin instalar nada:
+Desde la raíz del repositorio, con PHP 8.3 (la CI también prueba 8.4) y sin instalar nada:
 
 ```bash
 php citas-pos/pruebas/ejecutar.php            # las pruebas: lo que cada comprobador debe aceptar y, sobre todo, rechazar (unos 3 s; fijan «hoy» con `CITAS_POS_HOY=AAAA-MM-DD`, que también sirve para probar a mano las fechas y el año de corte de los derechos)

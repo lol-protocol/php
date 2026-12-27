@@ -286,22 +286,22 @@ Fra Shem ha-Mephorash, ”navnet på 72 bogstaver”, som kabbalaen udleder af 2
 | 30 | Omael | Herredømmer | 18/08 – 22/08 | Frugtbarhed, tålmodighed, overflod |
 | 31 | Lecabel | Herredømmer | 23/08 – 28/08 | Talent, landbrug, intelligens |
 | 32 | Vasariah | Herredømmer | 29/08 – 02/09 | Mildhed, retfærdighed, hukommelse |
-| 33 | Yehuiah | Kræfter | 03/09 – 07/09 | Trofasthed, loyalitet, dømmekraft |
-| 34 | Lehahiah | Kræfter | 08/09 – 12/09 | Lydighed, held, fred |
-| 35 | Chavakiah | Kræfter | 13/09 – 17/09 | Forsoning, arv, harmoni |
-| 36 | Menadel | Kræfter | 18/09 – 22/09 | Arbejde, trofasthed, befrielse |
-| 37 | Aniel | Kræfter | 23/09 – 27/09 | Videnskab, sejr, visdom |
-| 38 | Haamiah | Kræfter | 28/09 – 02/10 | Sandhed, beskyttelse, tro |
-| 39 | Rehael | Kræfter | 03/10 – 07/10 | Sundhed, et langt liv, lydighed |
-| 40 | Ieiazel | Kræfter | 08/10 – 12/10 | Trøst, befrielse, kunst |
-| 41 | Hahahel | Magter | 13/10 – 17/10 | Tro, kald, beskyttelse |
-| 42 | Mikael | Magter | 18/10 – 22/10 | Orden, rejser, beskyttelse |
-| 43 | Veuliah | Magter | 23/10 – 27/10 | Velstand, fred, overflod |
-| 44 | Yelahiah | Magter | 28/10 – 01/11 | Retfærdighed, mod, beskyttelse |
-| 45 | Sealiah | Magter | 02/11 – 06/11 | Gåpåmod, energi, vilje |
-| 46 | Ariel | Magter | 07/11 – 11/11 | Opfattelse, åbenbaring, intuition |
-| 47 | Asaliah | Magter | 12/11 – 16/11 | Kontemplation, sandhed, retfærdighed |
-| 48 | Mihael | Magter | 17/11 – 21/11 | Frugtbarhed, kærlighed, harmoni |
+| 33 | Yehuiah | Magter | 03/09 – 07/09 | Trofasthed, loyalitet, dømmekraft |
+| 34 | Lehahiah | Magter | 08/09 – 12/09 | Lydighed, held, fred |
+| 35 | Chavakiah | Magter | 13/09 – 17/09 | Forsoning, arv, harmoni |
+| 36 | Menadel | Magter | 18/09 – 22/09 | Arbejde, trofasthed, befrielse |
+| 37 | Aniel | Magter | 23/09 – 27/09 | Videnskab, sejr, visdom |
+| 38 | Haamiah | Magter | 28/09 – 02/10 | Sandhed, beskyttelse, tro |
+| 39 | Rehael | Magter | 03/10 – 07/10 | Sundhed, et langt liv, lydighed |
+| 40 | Ieiazel | Magter | 08/10 – 12/10 | Trøst, befrielse, kunst |
+| 41 | Hahahel | Kræfter | 13/10 – 17/10 | Tro, kald, beskyttelse |
+| 42 | Mikael | Kræfter | 18/10 – 22/10 | Orden, rejser, beskyttelse |
+| 43 | Veuliah | Kræfter | 23/10 – 27/10 | Velstand, fred, overflod |
+| 44 | Yelahiah | Kræfter | 28/10 – 01/11 | Retfærdighed, mod, beskyttelse |
+| 45 | Sealiah | Kræfter | 02/11 – 06/11 | Gåpåmod, energi, vilje |
+| 46 | Ariel | Kræfter | 07/11 – 11/11 | Opfattelse, åbenbaring, intuition |
+| 47 | Asaliah | Kræfter | 12/11 – 16/11 | Kontemplation, sandhed, retfærdighed |
+| 48 | Mihael | Kræfter | 17/11 – 21/11 | Frugtbarhed, kærlighed, harmoni |
 | 49 | Vehuel | Fyrstendømmer | 22/11 – 26/11 | Storhed, beundring, ophøjelse |
 | 50 | Daniel | Fyrstendømmer | 27/11 – 01/12 | Veltalenhed, retfærdighed, råd |
 | 51 | Hahasiah | Fyrstendømmer | 02/12 – 06/12 | Visdom, helbredelse, hemmeligheder |
@@ -334,7 +334,7 @@ Fra Goetia (1600-tallet), en trolddomsbog, der ikke er en del af Bibelen. Hver �
 | # | Navn | Rang | Legioner | Datoer | Egenskaber |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Bael | Konge | 66 | 21/03 – 25/03 | Usynlighed, visdom |
-| 2 | Agares | Hertug | 31 | 26/03 – 30/03 | Sprog, flygtninge, jordskælv |
+| 2 | Agares | Hertug | 31 | 26/03 – 30/03 | Sprog, rømlinge, jordskælv |
 | 3 | Vassago | Prins | 26 | 31/03 – 04/04 | Fortid og fremtid, mistede ting |
 | 4 | Samigina | Markis | 30 | 05/04 – 09/04 | De frie kunster, de dødes sjæle |
 | 5 | Marbas | President | 36 | 10/04 – 14/04 | Hemmeligheder, sygdomme, helbredelse, mekaniske kunster |
@@ -396,7 +396,7 @@ Fra Goetia (1600-tallet), en trolddomsbog, der ikke er en del af Bibelen. Hver �
 | 61 | Zagan | Konge / President | 33 | 20/01 – 24/01 | Forvandling, vid |
 | 62 | Valac | President | 30 | 25/01 – 29/01 | Skatte, slanger |
 | 63 | Andras | Markis | 30 | 30/01 – 03/02 | Splid, vold |
-| 64 | Flauros | Hertug | 20 | 04/02 – 08/02 | Fortid og fremtid, ild |
+| 64 | Flauros | Hertug | 36 | 04/02 – 08/02 | Fortid og fremtid, ild |
 | 65 | Andrealphus | Markis | 30 | 09/02 – 13/02 | Matematik, astronomi, forvandling |
 | 66 | Kimaris | Markis | 20 | 14/02 – 18/02 | Retorik, logik, mistede ting |
 | 67 | Amdusias | Hertug | 29 | 19/02 – 23/02 | Musik, træer |

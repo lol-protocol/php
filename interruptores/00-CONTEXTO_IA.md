@@ -15,7 +15,7 @@ Interruptores de función (feature flags) con opciones y dependencias, para dos 
 - `src/Programados.php`: cambios a una hora (UTC); los ejecuta `bin/programados.php ejecutar`, desde un cron.
 - `src/Usuarios.php`: usuarios del panel (`password_hash`, roles lector y editor, bloqueo tras 5 fallos en 15 minutos).
 - `src/RegistroJsonl.php` y `src/Ip.php`: registros de cambios y de accesos (rotan a los 5 MB) y enmascarado de la IP.
-- `src/Archivos.php`: carpeta, escritura atómica y bloqueo de los archivos de `var/`; las demás clases lo usan en vez de repetirlo.
+- `src/Archivos.php` (y `src/ArchivosJson.php`, su trait con leer y escribir JSON): carpeta, escritura atómica y bloqueo de los archivos de `var/`; las demás clases lo usan en vez de repetirlo.
 - `src/` es plano y cada archivo ronda las 100 líneas: las clases grandes se reparten en traits y clases chicas por tema (`Interruptores*`, `Usuarios*`, `Programados*`, `Escenas*`). `Interruptores.php` los carga; los consumidores solo cargan ese archivo y sus pruebas copian `src/*.php`. `src/cargar-todo.php` carga todo; el panel vive en `src/panel/`.
 - Las pruebas se reparten por tema en `pruebas/casos/` y `pruebas/panel/`.
 - `panel/index.php` (solo arranca `src/panel/`): el panel (CSP sin scripts, CSRF, sesión que caduca).

@@ -189,6 +189,11 @@ class PruebasDeValidacionDeArboles(PruebasDeUnValidador):
     def validar(self):
         return generar.validar_arboles(self.arb, self.esp)
 
+    def test_detecta_meses_celtas_en_otro_orden(self):
+        meses = self.arb["calendario_celta"]["meses"]
+        meses[0], meses[1] = meses[1], meses[0]
+        self.assertDetecta("arboles/calendario_celta: el que empieza el 24/12 no sigue al anterior")
+
     def test_detecta_dos_rasgos_de_una_ficha_que_se_dicen_igual(self):
         # El pino lleva «disciplina» (glosario de árboles) y «orden» (glosario de espíritus).
         self.arb["rasgos"]["disciplina"]["ur"] = self.esp["cualidades"]["orden"]["ur"]

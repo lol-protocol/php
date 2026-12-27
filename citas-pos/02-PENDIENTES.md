@@ -5,11 +5,10 @@
 - **Firma de una persona.** Ninguna cita se publica hasta que alguien firme `datos/dinamicos/revisiones.csv`. Hoy las cinco filas de alcance `cita` están en `dudoso`: falta el extracto de la segunda fuente.
 
 ## 🟠 Media
-- **Código candidato a prescindible** (nada se borró; se marcaría `@deprecated` si se decide): el subsistema del prototipo (~570 líneas), el segundo etiquetador (~480), `docs/IDEAS.md` (~59) y la clave `"version": 1` de `paleta.json` (1 línea, nunca se lee). Decide qué se queda.
-- **Módulos por leer en busca de fallos:** `src/render/canales.php`, `src/paleta/colorimetria.php`, `src/revisiones/validacion.php` y `web/juego.js`. El método que más encontró: cambiar campo por campo valores de otro tipo y ver qué se rompe.
+- **Código marcado `@deprecated` (desde 2026-12-26, decisión tuya):** el subsistema del prototipo (~570 líneas), el segundo etiquetador (~480) y `docs/IDEAS.md` (~59). No se borró nada y la CI lo sigue comprobando; si algún día se retira, hay que quitar también sus pasos del workflow y sus pruebas, y el revisor automático dejaría de medir el acuerdo entre etiquetadores. La clave `"version": 1` de `paleta.json` y las claves de metadatos `etiquetado`/`notas`/`descripcion` siguen como candidatas sin marcar.
+- **Módulos leídos en busca de fallos:** todos los de `src/` y `bin/`, y `web/juego.js`. Cada archivo de datos que leen los scripts (`citas.json`, `ejemplos.json`, `idiomas.json`, `paleta.json`, `segundo-etiquetador.json`, `revisiones.csv`) tiene un lector que comprueba su forma y se probó con un fuzz campo a campo. El método sigue sirviendo para lo que se añada: cambiar campo por campo valores de otro tipo (`null`, `0`, `""`, `[]`, un objeto) y buscar avisos de PHP, trazas o un código de salida mayor que 2.
 
 ## 🟡 Baja
-- **PHP 8.4 en la CI.** `pruebas-citas-pos.yml` solo prueba 8.3, que es lo que fija CLAUDE.md. Añadirlo es una decisión tuya.
 - **Medición (clics y aperturas).** Pospuesta: aún no hay audiencia ni herramienta de correo. Sin ella no se sabe si la cita coloreada sirve.
 - **Más idiomas.** Los otros 29 quedan como borrador interno hasta que haya revisores que hablen cada idioma.
 

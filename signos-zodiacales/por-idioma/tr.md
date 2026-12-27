@@ -286,22 +286,22 @@ Kabala'nın Çıkış 14:19-21'den çıkardığı “72 harfli isim” olan Şem
 | 30 | Omael | Hakimiyetler | 18/08 – 22/08 | Bereket, sabır, bolluk |
 | 31 | Lecabel | Hakimiyetler | 23/08 – 28/08 | Yetenek, tarım, zekâ |
 | 32 | Vasariah | Hakimiyetler | 29/08 – 02/09 | Merhamet, adalet, hafıza |
-| 33 | Yehuiah | Erdemler | 03/09 – 07/09 | Sadakat, bağlılık, ferasat |
-| 34 | Lehahiah | Erdemler | 08/09 – 12/09 | İtaat, talih, barış |
-| 35 | Chavakiah | Erdemler | 13/09 – 17/09 | Barışma, miras, uyum |
-| 36 | Menadel | Erdemler | 18/09 – 22/09 | Çalışma hayatı, sadakat, kurtuluş |
-| 37 | Aniel | Erdemler | 23/09 – 27/09 | Bilim, zafer, bilgelik |
-| 38 | Haamiah | Erdemler | 28/09 – 02/10 | Hakikat, koruma, inanç |
-| 39 | Rehael | Erdemler | 03/10 – 07/10 | Sağlık, uzun ömür, itaat |
-| 40 | Ieiazel | Erdemler | 08/10 – 12/10 | Teselli, kurtuluş, sanatlar |
-| 41 | Hahahel | Güçler | 13/10 – 17/10 | İnanç, çağrı, koruma |
-| 42 | Mikael | Güçler | 18/10 – 22/10 | Düzen, seyahatler, koruma |
-| 43 | Veuliah | Güçler | 23/10 – 27/10 | Refah, barış, bolluk |
-| 44 | Yelahiah | Güçler | 28/10 – 01/11 | Adalet, cesaret, koruma |
-| 45 | Sealiah | Güçler | 02/11 – 06/11 | Şevk, enerji, irade |
-| 46 | Ariel | Güçler | 07/11 – 11/11 | Algı, vahiy, sezgi |
-| 47 | Asaliah | Güçler | 12/11 – 16/11 | Tefekkür, hakikat, adalet |
-| 48 | Mihael | Güçler | 17/11 – 21/11 | Bereket, aşk, uyum |
+| 33 | Yehuiah | Güçler | 03/09 – 07/09 | Sadakat, bağlılık, ferasat |
+| 34 | Lehahiah | Güçler | 08/09 – 12/09 | İtaat, talih, barış |
+| 35 | Chavakiah | Güçler | 13/09 – 17/09 | Barışma, miras, uyum |
+| 36 | Menadel | Güçler | 18/09 – 22/09 | Çalışma hayatı, sadakat, kurtuluş |
+| 37 | Aniel | Güçler | 23/09 – 27/09 | Bilim, zafer, bilgelik |
+| 38 | Haamiah | Güçler | 28/09 – 02/10 | Hakikat, koruma, inanç |
+| 39 | Rehael | Güçler | 03/10 – 07/10 | Sağlık, uzun ömür, itaat |
+| 40 | Ieiazel | Güçler | 08/10 – 12/10 | Teselli, kurtuluş, sanatlar |
+| 41 | Hahahel | Erdemler | 13/10 – 17/10 | İnanç, çağrı, koruma |
+| 42 | Mikael | Erdemler | 18/10 – 22/10 | Düzen, seyahatler, koruma |
+| 43 | Veuliah | Erdemler | 23/10 – 27/10 | Refah, barış, bolluk |
+| 44 | Yelahiah | Erdemler | 28/10 – 01/11 | Adalet, cesaret, koruma |
+| 45 | Sealiah | Erdemler | 02/11 – 06/11 | Şevk, enerji, irade |
+| 46 | Ariel | Erdemler | 07/11 – 11/11 | Algı, vahiy, sezgi |
+| 47 | Asaliah | Erdemler | 12/11 – 16/11 | Tefekkür, hakikat, adalet |
+| 48 | Mihael | Erdemler | 17/11 – 21/11 | Bereket, aşk, uyum |
 | 49 | Vehuel | Prensliker | 22/11 – 26/11 | Ululuk, hayranlık, yücelme |
 | 50 | Daniel | Prensliker | 27/11 – 01/12 | Belagat, adalet, öğüt |
 | 51 | Hahasiah | Prensliker | 02/12 – 06/12 | Bilgelik, şifa, sırlar |
@@ -396,7 +396,7 @@ Kutsal Kitap'ın parçası olmayan bir büyü kitabı olan Goetia'dan (17. yüzy
 | 61 | Zagan | Kral / Başkan | 33 | 20/01 – 24/01 | Dönüşüm, zekâ |
 | 62 | Valac | Başkan | 30 | 25/01 – 29/01 | Hazineler, yılanlar |
 | 63 | Andras | Marki | 30 | 30/01 – 03/02 | Nifak, şiddet |
-| 64 | Flauros | Dük | 20 | 04/02 – 08/02 | Geçmiş ve gelecek, ateş |
+| 64 | Flauros | Dük | 36 | 04/02 – 08/02 | Geçmiş ve gelecek, ateş |
 | 65 | Andrealphus | Marki | 30 | 09/02 – 13/02 | Matematik, astronomi, dönüşüm |
 | 66 | Kimaris | Marki | 20 | 14/02 – 18/02 | Retorik, mantık, kayıp eşyalar |
 | 67 | Amdusias | Dük | 29 | 19/02 – 23/02 | Müzik, ağaçlar |

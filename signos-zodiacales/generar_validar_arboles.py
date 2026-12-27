@@ -4,8 +4,8 @@ import zodiaco
 from generar_constantes import TERMINOS_DE_ARBOLES
 from generar_exportar import publicos
 from generar_validar_base import (
-    _errores_de_campos, _errores_de_cobertura, _errores_de_estructura, _errores_de_ids, _errores_de_numeracion, _fecha_valida,
-    _revisar, _revisar_en,
+    _errores_de_campos, _errores_de_cobertura, _errores_de_estructura, _errores_de_ids, _errores_de_numeracion,
+    _errores_de_orden, _fecha_valida, _revisar, _revisar_en,
 )
 from generar_validar_textos import (
     _errores_de_ficha, _errores_de_glosario, _errores_de_sobrantes, _errores_de_terminos, _errores_de_traducciones,
@@ -63,7 +63,8 @@ def _errores_del_calendario_celta(arb, errores_de_entrada):
         rangos.append((desde, hasta))
         if (zodiaco._dia_del_anio(hasta) - zodiaco._dia_del_anio(desde)) % 365 + 1 != 28:
             errores.append(f"{donde}: cada mes dura 28 días en un año que no es bisiesto")
-    return errores + _errores_de_cobertura("arboles/calendario_celta", rangos, "meses", sin_cubrir=(_DIA_SIN_ARBOL,))
+    donde = "arboles/calendario_celta"
+    return errores + (_errores_de_cobertura(donde, rangos, "meses", sin_cubrir=(_DIA_SIN_ARBOL,)) or _errores_de_orden(donde, rangos))
 
 
 def _errores_del_horoscopo(arb, errores_de_entrada):

@@ -360,3 +360,23 @@ test('guarda de la versión: la música de una semilla fija no cambia sin subir 
   const hash = require('node:crypto').createHash('sha256').update(resumen).digest('hex').slice(0, 16);
   assert.equal(hash, 'd3cf9f70a5f16a25', 'hash actual: ' + hash + ' (versión ' + G.VERSION + ')');
 });
+
+test('un estilo desconocido no rompe al generador: se elige solo, como con «auto»', function () {
+  for (const estilo of ['no-existe', 'toString', 'constructor', '__proto__', -1, {}, 7]) {
+    const g = new G.Generador({ canciones: CANCIONES, semilla: 5, estilo: estilo });
+    assert.doesNotThrow(function () { g.eventosHasta(60); }, String(estilo));
+    g.configurar({ estilo: estilo });
+    assert.doesNotThrow(function () { g.eventosHasta(120); }, 'configurar ' + String(estilo));
+  }
+  // y uno que sí existe sigue fijándose
+  const g = new G.Generador({ canciones: CANCIONES, semilla: 5, estilo: 'chip' });
+  g.eventosHasta(60);
+  assert.equal(g.seccion.estilo, 'chip');
+});
+
+test('un inicio que no es un número se toma como 0', function () {
+  for (const inicio of ['', [], {}, NaN, 'x', null, undefined]) {
+    const evs = new G.Generador({ canciones: CANCIONES, semilla: 5, inicio: inicio }).eventosHasta(30);
+    assert.ok(evs.every(function (e) { return Number.isFinite(e.t); }), String(inicio));
+  }
+});

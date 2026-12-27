@@ -8,9 +8,14 @@ declare(strict_types=1);
  * tiempo máximo, en base/proceso.php.
  */
 
+/** @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía. */
 const CARPETA_ETIQUETADOR_POR_DEFECTO = RAIZ_PROYECTO . '/../etiquetador-pos';
 
-/** Cuánto se espera al etiquetador por cada frase antes de pararlo (--segundos= en bin/segundo-etiquetador.php). */
+/**
+ * Cuánto se espera al etiquetador por cada frase antes de pararlo (--segundos= en bin/segundo-etiquetador.php).
+ *
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
+ */
 const SEGUNDOS_MAXIMOS_DEL_ETIQUETADOR = 120;
 
 /**
@@ -18,6 +23,7 @@ const SEGUNDOS_MAXIMOS_DEL_ETIQUETADOR = 120;
  * devuelve lo que escribió en la salida estándar (el tiempo máximo y los errores, en salidaDeProceso()).
  *
  * @throws RuntimeException si no se puede correr, sale con un código distinto de 0 o tarda demasiado
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function salidaDelEtiquetador(string $python, string $carpeta, string $texto, int $segundosMaximos = SEGUNDOS_MAXIMOS_DEL_ETIQUETADOR): string
 {
@@ -32,6 +38,7 @@ function salidaDelEtiquetador(string $python, string $carpeta, string $texto, in
  * Las oraciones que devuelve el etiquetador para un texto.
  *
  * @return list<list<array<string, mixed>>>
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function correrEtiquetador(string $python, string $carpeta, string $texto, int $segundosMaximos = SEGUNDOS_MAXIMOS_DEL_ETIQUETADOR): array
 {
@@ -46,7 +53,11 @@ function correrEtiquetador(string $python, string $carpeta, string $texto, int $
     return $oraciones;
 }
 
-/** Nombre del etiquetador con la huella de su modelo, para que la nota del revisor diga con qué versión comparó. */
+/**
+ * Nombre del etiquetador con la huella de su modelo, para que la nota del revisor diga con qué versión comparó.
+ *
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
+ */
 function herramientaDelEtiquetador(string $carpeta): string
 {
     $modelo = $carpeta . '/modelo/spa.json.gz';

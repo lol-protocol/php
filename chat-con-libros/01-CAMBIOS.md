@@ -282,3 +282,30 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 - 🧩 `PedidoDePregunta` y `PedidoRechazado` (fuera de `Api`), `src/Consola/ArgumentosDeChat.php` (fuera de `bin/chat.php`), y en piezas con nombre `ParrafosDePdf::armar` y `AnalizadorDeArchivo::analiza`.
 - 🧩 `Intenciones::esCorta` y `esPregunta`, `Lineas::sinPausaFinal` y `tieneTema` (PHP y Java) · reglas que estaban escritas dos o tres veces. `Intenciones::coincide` pierde un parámetro que siempre valía `false` y se llama `contiene`.
 - ✅ `pruebas/secciones/32-comillas-de-cierre-y-turnos.php`, `PruebasTerminal.java`, `PruebasIdiomas.java` y cinco textos más en `frases-oraciones.txt`.
+
+## Signos invisibles y títulos de Word
+- 🐞 `src/Texto/Lineas.php`, `src/Libros/TextoPlano.php`, `src/Libros/TextoDeXhtml.php` (y Java) · un guion opcional o un espacio de ancho cero dentro de una palabra la partían («ca-mi-no»), y no se encontraba; una marca de inicio en medio de un archivo escondía el capítulo que la seguía.
+- 🐞 `src/Libros/DocumentoATexto.php` · en un Word cuyo título era «Capítulo 1: …» (Word propone la primera línea) se perdía ese capítulo; «Capítulo 2» con el estilo del título se tomaba por título; y un capítulo entero con estilo de encabezado quedaba como título.
+- 🐞 `src/Estilo/RayasDeDialogo.php` · «Es un «no»» perdía la última comilla, y «—dijo Ana. —Y tú» dejaba una raya suelta.
+- 🐞 `despliegue/desplegar-vps.sh` · con dos barras al final de `VPS_RUTA`, el respaldo caía dentro de la propia carpeta.
+- ✅ `datos/estaticos/plegado.tsv` · letras unidas («ﬁn» → «fin») y de ancho completo («ＡＢ１» → «ab1»).
+- ✅ `Sinonimos` y `Cjk` (PHP y Java) · los grupos se separan también con «，» y «、»; los ideogramas de las extensiones G en adelante cuentan como chinos.
+
+## Respuestas de cortesía
+- ✅ `src/Texto/Intenciones.php`, `src/Chat/RespuestasDeReglas.php` (y Java) · «gracias» y «adiós» tienen su respuesta en los 9 idiomas; antes, «No encuentro eso». «Gracias, ¿quién es Ana?» responde la pregunta, y «adiós a las armas» se busca en el libro.
+- ✅ `datos/estaticos/idiomas/*.tsv` · `intencion.gracias.inicio`, `intencion.despedida.inicio`, `intencion.cortesia.inicio` (lo que puede acompañarlas: «por todo», «ok»), `mensaje.gracias` y `mensaje.despedida`.
+- ✅ `pruebas/datos/intenciones.tsv` · los mensajes que comprueban PHP y Java.
+
+## Preguntas por el libro y por lo que pasa en él
+- 🐞 `src/Texto/Intenciones.php` (y Java) · «¿Cómo se llama el relojero?» contestaba el título del libro, «¿Quién escribió la carta?», su autor, y «¿Quién ayuda a Tomás?», la ayuda, en los 9 idiomas. Ahora se buscan: tras la frase solo puede hablarse del libro entero.
+- ✅ `datos/estaticos/idiomas/*.tsv` · `intencion.ayuda.sola`, `intencion.autor.sola` e `intencion.titulo.sola` («autor», «título»: antes no se entendían), más formas de preguntarlo («¿cómo se titula?») y «no, gracias».
+- ✅ `pruebas/datos/intenciones.tsv` · reemplaza a `cortesia.tsv`: también los casos de autor, título y ayuda.
+
+## Guía del VPS y dependencias
+- ✅ C1 · `00-LEEME.md` · pasos para activar el modo con IA en el VPS (el despliegue no copia `vendor/`); Word, junto a EPUB, entre lo que necesita `zip` y `xml`.
+- ✅ C2 · `composer.json` y `README.md` · nombran Word y PDF (`pdftotext`).
+- ✅ D1 · `00-LEEME.md` · actualizado con C1.
+- ✅ D2 · `00-CONTEXTO_IA.md` · dependencias opcionales y qué se contesta con reglas.
+- ⏭️ D3 · `despliegue/desplegar-vps.sh` · sin cambios: ya cumple.
+- ✅ D4 · `02-PENDIENTES.md` · preguntas por capítulo y sobre el propio chat.
+

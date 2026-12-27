@@ -286,30 +286,30 @@ Z Szem ha-Mephorasz, „72-literowego imienia”, które kabała wyprowadza z Ks
 | 30 | Omael | Panowania | 18/08 – 22/08 | Płodność, cierpliwość, obfitość |
 | 31 | Lecabel | Panowania | 23/08 – 28/08 | Talent, rolnictwo, inteligencja |
 | 32 | Vasariah | Panowania | 29/08 – 02/09 | Łaskawość, sprawiedliwość, pamięć |
-| 33 | Yehuiah | Moce | 03/09 – 07/09 | Wierność, lojalność, rozeznanie |
-| 34 | Lehahiah | Moce | 08/09 – 12/09 | Posłuszeństwo, fortuna, pokój |
-| 35 | Chavakiah | Moce | 13/09 – 17/09 | Pojednanie, spadki, harmonia |
-| 36 | Menadel | Moce | 18/09 – 22/09 | Praca, wierność, wyzwolenie |
-| 37 | Aniel | Moce | 23/09 – 27/09 | Nauka, zwycięstwo, mądrość |
-| 38 | Haamiah | Moce | 28/09 – 02/10 | Prawda, ochrona, wiara |
-| 39 | Rehael | Moce | 03/10 – 07/10 | Zdrowie, długie życie, posłuszeństwo |
-| 40 | Ieiazel | Moce | 08/10 – 12/10 | Pocieszenie, wyzwolenie, sztuki |
-| 41 | Hahahel | Władze | 13/10 – 17/10 | Wiara, powołanie, ochrona |
-| 42 | Mikael | Władze | 18/10 – 22/10 | Porządek, podróże, ochrona |
-| 43 | Veuliah | Władze | 23/10 – 27/10 | Pomyślność, pokój, obfitość |
-| 44 | Yelahiah | Władze | 28/10 – 01/11 | Sprawiedliwość, odwaga, ochrona |
-| 45 | Sealiah | Władze | 02/11 – 06/11 | Otucha, energia, wola |
-| 46 | Ariel | Władze | 07/11 – 11/11 | Percepcja, objawienie, intuicja |
-| 47 | Asaliah | Władze | 12/11 – 16/11 | Kontemplacja, prawda, sprawiedliwość |
-| 48 | Mihael | Władze | 17/11 – 21/11 | Płodność, miłość, harmonia |
-| 49 | Vehuel | Księstwa | 22/11 – 26/11 | Wielkość, podziw, wyniesienie |
-| 50 | Daniel | Księstwa | 27/11 – 01/12 | Elokwencja, sprawiedliwość, rada |
-| 51 | Hahasiah | Księstwa | 02/12 – 06/12 | Mądrość, uzdrawianie, tajemnice |
-| 52 | Imamiah | Księstwa | 07/12 – 11/12 | Wyzwolenie, podróże, ochrona |
-| 53 | Nanael | Księstwa | 12/12 – 16/12 | Studia, dyplomacja, komunikacja |
-| 54 | Nithael | Księstwa | 17/12 – 21/12 | Długie życie, stabilność, łaska |
-| 55 | Mebahiah | Księstwa | 22/12 – 26/12 | Pocieszenie, jasność umysłu, cnota |
-| 56 | Poyel | Księstwa | 27/12 – 31/12 | Fortuna, wsparcie, sukces |
+| 33 | Yehuiah | Władze | 03/09 – 07/09 | Wierność, lojalność, rozeznanie |
+| 34 | Lehahiah | Władze | 08/09 – 12/09 | Posłuszeństwo, fortuna, pokój |
+| 35 | Chavakiah | Władze | 13/09 – 17/09 | Pojednanie, spadki, harmonia |
+| 36 | Menadel | Władze | 18/09 – 22/09 | Praca, wierność, wyzwolenie |
+| 37 | Aniel | Władze | 23/09 – 27/09 | Nauka, zwycięstwo, mądrość |
+| 38 | Haamiah | Władze | 28/09 – 02/10 | Prawda, ochrona, wiara |
+| 39 | Rehael | Władze | 03/10 – 07/10 | Zdrowie, długie życie, posłuszeństwo |
+| 40 | Ieiazel | Władze | 08/10 – 12/10 | Pocieszenie, wyzwolenie, sztuki |
+| 41 | Hahahel | Moce | 13/10 – 17/10 | Wiara, powołanie, ochrona |
+| 42 | Mikael | Moce | 18/10 – 22/10 | Porządek, podróże, ochrona |
+| 43 | Veuliah | Moce | 23/10 – 27/10 | Pomyślność, pokój, obfitość |
+| 44 | Yelahiah | Moce | 28/10 – 01/11 | Sprawiedliwość, odwaga, ochrona |
+| 45 | Sealiah | Moce | 02/11 – 06/11 | Otucha, energia, wola |
+| 46 | Ariel | Moce | 07/11 – 11/11 | Percepcja, objawienie, intuicja |
+| 47 | Asaliah | Moce | 12/11 – 16/11 | Kontemplacja, prawda, sprawiedliwość |
+| 48 | Mihael | Moce | 17/11 – 21/11 | Płodność, miłość, harmonia |
+| 49 | Vehuel | Zwierzchności | 22/11 – 26/11 | Wielkość, podziw, wyniesienie |
+| 50 | Daniel | Zwierzchności | 27/11 – 01/12 | Elokwencja, sprawiedliwość, rada |
+| 51 | Hahasiah | Zwierzchności | 02/12 – 06/12 | Mądrość, uzdrawianie, tajemnice |
+| 52 | Imamiah | Zwierzchności | 07/12 – 11/12 | Wyzwolenie, podróże, ochrona |
+| 53 | Nanael | Zwierzchności | 12/12 – 16/12 | Studia, dyplomacja, komunikacja |
+| 54 | Nithael | Zwierzchności | 17/12 – 21/12 | Długie życie, stabilność, łaska |
+| 55 | Mebahiah | Zwierzchności | 22/12 – 26/12 | Pocieszenie, jasność umysłu, cnota |
+| 56 | Poyel | Zwierzchności | 27/12 – 31/12 | Fortuna, wsparcie, sukces |
 | 57 | Nemamiah | Archaniołowie | 01/01 – 05/01 | Pomyślność, sukces, wyzwolenie |
 | 58 | Yeialel | Archaniołowie | 06/01 – 10/01 | Odwaga, uzdrawianie, spokój ducha |
 | 59 | Harahel | Archaniołowie | 11/01 – 15/01 | Bogactwo, literatura, studia |
@@ -396,7 +396,7 @@ Z Goecji (XVII w.), grimuaru, który nie należy do Biblii. Każdy duch dzieli o
 | 61 | Zagan | Król / Prezydent | 33 | 20/01 – 24/01 | Przemiana, bystrość |
 | 62 | Valac | Prezydent | 30 | 25/01 – 29/01 | Skarby, węże |
 | 63 | Andras | Markiz | 30 | 30/01 – 03/02 | Niezgoda, przemoc |
-| 64 | Flauros | Diuk | 20 | 04/02 – 08/02 | Przeszłość i przyszłość, ogień |
+| 64 | Flauros | Diuk | 36 | 04/02 – 08/02 | Przeszłość i przyszłość, ogień |
 | 65 | Andrealphus | Markiz | 30 | 09/02 – 13/02 | Matematyka, astronomia, przemiana |
 | 66 | Kimaris | Markiz | 20 | 14/02 – 18/02 | Retoryka, logika, zagubione przedmioty |
 | 67 | Amdusias | Diuk | 29 | 19/02 – 23/02 | Muzyka, drzewa |

@@ -7,7 +7,7 @@ use ChatLibros\Libros\Libro;
 use ChatLibros\Texto\Idioma;
 
 /**
- * Las respuestas que no buscan en el texto del libro: saludo, ayuda, autor, título y resumen (con los temas
+ * Las respuestas que no buscan en el texto del libro: saludo, gracias, despedida, ayuda, autor, título y resumen (con los temas
  * más repetidos). Aquí se decide si una pregunta es de esas y lo que se dice, en el idioma en que se entendió.
  */
 final class RespuestasDeReglas
@@ -60,9 +60,7 @@ final class RespuestasDeReglas
     {
         $datos = $this->datosDelLibro();
         return match ($clave) {
-            'saludo' => $idioma->mensaje('saludo', $datos),
-            'ayuda' => $idioma->mensaje('ayuda', $datos),
-            'autor' => $idioma->mensaje('autor', $datos),
+            'saludo', 'gracias', 'despedida', 'ayuda', 'autor' => $idioma->mensaje($clave, $datos),
             'titulo' => $this->libro->obras === []
                 ? $idioma->mensaje('titulo', $datos)
                 : $idioma->mensaje('coleccion.titulo', ['titulo' => $datos['titulo'], 'obras' => $this->lista($this->libro->obras, $idioma)]),

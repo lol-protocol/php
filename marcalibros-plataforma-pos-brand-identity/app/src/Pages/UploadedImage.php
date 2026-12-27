@@ -3,6 +3,7 @@
 namespace MarcalibrosApp\Pages;
 
 use Marcalibros\BookmarkRejectedException;
+use Marcalibros\IniSize;
 use Marcalibros\Limits;
 use Marcalibros\RejectionReason;
 use MarcalibrosApp\Request;
@@ -25,8 +26,8 @@ final class UploadedImage
     public static function serverLimitFromIni(): int
     {
         $limits = array_filter([
-            Request::iniBytes((string) ini_get('upload_max_filesize')),
-            Request::iniBytes((string) ini_get('post_max_size')),
+            IniSize::read('upload_max_filesize'),
+            IniSize::read('post_max_size'),
         ], static fn (int $bytes): bool => $bytes > 0);
         return $limits === [] ? PHP_INT_MAX : min($limits);
     }

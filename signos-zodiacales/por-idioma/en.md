@@ -286,22 +286,22 @@ From the Shem ha-Mephorash, the “72-letter name” that Kabbalah derives from 
 | 30 | Omael | Dominions | 18/08 – 22/08 | Fertility, patience, abundance |
 | 31 | Lecabel | Dominions | 23/08 – 28/08 | Talent, agriculture, intelligence |
 | 32 | Vasariah | Dominions | 29/08 – 02/09 | Clemency, justice, memory |
-| 33 | Yehuiah | Virtues | 03/09 – 07/09 | Fidelity, loyalty, discernment |
-| 34 | Lehahiah | Virtues | 08/09 – 12/09 | Obedience, fortune, peace |
-| 35 | Chavakiah | Virtues | 13/09 – 17/09 | Reconciliation, inheritances, harmony |
-| 36 | Menadel | Virtues | 18/09 – 22/09 | Work, fidelity, liberation |
-| 37 | Aniel | Virtues | 23/09 – 27/09 | Science, victory, wisdom |
-| 38 | Haamiah | Virtues | 28/09 – 02/10 | Truth, protection, faith |
-| 39 | Rehael | Virtues | 03/10 – 07/10 | Health, long life, obedience |
-| 40 | Ieiazel | Virtues | 08/10 – 12/10 | Comfort, liberation, arts |
-| 41 | Hahahel | Powers | 13/10 – 17/10 | Faith, vocation, protection |
-| 42 | Mikael | Powers | 18/10 – 22/10 | Order, travel, protection |
-| 43 | Veuliah | Powers | 23/10 – 27/10 | Prosperity, peace, abundance |
-| 44 | Yelahiah | Powers | 28/10 – 01/11 | Justice, courage, protection |
-| 45 | Sealiah | Powers | 02/11 – 06/11 | Encouragement, energy, will |
-| 46 | Ariel | Powers | 07/11 – 11/11 | Perception, revelation, intuition |
-| 47 | Asaliah | Powers | 12/11 – 16/11 | Contemplation, truth, justice |
-| 48 | Mihael | Powers | 17/11 – 21/11 | Fertility, love, harmony |
+| 33 | Yehuiah | Powers | 03/09 – 07/09 | Fidelity, loyalty, discernment |
+| 34 | Lehahiah | Powers | 08/09 – 12/09 | Obedience, fortune, peace |
+| 35 | Chavakiah | Powers | 13/09 – 17/09 | Reconciliation, inheritances, harmony |
+| 36 | Menadel | Powers | 18/09 – 22/09 | Work, fidelity, liberation |
+| 37 | Aniel | Powers | 23/09 – 27/09 | Science, victory, wisdom |
+| 38 | Haamiah | Powers | 28/09 – 02/10 | Truth, protection, faith |
+| 39 | Rehael | Powers | 03/10 – 07/10 | Health, long life, obedience |
+| 40 | Ieiazel | Powers | 08/10 – 12/10 | Comfort, liberation, arts |
+| 41 | Hahahel | Virtues | 13/10 – 17/10 | Faith, vocation, protection |
+| 42 | Mikael | Virtues | 18/10 – 22/10 | Order, travel, protection |
+| 43 | Veuliah | Virtues | 23/10 – 27/10 | Prosperity, peace, abundance |
+| 44 | Yelahiah | Virtues | 28/10 – 01/11 | Justice, courage, protection |
+| 45 | Sealiah | Virtues | 02/11 – 06/11 | Encouragement, energy, will |
+| 46 | Ariel | Virtues | 07/11 – 11/11 | Perception, revelation, intuition |
+| 47 | Asaliah | Virtues | 12/11 – 16/11 | Contemplation, truth, justice |
+| 48 | Mihael | Virtues | 17/11 – 21/11 | Fertility, love, harmony |
 | 49 | Vehuel | Principalities | 22/11 – 26/11 | Greatness, admiration, elevation |
 | 50 | Daniel | Principalities | 27/11 – 01/12 | Eloquence, justice, counsel |
 | 51 | Hahasiah | Principalities | 02/12 – 06/12 | Wisdom, healing, secrets |
@@ -396,7 +396,7 @@ From the Goetia (17th century), a grimoire that is not part of the Bible. Each s
 | 61 | Zagan | King / President | 33 | 20/01 – 24/01 | Transformation, wit |
 | 62 | Valac | President | 30 | 25/01 – 29/01 | Treasures, snakes |
 | 63 | Andras | Marquis | 30 | 30/01 – 03/02 | Discord, violence |
-| 64 | Flauros | Duke | 20 | 04/02 – 08/02 | Past and future, fire |
+| 64 | Flauros | Duke | 36 | 04/02 – 08/02 | Past and future, fire |
 | 65 | Andrealphus | Marquis | 30 | 09/02 – 13/02 | Mathematics, astronomy, transformation |
 | 66 | Kimaris | Marquis | 20 | 14/02 – 18/02 | Rhetoric, logic, lost objects |
 | 67 | Amdusias | Duke | 29 | 19/02 – 23/02 | Music, trees |

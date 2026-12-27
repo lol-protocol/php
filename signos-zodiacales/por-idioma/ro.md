@@ -286,22 +286,22 @@ Din Shem ha-Mephorash, „numele de 72 de litere” pe care Cabala îl deduce di
 | 30 | Omael | Dominații | 18/08 – 22/08 | Fertilitate, răbdare, abundență |
 | 31 | Lecabel | Dominații | 23/08 – 28/08 | Talent, agricultură, inteligență |
 | 32 | Vasariah | Dominații | 29/08 – 02/09 | Clemență, dreptate, memorie |
-| 33 | Yehuiah | Virtuți | 03/09 – 07/09 | Fidelitate, loialitate, discernământ |
-| 34 | Lehahiah | Virtuți | 08/09 – 12/09 | Ascultare, noroc, pace |
-| 35 | Chavakiah | Virtuți | 13/09 – 17/09 | Împăcare, moșteniri, armonie |
-| 36 | Menadel | Virtuți | 18/09 – 22/09 | Muncă, fidelitate, eliberare |
-| 37 | Aniel | Virtuți | 23/09 – 27/09 | Știință, victorie, înțelepciune |
-| 38 | Haamiah | Virtuți | 28/09 – 02/10 | Adevăr, protecție, credință |
-| 39 | Rehael | Virtuți | 03/10 – 07/10 | Sănătate, viață lungă, ascultare |
-| 40 | Ieiazel | Virtuți | 08/10 – 12/10 | Consolare, eliberare, arte |
-| 41 | Hahahel | Puteri | 13/10 – 17/10 | Credință, vocație, protecție |
-| 42 | Mikael | Puteri | 18/10 – 22/10 | Ordine, călătorii, protecție |
-| 43 | Veuliah | Puteri | 23/10 – 27/10 | Prosperitate, pace, abundență |
-| 44 | Yelahiah | Puteri | 28/10 – 01/11 | Dreptate, curaj, protecție |
-| 45 | Sealiah | Puteri | 02/11 – 06/11 | Avânt, energie, voință |
-| 46 | Ariel | Puteri | 07/11 – 11/11 | Percepție, revelație, intuiție |
-| 47 | Asaliah | Puteri | 12/11 – 16/11 | Contemplare, adevăr, dreptate |
-| 48 | Mihael | Puteri | 17/11 – 21/11 | Fertilitate, dragoste, armonie |
+| 33 | Yehuiah | Puteri | 03/09 – 07/09 | Fidelitate, loialitate, discernământ |
+| 34 | Lehahiah | Puteri | 08/09 – 12/09 | Ascultare, noroc, pace |
+| 35 | Chavakiah | Puteri | 13/09 – 17/09 | Împăcare, moșteniri, armonie |
+| 36 | Menadel | Puteri | 18/09 – 22/09 | Muncă, fidelitate, eliberare |
+| 37 | Aniel | Puteri | 23/09 – 27/09 | Știință, victorie, înțelepciune |
+| 38 | Haamiah | Puteri | 28/09 – 02/10 | Adevăr, protecție, credință |
+| 39 | Rehael | Puteri | 03/10 – 07/10 | Sănătate, viață lungă, ascultare |
+| 40 | Ieiazel | Puteri | 08/10 – 12/10 | Consolare, eliberare, arte |
+| 41 | Hahahel | Virtuți | 13/10 – 17/10 | Credință, vocație, protecție |
+| 42 | Mikael | Virtuți | 18/10 – 22/10 | Ordine, călătorii, protecție |
+| 43 | Veuliah | Virtuți | 23/10 – 27/10 | Prosperitate, pace, abundență |
+| 44 | Yelahiah | Virtuți | 28/10 – 01/11 | Dreptate, curaj, protecție |
+| 45 | Sealiah | Virtuți | 02/11 – 06/11 | Avânt, energie, voință |
+| 46 | Ariel | Virtuți | 07/11 – 11/11 | Percepție, revelație, intuiție |
+| 47 | Asaliah | Virtuți | 12/11 – 16/11 | Contemplare, adevăr, dreptate |
+| 48 | Mihael | Virtuți | 17/11 – 21/11 | Fertilitate, dragoste, armonie |
 | 49 | Vehuel | Principate | 22/11 – 26/11 | Măreție, admirație, înălțare |
 | 50 | Daniel | Principate | 27/11 – 01/12 | Elocvență, dreptate, sfat |
 | 51 | Hahasiah | Principate | 02/12 – 06/12 | Înțelepciune, vindecare, secrete |
@@ -396,7 +396,7 @@ Din Goetia (secolul al XVII-lea), un grimoriu care nu face parte din Biblie. Fie
 | 61 | Zagan | Rege / Președinte | 33 | 20/01 – 24/01 | Transformare, spirit |
 | 62 | Valac | Președinte | 30 | 25/01 – 29/01 | Comori, șerpi |
 | 63 | Andras | Marchiz | 30 | 30/01 – 03/02 | Discordie, violență |
-| 64 | Flauros | Duce | 20 | 04/02 – 08/02 | Trecut și viitor, foc |
+| 64 | Flauros | Duce | 36 | 04/02 – 08/02 | Trecut și viitor, foc |
 | 65 | Andrealphus | Marchiz | 30 | 09/02 – 13/02 | Matematică, astronomie, transformare |
 | 66 | Kimaris | Marchiz | 20 | 14/02 – 18/02 | Retorică, logică, obiecte pierdute |
 | 67 | Amdusias | Duce | 29 | 19/02 – 23/02 | Muzică, copaci |

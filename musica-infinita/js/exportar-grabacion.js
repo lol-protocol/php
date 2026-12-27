@@ -37,8 +37,12 @@
     /** Carga el código del grabador en el AudioWorklet (una vez por contexto de audio). */
     async function cargarWorklet(ctx) {
       const url = URL.createObjectURL(new Blob([CODIGO_GRABADOR], { type: 'application/javascript' }));
-      await ctx.audioWorklet.addModule(url);
-      estado.workletListo = true;
+      try {
+        await ctx.audioWorklet.addModule(url);
+        estado.workletListo = true;
+      } finally {
+        URL.revokeObjectURL(url);
+      }
     }
 
     /** Conecta lo que suena a un AudioWorklet que se lo pasa al codificador; devuelve el nodo. */
@@ -76,8 +80,27 @@
       }, 500);
     }
 
+    /** El botón de grabar, según haya una grabación en marcha o no. */
+    function pintarBoton(grabando) {
+      $('grabar').classList.toggle('grabando', grabando);
+      $('grabar').textContent = grabando ? '■ Detener' : '● Grabar';
+    }
+
     async function alternarGrabacion() {
       if (estado.grabacion) return terminarGrabacion();
+      // otra pulsación mientras esta arranca (el audio y el worklet se cargan con await): no se empieza una segunda
+      // grabación que dejaría la primera sin dueño, con su nodo conectado para siempre
+      if (estado.iniciandoGrabacion) return undefined;
+      estado.iniciandoGrabacion = true;
+      try {
+        await iniciarGrabacion();
+      } finally {
+        estado.iniciandoGrabacion = false;
+      }
+      return undefined;
+    }
+
+    async function iniciarGrabacion() {
       await iniciarAudio();
       if (!estado.tocando) await alternar();
       const ctx = estado.ctx;
@@ -97,8 +120,7 @@
       }
       g.silencio = silencio;
       estado.grabacion = g;
-      $('grabar').classList.add('grabando');
-      $('grabar').textContent = '■ Detener';
+      pintarBoton(true);
       g.timer = iniciarReloj(g);
     }
 
@@ -106,8 +128,7 @@
       const g = estado.grabacion;
       estado.grabacion = null;
       clearInterval(g.timer);
-      $('grabar').classList.remove('grabando');
-      $('grabar').textContent = '● Grabar';
+      pintarBoton(false);
       $('tiempo-grabacion').textContent = '';
       if (g.nodo.port) {
         await new Promise(function (ok) {
@@ -118,6 +139,8 @@
       }
       try { estado.motor.salida.disconnect(g.nodo); } catch (e) { /* ya estaba */ }
       g.nodo.disconnect();
+      g.nodo.onaudioprocess = null;
+      g.silencio.disconnect(); // si no, cada toma deja un nodo conectado a la salida
       const partes = g.enc.terminar();
       descargar(new Blob(partes, { type: 'audio/flac' }), P.nombreArchivo('flac'));
       avisar('Grabación lista: ' + Math.round(g.enc.totalMuestras / g.enc.frecuencia) + ' s en FLAC de ' + g.bits + ' bits.');

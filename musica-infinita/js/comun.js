@@ -10,6 +10,14 @@
   /** Canal MIDI de la batería: el 10 de General MIDI, contado desde 0. */
   const CANAL_BATERIA = 9;
 
+  // La batería General MIDI repite algunos golpes: se tocan con el muestreo del que se parecen.
+  const GOLPE_EQUIVALENTE = { 35: 36, 44: 42, 40: 38 };
+
+  /** La nota de batería con la que se toca `nota`. */
+  function golpeEquivalente(nota) {
+    return GOLPE_EQUIVALENTE[nota] || nota;
+  }
+
   /** x dentro de [lo, hi]. */
   function acotar(x, lo, hi) {
     return x < lo ? lo : x > hi ? hi : x;
@@ -59,6 +67,7 @@
 
   const API = {
     CANAL_BATERIA: CANAL_BATERIA,
+    golpeEquivalente: golpeEquivalente,
     acotar: acotar,
     limpiarTexto: limpiarTexto,
     aBytes: aBytes,

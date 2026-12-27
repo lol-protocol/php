@@ -24,8 +24,23 @@
 
   const VP = raiz.VisualPuro;
 
-  const MODOS = ['milkdrop', 'espectro', 'notas', 'osciloscopio', 'particulas', 'lissajous3d', 'circular', 'tunel', 'kaleidoscopio', 'cascada'];
-  const NOMBRES_MODOS = { milkdrop: 'MilkDrop', espectro: 'Espectro', notas: 'Lluvia de notas', osciloscopio: 'Osciloscopio', particulas: 'Partículas', lissajous3d: 'Lissajous 3D', circular: 'Espectro circular', tunel: 'Túnel de anillos', kaleidoscopio: 'Caleidoscopio de ondas', cascada: 'Cascada' };
+  // Cada visualización: su clave, su nombre en el desplegable y el método que la dibuja. La MilkDrop
+  // no tiene método único: depende de si hay WebGL (ver dibujar).
+  const VISUALIZACIONES = [
+    ['milkdrop', 'MilkDrop', null],
+    ['espectro', 'Espectro', 'dibujarEspectro'],
+    ['notas', 'Lluvia de notas', 'dibujarNotas'],
+    ['osciloscopio', 'Osciloscopio', 'dibujarOsciloscopio'],
+    ['particulas', 'Partículas', 'dibujarParticulas'],
+    ['lissajous3d', 'Lissajous 3D', 'dibujarLissajous3d'],
+    ['circular', 'Espectro circular', 'dibujarCircular'],
+    ['tunel', 'Túnel de anillos', 'dibujarTunel'],
+    ['kaleidoscopio', 'Caleidoscopio de ondas', 'dibujarKaleidoscopio'],
+    ['cascada', 'Cascada', 'dibujarCascada'],
+  ];
+  const MODOS = VISUALIZACIONES.map(function (x) { return x[0]; });
+  const NOMBRES_MODOS = Object.fromEntries(VISUALIZACIONES.map(function (x) { return [x[0], x[1]]; }));
+  const METODO_DE_MODO = Object.fromEntries(VISUALIZACIONES.map(function (x) { return [x[0], x[2]]; }));
 
   // Ajustes de la MilkDrop. Se pasa de uno a otro de a poco.
   const PRESETS = VP.PRESETS;
@@ -98,7 +113,7 @@
   Visualizador.prototype.ponerModo = function (modo) {
     if (MODOS.indexOf(modo) < 0) return;
     this.modo = modo;
-    this.limpiar = true; // el lienzo se borra al cambiar, para que no queden restos de la visualización anterior
+    this.borrarPendiente = true; // el lienzo se borra al cambiar, para que no queden restos de la visualización anterior
     // un canvas no puede tener contexto 2D y WebGL a la vez: si hay que cambiar, se reemplaza
     if (modo === 'milkdrop' && !this.sinGl) {
       if (!this.gl) {
@@ -212,6 +227,12 @@
     return dt;
   };
 
+  /** Un Float32Array de `n` valores guardado con esa clave; se rehace solo si cambia el tamaño. */
+  Visualizador.prototype.arregloDe = function (clave, n) {
+    if (!this[clave] || this[clave].length !== n) this[clave] = new Float32Array(n);
+    return this[clave];
+  };
+
   /** Deja una estela: borra una parte (`alfa`) de lo ya dibujado, hacia transparente. */
   Visualizador.prototype.desvanecer = function (alfa) {
     const c = this.c2d;
@@ -253,20 +274,12 @@
     }
     if (!this.c2d) this.c2d = this.canvas.getContext('2d');
     if (!this.c2d) return;
-    if (this.limpiar) {
+    if (this.borrarPendiente) {
       this.c2d.globalCompositeOperation = 'source-over';
       this.c2d.clearRect(0, 0, this.canvas.width, this.canvas.height);
-      this.limpiar = false;
+      this.borrarPendiente = false;
     }
-    if (this.modo === 'espectro') this.dibujarEspectro();
-    else if (this.modo === 'notas') this.dibujarNotas();
-    else if (this.modo === 'particulas') this.dibujarParticulas();
-    else if (this.modo === 'lissajous3d') this.dibujarLissajous3d();
-    else if (this.modo === 'circular') this.dibujarCircular();
-    else if (this.modo === 'tunel') this.dibujarTunel();
-    else if (this.modo === 'kaleidoscopio') this.dibujarKaleidoscopio();
-    else if (this.modo === 'cascada') this.dibujarCascada();
-    else this.dibujarOsciloscopio();
+    this[METODO_DE_MODO[this.modo] || 'dibujarOsciloscopio']();
   };
 
   // El dibujo de cada visualización vive en módulos por tema, que se enchufan al prototipo.

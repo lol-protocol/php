@@ -36,7 +36,7 @@ Penasaran, komunikatif dan berpikiran cepat.
 
 Dikaitkan dengan rasa ingin tahu dan kata-kata: tradisi menggambarkannya supel, serba bisa dan selalu punya pertanyaan baru, meski kadang kurang fokus.
 
-### ♋ Kanker
+### ♋ Cancer
 
 *21/06 – 22/07 · Air · Kardinal*
 
@@ -286,22 +286,22 @@ Dari Shem ha-Mephorash, “nama 72 huruf” yang diturunkan Kabbalah dari Keluar
 | 30 | Omael | Dominasi | 18/08 – 22/08 | Kesuburan, kesabaran, kelimpahan |
 | 31 | Lecabel | Dominasi | 23/08 – 28/08 | Bakat, pertanian, kecerdasan |
 | 32 | Vasariah | Dominasi | 29/08 – 02/09 | Keringanan hukuman, keadilan, ingatan |
-| 33 | Yehuiah | Kebajikan | 03/09 – 07/09 | Kesetiaan, loyalitas, kearifan menilai |
-| 34 | Lehahiah | Kebajikan | 08/09 – 12/09 | Ketaatan, keberuntungan, perdamaian |
-| 35 | Chavakiah | Kebajikan | 13/09 – 17/09 | Rekonsiliasi, warisan, keselarasan |
-| 36 | Menadel | Kebajikan | 18/09 – 22/09 | Pekerjaan, kesetiaan, pembebasan |
-| 37 | Aniel | Kebajikan | 23/09 – 27/09 | Ilmu, kemenangan, kebijaksanaan |
-| 38 | Haamiah | Kebajikan | 28/09 – 02/10 | Kebenaran, perlindungan, iman |
-| 39 | Rehael | Kebajikan | 03/10 – 07/10 | Kesehatan, umur panjang, ketaatan |
-| 40 | Ieiazel | Kebajikan | 08/10 – 12/10 | Penghiburan, pembebasan, seni |
-| 41 | Hahahel | Kuasa | 13/10 – 17/10 | Iman, panggilan, perlindungan |
-| 42 | Mikael | Kuasa | 18/10 – 22/10 | Ketertiban, perjalanan, perlindungan |
-| 43 | Veuliah | Kuasa | 23/10 – 27/10 | Kemakmuran, perdamaian, kelimpahan |
-| 44 | Yelahiah | Kuasa | 28/10 – 01/11 | Keadilan, keberanian, perlindungan |
-| 45 | Sealiah | Kuasa | 02/11 – 06/11 | Semangat, energi, kehendak |
-| 46 | Ariel | Kuasa | 07/11 – 11/11 | Persepsi, wahyu, intuisi |
-| 47 | Asaliah | Kuasa | 12/11 – 16/11 | Kontemplasi, kebenaran, keadilan |
-| 48 | Mihael | Kuasa | 17/11 – 21/11 | Kesuburan, cinta, keselarasan |
+| 33 | Yehuiah | Kuasa | 03/09 – 07/09 | Kesetiaan, loyalitas, kearifan menilai |
+| 34 | Lehahiah | Kuasa | 08/09 – 12/09 | Ketaatan, keberuntungan, perdamaian |
+| 35 | Chavakiah | Kuasa | 13/09 – 17/09 | Rekonsiliasi, warisan, keselarasan |
+| 36 | Menadel | Kuasa | 18/09 – 22/09 | Pekerjaan, kesetiaan, pembebasan |
+| 37 | Aniel | Kuasa | 23/09 – 27/09 | Ilmu, kemenangan, kebijaksanaan |
+| 38 | Haamiah | Kuasa | 28/09 – 02/10 | Kebenaran, perlindungan, iman |
+| 39 | Rehael | Kuasa | 03/10 – 07/10 | Kesehatan, umur panjang, ketaatan |
+| 40 | Ieiazel | Kuasa | 08/10 – 12/10 | Penghiburan, pembebasan, seni |
+| 41 | Hahahel | Kebajikan | 13/10 – 17/10 | Iman, panggilan, perlindungan |
+| 42 | Mikael | Kebajikan | 18/10 – 22/10 | Ketertiban, perjalanan, perlindungan |
+| 43 | Veuliah | Kebajikan | 23/10 – 27/10 | Kemakmuran, perdamaian, kelimpahan |
+| 44 | Yelahiah | Kebajikan | 28/10 – 01/11 | Keadilan, keberanian, perlindungan |
+| 45 | Sealiah | Kebajikan | 02/11 – 06/11 | Semangat, energi, kehendak |
+| 46 | Ariel | Kebajikan | 07/11 – 11/11 | Persepsi, wahyu, intuisi |
+| 47 | Asaliah | Kebajikan | 12/11 – 16/11 | Kontemplasi, kebenaran, keadilan |
+| 48 | Mihael | Kebajikan | 17/11 – 21/11 | Kesuburan, cinta, keselarasan |
 | 49 | Vehuel | Pemerintahan | 22/11 – 26/11 | Keagungan, kekaguman, peninggian |
 | 50 | Daniel | Pemerintahan | 27/11 – 01/12 | Kefasihan, keadilan, nasihat |
 | 51 | Hahasiah | Pemerintahan | 02/12 – 06/12 | Kebijaksanaan, penyembuhan, rahasia |
@@ -396,7 +396,7 @@ Dari Goetia (abad ke-17), sebuah grimoar yang bukan bagian dari Alkitab. Setiap 
 | 61 | Zagan | Raja / Presiden | 33 | 20/01 – 24/01 | Transformasi, kecerdikan |
 | 62 | Valac | Presiden | 30 | 25/01 – 29/01 | Harta karun, ular |
 | 63 | Andras | Marquis | 30 | 30/01 – 03/02 | Perselisihan, kekerasan |
-| 64 | Flauros | Adipati | 20 | 04/02 – 08/02 | Masa lalu dan masa depan, api |
+| 64 | Flauros | Adipati | 36 | 04/02 – 08/02 | Masa lalu dan masa depan, api |
 | 65 | Andrealphus | Marquis | 30 | 09/02 – 13/02 | Matematika, astronomi, transformasi |
 | 66 | Kimaris | Marquis | 20 | 14/02 – 18/02 | Retorika, logika, barang hilang |
 | 67 | Amdusias | Adipati | 29 | 19/02 – 23/02 | Musik, pepohonan |

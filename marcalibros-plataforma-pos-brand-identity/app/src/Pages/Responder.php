@@ -24,10 +24,25 @@ final class Responder
         $etag = '"' . dechex($size) . '-' . dechex($time) . '"';
         $headers = $extra + ['Cache-Control' => 'public, max-age=3600'];
         $headers['ETag'] = $etag;
-        if ($request->header('if-none-match') === $etag) {
+        if (self::matches($request->header('if-none-match'), $etag)) {
             return new Response(304, $headers);
         }
         return Response::file($path, $contentType, $headers);
+    }
+
+    /**
+     * El navegador ya tiene esta versión. La cabecera puede traer varias, y con "W/" delante: nginx vuelve
+     * débil el ETag de lo que comprime (los SVG), y esta comparación no distingue débil de fuerte.
+     */
+    private static function matches(?string $ifNoneMatch, string $etag): bool
+    {
+        foreach (explode(',', $ifNoneMatch ?? '') as $candidate) {
+            $candidate = trim($candidate);
+            if ($candidate === '*' || preg_replace('#^W/#', '', $candidate) === $etag) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public function notFound(string $message = 'La página que buscas no existe.'): Response

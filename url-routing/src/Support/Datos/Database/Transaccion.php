@@ -29,7 +29,7 @@ final class Transaccion
         if ($anidada) {
             $pdo->exec("SAVEPOINT {$punto}");
         } else {
-            $pdo->beginTransaction();
+            $this->empezar($pdo);
         }
         $this->profundidad++;
 
@@ -46,6 +46,28 @@ final class Transaccion
         } catch (\Throwable $e) {
             $this->profundidad = max(0, $this->profundidad - 1);
             $this->deshacer($pdo, $anidada, $punto);
+            throw $e;
+        }
+    }
+
+    /**
+     * Begins the outer transaction. On SQLite it takes the write turn from the start (BEGIN IMMEDIATE): one that begins
+     * by reading and writes later fails at once with «database is locked» if another process wrote in between,
+     * busy_timeout or not, and two people buying or sending a form at the same moment are exactly that. Asking first,
+     * the second one waits. beginTransaction() comes before so that PDO knows a transaction is open.
+     */
+    private function empezar(\PDO $pdo): void
+    {
+        $pdo->beginTransaction();
+        if ($pdo->getAttribute(\PDO::ATTR_DRIVER_NAME) !== 'sqlite') {
+            return;
+        }
+        try {
+            $pdo->exec('ROLLBACK; BEGIN IMMEDIATE');
+        } catch (\PDOException $e) {
+            // Still busy after busy_timeout: leave PDO with no transaction open, or every later one would be refused.
+            $pdo->exec('BEGIN');
+            $pdo->rollBack();
             throw $e;
         }
     }

@@ -95,3 +95,20 @@
 ## 🔧 Sexta revisión (2026-12-26)
 
 - 🐛 `src/index.d.ts` decía que `Tinte.costo` es un texto (es un número, de 1 a 5) y no declaraba `colorInfo` en las prendas vestidas ni `prenda` en `coloresPrendas`. Una prueba compara ahora esos tipos con los objetos reales.
+
+## 👘 Trajes chimú y tongano (2026-12-26)
+
+- ➕ `chimu-hombre`, `chimu-mujer` (900–1470), `tongano-hombre` y `tongana-mujer` (1850–1960): hasta ahora esos pueblos solo se vestían de moche y de samoano. Son genéricos, con confianza baja, nota y sin `fuente`.
+- 🎨 El ta‘ovala toma colores de fibra trenzada (perfil `FIBRA_TRENZADA`), no el color de la tela; también en `samoano-hombre`.
+
+## 🔧 Séptima revisión (2026-12-26)
+
+- 🐛 `bin/generar.js --listar` y `--colores` ignoraban sin avisar las demás opciones (`-o lista.txt` no escribía nada); ahora es un error, como en el resto del programa.
+
+## 🧽 Pulido del despliegue (2026-12-27)
+
+- ✅ C1 · `despliegue/desplegar-vps.sh` · los permisos en el VPS los pone el umask (022): como `root` ya no quedan archivos escribibles por cualquiera.
+- ✅ C2 · `despliegue/desplegar-vps.sh` · un `.env` con saltos de Windows ya no falla.
+- ✅ C3 · `despliegue/.gitattributes` · el script se baja siempre con saltos de Linux.
+- ✅ C4 · `despliegue/desplegar-vps.sh` · el puerto debe estar entre 1 y 65535.
+- ✅ D4 · `02-PENDIENTES.md` · se añade lo que quedó sin probar.

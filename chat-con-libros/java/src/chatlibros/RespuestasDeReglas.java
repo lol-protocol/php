@@ -45,10 +45,7 @@ final class RespuestasDeReglas {
     private String contestar(Idioma idioma, String clave) {
         String[] datos = {"titulo", libro.titulo(), "autor", libro.autor()};
         return switch (clave) {
-            case "saludo" -> idioma.mensaje("saludo", datos);
-            case "ayuda" -> idioma.mensaje("ayuda", datos);
-            case "autor" -> idioma.mensaje("autor", datos);
-            case "titulo" -> idioma.mensaje("titulo", datos);
+            case "saludo", "gracias", "despedida", "ayuda", "autor", "titulo" -> idioma.mensaje(clave, datos);
             default -> resumen(idioma);
         };
     }

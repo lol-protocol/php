@@ -2,7 +2,7 @@
 
 Cómo poner `url-routing` en un servidor y comprobar que quedó bien. Cubre los dos sitios (genealogía y POS), que son la misma aplicación: el `Host` de cada petición decide cuál se sirve.
 
-**Qué está probado y qué no.** Todos los pasos se ejecutaron en un servidor real: **nginx 1.24 con PHP-FPM 8.3 (como `www-data`)**, PostgreSQL 16 y SQLite, también con HTTPS (ver «Cómo se probó» al final). Esa prueba ya es un script que se repite en cada cambio: [`deploy/smoke-test.sh`](../deploy/smoke-test.sh). Apache 2.4 con su `.htaccess` se probó aparte, con `mod_php` y por HTTP (la CI no lo corre). **No** se probaron: Apache con PHP-FPM o con HTTPS, un certificado emitido por una autoridad (certbot), las unidades de systemd ni PHP 8.1 o 8.2. Están marcados donde aparecen.
+**Qué está probado y qué no.** Todos los pasos se ejecutaron en un servidor real: **nginx 1.24 con PHP-FPM 8.3 (como `www-data`)**, PostgreSQL 16 y SQLite, también con HTTPS (ver «Cómo se probó» al final). Esa prueba ya es un script que se repite en cada cambio: [`deploy/smoke-test.sh`](../deploy/smoke-test.sh). Apache 2.4 con su `.htaccess` se probó aparte, con `mod_php` y con PHP-FPM, por HTTP y HTTPS, y detrás de un proxy que termina el HTTPS (la CI no lo corre). **No** se probaron: un certificado emitido por una autoridad (certbot), las unidades de systemd ni PHP 8.1 o 8.2. Están marcados donde aparecen.
 
 ## Antes de contratar nada: lo que hay que decidir
 
@@ -28,14 +28,21 @@ Para quien instala por primera vez. Cada punto lleva a donde se explica; marca l
 | Un certificado HTTPS | El token del propietario viaja en la cabecera `Authorization`. Sin HTTPS lo ve cualquiera en la red |
 | Un secreto para el propietario | `openssl rand -hex 32` |
 
-Si el servidor lo armó [`vps-setup/`](../../vps-setup/README.md), ya tiene nginx, PHP-FPM, PostgreSQL y el certificado (`04-setup-ssl.sh`).
+Si el servidor lo armó [`vps-setup/`](../../vps-setup/README.md), ya tiene nginx, PHP-FPM, PostgreSQL y el certificado (`04-setup-ssl.sh`), pero **le faltan tres cosas** que esta guía usa: la extensión de SQLite, el comando `sqlite3` y Composer.
+
+```bash
+sudo apt-get install -y php8.3-sqlite3 sqlite3 composer   # con otra versión de PHP, php8.X-sqlite3
+sudo systemctl reload php8.3-fpm
+```
 
 ## 1. El código
 
+Los pasos 1 a 3 se hacen con **tu usuario** (uno con `sudo`), no como `root`. `/var/www` es de `root`, así que primero se crea la carpeta a tu nombre:
+
 ```bash
-cd /var/www
-git clone https://github.com/lol-protocol/php.git
-cd php/url-routing
+sudo install -d -o "$USER" /var/www/php
+git clone https://github.com/lol-protocol/php.git /var/www/php
+cd /var/www/php/url-routing
 composer install --no-dev --optimize-autoloader
 ```
 
@@ -126,7 +133,7 @@ sudo mkdir -p /var/log/nginx/url-routing
 
 Después activa HTTPS (con certbot: `sudo certbot --nginx -d tudominio.com`). **Certbot no se probó**; sí HTTPS con un certificado autofirmado puesto en el mismo bloque `server`, que es donde certbot lo agrega. Nginx pasa la cabecera `Authorization` a PHP-FPM por sí solo; no agregues un `fastcgi_param` que la borre.
 
-**Apache** (probado con Apache 2.4.58 y `mod_php`, por HTTP): `DocumentRoot` en `public/`, `AllowOverride All`, y los módulos `rewrite` y `headers`; el `.htaccess` incluido asume que la app vive en la raíz del dominio (`RewriteBase /`). El `.htaccess` de `public/` trae la regla que entrega `Authorization` a PHP; si el paso 6 da 401 con la clave correcta, empieza por ahí. La cabecera `Server` no se puede quitar desde el `.htaccess`: pon `ServerTokens Prod` en la configuración de Apache.
+**Apache** (probado con Apache 2.4.58, con `mod_php` y con PHP-FPM, por HTTP y HTTPS): `DocumentRoot` en `public/`, `AllowOverride All`, y los módulos `rewrite` y `headers`; el `.htaccess` incluido asume que la app vive en la raíz del dominio (`RewriteBase /`). El `.htaccess` de `public/` trae la regla que entrega `Authorization` a PHP; si el paso 6 da 401 con la clave correcta, empieza por ahí. La cabecera `Server` no se puede quitar desde el `.htaccess`: pon `ServerTokens Prod` en la configuración de Apache.
 
 **La hora de la sesión del propietario** (ver [`ACCESO.md`](./ACCESO.md)): en Debian y Ubuntu un cron borra las sesiones inactivas según el `php.ini`, que trae 24 minutos. Sube `session.gc_maxlifetime = 3600` en `/etc/php/<versión>/fpm/php.ini` (`8.3` en Ubuntu 24.04; `ls /etc/php/` dice la tuya); sin eso la sesión se pierde antes de la hora que dice el paso 7.
 
@@ -200,7 +207,7 @@ El listado tiene número, página, motivo y cuánto lleva cada pedido, y marca `
 
 **Qué hace el ocultamiento automático.** El pedido que sigue pendiente pasado el plazo deja su página en 410 para los visitantes, como si hubieras elegido «ocultar mientras revisa», y el registro anota que fue automático. Nunca toca uno que ya decidiste, y rechazarlo la vuelve a mostrar. **El costo:** quien pida el retiro de una página puede bajarla si no contestas a tiempo; los frenos del formulario (3 pedidos por visitante y por hora, 10 pendientes por página) limitan cuánto, pero no lo impiden. Si algún día no lo quieres, borra la segunda línea: el recordatorio diario sigue avisando y no se oculta nada.
 
-Código de salida: 0 si nada está vencido, 1 si hay un pedido vencido sin ocultar, 2 si falla (base sin migrar, opción desconocida). Se probó con la base de SQLite y como proceso aparte (`tests/App/Integration/PedidosRetiroCliTest.php`); **no se probó con cron ni con un servidor de correo reales**.
+Código de salida: 0 si nada está vencido, 1 si hay un pedido vencido sin ocultar, 2 si falla (base sin migrar, opción desconocida). Se probó con la base de SQLite y como proceso aparte (`tests/App/Integration/PedidosRetiroCliTest.php`); sus líneas de `cron` se corrieron con `cron` de verdad y un `sendmail` de mentira; **falta un servidor de correo real**.
 
 ### Solicitudes de datos (`/s/{id}/`)
 
@@ -218,7 +225,7 @@ MAILTO=tu@correo.com
 
 El listado dice el número, la persona, el derecho pedido y cuánto lleva, **nunca quién pidió ni qué escribió** (el correo de cron viaja sin cifrar). Eso solo lo muestran `php bin/solicitudes.php --ver=N`, en tu terminal, y el panel **`/0/4/`** (solo para el propietario, con el correo enmascarado y el completo a un clic, como `/0/3/`). Desde el panel también se **crea la entrega con clave** de la persona de una solicitud pendiente (el enlace y la clave se muestran **una sola vez**, igual que con `persona.php entrega`) y se **simula una corrección** (no cambia nada). Se cierran con los botones del panel o con `--atender=N` / `--rechazar=N` (con una nota, o `--nota=`, para tus registros, sin los datos). Los topes contra el abuso son `SOLICITUD_MAX_POR_HORA` (3 por visitante) y `SOLICITUD_MAX_PENDIENTES` (5 esperando por persona), en `.env`.
 
-**Aviso de solicitudes nuevas (recomendado).** `--solo-nuevas` manda un correo **en cuanto llega una solicitud**, en vez de esperar al recordatorio de la mañana: cada 10 minutos mira si llegó alguna que no haya anunciado y, si la hay, imprime su número, el derecho pedido y la persona (nada de quién pidió ni qué escribió) y la anota en `solicitudes_persona.avisada_en` para no repetirla; si no llegó ninguna, no imprime nada y no manda correo. Va sola (no se combina con otra opción) y sale siempre con 0. Las que ya había cuando se aplicó la migración 015 quedan como avisadas, para que no lleguen de golpe. Es un aviso de mejor esfuerzo, como el de los retiros: se anota **antes** de imprimir, así que si el correo de cron se pierde esa solicitud no se vuelve a anunciar; el recordatorio de la mañana sigue listando todo lo que espera. **No se probó con un cron ni un servidor de correo reales.**
+**Aviso de solicitudes nuevas (recomendado).** `--solo-nuevas` manda un correo **en cuanto llega una solicitud**, en vez de esperar al recordatorio de la mañana: cada 10 minutos mira si llegó alguna que no haya anunciado y, si la hay, imprime su número, el derecho pedido y la persona (nada de quién pidió ni qué escribió) y la anota en `solicitudes_persona.avisada_en` para no repetirla; si no llegó ninguna, no imprime nada y no manda correo. Va sola (no se combina con otra opción) y sale siempre con 0. Las que ya había cuando se aplicó la migración 015 quedan como avisadas, para que no lleguen de golpe. Es un aviso de mejor esfuerzo, como el de los retiros: se anota **antes** de imprimir, así que si el correo de cron se pierde esa solicitud no se vuelve a anunciar; el recordatorio de la mañana sigue listando todo lo que espera. **Falta probarlo con un servidor de correo real** (con `cron` de verdad sí).
 
 **Las solicitudes de exclusión (`/q/{id}/`) van en los mismos dos avisos**, así que no hay otro cron que instalar: cuántas llegaron o esperan y cuántas piden un **bloqueo temporal**, que se responde en **dos días hábiles** (por eso conviene `--solo-nuevas`). No dicen de qué persona son, ni su número: que alguien pida no aparecer ya dice algo de esa persona. Se atienden en `/x/`.
 
@@ -258,6 +265,18 @@ La **aprobó la persona a cargo el 22 de noviembre de 2026** (30 días, sin cifr
 
 ### `bin/copias.php`
 
+**Antes de activar el cron, una vez.** Corre como `www-data`, que no puede crear carpetas en `/var/backups` (sin la primera línea no se hace ninguna copia) ni tiene clave SSH para mandarlas a otra máquina:
+
+```bash
+sudo install -d -o www-data -m 700 /var/backups/url-routing
+# solo si --enviar manda a otra máquina por SSH:
+sudo install -d -o www-data -m 700 /var/www/.ssh
+sudo -u www-data ssh-keygen -t ed25519 -N '' -f /var/www/.ssh/id_ed25519   # la .pub va al authorized_keys del destino
+sudo -u www-data ssh usuario@host true                                    # pregunta por la huella del destino: acéptala
+```
+
+La clave queda en el servidor web: en el `authorized_keys` del destino ponle `restrict` delante, y que ningún sitio publique `/var/www` entero. Después corre una vez a mano la orden del cron (con `sudo -u www-data`): si no imprime nada, salió bien.
+
 ```
 # /etc/cron.d/copias-url-routing   (cron manda por correo lo que el script imprime: si todo salió bien, no imprime nada)
 MAILTO=tu@correo.com
@@ -272,7 +291,7 @@ MAILTO=tu@correo.com
 - **Cifrar (opcional).** Instala age (`apt install age`), genera un par **en otro equipo** (`age-keygen -o clave.txt`; imprime la clave pública `age1…`) y pasa **solo la pública**: `--cifrar-para=age1…` (varias separadas por comas, o `COPIAS_CIFRAR_PARA`). Así **el servidor no puede descifrar sus propias copias**: quien se lleve las copias, o entre al servidor, no las lee. A cambio, **sin la clave privada no hay restauración**: guárdala fuera del servidor y, mejor, en dos lugares. Para restaurar: `age -d -i clave.txt -o genealogy.dump genealogy-AAAA-MM-DD.dump.age` y después `pg_restore` como siempre. Si age falta o falla, **el script falla y no deja ninguna copia en claro de reemplazo**. La copia en claro se hace con un nombre que termina en `.parcial` (nunca se toma por una copia) y se borra apenas se cifra; si una corrida muere a medias, la siguiente borra lo que dejó.
 - **Vigilar que sigan llegando** (`--vigilar`, otro cron). Un cron que dejó de correr no manda ningún correo, y se nota el día que hace falta una copia. `php bin/copias.php --destino=… --vigilar[=DIAS]` no copia nada: mira la carpeta y, si algún sitio **no tiene ninguna copia, la última pasa de `DIAS` días (2 por omisión) o está vacía**, lo dice por stderr y sale con 1; si todo está bien no imprime nada. Lo mejor es correrlo **en la máquina a la que se mandan las copias** (con `--destino` apuntando a esa carpeta): un servidor caído no avisa de que está caído. Ejemplo: `30 9 * * *  usuario  php /ruta/url-routing/bin/copias.php --destino=/copias/url-routing --vigilar`.
 - **Verificar una copia de verdad** (`--verificar`). Que una copia «pasó la comprobación» al hacerse no prueba que se pueda restaurar. `php bin/copias.php --verificar=genealogy-AAAA-MM-DD.dump.age --identidad=clave.txt` la restaura y **cuenta las filas de cada tabla**: una copia de SQLite se abre y pasa `integrity_check`; un volcado de PostgreSQL se restaura en una base temporal (`copias_verificar_…`) que se borra al terminar, así que hacen falta `createdb`, `pg_restore`, `psql` y `dropdb` y un rol que pueda crear bases (la conexión, de `PGHOST`, `PGPORT`, `PGUSER` y `PGPASSWORD`). Una copia cifrada pide `--identidad` (la clave privada de age), que **no está en el servidor**: corre esto en el equipo donde la guardas. Lo descifrado vive en un archivo temporal con permiso 600 que se borra siempre. Imprime las tablas con sus filas para que las compares con las de la base viva; sale con 1 si no se pudo restaurar o no hay ninguna tabla. **Es la forma de hacer el ensayo de restauración que falta: córrelo de vez en cuando (la frecuencia la decides tú) y tras cambiar algo de las copias.**
-- Se probó con `pg_dump`, `createdb`, `pg_restore`, SQLite y age reales (`tests/App/Support/Copias*Test.php` y `tests/App/Integration/CopiasCliTest.php`). **No se probó con un cron, un `rsync` ni un servidor de correo reales.**
+- Se probó con `pg_dump`, `createdb`, `pg_restore`, SQLite y age reales (`tests/App/Support/Copias*Test.php` y `tests/App/Integration/CopiasCliTest.php`). La línea de `cron` de arriba se corrió con `cron` de verdad, y el envío con `rsync` por SSH a otro usuario. **No se probó con un servidor de correo real.**
 
 **Después de restaurar una copia, corre `php bin/persona.php reaplicar`.** Una copia anterior a una supresión trae de vuelta a la persona que se borró. `reaplicar` lista a quienes volvieron (la tabla `supresiones_persona` guarda sus ids, no sus nombres) y, con `--confirmar`, los quita otra vez. Ver «Acceso y supresión de una persona» en [`ACCESO.md`](./ACCESO.md).
 
@@ -302,4 +321,6 @@ Levanta nginx y PHP-FPM en puertos altos de `127.0.0.1` dentro de un directorio 
 
 **Apache** se probó una vez (2.4.58 con `mod_php`, por HTTP): las cabeceras, la clave con `Basic` y `Bearer`, `.htaccess` sin poder bajarse y el limitador. De ahí salió que `/health` se podía guardar 30 días en el navegador y que el `.htaccess` debilitaba `X-Frame-Options`. **Un proxy inverso** (nginx delante de ese Apache, mandando `X-Forwarded-Proto: https`) sirvió para ver que la cookie salía sin `secure`; ya no.
 
-**Lo que sigue sin probarse:** Apache con PHP-FPM o con HTTPS, un certificado de verdad (certbot), las unidades de systemd (la recarga se probó con la señal, no con `systemctl`), PHP 8.1 y 8.2, y un proxy que de verdad termine el HTTPS.
+**Otra ronda** probó Apache con PHP-FPM y HTTPS, un nginx que termina el HTTPS delante, y las líneas de `cron` de esta guía con `rsync` por SSH. De ahí salió la preparación de `www-data` del paso 11, y que con SQLite dos compras o dos formularios a la vez fallaban con `database is locked` (ya esperan su turno).
+
+**Lo que sigue sin probarse:** un certificado de verdad (certbot), las unidades de systemd (la recarga se probó con la señal, no con `systemctl`), PHP 8.1 y 8.2, y un servidor de correo real.

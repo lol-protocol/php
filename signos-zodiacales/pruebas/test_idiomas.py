@@ -15,6 +15,9 @@ class PruebasDeIdiomas(unittest.TestCase):
             repetidos = sorted({n for n in nombres if nombres.count(n) > 1})
             self.assertEqual(repetidos, [], codigo)
 
+    def test_el_cancer_indonesio_es_el_signo_y_no_la_enfermedad(self):
+        self.assertEqual(signo_con_id("cancer", self.datos)["nombres"]["id"], "Cancer")
+
     def test_las_fichas_de_derecha_a_izquierda_van_en_un_div_rtl(self):
         for codigo in generar.IDIOMAS:
             ficha = self.archivos[generar.SALIDA_MD / f"{codigo}.md"]

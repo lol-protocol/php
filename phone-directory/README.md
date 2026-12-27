@@ -187,7 +187,7 @@ El cuarto parámetro del constructor es quién pregunta (`Privacy`; ver más aba
 
 `createTable()` es segura de llamar repetidamente: en una base ya creada con una versión anterior de este módulo, agrega las columnas que falten (país, zona, ciudad, claves de búsqueda fonética, columnas de búsqueda sin acentos...) y recalcula esos valores para las filas existentes.
 
-Una base creada antes de que las claves reconocieran las letras `ș`, `ț`, `ķ`, `ŵ` y parecidas (ver `TextFolding`) guarda las claves de antes. También conviene recalcular si ya se hizo antes de la ronda 24 de `01-CAMBIOS.md`: ese recálculo indexaba «GARCÍA LÓPEZ, Juan» por «López» cuando la entrada no tenía idioma. Para ponerlas al día, vacía la columna que marca lo pendiente y vuelve a llamar a `createTable()` de cada base:
+Una base creada antes de que las claves reconocieran las letras `ș`, `ț`, `ķ`, `ŵ` y parecidas (ver `TextFolding`) guarda las claves de antes. También conviene recalcular si ya se hizo antes de la ronda 24 de `01-CAMBIOS.md`: ese recálculo indexaba «GARCÍA LÓPEZ, Juan» por «López» cuando la entrada no tenía idioma. Lo mismo si guardaste textos con blancos dobles, tabuladores, espacios duros, caracteres de ancho cero o acentos descompuestos (la ronda 31 de `01-CAMBIOS.md` los iguala al buscar): sus columnas de búsqueda sin acentos guardan la forma de antes. Para ponerlas al día, vacía la columna que marca lo pendiente y vuelve a llamar a `createTable()` de cada base:
 
 ```sql
 UPDATE phone_directory SET full_name_folded = NULL;

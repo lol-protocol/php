@@ -43,9 +43,8 @@ final class BookmarkStore
         if (!self::isValidId($id)) {
             return null;
         }
-        $json = @file_get_contents($this->metaPath($id));
-        $meta = $json === false ? null : json_decode($json, true);
-        if (!is_array($meta) || ($meta['id'] ?? null) !== $id || !is_int($meta['created'] ?? null)) {
+        $meta = $this->readMeta($id);
+        if ($meta === null || ($meta['id'] ?? null) !== $id || !is_int($meta['created'] ?? null)) {
             return null;
         }
         $files = $meta['files'] ?? null;
@@ -101,10 +100,13 @@ final class BookmarkStore
         $deleted = 0;
         foreach (glob("$this->directory/mp-*.json") ?: [] as $file) {
             $id = basename($file, '.json');
-            $json = @file_get_contents($file);
-            $meta = $json === false ? null : json_decode($json, true);
-            $created = is_array($meta) && is_int($meta['created'] ?? null) ? $meta['created'] : 0;
-            if (self::isValidId($id) && $created <= $now - $seconds) {
+            if (!self::isValidId($id)) {
+                continue;
+            }
+            // Sin fecha legible vale la del archivo: un fallo de lectura no puede borrar uno recién creado.
+            $created = $this->readMeta($id)['created'] ?? null;
+            $created = is_int($created) ? $created : @filemtime($file);
+            if ($created !== false && $created <= $now - $seconds) {
                 $this->removeFiles($id);
                 $deleted++;
             }
@@ -126,11 +128,19 @@ final class BookmarkStore
                 @unlink($file);
             }
         }
-        foreach (glob("$this->directory/.tmp-*") ?: [] as $file) {
+        foreach (glob("$this->directory/" . AtomicFile::TEMP_PREFIX . '*') ?: [] as $file) {
             if ((int) @filemtime($file) < $now - 3600) {
                 @unlink($file);
             }
         }
+    }
+
+    /** @return array<string, mixed>|null Lo guardado, sin validar; null si no se puede leer. */
+    private function readMeta(string $id): ?array
+    {
+        $json = @file_get_contents($this->metaPath($id));
+        $meta = $json === false ? null : json_decode($json, true);
+        return is_array($meta) ? $meta : null;
     }
 
     private function metaPath(string $id): string

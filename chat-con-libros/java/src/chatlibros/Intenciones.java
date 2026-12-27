@@ -12,22 +12,33 @@ final class Intenciones {
     private static final int TERMINOS = 3;
     private static final int TERMINOS_CJK = 9;
 
+    private static final Pattern SIGNO_AL_FINAL = Pattern.compile("[^\\s\\p{L}\\p{M}\\p{N}]\\s*\\z", Pattern.UNICODE_CHARACTER_CLASS);
+    private static final Pattern SIGNO_AL_COMIENZO = Pattern.compile("^\\s*[^\\s\\p{L}\\p{M}\\p{N}]", Pattern.UNICODE_CHARACTER_CLASS);
+
     private Intenciones() {
     }
 
-    /** «saludo», «ayuda», «autor», «titulo» o «resumen» si la pregunta se contesta con reglas; si no, null. */
+    /** «saludo», «gracias», «despedida», «ayuda», «autor», «titulo» o «resumen» si la pregunta se contesta con reglas; si no, null. */
     static String de(Idioma idioma, String pregunta) {
         return de(idioma, pregunta, "");
     }
 
     /** Con el título y el autor del libro: «resumen del Quijote» pide el del libro entero. */
     static String de(Idioma idioma, String pregunta, String nombres) {
-        String resto = sinSaludo(idioma, pregunta);
+        String sinHola = sinComienzo(idioma, pregunta, "intencion.saludo.inicio");
+        Cortesia cortesia = cortesia(idioma, sinHola);
+        String resto = cortesia.resto();
+        if (cortesia.clave() != null && soloPalabras(idioma, resto).isEmpty()) {
+            return cortesia.clave(); // antes que lo demás: «gracias por la ayuda» no pide ayuda
+        }
         String clave = deReglas(idioma, resto, nombres); // «Hola, ¿quién es el autor?» pregunta por el autor
         if (clave == null) {
             clave = deReglas(idioma, sinSeguimiento(idioma, resto), nombres); // «¿Y un resumen?»
         }
-        return clave == null && !resto.equals(pregunta) && esSoloSaludo(idioma, resto) ? "saludo" : clave;
+        if (clave == null && cortesia.clave() != null && !esPregunta(resto) && esCorta(idioma, idioma.terminos(resto).size() + 1)) {
+            return cortesia.clave(); // «Gracias, Ana»
+        }
+        return clave == null && !sinHola.equals(pregunta) && esSoloSaludo(idioma, resto) ? "saludo" : clave;
     }
 
     /** Como «de», con la pregunta ya sin saludo. */
@@ -38,14 +49,10 @@ final class Intenciones {
         }
         boolean cjk = idioma.esCjk();
         String texto = comparable(q, cjk);
-        if (contiene(idioma, "intencion.ayuda.contiene", texto, cjk)) {
-            return "ayuda";
-        }
-        if (contiene(idioma, "intencion.autor.contiene", texto, cjk)) {
-            return "autor";
-        }
-        if (contiene(idioma, "intencion.titulo.contiene", texto, cjk)) {
-            return "titulo";
+        for (String clave : List.of("ayuda", "autor", "titulo")) {
+            if (pide(idioma, clave, texto, nombres)) {
+                return clave;
+            }
         }
         if (pideResumenDelLibro(idioma, pregunta, nombres) || contiene(idioma, "intencion.resumen.contiene", texto, cjk)) {
             return "resumen";
@@ -53,9 +60,33 @@ final class Intenciones {
         return null;
     }
 
-    /** La pregunta sin el saludo con que empieza; igual si no saluda (ver Intenciones.php). */
+    /** La pregunta sin el saludo ni las gracias con que empieza; igual si no saluda (ver Intenciones.php). */
     static String sinSaludo(Idioma idioma, String pregunta) {
-        return sinComienzo(idioma, pregunta, "intencion.saludo.inicio");
+        return cortesia(idioma, sinComienzo(idioma, pregunta, "intencion.saludo.inicio")).resto();
+    }
+
+    /** «gracias», «despedida» o null, y el resto del mensaje. */
+    private record Cortesia(String clave, String resto) {
+    }
+
+    /** Port de Intenciones::cortesia: si un mensaje da las gracias o se despide, y lo que dice además. */
+    private static Cortesia cortesia(Idioma idioma, String mensaje) {
+        String clave = null;
+        String resto = mensaje;
+        String antes;
+        do {
+            antes = resto;
+            for (String tipo : List.of("despedida", "gracias", "cortesia")) {
+                String sin = sinComienzo(idioma, resto, "intencion." + tipo + ".inicio");
+                if (!sin.equals(resto) && !tipo.equals("cortesia")) {
+                    clave = "despedida".equals(clave) ? clave : tipo;
+                }
+                resto = sin;
+            }
+        } while (!resto.equals(antes));
+        String dicho = mensaje.substring(0, mensaje.length() - resto.length());
+        boolean corta = soloPalabras(idioma, resto).isEmpty() || SIGNO_AL_FINAL.matcher(dicho).find() || SIGNO_AL_COMIENZO.matcher(resto).find();
+        return clave != null && corta ? new Cortesia(clave, resto) : new Cortesia(null, mensaje);
     }
 
     /** Lo que hay que buscar: la pregunta sin saludo ni «resumen de…», que no son palabras del libro. */
@@ -82,12 +113,35 @@ final class Intenciones {
         if (tema.equals(pregunta)) {
             return false;
         }
+        return soloHablaDelLibro(idioma, comparable(soloPalabras(idioma, tema), idioma.esCjk()), nombres);
+    }
+
+    /** Port de Intenciones::pide: si se pide la ayuda, el autor o el título del libro, y no quién escribió la carta. */
+    private static boolean pide(Idioma idioma, String clave, String texto, String nombres) {
         boolean cjk = idioma.esCjk();
-        tema = comparable(soloPalabras(idioma, tema), cjk);
-        for (String palabra : deMayorAMenor(idioma.frases("intencion.resumen.libro"))) {
-            tema = tema.replace(comparable(palabra, cjk), cjk ? "" : " ");
+        for (String f : deMayorAMenor(idioma.frases("intencion." + clave + ".contiene"))) {
+            String frase = comparable(f, cjk);
+            int donde = texto.indexOf(frase);
+            if (donde >= 0 && soloHablaDelLibro(idioma, cjk ? texto : texto.substring(donde + frase.length() - 1), nombres)) {
+                return true;
+            }
         }
-        return idioma.terminos(nombres).containsAll(idioma.terminos(tema));
+        return contiene(idioma, "intencion." + clave + ".sola", texto, cjk) && soloHablaDelLibro(idioma, texto, clave.equals("ayuda") ? "" : nombres);
+    }
+
+    /** Port de Intenciones::soloHablaDelLibro: si solo quedan palabras vacías, del libro entero o de su título y autor. */
+    private static boolean soloHablaDelLibro(Idioma idioma, String texto, String nombres) {
+        boolean cjk = idioma.esCjk();
+        List<String> frases = new ArrayList<>(idioma.frases("intencion.resumen.libro"));
+        for (String clave : List.of("ayuda", "autor", "titulo")) {
+            frases.addAll(idioma.frases("intencion." + clave + ".contiene"));
+            frases.addAll(idioma.frases("intencion." + clave + ".sola"));
+        }
+        String queda = texto;
+        for (String frase : deMayorAMenor(frases)) {
+            queda = queda.replace(comparable(frase, cjk), cjk ? "" : " ");
+        }
+        return idioma.terminos(nombres).containsAll(idioma.terminos(queda));
     }
 
     /** Con un espacio a cada lado, para no acertar a media palabra; en chino y japonés, sin espacios. */

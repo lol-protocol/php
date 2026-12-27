@@ -145,4 +145,28 @@ final class RequestTest extends TestCase
         $this->assertNotNull($file);
         $this->assertSame(UPLOAD_ERR_PARTIAL, $file['error']);
     }
+
+    /** @return array<string, array{string, string}> */
+    public static function networks(): array
+    {
+        return [
+            'IPv4' => ['203.0.113.9', '203.0.113.9'],
+            'IPv4 escrita como IPv6' => ['::ffff:203.0.113.9', '203.0.113.9'],
+            'IPv6' => ['2001:db8:1:2:aaaa:bbbb:cccc:dddd', '2001:db8:1:2::/64'],
+            'algo que no es una dirección' => ['basura', 'basura'],
+        ];
+    }
+
+    #[DataProvider('networks')]
+    public function testClientNetwork(string $ip, string $expected): void
+    {
+        $this->assertSame($expected, (new Request('GET', '/', clientIp: $ip))->clientNetwork());
+    }
+
+    public function testCrossSiteOnlyWhenTheBrowserSaysSo(): void
+    {
+        $this->assertTrue((new Request('POST', '/', headers: ['sec-fetch-site' => 'cross-site']))->isCrossSite());
+        $this->assertFalse((new Request('POST', '/', headers: ['sec-fetch-site' => 'same-origin']))->isCrossSite());
+        $this->assertFalse((new Request('POST', '/'))->isCrossSite());
+    }
 }

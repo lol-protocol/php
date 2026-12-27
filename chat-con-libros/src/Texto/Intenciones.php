@@ -11,38 +11,70 @@ final class Intenciones
     private const TERMINOS_CJK = 9;
 
     /**
-     * Qué se está preguntando, si es de las preguntas que se contestan con reglas: «saludo»,
+     * Qué se está preguntando, si es de las preguntas que se contestan con reglas: «saludo», «gracias», «despedida»,
      * «ayuda», «autor», «titulo» o «resumen»; null si hay que buscar en el libro.
      *
      * @param string $nombres el título y el autor del libro: «resumen del Quijote» pide el del libro entero
      */
     public static function de(Idioma $idioma, string $pregunta, string $nombres = ''): ?string
     {
-        $resto = self::sinSaludo($idioma, $pregunta);
+        $sinHola = self::sinComienzo($idioma, $pregunta, 'intencion.saludo.inicio');
+        [$cortesia, $resto] = self::cortesia($idioma, $sinHola);
+        if ($cortesia !== null && self::soloPalabras($idioma, $resto) === '') {
+            return $cortesia; // antes que lo demás: «gracias por la ayuda» no pide ayuda
+        }
         // «Hola, ¿quién es el autor?» pregunta por el autor, y «¿Y un resumen?», por el resumen
         return self::deReglas($idioma, $resto, $nombres)
             ?? self::deReglas($idioma, self::sinSeguimiento($idioma, $resto), $nombres)
-            ?? ($resto !== $pregunta && self::esSoloSaludo($idioma, $resto) ? 'saludo' : null);
+            ?? ($cortesia !== null && !self::esPregunta($resto) && self::esCorta($idioma, count($idioma->terminos($resto)) + 1) ? $cortesia : null) // «Gracias, Ana»
+            ?? ($sinHola !== $pregunta && self::esSoloSaludo($idioma, $resto) ? 'saludo' : null);
     }
 
     /** Como «de», con la pregunta ya sin saludo. */
     private static function deReglas(Idioma $idioma, string $pregunta, string $nombres): ?string
     {
         $texto = self::comparable($idioma, self::soloPalabras($idioma, $pregunta));
-        $contiene = static fn (string $clave): bool => self::contiene($idioma, "intencion.$clave.contiene", $texto);
+        $pide = static fn (string $clave): bool => self::pide($idioma, $clave, $texto, $nombres);
         return match (true) {
-            $contiene('ayuda') => 'ayuda',
-            $contiene('autor') => 'autor',
-            $contiene('titulo') => 'titulo',
-            self::pideResumenDelLibro($idioma, $pregunta, $nombres), $contiene('resumen') => 'resumen',
+            $pide('ayuda') => 'ayuda',
+            $pide('autor') => 'autor',
+            $pide('titulo') => 'titulo',
+            self::pideResumenDelLibro($idioma, $pregunta, $nombres), self::contiene($idioma, 'intencion.resumen.contiene', $texto) => 'resumen',
             default => null,
         };
     }
 
-    /** La pregunta sin el saludo con que empieza («Hola, buenos días: ¿quién es Ana?» → «quién es Ana?»); igual si no saluda. */
+    /** La pregunta sin el saludo con que empieza («Hola, buenos días: ¿quién es Ana?» → «quién es Ana?»); igual si no saluda. Tampoco lleva las gracias («Gracias. ¿Quién es Ana?»). */
     public static function sinSaludo(Idioma $idioma, string $pregunta): string
     {
-        return self::sinComienzo($idioma, $pregunta, 'intencion.saludo.inicio');
+        return self::cortesia($idioma, self::sinComienzo($idioma, $pregunta, 'intencion.saludo.inicio'))[1];
+    }
+
+    /**
+     * Si un mensaje da las gracias o se despide, y lo que dice además. Tras la cortesía tiene que acabarse o venir un signo:
+     * «Gracias, ¿quién es Ana?» las da; «Gracias a la carta» y «Adiós a las armas» son algo que buscar.
+     *
+     * @return array{string|null, string} «gracias», «despedida» (gana si están las dos) o null, y el resto del mensaje
+     */
+    private static function cortesia(Idioma $idioma, string $mensaje): array
+    {
+        $clave = null;
+        $resto = $mensaje;
+        do {
+            $antes = $resto;
+            foreach (['despedida', 'gracias', 'cortesia'] as $tipo) {
+                $sin = self::sinComienzo($idioma, $resto, "intencion.$tipo.inicio");
+                if ($sin !== $resto && $tipo !== 'cortesia') {
+                    $clave = $clave === 'despedida' ? $clave : $tipo;
+                }
+                $resto = $sin;
+            }
+        } while ($resto !== $antes);
+        $dicho = substr($mensaje, 0, strlen($mensaje) - strlen($resto));
+        // En chino y japonés el signo queda al comienzo del resto; en las demás lenguas, al final de lo dicho.
+        $corta = self::soloPalabras($idioma, $resto) === ''
+            || preg_match('/[^\s\p{L}\p{M}\p{N}]\s*$/Du', $dicho) === 1 || preg_match('/^\s*[^\s\p{L}\p{M}\p{N}]/u', $resto) === 1;
+        return $clave !== null && $corta ? [$clave, $resto] : [null, $mensaje];
     }
 
     /** Lo que hay que buscar: la pregunta sin saludo ni «resumen de…», que no son palabras del libro. */
@@ -76,11 +108,40 @@ final class Intenciones
         if ($tema === $pregunta) {
             return false;
         }
-        $tema = self::comparable($idioma, self::soloPalabras($idioma, $tema));
-        foreach (self::deMayorAMenor($idioma->frases('intencion.resumen.libro')) as $palabra) {
-            $tema = str_replace(self::comparable($idioma, $palabra), $idioma->esCjk() ? '' : ' ', $tema);
+        return self::soloHablaDelLibro($idioma, self::comparable($idioma, self::soloPalabras($idioma, $tema)), $nombres);
+    }
+
+    /**
+     * Si se pide la ayuda, el autor o el título del libro: «¿Quién escribió esta novela?», pero no «¿Quién escribió la carta?» ni
+     * «¿Cómo se llama el relojero?». Tras una frase de «contiene» (en chino y japonés, también antes) solo puede hablarse del libro
+     * entero; con una de «sola» («autor», «ayuda»), en todo el mensaje.
+     *
+     * @param string $texto ver comparable
+     */
+    private static function pide(Idioma $idioma, string $clave, string $texto, string $nombres): bool
+    {
+        foreach (self::deMayorAMenor($idioma->frases("intencion.$clave.contiene")) as $frase) {
+            $frase = self::comparable($idioma, $frase);
+            $donde = strpos($texto, $frase);
+            if ($donde !== false && self::soloHablaDelLibro($idioma, $idioma->esCjk() ? $texto : substr($texto, $donde + strlen($frase) - 1), $nombres)) {
+                return true;
+            }
         }
-        return array_diff($idioma->terminos($tema), $idioma->terminos($nombres)) === [];
+        // «¿Quién ayuda a Tomás?» no pide ayuda, aunque Tomás esté en el título.
+        return self::contiene($idioma, "intencion.$clave.sola", $texto) && self::soloHablaDelLibro($idioma, $texto, $clave === 'ayuda' ? '' : $nombres);
+    }
+
+    /** Si un texto (ver comparable), quitado lo que habla del libro entero y las demás frases de reglas, solo trae palabras vacías o del título y el autor. */
+    private static function soloHablaDelLibro(Idioma $idioma, string $texto, string $nombres): bool
+    {
+        $frases = $idioma->frases('intencion.resumen.libro');
+        foreach (['ayuda', 'autor', 'titulo'] as $clave) {
+            array_push($frases, ...$idioma->frases("intencion.$clave.contiene"), ...$idioma->frases("intencion.$clave.sola"));
+        }
+        foreach (self::deMayorAMenor($frases) as $frase) {
+            $texto = str_replace(self::comparable($idioma, $frase), $idioma->esCjk() ? '' : ' ', $texto);
+        }
+        return array_diff($idioma->terminos($texto), $idioma->terminos($nombres)) === [];
     }
 
     /** La pregunta sin las frases de la clave con que empieza. */

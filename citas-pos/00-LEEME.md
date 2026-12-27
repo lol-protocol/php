@@ -8,7 +8,7 @@ Citas célebres de dominio público, con cada palabra en el color de su categor�
 - 🔒 Ninguna cita se publica hasta que una persona firme `datos/dinamicos/revisiones.csv`.
 
 ## ▶️ Probar todo
-Desde la raíz del repositorio, con PHP 8.3:
+Desde la raíz del repositorio, con PHP 8.3 (la CI también prueba 8.4):
 
 ```
 php citas-pos/pruebas/ejecutar.php
@@ -19,6 +19,7 @@ php citas-pos/bin/comprobar-citas.php
 php citas-pos/bin/comprobar-revisiones.php
 php citas-pos/bin/segundo-etiquetador.php --comprobar
 php citas-pos/bin/revisar-auto.php --comprobar
+(cd citas-pos && phpstan analyse --no-progress)   # nivel 6
 ```
 
 Todo debe salir con código 0. Las pruebas de navegador (solo si tocas JS) están en `pruebas/navegador/`.

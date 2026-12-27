@@ -17,7 +17,8 @@ use MarcalibrosApp\Response;
 /** Crear un marcalibro propio: límite de intentos, revisión del texto, recorte y guardado. */
 final class CreateAction
 {
-    private const RATE_WINDOW = 3600;
+    /** Segundos en los que se cuentan los intentos. */
+    public const RATE_WINDOW = 3600;
 
     /** @param \Closure(): int $clock Hora actual (se cambia en las pruebas). */
     public function __construct(
@@ -35,12 +36,8 @@ final class CreateAction
 
     public function create(Request $request): Response
     {
-        if ($request->header('sec-fetch-site') === 'cross-site') {
-            return Response::text('Petición de otro sitio rechazada.', 403);
-        }
-
         $now = ($this->clock)();
-        $subject = 'crear:' . $request->clientIp;
+        $subject = 'crear:' . $request->clientNetwork();
         if (!$this->limiter->attempt($subject, $this->createsPerHour, self::RATE_WINDOW, $now)) {
             $wait = $this->limiter->retryAfter($subject, self::RATE_WINDOW, $now);
             return $this->form->render($this->form->values($request), 'Hiciste muchos intentos seguidos. Vuelve a probar en ' . $this->form->waitText($wait) . '.', 429)

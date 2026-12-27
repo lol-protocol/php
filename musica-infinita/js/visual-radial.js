@@ -12,12 +12,9 @@
   const metodos = {
     /** Las barras del espectro (0..1, suavizadas) para n valores; las comparten los modos que las usan. */
     barrasSuaves: function (clave, n, fMin, fMax) {
-      if (!this[clave] || this[clave].length !== n) {
-        this[clave] = new Float32Array(n);
-        this[clave + 'Crudo'] = new Float32Array(n);
-      }
-      VP.barrasEspectro(this.frec, this.motor.ctx.sampleRate, this.analizador.fftSize, n, fMin, fMax, this[clave + 'Crudo']);
-      return VP.suavizarBarras(this[clave], this[clave + 'Crudo'], 0.45, 0.12);
+      const crudo = this.arregloDe(clave + 'Crudo', n);
+      VP.barrasEspectro(this.frec, this.motor.ctx.sampleRate, this.analizador.fftSize, n, fMin, fMax, crudo);
+      return VP.suavizarBarras(this.arregloDe(clave, n), crudo, 0.45, 0.12);
     },
 
     dibujarCircular: function () {

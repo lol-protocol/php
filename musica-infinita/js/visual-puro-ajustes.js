@@ -115,6 +115,11 @@
     return candidatos[Math.floor(azar() * candidatos.length)];
   }
 
+  /** De una lista que viene de fuera (lo guardado, un archivo), solo los ajustes que valen. */
+  function validarPropios(lista) {
+    return lista.map(validar).filter(Boolean);
+  }
+
   /** El ajuste con el nombre que llevará como propio: los de fábrica no se pisan. */
   function comoPropio(p) {
     const deFabrica = PRESETS.some(function (x) { return x.nombre === p.nombre; });
@@ -135,7 +140,7 @@
   const MAX_IMPORTADOS = 50;
 
   function serializar(lista) {
-    return JSON.stringify({ formato: 'musica-infinita-presets', version: 1, presets: lista.map(validar).filter(Boolean) }, null, 2);
+    return JSON.stringify({ formato: 'musica-infinita-presets', version: 1, presets: validarPropios(lista) }, null, 2);
   }
 
   /**
@@ -170,6 +175,7 @@
     ESTILO_PRESETS: ESTILO_PRESETS,
     MATIZ_ESTILO: MATIZ_ESTILO,
     validar: validar,
+    validarPropios: validarPropios,
     mezclar: mezclar,
     suavizarPreset: suavizarPreset,
     paraEstilo: paraEstilo,

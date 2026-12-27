@@ -2,7 +2,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Ignora /node_modules/	1	1	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto para otra IA: web-animations/	68	61	Markdown			no	no		n/a	📄
 00-LEEME.md	🎬 Web animations: guía corta	56	38	Markdown			no	no	🎬💻🚀🌐📦⚠️🧪📚	n/a	📄🔣
-01-CAMBIOS.md	Cambios de las últimas revisiones: despliegue, animaciones, contraste, nombres, DRY y pruebas	221	167	Markdown			no	no	🐛📝♻️🧪🧩🗄🎨🏷	n/a	📄🔣
+01-CAMBIOS.md	Cambios de las últimas revisiones: despliegue, animaciones, contraste, nombres, DRY y pruebas	230	172	Markdown			no	no	🐛♻️📝🧪🧩🗄🎨🏷	n/a	📄🔣
 02-PENDIENTES.md	Pendientes de web-animations/	12	9	Markdown			no	no	🔴🟡🟢	n/a	📄🔣
 README.md	Animaciones Web	222	197	Markdown			no	no	📋	n/a	📄🔣
 bin/armar-comun.js	Lo que comparten build-common.js y build-common-css.js: unir los módulos y --comprobar	27	20	JavaScript	Node >=22	65	sí	no		no	💬📏
@@ -94,9 +94,9 @@ src/animations/animacion-n.js	Dibuja una espiral de Arquímedes de dos brazos en
 src/animations/animacion-o.css	Estilos y @keyframes de «Tinta Derramándose»	38	36	CSS		60	no	no		no	
 src/animations/animacion-o.html	Página de la animación O) Tinta Derramándose: Mancha de tinta se disuelve y se expande	27	24	HTML		65	no	no		no	📏
 src/animations/animacion-o.js	AnimationToggle sobre la tinta	1	1	JavaScript	Node >=22	65	no	no		no	📏
-src/animations/animacion-p.css	Estilos y @keyframes de «Tela Ondeando al Viento»	24	21	CSS		65	no	no		no	📏
+src/animations/animacion-p.css	Estilos y @keyframes de «Tela Ondeando al Viento»	21	18	CSS		65	sí	no		no	💬📏
 src/animations/animacion-p.html	Página de la animación P) Tela Ondeando al Viento: Una tela se ondula como si estuviera en el viento	35	32	HTML		60	no	no		no	
-src/animations/animacion-p.js	AnimationToggle para `#fabricPath`	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-p.js	La tela ondea cambiando la curva desde JavaScript (AnimationManager y ManagerToggle)	28	23	JavaScript	Node >=22	65	sí	no		no	💬📏
 src/animations/animacion-q.css	Estilos y @keyframes de «Aurora Boreal»	61	53	CSS		60	no	no		no	
 src/animations/animacion-q.html	Página de la animación Q) Aurora Boreal: Luces danzantes simulando una aurora boreal	29	26	HTML		65	no	no		no	📏
 src/animations/animacion-q.js	AnimationToggle sobre la aurora	1	1	JavaScript	Node >=22	65	no	no		no	📏
@@ -139,7 +139,7 @@ src/animations/gallery.css	Estilos exclusivos de la galería (index.html): no lo
 src/animations/index.html	Galería interactiva de las 36 animaciones: búsqueda, filtros por grupo/categoría, tarjetas con 'Copiar iframe' y modal de detalles	97	86	HTML		90	sí	no	🎬📁🎯⚙️🔍🚀⚡🎨📚📦📖	sí	💬🧪🔣
 src/helpers/animation-templates.js	Plantillas para generar animaciones nuevas	109	77	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/helpers/common.css	Variables, clases base y keyframes compartidos	234	182	CSS		80	sí	no		sí	💬🧪📏
-src/helpers/common.js	AnimationToggle, AnimationManager, helpers	608	454	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/helpers/common.js	AnimationToggle, AnimationManager, helpers	610	455	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/helpers/common/accessibility.css	prefers-reduced-motion: reduce toda animación/transición a un ciclo casi instantáneo	11	9	CSS		90	sí	no		sí	💬🧪📏
 src/helpers/common/animation-manager.js	AnimationManager: el bucle de requestAnimationFrame para animaciones con varios objetos de física (B, G)	73	56	JavaScript	Node >=22	75	sí	no		no	💬
 src/helpers/common/animations.css	Las clases animate-* y sus @keyframes compartidos (fade, pulse, bounce, scale, glow, rotate, spin, sway)	85	65	CSS		100	sí	no		sí	💬🧪
@@ -156,7 +156,7 @@ src/helpers/common/svg-patterns.js	SVGPatterns: dibuja los patrones de Patterns 
 src/helpers/common/toggle-variants.js	ParticleEmitterToggle y ManagerToggle: variantes de AnimationToggle	60	47	JavaScript	Node >=22	75	sí	no		no	💬
 src/helpers/common/toggles.js	AnimationToggle: la base de pausa y reanudación	56	42	JavaScript	Node >=22	75	sí	no		no	💬
 src/helpers/common/tokens.css	Variables CSS compartidas: paleta de colores, sombras, radio, transición y tiempos/easing estándar	31	26	CSS		65	sí	no		no	💬📏
-src/helpers/common/visuals.js	Paleta de colores compartida (Colors) y azar y coordenadas polares para efectos (Effects)	43	31	JavaScript	Node >=22	75	sí	no		no	💬
+src/helpers/common/visuals.js	Paleta de colores compartida (Colors) y azar y coordenadas polares para efectos (Effects)	45	32	JavaScript	Node >=22	75	sí	no		no	💬
 tests/README.md	🧪 Índice de las pruebas automáticas y manuales	35	28	Markdown			no	no	🧪🤖🖐️⚠	n/a	📄🔣
 tests/accessibility-tests.js	Suite manual: accesibilidad (WCAG 2.1 AA) medida sobre las páginas abiertas	77	67	JavaScript	Node >=22	90	sí	no	🎯	es prueba	💬🧪🔣
 tests/adapts-to-viewer.mjs	Test automático: quietas con «reducir movimiento», alcanzables en pantallas bajas y física igual de 30 a 144 Hz	83	66	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
@@ -173,7 +173,7 @@ tests/matrix-rain.mjs	La lluvia de código (animación R) tiene que llover: colu
 tests/particles-in-bounds.mjs	Test automático: las partículas de G no se hunden en el piso ni salen por una pared, tampoco al redimensionar la ventana	94	67	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 tests/performance-tests.js	Suite manual: FPS, carga, respuesta al botón y memoria en el equipo donde se abre	85	70	JavaScript	Node >=22	90	sí	no	🚀	es prueba	💬🧪🔣
 tests/physics-object.mjs	Test automático: PhysicsObject (ceros, modos clamp y reflect, bordes de la ventana)	73	49	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-tests/scene-behaviour.mjs	Test automático: lo que hace cada escena con lógica propia y que las 36 caben en un teléfono	187	164	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+tests/scene-behaviour.mjs	Test automático: lo que hace cada escena con lógica propia y que las 36 caben en un teléfono	198	174	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 tests/scene-geometry.mjs	Test automático: el dibujo de J, N, T, X, Y, AA, AB, AD, AE y AI es el que dice su nombre	117	101	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 tests/smoke.mjs	Test automático: las 37 páginas abren sin errores y su botón de pausa responde	40	30	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 tests/suite-base.js	SuiteBase: base de las suites manuales (resultados, iframes, impresión y exportación)	107	88	JavaScript	Node >=22	90	sí	no	✅❌⚠️📊✨	es prueba	💬🧪🔣

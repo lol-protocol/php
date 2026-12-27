@@ -25,6 +25,18 @@ class PhoneDirectoryDatabaseFindersTest extends PhoneDirectoryDatabaseCase
         $this->assertCount(2, $results);
     }
 
+    public function testTextWithInvisibleOrOddBlanksIsFoundByPlainText(): void
+    {
+        $this->database->insert(new PhoneDirectoryEntry("Ana Mar\u{200B}tín", 'US', "Calle  Mayor\t12"));
+        $this->database->insert(new PhoneDirectoryEntry('JONES, Ann', 'US', "2\u{00A0}Elm Lane"));
+        $this->database->insert(new PhoneDirectoryEntry("GARCÍA, Jose\u{0301}", 'US', 'Calle Sol 3'));
+
+        $this->assertCount(1, $this->database->findByName('martin'));
+        $this->assertCount(1, $this->database->findByStreet('calle mayor 12'));
+        $this->assertCount(1, $this->database->findByStreet('2 elm lane'));
+        $this->assertCount(1, $this->database->findByName('josé'));
+    }
+
     public function testFindByStreet(): void
     {
         $entry1 = new PhoneDirectoryEntry('ANDERSON, John', 'US', '123 Main Street');

@@ -71,7 +71,7 @@
   }
 
   /** La envolvente de modulación (afinación y filtro), o null si la zona no mueve ninguno de los dos. */
-  function envolventeMod(g, tecla) {
+  function envolventeDeModulacion(g, tecla) {
     const centsPitch = g[G.modEnvToPitch];
     const centsFiltro = g[G.modEnvToFilterFc];
     if (!centsPitch && !centsFiltro) return null;
@@ -88,7 +88,7 @@
   }
 
   /** El LFO de modulación (afinación, filtro y volumen), o null si la zona no mueve ninguno. */
-  function lfoMod(g) {
+  function lfoDeModulacion(g) {
     const mod = { centsPitch: g[G.modLfoToPitch], centsFiltro: g[G.modLfoToFilterFc], cbVolumen: g[G.modLfoToVolume] };
     if (!mod.centsPitch && !mod.centsFiltro && !mod.cbVolumen) return null;
     return Object.assign({ retardo: seg(g[G.delayModLFO]), frecuencia: hzLfo(g[G.freqModLFO]) }, mod);
@@ -134,8 +134,8 @@
       filtroQ: Math.max(0, g[G.initialFilterQ]) / 10, // en dB
       // vibrato: LFO de afinación (cents de pico a cada lado)
       vibrato: vibCents ? { retardo: seg(g[G.delayVibLFO]), frecuencia: hzLfo(g[G.freqVibLFO]), cents: vibCents } : null,
-      lfoMod: lfoMod(g),
-      envMod: envolventeMod(g, tecla),
+      lfoMod: lfoDeModulacion(g),
+      envMod: envolventeDeModulacion(g, tecla),
       reverb: acotar(g[G.reverbEffectsSend], 0, 1000) / 1000,
       claseExclusiva: g[G.exclusiveClass],
     });
