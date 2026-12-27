@@ -300,3 +300,12 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 - 🐞 `src/Texto/Intenciones.php` (y Java) · «¿Cómo se llama el relojero?» contestaba el título del libro, «¿Quién escribió la carta?», su autor, y «¿Quién ayuda a Tomás?», la ayuda, en los 9 idiomas. Ahora se buscan: tras la frase solo puede hablarse del libro entero.
 - ✅ `datos/estaticos/idiomas/*.tsv` · `intencion.ayuda.sola`, `intencion.autor.sola` e `intencion.titulo.sola` («autor», «título»: antes no se entendían), más formas de preguntarlo («¿cómo se titula?») y «no, gracias».
 - ✅ `pruebas/datos/intenciones.tsv` · reemplaza a `cortesia.tsv`: también los casos de autor, título y ayuda.
+
+## Guía del VPS y dependencias
+- ✅ C1 · `00-LEEME.md` · pasos para activar el modo con IA en el VPS (el despliegue no copia `vendor/`); Word, junto a EPUB, entre lo que necesita `zip` y `xml`.
+- ✅ C2 · `composer.json` y `README.md` · nombran Word y PDF (`pdftotext`).
+- ✅ D1 · `00-LEEME.md` · actualizado con C1.
+- ✅ D2 · `00-CONTEXTO_IA.md` · dependencias opcionales y qué se contesta con reglas.
+- ⏭️ D3 · `despliegue/desplegar-vps.sh` · sin cambios: ya cumple.
+- ✅ D4 · `02-PENDIENTES.md` · preguntas por capítulo y sobre el propio chat.
+

@@ -7,6 +7,7 @@ Dos modos: sin IA (BM25 ordena los pasajes, el coseno TF-IDF decide si se cita o
 ## Stack y dependencias
 - PHP >= 8.1 sin dependencias (autoloader propio `src/cargar.php`). Port a Java 16 de la búsqueda (solo biblioteca estándar).
 - Probado a mano en Ubuntu 24.04 (PHP 8.3, Java 21) y 26.04 (PHP 8.5, Java 25); la CI corre PHP 8.1, 8.3, 8.4 y 8.5.
+- Opcionales: `zip` y `dom` para EPUB y Word; el programa `pdftotext` (`poppler-utils`) para PDF.
 - Modo con IA: `anthropic-ai/sdk` + `guzzlehttp/guzzle`, **no** son dependencias del proyecto (se instalan aparte).
 - Clave: variable de entorno `ANTHROPIC_API_KEY`, que se exporta en la terminal (PHP no lee `.env`; ese archivo es solo para `despliegue/`, ver `.env.ejemplo`); nunca va en código ni en logs.
 
@@ -20,6 +21,7 @@ Dos modos: sin IA (BM25 ordena los pasajes, el coseno TF-IDF decide si se cita o
 - Datos: `datos/estaticos/` (versionados), `datos/dinamicos/` (libros del usuario, ignorados), `pruebas/datos/` (vectores y evaluaciones).
 
 ## Decisiones
+- Saludo, gracias, despedida, ayuda, autor, título y resumen se contestan con reglas (`Texto/Intenciones`, también en Java); «¿quién escribió la carta?» se busca en el libro. Sus casos: `pruebas/datos/intenciones.tsv`.
 - La web es **solo local**: comprueba `Host` y `Origin`, solo POST JSON, lista fija de libros, tamaños acotados.
 - El modo con IA envía solo la pregunta, los últimos 3 turnos y hasta 4 pasajes.
 - Si el modo con IA falla por lo que sea, se muestra la búsqueda normal con un aviso (`GeneradorError`); una respuesta que llega al largo máximo dice que quedó cortada.

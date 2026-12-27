@@ -184,7 +184,7 @@ suma 1.000 pasajes o más, se busca como un libro largo (ver «Libros largos»).
 
 ## Uso en la terminal
 
-En PHP 8.1 o superior (probado con 8.3), desde esta carpeta. En Ubuntu, `php-cli` no trae `mbstring` (que el proyecto exige) ni `zip` y `xml` (para leer EPUB): `sudo apt install php-cli php-mbstring php-zip php-xml`. En Windows se activan en `php.ini`: los pasos están en `00-LEEME.md`.
+En PHP 8.1 o superior (probado con 8.3), desde esta carpeta. En Ubuntu, `php-cli` no trae `mbstring` (que el proyecto exige) ni `zip` y `xml` (para leer EPUB y Word; el PDF necesita además `poppler-utils`): `sudo apt install php-cli php-mbstring php-zip php-xml`. En Windows se activan en `php.ini`: los pasos están en `00-LEEME.md`.
 
 ```bash
 php bin/chat.php                       # usa datos/estaticos/ejemplos/muestra.txt
