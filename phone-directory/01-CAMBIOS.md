@@ -291,3 +291,10 @@ Encontrado comparando PHP, Python y Java con 60.000 entradas al azar:
 - ❓ Quedan diferencias solo con texto que no aparece en una guía (fracciones o acentos sueltos pegados a una palabra, `İ`):
   unas 3 de 20.000 entradas al azar en Python y unas 110 en Java.
 
+
+## 🔍 La búsqueda ya no se pierde con blancos o marcas invisibles (ronda 31)
+- 🔎 Probé con textos como los que salen de pegar una página, un OCR o un CSV: «Calle  Mayor» (dos espacios), `1<tab>Oak St`, `2<espacio duro>Elm Lane`, «Mar<ancho cero>tín» y «José» descompuesto (e + acento suelto). Guardados así (por la API, no por el parser, que ya iguala los espacios duros), `findByName('martin')`, `findByStreet('calle mayor')` y `findByStreet('2 elm')` no encontraban nada.
+- 🐞 `TextFolding::lowerWithoutMarks()` (que usan las columnas de búsqueda sin acentos y la consulta) ahora quita el BOM, el guion blando y los caracteres de ancho cero; quita la marca de acento suelta que sigue a una letra latina (la «й» cirílica conserva su breve); y deja los blancos (tabulador, espacio duro, dobles) en un solo espacio, sin blancos a los lados. Es el mismo camino para lo guardado y lo buscado.
+- 📝 `README.md`: una base con textos así guarda las columnas de antes; para ponerlas al día, la misma instrucción de vaciar `full_name_folded` y `business_name_folded`.
+- ➖ No se tocó el parser: sus dos espacios seguidos separan columnas a propósito en las líneas de un solo registro.
+- 🧪 4 pruebas nuevas (3 de `TextFoldingTest`, 1 de `PhoneDirectoryDatabaseFindersTest`), que fallan sin el arreglo. PHPStan nivel 9 limpio.

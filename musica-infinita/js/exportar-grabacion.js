@@ -78,6 +78,19 @@
 
     async function alternarGrabacion() {
       if (estado.grabacion) return terminarGrabacion();
+      // otra pulsación mientras esta arranca (el audio y el worklet se cargan con await): no se empieza una segunda
+      // grabación que dejaría la primera sin dueño, con su nodo conectado para siempre
+      if (estado.iniciandoGrabacion) return undefined;
+      estado.iniciandoGrabacion = true;
+      try {
+        await iniciarGrabacion();
+      } finally {
+        estado.iniciandoGrabacion = false;
+      }
+      return undefined;
+    }
+
+    async function iniciarGrabacion() {
       await iniciarAudio();
       if (!estado.tocando) await alternar();
       const ctx = estado.ctx;
