@@ -294,4 +294,9 @@ Medido con un libro inventado de 1 MB (2.400 párrafos, 4.328 ventanas) y el ín
 ## Respuestas de cortesía
 - ✅ `src/Texto/Intenciones.php`, `src/Chat/RespuestasDeReglas.php` (y Java) · «gracias» y «adiós» tienen su respuesta en los 9 idiomas; antes, «No encuentro eso». «Gracias, ¿quién es Ana?» responde la pregunta, y «adiós a las armas» se busca en el libro.
 - ✅ `datos/estaticos/idiomas/*.tsv` · `intencion.gracias.inicio`, `intencion.despedida.inicio`, `intencion.cortesia.inicio` (lo que puede acompañarlas: «por todo», «ok»), `mensaje.gracias` y `mensaje.despedida`.
-- ✅ `pruebas/datos/cortesia.tsv` · los mensajes que comprueban PHP y Java.
+- ✅ `pruebas/datos/intenciones.tsv` · los mensajes que comprueban PHP y Java.
+
+## Preguntas por el libro y por lo que pasa en él
+- 🐞 `src/Texto/Intenciones.php` (y Java) · «¿Cómo se llama el relojero?» contestaba el título del libro, «¿Quién escribió la carta?», su autor, y «¿Quién ayuda a Tomás?», la ayuda, en los 9 idiomas. Ahora se buscan: tras la frase solo puede hablarse del libro entero.
+- ✅ `datos/estaticos/idiomas/*.tsv` · `intencion.ayuda.sola`, `intencion.autor.sola` e `intencion.titulo.sola` («autor», «título»: antes no se entendían), más formas de preguntarlo («¿cómo se titula?») y «no, gracias».
+- ✅ `pruebas/datos/intenciones.tsv` · reemplaza a `cortesia.tsv`: también los casos de autor, título y ayuda.

@@ -10,6 +10,7 @@
 #   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
 #   intencion.*     frases con las que se pregunta por el saludo, las gracias, la despedida, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#                   autor y titulo: lo que sigue a la frase tiene que hablar del libro («¿quién escribió la carta?» se busca); sola: no puede haber nada más
 #                   gracias y despedida: el mensaje entero tiene que serlo; cortesia: lo que puede acompañarlas («por todo», «ok»)
 #                   seguimiento: con qué empieza una pregunta que sigue a la anterior («¿Y la hermana?»)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
@@ -28,10 +29,13 @@ abreviaturas	MM|Mme|Mmes|Mlle|Mlles|Dr|Mgr|Ste
 intencion.saludo.inicio	bonjour|salut|bonsoir|coucou|allo|comment allez vous|comment vas tu|comment ca va|ca va
 intencion.gracias.inicio	merci|merci beaucoup|merci bien|mille mercis|un grand merci|je te remercie|je vous remercie|merci a toi|merci a vous
 intencion.despedida.inicio	au revoir|adieu|a bientot|a plus|a plus tard|a demain|a la prochaine|bonne nuit|bonne journee|bonne soiree
-intencion.cortesia.inicio	et|ok|d accord|bien|tres bien|parfait|super|excellent|genial|bon|pour tout|pour ton aide|pour votre aide|pour l aide|pour ta reponse|pour votre reponse|de ton aide|de votre aide|mon ami|c est tout|encore|encore une fois
-intencion.ayuda.contiene	aide|que puis je demander|que puis je poser
-intencion.autor.contiene	qui a ecrit|qui est l auteur|qui est l autrice|qui est l auteure|auteur du livre|qui l a ecrit|qui a redige
-intencion.titulo.contiene	comment s appelle|titre du livre|nom du livre|quel est le titre
+intencion.cortesia.inicio	et|ok|d accord|bien|tres bien|parfait|super|excellent|genial|bon|pour tout|pour ton aide|pour votre aide|pour l aide|pour ta reponse|pour votre reponse|de ton aide|de votre aide|mon ami|c est tout|encore|encore une fois|non|oui
+intencion.ayuda.contiene	que puis je demander|que puis je poser
+intencion.ayuda.sola	aide|aide moi|aidez moi|tu peux m aider|pouvez vous m aider|j ai besoin d aide
+intencion.autor.contiene	qui a ecrit|qui est l auteur|qui est l autrice|qui est l auteure|auteur du livre|qui l a ecrit|qui a redige|nom de l auteur
+intencion.autor.sola	auteur|autrice|auteure
+intencion.titulo.contiene	comment s appelle|titre du livre|nom du livre|quel est le titre|comment s intitule
+intencion.titulo.sola	titre
 intencion.resumen.inicio	de quoi parle|de quoi s agit|resume|resumer|resume moi|donne moi un resume|fais moi un resume|un resume
 intencion.resumen.contiene	de quoi parle le livre|de quoi s agit il
 intencion.resumen.libro	livre|roman|histoire|conte|recit|oeuvre|texte|intrigue|plait|bref|court|rapide|complet|entier|general|exactement|merci

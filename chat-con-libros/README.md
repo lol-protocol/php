@@ -35,7 +35,7 @@ book?`, `qui a écrit ce livre ?`, `谁写了这本书？`…).
 |---|---|
 | `hola` | Un saludo con el título y el autor. |
 | `gracias`, `adiós` | Una respuesta de cortesía. `Gracias, ¿quién es Ana?` responde la pregunta, y `adiós a las armas` se busca en el libro. |
-| `¿quién escribió esto?`, `¿cómo se llama?` | El autor y el título, tal como están en el archivo. |
+| `¿quién escribió esto?`, `¿cómo se llama?` | El autor y el título, tal como están en el archivo. `¿Quién escribió la carta?` y `¿cómo se llama el relojero?` se buscan en el libro. |
 | `¿de qué trata?`, `resumen` | Las palabras más repetidas del libro y el inicio del primer párrafo. |
 | `¿qué pasa con el reloj de la plaza?` | Los pasajes que más se parecen (hasta dos), con su capítulo; con IA, una respuesta redactada. |
 | `¿y la hermana?`, `¿por qué?` | Sigue a la pregunta anterior: se buscan las dos juntas, con IA o sin ella. |

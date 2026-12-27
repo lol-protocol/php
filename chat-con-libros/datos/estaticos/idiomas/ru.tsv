@@ -10,6 +10,7 @@
 #   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
 #   intencion.*     frases con las que se pregunta por el saludo, las gracias, la despedida, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#                   autor y titulo: lo que sigue a la frase tiene que hablar del libro («¿quién escribió la carta?» se busca); sola: no puede haber nada más
 #                   gracias y despedida: el mensaje entero tiene que serlo; cortesia: lo que puede acompañarlas («por todo», «ok»)
 #                   seguimiento: con qué empieza una pregunta que sigue a la anterior («¿Y la hermana?»)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
@@ -29,10 +30,13 @@ abreviaturas	Проф|проф|Св|св|Гр|гр
 intencion.saludo.inicio	привет|здравствуйте|добрый день|доброе утро|добрый вечер|как дела|как поживаете|как вы
 intencion.gracias.inicio	спасибо|большое спасибо|спасибо большое|огромное спасибо|спасибо огромное|благодарю|благодарю вас|благодарю тебя|спасибо вам|спасибо тебе
 intencion.despedida.inicio	до свидания|до свиданья|пока|пока пока|прощай|прощайте|до встречи|до скорого|до завтра|до скорой встречи|увидимся|всего доброго|всего хорошего|спокойной ночи|доброй ночи|хорошего дня
-intencion.cortesia.inicio	и|ок|окей|хорошо|очень хорошо|отлично|прекрасно|понятно|ладно|ну|за все|за помощь|за вашу помощь|за твою помощь|за ответ|за информацию|друг|это все|еще раз
-intencion.ayuda.contiene	помощь|помоги|что можно спросить|что я могу спросить
-intencion.autor.contiene	кто написал|кто автор|кто автор этой книги|автор книги|кто ее написал
+intencion.cortesia.inicio	и|ок|окей|хорошо|очень хорошо|отлично|прекрасно|понятно|ладно|ну|за все|за помощь|за вашу помощь|за твою помощь|за ответ|за информацию|друг|это все|еще раз|нет|да
+intencion.ayuda.contiene	что можно спросить|что я могу спросить
+intencion.ayuda.sola	помощь|помоги|помогите|помоги мне|помогите мне|мне нужна помощь
+intencion.autor.contiene	кто написал|кто автор|кто автор этой книги|автор книги|кто ее написал|имя автора|как зовут автора
+intencion.autor.sola	автор
 intencion.titulo.contiene	как называется|название книги|как называется книга|какое название
+intencion.titulo.sola	название
 intencion.resumen.inicio	о чем|про что|краткое содержание|пересказ|кратко|дай краткое содержание|дай пересказ
 intencion.resumen.contiene	о чем эта книга|о чем книга|про что книга
 intencion.resumen.libro	книга|книги|книгу|книге|роман|романа|романе|рассказ|рассказа|рассказе|история|истории|историю|повесть|повести|произведение|произведения|текст|текста|сюжет|сюжета|эта|эту|эти|этой|пожалуйста|спасибо

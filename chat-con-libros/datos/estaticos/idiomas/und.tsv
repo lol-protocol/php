@@ -10,6 +10,7 @@
 #   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
 #   intencion.*     frases con las que se pregunta por el saludo, las gracias, la despedida, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#                   autor y titulo: lo que sigue a la frase tiene que hablar del libro («¿quién escribió la carta?» se busca); sola: no puede haber nada más
 #                   gracias y despedida: el mensaje entero tiene que serlo; cortesia: lo que puede acompañarlas («por todo», «ok»)
 #                   seguimiento: con qué empieza una pregunta que sigue a la anterior («¿Y la hermana?»)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
@@ -28,8 +29,11 @@ intencion.gracias.inicio
 intencion.despedida.inicio	
 intencion.cortesia.inicio	
 intencion.ayuda.contiene	
+intencion.ayuda.sola	
 intencion.autor.contiene	
+intencion.autor.sola	
 intencion.titulo.contiene	
+intencion.titulo.sola	
 intencion.resumen.inicio	
 intencion.resumen.contiene	
 intencion.resumen.libro	

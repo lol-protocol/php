@@ -10,6 +10,7 @@
 #   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
 #   intencion.*     frases con las que se pregunta por el saludo, las gracias, la despedida, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#                   autor y titulo: lo que sigue a la frase tiene que hablar del libro («¿quién escribió la carta?» se busca); sola: no puede haber nada más
 #                   gracias y despedida: el mensaje entero tiene que serlo; cortesia: lo que puede acompañarlas («por todo», «ok»)
 #                   seguimiento: con qué empieza una pregunta que sigue a la anterior («¿Y la hermana?»)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
@@ -27,10 +28,13 @@ capitulo-regex	^第[0-9０-９零〇一二三四五六七八九十百千]+[章�
 intencion.saludo.inicio	こんにちは|こんばんは|おはよう|やあ|はじめまして|お元気ですか|元気ですか
 intencion.gracias.inicio	ありがとう|ありがとうございます|ありがとうございました|どうもありがとう|どうもありがとうございます|どうもありがとうございました|どうも|感謝します
 intencion.despedida.inicio	さようなら|さよなら|バイバイ|じゃあね|じゃあまた|またね|また明日|また今度|それではまた|ではまた|失礼します|おやすみ|おやすみなさい
-intencion.cortesia.inicio	はい|とても|本当に|助かりました|わかりました|分かりました|よくわかりました|いろいろ|色々|教えてくれて|答えてくれて|では|それでは|じゃあ
-intencion.ayuda.contiene	ヘルプ|使い方|何を聞け|何が聞け
-intencion.autor.contiene	誰が書|作者は誰|著者は誰|作者は|著者は|誰の作品
-intencion.titulo.contiene	タイトル|題名|本の名前|書名
+intencion.cortesia.inicio	はい|とても|本当に|助かりました|わかりました|分かりました|よくわかりました|いろいろ|色々|教えてくれて|答えてくれて|では|それでは|じゃあ|いいえ|結構です
+intencion.ayuda.contiene	何を聞け|何が聞け
+intencion.ayuda.sola	ヘルプ|使い方|助けて
+intencion.autor.contiene	誰が書|作者は誰|著者は誰|作者は|著者は|誰の作品|作者の名前|著者の名前
+intencion.autor.sola	作者|著者
+intencion.titulo.contiene	本の名前|書名
+intencion.titulo.sola	タイトル|題名
 intencion.resumen.inicio	どんな話|あらすじ|要約|概要
 intencion.resumen.contiene	何についての本|何の本|どんな本
 intencion.resumen.libro	この本|本|物語|小説|作品|話|内容|全体|教えて|ください|お願いします|ですか|です|何|して|を|は|の|が|か

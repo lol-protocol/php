@@ -49,14 +49,10 @@ final class Intenciones {
         }
         boolean cjk = idioma.esCjk();
         String texto = comparable(q, cjk);
-        if (contiene(idioma, "intencion.ayuda.contiene", texto, cjk)) {
-            return "ayuda";
-        }
-        if (contiene(idioma, "intencion.autor.contiene", texto, cjk)) {
-            return "autor";
-        }
-        if (contiene(idioma, "intencion.titulo.contiene", texto, cjk)) {
-            return "titulo";
+        for (String clave : List.of("ayuda", "autor", "titulo")) {
+            if (pide(idioma, clave, texto, nombres)) {
+                return clave;
+            }
         }
         if (pideResumenDelLibro(idioma, pregunta, nombres) || contiene(idioma, "intencion.resumen.contiene", texto, cjk)) {
             return "resumen";
@@ -117,12 +113,35 @@ final class Intenciones {
         if (tema.equals(pregunta)) {
             return false;
         }
+        return soloHablaDelLibro(idioma, comparable(soloPalabras(idioma, tema), idioma.esCjk()), nombres);
+    }
+
+    /** Port de Intenciones::pide: si se pide la ayuda, el autor o el título del libro, y no quién escribió la carta. */
+    private static boolean pide(Idioma idioma, String clave, String texto, String nombres) {
         boolean cjk = idioma.esCjk();
-        tema = comparable(soloPalabras(idioma, tema), cjk);
-        for (String palabra : deMayorAMenor(idioma.frases("intencion.resumen.libro"))) {
-            tema = tema.replace(comparable(palabra, cjk), cjk ? "" : " ");
+        for (String f : deMayorAMenor(idioma.frases("intencion." + clave + ".contiene"))) {
+            String frase = comparable(f, cjk);
+            int donde = texto.indexOf(frase);
+            if (donde >= 0 && soloHablaDelLibro(idioma, cjk ? texto : texto.substring(donde + frase.length() - 1), nombres)) {
+                return true;
+            }
         }
-        return idioma.terminos(nombres).containsAll(idioma.terminos(tema));
+        return contiene(idioma, "intencion." + clave + ".sola", texto, cjk) && soloHablaDelLibro(idioma, texto, clave.equals("ayuda") ? "" : nombres);
+    }
+
+    /** Port de Intenciones::soloHablaDelLibro: si solo quedan palabras vacías, del libro entero o de su título y autor. */
+    private static boolean soloHablaDelLibro(Idioma idioma, String texto, String nombres) {
+        boolean cjk = idioma.esCjk();
+        List<String> frases = new ArrayList<>(idioma.frases("intencion.resumen.libro"));
+        for (String clave : List.of("ayuda", "autor", "titulo")) {
+            frases.addAll(idioma.frases("intencion." + clave + ".contiene"));
+            frases.addAll(idioma.frases("intencion." + clave + ".sola"));
+        }
+        String queda = texto;
+        for (String frase : deMayorAMenor(frases)) {
+            queda = queda.replace(comparable(frase, cjk), cjk ? "" : " ");
+        }
+        return idioma.terminos(nombres).containsAll(idioma.terminos(queda));
     }
 
     /** Con un espacio a cada lado, para no acertar a media palabra; en chino y japonés, sin espacios. */
