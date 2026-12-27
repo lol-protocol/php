@@ -148,11 +148,18 @@ final class BookmarkStoreTest extends AppTestCase
         $this->assertFalse(file_exists("$this->bookmarks/mp-aaaaaaaaaaaaaaaa.jpg"));
     }
 
-    public function testPurgeTreatsUnreadableMetadataAsExpired(): void
+    public function testPurgeUsesTheFileDateWhenTheMetadataIsUnreadable(): void
     {
         $store = $this->store();
         $this->bookmark();
-        file_put_contents("$this->bookmarks/mp-0123456789abcdef.json", 'basura');
+        $meta = "$this->bookmarks/mp-0123456789abcdef.json";
+        file_put_contents($meta, 'basura');
+        touch($meta, $this->now - 60);
+        $this->assertSame(0, $store->purgeOlderThan(86400, $this->now), 'uno recién guardado no se borra por no poder leerlo');
+        $this->assertFileExists("$this->bookmarks/mp-0123456789abcdef.jpg");
+
+        touch($meta, $this->now - 2 * 86400);
+        clearstatcache();
         $this->assertSame(1, $store->purgeOlderThan(86400, $this->now));
         $this->assertSame([], array_values(array_diff(scandir($this->bookmarks) ?: [], ['.', '..'])));
     }

@@ -46,11 +46,8 @@ final class OwnBookmarkPages
         return $this->responder->staticFile($request, $path, 'image/jpeg', $headers);
     }
 
-    public function delete(Request $request, string $id): Response
+    public function delete(string $id): Response
     {
-        if ($request->header('sec-fetch-site') === 'cross-site') {
-            return Response::text('Petición de otro sitio rechazada.', 403);
-        }
         if (!$this->store->delete($id)) {
             return $this->responder->notFound('Este marcalibro no existe o ya se borró.');
         }

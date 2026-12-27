@@ -84,6 +84,6 @@ final class CreateForm
 
     public function waitText(int $seconds): string
     {
-        return $seconds >= 90 ? ceil($seconds / 60) . ' minutos' : 'un minuto';
+        return $seconds > 60 ? ceil($seconds / 60) . ' minutos' : 'un minuto';
     }
 }

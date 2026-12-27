@@ -36,6 +36,9 @@
   let blobUrl = null;
   let size = null; // {w, h} de la imagen elegida; null si no hay imagen lista
   let lastZoom = Number(zoomInput.value) || 1;
+  // Si el servidor devolvió el formulario con un error, trae el encuadre que ya se había elegido:
+  // la primera imagen que cargue lo conserva; las siguientes empiezan en el centro.
+  let keepCrop = $('error-servidor') !== null;
 
   const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
   const number = (input, fallback) => {
@@ -99,6 +102,7 @@
 
   function clearImage() {
     size = null;
+    delete stageImg.dataset.pending; // si había una cargando, ya no se espera
     section.hidden = true;
     noImage.hidden = false;
     stageImg.removeAttribute('src');
@@ -118,7 +122,8 @@
       size = { w: probe.naturalWidth, h: probe.naturalHeight };
       stageImg.src = url;
       resultImg.src = url;
-      resetCrop();
+      if (!keepCrop) resetCrop();
+      keepCrop = false;
       section.hidden = false;
       noImage.hidden = true;
       render();
