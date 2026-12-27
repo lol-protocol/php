@@ -12,7 +12,11 @@ declare(strict_types=1);
  * Cómo se escribe ese archivo, en segundo-archivo.php.
  */
 
-/** El único idioma que el etiquetador sabe etiquetar hoy. */
+/**
+ * El único idioma que el etiquetador sabe etiquetar hoy.
+ *
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
+ */
 const IDIOMA_DEL_ETIQUETADOR = 'spa';
 
 /**
@@ -22,6 +26,7 @@ const IDIOMA_DEL_ETIQUETADOR = 'spa';
  * @param list<array<string, mixed>> $citas
  * @param list<array<string, mixed>> $ejemplos los grupos de datos/estaticos/ejemplos.json
  * @return array<string, string> id => texto
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function frasesParaElSegundoEtiquetador(array $citas, array $ejemplos): array
 {
@@ -52,6 +57,7 @@ function frasesParaElSegundoEtiquetador(array $citas, array $ejemplos): array
  * @param list<array<string, mixed>> $citas
  * @param list<array<string, mixed>> $ejemplos
  * @return array<string, list<array{string, string}>>
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function etiquetasAManoPorId(array $citas, array $ejemplos): array
 {
@@ -76,6 +82,7 @@ function etiquetasAManoPorId(array $citas, array $ejemplos): array
  *
  * @param list<list<array<string, mixed>>> $oraciones
  * @return array{palabras: list<array{string, string}>, contracciones: list<string>}
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function palabrasDelEtiquetador(string $id, string $texto, array $oraciones): array
 {
@@ -110,6 +117,7 @@ function palabrasDelEtiquetador(string $id, string $texto, array $oraciones): ar
  * @param array<string, string> $frases id => texto
  * @return array{etiquetas: array<string, list<array{string, string}>>, contracciones: array<string, list<string>>}
  * @throws RuntimeException si el etiquetador falla, tarda más de $segundosMaximos por frase o devuelve algo que no cuadra con el texto
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function etiquetarFrases(array $frases, string $python, string $carpeta, int $segundosMaximos = SEGUNDOS_MAXIMOS_DEL_ETIQUETADOR): array
 {

@@ -22,6 +22,7 @@ require_once __DIR__ . '/../src/cargar.php';
  * @param list<string> $argv
  * @return array{comprobar: bool, carpeta: string, python: string, segundos: int}
  * @throws InvalidArgumentException con el mensaje para mostrar si un argumento no se conoce o viene vacío
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function leerArgumentosDeSegundoEtiquetador(array $argv): array
 {
@@ -50,6 +51,7 @@ function leerArgumentosDeSegundoEtiquetador(array $argv): array
  * @param array<string, mixed> $segundo
  * @param array<string, string> $frases
  * @param array<string, list<string>> $contracciones
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
  */
 function mostrarAcuerdos(array $citas, array $ejemplos, array $segundo, array $frases, array $contracciones): void
 {
@@ -67,7 +69,11 @@ function mostrarAcuerdos(array $citas, array $ejemplos, array $segundo, array $f
     }
 }
 
-/** @param list<string> $argv */
+/**
+ * @param list<string> $argv
+ *
+ * @deprecated desde 2026-12-26: candidato a prescindible (decisión de la persona). Se conserva como referencia y la CI lo sigue comprobando, pero no se amplía.
+ */
 function main(array $argv): int
 {
     try {

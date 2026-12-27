@@ -30,6 +30,8 @@ Solo se agregaron documentos. **No cambió ningún archivo de código ni de dato
 - #1884 · `leerIdiomas()` comprueba la forma de `idiomas.json`; `revisiones/segundo-archivo.php` sale de `segundo.php`.
 - #1891 · `leerSegundoEtiquetador()` rechaza un `segundo-etiquetador.json` con etiquetas mal formadas, y `comprobar-revisiones` con una ruta inexistente ya no deja un aviso de PHP.
 - #1895 · `salidaDeProceso()` (`base/proceso.php`) sale de `etiquetador-externo.php`.
+- #1902 · documentos al día.
+- Este PR · el prototipo, el segundo etiquetador y `docs/IDEAS.md` quedan marcados `@deprecated` (decisión de la persona; nada se borra) y `pruebas-citas-pos.yml` prueba también con PHP 8.4.
 
 ## 🧱 PHPStan nivel 6 en la CI
 - ✅ Análisis · `phpstan.neon.dist` (nuevo) y un job `phpstan` en `pruebas-citas-pos.yml`: nivel 6 sobre `src/` y `bin/` con PHP 8.3 (23 avisos, ya sin ninguno). `scanDirectories` apunta a `../interruptores/src`, de donde `src/render/canales.php` carga `Interruptores` en tiempo de ejecución.
