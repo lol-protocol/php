@@ -28,14 +28,21 @@ Para quien instala por primera vez. Cada punto lleva a donde se explica; marca l
 | Un certificado HTTPS | El token del propietario viaja en la cabecera `Authorization`. Sin HTTPS lo ve cualquiera en la red |
 | Un secreto para el propietario | `openssl rand -hex 32` |
 
-Si el servidor lo armó [`vps-setup/`](../../vps-setup/README.md), ya tiene nginx, PHP-FPM, PostgreSQL y el certificado (`04-setup-ssl.sh`).
+Si el servidor lo armó [`vps-setup/`](../../vps-setup/README.md), ya tiene nginx, PHP-FPM, PostgreSQL y el certificado (`04-setup-ssl.sh`), pero **le faltan tres cosas** que esta guía usa: la extensión de SQLite, el comando `sqlite3` y Composer.
+
+```bash
+sudo apt-get install -y php8.3-sqlite3 sqlite3 composer   # con otra versión de PHP, php8.X-sqlite3
+sudo systemctl reload php8.3-fpm
+```
 
 ## 1. El código
 
+Los pasos 1 a 3 se hacen con **tu usuario** (uno con `sudo`), no como `root`. `/var/www` es de `root`, así que primero se crea la carpeta a tu nombre:
+
 ```bash
-cd /var/www
-git clone https://github.com/lol-protocol/php.git
-cd php/url-routing
+sudo install -d -o "$USER" /var/www/php
+git clone https://github.com/lol-protocol/php.git /var/www/php
+cd /var/www/php/url-routing
 composer install --no-dev --optimize-autoloader
 ```
 

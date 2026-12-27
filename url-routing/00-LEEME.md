@@ -19,7 +19,14 @@ Dos sitios en una sola aplicación PHP: **genealogía** y **POS** (Contrastocolo
 ## 🪟➡️🐧 De Windows al VPS
 
 1. 🔑 Abre PowerShell y entra al servidor: `ssh tu_usuario@IP_DEL_VPS`.
-2. 📥 En el servidor, trae el código: `git clone` (la primera vez) o el script de abajo.
+2. 📥 **La primera vez**, trae el código:
+
+```bash
+sudo install -d -o "$USER" /var/www/php
+git clone https://github.com/lol-protocol/php.git /var/www/php
+```
+
+   Las siguientes veces lo trae el script de abajo. En los dos casos, entra a la carpeta: `cd /var/www/php`.
 3. 🧪 Simula primero: `bash url-routing/deploy/desplegar-vps.sh` (sin argumentos **no cambia nada**).
 4. 🚀 Si se ve bien: `bash url-routing/deploy/desplegar-vps.sh --aplicar`. Antes de tocar, respalda el código y las bases.
 5. ✅ Comprueba que quedó bien: paso 6 de [`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md).
