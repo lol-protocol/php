@@ -105,3 +105,6 @@
 - 🛠️ `src/GitHub.php`: leía solo `og:title`, a diferencia de las demás redes (`Campos::titulo()`, que cae a `<title>`): una página de GitHub guardada sin `og:title` salía con usuario pero sin nombre. Ahora usa `self::titulo($d)`.
 - 🔎 Revisé sin hallar fallos: `Revision`, `Detector`, `Mastodon` y los 15 analizadores en el reparto por dominio.
 - ✅ 2 comprobaciones nuevas (585 en total); 1 falla con el código anterior.
+
+## Quinta vuelta
+- ✅ C1 · `despliegue/desplegar-vps.sh` · la directiva de ShellCheck silencia también SC1090, que es el aviso que da la carga del `.env`. No cambia el funcionamiento.

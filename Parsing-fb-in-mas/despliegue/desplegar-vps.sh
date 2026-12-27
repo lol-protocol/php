@@ -19,7 +19,7 @@ case "${1:-}" in
 esac
 
 [ -f "$_aqui/.env" ] || _error "falta despliegue/.env (copia .env.ejemplo y completa los valores)"
-# shellcheck disable=SC1091
+# shellcheck disable=SC1090,SC1091
 # Se quitan los \r por si el .env se editó en Windows (Bloc de notas): sin esto cada valor quedaría con un \r pegado.
 . <(tr -d '\r' < "$_aqui/.env")
 for _v in VPS_USUARIO VPS_HOST VPS_PUERTO VPS_RUTA; do
