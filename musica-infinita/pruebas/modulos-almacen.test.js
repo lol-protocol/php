@@ -36,3 +36,20 @@ test('lo que se guarda en localStorage se vuelve a leer', () => {
   assert.deepEqual(copia(A.cargarSesiones()), { favoritos: [1] });
   assert.deepEqual(copia(A.cargarPresets()), []);
 });
+
+test('si IndexedDB falla al abrir, la siguiente vez se vuelve a intentar', async () => {
+  const ventana = cargar();
+  const BD = ventana.Almacen.BD;
+  await assert.rejects(BD.abrir(), /Sin IndexedDB/); // el contexto de la prueba no trae IndexedDB
+  await Promise.resolve(); // deja que se olvide el intento fallido
+  const abierta = {};
+  ventana.indexedDB = {
+    open: () => {
+      const r = { result: abierta, objectStoreNames: { contains: () => true } };
+      Promise.resolve().then(() => r.onsuccess());
+      return r;
+    },
+  };
+  assert.equal(await BD.abrir(), abierta);
+  assert.equal(await BD.abrir(), abierta, 'ya abierta, se reutiliza');
+});
