@@ -62,8 +62,9 @@ main() {
 		(umask 077 && tar -czf "$respaldo" -C "$destino" .)
 		echo "Respaldo: $respaldo"
 	fi
-	mkdir -p "$destino"
-	tar -C "$origen" "${_EXCLUIR[@]}" -cf - . | tar -C "$destino" -xf -
+	(umask 022 && mkdir -p "$destino")
+	# Todo queda legible para el servidor web, y las carpetas que ya existían conservan sus permisos y su dueño.
+	tar -C "$origen" "${_EXCLUIR[@]}" --mode='a+rX' -cf - . | tar -C "$destino" --no-overwrite-dir --no-same-owner -pxf -
 	echo "Listo: $destino/"
 }
 
