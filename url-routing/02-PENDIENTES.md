@@ -14,12 +14,13 @@ Lo que queda, por prioridad. Lo que no depende de código está marcado 🧑 (lo
 - 🧑 **Elegir el proveedor del servidor, en Chile** (país decidido el 24 de diciembre de 2026; `docs/DESPLIEGUE.md`, «Antes de contratar nada»).
 - **Revisión de un hablante nativo del inglés** de `resources/lang/eng.php` (unos 55 textos, escritos por una IA).
 - **Probar la guía en Ubuntu 26.04.** La CI ya corre PHP 8.5 (el de esa versión de Ubuntu) y bloquea como las demás: sus avisos de obsolescencia se corrigieron y el job pasa. Falta probar la guía en un servidor real. Está probada en 24.04 con PHP 8.3; el nombre del servicio y del socket de PHP-FPM cambia con la versión de PHP.
-- **Lo que sigue sin probarse** (`docs/DESPLIEGUE.md`, «Lo que sigue sin probarse»): Apache con PHP-FPM o con HTTPS (con `mod_php` y por HTTP ya se probó), un certificado de verdad (certbot), las unidades de systemd, un proxy que de verdad termine el HTTPS, y las copias con un cron, un `rsync` y un servidor de correo reales.
+- **Lo que sigue sin probarse** (`docs/DESPLIEGUE.md`, «Lo que sigue sin probarse»): un certificado de verdad (certbot), las unidades de systemd y un servidor de correo real. Apache (con `mod_php` y PHP-FPM, HTTP y HTTPS), el proxy inverso y las copias con `cron` y `rsync` ya se probaron.
 - 🧑 **Poner en un árbol público a las personas sueltas** que quieras mostrar: desde ahora no se ven. `/0/1/` dice cuántas hay, y se agregan en la página de edición de cada árbol (`/{id}/2/`).
 - 🧑 Ensayo con datos reales (`docs/ENSAYO-SOLICITUDES.md`).
 - 🧑 Cifrar la base en reposo (infraestructura). Las copias van sin cifrar por ahora, decisión de la persona.
 - 🔎 Ningún archivo activo de `src/` pasa de 100 líneas: `QueryCache` y `PersonaCli`, que estaban `@deprecated`, ahora están en `_Garbage/`. Un archivo nuevo que pase de 100 se parte por su división natural.
 
 ## 🟢 Baja
+- 🔎 En PostgreSQL, los números de pedido se reparten con 5 intentos: forzando 12 envíos del mismo formulario en el mismo instante fallaron 8 de 120. Con el tráfico de este sitio no ocurre; si creciera, usar secuencias. Las órdenes hacen 3 intentos.
 - 🔎 Los nombres de `Support/` ya están en español (`Web/`, `Seguridad/`, `Nucleo/`, `Datos/` y `Rutas/Router.php`). También los de `Controllers/Concerns/`. Sin renombrar quedan las acciones de los controladores que salen de `config/routes/` (`shipping`, `payment`, `invoice`, `track`…): cambiarlas toca la configuración de rutas.
 - 🔎 Regenerar `manifiesto.tsv` de la raíz tras los movimientos de carpetas (PR aparte).
