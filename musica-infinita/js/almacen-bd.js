@@ -19,6 +19,9 @@
         r.onsuccess = function () { ok(r.result); };
         r.onerror = function () { mal(r.error); };
       });
+      // si no abrió, la próxima vez se vuelve a intentar (no se queda el fallo guardado para siempre)
+      const yo = this;
+      this._p.catch(function () { yo._p = null; });
       return this._p;
     },
     op: function (almacen, modo, fn) {
