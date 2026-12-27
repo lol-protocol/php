@@ -31,7 +31,8 @@ final class IndicesTest extends IntegracionTestCase
     {
         $plan = $this->plan('SELECT * FROM usuarios_funnel WHERE cliente_id = 1');
 
-        self::assertStringContainsString('idx_funnel_cliente', $plan);
+        // Sirve cualquiera de los dos indices sobre cliente_id: el de la 006 o el unico de la 025.
+        self::assertMatchesRegularExpression('/idx_funnel_cliente|usuarios_funnel_un_registro_por_cliente/', $plan);
         self::assertStringNotContainsString('Seq Scan', $plan);
     }
 

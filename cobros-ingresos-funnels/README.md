@@ -905,7 +905,7 @@ datos/
                         tasas de cambio, 019 = montos con tres decimales, 020 = la tasa de
                         la fecha de cada fila nueva, 021 = solo el rango de edad, 022 = anonimizar
                         clientes, 023 = la fecha del rango de edad, 024 = la auditoría de lo cargado a un cliente
-                        anonimizado)
+                        anonimizado, 025 = un solo registro del funnel por cliente)
   dinamicos/            (lo que genera la propia app; git lo ignora)
     respaldos/          donde bin/respaldar.php deja los pg_dump si no se fija RESPALDOS_CARPETA
 bin/                    los comandos, todos con `php bin/<comando>.php`:
