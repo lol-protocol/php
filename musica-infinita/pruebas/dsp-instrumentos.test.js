@@ -55,3 +55,23 @@ test('un nombre que no es una receta suena como el tono simple, aunque se llame 
     assert.deepEqual(renderizar(nombre, 60, SR), simple, nombre);
   }
 });
+
+// Una cuerda pulsada (Karplus-Strong) más aguda que la mitad de la tasa de muestreo no cabe en la línea de
+// retardo: antes la fracción de muestra salía negativa, el pasa-todo de afinación pasaba de 1 y las muestras
+// crecían hasta el infinito (y un solo infinito en un buffer contamina la reverberación y el compresor).
+// La tasa la pone el dispositivo de salida: unos auriculares Bluetooth en una llamada dan 16 kHz.
+test('las cuerdas pulsadas nunca desbordan, ni con notas más agudas que la mitad de la tasa de muestreo', () => {
+  for (const sr of [8000, 16000, 22050, 44100]) {
+    for (const tipo of ['clave', 'guitarra', 'arpa', 'pizzicato', 'bajo']) {
+      for (let nota = 100; nota <= 127; nota++) {
+        const x = renderizar(tipo, nota, sr);
+        let pico = 0;
+        for (let i = 0; i < x.length; i++) {
+          assert.ok(Number.isFinite(x[i]), tipo + ' nota ' + nota + ' a ' + sr + ' Hz: la muestra ' + i + ' no es finita');
+          pico = Math.max(pico, Math.abs(x[i]));
+        }
+        assert.ok(pico <= 0.9001, tipo + ' nota ' + nota + ' a ' + sr + ' Hz: pico ' + pico);
+      }
+    }
+  }
+});
