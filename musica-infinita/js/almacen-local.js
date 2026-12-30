@@ -44,7 +44,7 @@
   }
 
   /** Los ajustes propios de la MilkDrop (una lista de objetos ya validados al leerlos). */
-  function guardarPresets(lista) { escribir('presets', lista); }
+  function guardarPresets(lista) { return escribir('presets', lista); }
 
   function cargarPresets() {
     const l = leer('presets');

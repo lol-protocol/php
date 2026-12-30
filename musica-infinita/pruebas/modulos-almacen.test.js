@@ -53,3 +53,11 @@ test('si IndexedDB falla al abrir, la siguiente vez se vuelve a intentar', async
   assert.equal(await BD.abrir(), abierta);
   assert.equal(await BD.abrir(), abierta, 'ya abierta, se reutiliza');
 });
+
+test('guardar dice si cupo: sin espacio en localStorage devuelve false', () => {
+  const lleno = { getItem: () => null, setItem: () => { throw new Error('QuotaExceededError'); } };
+  const A = cargarModulos({ localStorage: lleno }, ['comun', 'almacen-bd', 'almacen-local', 'almacen']).Almacen;
+  assert.equal(A.guardarSesiones({}), false);
+  assert.equal(A.guardarPresets([]), false, 'los ajustes de la MilkDrop también avisan, como las sesiones');
+  assert.equal(cargar().Almacen.guardarPresets([]), true);
+});
