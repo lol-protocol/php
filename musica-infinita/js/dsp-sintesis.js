@@ -106,8 +106,10 @@
   function karplus(sr, f, dur, brillo, decaimiento, semilla) {
     const n = Math.floor(sr * dur);
     const x = new Float32Array(n);
-    const largo = sr / f;
-    const N = Math.max(2, Math.floor(largo));
+    // la línea no puede ser más corta que 2 muestras: una nota más aguda que la mitad de la tasa de muestreo
+    // daría una fracción negativa, el pasa-todo de afinación pasaría de 1 y las muestras crecerían sin límite
+    const largo = Math.max(2, sr / f);
+    const N = Math.floor(largo);
     const frac = largo - N; // afinación fina con un pasa-todo de primer orden
     const coef = (1 - frac) / (1 + frac);
     const linea = new Float32Array(N);

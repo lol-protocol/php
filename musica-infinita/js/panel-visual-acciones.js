@@ -13,8 +13,10 @@
     const { app, $, vis } = espacio;
     const llenarLista = espacio.llenarLista;
 
-    function guardarPropios() {
-      Almacen.guardarPresets(vis.presetsUsuario);
+    // Guarda los ajustes propios y avisa con `mensaje`; sin espacio en el navegador, el cambio vale en
+    // esta sesión pero no vuelve al recargar, y el aviso lo dice (un aviso tapa al anterior: va uno solo).
+    function guardarPropios(mensaje) {
+      app.avisar(Almacen.guardarPresets(vis.presetsUsuario) ? mensaje : mensaje + ' No se pudo guardar en el navegador (¿sin espacio?): no volverá al recargar.');
     }
 
     $('preset-guardar').addEventListener('click', function () {
@@ -24,10 +26,9 @@
       if (!valido) return;
       const p = VP.comoPropio(valido);
       vis.presetsUsuario = VP.agregarPropio(vis.presetsUsuario, p);
-      guardarPropios();
       vis.ponerPreset(p, vis.fijo);
       llenarLista();
-      app.avisar('Ajuste «' + p.nombre + '» guardado.');
+      guardarPropios('Ajuste «' + p.nombre + '» guardado.');
     });
 
     $('preset-borrar').addEventListener('click', function () {
@@ -37,9 +38,9 @@
         return;
       }
       vis.presetsUsuario = VP.sinPropio(vis.presetsUsuario, p.nombre);
-      guardarPropios();
       vis.ponerPreset(VP.PRESETS[0], vis.fijo);
       llenarLista();
+      guardarPropios('Ajuste «' + p.nombre + '» borrado.');
     });
 
     $('preset-exportar').addEventListener('click', function () {
@@ -54,9 +55,8 @@
       try {
         const r = VP.importar(await f.text());
         for (const p of r.presets) vis.presetsUsuario = VP.agregarPropio(vis.presetsUsuario, p);
-        guardarPropios();
         llenarLista();
-        app.avisar(r.presets.length + ' ajustes importados' + (r.rechazados ? ', ' + r.rechazados + ' descartados por inválidos' : '') + '.');
+        guardarPropios(r.presets.length + ' ajustes importados' + (r.rechazados ? ', ' + r.rechazados + ' descartados por inválidos' : '') + '.');
       } catch (err) {
         app.avisar('No se pudo importar: ' + err.message);
       }
