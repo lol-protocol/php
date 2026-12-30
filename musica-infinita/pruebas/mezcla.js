@@ -7,17 +7,18 @@
 //
 //   node pruebas/mezcla.js
 //
-// Tarda unos 3 minutos (renderiza 6 minutos de audio). Necesita playwright y Chromium.
-// Lo medido al fijar estos topes, con 3 semillas por estilo: de -15,1 a -12,0 LUFS (3,2 LU
-// de rango; sin el nivelador eran 6,6 LU), pico máximo de -1,3 dBFS y corriente continua
-// de 0,002 como mucho.
+// Tarda unos 2 minutos y medio (renderiza 12 minutos de audio). Necesita playwright y Chromium.
+// Lo medido con los doce estilos y dos semillas: de -15,1 a -11,7 LUFS (3,4 LU de rango; sin
+// el nivelador, con los seis primeros estilos, eran 6,6 LU), pico máximo de -1,3 dBFS y
+// corriente continua de 0,002 como mucho.
 
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const L = require('./ayudas/sonoridad.js');
 const N = require('./ayudas/navegador.js');
 
-const ESTILOS = ['ambiente', 'pop', 'orquestal', 'chip', 'lofi', 'cajita', 'bossa', 'blues', 'rock', 'barroco', 'tango', 'jazz'];
+// todos los estilos del compositor: uno nuevo entra solo en la medición
+const ESTILOS = Object.keys(require('../js/generador.js').ESTILOS);
 const SEMILLAS = ['m1', 'm2'];
 
 async function principal() {
