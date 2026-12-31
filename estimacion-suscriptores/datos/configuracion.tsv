@@ -1,0 +1,7 @@
+clave	valor	descripcion
+ola_relleno	2024	Ola de Findex en la que un 0 es relleno (no se pregunto) y vale el ultimo valor positivo
+lote_paises	20	Paises por consulta a la API del Banco Mundial
+razon_sueldo_min	0.15	Sueldo anual PPP sobre PIB per capita PPP: por debajo se marca incoherente (umbral heuristico)
+razon_sueldo_max	1.50	Por encima se marca incoherente (umbral heuristico)
+anio_sueldo_antiguo	2015	Sueldos anteriores a este anio se marcan como antiguos
+pocas_pruebas	500	velocidad.py: por debajo de estas pruebas la muestra se marca baja

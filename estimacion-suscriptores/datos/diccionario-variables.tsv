@@ -1,0 +1,45 @@
+variable	descripcion	fuente	codigo_banco_mundial	notas
+iso3	Código ISO 3166-1 alfa-3 del país	Banco Mundial	-	Clave de unión entre archivos
+pais	Nombre del país o economía (en inglés, como lo publica el Banco Mundial)	Banco Mundial	-	Incluye territorios no soberanos (Puerto Rico, Hong Kong, Groenlandia...)
+region	Región del Banco Mundial	Banco Mundial	-	-
+ingreso	Grupo de ingreso del Banco Mundial	Banco Mundial	-	Clasificación vigente
+tarjeta_credito_pct	Personas de 15+ años que tienen tarjeta de crédito (%)	Global Findex	fin10	Dato más reciente; un 0 de 2024 (relleno) se cambia por el último valor > 0
+tarjeta_debito_pct	Personas de 15+ años que tienen tarjeta de débito (%)	Global Findex	fin2.t.d	Sin dato en 56 territorios pequeños
+uso_tarjeta_credito_12m_pct	Personas de 15+ años que usaron tarjeta de crédito en el último año (%)	Global Findex	fin22g	Mide uso, no tenencia
+cuenta_financiera_pct	Personas de 15+ años con cuenta en una institución financiera o billetera móvil (%)	Global Findex	account.t.d	Sin dato en 56 territorios pequeños
+pago_digital_pct	Personas de 15+ años que hicieron o recibieron un pago digital (%)	Global Findex	g20.any	Útil como señal de comodidad con pagos en línea
+internet_pct	Personas que usan internet (% de la población total)	WDI (ITU)	IT.NET.USER.ZS	Base: población total, no 15+
+banda_ancha_fija_x100	Suscripciones de banda ancha fija por cada 100 habitantes	WDI (ITU)	IT.NET.BBND.P2	Puede superar 100 si hay varias líneas por hogar
+celulares_x100	Suscripciones de telefonía móvil por cada 100 habitantes	WDI (ITU)	IT.CEL.SETS.P2	Suscripciones, no personas; puede superar 100
+pib_pc_ppp_usd	PIB per cápita en paridad de poder adquisitivo (USD internacionales corrientes)	WDI	NY.GDP.PCAP.PP.CD	Proxy del poder de compra; NO mide velocidad ni potencia de dispositivos
+poblacion	Población total	WDI	SP.POP.TOTL	-
+pob_0_14_pct	Población de 0 a 14 años (% del total)	WDI	SP.POP.0014.TO.ZS	Se usa para estimar la población de 15+
+adultos_15mas_est	Estimación de población de 15+ años = poblacion x (1 - pob_0_14_pct / 100)	Derivada	-	Estimación; no es censo
+personas_tc_est	Estimación de personas de 15+ con tarjeta de crédito = adultos_15mas_est x tarjeta_credito_pct / 100	Derivada	-	Arrastra el año del dato de Findex (puede ser de 2011 a 2024; revisar tarjeta_credito_pct_anio)
+personas_td_est	Estimación de personas de 15+ con tarjeta de débito = adultos_15mas_est x tarjeta_debito_pct / 100	Derivada	-	Vacía donde no hay dato de débito
+personas_internet_est	Estimación de personas que usan internet = poblacion x internet_pct / 100	Derivada	-	Incluye menores de 15 años
+suscripciones_celular_est	Suscripciones móviles estimadas = poblacion x celulares_x100 / 100	Derivada	-	Suscripciones, no personas
+pib_pc_usd	PIB per cápita nominal (USD corrientes)	WDI	NY.GDP.PCAP.CD	Tipo de cambio de mercado; infla países de ingreso bajo frente al PPP
+sueldo_mediano_mensual_lcu	Mediana del salario mensual de asalariados de 15 a 64 años, en moneda local	Global Jobs Indicators (ILO)	JI.WAG.MONT.MD.CN	Año en _anio; datos de 2000 a 2021, no son actuales; revisar sueldo_calidad
+compra_online_pago_digital_pct	Compradores en línea (15+) que pagaron de forma digital (% de quienes compraron en internet)	Global Findex	fin27a.s	Base: compradores en internet, NO población total. Dato no disponible en 163 países
+compra_online_contra_entrega_pct	Compradores en línea (15+) que pagaron en efectivo al recibir (% de compradores en internet)	Global Findex	fin27b.s	Misma base que la anterior
+sueldo_mensual_usd_oficial	Sueldo mediano mensual en USD con el tipo de cambio oficial del año del sueldo	Derivada	-	Usa PA.NUS.FCRF del año del sueldo (o el anterior más cercano)
+sueldo_mensual_usd_ppp	Sueldo mediano mensual en USD internacionales (PPP) = sueldo LCU / factor PPP	Derivada	-	Compara poder de compra; el factor PA.NUS.PPP es del PIB, usado como aproximación
+sueldo_anual_usd_ppp	Sueldo anual estimado en USD PPP = sueldo_mensual_usd_ppp x 12	Derivada	-	Supone 12 meses; no incluye aguinaldos ni bonos
+sueldo_calidad	Coherencia del sueldo: plausible, antiguo (antes de 2015), incoherente o sin_validar	Derivada	-	incoherente = sueldo anual PPP fuera de 0.15 a 1.50 veces el PIB per cápita, o sin conversión; sus columnas USD quedan vacías. Umbral heurístico: plausible no significa verificado
+columnas _anio	Año del dato de la columna del mismo nombre	Fuente de cada indicador	-	Hay una por cada indicador descargado
+compro_online_pago_pct	Personas de 15+ que pagaron en linea una compra hecha por internet (%)	Global Findex	fin27a	Conducta observada; vacio en paises de ingreso alto, donde no se pregunto. No confundir con compra_online_pago_digital_pct (base: compradores)
+descarga_fija_mbps	velocidad-internet.tsv: mediana ponderada por pruebas de la bajada por mosaico, red fija (Mbps), jul-sep 2026	Ookla Open Data	-	Licencia CC BY-NC-SA 4.0 (NO comercial). NO es el Speedtest Global Index ni comparable con el
+descarga_movil_mbps	velocidad-internet.tsv: igual que la anterior, red movil (Mbps)	Ookla Open Data	-	Misma licencia y misma advertencia
+latencia_fija_ms	velocidad-internet.tsv: latencia media ponderada, red fija (ms); latencia_movil_ms es la movil	Ookla Open Data	-	Misma licencia
+muestra	velocidad-internet.tsv: baja = menos de 500 pruebas en fija o movil	Derivada	-	Usar con cautela las de muestra baja
+capacidad_pago_pct	estimacion-suscriptores.tsv: minimo entre % con internet y % con la tarjeta mas extendida	Derivada	-	Quien PUEDE pagar en linea, no quien paga; mezcla anios
+ingreso_mediano_mensual_ppp	estimacion-suscriptores.tsv: ingreso o consumo mediano mensual POR PERSONA del hogar (USD PPP 2021)	Banco Mundial PIP	-	No es un sueldo. fuente_ingreso = anio de la encuesta o estimado
+ingreso_mediano_mensual_usd	estimacion-suscriptores.tsv: el anterior convertido a USD nominales con pib_pc_usd / pib_pc_ppp_usd	Derivada	-	Aproximacion
+<producto>_precio_pct_ingreso	Precio mensual del producto como % del ingreso mediano mensual por persona	Derivada	-	Lo que costaria, no lo que se gasta
+<producto>_alcanzables	Adultos que pueden pagar en linea y a quienes les alcanza el precio	Modelo	-	Depende de supuestos.tsv
+<producto>_mercado_min|base|max	Suscriptores si el producto rindiera como el lider de referencia; min y max entre las variantes de variantes.tsv	Modelo	-	Es un TECHO, no una prevision. Los paises excluidos por IO quedan en 0
+<producto>_tus_suscriptores	mercado_base x cuota_captura_pct	Modelo	-	La cuota es un supuesto puro
+ig, il, io	estimacion-suscriptores.tsv: interes en genealogia, interes lector y operabilidad (1 a 5)	Repositorio: Listado-paises	-	Indices propios del proyecto; los paises con io = 1 quedan en 0
+idioma_principal	Lenguas de uso amplio en textos, con la local primero	Repositorio: Listado-paises	-	Sirve para filtrar el mercado por idioma del contenido
+media_diaria, mediana_diaria, d1_pct..d10_pct	ingreso-deciles.tsv: ingreso o consumo por persona y dia (USD PPP) y parte de cada decil	Banco Mundial PIP	-	Ultima encuesta de cada pais; nacional antes que urbana; unos paises miden ingreso y otros consumo
