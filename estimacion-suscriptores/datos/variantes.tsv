@@ -1,0 +1,12 @@
+nombre	cambios
+precio_bajo	precio_biblioteca_usd=5.00;precio_genealogia_usd=7.50
+precio_alto	precio_biblioteca_usd=15.00;precio_genealogia_usd=25.00
+umbral_estricto	umbral_gasto_pct=1.00
+umbral_laxo	umbral_gasto_pct=5.00
+precio_regional	precio_regional=si
+interes_plano	interes_1=1.00;interes_2=1.00;interes_3=1.00;interes_4=1.00;interes_5=1.00
+interes_marcado	interes_1=0.01;interes_2=0.06;interes_3=0.25;interes_4=0.56;interes_5=1.00
+solapamiento_nulo	solapamiento=independiente
+solapamiento_total	solapamiento=total
+compradores_observados	usar_compra_observada=si
+ancla_nordica	ancla_biblioteca_subs=1380000;ancla_biblioteca_paises=SWE,NOR,DNK,FIN,ISL

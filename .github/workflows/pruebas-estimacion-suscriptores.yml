@@ -1,0 +1,55 @@
+name: Pruebas estimacion-suscriptores
+
+# Solo cuando cambia este proyecto, este archivo o los índices de Listado-paises que lee.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "estimacion-suscriptores/**"
+      - "Listado-paises/paises.csv"
+      - "Listado-paises/codigos_iso.csv"
+      - "Listado-paises/datos/estaticos/paises_pos.csv"
+      - ".github/workflows/pruebas-estimacion-suscriptores.yml"
+  pull_request:
+    paths:
+      - "estimacion-suscriptores/**"
+      - "Listado-paises/paises.csv"
+      - "Listado-paises/codigos_iso.csv"
+      - "Listado-paises/datos/estaticos/paises_pos.csv"
+      - ".github/workflows/pruebas-estimacion-suscriptores.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  pruebas:
+    name: "estimacion-suscriptores: pruebas y estimación al día (Python ${{ matrix.python }})"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      # Sin dependencias: las pruebas no tocan la red ni pyarrow.
+      - name: Pruebas
+        working-directory: estimacion-suscriptores
+        run: python -m unittest discover -v -p "_test_*.py"
+
+      - name: Estimación al día
+        working-directory: estimacion-suscriptores
+        run: python estimar.py --comprobar

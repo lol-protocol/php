@@ -1,0 +1,22 @@
+clave	valor	descripcion
+precio_biblioteca_usd	10.00	SUPUESTO: precio mensual de la biblioteca virtual en USD
+precio_genealogia_usd	15.00	SUPUESTO: precio mensual de la plataforma de genealogia en USD
+umbral_gasto_pct	2.00	SUPUESTO: paga quien tiene un ingreso mensual por persona tal que el precio no supera este % de el
+precio_regional	no	si = el precio se ajusta al nivel de precios de cada pais; no = precio unico en USD
+cuota_captura_pct	5.00	SUPUESTO: parte de un mercado tipo lider que capturaria una plataforma nueva
+interes_1	0.10	SUPUESTO: factor de interes cuando IG o IL = 1 (indices de Listado-paises)
+interes_2	0.25	SUPUESTO: factor con indice 2
+interes_3	0.50	SUPUESTO: factor con indice 3
+interes_4	0.75	SUPUESTO: factor con indice 4
+interes_5	1.00	SUPUESTO: factor con indice 5
+operabilidad_2	0.25	SUPUESTO: factor de operabilidad con IO = 2
+operabilidad_3	0.60	SUPUESTO: factor con IO = 3
+operabilidad_4	0.90	SUPUESTO: factor con IO = 4
+operabilidad_5	1.00	SUPUESTO: factor con IO = 5
+io_excluido_max	1	Regla de Listado-paises: se excluye el pais con IO menor o igual a este valor
+ancla_genealogia_subs	3800000	DATO: suscriptores de Ancestry (informe de impacto 2025)
+ancla_genealogia_paises	USA,GBR,CAN,AUS,NZL,IRL	SUPUESTO: mercados donde se concentran esos suscriptores
+ancla_biblioteca_subs	2000000	DATO DEBIL: mas de 2 millones de suscriptores de pago de Scribd Inc. en TODOS sus productos (sin comunicado fechado; se repite desde ~2024)
+ancla_biblioteca_paises	USA,CAN,GBR,AUS	SUPUESTO: mercados donde se concentran esos suscriptores
+solapamiento	medio	medio / independiente / total: cuanto coincide quien puede pagar con quien le alcanza
+usar_compra_observada	no	si = limitar la capacidad de pago a quienes Findex vio pagar en linea
